@@ -1,3 +1,7 @@
+# v1.11.0 (2026-11-29)
+
+* **Feature**: Amazon S3 file systems supports mounting from outside your virtual private cloud (VPC).
+
 # v1.10.7 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

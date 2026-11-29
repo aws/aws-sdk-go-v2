@@ -1,8 +1,0 @@
-{
-    "id": "f63dd7a0-32e1-4439-bcb1-31464fed1dac",
-    "type": "feature",
-    "description": "Amazon S3 file systems supports mounting from outside your virtual private cloud (VPC).",
-    "modules": [
-        "service/s3files"
-    ]
-}

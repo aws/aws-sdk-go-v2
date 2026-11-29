@@ -1,3 +1,7 @@
+# v1.87.0 (2026-11-29)
+
+* **Feature**: Amazon WorkSpaces adds agentic WorkSpaces - WorkSpaces with a built-in AI agent that you configure with models, MCP connectors, contexts, and enforced policies
+
 # v1.86.2 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

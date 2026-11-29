@@ -1,8 +1,0 @@
-{
-    "id": "99119b04-43c7-4d9b-9b1a-c3c9c0c8a19c",
-    "type": "feature",
-    "description": "Amazon WorkSpaces adds agentic WorkSpaces - WorkSpaces with a built-in AI agent that you configure with models, MCP connectors, contexts, and enforced policies",
-    "modules": [
-        "service/workspaces"
-    ]
-}

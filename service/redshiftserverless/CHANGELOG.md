@@ -1,3 +1,7 @@
+# v1.47.0 (2026-11-29)
+
+* **Feature**: Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path.
+
 # v1.46.8 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

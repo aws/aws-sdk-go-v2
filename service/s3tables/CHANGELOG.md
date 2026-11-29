@@ -1,3 +1,7 @@
+# v1.28.0 (2026-11-29)
+
+* **Feature**: Adds support for S3 Tables metrics in S3 Storage Lens and adds support for direct streaming ingestion with PutRows
+
 # v1.27.2 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

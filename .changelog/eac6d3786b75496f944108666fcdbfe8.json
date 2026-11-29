@@ -1,8 +1,0 @@
-{
-    "id": "eac6d378-6b75-496f-9441-08666fcdbfe8",
-    "type": "feature",
-    "description": "This release adds APIs to support Virtual Edge Network and Transit Gateway SSE connect attachment integration",
-    "modules": [
-        "service/ec2"
-    ]
-}

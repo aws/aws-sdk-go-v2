@@ -1,3 +1,7 @@
+# v1.54.0 (2026-11-29)
+
+* **Feature**: This feature adds more states to the virtual cluster as well as stateDetails and failureReason fields to communicate errors
+
 # v1.53.3 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

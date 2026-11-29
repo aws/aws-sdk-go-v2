@@ -1,0 +1,5 @@
+# v1.0.0 (2026-11-29)
+
+* **Release**: New AWS service client module
+* **Feature**: Initial release of AWS IAM CredentialBroker API reference, which enables you to create and configure credential broker resources that enable your applications and agents on AWS to securely access external systems through OAuth access tokens and API keys, without storing long-lived secrets in code.
+

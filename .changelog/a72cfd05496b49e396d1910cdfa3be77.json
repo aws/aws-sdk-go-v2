@@ -1,8 +1,0 @@
-{
-    "id": "a72cfd05-496b-49e3-96d1-910cdfa3be77",
-    "type": "feature",
-    "description": "This feature adds more states to the virtual cluster as well as stateDetails and failureReason fields to communicate errors",
-    "modules": [
-        "service/emrcontainers"
-    ]
-}

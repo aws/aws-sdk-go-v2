@@ -1,3 +1,7 @@
+# v1.53.0 (2026-11-29)
+
+* **Feature**: AWS Certificate Manager (ACM) now offers ACM plans, Essentials and Pro. With Certificate inventory for organizations and Certificate actions for organizations, you can view and manage certificates across your AWS organization.
+
 # v1.52.2 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

@@ -1,8 +1,0 @@
-{
-    "id": "69a11d53-3078-48c5-8f2c-b46c4066bd62",
-    "type": "feature",
-    "description": "Initial release of Cloud Extensions. Cloud Extensions extends AWS service capabilities by running logic that AWS builds and maintains directly in your compute environments. See documentation for more information.",
-    "modules": [
-        "service/cloudextensions"
-    ]
-}

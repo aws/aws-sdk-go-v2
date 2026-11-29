@@ -1,8 +1,0 @@
-{
-    "id": "dc5d6f8d-6a08-4ff7-b1c5-bf9b018e669f",
-    "type": "feature",
-    "description": "Amazon CloudWatch Omni adds SLOs, agent and application evaluation experiments, and lookup tables. It also introduces a preview of Observations for anomaly monitoring, in-service feedback, and an operation to create the IAM roles required before setting up a space in an organization member account.",
-    "modules": [
-        "service/cloudwatchomni"
-    ]
-}

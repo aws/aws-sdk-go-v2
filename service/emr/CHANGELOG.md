@@ -1,3 +1,7 @@
+# v1.72.0 (2026-11-29)
+
+* **Feature**: Added support for EMR system tables, which automatically capture your usage data in Amazon S3 Tables, making it available for observability, usage analysis, and audit use cases.
+
 # v1.71.5 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

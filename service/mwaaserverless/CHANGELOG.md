@@ -1,3 +1,7 @@
+# v1.16.0 (2026-11-29)
+
+* **Feature**: Add support of Onbehalf of scheduling
+
 # v1.15.2 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

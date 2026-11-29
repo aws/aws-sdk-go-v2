@@ -1,3 +1,7 @@
+# v1.72.0 (2026-11-29)
+
+* **Feature**: AWS Backup adds support for on-premises and self-managed workloads.
+
 # v1.71.2 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

@@ -1,3 +1,7 @@
+# v1.82.0 (2026-11-29)
+
+* **Feature**: DIRECTORY USER and DIRECTORY GROUP grantees in S3 Access Grants now accept usernames and group names in addition to the user and group IDs provided by AWS IAM Identity Center. This release also adds the ATTRIBUTE grantee type, so you can grant access based on identity provider runtime claims.
+
 # v1.81.3 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

@@ -1,8 +1,0 @@
-{
-    "id": "3fe5ab5c-3f6a-419d-a782-84248d303e54",
-    "type": "feature",
-    "description": "Initial release of AWS IAM CredentialBroker API reference, which enables you to create and configure credential broker resources that enable your applications and agents on AWS to securely access external systems through OAuth access tokens and API keys, without storing long-lived secrets in code.",
-    "modules": [
-        "service/credentialbrokercontrol"
-    ]
-}

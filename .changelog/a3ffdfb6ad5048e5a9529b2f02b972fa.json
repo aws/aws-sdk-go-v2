@@ -1,8 +1,0 @@
-{
-    "id": "a3ffdfb6-ad50-48e5-a952-9b2f02b972fa",
-    "type": "feature",
-    "description": "Initial release of SDK for Cloud Extension support",
-    "modules": [
-        "service/appconfigcloudextension"
-    ]
-}

@@ -1,3 +1,62 @@
+# Release (2026-11-29)
+
+## General Highlights
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/service/acm`: [v1.53.0](service/acm/CHANGELOG.md#v1530-2026-11-29)
+  * **Feature**: AWS Certificate Manager (ACM) now offers ACM plans, Essentials and Pro. With Certificate inventory for organizations and Certificate actions for organizations, you can view and manage certificates across your AWS organization.
+* `github.com/aws/aws-sdk-go-v2/service/appconfigcloudextension`: [v1.0.0](service/appconfigcloudextension/CHANGELOG.md#v100-2026-11-29)
+  * **Release**: New AWS service client module
+  * **Feature**: Initial release of SDK for Cloud Extension support
+* `github.com/aws/aws-sdk-go-v2/service/appmonetization`: [v1.0.0](service/appmonetization/CHANGELOG.md#v100-2026-11-29)
+  * **Release**: New AWS service client module
+  * **Feature**: Initial release of AWS AppMonetization, a service that helps developers charge for applications built on AWS. Define pricing plans and usage metrics, record usage, check entitlements, manage subscriptions and checkout, and view revenue, usage, and infrastructure cost analytics.
+* `github.com/aws/aws-sdk-go-v2/service/backup`: [v1.72.0](service/backup/CHANGELOG.md#v1720-2026-11-29)
+  * **Feature**: AWS Backup adds support for on-premises and self-managed workloads.
+* `github.com/aws/aws-sdk-go-v2/service/backupexternal`: [v1.0.0](service/backupexternal/CHANGELOG.md#v100-2026-11-29)
+  * **Release**: New AWS service client module
+  * **Feature**: AWS Backup adds support for on-premises and self-managed workloads.
+* `github.com/aws/aws-sdk-go-v2/service/cloudextensions`: [v1.0.0](service/cloudextensions/CHANGELOG.md#v100-2026-11-29)
+  * **Release**: New AWS service client module
+  * **Feature**: Initial release of Cloud Extensions. Cloud Extensions extends AWS service capabilities by running logic that AWS builds and maintains directly in your compute environments. See documentation for more information.
+* `github.com/aws/aws-sdk-go-v2/service/cloudwatchomni`: [v1.6.0](service/cloudwatchomni/CHANGELOG.md#v160-2026-11-29)
+  * **Feature**: Amazon CloudWatch Omni adds SLOs, agent and application evaluation experiments, and lookup tables. It also introduces a preview of Observations for anomaly monitoring, in-service feedback, and an operation to create the IAM roles required before setting up a space in an organization member account.
+* `github.com/aws/aws-sdk-go-v2/service/credentialbroker`: [v1.0.0](service/credentialbroker/CHANGELOG.md#v100-2026-11-29)
+  * **Release**: New AWS service client module
+  * **Feature**: Initial release of AWS IAM CredentialBroker Data Plane API reference, which enables your applications and agents on AWS to securely access external systems through OAuth access tokens and API keys, including on behalf of users, without storing long-lived secrets in code.
+* `github.com/aws/aws-sdk-go-v2/service/credentialbrokercontrol`: [v1.0.0](service/credentialbrokercontrol/CHANGELOG.md#v100-2026-11-29)
+  * **Release**: New AWS service client module
+  * **Feature**: Initial release of AWS IAM CredentialBroker API reference, which enables you to create and configure credential broker resources that enable your applications and agents on AWS to securely access external systems through OAuth access tokens and API keys, without storing long-lived secrets in code.
+* `github.com/aws/aws-sdk-go-v2/service/ec2`: [v1.351.0](service/ec2/CHANGELOG.md#v13510-2026-11-29)
+  * **Feature**: This release adds APIs to support Virtual Edge Network and Transit Gateway SSE connect attachment integration
+* `github.com/aws/aws-sdk-go-v2/service/efs`: [v1.52.0](service/efs/CHANGELOG.md#v1520-2026-11-29)
+  * **Feature**: Amazon EFS file systems supports mounting from outside your virtual private cloud (VPC).
+* `github.com/aws/aws-sdk-go-v2/service/emr`: [v1.72.0](service/emr/CHANGELOG.md#v1720-2026-11-29)
+  * **Feature**: Added support for EMR system tables, which automatically capture your usage data in Amazon S3 Tables, making it available for observability, usage analysis, and audit use cases.
+* `github.com/aws/aws-sdk-go-v2/service/emrcontainers`: [v1.54.0](service/emrcontainers/CHANGELOG.md#v1540-2026-11-29)
+  * **Feature**: This feature adds more states to the virtual cluster as well as stateDetails and failureReason fields to communicate errors
+* `github.com/aws/aws-sdk-go-v2/service/glue`: [v1.178.0](service/glue/CHANGELOG.md#v11780-2026-11-29)
+  * **Feature**: This release adds support for data lineage in AWS Glue, support for managing operational system tables for Glue ETL, support for synchronizing federated catalog metadata with AWS Glue Data Catalog using the configured connection and support for the new auto-discovery APIs for the Glue Data Catalog.
+* `github.com/aws/aws-sdk-go-v2/service/mwaaserverless`: [v1.16.0](service/mwaaserverless/CHANGELOG.md#v1160-2026-11-29)
+  * **Feature**: Add support of Onbehalf of scheduling
+* `github.com/aws/aws-sdk-go-v2/service/networkmanager`: [v1.54.0](service/networkmanager/CHANGELOG.md#v1540-2026-11-29)
+  * **Feature**: This release adds Amazon VPC SSE connect, which connects your AWS Transit Gateway or AWS Cloud WAN network to a Security Service Edge (SSE) provider. Use the new SSE connect operations to create and manage SSE connects and their attachments.
+* `github.com/aws/aws-sdk-go-v2/service/redshift`: [v1.73.0](service/redshift/CHANGELOG.md#v1730-2026-11-29)
+  * **Feature**: Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path.
+* `github.com/aws/aws-sdk-go-v2/service/redshiftserverless`: [v1.47.0](service/redshiftserverless/CHANGELOG.md#v1470-2026-11-29)
+  * **Feature**: Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path.
+* `github.com/aws/aws-sdk-go-v2/service/s3`: [v1.117.0](service/s3/CHANGELOG.md#v11170-2026-11-29)
+  * **Feature**: Added S3 API GetPart allowing users to retrieve individual parts of in-progress and complete multipart uploads. Also introduced bucket default storage classes for users to change bucket default to intelligent tiering, and apply to all new objects stored in the bucket.
+* `github.com/aws/aws-sdk-go-v2/service/s3control`: [v1.82.0](service/s3control/CHANGELOG.md#v1820-2026-11-29)
+  * **Feature**: DIRECTORY USER and DIRECTORY GROUP grantees in S3 Access Grants now accept usernames and group names in addition to the user and group IDs provided by AWS IAM Identity Center. This release also adds the ATTRIBUTE grantee type, so you can grant access based on identity provider runtime claims.
+* `github.com/aws/aws-sdk-go-v2/service/s3files`: [v1.11.0](service/s3files/CHANGELOG.md#v1110-2026-11-29)
+  * **Feature**: Amazon S3 file systems supports mounting from outside your virtual private cloud (VPC).
+* `github.com/aws/aws-sdk-go-v2/service/s3tables`: [v1.28.0](service/s3tables/CHANGELOG.md#v1280-2026-11-29)
+  * **Feature**: Adds support for S3 Tables metrics in S3 Storage Lens and adds support for direct streaming ingestion with PutRows
+* `github.com/aws/aws-sdk-go-v2/service/workspaces`: [v1.87.0](service/workspaces/CHANGELOG.md#v1870-2026-11-29)
+  * **Feature**: Amazon WorkSpaces adds agentic WorkSpaces - WorkSpaces with a built-in AI agent that you configure with models, MCP connectors, contexts, and enforced policies
+
 # Release (2026-11-27)
 
 ## General Highlights

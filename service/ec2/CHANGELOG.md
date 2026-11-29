@@ -1,3 +1,7 @@
+# v1.351.0 (2026-11-29)
+
+* **Feature**: This release adds APIs to support Virtual Edge Network and Transit Gateway SSE connect attachment integration
+
 # v1.350.2 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

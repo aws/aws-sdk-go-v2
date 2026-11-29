@@ -1,3 +1,7 @@
+# v1.54.0 (2026-11-29)
+
+* **Feature**: This release adds Amazon VPC SSE connect, which connects your AWS Transit Gateway or AWS Cloud WAN network to a Security Service Edge (SSE) provider. Use the new SSE connect operations to create and manage SSE connects and their attachments.
+
 # v1.53.2 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

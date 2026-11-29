@@ -1,3 +1,7 @@
+# v1.6.0 (2026-11-29)
+
+* **Feature**: Amazon CloudWatch Omni adds SLOs, agent and application evaluation experiments, and lookup tables. It also introduces a preview of Observations for anomaly monitoring, in-service feedback, and an operation to create the IAM roles required before setting up a space in an organization member account.
+
 # v1.5.2 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

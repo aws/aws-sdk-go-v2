@@ -1,8 +1,0 @@
-{
-    "id": "030c151e-03c6-45a7-8b4a-04055f14c9d0",
-    "type": "feature",
-    "description": "AWS Backup adds support for on-premises and self-managed workloads.",
-    "modules": [
-        "service/backupexternal"
-    ]
-}

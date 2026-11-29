@@ -1,8 +1,0 @@
-{
-    "id": "0e3931d8-0284-4b33-a4c5-7b81b4b9e768",
-    "type": "feature",
-    "description": "AWS Certificate Manager (ACM) now offers ACM plans, Essentials and Pro. With Certificate inventory for organizations and Certificate actions for organizations, you can view and manage certificates across your AWS organization.",
-    "modules": [
-        "service/acm"
-    ]
-}
