@@ -1,5 +1,3 @@
-GET /2015-02-01/account-preferences
+GET /2015-02-01/account-preferences?MaxResults=1&NextToken=__NextToken__
 
-Content-Type: application/json
 
-{"MaxResults":1,"NextToken":"__NextToken__"}

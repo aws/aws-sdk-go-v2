@@ -262,6 +262,28 @@ func TestUpdateResponseSnapshot_DeleteNamespace(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteStorageLensConfiguration(t *testing.T) {
+	want := &DeleteStorageLensConfigurationOutput{}
+	proto := restjson1.New(schemas.S3TableBuckets)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteStorageLensConfiguration, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteStorageLensConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeleteTable(t *testing.T) {
 	want := &DeleteTableOutput{}
 	proto := restjson1.New(schemas.S3TableBuckets)
@@ -460,6 +482,33 @@ func TestUpdateResponseSnapshot_DisassociateTableReplication(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetChannel(t *testing.T) {
+	want := &GetChannelOutput{
+		State:                           types.ChannelState("active"),
+		ApproximateNumberOfBufferedRows: ptr.Int64(1),
+		ErrorCode:                       types.ChannelErrorCode("kms_key_disabled"),
+		ErrorMessage:                    ptr.String("__ErrorMessage__"),
+	}
+	proto := restjson1.New(schemas.S3TableBuckets)
+	opSchema := smithy.NewOperationSchema(schemas.GetChannel, schemas.GetChannelResponse, schemas.GetChannelResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetChannel.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetNamespace(t *testing.T) {
 	want := &GetNamespaceOutput{
 		Namespace: []string{
@@ -488,6 +537,84 @@ func TestUpdateResponseSnapshot_GetNamespace(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetNamespace.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetStorageLensConfiguration(t *testing.T) {
+	want := &GetStorageLensConfigurationOutput{
+		StorageLensConfiguration: &types.StorageLensConfiguration{
+			Id: ptr.String("__Id__"),
+			AdvancedMetricsCategories: []types.StorageLensMetricsCategoryType{
+				types.StorageLensMetricsCategoryType("ActivityMetrics"),
+				types.StorageLensMetricsCategoryType("ActivityMetrics"),
+			},
+			Include: &types.StorageLensScope{
+				TableBuckets: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Regions: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			Exclude: &types.StorageLensScope{
+				TableBuckets: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Regions: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			DataExport: &types.StorageLensDataExport{
+				CloudWatchMetrics: &types.StorageLensConfigurationItem{
+					IsEnabled: ptr.Bool(true),
+				},
+				S3BucketDestination: &types.S3BucketDestination{
+					Format:              types.StorageLensOutputFormat("CSV"),
+					OutputSchemaVersion: types.StorageLensOutputSchemaVersion("V_1"),
+					AccountId:           ptr.String("__AccountId__"),
+					Arn:                 ptr.String("__Arn__"),
+					Prefix:              ptr.String("__Prefix__"),
+					Encryption: &types.EncryptionConfiguration{
+						SseAlgorithm: types.SSEAlgorithm("AES256"),
+						KmsKeyArn:    ptr.String("__KmsKeyArn__"),
+					},
+				},
+				StorageLensTableDestination: &types.StorageLensTableDestination{
+					IsEnabled: ptr.Bool(true),
+					Encryption: &types.EncryptionConfiguration{
+						SseAlgorithm: types.SSEAlgorithm("AES256"),
+						KmsKeyArn:    ptr.String("__KmsKeyArn__"),
+					},
+				},
+			},
+			IsEnabled: ptr.Bool(true),
+			AwsOrg: &types.StorageLensAwsOrg{
+				Arn: ptr.String("__Arn__"),
+			},
+			StorageLensArn: ptr.String("__StorageLensArn__"),
+		},
+	}
+	proto := restjson1.New(schemas.S3TableBuckets)
+	opSchema := smithy.NewOperationSchema(schemas.GetStorageLensConfiguration, schemas.GetStorageLensConfigurationResponse, schemas.GetStorageLensConfigurationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetStorageLensConfiguration.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1260,6 +1387,44 @@ func TestUpdateResponseSnapshot_ListNamespaces(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListStorageLensConfigurations(t *testing.T) {
+	want := &ListStorageLensConfigurationsOutput{
+		NextToken: ptr.String("__NextToken__"),
+		StorageLensConfigurations: []types.StorageLensConfigurationSummary{
+			{
+				HomeRegion:     ptr.String("__HomeRegion__"),
+				Id:             ptr.String("__Id__"),
+				StorageLensArn: ptr.String("__StorageLensArn__"),
+				IsEnabled:      ptr.Bool(true),
+			},
+			{
+				HomeRegion:     ptr.String("__HomeRegion__"),
+				Id:             ptr.String("__Id__"),
+				StorageLensArn: ptr.String("__StorageLensArn__"),
+				IsEnabled:      ptr.Bool(true),
+			},
+		},
+	}
+	proto := restjson1.New(schemas.S3TableBuckets)
+	opSchema := smithy.NewOperationSchema(schemas.ListStorageLensConfigurations, schemas.ListStorageLensConfigurationsResponse, schemas.ListStorageLensConfigurationsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListStorageLensConfigurations.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListTableBuckets(t *testing.T) {
 	want := &ListTableBucketsOutput{
 		TableBuckets: []types.TableBucketSummary{
@@ -1428,6 +1593,54 @@ func TestUpdateResponseSnapshot_ListTagsForResource(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListTagsForResource.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_PutRows(t *testing.T) {
+	want := &PutRowsOutput{
+		AcceptedRows: ptr.Int64(1),
+	}
+	proto := restjson1.New(schemas.S3TableBuckets)
+	opSchema := smithy.NewOperationSchema(schemas.PutRows, schemas.PutRowsResponse, schemas.PutRowsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PutRows.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_PutStorageLensConfiguration(t *testing.T) {
+	want := &PutStorageLensConfigurationOutput{
+		Arn: ptr.String("__Arn__"),
+	}
+	proto := restjson1.New(schemas.S3TableBuckets)
+	opSchema := smithy.NewOperationSchema(schemas.PutStorageLensConfiguration, schemas.PutStorageLensConfigurationResponse, schemas.PutStorageLensConfigurationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PutStorageLensConfiguration.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2024,6 +2237,31 @@ func TestUpdateResponseSnapshot_Error_NotFoundException(t *testing.T) {
 	}
 	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("NotFoundException.error", 404, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_ServiceUnavailableException(t *testing.T) {
+	want := &types.ServiceUnavailableException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restjson1.New(schemas.S3TableBuckets)
+	opSchema := smithy.NewOperationSchema(schemas.PutRows, schemas.ServiceUnavailableException, schemas.ServiceUnavailableException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ServiceUnavailableException.error", 503, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

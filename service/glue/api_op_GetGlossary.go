@@ -7,6 +7,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/glue/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
+	"time"
 )
 
 // Retrieves a business glossary in Glue Data Catalog by its identifier.
@@ -49,6 +50,9 @@ func (v *GetGlossaryInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type GetGlossaryOutput struct {
 
+	// The timestamp at which the glossary was created.
+	CreatedAt *time.Time
+
 	// The description of the glossary.
 	Description *string
 
@@ -57,6 +61,9 @@ type GetGlossaryOutput struct {
 
 	// The name of the glossary.
 	Name *string
+
+	// The timestamp at which the glossary was last updated.
+	UpdatedAt *time.Time
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -71,6 +78,9 @@ func (v *GetGlossaryOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GetGlossaryOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GetGlossaryResponse_CreatedAt, *v.CreatedAt)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.GetGlossaryResponse_Description, *v.Description)
 	}
@@ -80,10 +90,16 @@ func (v *GetGlossaryOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.GetGlossaryResponse_Name, *v.Name)
 	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.GetGlossaryResponse_UpdatedAt, *v.UpdatedAt)
+	}
 }
 func (v *GetGlossaryOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetGlossaryResponse, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.GetGlossaryResponse_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetGlossaryResponse_CreatedAt, v.CreatedAt)
 		case schemas.GetGlossaryResponse_Description:
 			v.Description = new(string)
 			return d.ReadString(schemas.GetGlossaryResponse_Description, v.Description)
@@ -93,6 +109,9 @@ func (v *GetGlossaryOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetGlossaryResponse_Name:
 			v.Name = new(string)
 			return d.ReadString(schemas.GetGlossaryResponse_Name, v.Name)
+		case schemas.GetGlossaryResponse_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetGlossaryResponse_UpdatedAt, v.UpdatedAt)
 		}
 		return nil
 	})

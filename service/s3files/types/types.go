@@ -529,6 +529,85 @@ func (v *ListMountTargetsDescription) Deserialize(d smithy.ShapeDeserializer) er
 	})
 }
 
+// Describes a single endpoint that a client can use to mount an S3 File System.
+// An endpoint includes the network address, port, and mount token for the
+// connection.
+type MountSessionEndpoint struct {
+
+	// The ID of the Availability Zone in which the endpoint is located.
+	AvailabilityZoneId *string
+
+	// The IPv4 address to connect to for this endpoint.
+	Ipv4Address *string
+
+	// The IPv6 address to connect to for this endpoint.
+	Ipv6Address *string
+
+	// The time at which this endpoint was issued.
+	IssuedAt *time.Time
+
+	// An opaque token that the client presents when it connects to this endpoint to
+	// mount the file system. Treat the mount token as a credential and keep it secret.
+	MountToken *string
+
+	// The port to connect to for this endpoint.
+	Port *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *MountSessionEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MountSessionEndpoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MountSessionEndpoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.MountSessionEndpoint_availabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.Ipv4Address != nil {
+		s.WriteString(schemas.MountSessionEndpoint_ipv4Address, *v.Ipv4Address)
+	}
+	if v.Ipv6Address != nil {
+		s.WriteString(schemas.MountSessionEndpoint_ipv6Address, *v.Ipv6Address)
+	}
+	if v.IssuedAt != nil {
+		s.WriteTime(schemas.MountSessionEndpoint_issuedAt, *v.IssuedAt)
+	}
+	if v.MountToken != nil {
+		s.WriteString(schemas.MountSessionEndpoint_mountToken, *v.MountToken)
+	}
+	if v.Port != nil {
+		s.WriteInt32(schemas.MountSessionEndpoint_port, *v.Port)
+	}
+}
+func (v *MountSessionEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MountSessionEndpoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MountSessionEndpoint_availabilityZoneId:
+			v.AvailabilityZoneId = new(string)
+			return d.ReadString(schemas.MountSessionEndpoint_availabilityZoneId, v.AvailabilityZoneId)
+		case schemas.MountSessionEndpoint_ipv4Address:
+			v.Ipv4Address = new(string)
+			return d.ReadString(schemas.MountSessionEndpoint_ipv4Address, v.Ipv4Address)
+		case schemas.MountSessionEndpoint_ipv6Address:
+			v.Ipv6Address = new(string)
+			return d.ReadString(schemas.MountSessionEndpoint_ipv6Address, v.Ipv6Address)
+		case schemas.MountSessionEndpoint_issuedAt:
+			v.IssuedAt = new(time.Time)
+			return d.ReadTime(schemas.MountSessionEndpoint_issuedAt, v.IssuedAt)
+		case schemas.MountSessionEndpoint_mountToken:
+			v.MountToken = new(string)
+			return d.ReadString(schemas.MountSessionEndpoint_mountToken, v.MountToken)
+		case schemas.MountSessionEndpoint_port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.MountSessionEndpoint_port, v.Port)
+		}
+		return nil
+	})
+}
+
 // Specifies the POSIX identity with uid, gid, and secondary group IDs for user
 // enforcement.
 type PosixUser struct {

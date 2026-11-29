@@ -58,6 +58,9 @@ type CreateNamespaceInput struct {
 	// A list of IAM roles to associate with the namespace.
 	IamRoles []string
 
+	// The identity configuration for the namespace.
+	IdentityConfiguration *types.IdentityConfiguration
+
 	// The ID of the Amazon Web Services Key Management Service key used to encrypt
 	// your data.
 	KmsKeyId *string
@@ -105,6 +108,11 @@ func (v *CreateNamespaceInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.IamRoles != nil {
 		serializeIamRoleArnList(s, schemas.CreateNamespaceRequest_iamRoles, v.IamRoles)
+	}
+	if v.IdentityConfiguration != nil {
+		s.WriteStruct(schemas.CreateNamespaceRequest_identityConfiguration)
+		v.IdentityConfiguration.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.KmsKeyId != nil {
 		s.WriteString(schemas.CreateNamespaceRequest_kmsKeyId, *v.KmsKeyId)

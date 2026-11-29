@@ -561,7 +561,8 @@ type FileSystemDescription struct {
 	// [Using EFS storage classes]: https://docs.aws.amazon.com/efs/latest/ug/storage-classes.html
 	AvailabilityZoneName *string
 
-	// A Boolean value that, if true, indicates that the file system is encrypted.
+	// Specifies whether the file system is encrypted. As of September 4, 2026, Amazon
+	// EFS encrypts all new file systems.
 	Encrypted *bool
 
 	// The Amazon Resource Name (ARN) for the EFS file system, in the format
@@ -936,6 +937,84 @@ func (v *LifecyclePolicy) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Describes a single endpoint that a client can use to mount an Amazon EFS file
+// system. An endpoint includes the network address, port, and mount token for the
+// connection.
+type MountSessionEndpoint struct {
+
+	// The ID of the Availability Zone in which the endpoint is located.
+	AvailabilityZoneId *string
+
+	// The IPv4 address to connect to for this endpoint.
+	Ipv4Address *string
+
+	// The IPv6 address to connect to for this endpoint.
+	Ipv6Address *string
+
+	// The time at which this endpoint was issued.
+	IssuedAt *time.Time
+
+	// An opaque token that the client presents when it connects to this endpoint to
+	// mount the file system. Treat the mount token as a credential and keep it secret.
+	MountToken *string
+
+	// The port to connect to for this endpoint.
+	Port int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *MountSessionEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MountSessionEndpoint)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MountSessionEndpoint) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AvailabilityZoneId != nil {
+		s.WriteString(schemas.MountSessionEndpoint_AvailabilityZoneId, *v.AvailabilityZoneId)
+	}
+	if v.Ipv4Address != nil {
+		s.WriteString(schemas.MountSessionEndpoint_Ipv4Address, *v.Ipv4Address)
+	}
+	if v.Ipv6Address != nil {
+		s.WriteString(schemas.MountSessionEndpoint_Ipv6Address, *v.Ipv6Address)
+	}
+	if v.IssuedAt != nil {
+		s.WriteTime(schemas.MountSessionEndpoint_IssuedAt, *v.IssuedAt)
+	}
+	if v.MountToken != nil {
+		s.WriteString(schemas.MountSessionEndpoint_MountToken, *v.MountToken)
+	}
+	if v.Port != 0 {
+		s.WriteInt32(schemas.MountSessionEndpoint_Port, v.Port)
+	}
+}
+func (v *MountSessionEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MountSessionEndpoint, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MountSessionEndpoint_AvailabilityZoneId:
+			v.AvailabilityZoneId = new(string)
+			return d.ReadString(schemas.MountSessionEndpoint_AvailabilityZoneId, v.AvailabilityZoneId)
+		case schemas.MountSessionEndpoint_Ipv4Address:
+			v.Ipv4Address = new(string)
+			return d.ReadString(schemas.MountSessionEndpoint_Ipv4Address, v.Ipv4Address)
+		case schemas.MountSessionEndpoint_Ipv6Address:
+			v.Ipv6Address = new(string)
+			return d.ReadString(schemas.MountSessionEndpoint_Ipv6Address, v.Ipv6Address)
+		case schemas.MountSessionEndpoint_IssuedAt:
+			v.IssuedAt = new(time.Time)
+			return d.ReadTime(schemas.MountSessionEndpoint_IssuedAt, v.IssuedAt)
+		case schemas.MountSessionEndpoint_MountToken:
+			v.MountToken = new(string)
+			return d.ReadString(schemas.MountSessionEndpoint_MountToken, v.MountToken)
+		case schemas.MountSessionEndpoint_Port:
+			return d.ReadInt32(schemas.MountSessionEndpoint_Port, &v.Port)
+		}
+		return nil
+	})
+}
+
 // Provides a description of a mount target.
 type MountTargetDescription struct {
 
@@ -971,7 +1050,7 @@ type MountTargetDescription struct {
 	// Amazon Web Services account.
 	AvailabilityZoneName *string
 
-	// Address at which the file system can be mounted by using the mount target.
+	// The IPv4 address for the mount target.
 	IpAddress *string
 
 	// The IPv6 address for the mount target.
@@ -983,6 +1062,11 @@ type MountTargetDescription struct {
 
 	// Amazon Web Services account ID that owns the resource.
 	OwnerId *string
+
+	// Message that provides details about the current lifecycle state of the mount
+	// target, such as the reason a mount target is in the error state. This field is
+	// returned only when a message is available.
+	StatusMessage *string
 
 	// The virtual private cloud (VPC) ID that the mount target is configured in.
 	VpcId *string
@@ -1023,6 +1107,9 @@ func (v *MountTargetDescription) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.OwnerId != nil {
 		s.WriteString(schemas.MountTargetDescription_OwnerId, *v.OwnerId)
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.MountTargetDescription_StatusMessage, *v.StatusMessage)
 	}
 	if v.SubnetId != nil {
 		s.WriteString(schemas.MountTargetDescription_SubnetId, *v.SubnetId)
@@ -1065,6 +1152,9 @@ func (v *MountTargetDescription) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.MountTargetDescription_OwnerId:
 			v.OwnerId = new(string)
 			return d.ReadString(schemas.MountTargetDescription_OwnerId, v.OwnerId)
+		case schemas.MountTargetDescription_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.MountTargetDescription_StatusMessage, v.StatusMessage)
 		case schemas.MountTargetDescription_SubnetId:
 			v.SubnetId = new(string)
 			return d.ReadString(schemas.MountTargetDescription_SubnetId, v.SubnetId)

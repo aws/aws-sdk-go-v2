@@ -49,6 +49,8 @@ const (
 	AccessGrantPrincipalTypeAlert AccessGrantPrincipalType = "ALERT"
 	// An agent workload principal.
 	AccessGrantPrincipalTypeAgent AccessGrantPrincipalType = "AGENT"
+	// A service level objective (SLO).
+	AccessGrantPrincipalTypeSlo AccessGrantPrincipalType = "SLO"
 )
 
 // Values returns all known values for AccessGrantPrincipalType. Note that this
@@ -65,6 +67,7 @@ func (AccessGrantPrincipalType) Values() []AccessGrantPrincipalType {
 		"ACCESS_PROFILE",
 		"ALERT",
 		"AGENT",
+		"SLO",
 	}
 }
 
@@ -162,9 +165,10 @@ const (
 	AlertStateWarning AlertState = "WARNING"
 	// The alert is breaching its critical threshold.
 	AlertStateCritical AlertState = "CRITICAL"
-	// The evaluation produced no data. Reported only when {@code
-	// rule.telemetryRule.noData.treatAs} resolves to {@code NODATA}, which is also the
-	// behaviour when {@code noData} is omitted.
+	// The evaluation produced no data. For a telemetry alert, reported only when
+	// {@code rule.telemetryRule.noData.treatAs} resolves to {@code NODATA}, which is
+	// also the behaviour when {@code noData} is omitted. An SLO alert reports NODATA
+	// while the SLO has no published measurement for the window.
 	AlertStateNodata AlertState = "NODATA"
 )
 
@@ -178,6 +182,27 @@ func (AlertState) Values() []AlertState {
 		"WARNING",
 		"CRITICAL",
 		"NODATA",
+	}
+}
+
+type AnomalySignalType string
+
+// Enum values for AnomalySignalType
+const (
+	AnomalySignalTypeLogs    AnomalySignalType = "logs"
+	AnomalySignalTypeMetrics AnomalySignalType = "metrics"
+	AnomalySignalTypeTraces  AnomalySignalType = "traces"
+)
+
+// Values returns all known values for AnomalySignalType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AnomalySignalType) Values() []AnomalySignalType {
+	return []AnomalySignalType{
+		"logs",
+		"metrics",
+		"traces",
 	}
 }
 
@@ -223,6 +248,108 @@ func (AuthType) Values() []AuthType {
 	}
 }
 
+type CaseExecutionStatus string
+
+// Enum values for CaseExecutionStatus
+const (
+	// The case or turn ran to completion.
+	CaseExecutionStatusCompleted CaseExecutionStatus = "COMPLETED"
+	// The target could not be invoked or returned an invalid response.
+	CaseExecutionStatusTargetError CaseExecutionStatus = "TARGET_ERROR"
+	// The case or turn exceeded its time limit.
+	CaseExecutionStatusTimedOut CaseExecutionStatus = "TIMED_OUT"
+	// The case or turn was not run, for example because the run was stopped first.
+	CaseExecutionStatusNotRun CaseExecutionStatus = "NOT_RUN"
+)
+
+// Values returns all known values for CaseExecutionStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CaseExecutionStatus) Values() []CaseExecutionStatus {
+	return []CaseExecutionStatus{
+		"COMPLETED",
+		"TARGET_ERROR",
+		"TIMED_OUT",
+		"NOT_RUN",
+	}
+}
+
+type CaseStatus string
+
+// Enum values for CaseStatus
+const (
+	// The case met every case criterion of the run's rule.
+	CaseStatusPassed CaseStatus = "PASSED"
+	// The case did not meet at least one case criterion of the run's rule.
+	CaseStatusFailed CaseStatus = "FAILED"
+	// The case ran and was scored, and the run has no rule to pass or fail it against.
+	CaseStatusCompleted CaseStatus = "COMPLETED"
+	// The target could not be invoked or returned an invalid response.
+	CaseStatusTargetError CaseStatus = "TARGET_ERROR"
+	// The case exceeded its time limit.
+	CaseStatusTimedOut CaseStatus = "TIMED_OUT"
+	// The case ran but could not be scored. The status reason gives the cause.
+	CaseStatusNotScored CaseStatus = "NOT_SCORED"
+	// The case was not run.
+	CaseStatusNotRun CaseStatus = "NOT_RUN"
+)
+
+// Values returns all known values for CaseStatus. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CaseStatus) Values() []CaseStatus {
+	return []CaseStatus{
+		"PASSED",
+		"FAILED",
+		"COMPLETED",
+		"TARGET_ERROR",
+		"TIMED_OUT",
+		"NOT_SCORED",
+		"NOT_RUN",
+	}
+}
+
+type CaseStatusReason string
+
+// Enum values for CaseStatusReason
+const (
+	// The target could not be invoked, so no trace exists for the turn.
+	CaseStatusReasonTargetInvokeError CaseStatusReason = "TARGET_INVOKE_ERROR"
+	// The target responded, but its response could not be used.
+	CaseStatusReasonTargetResponseInvalid CaseStatusReason = "TARGET_RESPONSE_INVALID"
+	// A turn took longer than the turn time limit.
+	CaseStatusReasonTurnTimeLimit CaseStatusReason = "TURN_TIME_LIMIT"
+	// The run was stopped before the case finished.
+	CaseStatusReasonRunStopped CaseStatusReason = "RUN_STOPPED"
+	// Scoring the case was throttled.
+	CaseStatusReasonScoringThrottled CaseStatusReason = "SCORING_THROTTLED"
+	// Scoring the case failed.
+	CaseStatusReasonScoringError CaseStatusReason = "SCORING_ERROR"
+	// An evaluator returned an error for the case.
+	CaseStatusReasonEvaluatorError CaseStatusReason = "EVALUATOR_ERROR"
+	// No spans were found for the case, so it could not be scored.
+	CaseStatusReasonSpansMissing CaseStatusReason = "SPANS_MISSING"
+)
+
+// Values returns all known values for CaseStatusReason. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CaseStatusReason) Values() []CaseStatusReason {
+	return []CaseStatusReason{
+		"TARGET_INVOKE_ERROR",
+		"TARGET_RESPONSE_INVALID",
+		"TURN_TIME_LIMIT",
+		"RUN_STOPPED",
+		"SCORING_THROTTLED",
+		"SCORING_ERROR",
+		"EVALUATOR_ERROR",
+		"SPANS_MISSING",
+	}
+}
+
 type Comparator string
 
 // Enum values for Comparator
@@ -247,6 +374,51 @@ func (Comparator) Values() []Comparator {
 		"LT",
 		"GTE",
 		"LTE",
+	}
+}
+
+type DatasetSourceType string
+
+// Enum values for DatasetSourceType
+const (
+	// An AgentCore dataset, identified by its ID.
+	DatasetSourceTypeAgentcore DatasetSourceType = "AGENTCORE"
+	// A dataset file, identified by an ID or a name.
+	DatasetSourceTypeFile DatasetSourceType = "FILE"
+	// Any other source, identified by an ID or a name.
+	DatasetSourceTypeOther DatasetSourceType = "OTHER"
+)
+
+// Values returns all known values for DatasetSourceType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DatasetSourceType) Values() []DatasetSourceType {
+	return []DatasetSourceType{
+		"AGENTCORE",
+		"FILE",
+		"OTHER",
+	}
+}
+
+type DeltaMode string
+
+// Enum values for DeltaMode
+const (
+	// A change in the metric's own units. A pass rate change of 0.02 is 2 points.
+	DeltaModeAbsolute DeltaMode = "ABSOLUTE"
+	// A change relative to the control's value. 0.10 is 10%.
+	DeltaModeRatio DeltaMode = "RATIO"
+)
+
+// Values returns all known values for DeltaMode. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DeltaMode) Values() []DeltaMode {
+	return []DeltaMode{
+		"ABSOLUTE",
+		"RATIO",
 	}
 }
 
@@ -311,6 +483,106 @@ func (EncryptionStrategy) Values() []EncryptionStrategy {
 	}
 }
 
+type ExperimentRunSource string
+
+// Enum values for ExperimentRunSource
+const (
+	// The caller's code runs the cases and reports them with PutExperimentRunResults.
+	// The first PutExperimentRunResults call with a new runId creates the run.
+	ExperimentRunSourceReported ExperimentRunSource = "REPORTED"
+	// The service runs the dataset against the target with AgentCore batch
+	// evaluation. Started with StartExperimentRun.
+	ExperimentRunSourceHosted ExperimentRunSource = "HOSTED"
+)
+
+// Values returns all known values for ExperimentRunSource. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ExperimentRunSource) Values() []ExperimentRunSource {
+	return []ExperimentRunSource{
+		"REPORTED",
+		"HOSTED",
+	}
+}
+
+type ExperimentRunStatus string
+
+// Enum values for ExperimentRunStatus
+const (
+	// The run has started and has not ended.
+	ExperimentRunStatusRunning ExperimentRunStatus = "RUNNING"
+	// A stop was requested and the hosted run is ending.
+	ExperimentRunStatusStopping ExperimentRunStatus = "STOPPING"
+	// The run ended normally.
+	ExperimentRunStatusCompleted ExperimentRunStatus = "COMPLETED"
+	// The run ended without finishing. See statusReason.
+	ExperimentRunStatusDidNotFinish ExperimentRunStatus = "DID_NOT_FINISH"
+)
+
+// Values returns all known values for ExperimentRunStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ExperimentRunStatus) Values() []ExperimentRunStatus {
+	return []ExperimentRunStatus{
+		"RUNNING",
+		"STOPPING",
+		"COMPLETED",
+		"DID_NOT_FINISH",
+	}
+}
+
+type ExperimentRunStatusReason string
+
+// Enum values for ExperimentRunStatusReason
+const (
+	// The run was stopped with StopExperimentRun.
+	ExperimentRunStatusReasonStopped ExperimentRunStatusReason = "STOPPED"
+	// The AgentCore batch evaluation for the hosted run failed. statusDetail contains
+	// its error details.
+	ExperimentRunStatusReasonRunnerFailed ExperimentRunStatusReason = "RUNNER_FAILED"
+	// Access was denied when writing the run's records to the results log group.
+	ExperimentRunStatusReasonResultsWriteDenied ExperimentRunStatusReason = "RESULTS_WRITE_DENIED"
+	// The run ended because of an internal error.
+	ExperimentRunStatusReasonInternalError ExperimentRunStatusReason = "INTERNAL_ERROR"
+	// Writing to the results log group failed for a reason other than access and
+	// could not be retried. No run record is written.
+	ExperimentRunStatusReasonResultsWriteFailed ExperimentRunStatusReason = "RESULTS_WRITE_FAILED"
+)
+
+// Values returns all known values for ExperimentRunStatusReason. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ExperimentRunStatusReason) Values() []ExperimentRunStatusReason {
+	return []ExperimentRunStatusReason{
+		"STOPPED",
+		"RUNNER_FAILED",
+		"RESULTS_WRITE_DENIED",
+		"INTERNAL_ERROR",
+		"RESULTS_WRITE_FAILED",
+	}
+}
+
+type ExperimentType string
+
+// Enum values for ExperimentType
+const (
+	// Runs test the target against the cases of a dataset.
+	ExperimentTypeDataset ExperimentType = "DATASET"
+)
+
+// Values returns all known values for ExperimentType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ExperimentType) Values() []ExperimentType {
+	return []ExperimentType{
+		"DATASET",
+	}
+}
+
 type IdentityProvider string
 
 // Enum values for IdentityProvider
@@ -365,9 +637,12 @@ type IntegrationType string
 const (
 	IntegrationTypeAwsConfigSlrec      IntegrationType = "AWS_CONFIG_SLREC"
 	IntegrationTypeAwsConfigAzureSlrec IntegrationType = "AWS_CONFIG_AZURE_SLREC"
+	IntegrationTypeGithub              IntegrationType = "GITHUB"
 	IntegrationTypeSlack               IntegrationType = "SLACK"
 	IntegrationTypeExternalAgent       IntegrationType = "EXTERNAL_AGENT"
 	IntegrationTypeAwsIntegration      IntegrationType = "AWS_INTEGRATION"
+	IntegrationTypePagerduty           IntegrationType = "PAGERDUTY"
+	IntegrationTypeGithubEnterprise    IntegrationType = "GITHUB_ENTERPRISE"
 )
 
 // Values returns all known values for IntegrationType. Note that this can be
@@ -378,9 +653,47 @@ func (IntegrationType) Values() []IntegrationType {
 	return []IntegrationType{
 		"AWS_CONFIG_SLREC",
 		"AWS_CONFIG_AZURE_SLREC",
+		"GITHUB",
 		"SLACK",
 		"EXTERNAL_AGENT",
 		"AWS_INTEGRATION",
+		"PAGERDUTY",
+		"GITHUB_ENTERPRISE",
+	}
+}
+
+type IntelligenceNotificationTargetType string
+
+// Enum values for IntelligenceNotificationTargetType
+const (
+	// Amazon SNS topic target: a standard (not FIFO) topic in the partition and
+	// Region of the configuration, in any account. arn is the topic ARN. It has no
+	// integration and no metadata. When the target is added, the caller needs
+	// sns:GetTopicAttributes on the topic, and the topic's access policy must allow
+	// the CloudWatch service principal (cloudwatch.amazonaws.com) to call sns:Publish
+	// with an aws:SourceAccount condition set to the caller's account. An
+	// aws:SourceArn condition is optional, and when the policy sets one it must admit
+	// every intelligence-notification-target ARN of the account, because the service
+	// assigns the target identifier at save time. A topic encrypted with the AWS
+	// managed key alias/aws/sns is rejected; a customer managed key must allow
+	// CloudWatch to use it.
+	IntelligenceNotificationTargetTypeSns IntelligenceNotificationTargetType = "sns"
+	// Slack target.
+	IntelligenceNotificationTargetTypeSlack IntelligenceNotificationTargetType = "slack"
+	// PagerDuty target.
+	IntelligenceNotificationTargetTypePagerduty IntelligenceNotificationTargetType = "pagerduty"
+)
+
+// Values returns all known values for IntelligenceNotificationTargetType. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IntelligenceNotificationTargetType) Values() []IntelligenceNotificationTargetType {
+	return []IntelligenceNotificationTargetType{
+		"sns",
+		"slack",
+		"pagerduty",
 	}
 }
 
@@ -511,6 +824,17 @@ const (
 	NotificationTargetTypeSlack NotificationTargetType = "slack"
 	// PagerDuty target.
 	NotificationTargetTypePagerduty NotificationTargetType = "pagerduty"
+	// Investigation target. When the alert enters one of the rule's trigger states,
+	// CloudWatch requests an investigation of the alert. While an investigation of the
+	// alert is open, later requests for the alert join it instead of starting another.
+	// The target's {@code arn} is the ARN of an external agent integration, as
+	// returned by {@code ListIntegrations}. When the alert is saved, the integration
+	// must be an active external agent integration in the caller's account and this
+	// endpoint's Region. {@code trigger.stateValues} must name the states that request
+	// an investigation, from {@code WARNING}, {@code CRITICAL} and {@code NODATA}. An
+	// omitted or empty list, which means any state, is rejected, as is {@code OK}: a
+	// recovery has nothing to investigate. Any metadata key is rejected.
+	NotificationTargetTypeInvestigation NotificationTargetType = "investigation"
 )
 
 // Values returns all known values for NotificationTargetType. Note that this can
@@ -522,6 +846,47 @@ func (NotificationTargetType) Values() []NotificationTargetType {
 		"sns",
 		"slack",
 		"pagerduty",
+		"investigation",
+	}
+}
+
+type ObservationSeverity string
+
+// Enum values for ObservationSeverity
+const (
+	ObservationSeverityLow    ObservationSeverity = "LOW"
+	ObservationSeverityMedium ObservationSeverity = "MEDIUM"
+	ObservationSeverityHigh   ObservationSeverity = "HIGH"
+)
+
+// Values returns all known values for ObservationSeverity. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ObservationSeverity) Values() []ObservationSeverity {
+	return []ObservationSeverity{
+		"LOW",
+		"MEDIUM",
+		"HIGH",
+	}
+}
+
+type ObservationStatus string
+
+// Enum values for ObservationStatus
+const (
+	ObservationStatusActive   ObservationStatus = "ACTIVE"
+	ObservationStatusInactive ObservationStatus = "INACTIVE"
+)
+
+// Values returns all known values for ObservationStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ObservationStatus) Values() []ObservationStatus {
+	return []ObservationStatus{
+		"ACTIVE",
+		"INACTIVE",
 	}
 }
 
@@ -531,6 +896,8 @@ type OrganizationCredentialType string
 const (
 	// Credentials for operating on the space.
 	OrganizationCredentialTypeSpaceOperation OrganizationCredentialType = "SPACE_OPERATION"
+	// Credentials for setting up the service in the target member account.
+	OrganizationCredentialTypeProvisioning OrganizationCredentialType = "PROVISIONING"
 )
 
 // Values returns all known values for OrganizationCredentialType. Note that this
@@ -540,6 +907,7 @@ const (
 func (OrganizationCredentialType) Values() []OrganizationCredentialType {
 	return []OrganizationCredentialType{
 		"SPACE_OPERATION",
+		"PROVISIONING",
 	}
 }
 
@@ -613,6 +981,28 @@ func (PrincipalType) Values() []PrincipalType {
 	}
 }
 
+type ProducerKind string
+
+// Enum values for ProducerKind
+const (
+	// The run's results are reported through an SDK.
+	ProducerKindSdk ProducerKind = "SDK"
+	// The run's results are reported by a custom producer, such as the caller's own
+	// tool or script.
+	ProducerKindCustom ProducerKind = "CUSTOM"
+)
+
+// Values returns all known values for ProducerKind. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ProducerKind) Values() []ProducerKind {
+	return []ProducerKind{
+		"SDK",
+		"CUSTOM",
+	}
+}
+
 type QueryLanguage string
 
 // Enum values for QueryLanguage
@@ -657,6 +1047,46 @@ func (QueryStatus) Values() []QueryStatus {
 	}
 }
 
+type RatingScale string
+
+// Enum values for RatingScale
+const (
+	// The evaluator produces a numeric score.
+	RatingScaleNumeric RatingScale = "NUMERIC"
+	// The evaluator produces a label.
+	RatingScaleCategorical RatingScale = "CATEGORICAL"
+)
+
+// Values returns all known values for RatingScale. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RatingScale) Values() []RatingScale {
+	return []RatingScale{
+		"NUMERIC",
+		"CATEGORICAL",
+	}
+}
+
+type RelatedChangeType string
+
+// Enum values for RelatedChangeType
+const (
+	RelatedChangeTypeDeploy       RelatedChangeType = "DEPLOY"
+	RelatedChangeTypeConfigChange RelatedChangeType = "CONFIG_CHANGE"
+)
+
+// Values returns all known values for RelatedChangeType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RelatedChangeType) Values() []RelatedChangeType {
+	return []RelatedChangeType{
+		"DEPLOY",
+		"CONFIG_CHANGE",
+	}
+}
+
 type RowScopeOperator string
 
 // Enum values for RowScopeOperator
@@ -672,6 +1102,49 @@ const (
 func (RowScopeOperator) Values() []RowScopeOperator {
 	return []RowScopeOperator{
 		"IN",
+	}
+}
+
+type RuleSource string
+
+// Enum values for RuleSource
+const (
+	// The rule was read from a rule file in the code repository.
+	RuleSourceFile RuleSource = "FILE"
+	// The rule was defined in the request or in the console.
+	RuleSourceInline RuleSource = "INLINE"
+)
+
+// Values returns all known values for RuleSource. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RuleSource) Values() []RuleSource {
+	return []RuleSource{
+		"FILE",
+		"INLINE",
+	}
+}
+
+type RunRole string
+
+// Enum values for RunRole
+const (
+	// The run under test.
+	RunRoleTarget RunRole = "TARGET"
+	// A live control run. It keeps the target's full rule but never has a verdict or
+	// checks.
+	RunRoleControl RunRole = "CONTROL"
+)
+
+// Values returns all known values for RunRole. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RunRole) Values() []RunRole {
+	return []RunRole{
+		"TARGET",
+		"CONTROL",
 	}
 }
 
@@ -694,6 +1167,79 @@ func (Scope) Values() []Scope {
 	}
 }
 
+type ScoreDirection string
+
+// Enum values for ScoreDirection
+const (
+	// A higher score is a better result.
+	ScoreDirectionHigherIsBetter ScoreDirection = "HIGHER_IS_BETTER"
+	// A lower score is a better result.
+	ScoreDirectionLowerIsBetter ScoreDirection = "LOWER_IS_BETTER"
+)
+
+// Values returns all known values for ScoreDirection. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ScoreDirection) Values() []ScoreDirection {
+	return []ScoreDirection{
+		"HIGHER_IS_BETTER",
+		"LOWER_IS_BETTER",
+	}
+}
+
+type ScoringErrorCode string
+
+// Enum values for ScoringErrorCode
+const (
+	// Scoring was throttled.
+	ScoringErrorCodeScoringThrottled ScoringErrorCode = "SCORING_THROTTLED"
+	// Scoring failed.
+	ScoringErrorCodeScoringError ScoringErrorCode = "SCORING_ERROR"
+	// The evaluator returned an error.
+	ScoringErrorCodeEvaluatorError ScoringErrorCode = "EVALUATOR_ERROR"
+	// No spans were found for the case.
+	ScoringErrorCodeSpansMissing ScoringErrorCode = "SPANS_MISSING"
+)
+
+// Values returns all known values for ScoringErrorCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ScoringErrorCode) Values() []ScoringErrorCode {
+	return []ScoringErrorCode{
+		"SCORING_THROTTLED",
+		"SCORING_ERROR",
+		"EVALUATOR_ERROR",
+		"SPANS_MISSING",
+	}
+}
+
+type Severity string
+
+// Enum values for Severity
+const (
+	SeverityInfo     Severity = "info"
+	SeverityLow      Severity = "low"
+	SeverityMedium   Severity = "medium"
+	SeverityHigh     Severity = "high"
+	SeverityCritical Severity = "critical"
+)
+
+// Values returns all known values for Severity. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Severity) Values() []Severity {
+	return []Severity{
+		"info",
+		"low",
+		"medium",
+		"high",
+		"critical",
+	}
+}
+
 type Signal string
 
 // Enum values for Signal
@@ -703,6 +1249,9 @@ const (
 	SignalTraces  Signal = "TRACES"
 	SignalConfig  Signal = "CONFIG"
 	SignalUnknown Signal = "UNKNOWN"
+	// The element has observed profiling data. Recently ingested profiles may not be
+	// queryable yet.
+	SignalProfiles Signal = "PROFILES"
 )
 
 // Values returns all known values for Signal. Note that this can be expanded in
@@ -716,6 +1265,7 @@ func (Signal) Values() []Signal {
 		"TRACES",
 		"CONFIG",
 		"UNKNOWN",
+		"PROFILES",
 	}
 }
 
@@ -737,6 +1287,172 @@ func (SignalType) Values() []SignalType {
 	return []SignalType{
 		"LOGS",
 		"TRACES",
+	}
+}
+
+type SloBudgetUnit string
+
+// Enum values for SloBudgetUnit
+const (
+	// Counted in events, for request-based SLIs.
+	SloBudgetUnitEvents SloBudgetUnit = "EVENTS"
+	// Counted in periods, for time-slice SLIs.
+	SloBudgetUnitPeriods SloBudgetUnit = "PERIODS"
+)
+
+// Values returns all known values for SloBudgetUnit. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SloBudgetUnit) Values() []SloBudgetUnit {
+	return []SloBudgetUnit{
+		"EVENTS",
+		"PERIODS",
+	}
+}
+
+type SloCalendarUnit string
+
+// Enum values for SloCalendarUnit
+const (
+	// A calendar week.
+	SloCalendarUnitWeek SloCalendarUnit = "WEEK"
+	// A calendar month.
+	SloCalendarUnitMonth SloCalendarUnit = "MONTH"
+)
+
+// Values returns all known values for SloCalendarUnit. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SloCalendarUnit) Values() []SloCalendarUnit {
+	return []SloCalendarUnit{
+		"WEEK",
+		"MONTH",
+	}
+}
+
+type SloReportErrorCode string
+
+// Enum values for SloReportErrorCode
+const (
+	// The SLO does not exist in the space: it never existed, was deleted, or belongs
+	// to another space.
+	SloReportErrorCodeNotFound SloReportErrorCode = "NOT_FOUND"
+)
+
+// Values returns all known values for SloReportErrorCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SloReportErrorCode) Values() []SloReportErrorCode {
+	return []SloReportErrorCode{
+		"NOT_FOUND",
+	}
+}
+
+type SloSortField string
+
+// Enum values for SloSortField
+const (
+	// Sort by SLO name.
+	SloSortFieldName SloSortField = "NAME"
+	// Sort by state. Descending order is CRITICAL, WARNING, NODATA, OK.
+	SloSortFieldState SloSortField = "STATE"
+)
+
+// Values returns all known values for SloSortField. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SloSortField) Values() []SloSortField {
+	return []SloSortField{
+		"NAME",
+		"STATE",
+	}
+}
+
+type SloSortOrder string
+
+// Enum values for SloSortOrder
+const (
+	// Ascending order.
+	SloSortOrderAsc SloSortOrder = "ASC"
+	// Descending order.
+	SloSortOrderDesc SloSortOrder = "DESC"
+)
+
+// Values returns all known values for SloSortOrder. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SloSortOrder) Values() []SloSortOrder {
+	return []SloSortOrder{
+		"ASC",
+		"DESC",
+	}
+}
+
+type SloState string
+
+// Enum values for SloState
+const (
+	// The target is met and the error budget consumed is below the warning ratio.
+	SloStateOk SloState = "OK"
+	// The target is met, but the error budget consumed has reached the warning ratio.
+	SloStateWarning SloState = "WARNING"
+	// The error budget is exhausted, so the target is missed.
+	SloStateCritical SloState = "CRITICAL"
+	// The SLO cannot be measured. The reason is reported separately.
+	SloStateNodata SloState = "NODATA"
+)
+
+// Values returns all known values for SloState. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SloState) Values() []SloState {
+	return []SloState{
+		"OK",
+		"WARNING",
+		"CRITICAL",
+		"NODATA",
+	}
+}
+
+type SloWeekDay string
+
+// Enum values for SloWeekDay
+const (
+	// Weeks start on Monday.
+	SloWeekDayMonday SloWeekDay = "MONDAY"
+	// Weeks start on Tuesday.
+	SloWeekDayTuesday SloWeekDay = "TUESDAY"
+	// Weeks start on Wednesday.
+	SloWeekDayWednesday SloWeekDay = "WEDNESDAY"
+	// Weeks start on Thursday.
+	SloWeekDayThursday SloWeekDay = "THURSDAY"
+	// Weeks start on Friday.
+	SloWeekDayFriday SloWeekDay = "FRIDAY"
+	// Weeks start on Saturday.
+	SloWeekDaySaturday SloWeekDay = "SATURDAY"
+	// Weeks start on Sunday.
+	SloWeekDaySunday SloWeekDay = "SUNDAY"
+)
+
+// Values returns all known values for SloWeekDay. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SloWeekDay) Values() []SloWeekDay {
+	return []SloWeekDay{
+		"MONDAY",
+		"TUESDAY",
+		"WEDNESDAY",
+		"THURSDAY",
+		"FRIDAY",
+		"SATURDAY",
+		"SUNDAY",
 	}
 }
 
@@ -776,6 +1492,31 @@ func (Source) Values() []Source {
 		"WAF_ACCESS_LOG",
 		"AWS_INTEGRATION",
 		"CONFIG",
+	}
+}
+
+type SpaceDataAccessRoleManagedPolicy string
+
+// Enum values for SpaceDataAccessRoleManagedPolicy
+const (
+	// Attaches CloudWatchOmniModelInferencePolicy.
+	SpaceDataAccessRoleManagedPolicyModelInference SpaceDataAccessRoleManagedPolicy = "MODEL_INFERENCE"
+	// Attaches AIDevOpsAgentFullAccess.
+	SpaceDataAccessRoleManagedPolicyDevopsAgent SpaceDataAccessRoleManagedPolicy = "DEVOPS_AGENT"
+	// Attaches CloudWatchOmniAWSIntegrationPolicy.
+	SpaceDataAccessRoleManagedPolicyAwsIntegration SpaceDataAccessRoleManagedPolicy = "AWS_INTEGRATION"
+)
+
+// Values returns all known values for SpaceDataAccessRoleManagedPolicy. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SpaceDataAccessRoleManagedPolicy) Values() []SpaceDataAccessRoleManagedPolicy {
+	return []SpaceDataAccessRoleManagedPolicy{
+		"MODEL_INFERENCE",
+		"DEVOPS_AGENT",
+		"AWS_INTEGRATION",
 	}
 }
 
@@ -842,6 +1583,235 @@ func (ThresholdMode) Values() []ThresholdMode {
 	return []ThresholdMode{
 		"COUNT_OF_RESULTS",
 		"FIELD_VALUE",
+	}
+}
+
+type TraceAttributeName string
+
+// Enum values for TraceAttributeName
+const (
+	// The model of each model call.
+	TraceAttributeNameModel TraceAttributeName = "MODEL"
+	// The names of the tools the agent called.
+	TraceAttributeNameToolName TraceAttributeName = "TOOL_NAME"
+	// The system instructions, as SHA-256 hashes of their text rather than the text
+	// itself. Present only when the instrumentation records them.
+	TraceAttributeNameSystemInstructions TraceAttributeName = "SYSTEM_INSTRUCTIONS"
+)
+
+// Values returns all known values for TraceAttributeName. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TraceAttributeName) Values() []TraceAttributeName {
+	return []TraceAttributeName{
+		"MODEL",
+		"TOOL_NAME",
+		"SYSTEM_INSTRUCTIONS",
+	}
+}
+
+type TraceMetricName string
+
+// Enum values for TraceMetricName
+const (
+	// The number of model calls per case, with each call counted once.
+	TraceMetricNameModelCalls TraceMetricName = "MODEL_CALLS"
+	// The number of tool calls per case.
+	TraceMetricNameToolCalls TraceMetricName = "TOOL_CALLS"
+	// The number of input tokens per case.
+	TraceMetricNameInputTokens TraceMetricName = "INPUT_TOKENS"
+	// The number of output tokens per case.
+	TraceMetricNameOutputTokens TraceMetricName = "OUTPUT_TOKENS"
+	// The mean latency of a case's turns, in milliseconds.
+	TraceMetricNameTurnLatencyMs TraceMetricName = "TURN_LATENCY_MS"
+	// 1 for a case with a failed span, otherwise 0. The mean is the share of cases
+	// that failed.
+	TraceMetricNameFailed TraceMetricName = "FAILED"
+)
+
+// Values returns all known values for TraceMetricName. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TraceMetricName) Values() []TraceMetricName {
+	return []TraceMetricName{
+		"MODEL_CALLS",
+		"TOOL_CALLS",
+		"INPUT_TOKENS",
+		"OUTPUT_TOKENS",
+		"TURN_LATENCY_MS",
+		"FAILED",
+	}
+}
+
+type TraceStatsStatus string
+
+// Enum values for TraceStatsStatus
+const (
+	// The run ended and the stats are being computed.
+	TraceStatsStatusPending TraceStatsStatus = "PENDING"
+	// The stats are computed.
+	TraceStatsStatusAvailable TraceStatsStatus = "AVAILABLE"
+	// No stats could be computed. See statusReason.
+	TraceStatsStatusUnavailable TraceStatsStatus = "UNAVAILABLE"
+)
+
+// Values returns all known values for TraceStatsStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TraceStatsStatus) Values() []TraceStatsStatus {
+	return []TraceStatsStatus{
+		"PENDING",
+		"AVAILABLE",
+		"UNAVAILABLE",
+	}
+}
+
+type TraceStatsStatusReason string
+
+// Enum values for TraceStatsStatusReason
+const (
+	// No case of the run has a traced turn.
+	TraceStatsStatusReasonNoTraces TraceStatsStatusReason = "NO_TRACES"
+	// No spans of the agent were found for the cases read.
+	TraceStatsStatusReasonSpansNotFound TraceStatsStatusReason = "SPANS_NOT_FOUND"
+	// The execution role was denied a telemetry query.
+	TraceStatsStatusReasonAccessDenied TraceStatsStatusReason = "ACCESS_DENIED"
+	// Reading the spans would scan more than the run's scan budget.
+	TraceStatsStatusReasonScanLimit TraceStatsStatusReason = "SCAN_LIMIT"
+	// Telemetry queries kept failing or returned partial results.
+	TraceStatsStatusReasonQueryFailed TraceStatsStatusReason = "QUERY_FAILED"
+	// The stats could not be computed because of an internal error.
+	TraceStatsStatusReasonInternalError TraceStatsStatusReason = "INTERNAL_ERROR"
+)
+
+// Values returns all known values for TraceStatsStatusReason. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TraceStatsStatusReason) Values() []TraceStatsStatusReason {
+	return []TraceStatsStatusReason{
+		"NO_TRACES",
+		"SPANS_NOT_FOUND",
+		"ACCESS_DENIED",
+		"SCAN_LIMIT",
+		"QUERY_FAILED",
+		"INTERNAL_ERROR",
+	}
+}
+
+type TruncatedField string
+
+// Enum values for TruncatedField
+const (
+	// The turn input.
+	TruncatedFieldInput TruncatedField = "input"
+	// The target's output.
+	TruncatedFieldOutput TruncatedField = "output"
+)
+
+// Values returns all known values for TruncatedField. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TruncatedField) Values() []TruncatedField {
+	return []TruncatedField{
+		"input",
+		"output",
+	}
+}
+
+type Verdict string
+
+// Enum values for Verdict
+const (
+	// Every gate of the rule held.
+	VerdictPassed Verdict = "PASSED"
+	// At least one gate of the rule did not hold.
+	VerdictFailed Verdict = "FAILED"
+	// No pass or fail was decided because the run did not finish. See
+	// verdictReasonCode.
+	VerdictDidNotFinish Verdict = "DID_NOT_FINISH"
+)
+
+// Values returns all known values for Verdict. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Verdict) Values() []Verdict {
+	return []Verdict{
+		"PASSED",
+		"FAILED",
+		"DID_NOT_FINISH",
+	}
+}
+
+type VerdictReasonCode string
+
+// Enum values for VerdictReasonCode
+const (
+	// Every gate of the rule held.
+	VerdictReasonCodePassed VerdictReasonCode = "PASSED"
+	// The share of cases with no score was above the gate's maximum.
+	VerdictReasonCodeNotScoredRateAboveMax VerdictReasonCode = "NOT_SCORED_RATE_ABOVE_MAX"
+	// The share of cases that passed was below the gate's minimum.
+	VerdictReasonCodePassRateBelowMin VerdictReasonCode = "PASS_RATE_BELOW_MIN"
+	// An evaluator's average score was below the gate's minimum.
+	VerdictReasonCodeAverageBelowMin VerdictReasonCode = "AVERAGE_BELOW_MIN"
+	// The average score of an evaluator whose scoreDirection is LOWER_IS_BETTER was
+	// above the gate's maximum.
+	VerdictReasonCodeAverageAboveMax VerdictReasonCode = "AVERAGE_ABOVE_MAX"
+	// The run was stopped before it finished.
+	VerdictReasonCodeStopped VerdictReasonCode = "STOPPED"
+	// The AgentCore batch evaluation for the hosted run failed.
+	VerdictReasonCodeRunnerFailed VerdictReasonCode = "RUNNER_FAILED"
+	// Access was denied when writing the run's records. Returned by the API only,
+	// because no run record can be written.
+	VerdictReasonCodeResultsWriteDenied VerdictReasonCode = "RESULTS_WRITE_DENIED"
+	// The run ended because of an internal error.
+	VerdictReasonCodeInternalError VerdictReasonCode = "INTERNAL_ERROR"
+	// A vsControl check failed.
+	VerdictReasonCodeBelowControl VerdictReasonCode = "BELOW_CONTROL"
+	// The number of regressed cases was above the gate's maximum.
+	VerdictReasonCodeRegressedCasesAboveMax VerdictReasonCode = "REGRESSED_CASES_ABOVE_MAX"
+	// The number of fixed cases was below the gate's minimum.
+	VerdictReasonCodeFixedCasesBelowMin VerdictReasonCode = "FIXED_CASES_BELOW_MIN"
+	// The share of unpaired cases was above the gate's maximum.
+	VerdictReasonCodeUnpairedCaseRateAboveMax VerdictReasonCode = "UNPAIRED_CASE_RATE_ABOVE_MAX"
+	// A regressedScores check failed: the target scored worse than the control on at
+	// least one case and evaluator.
+	VerdictReasonCodeScoreRegressed VerdictReasonCode = "SCORE_REGRESSED"
+	// The control run ended as DID_NOT_FINISH, so there is nothing to compare with.
+	VerdictReasonCodeControlDidNotFinish VerdictReasonCode = "CONTROL_DID_NOT_FINISH"
+	// Writing the run's records failed for a reason other than access and could not
+	// be retried. Returned by the API only, because no run record can be written.
+	VerdictReasonCodeResultsWriteFailed VerdictReasonCode = "RESULTS_WRITE_FAILED"
+)
+
+// Values returns all known values for VerdictReasonCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VerdictReasonCode) Values() []VerdictReasonCode {
+	return []VerdictReasonCode{
+		"PASSED",
+		"NOT_SCORED_RATE_ABOVE_MAX",
+		"PASS_RATE_BELOW_MIN",
+		"AVERAGE_BELOW_MIN",
+		"AVERAGE_ABOVE_MAX",
+		"STOPPED",
+		"RUNNER_FAILED",
+		"RESULTS_WRITE_DENIED",
+		"INTERNAL_ERROR",
+		"BELOW_CONTROL",
+		"REGRESSED_CASES_ABOVE_MAX",
+		"FIXED_CASES_BELOW_MIN",
+		"UNPAIRED_CASE_RATE_ABOVE_MAX",
+		"SCORE_REGRESSED",
+		"CONTROL_DID_NOT_FINISH",
+		"RESULTS_WRITE_FAILED",
 	}
 }
 

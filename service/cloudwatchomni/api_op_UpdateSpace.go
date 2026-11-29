@@ -44,6 +44,10 @@ type UpdateSpaceInput struct {
 	// revert to service owned encryption.
 	EncryptionConfiguration *types.EncryptionConfiguration
 
+	// Identity Center settings for this space. Omit to leave the configuration
+	// unchanged.
+	IdentityCenterConfiguration *types.SpaceIdentityCenterConfiguration
+
 	// A new name for the space. Omit to leave unchanged. Must be 3-64 characters:
 	// lowercase letters, numbers, and hyphens. It must begin and end with a letter or
 	// number and cannot contain consecutive hyphens.
@@ -65,6 +69,11 @@ func (v *UpdateSpaceInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EncryptionConfiguration != nil {
 		s.WriteStruct(schemas.UpdateSpaceInput_encryptionConfiguration)
 		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IdentityCenterConfiguration != nil {
+		s.WriteStruct(schemas.UpdateSpaceInput_identityCenterConfiguration)
+		v.IdentityCenterConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.Name != nil {

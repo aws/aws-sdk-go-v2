@@ -2,4 +2,4 @@
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSGlue.PutDataCatalogExportConfiguration
 
-{"Assets":{"S3TablesExport":"ENABLED"},"S3TablesConfiguration":{"EncryptionConfiguration":{"KmsKeyArn":"__KmsKeyArn__","SseAlgorithm":"__SseAlgorithm__"}}}
+{"Assets":{"S3TablesExport":"ENABLED"},"DataQuality":{"S3TablesExport":"ENABLED"},"Lineage":{"S3TablesExport":"ENABLED"},"S3TablesConfiguration":{"EncryptionConfiguration":{"KmsKeyArn":"__KmsKeyArn__","SseAlgorithm":"__SseAlgorithm__"}}}

@@ -158,6 +158,18 @@ func TestCheckSnapshot_CreateLegalHold(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateLocalBackupVault(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateLocalBackupVault(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateLocalBackupVault")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateLogicallyAirGappedBackupVault(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateLogicallyAirGappedBackupVault(context.Background(), nil, func(o *Options) {
@@ -1530,6 +1542,18 @@ func TestUpdateSnapshot_CreateLegalHold(t *testing.T) {
 	_, err := svc.CreateLegalHold(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateLegalHold")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateLocalBackupVault(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateLocalBackupVault(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateLocalBackupVault")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

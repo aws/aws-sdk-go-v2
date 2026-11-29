@@ -1,0 +1,7 @@
+POST /service/CloudWatchOmniFrontend/operation/SubmitFeedback
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿dtexth__Text__ÿ

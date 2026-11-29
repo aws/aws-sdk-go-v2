@@ -5540,6 +5540,699 @@ func (v *SiteToSiteVpnAttachment) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
+// Describes an SSE connect, which connects your transit gateways or core network
+// to an SSE provider.
+type SseConnect struct {
+
+	// The Regions where the SSE connect has attachments.
+	AttachmentRegions []SseConnectAttachmentRegion
+
+	// The timestamp when the SSE connect was created.
+	CreatedAt *time.Time
+
+	// The description of the SSE connect.
+	Description *string
+
+	// The status of the link between the SSE connect and your account with the SSE
+	// provider. The link status is separate from the state of the SSE connect. Link
+	// the SSE connect before you add attachments.
+	//
+	//   - PENDING – Account linking is in progress.
+	//
+	//   - LINKED – Account linking is complete.
+	//
+	//   - NOT_LINKED – The SSE connect isn't linked to an account with the SSE
+	//   provider.
+	PartnerLinkStatus SseConnectPartnerLinkStatus
+
+	// The ARN of the SSE connect.
+	SseConnectArn *string
+
+	// The ID of the SSE connect.
+	SseConnectId *string
+
+	// The Regions where the SSE connect peers with the SSE provider, and the peer
+	// health in each Region.
+	SseRegions []SseConnectSseRegion
+
+	// The SSE provider.
+	SseVendor *string
+
+	// The state of the SSE connect. Valid values:
+	//
+	//   - CREATING – The SSE connect is being created.
+	//
+	//   - AVAILABLE – The SSE connect is available for use.
+	//
+	//   - UPDATING – An update is in progress.
+	//
+	//   - FAILED – The operation didn't complete.
+	//
+	//   - DELETING – The SSE connect is being deleted.
+	//
+	//   - DELETED – The SSE connect was deleted.
+	State SseConnectState
+
+	// The tags associated with the SSE connect.
+	Tags []Tag
+
+	// The timestamp when the SSE connect was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseConnect) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseConnect)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseConnect) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AttachmentRegions != nil {
+		serializeSseConnectAttachmentRegionList(s, schemas.SseConnect_AttachmentRegions, v.AttachmentRegions)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.SseConnect_CreatedAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.SseConnect_Description, *v.Description)
+	}
+	if v.PartnerLinkStatus != "" {
+		s.WriteString(schemas.SseConnect_PartnerLinkStatus, string(v.PartnerLinkStatus))
+	}
+	if v.SseConnectArn != nil {
+		s.WriteString(schemas.SseConnect_SseConnectArn, *v.SseConnectArn)
+	}
+	if v.SseConnectId != nil {
+		s.WriteString(schemas.SseConnect_SseConnectId, *v.SseConnectId)
+	}
+	if v.SseRegions != nil {
+		serializeSseRegionList(s, schemas.SseConnect_SseRegions, v.SseRegions)
+	}
+	if v.SseVendor != nil {
+		s.WriteString(schemas.SseConnect_SseVendor, *v.SseVendor)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.SseConnect_State, string(v.State))
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.SseConnect_Tags, v.Tags)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.SseConnect_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *SseConnect) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseConnect, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseConnect_AttachmentRegions:
+			return deserializeSseConnectAttachmentRegionList(d, schemas.SseConnect_AttachmentRegions, &v.AttachmentRegions)
+		case schemas.SseConnect_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.SseConnect_CreatedAt, v.CreatedAt)
+		case schemas.SseConnect_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.SseConnect_Description, v.Description)
+		case schemas.SseConnect_PartnerLinkStatus:
+			var ev string
+			if err := d.ReadString(schemas.SseConnect_PartnerLinkStatus, &ev); err != nil {
+				return err
+			}
+			v.PartnerLinkStatus = SseConnectPartnerLinkStatus(ev)
+			return nil
+		case schemas.SseConnect_SseConnectArn:
+			v.SseConnectArn = new(string)
+			return d.ReadString(schemas.SseConnect_SseConnectArn, v.SseConnectArn)
+		case schemas.SseConnect_SseConnectId:
+			v.SseConnectId = new(string)
+			return d.ReadString(schemas.SseConnect_SseConnectId, v.SseConnectId)
+		case schemas.SseConnect_SseRegions:
+			return deserializeSseRegionList(d, schemas.SseConnect_SseRegions, &v.SseRegions)
+		case schemas.SseConnect_SseVendor:
+			v.SseVendor = new(string)
+			return d.ReadString(schemas.SseConnect_SseVendor, v.SseVendor)
+		case schemas.SseConnect_State:
+			var ev string
+			if err := d.ReadString(schemas.SseConnect_State, &ev); err != nil {
+				return err
+			}
+			v.State = SseConnectState(ev)
+			return nil
+		case schemas.SseConnect_Tags:
+			return deserializeTagList(d, schemas.SseConnect_Tags, &v.Tags)
+		case schemas.SseConnect_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.SseConnect_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Describes an attachment between an SSE connect and a Cloud WAN core network.
+type SseConnectAttachment struct {
+
+	// The attachment details.
+	Attachment *Attachment
+
+	// The ARN of the SSE connect.
+	SseConnectArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseConnectAttachment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseConnectAttachment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseConnectAttachment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attachment != nil {
+		s.WriteStruct(schemas.SseConnectAttachment_Attachment)
+		v.Attachment.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SseConnectArn != nil {
+		s.WriteString(schemas.SseConnectAttachment_SseConnectArn, *v.SseConnectArn)
+	}
+}
+func (v *SseConnectAttachment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseConnectAttachment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseConnectAttachment_Attachment:
+			v.Attachment = &Attachment{}
+			return v.Attachment.Deserialize(d)
+		case schemas.SseConnectAttachment_SseConnectArn:
+			v.SseConnectArn = new(string)
+			return d.ReadString(schemas.SseConnectAttachment_SseConnectArn, v.SseConnectArn)
+		}
+		return nil
+	})
+}
+
+// Describes a Region where an SSE connect has attachments.
+type SseConnectAttachmentRegion struct {
+
+	// The name of the Region.
+	RegionName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseConnectAttachmentRegion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseConnectAttachmentRegion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseConnectAttachmentRegion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RegionName != nil {
+		s.WriteString(schemas.SseConnectAttachmentRegion_RegionName, *v.RegionName)
+	}
+}
+func (v *SseConnectAttachmentRegion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseConnectAttachmentRegion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseConnectAttachmentRegion_RegionName:
+			v.RegionName = new(string)
+			return d.ReadString(schemas.SseConnectAttachmentRegion_RegionName, v.RegionName)
+		}
+		return nil
+	})
+}
+
+// Describes a route of an SSE connect.
+type SseConnectRoute struct {
+
+	// The destination CIDR block of the route.
+	DestinationCidrBlock *string
+
+	// The destinations of the route.
+	Destinations []SseConnectRouteDestination
+
+	// The source of the traffic that this route applies to. Valid values:
+	//
+	//   - SSE – Traffic that the SSE connect receives from the SSE provider.
+	//
+	//   - ATTACHED_NETWORK – Traffic that the SSE connect receives from an attached
+	//   transit gateway or core network.
+	Source SseConnectRouteSource
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseConnectRoute) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseConnectRoute)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseConnectRoute) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DestinationCidrBlock != nil {
+		s.WriteString(schemas.SseConnectRoute_DestinationCidrBlock, *v.DestinationCidrBlock)
+	}
+	if v.Destinations != nil {
+		serializeSseConnectRouteDestinationList(s, schemas.SseConnectRoute_Destinations, v.Destinations)
+	}
+	if v.Source != "" {
+		s.WriteString(schemas.SseConnectRoute_Source, string(v.Source))
+	}
+}
+func (v *SseConnectRoute) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseConnectRoute, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseConnectRoute_DestinationCidrBlock:
+			v.DestinationCidrBlock = new(string)
+			return d.ReadString(schemas.SseConnectRoute_DestinationCidrBlock, v.DestinationCidrBlock)
+		case schemas.SseConnectRoute_Destinations:
+			return deserializeSseConnectRouteDestinationList(d, schemas.SseConnectRoute_Destinations, &v.Destinations)
+		case schemas.SseConnectRoute_Source:
+			var ev string
+			if err := d.ReadString(schemas.SseConnectRoute_Source, &ev); err != nil {
+				return err
+			}
+			v.Source = SseConnectRouteSource(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Describes a destination of an SSE connect route. Exactly one of the members is
+// set.
+type SseConnectRouteDestination struct {
+
+	// The core network destination, if the route points to an SSE connect core
+	// network attachment.
+	CoreNetworkDestination *SseRouteCoreNetworkDestination
+
+	// The SSE provider destination, if the route points to the SSE provider.
+	SseDestination *SseRouteSseDestination
+
+	// The transit gateway destination, if the route points to an SSE connect transit
+	// gateway attachment.
+	TransitGatewayDestination *SseRouteTransitGatewayDestination
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseConnectRouteDestination) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseConnectRouteDestination)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseConnectRouteDestination) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CoreNetworkDestination != nil {
+		s.WriteStruct(schemas.SseConnectRouteDestination_CoreNetworkDestination)
+		v.CoreNetworkDestination.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SseDestination != nil {
+		s.WriteStruct(schemas.SseConnectRouteDestination_SseDestination)
+		v.SseDestination.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TransitGatewayDestination != nil {
+		s.WriteStruct(schemas.SseConnectRouteDestination_TransitGatewayDestination)
+		v.TransitGatewayDestination.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SseConnectRouteDestination) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseConnectRouteDestination, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseConnectRouteDestination_CoreNetworkDestination:
+			v.CoreNetworkDestination = &SseRouteCoreNetworkDestination{}
+			return v.CoreNetworkDestination.Deserialize(d)
+		case schemas.SseConnectRouteDestination_SseDestination:
+			v.SseDestination = &SseRouteSseDestination{}
+			return v.SseDestination.Deserialize(d)
+		case schemas.SseConnectRouteDestination_TransitGatewayDestination:
+			v.TransitGatewayDestination = &SseRouteTransitGatewayDestination{}
+			return v.TransitGatewayDestination.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Describes a Region where an SSE connect peers with the SSE provider.
+type SseConnectSseRegion struct {
+
+	// The health of the connection between the SSE connect and the SSE provider in
+	// the Region.
+	PeerHealthStatus SseConnectPeerHealthStatus
+
+	// The name of the Region.
+	RegionName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseConnectSseRegion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseConnectSseRegion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseConnectSseRegion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PeerHealthStatus != "" {
+		s.WriteString(schemas.SseConnectSseRegion_PeerHealthStatus, string(v.PeerHealthStatus))
+	}
+	if v.RegionName != nil {
+		s.WriteString(schemas.SseConnectSseRegion_RegionName, *v.RegionName)
+	}
+}
+func (v *SseConnectSseRegion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseConnectSseRegion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseConnectSseRegion_PeerHealthStatus:
+			var ev string
+			if err := d.ReadString(schemas.SseConnectSseRegion_PeerHealthStatus, &ev); err != nil {
+				return err
+			}
+			v.PeerHealthStatus = SseConnectPeerHealthStatus(ev)
+			return nil
+		case schemas.SseConnectSseRegion_RegionName:
+			v.RegionName = new(string)
+			return d.ReadString(schemas.SseConnectSseRegion_RegionName, v.RegionName)
+		}
+		return nil
+	})
+}
+
+// Describes an attachment between an SSE connect and a transit gateway.
+type SseConnectTransitGatewayAttachment struct {
+
+	// The timestamp when the attachment was created.
+	CreatedAt *time.Time
+
+	// The ID of the account that owns the attachment.
+	OwnerAccountId *string
+
+	// The ID of the SSE connect.
+	SseConnectId *string
+
+	// The ARN of the SSE connect transit gateway attachment.
+	SseConnectTransitGatewayAttachmentArn *string
+
+	// The ID of the SSE connect transit gateway attachment.
+	SseConnectTransitGatewayAttachmentId *string
+
+	// The state of the attachment. Valid values:
+	//
+	//   - CREATING – The attachment is being created.
+	//
+	//   - PENDING_ATTACHMENT_ACCEPTANCE – The transit gateway owner must accept the
+	//   attachment.
+	//
+	//   - AVAILABLE – The attachment is available for routing.
+	//
+	//   - UPDATING – An update is in progress.
+	//
+	//   - FAILED – The attachment couldn't be created or updated.
+	//
+	//   - REJECTED – The transit gateway owner rejected the attachment.
+	//
+	//   - DELETING – The attachment is being deleted.
+	//
+	//   - DELETED – The attachment was deleted.
+	State SseConnectTransitGatewayAttachmentState
+
+	// The reason for the current state of the attachment, if available.
+	StateReason *SseConnectTransitGatewayAttachmentStateReason
+
+	// The tags associated with the attachment.
+	Tags []Tag
+
+	// The ARN of the transit gateway.
+	TransitGatewayArn *string
+
+	// The ID of the underlying transit gateway attachment. Use this ID to accept or
+	// reject the attachment and to configure transit gateway route table association
+	// and propagation.
+	TransitGatewayAttachmentId *string
+
+	// The timestamp when the attachment was last updated.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseConnectTransitGatewayAttachment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseConnectTransitGatewayAttachment)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseConnectTransitGatewayAttachment) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.SseConnectTransitGatewayAttachment_CreatedAt, *v.CreatedAt)
+	}
+	if v.OwnerAccountId != nil {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachment_OwnerAccountId, *v.OwnerAccountId)
+	}
+	if v.SseConnectId != nil {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachment_SseConnectId, *v.SseConnectId)
+	}
+	if v.SseConnectTransitGatewayAttachmentArn != nil {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentArn, *v.SseConnectTransitGatewayAttachmentArn)
+	}
+	if v.SseConnectTransitGatewayAttachmentId != nil {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentId, *v.SseConnectTransitGatewayAttachmentId)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachment_State, string(v.State))
+	}
+	if v.StateReason != nil {
+		s.WriteStruct(schemas.SseConnectTransitGatewayAttachment_StateReason)
+		v.StateReason.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tags != nil {
+		serializeTagList(s, schemas.SseConnectTransitGatewayAttachment_Tags, v.Tags)
+	}
+	if v.TransitGatewayArn != nil {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachment_TransitGatewayArn, *v.TransitGatewayArn)
+	}
+	if v.TransitGatewayAttachmentId != nil {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachment_TransitGatewayAttachmentId, *v.TransitGatewayAttachmentId)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.SseConnectTransitGatewayAttachment_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *SseConnectTransitGatewayAttachment) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseConnectTransitGatewayAttachment, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseConnectTransitGatewayAttachment_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.SseConnectTransitGatewayAttachment_CreatedAt, v.CreatedAt)
+		case schemas.SseConnectTransitGatewayAttachment_OwnerAccountId:
+			v.OwnerAccountId = new(string)
+			return d.ReadString(schemas.SseConnectTransitGatewayAttachment_OwnerAccountId, v.OwnerAccountId)
+		case schemas.SseConnectTransitGatewayAttachment_SseConnectId:
+			v.SseConnectId = new(string)
+			return d.ReadString(schemas.SseConnectTransitGatewayAttachment_SseConnectId, v.SseConnectId)
+		case schemas.SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentArn:
+			v.SseConnectTransitGatewayAttachmentArn = new(string)
+			return d.ReadString(schemas.SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentArn, v.SseConnectTransitGatewayAttachmentArn)
+		case schemas.SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentId:
+			v.SseConnectTransitGatewayAttachmentId = new(string)
+			return d.ReadString(schemas.SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentId, v.SseConnectTransitGatewayAttachmentId)
+		case schemas.SseConnectTransitGatewayAttachment_State:
+			var ev string
+			if err := d.ReadString(schemas.SseConnectTransitGatewayAttachment_State, &ev); err != nil {
+				return err
+			}
+			v.State = SseConnectTransitGatewayAttachmentState(ev)
+			return nil
+		case schemas.SseConnectTransitGatewayAttachment_StateReason:
+			v.StateReason = &SseConnectTransitGatewayAttachmentStateReason{}
+			return v.StateReason.Deserialize(d)
+		case schemas.SseConnectTransitGatewayAttachment_Tags:
+			return deserializeTagList(d, schemas.SseConnectTransitGatewayAttachment_Tags, &v.Tags)
+		case schemas.SseConnectTransitGatewayAttachment_TransitGatewayArn:
+			v.TransitGatewayArn = new(string)
+			return d.ReadString(schemas.SseConnectTransitGatewayAttachment_TransitGatewayArn, v.TransitGatewayArn)
+		case schemas.SseConnectTransitGatewayAttachment_TransitGatewayAttachmentId:
+			v.TransitGatewayAttachmentId = new(string)
+			return d.ReadString(schemas.SseConnectTransitGatewayAttachment_TransitGatewayAttachmentId, v.TransitGatewayAttachmentId)
+		case schemas.SseConnectTransitGatewayAttachment_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.SseConnectTransitGatewayAttachment_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Describes the reason for the state of an SSE connect transit gateway attachment.
+type SseConnectTransitGatewayAttachmentStateReason struct {
+
+	// The reason code. TRANSIT_GATEWAY_OWNER_REJECTED means that the transit gateway
+	// owner rejected the attachment.
+	Code SseConnectTransitGatewayAttachmentStateReasonCode
+
+	// A message that describes the reason for the state.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseConnectTransitGatewayAttachmentStateReason) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseConnectTransitGatewayAttachmentStateReason)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseConnectTransitGatewayAttachmentStateReason) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachmentStateReason_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.SseConnectTransitGatewayAttachmentStateReason_Message, *v.Message)
+	}
+}
+func (v *SseConnectTransitGatewayAttachmentStateReason) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseConnectTransitGatewayAttachmentStateReason, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseConnectTransitGatewayAttachmentStateReason_Code:
+			var ev string
+			if err := d.ReadString(schemas.SseConnectTransitGatewayAttachmentStateReason_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = SseConnectTransitGatewayAttachmentStateReasonCode(ev)
+			return nil
+		case schemas.SseConnectTransitGatewayAttachmentStateReason_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.SseConnectTransitGatewayAttachmentStateReason_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// Describes a core network route destination.
+type SseRouteCoreNetworkDestination struct {
+
+	// The ID of the SSE connect core network attachment.
+	SseConnectCoreNetworkAttachmentId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseRouteCoreNetworkDestination) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseRouteCoreNetworkDestination)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseRouteCoreNetworkDestination) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SseConnectCoreNetworkAttachmentId != nil {
+		s.WriteString(schemas.SseRouteCoreNetworkDestination_SseConnectCoreNetworkAttachmentId, *v.SseConnectCoreNetworkAttachmentId)
+	}
+}
+func (v *SseRouteCoreNetworkDestination) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseRouteCoreNetworkDestination, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseRouteCoreNetworkDestination_SseConnectCoreNetworkAttachmentId:
+			v.SseConnectCoreNetworkAttachmentId = new(string)
+			return d.ReadString(schemas.SseRouteCoreNetworkDestination_SseConnectCoreNetworkAttachmentId, v.SseConnectCoreNetworkAttachmentId)
+		}
+		return nil
+	})
+}
+
+// Describes an SSE provider route destination.
+type SseRouteSseDestination struct {
+
+	// The Region of the SSE provider destination.
+	SseRegion *string
+
+	// The type of SSE provider route. Valid values:
+	//
+	//   - DEFAULT – A default route that sends traffic from your network to the SSE
+	//   provider.
+	//
+	//   - SNAT – A route for the source NAT (SNAT) prefixes that the SSE provider
+	//   assigned to your account.
+	SseRouteType SseRouteType
+
+	// The SSE provider.
+	SseVendor *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseRouteSseDestination) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseRouteSseDestination)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseRouteSseDestination) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SseRegion != nil {
+		s.WriteString(schemas.SseRouteSseDestination_SseRegion, *v.SseRegion)
+	}
+	if v.SseRouteType != "" {
+		s.WriteString(schemas.SseRouteSseDestination_SseRouteType, string(v.SseRouteType))
+	}
+	if v.SseVendor != nil {
+		s.WriteString(schemas.SseRouteSseDestination_SseVendor, *v.SseVendor)
+	}
+}
+func (v *SseRouteSseDestination) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseRouteSseDestination, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseRouteSseDestination_SseRegion:
+			v.SseRegion = new(string)
+			return d.ReadString(schemas.SseRouteSseDestination_SseRegion, v.SseRegion)
+		case schemas.SseRouteSseDestination_SseRouteType:
+			var ev string
+			if err := d.ReadString(schemas.SseRouteSseDestination_SseRouteType, &ev); err != nil {
+				return err
+			}
+			v.SseRouteType = SseRouteType(ev)
+			return nil
+		case schemas.SseRouteSseDestination_SseVendor:
+			v.SseVendor = new(string)
+			return d.ReadString(schemas.SseRouteSseDestination_SseVendor, v.SseVendor)
+		}
+		return nil
+	})
+}
+
+// Describes a transit gateway route destination.
+type SseRouteTransitGatewayDestination struct {
+
+	// The ID of the SSE connect transit gateway attachment.
+	SseConnectTransitGatewayAttachmentId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SseRouteTransitGatewayDestination) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SseRouteTransitGatewayDestination)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SseRouteTransitGatewayDestination) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SseConnectTransitGatewayAttachmentId != nil {
+		s.WriteString(schemas.SseRouteTransitGatewayDestination_SseConnectTransitGatewayAttachmentId, *v.SseConnectTransitGatewayAttachmentId)
+	}
+}
+func (v *SseRouteTransitGatewayDestination) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SseRouteTransitGatewayDestination, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SseRouteTransitGatewayDestination_SseConnectTransitGatewayAttachmentId:
+			v.SseConnectTransitGatewayAttachmentId = new(string)
+			return d.ReadString(schemas.SseRouteTransitGatewayDestination_SseConnectTransitGatewayAttachmentId, v.SseConnectTransitGatewayAttachmentId)
+		}
+		return nil
+	})
+}
+
 // Describes a tag.
 type Tag struct {
 

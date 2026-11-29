@@ -41,8 +41,8 @@ func (c *Client) ListTableMigrations(ctx context.Context, params *ListTableMigra
 
 type ListTableMigrationsInput struct {
 
-	// The hasValidPlan value to filter the list by. Migrations that are still
-	// planning aren't listed, whichever value you specify.
+	// The hasValidPlan value to filter the list by. Whichever value you specify,
+	// ListTableMigrations lists a migration only after planning records a result.
 	HasValidPlan *bool
 
 	// The maximum number of migrations to return, from 1 to 1,000. If you don't

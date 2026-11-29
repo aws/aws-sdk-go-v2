@@ -7,6 +7,119 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/cloudwatchomni/types"
 )
 
+func ExampleCaseCriterion_outputUsage() {
+	var union types.CaseCriterion
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.CaseCriterionMemberEvaluator:
+		_ = v.Value // Value is types.EvaluatorCriterion
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.EvaluatorCriterion
+
+func ExampleControlSource_outputUsage() {
+	var union types.ControlSource
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ControlSourceMemberLatestPassed:
+		_ = v.Value // Value is types.LatestPassedFilter
+
+	case *types.ControlSourceMemberRunId:
+		_ = v.Value // Value is string
+
+	case *types.ControlSourceMemberTarget:
+		_ = v.Value // Value is types.TargetConfig
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ types.TargetConfig
+var _ *string
+var _ *types.LatestPassedFilter
+
+func ExampleEvidenceDetails_outputUsage() {
+	var union types.EvidenceDetails
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.EvidenceDetailsMemberLog:
+		_ = v.Value // Value is types.LogEvidenceDetails
+
+	case *types.EvidenceDetailsMemberMetric:
+		_ = v.Value // Value is types.MetricEvidenceDetails
+
+	case *types.EvidenceDetailsMemberTrace:
+		_ = v.Value // Value is types.TraceEvidenceDetails
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.LogEvidenceDetails
+var _ *types.MetricEvidenceDetails
+var _ *types.TraceEvidenceDetails
+
+func ExampleExperimentConfig_outputUsage() {
+	var union types.ExperimentConfig
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ExperimentConfigMemberDataset:
+		_ = v.Value // Value is types.DatasetExperimentConfig
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.DatasetExperimentConfig
+
+func ExampleGateBound_outputUsage() {
+	var union types.GateBound
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.GateBoundMemberMax:
+		_ = v.Value // Value is float64
+
+	case *types.GateBoundMemberMin:
+		_ = v.Value // Value is float64
+
+	case *types.GateBoundMemberVsControl:
+		_ = v.Value // Value is types.ControlBound
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *float64
+var _ *types.ControlBound
+
 func ExampleIntegrationCredential_outputUsage() {
 	var union types.IntegrationCredential
 	// type switches can be used to check the union value
@@ -62,6 +175,9 @@ func ExampleRule_outputUsage() {
 	var union types.Rule
 	// type switches can be used to check the union value
 	switch v := union.(type) {
+	case *types.RuleMemberSloRule:
+		_ = v.Value // Value is types.SloRule
+
 	case *types.RuleMemberTelemetryRule:
 		_ = v.Value // Value is types.TelemetryRule
 
@@ -75,3 +191,184 @@ func ExampleRule_outputUsage() {
 }
 
 var _ *types.TelemetryRule
+var _ *types.SloRule
+
+func ExampleRuleThreshold_outputUsage() {
+	var union types.RuleThreshold
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.RuleThresholdMemberMaxScore:
+		_ = v.Value // Value is float64
+
+	case *types.RuleThresholdMemberMinScore:
+		_ = v.Value // Value is float64
+
+	case *types.RuleThresholdMemberPassLabels:
+		_ = v.Value // Value is []string
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ []string
+var _ *float64
+
+func ExampleRunMetric_outputUsage() {
+	var union types.RunMetric
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.RunMetricMemberEvaluatorAverage:
+		_ = v.Value // Value is types.EvaluatorRef
+
+	case *types.RunMetricMemberFixedCases:
+		_ = v.Value // Value is types.Unit
+
+	case *types.RunMetricMemberNotScoredRate:
+		_ = v.Value // Value is types.Unit
+
+	case *types.RunMetricMemberPassRate:
+		_ = v.Value // Value is types.Unit
+
+	case *types.RunMetricMemberRegressedCases:
+		_ = v.Value // Value is types.Unit
+
+	case *types.RunMetricMemberRegressedScores:
+		_ = v.Value // Value is types.Unit
+
+	case *types.RunMetricMemberUnpairedCaseRate:
+		_ = v.Value // Value is types.Unit
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.EvaluatorRef
+var _ *types.Unit
+
+func ExampleSli_outputUsage() {
+	var union types.Sli
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.SliMemberEvents:
+		_ = v.Value // Value is types.SliEvents
+
+	case *types.SliMemberPeriods:
+		_ = v.Value // Value is types.SliPeriods
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.SliEvents
+var _ *types.SliPeriods
+
+func ExampleSloAlertCondition_outputUsage() {
+	var union types.SloAlertCondition
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.SloAlertConditionMemberBurnRate:
+		_ = v.Value // Value is types.SloBurnRateCondition
+
+	case *types.SloAlertConditionMemberErrorBudget:
+		_ = v.Value // Value is types.SloErrorBudgetCondition
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.SloBurnRateCondition
+var _ *types.SloErrorBudgetCondition
+
+func ExampleSloTimeWindow_outputUsage() {
+	var union types.SloTimeWindow
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.SloTimeWindowMemberCalendar:
+		_ = v.Value // Value is types.SloCalendarWindow
+
+	case *types.SloTimeWindowMemberRolling:
+		_ = v.Value // Value is types.SloRollingWindow
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.SloCalendarWindow
+var _ *types.SloRollingWindow
+
+func ExampleTargetConfig_outputUsage() {
+	var union types.TargetConfig
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.TargetConfigMemberAgentCoreRuntime:
+		_ = v.Value // Value is types.AgentCoreRuntimeTarget
+
+	case *types.TargetConfigMemberCustom:
+		_ = v.Value // Value is types.CustomTarget
+
+	case *types.TargetConfigMemberHttpsEndpoint:
+		_ = v.Value // Value is types.HttpsEndpointTarget
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.AgentCoreRuntimeTarget
+var _ *types.HttpsEndpointTarget
+var _ *types.CustomTarget
+
+func ExampleTargetDefinition_outputUsage() {
+	var union types.TargetDefinition
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.TargetDefinitionMemberAgentCoreRuntime:
+		_ = v.Value // Value is types.AgentCoreRuntimeDefinition
+
+	case *types.TargetDefinitionMemberCustom:
+		_ = v.Value // Value is types.Unit
+
+	case *types.TargetDefinitionMemberHttpsEndpoint:
+		_ = v.Value // Value is types.HttpsEndpointDefinition
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.HttpsEndpointDefinition
+var _ *types.Unit
+var _ *types.AgentCoreRuntimeDefinition

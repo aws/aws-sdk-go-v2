@@ -6,6 +6,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/cloudwatchomni/schemas"
 	smithy "github.com/aws/smithy-go"
 	smithydocument "github.com/aws/smithy-go/document"
+	smithyprelude "github.com/aws/smithy-go/prelude"
 	"time"
 )
 
@@ -606,6 +607,151 @@ func (v *AccessProfileSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The AgentCore evaluation role in an organization member account.
+type AgentCoreEvaluationRole struct {
+
+	// The ARN of the AgentCore evaluation role in the target account.
+	//
+	// This member is required.
+	Arn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentCoreEvaluationRole) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentCoreEvaluationRole)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentCoreEvaluationRole) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.AgentCoreEvaluationRole_arn, *v.Arn)
+	}
+}
+func (v *AgentCoreEvaluationRole) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentCoreEvaluationRole, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentCoreEvaluationRole_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.AgentCoreEvaluationRole_arn, v.Arn)
+		}
+		return nil
+	})
+}
+
+// Settings for the AgentCore evaluation role to create in an organization member
+// account. Setting this structure requests an AgentCore evaluation role; omit it
+// to create none.
+type AgentCoreEvaluationRoleConfiguration struct {
+	noSmithyDocumentSerde
+}
+
+func (v *AgentCoreEvaluationRoleConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentCoreEvaluationRoleConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentCoreEvaluationRoleConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *AgentCoreEvaluationRoleConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentCoreEvaluationRoleConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// An AgentCore Runtime target.
+type AgentCoreRuntimeDefinition struct {
+
+	// The ARN of the AgentCore Runtime. Each run specifies one of its endpoints.
+	//
+	// This member is required.
+	RuntimeArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentCoreRuntimeDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentCoreRuntimeDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentCoreRuntimeDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RuntimeArn != nil {
+		s.WriteString(schemas.AgentCoreRuntimeDefinition_runtimeArn, *v.RuntimeArn)
+	}
+}
+func (v *AgentCoreRuntimeDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentCoreRuntimeDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentCoreRuntimeDefinition_runtimeArn:
+			v.RuntimeArn = new(string)
+			return d.ReadString(schemas.AgentCoreRuntimeDefinition_runtimeArn, v.RuntimeArn)
+		}
+		return nil
+	})
+}
+
+// An endpoint of the experiment's AgentCore Runtime.
+type AgentCoreRuntimeTarget struct {
+
+	// The ARN of the runtime endpoint. Must belong to the experiment's runtimeArn.
+	//
+	// This member is required.
+	EndpointArn *string
+
+	// The request sent to the agent for each turn, in the AgentCore
+	// datasetExecutionConfig format: a JSON object containing exactly one
+	// {{turn.input}} as a complete string value. The AgentCore default is
+	// {"prompt":"{{turn.input}}"}. An invalid template fails with a
+	// ValidationException.
+	RequestTemplate *string
+
+	// The runtime version the endpoint pointed to. For hosted runs, output only and
+	// resolved when the run starts. Optional for reported runs.
+	Version *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentCoreRuntimeTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentCoreRuntimeTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentCoreRuntimeTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndpointArn != nil {
+		s.WriteString(schemas.AgentCoreRuntimeTarget_endpointArn, *v.EndpointArn)
+	}
+	if v.RequestTemplate != nil {
+		s.WriteString(schemas.AgentCoreRuntimeTarget_requestTemplate, *v.RequestTemplate)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.AgentCoreRuntimeTarget_version, *v.Version)
+	}
+}
+func (v *AgentCoreRuntimeTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentCoreRuntimeTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentCoreRuntimeTarget_endpointArn:
+			v.EndpointArn = new(string)
+			return d.ReadString(schemas.AgentCoreRuntimeTarget_endpointArn, v.EndpointArn)
+		case schemas.AgentCoreRuntimeTarget_requestTemplate:
+			v.RequestTemplate = new(string)
+			return d.ReadString(schemas.AgentCoreRuntimeTarget_requestTemplate, v.RequestTemplate)
+		case schemas.AgentCoreRuntimeTarget_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.AgentCoreRuntimeTarget_version, v.Version)
+		}
+		return nil
+	})
+}
+
 // Full alert entity, returned by both CreateAlert and GetAlert. A create and a
 // read of the same alert describe it identically except for {@code state}, which
 // only the read paths populate. UpdateAlert returns an empty response.
@@ -937,6 +1083,12 @@ type AlertFilterCriteria struct {
 	// Filter to alerts by whether notifications are enabled.
 	NotificationsEnabled *bool
 
+	// Filter to alerts whose {@code rule.sloRule.sloId} matches any entry (OR
+	// semantics). Alerts with a telemetryRule never match, and an unknown id matches
+	// nothing. Combines with the other filters using AND; it is not part of the {@code
+	// names}, {@code namePrefix}, {@code ids} exclusion.
+	SloIds []string
+
 	// Filter to alerts currently in any of these states (OR semantics).
 	StateValue []AlertState
 
@@ -962,6 +1114,9 @@ func (v *AlertFilterCriteria) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NotificationsEnabled != nil {
 		s.WriteBool(schemas.AlertFilterCriteria_notificationsEnabled, *v.NotificationsEnabled)
 	}
+	if v.SloIds != nil {
+		serializeSloIdFilterList(s, schemas.AlertFilterCriteria_sloIds, v.SloIds)
+	}
 	if v.StateValue != nil {
 		serializeAlertStateList(s, schemas.AlertFilterCriteria_stateValue, v.StateValue)
 	}
@@ -979,6 +1134,8 @@ func (v *AlertFilterCriteria) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AlertFilterCriteria_notificationsEnabled:
 			v.NotificationsEnabled = new(bool)
 			return d.ReadBool(schemas.AlertFilterCriteria_notificationsEnabled, v.NotificationsEnabled)
+		case schemas.AlertFilterCriteria_sloIds:
+			return deserializeSloIdFilterList(d, schemas.AlertFilterCriteria_sloIds, &v.SloIds)
 		case schemas.AlertFilterCriteria_stateValue:
 			return deserializeAlertStateList(d, schemas.AlertFilterCriteria_stateValue, &v.StateValue)
 		}
@@ -1174,6 +1331,10 @@ type AlertSummary struct {
 	// The ID of the access profile associated with the alert.
 	ProfileId *string
 
+	// The SLO the alert is built on. Present only for alerts with an sloRule; absent
+	// for telemetry alerts.
+	SloId *string
+
 	// The ID of the space the alert belongs to.
 	SpaceId *string
 
@@ -1204,6 +1365,9 @@ func (v *AlertSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ProfileId != nil {
 		s.WriteString(schemas.AlertSummary_profileId, *v.ProfileId)
+	}
+	if v.SloId != nil {
+		s.WriteString(schemas.AlertSummary_sloId, *v.SloId)
 	}
 	if v.SpaceId != nil {
 		s.WriteString(schemas.AlertSummary_spaceId, *v.SpaceId)
@@ -1242,6 +1406,9 @@ func (v *AlertSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AlertSummary_profileId:
 			v.ProfileId = new(string)
 			return d.ReadString(schemas.AlertSummary_profileId, v.ProfileId)
+		case schemas.AlertSummary_sloId:
+			v.SloId = new(string)
+			return d.ReadString(schemas.AlertSummary_sloId, v.SloId)
 		case schemas.AlertSummary_spaceId:
 			v.SpaceId = new(string)
 			return d.ReadString(schemas.AlertSummary_spaceId, v.SpaceId)
@@ -1251,6 +1418,205 @@ func (v *AlertSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.AlertSummary_updatedAt:
 			v.UpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.AlertSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// An anomaly detected for a monitored service.
+type Anomaly struct {
+
+	// The unique identifier of the anomaly episode.
+	//
+	// This member is required.
+	AnomalyId *string
+
+	// The monitored service the anomaly was detected on.
+	//
+	// This member is required.
+	Service *string
+
+	// The kind of telemetry signal the anomaly was detected in.
+	//
+	// This member is required.
+	SignalType AnomalySignalType
+
+	// The analyzer-specific classification of what kind of anomaly this is.
+	AnomalyType *string
+
+	// Cloud provider from the topology node identity (e.g. "aws", "azure").
+	CloudProvider *string
+
+	// A human-readable description of the detected behavior. Sensitive customer
+	// content.
+	Description *string
+
+	// Arbitrary key-value details. Nested values are flattened to strings. Sensitive
+	// customer content.
+	Details map[string]string
+
+	// Up to 100 timestamped per-occurrence samples.
+	EvidenceSamples []Evidence
+
+	// Timestamp of the first occurrence in this episode, serialized as epoch seconds.
+	FirstSeenAt *time.Time
+
+	// Timestamp of the most recent occurrence in this episode, serialized as epoch
+	// seconds.
+	LastSeenAt *time.Time
+
+	// Topology graph node ID resolved at write time. Absent when the topology
+	// resolver could not match the service to a graph node.
+	NodeId *string
+
+	// Whether the node is a service, a resource, or a remote service.
+	NodeType NodeType
+
+	// Total occurrences merged into this anomaly episode.
+	OccurrenceCount *int32
+
+	// The severity of the anomaly as most recently evaluated.
+	Severity Severity
+
+	// Account that produced the signal (may differ from owner for centralized
+	// monitoring).
+	SourceAccountId *string
+
+	// Region where the source signal was produced.
+	SourceRegion *string
+
+	// Short human-readable label assigned by the analyzer. Sensitive customer content.
+	Title *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Anomaly) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Anomaly)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Anomaly) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AnomalyId != nil {
+		s.WriteString(schemas.Anomaly_anomalyId, *v.AnomalyId)
+	}
+	if v.AnomalyType != nil {
+		s.WriteString(schemas.Anomaly_anomalyType, *v.AnomalyType)
+	}
+	if v.CloudProvider != nil {
+		s.WriteString(schemas.Anomaly_cloudProvider, *v.CloudProvider)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.Anomaly_description, *v.Description)
+	}
+	if v.Details != nil {
+		serializeAnomalyDetails(s, schemas.Anomaly_details, v.Details)
+	}
+	if v.EvidenceSamples != nil {
+		serializeEvidenceList(s, schemas.Anomaly_evidenceSamples, v.EvidenceSamples)
+	}
+	if v.FirstSeenAt != nil {
+		s.WriteTime(schemas.Anomaly_firstSeenAt, *v.FirstSeenAt)
+	}
+	if v.LastSeenAt != nil {
+		s.WriteTime(schemas.Anomaly_lastSeenAt, *v.LastSeenAt)
+	}
+	if v.NodeId != nil {
+		s.WriteString(schemas.Anomaly_nodeId, *v.NodeId)
+	}
+	if v.NodeType != "" {
+		s.WriteString(schemas.Anomaly_nodeType, string(v.NodeType))
+	}
+	if v.OccurrenceCount != nil {
+		s.WriteInt32(schemas.Anomaly_occurrenceCount, *v.OccurrenceCount)
+	}
+	if v.Service != nil {
+		s.WriteString(schemas.Anomaly_service, *v.Service)
+	}
+	if v.Severity != "" {
+		s.WriteString(schemas.Anomaly_severity, string(v.Severity))
+	}
+	if v.SignalType != "" {
+		s.WriteString(schemas.Anomaly_signalType, string(v.SignalType))
+	}
+	if v.SourceAccountId != nil {
+		s.WriteString(schemas.Anomaly_sourceAccountId, *v.SourceAccountId)
+	}
+	if v.SourceRegion != nil {
+		s.WriteString(schemas.Anomaly_sourceRegion, *v.SourceRegion)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.Anomaly_title, *v.Title)
+	}
+}
+func (v *Anomaly) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Anomaly, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Anomaly_anomalyId:
+			v.AnomalyId = new(string)
+			return d.ReadString(schemas.Anomaly_anomalyId, v.AnomalyId)
+		case schemas.Anomaly_anomalyType:
+			v.AnomalyType = new(string)
+			return d.ReadString(schemas.Anomaly_anomalyType, v.AnomalyType)
+		case schemas.Anomaly_cloudProvider:
+			v.CloudProvider = new(string)
+			return d.ReadString(schemas.Anomaly_cloudProvider, v.CloudProvider)
+		case schemas.Anomaly_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.Anomaly_description, v.Description)
+		case schemas.Anomaly_details:
+			return deserializeAnomalyDetails(d, schemas.Anomaly_details, &v.Details)
+		case schemas.Anomaly_evidenceSamples:
+			return deserializeEvidenceList(d, schemas.Anomaly_evidenceSamples, &v.EvidenceSamples)
+		case schemas.Anomaly_firstSeenAt:
+			v.FirstSeenAt = new(time.Time)
+			return d.ReadTime(schemas.Anomaly_firstSeenAt, v.FirstSeenAt)
+		case schemas.Anomaly_lastSeenAt:
+			v.LastSeenAt = new(time.Time)
+			return d.ReadTime(schemas.Anomaly_lastSeenAt, v.LastSeenAt)
+		case schemas.Anomaly_nodeId:
+			v.NodeId = new(string)
+			return d.ReadString(schemas.Anomaly_nodeId, v.NodeId)
+		case schemas.Anomaly_nodeType:
+			var ev string
+			if err := d.ReadString(schemas.Anomaly_nodeType, &ev); err != nil {
+				return err
+			}
+			v.NodeType = NodeType(ev)
+			return nil
+		case schemas.Anomaly_occurrenceCount:
+			v.OccurrenceCount = new(int32)
+			return d.ReadInt32(schemas.Anomaly_occurrenceCount, v.OccurrenceCount)
+		case schemas.Anomaly_service:
+			v.Service = new(string)
+			return d.ReadString(schemas.Anomaly_service, v.Service)
+		case schemas.Anomaly_severity:
+			var ev string
+			if err := d.ReadString(schemas.Anomaly_severity, &ev); err != nil {
+				return err
+			}
+			v.Severity = Severity(ev)
+			return nil
+		case schemas.Anomaly_signalType:
+			var ev string
+			if err := d.ReadString(schemas.Anomaly_signalType, &ev); err != nil {
+				return err
+			}
+			v.SignalType = AnomalySignalType(ev)
+			return nil
+		case schemas.Anomaly_sourceAccountId:
+			v.SourceAccountId = new(string)
+			return d.ReadString(schemas.Anomaly_sourceAccountId, v.SourceAccountId)
+		case schemas.Anomaly_sourceRegion:
+			v.SourceRegion = new(string)
+			return d.ReadString(schemas.Anomaly_sourceRegion, v.SourceRegion)
+		case schemas.Anomaly_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.Anomaly_title, v.Title)
 		}
 		return nil
 	})
@@ -1284,6 +1650,65 @@ func (v *ApiKeyCredential) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ApiKeyCredential_apiKeyValue:
 			v.ApiKeyValue = new(string)
 			return d.ReadString(schemas.ApiKeyCredential_apiKeyValue, v.ApiKeyValue)
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// One automatic-investigation entry: the integration that investigates
+// observations, and the lowest severity it investigates. An entry covers the
+// entire account.
+type AutoInvestigationEntry struct {
+
+	// The ARN of an active AWS DevOps Agent integration in the account and Region of
+	// the configuration. At most 1011 characters, the AWS-wide ARN limit.
+	//
+	// This member is required.
+	IntegrationArn *string
+
+	// The lowest observation severity that starts an investigation. An investigation
+	// starts only for an observation whose severity, ranked LOW below MEDIUM below
+	// HIGH, is at or above this value. In a PutIntelligenceConfiguration request, an
+	// entry for the stored entry's integration sent without this member keeps the
+	// stored value. A new entry, or an entry for another integration, sent without it
+	// gets HIGH, so only HIGH observations start an investigation.
+	// GetIntelligenceConfiguration and the PutIntelligenceConfiguration output always
+	// show the value in effect, HIGH for an entry stored without one.
+	MinimumSeverity ObservationSeverity
+
+	noSmithyDocumentSerde
+}
+
+func (v *AutoInvestigationEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutoInvestigationEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutoInvestigationEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IntegrationArn != nil {
+		s.WriteString(schemas.AutoInvestigationEntry_integrationArn, *v.IntegrationArn)
+	}
+	if v.MinimumSeverity != "" {
+		s.WriteString(schemas.AutoInvestigationEntry_minimumSeverity, string(v.MinimumSeverity))
+	}
+}
+func (v *AutoInvestigationEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutoInvestigationEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutoInvestigationEntry_integrationArn:
+			v.IntegrationArn = new(string)
+			return d.ReadString(schemas.AutoInvestigationEntry_integrationArn, v.IntegrationArn)
+		case schemas.AutoInvestigationEntry_minimumSeverity:
+			var ev string
+			if err := d.ReadString(schemas.AutoInvestigationEntry_minimumSeverity, &ev); err != nil {
+				return err
+			}
+			v.MinimumSeverity = ObservationSeverity(ev)
+			return nil
 		}
 		return nil
 	})
@@ -1355,6 +1780,318 @@ func (v *AwsCredentials) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Progress of the AgentCore batch evaluation for a hosted run.
+type BatchEvaluationProgress struct {
+
+	// The ARN of the AgentCore batch evaluation that runs the hosted run. Absent
+	// until AgentCore accepts the start of the hosted run.
+	BatchEvaluationArn *string
+
+	// The number of sessions that have completed.
+	SessionsCompleted *int32
+
+	// The number of sessions that failed.
+	SessionsFailed *int32
+
+	// The number of sessions the batch evaluation ignored.
+	SessionsIgnored *int32
+
+	// The number of sessions in progress.
+	SessionsInProgress *int32
+
+	// The total number of sessions in the batch evaluation.
+	TotalSessions *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *BatchEvaluationProgress) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BatchEvaluationProgress)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BatchEvaluationProgress) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BatchEvaluationArn != nil {
+		s.WriteString(schemas.BatchEvaluationProgress_batchEvaluationArn, *v.BatchEvaluationArn)
+	}
+	if v.SessionsCompleted != nil {
+		s.WriteInt32(schemas.BatchEvaluationProgress_sessionsCompleted, *v.SessionsCompleted)
+	}
+	if v.SessionsFailed != nil {
+		s.WriteInt32(schemas.BatchEvaluationProgress_sessionsFailed, *v.SessionsFailed)
+	}
+	if v.SessionsIgnored != nil {
+		s.WriteInt32(schemas.BatchEvaluationProgress_sessionsIgnored, *v.SessionsIgnored)
+	}
+	if v.SessionsInProgress != nil {
+		s.WriteInt32(schemas.BatchEvaluationProgress_sessionsInProgress, *v.SessionsInProgress)
+	}
+	if v.TotalSessions != nil {
+		s.WriteInt32(schemas.BatchEvaluationProgress_totalSessions, *v.TotalSessions)
+	}
+}
+func (v *BatchEvaluationProgress) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BatchEvaluationProgress, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BatchEvaluationProgress_batchEvaluationArn:
+			v.BatchEvaluationArn = new(string)
+			return d.ReadString(schemas.BatchEvaluationProgress_batchEvaluationArn, v.BatchEvaluationArn)
+		case schemas.BatchEvaluationProgress_sessionsCompleted:
+			v.SessionsCompleted = new(int32)
+			return d.ReadInt32(schemas.BatchEvaluationProgress_sessionsCompleted, v.SessionsCompleted)
+		case schemas.BatchEvaluationProgress_sessionsFailed:
+			v.SessionsFailed = new(int32)
+			return d.ReadInt32(schemas.BatchEvaluationProgress_sessionsFailed, v.SessionsFailed)
+		case schemas.BatchEvaluationProgress_sessionsIgnored:
+			v.SessionsIgnored = new(int32)
+			return d.ReadInt32(schemas.BatchEvaluationProgress_sessionsIgnored, v.SessionsIgnored)
+		case schemas.BatchEvaluationProgress_sessionsInProgress:
+			v.SessionsInProgress = new(int32)
+			return d.ReadInt32(schemas.BatchEvaluationProgress_sessionsInProgress, v.SessionsInProgress)
+		case schemas.BatchEvaluationProgress_totalSessions:
+			v.TotalSessions = new(int32)
+			return d.ReadInt32(schemas.BatchEvaluationProgress_totalSessions, v.TotalSessions)
+		}
+		return nil
+	})
+}
+
+// A condition a case must meet to pass.
+//
+// The following types satisfy this interface:
+//
+//	CaseCriterionMemberEvaluator
+type CaseCriterion interface {
+	isCaseCriterion()
+}
+
+// A condition on the case's result for one of the run's evaluators.
+type CaseCriterionMemberEvaluator struct {
+	Value EvaluatorCriterion
+
+	noSmithyDocumentSerde
+}
+
+func (*CaseCriterionMemberEvaluator) isCaseCriterion() {}
+func (v *CaseCriterionMemberEvaluator) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CaseCriterion_evaluator)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *CaseCriterionMemberEvaluator) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// One evaluator's result for a case: a score or label, or an error.
+type CaseEvaluatorResult struct {
+
+	// The ID of the evaluator that produced this result. Must be one of the run's
+	// evaluators.
+	//
+	// This member is required.
+	EvaluatorId *string
+
+	// The error, when the evaluator produced no result for the case. Cannot be set
+	// together with score or label.
+	Error *ScoringError
+
+	// The evaluator's explanation of the result. Truncated above 4 KB, in which case
+	// explanationTruncated is true.
+	Explanation *string
+
+	// Whether explanation was truncated.
+	ExplanationTruncated *bool
+
+	// The categorical label the evaluator assigned to the case.
+	Label *string
+
+	// The numeric score, a finite number from -1e9 to 1e9. The service keeps up to 12
+	// decimal places.
+	Score *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *CaseEvaluatorResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CaseEvaluatorResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CaseEvaluatorResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Error != nil {
+		s.WriteStruct(schemas.CaseEvaluatorResult_error)
+		v.Error.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EvaluatorId != nil {
+		s.WriteString(schemas.CaseEvaluatorResult_evaluatorId, *v.EvaluatorId)
+	}
+	if v.Explanation != nil {
+		s.WriteString(schemas.CaseEvaluatorResult_explanation, *v.Explanation)
+	}
+	if v.ExplanationTruncated != nil {
+		s.WriteBool(schemas.CaseEvaluatorResult_explanationTruncated, *v.ExplanationTruncated)
+	}
+	if v.Label != nil {
+		s.WriteString(schemas.CaseEvaluatorResult_label, *v.Label)
+	}
+	if v.Score != nil {
+		s.WriteFloat64(schemas.CaseEvaluatorResult_score, *v.Score)
+	}
+}
+func (v *CaseEvaluatorResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CaseEvaluatorResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CaseEvaluatorResult_error:
+			v.Error = &ScoringError{}
+			return v.Error.Deserialize(d)
+		case schemas.CaseEvaluatorResult_evaluatorId:
+			v.EvaluatorId = new(string)
+			return d.ReadString(schemas.CaseEvaluatorResult_evaluatorId, v.EvaluatorId)
+		case schemas.CaseEvaluatorResult_explanation:
+			v.Explanation = new(string)
+			return d.ReadString(schemas.CaseEvaluatorResult_explanation, v.Explanation)
+		case schemas.CaseEvaluatorResult_explanationTruncated:
+			v.ExplanationTruncated = new(bool)
+			return d.ReadBool(schemas.CaseEvaluatorResult_explanationTruncated, v.ExplanationTruncated)
+		case schemas.CaseEvaluatorResult_label:
+			v.Label = new(string)
+			return d.ReadString(schemas.CaseEvaluatorResult_label, v.Label)
+		case schemas.CaseEvaluatorResult_score:
+			v.Score = new(float64)
+			return d.ReadFloat64(schemas.CaseEvaluatorResult_score, v.Score)
+		}
+		return nil
+	})
+}
+
+// One turn of a case: an input sent to the target and the target's response.
+// Turns are ordered by their position in the list.
+type CaseTurn struct {
+
+	// The input sent to the target for the turn. Truncated above 16 KB (UTF-8) in the
+	// case record, and then listed in truncated.
+	Input *string
+
+	// The target's response to the turn. Truncated above 16 KB (UTF-8) in the case
+	// record.
+	Output *string
+
+	// The trace ID of the turn. Required on every turn of a COMPLETED case. A case
+	// that didn't complete may end in turns without a trace ID, such as turns that
+	// weren't run; every turn before them must have one.
+	TraceId *string
+
+	// The fields that were truncated. List the fields shortened before sending; the
+	// service adds the fields it truncates.
+	Truncated []TruncatedField
+
+	noSmithyDocumentSerde
+}
+
+func (v *CaseTurn) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CaseTurn)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CaseTurn) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Input != nil {
+		s.WriteString(schemas.CaseTurn_input, *v.Input)
+	}
+	if v.Output != nil {
+		s.WriteString(schemas.CaseTurn_output, *v.Output)
+	}
+	if v.TraceId != nil {
+		s.WriteString(schemas.CaseTurn_traceId, *v.TraceId)
+	}
+	if v.Truncated != nil {
+		serializeTruncatedFieldList(s, schemas.CaseTurn_truncated, v.Truncated)
+	}
+}
+func (v *CaseTurn) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CaseTurn, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CaseTurn_input:
+			v.Input = new(string)
+			return d.ReadString(schemas.CaseTurn_input, v.Input)
+		case schemas.CaseTurn_output:
+			v.Output = new(string)
+			return d.ReadString(schemas.CaseTurn_output, v.Output)
+		case schemas.CaseTurn_traceId:
+			v.TraceId = new(string)
+			return d.ReadString(schemas.CaseTurn_traceId, v.TraceId)
+		case schemas.CaseTurn_truncated:
+			return deserializeTruncatedFieldList(d, schemas.CaseTurn_truncated, &v.Truncated)
+		}
+		return nil
+	})
+}
+
+// The result of writing one case with PutExperimentRunResults.
+type CaseWriteResult struct {
+
+	// The ID of the case that was written.
+	//
+	// This member is required.
+	CaseId *string
+
+	// The status of the case, derived from its scores and the run's rule, if the run
+	// has one.
+	//
+	// This member is required.
+	Status CaseStatus
+
+	// The reason for the status. Present only for statuses that have a reason.
+	StatusReason CaseStatusReason
+
+	noSmithyDocumentSerde
+}
+
+func (v *CaseWriteResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CaseWriteResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CaseWriteResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CaseId != nil {
+		s.WriteString(schemas.CaseWriteResult_caseId, *v.CaseId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CaseWriteResult_status, string(v.Status))
+	}
+	if v.StatusReason != "" {
+		s.WriteString(schemas.CaseWriteResult_statusReason, string(v.StatusReason))
+	}
+}
+func (v *CaseWriteResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CaseWriteResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CaseWriteResult_caseId:
+			v.CaseId = new(string)
+			return d.ReadString(schemas.CaseWriteResult_caseId, v.CaseId)
+		case schemas.CaseWriteResult_status:
+			var ev string
+			if err := d.ReadString(schemas.CaseWriteResult_status, &ev); err != nil {
+				return err
+			}
+			v.Status = CaseStatus(ev)
+			return nil
+		case schemas.CaseWriteResult_statusReason:
+			var ev string
+			if err := d.ReadString(schemas.CaseWriteResult_statusReason, &ev); err != nil {
+				return err
+			}
+			v.StatusReason = CaseStatusReason(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Counts of contributors currently breaching each severity threshold.
 type ContributorSummary struct {
 
@@ -1395,6 +2132,167 @@ func (v *ContributorSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// How much worse than the control a metric may be, or how much better it must be.
+type ControlBound struct {
+
+	// The least acceptable change, where positive is always better. For example,
+	// -0.02 allows at most 0.02 worse, 0 requires no worse, and 0.01 requires at least
+	// 0.01 better.
+	//
+	// This member is required.
+	MinDelta *float64
+
+	// Whether minDelta is an absolute change or a change relative to the control's
+	// value.
+	//
+	// This member is required.
+	Mode DeltaMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *ControlBound) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ControlBound)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ControlBound) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MinDelta != nil {
+		s.WriteFloat64(schemas.ControlBound_minDelta, *v.MinDelta)
+	}
+	if v.Mode != "" {
+		s.WriteString(schemas.ControlBound_mode, string(v.Mode))
+	}
+}
+func (v *ControlBound) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ControlBound, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ControlBound_minDelta:
+			v.MinDelta = new(float64)
+			return d.ReadFloat64(schemas.ControlBound_minDelta, v.MinDelta)
+		case schemas.ControlBound_mode:
+			var ev string
+			if err := d.ReadString(schemas.ControlBound_mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = DeltaMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// What a run is compared against. Specify exactly one.
+//
+// The following types satisfy this interface:
+//
+//	ControlSourceMemberLatestPassed
+//	ControlSourceMemberRunId
+//	ControlSourceMemberTarget
+type ControlSource interface {
+	isControlSource()
+}
+
+// Uses the newest earlier run of this experiment with verdict PASSED that matches
+// this run: the same dataset at the same dataset version (a run with no version
+// matches only a run with no version), and the same set of evaluator IDs, in any
+// order. Resolved when the run starts, with the endpointArn filter when given.
+// Fails with CONTROL_RUN_NOT_FOUND if there is none.
+type ControlSourceMemberLatestPassed struct {
+	Value LatestPassedFilter
+
+	noSmithyDocumentSerde
+}
+
+func (*ControlSourceMemberLatestPassed) isControlSource() {}
+func (v *ControlSourceMemberLatestPassed) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ControlSource_latestPassed)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ControlSourceMemberLatestPassed) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The ID of an earlier run of this experiment. The run must be COMPLETED, must
+// not be a CONTROL run, and must match this run: the same dataset at the same
+// dataset version (a run with no version matches only a run with no version), and
+// the same set of evaluator IDs, in any order. Fails with CONTROL_RUN_INVALID
+// otherwise, naming what differs: the dataset version expected and found, or the
+// evaluators the control is missing or has in extra.
+type ControlSourceMemberRunId struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*ControlSourceMemberRunId) isControlSource() {}
+func (v *ControlSourceMemberRunId) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.ControlSource_runId, v.Value)
+}
+func (v *ControlSourceMemberRunId) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.ControlSource_runId, &v.Value)
+}
+
+// A version of the experiment's target to run alongside the run as a live
+// control. Hosted runs only. Must be the same kind as the experiment's target
+// (TARGET_MISMATCH); not supported on reported runs (CONTROL_TARGET_UNSUPPORTED).
+type ControlSourceMemberTarget struct {
+	Value TargetConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*ControlSourceMemberTarget) isControlSource() {}
+func (v *ControlSourceMemberTarget) Serialize(s smithy.ShapeSerializer) {
+	serializeTargetConfig(s, schemas.ControlSource_target, v.Value)
+}
+func (v *ControlSourceMemberTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeTargetConfig(d, schemas.ControlSource_target, &v.Value)
+}
+
+// A label for what was tried, for a custom target.
+type CustomTarget struct {
+
+	// A free-form description of where or how the custom target was invoked, for
+	// example a URL or a prompt name.
+	Endpoint *string
+
+	// A label for the version that was tried, for example "sonnet-5.5 + prompt-v3".
+	Version *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CustomTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CustomTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CustomTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Endpoint != nil {
+		s.WriteString(schemas.CustomTarget_endpoint, *v.Endpoint)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.CustomTarget_version, *v.Version)
+	}
+}
+func (v *CustomTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CustomTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CustomTarget_endpoint:
+			v.Endpoint = new(string)
+			return d.ReadString(schemas.CustomTarget_endpoint, v.Endpoint)
+		case schemas.CustomTarget_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.CustomTarget_version, v.Version)
+		}
+		return nil
+	})
+}
+
 // One requested scope: an explicit list of actions for one service. All actions
 // in an entry share one service prefix. The same service may appear in more than
 // one entry.
@@ -1425,6 +2323,113 @@ func (v *DataAccessTarget) Deserialize(d smithy.ShapeDeserializer) error {
 		switch s {
 		case schemas.DataAccessTarget_actions:
 			return deserializeDataAccessActionList(d, schemas.DataAccessTarget_actions, &v.Actions)
+		}
+		return nil
+	})
+}
+
+// Configuration for a DATASET experiment, whose runs test the target against a
+// dataset's cases. Each run specifies the dataset it tests.
+type DatasetExperimentConfig struct {
+
+	// The ARN of the IAM role that the service assumes to perform hosted runs and
+	// write run records.
+	//
+	// This member is required.
+	ExecutionRoleArn *string
+
+	// The name of a Standard-class log group in the caller's account for run results.
+	// Each run writes to its own log stream in it.
+	//
+	// This member is required.
+	ResultsLogGroup *string
+
+	// Whether to collect statistics from the agent's spans after each run ends. When
+	// true, the service collects them for the run's cases (models, tools, calls,
+	// tokens, latency, and failures) and includes them on the run as traceStats. When
+	// absent or false, runs have no trace stats.
+	//
+	// When true, the execution role needs telemetry query permissions, and the
+	// queries are billed to the caller's account. The service verifies the role's
+	// access when this is set: the call fails with TRACE_STATS_ACCESS_DENIED if access
+	// is denied, with TRACE_STATS_CHECK_FAILED if the check fails for another reason,
+	// and with TRACE_STATS_UNAVAILABLE where trace stats are not yet available.
+	CollectTraceStats *bool
+
+	// The log groups that contain the target's spans, if they are not in aws/spans. 1
+	// to 10 log groups.
+	TraceLogGroups []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DatasetExperimentConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DatasetExperimentConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DatasetExperimentConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CollectTraceStats != nil {
+		s.WriteBool(schemas.DatasetExperimentConfig_collectTraceStats, *v.CollectTraceStats)
+	}
+	if v.ExecutionRoleArn != nil {
+		s.WriteString(schemas.DatasetExperimentConfig_executionRoleArn, *v.ExecutionRoleArn)
+	}
+	if v.ResultsLogGroup != nil {
+		s.WriteString(schemas.DatasetExperimentConfig_resultsLogGroup, *v.ResultsLogGroup)
+	}
+	if v.TraceLogGroups != nil {
+		serializeTraceLogGroupList(s, schemas.DatasetExperimentConfig_traceLogGroups, v.TraceLogGroups)
+	}
+}
+func (v *DatasetExperimentConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DatasetExperimentConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DatasetExperimentConfig_collectTraceStats:
+			v.CollectTraceStats = new(bool)
+			return d.ReadBool(schemas.DatasetExperimentConfig_collectTraceStats, v.CollectTraceStats)
+		case schemas.DatasetExperimentConfig_executionRoleArn:
+			v.ExecutionRoleArn = new(string)
+			return d.ReadString(schemas.DatasetExperimentConfig_executionRoleArn, v.ExecutionRoleArn)
+		case schemas.DatasetExperimentConfig_resultsLogGroup:
+			v.ResultsLogGroup = new(string)
+			return d.ReadString(schemas.DatasetExperimentConfig_resultsLogGroup, v.ResultsLogGroup)
+		case schemas.DatasetExperimentConfig_traceLogGroups:
+			return deserializeTraceLogGroupList(d, schemas.DatasetExperimentConfig_traceLogGroups, &v.TraceLogGroups)
+		}
+		return nil
+	})
+}
+
+// The dataset integration role in an organization member account.
+type DatasetIntegrationRole struct {
+
+	// The ARN of the dataset integration role in the target account.
+	//
+	// This member is required.
+	Arn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DatasetIntegrationRole) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DatasetIntegrationRole)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DatasetIntegrationRole) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.DatasetIntegrationRole_arn, *v.Arn)
+	}
+}
+func (v *DatasetIntegrationRole) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DatasetIntegrationRole, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DatasetIntegrationRole_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.DatasetIntegrationRole_arn, v.Arn)
 		}
 		return nil
 	})
@@ -2148,6 +3153,2173 @@ func (v *EncryptionConfiguration) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
+// A check's count for one evaluator.
+type EvaluatorCount struct {
+
+	// For regressedScores, the number of cases the target scored worse than the
+	// control on this evaluator.
+	//
+	// This member is required.
+	Count *int32
+
+	// The ID of the evaluator.
+	//
+	// This member is required.
+	EvaluatorId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EvaluatorCount) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvaluatorCount)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EvaluatorCount) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Count != nil {
+		s.WriteInt32(schemas.EvaluatorCount_count, *v.Count)
+	}
+	if v.EvaluatorId != nil {
+		s.WriteString(schemas.EvaluatorCount_evaluatorId, *v.EvaluatorId)
+	}
+}
+func (v *EvaluatorCount) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EvaluatorCount, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EvaluatorCount_count:
+			v.Count = new(int32)
+			return d.ReadInt32(schemas.EvaluatorCount_count, v.Count)
+		case schemas.EvaluatorCount_evaluatorId:
+			v.EvaluatorId = new(string)
+			return d.ReadString(schemas.EvaluatorCount_evaluatorId, v.EvaluatorId)
+		}
+		return nil
+	})
+}
+
+// A condition that a case meets when its score for the evaluator is at least
+// minScore, at most maxScore, or its label is one of passLabels.
+type EvaluatorCriterion struct {
+
+	// The ID of the evaluator to check. Must be one of the run's evaluators.
+	//
+	// This member is required.
+	EvaluatorId *string
+
+	// The minimum score, the maximum score or the passing labels for the evaluator.
+	//
+	// This member is required.
+	Threshold RuleThreshold
+
+	noSmithyDocumentSerde
+}
+
+func (v *EvaluatorCriterion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvaluatorCriterion)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EvaluatorCriterion) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EvaluatorId != nil {
+		s.WriteString(schemas.EvaluatorCriterion_evaluatorId, *v.EvaluatorId)
+	}
+	if v.Threshold != nil {
+		serializeRuleThreshold(s, schemas.EvaluatorCriterion_threshold, v.Threshold)
+	}
+}
+func (v *EvaluatorCriterion) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EvaluatorCriterion, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EvaluatorCriterion_evaluatorId:
+			v.EvaluatorId = new(string)
+			return d.ReadString(schemas.EvaluatorCriterion_evaluatorId, v.EvaluatorId)
+		case schemas.EvaluatorCriterion_threshold:
+			return deserializeRuleThreshold(d, schemas.EvaluatorCriterion_threshold, &v.Threshold)
+		}
+		return nil
+	})
+}
+
+// Statistics for one of the run's evaluators across the run's cases.
+type EvaluatorMetric struct {
+
+	// The ID of the evaluator.
+	//
+	// This member is required.
+	EvaluatorId *string
+
+	// The average score across the scored cases, for a numeric evaluator.
+	Average *float64
+
+	// The number of cases with each label, for a categorical evaluator.
+	LabelCounts map[string]int32
+
+	// The highest score across the scored cases, for a numeric evaluator.
+	Max *float64
+
+	// The lowest score across the scored cases, for a numeric evaluator.
+	Min *float64
+
+	// The number of cases that met the rule's criterion for this evaluator. Runs with
+	// a rule only.
+	PassedCount *int32
+
+	// The number of cases the evaluator scored.
+	ScoredCount *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *EvaluatorMetric) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvaluatorMetric)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EvaluatorMetric) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Average != nil {
+		s.WriteFloat64(schemas.EvaluatorMetric_average, *v.Average)
+	}
+	if v.EvaluatorId != nil {
+		s.WriteString(schemas.EvaluatorMetric_evaluatorId, *v.EvaluatorId)
+	}
+	if v.LabelCounts != nil {
+		serializeLabelCountMap(s, schemas.EvaluatorMetric_labelCounts, v.LabelCounts)
+	}
+	if v.Max != nil {
+		s.WriteFloat64(schemas.EvaluatorMetric_max, *v.Max)
+	}
+	if v.Min != nil {
+		s.WriteFloat64(schemas.EvaluatorMetric_min, *v.Min)
+	}
+	if v.PassedCount != nil {
+		s.WriteInt32(schemas.EvaluatorMetric_passedCount, *v.PassedCount)
+	}
+	if v.ScoredCount != nil {
+		s.WriteInt32(schemas.EvaluatorMetric_scoredCount, *v.ScoredCount)
+	}
+}
+func (v *EvaluatorMetric) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EvaluatorMetric, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EvaluatorMetric_average:
+			v.Average = new(float64)
+			return d.ReadFloat64(schemas.EvaluatorMetric_average, v.Average)
+		case schemas.EvaluatorMetric_evaluatorId:
+			v.EvaluatorId = new(string)
+			return d.ReadString(schemas.EvaluatorMetric_evaluatorId, v.EvaluatorId)
+		case schemas.EvaluatorMetric_labelCounts:
+			return deserializeLabelCountMap(d, schemas.EvaluatorMetric_labelCounts, &v.LabelCounts)
+		case schemas.EvaluatorMetric_max:
+			v.Max = new(float64)
+			return d.ReadFloat64(schemas.EvaluatorMetric_max, v.Max)
+		case schemas.EvaluatorMetric_min:
+			v.Min = new(float64)
+			return d.ReadFloat64(schemas.EvaluatorMetric_min, v.Min)
+		case schemas.EvaluatorMetric_passedCount:
+			v.PassedCount = new(int32)
+			return d.ReadInt32(schemas.EvaluatorMetric_passedCount, v.PassedCount)
+		case schemas.EvaluatorMetric_scoredCount:
+			v.ScoredCount = new(int32)
+			return d.ReadInt32(schemas.EvaluatorMetric_scoredCount, v.ScoredCount)
+		}
+		return nil
+	})
+}
+
+// A reference to one of the run's evaluators.
+type EvaluatorRef struct {
+
+	// The ID of the evaluator. Must be one of the run's evaluators.
+	//
+	// This member is required.
+	EvaluatorId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EvaluatorRef) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvaluatorRef)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EvaluatorRef) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EvaluatorId != nil {
+		s.WriteString(schemas.EvaluatorRef_evaluatorId, *v.EvaluatorId)
+	}
+}
+func (v *EvaluatorRef) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EvaluatorRef, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EvaluatorRef_evaluatorId:
+			v.EvaluatorId = new(string)
+			return d.ReadString(schemas.EvaluatorRef_evaluatorId, v.EvaluatorId)
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// A single per-occurrence evidence sample retained for an anomaly episode.
+// Sensitive customer content.
+type Evidence struct {
+
+	// The rule that raised this occurrence. May differ between occurrences in the
+	// same episode.
+	Detector *string
+
+	// End of the window these figures cover.
+	EndedAt *time.Time
+
+	// What was measured in this window and how it compared to expectation.
+	Measurement *EvidenceMeasurement
+
+	// Contributors with excess beyond those listed in topContributors.
+	OmittedContributors *int32
+
+	// The trace sampling rate: the share of the service's calls that its raw spans
+	// kept, measured over the last hour against a view that counts every call. When
+	// source is "raw", this is the lowest share measured against any of the service's
+	// views. When source names a view, it is the share measured against that view.
+	// Absent when the view it is measured against (for raw evidence, every view of the
+	// service) counted too few calls in the last hour. Present only on trace evidence.
+	SampledFraction *float64
+
+	// Fields specific to the signal type.
+	SignalDetails EvidenceDetails
+
+	// What the figures were computed from.
+	Source *string
+
+	// Start of the window these figures cover.
+	StartedAt *time.Time
+
+	// Telemetry recorded in this window. May be absent on older occurrences even when
+	// the signal type produces samples, because the total retained per anomaly is
+	// bounded and the most recent occurrences are kept.
+	TelemetrySamples []TelemetrySample
+
+	// What accounted for the anomalous excess, by dimension.
+	TopContributors []TopContributor
+
+	noSmithyDocumentSerde
+}
+
+func (v *Evidence) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Evidence)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Evidence) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Detector != nil {
+		s.WriteString(schemas.Evidence_detector, *v.Detector)
+	}
+	if v.EndedAt != nil {
+		s.WriteTime(schemas.Evidence_endedAt, *v.EndedAt)
+	}
+	if v.Measurement != nil {
+		s.WriteStruct(schemas.Evidence_measurement)
+		v.Measurement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OmittedContributors != nil {
+		s.WriteInt32(schemas.Evidence_omittedContributors, *v.OmittedContributors)
+	}
+	if v.SampledFraction != nil {
+		s.WriteFloat64(schemas.Evidence_sampledFraction, *v.SampledFraction)
+	}
+	if v.SignalDetails != nil {
+		serializeEvidenceDetails(s, schemas.Evidence_signalDetails, v.SignalDetails)
+	}
+	if v.Source != nil {
+		s.WriteString(schemas.Evidence_source, *v.Source)
+	}
+	if v.StartedAt != nil {
+		s.WriteTime(schemas.Evidence_startedAt, *v.StartedAt)
+	}
+	if v.TelemetrySamples != nil {
+		serializeTelemetrySampleList(s, schemas.Evidence_telemetrySamples, v.TelemetrySamples)
+	}
+	if v.TopContributors != nil {
+		serializeTopContributorList(s, schemas.Evidence_topContributors, v.TopContributors)
+	}
+}
+func (v *Evidence) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Evidence, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Evidence_detector:
+			v.Detector = new(string)
+			return d.ReadString(schemas.Evidence_detector, v.Detector)
+		case schemas.Evidence_endedAt:
+			v.EndedAt = new(time.Time)
+			return d.ReadTime(schemas.Evidence_endedAt, v.EndedAt)
+		case schemas.Evidence_measurement:
+			v.Measurement = &EvidenceMeasurement{}
+			return v.Measurement.Deserialize(d)
+		case schemas.Evidence_omittedContributors:
+			v.OmittedContributors = new(int32)
+			return d.ReadInt32(schemas.Evidence_omittedContributors, v.OmittedContributors)
+		case schemas.Evidence_sampledFraction:
+			v.SampledFraction = new(float64)
+			return d.ReadFloat64(schemas.Evidence_sampledFraction, v.SampledFraction)
+		case schemas.Evidence_signalDetails:
+			return deserializeEvidenceDetails(d, schemas.Evidence_signalDetails, &v.SignalDetails)
+		case schemas.Evidence_source:
+			v.Source = new(string)
+			return d.ReadString(schemas.Evidence_source, v.Source)
+		case schemas.Evidence_startedAt:
+			v.StartedAt = new(time.Time)
+			return d.ReadTime(schemas.Evidence_startedAt, v.StartedAt)
+		case schemas.Evidence_telemetrySamples:
+			return deserializeTelemetrySampleList(d, schemas.Evidence_telemetrySamples, &v.TelemetrySamples)
+		case schemas.Evidence_topContributors:
+			return deserializeTopContributorList(d, schemas.Evidence_topContributors, &v.TopContributors)
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// Fields specific to the signal type an evidence window was recorded for.
+//
+// The following types satisfy this interface:
+//
+//	EvidenceDetailsMemberLog
+//	EvidenceDetailsMemberMetric
+//	EvidenceDetailsMemberTrace
+type EvidenceDetails interface {
+	isEvidenceDetails()
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// Fields specific to a log anomaly's evidence window.
+type EvidenceDetailsMemberLog struct {
+	Value LogEvidenceDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*EvidenceDetailsMemberLog) isEvidenceDetails() {}
+func (v *EvidenceDetailsMemberLog) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvidenceDetails_log)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EvidenceDetailsMemberLog) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// Fields specific to a metric anomaly's evidence window. At most one member is
+// present, matching the family of detector that raised the occurrence; a plain
+// deviation carries none of them and relies on measurement alone.
+type EvidenceDetailsMemberMetric struct {
+	Value MetricEvidenceDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*EvidenceDetailsMemberMetric) isEvidenceDetails() {}
+func (v *EvidenceDetailsMemberMetric) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvidenceDetails_metric)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EvidenceDetailsMemberMetric) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// Fields specific to a trace anomaly's evidence window.
+type EvidenceDetailsMemberTrace struct {
+	Value TraceEvidenceDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*EvidenceDetailsMemberTrace) isEvidenceDetails() {}
+func (v *EvidenceDetailsMemberTrace) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvidenceDetails_trace)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EvidenceDetailsMemberTrace) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// What was measured in an evidence window, and how it compared to the expectation
+// learned for it.
+type EvidenceMeasurement struct {
+
+	// True when the expectation came from a newly learned, still-thin baseline, so
+	// the comparison is less reliable than usual.
+	BaselineIsNew *bool
+
+	// The value observed in this window.
+	CurrentValue *float64
+
+	// Lower bound of the expected range. Absent when the detector produces a point
+	// prediction instead, or bounds only the other side.
+	ExpectedLower *float64
+
+	// Upper bound of the expected range. Absent when the detector produces a point
+	// prediction instead, or bounds only the other side.
+	ExpectedUpper *float64
+
+	// The point prediction. Absent when the detector produces a band instead.
+	ExpectedValue *float64
+
+	// Minutes the figures cover: the aggregation bucket width on most detectors, and
+	// the elapsed span of the episode so far on detectors that report running totals.
+	PeriodMinutes *int32
+
+	// What was measured. Absent on a metric anomaly, where the anomaly itself already
+	// names the metric.
+	Quantity *string
+
+	// How many units the figures were computed over — calls for an error rate, turns
+	// for a per-turn quantity, events for a log count, buckets for a volume drop. A
+	// rate alone cannot distinguish 5 failures in 20 calls from 5 in 20,000.
+	SampleCount *int32
+
+	// How the quantity was aggregated, as a CloudWatch statistic name — "Sum",
+	// "Average", "Maximum", "Minimum", "SampleCount" or a percentile. Absent when
+	// nothing aggregated the figure in CloudWatch's sense, as on a derived error rate
+	// or request rate.
+	Statistic *string
+
+	// The value the comparison had to cross for this detector to fire, in the same
+	// unit as currentValue. Distinct from expectedLower and expectedUpper, which
+	// describe the learned normal range: a detector can fire on a boundary it chose
+	// rather than on the edge of that range. Absent whenever the band itself was the
+	// boundary, which is every anomaly but a trace one today.
+	Threshold *float64
+
+	// Transform applied before comparison. Absent when the raw value was compared.
+	Transform *string
+
+	// Unit of currentValue, expectedValue, expectedLower and expectedUpper. On a
+	// metric anomaly this is the unit CloudWatch published the metric as, so it is
+	// absent when the metric was published without one, and on a counted statistic,
+	// which has no unit.
+	Unit *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EvidenceMeasurement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvidenceMeasurement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EvidenceMeasurement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BaselineIsNew != nil {
+		s.WriteBool(schemas.EvidenceMeasurement_baselineIsNew, *v.BaselineIsNew)
+	}
+	if v.CurrentValue != nil {
+		s.WriteFloat64(schemas.EvidenceMeasurement_currentValue, *v.CurrentValue)
+	}
+	if v.ExpectedLower != nil {
+		s.WriteFloat64(schemas.EvidenceMeasurement_expectedLower, *v.ExpectedLower)
+	}
+	if v.ExpectedUpper != nil {
+		s.WriteFloat64(schemas.EvidenceMeasurement_expectedUpper, *v.ExpectedUpper)
+	}
+	if v.ExpectedValue != nil {
+		s.WriteFloat64(schemas.EvidenceMeasurement_expectedValue, *v.ExpectedValue)
+	}
+	if v.PeriodMinutes != nil {
+		s.WriteInt32(schemas.EvidenceMeasurement_periodMinutes, *v.PeriodMinutes)
+	}
+	if v.Quantity != nil {
+		s.WriteString(schemas.EvidenceMeasurement_quantity, *v.Quantity)
+	}
+	if v.SampleCount != nil {
+		s.WriteInt32(schemas.EvidenceMeasurement_sampleCount, *v.SampleCount)
+	}
+	if v.Statistic != nil {
+		s.WriteString(schemas.EvidenceMeasurement_statistic, *v.Statistic)
+	}
+	if v.Threshold != nil {
+		s.WriteFloat64(schemas.EvidenceMeasurement_threshold, *v.Threshold)
+	}
+	if v.Transform != nil {
+		s.WriteString(schemas.EvidenceMeasurement_transform, *v.Transform)
+	}
+	if v.Unit != nil {
+		s.WriteString(schemas.EvidenceMeasurement_unit, *v.Unit)
+	}
+}
+func (v *EvidenceMeasurement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EvidenceMeasurement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EvidenceMeasurement_baselineIsNew:
+			v.BaselineIsNew = new(bool)
+			return d.ReadBool(schemas.EvidenceMeasurement_baselineIsNew, v.BaselineIsNew)
+		case schemas.EvidenceMeasurement_currentValue:
+			v.CurrentValue = new(float64)
+			return d.ReadFloat64(schemas.EvidenceMeasurement_currentValue, v.CurrentValue)
+		case schemas.EvidenceMeasurement_expectedLower:
+			v.ExpectedLower = new(float64)
+			return d.ReadFloat64(schemas.EvidenceMeasurement_expectedLower, v.ExpectedLower)
+		case schemas.EvidenceMeasurement_expectedUpper:
+			v.ExpectedUpper = new(float64)
+			return d.ReadFloat64(schemas.EvidenceMeasurement_expectedUpper, v.ExpectedUpper)
+		case schemas.EvidenceMeasurement_expectedValue:
+			v.ExpectedValue = new(float64)
+			return d.ReadFloat64(schemas.EvidenceMeasurement_expectedValue, v.ExpectedValue)
+		case schemas.EvidenceMeasurement_periodMinutes:
+			v.PeriodMinutes = new(int32)
+			return d.ReadInt32(schemas.EvidenceMeasurement_periodMinutes, v.PeriodMinutes)
+		case schemas.EvidenceMeasurement_quantity:
+			v.Quantity = new(string)
+			return d.ReadString(schemas.EvidenceMeasurement_quantity, v.Quantity)
+		case schemas.EvidenceMeasurement_sampleCount:
+			v.SampleCount = new(int32)
+			return d.ReadInt32(schemas.EvidenceMeasurement_sampleCount, v.SampleCount)
+		case schemas.EvidenceMeasurement_statistic:
+			v.Statistic = new(string)
+			return d.ReadString(schemas.EvidenceMeasurement_statistic, v.Statistic)
+		case schemas.EvidenceMeasurement_threshold:
+			v.Threshold = new(float64)
+			return d.ReadFloat64(schemas.EvidenceMeasurement_threshold, v.Threshold)
+		case schemas.EvidenceMeasurement_transform:
+			v.Transform = new(string)
+			return d.ReadString(schemas.EvidenceMeasurement_transform, v.Transform)
+		case schemas.EvidenceMeasurement_unit:
+			v.Unit = new(string)
+			return d.ReadString(schemas.EvidenceMeasurement_unit, v.Unit)
+		}
+		return nil
+	})
+}
+
+// The result of running and scoring one dataset case in a run, as reported with
+// PutExperimentRunResults.
+type ExperimentCaseResult struct {
+
+	// The ID of the dataset case. Each case can appear at most once in a request.
+	//
+	// This member is required.
+	CaseId *string
+
+	// The outcome of running the case against the target, before scoring.
+	//
+	// This member is required.
+	ExecutionStatus CaseExecutionStatus
+
+	// The evaluator results for the case, up to 20. Each entry refers to one of the
+	// run's evaluators.
+	Evaluators []CaseEvaluatorResult
+
+	// The ID of the session in which the target ran the case.
+	SessionId *string
+
+	// The reason for the execution status. Required when executionStatus is
+	// TARGET_ERROR or TIMED_OUT, optional for NOT_RUN, and absent for COMPLETED.
+	StatusReason CaseStatusReason
+
+	// The turns of the case, up to 50, in the order they ran.
+	Turns []CaseTurn
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExperimentCaseResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExperimentCaseResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExperimentCaseResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CaseId != nil {
+		s.WriteString(schemas.ExperimentCaseResult_caseId, *v.CaseId)
+	}
+	if v.Evaluators != nil {
+		serializeCaseEvaluatorResultList(s, schemas.ExperimentCaseResult_evaluators, v.Evaluators)
+	}
+	if v.ExecutionStatus != "" {
+		s.WriteString(schemas.ExperimentCaseResult_executionStatus, string(v.ExecutionStatus))
+	}
+	if v.SessionId != nil {
+		s.WriteString(schemas.ExperimentCaseResult_sessionId, *v.SessionId)
+	}
+	if v.StatusReason != "" {
+		s.WriteString(schemas.ExperimentCaseResult_statusReason, string(v.StatusReason))
+	}
+	if v.Turns != nil {
+		serializeCaseTurnList(s, schemas.ExperimentCaseResult_turns, v.Turns)
+	}
+}
+func (v *ExperimentCaseResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExperimentCaseResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExperimentCaseResult_caseId:
+			v.CaseId = new(string)
+			return d.ReadString(schemas.ExperimentCaseResult_caseId, v.CaseId)
+		case schemas.ExperimentCaseResult_evaluators:
+			return deserializeCaseEvaluatorResultList(d, schemas.ExperimentCaseResult_evaluators, &v.Evaluators)
+		case schemas.ExperimentCaseResult_executionStatus:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentCaseResult_executionStatus, &ev); err != nil {
+				return err
+			}
+			v.ExecutionStatus = CaseExecutionStatus(ev)
+			return nil
+		case schemas.ExperimentCaseResult_sessionId:
+			v.SessionId = new(string)
+			return d.ReadString(schemas.ExperimentCaseResult_sessionId, v.SessionId)
+		case schemas.ExperimentCaseResult_statusReason:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentCaseResult_statusReason, &ev); err != nil {
+				return err
+			}
+			v.StatusReason = CaseStatusReason(ev)
+			return nil
+		case schemas.ExperimentCaseResult_turns:
+			return deserializeCaseTurnList(d, schemas.ExperimentCaseResult_turns, &v.Turns)
+		}
+		return nil
+	})
+}
+
+// Case counts and rates for a run.
+//
+// Rates use casesTotal as the denominator once the run is COMPLETED, and
+// casesDone while it is RUNNING or STOPPING or when it is DID_NOT_FINISH. A rate
+// is absent when its denominator is 0.
+type ExperimentCaseSummary struct {
+
+	// The number of cases that have reached a final status.
+	CasesDone *int32
+
+	// The number of cases reported so far.
+	CasesReported *int32
+
+	// The total number of cases in the run.
+	CasesTotal *int32
+
+	// The number of cases with status COMPLETED.
+	Completed *int32
+
+	// The number of cases with status FAILED.
+	Failed *int32
+
+	// The number of cases with status NOT_RUN, including cases that were never
+	// reported.
+	NotRun *int32
+
+	// The number of cases with status NOT_SCORED.
+	NotScored *int32
+
+	// The share of cases with no score, from 0 to 1.
+	NotScoredRate *float64
+
+	// The share of cases that passed, from 0 to 1. Present only for runs with a rule.
+	PassRate *float64
+
+	// The number of cases with status PASSED.
+	Passed *int32
+
+	// The number of cases with status TARGET_ERROR.
+	TargetError *int32
+
+	// The number of cases with status TIMED_OUT.
+	TimedOut *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExperimentCaseSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExperimentCaseSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExperimentCaseSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CasesDone != nil {
+		s.WriteInt32(schemas.ExperimentCaseSummary_casesDone, *v.CasesDone)
+	}
+	if v.CasesReported != nil {
+		s.WriteInt32(schemas.ExperimentCaseSummary_casesReported, *v.CasesReported)
+	}
+	if v.CasesTotal != nil {
+		s.WriteInt32(schemas.ExperimentCaseSummary_casesTotal, *v.CasesTotal)
+	}
+	if v.Completed != nil {
+		s.WriteInt32(schemas.ExperimentCaseSummary_completed, *v.Completed)
+	}
+	if v.Failed != nil {
+		s.WriteInt32(schemas.ExperimentCaseSummary_failed, *v.Failed)
+	}
+	if v.NotRun != nil {
+		s.WriteInt32(schemas.ExperimentCaseSummary_notRun, *v.NotRun)
+	}
+	if v.NotScored != nil {
+		s.WriteInt32(schemas.ExperimentCaseSummary_notScored, *v.NotScored)
+	}
+	if v.NotScoredRate != nil {
+		s.WriteFloat64(schemas.ExperimentCaseSummary_notScoredRate, *v.NotScoredRate)
+	}
+	if v.PassRate != nil {
+		s.WriteFloat64(schemas.ExperimentCaseSummary_passRate, *v.PassRate)
+	}
+	if v.Passed != nil {
+		s.WriteInt32(schemas.ExperimentCaseSummary_passed, *v.Passed)
+	}
+	if v.TargetError != nil {
+		s.WriteInt32(schemas.ExperimentCaseSummary_targetError, *v.TargetError)
+	}
+	if v.TimedOut != nil {
+		s.WriteInt32(schemas.ExperimentCaseSummary_timedOut, *v.TimedOut)
+	}
+}
+func (v *ExperimentCaseSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExperimentCaseSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExperimentCaseSummary_casesDone:
+			v.CasesDone = new(int32)
+			return d.ReadInt32(schemas.ExperimentCaseSummary_casesDone, v.CasesDone)
+		case schemas.ExperimentCaseSummary_casesReported:
+			v.CasesReported = new(int32)
+			return d.ReadInt32(schemas.ExperimentCaseSummary_casesReported, v.CasesReported)
+		case schemas.ExperimentCaseSummary_casesTotal:
+			v.CasesTotal = new(int32)
+			return d.ReadInt32(schemas.ExperimentCaseSummary_casesTotal, v.CasesTotal)
+		case schemas.ExperimentCaseSummary_completed:
+			v.Completed = new(int32)
+			return d.ReadInt32(schemas.ExperimentCaseSummary_completed, v.Completed)
+		case schemas.ExperimentCaseSummary_failed:
+			v.Failed = new(int32)
+			return d.ReadInt32(schemas.ExperimentCaseSummary_failed, v.Failed)
+		case schemas.ExperimentCaseSummary_notRun:
+			v.NotRun = new(int32)
+			return d.ReadInt32(schemas.ExperimentCaseSummary_notRun, v.NotRun)
+		case schemas.ExperimentCaseSummary_notScored:
+			v.NotScored = new(int32)
+			return d.ReadInt32(schemas.ExperimentCaseSummary_notScored, v.NotScored)
+		case schemas.ExperimentCaseSummary_notScoredRate:
+			v.NotScoredRate = new(float64)
+			return d.ReadFloat64(schemas.ExperimentCaseSummary_notScoredRate, v.NotScoredRate)
+		case schemas.ExperimentCaseSummary_passRate:
+			v.PassRate = new(float64)
+			return d.ReadFloat64(schemas.ExperimentCaseSummary_passRate, v.PassRate)
+		case schemas.ExperimentCaseSummary_passed:
+			v.Passed = new(int32)
+			return d.ReadInt32(schemas.ExperimentCaseSummary_passed, v.Passed)
+		case schemas.ExperimentCaseSummary_targetError:
+			v.TargetError = new(int32)
+			return d.ReadInt32(schemas.ExperimentCaseSummary_targetError, v.TargetError)
+		case schemas.ExperimentCaseSummary_timedOut:
+			v.TimedOut = new(int32)
+			return d.ReadInt32(schemas.ExperimentCaseSummary_timedOut, v.TimedOut)
+		}
+		return nil
+	})
+}
+
+// The configuration for an experiment's type. Set exactly one member, matching
+// experimentType.
+//
+// The following types satisfy this interface:
+//
+//	ExperimentConfigMemberDataset
+type ExperimentConfig interface {
+	isExperimentConfig()
+}
+
+// The configuration of a DATASET experiment.
+type ExperimentConfigMemberDataset struct {
+	Value DatasetExperimentConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*ExperimentConfigMemberDataset) isExperimentConfig() {}
+func (v *ExperimentConfigMemberDataset) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExperimentConfig_dataset)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ExperimentConfigMemberDataset) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Detailed information about an experiment.
+type ExperimentDetails struct {
+
+	// The time when the experiment was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The ARN of the experiment.
+	//
+	// This member is required.
+	ExperimentArn *string
+
+	// The configuration for the experiment's type.
+	//
+	// This member is required.
+	ExperimentConfig ExperimentConfig
+
+	// The ID of the experiment.
+	//
+	// This member is required.
+	ExperimentId *string
+
+	// The type of the experiment.
+	//
+	// This member is required.
+	ExperimentType ExperimentType
+
+	// The number of runs of the experiment, including live control runs.
+	//
+	// This member is required.
+	RunCount *int32
+
+	// What the experiment tests.
+	//
+	// This member is required.
+	Target *ExperimentTarget
+
+	// The number of runs of the experiment, excluding live control runs, which share
+	// the number of their target run.
+	//
+	// This member is required.
+	TargetRunCount *int32
+
+	// The time when the experiment was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The ID of the run chosen as the experiment's baseline with UpdateExperiment.
+	// Always a COMPLETED target run, never a live control run. Absent when no baseline
+	// is set; deleting that run clears it.
+	BaselineRunId *string
+
+	// The description of the experiment.
+	Description *string
+
+	// The most recently started run, including its verdict when it has a rule.
+	LatestRun *ExperimentRunSummary
+
+	// The name of the experiment.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExperimentDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExperimentDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExperimentDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BaselineRunId != nil {
+		s.WriteString(schemas.ExperimentDetails_baselineRunId, *v.BaselineRunId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ExperimentDetails_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ExperimentDetails_description, *v.Description)
+	}
+	if v.ExperimentArn != nil {
+		s.WriteString(schemas.ExperimentDetails_experimentArn, *v.ExperimentArn)
+	}
+	if v.ExperimentConfig != nil {
+		serializeExperimentConfig(s, schemas.ExperimentDetails_experimentConfig, v.ExperimentConfig)
+	}
+	if v.ExperimentId != nil {
+		s.WriteString(schemas.ExperimentDetails_experimentId, *v.ExperimentId)
+	}
+	if v.ExperimentType != "" {
+		s.WriteString(schemas.ExperimentDetails_experimentType, string(v.ExperimentType))
+	}
+	if v.LatestRun != nil {
+		s.WriteStruct(schemas.ExperimentDetails_latestRun)
+		v.LatestRun.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ExperimentDetails_name, *v.Name)
+	}
+	if v.RunCount != nil {
+		s.WriteInt32(schemas.ExperimentDetails_runCount, *v.RunCount)
+	}
+	if v.Target != nil {
+		s.WriteStruct(schemas.ExperimentDetails_target)
+		v.Target.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TargetRunCount != nil {
+		s.WriteInt32(schemas.ExperimentDetails_targetRunCount, *v.TargetRunCount)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ExperimentDetails_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *ExperimentDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExperimentDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExperimentDetails_baselineRunId:
+			v.BaselineRunId = new(string)
+			return d.ReadString(schemas.ExperimentDetails_baselineRunId, v.BaselineRunId)
+		case schemas.ExperimentDetails_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ExperimentDetails_createdAt, v.CreatedAt)
+		case schemas.ExperimentDetails_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ExperimentDetails_description, v.Description)
+		case schemas.ExperimentDetails_experimentArn:
+			v.ExperimentArn = new(string)
+			return d.ReadString(schemas.ExperimentDetails_experimentArn, v.ExperimentArn)
+		case schemas.ExperimentDetails_experimentConfig:
+			return deserializeExperimentConfig(d, schemas.ExperimentDetails_experimentConfig, &v.ExperimentConfig)
+		case schemas.ExperimentDetails_experimentId:
+			v.ExperimentId = new(string)
+			return d.ReadString(schemas.ExperimentDetails_experimentId, v.ExperimentId)
+		case schemas.ExperimentDetails_experimentType:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentDetails_experimentType, &ev); err != nil {
+				return err
+			}
+			v.ExperimentType = ExperimentType(ev)
+			return nil
+		case schemas.ExperimentDetails_latestRun:
+			v.LatestRun = &ExperimentRunSummary{}
+			return v.LatestRun.Deserialize(d)
+		case schemas.ExperimentDetails_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ExperimentDetails_name, v.Name)
+		case schemas.ExperimentDetails_runCount:
+			v.RunCount = new(int32)
+			return d.ReadInt32(schemas.ExperimentDetails_runCount, v.RunCount)
+		case schemas.ExperimentDetails_target:
+			v.Target = &ExperimentTarget{}
+			return v.Target.Deserialize(d)
+		case schemas.ExperimentDetails_targetRunCount:
+			v.TargetRunCount = new(int32)
+			return d.ReadInt32(schemas.ExperimentDetails_targetRunCount, v.TargetRunCount)
+		case schemas.ExperimentDetails_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ExperimentDetails_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// An evaluator that a run is scored with.
+type ExperimentEvaluator struct {
+
+	// The ID of the evaluator, unique among the run's evaluators. The run's rule and
+	// case results refer to the evaluator by this ID.
+	//
+	// This member is required.
+	EvaluatorId *string
+
+	// The kind of result the evaluator produces. Must be NUMERIC when the run's rule
+	// has an evaluatorAverage gate on this evaluator. When set, a case criterion's
+	// threshold must match it: minScore or maxScore for NUMERIC, passLabels for
+	// CATEGORICAL.
+	RatingScale RatingScale
+
+	// Whether a higher or a lower score is better for the evaluator. The default is
+	// HIGHER_IS_BETTER. A case criterion and an evaluatorAverage gate on this
+	// evaluator must follow it: minScore and min for HIGHER_IS_BETTER, maxScore and
+	// max for LOWER_IS_BETTER. When the run is compared with a control, a score that
+	// moves the other way counts as a regression. Not valid when ratingScale is
+	// CATEGORICAL.
+	ScoreDirection ScoreDirection
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExperimentEvaluator) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExperimentEvaluator)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExperimentEvaluator) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EvaluatorId != nil {
+		s.WriteString(schemas.ExperimentEvaluator_evaluatorId, *v.EvaluatorId)
+	}
+	if v.RatingScale != "" {
+		s.WriteString(schemas.ExperimentEvaluator_ratingScale, string(v.RatingScale))
+	}
+	if v.ScoreDirection != "" {
+		s.WriteString(schemas.ExperimentEvaluator_scoreDirection, string(v.ScoreDirection))
+	}
+}
+func (v *ExperimentEvaluator) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExperimentEvaluator, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExperimentEvaluator_evaluatorId:
+			v.EvaluatorId = new(string)
+			return d.ReadString(schemas.ExperimentEvaluator_evaluatorId, v.EvaluatorId)
+		case schemas.ExperimentEvaluator_ratingScale:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentEvaluator_ratingScale, &ev); err != nil {
+				return err
+			}
+			v.RatingScale = RatingScale(ev)
+			return nil
+		case schemas.ExperimentEvaluator_scoreDirection:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentEvaluator_scoreDirection, &ev); err != nil {
+				return err
+			}
+			v.ScoreDirection = ScoreDirection(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The tool or system that runs a reported run's cases and reports their results.
+type ExperimentProducer struct {
+
+	// The kind of producer.
+	//
+	// This member is required.
+	Kind ProducerKind
+
+	// The name of the producer, from 1 to 128 characters.
+	//
+	// This member is required.
+	Name *string
+
+	// The ID of the job in the producing system, such as a CI run ID.
+	ExternalId *string
+
+	// The version of the producer, from 1 to 64 characters.
+	Version *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExperimentProducer) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExperimentProducer)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExperimentProducer) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExternalId != nil {
+		s.WriteString(schemas.ExperimentProducer_externalId, *v.ExternalId)
+	}
+	if v.Kind != "" {
+		s.WriteString(schemas.ExperimentProducer_kind, string(v.Kind))
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ExperimentProducer_name, *v.Name)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.ExperimentProducer_version, *v.Version)
+	}
+}
+func (v *ExperimentProducer) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExperimentProducer, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExperimentProducer_externalId:
+			v.ExternalId = new(string)
+			return d.ReadString(schemas.ExperimentProducer_externalId, v.ExternalId)
+		case schemas.ExperimentProducer_kind:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentProducer_kind, &ev); err != nil {
+				return err
+			}
+			v.Kind = ProducerKind(ev)
+			return nil
+		case schemas.ExperimentProducer_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ExperimentProducer_name, v.Name)
+		case schemas.ExperimentProducer_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.ExperimentProducer_version, v.Version)
+		}
+		return nil
+	})
+}
+
+// The pass criteria for a run, set on StartExperimentRun or on the
+// PutExperimentRunResults call that creates the run.
+//
+// A case passes when every case criterion holds; the run passes when every gate
+// holds.
+type ExperimentRule struct {
+
+	// The run-level checks the run must meet to pass, from 1 to 20.
+	//
+	// This member is required.
+	Gates []RunGate
+
+	// The origin of the rule. Informational only; it does not change how the rule is
+	// applied.
+	//
+	// This member is required.
+	Source RuleSource
+
+	// The conditions each case must meet to pass, up to 20. May be empty when the
+	// rule gates only on run-level metrics.
+	CaseCriteria []CaseCriterion
+
+	// A SHA-256 hash of the rule's caseCriteria and gates, in the form sha256:<64 hex
+	// digits>. Output only; ignored on input. Member order and explicit default values
+	// do not affect the hash; list order does.
+	ContentHash *string
+
+	// The name of the rule, from 1 to 256 characters.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExperimentRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExperimentRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExperimentRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CaseCriteria != nil {
+		serializeCaseCriterionList(s, schemas.ExperimentRule_caseCriteria, v.CaseCriteria)
+	}
+	if v.ContentHash != nil {
+		s.WriteString(schemas.ExperimentRule_contentHash, *v.ContentHash)
+	}
+	if v.Gates != nil {
+		serializeRunGateList(s, schemas.ExperimentRule_gates, v.Gates)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ExperimentRule_name, *v.Name)
+	}
+	if v.Source != "" {
+		s.WriteString(schemas.ExperimentRule_source, string(v.Source))
+	}
+}
+func (v *ExperimentRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExperimentRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExperimentRule_caseCriteria:
+			return deserializeCaseCriterionList(d, schemas.ExperimentRule_caseCriteria, &v.CaseCriteria)
+		case schemas.ExperimentRule_contentHash:
+			v.ContentHash = new(string)
+			return d.ReadString(schemas.ExperimentRule_contentHash, v.ContentHash)
+		case schemas.ExperimentRule_gates:
+			return deserializeRunGateList(d, schemas.ExperimentRule_gates, &v.Gates)
+		case schemas.ExperimentRule_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ExperimentRule_name, v.Name)
+		case schemas.ExperimentRule_source:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentRule_source, &ev); err != nil {
+				return err
+			}
+			v.Source = RuleSource(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The dataset a run tested. Runs of one experiment can test different datasets.
+type ExperimentRunDataset struct {
+
+	// Where the dataset comes from.
+	//
+	// This member is required.
+	Source DatasetSourceType
+
+	// The number of cases the run will report. Cases that are never reported count as
+	// not run. Output only for hosted runs.
+	CaseCount *int32
+
+	// A SHA-256 hash of the dataset's content, in the form sha256:<64 hex digits>.
+	// Output only for hosted runs.
+	ContentHash *string
+
+	// The ID of the dataset, from 1 to 256 characters. Required for AGENTCORE
+	// datasets. FILE and OTHER datasets require an id or a name (DATASET_ID_REQUIRED).
+	Id *string
+
+	// The name of the dataset, from 1 to 256 characters. FILE and OTHER datasets
+	// require an id or a name.
+	Name *string
+
+	// The version of the dataset. For AGENTCORE datasets, a published version number.
+	// Required for hosted runs (FIELD_REQUIRED without it), and DRAFT is rejected.
+	// Optional and informational for reported runs.
+	Version *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExperimentRunDataset) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExperimentRunDataset)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExperimentRunDataset) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CaseCount != nil {
+		s.WriteInt32(schemas.ExperimentRunDataset_caseCount, *v.CaseCount)
+	}
+	if v.ContentHash != nil {
+		s.WriteString(schemas.ExperimentRunDataset_contentHash, *v.ContentHash)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ExperimentRunDataset_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ExperimentRunDataset_name, *v.Name)
+	}
+	if v.Source != "" {
+		s.WriteString(schemas.ExperimentRunDataset_source, string(v.Source))
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.ExperimentRunDataset_version, *v.Version)
+	}
+}
+func (v *ExperimentRunDataset) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExperimentRunDataset, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExperimentRunDataset_caseCount:
+			v.CaseCount = new(int32)
+			return d.ReadInt32(schemas.ExperimentRunDataset_caseCount, v.CaseCount)
+		case schemas.ExperimentRunDataset_contentHash:
+			v.ContentHash = new(string)
+			return d.ReadString(schemas.ExperimentRunDataset_contentHash, v.ContentHash)
+		case schemas.ExperimentRunDataset_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ExperimentRunDataset_id, v.Id)
+		case schemas.ExperimentRunDataset_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ExperimentRunDataset_name, v.Name)
+		case schemas.ExperimentRunDataset_source:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentRunDataset_source, &ev); err != nil {
+				return err
+			}
+			v.Source = DatasetSourceType(ev)
+			return nil
+		case schemas.ExperimentRunDataset_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.ExperimentRunDataset_version, v.Version)
+		}
+		return nil
+	})
+}
+
+// Detailed information about a run of an experiment.
+type ExperimentRunDetails struct {
+
+	// The time when the run was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The ID of the experiment the run belongs to.
+	//
+	// This member is required.
+	ExperimentId *string
+
+	// The IAM principal that started the run, without the session name.
+	//
+	// This member is required.
+	ProducerPrincipal *string
+
+	// The role of the run: TARGET, or CONTROL for a live control run.
+	//
+	// This member is required.
+	Role RunRole
+
+	// The ID of the run.
+	//
+	// This member is required.
+	RunId *string
+
+	// Whether the run is reported by the caller's code or hosted by the service.
+	//
+	// This member is required.
+	Source ExperimentRunSource
+
+	// The status of the run.
+	//
+	// This member is required.
+	Status ExperimentRunStatus
+
+	// The version of the experiment's target that the run tested, as given when the
+	// run was started or created.
+	//
+	// This member is required.
+	Target TargetConfig
+
+	// The time when the run was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The progress of the hosted run's batch evaluation. Hosted runs only.
+	BatchEvaluation *BatchEvaluationProgress
+
+	// The number of case records written, across every attempt and revision.
+	CaseRecordsWritten *int32
+
+	// The result of checking each of the rule's gates.
+	Checks []VerdictCheck
+
+	// The time when the run ended.
+	CompletedAt *time.Time
+
+	// What the run is compared against, as given.
+	Control ControlSource
+
+	// The ID of the run this run is compared with, resolved when the run starts:
+	// either the live control run or the earlier run.
+	ControlRunId *string
+
+	// The dataset the run tested.
+	Dataset *ExperimentRunDataset
+
+	// The description of the run, as given to StartExperimentRun for hosted runs or
+	// to the creating PutExperimentRunResults call for reported runs. Absent when none
+	// was given.
+	Description *string
+
+	// The evaluators the run is scored with, as given to StartExperimentRun for
+	// hosted runs or to the creating PutExperimentRunResults call for reported runs.
+	Evaluators []ExperimentEvaluator
+
+	// Key-value facts about what the run tested, as given when the run was created.
+	Metadata map[string]string
+
+	// Statistics for each of the run's evaluators.
+	Metrics []EvaluatorMetric
+
+	// The producer that reports the run. Reported runs only.
+	Producer *ExperimentProducer
+
+	// The rule the run is checked against, as given to StartExperimentRun for hosted
+	// runs or to the creating PutExperimentRunResults call for reported runs. Absent
+	// when the run has no rule, in which case the run has no verdict.
+	Rule *ExperimentRule
+
+	// The time when the run started. For reported runs, the declared run.startedAt,
+	// or createdAt if none was declared. For hosted runs, the time when the batch
+	// evaluation was created.
+	StartedAt *time.Time
+
+	// Additional detail about the status: the StopExperimentRun detail, or for
+	// RUNNER_FAILED, the AgentCore error details as one string of up to 1,000
+	// characters.
+	StatusDetail *string
+
+	// Why the run did not finish. Present when status is DID_NOT_FINISH.
+	StatusReason ExperimentRunStatusReason
+
+	// Case counts and rates for the run. Updated live for reported runs; for hosted
+	// runs, filled in when the AgentCore batch evaluation finishes.
+	Summary *ExperimentCaseSummary
+
+	// For a CONTROL run, the ID of the run it is the control for.
+	TargetRunId *string
+
+	// Statistics from the agent's spans for the run, read after the run ended.
+	// Present once collection has started, which happens for a run that ends while its
+	// experiment has collectTraceStats enabled. Absent otherwise, including while the
+	// run is open.
+	TraceStats *RunTraceStats
+
+	// The verdict of the run. Present only for runs with a rule, once the run has
+	// ended.
+	Verdict Verdict
+
+	// A readable explanation of verdictReasonCode, such as "pass rate 82% (required
+	// 90%)".
+	VerdictReason *string
+
+	// The reason for the run's verdict.
+	VerdictReasonCode VerdictReasonCode
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExperimentRunDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExperimentRunDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExperimentRunDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BatchEvaluation != nil {
+		s.WriteStruct(schemas.ExperimentRunDetails_batchEvaluation)
+		v.BatchEvaluation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CaseRecordsWritten != nil {
+		s.WriteInt32(schemas.ExperimentRunDetails_caseRecordsWritten, *v.CaseRecordsWritten)
+	}
+	if v.Checks != nil {
+		serializeVerdictCheckList(s, schemas.ExperimentRunDetails_checks, v.Checks)
+	}
+	if v.CompletedAt != nil {
+		s.WriteTime(schemas.ExperimentRunDetails_completedAt, *v.CompletedAt)
+	}
+	if v.Control != nil {
+		serializeControlSource(s, schemas.ExperimentRunDetails_control, v.Control)
+	}
+	if v.ControlRunId != nil {
+		s.WriteString(schemas.ExperimentRunDetails_controlRunId, *v.ControlRunId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ExperimentRunDetails_createdAt, *v.CreatedAt)
+	}
+	if v.Dataset != nil {
+		s.WriteStruct(schemas.ExperimentRunDetails_dataset)
+		v.Dataset.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ExperimentRunDetails_description, *v.Description)
+	}
+	if v.Evaluators != nil {
+		serializeExperimentEvaluatorList(s, schemas.ExperimentRunDetails_evaluators, v.Evaluators)
+	}
+	if v.ExperimentId != nil {
+		s.WriteString(schemas.ExperimentRunDetails_experimentId, *v.ExperimentId)
+	}
+	if v.Metadata != nil {
+		serializeRunMetadataMap(s, schemas.ExperimentRunDetails_metadata, v.Metadata)
+	}
+	if v.Metrics != nil {
+		serializeEvaluatorMetricList(s, schemas.ExperimentRunDetails_metrics, v.Metrics)
+	}
+	if v.Producer != nil {
+		s.WriteStruct(schemas.ExperimentRunDetails_producer)
+		v.Producer.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProducerPrincipal != nil {
+		s.WriteString(schemas.ExperimentRunDetails_producerPrincipal, *v.ProducerPrincipal)
+	}
+	if v.Role != "" {
+		s.WriteString(schemas.ExperimentRunDetails_role, string(v.Role))
+	}
+	if v.Rule != nil {
+		s.WriteStruct(schemas.ExperimentRunDetails_rule)
+		v.Rule.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RunId != nil {
+		s.WriteString(schemas.ExperimentRunDetails_runId, *v.RunId)
+	}
+	if v.Source != "" {
+		s.WriteString(schemas.ExperimentRunDetails_source, string(v.Source))
+	}
+	if v.StartedAt != nil {
+		s.WriteTime(schemas.ExperimentRunDetails_startedAt, *v.StartedAt)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ExperimentRunDetails_status, string(v.Status))
+	}
+	if v.StatusDetail != nil {
+		s.WriteString(schemas.ExperimentRunDetails_statusDetail, *v.StatusDetail)
+	}
+	if v.StatusReason != "" {
+		s.WriteString(schemas.ExperimentRunDetails_statusReason, string(v.StatusReason))
+	}
+	if v.Summary != nil {
+		s.WriteStruct(schemas.ExperimentRunDetails_summary)
+		v.Summary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Target != nil {
+		serializeTargetConfig(s, schemas.ExperimentRunDetails_target, v.Target)
+	}
+	if v.TargetRunId != nil {
+		s.WriteString(schemas.ExperimentRunDetails_targetRunId, *v.TargetRunId)
+	}
+	if v.TraceStats != nil {
+		s.WriteStruct(schemas.ExperimentRunDetails_traceStats)
+		v.TraceStats.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.ExperimentRunDetails_updatedAt, *v.UpdatedAt)
+	}
+	if v.Verdict != "" {
+		s.WriteString(schemas.ExperimentRunDetails_verdict, string(v.Verdict))
+	}
+	if v.VerdictReason != nil {
+		s.WriteString(schemas.ExperimentRunDetails_verdictReason, *v.VerdictReason)
+	}
+	if v.VerdictReasonCode != "" {
+		s.WriteString(schemas.ExperimentRunDetails_verdictReasonCode, string(v.VerdictReasonCode))
+	}
+}
+func (v *ExperimentRunDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExperimentRunDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExperimentRunDetails_batchEvaluation:
+			v.BatchEvaluation = &BatchEvaluationProgress{}
+			return v.BatchEvaluation.Deserialize(d)
+		case schemas.ExperimentRunDetails_caseRecordsWritten:
+			v.CaseRecordsWritten = new(int32)
+			return d.ReadInt32(schemas.ExperimentRunDetails_caseRecordsWritten, v.CaseRecordsWritten)
+		case schemas.ExperimentRunDetails_checks:
+			return deserializeVerdictCheckList(d, schemas.ExperimentRunDetails_checks, &v.Checks)
+		case schemas.ExperimentRunDetails_completedAt:
+			v.CompletedAt = new(time.Time)
+			return d.ReadTime(schemas.ExperimentRunDetails_completedAt, v.CompletedAt)
+		case schemas.ExperimentRunDetails_control:
+			return deserializeControlSource(d, schemas.ExperimentRunDetails_control, &v.Control)
+		case schemas.ExperimentRunDetails_controlRunId:
+			v.ControlRunId = new(string)
+			return d.ReadString(schemas.ExperimentRunDetails_controlRunId, v.ControlRunId)
+		case schemas.ExperimentRunDetails_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ExperimentRunDetails_createdAt, v.CreatedAt)
+		case schemas.ExperimentRunDetails_dataset:
+			v.Dataset = &ExperimentRunDataset{}
+			return v.Dataset.Deserialize(d)
+		case schemas.ExperimentRunDetails_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ExperimentRunDetails_description, v.Description)
+		case schemas.ExperimentRunDetails_evaluators:
+			return deserializeExperimentEvaluatorList(d, schemas.ExperimentRunDetails_evaluators, &v.Evaluators)
+		case schemas.ExperimentRunDetails_experimentId:
+			v.ExperimentId = new(string)
+			return d.ReadString(schemas.ExperimentRunDetails_experimentId, v.ExperimentId)
+		case schemas.ExperimentRunDetails_metadata:
+			return deserializeRunMetadataMap(d, schemas.ExperimentRunDetails_metadata, &v.Metadata)
+		case schemas.ExperimentRunDetails_metrics:
+			return deserializeEvaluatorMetricList(d, schemas.ExperimentRunDetails_metrics, &v.Metrics)
+		case schemas.ExperimentRunDetails_producer:
+			v.Producer = &ExperimentProducer{}
+			return v.Producer.Deserialize(d)
+		case schemas.ExperimentRunDetails_producerPrincipal:
+			v.ProducerPrincipal = new(string)
+			return d.ReadString(schemas.ExperimentRunDetails_producerPrincipal, v.ProducerPrincipal)
+		case schemas.ExperimentRunDetails_role:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentRunDetails_role, &ev); err != nil {
+				return err
+			}
+			v.Role = RunRole(ev)
+			return nil
+		case schemas.ExperimentRunDetails_rule:
+			v.Rule = &ExperimentRule{}
+			return v.Rule.Deserialize(d)
+		case schemas.ExperimentRunDetails_runId:
+			v.RunId = new(string)
+			return d.ReadString(schemas.ExperimentRunDetails_runId, v.RunId)
+		case schemas.ExperimentRunDetails_source:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentRunDetails_source, &ev); err != nil {
+				return err
+			}
+			v.Source = ExperimentRunSource(ev)
+			return nil
+		case schemas.ExperimentRunDetails_startedAt:
+			v.StartedAt = new(time.Time)
+			return d.ReadTime(schemas.ExperimentRunDetails_startedAt, v.StartedAt)
+		case schemas.ExperimentRunDetails_status:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentRunDetails_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ExperimentRunStatus(ev)
+			return nil
+		case schemas.ExperimentRunDetails_statusDetail:
+			v.StatusDetail = new(string)
+			return d.ReadString(schemas.ExperimentRunDetails_statusDetail, v.StatusDetail)
+		case schemas.ExperimentRunDetails_statusReason:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentRunDetails_statusReason, &ev); err != nil {
+				return err
+			}
+			v.StatusReason = ExperimentRunStatusReason(ev)
+			return nil
+		case schemas.ExperimentRunDetails_summary:
+			v.Summary = &ExperimentCaseSummary{}
+			return v.Summary.Deserialize(d)
+		case schemas.ExperimentRunDetails_target:
+			return deserializeTargetConfig(d, schemas.ExperimentRunDetails_target, &v.Target)
+		case schemas.ExperimentRunDetails_targetRunId:
+			v.TargetRunId = new(string)
+			return d.ReadString(schemas.ExperimentRunDetails_targetRunId, v.TargetRunId)
+		case schemas.ExperimentRunDetails_traceStats:
+			v.TraceStats = &RunTraceStats{}
+			return v.TraceStats.Deserialize(d)
+		case schemas.ExperimentRunDetails_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.ExperimentRunDetails_updatedAt, v.UpdatedAt)
+		case schemas.ExperimentRunDetails_verdict:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentRunDetails_verdict, &ev); err != nil {
+				return err
+			}
+			v.Verdict = Verdict(ev)
+			return nil
+		case schemas.ExperimentRunDetails_verdictReason:
+			v.VerdictReason = new(string)
+			return d.ReadString(schemas.ExperimentRunDetails_verdictReason, v.VerdictReason)
+		case schemas.ExperimentRunDetails_verdictReasonCode:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentRunDetails_verdictReasonCode, &ev); err != nil {
+				return err
+			}
+			v.VerdictReasonCode = VerdictReasonCode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Summary of a run, as returned by ListExperimentRuns. Call GetExperimentRun for
+// the full run.
+type ExperimentRunSummary struct {
+
+	// The time when the run was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The role of the run: TARGET, or CONTROL for a live control run.
+	//
+	// This member is required.
+	Role RunRole
+
+	// The ID of the run.
+	//
+	// This member is required.
+	RunId *string
+
+	// Whether the run is reported by the caller's code or hosted by the service.
+	//
+	// This member is required.
+	Source ExperimentRunSource
+
+	// The status of the run.
+	//
+	// This member is required.
+	Status ExperimentRunStatus
+
+	// The total number of cases in the run.
+	CasesTotal *int32
+
+	// The time when the run ended.
+	CompletedAt *time.Time
+
+	// The control's pass rate under this run's caseCriteria, set when the run ends.
+	ControlPassRate *float64
+
+	// The ID of the run this run is compared with.
+	ControlRunId *string
+
+	// The ID of the run's dataset.
+	DatasetId *string
+
+	// The name of the run's dataset.
+	DatasetName *string
+
+	// The source of the run's dataset. FILE and OTHER datasets might have only a
+	// name, without an ID.
+	DatasetSource DatasetSourceType
+
+	// The version of the run's dataset.
+	DatasetVersion *string
+
+	// The description of the run.
+	Description *string
+
+	// Key-value facts about what the run tested.
+	Metadata map[string]string
+
+	// The share of the run's cases that passed, from 0 to 1. Runs with a rule only.
+	PassRate *float64
+
+	// The number of cases that passed.
+	Passed *int32
+
+	// The kind of producer that reports the run. Reported runs only.
+	ProducerKind ProducerKind
+
+	// The contentHash of the run's rule. Runs with equal hashes have the same case
+	// criteria and gates.
+	RuleContentHash *string
+
+	// The name of the run's rule.
+	RuleName *string
+
+	// Why the run did not finish. Present when status is DID_NOT_FINISH.
+	StatusReason ExperimentRunStatusReason
+
+	// The version of the run's target.
+	TargetVersion *string
+
+	// The trace stats of the run. Absent on an experiment's latestRun.
+	TraceStats *RunTraceStats
+
+	// The verdict of the run. Present only for runs with a rule, once the run has
+	// ended.
+	Verdict Verdict
+
+	// A readable explanation of verdictReasonCode, such as "pass rate 82% (required
+	// 90%)".
+	VerdictReason *string
+
+	// The reason for the run's verdict.
+	VerdictReasonCode VerdictReasonCode
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExperimentRunSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExperimentRunSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExperimentRunSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CasesTotal != nil {
+		s.WriteInt32(schemas.ExperimentRunSummary_casesTotal, *v.CasesTotal)
+	}
+	if v.CompletedAt != nil {
+		s.WriteTime(schemas.ExperimentRunSummary_completedAt, *v.CompletedAt)
+	}
+	if v.ControlPassRate != nil {
+		s.WriteFloat64(schemas.ExperimentRunSummary_controlPassRate, *v.ControlPassRate)
+	}
+	if v.ControlRunId != nil {
+		s.WriteString(schemas.ExperimentRunSummary_controlRunId, *v.ControlRunId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ExperimentRunSummary_createdAt, *v.CreatedAt)
+	}
+	if v.DatasetId != nil {
+		s.WriteString(schemas.ExperimentRunSummary_datasetId, *v.DatasetId)
+	}
+	if v.DatasetName != nil {
+		s.WriteString(schemas.ExperimentRunSummary_datasetName, *v.DatasetName)
+	}
+	if v.DatasetSource != "" {
+		s.WriteString(schemas.ExperimentRunSummary_datasetSource, string(v.DatasetSource))
+	}
+	if v.DatasetVersion != nil {
+		s.WriteString(schemas.ExperimentRunSummary_datasetVersion, *v.DatasetVersion)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ExperimentRunSummary_description, *v.Description)
+	}
+	if v.Metadata != nil {
+		serializeRunMetadataMap(s, schemas.ExperimentRunSummary_metadata, v.Metadata)
+	}
+	if v.PassRate != nil {
+		s.WriteFloat64(schemas.ExperimentRunSummary_passRate, *v.PassRate)
+	}
+	if v.Passed != nil {
+		s.WriteInt32(schemas.ExperimentRunSummary_passed, *v.Passed)
+	}
+	if v.ProducerKind != "" {
+		s.WriteString(schemas.ExperimentRunSummary_producerKind, string(v.ProducerKind))
+	}
+	if v.Role != "" {
+		s.WriteString(schemas.ExperimentRunSummary_role, string(v.Role))
+	}
+	if v.RuleContentHash != nil {
+		s.WriteString(schemas.ExperimentRunSummary_ruleContentHash, *v.RuleContentHash)
+	}
+	if v.RuleName != nil {
+		s.WriteString(schemas.ExperimentRunSummary_ruleName, *v.RuleName)
+	}
+	if v.RunId != nil {
+		s.WriteString(schemas.ExperimentRunSummary_runId, *v.RunId)
+	}
+	if v.Source != "" {
+		s.WriteString(schemas.ExperimentRunSummary_source, string(v.Source))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ExperimentRunSummary_status, string(v.Status))
+	}
+	if v.StatusReason != "" {
+		s.WriteString(schemas.ExperimentRunSummary_statusReason, string(v.StatusReason))
+	}
+	if v.TargetVersion != nil {
+		s.WriteString(schemas.ExperimentRunSummary_targetVersion, *v.TargetVersion)
+	}
+	if v.TraceStats != nil {
+		s.WriteStruct(schemas.ExperimentRunSummary_traceStats)
+		v.TraceStats.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Verdict != "" {
+		s.WriteString(schemas.ExperimentRunSummary_verdict, string(v.Verdict))
+	}
+	if v.VerdictReason != nil {
+		s.WriteString(schemas.ExperimentRunSummary_verdictReason, *v.VerdictReason)
+	}
+	if v.VerdictReasonCode != "" {
+		s.WriteString(schemas.ExperimentRunSummary_verdictReasonCode, string(v.VerdictReasonCode))
+	}
+}
+func (v *ExperimentRunSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExperimentRunSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExperimentRunSummary_casesTotal:
+			v.CasesTotal = new(int32)
+			return d.ReadInt32(schemas.ExperimentRunSummary_casesTotal, v.CasesTotal)
+		case schemas.ExperimentRunSummary_completedAt:
+			v.CompletedAt = new(time.Time)
+			return d.ReadTime(schemas.ExperimentRunSummary_completedAt, v.CompletedAt)
+		case schemas.ExperimentRunSummary_controlPassRate:
+			v.ControlPassRate = new(float64)
+			return d.ReadFloat64(schemas.ExperimentRunSummary_controlPassRate, v.ControlPassRate)
+		case schemas.ExperimentRunSummary_controlRunId:
+			v.ControlRunId = new(string)
+			return d.ReadString(schemas.ExperimentRunSummary_controlRunId, v.ControlRunId)
+		case schemas.ExperimentRunSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ExperimentRunSummary_createdAt, v.CreatedAt)
+		case schemas.ExperimentRunSummary_datasetId:
+			v.DatasetId = new(string)
+			return d.ReadString(schemas.ExperimentRunSummary_datasetId, v.DatasetId)
+		case schemas.ExperimentRunSummary_datasetName:
+			v.DatasetName = new(string)
+			return d.ReadString(schemas.ExperimentRunSummary_datasetName, v.DatasetName)
+		case schemas.ExperimentRunSummary_datasetSource:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentRunSummary_datasetSource, &ev); err != nil {
+				return err
+			}
+			v.DatasetSource = DatasetSourceType(ev)
+			return nil
+		case schemas.ExperimentRunSummary_datasetVersion:
+			v.DatasetVersion = new(string)
+			return d.ReadString(schemas.ExperimentRunSummary_datasetVersion, v.DatasetVersion)
+		case schemas.ExperimentRunSummary_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ExperimentRunSummary_description, v.Description)
+		case schemas.ExperimentRunSummary_metadata:
+			return deserializeRunMetadataMap(d, schemas.ExperimentRunSummary_metadata, &v.Metadata)
+		case schemas.ExperimentRunSummary_passRate:
+			v.PassRate = new(float64)
+			return d.ReadFloat64(schemas.ExperimentRunSummary_passRate, v.PassRate)
+		case schemas.ExperimentRunSummary_passed:
+			v.Passed = new(int32)
+			return d.ReadInt32(schemas.ExperimentRunSummary_passed, v.Passed)
+		case schemas.ExperimentRunSummary_producerKind:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentRunSummary_producerKind, &ev); err != nil {
+				return err
+			}
+			v.ProducerKind = ProducerKind(ev)
+			return nil
+		case schemas.ExperimentRunSummary_role:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentRunSummary_role, &ev); err != nil {
+				return err
+			}
+			v.Role = RunRole(ev)
+			return nil
+		case schemas.ExperimentRunSummary_ruleContentHash:
+			v.RuleContentHash = new(string)
+			return d.ReadString(schemas.ExperimentRunSummary_ruleContentHash, v.RuleContentHash)
+		case schemas.ExperimentRunSummary_ruleName:
+			v.RuleName = new(string)
+			return d.ReadString(schemas.ExperimentRunSummary_ruleName, v.RuleName)
+		case schemas.ExperimentRunSummary_runId:
+			v.RunId = new(string)
+			return d.ReadString(schemas.ExperimentRunSummary_runId, v.RunId)
+		case schemas.ExperimentRunSummary_source:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentRunSummary_source, &ev); err != nil {
+				return err
+			}
+			v.Source = ExperimentRunSource(ev)
+			return nil
+		case schemas.ExperimentRunSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentRunSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ExperimentRunStatus(ev)
+			return nil
+		case schemas.ExperimentRunSummary_statusReason:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentRunSummary_statusReason, &ev); err != nil {
+				return err
+			}
+			v.StatusReason = ExperimentRunStatusReason(ev)
+			return nil
+		case schemas.ExperimentRunSummary_targetVersion:
+			v.TargetVersion = new(string)
+			return d.ReadString(schemas.ExperimentRunSummary_targetVersion, v.TargetVersion)
+		case schemas.ExperimentRunSummary_traceStats:
+			v.TraceStats = &RunTraceStats{}
+			return v.TraceStats.Deserialize(d)
+		case schemas.ExperimentRunSummary_verdict:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentRunSummary_verdict, &ev); err != nil {
+				return err
+			}
+			v.Verdict = Verdict(ev)
+			return nil
+		case schemas.ExperimentRunSummary_verdictReason:
+			v.VerdictReason = new(string)
+			return d.ReadString(schemas.ExperimentRunSummary_verdictReason, v.VerdictReason)
+		case schemas.ExperimentRunSummary_verdictReasonCode:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentRunSummary_verdictReasonCode, &ev); err != nil {
+				return err
+			}
+			v.VerdictReasonCode = VerdictReasonCode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Summary of an experiment, as returned by ListExperiments. Call GetExperiment
+// for the full experiment.
+type ExperimentSummary struct {
+
+	// The time when the experiment was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The ARN of the experiment.
+	//
+	// This member is required.
+	ExperimentArn *string
+
+	// The configuration for the experiment's type.
+	//
+	// This member is required.
+	ExperimentConfig ExperimentConfig
+
+	// The ID of the experiment.
+	//
+	// This member is required.
+	ExperimentId *string
+
+	// The type of the experiment.
+	//
+	// This member is required.
+	ExperimentType ExperimentType
+
+	// The number of runs of the experiment, including live control runs.
+	//
+	// This member is required.
+	RunCount *int32
+
+	// What the experiment tests.
+	//
+	// This member is required.
+	Target *ExperimentTarget
+
+	// The number of runs of the experiment, excluding live control runs, which share
+	// the number of their target run.
+	//
+	// This member is required.
+	TargetRunCount *int32
+
+	// The ID of the run chosen as the experiment's baseline with UpdateExperiment.
+	// Always a COMPLETED target run, never a live control run. Absent when no baseline
+	// is set; deleting that run clears it.
+	BaselineRunId *string
+
+	// The most recently started run, including its verdict when it has a rule.
+	LatestRun *ExperimentRunSummary
+
+	// The name of the experiment.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExperimentSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExperimentSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExperimentSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BaselineRunId != nil {
+		s.WriteString(schemas.ExperimentSummary_baselineRunId, *v.BaselineRunId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ExperimentSummary_createdAt, *v.CreatedAt)
+	}
+	if v.ExperimentArn != nil {
+		s.WriteString(schemas.ExperimentSummary_experimentArn, *v.ExperimentArn)
+	}
+	if v.ExperimentConfig != nil {
+		serializeExperimentConfig(s, schemas.ExperimentSummary_experimentConfig, v.ExperimentConfig)
+	}
+	if v.ExperimentId != nil {
+		s.WriteString(schemas.ExperimentSummary_experimentId, *v.ExperimentId)
+	}
+	if v.ExperimentType != "" {
+		s.WriteString(schemas.ExperimentSummary_experimentType, string(v.ExperimentType))
+	}
+	if v.LatestRun != nil {
+		s.WriteStruct(schemas.ExperimentSummary_latestRun)
+		v.LatestRun.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ExperimentSummary_name, *v.Name)
+	}
+	if v.RunCount != nil {
+		s.WriteInt32(schemas.ExperimentSummary_runCount, *v.RunCount)
+	}
+	if v.Target != nil {
+		s.WriteStruct(schemas.ExperimentSummary_target)
+		v.Target.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TargetRunCount != nil {
+		s.WriteInt32(schemas.ExperimentSummary_targetRunCount, *v.TargetRunCount)
+	}
+}
+func (v *ExperimentSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExperimentSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExperimentSummary_baselineRunId:
+			v.BaselineRunId = new(string)
+			return d.ReadString(schemas.ExperimentSummary_baselineRunId, v.BaselineRunId)
+		case schemas.ExperimentSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ExperimentSummary_createdAt, v.CreatedAt)
+		case schemas.ExperimentSummary_experimentArn:
+			v.ExperimentArn = new(string)
+			return d.ReadString(schemas.ExperimentSummary_experimentArn, v.ExperimentArn)
+		case schemas.ExperimentSummary_experimentConfig:
+			return deserializeExperimentConfig(d, schemas.ExperimentSummary_experimentConfig, &v.ExperimentConfig)
+		case schemas.ExperimentSummary_experimentId:
+			v.ExperimentId = new(string)
+			return d.ReadString(schemas.ExperimentSummary_experimentId, v.ExperimentId)
+		case schemas.ExperimentSummary_experimentType:
+			var ev string
+			if err := d.ReadString(schemas.ExperimentSummary_experimentType, &ev); err != nil {
+				return err
+			}
+			v.ExperimentType = ExperimentType(ev)
+			return nil
+		case schemas.ExperimentSummary_latestRun:
+			v.LatestRun = &ExperimentRunSummary{}
+			return v.LatestRun.Deserialize(d)
+		case schemas.ExperimentSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ExperimentSummary_name, v.Name)
+		case schemas.ExperimentSummary_runCount:
+			v.RunCount = new(int32)
+			return d.ReadInt32(schemas.ExperimentSummary_runCount, v.RunCount)
+		case schemas.ExperimentSummary_target:
+			v.Target = &ExperimentTarget{}
+			return v.Target.Deserialize(d)
+		case schemas.ExperimentSummary_targetRunCount:
+			v.TargetRunCount = new(int32)
+			return d.ReadInt32(schemas.ExperimentSummary_targetRunCount, v.TargetRunCount)
+		}
+		return nil
+	})
+}
+
+// The target that an experiment tests. Each run specifies the version of the
+// target it tests.
+type ExperimentTarget struct {
+
+	// The kind of target and its identity. Cannot be changed after the experiment is
+	// created.
+	//
+	// This member is required.
+	Definition TargetDefinition
+
+	// The environment the target runs in, for example beta or prod. Copied, with
+	// serviceName, into every case and run record.
+	//
+	// This member is required.
+	Environment *string
+
+	// The service.name of the target's spans. Copied, with environment, into every
+	// case and run record. Control characters, apostrophes and backslashes are not
+	// allowed, because this value and environment are matched against span attributes
+	// and interpolated into telemetry query filters.
+	//
+	// This member is required.
+	ServiceName *string
+
+	// A display name for the target.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ExperimentTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ExperimentTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ExperimentTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Definition != nil {
+		serializeTargetDefinition(s, schemas.ExperimentTarget_definition, v.Definition)
+	}
+	if v.Environment != nil {
+		s.WriteString(schemas.ExperimentTarget_environment, *v.Environment)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ExperimentTarget_name, *v.Name)
+	}
+	if v.ServiceName != nil {
+		s.WriteString(schemas.ExperimentTarget_serviceName, *v.ServiceName)
+	}
+}
+func (v *ExperimentTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ExperimentTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ExperimentTarget_definition:
+			return deserializeTargetDefinition(d, schemas.ExperimentTarget_definition, &v.Definition)
+		case schemas.ExperimentTarget_environment:
+			v.Environment = new(string)
+			return d.ReadString(schemas.ExperimentTarget_environment, v.Environment)
+		case schemas.ExperimentTarget_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ExperimentTarget_name, v.Name)
+		case schemas.ExperimentTarget_serviceName:
+			v.ServiceName = new(string)
+			return d.ReadString(schemas.ExperimentTarget_serviceName, v.ServiceName)
+		}
+		return nil
+	})
+}
+
 // A telemetry field available for use in query expressions.
 type Field struct {
 
@@ -2190,8 +5362,152 @@ func (v *Field) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The bound a gate's metric must meet. Specify exactly one.
+//
+// The following types satisfy this interface:
+//
+//	GateBoundMemberMax
+//	GateBoundMemberMin
+//	GateBoundMemberVsControl
+type GateBound interface {
+	isGateBound()
+}
+
+// The maximum value of the metric. A finite number from 0 to 1.
+type GateBoundMemberMax struct {
+	Value float64
+
+	noSmithyDocumentSerde
+}
+
+func (*GateBoundMemberMax) isGateBound() {}
+func (v *GateBoundMemberMax) Serialize(s smithy.ShapeSerializer) {
+	s.WriteFloat64(schemas.GateBound_max, v.Value)
+}
+func (v *GateBoundMemberMax) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadFloat64(schemas.GateBound_max, &v.Value)
+}
+
+// The minimum value of the metric. A finite number from 0 to 1 for a rate, or
+// from -1e9 to 1e9 for an evaluator average.
+type GateBoundMemberMin struct {
+	Value float64
+
+	noSmithyDocumentSerde
+}
+
+func (*GateBoundMemberMin) isGateBound() {}
+func (v *GateBoundMemberMin) Serialize(s smithy.ShapeSerializer) {
+	s.WriteFloat64(schemas.GateBound_min, v.Value)
+}
+func (v *GateBoundMemberMin) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadFloat64(schemas.GateBound_min, &v.Value)
+}
+
+// A bound relative to the control's value of the same metric, both over the cases
+// both runs have: passRate and notScoredRate judged by the rule's criteria on the
+// evaluators both runs have, evaluatorAverage over the cases both runs scored on
+// it. A check with nothing to compare (an evaluator the control doesn't have, or
+// no such cases) is skipped and left out of the checks. Not valid on
+// regressedCases, fixedCases, regressedScores or unpairedCaseRate, which already
+// compare with the control (RULE_BOUND_INVALID). Requires a control
+// (RULE_CONTROL_REQUIRED).
+type GateBoundMemberVsControl struct {
+	Value ControlBound
+
+	noSmithyDocumentSerde
+}
+
+func (*GateBoundMemberVsControl) isGateBound() {}
+func (v *GateBoundMemberVsControl) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GateBound_vsControl)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *GateBoundMemberVsControl) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A service target reached over HTTPS.
+type HttpsEndpointDefinition struct {
+
+	// The base URL of the service. Must use https:// and cannot include userinfo, a
+	// query, or a fragment.
+	//
+	// This member is required.
+	BaseUrl *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *HttpsEndpointDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HttpsEndpointDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HttpsEndpointDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BaseUrl != nil {
+		s.WriteString(schemas.HttpsEndpointDefinition_baseUrl, *v.BaseUrl)
+	}
+}
+func (v *HttpsEndpointDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HttpsEndpointDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HttpsEndpointDefinition_baseUrl:
+			v.BaseUrl = new(string)
+			return d.ReadString(schemas.HttpsEndpointDefinition_baseUrl, v.BaseUrl)
+		}
+		return nil
+	})
+}
+
+// A URL of the experiment's HTTPS service.
+type HttpsEndpointTarget struct {
+
+	// The URL of the service that the run tests. Userinfo and the query string are
+	// removed when it is stored.
+	Url *string
+
+	// The build or release deployed at url.
+	Version *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *HttpsEndpointTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.HttpsEndpointTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *HttpsEndpointTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Url != nil {
+		s.WriteString(schemas.HttpsEndpointTarget_url, *v.Url)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.HttpsEndpointTarget_version, *v.Version)
+	}
+}
+func (v *HttpsEndpointTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.HttpsEndpointTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.HttpsEndpointTarget_url:
+			v.Url = new(string)
+			return d.ReadString(schemas.HttpsEndpointTarget_url, v.Url)
+		case schemas.HttpsEndpointTarget_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.HttpsEndpointTarget_version, v.Version)
+		}
+		return nil
+	})
+}
+
 // Identity Center specific configuration.
 type IdentityCenterConfiguration struct {
+
+	// Cross-Region Identity Center access for Spaces in this domain.
+	CrossRegionConfiguration *IdentityCenterCrossRegionConfiguration
 
 	// Identity Center instance ARN
 	IdentityCenterInstanceArn *string
@@ -2206,6 +5522,11 @@ func (v *IdentityCenterConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *IdentityCenterConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CrossRegionConfiguration != nil {
+		s.WriteStruct(schemas.IdentityCenterConfiguration_crossRegionConfiguration)
+		v.CrossRegionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.IdentityCenterInstanceArn != nil {
 		s.WriteString(schemas.IdentityCenterConfiguration_identityCenterInstanceArn, *v.IdentityCenterInstanceArn)
 	}
@@ -2213,9 +5534,45 @@ func (v *IdentityCenterConfiguration) SerializeMembers(s smithy.ShapeSerializer)
 func (v *IdentityCenterConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.IdentityCenterConfiguration, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.IdentityCenterConfiguration_crossRegionConfiguration:
+			v.CrossRegionConfiguration = &IdentityCenterCrossRegionConfiguration{}
+			return v.CrossRegionConfiguration.Deserialize(d)
 		case schemas.IdentityCenterConfiguration_identityCenterInstanceArn:
 			v.IdentityCenterInstanceArn = new(string)
 			return d.ReadString(schemas.IdentityCenterConfiguration_identityCenterInstanceArn, v.IdentityCenterInstanceArn)
+		}
+		return nil
+	})
+}
+
+// Cross-Region Identity Center settings for Spaces in a domain.
+type IdentityCenterCrossRegionConfiguration struct {
+
+	// Whether Spaces in this domain may use Identity Center in a different Region.
+	//
+	// This member is required.
+	Enabled *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdentityCenterCrossRegionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdentityCenterCrossRegionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdentityCenterCrossRegionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.IdentityCenterCrossRegionConfiguration_enabled, *v.Enabled)
+	}
+}
+func (v *IdentityCenterCrossRegionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdentityCenterCrossRegionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdentityCenterCrossRegionConfiguration_enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.IdentityCenterCrossRegionConfiguration_enabled, v.Enabled)
 		}
 		return nil
 	})
@@ -2556,6 +5913,254 @@ func (v *IntegrationIdentifierMemberIntegrationName) Deserialize(d smithy.ShapeD
 	return d.ReadString(schemas.IntegrationIdentifier_integrationName, &v.Value)
 }
 
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// The routing filter of a notification target, a list of services and a minimum
+// severity. An observation reaches the target only when the service list is empty
+// or absent or the observation names a listed service, and the minimum is absent
+// or the observation's severity is at or above it. An absent filter, or a filter
+// with neither member set, places no restriction on the target. Any other member
+// is rejected.
+type IntelligenceNotificationFilter struct {
+
+	// The lowest severity that reaches this target. The observation reaches the
+	// target when its severity, ranked LOW below MEDIUM below HIGH, is at or above
+	// this value. Absent means all severities. LOW has the same effect as absent.
+	MinimumSeverity ObservationSeverity
+
+	// The services whose observations reach this target. The observation reaches the
+	// target when any of its affected service names equals a listed name, ignoring
+	// case. An observation can name several services, and one match is enough. An
+	// observation with no affected services matches no list. Empty or absent means all
+	// services. Each name is 1 to 256 characters with no leading or trailing
+	// whitespace, and two names that differ only in case are rejected as duplicates.
+	// Names are stored as given and are not checked against the account's services.
+	Services []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IntelligenceNotificationFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntelligenceNotificationFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IntelligenceNotificationFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MinimumSeverity != "" {
+		s.WriteString(schemas.IntelligenceNotificationFilter_minimumSeverity, string(v.MinimumSeverity))
+	}
+	if v.Services != nil {
+		serializeIntelligenceNotificationServiceNameList(s, schemas.IntelligenceNotificationFilter_services, v.Services)
+	}
+}
+func (v *IntelligenceNotificationFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IntelligenceNotificationFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IntelligenceNotificationFilter_minimumSeverity:
+			var ev string
+			if err := d.ReadString(schemas.IntelligenceNotificationFilter_minimumSeverity, &ev); err != nil {
+				return err
+			}
+			v.MinimumSeverity = ObservationSeverity(ev)
+			return nil
+		case schemas.IntelligenceNotificationFilter_services:
+			return deserializeIntelligenceNotificationServiceNameList(d, schemas.IntelligenceNotificationFilter_services, &v.Services)
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// A destination for Intelligence notifications.
+type IntelligenceNotificationTarget struct {
+
+	// For slack and pagerduty, the ARN of the connected integration, as returned by
+	// ListIntegrations, in the account and Region of the configuration. This is the
+	// integration ARN, not a channel or service ARN. For sns, the ARN of a standard
+	// SNS topic in the same partition and Region, in any account. At most 1011
+	// characters, the AWS-wide ARN limit.
+	//
+	// This member is required.
+	Arn *string
+
+	// The kind of destination.
+	//
+	// This member is required.
+	Type IntelligenceNotificationTargetType
+
+	// Target-specific metadata. The accepted keys depend on type, and any other key
+	// is rejected with ValidationException.
+	//
+	//   - slack: channel (required), the Slack channel name, and channelId
+	//   (optional), the Slack channel identifier. When a target is added, the service
+	//   resolves the channel name to its identifier and stores it as channelId, and
+	//   notifications are posted to that identifier, so renaming the channel does not
+	//   break the target. A channel the integration's app cannot see is rejected. A
+	//   channelId sent with a new target must identify the named channel. No other key
+	//   is accepted.
+	//   - pagerduty: service_name (required), the exact, case-sensitive name of the
+	//   PagerDuty service or event orchestration to page, and the optional keys
+	//   serviceId (the PagerDuty service identifier), class, group, and component. No
+	//   other key is accepted.
+	//   - sns: absent or empty. No key is accepted.
+	Metadata map[string]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IntelligenceNotificationTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntelligenceNotificationTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IntelligenceNotificationTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.IntelligenceNotificationTarget_arn, *v.Arn)
+	}
+	if v.Metadata != nil {
+		serializeIntelligenceNotificationTargetMetadata(s, schemas.IntelligenceNotificationTarget_metadata, v.Metadata)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.IntelligenceNotificationTarget_type, string(v.Type))
+	}
+}
+func (v *IntelligenceNotificationTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IntelligenceNotificationTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IntelligenceNotificationTarget_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.IntelligenceNotificationTarget_arn, v.Arn)
+		case schemas.IntelligenceNotificationTarget_metadata:
+			return deserializeIntelligenceNotificationTargetMetadata(d, schemas.IntelligenceNotificationTarget_metadata, &v.Metadata)
+		case schemas.IntelligenceNotificationTarget_type:
+			var ev string
+			if err := d.ReadString(schemas.IntelligenceNotificationTarget_type, &ev); err != nil {
+				return err
+			}
+			v.Type = IntelligenceNotificationTargetType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// One notification target stored on the Intelligence configuration, with its
+// service-assigned identifier.
+type IntelligenceNotificationTargetEntry struct {
+
+	// The destination.
+	//
+	// This member is required.
+	Target *IntelligenceNotificationTarget
+
+	// The routing filter that selects which notifications reach this target.
+	// Optional. The filter sent with an entry replaces the stored one, and an entry
+	// sent without filter has no filter, so to keep an existing entry's filter, send
+	// it back with the entry. Unlike target, the filter of an existing entry may
+	// change, and a change to it is a change to notificationTargets.
+	Filter *IntelligenceNotificationFilter
+
+	// The identifier the service assigns to the entry when it is first saved. Omit it
+	// on a new entry. To keep an existing entry, echo its targetId and its target
+	// unchanged; its filter may change. An entry whose targetId is not stored on the
+	// configuration, or whose target differs from the stored target for that targetId,
+	// is rejected.
+	TargetId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IntelligenceNotificationTargetEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntelligenceNotificationTargetEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IntelligenceNotificationTargetEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Filter != nil {
+		s.WriteStruct(schemas.IntelligenceNotificationTargetEntry_filter)
+		v.Filter.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Target != nil {
+		s.WriteStruct(schemas.IntelligenceNotificationTargetEntry_target)
+		v.Target.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TargetId != nil {
+		s.WriteString(schemas.IntelligenceNotificationTargetEntry_targetId, *v.TargetId)
+	}
+}
+func (v *IntelligenceNotificationTargetEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IntelligenceNotificationTargetEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IntelligenceNotificationTargetEntry_filter:
+			v.Filter = &IntelligenceNotificationFilter{}
+			return v.Filter.Deserialize(d)
+		case schemas.IntelligenceNotificationTargetEntry_target:
+			v.Target = &IntelligenceNotificationTarget{}
+			return v.Target.Deserialize(d)
+		case schemas.IntelligenceNotificationTargetEntry_targetId:
+			v.TargetId = new(string)
+			return d.ReadString(schemas.IntelligenceNotificationTargetEntry_targetId, v.TargetId)
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// Time range used to scope anomaly and observation queries. The server validates
+// that end is not before start; a ValidationException is returned if both are
+// provided and end < start.
+type IntelligenceTimeRange struct {
+
+	// The inclusive end of the range.
+	End *time.Time
+
+	// The inclusive start of the range.
+	Start *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *IntelligenceTimeRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntelligenceTimeRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IntelligenceTimeRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.End != nil {
+		s.WriteTime(schemas.IntelligenceTimeRange_end, *v.End)
+	}
+	if v.Start != nil {
+		s.WriteTime(schemas.IntelligenceTimeRange_start, *v.Start)
+	}
+}
+func (v *IntelligenceTimeRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IntelligenceTimeRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IntelligenceTimeRange_end:
+			v.End = new(time.Time)
+			return d.ReadTime(schemas.IntelligenceTimeRange_end, v.End)
+		case schemas.IntelligenceTimeRange_start:
+			v.Start = new(time.Time)
+			return d.ReadTime(schemas.IntelligenceTimeRange_start, v.Start)
+		}
+		return nil
+	})
+}
+
 // Key-value filter used for tags and attributes filtering. Multiple KeyFilters
 // are AND'ed. Multiple values within a single KeyFilter are OR'ed. Values support
 // pattern syntax: exact, negation (!value), wildcard (value, value*, *value).
@@ -2595,6 +6200,83 @@ func (v *KeyFilter) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadString(schemas.KeyFilter_key, v.Key)
 		case schemas.KeyFilter_values:
 			return deserializeKeyFilterValues(d, schemas.KeyFilter_values, &v.Values)
+		}
+		return nil
+	})
+}
+
+// A filter for the run that latestPassed selects. When empty, selects the newest
+// PASSED target run of the experiment on any endpoint.
+type LatestPassedFilter struct {
+
+	// The ARN of an endpoint of the experiment's AgentCore runtime. Selects only runs
+	// whose target is this endpoint (TARGET_MISMATCH otherwise).
+	EndpointArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LatestPassedFilter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LatestPassedFilter)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LatestPassedFilter) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndpointArn != nil {
+		s.WriteString(schemas.LatestPassedFilter_endpointArn, *v.EndpointArn)
+	}
+}
+func (v *LatestPassedFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LatestPassedFilter, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LatestPassedFilter_endpointArn:
+			v.EndpointArn = new(string)
+			return d.ReadString(schemas.LatestPassedFilter_endpointArn, v.EndpointArn)
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// Fields specific to a log anomaly's evidence window.
+type LogEvidenceDetails struct {
+
+	// The class of HTTP status code a status-code anomaly counted: "1xx" through
+	// "5xx". Open-ended — treat an unrecognized value as opaque rather than failing.
+	StatusClass *string
+
+	// The name of the log field the status codes were read from.
+	StatusCodeField *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LogEvidenceDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LogEvidenceDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LogEvidenceDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.StatusClass != nil {
+		s.WriteString(schemas.LogEvidenceDetails_statusClass, *v.StatusClass)
+	}
+	if v.StatusCodeField != nil {
+		s.WriteString(schemas.LogEvidenceDetails_statusCodeField, *v.StatusCodeField)
+	}
+}
+func (v *LogEvidenceDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LogEvidenceDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LogEvidenceDetails_statusClass:
+			v.StatusClass = new(string)
+			return d.ReadString(schemas.LogEvidenceDetails_statusClass, v.StatusClass)
+		case schemas.LogEvidenceDetails_statusCodeField:
+			v.StatusCodeField = new(string)
+			return d.ReadString(schemas.LogEvidenceDetails_statusCodeField, v.StatusCodeField)
 		}
 		return nil
 	})
@@ -2643,6 +6325,113 @@ func (v *LogMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Summary information about a lookup table. Does not include the table's content.
+type LookupSummary struct {
+
+	// The ARN of the lookup table.
+	//
+	// This member is required.
+	Arn *string
+
+	// The column names, in header order.
+	//
+	// This member is required.
+	Columns []string
+
+	// The timestamp when the lookup table was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The name of the lookup table.
+	//
+	// This member is required.
+	Name *string
+
+	// The number of data rows, excluding the CSV header record.
+	//
+	// This member is required.
+	RowCount *int64
+
+	// The size in bytes of the CSV content the table was last written from.
+	//
+	// This member is required.
+	SizeBytes *int64
+
+	// The timestamp when the lookup table's content was last written.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The description of the lookup table.
+	Description *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LookupSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LookupSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LookupSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.LookupSummary_arn, *v.Arn)
+	}
+	if v.Columns != nil {
+		serializeLookupColumnList(s, schemas.LookupSummary_columns, v.Columns)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.LookupSummary_createdAt, *v.CreatedAt)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.LookupSummary_description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.LookupSummary_name, *v.Name)
+	}
+	if v.RowCount != nil {
+		s.WriteInt64(schemas.LookupSummary_rowCount, *v.RowCount)
+	}
+	if v.SizeBytes != nil {
+		s.WriteInt64(schemas.LookupSummary_sizeBytes, *v.SizeBytes)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.LookupSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *LookupSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LookupSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LookupSummary_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.LookupSummary_arn, v.Arn)
+		case schemas.LookupSummary_columns:
+			return deserializeLookupColumnList(d, schemas.LookupSummary_columns, &v.Columns)
+		case schemas.LookupSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.LookupSummary_createdAt, v.CreatedAt)
+		case schemas.LookupSummary_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.LookupSummary_description, v.Description)
+		case schemas.LookupSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.LookupSummary_name, v.Name)
+		case schemas.LookupSummary_rowCount:
+			v.RowCount = new(int64)
+			return d.ReadInt64(schemas.LookupSummary_rowCount, v.RowCount)
+		case schemas.LookupSummary_sizeBytes:
+			v.SizeBytes = new(int64)
+			return d.ReadInt64(schemas.LookupSummary_sizeBytes, v.SizeBytes)
+		case schemas.LookupSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.LookupSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // Descriptive information about a context graph node or edge, as opposed to its
 // identity and structure. Returned only when the request sets includeMetadata.
 type Metadata struct {
@@ -2654,6 +6443,11 @@ type Metadata struct {
 
 	// The metrics observed on the element.
 	Metrics []MetricMetadata
+
+	// Profile query selectors. Attributes within one block are ANDed, and blocks are
+	// ORed. Present on nodes only. Label names and values match the Profile query API
+	// exactly. Returned when the request sets includeMetadata.
+	Profiles []ProfileMetadata
 
 	// Semantic description of the node. Absent on an edge, because semantics describe
 	// a service rather than a relationship.
@@ -2679,6 +6473,9 @@ func (v *Metadata) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Metrics != nil {
 		serializeMetricMetadataList(s, schemas.Metadata_metrics, v.Metrics)
 	}
+	if v.Profiles != nil {
+		serializeProfileMetadataList(s, schemas.Metadata_profiles, v.Profiles)
+	}
 	if v.Semantics != nil {
 		s.WriteStruct(schemas.Metadata_semantics)
 		v.Semantics.SerializeMembers(s)
@@ -2695,11 +6492,118 @@ func (v *Metadata) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeLogMetadataList(d, schemas.Metadata_logs, &v.Logs)
 		case schemas.Metadata_metrics:
 			return deserializeMetricMetadataList(d, schemas.Metadata_metrics, &v.Metrics)
+		case schemas.Metadata_profiles:
+			return deserializeProfileMetadataList(d, schemas.Metadata_profiles, &v.Profiles)
 		case schemas.Metadata_semantics:
 			v.Semantics = &NodeSemantics{}
 			return v.Semantics.Deserialize(d)
 		case schemas.Metadata_traces:
 			return deserializeTraceMetadataList(d, schemas.Metadata_traces, &v.Traces)
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// A metric whose event volume fell away. The observed and expected volume are in
+// measurement ; these are the fields specific to how the drop was judged.
+type MetricCountDrop struct {
+
+	// Probability of seeing this many zero buckets under the learned zero rate.
+	TailProbability *float64
+
+	// Buckets in the examined window that reported exactly zero, out of
+	// measurement.sampleCount .
+	ZeroCount *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *MetricCountDrop) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MetricCountDrop)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MetricCountDrop) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TailProbability != nil {
+		s.WriteFloat64(schemas.MetricCountDrop_tailProbability, *v.TailProbability)
+	}
+	if v.ZeroCount != nil {
+		s.WriteInt32(schemas.MetricCountDrop_zeroCount, *v.ZeroCount)
+	}
+}
+func (v *MetricCountDrop) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MetricCountDrop, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MetricCountDrop_tailProbability:
+			v.TailProbability = new(float64)
+			return d.ReadFloat64(schemas.MetricCountDrop_tailProbability, v.TailProbability)
+		case schemas.MetricCountDrop_zeroCount:
+			v.ZeroCount = new(int32)
+			return d.ReadInt32(schemas.MetricCountDrop_zeroCount, v.ZeroCount)
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// Fields specific to a metric anomaly's evidence window. At most one member is
+// present, matching the family of detector that raised the occurrence; a plain
+// deviation carries none of them and relies on measurement alone.
+type MetricEvidenceDetails struct {
+
+	// Present when the metric's event volume fell away.
+	CountDrop *MetricCountDrop
+
+	// Present when the metric stopped reporting.
+	SignalLoss *MetricSignalLoss
+
+	// Present when the metric resumed reporting after an absence.
+	SignalOnset *MetricSignalOnset
+
+	noSmithyDocumentSerde
+}
+
+func (v *MetricEvidenceDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MetricEvidenceDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MetricEvidenceDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CountDrop != nil {
+		s.WriteStruct(schemas.MetricEvidenceDetails_countDrop)
+		v.CountDrop.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SignalLoss != nil {
+		s.WriteStruct(schemas.MetricEvidenceDetails_signalLoss)
+		v.SignalLoss.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SignalOnset != nil {
+		s.WriteStruct(schemas.MetricEvidenceDetails_signalOnset)
+		v.SignalOnset.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *MetricEvidenceDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MetricEvidenceDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MetricEvidenceDetails_countDrop:
+			v.CountDrop = &MetricCountDrop{}
+			return v.CountDrop.Deserialize(d)
+		case schemas.MetricEvidenceDetails_signalLoss:
+			v.SignalLoss = &MetricSignalLoss{}
+			return v.SignalLoss.Deserialize(d)
+		case schemas.MetricEvidenceDetails_signalOnset:
+			v.SignalOnset = &MetricSignalOnset{}
+			return v.SignalOnset.Deserialize(d)
 		}
 		return nil
 	})
@@ -2738,6 +6642,11 @@ type MetricMetadata struct {
 	// The metric name as emitted, such as "Duration".
 	Name *string
 
+	// Names of the operations this metric measures. Each is a key in the node's
+	// operationDetails , whose identifier sets select that operation on this metric.
+	// Absent when the metric measures no operation or when the association is unknown.
+	Operations []string
+
 	// The statistic to chart or alarm on, such as "p99" or "Sum". Free-form and
 	// frequently absent.
 	PreferredStat *string
@@ -2769,6 +6678,9 @@ func (v *MetricMetadata) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.MetricMetadata_name, *v.Name)
+	}
+	if v.Operations != nil {
+		serializeMetricOperationList(s, schemas.MetricMetadata_operations, v.Operations)
 	}
 	if v.PreferredStat != nil {
 		s.WriteString(schemas.MetricMetadata_preferredStat, *v.PreferredStat)
@@ -2804,6 +6716,8 @@ func (v *MetricMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.MetricMetadata_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.MetricMetadata_name, v.Name)
+		case schemas.MetricMetadata_operations:
+			return deserializeMetricOperationList(d, schemas.MetricMetadata_operations, &v.Operations)
 		case schemas.MetricMetadata_preferredStat:
 			v.PreferredStat = new(string)
 			return d.ReadString(schemas.MetricMetadata_preferredStat, v.PreferredStat)
@@ -2850,6 +6764,101 @@ func (v *MetricSemantics) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.MetricSemantics_unit:
 			v.Unit = new(string)
 			return d.ReadString(schemas.MetricSemantics_unit, v.Unit)
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// A metric that stopped reporting.
+type MetricSignalLoss struct {
+
+	// When the metric last reported a value.
+	LastReportedAt *time.Time
+
+	// The last value reported before the gap.
+	LastValue *float64
+
+	// Minutes with no data as of this occurrence.
+	MissingMinutes *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *MetricSignalLoss) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MetricSignalLoss)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MetricSignalLoss) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LastReportedAt != nil {
+		s.WriteTime(schemas.MetricSignalLoss_lastReportedAt, *v.LastReportedAt)
+	}
+	if v.LastValue != nil {
+		s.WriteFloat64(schemas.MetricSignalLoss_lastValue, *v.LastValue)
+	}
+	if v.MissingMinutes != nil {
+		s.WriteInt32(schemas.MetricSignalLoss_missingMinutes, *v.MissingMinutes)
+	}
+}
+func (v *MetricSignalLoss) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MetricSignalLoss, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MetricSignalLoss_lastReportedAt:
+			v.LastReportedAt = new(time.Time)
+			return d.ReadTime(schemas.MetricSignalLoss_lastReportedAt, v.LastReportedAt)
+		case schemas.MetricSignalLoss_lastValue:
+			v.LastValue = new(float64)
+			return d.ReadFloat64(schemas.MetricSignalLoss_lastValue, v.LastValue)
+		case schemas.MetricSignalLoss_missingMinutes:
+			v.MissingMinutes = new(int32)
+			return d.ReadInt32(schemas.MetricSignalLoss_missingMinutes, v.MissingMinutes)
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// A metric that started reporting after a period of absence.
+type MetricSignalOnset struct {
+
+	// Minutes the metric was absent before it returned.
+	AbsentMinutes *int32
+
+	// The first value reported after the gap.
+	FirstValue *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *MetricSignalOnset) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MetricSignalOnset)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MetricSignalOnset) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AbsentMinutes != nil {
+		s.WriteInt32(schemas.MetricSignalOnset_absentMinutes, *v.AbsentMinutes)
+	}
+	if v.FirstValue != nil {
+		s.WriteFloat64(schemas.MetricSignalOnset_firstValue, *v.FirstValue)
+	}
+}
+func (v *MetricSignalOnset) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MetricSignalOnset, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MetricSignalOnset_absentMinutes:
+			v.AbsentMinutes = new(int32)
+			return d.ReadInt32(schemas.MetricSignalOnset_absentMinutes, v.AbsentMinutes)
+		case schemas.MetricSignalOnset_firstValue:
+			v.FirstValue = new(float64)
+			return d.ReadFloat64(schemas.MetricSignalOnset_firstValue, v.FirstValue)
 		}
 		return nil
 	})
@@ -3554,6 +7563,337 @@ func (v *OAuthCodeCredential) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// An issue that Observations raises from correlated anomalies.
+type Observation struct {
+
+	// The account the observation belongs to.
+	//
+	// This member is required.
+	AccountId *string
+
+	// The identifiers of the anomalies this observation correlates. At most 100 are
+	// listed: when it correlates more, the 100 most recent.
+	//
+	// This member is required.
+	Anomalies []string
+
+	// When the observation was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The unique identifier of the observation.
+	//
+	// This member is required.
+	ObservationId *string
+
+	// The explanation of how the correlated anomalies led to this observation. It is
+	// either plain text, or a JSON array written as a string, where each element is an
+	// object with a statement and the anomalyIds that statement is based on, in the
+	// order of the explanation. It is the array form only if it parses as a JSON array
+	// of objects, each with a statement; any other value is plain text. The value can
+	// be empty.
+	//
+	// This member is required.
+	Reasoning *string
+
+	// The severity assigned to the observation.
+	//
+	// This member is required.
+	Severity ObservationSeverity
+
+	// The current status of the observation.
+	//
+	// This member is required.
+	Status ObservationStatus
+
+	// A human-readable summary of what was found.
+	//
+	// This member is required.
+	Summary *string
+
+	// A short human-readable headline for the observation.
+	//
+	// This member is required.
+	Title *string
+
+	// When the observation was last modified.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The nodes this observation affects.
+	AffectedNodes []ObservationNode
+
+	// The changes that the observation cites as related, oldest first. A change tied
+	// to more than one node appears once for each node, with the same changeId. At
+	// most 50 are listed: when the observation cites more, the 50 oldest. Absent when
+	// it cites none.
+	RelatedChanges []RelatedChange
+
+	noSmithyDocumentSerde
+}
+
+func (v *Observation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Observation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Observation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.Observation_accountId, *v.AccountId)
+	}
+	if v.AffectedNodes != nil {
+		serializeObservationNodeList(s, schemas.Observation_affectedNodes, v.AffectedNodes)
+	}
+	if v.Anomalies != nil {
+		serializeObservationAnomalyList(s, schemas.Observation_anomalies, v.Anomalies)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.Observation_createdAt, *v.CreatedAt)
+	}
+	if v.ObservationId != nil {
+		s.WriteString(schemas.Observation_observationId, *v.ObservationId)
+	}
+	if v.Reasoning != nil {
+		s.WriteString(schemas.Observation_reasoning, *v.Reasoning)
+	}
+	if v.RelatedChanges != nil {
+		serializeRelatedChangeList(s, schemas.Observation_relatedChanges, v.RelatedChanges)
+	}
+	if v.Severity != "" {
+		s.WriteString(schemas.Observation_severity, string(v.Severity))
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.Observation_status, string(v.Status))
+	}
+	if v.Summary != nil {
+		s.WriteString(schemas.Observation_summary, *v.Summary)
+	}
+	if v.Title != nil {
+		s.WriteString(schemas.Observation_title, *v.Title)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.Observation_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *Observation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Observation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Observation_accountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.Observation_accountId, v.AccountId)
+		case schemas.Observation_affectedNodes:
+			return deserializeObservationNodeList(d, schemas.Observation_affectedNodes, &v.AffectedNodes)
+		case schemas.Observation_anomalies:
+			return deserializeObservationAnomalyList(d, schemas.Observation_anomalies, &v.Anomalies)
+		case schemas.Observation_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.Observation_createdAt, v.CreatedAt)
+		case schemas.Observation_observationId:
+			v.ObservationId = new(string)
+			return d.ReadString(schemas.Observation_observationId, v.ObservationId)
+		case schemas.Observation_reasoning:
+			v.Reasoning = new(string)
+			return d.ReadString(schemas.Observation_reasoning, v.Reasoning)
+		case schemas.Observation_relatedChanges:
+			return deserializeRelatedChangeList(d, schemas.Observation_relatedChanges, &v.RelatedChanges)
+		case schemas.Observation_severity:
+			var ev string
+			if err := d.ReadString(schemas.Observation_severity, &ev); err != nil {
+				return err
+			}
+			v.Severity = ObservationSeverity(ev)
+			return nil
+		case schemas.Observation_status:
+			var ev string
+			if err := d.ReadString(schemas.Observation_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ObservationStatus(ev)
+			return nil
+		case schemas.Observation_summary:
+			v.Summary = new(string)
+			return d.ReadString(schemas.Observation_summary, v.Summary)
+		case schemas.Observation_title:
+			v.Title = new(string)
+			return d.ReadString(schemas.Observation_title, v.Title)
+		case schemas.Observation_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.Observation_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// Filters for listing observations.
+type ObservationFilters struct {
+
+	// Match observations affecting any of these services.
+	Services []string
+
+	// Match observations at any of these severities.
+	Severity []ObservationSeverity
+
+	// Match observations in any of these statuses.
+	Status []ObservationStatus
+
+	// Match observations whose lifetime overlaps this range — those created at or
+	// before end and last updated at or after start.
+	TimeRange *IntelligenceTimeRange
+
+	noSmithyDocumentSerde
+}
+
+func (v *ObservationFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ObservationFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ObservationFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Services != nil {
+		serializeIntelligenceServiceNameList(s, schemas.ObservationFilters_services, v.Services)
+	}
+	if v.Severity != nil {
+		serializeObservationSeverityList(s, schemas.ObservationFilters_severity, v.Severity)
+	}
+	if v.Status != nil {
+		serializeObservationStatusList(s, schemas.ObservationFilters_status, v.Status)
+	}
+	if v.TimeRange != nil {
+		s.WriteStruct(schemas.ObservationFilters_timeRange)
+		v.TimeRange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ObservationFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ObservationFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ObservationFilters_services:
+			return deserializeIntelligenceServiceNameList(d, schemas.ObservationFilters_services, &v.Services)
+		case schemas.ObservationFilters_severity:
+			return deserializeObservationSeverityList(d, schemas.ObservationFilters_severity, &v.Severity)
+		case schemas.ObservationFilters_status:
+			return deserializeObservationStatusList(d, schemas.ObservationFilters_status, &v.Status)
+		case schemas.ObservationFilters_timeRange:
+			v.TimeRange = &IntelligenceTimeRange{}
+			return v.TimeRange.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// A node affected by an observation.
+type ObservationNode struct {
+
+	// The account that owns the affected node.
+	//
+	// This member is required.
+	AccountId *string
+
+	// The cloud provider hosting the affected node.
+	//
+	// This member is required.
+	CloudProvider *string
+
+	// The display name of the affected node.
+	//
+	// This member is required.
+	Name *string
+
+	// Whether the affected node is a service, a resource, or a remote service.
+	//
+	// This member is required.
+	NodeType NodeType
+
+	// The region the affected node is in.
+	//
+	// This member is required.
+	Region *string
+
+	// The context graph identifier of the affected node, when the observation
+	// resolved to a node already in the graph.
+	NodeId *string
+
+	// Account where the signal was detected (may differ for centralized monitoring).
+	SourceAccountId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ObservationNode) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ObservationNode)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ObservationNode) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.ObservationNode_accountId, *v.AccountId)
+	}
+	if v.CloudProvider != nil {
+		s.WriteString(schemas.ObservationNode_cloudProvider, *v.CloudProvider)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ObservationNode_name, *v.Name)
+	}
+	if v.NodeId != nil {
+		s.WriteString(schemas.ObservationNode_nodeId, *v.NodeId)
+	}
+	if v.NodeType != "" {
+		s.WriteString(schemas.ObservationNode_nodeType, string(v.NodeType))
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.ObservationNode_region, *v.Region)
+	}
+	if v.SourceAccountId != nil {
+		s.WriteString(schemas.ObservationNode_sourceAccountId, *v.SourceAccountId)
+	}
+}
+func (v *ObservationNode) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ObservationNode, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ObservationNode_accountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.ObservationNode_accountId, v.AccountId)
+		case schemas.ObservationNode_cloudProvider:
+			v.CloudProvider = new(string)
+			return d.ReadString(schemas.ObservationNode_cloudProvider, v.CloudProvider)
+		case schemas.ObservationNode_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ObservationNode_name, v.Name)
+		case schemas.ObservationNode_nodeId:
+			v.NodeId = new(string)
+			return d.ReadString(schemas.ObservationNode_nodeId, v.NodeId)
+		case schemas.ObservationNode_nodeType:
+			var ev string
+			if err := d.ReadString(schemas.ObservationNode_nodeType, &ev); err != nil {
+				return err
+			}
+			v.NodeType = NodeType(ev)
+			return nil
+		case schemas.ObservationNode_region:
+			v.Region = new(string)
+			return d.ReadString(schemas.ObservationNode_region, v.Region)
+		case schemas.ObservationNode_sourceAccountId:
+			v.SourceAccountId = new(string)
+			return d.ReadString(schemas.ObservationNode_sourceAccountId, v.SourceAccountId)
+		}
+		return nil
+	})
+}
+
 // A dashboard within a space, including its body.
 type OmniDashboard struct {
 
@@ -3770,6 +8110,277 @@ func (v *OmniDashboardSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.OmniDashboardSummary_updatedAt:
 			v.UpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.OmniDashboardSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// A service level objective: a reliability target for a service, measured over a
+// time window, for example 99.9 percent of checkout requests succeed over a
+// rolling 30 days.
+type OmniSlo struct {
+
+	// The AWS account ID that owns the SLO.
+	//
+	// This member is required.
+	AccountId *string
+
+	// The display name of the SLO.
+	//
+	// This member is required.
+	Name *string
+
+	// The reliability target, the warning threshold and the window the target is
+	// measured over.
+	//
+	// This member is required.
+	Objective *SloObjective
+
+	// Increments when the SLI changes, including its period length. Marks the point
+	// at which the window totals restarted.
+	//
+	// This member is required.
+	Revision *int32
+
+	// What the SLO measures.
+	//
+	// This member is required.
+	Sli Sli
+
+	// The Amazon Resource Name (ARN) of the SLO.
+	//
+	// This member is required.
+	SloArn *string
+
+	// The stable identifier of the SLO, used to address it in every operation.
+	//
+	// This member is required.
+	SloId *string
+
+	// The ID of the space that owns the SLO.
+	//
+	// This member is required.
+	SpaceId *string
+
+	// The timestamp when the SLO was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// An optional description of the SLO.
+	Description *string
+
+	// The service the SLO is about. Absent when the SLO has none. Descriptive only:
+	// never used for authorization.
+	ServiceAttributes *SloServiceAttributes
+
+	// The current state of the SLO. Read-only and system-managed. Absent when the SLO
+	// has not been evaluated yet.
+	State *SloStateInfo
+
+	noSmithyDocumentSerde
+}
+
+func (v *OmniSlo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OmniSlo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OmniSlo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.OmniSlo_accountId, *v.AccountId)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.OmniSlo_description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.OmniSlo_name, *v.Name)
+	}
+	if v.Objective != nil {
+		s.WriteStruct(schemas.OmniSlo_objective)
+		v.Objective.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Revision != nil {
+		s.WriteInt32(schemas.OmniSlo_revision, *v.Revision)
+	}
+	if v.ServiceAttributes != nil {
+		s.WriteStruct(schemas.OmniSlo_serviceAttributes)
+		v.ServiceAttributes.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Sli != nil {
+		serializeSli(s, schemas.OmniSlo_sli, v.Sli)
+	}
+	if v.SloArn != nil {
+		s.WriteString(schemas.OmniSlo_sloArn, *v.SloArn)
+	}
+	if v.SloId != nil {
+		s.WriteString(schemas.OmniSlo_sloId, *v.SloId)
+	}
+	if v.SpaceId != nil {
+		s.WriteString(schemas.OmniSlo_spaceId, *v.SpaceId)
+	}
+	if v.State != nil {
+		s.WriteStruct(schemas.OmniSlo_state)
+		v.State.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.OmniSlo_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *OmniSlo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OmniSlo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OmniSlo_accountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.OmniSlo_accountId, v.AccountId)
+		case schemas.OmniSlo_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.OmniSlo_description, v.Description)
+		case schemas.OmniSlo_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.OmniSlo_name, v.Name)
+		case schemas.OmniSlo_objective:
+			v.Objective = &SloObjective{}
+			return v.Objective.Deserialize(d)
+		case schemas.OmniSlo_revision:
+			v.Revision = new(int32)
+			return d.ReadInt32(schemas.OmniSlo_revision, v.Revision)
+		case schemas.OmniSlo_serviceAttributes:
+			v.ServiceAttributes = &SloServiceAttributes{}
+			return v.ServiceAttributes.Deserialize(d)
+		case schemas.OmniSlo_sli:
+			return deserializeSli(d, schemas.OmniSlo_sli, &v.Sli)
+		case schemas.OmniSlo_sloArn:
+			v.SloArn = new(string)
+			return d.ReadString(schemas.OmniSlo_sloArn, v.SloArn)
+		case schemas.OmniSlo_sloId:
+			v.SloId = new(string)
+			return d.ReadString(schemas.OmniSlo_sloId, v.SloId)
+		case schemas.OmniSlo_spaceId:
+			v.SpaceId = new(string)
+			return d.ReadString(schemas.OmniSlo_spaceId, v.SpaceId)
+		case schemas.OmniSlo_state:
+			v.State = &SloStateInfo{}
+			return v.State.Deserialize(d)
+		case schemas.OmniSlo_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.OmniSlo_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// A summary of an SLO, returned by ListOmniSlos. It omits the definition; use
+// GetOmniSlo for it.
+type OmniSloSummary struct {
+
+	// The display name of the SLO.
+	//
+	// This member is required.
+	Name *string
+
+	// The Amazon Resource Name (ARN) of the SLO.
+	//
+	// This member is required.
+	SloArn *string
+
+	// The stable identifier of the SLO.
+	//
+	// This member is required.
+	SloId *string
+
+	// The ID of the space that owns the SLO.
+	//
+	// This member is required.
+	SpaceId *string
+
+	// The timestamp when the SLO was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The target, warning ratio and time window of the SLO, so a list page can show
+	// them without a GetOmniSlo per item.
+	Objective *SloObjective
+
+	// The service the SLO is about. Absent when the SLO has none.
+	ServiceAttributes *SloServiceAttributes
+
+	// The current state of the SLO. Absent when the SLO has not been evaluated yet.
+	State *SloStateInfo
+
+	noSmithyDocumentSerde
+}
+
+func (v *OmniSloSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OmniSloSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OmniSloSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.OmniSloSummary_name, *v.Name)
+	}
+	if v.Objective != nil {
+		s.WriteStruct(schemas.OmniSloSummary_objective)
+		v.Objective.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ServiceAttributes != nil {
+		s.WriteStruct(schemas.OmniSloSummary_serviceAttributes)
+		v.ServiceAttributes.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SloArn != nil {
+		s.WriteString(schemas.OmniSloSummary_sloArn, *v.SloArn)
+	}
+	if v.SloId != nil {
+		s.WriteString(schemas.OmniSloSummary_sloId, *v.SloId)
+	}
+	if v.SpaceId != nil {
+		s.WriteString(schemas.OmniSloSummary_spaceId, *v.SpaceId)
+	}
+	if v.State != nil {
+		s.WriteStruct(schemas.OmniSloSummary_state)
+		v.State.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.OmniSloSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *OmniSloSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OmniSloSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OmniSloSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.OmniSloSummary_name, v.Name)
+		case schemas.OmniSloSummary_objective:
+			v.Objective = &SloObjective{}
+			return v.Objective.Deserialize(d)
+		case schemas.OmniSloSummary_serviceAttributes:
+			v.ServiceAttributes = &SloServiceAttributes{}
+			return v.ServiceAttributes.Deserialize(d)
+		case schemas.OmniSloSummary_sloArn:
+			v.SloArn = new(string)
+			return d.ReadString(schemas.OmniSloSummary_sloArn, v.SloArn)
+		case schemas.OmniSloSummary_sloId:
+			v.SloId = new(string)
+			return d.ReadString(schemas.OmniSloSummary_sloId, v.SloId)
+		case schemas.OmniSloSummary_spaceId:
+			v.SpaceId = new(string)
+			return d.ReadString(schemas.OmniSloSummary_spaceId, v.SpaceId)
+		case schemas.OmniSloSummary_state:
+			v.State = &SloStateInfo{}
+			return v.State.Deserialize(d)
+		case schemas.OmniSloSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.OmniSloSummary_updatedAt, v.UpdatedAt)
 		}
 		return nil
 	})
@@ -4392,6 +9003,70 @@ func (v *PrincipalSearchResult) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// One exact Profile query selector on a context graph node.
+type ProfileMetadata struct {
+
+	// One Profile query selector block. The Profile query API ANDs all attributes in
+	// the block.
+	Attributes map[string]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProfileMetadata) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProfileMetadata)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProfileMetadata) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attributes != nil {
+		serializeProfileMetadataAttributeMap(s, schemas.ProfileMetadata_attributes, v.Attributes)
+	}
+}
+func (v *ProfileMetadata) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProfileMetadata, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProfileMetadata_attributes:
+			return deserializeProfileMetadataAttributeMap(d, schemas.ProfileMetadata_attributes, &v.Attributes)
+		}
+		return nil
+	})
+}
+
+// The provisioning role in an organization member account.
+type ProvisioningRole struct {
+
+	// The ARN of the provisioning role in the target account.
+	//
+	// This member is required.
+	Arn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProvisioningRole) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProvisioningRole)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProvisioningRole) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ProvisioningRole_arn, *v.Arn)
+	}
+}
+func (v *ProvisioningRole) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProvisioningRole, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProvisioningRole_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ProvisioningRole_arn, v.Arn)
+		}
+		return nil
+	})
+}
+
 // Statistics about a telemetry query execution.
 type QueryStatistics struct {
 
@@ -4456,6 +9131,226 @@ func (v *QueryStatistics) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.QueryStatistics_recordsScanned:
 			v.RecordsScanned = new(int64)
 			return d.ReadInt64(schemas.QueryStatistics_recordsScanned, v.RecordsScanned)
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// A change that an observation cites as related.
+type RelatedChange struct {
+
+	// The identifier of the change.
+	//
+	// This member is required.
+	ChangeId *string
+
+	// When the change happened at its source.
+	//
+	// This member is required.
+	ChangedAt *time.Time
+
+	// The node where the change happened, in the same shape as an affected node.
+	//
+	// This member is required.
+	Node *ObservationNode
+
+	// The system that reported the change.
+	//
+	// This member is required.
+	Source *string
+
+	// One line on what the change did.
+	//
+	// This member is required.
+	Summary *string
+
+	// The kind of change.
+	//
+	// This member is required.
+	Type RelatedChangeType
+
+	noSmithyDocumentSerde
+}
+
+func (v *RelatedChange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RelatedChange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RelatedChange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeId != nil {
+		s.WriteString(schemas.RelatedChange_changeId, *v.ChangeId)
+	}
+	if v.ChangedAt != nil {
+		s.WriteTime(schemas.RelatedChange_changedAt, *v.ChangedAt)
+	}
+	if v.Node != nil {
+		s.WriteStruct(schemas.RelatedChange_node)
+		v.Node.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Source != nil {
+		s.WriteString(schemas.RelatedChange_source, *v.Source)
+	}
+	if v.Summary != nil {
+		s.WriteString(schemas.RelatedChange_summary, *v.Summary)
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.RelatedChange_type, string(v.Type))
+	}
+}
+func (v *RelatedChange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RelatedChange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RelatedChange_changeId:
+			v.ChangeId = new(string)
+			return d.ReadString(schemas.RelatedChange_changeId, v.ChangeId)
+		case schemas.RelatedChange_changedAt:
+			v.ChangedAt = new(time.Time)
+			return d.ReadTime(schemas.RelatedChange_changedAt, v.ChangedAt)
+		case schemas.RelatedChange_node:
+			v.Node = &ObservationNode{}
+			return v.Node.Deserialize(d)
+		case schemas.RelatedChange_source:
+			v.Source = new(string)
+			return d.ReadString(schemas.RelatedChange_source, v.Source)
+		case schemas.RelatedChange_summary:
+			v.Summary = new(string)
+			return d.ReadString(schemas.RelatedChange_summary, v.Summary)
+		case schemas.RelatedChange_type:
+			var ev string
+			if err := d.ReadString(schemas.RelatedChange_type, &ev); err != nil {
+				return err
+			}
+			v.Type = RelatedChangeType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The definition of a reported run. Required on the PutExperimentRunResults call
+// that creates the run; optional on later calls, where it must match
+// (RUN_DEFINITION_MISMATCH).
+type ReportedRunInfo struct {
+
+	// The dataset the run tested. Required on the creating call, with its identity
+	// and caseCount. Later calls must repeat it exactly or omit the run block
+	// (RUN_DEFINITION_MISMATCH).
+	//
+	// This member is required.
+	Dataset *ExperimentRunDataset
+
+	// The tool or system that runs the cases and reports their results.
+	//
+	// This member is required.
+	Producer *ExperimentProducer
+
+	// An earlier run to compare this run with. Only runId or latestPassed is
+	// supported (CONTROL_TARGET_UNSUPPORTED for target). Required by rules that use
+	// vsControl bounds or paired metrics.
+	Control ControlSource
+
+	// A description of what the run is for, up to 1024 characters with no control
+	// characters. Later calls must repeat it exactly or omit the run block
+	// (RUN_DEFINITION_MISMATCH).
+	Description *string
+
+	// The evaluators the run is scored with, from 1 to 20. Required on the creating
+	// call. The rule and every reported case can name only these evaluators. Later
+	// calls must repeat it exactly or omit the run block (RUN_DEFINITION_MISMATCH).
+	Evaluators []ExperimentEvaluator
+
+	// Key-value facts about what the run tested, beyond the target and dataset
+	// versions.
+	Metadata map[string]string
+
+	// The rule to check the run against. Optional; with a rule, the run gets a
+	// verdict when it completes.
+	Rule *ExperimentRule
+
+	// The time when the producer started the run, if it began before the first
+	// PutExperimentRunResults call.
+	StartedAt *time.Time
+
+	// The version of the experiment's target that the run tested. Must be the same
+	// kind as the experiment's target.
+	Target TargetConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *ReportedRunInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReportedRunInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ReportedRunInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Control != nil {
+		serializeControlSource(s, schemas.ReportedRunInfo_control, v.Control)
+	}
+	if v.Dataset != nil {
+		s.WriteStruct(schemas.ReportedRunInfo_dataset)
+		v.Dataset.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.ReportedRunInfo_description, *v.Description)
+	}
+	if v.Evaluators != nil {
+		serializeExperimentEvaluatorList(s, schemas.ReportedRunInfo_evaluators, v.Evaluators)
+	}
+	if v.Metadata != nil {
+		serializeRunMetadataMap(s, schemas.ReportedRunInfo_metadata, v.Metadata)
+	}
+	if v.Producer != nil {
+		s.WriteStruct(schemas.ReportedRunInfo_producer)
+		v.Producer.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Rule != nil {
+		s.WriteStruct(schemas.ReportedRunInfo_rule)
+		v.Rule.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StartedAt != nil {
+		s.WriteTime(schemas.ReportedRunInfo_startedAt, *v.StartedAt)
+	}
+	if v.Target != nil {
+		serializeTargetConfig(s, schemas.ReportedRunInfo_target, v.Target)
+	}
+}
+func (v *ReportedRunInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ReportedRunInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ReportedRunInfo_control:
+			return deserializeControlSource(d, schemas.ReportedRunInfo_control, &v.Control)
+		case schemas.ReportedRunInfo_dataset:
+			v.Dataset = &ExperimentRunDataset{}
+			return v.Dataset.Deserialize(d)
+		case schemas.ReportedRunInfo_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.ReportedRunInfo_description, v.Description)
+		case schemas.ReportedRunInfo_evaluators:
+			return deserializeExperimentEvaluatorList(d, schemas.ReportedRunInfo_evaluators, &v.Evaluators)
+		case schemas.ReportedRunInfo_metadata:
+			return deserializeRunMetadataMap(d, schemas.ReportedRunInfo_metadata, &v.Metadata)
+		case schemas.ReportedRunInfo_producer:
+			v.Producer = &ExperimentProducer{}
+			return v.Producer.Deserialize(d)
+		case schemas.ReportedRunInfo_rule:
+			v.Rule = &ExperimentRule{}
+			return v.Rule.Deserialize(d)
+		case schemas.ReportedRunInfo_startedAt:
+			v.StartedAt = new(time.Time)
+			return d.ReadTime(schemas.ReportedRunInfo_startedAt, v.StartedAt)
+		case schemas.ReportedRunInfo_target:
+			return deserializeTargetConfig(d, schemas.ReportedRunInfo_target, &v.Target)
 		}
 		return nil
 	})
@@ -4596,17 +9491,39 @@ func (v *RowScope) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Top-level rule definition.
+// Top-level rule definition. Exactly one member is set.
 //
-// {@code telemetryRule} members are optional at the Smithy level to support PATCH
-// semantics on UpdateAlert (send only the sub-blocks you want to change). On
-// CreateAlert, presence is enforced by the service-side validator.
+// Rule members are optional at the Smithy level to support PATCH semantics on
+// UpdateAlert. Both rule kinds apply only the sub-blocks supplied; a present block
+// replaces that block whole. CreateAlert requires a complete rule through
+// service-side validation.
 //
 // The following types satisfy this interface:
 //
+//	RuleMemberSloRule
 //	RuleMemberTelemetryRule
 type Rule interface {
 	isRule()
+}
+
+// An alert on the burn rate or the error budget of a service level objective
+// (SLO) in the same space. On UpdateAlert, omitted members stay unchanged and a
+// supplied block replaces that block whole. An alert cannot switch between
+// telemetryRule and sloRule.
+type RuleMemberSloRule struct {
+	Value SloRule
+
+	noSmithyDocumentSerde
+}
+
+func (*RuleMemberSloRule) isRule() {}
+func (v *RuleMemberSloRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Rule_sloRule)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RuleMemberSloRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // The telemetry-based rule definition.
@@ -4624,6 +9541,370 @@ func (v *RuleMemberTelemetryRule) Serialize(s smithy.ShapeSerializer) {
 }
 func (v *RuleMemberTelemetryRule) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
+}
+
+// The pass threshold for an evaluator. Specify exactly one of minScore, for a
+// numeric evaluator whose scoreDirection is HIGHER_IS_BETTER, maxScore, for a
+// numeric evaluator whose scoreDirection is LOWER_IS_BETTER, or passLabels, for a
+// categorical evaluator.
+//
+// The following types satisfy this interface:
+//
+//	RuleThresholdMemberMaxScore
+//	RuleThresholdMemberMinScore
+//	RuleThresholdMemberPassLabels
+type RuleThreshold interface {
+	isRuleThreshold()
+}
+
+// The maximum passing score, for a numeric evaluator whose scoreDirection is
+// LOWER_IS_BETTER. A finite number from -1e9 to 1e9.
+type RuleThresholdMemberMaxScore struct {
+	Value float64
+
+	noSmithyDocumentSerde
+}
+
+func (*RuleThresholdMemberMaxScore) isRuleThreshold() {}
+func (v *RuleThresholdMemberMaxScore) Serialize(s smithy.ShapeSerializer) {
+	s.WriteFloat64(schemas.RuleThreshold_maxScore, v.Value)
+}
+func (v *RuleThresholdMemberMaxScore) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadFloat64(schemas.RuleThreshold_maxScore, &v.Value)
+}
+
+// The minimum passing score, for a numeric evaluator. A finite number from -1e9
+// to 1e9.
+type RuleThresholdMemberMinScore struct {
+	Value float64
+
+	noSmithyDocumentSerde
+}
+
+func (*RuleThresholdMemberMinScore) isRuleThreshold() {}
+func (v *RuleThresholdMemberMinScore) Serialize(s smithy.ShapeSerializer) {
+	s.WriteFloat64(schemas.RuleThreshold_minScore, v.Value)
+}
+func (v *RuleThresholdMemberMinScore) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadFloat64(schemas.RuleThreshold_minScore, &v.Value)
+}
+
+// The labels that pass, for a categorical evaluator. From 1 to 16 labels, each up
+// to 256 characters.
+type RuleThresholdMemberPassLabels struct {
+	Value []string
+
+	noSmithyDocumentSerde
+}
+
+func (*RuleThresholdMemberPassLabels) isRuleThreshold() {}
+func (v *RuleThresholdMemberPassLabels) Serialize(s smithy.ShapeSerializer) {
+	serializePassLabelList(s, schemas.RuleThreshold_passLabels, v.Value)
+}
+func (v *RuleThresholdMemberPassLabels) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializePassLabelList(d, schemas.RuleThreshold_passLabels, &v.Value)
+}
+
+// A run-level check, made of a metric and the bound it must meet.
+type RunGate struct {
+
+	// The metric the gate measures over the run's cases.
+	//
+	// This member is required.
+	Metric RunMetric
+
+	// The bound the metric must meet for the gate to hold. Required for every metric
+	// except regressedScores, which takes no bound (RULE_BOUND_INVALID if it has one,
+	// FIELD_REQUIRED if another metric has none).
+	Bound GateBound
+
+	noSmithyDocumentSerde
+}
+
+func (v *RunGate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RunGate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RunGate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bound != nil {
+		serializeGateBound(s, schemas.RunGate_bound, v.Bound)
+	}
+	if v.Metric != nil {
+		serializeRunMetric(s, schemas.RunGate_metric, v.Metric)
+	}
+}
+func (v *RunGate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RunGate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RunGate_bound:
+			return deserializeGateBound(d, schemas.RunGate_bound, &v.Bound)
+		case schemas.RunGate_metric:
+			return deserializeRunMetric(d, schemas.RunGate_metric, &v.Metric)
+		}
+		return nil
+	})
+}
+
+// A metric that a gate measures over the run's cases.
+//
+// The following types satisfy this interface:
+//
+//	RunMetricMemberEvaluatorAverage
+//	RunMetricMemberFixedCases
+//	RunMetricMemberNotScoredRate
+//	RunMetricMemberPassRate
+//	RunMetricMemberRegressedCases
+//	RunMetricMemberRegressedScores
+//	RunMetricMemberUnpairedCaseRate
+type RunMetric interface {
+	isRunMetric()
+}
+
+// The average score of a numeric evaluator. Higher is better, so the gate takes
+// min, unless the evaluator's scoreDirection is LOWER_IS_BETTER, when it takes
+// max.
+type RunMetricMemberEvaluatorAverage struct {
+	Value EvaluatorRef
+
+	noSmithyDocumentSerde
+}
+
+func (*RunMetricMemberEvaluatorAverage) isRunMetric() {}
+func (v *RunMetricMemberEvaluatorAverage) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RunMetric_evaluatorAverage)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RunMetricMemberEvaluatorAverage) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The cases that fail on the control and pass on the target, of the cases both
+// runs have, each judged on both sides by the rule's criteria on the evaluators
+// both runs have. Higher is better. Requires a control (RULE_CONTROL_REQUIRED).
+type RunMetricMemberFixedCases struct {
+	Value Unit
+
+	noSmithyDocumentSerde
+}
+
+func (*RunMetricMemberFixedCases) isRunMetric() {}
+func (v *RunMetricMemberFixedCases) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RunMetric_fixedCases)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RunMetricMemberFixedCases) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The share of cases with no score. Lower is better. When no min or max gate
+// names this metric, a max of 0.05 applies; a vsControl gate on it does not
+// replace that default.
+type RunMetricMemberNotScoredRate struct {
+	Value Unit
+
+	noSmithyDocumentSerde
+}
+
+func (*RunMetricMemberNotScoredRate) isRunMetric() {}
+func (v *RunMetricMemberNotScoredRate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RunMetric_notScoredRate)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RunMetricMemberNotScoredRate) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The share of cases that pass. Higher is better.
+type RunMetricMemberPassRate struct {
+	Value Unit
+
+	noSmithyDocumentSerde
+}
+
+func (*RunMetricMemberPassRate) isRunMetric() {}
+func (v *RunMetricMemberPassRate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RunMetric_passRate)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RunMetricMemberPassRate) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The cases that pass on the control and fail on the target, of the cases both
+// runs have, each judged on both sides by the rule's criteria on the evaluators
+// both runs have. Lower is better. Requires a control (RULE_CONTROL_REQUIRED).
+type RunMetricMemberRegressedCases struct {
+	Value Unit
+
+	noSmithyDocumentSerde
+}
+
+func (*RunMetricMemberRegressedCases) isRunMetric() {}
+func (v *RunMetricMemberRegressedCases) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RunMetric_regressedCases)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RunMetricMemberRegressedCases) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Fails the run when, for any case that both runs scored, on any evaluator that
+// both runs have, the target scored worse than the control: lower, or higher for
+// an evaluator whose scoreDirection is LOWER_IS_BETTER on the target run. Requires
+// a control (RULE_CONTROL_REQUIRED). Takes no bound.
+type RunMetricMemberRegressedScores struct {
+	Value Unit
+
+	noSmithyDocumentSerde
+}
+
+func (*RunMetricMemberRegressedScores) isRunMetric() {}
+func (v *RunMetricMemberRegressedScores) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RunMetric_regressedScores)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RunMetricMemberRegressedScores) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The share of cases that are not judged on both the target and the control.
+// Lower is better. Requires a control (RULE_CONTROL_REQUIRED). Checked only when
+// the rule has a gate on it: comparing with a control adds no gate.
+type RunMetricMemberUnpairedCaseRate struct {
+	Value Unit
+
+	noSmithyDocumentSerde
+}
+
+func (*RunMetricMemberUnpairedCaseRate) isRunMetric() {}
+func (v *RunMetricMemberUnpairedCaseRate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RunMetric_unpairedCaseRate)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RunMetricMemberUnpairedCaseRate) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Statistics from the agent's spans for a run's cases, read after the run ended.
+//
+// Informational only; it is never used for the verdict or for access control.
+// Only spans from the service of the experiment's target are read, and for
+// reported runs, only from its environment.
+type RunTraceStats struct {
+
+	// The status of the stats. PENDING from the end of the run until they are
+	// computed, usually a minute or two and up to about 15 minutes while the run's
+	// spans are still arriving.
+	//
+	// This member is required.
+	Status TraceStatsStatus
+
+	// The values each span attribute took across the cases with spans, up to 20
+	// attributes.
+	Attributes []TraceAttributeStats
+
+	// The number of cases with a traced turn that were read. All such cases, up to
+	// 1,000; beyond that, the 1,000 whose caseId has the smallest SHA-256 hash, or
+	// fewer when their turns exceed 10,000 traces.
+	CasesRead *int32
+
+	// The number of cases read that had at least one of the agent's spans. Every
+	// value in attributes and metrics is computed over these cases.
+	CasesWithSpans *int32
+
+	// The time when the stats were computed.
+	ComputedAt *time.Time
+
+	// Per-case metrics, with their statistics across the cases with spans, up to 20
+	// metrics.
+	Metrics []TraceMetricStats
+
+	// Whether the run had more cases with a traced turn than casesRead.
+	Sampled *bool
+
+	// Why the stats are UNAVAILABLE. Absent otherwise.
+	StatusReason TraceStatsStatusReason
+
+	noSmithyDocumentSerde
+}
+
+func (v *RunTraceStats) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RunTraceStats)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RunTraceStats) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attributes != nil {
+		serializeTraceAttributeStatsList(s, schemas.RunTraceStats_attributes, v.Attributes)
+	}
+	if v.CasesRead != nil {
+		s.WriteInt32(schemas.RunTraceStats_casesRead, *v.CasesRead)
+	}
+	if v.CasesWithSpans != nil {
+		s.WriteInt32(schemas.RunTraceStats_casesWithSpans, *v.CasesWithSpans)
+	}
+	if v.ComputedAt != nil {
+		s.WriteTime(schemas.RunTraceStats_computedAt, *v.ComputedAt)
+	}
+	if v.Metrics != nil {
+		serializeTraceMetricStatsList(s, schemas.RunTraceStats_metrics, v.Metrics)
+	}
+	if v.Sampled != nil {
+		s.WriteBool(schemas.RunTraceStats_sampled, *v.Sampled)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.RunTraceStats_status, string(v.Status))
+	}
+	if v.StatusReason != "" {
+		s.WriteString(schemas.RunTraceStats_statusReason, string(v.StatusReason))
+	}
+}
+func (v *RunTraceStats) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RunTraceStats, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RunTraceStats_attributes:
+			return deserializeTraceAttributeStatsList(d, schemas.RunTraceStats_attributes, &v.Attributes)
+		case schemas.RunTraceStats_casesRead:
+			v.CasesRead = new(int32)
+			return d.ReadInt32(schemas.RunTraceStats_casesRead, v.CasesRead)
+		case schemas.RunTraceStats_casesWithSpans:
+			v.CasesWithSpans = new(int32)
+			return d.ReadInt32(schemas.RunTraceStats_casesWithSpans, v.CasesWithSpans)
+		case schemas.RunTraceStats_computedAt:
+			v.ComputedAt = new(time.Time)
+			return d.ReadTime(schemas.RunTraceStats_computedAt, v.ComputedAt)
+		case schemas.RunTraceStats_metrics:
+			return deserializeTraceMetricStatsList(d, schemas.RunTraceStats_metrics, &v.Metrics)
+		case schemas.RunTraceStats_sampled:
+			v.Sampled = new(bool)
+			return d.ReadBool(schemas.RunTraceStats_sampled, v.Sampled)
+		case schemas.RunTraceStats_status:
+			var ev string
+			if err := d.ReadString(schemas.RunTraceStats_status, &ev); err != nil {
+				return err
+			}
+			v.Status = TraceStatsStatus(ev)
+			return nil
+		case schemas.RunTraceStats_statusReason:
+			var ev string
+			if err := d.ReadString(schemas.RunTraceStats_statusReason, &ev); err != nil {
+				return err
+			}
+			v.StatusReason = TraceStatsStatusReason(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // A group of actions within an access grant, together with the resource scopes
@@ -4670,6 +9951,43 @@ func (v *ScopedActions) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeContextConditionsMap(d, schemas.ScopedActions_contextConditions, &v.ContextConditions)
 		case schemas.ScopedActions_resources:
 			return deserializeResourceScopeList(d, schemas.ScopedActions_resources, &v.Resources)
+		}
+		return nil
+	})
+}
+
+// Why an evaluator produced no result for a case.
+type ScoringError struct {
+
+	// The reason the evaluator produced no result.
+	//
+	// This member is required.
+	Code ScoringErrorCode
+
+	noSmithyDocumentSerde
+}
+
+func (v *ScoringError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScoringError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScoringError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.ScoringError_code, string(v.Code))
+	}
+}
+func (v *ScoringError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScoringError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScoringError_code:
+			var ev string
+			if err := d.ReadString(schemas.ScoringError_code, &ev); err != nil {
+				return err
+			}
+			v.Code = ScoringErrorCode(ev)
+			return nil
 		}
 		return nil
 	})
@@ -4737,6 +10055,1266 @@ func (v *SessionSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// What an SLO measures. Exactly one member is set.
+//
+// The following types satisfy this interface:
+//
+//	SliMemberEvents
+//	SliMemberPeriods
+type Sli interface {
+	isSli()
+}
+
+// Request-based: the share of events that were good, out of all events.
+type SliMemberEvents struct {
+	Value SliEvents
+
+	noSmithyDocumentSerde
+}
+
+func (*SliMemberEvents) isSli() {}
+func (v *SliMemberEvents) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Sli_events)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SliMemberEvents) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Time-slice: the share of periods that were good.
+type SliMemberPeriods struct {
+	Value SliPeriods
+
+	noSmithyDocumentSerde
+}
+
+func (*SliMemberPeriods) isSli() {}
+func (v *SliMemberPeriods) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Sli_periods)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SliMemberPeriods) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A request-based SLI. Provide total and exactly one of bad or good. When good is
+// provided, bad is derived as total minus good. Each query must aggregate to a
+// single series and count events over whatever range it is given, because the
+// service chooses the range it substitutes for the interval placeholder.
+type SliEvents struct {
+
+	// Query counting all events over the given range.
+	//
+	// This member is required.
+	Total *AlertRuleQuery
+
+	// Query counting bad events over the given range.
+	Bad *AlertRuleQuery
+
+	// Query counting good events over the given range.
+	Good *AlertRuleQuery
+
+	noSmithyDocumentSerde
+}
+
+func (v *SliEvents) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SliEvents)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SliEvents) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bad != nil {
+		s.WriteStruct(schemas.SliEvents_bad)
+		v.Bad.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Good != nil {
+		s.WriteStruct(schemas.SliEvents_good)
+		v.Good.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Total != nil {
+		s.WriteStruct(schemas.SliEvents_total)
+		v.Total.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SliEvents) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SliEvents, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SliEvents_bad:
+			v.Bad = &AlertRuleQuery{}
+			return v.Bad.Deserialize(d)
+		case schemas.SliEvents_good:
+			v.Good = &AlertRuleQuery{}
+			return v.Good.Deserialize(d)
+		case schemas.SliEvents_total:
+			v.Total = &AlertRuleQuery{}
+			return v.Total.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The comparison that judges one period of a time-slice SLI.
+type SliPeriodCondition struct {
+
+	// The comparison applied to the period's value.
+	//
+	// This member is required.
+	Comparator Comparator
+
+	// The value the period's result is compared against.
+	//
+	// This member is required.
+	Threshold *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *SliPeriodCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SliPeriodCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SliPeriodCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Comparator != "" {
+		s.WriteString(schemas.SliPeriodCondition_comparator, string(v.Comparator))
+	}
+	if v.Threshold != nil {
+		s.WriteFloat64(schemas.SliPeriodCondition_threshold, *v.Threshold)
+	}
+}
+func (v *SliPeriodCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SliPeriodCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SliPeriodCondition_comparator:
+			var ev string
+			if err := d.ReadString(schemas.SliPeriodCondition_comparator, &ev); err != nil {
+				return err
+			}
+			v.Comparator = Comparator(ev)
+			return nil
+		case schemas.SliPeriodCondition_threshold:
+			v.Threshold = new(float64)
+			return d.ReadFloat64(schemas.SliPeriodCondition_threshold, v.Threshold)
+		}
+		return nil
+	})
+}
+
+// A time-slice SLI. The query produces one value per period, and each period is
+// judged good or bad against a threshold. Provide exactly one of good or bad. A
+// period whose query returns no data is held for up to an hour in case its data
+// arrives late. If it is still empty after that, it counts as good and is added to
+// the total. Periods that are never evaluated, because evaluation stopped for
+// longer than the catch-up limit, count as neither good nor bad.
+type SliPeriods struct {
+
+	// Query for the per-period value, such as a p99 latency or a success ratio,
+	// evaluated once per period over that period's data only.
+	//
+	// This member is required.
+	Query *AlertRuleQuery
+
+	// A period is bad when its value meets this condition.
+	Bad *SliPeriodCondition
+
+	// A period is good when its value meets this condition.
+	Good *SliPeriodCondition
+
+	// The length of each period in minutes, aligned to the clock: 1 or 5. Defaults to
+	// 1. The error budget is counted in periods.
+	PeriodMinutes *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *SliPeriods) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SliPeriods)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SliPeriods) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bad != nil {
+		s.WriteStruct(schemas.SliPeriods_bad)
+		v.Bad.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Good != nil {
+		s.WriteStruct(schemas.SliPeriods_good)
+		v.Good.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PeriodMinutes != nil {
+		s.WriteInt32(schemas.SliPeriods_periodMinutes, *v.PeriodMinutes)
+	}
+	if v.Query != nil {
+		s.WriteStruct(schemas.SliPeriods_query)
+		v.Query.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SliPeriods) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SliPeriods, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SliPeriods_bad:
+			v.Bad = &SliPeriodCondition{}
+			return v.Bad.Deserialize(d)
+		case schemas.SliPeriods_good:
+			v.Good = &SliPeriodCondition{}
+			return v.Good.Deserialize(d)
+		case schemas.SliPeriods_periodMinutes:
+			v.PeriodMinutes = new(int32)
+			return d.ReadInt32(schemas.SliPeriods_periodMinutes, v.PeriodMinutes)
+		case schemas.SliPeriods_query:
+			v.Query = &AlertRuleQuery{}
+			return v.Query.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The condition of an SLO alert. Exactly one member is set.
+//
+// The following types satisfy this interface:
+//
+//	SloAlertConditionMemberBurnRate
+//	SloAlertConditionMemberErrorBudget
+type SloAlertCondition interface {
+	isSloAlertCondition()
+}
+
+// Fire on how fast the error budget is being spent.
+type SloAlertConditionMemberBurnRate struct {
+	Value SloBurnRateCondition
+
+	noSmithyDocumentSerde
+}
+
+func (*SloAlertConditionMemberBurnRate) isSloAlertCondition() {}
+func (v *SloAlertConditionMemberBurnRate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloAlertCondition_burnRate)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SloAlertConditionMemberBurnRate) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Fire on how much of the error budget has been spent.
+type SloAlertConditionMemberErrorBudget struct {
+	Value SloErrorBudgetCondition
+
+	noSmithyDocumentSerde
+}
+
+func (*SloAlertConditionMemberErrorBudget) isSloAlertCondition() {}
+func (v *SloAlertConditionMemberErrorBudget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloAlertCondition_errorBudget)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SloAlertConditionMemberErrorBudget) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A burn-rate condition. With a single window, the burn rate over windowMinutes
+// is compared with the thresholds. With a short window as well, the lower of the
+// two burn rates is compared, so the alert fires only when both windows breach. At
+// least one threshold is required; each is breached at or above its value.
+// CRITICAL takes precedence over WARNING.
+type SloBurnRateCondition struct {
+
+	// The burn-rate window in multiples of 5 minutes, from 5 through 10080 (7 days).
+	//
+	// This member is required.
+	WindowMinutes *int32
+
+	// The alert is CRITICAL when the burn rate reaches or exceeds this multiple of
+	// the sustainable rate. Greater than 0, and greater than warningThreshold when
+	// both are set.
+	CriticalThreshold *float64
+
+	// The short window of a pair, in multiples of 5 minutes from 5 through 10080 and
+	// shorter than windowMinutes. Omit for a single window. Recommended pairs are
+	// 60/5, 360/30, 1440/60 and 4320/360.
+	ShortWindowMinutes *int32
+
+	// The alert is WARNING when the burn rate reaches or exceeds this multiple of the
+	// sustainable rate. Greater than 0.
+	WarningThreshold *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *SloBurnRateCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloBurnRateCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SloBurnRateCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CriticalThreshold != nil {
+		s.WriteFloat64(schemas.SloBurnRateCondition_criticalThreshold, *v.CriticalThreshold)
+	}
+	if v.ShortWindowMinutes != nil {
+		s.WriteInt32(schemas.SloBurnRateCondition_shortWindowMinutes, *v.ShortWindowMinutes)
+	}
+	if v.WarningThreshold != nil {
+		s.WriteFloat64(schemas.SloBurnRateCondition_warningThreshold, *v.WarningThreshold)
+	}
+	if v.WindowMinutes != nil {
+		s.WriteInt32(schemas.SloBurnRateCondition_windowMinutes, *v.WindowMinutes)
+	}
+}
+func (v *SloBurnRateCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SloBurnRateCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SloBurnRateCondition_criticalThreshold:
+			v.CriticalThreshold = new(float64)
+			return d.ReadFloat64(schemas.SloBurnRateCondition_criticalThreshold, v.CriticalThreshold)
+		case schemas.SloBurnRateCondition_shortWindowMinutes:
+			v.ShortWindowMinutes = new(int32)
+			return d.ReadInt32(schemas.SloBurnRateCondition_shortWindowMinutes, v.ShortWindowMinutes)
+		case schemas.SloBurnRateCondition_warningThreshold:
+			v.WarningThreshold = new(float64)
+			return d.ReadFloat64(schemas.SloBurnRateCondition_warningThreshold, v.WarningThreshold)
+		case schemas.SloBurnRateCondition_windowMinutes:
+			v.WindowMinutes = new(int32)
+			return d.ReadInt32(schemas.SloBurnRateCondition_windowMinutes, v.WindowMinutes)
+		}
+		return nil
+	})
+}
+
+// A calendar window that restarts at each week or month boundary.
+type SloCalendarWindow struct {
+
+	// The calendar unit of the window.
+	//
+	// This member is required.
+	Unit SloCalendarUnit
+
+	// The IANA time zone that defines the period boundaries, such as Europe/London.
+	// Defaults to UTC.
+	TimeZone *string
+
+	// The day a week starts on. Allowed only when the unit is WEEK. Defaults to
+	// MONDAY.
+	WeekStartDay SloWeekDay
+
+	noSmithyDocumentSerde
+}
+
+func (v *SloCalendarWindow) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloCalendarWindow)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SloCalendarWindow) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TimeZone != nil {
+		s.WriteString(schemas.SloCalendarWindow_timeZone, *v.TimeZone)
+	}
+	if v.Unit != "" {
+		s.WriteString(schemas.SloCalendarWindow_unit, string(v.Unit))
+	}
+	if v.WeekStartDay != "" {
+		s.WriteString(schemas.SloCalendarWindow_weekStartDay, string(v.WeekStartDay))
+	}
+}
+func (v *SloCalendarWindow) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SloCalendarWindow, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SloCalendarWindow_timeZone:
+			v.TimeZone = new(string)
+			return d.ReadString(schemas.SloCalendarWindow_timeZone, v.TimeZone)
+		case schemas.SloCalendarWindow_unit:
+			var ev string
+			if err := d.ReadString(schemas.SloCalendarWindow_unit, &ev); err != nil {
+				return err
+			}
+			v.Unit = SloCalendarUnit(ev)
+			return nil
+		case schemas.SloCalendarWindow_weekStartDay:
+			var ev string
+			if err := d.ReadString(schemas.SloCalendarWindow_weekStartDay, &ev); err != nil {
+				return err
+			}
+			v.WeekStartDay = SloWeekDay(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The error budget of an SLO over its window so far.
+type SloErrorBudget struct {
+
+	// Whether the budget is counted in events or in periods.
+	//
+	// This member is required.
+	Unit SloBudgetUnit
+
+	// The budget spent in the window so far.
+	Consumed *float64
+
+	// The budget allowed in the window so far.
+	Total *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *SloErrorBudget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloErrorBudget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SloErrorBudget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Consumed != nil {
+		s.WriteFloat64(schemas.SloErrorBudget_consumed, *v.Consumed)
+	}
+	if v.Total != nil {
+		s.WriteFloat64(schemas.SloErrorBudget_total, *v.Total)
+	}
+	if v.Unit != "" {
+		s.WriteString(schemas.SloErrorBudget_unit, string(v.Unit))
+	}
+}
+func (v *SloErrorBudget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SloErrorBudget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SloErrorBudget_consumed:
+			v.Consumed = new(float64)
+			return d.ReadFloat64(schemas.SloErrorBudget_consumed, v.Consumed)
+		case schemas.SloErrorBudget_total:
+			v.Total = new(float64)
+			return d.ReadFloat64(schemas.SloErrorBudget_total, v.Total)
+		case schemas.SloErrorBudget_unit:
+			var ev string
+			if err := d.ReadString(schemas.SloErrorBudget_unit, &ev); err != nil {
+				return err
+			}
+			v.Unit = SloBudgetUnit(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// An error-budget condition on the share of the error budget consumed over the
+// SLO's window, from 0 to 1. At least one threshold is required; each is breached
+// at or above its value. A criticalThreshold of 1 fires when the SLO itself misses
+// its target.
+type SloErrorBudgetCondition struct {
+
+	// The alert is CRITICAL when the consumed ratio reaches or exceeds this value.
+	// Greater than 0 and at most 1, and greater than warningThreshold when both are
+	// set.
+	CriticalThreshold *float64
+
+	// The alert is WARNING when the consumed ratio reaches or exceeds this value.
+	// Greater than 0 and at most 1.
+	WarningThreshold *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *SloErrorBudgetCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloErrorBudgetCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SloErrorBudgetCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CriticalThreshold != nil {
+		s.WriteFloat64(schemas.SloErrorBudgetCondition_criticalThreshold, *v.CriticalThreshold)
+	}
+	if v.WarningThreshold != nil {
+		s.WriteFloat64(schemas.SloErrorBudgetCondition_warningThreshold, *v.WarningThreshold)
+	}
+}
+func (v *SloErrorBudgetCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SloErrorBudgetCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SloErrorBudgetCondition_criticalThreshold:
+			v.CriticalThreshold = new(float64)
+			return d.ReadFloat64(schemas.SloErrorBudgetCondition_criticalThreshold, v.CriticalThreshold)
+		case schemas.SloErrorBudgetCondition_warningThreshold:
+			v.WarningThreshold = new(float64)
+			return d.ReadFloat64(schemas.SloErrorBudgetCondition_warningThreshold, v.WarningThreshold)
+		}
+		return nil
+	})
+}
+
+// Filters for ListOmniSlos. All members are optional, and each omitted member is
+// unconstrained. At most one of names, namePrefix and ids may be provided. The
+// remaining members combine with AND.
+type SloFilterCriteria struct {
+
+	// SLOs whose sloId exactly matches any entry. Mutually exclusive with names and
+	// namePrefix.
+	Ids []string
+
+	// SLOs whose name starts with this prefix. Mutually exclusive with names and ids.
+	NamePrefix *string
+
+	// SLOs whose name exactly matches any entry. Mutually exclusive with namePrefix
+	// and ids.
+	Names []string
+
+	// SLOs currently in any of these states.
+	StateValue []SloState
+
+	noSmithyDocumentSerde
+}
+
+func (v *SloFilterCriteria) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloFilterCriteria)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SloFilterCriteria) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Ids != nil {
+		serializeSloIdFilterList(s, schemas.SloFilterCriteria_ids, v.Ids)
+	}
+	if v.NamePrefix != nil {
+		s.WriteString(schemas.SloFilterCriteria_namePrefix, *v.NamePrefix)
+	}
+	if v.Names != nil {
+		serializeSloNameFilterList(s, schemas.SloFilterCriteria_names, v.Names)
+	}
+	if v.StateValue != nil {
+		serializeSloStateList(s, schemas.SloFilterCriteria_stateValue, v.StateValue)
+	}
+}
+func (v *SloFilterCriteria) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SloFilterCriteria, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SloFilterCriteria_ids:
+			return deserializeSloIdFilterList(d, schemas.SloFilterCriteria_ids, &v.Ids)
+		case schemas.SloFilterCriteria_namePrefix:
+			v.NamePrefix = new(string)
+			return d.ReadString(schemas.SloFilterCriteria_namePrefix, v.NamePrefix)
+		case schemas.SloFilterCriteria_names:
+			return deserializeSloNameFilterList(d, schemas.SloFilterCriteria_names, &v.Names)
+		case schemas.SloFilterCriteria_stateValue:
+			return deserializeSloStateList(d, schemas.SloFilterCriteria_stateValue, &v.StateValue)
+		}
+		return nil
+	})
+}
+
+// The reliability target of an SLO.
+type SloObjective struct {
+
+	// The target attainment as a percentage, greater than 0 and less than 100, with
+	// at most three decimal places. For example, 99.9.
+	//
+	// This member is required.
+	Target *float64
+
+	// The window the target is measured over. Together with the target it defines the
+	// error budget.
+	//
+	// This member is required.
+	TimeWindow SloTimeWindow
+
+	// The share of the error budget consumed at which the SLO enters the WARNING
+	// state, greater than 0 and less than 1. There is no default: when absent, the SLO
+	// is never WARNING.
+	WarningBudgetConsumedRatio *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *SloObjective) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloObjective)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SloObjective) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Target != nil {
+		s.WriteFloat64(schemas.SloObjective_target, *v.Target)
+	}
+	if v.TimeWindow != nil {
+		serializeSloTimeWindow(s, schemas.SloObjective_timeWindow, v.TimeWindow)
+	}
+	if v.WarningBudgetConsumedRatio != nil {
+		s.WriteFloat64(schemas.SloObjective_warningBudgetConsumedRatio, *v.WarningBudgetConsumedRatio)
+	}
+}
+func (v *SloObjective) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SloObjective, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SloObjective_target:
+			v.Target = new(float64)
+			return d.ReadFloat64(schemas.SloObjective_target, v.Target)
+		case schemas.SloObjective_timeWindow:
+			return deserializeSloTimeWindow(d, schemas.SloObjective_timeWindow, &v.TimeWindow)
+		case schemas.SloObjective_warningBudgetConsumedRatio:
+			v.WarningBudgetConsumedRatio = new(float64)
+			return d.ReadFloat64(schemas.SloObjective_warningBudgetConsumedRatio, v.WarningBudgetConsumedRatio)
+		}
+		return nil
+	})
+}
+
+// The current measurements of one SLO. The figures are absent when the SLO is in
+// the NODATA state, when nothing was counted in its window, or when its figures
+// are not fresh; the state and measuredAt are always present.
+type SloReport struct {
+
+	// The time the report was computed. The same for every report in a response. The
+	// figures reflect readings published shortly before this time; a reading too old
+	// to use leaves the figures absent rather than reporting a stale value.
+	//
+	// This member is required.
+	MeasuredAt *time.Time
+
+	// The identifier of the SLO, as requested.
+	//
+	// This member is required.
+	SloId *string
+
+	// The current state of the SLO.
+	//
+	// This member is required.
+	State *SloReportState
+
+	// The percentage of good events or good periods over the SLO's own window, from 0
+	// to 100.
+	Attainment *float64
+
+	// The burn rate over the requested window.
+	BurnRate *SloReportBurnRate
+
+	// The share of the error budget consumed over the window: 0 means untouched, 1
+	// means used up, and above 1 means overspent.
+	ErrorBudgetConsumedRatio *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *SloReport) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloReport)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SloReport) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attainment != nil {
+		s.WriteFloat64(schemas.SloReport_attainment, *v.Attainment)
+	}
+	if v.BurnRate != nil {
+		s.WriteStruct(schemas.SloReport_burnRate)
+		v.BurnRate.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ErrorBudgetConsumedRatio != nil {
+		s.WriteFloat64(schemas.SloReport_errorBudgetConsumedRatio, *v.ErrorBudgetConsumedRatio)
+	}
+	if v.MeasuredAt != nil {
+		s.WriteTime(schemas.SloReport_measuredAt, *v.MeasuredAt)
+	}
+	if v.SloId != nil {
+		s.WriteString(schemas.SloReport_sloId, *v.SloId)
+	}
+	if v.State != nil {
+		s.WriteStruct(schemas.SloReport_state)
+		v.State.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SloReport) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SloReport, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SloReport_attainment:
+			v.Attainment = new(float64)
+			return d.ReadFloat64(schemas.SloReport_attainment, v.Attainment)
+		case schemas.SloReport_burnRate:
+			v.BurnRate = &SloReportBurnRate{}
+			return v.BurnRate.Deserialize(d)
+		case schemas.SloReport_errorBudgetConsumedRatio:
+			v.ErrorBudgetConsumedRatio = new(float64)
+			return d.ReadFloat64(schemas.SloReport_errorBudgetConsumedRatio, v.ErrorBudgetConsumedRatio)
+		case schemas.SloReport_measuredAt:
+			v.MeasuredAt = new(time.Time)
+			return d.ReadTime(schemas.SloReport_measuredAt, v.MeasuredAt)
+		case schemas.SloReport_sloId:
+			v.SloId = new(string)
+			return d.ReadString(schemas.SloReport_sloId, v.SloId)
+		case schemas.SloReport_state:
+			v.State = &SloReportState{}
+			return v.State.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The rate at which an SLO is spending its error budget over a recent window.
+type SloReportBurnRate struct {
+
+	// The window actually used, in minutes: the requested window, shortened to the
+	// time the SLO's current SLI took effect when it reaches back before it.
+	//
+	// This member is required.
+	WindowMinutes *int32
+
+	// When the error budget runs out if this burn rate continues. A projection, not a
+	// guarantee. Absent when the budget is used up or the rate does not exhaust it
+	// before the window ends.
+	EstimatedExhaustionTime *time.Time
+
+	// The rate of budget spend over the window. 1 means on pace to use exactly the
+	// budget over the SLO's window. Absent when there was no traffic in it.
+	Value *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *SloReportBurnRate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloReportBurnRate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SloReportBurnRate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EstimatedExhaustionTime != nil {
+		s.WriteTime(schemas.SloReportBurnRate_estimatedExhaustionTime, *v.EstimatedExhaustionTime)
+	}
+	if v.Value != nil {
+		s.WriteFloat64(schemas.SloReportBurnRate_value, *v.Value)
+	}
+	if v.WindowMinutes != nil {
+		s.WriteInt32(schemas.SloReportBurnRate_windowMinutes, *v.WindowMinutes)
+	}
+}
+func (v *SloReportBurnRate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SloReportBurnRate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SloReportBurnRate_estimatedExhaustionTime:
+			v.EstimatedExhaustionTime = new(time.Time)
+			return d.ReadTime(schemas.SloReportBurnRate_estimatedExhaustionTime, v.EstimatedExhaustionTime)
+		case schemas.SloReportBurnRate_value:
+			v.Value = new(float64)
+			return d.ReadFloat64(schemas.SloReportBurnRate_value, v.Value)
+		case schemas.SloReportBurnRate_windowMinutes:
+			v.WindowMinutes = new(int32)
+			return d.ReadInt32(schemas.SloReportBurnRate_windowMinutes, v.WindowMinutes)
+		}
+		return nil
+	})
+}
+
+// The burn-rate window a BatchGetOmniSloReport request asks for.
+type SloReportBurnRateInput struct {
+
+	// The window in minutes: 10 to 10080 (7 days), a multiple of 5. Defaults to 60.
+	WindowMinutes *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *SloReportBurnRateInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloReportBurnRateInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SloReportBurnRateInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.WindowMinutes != nil {
+		s.WriteInt32(schemas.SloReportBurnRateInput_windowMinutes, *v.WindowMinutes)
+	}
+}
+func (v *SloReportBurnRateInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SloReportBurnRateInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SloReportBurnRateInput_windowMinutes:
+			v.WindowMinutes = new(int32)
+			return d.ReadInt32(schemas.SloReportBurnRateInput_windowMinutes, v.WindowMinutes)
+		}
+		return nil
+	})
+}
+
+// An SLO a BatchGetOmniSloReport request could not report on.
+type SloReportError struct {
+
+	// Why the SLO could not be reported on.
+	//
+	// This member is required.
+	ErrorCode SloReportErrorCode
+
+	// A description of the error.
+	//
+	// This member is required.
+	Message *string
+
+	// The identifier of the SLO, as requested.
+	//
+	// This member is required.
+	SloId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SloReportError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloReportError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SloReportError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != "" {
+		s.WriteString(schemas.SloReportError_errorCode, string(v.ErrorCode))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.SloReportError_message, *v.Message)
+	}
+	if v.SloId != nil {
+		s.WriteString(schemas.SloReportError_sloId, *v.SloId)
+	}
+}
+func (v *SloReportError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SloReportError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SloReportError_errorCode:
+			var ev string
+			if err := d.ReadString(schemas.SloReportError_errorCode, &ev); err != nil {
+				return err
+			}
+			v.ErrorCode = SloReportErrorCode(ev)
+			return nil
+		case schemas.SloReportError_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.SloReportError_message, v.Message)
+		case schemas.SloReportError_sloId:
+			v.SloId = new(string)
+			return d.ReadString(schemas.SloReportError_sloId, v.SloId)
+		}
+		return nil
+	})
+}
+
+// The current state of an SLO, without the measurement at its last change.
+type SloReportState struct {
+
+	// The current state of the SLO.
+	//
+	// This member is required.
+	Value SloState
+
+	// Why the SLO cannot be measured. Set only when the state is NODATA.
+	NoDataReason *string
+
+	// When the state last changed. Absent when the SLO has not been evaluated yet.
+	TransitionedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *SloReportState) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloReportState)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SloReportState) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NoDataReason != nil {
+		s.WriteString(schemas.SloReportState_noDataReason, *v.NoDataReason)
+	}
+	if v.TransitionedAt != nil {
+		s.WriteTime(schemas.SloReportState_transitionedAt, *v.TransitionedAt)
+	}
+	if v.Value != "" {
+		s.WriteString(schemas.SloReportState_value, string(v.Value))
+	}
+}
+func (v *SloReportState) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SloReportState, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SloReportState_noDataReason:
+			v.NoDataReason = new(string)
+			return d.ReadString(schemas.SloReportState_noDataReason, v.NoDataReason)
+		case schemas.SloReportState_transitionedAt:
+			v.TransitionedAt = new(time.Time)
+			return d.ReadTime(schemas.SloReportState_transitionedAt, v.TransitionedAt)
+		case schemas.SloReportState_value:
+			var ev string
+			if err := d.ReadString(schemas.SloReportState_value, &ev); err != nil {
+				return err
+			}
+			v.Value = SloState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A rolling window covering the most recent days.
+type SloRollingWindow struct {
+
+	// The length of the window in days: 1, 7, 28 or 30.
+	//
+	// This member is required.
+	Days *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *SloRollingWindow) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloRollingWindow)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SloRollingWindow) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Days != nil {
+		s.WriteInt32(schemas.SloRollingWindow_days, *v.Days)
+	}
+}
+func (v *SloRollingWindow) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SloRollingWindow, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SloRollingWindow_days:
+			v.Days = new(int32)
+			return d.ReadInt32(schemas.SloRollingWindow_days, v.Days)
+		}
+		return nil
+	})
+}
+
+// An alert built on a service level objective (SLO). The service evaluates the
+// SLO's published burn rates and error budget on the alert's behalf and GetAlert
+// returns the rule as written. CreateAlert requires sloId, condition and
+// evaluation. UpdateAlert applies each supplied member independently and preserves
+// omitted members.
+type SloRule struct {
+
+	// What makes the alert fire. Exactly one member is set. Required on create; omit
+	// on update to keep the current condition. When supplied on update, the condition
+	// block is replaced whole.
+	Condition SloAlertCondition
+
+	// The evaluation cadence and durations. Required on create; omit on update to
+	// keep the current evaluation settings. When supplied on update, the evaluation
+	// block is replaced whole.
+	Evaluation *AlertEvaluation
+
+	// How the alert behaves when no fresh SLO measurement is available. Omit on
+	// create to use NODATA. Omit on update to keep the current behavior. When supplied
+	// on update, the noData block is replaced whole.
+	NoData *NoData
+
+	// The SLO the alert is built on. It must be in the same space as the alert, and
+	// the caller must be allowed to read it. Required on create; omit on update to
+	// keep the current SLO.
+	SloId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SloRule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloRule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SloRule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Condition != nil {
+		serializeSloAlertCondition(s, schemas.SloRule_condition, v.Condition)
+	}
+	if v.Evaluation != nil {
+		s.WriteStruct(schemas.SloRule_evaluation)
+		v.Evaluation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.NoData != nil {
+		s.WriteStruct(schemas.SloRule_noData)
+		v.NoData.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SloId != nil {
+		s.WriteString(schemas.SloRule_sloId, *v.SloId)
+	}
+}
+func (v *SloRule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SloRule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SloRule_condition:
+			return deserializeSloAlertCondition(d, schemas.SloRule_condition, &v.Condition)
+		case schemas.SloRule_evaluation:
+			v.Evaluation = &AlertEvaluation{}
+			return v.Evaluation.Deserialize(d)
+		case schemas.SloRule_noData:
+			v.NoData = &NoData{}
+			return v.NoData.Deserialize(d)
+		case schemas.SloRule_sloId:
+			v.SloId = new(string)
+			return d.ReadString(schemas.SloRule_sloId, v.SloId)
+		}
+		return nil
+	})
+}
+
+// The service an SLO is about, as OpenTelemetry resource attributes. Only
+// serviceName is required; set the other members to tell apart services that share
+// a name.
+type SloServiceAttributes struct {
+
+	// The name of the service, the OpenTelemetry service.name attribute.
+	//
+	// This member is required.
+	ServiceName *string
+
+	// The cloud account the service runs in, the OpenTelemetry cloud.account.id
+	// attribute.
+	CloudAccountId *string
+
+	// The cloud provider the service runs on, the OpenTelemetry cloud.provider
+	// attribute, such as aws.
+	CloudProvider *string
+
+	// The cloud region the service runs in, the OpenTelemetry cloud.region attribute,
+	// such as us-east-1.
+	CloudRegion *string
+
+	// The deployment environment of the service, the OpenTelemetry
+	// deployment.environment.name attribute, such as prod.
+	DeploymentEnvironmentName *string
+
+	// The namespace of the service, the OpenTelemetry service.namespace attribute.
+	ServiceNamespace *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SloServiceAttributes) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloServiceAttributes)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SloServiceAttributes) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CloudAccountId != nil {
+		s.WriteString(schemas.SloServiceAttributes_cloudAccountId, *v.CloudAccountId)
+	}
+	if v.CloudProvider != nil {
+		s.WriteString(schemas.SloServiceAttributes_cloudProvider, *v.CloudProvider)
+	}
+	if v.CloudRegion != nil {
+		s.WriteString(schemas.SloServiceAttributes_cloudRegion, *v.CloudRegion)
+	}
+	if v.DeploymentEnvironmentName != nil {
+		s.WriteString(schemas.SloServiceAttributes_deploymentEnvironmentName, *v.DeploymentEnvironmentName)
+	}
+	if v.ServiceName != nil {
+		s.WriteString(schemas.SloServiceAttributes_serviceName, *v.ServiceName)
+	}
+	if v.ServiceNamespace != nil {
+		s.WriteString(schemas.SloServiceAttributes_serviceNamespace, *v.ServiceNamespace)
+	}
+}
+func (v *SloServiceAttributes) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SloServiceAttributes, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SloServiceAttributes_cloudAccountId:
+			v.CloudAccountId = new(string)
+			return d.ReadString(schemas.SloServiceAttributes_cloudAccountId, v.CloudAccountId)
+		case schemas.SloServiceAttributes_cloudProvider:
+			v.CloudProvider = new(string)
+			return d.ReadString(schemas.SloServiceAttributes_cloudProvider, v.CloudProvider)
+		case schemas.SloServiceAttributes_cloudRegion:
+			v.CloudRegion = new(string)
+			return d.ReadString(schemas.SloServiceAttributes_cloudRegion, v.CloudRegion)
+		case schemas.SloServiceAttributes_deploymentEnvironmentName:
+			v.DeploymentEnvironmentName = new(string)
+			return d.ReadString(schemas.SloServiceAttributes_deploymentEnvironmentName, v.DeploymentEnvironmentName)
+		case schemas.SloServiceAttributes_serviceName:
+			v.ServiceName = new(string)
+			return d.ReadString(schemas.SloServiceAttributes_serviceName, v.ServiceName)
+		case schemas.SloServiceAttributes_serviceNamespace:
+			v.ServiceNamespace = new(string)
+			return d.ReadString(schemas.SloServiceAttributes_serviceNamespace, v.ServiceNamespace)
+		}
+		return nil
+	})
+}
+
+// The current state of an SLO, with the measurement taken when the state last
+// changed.
+type SloStateInfo struct {
+
+	// The current state of the SLO.
+	//
+	// This member is required.
+	Value SloState
+
+	// Why the SLO cannot be measured. Set only when the state is NODATA.
+	NoDataReason *string
+
+	// The measurement at the time the state last changed. Not a live figure.
+	StateTransitionMeasurement *SloStateTransitionMeasurement
+
+	// When the state last changed.
+	TransitionedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *SloStateInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloStateInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SloStateInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NoDataReason != nil {
+		s.WriteString(schemas.SloStateInfo_noDataReason, *v.NoDataReason)
+	}
+	if v.StateTransitionMeasurement != nil {
+		s.WriteStruct(schemas.SloStateInfo_stateTransitionMeasurement)
+		v.StateTransitionMeasurement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.TransitionedAt != nil {
+		s.WriteTime(schemas.SloStateInfo_transitionedAt, *v.TransitionedAt)
+	}
+	if v.Value != "" {
+		s.WriteString(schemas.SloStateInfo_value, string(v.Value))
+	}
+}
+func (v *SloStateInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SloStateInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SloStateInfo_noDataReason:
+			v.NoDataReason = new(string)
+			return d.ReadString(schemas.SloStateInfo_noDataReason, v.NoDataReason)
+		case schemas.SloStateInfo_stateTransitionMeasurement:
+			v.StateTransitionMeasurement = &SloStateTransitionMeasurement{}
+			return v.StateTransitionMeasurement.Deserialize(d)
+		case schemas.SloStateInfo_transitionedAt:
+			v.TransitionedAt = new(time.Time)
+			return d.ReadTime(schemas.SloStateInfo_transitionedAt, v.TransitionedAt)
+		case schemas.SloStateInfo_value:
+			var ev string
+			if err := d.ReadString(schemas.SloStateInfo_value, &ev); err != nil {
+				return err
+			}
+			v.Value = SloState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The attainment and error budget of an SLO at the time its state last changed.
+type SloStateTransitionMeasurement struct {
+
+	// The percentage of good events or good periods over the window, from 0 to 100.
+	Attainment *float64
+
+	// The error budget allowed and consumed over the window so far.
+	ErrorBudget *SloErrorBudget
+
+	// The share of the error budget consumed. Greater than 1 when the state is
+	// CRITICAL.
+	ErrorBudgetConsumedRatio *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *SloStateTransitionMeasurement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloStateTransitionMeasurement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SloStateTransitionMeasurement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Attainment != nil {
+		s.WriteFloat64(schemas.SloStateTransitionMeasurement_attainment, *v.Attainment)
+	}
+	if v.ErrorBudget != nil {
+		s.WriteStruct(schemas.SloStateTransitionMeasurement_errorBudget)
+		v.ErrorBudget.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ErrorBudgetConsumedRatio != nil {
+		s.WriteFloat64(schemas.SloStateTransitionMeasurement_errorBudgetConsumedRatio, *v.ErrorBudgetConsumedRatio)
+	}
+}
+func (v *SloStateTransitionMeasurement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SloStateTransitionMeasurement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SloStateTransitionMeasurement_attainment:
+			v.Attainment = new(float64)
+			return d.ReadFloat64(schemas.SloStateTransitionMeasurement_attainment, v.Attainment)
+		case schemas.SloStateTransitionMeasurement_errorBudget:
+			v.ErrorBudget = &SloErrorBudget{}
+			return v.ErrorBudget.Deserialize(d)
+		case schemas.SloStateTransitionMeasurement_errorBudgetConsumedRatio:
+			v.ErrorBudgetConsumedRatio = new(float64)
+			return d.ReadFloat64(schemas.SloStateTransitionMeasurement_errorBudgetConsumedRatio, v.ErrorBudgetConsumedRatio)
+		}
+		return nil
+	})
+}
+
+// The window an SLO's objective is measured over. Exactly one member is set.
+//
+// The following types satisfy this interface:
+//
+//	SloTimeWindowMemberCalendar
+//	SloTimeWindowMemberRolling
+type SloTimeWindow interface {
+	isSloTimeWindow()
+}
+
+// A calendar week or month. The totals restart at each boundary.
+type SloTimeWindowMemberCalendar struct {
+	Value SloCalendarWindow
+
+	noSmithyDocumentSerde
+}
+
+func (*SloTimeWindowMemberCalendar) isSloTimeWindow() {}
+func (v *SloTimeWindowMemberCalendar) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloTimeWindow_calendar)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SloTimeWindowMemberCalendar) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A window covering the most recent days, moving with every evaluation.
+type SloTimeWindowMemberRolling struct {
+	Value SloRollingWindow
+
+	noSmithyDocumentSerde
+}
+
+func (*SloTimeWindowMemberRolling) isSloTimeWindow() {}
+func (v *SloTimeWindowMemberRolling) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SloTimeWindow_rolling)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SloTimeWindowMemberRolling) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // Detailed information about a space.
 type Space struct {
 
@@ -4797,6 +11375,9 @@ type Space struct {
 	// customer managed key reports encryptionStrategy AWS_OWNED and no kmsKeyArn .
 	EncryptionConfiguration *EncryptionConfiguration
 
+	// Identity Center settings for this space. Absent for IAM-only spaces.
+	IdentityCenterConfiguration *SpaceIdentityCenterConfiguration
+
 	// Reason for the current space status.
 	StatusReason *string
 
@@ -4825,6 +11406,11 @@ func (v *Space) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EncryptionConfiguration != nil {
 		s.WriteStruct(schemas.Space_encryptionConfiguration)
 		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IdentityCenterConfiguration != nil {
+		s.WriteStruct(schemas.Space_identityCenterConfiguration)
+		v.IdentityCenterConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.Name != nil {
@@ -4870,6 +11456,9 @@ func (v *Space) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Space_encryptionConfiguration:
 			v.EncryptionConfiguration = &EncryptionConfiguration{}
 			return v.EncryptionConfiguration.Deserialize(d)
+		case schemas.Space_identityCenterConfiguration:
+			v.IdentityCenterConfiguration = &SpaceIdentityCenterConfiguration{}
+			return v.IdentityCenterConfiguration.Deserialize(d)
 		case schemas.Space_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.Space_name, v.Name)
@@ -4949,6 +11538,104 @@ func (v *SpaceCredentialRequestContext) Deserialize(d smithy.ShapeDeserializer) 
 		case schemas.SpaceCredentialRequestContext_targetAccountId:
 			v.TargetAccountId = new(string)
 			return d.ReadString(schemas.SpaceCredentialRequestContext_targetAccountId, v.TargetAccountId)
+		}
+		return nil
+	})
+}
+
+// The space data access role in an organization member account.
+type SpaceDataAccessRole struct {
+
+	// The ARN of the space data access role in the target account.
+	//
+	// This member is required.
+	Arn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SpaceDataAccessRole) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SpaceDataAccessRole)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SpaceDataAccessRole) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.SpaceDataAccessRole_arn, *v.Arn)
+	}
+}
+func (v *SpaceDataAccessRole) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SpaceDataAccessRole, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SpaceDataAccessRole_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.SpaceDataAccessRole_arn, v.Arn)
+		}
+		return nil
+	})
+}
+
+// Settings for the space data access role created by
+// CreateProvisioningRolesForOrganization.
+type SpaceDataAccessRoleConfiguration struct {
+
+	// Optional AWS managed policies to attach to the space data access role. Omit or
+	// leave empty for none.
+	IncludePolicies []SpaceDataAccessRoleManagedPolicy
+
+	noSmithyDocumentSerde
+}
+
+func (v *SpaceDataAccessRoleConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SpaceDataAccessRoleConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SpaceDataAccessRoleConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IncludePolicies != nil {
+		serializeSpaceDataAccessRoleManagedPolicyList(s, schemas.SpaceDataAccessRoleConfiguration_includePolicies, v.IncludePolicies)
+	}
+}
+func (v *SpaceDataAccessRoleConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SpaceDataAccessRoleConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SpaceDataAccessRoleConfiguration_includePolicies:
+			return deserializeSpaceDataAccessRoleManagedPolicyList(d, schemas.SpaceDataAccessRoleConfiguration_includePolicies, &v.IncludePolicies)
+		}
+		return nil
+	})
+}
+
+// Identity Center settings for a space.
+type SpaceIdentityCenterConfiguration struct {
+
+	// The Region where this space sends Identity Center requests.
+	//
+	// This member is required.
+	Region *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SpaceIdentityCenterConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SpaceIdentityCenterConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SpaceIdentityCenterConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Region != nil {
+		s.WriteString(schemas.SpaceIdentityCenterConfiguration_region, *v.Region)
+	}
+}
+func (v *SpaceIdentityCenterConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SpaceIdentityCenterConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SpaceIdentityCenterConfiguration_region:
+			v.Region = new(string)
+			return d.ReadString(schemas.SpaceIdentityCenterConfiguration_region, v.Region)
 		}
 		return nil
 	})
@@ -5087,6 +11774,131 @@ func (v *SpaceSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The version of the experiment's target that a run tests. The member must match
+// the experiment's target definition.
+//
+// The following types satisfy this interface:
+//
+//	TargetConfigMemberAgentCoreRuntime
+//	TargetConfigMemberCustom
+//	TargetConfigMemberHttpsEndpoint
+type TargetConfig interface {
+	isTargetConfig()
+}
+
+// An endpoint of the experiment's AgentCore Runtime.
+type TargetConfigMemberAgentCoreRuntime struct {
+	Value AgentCoreRuntimeTarget
+
+	noSmithyDocumentSerde
+}
+
+func (*TargetConfigMemberAgentCoreRuntime) isTargetConfig() {}
+func (v *TargetConfigMemberAgentCoreRuntime) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TargetConfig_agentCoreRuntime)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TargetConfigMemberAgentCoreRuntime) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A label for what was tried, for a custom target.
+type TargetConfigMemberCustom struct {
+	Value CustomTarget
+
+	noSmithyDocumentSerde
+}
+
+func (*TargetConfigMemberCustom) isTargetConfig() {}
+func (v *TargetConfigMemberCustom) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TargetConfig_custom)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TargetConfigMemberCustom) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A URL of the experiment's HTTPS service.
+type TargetConfigMemberHttpsEndpoint struct {
+	Value HttpsEndpointTarget
+
+	noSmithyDocumentSerde
+}
+
+func (*TargetConfigMemberHttpsEndpoint) isTargetConfig() {}
+func (v *TargetConfigMemberHttpsEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TargetConfig_httpsEndpoint)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TargetConfigMemberHttpsEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The kind of target, with its identity.
+//
+// The following types satisfy this interface:
+//
+//	TargetDefinitionMemberAgentCoreRuntime
+//	TargetDefinitionMemberCustom
+//	TargetDefinitionMemberHttpsEndpoint
+type TargetDefinition interface {
+	isTargetDefinition()
+}
+
+// An AgentCore Runtime, identified by its ARN.
+type TargetDefinitionMemberAgentCoreRuntime struct {
+	Value AgentCoreRuntimeDefinition
+
+	noSmithyDocumentSerde
+}
+
+func (*TargetDefinitionMemberAgentCoreRuntime) isTargetDefinition() {}
+func (v *TargetDefinitionMemberAgentCoreRuntime) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TargetDefinition_agentCoreRuntime)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TargetDefinitionMemberAgentCoreRuntime) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Any other target, such as a prompt, a model, or a script. Reported runs only.
+type TargetDefinitionMemberCustom struct {
+	Value Unit
+
+	noSmithyDocumentSerde
+}
+
+func (*TargetDefinitionMemberCustom) isTargetDefinition() {}
+func (v *TargetDefinitionMemberCustom) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TargetDefinition_custom)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TargetDefinitionMemberCustom) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A service reached over HTTPS, identified by its base URL.
+type TargetDefinitionMemberHttpsEndpoint struct {
+	Value HttpsEndpointDefinition
+
+	noSmithyDocumentSerde
+}
+
+func (*TargetDefinitionMemberHttpsEndpoint) isTargetDefinition() {}
+func (v *TargetDefinitionMemberHttpsEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TargetDefinition_httpsEndpoint)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *TargetDefinitionMemberHttpsEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // Telemetry-based rule: what to query, how to evaluate the result, what condition
 // makes it fire, and what to do on missing data.
 type TelemetryRule struct {
@@ -5154,6 +11966,297 @@ func (v *TelemetryRule) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// One sample from a telemetry stream attached to an anomaly.
+//
+// For a log anomaly this is a real log line of the matched pattern. The structure
+// is reused for other anomaly sample types; when a sample type records its own
+// time it populates recordedAt , and when it does not (log lines today) the member
+// is absent.
+type TelemetrySample struct {
+
+	// The sample text, as it was recorded.
+	//
+	// This member is required.
+	Message *string
+
+	// Time the sample was recorded. Absent for log samples — the service does not
+	// store a per-line time, so the member is omitted. Present when a sample type
+	// records one.
+	RecordedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *TelemetrySample) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TelemetrySample)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TelemetrySample) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.TelemetrySample_message, *v.Message)
+	}
+	if v.RecordedAt != nil {
+		s.WriteTime(schemas.TelemetrySample_recordedAt, *v.RecordedAt)
+	}
+}
+func (v *TelemetrySample) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TelemetrySample, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TelemetrySample_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.TelemetrySample_message, v.Message)
+		case schemas.TelemetrySample_recordedAt:
+			v.RecordedAt = new(time.Time)
+			return d.ReadTime(schemas.TelemetrySample_recordedAt, v.RecordedAt)
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// One contributor to the anomalous excess in an evidence window, and the share of
+// that excess it accounts for.
+type TopContributor struct {
+
+	// The dimension this contributor is a value of.
+	Dimension *string
+
+	// The contributor's name.
+	Name *string
+
+	// Share attributed to this contributor, from 0.0 to 1.0. The basis differs by
+	// dimension: a tool share is a share of the anomalous excess, while an error-class
+	// or status-code share is a share of the total. The total is not on the response,
+	// so the bases cannot be reconciled — compare shares within a dimension, and do
+	// not sum across dimensions.
+	Share *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *TopContributor) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TopContributor)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TopContributor) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Dimension != nil {
+		s.WriteString(schemas.TopContributor_dimension, *v.Dimension)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.TopContributor_name, *v.Name)
+	}
+	if v.Share != nil {
+		s.WriteFloat64(schemas.TopContributor_share, *v.Share)
+	}
+}
+func (v *TopContributor) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TopContributor, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TopContributor_dimension:
+			v.Dimension = new(string)
+			return d.ReadString(schemas.TopContributor_dimension, v.Dimension)
+		case schemas.TopContributor_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.TopContributor_name, v.Name)
+		case schemas.TopContributor_share:
+			v.Share = new(float64)
+			return d.ReadFloat64(schemas.TopContributor_share, v.Share)
+		}
+		return nil
+	})
+}
+
+// The values one span attribute took across the cases with spans.
+type TraceAttributeStats struct {
+
+	// The number of distinct values across the cases.
+	//
+	// This member is required.
+	Distinct *int32
+
+	// The span attribute these values are for.
+	//
+	// This member is required.
+	Name TraceAttributeName
+
+	// The most common values, up to 10, ordered by number of cases (most first) and
+	// then by value.
+	//
+	// This member is required.
+	Values []TraceAttributeValue
+
+	// A SHA-256 hash of the sorted distinct values, one per line, in the form
+	// sha256:<64 hex digits>. Equal sets of values have equal hashes, even when values
+	// is truncated.
+	//
+	// This member is required.
+	ValuesHash *string
+
+	// The version of the attribute's definition. Two runs' stats are comparable only
+	// at equal versions.
+	//
+	// This member is required.
+	Version *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *TraceAttributeStats) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TraceAttributeStats)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TraceAttributeStats) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Distinct != nil {
+		s.WriteInt32(schemas.TraceAttributeStats_distinct, *v.Distinct)
+	}
+	if v.Name != "" {
+		s.WriteString(schemas.TraceAttributeStats_name, string(v.Name))
+	}
+	if v.Values != nil {
+		serializeTraceAttributeValueList(s, schemas.TraceAttributeStats_values, v.Values)
+	}
+	if v.ValuesHash != nil {
+		s.WriteString(schemas.TraceAttributeStats_valuesHash, *v.ValuesHash)
+	}
+	if v.Version != nil {
+		s.WriteInt32(schemas.TraceAttributeStats_version, *v.Version)
+	}
+}
+func (v *TraceAttributeStats) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TraceAttributeStats, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TraceAttributeStats_distinct:
+			v.Distinct = new(int32)
+			return d.ReadInt32(schemas.TraceAttributeStats_distinct, v.Distinct)
+		case schemas.TraceAttributeStats_name:
+			var ev string
+			if err := d.ReadString(schemas.TraceAttributeStats_name, &ev); err != nil {
+				return err
+			}
+			v.Name = TraceAttributeName(ev)
+			return nil
+		case schemas.TraceAttributeStats_values:
+			return deserializeTraceAttributeValueList(d, schemas.TraceAttributeStats_values, &v.Values)
+		case schemas.TraceAttributeStats_valuesHash:
+			v.ValuesHash = new(string)
+			return d.ReadString(schemas.TraceAttributeStats_valuesHash, v.ValuesHash)
+		case schemas.TraceAttributeStats_version:
+			v.Version = new(int32)
+			return d.ReadInt32(schemas.TraceAttributeStats_version, v.Version)
+		}
+		return nil
+	})
+}
+
+// One value of a span attribute and the number of cases it appeared in.
+type TraceAttributeValue struct {
+
+	// The number of cases with spans that had this value.
+	//
+	// This member is required.
+	Cases *int32
+
+	// The value, as the spans carry it.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TraceAttributeValue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TraceAttributeValue)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TraceAttributeValue) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Cases != nil {
+		s.WriteInt32(schemas.TraceAttributeValue_cases, *v.Cases)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.TraceAttributeValue_value, *v.Value)
+	}
+}
+func (v *TraceAttributeValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TraceAttributeValue, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TraceAttributeValue_cases:
+			v.Cases = new(int32)
+			return d.ReadInt32(schemas.TraceAttributeValue_cases, v.Cases)
+		case schemas.TraceAttributeValue_value:
+			v.Value = new(string)
+			return d.ReadString(schemas.TraceAttributeValue_value, v.Value)
+		}
+		return nil
+	})
+}
+
+// This data type is part of Observations, which is in preview release for Amazon
+// CloudWatch Omni and is subject to change.
+//
+// Fields specific to a trace anomaly's evidence window.
+type TraceEvidenceDetails struct {
+
+	// Tools that also crossed their own threshold in this window. See topContributors
+	// for what accounted for the excess.
+	AlarmedTools []string
+
+	// Tools that also alarmed beyond those listed in alarmedTools.
+	AlarmedToolsOmitted *int32
+
+	// Failed calls in this window — the exact numerator behind an error-rate
+	// measurement. Kept rather than derived because reconstructing it from a rounded
+	// rate loses precision at high call volumes.
+	ErrorCount *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *TraceEvidenceDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TraceEvidenceDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TraceEvidenceDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AlarmedTools != nil {
+		serializeToolNameList(s, schemas.TraceEvidenceDetails_alarmedTools, v.AlarmedTools)
+	}
+	if v.AlarmedToolsOmitted != nil {
+		s.WriteInt32(schemas.TraceEvidenceDetails_alarmedToolsOmitted, *v.AlarmedToolsOmitted)
+	}
+	if v.ErrorCount != nil {
+		s.WriteInt32(schemas.TraceEvidenceDetails_errorCount, *v.ErrorCount)
+	}
+}
+func (v *TraceEvidenceDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TraceEvidenceDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TraceEvidenceDetails_alarmedTools:
+			return deserializeToolNameList(d, schemas.TraceEvidenceDetails_alarmedTools, &v.AlarmedTools)
+		case schemas.TraceEvidenceDetails_alarmedToolsOmitted:
+			v.AlarmedToolsOmitted = new(int32)
+			return d.ReadInt32(schemas.TraceEvidenceDetails_alarmedToolsOmitted, v.AlarmedToolsOmitted)
+		case schemas.TraceEvidenceDetails_errorCount:
+			v.ErrorCount = new(int32)
+			return d.ReadInt32(schemas.TraceEvidenceDetails_errorCount, v.ErrorCount)
+		}
+		return nil
+	})
+}
+
 // One TRACES query selector block on a node/edge (see LogMetadata).
 type TraceMetadata struct {
 
@@ -5189,6 +12292,196 @@ func (v *TraceMetadata) Deserialize(d smithy.ShapeDeserializer) error {
 		switch s {
 		case schemas.TraceMetadata_attributes:
 			return deserializeTraceMetadataAttributeMap(d, schemas.TraceMetadata_attributes, &v.Attributes)
+		}
+		return nil
+	})
+}
+
+// A per-case metric, with its statistics across the cases with spans.
+type TraceMetricStats struct {
+
+	// The number of cases with spans that had a value. The statistics are computed
+	// over these cases.
+	//
+	// This member is required.
+	Count *int32
+
+	// The metric these statistics are for.
+	//
+	// This member is required.
+	Name TraceMetricName
+
+	// The version of the metric's definition. Two runs' stats are comparable only at
+	// equal versions.
+	//
+	// This member is required.
+	Version *int32
+
+	// The mean across the cases. Absent when count is 0.
+	Mean *float64
+
+	// The median across the cases. Absent when count is 0.
+	P50 *float64
+
+	// The 90th percentile across the cases. Absent when count is 0.
+	P90 *float64
+
+	noSmithyDocumentSerde
+}
+
+func (v *TraceMetricStats) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TraceMetricStats)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TraceMetricStats) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Count != nil {
+		s.WriteInt32(schemas.TraceMetricStats_count, *v.Count)
+	}
+	if v.Mean != nil {
+		s.WriteFloat64(schemas.TraceMetricStats_mean, *v.Mean)
+	}
+	if v.Name != "" {
+		s.WriteString(schemas.TraceMetricStats_name, string(v.Name))
+	}
+	if v.P50 != nil {
+		s.WriteFloat64(schemas.TraceMetricStats_p50, *v.P50)
+	}
+	if v.P90 != nil {
+		s.WriteFloat64(schemas.TraceMetricStats_p90, *v.P90)
+	}
+	if v.Version != nil {
+		s.WriteInt32(schemas.TraceMetricStats_version, *v.Version)
+	}
+}
+func (v *TraceMetricStats) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TraceMetricStats, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TraceMetricStats_count:
+			v.Count = new(int32)
+			return d.ReadInt32(schemas.TraceMetricStats_count, v.Count)
+		case schemas.TraceMetricStats_mean:
+			v.Mean = new(float64)
+			return d.ReadFloat64(schemas.TraceMetricStats_mean, v.Mean)
+		case schemas.TraceMetricStats_name:
+			var ev string
+			if err := d.ReadString(schemas.TraceMetricStats_name, &ev); err != nil {
+				return err
+			}
+			v.Name = TraceMetricName(ev)
+			return nil
+		case schemas.TraceMetricStats_p50:
+			v.P50 = new(float64)
+			return d.ReadFloat64(schemas.TraceMetricStats_p50, v.P50)
+		case schemas.TraceMetricStats_p90:
+			v.P90 = new(float64)
+			return d.ReadFloat64(schemas.TraceMetricStats_p90, v.P90)
+		case schemas.TraceMetricStats_version:
+			v.Version = new(int32)
+			return d.ReadInt32(schemas.TraceMetricStats_version, v.Version)
+		}
+		return nil
+	})
+}
+
+// The result of checking one of the rule's gates when the run ended.
+type VerdictCheck struct {
+
+	// Whether this check decided a FAILED verdict.
+	//
+	// This member is required.
+	Decisive *bool
+
+	// The gate's metric.
+	//
+	// This member is required.
+	Metric RunMetric
+
+	// Whether the gate held.
+	//
+	// This member is required.
+	Passed *bool
+
+	// The gate's bound. Absent for regressedScores, which takes none.
+	Bound GateBound
+
+	// The control's value of the metric. Present for vsControl checks.
+	ControlObserved *float64
+
+	// The change from the control, in the bound's mode, signed so that positive is
+	// better. Absent when the change is not finite, such as in RATIO mode against a
+	// control value of 0.
+	Delta *float64
+
+	// The metric's value for this run.
+	Observed *float64
+
+	// The regressed scores for each evaluator: one entry for each evaluator both runs
+	// have on which the target scored at least one case worse than the control.
+	// Present only on a regressedScores check, where it's empty when nothing
+	// regressed.
+	ObservedByEvaluator []EvaluatorCount
+
+	noSmithyDocumentSerde
+}
+
+func (v *VerdictCheck) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VerdictCheck)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VerdictCheck) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Bound != nil {
+		serializeGateBound(s, schemas.VerdictCheck_bound, v.Bound)
+	}
+	if v.ControlObserved != nil {
+		s.WriteFloat64(schemas.VerdictCheck_controlObserved, *v.ControlObserved)
+	}
+	if v.Decisive != nil {
+		s.WriteBool(schemas.VerdictCheck_decisive, *v.Decisive)
+	}
+	if v.Delta != nil {
+		s.WriteFloat64(schemas.VerdictCheck_delta, *v.Delta)
+	}
+	if v.Metric != nil {
+		serializeRunMetric(s, schemas.VerdictCheck_metric, v.Metric)
+	}
+	if v.Observed != nil {
+		s.WriteFloat64(schemas.VerdictCheck_observed, *v.Observed)
+	}
+	if v.ObservedByEvaluator != nil {
+		serializeEvaluatorCountList(s, schemas.VerdictCheck_observedByEvaluator, v.ObservedByEvaluator)
+	}
+	if v.Passed != nil {
+		s.WriteBool(schemas.VerdictCheck_passed, *v.Passed)
+	}
+}
+func (v *VerdictCheck) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VerdictCheck, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VerdictCheck_bound:
+			return deserializeGateBound(d, schemas.VerdictCheck_bound, &v.Bound)
+		case schemas.VerdictCheck_controlObserved:
+			v.ControlObserved = new(float64)
+			return d.ReadFloat64(schemas.VerdictCheck_controlObserved, v.ControlObserved)
+		case schemas.VerdictCheck_decisive:
+			v.Decisive = new(bool)
+			return d.ReadBool(schemas.VerdictCheck_decisive, v.Decisive)
+		case schemas.VerdictCheck_delta:
+			v.Delta = new(float64)
+			return d.ReadFloat64(schemas.VerdictCheck_delta, v.Delta)
+		case schemas.VerdictCheck_metric:
+			return deserializeRunMetric(d, schemas.VerdictCheck_metric, &v.Metric)
+		case schemas.VerdictCheck_observed:
+			v.Observed = new(float64)
+			return d.ReadFloat64(schemas.VerdictCheck_observed, v.Observed)
+		case schemas.VerdictCheck_observedByEvaluator:
+			return deserializeEvaluatorCountList(d, schemas.VerdictCheck_observedByEvaluator, &v.ObservedByEvaluator)
+		case schemas.VerdictCheck_passed:
+			v.Passed = new(bool)
+			return d.ReadBool(schemas.VerdictCheck_passed, v.Passed)
 		}
 		return nil
 	})
@@ -5273,6 +12566,26 @@ func (v *ViewSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+type Unit struct {
+	noSmithyDocumentSerde
+}
+
+func (v *Unit) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(smithyprelude.Unit)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Unit) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *Unit) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, smithyprelude.Unit, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
 type noSmithyDocumentSerde = smithydocument.NoSerde
 
 // UnknownUnionMember is returned when a union member is returned over the wire,
@@ -5284,6 +12597,18 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
+func (*UnknownUnionMember) isCaseCriterion()         {}
+func (*UnknownUnionMember) isControlSource()         {}
+func (*UnknownUnionMember) isEvidenceDetails()       {}
+func (*UnknownUnionMember) isExperimentConfig()      {}
+func (*UnknownUnionMember) isGateBound()             {}
 func (*UnknownUnionMember) isIntegrationCredential() {}
 func (*UnknownUnionMember) isIntegrationIdentifier() {}
 func (*UnknownUnionMember) isRule()                  {}
+func (*UnknownUnionMember) isRuleThreshold()         {}
+func (*UnknownUnionMember) isRunMetric()             {}
+func (*UnknownUnionMember) isSli()                   {}
+func (*UnknownUnionMember) isSloAlertCondition()     {}
+func (*UnknownUnionMember) isSloTimeWindow()         {}
+func (*UnknownUnionMember) isTargetConfig()          {}
+func (*UnknownUnionMember) isTargetDefinition()      {}

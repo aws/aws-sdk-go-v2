@@ -1,0 +1,7 @@
+POST /service/WorkspacesService/operation/DeleteAgenticContext
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿pAgenticContextIdt__AgenticContextId__ÿ

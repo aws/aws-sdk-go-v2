@@ -158,6 +158,30 @@ func TestCheckSnapshot_DeleteCertificate(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteMemberCertificate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteMemberCertificate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteMemberCertificate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteMemberCertificateAuthority(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteMemberCertificateAuthority(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteMemberCertificateAuthority")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DescribeAcmeAccount(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DescribeAcmeAccount(context.Background(), nil, func(o *Options) {
@@ -266,6 +290,30 @@ func TestCheckSnapshot_GetCertificate(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetInventoryConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetInventoryConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetInventoryConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetInventoryInsights(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetInventoryInsights(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetInventoryInsights")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ImportCertificate(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ImportCertificate(context.Background(), nil, func(o *Options) {
@@ -350,6 +398,42 @@ func TestCheckSnapshot_ListCertificates(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListInventoryFindings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListInventoryFindings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListInventoryFindings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListInventoryRelatedResources(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListInventoryRelatedResources(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListInventoryRelatedResources")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListInventoryUsages(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListInventoryUsages(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListInventoryUsages")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListTagsForCertificate(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListTagsForCertificate(context.Background(), nil, func(o *Options) {
@@ -386,6 +470,18 @@ func TestCheckSnapshot_PutAccountConfiguration(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_PutInventoryConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutInventoryConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutInventoryConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_RemoveTagsFromCertificate(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.RemoveTagsFromCertificate(context.Background(), nil, func(o *Options) {
@@ -410,6 +506,18 @@ func TestCheckSnapshot_RenewCertificate(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_RenewMemberCertificate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RenewMemberCertificate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "RenewMemberCertificate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_RequestCertificate(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.RequestCertificate(context.Background(), nil, func(o *Options) {
@@ -427,6 +535,18 @@ func TestCheckSnapshot_ResendValidationEmail(t *testing.T) {
 	_, err := svc.ResendValidationEmail(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ResendValidationEmail")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_RestoreMemberCertificateAuthority(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RestoreMemberCertificateAuthority(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "RestoreMemberCertificateAuthority")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -470,11 +590,47 @@ func TestCheckSnapshot_RevokeCertificate(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_RevokeMemberCertificate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RevokeMemberCertificate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "RevokeMemberCertificate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_RevokeMemberIssuedCertificate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RevokeMemberIssuedCertificate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "RevokeMemberIssuedCertificate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_SearchCertificates(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.SearchCertificates(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "SearchCertificates")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_SearchInventory(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SearchInventory(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "SearchInventory")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -535,6 +691,30 @@ func TestCheckSnapshot_UpdateCertificateOptions(t *testing.T) {
 	_, err := svc.UpdateCertificateOptions(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateCertificateOptions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateMemberCertificateAuthority(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateMemberCertificateAuthority(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateMemberCertificateAuthority")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateMemberCertificateOptions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateMemberCertificateOptions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateMemberCertificateOptions")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -630,6 +810,30 @@ func TestUpdateSnapshot_DeleteCertificate(t *testing.T) {
 	_, err := svc.DeleteCertificate(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteCertificate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteMemberCertificate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteMemberCertificate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteMemberCertificate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteMemberCertificateAuthority(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteMemberCertificateAuthority(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteMemberCertificateAuthority")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -745,6 +949,30 @@ func TestUpdateSnapshot_GetCertificate(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetInventoryConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetInventoryConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetInventoryConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetInventoryInsights(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetInventoryInsights(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetInventoryInsights")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ImportCertificate(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ImportCertificate(context.Background(), nil, func(o *Options) {
@@ -829,6 +1057,42 @@ func TestUpdateSnapshot_ListCertificates(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListInventoryFindings(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListInventoryFindings(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListInventoryFindings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListInventoryRelatedResources(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListInventoryRelatedResources(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListInventoryRelatedResources")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListInventoryUsages(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListInventoryUsages(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListInventoryUsages")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListTagsForCertificate(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListTagsForCertificate(context.Background(), nil, func(o *Options) {
@@ -865,6 +1129,18 @@ func TestUpdateSnapshot_PutAccountConfiguration(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_PutInventoryConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutInventoryConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutInventoryConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_RemoveTagsFromCertificate(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.RemoveTagsFromCertificate(context.Background(), nil, func(o *Options) {
@@ -889,6 +1165,18 @@ func TestUpdateSnapshot_RenewCertificate(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_RenewMemberCertificate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RenewMemberCertificate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "RenewMemberCertificate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_RequestCertificate(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.RequestCertificate(context.Background(), nil, func(o *Options) {
@@ -906,6 +1194,18 @@ func TestUpdateSnapshot_ResendValidationEmail(t *testing.T) {
 	_, err := svc.ResendValidationEmail(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ResendValidationEmail")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_RestoreMemberCertificateAuthority(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RestoreMemberCertificateAuthority(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "RestoreMemberCertificateAuthority")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -949,11 +1249,47 @@ func TestUpdateSnapshot_RevokeCertificate(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_RevokeMemberCertificate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RevokeMemberCertificate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "RevokeMemberCertificate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_RevokeMemberIssuedCertificate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RevokeMemberIssuedCertificate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "RevokeMemberIssuedCertificate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_SearchCertificates(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.SearchCertificates(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "SearchCertificates")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_SearchInventory(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SearchInventory(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "SearchInventory")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1014,6 +1350,30 @@ func TestUpdateSnapshot_UpdateCertificateOptions(t *testing.T) {
 	_, err := svc.UpdateCertificateOptions(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateCertificateOptions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateMemberCertificateAuthority(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateMemberCertificateAuthority(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateMemberCertificateAuthority")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateMemberCertificateOptions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateMemberCertificateOptions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateMemberCertificateOptions")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

@@ -2,6 +2,71 @@
 
 package types
 
+type ChannelErrorCode string
+
+// Enum values for ChannelErrorCode
+const (
+	ChannelErrorCodeKmsKeyDisabled  ChannelErrorCode = "kms_key_disabled"
+	ChannelErrorCodeKmsAccessDenied ChannelErrorCode = "kms_access_denied"
+	ChannelErrorCodeKmsKeyNotFound  ChannelErrorCode = "kms_key_not_found"
+)
+
+// Values returns all known values for ChannelErrorCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ChannelErrorCode) Values() []ChannelErrorCode {
+	return []ChannelErrorCode{
+		"kms_key_disabled",
+		"kms_access_denied",
+		"kms_key_not_found",
+	}
+}
+
+type ChannelState string
+
+// Enum values for ChannelState
+const (
+	ChannelStateActive  ChannelState = "active"
+	ChannelStateFailing ChannelState = "failing"
+)
+
+// Values returns all known values for ChannelState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ChannelState) Values() []ChannelState {
+	return []ChannelState{
+		"active",
+		"failing",
+	}
+}
+
+type ChecksumAlgorithm string
+
+// Enum values for ChecksumAlgorithm
+const (
+	ChecksumAlgorithmCrc32     ChecksumAlgorithm = "CRC32"
+	ChecksumAlgorithmCrc32c    ChecksumAlgorithm = "CRC32C"
+	ChecksumAlgorithmCrc64nvme ChecksumAlgorithm = "CRC64NVME"
+	ChecksumAlgorithmSha1      ChecksumAlgorithm = "SHA1"
+	ChecksumAlgorithmSha256    ChecksumAlgorithm = "SHA256"
+)
+
+// Values returns all known values for ChecksumAlgorithm. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ChecksumAlgorithm) Values() []ChecksumAlgorithm {
+	return []ChecksumAlgorithm{
+		"CRC32",
+		"CRC32C",
+		"CRC64NVME",
+		"SHA1",
+		"SHA256",
+	}
+}
+
 type CompressionCodec string
 
 // Enum values for CompressionCodec
@@ -346,6 +411,25 @@ func (PartitionDateSource) Values() []PartitionDateSource {
 	}
 }
 
+type PayloadFormat string
+
+// Enum values for PayloadFormat
+const (
+	PayloadFormatJson PayloadFormat = "JSON"
+	PayloadFormatAvro PayloadFormat = "AVRO"
+)
+
+// Values returns all known values for PayloadFormat. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PayloadFormat) Values() []PayloadFormat {
+	return []PayloadFormat{
+		"JSON",
+		"AVRO",
+	}
+}
+
 type ReplicationStatus string
 
 // Enum values for ReplicationStatus
@@ -419,6 +503,65 @@ func (StorageClass) Values() []StorageClass {
 	return []StorageClass{
 		"STANDARD",
 		"INTELLIGENT_TIERING",
+	}
+}
+
+type StorageLensMetricsCategoryType string
+
+// Enum values for StorageLensMetricsCategoryType
+const (
+	StorageLensMetricsCategoryTypeActivityMetrics    StorageLensMetricsCategoryType = "ActivityMetrics"
+	StorageLensMetricsCategoryTypeMaintenanceMetrics StorageLensMetricsCategoryType = "MaintenanceMetrics"
+	StorageLensMetricsCategoryTypeStorageMetrics     StorageLensMetricsCategoryType = "StorageMetrics"
+)
+
+// Values returns all known values for StorageLensMetricsCategoryType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (StorageLensMetricsCategoryType) Values() []StorageLensMetricsCategoryType {
+	return []StorageLensMetricsCategoryType{
+		"ActivityMetrics",
+		"MaintenanceMetrics",
+		"StorageMetrics",
+	}
+}
+
+type StorageLensOutputFormat string
+
+// Enum values for StorageLensOutputFormat
+const (
+	StorageLensOutputFormatCsv     StorageLensOutputFormat = "CSV"
+	StorageLensOutputFormatParquet StorageLensOutputFormat = "Parquet"
+)
+
+// Values returns all known values for StorageLensOutputFormat. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (StorageLensOutputFormat) Values() []StorageLensOutputFormat {
+	return []StorageLensOutputFormat{
+		"CSV",
+		"Parquet",
+	}
+}
+
+type StorageLensOutputSchemaVersion string
+
+// Enum values for StorageLensOutputSchemaVersion
+const (
+	StorageLensOutputSchemaVersionV1 StorageLensOutputSchemaVersion = "V_1"
+)
+
+// Values returns all known values for StorageLensOutputSchemaVersion. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (StorageLensOutputSchemaVersion) Values() []StorageLensOutputSchemaVersion {
+	return []StorageLensOutputSchemaVersion{
+		"V_1",
 	}
 }
 

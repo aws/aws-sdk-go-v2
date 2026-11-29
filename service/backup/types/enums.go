@@ -152,6 +152,11 @@ const (
 	BackupVaultEventEksBackupObjectFailed         BackupVaultEvent = "EKS_BACKUP_OBJECT_FAILED"
 	BackupVaultEventEksRestoreModificationSuccess BackupVaultEvent = "EKS_RESTORE_MODIFICATION_SUCCESS"
 	BackupVaultEventEksRestoreModificationFailed  BackupVaultEvent = "EKS_RESTORE_MODIFICATION_FAILED"
+	BackupVaultEventLogBackupPending              BackupVaultEvent = "LOG_BACKUP_PENDING"
+	BackupVaultEventLogBackupCapturing            BackupVaultEvent = "LOG_BACKUP_CAPTURING"
+	BackupVaultEventLogBackupNotCapturing         BackupVaultEvent = "LOG_BACKUP_NOT_CAPTURING"
+	BackupVaultEventLogBackupUnknown              BackupVaultEvent = "LOG_BACKUP_UNKNOWN"
+	BackupVaultEventLogBackupRangeBreak           BackupVaultEvent = "LOG_BACKUP_RANGE_BREAK"
 	BackupVaultEventAccessPointAvailable          BackupVaultEvent = "ACCESS_POINT_AVAILABLE"
 	BackupVaultEventAccessPointCreationFailed     BackupVaultEvent = "ACCESS_POINT_CREATION_FAILED"
 	BackupVaultEventAccessPointDeleted            BackupVaultEvent = "ACCESS_POINT_DELETED"
@@ -192,6 +197,11 @@ func (BackupVaultEvent) Values() []BackupVaultEvent {
 		"EKS_BACKUP_OBJECT_FAILED",
 		"EKS_RESTORE_MODIFICATION_SUCCESS",
 		"EKS_RESTORE_MODIFICATION_FAILED",
+		"LOG_BACKUP_PENDING",
+		"LOG_BACKUP_CAPTURING",
+		"LOG_BACKUP_NOT_CAPTURING",
+		"LOG_BACKUP_UNKNOWN",
+		"LOG_BACKUP_RANGE_BREAK",
 		"ACCESS_POINT_AVAILABLE",
 		"ACCESS_POINT_CREATION_FAILED",
 		"ACCESS_POINT_DELETED",
@@ -368,7 +378,8 @@ type LifecycleDeleteAfterEvent string
 
 // Enum values for LifecycleDeleteAfterEvent
 const (
-	LifecycleDeleteAfterEventDeleteAfterCopy LifecycleDeleteAfterEvent = "DELETE_AFTER_COPY"
+	LifecycleDeleteAfterEventDeleteAfterCopy       LifecycleDeleteAfterEvent = "DELETE_AFTER_COPY"
+	LifecycleDeleteAfterEventDeleteAfterNextBackup LifecycleDeleteAfterEvent = "DELETE_AFTER_NEXT_BACKUP"
 )
 
 // Values returns all known values for LifecycleDeleteAfterEvent. Note that this
@@ -378,6 +389,7 @@ const (
 func (LifecycleDeleteAfterEvent) Values() []LifecycleDeleteAfterEvent {
 	return []LifecycleDeleteAfterEvent{
 		"DELETE_AFTER_COPY",
+		"DELETE_AFTER_NEXT_BACKUP",
 	}
 }
 
@@ -836,6 +848,7 @@ const (
 	VaultTypeBackupVault                   VaultType = "BACKUP_VAULT"
 	VaultTypeLogicallyAirGappedBackupVault VaultType = "LOGICALLY_AIR_GAPPED_BACKUP_VAULT"
 	VaultTypeRestoreAccessBackupVault      VaultType = "RESTORE_ACCESS_BACKUP_VAULT"
+	VaultTypeLocalBackupVault              VaultType = "LOCAL_BACKUP_VAULT"
 )
 
 // Values returns all known values for VaultType. Note that this can be expanded
@@ -847,5 +860,6 @@ func (VaultType) Values() []VaultType {
 		"BACKUP_VAULT",
 		"LOGICALLY_AIR_GAPPED_BACKUP_VAULT",
 		"RESTORE_ACCESS_BACKUP_VAULT",
+		"LOCAL_BACKUP_VAULT",
 	}
 }

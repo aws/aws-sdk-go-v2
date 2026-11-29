@@ -11,102 +11,53 @@ import (
 )
 
 // Creates a mount target for a file system. You can then mount the file system on
-// EC2 instances by using the mount target.
+// EC2 instances by using the mount target. For more information about mount
+// targets, see [Managing mount targets].
 //
-// You can create one mount target in each Availability Zone in your VPC. All EC2
-// instances in a VPC within a given Availability Zone share a single mount target
-// for a given file system. If you have multiple subnets in an Availability Zone,
-// you create a mount target in one of the subnets. EC2 instances do not need to be
-// in the same subnet as the mount target in order to access their file system.
+// To create a mount target for an EFS file system, the file system's lifecycle
+// state must be available . For more information, see DescribeFileSystems.
 //
-// You can create only one mount target for a One Zone file system. You must
-// create that mount target in the same Availability Zone in which the file system
-// is located. Use the AvailabilityZoneName and AvailabiltyZoneId properties in
-// the DescribeFileSystemsresponse object to get this information. Use the subnetId associated with
-// the file system's Availability Zone when creating the mount target.
-//
-// For more information, see [Amazon EFS: How it Works].
-//
-// To create a mount target for a file system, the file system's lifecycle state
-// must be available . For more information, see DescribeFileSystems.
-//
-// In the request, provide the following:
-//
-//   - The file system ID for which you are creating the mount target.
-//
-//   - A subnet ID, which determines the following:
-//
-//   - The VPC in which Amazon EFS creates the mount target
-//
-//   - The Availability Zone in which Amazon EFS creates the mount target
-//
-//   - The IP address range from which Amazon EFS selects the IP address of the
-//     mount target (if you don't specify an IP address in the request)
-//
-// After creating the mount target, Amazon EFS returns a response that includes, a
-// MountTargetId and an IpAddress . You use this IP address when mounting the file
-// system in an EC2 instance. You can also use the mount target's DNS name when
-// mounting the file system. The EC2 instance on which you mount the file system by
-// using the mount target can resolve the mount target's DNS name to its IP
-// address. For more information, see [How it Works: Implementation Overview].
+// After creating the mount target, Amazon EFS returns a response that includes a
+// MountTargetId and an IP address ( IpAddress or Ipv6Address ). You use this IP
+// address when mounting the file system in an EC2 instance. You can also use the
+// mount target's DNS name when mounting the file system. The EC2 instance on which
+// you mount the file system by using the mount target can resolve the mount
+// target's DNS name to its IP address. For more information, see [How Amazon EFS works].
 //
 // Note that you can create mount targets for a file system in only one VPC, and
-// there can be only one mount target per Availability Zone. That is, if the file
-// system already has one or more mount targets created for it, the subnet
-// specified in the request to add another mount target must meet the following
-// requirements:
-//
-//   - Must belong to the same VPC as the subnets of the existing mount targets
-//
-//   - Must not be in the same Availability Zone as any of the subnets of the
-//     existing mount targets
+// there can be only one mount target per Availability Zone. For more information,
+// see [Creating mount targets].
 //
 // If the request satisfies the requirements, Amazon EFS does the following:
 //
 //   - Creates a new mount target in the specified subnet.
 //
-//   - Also creates a new network interface in the subnet as follows:
+//   - Creates a new network interface in the subnet with the folowing:
 //
-//   - If the request provides an IpAddress , Amazon EFS assigns that IP address to
-//     the network interface. Otherwise, Amazon EFS assigns a free address in the
-//     subnet (in the same way that the Amazon EC2 CreateNetworkInterface call does
-//     when a request does not specify a primary private IP address).
+//   - The description Mount target fsmt-id for file system fs-id where fsmt-id is
+//     the mount target ID, and fs-id is the FileSystemId .
 //
-//   - If the request provides SecurityGroups , this network interface is
-//     associated with those security groups. Otherwise, it belongs to the default
-//     security group for the subnet's VPC.
+//   - The requesterManaged property of the network interface set to true , and the
+//     requesterId value set to EFS .
 //
-//   - Assigns the description Mount target fsmt-id for file system fs-id where
-//     fsmt-id is the mount target ID, and fs-id is the FileSystemId .
+// Each mount target has one corresponding requester-managed EC2 network
 //
-//   - Sets the requesterManaged property of the network interface to true , and
-//     the requesterId value to EFS .
-//
-// Each Amazon EFS mount target has one corresponding requester-managed EC2
-//
-//	network interface. After the network interface is created, Amazon EFS sets the
+//	interface. After the network interface is created, Amazon EFS sets the
 //	NetworkInterfaceId field in the mount target's description to the network
-//	interface ID, and the IpAddress field to its address. If network interface
-//	creation fails, the entire CreateMountTarget operation fails.
+//	interface ID, and the IP address to its address. If network interface creation
+//	fails, the entire CreateMountTarget operation fails.
 //
 // The CreateMountTarget call returns only after creating the network interface,
 // but while the mount target state is still creating , you can check the mount
 // target creation status by calling the DescribeMountTargetsoperation, which among other things
 // returns the mount target state.
 //
-// We recommend that you create a mount target in each of the Availability Zones.
-// There are cost considerations for using a file system in an Availability Zone
-// through a mount target created in another Availability Zone. For more
-// information, see [Amazon EFS pricing]. In addition, by always using a mount target local to the
-// instance's Availability Zone, you eliminate a partial failure scenario. If the
-// Availability Zone in which your mount target is created goes down, then you
-// can't access your file system through that mount target.
-//
 // This operation requires permissions for the following action on the file system:
 //
 //   - elasticfilesystem:CreateMountTarget
 //
-// This operation also requires permissions for the following Amazon EC2 actions:
+// Unless you use the [Amazon EFS service-linked role], which performs these actions on your behalf by default,
+// this operation also requires permissions for the following Amazon EC2 actions:
 //
 //   - ec2:DescribeSubnets
 //
@@ -114,9 +65,10 @@ import (
 //
 //   - ec2:CreateNetworkInterface
 //
-// [Amazon EFS: How it Works]: https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html
-// [Amazon EFS pricing]: http://aws.amazon.com/efs/pricing/
-// [How it Works: Implementation Overview]: https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html#how-it-works-implementation
+// [Creating mount targets]: https://docs.aws.amazon.com/efs/latest/ug/manage-fs-access-create-delete-mount-targets.html
+// [How Amazon EFS works]: https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html
+// [Amazon EFS service-linked role]: https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html
+// [Managing mount targets]: https://docs.aws.amazon.com/efs/latest/ug/accessing-fs.html
 func (c *Client) CreateMountTarget(ctx context.Context, params *CreateMountTargetInput, optFns ...func(*Options)) (*CreateMountTargetOutput, error) {
 	if params == nil {
 		params = &CreateMountTargetInput{}
@@ -140,36 +92,42 @@ type CreateMountTargetInput struct {
 	FileSystemId *string
 
 	// The ID of the subnet to add the mount target in. For One Zone file systems, use
-	// the subnet that is associated with the file system's Availability Zone.
+	// the subnet that is associated with the file system's Availability Zone. The
+	// subnet type must be the same type as the IpAddressType .
 	//
 	// This member is required.
 	SubnetId *string
 
-	// If the IP address type for the mount target is IPv4, then specify the IPv4
-	// address within the address range of the specified subnet.
+	// If the IpAddressType for the mount target is IPv4 ( IPV4_ONLY or DUAL_STACK ),
+	// then specify the IPv4 address to use. If you do not specify an IpAddress , then
+	// Amazon EFS selects an unused IP address from the subnet specified for SubnetId .
 	IpAddress *string
 
-	// Specify the type of IP address of the mount target you are creating. Options
-	// are IPv4, dual stack, or IPv6. If you don’t specify an IpAddressType, then IPv4
-	// is used.
+	// The IP address type for the mount target. The possible values are IPV4_ONLY
+	// (only IPv4 addresses), IPV6_ONLY (only IPv6 addresses), and DUAL_STACK
+	// (dual-stack, both IPv4 and IPv6 addresses). If you don’t specify an
+	// IpAddressType , then IPV4_ONLY is used.
 	//
-	//   - IPV4_ONLY – Create mount target with IPv4 only subnet or dual-stack subnet.
+	// The IPAddressType must match the IP type of the subnet. Additionally, the
+	// IPAddressType parameter overrides the value set as the default IP address for
+	// the subnet in the VPC. For example, if the IPAddressType is IPV4_ONLY and
+	// AssignIpv6AddressOnCreation is true , then IPv4 is used for the mount target.
+	// For more information, see [Modify the IP addressing attributes of your subnet].
 	//
-	//   - DUAL_STACK – Create mount target with dual-stack subnet.
-	//
-	//   - IPV6_ONLY – Create mount target with IPv6 only subnet.
-	//
-	// Creating IPv6 mount target only ENI in dual-stack subnet is not supported.
+	// [Modify the IP addressing attributes of your subnet]: https://docs.aws.amazon.com/vpc/latest/userguide/subnet-public-ip.html
 	IpAddressType types.IpAddressType
 
-	// If the IP address type for the mount target is IPv6, then specify the IPv6
-	// address within the address range of the specified subnet.
+	// If the IPAddressType for the mount target is IPv6 ( IPV6_ONLY or DUAL_STACK ),
+	// then specify the IPv6 address to use. If you do not specify an Ipv6Address ,
+	// then Amazon EFS selects an unused IP address from the subnet specified for
+	// SubnetId .
 	Ipv6Address *string
 
 	// VPC security group IDs, of the form sg-xxxxxxxx . These must be for the same VPC
 	// as the subnet specified. The maximum number of security groups depends on
 	// account quota. For more information, see [Amazon VPC Quotas]in the Amazon VPC User Guide (see the
-	// Security Groups table).
+	// Security Groups table). If you don't specify a security group, then Amazon EFS
+	// uses the default security group for the subnet's VPC.
 	//
 	// [Amazon VPC Quotas]: https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html
 	SecurityGroups []string
@@ -239,7 +197,7 @@ type CreateMountTargetOutput struct {
 	// Amazon Web Services account.
 	AvailabilityZoneName *string
 
-	// Address at which the file system can be mounted by using the mount target.
+	// The IPv4 address for the mount target.
 	IpAddress *string
 
 	// The IPv6 address for the mount target.
@@ -251,6 +209,11 @@ type CreateMountTargetOutput struct {
 
 	// Amazon Web Services account ID that owns the resource.
 	OwnerId *string
+
+	// Message that provides details about the current lifecycle state of the mount
+	// target, such as the reason a mount target is in the error state. This field is
+	// returned only when a message is available.
+	StatusMessage *string
 
 	// The virtual private cloud (VPC) ID that the mount target is configured in.
 	VpcId *string
@@ -295,6 +258,9 @@ func (v *CreateMountTargetOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.OwnerId != nil {
 		s.WriteString(schemas.MountTargetDescription_OwnerId, *v.OwnerId)
 	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.MountTargetDescription_StatusMessage, *v.StatusMessage)
+	}
 	if v.SubnetId != nil {
 		s.WriteString(schemas.MountTargetDescription_SubnetId, *v.SubnetId)
 	}
@@ -336,6 +302,9 @@ func (v *CreateMountTargetOutput) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.MountTargetDescription_OwnerId:
 			v.OwnerId = new(string)
 			return d.ReadString(schemas.MountTargetDescription_OwnerId, v.OwnerId)
+		case schemas.MountTargetDescription_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.MountTargetDescription_StatusMessage, v.StatusMessage)
 		case schemas.MountTargetDescription_SubnetId:
 			v.SubnetId = new(string)
 			return d.ReadString(schemas.MountTargetDescription_SubnetId, v.SubnetId)

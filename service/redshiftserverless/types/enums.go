@@ -2,6 +2,27 @@
 
 package types
 
+type IdentityFederationMode string
+
+// Enum values for IdentityFederationMode
+const (
+	IdentityFederationModeDefault             IdentityFederationMode = "DEFAULT"
+	IdentityFederationModeFederated           IdentityFederationMode = "FEDERATED"
+	IdentityFederationModeFederatedWithGroups IdentityFederationMode = "FEDERATED_WITH_GROUPS"
+)
+
+// Values returns all known values for IdentityFederationMode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IdentityFederationMode) Values() []IdentityFederationMode {
+	return []IdentityFederationMode{
+		"DEFAULT",
+		"FEDERATED",
+		"FEDERATED_WITH_GROUPS",
+	}
+}
+
 type LakehouseIdcRegistration string
 
 // Enum values for LakehouseIdcRegistration

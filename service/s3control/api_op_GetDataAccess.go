@@ -22,6 +22,28 @@ import (
 // also search instances shared with the caller through Amazon Web Services
 // Resource Access Manager (RAM), set the InstanceScope parameter to ALL .
 //
+// S3 Access Grants considers every identity in a request when it matches grants.
+// It matches grants for the IAM role used for the session, the directory user, and
+// the user's groups. For users who sign in through IAM federation, it also matches
+// grants for the user's attributes. A user's grants can use the user's name or IAM
+// Identity Center ID, and S3 Access Grants matches both. A group's grants can use
+// the group's display name or ID, and S3 Access Grants matches both. Group grants
+// and grants that use an IAM Identity Center ID match federated users only when
+// your IAM identity provider is configured for [group-based access].
+//
+// If more than one grant matches, S3 Access Grants returns credentials for the
+// grant whose location most closely matches the requested target. If two grants
+// match the target equally closely, a user grant takes priority over a group
+// grant. A group grant takes priority over an attribute grant, and an attribute
+// grant over an IAM grant.
+//
+// In some cases, S3 Access Grants looks up the user in IAM Identity Center. This
+// happens when your IAM identity provider is configured for group-based access, or
+// when your IAM Identity Center instance uses the simplified experience. If S3
+// Access Grants can't find the user, it denies the request. No grant applies,
+// including grants for the IAM role. Each user needs an IAM Identity Center
+// username that matches their subject.
+//
 // Permissions You must have the s3:GetDataAccess permission to use this
 // operation.
 //
@@ -31,6 +53,7 @@ import (
 // for IAM users or roles sts:SetSourceIdentity .
 //
 // [temporary credential]: https://docs.aws.amazon.com/STS/latest/APIReference/API_Credentials.html
+// [group-based access]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html
 func (c *Client) GetDataAccess(ctx context.Context, params *GetDataAccessInput, optFns ...func(*Options)) (*GetDataAccessOutput, error) {
 	if params == nil {
 		params = &GetDataAccessInput{}
@@ -124,10 +147,10 @@ type GetDataAccessOutput struct {
 	// The temporary credential token that S3 Access Grants vends.
 	Credentials *types.Credentials
 
-	// The user, group, or role that was granted access to the S3 location scope. For
-	// directory identities, this API also returns the grants of the IAM role used for
-	// the identity-aware request. For more information on identity-aware sessions, see
-	// [Granting permissions to use identity-aware console sessions].
+	// The user, group, role, or attribute that you granted access to the S3 location
+	// scope. For directory identities, this API also returns the grants of the IAM
+	// role used for the identity-aware request. For more information on identity-aware
+	// sessions, see [Granting permissions to use identity-aware console sessions].
 	//
 	// [Granting permissions to use identity-aware console sessions]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_sts-setcontext.html
 	Grantee *types.Grantee

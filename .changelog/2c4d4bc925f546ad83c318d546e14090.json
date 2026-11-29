@@ -1,0 +1,8 @@
+{
+    "id": "2c4d4bc9-25f5-46ad-83c3-18d546e14090",
+    "type": "feature",
+    "description": "Initial release of AWS IAM CredentialBroker Data Plane API reference, which enables your applications and agents on AWS to securely access external systems through OAuth access tokens and API keys, including on behalf of users, without storing long-lived secrets in code.",
+    "modules": [
+        "service/credentialbroker"
+    ]
+}

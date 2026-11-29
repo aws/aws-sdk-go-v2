@@ -43,6 +43,13 @@ var DeleteNamespace = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/namespaces/{tableBucketARN}/{namespace}",
 	Code: 204})
 
+var DeleteStorageLensConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "DeleteStorageLensConfiguration",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/storagelens/{storageLensId}",
+	Code: 200})
+
 var DeleteTable = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
 	Name:      "DeleteTable",
@@ -106,11 +113,25 @@ var DisassociateTableReplication = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/table-replication/disassociate",
 	Code: 200})
 
+var GetChannel = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "GetChannel",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tables/channel",
+	Code: 200})
+
 var GetNamespace = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
 	Name:      "GetNamespace",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
 	URI:  "/namespaces/{tableBucketARN}/{namespace}",
+	Code: 200})
+
+var GetStorageLensConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "GetStorageLensConfiguration",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/storagelens/{storageLensId}",
 	Code: 200})
 
 var GetTable = smithy.NewSchema(smithy.ShapeID{
@@ -260,6 +281,13 @@ var ListNamespaces = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/namespaces/{tableBucketARN}",
 	Code: 200})
 
+var ListStorageLensConfigurations = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "ListStorageLensConfigurations",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/storagelens",
+	Code: 200})
+
 var ListTableBuckets = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
 	Name:      "ListTableBuckets",
@@ -286,6 +314,20 @@ var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ListTagsForResource",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tag/{resourceArn}",
+	Code: 200})
+
+var PutRows = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "PutRows",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tables/rows",
+	Code: 200})
+
+var PutStorageLensConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "PutStorageLensConfiguration",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/storagelens/{storageLensId}",
 	Code: 200})
 
 var PutTableBucketEncryption = smithy.NewSchema(smithy.ShapeID{
@@ -433,12 +475,54 @@ var _AccountId = smithy.NewSchema(smithy.ShapeID{
 	Name:      "AccountId",
 }, smithy.ShapeTypeString, 0)
 
+var _AwsOrgARN = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "AwsOrgARN",
+}, smithy.ShapeTypeString, 0)
+
 var BadRequestException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
 	Name:      "BadRequestException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
 	&smithytraits.HTTPError{Code: 400})
 var BadRequestException_message *smithy.Schema
+
+var ChannelErrorCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "ChannelErrorCode",
+}, smithy.ShapeTypeEnum, 3)
+var ChannelErrorCode_KMS_KEY_DISABLED *smithy.Schema
+
+var ChannelErrorCode_KMS_ACCESS_DENIED *smithy.Schema
+
+var ChannelErrorCode_KMS_KEY_NOT_FOUND *smithy.Schema
+
+var _ChannelId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "ChannelId",
+}, smithy.ShapeTypeString, 0)
+
+var ChannelState = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "ChannelState",
+}, smithy.ShapeTypeEnum, 2)
+var ChannelState_ACTIVE *smithy.Schema
+
+var ChannelState_FAILING *smithy.Schema
+
+var ChecksumAlgorithm = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "ChecksumAlgorithm",
+}, smithy.ShapeTypeEnum, 5)
+var ChecksumAlgorithm_CRC32 *smithy.Schema
+
+var ChecksumAlgorithm_CRC32C *smithy.Schema
+
+var ChecksumAlgorithm_CRC64NVME *smithy.Schema
+
+var ChecksumAlgorithm_SHA1 *smithy.Schema
+
+var ChecksumAlgorithm_SHA256 *smithy.Schema
 
 var _ChecksumCRC64NVME = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
@@ -1091,6 +1175,14 @@ var PartitionedPrefix = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var PartitionedPrefix_partitionDateSource *smithy.Schema
 
+var PayloadFormat = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "PayloadFormat",
+}, smithy.ShapeTypeEnum, 2)
+var PayloadFormat_JSON *smithy.Schema
+
+var PayloadFormat_AVRO *smithy.Schema
+
 var PlanningStats = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
 	Name:      "PlanningStats",
@@ -1105,6 +1197,17 @@ var _PositiveInteger = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
 	Name:      "PositiveInteger",
 }, smithy.ShapeTypeInteger, 0)
+
+var _Region = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "Region",
+}, smithy.ShapeTypeString, 0)
+
+var _RegionList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "RegionList",
+}, smithy.ShapeTypeList, 1)
+var _RegionList_member *smithy.Schema
 
 var ReplicationDestination = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
@@ -1191,6 +1294,22 @@ var _S3BucketARN = smithy.NewSchema(smithy.ShapeID{
 	Name:      "S3BucketARN",
 }, smithy.ShapeTypeString, 0)
 
+var S3BucketDestination = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "S3BucketDestination",
+}, smithy.ShapeTypeStructure, 6)
+var S3BucketDestination_format *smithy.Schema
+
+var S3BucketDestination_outputSchemaVersion *smithy.Schema
+
+var S3BucketDestination_accountId *smithy.Schema
+
+var S3BucketDestination_arn *smithy.Schema
+
+var S3BucketDestination_prefix *smithy.Schema
+
+var S3BucketDestination_encryption *smithy.Schema
+
 var SchemaField = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
 	Name:      "SchemaField",
@@ -1235,6 +1354,13 @@ var SchemaV2FieldType = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeEnum, 1)
 var SchemaV2FieldType_STRUCT *smithy.Schema
 
+var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "ServiceUnavailableException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
+	&smithytraits.HTTPError{Code: 503})
+var ServiceUnavailableException_message *smithy.Schema
+
 var SourceConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
 	Name:      "SourceConfiguration",
@@ -1263,6 +1389,122 @@ var StorageClassConfiguration = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var StorageClassConfiguration_storageClass *smithy.Schema
 
+var _StorageLensARN = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "StorageLensARN",
+}, smithy.ShapeTypeString, 0)
+
+var StorageLensAwsOrg = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "StorageLensAwsOrg",
+}, smithy.ShapeTypeStructure, 1)
+var StorageLensAwsOrg_arn *smithy.Schema
+
+var StorageLensConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "StorageLensConfiguration",
+}, smithy.ShapeTypeStructure, 8)
+var StorageLensConfiguration_id *smithy.Schema
+
+var StorageLensConfiguration_advancedMetricsCategories *smithy.Schema
+
+var StorageLensConfiguration_include *smithy.Schema
+
+var StorageLensConfiguration_exclude *smithy.Schema
+
+var StorageLensConfiguration_dataExport *smithy.Schema
+
+var StorageLensConfiguration_isEnabled *smithy.Schema
+
+var StorageLensConfiguration_awsOrg *smithy.Schema
+
+var StorageLensConfiguration_storageLensArn *smithy.Schema
+
+var _StorageLensConfigurationId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "StorageLensConfigurationId",
+}, smithy.ShapeTypeString, 0)
+
+var StorageLensConfigurationItem = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "StorageLensConfigurationItem",
+}, smithy.ShapeTypeStructure, 1)
+var StorageLensConfigurationItem_isEnabled *smithy.Schema
+
+var StorageLensConfigurationSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "StorageLensConfigurationSummary",
+}, smithy.ShapeTypeStructure, 4)
+var StorageLensConfigurationSummary_homeRegion *smithy.Schema
+
+var StorageLensConfigurationSummary_id *smithy.Schema
+
+var StorageLensConfigurationSummary_storageLensArn *smithy.Schema
+
+var StorageLensConfigurationSummary_isEnabled *smithy.Schema
+
+var _StorageLensConfigurationSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "StorageLensConfigurationSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _StorageLensConfigurationSummaryList_member *smithy.Schema
+
+var StorageLensDataExport = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "StorageLensDataExport",
+}, smithy.ShapeTypeStructure, 3)
+var StorageLensDataExport_cloudWatchMetrics *smithy.Schema
+
+var StorageLensDataExport_s3BucketDestination *smithy.Schema
+
+var StorageLensDataExport_storageLensTableDestination *smithy.Schema
+
+var _StorageLensMetricsCategoryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "StorageLensMetricsCategoryList",
+}, smithy.ShapeTypeList, 1)
+var _StorageLensMetricsCategoryList_member *smithy.Schema
+
+var StorageLensMetricsCategoryType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "StorageLensMetricsCategoryType",
+}, smithy.ShapeTypeEnum, 3)
+var StorageLensMetricsCategoryType_ActivityMetrics *smithy.Schema
+
+var StorageLensMetricsCategoryType_MaintenanceMetrics *smithy.Schema
+
+var StorageLensMetricsCategoryType_StorageMetrics *smithy.Schema
+
+var StorageLensOutputFormat = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "StorageLensOutputFormat",
+}, smithy.ShapeTypeEnum, 2)
+var StorageLensOutputFormat_CSV *smithy.Schema
+
+var StorageLensOutputFormat_Parquet *smithy.Schema
+
+var StorageLensOutputSchemaVersion = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "StorageLensOutputSchemaVersion",
+}, smithy.ShapeTypeEnum, 1)
+var StorageLensOutputSchemaVersion_V_1 *smithy.Schema
+
+var StorageLensScope = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "StorageLensScope",
+}, smithy.ShapeTypeStructure, 2)
+var StorageLensScope_tableBuckets *smithy.Schema
+
+var StorageLensScope_regions *smithy.Schema
+
+var StorageLensTableDestination = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "StorageLensTableDestination",
+}, smithy.ShapeTypeStructure, 2)
+var StorageLensTableDestination_isEnabled *smithy.Schema
+
+var StorageLensTableDestination_encryption *smithy.Schema
+
 var _TableARN = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
 	Name:      "TableARN",
@@ -1272,6 +1514,12 @@ var _TableBucketARN = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
 	Name:      "TableBucketARN",
 }, smithy.ShapeTypeString, 0)
+
+var _TableBucketARNList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "TableBucketARNList",
+}, smithy.ShapeTypeList, 1)
+var _TableBucketARNList_member *smithy.Schema
 
 var _TableBucketId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
@@ -1677,6 +1925,12 @@ var DeleteNamespaceRequest_tableBucketARN *smithy.Schema
 
 var DeleteNamespaceRequest_namespace *smithy.Schema
 
+var DeleteStorageLensConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "DeleteStorageLensConfigurationRequest",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteStorageLensConfigurationRequest_storageLensId *smithy.Schema
+
 var DeleteTableBucketEncryptionRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
 	Name:      "DeleteTableBucketEncryptionRequest",
@@ -1750,6 +2004,26 @@ var DisassociateTableReplicationResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DisassociateTableReplicationResponse",
 }, smithy.ShapeTypeStructure, 0)
 
+var GetChannelRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "GetChannelRequest",
+}, smithy.ShapeTypeStructure, 2)
+var GetChannelRequest_tableARN *smithy.Schema
+
+var GetChannelRequest_channelId *smithy.Schema
+
+var GetChannelResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "GetChannelResponse",
+}, smithy.ShapeTypeStructure, 4)
+var GetChannelResponse_state *smithy.Schema
+
+var GetChannelResponse_approximateNumberOfBufferedRows *smithy.Schema
+
+var GetChannelResponse_errorCode *smithy.Schema
+
+var GetChannelResponse_errorMessage *smithy.Schema
+
 var GetNamespaceRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
 	Name:      "GetNamespaceRequest",
@@ -1773,6 +2047,18 @@ var GetNamespaceResponse_ownerAccountId *smithy.Schema
 var GetNamespaceResponse_namespaceId *smithy.Schema
 
 var GetNamespaceResponse_tableBucketId *smithy.Schema
+
+var GetStorageLensConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "GetStorageLensConfigurationRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetStorageLensConfigurationRequest_storageLensId *smithy.Schema
+
+var GetStorageLensConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "GetStorageLensConfigurationResponse",
+}, smithy.ShapeTypeStructure, 1)
+var GetStorageLensConfigurationResponse_storageLensConfiguration *smithy.Schema
 
 var GetTableBucketEncryptionRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
@@ -2168,6 +2454,20 @@ var ListNamespacesResponse_namespaces *smithy.Schema
 
 var ListNamespacesResponse_continuationToken *smithy.Schema
 
+var ListStorageLensConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "ListStorageLensConfigurationsRequest",
+}, smithy.ShapeTypeStructure, 1)
+var ListStorageLensConfigurationsRequest_nextToken *smithy.Schema
+
+var ListStorageLensConfigurationsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "ListStorageLensConfigurationsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListStorageLensConfigurationsResponse_nextToken *smithy.Schema
+
+var ListStorageLensConfigurationsResponse_storageLensConfigurations *smithy.Schema
+
 var ListTableBucketsRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
 	Name:      "ListTableBucketsRequest",
@@ -2249,6 +2549,42 @@ var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ListTagsForResourceResponse",
 }, smithy.ShapeTypeStructure, 1)
 var ListTagsForResourceResponse_tags *smithy.Schema
+
+var PutRowsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "PutRowsRequest",
+}, smithy.ShapeTypeStructure, 5)
+var PutRowsRequest_tableARN *smithy.Schema
+
+var PutRowsRequest_channelId *smithy.Schema
+
+var PutRowsRequest_payload *smithy.Schema
+
+var PutRowsRequest_payloadFormat *smithy.Schema
+
+var PutRowsRequest_checksumAlgorithm *smithy.Schema
+
+var PutRowsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "PutRowsResponse",
+}, smithy.ShapeTypeStructure, 1)
+var PutRowsResponse_acceptedRows *smithy.Schema
+
+var PutStorageLensConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "PutStorageLensConfigurationRequest",
+}, smithy.ShapeTypeStructure, 3)
+var PutStorageLensConfigurationRequest_storageLensId *smithy.Schema
+
+var PutStorageLensConfigurationRequest_storageLensConfiguration *smithy.Schema
+
+var PutStorageLensConfigurationRequest_tags *smithy.Schema
+
+var PutStorageLensConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3tables",
+	Name:      "PutStorageLensConfigurationResponse",
+}, smithy.ShapeTypeStructure, 1)
+var PutStorageLensConfigurationResponse_arn *smithy.Schema
 
 var PutTableBucketEncryptionRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3tables",
@@ -2512,6 +2848,26 @@ func init() {
 	AccessDeniedException_message = AccessDeniedException.AddMember("message", _ErrorMessage)
 
 	BadRequestException_message = BadRequestException.AddMember("message", _ErrorMessage)
+
+	ChannelErrorCode_KMS_KEY_DISABLED = ChannelErrorCode.AddMember("KMS_KEY_DISABLED", smithyprelude.Unit)
+
+	ChannelErrorCode_KMS_ACCESS_DENIED = ChannelErrorCode.AddMember("KMS_ACCESS_DENIED", smithyprelude.Unit)
+
+	ChannelErrorCode_KMS_KEY_NOT_FOUND = ChannelErrorCode.AddMember("KMS_KEY_NOT_FOUND", smithyprelude.Unit)
+
+	ChannelState_ACTIVE = ChannelState.AddMember("ACTIVE", smithyprelude.Unit)
+
+	ChannelState_FAILING = ChannelState.AddMember("FAILING", smithyprelude.Unit)
+
+	ChecksumAlgorithm_CRC32 = ChecksumAlgorithm.AddMember("CRC32", smithyprelude.Unit)
+
+	ChecksumAlgorithm_CRC32C = ChecksumAlgorithm.AddMember("CRC32C", smithyprelude.Unit)
+
+	ChecksumAlgorithm_CRC64NVME = ChecksumAlgorithm.AddMember("CRC64NVME", smithyprelude.Unit)
+
+	ChecksumAlgorithm_SHA1 = ChecksumAlgorithm.AddMember("SHA1", smithyprelude.Unit)
+
+	ChecksumAlgorithm_SHA256 = ChecksumAlgorithm.AddMember("SHA256", smithyprelude.Unit)
 
 	CompressionCodec_ZSTD = CompressionCodec.AddMember("ZSTD", smithyprelude.Unit)
 
@@ -2891,11 +3247,17 @@ func init() {
 
 	OpenTableFormat_ICEBERG = OpenTableFormat.AddMember("ICEBERG", smithyprelude.Unit)
 
+	PayloadFormat_JSON = PayloadFormat.AddMember("JSON", smithyprelude.Unit)
+
+	PayloadFormat_AVRO = PayloadFormat.AddMember("AVRO", smithyprelude.Unit)
+
 	PlanningStats_objectsScanned = PlanningStats.AddMember("objectsScanned", smithyprelude.Long)
 
 	PlanningStats_objectsPlanned = PlanningStats.AddMember("objectsPlanned", smithyprelude.Long)
 
 	PlanningStats_partitionCount = PlanningStats.AddMember("partitionCount", smithyprelude.Long)
+
+	_RegionList_member = _RegionList.AddMember("member", _Region)
 
 	ReplicationDestination_destinationTableBucketARN = ReplicationDestination.AddMember("destinationTableBucketARN", _TableBucketARN)
 
@@ -2919,7 +3281,81 @@ func init() {
 
 	_ReplicationDestinationStatuses_member = _ReplicationDestinationStatuses.AddMember("member", ReplicationDestinationStatusModel)
 
+	StorageLensOutputFormat_CSV = StorageLensOutputFormat.AddMember("CSV", smithyprelude.Unit)
+
+	StorageLensOutputFormat_Parquet = StorageLensOutputFormat.AddMember("Parquet", smithyprelude.Unit)
+
+	StorageLensOutputSchemaVersion_V_1 = StorageLensOutputSchemaVersion.AddMember("V_1", smithyprelude.Unit)
+
+	S3BucketDestination_format = S3BucketDestination.AddMember("format", StorageLensOutputFormat)
+
+	S3BucketDestination_outputSchemaVersion = S3BucketDestination.AddMember("outputSchemaVersion", StorageLensOutputSchemaVersion)
+
+	S3BucketDestination_accountId = S3BucketDestination.AddMember("accountId", _AccountId)
+
+	S3BucketDestination_arn = S3BucketDestination.AddMember("arn", _S3BucketARN)
+
+	S3BucketDestination_prefix = S3BucketDestination.AddMember("prefix", smithyprelude.String)
+
+	S3BucketDestination_encryption = S3BucketDestination.AddMember("encryption", EncryptionConfiguration)
+
+	ServiceUnavailableException_message = ServiceUnavailableException.AddMember("message", _ErrorMessage)
+
 	SourceConfiguration_glueTable = SourceConfiguration.AddMember("glueTable", GlueTableSource)
+
+	StorageLensAwsOrg_arn = StorageLensAwsOrg.AddMember("arn", _AwsOrgARN)
+
+	StorageLensMetricsCategoryType_ActivityMetrics = StorageLensMetricsCategoryType.AddMember("ActivityMetrics", smithyprelude.Unit)
+
+	StorageLensMetricsCategoryType_MaintenanceMetrics = StorageLensMetricsCategoryType.AddMember("MaintenanceMetrics", smithyprelude.Unit)
+
+	StorageLensMetricsCategoryType_StorageMetrics = StorageLensMetricsCategoryType.AddMember("StorageMetrics", smithyprelude.Unit)
+
+	_StorageLensMetricsCategoryList_member = _StorageLensMetricsCategoryList.AddMember("member", StorageLensMetricsCategoryType)
+
+	_TableBucketARNList_member = _TableBucketARNList.AddMember("member", _TableBucketARN)
+
+	StorageLensScope_tableBuckets = StorageLensScope.AddMember("tableBuckets", _TableBucketARNList)
+
+	StorageLensScope_regions = StorageLensScope.AddMember("regions", _RegionList)
+
+	StorageLensConfigurationItem_isEnabled = StorageLensConfigurationItem.AddMember("isEnabled", smithyprelude.Boolean)
+
+	StorageLensTableDestination_isEnabled = StorageLensTableDestination.AddMember("isEnabled", smithyprelude.Boolean)
+
+	StorageLensTableDestination_encryption = StorageLensTableDestination.AddMember("encryption", EncryptionConfiguration)
+
+	StorageLensDataExport_cloudWatchMetrics = StorageLensDataExport.AddMember("cloudWatchMetrics", StorageLensConfigurationItem)
+
+	StorageLensDataExport_s3BucketDestination = StorageLensDataExport.AddMember("s3BucketDestination", S3BucketDestination)
+
+	StorageLensDataExport_storageLensTableDestination = StorageLensDataExport.AddMember("storageLensTableDestination", StorageLensTableDestination)
+
+	StorageLensConfiguration_id = StorageLensConfiguration.AddMember("id", _StorageLensConfigurationId)
+
+	StorageLensConfiguration_advancedMetricsCategories = StorageLensConfiguration.AddMember("advancedMetricsCategories", _StorageLensMetricsCategoryList)
+
+	StorageLensConfiguration_include = StorageLensConfiguration.AddMember("include", StorageLensScope)
+
+	StorageLensConfiguration_exclude = StorageLensConfiguration.AddMember("exclude", StorageLensScope)
+
+	StorageLensConfiguration_dataExport = StorageLensConfiguration.AddMember("dataExport", StorageLensDataExport)
+
+	StorageLensConfiguration_isEnabled = StorageLensConfiguration.AddMember("isEnabled", smithyprelude.Boolean)
+
+	StorageLensConfiguration_awsOrg = StorageLensConfiguration.AddMember("awsOrg", StorageLensAwsOrg)
+
+	StorageLensConfiguration_storageLensArn = StorageLensConfiguration.AddMember("storageLensArn", _StorageLensARN)
+
+	StorageLensConfigurationSummary_homeRegion = StorageLensConfigurationSummary.AddMember("homeRegion", _Region)
+
+	StorageLensConfigurationSummary_id = StorageLensConfigurationSummary.AddMember("id", _StorageLensConfigurationId)
+
+	StorageLensConfigurationSummary_storageLensArn = StorageLensConfigurationSummary.AddMember("storageLensArn", _StorageLensARN)
+
+	StorageLensConfigurationSummary_isEnabled = StorageLensConfigurationSummary.AddMember("isEnabled", smithyprelude.Boolean)
+
+	_StorageLensConfigurationSummaryList_member = _StorageLensConfigurationSummaryList.AddMember("member", StorageLensConfigurationSummary)
 
 	TableBucketLoggingStatus_loggingEnabled = TableBucketLoggingStatus.AddMember("loggingEnabled", LoggingEnabled)
 
@@ -3099,6 +3535,8 @@ func init() {
 
 	DeleteNamespaceRequest_namespace = DeleteNamespaceRequest.AddMember("namespace", _NamespaceName, &smithytraits.HTTPLabel{})
 
+	DeleteStorageLensConfigurationRequest_storageLensId = DeleteStorageLensConfigurationRequest.AddMember("storageLensId", _StorageLensConfigurationId, &smithytraits.HTTPLabel{})
+
 	DeleteTableBucketEncryptionRequest_tableBucketARN = DeleteTableBucketEncryptionRequest.AddMember("tableBucketARN", _TableBucketARN, &smithytraits.HTTPLabel{})
 
 	DeleteTableBucketRequest_tableBucketARN = DeleteTableBucketRequest.AddMember("tableBucketARN", _TableBucketARN, &smithytraits.HTTPLabel{})
@@ -3131,6 +3569,20 @@ func init() {
 
 	DisassociateTableReplicationRequest_tableArn = DisassociateTableReplicationRequest.AddMember("tableArn", _TableARN, &smithytraits.HTTPQuery{Name: "tableArn"})
 
+	GetChannelRequest_tableARN = GetChannelRequest.AddMember("tableARN", _TableARN, &smithytraits.ContextParam{},
+
+		&smithytraits.HTTPQuery{Name: "tableArn"})
+
+	GetChannelRequest_channelId = GetChannelRequest.AddMember("channelId", _ChannelId, &smithytraits.HTTPQuery{Name: "channelId"})
+
+	GetChannelResponse_state = GetChannelResponse.AddMember("state", ChannelState)
+
+	GetChannelResponse_approximateNumberOfBufferedRows = GetChannelResponse.AddMember("approximateNumberOfBufferedRows", smithyprelude.Long)
+
+	GetChannelResponse_errorCode = GetChannelResponse.AddMember("errorCode", ChannelErrorCode)
+
+	GetChannelResponse_errorMessage = GetChannelResponse.AddMember("errorMessage", smithyprelude.String)
+
 	GetNamespaceRequest_tableBucketARN = GetNamespaceRequest.AddMember("tableBucketARN", _TableBucketARN, &smithytraits.HTTPLabel{})
 
 	GetNamespaceRequest_namespace = GetNamespaceRequest.AddMember("namespace", _NamespaceName, &smithytraits.HTTPLabel{})
@@ -3146,6 +3598,10 @@ func init() {
 	GetNamespaceResponse_namespaceId = GetNamespaceResponse.AddMember("namespaceId", _NamespaceId)
 
 	GetNamespaceResponse_tableBucketId = GetNamespaceResponse.AddMember("tableBucketId", _TableBucketId)
+
+	GetStorageLensConfigurationRequest_storageLensId = GetStorageLensConfigurationRequest.AddMember("storageLensId", _StorageLensConfigurationId, &smithytraits.HTTPLabel{})
+
+	GetStorageLensConfigurationResponse_storageLensConfiguration = GetStorageLensConfigurationResponse.AddMember("storageLensConfiguration", StorageLensConfiguration)
 
 	GetTableBucketEncryptionRequest_tableBucketARN = GetTableBucketEncryptionRequest.AddMember("tableBucketARN", _TableBucketARN, &smithytraits.HTTPLabel{})
 
@@ -3373,6 +3829,12 @@ func init() {
 
 	ListNamespacesResponse_continuationToken = ListNamespacesResponse.AddMember("continuationToken", _NextToken)
 
+	ListStorageLensConfigurationsRequest_nextToken = ListStorageLensConfigurationsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
+
+	ListStorageLensConfigurationsResponse_nextToken = ListStorageLensConfigurationsResponse.AddMember("nextToken", _NextToken)
+
+	ListStorageLensConfigurationsResponse_storageLensConfigurations = ListStorageLensConfigurationsResponse.AddMember("storageLensConfigurations", _StorageLensConfigurationSummaryList)
+
 	ListTableBucketsRequest_prefix = ListTableBucketsRequest.AddMember("prefix", smithyprelude.String, &smithytraits.HTTPQuery{Name: "prefix"})
 
 	ListTableBucketsRequest_continuationToken = ListTableBucketsRequest.AddMember("continuationToken", _NextToken, &smithytraits.HTTPQuery{Name: "continuationToken"})
@@ -3422,6 +3884,28 @@ func init() {
 	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
 
 	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _Tags)
+
+	PutRowsRequest_tableARN = PutRowsRequest.AddMember("tableARN", _TableARN, &smithytraits.ContextParam{},
+
+		&smithytraits.HTTPQuery{Name: "tableArn"})
+
+	PutRowsRequest_channelId = PutRowsRequest.AddMember("channelId", _ChannelId, &smithytraits.HTTPQuery{Name: "channelId"})
+
+	PutRowsRequest_payload = PutRowsRequest.AddMember("payload", smithyprelude.Blob, &smithytraits.HTTPPayload{})
+
+	PutRowsRequest_payloadFormat = PutRowsRequest.AddMember("payloadFormat", PayloadFormat, &smithytraits.HTTPHeader{Name: "x-amz-payload-format"})
+
+	PutRowsRequest_checksumAlgorithm = PutRowsRequest.AddMember("checksumAlgorithm", ChecksumAlgorithm, &smithytraits.HTTPHeader{Name: "x-amz-sdk-checksum-algorithm"})
+
+	PutRowsResponse_acceptedRows = PutRowsResponse.AddMember("acceptedRows", smithyprelude.Long)
+
+	PutStorageLensConfigurationRequest_storageLensId = PutStorageLensConfigurationRequest.AddMember("storageLensId", _StorageLensConfigurationId, &smithytraits.HTTPLabel{})
+
+	PutStorageLensConfigurationRequest_storageLensConfiguration = PutStorageLensConfigurationRequest.AddMember("storageLensConfiguration", StorageLensConfiguration)
+
+	PutStorageLensConfigurationRequest_tags = PutStorageLensConfigurationRequest.AddMember("tags", _Tags)
+
+	PutStorageLensConfigurationResponse_arn = PutStorageLensConfigurationResponse.AddMember("arn", _StorageLensARN)
 
 	PutTableBucketEncryptionRequest_tableBucketARN = PutTableBucketEncryptionRequest.AddMember("tableBucketARN", _TableBucketARN, &smithytraits.HTTPLabel{})
 

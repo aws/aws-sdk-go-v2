@@ -51,6 +51,12 @@ type GetDataCatalogExportConfigurationOutput struct {
 	// The timestamp at which the export configuration was created.
 	CreatedAt *time.Time
 
+	// The export setting and current export state for data quality results.
+	DataQuality *types.DataQualityExportResult
+
+	// The export setting and current export state for lineage events.
+	Lineage *types.LineageExportResult
+
 	// The S3 Tables configuration for the export, including the table bucket that
 	// holds the exported catalog metadata and its encryption configuration.
 	S3TablesConfiguration *types.S3TablesConfigurationResult
@@ -79,6 +85,16 @@ func (v *GetDataCatalogExportConfigurationOutput) SerializeMembers(s smithy.Shap
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.GetDataCatalogExportConfigurationOutput_CreatedAt, *v.CreatedAt)
 	}
+	if v.DataQuality != nil {
+		s.WriteStruct(schemas.GetDataCatalogExportConfigurationOutput_DataQuality)
+		v.DataQuality.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Lineage != nil {
+		s.WriteStruct(schemas.GetDataCatalogExportConfigurationOutput_Lineage)
+		v.Lineage.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.S3TablesConfiguration != nil {
 		s.WriteStruct(schemas.GetDataCatalogExportConfigurationOutput_S3TablesConfiguration)
 		v.S3TablesConfiguration.SerializeMembers(s)
@@ -97,6 +113,12 @@ func (v *GetDataCatalogExportConfigurationOutput) Deserialize(d smithy.ShapeDese
 		case schemas.GetDataCatalogExportConfigurationOutput_CreatedAt:
 			v.CreatedAt = new(time.Time)
 			return d.ReadTime(schemas.GetDataCatalogExportConfigurationOutput_CreatedAt, v.CreatedAt)
+		case schemas.GetDataCatalogExportConfigurationOutput_DataQuality:
+			v.DataQuality = &types.DataQualityExportResult{}
+			return v.DataQuality.Deserialize(d)
+		case schemas.GetDataCatalogExportConfigurationOutput_Lineage:
+			v.Lineage = &types.LineageExportResult{}
+			return v.Lineage.Deserialize(d)
 		case schemas.GetDataCatalogExportConfigurationOutput_S3TablesConfiguration:
 			v.S3TablesConfiguration = &types.S3TablesConfigurationResult{}
 			return v.S3TablesConfiguration.Deserialize(d)

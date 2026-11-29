@@ -1,0 +1,8 @@
+{
+    "id": "af1c1eb1-a333-4752-a625-be56010b01a6",
+    "type": "feature",
+    "description": "DIRECTORY USER and DIRECTORY GROUP grantees in S3 Access Grants now accept usernames and group names in addition to the user and group IDs provided by AWS IAM Identity Center. This release also adds the ATTRIBUTE grantee type, so you can grant access based on identity provider runtime claims.",
+    "modules": [
+        "service/s3control"
+    ]
+}

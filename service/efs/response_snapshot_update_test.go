@@ -255,6 +255,49 @@ func TestUpdateResponseSnapshot_CreateFileSystem(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateMountSession(t *testing.T) {
+	want := &CreateMountSessionOutput{
+		FileSystemId:                ptr.String("__FileSystemId__"),
+		PreferredAvailabilityZoneId: ptr.String("__PreferredAvailabilityZoneId__"),
+		Endpoints: []types.MountSessionEndpoint{
+			{
+				AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				Ipv4Address:        ptr.String("__Ipv4Address__"),
+				Ipv6Address:        ptr.String("__Ipv6Address__"),
+				Port:               1,
+				MountToken:         ptr.String("__MountToken__"),
+				IssuedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				Ipv4Address:        ptr.String("__Ipv4Address__"),
+				Ipv6Address:        ptr.String("__Ipv6Address__"),
+				Port:               1,
+				MountToken:         ptr.String("__MountToken__"),
+				IssuedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+	}
+	proto := restjson1.New(schemas.MagnolioAPIService_v20150201)
+	opSchema := smithy.NewOperationSchema(schemas.CreateMountSession, schemas.CreateMountSessionResponse, schemas.CreateMountSessionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateMountSession.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateMountTarget(t *testing.T) {
 	want := &CreateMountTargetOutput{
 		OwnerId:              ptr.String("__OwnerId__"),
@@ -268,6 +311,7 @@ func TestUpdateResponseSnapshot_CreateMountTarget(t *testing.T) {
 		AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 		AvailabilityZoneName: ptr.String("__AvailabilityZoneName__"),
 		VpcId:                ptr.String("__VpcId__"),
+		StatusMessage:        ptr.String("__StatusMessage__"),
 	}
 	proto := restjson1.New(schemas.MagnolioAPIService_v20150201)
 	opSchema := smithy.NewOperationSchema(schemas.CreateMountTarget, schemas.MountTargetDescription, schemas.MountTargetDescription)
@@ -849,6 +893,7 @@ func TestUpdateResponseSnapshot_DescribeMountTargets(t *testing.T) {
 				AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 				AvailabilityZoneName: ptr.String("__AvailabilityZoneName__"),
 				VpcId:                ptr.String("__VpcId__"),
+				StatusMessage:        ptr.String("__StatusMessage__"),
 			},
 			{
 				OwnerId:              ptr.String("__OwnerId__"),
@@ -862,6 +907,7 @@ func TestUpdateResponseSnapshot_DescribeMountTargets(t *testing.T) {
 				AvailabilityZoneId:   ptr.String("__AvailabilityZoneId__"),
 				AvailabilityZoneName: ptr.String("__AvailabilityZoneName__"),
 				VpcId:                ptr.String("__VpcId__"),
+				StatusMessage:        ptr.String("__StatusMessage__"),
 			},
 		},
 		NextMarker: ptr.String("__NextMarker__"),

@@ -10,6 +10,46 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
+type validateOpBatchGetOmniSloReport struct {
+}
+
+func (*validateOpBatchGetOmniSloReport) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetOmniSloReport) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetOmniSloReportInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetOmniSloReportInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCompleteExperimentRun struct {
+}
+
+func (*validateOpCompleteExperimentRun) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCompleteExperimentRun) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CompleteExperimentRunInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCompleteExperimentRunInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateAccessGrant struct {
 }
 
@@ -130,6 +170,26 @@ func (m *validateOpCreateDomain) HandleInitialize(ctx context.Context, in middle
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateExperiment struct {
+}
+
+func (*validateOpCreateExperiment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateExperiment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateExperimentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateExperimentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateIntegration struct {
 }
 
@@ -145,6 +205,26 @@ func (m *validateOpCreateIntegration) HandleInitialize(ctx context.Context, in m
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreateIntegrationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateLookup struct {
+}
+
+func (*validateOpCreateLookup) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateLookup) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateLookupInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateLookupInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -170,6 +250,26 @@ func (m *validateOpCreateOmniDashboard) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateOmniSlo struct {
+}
+
+func (*validateOpCreateOmniSlo) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateOmniSlo) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateOmniSloInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateOmniSloInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateOneTimeDeepLinkCode struct {
 }
 
@@ -185,6 +285,26 @@ func (m *validateOpCreateOneTimeDeepLinkCode) HandleInitialize(ctx context.Conte
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreateOneTimeDeepLinkCodeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateProvisioningRolesForOrganization struct {
+}
+
+func (*validateOpCreateProvisioningRolesForOrganization) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateProvisioningRolesForOrganization) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateProvisioningRolesForOrganizationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateProvisioningRolesForOrganizationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -350,6 +470,46 @@ func (m *validateOpDeleteDomain) HandleInitialize(ctx context.Context, in middle
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteExperiment struct {
+}
+
+func (*validateOpDeleteExperiment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteExperiment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteExperimentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteExperimentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteExperimentRun struct {
+}
+
+func (*validateOpDeleteExperimentRun) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteExperimentRun) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteExperimentRunInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteExperimentRunInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteIntegration struct {
 }
 
@@ -370,6 +530,26 @@ func (m *validateOpDeleteIntegration) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteLookup struct {
+}
+
+func (*validateOpDeleteLookup) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteLookup) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteLookupInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteLookupInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteOmniDashboard struct {
 }
 
@@ -385,6 +565,26 @@ func (m *validateOpDeleteOmniDashboard) HandleInitialize(ctx context.Context, in
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteOmniDashboardInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteOmniSlo struct {
+}
+
+func (*validateOpDeleteOmniSlo) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteOmniSlo) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteOmniSloInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteOmniSloInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -570,6 +770,46 @@ func (m *validateOpGetDomain) HandleInitialize(ctx context.Context, in middlewar
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetExperiment struct {
+}
+
+func (*validateOpGetExperiment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetExperiment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetExperimentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetExperimentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetExperimentRun struct {
+}
+
+func (*validateOpGetExperimentRun) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetExperimentRun) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetExperimentRunInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetExperimentRunInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetIntegration struct {
 }
 
@@ -590,6 +830,46 @@ func (m *validateOpGetIntegration) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetLookupData struct {
+}
+
+func (*validateOpGetLookupData) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetLookupData) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetLookupDataInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetLookupDataInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetLookup struct {
+}
+
+func (*validateOpGetLookup) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetLookup) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetLookupInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetLookupInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetOmniDashboard struct {
 }
 
@@ -605,6 +885,26 @@ func (m *validateOpGetOmniDashboard) HandleInitialize(ctx context.Context, in mi
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetOmniDashboardInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetOmniSlo struct {
+}
+
+func (*validateOpGetOmniSlo) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetOmniSlo) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetOmniSloInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetOmniSloInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -750,6 +1050,26 @@ func (m *validateOpListAlerts) HandleInitialize(ctx context.Context, in middlewa
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListExperimentRuns struct {
+}
+
+func (*validateOpListExperimentRuns) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListExperimentRuns) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListExperimentRunsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListExperimentRunsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpListOmniDashboards struct {
 }
 
@@ -765,6 +1085,26 @@ func (m *validateOpListOmniDashboards) HandleInitialize(ctx context.Context, in 
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpListOmniDashboardsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListOmniSlos struct {
+}
+
+func (*validateOpListOmniSlos) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListOmniSlos) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListOmniSlosInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListOmniSlosInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -790,6 +1130,46 @@ func (m *validateOpListTelemetryFields) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpPutExperimentRunResults struct {
+}
+
+func (*validateOpPutExperimentRunResults) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutExperimentRunResults) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutExperimentRunResultsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutExperimentRunResultsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpPutIntelligenceConfiguration struct {
+}
+
+func (*validateOpPutIntelligenceConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutIntelligenceConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutIntelligenceConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutIntelligenceConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpSearchPrincipals struct {
 }
 
@@ -810,6 +1190,26 @@ func (m *validateOpSearchPrincipals) HandleInitialize(ctx context.Context, in mi
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpStartExperimentRun struct {
+}
+
+func (*validateOpStartExperimentRun) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStartExperimentRun) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StartExperimentRunInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStartExperimentRunInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpStartTelemetryQuery struct {
 }
 
@@ -825,6 +1225,26 @@ func (m *validateOpStartTelemetryQuery) HandleInitialize(ctx context.Context, in
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpStartTelemetryQueryInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpStopExperimentRun struct {
+}
+
+func (*validateOpStopExperimentRun) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpStopExperimentRun) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*StopExperimentRunInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpStopExperimentRunInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -865,6 +1285,26 @@ func (m *validateOpStopTelemetryQuerySession) HandleInitialize(ctx context.Conte
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpStopTelemetryQuerySessionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpSubmitFeedback struct {
+}
+
+func (*validateOpSubmitFeedback) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpSubmitFeedback) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*SubmitFeedbackInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpSubmitFeedbackInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -950,6 +1390,26 @@ func (m *validateOpUpdateDomain) HandleInitialize(ctx context.Context, in middle
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateExperiment struct {
+}
+
+func (*validateOpUpdateExperiment) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateExperiment) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateExperimentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateExperimentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateIntegration struct {
 }
 
@@ -970,6 +1430,26 @@ func (m *validateOpUpdateIntegration) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateLookup struct {
+}
+
+func (*validateOpUpdateLookup) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateLookup) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateLookupInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateLookupInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateOmniDashboard struct {
 }
 
@@ -985,6 +1465,26 @@ func (m *validateOpUpdateOmniDashboard) HandleInitialize(ctx context.Context, in
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpUpdateOmniDashboardInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateOmniSlo struct {
+}
+
+func (*validateOpUpdateOmniSlo) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateOmniSlo) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateOmniSloInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateOmniSloInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1030,6 +1530,14 @@ func (m *validateOpUpdateView) HandleInitialize(ctx context.Context, in middlewa
 	return next.HandleInitialize(ctx, in)
 }
 
+func addOpBatchGetOmniSloReportValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetOmniSloReport{}, middleware.After)
+}
+
+func addOpCompleteExperimentRunValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCompleteExperimentRun{}, middleware.After)
+}
+
 func addOpCreateAccessGrantValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateAccessGrant{}, middleware.After)
 }
@@ -1054,16 +1562,32 @@ func addOpCreateDomainValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateDomain{}, middleware.After)
 }
 
+func addOpCreateExperimentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateExperiment{}, middleware.After)
+}
+
 func addOpCreateIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateIntegration{}, middleware.After)
+}
+
+func addOpCreateLookupValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateLookup{}, middleware.After)
 }
 
 func addOpCreateOmniDashboardValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateOmniDashboard{}, middleware.After)
 }
 
+func addOpCreateOmniSloValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateOmniSlo{}, middleware.After)
+}
+
 func addOpCreateOneTimeDeepLinkCodeValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateOneTimeDeepLinkCode{}, middleware.After)
+}
+
+func addOpCreateProvisioningRolesForOrganizationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateProvisioningRolesForOrganization{}, middleware.After)
 }
 
 func addOpCreateSpaceValidationMiddleware(stack *middleware.Stack) error {
@@ -1098,12 +1622,28 @@ func addOpDeleteDomainValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteDomain{}, middleware.After)
 }
 
+func addOpDeleteExperimentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteExperiment{}, middleware.After)
+}
+
+func addOpDeleteExperimentRunValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteExperimentRun{}, middleware.After)
+}
+
 func addOpDeleteIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteIntegration{}, middleware.After)
 }
 
+func addOpDeleteLookupValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteLookup{}, middleware.After)
+}
+
 func addOpDeleteOmniDashboardValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteOmniDashboard{}, middleware.After)
+}
+
+func addOpDeleteOmniSloValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteOmniSlo{}, middleware.After)
 }
 
 func addOpDeleteSpaceValidationMiddleware(stack *middleware.Stack) error {
@@ -1142,12 +1682,32 @@ func addOpGetDomainValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetDomain{}, middleware.After)
 }
 
+func addOpGetExperimentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetExperiment{}, middleware.After)
+}
+
+func addOpGetExperimentRunValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetExperimentRun{}, middleware.After)
+}
+
 func addOpGetIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetIntegration{}, middleware.After)
 }
 
+func addOpGetLookupDataValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetLookupData{}, middleware.After)
+}
+
+func addOpGetLookupValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetLookup{}, middleware.After)
+}
+
 func addOpGetOmniDashboardValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetOmniDashboard{}, middleware.After)
+}
+
+func addOpGetOmniSloValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetOmniSlo{}, middleware.After)
 }
 
 func addOpGetSpaceCredentialsForOrganizationValidationMiddleware(stack *middleware.Stack) error {
@@ -1178,20 +1738,44 @@ func addOpListAlertsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListAlerts{}, middleware.After)
 }
 
+func addOpListExperimentRunsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListExperimentRuns{}, middleware.After)
+}
+
 func addOpListOmniDashboardsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListOmniDashboards{}, middleware.After)
+}
+
+func addOpListOmniSlosValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListOmniSlos{}, middleware.After)
 }
 
 func addOpListTelemetryFieldsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListTelemetryFields{}, middleware.After)
 }
 
+func addOpPutExperimentRunResultsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutExperimentRunResults{}, middleware.After)
+}
+
+func addOpPutIntelligenceConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutIntelligenceConfiguration{}, middleware.After)
+}
+
 func addOpSearchPrincipalsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpSearchPrincipals{}, middleware.After)
 }
 
+func addOpStartExperimentRunValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStartExperimentRun{}, middleware.After)
+}
+
 func addOpStartTelemetryQueryValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStartTelemetryQuery{}, middleware.After)
+}
+
+func addOpStopExperimentRunValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpStopExperimentRun{}, middleware.After)
 }
 
 func addOpStopTelemetryQueryValidationMiddleware(stack *middleware.Stack) error {
@@ -1200,6 +1784,10 @@ func addOpStopTelemetryQueryValidationMiddleware(stack *middleware.Stack) error 
 
 func addOpStopTelemetryQuerySessionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStopTelemetryQuerySession{}, middleware.After)
+}
+
+func addOpSubmitFeedbackValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpSubmitFeedback{}, middleware.After)
 }
 
 func addOpUpdateAccessProfileValidationMiddleware(stack *middleware.Stack) error {
@@ -1218,12 +1806,24 @@ func addOpUpdateDomainValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateDomain{}, middleware.After)
 }
 
+func addOpUpdateExperimentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateExperiment{}, middleware.After)
+}
+
 func addOpUpdateIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateIntegration{}, middleware.After)
 }
 
+func addOpUpdateLookupValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateLookup{}, middleware.After)
+}
+
 func addOpUpdateOmniDashboardValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateOmniDashboard{}, middleware.After)
+}
+
+func addOpUpdateOmniSloValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateOmniSlo{}, middleware.After)
 }
 
 func addOpUpdateSpaceValidationMiddleware(stack *middleware.Stack) error {
@@ -1289,6 +1889,36 @@ func validateAccessGrantPrincipalAttributeList(v []types.AccessGrantPrincipalAtt
 	}
 }
 
+func validateAgentCoreRuntimeDefinition(v *types.AgentCoreRuntimeDefinition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AgentCoreRuntimeDefinition"}
+	if v.RuntimeArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RuntimeArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAgentCoreRuntimeTarget(v *types.AgentCoreRuntimeTarget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AgentCoreRuntimeTarget"}
+	if v.EndpointArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EndpointArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateAlertEvaluation(v *types.AlertEvaluation) error {
 	if v == nil {
 		return nil
@@ -1337,6 +1967,148 @@ func validateApiKeyCredential(v *types.ApiKeyCredential) error {
 	}
 }
 
+func validateAutoInvestigationEntry(v *types.AutoInvestigationEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AutoInvestigationEntry"}
+	if v.IntegrationArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IntegrationArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAutoInvestigationEntryList(v []types.AutoInvestigationEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AutoInvestigationEntryList"}
+	for i := range v {
+		if err := validateAutoInvestigationEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCaseCriterion(v types.CaseCriterion) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CaseCriterion"}
+	switch uv := v.(type) {
+	case *types.CaseCriterionMemberEvaluator:
+		if err := validateEvaluatorCriterion(&uv.Value); err != nil {
+			invalidParams.AddNested("[evaluator]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCaseCriterionList(v []types.CaseCriterion) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CaseCriterionList"}
+	for i := range v {
+		if err := validateCaseCriterion(v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCaseEvaluatorResult(v *types.CaseEvaluatorResult) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CaseEvaluatorResult"}
+	if v.EvaluatorId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EvaluatorId"))
+	}
+	if v.Error != nil {
+		if err := validateScoringError(v.Error); err != nil {
+			invalidParams.AddNested("Error", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCaseEvaluatorResultList(v []types.CaseEvaluatorResult) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CaseEvaluatorResultList"}
+	for i := range v {
+		if err := validateCaseEvaluatorResult(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateControlBound(v *types.ControlBound) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ControlBound"}
+	if v.MinDelta == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MinDelta"))
+	}
+	if len(v.Mode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Mode"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateControlSource(v types.ControlSource) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ControlSource"}
+	switch uv := v.(type) {
+	case *types.ControlSourceMemberTarget:
+		if err := validateTargetConfig(uv.Value); err != nil {
+			invalidParams.AddNested("[target]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateDataAccessTarget(v *types.DataAccessTarget) error {
 	if v == nil {
 		return nil
@@ -1361,6 +2133,24 @@ func validateDataAccessTargetList(v []types.DataAccessTarget) error {
 		if err := validateDataAccessTarget(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDatasetExperimentConfig(v *types.DatasetExperimentConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DatasetExperimentConfig"}
+	if v.ExecutionRoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExecutionRoleArn"))
+	}
+	if v.ResultsLogGroup == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResultsLogGroup"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1401,6 +2191,298 @@ func validateEncryptionConfiguration(v *types.EncryptionConfiguration) error {
 	}
 }
 
+func validateEvaluatorCriterion(v *types.EvaluatorCriterion) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EvaluatorCriterion"}
+	if v.EvaluatorId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EvaluatorId"))
+	}
+	if v.Threshold == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Threshold"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEvaluatorRef(v *types.EvaluatorRef) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EvaluatorRef"}
+	if v.EvaluatorId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EvaluatorId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateExperimentCaseResult(v *types.ExperimentCaseResult) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ExperimentCaseResult"}
+	if v.CaseId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CaseId"))
+	}
+	if len(v.ExecutionStatus) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ExecutionStatus"))
+	}
+	if v.Evaluators != nil {
+		if err := validateCaseEvaluatorResultList(v.Evaluators); err != nil {
+			invalidParams.AddNested("Evaluators", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateExperimentCaseResultList(v []types.ExperimentCaseResult) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ExperimentCaseResultList"}
+	for i := range v {
+		if err := validateExperimentCaseResult(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateExperimentConfig(v types.ExperimentConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ExperimentConfig"}
+	switch uv := v.(type) {
+	case *types.ExperimentConfigMemberDataset:
+		if err := validateDatasetExperimentConfig(&uv.Value); err != nil {
+			invalidParams.AddNested("[dataset]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateExperimentEvaluator(v *types.ExperimentEvaluator) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ExperimentEvaluator"}
+	if v.EvaluatorId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EvaluatorId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateExperimentEvaluatorList(v []types.ExperimentEvaluator) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ExperimentEvaluatorList"}
+	for i := range v {
+		if err := validateExperimentEvaluator(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateExperimentProducer(v *types.ExperimentProducer) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ExperimentProducer"}
+	if len(v.Kind) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Kind"))
+	}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateExperimentRule(v *types.ExperimentRule) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ExperimentRule"}
+	if len(v.Source) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Source"))
+	}
+	if v.CaseCriteria != nil {
+		if err := validateCaseCriterionList(v.CaseCriteria); err != nil {
+			invalidParams.AddNested("CaseCriteria", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Gates == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Gates"))
+	} else if v.Gates != nil {
+		if err := validateRunGateList(v.Gates); err != nil {
+			invalidParams.AddNested("Gates", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateExperimentRunDataset(v *types.ExperimentRunDataset) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ExperimentRunDataset"}
+	if len(v.Source) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Source"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateExperimentTarget(v *types.ExperimentTarget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ExperimentTarget"}
+	if v.ServiceName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ServiceName"))
+	}
+	if v.Environment == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Environment"))
+	}
+	if v.Definition == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Definition"))
+	} else if v.Definition != nil {
+		if err := validateTargetDefinition(v.Definition); err != nil {
+			invalidParams.AddNested("Definition", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateGateBound(v types.GateBound) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GateBound"}
+	switch uv := v.(type) {
+	case *types.GateBoundMemberVsControl:
+		if err := validateControlBound(&uv.Value); err != nil {
+			invalidParams.AddNested("[vsControl]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateHttpsEndpointDefinition(v *types.HttpsEndpointDefinition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "HttpsEndpointDefinition"}
+	if v.BaseUrl == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BaseUrl"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIdentityCenterConfiguration(v *types.IdentityCenterConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IdentityCenterConfiguration"}
+	if v.CrossRegionConfiguration != nil {
+		if err := validateIdentityCenterCrossRegionConfiguration(v.CrossRegionConfiguration); err != nil {
+			invalidParams.AddNested("CrossRegionConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIdentityCenterCrossRegionConfiguration(v *types.IdentityCenterCrossRegionConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IdentityCenterCrossRegionConfiguration"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIdentityProviderConfiguration(v *types.IdentityProviderConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IdentityProviderConfiguration"}
+	if v.IdentityCenterConfiguration != nil {
+		if err := validateIdentityCenterConfiguration(v.IdentityCenterConfiguration); err != nil {
+			invalidParams.AddNested("IdentityCenterConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateIntegrationCredential(v types.IntegrationCredential) error {
 	if v == nil {
 		return nil
@@ -1422,6 +2504,60 @@ func validateIntegrationCredential(v types.IntegrationCredential) error {
 			invalidParams.AddNested("[oauthCodeCredential]", err.(smithy.InvalidParamsError))
 		}
 
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntelligenceNotificationTarget(v *types.IntelligenceNotificationTarget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntelligenceNotificationTarget"}
+	if len(v.Type) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if v.Arn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntelligenceNotificationTargetEntry(v *types.IntelligenceNotificationTargetEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntelligenceNotificationTargetEntry"}
+	if v.Target == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Target"))
+	} else if v.Target != nil {
+		if err := validateIntelligenceNotificationTarget(v.Target); err != nil {
+			invalidParams.AddNested("Target", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntelligenceNotificationTargetList(v []types.IntelligenceNotificationTargetEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntelligenceNotificationTargetList"}
+	for i := range v {
+		if err := validateIntelligenceNotificationTargetEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1609,6 +2745,52 @@ func validateOrganizationAccessGrantPrincipal(v *types.OrganizationAccessGrantPr
 	}
 }
 
+func validateReportedRunInfo(v *types.ReportedRunInfo) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ReportedRunInfo"}
+	if v.Producer == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Producer"))
+	} else if v.Producer != nil {
+		if err := validateExperimentProducer(v.Producer); err != nil {
+			invalidParams.AddNested("Producer", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Rule != nil {
+		if err := validateExperimentRule(v.Rule); err != nil {
+			invalidParams.AddNested("Rule", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Control != nil {
+		if err := validateControlSource(v.Control); err != nil {
+			invalidParams.AddNested("Control", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Evaluators != nil {
+		if err := validateExperimentEvaluatorList(v.Evaluators); err != nil {
+			invalidParams.AddNested("Evaluators", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Target != nil {
+		if err := validateTargetConfig(v.Target); err != nil {
+			invalidParams.AddNested("Target", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Dataset == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Dataset"))
+	} else if v.Dataset != nil {
+		if err := validateExperimentRunDataset(v.Dataset); err != nil {
+			invalidParams.AddNested("Dataset", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateResourceScope(v *types.ResourceScope) error {
 	if v == nil {
 		return nil
@@ -1707,9 +2889,74 @@ func validateRule(v types.Rule) error {
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "Rule"}
 	switch uv := v.(type) {
+	case *types.RuleMemberSloRule:
+		if err := validateSloRule(&uv.Value); err != nil {
+			invalidParams.AddNested("[sloRule]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.RuleMemberTelemetryRule:
 		if err := validateTelemetryRule(&uv.Value); err != nil {
 			invalidParams.AddNested("[telemetryRule]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRunGate(v *types.RunGate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RunGate"}
+	if v.Metric == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Metric"))
+	} else if v.Metric != nil {
+		if err := validateRunMetric(v.Metric); err != nil {
+			invalidParams.AddNested("Metric", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Bound != nil {
+		if err := validateGateBound(v.Bound); err != nil {
+			invalidParams.AddNested("Bound", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRunGateList(v []types.RunGate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RunGateList"}
+	for i := range v {
+		if err := validateRunGate(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRunMetric(v types.RunMetric) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RunMetric"}
+	switch uv := v.(type) {
+	case *types.RunMetricMemberEvaluatorAverage:
+		if err := validateEvaluatorRef(&uv.Value); err != nil {
+			invalidParams.AddNested("[evaluatorAverage]", err.(smithy.InvalidParamsError))
 		}
 
 	}
@@ -1757,6 +3004,331 @@ func validateScopedActionsList(v []types.ScopedActions) error {
 	}
 }
 
+func validateScoringError(v *types.ScoringError) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ScoringError"}
+	if len(v.Code) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Code"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSli(v types.Sli) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Sli"}
+	switch uv := v.(type) {
+	case *types.SliMemberEvents:
+		if err := validateSliEvents(&uv.Value); err != nil {
+			invalidParams.AddNested("[events]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.SliMemberPeriods:
+		if err := validateSliPeriods(&uv.Value); err != nil {
+			invalidParams.AddNested("[periods]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSliEvents(v *types.SliEvents) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SliEvents"}
+	if v.Bad != nil {
+		if err := validateAlertRuleQuery(v.Bad); err != nil {
+			invalidParams.AddNested("Bad", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Good != nil {
+		if err := validateAlertRuleQuery(v.Good); err != nil {
+			invalidParams.AddNested("Good", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Total == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Total"))
+	} else if v.Total != nil {
+		if err := validateAlertRuleQuery(v.Total); err != nil {
+			invalidParams.AddNested("Total", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSliPeriodCondition(v *types.SliPeriodCondition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SliPeriodCondition"}
+	if len(v.Comparator) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Comparator"))
+	}
+	if v.Threshold == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Threshold"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSliPeriods(v *types.SliPeriods) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SliPeriods"}
+	if v.Query == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Query"))
+	} else if v.Query != nil {
+		if err := validateAlertRuleQuery(v.Query); err != nil {
+			invalidParams.AddNested("Query", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Good != nil {
+		if err := validateSliPeriodCondition(v.Good); err != nil {
+			invalidParams.AddNested("Good", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Bad != nil {
+		if err := validateSliPeriodCondition(v.Bad); err != nil {
+			invalidParams.AddNested("Bad", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSloAlertCondition(v types.SloAlertCondition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SloAlertCondition"}
+	switch uv := v.(type) {
+	case *types.SloAlertConditionMemberBurnRate:
+		if err := validateSloBurnRateCondition(&uv.Value); err != nil {
+			invalidParams.AddNested("[burnRate]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSloBurnRateCondition(v *types.SloBurnRateCondition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SloBurnRateCondition"}
+	if v.WindowMinutes == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WindowMinutes"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSloCalendarWindow(v *types.SloCalendarWindow) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SloCalendarWindow"}
+	if len(v.Unit) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Unit"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSloObjective(v *types.SloObjective) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SloObjective"}
+	if v.Target == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Target"))
+	}
+	if v.TimeWindow == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TimeWindow"))
+	} else if v.TimeWindow != nil {
+		if err := validateSloTimeWindow(v.TimeWindow); err != nil {
+			invalidParams.AddNested("TimeWindow", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSloRollingWindow(v *types.SloRollingWindow) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SloRollingWindow"}
+	if v.Days == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Days"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSloRule(v *types.SloRule) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SloRule"}
+	if v.Condition != nil {
+		if err := validateSloAlertCondition(v.Condition); err != nil {
+			invalidParams.AddNested("Condition", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Evaluation != nil {
+		if err := validateAlertEvaluation(v.Evaluation); err != nil {
+			invalidParams.AddNested("Evaluation", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.NoData != nil {
+		if err := validateNoData(v.NoData); err != nil {
+			invalidParams.AddNested("NoData", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSloServiceAttributes(v *types.SloServiceAttributes) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SloServiceAttributes"}
+	if v.ServiceName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ServiceName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSloTimeWindow(v types.SloTimeWindow) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SloTimeWindow"}
+	switch uv := v.(type) {
+	case *types.SloTimeWindowMemberCalendar:
+		if err := validateSloCalendarWindow(&uv.Value); err != nil {
+			invalidParams.AddNested("[calendar]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.SloTimeWindowMemberRolling:
+		if err := validateSloRollingWindow(&uv.Value); err != nil {
+			invalidParams.AddNested("[rolling]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSpaceIdentityCenterConfiguration(v *types.SpaceIdentityCenterConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SpaceIdentityCenterConfiguration"}
+	if v.Region == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Region"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTargetConfig(v types.TargetConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TargetConfig"}
+	switch uv := v.(type) {
+	case *types.TargetConfigMemberAgentCoreRuntime:
+		if err := validateAgentCoreRuntimeTarget(&uv.Value); err != nil {
+			invalidParams.AddNested("[agentCoreRuntime]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateTargetDefinition(v types.TargetDefinition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TargetDefinition"}
+	switch uv := v.(type) {
+	case *types.TargetDefinitionMemberAgentCoreRuntime:
+		if err := validateAgentCoreRuntimeDefinition(&uv.Value); err != nil {
+			invalidParams.AddNested("[agentCoreRuntime]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.TargetDefinitionMemberHttpsEndpoint:
+		if err := validateHttpsEndpointDefinition(&uv.Value); err != nil {
+			invalidParams.AddNested("[httpsEndpoint]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateTelemetryRule(v *types.TelemetryRule) error {
 	if v == nil {
 		return nil
@@ -1776,6 +3348,42 @@ func validateTelemetryRule(v *types.TelemetryRule) error {
 		if err := validateNoData(v.NoData); err != nil {
 			invalidParams.AddNested("NoData", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetOmniSloReportInput(v *BatchGetOmniSloReportInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetOmniSloReportInput"}
+	if v.SpaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SpaceId"))
+	}
+	if v.SloIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SloIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCompleteExperimentRunInput(v *CompleteExperimentRunInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CompleteExperimentRunInput"}
+	if v.ExperimentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExperimentId"))
+	}
+	if v.RunId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RunId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1910,6 +3518,11 @@ func validateOpCreateDomainForOrganizationInput(v *CreateDomainForOrganizationIn
 	if v.IdentityProviders == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("IdentityProviders"))
 	}
+	if v.IdentityProviderConfiguration != nil {
+		if err := validateIdentityProviderConfiguration(v.IdentityProviderConfiguration); err != nil {
+			invalidParams.AddNested("IdentityProviderConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.DomainAccessRoleArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DomainAccessRoleArn"))
 	}
@@ -1930,6 +3543,40 @@ func validateOpCreateDomainInput(v *CreateDomainInput) error {
 	}
 	if v.IdentityProviders == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("IdentityProviders"))
+	}
+	if v.IdentityProviderConfiguration != nil {
+		if err := validateIdentityProviderConfiguration(v.IdentityProviderConfiguration); err != nil {
+			invalidParams.AddNested("IdentityProviderConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateExperimentInput(v *CreateExperimentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateExperimentInput"}
+	if v.Target == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Target"))
+	} else if v.Target != nil {
+		if err := validateExperimentTarget(v.Target); err != nil {
+			invalidParams.AddNested("Target", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.ExperimentType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ExperimentType"))
+	}
+	if v.ExperimentConfig == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExperimentConfig"))
+	} else if v.ExperimentConfig != nil {
+		if err := validateExperimentConfig(v.ExperimentConfig); err != nil {
+			invalidParams.AddNested("ExperimentConfig", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1961,6 +3608,21 @@ func validateOpCreateIntegrationInput(v *CreateIntegrationInput) error {
 	}
 }
 
+func validateOpCreateLookupInput(v *CreateLookupInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateLookupInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateOmniDashboardInput(v *CreateOmniDashboardInput) error {
 	if v == nil {
 		return nil
@@ -1974,6 +3636,45 @@ func validateOpCreateOmniDashboardInput(v *CreateOmniDashboardInput) error {
 	}
 	if v.Body == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Body"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateOmniSloInput(v *CreateOmniSloInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateOmniSloInput"}
+	if v.SpaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SpaceId"))
+	}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.ServiceAttributes == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ServiceAttributes"))
+	} else if v.ServiceAttributes != nil {
+		if err := validateSloServiceAttributes(v.ServiceAttributes); err != nil {
+			invalidParams.AddNested("ServiceAttributes", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Sli == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Sli"))
+	} else if v.Sli != nil {
+		if err := validateSli(v.Sli); err != nil {
+			invalidParams.AddNested("Sli", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Objective == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Objective"))
+	} else if v.Objective != nil {
+		if err := validateSloObjective(v.Objective); err != nil {
+			invalidParams.AddNested("Objective", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1997,6 +3698,24 @@ func validateOpCreateOneTimeDeepLinkCodeInput(v *CreateOneTimeDeepLinkCodeInput)
 	}
 }
 
+func validateOpCreateProvisioningRolesForOrganizationInput(v *CreateProvisioningRolesForOrganizationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateProvisioningRolesForOrganizationInput"}
+	if v.DomainId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainId"))
+	}
+	if v.TargetAccountId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetAccountId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateSpaceInput(v *CreateSpaceInput) error {
 	if v == nil {
 		return nil
@@ -2007,6 +3726,11 @@ func validateOpCreateSpaceInput(v *CreateSpaceInput) error {
 	}
 	if v.DomainId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DomainId"))
+	}
+	if v.IdentityCenterConfiguration != nil {
+		if err := validateSpaceIdentityCenterConfiguration(v.IdentityCenterConfiguration); err != nil {
+			invalidParams.AddNested("IdentityCenterConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if v.DataAccessRoleArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DataAccessRoleArn"))
@@ -2137,11 +3861,59 @@ func validateOpDeleteDomainInput(v *DeleteDomainInput) error {
 	}
 }
 
+func validateOpDeleteExperimentInput(v *DeleteExperimentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteExperimentInput"}
+	if v.ExperimentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExperimentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteExperimentRunInput(v *DeleteExperimentRunInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteExperimentRunInput"}
+	if v.ExperimentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExperimentId"))
+	}
+	if v.RunId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RunId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteIntegrationInput(v *DeleteIntegrationInput) error {
 	if v == nil {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteIntegrationInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteLookupInput(v *DeleteLookupInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteLookupInput"}
 	if v.Identifier == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
 	}
@@ -2162,6 +3934,24 @@ func validateOpDeleteOmniDashboardInput(v *DeleteOmniDashboardInput) error {
 	}
 	if v.DashboardId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DashboardId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteOmniSloInput(v *DeleteOmniSloInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteOmniSloInput"}
+	if v.SpaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SpaceId"))
+	}
+	if v.SloId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SloId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2324,11 +4114,74 @@ func validateOpGetDomainInput(v *GetDomainInput) error {
 	}
 }
 
+func validateOpGetExperimentInput(v *GetExperimentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetExperimentInput"}
+	if v.ExperimentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExperimentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetExperimentRunInput(v *GetExperimentRunInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetExperimentRunInput"}
+	if v.ExperimentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExperimentId"))
+	}
+	if v.RunId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RunId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetIntegrationInput(v *GetIntegrationInput) error {
 	if v == nil {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "GetIntegrationInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetLookupDataInput(v *GetLookupDataInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetLookupDataInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetLookupInput(v *GetLookupInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetLookupInput"}
 	if v.Identifier == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
 	}
@@ -2349,6 +4202,24 @@ func validateOpGetOmniDashboardInput(v *GetOmniDashboardInput) error {
 	}
 	if v.DashboardId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DashboardId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetOmniSloInput(v *GetOmniSloInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetOmniSloInput"}
+	if v.SpaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SpaceId"))
+	}
+	if v.SloId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SloId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2472,11 +4343,41 @@ func validateOpListAlertsInput(v *ListAlertsInput) error {
 	}
 }
 
+func validateOpListExperimentRunsInput(v *ListExperimentRunsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListExperimentRunsInput"}
+	if v.ExperimentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExperimentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpListOmniDashboardsInput(v *ListOmniDashboardsInput) error {
 	if v == nil {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "ListOmniDashboardsInput"}
+	if v.SpaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SpaceId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListOmniSlosInput(v *ListOmniSlosInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListOmniSlosInput"}
 	if v.SpaceId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SpaceId"))
 	}
@@ -2494,6 +4395,58 @@ func validateOpListTelemetryFieldsInput(v *ListTelemetryFieldsInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ListTelemetryFieldsInput"}
 	if v.DataSetName == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DataSetName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpPutExperimentRunResultsInput(v *PutExperimentRunResultsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutExperimentRunResultsInput"}
+	if v.ExperimentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExperimentId"))
+	}
+	if v.RunId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RunId"))
+	}
+	if v.Run != nil {
+		if err := validateReportedRunInfo(v.Run); err != nil {
+			invalidParams.AddNested("Run", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Results == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Results"))
+	} else if v.Results != nil {
+		if err := validateExperimentCaseResultList(v.Results); err != nil {
+			invalidParams.AddNested("Results", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpPutIntelligenceConfigurationInput(v *PutIntelligenceConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutIntelligenceConfigurationInput"}
+	if v.NotificationTargets != nil {
+		if err := validateIntelligenceNotificationTargetList(v.NotificationTargets); err != nil {
+			invalidParams.AddNested("NotificationTargets", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AutoInvestigations != nil {
+		if err := validateAutoInvestigationEntryList(v.AutoInvestigations); err != nil {
+			invalidParams.AddNested("AutoInvestigations", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2520,6 +4473,52 @@ func validateOpSearchPrincipalsInput(v *SearchPrincipalsInput) error {
 	}
 }
 
+func validateOpStartExperimentRunInput(v *StartExperimentRunInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StartExperimentRunInput"}
+	if v.ExperimentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExperimentId"))
+	}
+	if v.Rule != nil {
+		if err := validateExperimentRule(v.Rule); err != nil {
+			invalidParams.AddNested("Rule", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Evaluators == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Evaluators"))
+	} else if v.Evaluators != nil {
+		if err := validateExperimentEvaluatorList(v.Evaluators); err != nil {
+			invalidParams.AddNested("Evaluators", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Target == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Target"))
+	} else if v.Target != nil {
+		if err := validateTargetConfig(v.Target); err != nil {
+			invalidParams.AddNested("Target", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Dataset == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Dataset"))
+	} else if v.Dataset != nil {
+		if err := validateExperimentRunDataset(v.Dataset); err != nil {
+			invalidParams.AddNested("Dataset", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Control != nil {
+		if err := validateControlSource(v.Control); err != nil {
+			invalidParams.AddNested("Control", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpStartTelemetryQueryInput(v *StartTelemetryQueryInput) error {
 	if v == nil {
 		return nil
@@ -2530,6 +4529,24 @@ func validateOpStartTelemetryQueryInput(v *StartTelemetryQueryInput) error {
 	}
 	if v.SessionId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SessionId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpStopExperimentRunInput(v *StopExperimentRunInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StopExperimentRunInput"}
+	if v.ExperimentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExperimentId"))
+	}
+	if v.RunId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RunId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2560,6 +4577,21 @@ func validateOpStopTelemetryQuerySessionInput(v *StopTelemetryQuerySessionInput)
 	invalidParams := smithy.InvalidParamsError{Context: "StopTelemetryQuerySessionInput"}
 	if v.SessionId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SessionId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpSubmitFeedbackInput(v *SubmitFeedbackInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SubmitFeedbackInput"}
+	if v.Text == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Text"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2622,6 +4654,11 @@ func validateOpUpdateDomainForOrganizationInput(v *UpdateDomainForOrganizationIn
 	if v.DomainId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DomainId"))
 	}
+	if v.IdentityProviderConfiguration != nil {
+		if err := validateIdentityProviderConfiguration(v.IdentityProviderConfiguration); err != nil {
+			invalidParams.AddNested("IdentityProviderConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -2636,6 +4673,31 @@ func validateOpUpdateDomainInput(v *UpdateDomainInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "UpdateDomainInput"}
 	if v.DomainId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("DomainId"))
+	}
+	if v.IdentityProviderConfiguration != nil {
+		if err := validateIdentityProviderConfiguration(v.IdentityProviderConfiguration); err != nil {
+			invalidParams.AddNested("IdentityProviderConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateExperimentInput(v *UpdateExperimentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateExperimentInput"}
+	if v.ExperimentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExperimentId"))
+	}
+	if v.ExperimentConfig != nil {
+		if err := validateExperimentConfig(v.ExperimentConfig); err != nil {
+			invalidParams.AddNested("ExperimentConfig", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2664,6 +4726,21 @@ func validateOpUpdateIntegrationInput(v *UpdateIntegrationInput) error {
 	}
 }
 
+func validateOpUpdateLookupInput(v *UpdateLookupInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateLookupInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateOmniDashboardInput(v *UpdateOmniDashboardInput) error {
 	if v == nil {
 		return nil
@@ -2682,6 +4759,39 @@ func validateOpUpdateOmniDashboardInput(v *UpdateOmniDashboardInput) error {
 	}
 }
 
+func validateOpUpdateOmniSloInput(v *UpdateOmniSloInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateOmniSloInput"}
+	if v.SpaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SpaceId"))
+	}
+	if v.SloId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SloId"))
+	}
+	if v.ServiceAttributes != nil {
+		if err := validateSloServiceAttributes(v.ServiceAttributes); err != nil {
+			invalidParams.AddNested("ServiceAttributes", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Sli != nil {
+		if err := validateSli(v.Sli); err != nil {
+			invalidParams.AddNested("Sli", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Objective != nil {
+		if err := validateSloObjective(v.Objective); err != nil {
+			invalidParams.AddNested("Objective", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpUpdateSpaceInput(v *UpdateSpaceInput) error {
 	if v == nil {
 		return nil
@@ -2689,6 +4799,11 @@ func validateOpUpdateSpaceInput(v *UpdateSpaceInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "UpdateSpaceInput"}
 	if v.SpaceId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SpaceId"))
+	}
+	if v.IdentityCenterConfiguration != nil {
+		if err := validateSpaceIdentityCenterConfiguration(v.IdentityCenterConfiguration); err != nil {
+			invalidParams.AddNested("IdentityCenterConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if v.EncryptionConfiguration != nil {
 		if err := validateEncryptionConfiguration(v.EncryptionConfiguration); err != nil {

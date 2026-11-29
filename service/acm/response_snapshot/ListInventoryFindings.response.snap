@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: CertificateManager.ListInventoryFindings
+
+{"Findings":[{"Actual":"__Actual__","CertificateIdentifier":"__CertificateIdentifier__","EvaluatedAt":946684800,"Expected":"__Expected__","FindingId":"__FindingId__","Reason":"USAGE_NOT_OBSERVABLE","Remediation":"__Remediation__","RuleId":"NO_VALID_CERTIFICATE","Scope":{"Series":{"AccountId":"__AccountId__","CertificateArn":"__CertificateArn__","Region":"__Region__"}},"Severity":"CRITICAL"},{"Actual":"__Actual__","CertificateIdentifier":"__CertificateIdentifier__","EvaluatedAt":946684800,"Expected":"__Expected__","FindingId":"__FindingId__","Reason":"USAGE_NOT_OBSERVABLE","Remediation":"__Remediation__","RuleId":"NO_VALID_CERTIFICATE","Scope":{"Series":{"AccountId":"__AccountId__","CertificateArn":"__CertificateArn__","Region":"__Region__"}},"Severity":"CRITICAL"}],"HighestFindingSeverity":"CRITICAL","NextToken":"__NextToken__","TotalCount":1,"TotalCountRelation":"EXACT"}

@@ -29,6 +29,52 @@ const (
 	EngineVersionOne EngineVersion = 1
 )
 
+type IdentityContextStatusValue string
+
+// Enum values for IdentityContextStatusValue
+const (
+	IdentityContextStatusValueActive  IdentityContextStatusValue = "ACTIVE"
+	IdentityContextStatusValueExpired IdentityContextStatusValue = "EXPIRED"
+)
+
+// Values returns all known values for IdentityContextStatusValue. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IdentityContextStatusValue) Values() []IdentityContextStatusValue {
+	return []IdentityContextStatusValue{
+		"ACTIVE",
+		"EXPIRED",
+	}
+}
+
+type OnBehalfOfIdentity string
+
+// Enum values for OnBehalfOfIdentity
+const (
+	// Specifies that scheduled runs use only the execution role of the workflow. This
+	// is the default value.
+	OnBehalfOfIdentityExecutionRole OnBehalfOfIdentity = "EXECUTION_ROLE"
+	// Specifies that scheduled runs use the execution role of the workflow, with the
+	// identity context from the request that created the workflow version attached.
+	// Identity context is information about your user identity that Amazon Web
+	// Services propagates with your credentials, for example when you sign in through
+	// IAM Identity Center. To set this value, sign the request with credentials that
+	// include identity context.
+	OnBehalfOfIdentityOriginIdentity OnBehalfOfIdentity = "ORIGIN_IDENTITY"
+)
+
+// Values returns all known values for OnBehalfOfIdentity. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (OnBehalfOfIdentity) Values() []OnBehalfOfIdentity {
+	return []OnBehalfOfIdentity{
+		"EXECUTION_ROLE",
+		"ORIGIN_IDENTITY",
+	}
+}
+
 type RunType string
 
 // Enum values for RunType

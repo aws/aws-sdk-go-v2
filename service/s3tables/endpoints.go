@@ -12,6 +12,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/internal/endpoints"
 	"github.com/aws/aws-sdk-go-v2/internal/endpoints/awsrulesfn"
 	internalendpoints "github.com/aws/aws-sdk-go-v2/service/s3tables/internal/endpoints"
+	smithy "github.com/aws/smithy-go"
 	smithyauth "github.com/aws/smithy-go/auth"
 	smithyendpoints "github.com/aws/smithy-go/endpoints"
 	"github.com/aws/smithy-go/endpoints/private/bdd"
@@ -235,14 +236,6 @@ var _ = rulesfn.StringSlice(nil)
 // EndpointParameters provides the parameters that influence how endpoints are
 // resolved.
 type EndpointParameters struct {
-	// The AWS region used to dispatch the request.
-	//
-	// Parameter is
-	// required.
-	//
-	// AWS::Region
-	Region *string
-
 	// When true, use the dual-stack endpoint. If the configured endpoint does not
 	// support dual-stack, dispatching the request MAY return an error.
 	//
@@ -269,6 +262,27 @@ type EndpointParameters struct {
 	//
 	// SDK::Endpoint
 	Endpoint *string
+
+	// The AWS region used to dispatch the request.
+	//
+	// Parameter is
+	// required.
+	//
+	// AWS::Region
+	Region *string
+
+	// Set by the operations that the S3 Tables data plane serves, such as PutRows, to
+	// select the data-plane endpoint. Left unset by every other operation.
+	//
+	// Parameter
+	// is required.
+	IsPutRowsEndpoint *bool
+
+	// The ARN of the table that the request addresses. Its account ID becomes the
+	// first label of the data-plane hostname.
+	//
+	// Parameter is required.
+	TableResourceArn *string
 }
 
 // ValidateRequired validates required parameters are set.
@@ -299,32 +313,74 @@ func (p EndpointParameters) WithDefaults() EndpointParameters {
 
 const bddRoot int32 = 2
 
-var bddNodes = [39]int32{
-	-1, 1, -1, 0, 12, 3, 1, 4, 100000011, 2, 5, 100000011, 3, 8, 6, 4, 7, 100000010, 5, 100000008, 100000009, 4, 10, 9, 6, 100000006, 100000007, 5, 11, 100000005, 6, 100000004, 100000005, 3, 100000001, 13, 4, 100000002, 100000003}
+var bddNodes = [96]int32{
+	-1, 1, -1, 0, 13, 3, 1, 26, 4, 3, 5, 100000017, 5, 6, 100000017, 13, 9, 7, 14, 8, 100000016, 15, 100000014, 100000015, 14, 11, 10, 16, 100000012, 100000013, 15, 12, 100000011, 16, 100000010, 100000011, 1, 24, 14, 3, 15, 100000017, 5, 16, 100000017, 6, 17, 100000002, 7, 18, 100000002, 8, 19, 100000002, 9, 20, 100000002, 10, 21, 100000002, 11, 22, 100000003, 12, 23, 100000004, 13, 100000005, 100000006, 2, 25, 26, 4, 28, 26, 13, 100000007, 27, 14, 100000008, 100000009, 6, 29, 100000002, 7, 30, 100000002, 8, 31, 100000002, 9, 32, 100000002, 10, 100000001, 100000002}
 
 type conditionContext struct {
-	PartitionResult *awsrulesfn.PartitionConfig
+	ParsedEndpoint         *rulesfn.URL
+	PartitionResult        *awsrulesfn.PartitionConfig
+	ParsedTableResourceArn *awsrulesfn.ARN
+	TableResourceAccountId string
 }
 
 func evalCondition(idx int, params *EndpointParameters, c *conditionContext) bool {
 	switch idx {
 	case 0:
-		return params.Endpoint != nil
+		return func() bool {
+			if v := params.IsPutRowsEndpoint; v != nil {
+				return *v
+			}
+			return false
+		}() == true
 	case 1:
-		return params.Region != nil
+		return params.Endpoint != nil
 	case 2:
+		if v := rulesfn.ParseURL(*params.Endpoint); v != nil {
+			c.ParsedEndpoint = v
+			return true
+		}
+		return false
+	case 3:
+		return params.Region != nil
+	case 4:
+		return func() string {
+			if v := rulesfn.SubString(c.ParsedEndpoint.Authority, 0, 8, false); v != nil {
+				return *v
+			}
+			return ""
+		}() == "putrows."
+	case 5:
 		if v := awsrulesfn.GetPartition(*params.Region); v != nil {
 			c.PartitionResult = v
 			return true
 		}
 		return false
-	case 3:
-		return *params.UseFIPS == true
-	case 4:
-		return *params.UseDualStack == true
-	case 5:
-		return c.PartitionResult.SupportsDualStack == true
 	case 6:
+		return params.TableResourceArn != nil
+	case 7:
+		if v := awsrulesfn.ParseARN(*params.TableResourceArn); v != nil {
+			c.ParsedTableResourceArn = v
+			return true
+		}
+		return false
+	case 8:
+		c.TableResourceAccountId = c.ParsedTableResourceArn.AccountId
+		return true
+	case 9:
+		return rulesfn.IsValidHostLabel(c.TableResourceAccountId, false)
+	case 10:
+		return c.ParsedTableResourceArn.Service == "s3tables"
+	case 11:
+		return c.ParsedTableResourceArn.Partition == c.PartitionResult.Name
+	case 12:
+		return c.ParsedTableResourceArn.Region == *params.Region
+	case 13:
+		return *params.UseFIPS == true
+	case 14:
+		return *params.UseDualStack == true
+	case 15:
+		return c.PartitionResult.SupportsDualStack == true
+	case 16:
 		return c.PartitionResult.SupportsFIPS == true
 	}
 	return false
@@ -335,10 +391,121 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 	case 0:
 		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint resolution failed: no matching rule")
 	case 1:
-		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: FIPS and custom endpoint are not supported")
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString(c.ParsedEndpoint.Scheme)
+			out.WriteString("://")
+			out.WriteString(c.TableResourceAccountId)
+			out.WriteString(".")
+			out.WriteString(c.ParsedEndpoint.Authority)
+			out.WriteString(c.ParsedEndpoint.Path)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
 	case 2:
-		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: Dualstack and custom endpoint are not supported")
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "The S3 Tables PutRows data-plane endpoint requires an s3tables ARN with a valid account ID")
 	case 3:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("The addressed ARN is in partition ")
+			out.WriteString(c.ParsedTableResourceArn.Partition)
+			out.WriteString(" but the client resolves to ")
+			out.WriteString(c.PartitionResult.Name)
+			return out.String()
+		}())
+	case 4:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", func() string {
+			var out strings.Builder
+			out.WriteString("The addressed ARN is in region ")
+			out.WriteString(c.ParsedTableResourceArn.Region)
+			out.WriteString(" but the client is configured for ")
+			out.WriteString(*params.Region)
+			return out.String()
+		}())
+	case 5:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.TableResourceAccountId)
+			out.WriteString(".putrows.s3tables-data-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				smithyauth.SetAuthOptions(&out, []*smithyauth.Option{
+					{
+						SchemeID: "sigv4",
+						SignerProperties: func() smithy.Properties {
+							var sp smithy.Properties
+							smithyhttp.SetSigV4SigningName(&sp, "s3tables")
+							smithyhttp.SetSigV4ASigningName(&sp, "s3tables")
+
+							smithyhttp.SetSigV4SigningRegion(&sp, *params.Region)
+							return sp
+						}(),
+					},
+				})
+				return out
+			}(),
+		}, nil
+	case 6:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://")
+			out.WriteString(c.TableResourceAccountId)
+			out.WriteString(".putrows.s3tables-data.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+			Properties: func() smithy.Properties {
+				var out smithy.Properties
+				smithyauth.SetAuthOptions(&out, []*smithyauth.Option{
+					{
+						SchemeID: "sigv4",
+						SignerProperties: func() smithy.Properties {
+							var sp smithy.Properties
+							smithyhttp.SetSigV4SigningName(&sp, "s3tables")
+							smithyhttp.SetSigV4ASigningName(&sp, "s3tables")
+
+							smithyhttp.SetSigV4SigningRegion(&sp, *params.Region)
+							return sp
+						}(),
+					},
+				})
+				return out
+			}(),
+		}, nil
+	case 7:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: FIPS and custom endpoint are not supported")
+	case 8:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: Dualstack and custom endpoint are not supported")
+	case 9:
 		uriString := *params.Endpoint
 		uri, err := url.Parse(uriString)
 		if err != nil {
@@ -348,70 +515,13 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 			URI:     *uri,
 			Headers: http.Header{},
 		}, nil
-	case 4:
-		uriString := func() string {
-			var out strings.Builder
-			out.WriteString("https://s3tables-fips.")
-			out.WriteString(*params.Region)
-			out.WriteString(".")
-			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
-			return out.String()
-		}()
-		uri, err := url.Parse(uriString)
-		if err != nil {
-			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
-		}
-		return smithyendpoints.Endpoint{
-			URI:     *uri,
-			Headers: http.Header{},
-		}, nil
-	case 5:
-		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "FIPS and DualStack are enabled, but this partition does not support one or both")
-	case 6:
-		uriString := func() string {
-			var out strings.Builder
-			out.WriteString("https://s3tables-fips.")
-			out.WriteString(*params.Region)
-			out.WriteString(".")
-			out.WriteString(c.PartitionResult.DnsSuffix)
-			return out.String()
-		}()
-		uri, err := url.Parse(uriString)
-		if err != nil {
-			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
-		}
-		return smithyendpoints.Endpoint{
-			URI:     *uri,
-			Headers: http.Header{},
-		}, nil
-	case 7:
-		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled but this partition does not support FIPS")
-	case 8:
-		uriString := func() string {
-			var out strings.Builder
-			out.WriteString("https://s3tables.")
-			out.WriteString(*params.Region)
-			out.WriteString(".")
-			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
-			return out.String()
-		}()
-		uri, err := url.Parse(uriString)
-		if err != nil {
-			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
-		}
-		return smithyendpoints.Endpoint{
-			URI:     *uri,
-			Headers: http.Header{},
-		}, nil
-	case 9:
-		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled but this partition does not support DualStack")
 	case 10:
 		uriString := func() string {
 			var out strings.Builder
-			out.WriteString("https://s3tables.")
+			out.WriteString("https://s3tables-fips.")
 			out.WriteString(*params.Region)
 			out.WriteString(".")
-			out.WriteString(c.PartitionResult.DnsSuffix)
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
 			return out.String()
 		}()
 		uri, err := url.Parse(uriString)
@@ -423,6 +533,63 @@ func resolveResult(idx int32, params *EndpointParameters, c *conditionContext) (
 			Headers: http.Header{},
 		}, nil
 	case 11:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "FIPS and DualStack are enabled, but this partition does not support one or both")
+	case 12:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://s3tables-fips.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 13:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "FIPS is enabled but this partition does not support FIPS")
+	case 14:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://s3tables.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DualStackDnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 15:
+		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "DualStack is enabled but this partition does not support DualStack")
+	case 16:
+		uriString := func() string {
+			var out strings.Builder
+			out.WriteString("https://s3tables.")
+			out.WriteString(*params.Region)
+			out.WriteString(".")
+			out.WriteString(c.PartitionResult.DnsSuffix)
+			return out.String()
+		}()
+		uri, err := url.Parse(uriString)
+		if err != nil {
+			return smithyendpoints.Endpoint{}, fmt.Errorf("Failed to parse uri: %s", uriString)
+		}
+		return smithyendpoints.Endpoint{
+			URI:     *uri,
+			Headers: http.Header{},
+		}, nil
+	case 17:
 		return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, %s", "Invalid Configuration: Missing Region")
 	}
 	return smithyendpoints.Endpoint{}, fmt.Errorf("endpoint rule error, invalid result index: %d", idx)
@@ -468,15 +635,14 @@ type endpointParamsBinder interface {
 func bindEndpointParams(ctx context.Context, input interface{}, options Options) (*EndpointParameters, error) {
 	params := &EndpointParameters{}
 
+	params.UseDualStack = aws.Bool(options.EndpointOptions.UseDualStackEndpoint == aws.DualStackEndpointStateEnabled)
+	params.UseFIPS = aws.Bool(options.EndpointOptions.UseFIPSEndpoint == aws.FIPSEndpointStateEnabled)
+	params.Endpoint = options.BaseEndpoint
 	region, err := bindRegion(options.Region)
 	if err != nil {
 		return nil, err
 	}
 	params.Region = region
-
-	params.UseDualStack = aws.Bool(options.EndpointOptions.UseDualStackEndpoint == aws.DualStackEndpointStateEnabled)
-	params.UseFIPS = aws.Bool(options.EndpointOptions.UseFIPSEndpoint == aws.FIPSEndpointStateEnabled)
-	params.Endpoint = options.BaseEndpoint
 
 	if b, ok := input.(endpointParamsBinder); ok {
 		b.bindEndpointParams(params)

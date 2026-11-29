@@ -1,0 +1,4 @@
+409
+Content-Type: application/json
+
+{"__type":"ConflictException","message":"__Message__","reason":"RESOURCE_ALREADY_EXISTS","resourceId":"__ResourceId__","resourceType":"__ResourceType__"}

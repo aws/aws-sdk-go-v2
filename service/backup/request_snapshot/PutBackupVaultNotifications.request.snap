@@ -2,4 +2,4 @@ PUT /backup-vaults/__BackupVaultName__/notification-configuration
 
 Content-Type: application/json
 
-{"BackupVaultEvents":["BACKUP_JOB_STARTED","BACKUP_JOB_STARTED"],"SNSTopicArn":"__SNSTopicArn__"}
+{"BackupVaultEvents":["BACKUP_JOB_STARTED","BACKUP_JOB_STARTED"],"ReportsInS3":{"BucketName":"__BucketName__","ExpectedBucketOwner":"__ExpectedBucketOwner__","KeyPrefix":"__KeyPrefix__","ResourceTypes":["__Member__","__Member__"]},"SNSTopicArn":"__SNSTopicArn__"}

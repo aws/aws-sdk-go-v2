@@ -798,7 +798,20 @@ func TestUpdateResponseSnapshot_CreateAuthenticationProfile(t *testing.T) {
 func TestUpdateResponseSnapshot_CreateCluster(t *testing.T) {
 	want := &CreateClusterOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -2102,7 +2115,20 @@ func TestUpdateResponseSnapshot_DeleteAuthenticationProfile(t *testing.T) {
 func TestUpdateResponseSnapshot_DeleteCluster(t *testing.T) {
 	want := &DeleteClusterOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -3032,6 +3058,17 @@ func TestUpdateResponseSnapshot_DescribeAccountAttributes(t *testing.T) {
 				},
 			},
 		},
+		IdentityConfiguration: &types.AccountIdentityConfiguration{
+			IdentityFederation: &types.AccountIdentityFederation{
+				Mode: types.IdentityFederationValue("DEFAULT"),
+			},
+			SystemRolesFederation: &types.AccountSystemRolesFederation{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
 	}
 	proto := restxml.New(schemas.RedshiftServiceVersion20121201)
 	opSchema := serdeRespQueryOpSchema(schemas.DescribeAccountAttributes, schemas.AccountAttributeList, schemas.AccountAttributeList)
@@ -3841,7 +3878,20 @@ func TestUpdateResponseSnapshot_DescribeClusters(t *testing.T) {
 		Marker: ptr.String("__Marker__"),
 		Clusters: []types.Cluster{
 			{
-				ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+				ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+				IdentityConfiguration: &types.IdentityConfiguration{
+					IdentityFederation: &types.IdentityFederationSetting{
+						Mode:      types.IdentityFederationValue("DEFAULT"),
+						Inherited: ptr.Bool(true),
+					},
+					SystemRolesFederation: &types.SystemRolesFederationSetting{
+						Roles: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Inherited: ptr.Bool(true),
+					},
+				},
 				NodeType:                  ptr.String("__NodeType__"),
 				ClusterStatus:             ptr.String("__ClusterStatus__"),
 				ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -4127,7 +4177,20 @@ func TestUpdateResponseSnapshot_DescribeClusters(t *testing.T) {
 				},
 			},
 			{
-				ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+				ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+				IdentityConfiguration: &types.IdentityConfiguration{
+					IdentityFederation: &types.IdentityFederationSetting{
+						Mode:      types.IdentityFederationValue("DEFAULT"),
+						Inherited: ptr.Bool(true),
+					},
+					SystemRolesFederation: &types.SystemRolesFederationSetting{
+						Roles: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Inherited: ptr.Bool(true),
+					},
+				},
 				NodeType:                  ptr.String("__NodeType__"),
 				ClusterStatus:             ptr.String("__ClusterStatus__"),
 				ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -6584,7 +6647,20 @@ func TestUpdateResponseSnapshot_DisableLogging(t *testing.T) {
 func TestUpdateResponseSnapshot_DisableSnapshotCopy(t *testing.T) {
 	want := &DisableSnapshotCopyOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -6990,7 +7066,20 @@ func TestUpdateResponseSnapshot_EnableLogging(t *testing.T) {
 func TestUpdateResponseSnapshot_EnableSnapshotCopy(t *testing.T) {
 	want := &EnableSnapshotCopyOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -7300,7 +7389,20 @@ func TestUpdateResponseSnapshot_EnableSnapshotCopy(t *testing.T) {
 func TestUpdateResponseSnapshot_FailoverPrimaryCompute(t *testing.T) {
 	want := &FailoverPrimaryComputeOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -8003,6 +8105,41 @@ func TestUpdateResponseSnapshot_ListRecommendations(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ModifyAccountAttributes(t *testing.T) {
+	want := &ModifyAccountAttributesOutput{
+		IdentityConfiguration: &types.AccountIdentityConfiguration{
+			IdentityFederation: &types.AccountIdentityFederation{
+				Mode: types.IdentityFederationValue("DEFAULT"),
+			},
+			SystemRolesFederation: &types.AccountSystemRolesFederation{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	}
+	proto := restxml.New(schemas.RedshiftServiceVersion20121201)
+	opSchema := serdeRespQueryOpSchema(schemas.ModifyAccountAttributes, schemas.ModifyAccountAttributesResult, schemas.ModifyAccountAttributesResult)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "ModifyAccountAttributes")
+	if err := serdeRespWriteSnapshot("ModifyAccountAttributes.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ModifyAquaConfiguration(t *testing.T) {
 	want := &ModifyAquaConfigurationOutput{
 		AquaConfiguration: &types.AquaConfiguration{
@@ -8060,7 +8197,20 @@ func TestUpdateResponseSnapshot_ModifyAuthenticationProfile(t *testing.T) {
 func TestUpdateResponseSnapshot_ModifyCluster(t *testing.T) {
 	want := &ModifyClusterOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -8370,7 +8520,20 @@ func TestUpdateResponseSnapshot_ModifyCluster(t *testing.T) {
 func TestUpdateResponseSnapshot_ModifyClusterDbRevision(t *testing.T) {
 	want := &ModifyClusterDbRevisionOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -8680,7 +8843,20 @@ func TestUpdateResponseSnapshot_ModifyClusterDbRevision(t *testing.T) {
 func TestUpdateResponseSnapshot_ModifyClusterIamRoles(t *testing.T) {
 	want := &ModifyClusterIamRolesOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -8990,7 +9166,20 @@ func TestUpdateResponseSnapshot_ModifyClusterIamRoles(t *testing.T) {
 func TestUpdateResponseSnapshot_ModifyClusterMaintenance(t *testing.T) {
 	want := &ModifyClusterMaintenanceOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -9923,7 +10112,20 @@ func TestUpdateResponseSnapshot_ModifyScheduledAction(t *testing.T) {
 func TestUpdateResponseSnapshot_ModifySnapshotCopyRetentionPeriod(t *testing.T) {
 	want := &ModifySnapshotCopyRetentionPeriodOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -10329,7 +10531,20 @@ func TestUpdateResponseSnapshot_ModifyUsageLimit(t *testing.T) {
 func TestUpdateResponseSnapshot_PauseCluster(t *testing.T) {
 	want := &PauseClusterOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -10715,7 +10930,20 @@ func TestUpdateResponseSnapshot_PutResourcePolicy(t *testing.T) {
 func TestUpdateResponseSnapshot_RebootCluster(t *testing.T) {
 	want := &RebootClusterOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -11125,7 +11353,20 @@ func TestUpdateResponseSnapshot_ResetClusterParameterGroup(t *testing.T) {
 func TestUpdateResponseSnapshot_ResizeCluster(t *testing.T) {
 	want := &ResizeClusterOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -11435,7 +11676,20 @@ func TestUpdateResponseSnapshot_ResizeCluster(t *testing.T) {
 func TestUpdateResponseSnapshot_RestoreFromClusterSnapshot(t *testing.T) {
 	want := &RestoreFromClusterSnapshotOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -11785,7 +12039,20 @@ func TestUpdateResponseSnapshot_RestoreTableFromClusterSnapshot(t *testing.T) {
 func TestUpdateResponseSnapshot_ResumeCluster(t *testing.T) {
 	want := &ResumeClusterOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -12315,7 +12582,20 @@ func TestUpdateResponseSnapshot_RevokeSnapshotAccess(t *testing.T) {
 func TestUpdateResponseSnapshot_RotateEncryptionKey(t *testing.T) {
 	want := &RotateEncryptionKeyOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"item":{"amount":"__Amount__","appId":"__AppId__","costId":"__CostId__","createdAt":946684800,"currency":"USD","description":"__Description__","effectiveFrom":"__EffectiveFrom__","effectiveTo":"__EffectiveTo__","frequency":"MONTHLY","label":"__Label__","updatedAt":946684800}}

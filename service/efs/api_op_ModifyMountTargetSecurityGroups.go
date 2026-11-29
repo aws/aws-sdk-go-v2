@@ -24,7 +24,10 @@ import (
 //     target's file system.
 //
 //   - ec2:ModifyNetworkInterfaceAttribute action on the mount target's network
-//     interface.
+//     interface. Unless you use the [Amazon EFS service-linked role], which performs this action on your behalf by
+//     default, you must have this permission.
+//
+// [Amazon EFS service-linked role]: https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html
 func (c *Client) ModifyMountTargetSecurityGroups(ctx context.Context, params *ModifyMountTargetSecurityGroupsInput, optFns ...func(*Options)) (*ModifyMountTargetSecurityGroupsOutput, error) {
 	if params == nil {
 		params = &ModifyMountTargetSecurityGroupsInput{}

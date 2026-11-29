@@ -23,6 +23,10 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.CoreNetworkPolicyException,
 			New:    func() any { return &types.CoreNetworkPolicyException{} },
 		},
+		"com.amazonaws.networkmanager#DryRunOperation": {
+			Schema: schemas.DryRunOperation,
+			New:    func() any { return &types.DryRunOperation{} },
+		},
 		"com.amazonaws.networkmanager#InternalServerException": {
 			Schema: schemas.InternalServerException,
 			New:    func() any { return &types.InternalServerException{} },

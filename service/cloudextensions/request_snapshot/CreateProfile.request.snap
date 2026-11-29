@@ -1,0 +1,5 @@
+POST /profiles
+
+Content-Type: application/json
+
+{"clientToken":"__ClientToken__","description":"__Description__","extensionDefaults":{"executionRole":"__ExecutionRole__","interfaceDefaults":{"http":{"authentication":{"none":true}}}},"name":"__Name__","tags":{"key0":"__Value__"}}

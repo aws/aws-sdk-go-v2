@@ -366,6 +366,55 @@ func TestCheckResponseSnapshot_AcceptTransitGatewayPeeringAttachment(t *testing.
 	}
 }
 
+func TestCheckResponseSnapshot_AcceptTransitGatewaySseConnectAttachment(t *testing.T) {
+	want := &AcceptTransitGatewaySseConnectAttachmentOutput{
+		TransitGatewayAttachment: &types.TransitGatewayAttachment{
+			TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+			TransitGatewayId:           ptr.String("__TransitGatewayId__"),
+			TransitGatewayOwnerId:      ptr.String("__TransitGatewayOwnerId__"),
+			ResourceOwnerId:            ptr.String("__ResourceOwnerId__"),
+			ResourceType:               types.TransitGatewayAttachmentResourceType("vpc"),
+			ResourceId:                 ptr.String("__ResourceId__"),
+			State:                      types.TransitGatewayAttachmentState("initiating"),
+			Association: &types.TransitGatewayAttachmentAssociation{
+				TransitGatewayRouteTableId:  ptr.String("__TransitGatewayRouteTableId__"),
+				TransitGatewayPolicyTableId: ptr.String("__TransitGatewayPolicyTableId__"),
+				State:                       types.TransitGatewayAssociationState("associating"),
+			},
+			CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			NatGatewaySupport: types.TransitGatewayAttachmentNatGatewaySupportState("enabled"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("AcceptTransitGatewaySseConnectAttachment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AcceptTransitGatewaySseConnectAttachment(context.Background(), &AcceptTransitGatewaySseConnectAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AcceptTransitGatewaySseConnectAttachment.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_AcceptTransitGatewayVpcAttachment(t *testing.T) {
 	want := &AcceptTransitGatewayVpcAttachmentOutput{
 		TransitGatewayVpcAttachment: &types.TransitGatewayVpcAttachment{
@@ -9153,6 +9202,17 @@ func TestCheckResponseSnapshot_CreateLaunchTemplate(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 				{
 					DeleteOnTermination: ptr.Bool(true),
@@ -9169,6 +9229,17 @@ func TestCheckResponseSnapshot_CreateLaunchTemplate(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 			},
 		},
@@ -9656,6 +9727,17 @@ func TestCheckResponseSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 						SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 						InterfaceType:         types.SecondaryInterfaceType("secondary"),
 						NetworkCardIndex:      ptr.Int32(1),
+						Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6Address{
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+						},
+						Ipv6AddressCount: ptr.Int32(1),
+						EnaQueueCount:    ptr.Int32(1),
+						VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 					},
 					{
 						DeleteOnTermination: ptr.Bool(true),
@@ -9672,6 +9754,17 @@ func TestCheckResponseSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 						SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 						InterfaceType:         types.SecondaryInterfaceType("secondary"),
 						NetworkCardIndex:      ptr.Int32(1),
+						Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6Address{
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+						},
+						Ipv6AddressCount: ptr.Int32(1),
+						EnaQueueCount:    ptr.Int32(1),
+						VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 					},
 				},
 			},
@@ -10136,6 +10229,17 @@ func TestCheckResponseSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 				{
 					DeleteOnTermination: ptr.Bool(true),
@@ -10152,6 +10256,17 @@ func TestCheckResponseSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 			},
 		},
@@ -13489,6 +13604,7 @@ func TestCheckResponseSnapshot_CreateSecondaryNetwork(t *testing.T) {
 			SecondaryNetworkArn: ptr.String("__SecondaryNetworkArn__"),
 			OwnerId:             ptr.String("__OwnerId__"),
 			Type:                types.SecondaryNetworkType("rdma"),
+			VlanMode:            types.SecondaryNetworkVlanMode("access"),
 			State:               types.SecondaryNetworkState("create-in-progress"),
 			StateReason:         ptr.String("__StateReason__"),
 			Ipv4CidrBlockAssociations: []types.SecondaryNetworkIpv4CidrBlockAssociation{
@@ -13515,6 +13631,9 @@ func TestCheckResponseSnapshot_CreateSecondaryNetwork(t *testing.T) {
 					Value: ptr.String("__Value__"),
 				},
 			},
+			AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+			AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+			DefaultNativeVlan:  ptr.Int32(1),
 		},
 		ClientToken: ptr.String("__ClientToken__"),
 	}
@@ -13531,6 +13650,85 @@ func TestCheckResponseSnapshot_CreateSecondaryNetwork(t *testing.T) {
 		DryRun:        ptr.Bool(true),
 		Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
 		NetworkType:   types.SecondaryNetworkType("rdma"),
+		VlanMode:      types.SecondaryNetworkVlanMode("access"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+		DefaultNativeVlan:  ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateSecondaryNetwork.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateSecondaryNetworkAcl(t *testing.T) {
+	want := &CreateSecondaryNetworkAclOutput{
+		SecondaryNetworkAcl: &types.SecondaryNetworkAcl{
+			SecondaryNetworkAclId:  ptr.String("__SecondaryNetworkAclId__"),
+			SecondaryNetworkAclArn: ptr.String("__SecondaryNetworkAclArn__"),
+			SecondaryNetworkId:     ptr.String("__SecondaryNetworkId__"),
+			OwnerId:                ptr.String("__OwnerId__"),
+			AvailabilityZoneId:     ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:       ptr.String("__AvailabilityZone__"),
+			AddressType:            types.SecondaryNetworkAclAddressType("ipv4"),
+			State:                  types.SecondaryNetworkAclState("create-in-progress"),
+			StateReason:            ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateSecondaryNetworkAcl.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateSecondaryNetworkAcl(context.Background(), &CreateSecondaryNetworkAclInput{
+		AddressType:        types.SecondaryNetworkAclAddressType("ipv4"),
+		ClientToken:        ptr.String("__ClientToken__"),
+		DryRun:             ptr.Bool(true),
+		SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 		TagSpecifications: []types.TagSpecification{
 			{
 				ResourceType: types.ResourceType("capacity-reservation"),
@@ -13564,7 +13762,177 @@ func TestCheckResponseSnapshot_CreateSecondaryNetwork(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
-		t.Errorf("response snapshot mismatch for %s: %v", "CreateSecondaryNetwork.response", err)
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateSecondaryNetworkAcl.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateSecondaryNetworkAclAssociation(t *testing.T) {
+	want := &CreateSecondaryNetworkAclAssociationOutput{
+		SecondaryNetworkAclAssociation: &types.SecondaryNetworkAclAssociation{
+			SecondaryNetworkAclAssociationId:  ptr.String("__SecondaryNetworkAclAssociationId__"),
+			SecondaryNetworkAclAssociationArn: ptr.String("__SecondaryNetworkAclAssociationArn__"),
+			SecondaryNetworkAclId:             ptr.String("__SecondaryNetworkAclId__"),
+			SecondarySubnetId:                 ptr.String("__SecondarySubnetId__"),
+			OwnerId:                           ptr.String("__OwnerId__"),
+			AvailabilityZoneId:                ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:                  ptr.String("__AvailabilityZone__"),
+			State:                             types.SecondaryNetworkAclAssociationState("create-in-progress"),
+			StateReason:                       ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateSecondaryNetworkAclAssociation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateSecondaryNetworkAclAssociation(context.Background(), &CreateSecondaryNetworkAclAssociationInput{
+		ClientToken:           ptr.String("__ClientToken__"),
+		DryRun:                ptr.Bool(true),
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+		SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateSecondaryNetworkAclAssociation.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateSecondaryNetworkAclEntries(t *testing.T) {
+	want := &CreateSecondaryNetworkAclEntriesOutput{
+		SecondaryNetworkAclEntries: []types.SecondaryNetworkAclEntry{
+			{
+				SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+				RuleNumber:            ptr.Int32(1),
+				Protocol:              ptr.Int32(1),
+				PortRange: &types.SecondaryNetworkAclEntryPortRange{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCode{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				Direction:     types.SecondaryNetworkAclEntryDirection("ingress"),
+				Action:        types.SecondaryNetworkAclEntryAction("allow"),
+				OwnerId:       ptr.String("__OwnerId__"),
+			},
+			{
+				SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+				RuleNumber:            ptr.Int32(1),
+				Protocol:              ptr.Int32(1),
+				PortRange: &types.SecondaryNetworkAclEntryPortRange{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCode{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				Direction:     types.SecondaryNetworkAclEntryDirection("ingress"),
+				Action:        types.SecondaryNetworkAclEntryAction("allow"),
+				OwnerId:       ptr.String("__OwnerId__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateSecondaryNetworkAclEntries.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateSecondaryNetworkAclEntries(context.Background(), &CreateSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Entries: []types.SecondaryNetworkAclEntryRequest{
+			{
+				Action:    types.SecondaryNetworkAclEntryAction("allow"),
+				Direction: types.SecondaryNetworkAclEntryDirection("ingress"),
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCodeRequest{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				PortRange: &types.SecondaryNetworkAclEntryPortRangeRequest{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				Protocol:   ptr.Int32(1),
+				RuleNumber: ptr.Int32(1),
+			},
+			{
+				Action:    types.SecondaryNetworkAclEntryAction("allow"),
+				Direction: types.SecondaryNetworkAclEntryDirection("ingress"),
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCodeRequest{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				PortRange: &types.SecondaryNetworkAclEntryPortRangeRequest{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				Protocol:   ptr.Int32(1),
+				RuleNumber: ptr.Int32(1),
+			},
+		},
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateSecondaryNetworkAclEntries.response", err)
 	}
 }
 
@@ -13602,6 +13970,20 @@ func TestCheckResponseSnapshot_CreateSecondarySubnet(t *testing.T) {
 				{
 					Key:   ptr.String("__Key__"),
 					Value: ptr.String("__Value__"),
+				},
+			},
+			Ipv6CidrBlockAssociations: []types.SecondarySubnetIpv6CidrBlockAssociation{
+				{
+					AssociationId: ptr.String("__AssociationId__"),
+					Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+					State:         types.SecondarySubnetCidrBlockAssociationState("associating"),
+					StateReason:   ptr.String("__StateReason__"),
+				},
+				{
+					AssociationId: ptr.String("__AssociationId__"),
+					Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+					State:         types.SecondarySubnetCidrBlockAssociationState("associating"),
+					StateReason:   ptr.String("__StateReason__"),
 				},
 			},
 		},
@@ -13650,6 +14032,7 @@ func TestCheckResponseSnapshot_CreateSecondarySubnet(t *testing.T) {
 				},
 			},
 		},
+		Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -16311,6 +16694,520 @@ func TestCheckResponseSnapshot_CreateVerifiedAccessTrustProvider(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateVerifiedAccessTrustProvider.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateVirtualEdgeNetworkGateway(t *testing.T) {
+	want := &CreateVirtualEdgeNetworkGatewayOutput{
+		VirtualEdgeNetworkGateway: &types.VirtualEdgeNetworkGateway{
+			VirtualEdgeNetworkGatewayId:  ptr.String("__VirtualEdgeNetworkGatewayId__"),
+			VirtualEdgeNetworkGatewayArn: ptr.String("__VirtualEdgeNetworkGatewayArn__"),
+			OwnerId:                      ptr.String("__OwnerId__"),
+			SecondaryNetworkId:           ptr.String("__SecondaryNetworkId__"),
+			AvailabilityZoneId:           ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:             ptr.String("__AvailabilityZone__"),
+			State:                        types.VirtualEdgeNetworkGatewayState("create-in-progress"),
+			StateReason:                  ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateVirtualEdgeNetworkGateway.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateVirtualEdgeNetworkGateway(context.Background(), &CreateVirtualEdgeNetworkGatewayInput{
+		ClientToken:        ptr.String("__ClientToken__"),
+		DryRun:             ptr.Bool(true),
+		SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateVirtualEdgeNetworkGateway.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(t *testing.T) {
+	want := &CreateVirtualEdgeNetworkGatewayAllowedAdvertisementOutput{
+		VirtualEdgeNetworkGatewayAllowedAdvertisement: &types.VirtualEdgeNetworkGatewayAllowedAdvertisement{
+			VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+			IpamPoolId:                  ptr.String("__IpamPoolId__"),
+			Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+			Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+			OwnerId:                     ptr.String("__OwnerId__"),
+			State:                       types.VirtualEdgeNetworkGatewayAllowedAdvertisementState("create-in-progress"),
+			StateReason:                 ptr.String("__StateReason__"),
+			Types: []types.VirtualEdgeNetworkGatewayAllowedAdvertisementType{
+				types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+				types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateVirtualEdgeNetworkGatewayAllowedAdvertisement.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(context.Background(), &CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput{
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+		IpamPoolId:                  ptr.String("__IpamPoolId__"),
+		Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+		Ipv4NetmaskLength:           ptr.Int32(1),
+		Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+		Ipv6NetmaskLength:           ptr.Int32(1),
+		Types: []types.VirtualEdgeNetworkGatewayAllowedAdvertisementType{
+			types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+			types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateVirtualEdgeNetworkGatewayAllowedAdvertisement.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateVirtualEdgeNetworkGatewayRouteTable(t *testing.T) {
+	want := &CreateVirtualEdgeNetworkGatewayRouteTableOutput{
+		VirtualEdgeNetworkGatewayRouteTable: &types.VirtualEdgeNetworkGatewayRouteTable{
+			VirtualEdgeNetworkGatewayRouteTableId:  ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+			VirtualEdgeNetworkGatewayRouteTableArn: ptr.String("__VirtualEdgeNetworkGatewayRouteTableArn__"),
+			VirtualEdgeNetworkGatewayId:            ptr.String("__VirtualEdgeNetworkGatewayId__"),
+			OwnerId:                                ptr.String("__OwnerId__"),
+			AddressType:                            types.VirtualEdgeNetworkGatewayRouteTableAddressType("ipv4"),
+			AvailabilityZoneId:                     ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:                       ptr.String("__AvailabilityZone__"),
+			State:                                  types.VirtualEdgeNetworkGatewayRouteTableState("create-in-progress"),
+			StateReason:                            ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateVirtualEdgeNetworkGatewayRouteTable.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateVirtualEdgeNetworkGatewayRouteTable(context.Background(), &CreateVirtualEdgeNetworkGatewayRouteTableInput{
+		ClientToken:                 ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		AddressType:                 types.VirtualEdgeNetworkGatewayRouteTableAddressType("ipv4"),
+		DryRun:                      ptr.Bool(true),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateVirtualEdgeNetworkGatewayRouteTable.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateVirtualEdgeNetworkGatewayRouteTableAssociation(t *testing.T) {
+	want := &CreateVirtualEdgeNetworkGatewayRouteTableAssociationOutput{
+		VirtualEdgeNetworkGatewayRouteTableAssociation: &types.VirtualEdgeNetworkGatewayRouteTableAssociation{
+			VirtualEdgeNetworkGatewayRouteTableAssociationId:  ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationId__"),
+			VirtualEdgeNetworkGatewayRouteTableAssociationArn: ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationArn__"),
+			VirtualEdgeNetworkGatewayRouteTableId:             ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+			SecondarySubnetId:                                 ptr.String("__SecondarySubnetId__"),
+			OwnerId:                                           ptr.String("__OwnerId__"),
+			AvailabilityZoneId:                                ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:                                  ptr.String("__AvailabilityZone__"),
+			BgpOptions: &types.VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions{
+				RoutePropagationEnabled: ptr.Bool(true),
+				RouteFilter: &types.VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter{
+					MaxPrefixLength: ptr.Int32(1),
+				},
+			},
+			State:       types.VirtualEdgeNetworkGatewayRouteTableAssociationState("create-in-progress"),
+			StateReason: ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateVirtualEdgeNetworkGatewayRouteTableAssociation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateVirtualEdgeNetworkGatewayRouteTableAssociation(context.Background(), &CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput{
+		BgpOptions: &types.VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest{
+			RoutePropagationEnabled: ptr.Bool(true),
+			RouteFilter: &types.VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest{
+				MaxPrefixLength: ptr.Int32(1),
+			},
+		},
+		ClientToken:                           ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		SecondarySubnetId:                     ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateVirtualEdgeNetworkGatewayRouteTableAssociation.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	want := &CreateVirtualEdgeNetworkGatewayRoutesOutput{
+		VirtualEdgeNetworkGatewayRoutes: []types.VirtualEdgeNetworkGatewayRoute{
+			{
+				VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				Ipv4DestinationCidrBlock:              ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock:              ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:                            types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+				Mtu:             ptr.Int32(1),
+				OwnerId:         ptr.String("__OwnerId__"),
+			},
+			{
+				VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				Ipv4DestinationCidrBlock:              ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock:              ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:                            types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+				Mtu:             ptr.Int32(1),
+				OwnerId:         ptr.String("__OwnerId__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateVirtualEdgeNetworkGatewayRoutes.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateVirtualEdgeNetworkGatewayRoutes(context.Background(), &CreateVirtualEdgeNetworkGatewayRoutesInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Routes: []types.VirtualEdgeNetworkGatewayRouteRequest{
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTargetRequest{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+			},
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTargetRequest{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateVirtualEdgeNetworkGatewayRoutes.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateVirtualEdgeNetworkRouteServerPeer(t *testing.T) {
+	want := &CreateVirtualEdgeNetworkRouteServerPeerOutput{
+		VirtualEdgeNetworkRouteServerPeer: &types.VirtualEdgeNetworkRouteServerPeer{
+			VirtualEdgeNetworkRouteServerPeerId:  ptr.String("__VirtualEdgeNetworkRouteServerPeerId__"),
+			VirtualEdgeNetworkRouteServerPeerArn: ptr.String("__VirtualEdgeNetworkRouteServerPeerArn__"),
+			SecondarySubnetId:                    ptr.String("__SecondarySubnetId__"),
+			OwnerId:                              ptr.String("__OwnerId__"),
+			AvailabilityZoneId:                   ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:                     ptr.String("__AvailabilityZone__"),
+			AmazonSideAsn:                        ptr.Int64(1),
+			Ipv4PeerAddressRange:                 ptr.String("__Ipv4PeerAddressRange__"),
+			Ipv6PeerAddressRange:                 ptr.String("__Ipv6PeerAddressRange__"),
+			BgpOptions: &types.VirtualEdgeNetworkRouteServerPeerBgpOptions{
+				PeerAsn:               ptr.Int64(1),
+				PeerLivenessDetection: types.VirtualEdgeNetworkRouteServerPeerLivenessDetection("bgp-keepalive"),
+				BfdConfiguration: &types.VirtualEdgeNetworkRouteServerPeerBfdConfiguration{
+					Duration:   ptr.Int32(1),
+					Multiplier: ptr.Int32(1),
+				},
+			},
+			State:       types.VirtualEdgeNetworkRouteServerPeerState("create-in-progress"),
+			StateReason: ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			RouteServerEndpoint: types.VirtualEdgeNetworkRouteServerPeerEndpoint("endpoint-1"),
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateVirtualEdgeNetworkRouteServerPeer.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateVirtualEdgeNetworkRouteServerPeer(context.Background(), &CreateVirtualEdgeNetworkRouteServerPeerInput{
+		ClientToken:   ptr.String("__ClientToken__"),
+		AmazonSideAsn: ptr.Int64(1),
+		BgpOptions: &types.VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest{
+			PeerAsn:               ptr.Int64(1),
+			PeerLivenessDetection: types.VirtualEdgeNetworkRouteServerPeerLivenessDetection("bgp-keepalive"),
+			BfdConfiguration: &types.VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest{
+				Duration:   ptr.Int32(1),
+				Multiplier: ptr.Int32(1),
+			},
+		},
+		DryRun:               ptr.Bool(true),
+		Ipv4PeerAddressRange: ptr.String("__Ipv4PeerAddressRange__"),
+		Ipv6PeerAddressRange: ptr.String("__Ipv6PeerAddressRange__"),
+		SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		RouteServerEndpoint: types.VirtualEdgeNetworkRouteServerPeerEndpoint("endpoint-1"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateVirtualEdgeNetworkRouteServerPeer.response", err)
 	}
 }
 
@@ -20346,6 +21243,7 @@ func TestCheckResponseSnapshot_DeleteSecondaryNetwork(t *testing.T) {
 			SecondaryNetworkArn: ptr.String("__SecondaryNetworkArn__"),
 			OwnerId:             ptr.String("__OwnerId__"),
 			Type:                types.SecondaryNetworkType("rdma"),
+			VlanMode:            types.SecondaryNetworkVlanMode("access"),
 			State:               types.SecondaryNetworkState("create-in-progress"),
 			StateReason:         ptr.String("__StateReason__"),
 			Ipv4CidrBlockAssociations: []types.SecondaryNetworkIpv4CidrBlockAssociation{
@@ -20372,6 +21270,9 @@ func TestCheckResponseSnapshot_DeleteSecondaryNetwork(t *testing.T) {
 					Value: ptr.String("__Value__"),
 				},
 			},
+			AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+			AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+			DefaultNativeVlan:  ptr.Int32(1),
 		},
 		ClientToken: ptr.String("__ClientToken__"),
 	}
@@ -20393,6 +21294,169 @@ func TestCheckResponseSnapshot_DeleteSecondaryNetwork(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteSecondaryNetwork.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteSecondaryNetworkAcl(t *testing.T) {
+	want := &DeleteSecondaryNetworkAclOutput{
+		SecondaryNetworkAcl: &types.SecondaryNetworkAcl{
+			SecondaryNetworkAclId:  ptr.String("__SecondaryNetworkAclId__"),
+			SecondaryNetworkAclArn: ptr.String("__SecondaryNetworkAclArn__"),
+			SecondaryNetworkId:     ptr.String("__SecondaryNetworkId__"),
+			OwnerId:                ptr.String("__OwnerId__"),
+			AvailabilityZoneId:     ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:       ptr.String("__AvailabilityZone__"),
+			AddressType:            types.SecondaryNetworkAclAddressType("ipv4"),
+			State:                  types.SecondaryNetworkAclState("create-in-progress"),
+			StateReason:            ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteSecondaryNetworkAcl.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteSecondaryNetworkAcl(context.Background(), &DeleteSecondaryNetworkAclInput{
+		ClientToken:           ptr.String("__ClientToken__"),
+		DryRun:                ptr.Bool(true),
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteSecondaryNetworkAcl.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteSecondaryNetworkAclAssociation(t *testing.T) {
+	want := &DeleteSecondaryNetworkAclAssociationOutput{
+		SecondaryNetworkAclAssociation: &types.SecondaryNetworkAclAssociation{
+			SecondaryNetworkAclAssociationId:  ptr.String("__SecondaryNetworkAclAssociationId__"),
+			SecondaryNetworkAclAssociationArn: ptr.String("__SecondaryNetworkAclAssociationArn__"),
+			SecondaryNetworkAclId:             ptr.String("__SecondaryNetworkAclId__"),
+			SecondarySubnetId:                 ptr.String("__SecondarySubnetId__"),
+			OwnerId:                           ptr.String("__OwnerId__"),
+			AvailabilityZoneId:                ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:                  ptr.String("__AvailabilityZone__"),
+			State:                             types.SecondaryNetworkAclAssociationState("create-in-progress"),
+			StateReason:                       ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteSecondaryNetworkAclAssociation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteSecondaryNetworkAclAssociation(context.Background(), &DeleteSecondaryNetworkAclAssociationInput{
+		ClientToken:                      ptr.String("__ClientToken__"),
+		DryRun:                           ptr.Bool(true),
+		SecondaryNetworkAclAssociationId: ptr.String("__SecondaryNetworkAclAssociationId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteSecondaryNetworkAclAssociation.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteSecondaryNetworkAclEntries(t *testing.T) {
+	want := &DeleteSecondaryNetworkAclEntriesOutput{
+		SecondaryNetworkAclEntries: []types.SecondaryNetworkAclEntry{
+			{
+				SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+				RuleNumber:            ptr.Int32(1),
+				Protocol:              ptr.Int32(1),
+				PortRange: &types.SecondaryNetworkAclEntryPortRange{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCode{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				Direction:     types.SecondaryNetworkAclEntryDirection("ingress"),
+				Action:        types.SecondaryNetworkAclEntryAction("allow"),
+				OwnerId:       ptr.String("__OwnerId__"),
+			},
+			{
+				SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+				RuleNumber:            ptr.Int32(1),
+				Protocol:              ptr.Int32(1),
+				PortRange: &types.SecondaryNetworkAclEntryPortRange{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCode{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				Direction:     types.SecondaryNetworkAclEntryDirection("ingress"),
+				Action:        types.SecondaryNetworkAclEntryAction("allow"),
+				OwnerId:       ptr.String("__OwnerId__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteSecondaryNetworkAclEntries.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteSecondaryNetworkAclEntries(context.Background(), &DeleteSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Entries: []types.SecondaryNetworkAclEntryKeyRequest{
+			{
+				Direction:  types.SecondaryNetworkAclEntryDirection("ingress"),
+				RuleNumber: ptr.Int32(1),
+			},
+			{
+				Direction:  types.SecondaryNetworkAclEntryDirection("ingress"),
+				RuleNumber: ptr.Int32(1),
+			},
+		},
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteSecondaryNetworkAclEntries.response", err)
 	}
 }
 
@@ -20430,6 +21494,20 @@ func TestCheckResponseSnapshot_DeleteSecondarySubnet(t *testing.T) {
 				{
 					Key:   ptr.String("__Key__"),
 					Value: ptr.String("__Value__"),
+				},
+			},
+			Ipv6CidrBlockAssociations: []types.SecondarySubnetIpv6CidrBlockAssociation{
+				{
+					AssociationId: ptr.String("__AssociationId__"),
+					Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+					State:         types.SecondarySubnetCidrBlockAssociationState("associating"),
+					StateReason:   ptr.String("__StateReason__"),
+				},
+				{
+					AssociationId: ptr.String("__AssociationId__"),
+					Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+					State:         types.SecondarySubnetCidrBlockAssociationState("associating"),
+					StateReason:   ptr.String("__StateReason__"),
 				},
 			},
 		},
@@ -21761,6 +22839,335 @@ func TestCheckResponseSnapshot_DeleteVerifiedAccessTrustProvider(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteVerifiedAccessTrustProvider.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteVirtualEdgeNetworkGateway(t *testing.T) {
+	want := &DeleteVirtualEdgeNetworkGatewayOutput{
+		VirtualEdgeNetworkGateway: &types.VirtualEdgeNetworkGateway{
+			VirtualEdgeNetworkGatewayId:  ptr.String("__VirtualEdgeNetworkGatewayId__"),
+			VirtualEdgeNetworkGatewayArn: ptr.String("__VirtualEdgeNetworkGatewayArn__"),
+			OwnerId:                      ptr.String("__OwnerId__"),
+			SecondaryNetworkId:           ptr.String("__SecondaryNetworkId__"),
+			AvailabilityZoneId:           ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:             ptr.String("__AvailabilityZone__"),
+			State:                        types.VirtualEdgeNetworkGatewayState("create-in-progress"),
+			StateReason:                  ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteVirtualEdgeNetworkGateway.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteVirtualEdgeNetworkGateway(context.Background(), &DeleteVirtualEdgeNetworkGatewayInput{
+		ClientToken:                 ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteVirtualEdgeNetworkGateway.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(t *testing.T) {
+	want := &DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementOutput{
+		VirtualEdgeNetworkGatewayAllowedAdvertisement: &types.VirtualEdgeNetworkGatewayAllowedAdvertisement{
+			VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+			IpamPoolId:                  ptr.String("__IpamPoolId__"),
+			Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+			Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+			OwnerId:                     ptr.String("__OwnerId__"),
+			State:                       types.VirtualEdgeNetworkGatewayAllowedAdvertisementState("create-in-progress"),
+			StateReason:                 ptr.String("__StateReason__"),
+			Types: []types.VirtualEdgeNetworkGatewayAllowedAdvertisementType{
+				types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+				types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(context.Background(), &DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput{
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+		Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+		Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteVirtualEdgeNetworkGatewayRouteTable(t *testing.T) {
+	want := &DeleteVirtualEdgeNetworkGatewayRouteTableOutput{
+		VirtualEdgeNetworkGatewayRouteTable: &types.VirtualEdgeNetworkGatewayRouteTable{
+			VirtualEdgeNetworkGatewayRouteTableId:  ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+			VirtualEdgeNetworkGatewayRouteTableArn: ptr.String("__VirtualEdgeNetworkGatewayRouteTableArn__"),
+			VirtualEdgeNetworkGatewayId:            ptr.String("__VirtualEdgeNetworkGatewayId__"),
+			OwnerId:                                ptr.String("__OwnerId__"),
+			AddressType:                            types.VirtualEdgeNetworkGatewayRouteTableAddressType("ipv4"),
+			AvailabilityZoneId:                     ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:                       ptr.String("__AvailabilityZone__"),
+			State:                                  types.VirtualEdgeNetworkGatewayRouteTableState("create-in-progress"),
+			StateReason:                            ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteVirtualEdgeNetworkGatewayRouteTable.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteVirtualEdgeNetworkGatewayRouteTable(context.Background(), &DeleteVirtualEdgeNetworkGatewayRouteTableInput{
+		ClientToken:                           ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteVirtualEdgeNetworkGatewayRouteTable.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(t *testing.T) {
+	want := &DeleteVirtualEdgeNetworkGatewayRouteTableAssociationOutput{
+		VirtualEdgeNetworkGatewayRouteTableAssociation: &types.VirtualEdgeNetworkGatewayRouteTableAssociation{
+			VirtualEdgeNetworkGatewayRouteTableAssociationId:  ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationId__"),
+			VirtualEdgeNetworkGatewayRouteTableAssociationArn: ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationArn__"),
+			VirtualEdgeNetworkGatewayRouteTableId:             ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+			SecondarySubnetId:                                 ptr.String("__SecondarySubnetId__"),
+			OwnerId:                                           ptr.String("__OwnerId__"),
+			AvailabilityZoneId:                                ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:                                  ptr.String("__AvailabilityZone__"),
+			BgpOptions: &types.VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions{
+				RoutePropagationEnabled: ptr.Bool(true),
+				RouteFilter: &types.VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter{
+					MaxPrefixLength: ptr.Int32(1),
+				},
+			},
+			State:       types.VirtualEdgeNetworkGatewayRouteTableAssociationState("create-in-progress"),
+			StateReason: ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteVirtualEdgeNetworkGatewayRouteTableAssociation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(context.Background(), &DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput{
+		ClientToken: ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableAssociationId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationId__"),
+		DryRun: ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteVirtualEdgeNetworkGatewayRouteTableAssociation.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	want := &DeleteVirtualEdgeNetworkGatewayRoutesOutput{
+		VirtualEdgeNetworkGatewayRoutes: []types.VirtualEdgeNetworkGatewayRoute{
+			{
+				VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				Ipv4DestinationCidrBlock:              ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock:              ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:                            types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+				Mtu:             ptr.Int32(1),
+				OwnerId:         ptr.String("__OwnerId__"),
+			},
+			{
+				VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				Ipv4DestinationCidrBlock:              ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock:              ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:                            types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+				Mtu:             ptr.Int32(1),
+				OwnerId:         ptr.String("__OwnerId__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteVirtualEdgeNetworkGatewayRoutes.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteVirtualEdgeNetworkGatewayRoutes(context.Background(), &DeleteVirtualEdgeNetworkGatewayRoutesInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Ipv4DestinationCidrBlocks: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Ipv6DestinationCidrBlocks: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteVirtualEdgeNetworkGatewayRoutes.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteVirtualEdgeNetworkRouteServerPeer(t *testing.T) {
+	want := &DeleteVirtualEdgeNetworkRouteServerPeerOutput{
+		VirtualEdgeNetworkRouteServerPeer: &types.VirtualEdgeNetworkRouteServerPeer{
+			VirtualEdgeNetworkRouteServerPeerId:  ptr.String("__VirtualEdgeNetworkRouteServerPeerId__"),
+			VirtualEdgeNetworkRouteServerPeerArn: ptr.String("__VirtualEdgeNetworkRouteServerPeerArn__"),
+			SecondarySubnetId:                    ptr.String("__SecondarySubnetId__"),
+			OwnerId:                              ptr.String("__OwnerId__"),
+			AvailabilityZoneId:                   ptr.String("__AvailabilityZoneId__"),
+			AvailabilityZone:                     ptr.String("__AvailabilityZone__"),
+			AmazonSideAsn:                        ptr.Int64(1),
+			Ipv4PeerAddressRange:                 ptr.String("__Ipv4PeerAddressRange__"),
+			Ipv6PeerAddressRange:                 ptr.String("__Ipv6PeerAddressRange__"),
+			BgpOptions: &types.VirtualEdgeNetworkRouteServerPeerBgpOptions{
+				PeerAsn:               ptr.Int64(1),
+				PeerLivenessDetection: types.VirtualEdgeNetworkRouteServerPeerLivenessDetection("bgp-keepalive"),
+				BfdConfiguration: &types.VirtualEdgeNetworkRouteServerPeerBfdConfiguration{
+					Duration:   ptr.Int32(1),
+					Multiplier: ptr.Int32(1),
+				},
+			},
+			State:       types.VirtualEdgeNetworkRouteServerPeerState("create-in-progress"),
+			StateReason: ptr.String("__StateReason__"),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			RouteServerEndpoint: types.VirtualEdgeNetworkRouteServerPeerEndpoint("endpoint-1"),
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteVirtualEdgeNetworkRouteServerPeer.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteVirtualEdgeNetworkRouteServerPeer(context.Background(), &DeleteVirtualEdgeNetworkRouteServerPeerInput{
+		ClientToken:                         ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkRouteServerPeerId: ptr.String("__VirtualEdgeNetworkRouteServerPeerId__"),
+		DryRun:                              ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteVirtualEdgeNetworkRouteServerPeer.response", err)
 	}
 }
 
@@ -33623,6 +35030,7 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 									DeviceIndex:         ptr.Int32(1),
 									Status:              types.AttachmentStatus("attaching"),
 									NetworkCardIndex:    ptr.Int32(1),
+									EnaQueueCount:       ptr.Int32(1),
 								},
 								MacAddress:           ptr.String("__MacAddress__"),
 								SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -33640,6 +35048,15 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 								SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 								SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 								InterfaceType:      types.SecondaryInterfaceType("secondary"),
+								Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+								},
+								VlanMode: types.SecondaryInterfaceVlanMode("access"),
 							},
 							{
 								Attachment: &types.InstanceSecondaryInterfaceAttachment{
@@ -33649,6 +35066,7 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 									DeviceIndex:         ptr.Int32(1),
 									Status:              types.AttachmentStatus("attaching"),
 									NetworkCardIndex:    ptr.Int32(1),
+									EnaQueueCount:       ptr.Int32(1),
 								},
 								MacAddress:           ptr.String("__MacAddress__"),
 								SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -33666,6 +35084,15 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 								SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 								SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 								InterfaceType:      types.SecondaryInterfaceType("secondary"),
+								Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+								},
+								VlanMode: types.SecondaryInterfaceVlanMode("access"),
 							},
 						},
 						InstanceId: ptr.String("__InstanceId__"),
@@ -34110,6 +35537,7 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 									DeviceIndex:         ptr.Int32(1),
 									Status:              types.AttachmentStatus("attaching"),
 									NetworkCardIndex:    ptr.Int32(1),
+									EnaQueueCount:       ptr.Int32(1),
 								},
 								MacAddress:           ptr.String("__MacAddress__"),
 								SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -34127,6 +35555,15 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 								SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 								SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 								InterfaceType:      types.SecondaryInterfaceType("secondary"),
+								Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+								},
+								VlanMode: types.SecondaryInterfaceVlanMode("access"),
 							},
 							{
 								Attachment: &types.InstanceSecondaryInterfaceAttachment{
@@ -34136,6 +35573,7 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 									DeviceIndex:         ptr.Int32(1),
 									Status:              types.AttachmentStatus("attaching"),
 									NetworkCardIndex:    ptr.Int32(1),
+									EnaQueueCount:       ptr.Int32(1),
 								},
 								MacAddress:           ptr.String("__MacAddress__"),
 								SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -34153,6 +35591,15 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 								SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 								SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 								InterfaceType:      types.SecondaryInterfaceType("secondary"),
+								Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+								},
+								VlanMode: types.SecondaryInterfaceVlanMode("access"),
 							},
 						},
 						InstanceId: ptr.String("__InstanceId__"),
@@ -34614,6 +36061,7 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 									DeviceIndex:         ptr.Int32(1),
 									Status:              types.AttachmentStatus("attaching"),
 									NetworkCardIndex:    ptr.Int32(1),
+									EnaQueueCount:       ptr.Int32(1),
 								},
 								MacAddress:           ptr.String("__MacAddress__"),
 								SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -34631,6 +36079,15 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 								SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 								SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 								InterfaceType:      types.SecondaryInterfaceType("secondary"),
+								Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+								},
+								VlanMode: types.SecondaryInterfaceVlanMode("access"),
 							},
 							{
 								Attachment: &types.InstanceSecondaryInterfaceAttachment{
@@ -34640,6 +36097,7 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 									DeviceIndex:         ptr.Int32(1),
 									Status:              types.AttachmentStatus("attaching"),
 									NetworkCardIndex:    ptr.Int32(1),
+									EnaQueueCount:       ptr.Int32(1),
 								},
 								MacAddress:           ptr.String("__MacAddress__"),
 								SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -34657,6 +36115,15 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 								SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 								SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 								InterfaceType:      types.SecondaryInterfaceType("secondary"),
+								Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+								},
+								VlanMode: types.SecondaryInterfaceVlanMode("access"),
 							},
 						},
 						InstanceId: ptr.String("__InstanceId__"),
@@ -35101,6 +36568,7 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 									DeviceIndex:         ptr.Int32(1),
 									Status:              types.AttachmentStatus("attaching"),
 									NetworkCardIndex:    ptr.Int32(1),
+									EnaQueueCount:       ptr.Int32(1),
 								},
 								MacAddress:           ptr.String("__MacAddress__"),
 								SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -35118,6 +36586,15 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 								SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 								SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 								InterfaceType:      types.SecondaryInterfaceType("secondary"),
+								Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+								},
+								VlanMode: types.SecondaryInterfaceVlanMode("access"),
 							},
 							{
 								Attachment: &types.InstanceSecondaryInterfaceAttachment{
@@ -35127,6 +36604,7 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 									DeviceIndex:         ptr.Int32(1),
 									Status:              types.AttachmentStatus("attaching"),
 									NetworkCardIndex:    ptr.Int32(1),
+									EnaQueueCount:       ptr.Int32(1),
 								},
 								MacAddress:           ptr.String("__MacAddress__"),
 								SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -35144,6 +36622,15 @@ func TestCheckResponseSnapshot_DescribeInstances(t *testing.T) {
 								SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 								SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 								InterfaceType:      types.SecondaryInterfaceType("secondary"),
+								Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+									{
+										Ipv6Address: ptr.String("__Ipv6Address__"),
+									},
+								},
+								VlanMode: types.SecondaryInterfaceVlanMode("access"),
 							},
 						},
 						InstanceId: ptr.String("__InstanceId__"),
@@ -37107,6 +38594,17 @@ func TestCheckResponseSnapshot_DescribeLaunchTemplateVersions(t *testing.T) {
 							SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 							InterfaceType:         types.SecondaryInterfaceType("secondary"),
 							NetworkCardIndex:      ptr.Int32(1),
+							Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6Address{
+								{
+									Ipv6Address: ptr.String("__Ipv6Address__"),
+								},
+								{
+									Ipv6Address: ptr.String("__Ipv6Address__"),
+								},
+							},
+							Ipv6AddressCount: ptr.Int32(1),
+							EnaQueueCount:    ptr.Int32(1),
+							VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 						},
 						{
 							DeleteOnTermination: ptr.Bool(true),
@@ -37123,6 +38621,17 @@ func TestCheckResponseSnapshot_DescribeLaunchTemplateVersions(t *testing.T) {
 							SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 							InterfaceType:         types.SecondaryInterfaceType("secondary"),
 							NetworkCardIndex:      ptr.Int32(1),
+							Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6Address{
+								{
+									Ipv6Address: ptr.String("__Ipv6Address__"),
+								},
+								{
+									Ipv6Address: ptr.String("__Ipv6Address__"),
+								},
+							},
+							Ipv6AddressCount: ptr.Int32(1),
+							EnaQueueCount:    ptr.Int32(1),
+							VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 						},
 					},
 				},
@@ -37574,6 +39083,17 @@ func TestCheckResponseSnapshot_DescribeLaunchTemplateVersions(t *testing.T) {
 							SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 							InterfaceType:         types.SecondaryInterfaceType("secondary"),
 							NetworkCardIndex:      ptr.Int32(1),
+							Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6Address{
+								{
+									Ipv6Address: ptr.String("__Ipv6Address__"),
+								},
+								{
+									Ipv6Address: ptr.String("__Ipv6Address__"),
+								},
+							},
+							Ipv6AddressCount: ptr.Int32(1),
+							EnaQueueCount:    ptr.Int32(1),
+							VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 						},
 						{
 							DeleteOnTermination: ptr.Bool(true),
@@ -37590,6 +39110,17 @@ func TestCheckResponseSnapshot_DescribeLaunchTemplateVersions(t *testing.T) {
 							SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 							InterfaceType:         types.SecondaryInterfaceType("secondary"),
 							NetworkCardIndex:      ptr.Int32(1),
+							Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6Address{
+								{
+									Ipv6Address: ptr.String("__Ipv6Address__"),
+								},
+								{
+									Ipv6Address: ptr.String("__Ipv6Address__"),
+								},
+							},
+							Ipv6AddressCount: ptr.Int32(1),
+							EnaQueueCount:    ptr.Int32(1),
+							VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 						},
 					},
 				},
@@ -52623,6 +54154,7 @@ func TestCheckResponseSnapshot_DescribeSecondaryInterfaces(t *testing.T) {
 					AttachTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					DeleteOnTermination: ptr.Bool(true),
 					DeviceIndex:         ptr.Int32(1),
+					EnaQueueCount:       ptr.Int32(1),
 					InstanceId:          ptr.String("__InstanceId__"),
 					InstanceOwnerId:     ptr.String("__InstanceOwnerId__"),
 					NetworkCardIndex:    ptr.Int32(1),
@@ -52656,6 +54188,15 @@ func TestCheckResponseSnapshot_DescribeSecondaryInterfaces(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				Ipv6Addresses: []types.SecondaryInterfaceIpv6Address{
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+				},
+				VlanMode: types.SecondaryInterfaceVlanMode("access"),
 			},
 			{
 				AvailabilityZone:   ptr.String("__AvailabilityZone__"),
@@ -52665,6 +54206,7 @@ func TestCheckResponseSnapshot_DescribeSecondaryInterfaces(t *testing.T) {
 					AttachTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					DeleteOnTermination: ptr.Bool(true),
 					DeviceIndex:         ptr.Int32(1),
+					EnaQueueCount:       ptr.Int32(1),
 					InstanceId:          ptr.String("__InstanceId__"),
 					InstanceOwnerId:     ptr.String("__InstanceOwnerId__"),
 					NetworkCardIndex:    ptr.Int32(1),
@@ -52698,6 +54240,15 @@ func TestCheckResponseSnapshot_DescribeSecondaryInterfaces(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				Ipv6Addresses: []types.SecondaryInterfaceIpv6Address{
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+				},
+				VlanMode: types.SecondaryInterfaceVlanMode("access"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -52743,30 +54294,19 @@ func TestCheckResponseSnapshot_DescribeSecondaryInterfaces(t *testing.T) {
 	}
 }
 
-func TestCheckResponseSnapshot_DescribeSecondaryNetworks(t *testing.T) {
-	want := &DescribeSecondaryNetworksOutput{
-		SecondaryNetworks: []types.SecondaryNetwork{
+func TestCheckResponseSnapshot_DescribeSecondaryNetworkAclAssociations(t *testing.T) {
+	want := &DescribeSecondaryNetworkAclAssociationsOutput{
+		SecondaryNetworkAclAssociations: []types.SecondaryNetworkAclAssociation{
 			{
-				SecondaryNetworkId:  ptr.String("__SecondaryNetworkId__"),
-				SecondaryNetworkArn: ptr.String("__SecondaryNetworkArn__"),
-				OwnerId:             ptr.String("__OwnerId__"),
-				Type:                types.SecondaryNetworkType("rdma"),
-				State:               types.SecondaryNetworkState("create-in-progress"),
-				StateReason:         ptr.String("__StateReason__"),
-				Ipv4CidrBlockAssociations: []types.SecondaryNetworkIpv4CidrBlockAssociation{
-					{
-						AssociationId: ptr.String("__AssociationId__"),
-						CidrBlock:     ptr.String("__CidrBlock__"),
-						State:         types.SecondaryNetworkCidrBlockAssociationState("associating"),
-						StateReason:   ptr.String("__StateReason__"),
-					},
-					{
-						AssociationId: ptr.String("__AssociationId__"),
-						CidrBlock:     ptr.String("__CidrBlock__"),
-						State:         types.SecondaryNetworkCidrBlockAssociationState("associating"),
-						StateReason:   ptr.String("__StateReason__"),
-					},
-				},
+				SecondaryNetworkAclAssociationId:  ptr.String("__SecondaryNetworkAclAssociationId__"),
+				SecondaryNetworkAclAssociationArn: ptr.String("__SecondaryNetworkAclAssociationArn__"),
+				SecondaryNetworkAclId:             ptr.String("__SecondaryNetworkAclId__"),
+				SecondarySubnetId:                 ptr.String("__SecondarySubnetId__"),
+				OwnerId:                           ptr.String("__OwnerId__"),
+				AvailabilityZoneId:                ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:                  ptr.String("__AvailabilityZone__"),
+				State:                             types.SecondaryNetworkAclAssociationState("create-in-progress"),
+				StateReason:                       ptr.String("__StateReason__"),
 				Tags: []types.Tag{
 					{
 						Key:   ptr.String("__Key__"),
@@ -52779,10 +54319,247 @@ func TestCheckResponseSnapshot_DescribeSecondaryNetworks(t *testing.T) {
 				},
 			},
 			{
+				SecondaryNetworkAclAssociationId:  ptr.String("__SecondaryNetworkAclAssociationId__"),
+				SecondaryNetworkAclAssociationArn: ptr.String("__SecondaryNetworkAclAssociationArn__"),
+				SecondaryNetworkAclId:             ptr.String("__SecondaryNetworkAclId__"),
+				SecondarySubnetId:                 ptr.String("__SecondarySubnetId__"),
+				OwnerId:                           ptr.String("__OwnerId__"),
+				AvailabilityZoneId:                ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:                  ptr.String("__AvailabilityZone__"),
+				State:                             types.SecondaryNetworkAclAssociationState("create-in-progress"),
+				StateReason:                       ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeSecondaryNetworkAclAssociations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeSecondaryNetworkAclAssociations(context.Background(), &DescribeSecondaryNetworkAclAssociationsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		SecondaryNetworkAclAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeSecondaryNetworkAclAssociations.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeSecondaryNetworkAclEntries(t *testing.T) {
+	want := &DescribeSecondaryNetworkAclEntriesOutput{
+		SecondaryNetworkAclEntries: []types.SecondaryNetworkAclEntry{
+			{
+				SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+				RuleNumber:            ptr.Int32(1),
+				Protocol:              ptr.Int32(1),
+				PortRange: &types.SecondaryNetworkAclEntryPortRange{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCode{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				Direction:     types.SecondaryNetworkAclEntryDirection("ingress"),
+				Action:        types.SecondaryNetworkAclEntryAction("allow"),
+				OwnerId:       ptr.String("__OwnerId__"),
+			},
+			{
+				SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+				RuleNumber:            ptr.Int32(1),
+				Protocol:              ptr.Int32(1),
+				PortRange: &types.SecondaryNetworkAclEntryPortRange{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCode{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				Direction:     types.SecondaryNetworkAclEntryDirection("ingress"),
+				Action:        types.SecondaryNetworkAclEntryAction("allow"),
+				OwnerId:       ptr.String("__OwnerId__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeSecondaryNetworkAclEntries.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeSecondaryNetworkAclEntries(context.Background(), &DescribeSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeSecondaryNetworkAclEntries.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeSecondaryNetworkAcls(t *testing.T) {
+	want := &DescribeSecondaryNetworkAclsOutput{
+		SecondaryNetworkAcls: []types.SecondaryNetworkAcl{
+			{
+				SecondaryNetworkAclId:  ptr.String("__SecondaryNetworkAclId__"),
+				SecondaryNetworkAclArn: ptr.String("__SecondaryNetworkAclArn__"),
+				SecondaryNetworkId:     ptr.String("__SecondaryNetworkId__"),
+				OwnerId:                ptr.String("__OwnerId__"),
+				AvailabilityZoneId:     ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:       ptr.String("__AvailabilityZone__"),
+				AddressType:            types.SecondaryNetworkAclAddressType("ipv4"),
+				State:                  types.SecondaryNetworkAclState("create-in-progress"),
+				StateReason:            ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				SecondaryNetworkAclId:  ptr.String("__SecondaryNetworkAclId__"),
+				SecondaryNetworkAclArn: ptr.String("__SecondaryNetworkAclArn__"),
+				SecondaryNetworkId:     ptr.String("__SecondaryNetworkId__"),
+				OwnerId:                ptr.String("__OwnerId__"),
+				AvailabilityZoneId:     ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:       ptr.String("__AvailabilityZone__"),
+				AddressType:            types.SecondaryNetworkAclAddressType("ipv4"),
+				State:                  types.SecondaryNetworkAclState("create-in-progress"),
+				StateReason:            ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeSecondaryNetworkAcls.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeSecondaryNetworkAcls(context.Background(), &DescribeSecondaryNetworkAclsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		SecondaryNetworkAclIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeSecondaryNetworkAcls.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeSecondaryNetworks(t *testing.T) {
+	want := &DescribeSecondaryNetworksOutput{
+		SecondaryNetworks: []types.SecondaryNetwork{
+			{
 				SecondaryNetworkId:  ptr.String("__SecondaryNetworkId__"),
 				SecondaryNetworkArn: ptr.String("__SecondaryNetworkArn__"),
 				OwnerId:             ptr.String("__OwnerId__"),
 				Type:                types.SecondaryNetworkType("rdma"),
+				VlanMode:            types.SecondaryNetworkVlanMode("access"),
 				State:               types.SecondaryNetworkState("create-in-progress"),
 				StateReason:         ptr.String("__StateReason__"),
 				Ipv4CidrBlockAssociations: []types.SecondaryNetworkIpv4CidrBlockAssociation{
@@ -52809,6 +54586,45 @@ func TestCheckResponseSnapshot_DescribeSecondaryNetworks(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				DefaultNativeVlan:  ptr.Int32(1),
+			},
+			{
+				SecondaryNetworkId:  ptr.String("__SecondaryNetworkId__"),
+				SecondaryNetworkArn: ptr.String("__SecondaryNetworkArn__"),
+				OwnerId:             ptr.String("__OwnerId__"),
+				Type:                types.SecondaryNetworkType("rdma"),
+				VlanMode:            types.SecondaryNetworkVlanMode("access"),
+				State:               types.SecondaryNetworkState("create-in-progress"),
+				StateReason:         ptr.String("__StateReason__"),
+				Ipv4CidrBlockAssociations: []types.SecondaryNetworkIpv4CidrBlockAssociation{
+					{
+						AssociationId: ptr.String("__AssociationId__"),
+						CidrBlock:     ptr.String("__CidrBlock__"),
+						State:         types.SecondaryNetworkCidrBlockAssociationState("associating"),
+						StateReason:   ptr.String("__StateReason__"),
+					},
+					{
+						AssociationId: ptr.String("__AssociationId__"),
+						CidrBlock:     ptr.String("__CidrBlock__"),
+						State:         types.SecondaryNetworkCidrBlockAssociationState("associating"),
+						StateReason:   ptr.String("__StateReason__"),
+					},
+				},
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+				AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				DefaultNativeVlan:  ptr.Int32(1),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -52891,6 +54707,20 @@ func TestCheckResponseSnapshot_DescribeSecondarySubnets(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
+				Ipv6CidrBlockAssociations: []types.SecondarySubnetIpv6CidrBlockAssociation{
+					{
+						AssociationId: ptr.String("__AssociationId__"),
+						Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+						State:         types.SecondarySubnetCidrBlockAssociationState("associating"),
+						StateReason:   ptr.String("__StateReason__"),
+					},
+					{
+						AssociationId: ptr.String("__AssociationId__"),
+						Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+						State:         types.SecondarySubnetCidrBlockAssociationState("associating"),
+						StateReason:   ptr.String("__StateReason__"),
+					},
+				},
 			},
 			{
 				SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
@@ -52924,6 +54754,20 @@ func TestCheckResponseSnapshot_DescribeSecondarySubnets(t *testing.T) {
 					{
 						Key:   ptr.String("__Key__"),
 						Value: ptr.String("__Value__"),
+					},
+				},
+				Ipv6CidrBlockAssociations: []types.SecondarySubnetIpv6CidrBlockAssociation{
+					{
+						AssociationId: ptr.String("__AssociationId__"),
+						Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+						State:         types.SecondarySubnetCidrBlockAssociationState("associating"),
+						StateReason:   ptr.String("__StateReason__"),
+					},
+					{
+						AssociationId: ptr.String("__AssociationId__"),
+						Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+						State:         types.SecondarySubnetCidrBlockAssociationState("associating"),
+						StateReason:   ptr.String("__StateReason__"),
 					},
 				},
 			},
@@ -60451,6 +62295,764 @@ func TestCheckResponseSnapshot_DescribeVerifiedAccessTrustProviders(t *testing.T
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVerifiedAccessTrustProviders.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(t *testing.T) {
+	want := &DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsOutput{
+		VirtualEdgeNetworkGatewayAllowedAdvertisements: []types.VirtualEdgeNetworkGatewayAllowedAdvertisement{
+			{
+				VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+				IpamPoolId:                  ptr.String("__IpamPoolId__"),
+				Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+				OwnerId:                     ptr.String("__OwnerId__"),
+				State:                       types.VirtualEdgeNetworkGatewayAllowedAdvertisementState("create-in-progress"),
+				StateReason:                 ptr.String("__StateReason__"),
+				Types: []types.VirtualEdgeNetworkGatewayAllowedAdvertisementType{
+					types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+					types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+				},
+			},
+			{
+				VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+				IpamPoolId:                  ptr.String("__IpamPoolId__"),
+				Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+				OwnerId:                     ptr.String("__OwnerId__"),
+				State:                       types.VirtualEdgeNetworkGatewayAllowedAdvertisementState("create-in-progress"),
+				StateReason:                 ptr.String("__StateReason__"),
+				Types: []types.VirtualEdgeNetworkGatewayAllowedAdvertisementType{
+					types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+					types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(context.Background(), &DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(t *testing.T) {
+	want := &DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsOutput{
+		VirtualEdgeNetworkGatewayRouteTableAssociations: []types.VirtualEdgeNetworkGatewayRouteTableAssociation{
+			{
+				VirtualEdgeNetworkGatewayRouteTableAssociationId:  ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationId__"),
+				VirtualEdgeNetworkGatewayRouteTableAssociationArn: ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationArn__"),
+				VirtualEdgeNetworkGatewayRouteTableId:             ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				SecondarySubnetId:                                 ptr.String("__SecondarySubnetId__"),
+				OwnerId:                                           ptr.String("__OwnerId__"),
+				AvailabilityZoneId:                                ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:                                  ptr.String("__AvailabilityZone__"),
+				BgpOptions: &types.VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions{
+					RoutePropagationEnabled: ptr.Bool(true),
+					RouteFilter: &types.VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter{
+						MaxPrefixLength: ptr.Int32(1),
+					},
+				},
+				State:       types.VirtualEdgeNetworkGatewayRouteTableAssociationState("create-in-progress"),
+				StateReason: ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				VirtualEdgeNetworkGatewayRouteTableAssociationId:  ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationId__"),
+				VirtualEdgeNetworkGatewayRouteTableAssociationArn: ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationArn__"),
+				VirtualEdgeNetworkGatewayRouteTableId:             ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				SecondarySubnetId:                                 ptr.String("__SecondarySubnetId__"),
+				OwnerId:                                           ptr.String("__OwnerId__"),
+				AvailabilityZoneId:                                ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:                                  ptr.String("__AvailabilityZone__"),
+				BgpOptions: &types.VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptions{
+					RoutePropagationEnabled: ptr.Bool(true),
+					RouteFilter: &types.VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilter{
+						MaxPrefixLength: ptr.Int32(1),
+					},
+				},
+				State:       types.VirtualEdgeNetworkGatewayRouteTableAssociationState("create-in-progress"),
+				StateReason: ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualEdgeNetworkGatewayRouteTableAssociations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(context.Background(), &DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput{
+		VirtualEdgeNetworkGatewayRouteTableAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVirtualEdgeNetworkGatewayRouteTableAssociations.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableFib(t *testing.T) {
+	want := &DescribeVirtualEdgeNetworkGatewayRouteTableFibOutput{
+		VirtualEdgeNetworkGatewayRoutes: []types.VirtualEdgeNetworkGatewayRouteFibEntry{
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				Mtu: ptr.Int32(1),
+			},
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				Mtu: ptr.Int32(1),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualEdgeNetworkGatewayRouteTableFib.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableFib(context.Background(), &DescribeVirtualEdgeNetworkGatewayRouteTableFibInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVirtualEdgeNetworkGatewayRouteTableFib.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableRib(t *testing.T) {
+	want := &DescribeVirtualEdgeNetworkGatewayRouteTableRibOutput{
+		VirtualEdgeNetworkGatewayRoutes: []types.VirtualEdgeNetworkGatewayRouteRibEntry{
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				AnnouncementTarget: types.VirtualEdgeNetworkGatewayRouteAnnouncementTarget("local"),
+				BorderScope:        types.VirtualEdgeNetworkGatewayRouteBorderScope("region"),
+				InternetScope:      types.VirtualEdgeNetworkGatewayRouteInternetScope("city"),
+				PrependCount:       ptr.Int32(1),
+				RoutePreference:    ptr.Int32(1),
+				Origin:             types.VirtualEdgeNetworkGatewayRouteOrigin("create-virtual-edge-network-gateway-route"),
+				Status:             types.VirtualEdgeNetworkGatewayRouteStatus("active"),
+				AsPathLength:       ptr.Int32(1),
+				Med:                ptr.Int32(1),
+				LocalPref:          ptr.Int32(1),
+				Mtu:                ptr.Int32(1),
+				Filtered:           ptr.Bool(true),
+				FilteredReason:     types.VirtualEdgeNetworkGatewayRouteFilteredReason("route-propagation-disabled"),
+			},
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				AnnouncementTarget: types.VirtualEdgeNetworkGatewayRouteAnnouncementTarget("local"),
+				BorderScope:        types.VirtualEdgeNetworkGatewayRouteBorderScope("region"),
+				InternetScope:      types.VirtualEdgeNetworkGatewayRouteInternetScope("city"),
+				PrependCount:       ptr.Int32(1),
+				RoutePreference:    ptr.Int32(1),
+				Origin:             types.VirtualEdgeNetworkGatewayRouteOrigin("create-virtual-edge-network-gateway-route"),
+				Status:             types.VirtualEdgeNetworkGatewayRouteStatus("active"),
+				AsPathLength:       ptr.Int32(1),
+				Med:                ptr.Int32(1),
+				LocalPref:          ptr.Int32(1),
+				Mtu:                ptr.Int32(1),
+				Filtered:           ptr.Bool(true),
+				FilteredReason:     types.VirtualEdgeNetworkGatewayRouteFilteredReason("route-propagation-disabled"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualEdgeNetworkGatewayRouteTableRib.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableRib(context.Background(), &DescribeVirtualEdgeNetworkGatewayRouteTableRibInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVirtualEdgeNetworkGatewayRouteTableRib.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTables(t *testing.T) {
+	want := &DescribeVirtualEdgeNetworkGatewayRouteTablesOutput{
+		VirtualEdgeNetworkGatewayRouteTables: []types.VirtualEdgeNetworkGatewayRouteTable{
+			{
+				VirtualEdgeNetworkGatewayRouteTableId:  ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				VirtualEdgeNetworkGatewayRouteTableArn: ptr.String("__VirtualEdgeNetworkGatewayRouteTableArn__"),
+				VirtualEdgeNetworkGatewayId:            ptr.String("__VirtualEdgeNetworkGatewayId__"),
+				OwnerId:                                ptr.String("__OwnerId__"),
+				AddressType:                            types.VirtualEdgeNetworkGatewayRouteTableAddressType("ipv4"),
+				AvailabilityZoneId:                     ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:                       ptr.String("__AvailabilityZone__"),
+				State:                                  types.VirtualEdgeNetworkGatewayRouteTableState("create-in-progress"),
+				StateReason:                            ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				VirtualEdgeNetworkGatewayRouteTableId:  ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				VirtualEdgeNetworkGatewayRouteTableArn: ptr.String("__VirtualEdgeNetworkGatewayRouteTableArn__"),
+				VirtualEdgeNetworkGatewayId:            ptr.String("__VirtualEdgeNetworkGatewayId__"),
+				OwnerId:                                ptr.String("__OwnerId__"),
+				AddressType:                            types.VirtualEdgeNetworkGatewayRouteTableAddressType("ipv4"),
+				AvailabilityZoneId:                     ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:                       ptr.String("__AvailabilityZone__"),
+				State:                                  types.VirtualEdgeNetworkGatewayRouteTableState("create-in-progress"),
+				StateReason:                            ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualEdgeNetworkGatewayRouteTables.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTables(context.Background(), &DescribeVirtualEdgeNetworkGatewayRouteTablesInput{
+		VirtualEdgeNetworkGatewayRouteTableIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVirtualEdgeNetworkGatewayRouteTables.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	want := &DescribeVirtualEdgeNetworkGatewayRoutesOutput{
+		VirtualEdgeNetworkGatewayRoutes: []types.VirtualEdgeNetworkGatewayRoute{
+			{
+				VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				Ipv4DestinationCidrBlock:              ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock:              ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:                            types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+				Mtu:             ptr.Int32(1),
+				OwnerId:         ptr.String("__OwnerId__"),
+			},
+			{
+				VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+				Ipv4DestinationCidrBlock:              ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock:              ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:                            types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTarget{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+				Mtu:             ptr.Int32(1),
+				OwnerId:         ptr.String("__OwnerId__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualEdgeNetworkGatewayRoutes.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeVirtualEdgeNetworkGatewayRoutes(context.Background(), &DescribeVirtualEdgeNetworkGatewayRoutesInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVirtualEdgeNetworkGatewayRoutes.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeVirtualEdgeNetworkGateways(t *testing.T) {
+	want := &DescribeVirtualEdgeNetworkGatewaysOutput{
+		VirtualEdgeNetworkGateways: []types.VirtualEdgeNetworkGateway{
+			{
+				VirtualEdgeNetworkGatewayId:  ptr.String("__VirtualEdgeNetworkGatewayId__"),
+				VirtualEdgeNetworkGatewayArn: ptr.String("__VirtualEdgeNetworkGatewayArn__"),
+				OwnerId:                      ptr.String("__OwnerId__"),
+				SecondaryNetworkId:           ptr.String("__SecondaryNetworkId__"),
+				AvailabilityZoneId:           ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:             ptr.String("__AvailabilityZone__"),
+				State:                        types.VirtualEdgeNetworkGatewayState("create-in-progress"),
+				StateReason:                  ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				VirtualEdgeNetworkGatewayId:  ptr.String("__VirtualEdgeNetworkGatewayId__"),
+				VirtualEdgeNetworkGatewayArn: ptr.String("__VirtualEdgeNetworkGatewayArn__"),
+				OwnerId:                      ptr.String("__OwnerId__"),
+				SecondaryNetworkId:           ptr.String("__SecondaryNetworkId__"),
+				AvailabilityZoneId:           ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:             ptr.String("__AvailabilityZone__"),
+				State:                        types.VirtualEdgeNetworkGatewayState("create-in-progress"),
+				StateReason:                  ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualEdgeNetworkGateways.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeVirtualEdgeNetworkGateways(context.Background(), &DescribeVirtualEdgeNetworkGatewaysInput{
+		VirtualEdgeNetworkGatewayIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVirtualEdgeNetworkGateways.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeVirtualEdgeNetworkRouteServerPeers(t *testing.T) {
+	want := &DescribeVirtualEdgeNetworkRouteServerPeersOutput{
+		VirtualEdgeNetworkRouteServerPeers: []types.VirtualEdgeNetworkRouteServerPeer{
+			{
+				VirtualEdgeNetworkRouteServerPeerId:  ptr.String("__VirtualEdgeNetworkRouteServerPeerId__"),
+				VirtualEdgeNetworkRouteServerPeerArn: ptr.String("__VirtualEdgeNetworkRouteServerPeerArn__"),
+				SecondarySubnetId:                    ptr.String("__SecondarySubnetId__"),
+				OwnerId:                              ptr.String("__OwnerId__"),
+				AvailabilityZoneId:                   ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:                     ptr.String("__AvailabilityZone__"),
+				AmazonSideAsn:                        ptr.Int64(1),
+				Ipv4PeerAddressRange:                 ptr.String("__Ipv4PeerAddressRange__"),
+				Ipv6PeerAddressRange:                 ptr.String("__Ipv6PeerAddressRange__"),
+				BgpOptions: &types.VirtualEdgeNetworkRouteServerPeerBgpOptions{
+					PeerAsn:               ptr.Int64(1),
+					PeerLivenessDetection: types.VirtualEdgeNetworkRouteServerPeerLivenessDetection("bgp-keepalive"),
+					BfdConfiguration: &types.VirtualEdgeNetworkRouteServerPeerBfdConfiguration{
+						Duration:   ptr.Int32(1),
+						Multiplier: ptr.Int32(1),
+					},
+				},
+				State:       types.VirtualEdgeNetworkRouteServerPeerState("create-in-progress"),
+				StateReason: ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				RouteServerEndpoint: types.VirtualEdgeNetworkRouteServerPeerEndpoint("endpoint-1"),
+			},
+			{
+				VirtualEdgeNetworkRouteServerPeerId:  ptr.String("__VirtualEdgeNetworkRouteServerPeerId__"),
+				VirtualEdgeNetworkRouteServerPeerArn: ptr.String("__VirtualEdgeNetworkRouteServerPeerArn__"),
+				SecondarySubnetId:                    ptr.String("__SecondarySubnetId__"),
+				OwnerId:                              ptr.String("__OwnerId__"),
+				AvailabilityZoneId:                   ptr.String("__AvailabilityZoneId__"),
+				AvailabilityZone:                     ptr.String("__AvailabilityZone__"),
+				AmazonSideAsn:                        ptr.Int64(1),
+				Ipv4PeerAddressRange:                 ptr.String("__Ipv4PeerAddressRange__"),
+				Ipv6PeerAddressRange:                 ptr.String("__Ipv6PeerAddressRange__"),
+				BgpOptions: &types.VirtualEdgeNetworkRouteServerPeerBgpOptions{
+					PeerAsn:               ptr.Int64(1),
+					PeerLivenessDetection: types.VirtualEdgeNetworkRouteServerPeerLivenessDetection("bgp-keepalive"),
+					BfdConfiguration: &types.VirtualEdgeNetworkRouteServerPeerBfdConfiguration{
+						Duration:   ptr.Int32(1),
+						Multiplier: ptr.Int32(1),
+					},
+				},
+				State:       types.VirtualEdgeNetworkRouteServerPeerState("create-in-progress"),
+				StateReason: ptr.String("__StateReason__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				RouteServerEndpoint: types.VirtualEdgeNetworkRouteServerPeerEndpoint("endpoint-1"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeVirtualEdgeNetworkRouteServerPeers.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeVirtualEdgeNetworkRouteServerPeers(context.Background(), &DescribeVirtualEdgeNetworkRouteServerPeersInput{
+		VirtualEdgeNetworkRouteServerPeerIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeVirtualEdgeNetworkRouteServerPeers.response", err)
 	}
 }
 
@@ -70072,6 +72674,17 @@ func TestCheckResponseSnapshot_GetLaunchTemplateData(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6Address{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 				{
 					DeleteOnTermination: ptr.Bool(true),
@@ -70088,6 +72701,17 @@ func TestCheckResponseSnapshot_GetLaunchTemplateData(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6Address{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 			},
 		},
@@ -86544,6 +89168,55 @@ func TestCheckResponseSnapshot_RejectTransitGatewayPeeringAttachment(t *testing.
 	}
 }
 
+func TestCheckResponseSnapshot_RejectTransitGatewaySseConnectAttachment(t *testing.T) {
+	want := &RejectTransitGatewaySseConnectAttachmentOutput{
+		TransitGatewayAttachment: &types.TransitGatewayAttachment{
+			TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+			TransitGatewayId:           ptr.String("__TransitGatewayId__"),
+			TransitGatewayOwnerId:      ptr.String("__TransitGatewayOwnerId__"),
+			ResourceOwnerId:            ptr.String("__ResourceOwnerId__"),
+			ResourceType:               types.TransitGatewayAttachmentResourceType("vpc"),
+			ResourceId:                 ptr.String("__ResourceId__"),
+			State:                      types.TransitGatewayAttachmentState("initiating"),
+			Association: &types.TransitGatewayAttachmentAssociation{
+				TransitGatewayRouteTableId:  ptr.String("__TransitGatewayRouteTableId__"),
+				TransitGatewayPolicyTableId: ptr.String("__TransitGatewayPolicyTableId__"),
+				State:                       types.TransitGatewayAssociationState("associating"),
+			},
+			CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+			NatGatewaySupport: types.TransitGatewayAttachmentNatGatewaySupportState("enabled"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("RejectTransitGatewaySseConnectAttachment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RejectTransitGatewaySseConnectAttachment(context.Background(), &RejectTransitGatewaySseConnectAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RejectTransitGatewaySseConnectAttachment.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_RejectTransitGatewayVpcAttachment(t *testing.T) {
 	want := &RejectTransitGatewayVpcAttachmentOutput{
 		TransitGatewayVpcAttachment: &types.TransitGatewayVpcAttachment{
@@ -90529,6 +93202,7 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 							DeviceIndex:         ptr.Int32(1),
 							Status:              types.AttachmentStatus("attaching"),
 							NetworkCardIndex:    ptr.Int32(1),
+							EnaQueueCount:       ptr.Int32(1),
 						},
 						MacAddress:           ptr.String("__MacAddress__"),
 						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -90546,6 +93220,15 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 						SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 						SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 						InterfaceType:      types.SecondaryInterfaceType("secondary"),
+						Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+						},
+						VlanMode: types.SecondaryInterfaceVlanMode("access"),
 					},
 					{
 						Attachment: &types.InstanceSecondaryInterfaceAttachment{
@@ -90555,6 +93238,7 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 							DeviceIndex:         ptr.Int32(1),
 							Status:              types.AttachmentStatus("attaching"),
 							NetworkCardIndex:    ptr.Int32(1),
+							EnaQueueCount:       ptr.Int32(1),
 						},
 						MacAddress:           ptr.String("__MacAddress__"),
 						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -90572,6 +93256,15 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 						SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 						SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 						InterfaceType:      types.SecondaryInterfaceType("secondary"),
+						Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+						},
+						VlanMode: types.SecondaryInterfaceVlanMode("access"),
 					},
 				},
 				InstanceId: ptr.String("__InstanceId__"),
@@ -91016,6 +93709,7 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 							DeviceIndex:         ptr.Int32(1),
 							Status:              types.AttachmentStatus("attaching"),
 							NetworkCardIndex:    ptr.Int32(1),
+							EnaQueueCount:       ptr.Int32(1),
 						},
 						MacAddress:           ptr.String("__MacAddress__"),
 						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -91033,6 +93727,15 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 						SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 						SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 						InterfaceType:      types.SecondaryInterfaceType("secondary"),
+						Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+						},
+						VlanMode: types.SecondaryInterfaceVlanMode("access"),
 					},
 					{
 						Attachment: &types.InstanceSecondaryInterfaceAttachment{
@@ -91042,6 +93745,7 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 							DeviceIndex:         ptr.Int32(1),
 							Status:              types.AttachmentStatus("attaching"),
 							NetworkCardIndex:    ptr.Int32(1),
+							EnaQueueCount:       ptr.Int32(1),
 						},
 						MacAddress:           ptr.String("__MacAddress__"),
 						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
@@ -91059,6 +93763,15 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 						SecondarySubnetId:  ptr.String("__SecondarySubnetId__"),
 						SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 						InterfaceType:      types.SecondaryInterfaceType("secondary"),
+						Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6Address{
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+							{
+								Ipv6Address: ptr.String("__Ipv6Address__"),
+							},
+						},
+						VlanMode: types.SecondaryInterfaceVlanMode("access"),
 					},
 				},
 				InstanceId: ptr.String("__InstanceId__"),
@@ -91338,9 +94051,20 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 					},
 				},
 				PrivateIpAddressCount: ptr.Int32(1),
-				SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
-				InterfaceType:         types.SecondaryInterfaceType("secondary"),
-				NetworkCardIndex:      ptr.Int32(1),
+				Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6AddressRequest{
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+				},
+				Ipv6AddressCount:  ptr.Int32(1),
+				SecondarySubnetId: ptr.String("__SecondarySubnetId__"),
+				InterfaceType:     types.SecondaryInterfaceType("secondary"),
+				NetworkCardIndex:  ptr.Int32(1),
+				EnaQueueCount:     ptr.Int32(1),
+				VlanMode:          types.SecondaryInterfaceVlanMode("access"),
 			},
 			{
 				DeleteOnTermination: ptr.Bool(true),
@@ -91354,9 +94078,20 @@ func TestCheckResponseSnapshot_RunInstances(t *testing.T) {
 					},
 				},
 				PrivateIpAddressCount: ptr.Int32(1),
-				SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
-				InterfaceType:         types.SecondaryInterfaceType("secondary"),
-				NetworkCardIndex:      ptr.Int32(1),
+				Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6AddressRequest{
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+				},
+				Ipv6AddressCount:  ptr.Int32(1),
+				SecondarySubnetId: ptr.String("__SecondarySubnetId__"),
+				InterfaceType:     types.SecondaryInterfaceType("secondary"),
+				NetworkCardIndex:  ptr.Int32(1),
+				EnaQueueCount:     ptr.Int32(1),
+				VlanMode:          types.SecondaryInterfaceVlanMode("access"),
 			},
 		},
 		DryRun:                            ptr.Bool(true),

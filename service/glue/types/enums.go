@@ -226,6 +226,25 @@ func (BlueprintStatus) Values() []BlueprintStatus {
 	}
 }
 
+type CatalogDiscoveryMode string
+
+// Enum values for CatalogDiscoveryMode
+const (
+	CatalogDiscoveryModeOptedIn  CatalogDiscoveryMode = "OPTED_IN"
+	CatalogDiscoveryModeOptedOut CatalogDiscoveryMode = "OPTED_OUT"
+)
+
+// Values returns all known values for CatalogDiscoveryMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CatalogDiscoveryMode) Values() []CatalogDiscoveryMode {
+	return []CatalogDiscoveryMode{
+		"OPTED_IN",
+		"OPTED_OUT",
+	}
+}
+
 type CatalogEncryptionMode string
 
 // Enum values for CatalogEncryptionMode
@@ -887,6 +906,27 @@ func (CrawlerLineageSettings) Values() []CrawlerLineageSettings {
 	return []CrawlerLineageSettings{
 		"ENABLE",
 		"DISABLE",
+	}
+}
+
+type CrawlerProvisioningStatus string
+
+// Enum values for CrawlerProvisioningStatus
+const (
+	CrawlerProvisioningStatusProvisioning CrawlerProvisioningStatus = "PROVISIONING"
+	CrawlerProvisioningStatusProvisioned  CrawlerProvisioningStatus = "PROVISIONED"
+	CrawlerProvisioningStatusFailed       CrawlerProvisioningStatus = "FAILED"
+)
+
+// Values returns all known values for CrawlerProvisioningStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CrawlerProvisioningStatus) Values() []CrawlerProvisioningStatus {
+	return []CrawlerProvisioningStatus{
+		"PROVISIONING",
+		"PROVISIONED",
+		"FAILED",
 	}
 }
 
@@ -2478,6 +2518,7 @@ const (
 	OAuth2GrantTypeClientCredentials OAuth2GrantType = "CLIENT_CREDENTIALS"
 	OAuth2GrantTypeJwtBearer         OAuth2GrantType = "JWT_BEARER"
 	OAuth2GrantTypeRefreshToken      OAuth2GrantType = "REFRESH_TOKEN"
+	OAuth2GrantTypeTokenExchange     OAuth2GrantType = "TOKEN_EXCHANGE"
 )
 
 // Values returns all known values for OAuth2GrantType. Note that this can be
@@ -2490,6 +2531,7 @@ func (OAuth2GrantType) Values() []OAuth2GrantType {
 		"CLIENT_CREDENTIALS",
 		"JWT_BEARER",
 		"REFRESH_TOKEN",
+		"TOKEN_EXCHANGE",
 	}
 }
 
@@ -3440,6 +3482,25 @@ func (SubObjectSourceType) Values() []SubObjectSourceType {
 	}
 }
 
+type SyncStatus string
+
+// Enum values for SyncStatus
+const (
+	SyncStatusEnabled  SyncStatus = "ENABLED"
+	SyncStatusDisabled SyncStatus = "DISABLED"
+)
+
+// Values returns all known values for SyncStatus. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SyncStatus) Values() []SyncStatus {
+	return []SyncStatus{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
 type TableAttributes string
 
 // Enum values for TableAttributes
@@ -3898,19 +3959,29 @@ type WorkerType string
 
 // Enum values for WorkerType
 const (
-	WorkerTypeStandard WorkerType = "Standard"
-	WorkerTypeG1x      WorkerType = "G.1X"
-	WorkerTypeG2x      WorkerType = "G.2X"
-	WorkerTypeG4x      WorkerType = "G.4X"
-	WorkerTypeG8x      WorkerType = "G.8X"
-	WorkerTypeG025x    WorkerType = "G.025X"
-	WorkerTypeZ2x      WorkerType = "Z.2X"
-	WorkerTypeG12x     WorkerType = "G.12X"
-	WorkerTypeG16x     WorkerType = "G.16X"
-	WorkerTypeR1x      WorkerType = "R.1X"
-	WorkerTypeR2x      WorkerType = "R.2X"
-	WorkerTypeR4x      WorkerType = "R.4X"
-	WorkerTypeR8x      WorkerType = "R.8X"
+	WorkerTypeStandard     WorkerType = "Standard"
+	WorkerTypeG1x          WorkerType = "G.1X"
+	WorkerTypeG2x          WorkerType = "G.2X"
+	WorkerTypeG4x          WorkerType = "G.4X"
+	WorkerTypeG8x          WorkerType = "G.8X"
+	WorkerTypeG025x        WorkerType = "G.025X"
+	WorkerTypeZ2x          WorkerType = "Z.2X"
+	WorkerTypeG12x         WorkerType = "G.12X"
+	WorkerTypeG16x         WorkerType = "G.16X"
+	WorkerTypeR1x          WorkerType = "R.1X"
+	WorkerTypeR2x          WorkerType = "R.2X"
+	WorkerTypeR4x          WorkerType = "R.4X"
+	WorkerTypeR8x          WorkerType = "R.8X"
+	WorkerTypeG1xGraviton  WorkerType = "G.1X.GRAVITON"
+	WorkerTypeG2xGraviton  WorkerType = "G.2X.GRAVITON"
+	WorkerTypeG4xGraviton  WorkerType = "G.4X.GRAVITON"
+	WorkerTypeG8xGraviton  WorkerType = "G.8X.GRAVITON"
+	WorkerTypeG12xGraviton WorkerType = "G.12X.GRAVITON"
+	WorkerTypeG16xGraviton WorkerType = "G.16X.GRAVITON"
+	WorkerTypeR1xGraviton  WorkerType = "R.1X.GRAVITON"
+	WorkerTypeR2xGraviton  WorkerType = "R.2X.GRAVITON"
+	WorkerTypeR4xGraviton  WorkerType = "R.4X.GRAVITON"
+	WorkerTypeR8xGraviton  WorkerType = "R.8X.GRAVITON"
 )
 
 // Values returns all known values for WorkerType. Note that this can be expanded
@@ -3932,6 +4003,16 @@ func (WorkerType) Values() []WorkerType {
 		"R.2X",
 		"R.4X",
 		"R.8X",
+		"G.1X.GRAVITON",
+		"G.2X.GRAVITON",
+		"G.4X.GRAVITON",
+		"G.8X.GRAVITON",
+		"G.12X.GRAVITON",
+		"G.16X.GRAVITON",
+		"R.1X.GRAVITON",
+		"R.2X.GRAVITON",
+		"R.4X.GRAVITON",
+		"R.8X.GRAVITON",
 	}
 }
 

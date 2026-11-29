@@ -450,6 +450,33 @@ func TestCheckRequestSnapshot_DeleteNamespace(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteStorageLensConfiguration(t *testing.T) {
+	input := &DeleteStorageLensConfigurationInput{
+		StorageLensId: ptr.String("__StorageLensId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteStorageLensConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteStorageLensConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteTable(t *testing.T) {
 	input := &DeleteTableInput{
 		TableBucketARN: ptr.String("__TableBucketARN__"),
@@ -700,6 +727,34 @@ func TestCheckRequestSnapshot_DisassociateTableReplication(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetChannel(t *testing.T) {
+	input := &GetChannelInput{
+		TableARN:  ptr.String("__TableARN__"),
+		ChannelId: ptr.String("__ChannelId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetChannel(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetChannel"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetNamespace(t *testing.T) {
 	input := &GetNamespaceInput{
 		TableBucketARN: ptr.String("__TableBucketARN__"),
@@ -724,6 +779,33 @@ func TestCheckRequestSnapshot_GetNamespace(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetNamespace"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetStorageLensConfiguration(t *testing.T) {
+	input := &GetStorageLensConfigurationInput{
+		StorageLensId: ptr.String("__StorageLensId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetStorageLensConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetStorageLensConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1314,6 +1396,33 @@ func TestCheckRequestSnapshot_ListNamespaces(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListStorageLensConfigurations(t *testing.T) {
+	input := &ListStorageLensConfigurationsInput{
+		NextToken: ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListStorageLensConfigurations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListStorageLensConfigurations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListTableBuckets(t *testing.T) {
 	input := &ListTableBucketsInput{
 		Prefix:            ptr.String("__Prefix__"),
@@ -1432,6 +1541,122 @@ func TestCheckRequestSnapshot_ListTagsForResource(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTagsForResource"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_PutRows(t *testing.T) {
+	input := &PutRowsInput{
+		TableARN:          ptr.String("__TableARN__"),
+		ChannelId:         ptr.String("__ChannelId__"),
+		Payload:           []byte("blob"),
+		PayloadFormat:     types.PayloadFormat("JSON"),
+		ChecksumAlgorithm: types.ChecksumAlgorithm("CRC32"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutRows(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutRows"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_PutStorageLensConfiguration(t *testing.T) {
+	input := &PutStorageLensConfigurationInput{
+		StorageLensId: ptr.String("__StorageLensId__"),
+		StorageLensConfiguration: &types.StorageLensConfiguration{
+			Id: ptr.String("__Id__"),
+			AdvancedMetricsCategories: []types.StorageLensMetricsCategoryType{
+				types.StorageLensMetricsCategoryType("ActivityMetrics"),
+				types.StorageLensMetricsCategoryType("ActivityMetrics"),
+			},
+			Include: &types.StorageLensScope{
+				TableBuckets: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Regions: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			Exclude: &types.StorageLensScope{
+				TableBuckets: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Regions: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			DataExport: &types.StorageLensDataExport{
+				CloudWatchMetrics: &types.StorageLensConfigurationItem{
+					IsEnabled: ptr.Bool(true),
+				},
+				S3BucketDestination: &types.S3BucketDestination{
+					Format:              types.StorageLensOutputFormat("CSV"),
+					OutputSchemaVersion: types.StorageLensOutputSchemaVersion("V_1"),
+					AccountId:           ptr.String("__AccountId__"),
+					Arn:                 ptr.String("__Arn__"),
+					Prefix:              ptr.String("__Prefix__"),
+					Encryption: &types.EncryptionConfiguration{
+						SseAlgorithm: types.SSEAlgorithm("AES256"),
+						KmsKeyArn:    ptr.String("__KmsKeyArn__"),
+					},
+				},
+				StorageLensTableDestination: &types.StorageLensTableDestination{
+					IsEnabled: ptr.Bool(true),
+					Encryption: &types.EncryptionConfiguration{
+						SseAlgorithm: types.SSEAlgorithm("AES256"),
+						KmsKeyArn:    ptr.String("__KmsKeyArn__"),
+					},
+				},
+			},
+			IsEnabled: ptr.Bool(true),
+			AwsOrg: &types.StorageLensAwsOrg{
+				Arn: ptr.String("__Arn__"),
+			},
+			StorageLensArn: ptr.String("__StorageLensArn__"),
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutStorageLensConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutStorageLensConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2391,6 +2616,33 @@ func TestUpdateRequestSnapshot_DeleteNamespace(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteStorageLensConfiguration(t *testing.T) {
+	input := &DeleteStorageLensConfigurationInput{
+		StorageLensId: ptr.String("__StorageLensId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteStorageLensConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteStorageLensConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteTable(t *testing.T) {
 	input := &DeleteTableInput{
 		TableBucketARN: ptr.String("__TableBucketARN__"),
@@ -2641,6 +2893,34 @@ func TestUpdateRequestSnapshot_DisassociateTableReplication(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetChannel(t *testing.T) {
+	input := &GetChannelInput{
+		TableARN:  ptr.String("__TableARN__"),
+		ChannelId: ptr.String("__ChannelId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetChannel(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetChannel"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetNamespace(t *testing.T) {
 	input := &GetNamespaceInput{
 		TableBucketARN: ptr.String("__TableBucketARN__"),
@@ -2665,6 +2945,33 @@ func TestUpdateRequestSnapshot_GetNamespace(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetNamespace"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetStorageLensConfiguration(t *testing.T) {
+	input := &GetStorageLensConfigurationInput{
+		StorageLensId: ptr.String("__StorageLensId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetStorageLensConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetStorageLensConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3255,6 +3562,33 @@ func TestUpdateRequestSnapshot_ListNamespaces(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListStorageLensConfigurations(t *testing.T) {
+	input := &ListStorageLensConfigurationsInput{
+		NextToken: ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListStorageLensConfigurations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListStorageLensConfigurations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListTableBuckets(t *testing.T) {
 	input := &ListTableBucketsInput{
 		Prefix:            ptr.String("__Prefix__"),
@@ -3373,6 +3707,122 @@ func TestUpdateRequestSnapshot_ListTagsForResource(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTagsForResource"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_PutRows(t *testing.T) {
+	input := &PutRowsInput{
+		TableARN:          ptr.String("__TableARN__"),
+		ChannelId:         ptr.String("__ChannelId__"),
+		Payload:           []byte("blob"),
+		PayloadFormat:     types.PayloadFormat("JSON"),
+		ChecksumAlgorithm: types.ChecksumAlgorithm("CRC32"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutRows(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutRows"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_PutStorageLensConfiguration(t *testing.T) {
+	input := &PutStorageLensConfigurationInput{
+		StorageLensId: ptr.String("__StorageLensId__"),
+		StorageLensConfiguration: &types.StorageLensConfiguration{
+			Id: ptr.String("__Id__"),
+			AdvancedMetricsCategories: []types.StorageLensMetricsCategoryType{
+				types.StorageLensMetricsCategoryType("ActivityMetrics"),
+				types.StorageLensMetricsCategoryType("ActivityMetrics"),
+			},
+			Include: &types.StorageLensScope{
+				TableBuckets: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Regions: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			Exclude: &types.StorageLensScope{
+				TableBuckets: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Regions: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			DataExport: &types.StorageLensDataExport{
+				CloudWatchMetrics: &types.StorageLensConfigurationItem{
+					IsEnabled: ptr.Bool(true),
+				},
+				S3BucketDestination: &types.S3BucketDestination{
+					Format:              types.StorageLensOutputFormat("CSV"),
+					OutputSchemaVersion: types.StorageLensOutputSchemaVersion("V_1"),
+					AccountId:           ptr.String("__AccountId__"),
+					Arn:                 ptr.String("__Arn__"),
+					Prefix:              ptr.String("__Prefix__"),
+					Encryption: &types.EncryptionConfiguration{
+						SseAlgorithm: types.SSEAlgorithm("AES256"),
+						KmsKeyArn:    ptr.String("__KmsKeyArn__"),
+					},
+				},
+				StorageLensTableDestination: &types.StorageLensTableDestination{
+					IsEnabled: ptr.Bool(true),
+					Encryption: &types.EncryptionConfiguration{
+						SseAlgorithm: types.SSEAlgorithm("AES256"),
+						KmsKeyArn:    ptr.String("__KmsKeyArn__"),
+					},
+				},
+			},
+			IsEnabled: ptr.Bool(true),
+			AwsOrg: &types.StorageLensAwsOrg{
+				Arn: ptr.String("__Arn__"),
+			},
+			StorageLensArn: ptr.String("__StorageLensArn__"),
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutStorageLensConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutStorageLensConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }

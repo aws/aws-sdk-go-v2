@@ -122,6 +122,18 @@ func TestCheckSnapshot_DeleteNamespace(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteStorageLensConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteStorageLensConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteStorageLensConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteTable(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteTable(context.Background(), nil, func(o *Options) {
@@ -230,11 +242,35 @@ func TestCheckSnapshot_DisassociateTableReplication(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetChannel(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetChannel(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetChannel")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetNamespace(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetNamespace(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetNamespace")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetStorageLensConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetStorageLensConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetStorageLensConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -494,6 +530,18 @@ func TestCheckSnapshot_ListNamespaces(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListStorageLensConfigurations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListStorageLensConfigurations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListStorageLensConfigurations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListTableBuckets(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListTableBuckets(context.Background(), nil, func(o *Options) {
@@ -535,6 +583,30 @@ func TestCheckSnapshot_ListTagsForResource(t *testing.T) {
 	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListTagsForResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutRows(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutRows(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutRows")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutStorageLensConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutStorageLensConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutStorageLensConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -817,6 +889,18 @@ func TestUpdateSnapshot_DeleteNamespace(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteStorageLensConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteStorageLensConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteStorageLensConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteTable(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteTable(context.Background(), nil, func(o *Options) {
@@ -925,11 +1009,35 @@ func TestUpdateSnapshot_DisassociateTableReplication(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetChannel(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetChannel(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetChannel")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetNamespace(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetNamespace(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetNamespace")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetStorageLensConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetStorageLensConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetStorageLensConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1189,6 +1297,18 @@ func TestUpdateSnapshot_ListNamespaces(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListStorageLensConfigurations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListStorageLensConfigurations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListStorageLensConfigurations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListTableBuckets(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListTableBuckets(context.Background(), nil, func(o *Options) {
@@ -1230,6 +1350,30 @@ func TestUpdateSnapshot_ListTagsForResource(t *testing.T) {
 	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListTagsForResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutRows(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutRows(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutRows")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutStorageLensConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutStorageLensConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutStorageLensConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

@@ -1,0 +1,5 @@
+POST /appliances/appliance
+
+Content-Type: application/json
+
+{"ApplianceIamRoleArn":"__ApplianceIamRoleArn__","ApplianceName":"__ApplianceName__","ClientToken":"__ClientToken__","EnvironmentType":"EC2","NetworkConfiguration":{"DnsServers":["__Member__","__Member__"],"DomainName":"__DomainName__","NtpServers":["__Member__","__Member__"],"SearchDomains":["__Member__","__Member__"],"SubnetGateway":"__SubnetGateway__","SubnetMask":"__SubnetMask__"},"NodeFaultTolerance":1,"Tags":{"key0":"__Value__"}}

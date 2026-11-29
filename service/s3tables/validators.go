@@ -110,6 +110,26 @@ func (m *validateOpDeleteNamespace) HandleInitialize(ctx context.Context, in mid
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteStorageLensConfiguration struct {
+}
+
+func (*validateOpDeleteStorageLensConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteStorageLensConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteStorageLensConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteStorageLensConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteTableBucketEncryption struct {
 }
 
@@ -290,6 +310,26 @@ func (m *validateOpDisassociateTableReplication) HandleInitialize(ctx context.Co
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetChannel struct {
+}
+
+func (*validateOpGetChannel) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetChannel) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetChannelInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetChannelInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetNamespace struct {
 }
 
@@ -305,6 +345,26 @@ func (m *validateOpGetNamespace) HandleInitialize(ctx context.Context, in middle
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetNamespaceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetStorageLensConfiguration struct {
+}
+
+func (*validateOpGetStorageLensConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetStorageLensConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetStorageLensConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetStorageLensConfigurationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -730,6 +790,46 @@ func (m *validateOpListTagsForResource) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpPutRows struct {
+}
+
+func (*validateOpPutRows) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutRows) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutRowsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutRowsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpPutStorageLensConfiguration struct {
+}
+
+func (*validateOpPutStorageLensConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutStorageLensConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutStorageLensConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutStorageLensConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpPutTableBucketEncryption struct {
 }
 
@@ -1110,6 +1210,10 @@ func addOpDeleteNamespaceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteNamespace{}, middleware.After)
 }
 
+func addOpDeleteStorageLensConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteStorageLensConfiguration{}, middleware.After)
+}
+
 func addOpDeleteTableBucketEncryptionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteTableBucketEncryption{}, middleware.After)
 }
@@ -1146,8 +1250,16 @@ func addOpDisassociateTableReplicationValidationMiddleware(stack *middleware.Sta
 	return stack.Initialize.Add(&validateOpDisassociateTableReplication{}, middleware.After)
 }
 
+func addOpGetChannelValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetChannel{}, middleware.After)
+}
+
 func addOpGetNamespaceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetNamespace{}, middleware.After)
+}
+
+func addOpGetStorageLensConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetStorageLensConfiguration{}, middleware.After)
 }
 
 func addOpGetTableBucketEncryptionValidationMiddleware(stack *middleware.Stack) error {
@@ -1232,6 +1344,14 @@ func addOpListTablesValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpListTagsForResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListTagsForResource{}, middleware.After)
+}
+
+func addOpPutRowsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutRows{}, middleware.After)
+}
+
+func addOpPutStorageLensConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutStorageLensConfiguration{}, middleware.After)
 }
 
 func addOpPutTableBucketEncryptionValidationMiddleware(stack *middleware.Stack) error {
@@ -1663,6 +1783,35 @@ func validateReplicationDestinations(v []types.ReplicationDestination) error {
 	}
 }
 
+func validateS3BucketDestination(v *types.S3BucketDestination) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "S3BucketDestination"}
+	if len(v.Format) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Format"))
+	}
+	if len(v.OutputSchemaVersion) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("OutputSchemaVersion"))
+	}
+	if v.AccountId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AccountId"))
+	}
+	if v.Arn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
+	}
+	if v.Encryption != nil {
+		if err := validateEncryptionConfiguration(v.Encryption); err != nil {
+			invalidParams.AddNested("Encryption", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateSchemaField(v *types.SchemaField) error {
 	if v == nil {
 		return nil
@@ -1765,6 +1914,94 @@ func validateStorageClassConfiguration(v *types.StorageClassConfiguration) error
 	invalidParams := smithy.InvalidParamsError{Context: "StorageClassConfiguration"}
 	if len(v.StorageClass) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("StorageClass"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateStorageLensConfiguration(v *types.StorageLensConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StorageLensConfiguration"}
+	if v.Id == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Id"))
+	}
+	if v.AdvancedMetricsCategories == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AdvancedMetricsCategories"))
+	}
+	if v.DataExport != nil {
+		if err := validateStorageLensDataExport(v.DataExport); err != nil {
+			invalidParams.AddNested("DataExport", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.IsEnabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IsEnabled"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateStorageLensConfigurationItem(v *types.StorageLensConfigurationItem) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StorageLensConfigurationItem"}
+	if v.IsEnabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IsEnabled"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateStorageLensDataExport(v *types.StorageLensDataExport) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StorageLensDataExport"}
+	if v.CloudWatchMetrics != nil {
+		if err := validateStorageLensConfigurationItem(v.CloudWatchMetrics); err != nil {
+			invalidParams.AddNested("CloudWatchMetrics", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.S3BucketDestination != nil {
+		if err := validateS3BucketDestination(v.S3BucketDestination); err != nil {
+			invalidParams.AddNested("S3BucketDestination", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.StorageLensTableDestination != nil {
+		if err := validateStorageLensTableDestination(v.StorageLensTableDestination); err != nil {
+			invalidParams.AddNested("StorageLensTableDestination", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateStorageLensTableDestination(v *types.StorageLensTableDestination) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StorageLensTableDestination"}
+	if v.IsEnabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("IsEnabled"))
+	}
+	if v.Encryption != nil {
+		if err := validateEncryptionConfiguration(v.Encryption); err != nil {
+			invalidParams.AddNested("Encryption", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2059,6 +2296,21 @@ func validateOpDeleteNamespaceInput(v *DeleteNamespaceInput) error {
 	}
 }
 
+func validateOpDeleteStorageLensConfigurationInput(v *DeleteStorageLensConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteStorageLensConfigurationInput"}
+	if v.StorageLensId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StorageLensId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteTableBucketEncryptionInput(v *DeleteTableBucketEncryptionInput) error {
 	if v == nil {
 		return nil
@@ -2209,6 +2461,21 @@ func validateOpDisassociateTableReplicationInput(v *DisassociateTableReplication
 	}
 }
 
+func validateOpGetChannelInput(v *GetChannelInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetChannelInput"}
+	if v.TableARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TableARN"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetNamespaceInput(v *GetNamespaceInput) error {
 	if v == nil {
 		return nil
@@ -2219,6 +2486,21 @@ func validateOpGetNamespaceInput(v *GetNamespaceInput) error {
 	}
 	if v.Namespace == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Namespace"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetStorageLensConfigurationInput(v *GetStorageLensConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetStorageLensConfigurationInput"}
+	if v.StorageLensId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StorageLensId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2570,6 +2852,49 @@ func validateOpListTagsForResourceInput(v *ListTagsForResourceInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ListTagsForResourceInput"}
 	if v.ResourceArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpPutRowsInput(v *PutRowsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutRowsInput"}
+	if v.TableARN == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TableARN"))
+	}
+	if v.Payload == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Payload"))
+	}
+	if len(v.PayloadFormat) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("PayloadFormat"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpPutStorageLensConfigurationInput(v *PutStorageLensConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutStorageLensConfigurationInput"}
+	if v.StorageLensId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StorageLensId"))
+	}
+	if v.StorageLensConfiguration == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StorageLensConfiguration"))
+	} else if v.StorageLensConfiguration != nil {
+		if err := validateStorageLensConfiguration(v.StorageLensConfiguration); err != nil {
+			invalidParams.AddNested("StorageLensConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

@@ -9,6 +9,118 @@ import (
 	"time"
 )
 
+// The accounts to collect from, selected by account ID, by organizational unit,
+// or both. When Mode is INCLUDE or EXCLUDE, AccountIds or OrganizationalUnitIds
+// must list at least one ID. An empty list counts as absent.
+type AccountScope struct {
+
+	// How AccountIds and OrganizationalUnitIds are applied.
+	//
+	// This member is required.
+	Mode AccountScopeMode
+
+	// The accounts to include or exclude.
+	AccountIds []string
+
+	// The organizational units to include or exclude.
+	OrganizationalUnitIds []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AccountScope) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccountScope)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccountScope) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountIds != nil {
+		serializeAccountIdList(s, schemas.AccountScope_AccountIds, v.AccountIds)
+	}
+	if v.Mode != "" {
+		s.WriteString(schemas.AccountScope_Mode, string(v.Mode))
+	}
+	if v.OrganizationalUnitIds != nil {
+		serializeOrganizationalUnitIdList(s, schemas.AccountScope_OrganizationalUnitIds, v.OrganizationalUnitIds)
+	}
+}
+func (v *AccountScope) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccountScope, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccountScope_AccountIds:
+			return deserializeAccountIdList(d, schemas.AccountScope_AccountIds, &v.AccountIds)
+		case schemas.AccountScope_Mode:
+			var ev string
+			if err := d.ReadString(schemas.AccountScope_Mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = AccountScopeMode(ev)
+			return nil
+		case schemas.AccountScope_OrganizationalUnitIds:
+			return deserializeOrganizationalUnitIdList(d, schemas.AccountScope_OrganizationalUnitIds, &v.OrganizationalUnitIds)
+		}
+		return nil
+	})
+}
+
+// An ACM certificate ARN, and which of its certificates to match. An ACM
+// certificate holds one certificate at a time, and a renewal or reimport replaces
+// it.
+//
+//   - CURRENT matches the certificate it holds now. This is the one
+//     ListInventoryRelatedResources reports with AssociationStatus CURRENT.
+//   - ANY matches every certificate it has held, including the current one.
+//
+// Both reflect the inventory as of its last update of each certificate. An ARN
+// the inventory has not collected matches nothing.
+type AcmCertificateArnPredicate struct {
+
+	// Which of the ACM certificate's certificates to match.
+	//
+	// This member is required.
+	Match AcmCertificateArnMatch
+
+	// The ARN of the ACM certificate.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AcmCertificateArnPredicate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcmCertificateArnPredicate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcmCertificateArnPredicate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Match != "" {
+		s.WriteString(schemas.AcmCertificateArnPredicate_Match, string(v.Match))
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.AcmCertificateArnPredicate_Value, *v.Value)
+	}
+}
+func (v *AcmCertificateArnPredicate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcmCertificateArnPredicate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcmCertificateArnPredicate_Match:
+			var ev string
+			if err := d.ReadString(schemas.AcmCertificateArnPredicate_Match, &ev); err != nil {
+				return err
+			}
+			v.Match = AcmCertificateArnMatch(ev)
+			return nil
+		case schemas.AcmCertificateArnPredicate_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.AcmCertificateArnPredicate_Value, v.Value)
+		}
+		return nil
+	})
+}
+
 // Contains ACM-specific metadata about a certificate.
 type AcmCertificateMetadata struct {
 
@@ -499,6 +611,59 @@ func (v *AcmCertificateMetadataFilterMemberValidationMethod) Deserialize(d smith
 	}
 	v.Value = ValidationMethod(s)
 	return nil
+}
+
+// The certificate options a member operation can set: the Export and
+// ValidationMethod options of the ACM CertificateOptions type. The ACM certificate
+// transparency logging preference is not included. For details, see
+// CertificateOptions in the AWS Certificate Manager API Reference.
+type AcmCertificateOptions struct {
+
+	// Whether the certificate can be exported. ACM decides whether this value can
+	// change. For details, see CertificateOptions in the AWS Certificate Manager API
+	// Reference.
+	Export AcmCertificateExport
+
+	// How ACM validates that the certificate's owner controls its domains.
+	ValidationMethod AcmValidationMethod
+
+	noSmithyDocumentSerde
+}
+
+func (v *AcmCertificateOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcmCertificateOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcmCertificateOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Export != "" {
+		s.WriteString(schemas.AcmCertificateOptions_Export, string(v.Export))
+	}
+	if v.ValidationMethod != "" {
+		s.WriteString(schemas.AcmCertificateOptions_ValidationMethod, string(v.ValidationMethod))
+	}
+}
+func (v *AcmCertificateOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcmCertificateOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcmCertificateOptions_Export:
+			var ev string
+			if err := d.ReadString(schemas.AcmCertificateOptions_Export, &ev); err != nil {
+				return err
+			}
+			v.Export = AcmCertificateExport(ev)
+			return nil
+		case schemas.AcmCertificateOptions_ValidationMethod:
+			var ev string
+			if err := d.ReadString(schemas.AcmCertificateOptions_ValidationMethod, &ev); err != nil {
+				return err
+			}
+			v.ValidationMethod = AcmValidationMethod(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // Contains detailed information about an ACME account.
@@ -1319,6 +1484,571 @@ func (v *AcmeExternalAccountBindingSummary) Deserialize(d smithy.ShapeDeserializ
 		}
 		return nil
 	})
+}
+
+// What DescribeCertificate in AWS Certificate Manager (ACM) reported for an ACM
+// certificate when the inventory read it. Members keep the names ACM uses in
+// CertificateDetail. A member is absent when ACM did not report it in that read.
+//
+// Three members are named UpdatedAt. This structure's UpdatedAt is when the
+// inventory read it. RenewalSummary.UpdatedAt and UpdateSummary.UpdatedAt are the
+// times ACM reports for the renewal and the update.
+type AcmMetadataCertificate struct {
+
+	// When the inventory last read this from ACM, in UTC. This is the inventory's
+	// time, not a time ACM reports. The UpdatedAt members of RenewalSummary and
+	// UpdateSummary are times ACM reports.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The ACME account that requested the certificate, when ACM issued it through
+	// ACME. Absent otherwise.
+	AcmeAccountId *string
+
+	// The ACME endpoint ARN the certificate was issued through, when ACM issued it
+	// through ACME. Absent otherwise.
+	AcmeEndpointArn *string
+
+	// ACM CertificateAuthorityArn: the AWS Private Certificate Authority (AWS Private
+	// CA) certificate authority that issued the certificate. Present only when Type is
+	// PRIVATE.
+	CertificateAuthorityArn *string
+
+	// ACM CertificateKeyPairOrigin: where the certificate's key pair came from.
+	CertificateKeyPairOrigin AcmCertificateKeyPairOrigin
+
+	// ACM CreatedAt: when the certificate was requested from ACM. Absent when ACM did
+	// not return it.
+	CreatedAt *time.Time
+
+	// ACM DomainName: the certificate's primary domain name.
+	DomainName *string
+
+	// ACM ImportedAt: when the certificate was imported. Present only when Type is
+	// IMPORTED.
+	ImportedAt *time.Time
+
+	// The number of AWS resources in the InUseBy list in ACM for this certificate,
+	// when the inventory last read it (see UpdatedAt). For the resources the inventory
+	// observed, use ListInventoryUsages. The two can differ.
+	InUseByCount *int64
+
+	// ACM IssuedAt: when ACM issued the certificate. Present only when Type is
+	// AMAZON_ISSUED.
+	IssuedAt *time.Time
+
+	// ACM ManagedBy: the service that manages the certificate. Absent when no service
+	// manages it.
+	ManagedBy AcmCertificateManagedBy
+
+	// ACM NotAfter: the end of the validity period of the certificate the ACM
+	// certificate holds.
+	NotAfter *time.Time
+
+	// ACM Options: the export and validation options.
+	Options *AcmMetadataCertificateOptions
+
+	// ACM RenewalEligibility: whether ACM can renew the certificate.
+	RenewalEligibility AcmRenewalEligibility
+
+	// ACM RenewalSummary, without its domain validation details. Present only when
+	// ACM reports a renewal.
+	RenewalSummary *AcmRenewalSummary
+
+	// ACM RevocationReason. Present only when Status is REVOKED.
+	RevocationReason AcmMetadataRevocationReason
+
+	// ACM RevokedAt: when the certificate was revoked. Present only when Status is
+	// REVOKED.
+	RevokedAt *time.Time
+
+	// ACM Serial: the serial number of the certificate the ACM certificate holds.
+	Serial *string
+
+	// ACM Status: where the certificate is in its lifecycle. Some values might never
+	// appear here, because the inventory records only the certificates it tracks.
+	Status AcmCertificateStatus
+
+	// ACM Type: how ACM holds the certificate.
+	Type AcmCertificateType
+
+	// ACM UpdateSummary, without its domain validation details. It is the last
+	// requested change to the certificate, such as a new validation method. Present
+	// only when ACM reports one.
+	UpdateSummary *AcmUpdateSummary
+
+	noSmithyDocumentSerde
+}
+
+func (v *AcmMetadataCertificate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcmMetadataCertificate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcmMetadataCertificate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AcmeAccountId != nil {
+		s.WriteString(schemas.AcmMetadataCertificate_AcmeAccountId, *v.AcmeAccountId)
+	}
+	if v.AcmeEndpointArn != nil {
+		s.WriteString(schemas.AcmMetadataCertificate_AcmeEndpointArn, *v.AcmeEndpointArn)
+	}
+	if v.CertificateAuthorityArn != nil {
+		s.WriteString(schemas.AcmMetadataCertificate_CertificateAuthorityArn, *v.CertificateAuthorityArn)
+	}
+	if v.CertificateKeyPairOrigin != "" {
+		s.WriteString(schemas.AcmMetadataCertificate_CertificateKeyPairOrigin, string(v.CertificateKeyPairOrigin))
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.AcmMetadataCertificate_CreatedAt, *v.CreatedAt)
+	}
+	if v.DomainName != nil {
+		s.WriteString(schemas.AcmMetadataCertificate_DomainName, *v.DomainName)
+	}
+	if v.ImportedAt != nil {
+		s.WriteTime(schemas.AcmMetadataCertificate_ImportedAt, *v.ImportedAt)
+	}
+	if v.InUseByCount != nil {
+		s.WriteInt64(schemas.AcmMetadataCertificate_InUseByCount, *v.InUseByCount)
+	}
+	if v.IssuedAt != nil {
+		s.WriteTime(schemas.AcmMetadataCertificate_IssuedAt, *v.IssuedAt)
+	}
+	if v.ManagedBy != "" {
+		s.WriteString(schemas.AcmMetadataCertificate_ManagedBy, string(v.ManagedBy))
+	}
+	if v.NotAfter != nil {
+		s.WriteTime(schemas.AcmMetadataCertificate_NotAfter, *v.NotAfter)
+	}
+	if v.Options != nil {
+		s.WriteStruct(schemas.AcmMetadataCertificate_Options)
+		v.Options.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RenewalEligibility != "" {
+		s.WriteString(schemas.AcmMetadataCertificate_RenewalEligibility, string(v.RenewalEligibility))
+	}
+	if v.RenewalSummary != nil {
+		s.WriteStruct(schemas.AcmMetadataCertificate_RenewalSummary)
+		v.RenewalSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RevocationReason != "" {
+		s.WriteString(schemas.AcmMetadataCertificate_RevocationReason, string(v.RevocationReason))
+	}
+	if v.RevokedAt != nil {
+		s.WriteTime(schemas.AcmMetadataCertificate_RevokedAt, *v.RevokedAt)
+	}
+	if v.Serial != nil {
+		s.WriteString(schemas.AcmMetadataCertificate_Serial, *v.Serial)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AcmMetadataCertificate_Status, string(v.Status))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.AcmMetadataCertificate_Type, string(v.Type))
+	}
+	if v.UpdateSummary != nil {
+		s.WriteStruct(schemas.AcmMetadataCertificate_UpdateSummary)
+		v.UpdateSummary.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.AcmMetadataCertificate_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *AcmMetadataCertificate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcmMetadataCertificate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcmMetadataCertificate_AcmeAccountId:
+			v.AcmeAccountId = new(string)
+			return d.ReadString(schemas.AcmMetadataCertificate_AcmeAccountId, v.AcmeAccountId)
+		case schemas.AcmMetadataCertificate_AcmeEndpointArn:
+			v.AcmeEndpointArn = new(string)
+			return d.ReadString(schemas.AcmMetadataCertificate_AcmeEndpointArn, v.AcmeEndpointArn)
+		case schemas.AcmMetadataCertificate_CertificateAuthorityArn:
+			v.CertificateAuthorityArn = new(string)
+			return d.ReadString(schemas.AcmMetadataCertificate_CertificateAuthorityArn, v.CertificateAuthorityArn)
+		case schemas.AcmMetadataCertificate_CertificateKeyPairOrigin:
+			var ev string
+			if err := d.ReadString(schemas.AcmMetadataCertificate_CertificateKeyPairOrigin, &ev); err != nil {
+				return err
+			}
+			v.CertificateKeyPairOrigin = AcmCertificateKeyPairOrigin(ev)
+			return nil
+		case schemas.AcmMetadataCertificate_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.AcmMetadataCertificate_CreatedAt, v.CreatedAt)
+		case schemas.AcmMetadataCertificate_DomainName:
+			v.DomainName = new(string)
+			return d.ReadString(schemas.AcmMetadataCertificate_DomainName, v.DomainName)
+		case schemas.AcmMetadataCertificate_ImportedAt:
+			v.ImportedAt = new(time.Time)
+			return d.ReadTime(schemas.AcmMetadataCertificate_ImportedAt, v.ImportedAt)
+		case schemas.AcmMetadataCertificate_InUseByCount:
+			v.InUseByCount = new(int64)
+			return d.ReadInt64(schemas.AcmMetadataCertificate_InUseByCount, v.InUseByCount)
+		case schemas.AcmMetadataCertificate_IssuedAt:
+			v.IssuedAt = new(time.Time)
+			return d.ReadTime(schemas.AcmMetadataCertificate_IssuedAt, v.IssuedAt)
+		case schemas.AcmMetadataCertificate_ManagedBy:
+			var ev string
+			if err := d.ReadString(schemas.AcmMetadataCertificate_ManagedBy, &ev); err != nil {
+				return err
+			}
+			v.ManagedBy = AcmCertificateManagedBy(ev)
+			return nil
+		case schemas.AcmMetadataCertificate_NotAfter:
+			v.NotAfter = new(time.Time)
+			return d.ReadTime(schemas.AcmMetadataCertificate_NotAfter, v.NotAfter)
+		case schemas.AcmMetadataCertificate_Options:
+			v.Options = &AcmMetadataCertificateOptions{}
+			return v.Options.Deserialize(d)
+		case schemas.AcmMetadataCertificate_RenewalEligibility:
+			var ev string
+			if err := d.ReadString(schemas.AcmMetadataCertificate_RenewalEligibility, &ev); err != nil {
+				return err
+			}
+			v.RenewalEligibility = AcmRenewalEligibility(ev)
+			return nil
+		case schemas.AcmMetadataCertificate_RenewalSummary:
+			v.RenewalSummary = &AcmRenewalSummary{}
+			return v.RenewalSummary.Deserialize(d)
+		case schemas.AcmMetadataCertificate_RevocationReason:
+			var ev string
+			if err := d.ReadString(schemas.AcmMetadataCertificate_RevocationReason, &ev); err != nil {
+				return err
+			}
+			v.RevocationReason = AcmMetadataRevocationReason(ev)
+			return nil
+		case schemas.AcmMetadataCertificate_RevokedAt:
+			v.RevokedAt = new(time.Time)
+			return d.ReadTime(schemas.AcmMetadataCertificate_RevokedAt, v.RevokedAt)
+		case schemas.AcmMetadataCertificate_Serial:
+			v.Serial = new(string)
+			return d.ReadString(schemas.AcmMetadataCertificate_Serial, v.Serial)
+		case schemas.AcmMetadataCertificate_Status:
+			var ev string
+			if err := d.ReadString(schemas.AcmMetadataCertificate_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = AcmCertificateStatus(ev)
+			return nil
+		case schemas.AcmMetadataCertificate_Type:
+			var ev string
+			if err := d.ReadString(schemas.AcmMetadataCertificate_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = AcmCertificateType(ev)
+			return nil
+		case schemas.AcmMetadataCertificate_UpdateSummary:
+			v.UpdateSummary = &AcmUpdateSummary{}
+			return v.UpdateSummary.Deserialize(d)
+		case schemas.AcmMetadataCertificate_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.AcmMetadataCertificate_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// ACM Options: the certificate's export and validation options.
+type AcmMetadataCertificateOptions struct {
+
+	// ACM Export: whether the certificate can be exported.
+	Export AcmMetadataCertificateExport
+
+	// ACM ValidationMethod: how domain ownership is validated.
+	ValidationMethod AcmMetadataValidationMethod
+
+	noSmithyDocumentSerde
+}
+
+func (v *AcmMetadataCertificateOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcmMetadataCertificateOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcmMetadataCertificateOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Export != "" {
+		s.WriteString(schemas.AcmMetadataCertificateOptions_Export, string(v.Export))
+	}
+	if v.ValidationMethod != "" {
+		s.WriteString(schemas.AcmMetadataCertificateOptions_ValidationMethod, string(v.ValidationMethod))
+	}
+}
+func (v *AcmMetadataCertificateOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcmMetadataCertificateOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcmMetadataCertificateOptions_Export:
+			var ev string
+			if err := d.ReadString(schemas.AcmMetadataCertificateOptions_Export, &ev); err != nil {
+				return err
+			}
+			v.Export = AcmMetadataCertificateExport(ev)
+			return nil
+		case schemas.AcmMetadataCertificateOptions_ValidationMethod:
+			var ev string
+			if err := d.ReadString(schemas.AcmMetadataCertificateOptions_ValidationMethod, &ev); err != nil {
+				return err
+			}
+			v.ValidationMethod = AcmMetadataValidationMethod(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// ACM RenewalSummary, without its domain validation details.
+type AcmRenewalSummary struct {
+
+	// ACM RenewalStatus: where the renewal is.
+	//
+	// This member is required.
+	RenewalStatus AcmRenewalStatus
+
+	// ACM UpdatedAt: when the renewal status last changed, as ACM reports it. This is
+	// the time ACM reports, not when the inventory read it.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// ACM RenewalStatusReason: why the renewal failed. Present only when ACM reports
+	// one.
+	RenewalStatusReason AcmFailureReason
+
+	noSmithyDocumentSerde
+}
+
+func (v *AcmRenewalSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcmRenewalSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcmRenewalSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RenewalStatus != "" {
+		s.WriteString(schemas.AcmRenewalSummary_RenewalStatus, string(v.RenewalStatus))
+	}
+	if v.RenewalStatusReason != "" {
+		s.WriteString(schemas.AcmRenewalSummary_RenewalStatusReason, string(v.RenewalStatusReason))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.AcmRenewalSummary_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *AcmRenewalSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcmRenewalSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcmRenewalSummary_RenewalStatus:
+			var ev string
+			if err := d.ReadString(schemas.AcmRenewalSummary_RenewalStatus, &ev); err != nil {
+				return err
+			}
+			v.RenewalStatus = AcmRenewalStatus(ev)
+			return nil
+		case schemas.AcmRenewalSummary_RenewalStatusReason:
+			var ev string
+			if err := d.ReadString(schemas.AcmRenewalSummary_RenewalStatusReason, &ev); err != nil {
+				return err
+			}
+			v.RenewalStatusReason = AcmFailureReason(ev)
+			return nil
+		case schemas.AcmRenewalSummary_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.AcmRenewalSummary_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// ACM UpdateSummary, without its domain validation details.
+type AcmUpdateSummary struct {
+
+	// ACM RequestedAt: when the update was requested.
+	RequestedAt *time.Time
+
+	// ACM Status: where the update is.
+	Status AcmUpdateStatus
+
+	// ACM Type: what the update changes.
+	Type AcmUpdateType
+
+	// ACM UpdatedAt: when the update's status last changed, as ACM reports it. This
+	// is the time ACM reports, not when the inventory read it.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *AcmUpdateSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AcmUpdateSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AcmUpdateSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RequestedAt != nil {
+		s.WriteTime(schemas.AcmUpdateSummary_RequestedAt, *v.RequestedAt)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AcmUpdateSummary_Status, string(v.Status))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.AcmUpdateSummary_Type, string(v.Type))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.AcmUpdateSummary_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *AcmUpdateSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AcmUpdateSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AcmUpdateSummary_RequestedAt:
+			v.RequestedAt = new(time.Time)
+			return d.ReadTime(schemas.AcmUpdateSummary_RequestedAt, v.RequestedAt)
+		case schemas.AcmUpdateSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.AcmUpdateSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = AcmUpdateStatus(ev)
+			return nil
+		case schemas.AcmUpdateSummary_Type:
+			var ev string
+			if err := d.ReadString(schemas.AcmUpdateSummary_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = AcmUpdateType(ev)
+			return nil
+		case schemas.AcmUpdateSummary_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.AcmUpdateSummary_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// What a provider reported about a certificate it keeps renewed.
+type AgentAutomationDetail struct {
+
+	// The ACM certificate ARN the provider keeps renewed.
+	//
+	// This member is required.
+	CertificateArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentAutomationDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentAutomationDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentAutomationDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertificateArn != nil {
+		s.WriteString(schemas.AgentAutomationDetail_CertificateArn, *v.CertificateArn)
+	}
+}
+func (v *AgentAutomationDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentAutomationDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentAutomationDetail_CertificateArn:
+			v.CertificateArn = new(string)
+			return d.ReadString(schemas.AgentAutomationDetail_CertificateArn, v.CertificateArn)
+		}
+		return nil
+	})
+}
+
+// What a provider's discovery scan observed about a served certificate.
+type AgentDiscoveryDetail struct {
+
+	// The TCP or UDP port the certificate was observed on.
+	//
+	// This member is required.
+	Port *int32
+
+	// The Server Name Indication (SNI) server name the certificate was served for,
+	// when the provider reported one.
+	ServerName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AgentDiscoveryDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentDiscoveryDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AgentDiscoveryDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Port != nil {
+		s.WriteInt32(schemas.AgentDiscoveryDetail_Port, *v.Port)
+	}
+	if v.ServerName != nil {
+		s.WriteString(schemas.AgentDiscoveryDetail_ServerName, *v.ServerName)
+	}
+}
+func (v *AgentDiscoveryDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AgentDiscoveryDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AgentDiscoveryDetail_Port:
+			v.Port = new(int32)
+			return d.ReadInt32(schemas.AgentDiscoveryDetail_Port, v.Port)
+		case schemas.AgentDiscoveryDetail_ServerName:
+			v.ServerName = new(string)
+			return d.ReadString(schemas.AgentDiscoveryDetail_ServerName, v.ServerName)
+		}
+		return nil
+	})
+}
+
+// Detail about a usage that a provider reported. Exactly one member is set.
+//
+// The following types satisfy this interface:
+//
+//	AgentUsageDetailMemberAutomation
+//	AgentUsageDetailMemberDiscovery
+type AgentUsageDetail interface {
+	isAgentUsageDetail()
+}
+
+// A usage the provider reported while it renewed one configured certificate.
+type AgentUsageDetailMemberAutomation struct {
+	Value AgentAutomationDetail
+
+	noSmithyDocumentSerde
+}
+
+func (*AgentUsageDetailMemberAutomation) isAgentUsageDetail() {}
+func (v *AgentUsageDetailMemberAutomation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentUsageDetail_Automation)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AgentUsageDetailMemberAutomation) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A usage the provider observed while it scanned a host for served certificates.
+type AgentUsageDetailMemberDiscovery struct {
+	Value AgentDiscoveryDetail
+
+	noSmithyDocumentSerde
+}
+
+func (*AgentUsageDetailMemberDiscovery) isAgentUsageDetail() {}
+func (v *AgentUsageDetailMemberDiscovery) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AgentUsageDetail_Discovery)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *AgentUsageDetailMemberDiscovery) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // Defines the certificate authority to use for an ACME endpoint.
@@ -2804,6 +3534,64 @@ func (v *DnsValidationChallenge) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A domain name and how to match it.
+//
+//   - EQUALS matches the name exactly.
+//   - IN_DOMAIN matches the name and every name under it, at label boundaries.
+//     For example, example.com matches www.example.com but not notexample.com.
+//   - CONTAINS matches every name that contains the value anywhere. For example,
+//     example matches www.example.com and notexample.org.
+//
+// An asterisk is always matched literally. For example, *.example.com does not
+// match www.example.com.
+type DomainPredicate struct {
+
+	// How to match the domain name.
+	//
+	// This member is required.
+	Match DomainMatch
+
+	// The domain name, 1 to 253 characters. For CONTAINS, part of a name, 3 to 253
+	// characters: letters, digits, hyphens, and dots, optionally after a leading *. .
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *DomainPredicate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DomainPredicate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DomainPredicate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Match != "" {
+		s.WriteString(schemas.DomainPredicate_Match, string(v.Match))
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.DomainPredicate_Value, *v.Value)
+	}
+}
+func (v *DomainPredicate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DomainPredicate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DomainPredicate_Match:
+			var ev string
+			if err := d.ReadString(schemas.DomainPredicate_Match, &ev); err != nil {
+				return err
+			}
+			v.Match = DomainMatch(ev)
+			return nil
+		case schemas.DomainPredicate_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.DomainPredicate_Value, v.Value)
+		}
+		return nil
+	})
+}
+
 // Specifies the scope of domain validation.
 type DomainScope struct {
 
@@ -3465,6 +4253,112 @@ func (v *Filters) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Counts of a certificate's open findings by severity.
+type FindingCounts struct {
+
+	// Open findings of critical severity.
+	//
+	// This member is required.
+	Critical *int64
+
+	// Open findings of high severity.
+	//
+	// This member is required.
+	High *int64
+
+	// Open findings of informational severity.
+	//
+	// This member is required.
+	Informational *int64
+
+	// Open findings of low severity.
+	//
+	// This member is required.
+	Low *int64
+
+	// Open findings of medium severity.
+	//
+	// This member is required.
+	Medium *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *FindingCounts) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FindingCounts)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *FindingCounts) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Critical != nil {
+		s.WriteInt64(schemas.FindingCounts_Critical, *v.Critical)
+	}
+	if v.High != nil {
+		s.WriteInt64(schemas.FindingCounts_High, *v.High)
+	}
+	if v.Informational != nil {
+		s.WriteInt64(schemas.FindingCounts_Informational, *v.Informational)
+	}
+	if v.Low != nil {
+		s.WriteInt64(schemas.FindingCounts_Low, *v.Low)
+	}
+	if v.Medium != nil {
+		s.WriteInt64(schemas.FindingCounts_Medium, *v.Medium)
+	}
+}
+func (v *FindingCounts) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.FindingCounts, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.FindingCounts_Critical:
+			v.Critical = new(int64)
+			return d.ReadInt64(schemas.FindingCounts_Critical, v.Critical)
+		case schemas.FindingCounts_High:
+			v.High = new(int64)
+			return d.ReadInt64(schemas.FindingCounts_High, v.High)
+		case schemas.FindingCounts_Informational:
+			v.Informational = new(int64)
+			return d.ReadInt64(schemas.FindingCounts_Informational, v.Informational)
+		case schemas.FindingCounts_Low:
+			v.Low = new(int64)
+			return d.ReadInt64(schemas.FindingCounts_Low, v.Low)
+		case schemas.FindingCounts_Medium:
+			v.Medium = new(int64)
+			return d.ReadInt64(schemas.FindingCounts_Medium, v.Medium)
+		}
+		return nil
+	})
+}
+
+// What a rule evaluated. Exactly one member is set. Members can be added; clients
+// must accept members they do not know.
+//
+// The following types satisfy this interface:
+//
+//	FindingScopeMemberSeries
+type FindingScope interface {
+	isFindingScope()
+}
+
+// The ACM certificate ARN, account, and Region of the series the rule evaluated.
+// A series is the set of certificates that one ACM certificate holds across
+// renewals and reimports.
+type FindingScopeMemberSeries struct {
+	Value SeriesFindingContext
+
+	noSmithyDocumentSerde
+}
+
+func (*FindingScopeMemberSeries) isFindingScope() {}
+func (v *FindingScopeMemberSeries) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.FindingScope_Series)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *FindingScopeMemberSeries) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // Describes an ASN.1 X.400 GeneralName as defined in [RFC 5280]. Only one of the following
 // naming options should be provided.
 //
@@ -3642,6 +4536,2126 @@ func (v *HttpRedirect) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A group in an aggregate result. For EXPIRY_WINDOW, Value is absent, and MinDays
+// and MaxDays bound the window. The expired group has MaxDays -1 and no MinDays.
+// The 91 or more group has MinDays 91 and no MaxDays. For ranked aggregates,
+// MinDays and MaxDays are absent.
+type InventoryAggregateGroup struct {
+
+	// The number of certificates in the group.
+	//
+	// This member is required.
+	Count *int64
+
+	// Inclusive upper bound, in whole days remaining. On the expired EXPIRY_WINDOW
+	// group, it is -1. This means the certificate had already expired: its NotAfter is
+	// before the result's UpdatedAt. That group has no MinDays. -1 is the only
+	// negative value. Absent on the 91 or more group.
+	MaxDays *int32
+
+	// Inclusive lower bound, in whole days remaining. Absent on the expired
+	// EXPIRY_WINDOW group, which has MaxDays -1.
+	MinDays *int32
+
+	// The group key for a ranked aggregate:
+	//
+	//   - ISSUANCE_TYPE: the IssuanceType value.
+	//   - REGION: the Region code.
+	//   - IN_USE: "true" or "false".
+	//   - KEY_ALGORITHM: the InventoryKeyAlgorithm value.
+	//   - HIGHEST_FINDING_SEVERITY: the CertificateHealthSeverity value.
+	// Absent for EXPIRY_WINDOW. Clients must accept values they do not know. 1 to 256
+	// characters.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryAggregateGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryAggregateGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryAggregateGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Count != nil {
+		s.WriteInt64(schemas.InventoryAggregateGroup_Count, *v.Count)
+	}
+	if v.MaxDays != nil {
+		s.WriteInt32(schemas.InventoryAggregateGroup_MaxDays, *v.MaxDays)
+	}
+	if v.MinDays != nil {
+		s.WriteInt32(schemas.InventoryAggregateGroup_MinDays, *v.MinDays)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.InventoryAggregateGroup_Value, *v.Value)
+	}
+}
+func (v *InventoryAggregateGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryAggregateGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InventoryAggregateGroup_Count:
+			v.Count = new(int64)
+			return d.ReadInt64(schemas.InventoryAggregateGroup_Count, v.Count)
+		case schemas.InventoryAggregateGroup_MaxDays:
+			v.MaxDays = new(int32)
+			return d.ReadInt32(schemas.InventoryAggregateGroup_MaxDays, v.MaxDays)
+		case schemas.InventoryAggregateGroup_MinDays:
+			v.MinDays = new(int32)
+			return d.ReadInt32(schemas.InventoryAggregateGroup_MinDays, v.MinDays)
+		case schemas.InventoryAggregateGroup_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.InventoryAggregateGroup_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// Selects one aggregate and carries its options. Only HighestFindingSeverity
+// takes options. Each member returns the InventoryAggregateResult with the
+// matching Aggregate:
+//
+//   - ExpiryWindow: EXPIRY_WINDOW
+//   - IssuanceType: ISSUANCE_TYPE
+//   - Region: REGION
+//   - InUse: IN_USE
+//   - KeyAlgorithm: KEY_ALGORITHM
+//   - HighestFindingSeverity: HIGHEST_FINDING_SEVERITY
+//
+// The following types satisfy this interface:
+//
+//	InventoryAggregateRequestMemberExpiryWindow
+//	InventoryAggregateRequestMemberHighestFindingSeverity
+//	InventoryAggregateRequestMemberInUse
+//	InventoryAggregateRequestMemberIssuanceType
+//	InventoryAggregateRequestMemberKeyAlgorithm
+//	InventoryAggregateRequestMemberRegion
+type InventoryAggregateRequest interface {
+	isInventoryAggregateRequest()
+}
+
+// Requests expiry-window groups.
+type InventoryAggregateRequestMemberExpiryWindow struct {
+	Value InventoryExpiryWindowOptions
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryAggregateRequestMemberExpiryWindow) isInventoryAggregateRequest() {}
+func (v *InventoryAggregateRequestMemberExpiryWindow) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryAggregateRequest_ExpiryWindow)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InventoryAggregateRequestMemberExpiryWindow) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Requests groups by the highest severity among each certificate's open findings.
+// Certificates whose findings have not been evaluated are counted in a
+// NOT_EVALUATED group, so the groups sum to CertificateCount.
+type InventoryAggregateRequestMemberHighestFindingSeverity struct {
+	Value InventoryHighestFindingSeverityOptions
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryAggregateRequestMemberHighestFindingSeverity) isInventoryAggregateRequest() {}
+func (v *InventoryAggregateRequestMemberHighestFindingSeverity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryAggregateRequest_HighestFindingSeverity)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InventoryAggregateRequestMemberHighestFindingSeverity) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Requests usage-presence groups.
+type InventoryAggregateRequestMemberInUse struct {
+	Value InventoryInUseOptions
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryAggregateRequestMemberInUse) isInventoryAggregateRequest() {}
+func (v *InventoryAggregateRequestMemberInUse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryAggregateRequest_InUse)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InventoryAggregateRequestMemberInUse) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Requests issuance-type groups.
+type InventoryAggregateRequestMemberIssuanceType struct {
+	Value InventoryIssuanceTypeOptions
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryAggregateRequestMemberIssuanceType) isInventoryAggregateRequest() {}
+func (v *InventoryAggregateRequestMemberIssuanceType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryAggregateRequest_IssuanceType)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InventoryAggregateRequestMemberIssuanceType) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Requests key-algorithm groups.
+type InventoryAggregateRequestMemberKeyAlgorithm struct {
+	Value InventoryKeyAlgorithmOptions
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryAggregateRequestMemberKeyAlgorithm) isInventoryAggregateRequest() {}
+func (v *InventoryAggregateRequestMemberKeyAlgorithm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryAggregateRequest_KeyAlgorithm)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InventoryAggregateRequestMemberKeyAlgorithm) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Requests Region groups.
+type InventoryAggregateRequestMemberRegion struct {
+	Value InventoryRegionOptions
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryAggregateRequestMemberRegion) isInventoryAggregateRequest() {}
+func (v *InventoryAggregateRequestMemberRegion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryAggregateRequest_Region)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InventoryAggregateRequestMemberRegion) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// One requested aggregate and its groups.
+//
+// EXPIRY_WINDOW always returns its six fixed groups, including groups with a
+// count of 0. They are ordered from expired to 91 or more days.
+//
+// ISSUANCE_TYPE, REGION, IN_USE, KEY_ALGORITHM, and HIGHEST_FINDING_SEVERITY are
+// ranked aggregates. A ranked aggregate omits groups with a count of 0. It orders
+// groups by Count, descending, and then by Value, ascending. It returns at most
+// 100 groups, and OtherCount carries the remainder.
+type InventoryAggregateResult struct {
+
+	// The aggregate this result reports.
+	//
+	// This member is required.
+	Aggregate InventoryAggregate
+
+	// COMPLETE results include Groups; FAILED results omit them.
+	//
+	// This member is required.
+	Status InventoryAggregateStatus
+
+	// The severity groups of each certificate type. Present only on a COMPLETE
+	// HIGHEST_FINDING_SEVERITY result requested with GroupBy CERTIFICATE_TYPE. Groups
+	// still holds the severity groups of all certificate types. A certificate type
+	// with no certificates is omitted. The rest are ordered alphabetically by
+	// CertificateType value.
+	CertificateTypeGroups []InventoryCertificateTypeGroup
+
+	// Present only when Status is COMPLETE. Can be empty for a ranked aggregate.
+	Groups []InventoryAggregateGroup
+
+	// The total count of certificates in ranked groups beyond the 100 returned.
+	// Absent when every group was returned.
+	OtherCount *int64
+
+	// When this aggregate's counts were last recomputed, in UTC. EXPIRY_WINDOW
+	// measures days remaining from this time. Absent when Status is FAILED, or when
+	// the organization's counts have not been computed yet.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryAggregateResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryAggregateResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryAggregateResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Aggregate != "" {
+		s.WriteString(schemas.InventoryAggregateResult_Aggregate, string(v.Aggregate))
+	}
+	if v.CertificateTypeGroups != nil {
+		serializeInventoryCertificateTypeGroupList(s, schemas.InventoryAggregateResult_CertificateTypeGroups, v.CertificateTypeGroups)
+	}
+	if v.Groups != nil {
+		serializeInventoryAggregateGroupList(s, schemas.InventoryAggregateResult_Groups, v.Groups)
+	}
+	if v.OtherCount != nil {
+		s.WriteInt64(schemas.InventoryAggregateResult_OtherCount, *v.OtherCount)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.InventoryAggregateResult_Status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.InventoryAggregateResult_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *InventoryAggregateResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryAggregateResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InventoryAggregateResult_Aggregate:
+			var ev string
+			if err := d.ReadString(schemas.InventoryAggregateResult_Aggregate, &ev); err != nil {
+				return err
+			}
+			v.Aggregate = InventoryAggregate(ev)
+			return nil
+		case schemas.InventoryAggregateResult_CertificateTypeGroups:
+			return deserializeInventoryCertificateTypeGroupList(d, schemas.InventoryAggregateResult_CertificateTypeGroups, &v.CertificateTypeGroups)
+		case schemas.InventoryAggregateResult_Groups:
+			return deserializeInventoryAggregateGroupList(d, schemas.InventoryAggregateResult_Groups, &v.Groups)
+		case schemas.InventoryAggregateResult_OtherCount:
+			v.OtherCount = new(int64)
+			return d.ReadInt64(schemas.InventoryAggregateResult_OtherCount, v.OtherCount)
+		case schemas.InventoryAggregateResult_Status:
+			var ev string
+			if err := d.ReadString(schemas.InventoryAggregateResult_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = InventoryAggregateStatus(ev)
+			return nil
+		case schemas.InventoryAggregateResult_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.InventoryAggregateResult_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// One certificate observed in the organization's accounts. This is a record of
+// what was observed, not an AWS resource.
+type InventoryCertificate struct {
+
+	// The certificate's identifier in the inventory.
+	//
+	// This member is required.
+	Identifier *string
+
+	// Who or what the certificate identifies.
+	//
+	// This member is required.
+	Identity *InventoryCertificateIdentity
+
+	// The kind of certificate.
+	//
+	// This member is required.
+	MaterialType MaterialType
+
+	// How many places the certificate was observed in use, counted when the
+	// certificate was last collected. It can lag the TotalCount of
+	// ListInventoryUsages. It can also differ from InUseByCount in a related ACM
+	// certificate's metadata. InUseByCount is the length of the InUseBy list in ACM
+	// when the inventory last read it, not what the inventory observed.
+	//
+	// This member is required.
+	UsageCount *int64
+
+	// When the certificate is valid.
+	//
+	// This member is required.
+	Validity *ValidityWindow
+
+	// Counts of open findings by severity. Absent until findings have been evaluated
+	// for this certificate.
+	FindingCounts *FindingCounts
+
+	// The certificate's health. CRITICAL to INFORMATIONAL is the highest severity
+	// among the open findings of the series in which the certificate is a current
+	// certificate. HEALTHY means rules apply and none has an open finding.
+	// NOT_APPLICABLE means no rule applies to the certificate. NOT_EVALUATED means its
+	// findings have not been evaluated yet. SearchInventory returns it for every
+	// certificate.
+	HighestFindingSeverity CertificateHealthSeverity
+
+	// How many related resources the certificate has. These are the ACM certificates,
+	// AWS Private Certificate Authority (AWS Private CA) certificates, and AWS Private
+	// CA certificate authorities that ListInventoryRelatedResources lists for it. It
+	// is a whole number, 0 or more, with no upper bound. 0 means the certificate has
+	// none. It is counted each time the inventory updates the certificate, so it can
+	// lag the TotalCount of ListInventoryRelatedResources until the next update.
+	// Absent when it has not been counted for this certificate.
+	RelatedResourceCount *int64
+
+	// Details of an X.509 certificate. Present when MaterialType is X509_CERTIFICATE.
+	X509Details *InventoryX509Details
+
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryCertificate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryCertificate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryCertificate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FindingCounts != nil {
+		s.WriteStruct(schemas.InventoryCertificate_FindingCounts)
+		v.FindingCounts.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HighestFindingSeverity != "" {
+		s.WriteString(schemas.InventoryCertificate_HighestFindingSeverity, string(v.HighestFindingSeverity))
+	}
+	if v.Identifier != nil {
+		s.WriteString(schemas.InventoryCertificate_Identifier, *v.Identifier)
+	}
+	if v.Identity != nil {
+		s.WriteStruct(schemas.InventoryCertificate_Identity)
+		v.Identity.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.MaterialType != "" {
+		s.WriteString(schemas.InventoryCertificate_MaterialType, string(v.MaterialType))
+	}
+	if v.RelatedResourceCount != nil {
+		s.WriteInt64(schemas.InventoryCertificate_RelatedResourceCount, *v.RelatedResourceCount)
+	}
+	if v.UsageCount != nil {
+		s.WriteInt64(schemas.InventoryCertificate_UsageCount, *v.UsageCount)
+	}
+	if v.Validity != nil {
+		s.WriteStruct(schemas.InventoryCertificate_Validity)
+		v.Validity.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.X509Details != nil {
+		s.WriteStruct(schemas.InventoryCertificate_X509Details)
+		v.X509Details.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *InventoryCertificate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryCertificate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InventoryCertificate_FindingCounts:
+			v.FindingCounts = &FindingCounts{}
+			return v.FindingCounts.Deserialize(d)
+		case schemas.InventoryCertificate_HighestFindingSeverity:
+			var ev string
+			if err := d.ReadString(schemas.InventoryCertificate_HighestFindingSeverity, &ev); err != nil {
+				return err
+			}
+			v.HighestFindingSeverity = CertificateHealthSeverity(ev)
+			return nil
+		case schemas.InventoryCertificate_Identifier:
+			v.Identifier = new(string)
+			return d.ReadString(schemas.InventoryCertificate_Identifier, v.Identifier)
+		case schemas.InventoryCertificate_Identity:
+			v.Identity = &InventoryCertificateIdentity{}
+			return v.Identity.Deserialize(d)
+		case schemas.InventoryCertificate_MaterialType:
+			var ev string
+			if err := d.ReadString(schemas.InventoryCertificate_MaterialType, &ev); err != nil {
+				return err
+			}
+			v.MaterialType = MaterialType(ev)
+			return nil
+		case schemas.InventoryCertificate_RelatedResourceCount:
+			v.RelatedResourceCount = new(int64)
+			return d.ReadInt64(schemas.InventoryCertificate_RelatedResourceCount, v.RelatedResourceCount)
+		case schemas.InventoryCertificate_UsageCount:
+			v.UsageCount = new(int64)
+			return d.ReadInt64(schemas.InventoryCertificate_UsageCount, v.UsageCount)
+		case schemas.InventoryCertificate_Validity:
+			v.Validity = &ValidityWindow{}
+			return v.Validity.Deserialize(d)
+		case schemas.InventoryCertificate_X509Details:
+			v.X509Details = &InventoryX509Details{}
+			return v.X509Details.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Who or what a certificate identifies.
+type InventoryCertificateIdentity struct {
+
+	// The names the certificate identifies, such as its DNS subject alternative
+	// names. Holds at most the first 100 names. HasAdditionalIdentifiers says whether
+	// there are more. For every name, see SubjectAlternativeNames in the certificate's
+	// X509Details.
+	//
+	// This member is required.
+	Identifiers []string
+
+	// Whether the certificate has more identifiers than are returned in Identifiers.
+	// If true, only the first 100 are returned. If false, Identifiers holds them all.
+	HasAdditionalIdentifiers *bool
+
+	// The subject distinguished name. Absent for a certificate without a subject.
+	Subject *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryCertificateIdentity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryCertificateIdentity)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryCertificateIdentity) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HasAdditionalIdentifiers != nil {
+		s.WriteBool(schemas.InventoryCertificateIdentity_HasAdditionalIdentifiers, *v.HasAdditionalIdentifiers)
+	}
+	if v.Identifiers != nil {
+		serializeIdentityIdentifierList(s, schemas.InventoryCertificateIdentity_Identifiers, v.Identifiers)
+	}
+	if v.Subject != nil {
+		s.WriteString(schemas.InventoryCertificateIdentity_Subject, *v.Subject)
+	}
+}
+func (v *InventoryCertificateIdentity) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryCertificateIdentity, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InventoryCertificateIdentity_HasAdditionalIdentifiers:
+			v.HasAdditionalIdentifiers = new(bool)
+			return d.ReadBool(schemas.InventoryCertificateIdentity_HasAdditionalIdentifiers, v.HasAdditionalIdentifiers)
+		case schemas.InventoryCertificateIdentity_Identifiers:
+			return deserializeIdentityIdentifierList(d, schemas.InventoryCertificateIdentity_Identifiers, &v.Identifiers)
+		case schemas.InventoryCertificateIdentity_Subject:
+			v.Subject = new(string)
+			return d.ReadString(schemas.InventoryCertificateIdentity_Subject, v.Subject)
+		}
+		return nil
+	})
+}
+
+// The HIGHEST_FINDING_SEVERITY groups of one certificate type. They are ranked
+// like the aggregate's own groups. Groups with a count of 0 are omitted, and the
+// rest are ordered by Count, descending, and then by Value, ascending. The
+// NOT_EVALUATED group counts this type's certificates whose findings have not been
+// evaluated yet. This is CertificateCount minus the type's evaluated groups, so
+// the groups sum to CertificateCount.
+type InventoryCertificateTypeGroup struct {
+
+	// The number of certificates of this type in the organization's inventory,
+	// evaluated or not. It comes from the same precomputed counts as
+	// GetInventoryInsightsOutput.CertificateCount.
+	//
+	// This member is required.
+	CertificateCount *int64
+
+	// The certificate type these groups count.
+	//
+	// This member is required.
+	CertificateType InventoryCertificateType
+
+	// The severity groups of this certificate type, with the
+	// CertificateHealthSeverity value as each group's Value.
+	//
+	// This member is required.
+	Groups []InventoryAggregateGroup
+
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryCertificateTypeGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryCertificateTypeGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryCertificateTypeGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CertificateCount != nil {
+		s.WriteInt64(schemas.InventoryCertificateTypeGroup_CertificateCount, *v.CertificateCount)
+	}
+	if v.CertificateType != "" {
+		s.WriteString(schemas.InventoryCertificateTypeGroup_CertificateType, string(v.CertificateType))
+	}
+	if v.Groups != nil {
+		serializeInventoryAggregateGroupList(s, schemas.InventoryCertificateTypeGroup_Groups, v.Groups)
+	}
+}
+func (v *InventoryCertificateTypeGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryCertificateTypeGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InventoryCertificateTypeGroup_CertificateCount:
+			v.CertificateCount = new(int64)
+			return d.ReadInt64(schemas.InventoryCertificateTypeGroup_CertificateCount, v.CertificateCount)
+		case schemas.InventoryCertificateTypeGroup_CertificateType:
+			var ev string
+			if err := d.ReadString(schemas.InventoryCertificateTypeGroup_CertificateType, &ev); err != nil {
+				return err
+			}
+			v.CertificateType = InventoryCertificateType(ev)
+			return nil
+		case schemas.InventoryCertificateTypeGroup_Groups:
+			return deserializeInventoryAggregateGroupList(d, schemas.InventoryCertificateTypeGroup_Groups, &v.Groups)
+		}
+		return nil
+	})
+}
+
+// The organization's inventory configuration.
+type InventoryConfiguration struct {
+
+	// The accounts collected from.
+	//
+	// This member is required.
+	AccountScope *AccountScope
+
+	// How many days inventory data is kept.
+	//
+	// This member is required.
+	DataRetentionDays *int32
+
+	// Certificate expiry notifications as stored. Until they are configured, Enabled
+	// is false, LeadTimeDays is 7, and Frequency is ONCE.
+	//
+	// This member is required.
+	ExpiryNotification *InventoryExpiryNotification
+
+	// The home Region: the Region where the configuration is managed. It is the
+	// Region of the first PutInventoryConfiguration call.
+	//
+	// This member is required.
+	HomeRegion *string
+
+	// The state of Certificate actions for organizations. Certificate actions are the
+	// operations that act on certificates and certificate authorities in the
+	// organization's member accounts, such as RenewMemberCertificate. Status is
+	// DISABLED until certificate actions are first turned on.
+	//
+	// This member is required.
+	LifecycleManagement *LifecycleManagementConfiguration
+
+	// How far setup of the current configuration has progressed in the organization's
+	// accounts.
+	//
+	// This member is required.
+	ProvisioningStatus ProvisioningStatus
+
+	// The Regions collected from.
+	//
+	// This member is required.
+	RegionalScope *RegionalScope
+
+	// Whether collection is on. After a DISABLED request while the organization has
+	// an ACM plan, Status stays ENABLED until the plan ends at the end of the billing
+	// period.
+	//
+	// This member is required.
+	Status InventoryStatus
+
+	// The organization's ACM plan. Present while the organization has a plan or one
+	// is being applied, and while a scheduled change is pending. Absent when the
+	// organization has no plan. Only GetInventoryConfiguration returns it.
+	// PutInventoryConfiguration never does.
+	InventoryTierConfiguration *InventoryTierConfiguration
+
+	// The latest verification or delivery outcome for ExpiryNotification. Absent
+	// while inventory Status is DISABLED or notifications are off.
+	LastDeliveryStatus *InventoryNotificationDeliveryStatus
+
+	// Why setup failed. Present only when ProvisioningStatus is FAILED.
+	ProvisioningStatusReason *ProvisioningStatusReason
+
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountScope != nil {
+		s.WriteStruct(schemas.InventoryConfiguration_AccountScope)
+		v.AccountScope.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DataRetentionDays != nil {
+		s.WriteInt32(schemas.InventoryConfiguration_DataRetentionDays, *v.DataRetentionDays)
+	}
+	if v.ExpiryNotification != nil {
+		s.WriteStruct(schemas.InventoryConfiguration_ExpiryNotification)
+		v.ExpiryNotification.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.HomeRegion != nil {
+		s.WriteString(schemas.InventoryConfiguration_HomeRegion, *v.HomeRegion)
+	}
+	if v.InventoryTierConfiguration != nil {
+		s.WriteStruct(schemas.InventoryConfiguration_InventoryTierConfiguration)
+		v.InventoryTierConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LastDeliveryStatus != nil {
+		s.WriteStruct(schemas.InventoryConfiguration_LastDeliveryStatus)
+		v.LastDeliveryStatus.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LifecycleManagement != nil {
+		s.WriteStruct(schemas.InventoryConfiguration_LifecycleManagement)
+		v.LifecycleManagement.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ProvisioningStatus != "" {
+		s.WriteString(schemas.InventoryConfiguration_ProvisioningStatus, string(v.ProvisioningStatus))
+	}
+	if v.ProvisioningStatusReason != nil {
+		s.WriteStruct(schemas.InventoryConfiguration_ProvisioningStatusReason)
+		v.ProvisioningStatusReason.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RegionalScope != nil {
+		s.WriteStruct(schemas.InventoryConfiguration_RegionalScope)
+		v.RegionalScope.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.InventoryConfiguration_Status, string(v.Status))
+	}
+}
+func (v *InventoryConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InventoryConfiguration_AccountScope:
+			v.AccountScope = &AccountScope{}
+			return v.AccountScope.Deserialize(d)
+		case schemas.InventoryConfiguration_DataRetentionDays:
+			v.DataRetentionDays = new(int32)
+			return d.ReadInt32(schemas.InventoryConfiguration_DataRetentionDays, v.DataRetentionDays)
+		case schemas.InventoryConfiguration_ExpiryNotification:
+			v.ExpiryNotification = &InventoryExpiryNotification{}
+			return v.ExpiryNotification.Deserialize(d)
+		case schemas.InventoryConfiguration_HomeRegion:
+			v.HomeRegion = new(string)
+			return d.ReadString(schemas.InventoryConfiguration_HomeRegion, v.HomeRegion)
+		case schemas.InventoryConfiguration_InventoryTierConfiguration:
+			v.InventoryTierConfiguration = &InventoryTierConfiguration{}
+			return v.InventoryTierConfiguration.Deserialize(d)
+		case schemas.InventoryConfiguration_LastDeliveryStatus:
+			v.LastDeliveryStatus = &InventoryNotificationDeliveryStatus{}
+			return v.LastDeliveryStatus.Deserialize(d)
+		case schemas.InventoryConfiguration_LifecycleManagement:
+			v.LifecycleManagement = &LifecycleManagementConfiguration{}
+			return v.LifecycleManagement.Deserialize(d)
+		case schemas.InventoryConfiguration_ProvisioningStatus:
+			var ev string
+			if err := d.ReadString(schemas.InventoryConfiguration_ProvisioningStatus, &ev); err != nil {
+				return err
+			}
+			v.ProvisioningStatus = ProvisioningStatus(ev)
+			return nil
+		case schemas.InventoryConfiguration_ProvisioningStatusReason:
+			v.ProvisioningStatusReason = &ProvisioningStatusReason{}
+			return v.ProvisioningStatusReason.Deserialize(d)
+		case schemas.InventoryConfiguration_RegionalScope:
+			v.RegionalScope = &RegionalScope{}
+			return v.RegionalScope.Deserialize(d)
+		case schemas.InventoryConfiguration_Status:
+			var ev string
+			if err := d.ReadString(schemas.InventoryConfiguration_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = InventoryStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Certificate expiry notifications for the organization. A notification is sent
+// at the chosen Frequency for each certificate that is not expired or revoked and
+// whose NotAfter is within LeadTimeDays.
+//
+// With Enabled true, the topic must be a standard (non-FIFO) Amazon SNS topic in
+// the management account and the home Region. It must also be in the partition of
+// the endpoint you call. PutInventoryConfiguration checks only the ARN. Each save
+// with Enabled true verifies the topic again after the call returns. Nothing is
+// delivered until LastDeliveryStatus is VERIFIED.
+//
+// Notifications are sent only while inventory Status is ENABLED. The setting is
+// returned as saved.
+type InventoryExpiryNotification struct {
+
+	// Where notifications are delivered. Set together with TopicArn.
+	Channel InventoryNotificationChannel
+
+	// Whether notifications are sent. Defaults to false. When true, Channel and
+	// TopicArn are required.
+	Enabled *bool
+
+	// How often a notification is sent for a certificate within LeadTimeDays.
+	// Defaults to ONCE.
+	Frequency InventoryNotificationFrequency
+
+	// Days before NotAfter that notifications start: 7, 30, 60, or 90. Defaults to 7.
+	LeadTimeDays *int32
+
+	// The Amazon SNS topic to publish to. Set together with Channel.
+	TopicArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryExpiryNotification) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryExpiryNotification)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryExpiryNotification) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Channel != "" {
+		s.WriteString(schemas.InventoryExpiryNotification_Channel, string(v.Channel))
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.InventoryExpiryNotification_Enabled, *v.Enabled)
+	}
+	if v.Frequency != "" {
+		s.WriteString(schemas.InventoryExpiryNotification_Frequency, string(v.Frequency))
+	}
+	if v.LeadTimeDays != nil {
+		s.WriteInt32(schemas.InventoryExpiryNotification_LeadTimeDays, *v.LeadTimeDays)
+	}
+	if v.TopicArn != nil {
+		s.WriteString(schemas.InventoryExpiryNotification_TopicArn, *v.TopicArn)
+	}
+}
+func (v *InventoryExpiryNotification) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryExpiryNotification, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InventoryExpiryNotification_Channel:
+			var ev string
+			if err := d.ReadString(schemas.InventoryExpiryNotification_Channel, &ev); err != nil {
+				return err
+			}
+			v.Channel = InventoryNotificationChannel(ev)
+			return nil
+		case schemas.InventoryExpiryNotification_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.InventoryExpiryNotification_Enabled, v.Enabled)
+		case schemas.InventoryExpiryNotification_Frequency:
+			var ev string
+			if err := d.ReadString(schemas.InventoryExpiryNotification_Frequency, &ev); err != nil {
+				return err
+			}
+			v.Frequency = InventoryNotificationFrequency(ev)
+			return nil
+		case schemas.InventoryExpiryNotification_LeadTimeDays:
+			v.LeadTimeDays = new(int32)
+			return d.ReadInt32(schemas.InventoryExpiryNotification_LeadTimeDays, v.LeadTimeDays)
+		case schemas.InventoryExpiryNotification_TopicArn:
+			v.TopicArn = new(string)
+			return d.ReadString(schemas.InventoryExpiryNotification_TopicArn, v.TopicArn)
+		}
+		return nil
+	})
+}
+
+// Options for the EXPIRY_WINDOW aggregate. This aggregate has no options.
+type InventoryExpiryWindowOptions struct {
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryExpiryWindowOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryExpiryWindowOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryExpiryWindowOptions) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *InventoryExpiryWindowOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryExpiryWindowOptions, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// One condition on a certificate. Set exactly one member.
+//
+// The following types satisfy this interface:
+//
+//	InventoryFilterPredicateMemberAccountId
+//	InventoryFilterPredicateMemberAcmCertificateArn
+//	InventoryFilterPredicateMemberDomain
+//	InventoryFilterPredicateMemberHighestFindingSeverity
+//	InventoryFilterPredicateMemberIdentifier
+//	InventoryFilterPredicateMemberIssuanceType
+//	InventoryFilterPredicateMemberIssuer
+//	InventoryFilterPredicateMemberIssuerWords
+//	InventoryFilterPredicateMemberKeyAlgorithm
+//	InventoryFilterPredicateMemberMaterialType
+//	InventoryFilterPredicateMemberNotAfter
+//	InventoryFilterPredicateMemberPcaCertificateArn
+//	InventoryFilterPredicateMemberPcaCertificateAuthorityArn
+//	InventoryFilterPredicateMemberRegion
+//	InventoryFilterPredicateMemberRelatedResourceType
+//	InventoryFilterPredicateMemberSignatureAlgorithm
+//	InventoryFilterPredicateMemberUsageStatus
+type InventoryFilterPredicate interface {
+	isInventoryFilterPredicate()
+}
+
+// Matches certificates with a related resource in this account. An account
+// outside the organization matches nothing. When you combine it with Region, the
+// account and the Region can come from different related resources.
+type InventoryFilterPredicateMemberAccountId struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberAccountId) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberAccountId) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.InventoryFilterPredicate_AccountId, v.Value)
+}
+func (v *InventoryFilterPredicateMemberAccountId) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.InventoryFilterPredicate_AccountId, &v.Value)
+}
+
+// Matches certificates by the ARN of a related ACM certificate. It can match the
+// certificate the ACM certificate holds now, or every certificate it has held. The
+// ARN is compared exactly, case included, as ACM reports it.
+type InventoryFilterPredicateMemberAcmCertificateArn struct {
+	Value AcmCertificateArnPredicate
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberAcmCertificateArn) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberAcmCertificateArn) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryFilterPredicate_AcmCertificateArn)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InventoryFilterPredicateMemberAcmCertificateArn) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Matches the certificate's DNS subject alternative names and subject common
+// name, without regard to case.
+type InventoryFilterPredicateMemberDomain struct {
+	Value DomainPredicate
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberDomain) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberDomain) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryFilterPredicate_Domain)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InventoryFilterPredicateMemberDomain) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Matches the certificate's HighestFindingSeverity. NOT_EVALUATED matches exactly
+// the certificates whose findings have not been evaluated yet.
+type InventoryFilterPredicateMemberHighestFindingSeverity struct {
+	Value CertificateHealthSeverity
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberHighestFindingSeverity) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberHighestFindingSeverity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.InventoryFilterPredicate_HighestFindingSeverity, string(v.Value))
+}
+func (v *InventoryFilterPredicateMemberHighestFindingSeverity) Deserialize(d smithy.ShapeDeserializer) error {
+	var s string
+	if err := d.ReadString(schemas.InventoryFilterPredicate_HighestFindingSeverity, &s); err != nil {
+		return err
+	}
+	v.Value = CertificateHealthSeverity(s)
+	return nil
+}
+
+// Matches one certificate by its identifier. Used alone, it looks up a single
+// certificate.
+type InventoryFilterPredicateMemberIdentifier struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberIdentifier) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberIdentifier) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.InventoryFilterPredicate_Identifier, v.Value)
+}
+func (v *InventoryFilterPredicateMemberIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.InventoryFilterPredicate_Identifier, &v.Value)
+}
+
+// Matches the certificate's X509Details.IssuanceType, not the issuance type of a
+// related resource.
+type InventoryFilterPredicateMemberIssuanceType struct {
+	Value IssuanceType
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberIssuanceType) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberIssuanceType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.InventoryFilterPredicate_IssuanceType, string(v.Value))
+}
+func (v *InventoryFilterPredicateMemberIssuanceType) Deserialize(d smithy.ShapeDeserializer) error {
+	var s string
+	if err := d.ReadString(schemas.InventoryFilterPredicate_IssuanceType, &s); err != nil {
+		return err
+	}
+	v.Value = IssuanceType(s)
+	return nil
+}
+
+// Matches the certificate's X509Details.Issuer distinguished name exactly,
+// including case. It does not match a certificate authority ARN. To match part of
+// the name, use IssuerWords.
+type InventoryFilterPredicateMemberIssuer struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberIssuer) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberIssuer) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.InventoryFilterPredicate_Issuer, v.Value)
+}
+func (v *InventoryFilterPredicateMemberIssuer) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.InventoryFilterPredicate_Issuer, &v.Value)
+}
+
+// Matches certificates whose X509Details.Issuer distinguished name contains every
+// word of the value. Words can be in any order, and case does not matter.
+//
+// Words are split the same way the inventory splits the issuer name: at spaces
+// and at punctuation, such as commas, equals signs, and hyphens. Letters joined by
+// a period, a colon, or an apostrophe stay one word, such as example.com, x:y, or
+// l'exemple. Each Chinese, Japanese, or Korean (CJK) ideograph is a separate word.
+//
+// Each word must match a whole word of the name. For example, amazon rsa and
+// O=Amazon both match CN=Amazon RSA 2048 M03,O=Amazon,C=US, but amaz does not.
+//
+// The value must hold at least one letter or digit, and at most 64 words. The
+// IssuerWords values of one filter can hold at most 512 words in total. Some
+// characters, such as emoji, symbols, and ideographs, each count as one word
+// toward these limits. IssuerWords does not match a certificate authority ARN.
+type InventoryFilterPredicateMemberIssuerWords struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberIssuerWords) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberIssuerWords) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.InventoryFilterPredicate_IssuerWords, v.Value)
+}
+func (v *InventoryFilterPredicateMemberIssuerWords) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.InventoryFilterPredicate_IssuerWords, &v.Value)
+}
+
+// Matches the certificate's key algorithm.
+type InventoryFilterPredicateMemberKeyAlgorithm struct {
+	Value InventoryKeyAlgorithm
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberKeyAlgorithm) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberKeyAlgorithm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.InventoryFilterPredicate_KeyAlgorithm, string(v.Value))
+}
+func (v *InventoryFilterPredicateMemberKeyAlgorithm) Deserialize(d smithy.ShapeDeserializer) error {
+	var s string
+	if err := d.ReadString(schemas.InventoryFilterPredicate_KeyAlgorithm, &s); err != nil {
+		return err
+	}
+	v.Value = InventoryKeyAlgorithm(s)
+	return nil
+}
+
+// Matches the certificate's material type.
+type InventoryFilterPredicateMemberMaterialType struct {
+	Value MaterialType
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberMaterialType) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberMaterialType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.InventoryFilterPredicate_MaterialType, string(v.Value))
+}
+func (v *InventoryFilterPredicateMemberMaterialType) Deserialize(d smithy.ShapeDeserializer) error {
+	var s string
+	if err := d.ReadString(schemas.InventoryFilterPredicate_MaterialType, &s); err != nil {
+		return err
+	}
+	v.Value = MaterialType(s)
+	return nil
+}
+
+// Matches certificates whose NotAfter falls in the range.
+type InventoryFilterPredicateMemberNotAfter struct {
+	Value InventoryTimeRange
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberNotAfter) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberNotAfter) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryFilterPredicate_NotAfter)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InventoryFilterPredicateMemberNotAfter) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Matches the certificate that AWS Private Certificate Authority (AWS Private CA)
+// issued with this certificate ARN. The ARN is compared exactly, case included, as
+// AWS Private CA reports it.
+type InventoryFilterPredicateMemberPcaCertificateArn struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberPcaCertificateArn) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberPcaCertificateArn) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.InventoryFilterPredicate_PcaCertificateArn, v.Value)
+}
+func (v *InventoryFilterPredicateMemberPcaCertificateArn) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.InventoryFilterPredicate_PcaCertificateArn, &v.Value)
+}
+
+// Matches certificates by the ARN of a related AWS Private CA certificate
+// authority. It can match the certificates the certificate authority issued, or
+// its own certificate. The ARN is compared exactly, case included, as AWS Private
+// CA reports it.
+type InventoryFilterPredicateMemberPcaCertificateAuthorityArn struct {
+	Value PrivateCaCertificateAuthorityArnPredicate
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberPcaCertificateAuthorityArn) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberPcaCertificateAuthorityArn) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryFilterPredicate_PcaCertificateAuthorityArn)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InventoryFilterPredicateMemberPcaCertificateAuthorityArn) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Matches certificates with a related resource in this Region. When you combine
+// it with AccountId, the account and the Region can come from different related
+// resources.
+type InventoryFilterPredicateMemberRegion struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberRegion) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberRegion) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.InventoryFilterPredicate_Region, v.Value)
+}
+func (v *InventoryFilterPredicateMemberRegion) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.InventoryFilterPredicate_Region, &v.Value)
+}
+
+// Matches certificates with a related resource of this type. Usage targets, such
+// as load balancers, are not related resources.
+type InventoryFilterPredicateMemberRelatedResourceType struct {
+	Value RelatedResourceType
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberRelatedResourceType) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberRelatedResourceType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.InventoryFilterPredicate_RelatedResourceType, string(v.Value))
+}
+func (v *InventoryFilterPredicateMemberRelatedResourceType) Deserialize(d smithy.ShapeDeserializer) error {
+	var s string
+	if err := d.ReadString(schemas.InventoryFilterPredicate_RelatedResourceType, &s); err != nil {
+		return err
+	}
+	v.Value = RelatedResourceType(s)
+	return nil
+}
+
+// Matches the certificate's X509Details.SignatureAlgorithm, such as
+// SHA256WITHRSA. The value is a free string, not a closed list. It is compared in
+// uppercase as a whole value, so sha256WithRSA matches SHA256WITHRSA, but SHA256
+// matches nothing. Leading and trailing whitespace is ignored. A certificate with
+// no recorded signature algorithm matches no value.
+type InventoryFilterPredicateMemberSignatureAlgorithm struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberSignatureAlgorithm) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberSignatureAlgorithm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.InventoryFilterPredicate_SignatureAlgorithm, v.Value)
+}
+func (v *InventoryFilterPredicateMemberSignatureAlgorithm) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.InventoryFilterPredicate_SignatureAlgorithm, &v.Value)
+}
+
+// IN_USE matches certificates observed in use; NOT_IN_USE matches certificates
+// with no observed usages.
+type InventoryFilterPredicateMemberUsageStatus struct {
+	Value InventoryUsageStatus
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterPredicateMemberUsageStatus) isInventoryFilterPredicate() {}
+func (v *InventoryFilterPredicateMemberUsageStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.InventoryFilterPredicate_UsageStatus, string(v.Value))
+}
+func (v *InventoryFilterPredicateMemberUsageStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	var s string
+	if err := d.ReadString(schemas.InventoryFilterPredicate_UsageStatus, &s); err != nil {
+		return err
+	}
+	v.Value = InventoryUsageStatus(s)
+	return nil
+}
+
+// A filter: one predicate, or And, Or, or Not over other statements. Set exactly
+// one member. An And or Or list holds 1 to 15 statements. Statements nest at most
+// 3 levels deep, and a filter holds at most 20 predicates in total. The request's
+// Filter is level 1. Each statement inside an And, Or, or Not is one level deeper.
+// For example, an And of Not statements that each hold a predicate is 3 levels
+// deep.
+//
+// The following types satisfy this interface:
+//
+//	InventoryFilterStatementMemberAnd
+//	InventoryFilterStatementMemberFilter
+//	InventoryFilterStatementMemberNot
+//	InventoryFilterStatementMemberOr
+type InventoryFilterStatement interface {
+	isInventoryFilterStatement()
+}
+
+// Matches certificates that match every statement.
+type InventoryFilterStatementMemberAnd struct {
+	Value []InventoryFilterStatement
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterStatementMemberAnd) isInventoryFilterStatement() {}
+func (v *InventoryFilterStatementMemberAnd) Serialize(s smithy.ShapeSerializer) {
+	serializeInventoryFilterStatementList(s, schemas.InventoryFilterStatement_And, v.Value)
+}
+func (v *InventoryFilterStatementMemberAnd) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeInventoryFilterStatementList(d, schemas.InventoryFilterStatement_And, &v.Value)
+}
+
+// Matches certificates that match the predicate.
+type InventoryFilterStatementMemberFilter struct {
+	Value InventoryFilterPredicate
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterStatementMemberFilter) isInventoryFilterStatement() {}
+func (v *InventoryFilterStatementMemberFilter) Serialize(s smithy.ShapeSerializer) {
+	serializeInventoryFilterPredicate(s, schemas.InventoryFilterStatement_Filter, v.Value)
+}
+func (v *InventoryFilterStatementMemberFilter) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeInventoryFilterPredicate(d, schemas.InventoryFilterStatement_Filter, &v.Value)
+}
+
+// Matches certificates that do not match the statement.
+type InventoryFilterStatementMemberNot struct {
+	Value InventoryFilterStatement
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterStatementMemberNot) isInventoryFilterStatement() {}
+func (v *InventoryFilterStatementMemberNot) Serialize(s smithy.ShapeSerializer) {
+	serializeInventoryFilterStatement(s, schemas.InventoryFilterStatement_Not, v.Value)
+}
+func (v *InventoryFilterStatementMemberNot) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeInventoryFilterStatement(d, schemas.InventoryFilterStatement_Not, &v.Value)
+}
+
+// Matches certificates that match at least one statement.
+type InventoryFilterStatementMemberOr struct {
+	Value []InventoryFilterStatement
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryFilterStatementMemberOr) isInventoryFilterStatement() {}
+func (v *InventoryFilterStatementMemberOr) Serialize(s smithy.ShapeSerializer) {
+	serializeInventoryFilterStatementList(s, schemas.InventoryFilterStatement_Or, v.Value)
+}
+func (v *InventoryFilterStatementMemberOr) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeInventoryFilterStatementList(d, schemas.InventoryFilterStatement_Or, &v.Value)
+}
+
+// One open finding: a problem a rule found in what it evaluated. Only open
+// findings are returned, so a finding has no status.
+type InventoryFinding struct {
+
+	// The identifier of the certificate whose findings were requested.
+	//
+	// This member is required.
+	CertificateIdentifier *string
+
+	// When the finding was opened or its content last changed, to the second. A
+	// change in severity counts as a change in content. Evaluating an unchanged
+	// finding again does not change this time.
+	//
+	// This member is required.
+	EvaluatedAt *time.Time
+
+	// Identifies the finding. It stays the same for the same rule and the same
+	// evaluated subject, across evaluations and pages. Use it to recognize a finding
+	// that is returned again. It is opaque: do not parse it or build one.
+	//
+	// This member is required.
+	FindingId *string
+
+	// The rule that produced the finding.
+	//
+	// This member is required.
+	RuleId FindingRuleId
+
+	// What the rule evaluated.
+	//
+	// This member is required.
+	Scope FindingScope
+
+	// How severe the finding is.
+	//
+	// This member is required.
+	Severity FindingSeverity
+
+	// What the rule found, up to 1,024 characters. Absent when the rule does not
+	// describe it.
+	Actual *string
+
+	// What the rule requires, up to 1,024 characters. Absent when the rule does not
+	// describe it.
+	Expected *string
+
+	// Why the rule fired, for a rule with more than one cause. FindingReason lists
+	// which rules return which reasons. Absent for a rule with one cause.
+	Reason FindingReason
+
+	// How to resolve the finding, up to 1,024 characters. Absent when the rule does
+	// not describe it.
+	Remediation *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryFinding) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryFinding)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryFinding) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Actual != nil {
+		s.WriteString(schemas.InventoryFinding_Actual, *v.Actual)
+	}
+	if v.CertificateIdentifier != nil {
+		s.WriteString(schemas.InventoryFinding_CertificateIdentifier, *v.CertificateIdentifier)
+	}
+	if v.EvaluatedAt != nil {
+		s.WriteTime(schemas.InventoryFinding_EvaluatedAt, *v.EvaluatedAt)
+	}
+	if v.Expected != nil {
+		s.WriteString(schemas.InventoryFinding_Expected, *v.Expected)
+	}
+	if v.FindingId != nil {
+		s.WriteString(schemas.InventoryFinding_FindingId, *v.FindingId)
+	}
+	if v.Reason != "" {
+		s.WriteString(schemas.InventoryFinding_Reason, string(v.Reason))
+	}
+	if v.Remediation != nil {
+		s.WriteString(schemas.InventoryFinding_Remediation, *v.Remediation)
+	}
+	if v.RuleId != "" {
+		s.WriteString(schemas.InventoryFinding_RuleId, string(v.RuleId))
+	}
+	if v.Scope != nil {
+		serializeFindingScope(s, schemas.InventoryFinding_Scope, v.Scope)
+	}
+	if v.Severity != "" {
+		s.WriteString(schemas.InventoryFinding_Severity, string(v.Severity))
+	}
+}
+func (v *InventoryFinding) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryFinding, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InventoryFinding_Actual:
+			v.Actual = new(string)
+			return d.ReadString(schemas.InventoryFinding_Actual, v.Actual)
+		case schemas.InventoryFinding_CertificateIdentifier:
+			v.CertificateIdentifier = new(string)
+			return d.ReadString(schemas.InventoryFinding_CertificateIdentifier, v.CertificateIdentifier)
+		case schemas.InventoryFinding_EvaluatedAt:
+			v.EvaluatedAt = new(time.Time)
+			return d.ReadTime(schemas.InventoryFinding_EvaluatedAt, v.EvaluatedAt)
+		case schemas.InventoryFinding_Expected:
+			v.Expected = new(string)
+			return d.ReadString(schemas.InventoryFinding_Expected, v.Expected)
+		case schemas.InventoryFinding_FindingId:
+			v.FindingId = new(string)
+			return d.ReadString(schemas.InventoryFinding_FindingId, v.FindingId)
+		case schemas.InventoryFinding_Reason:
+			var ev string
+			if err := d.ReadString(schemas.InventoryFinding_Reason, &ev); err != nil {
+				return err
+			}
+			v.Reason = FindingReason(ev)
+			return nil
+		case schemas.InventoryFinding_Remediation:
+			v.Remediation = new(string)
+			return d.ReadString(schemas.InventoryFinding_Remediation, v.Remediation)
+		case schemas.InventoryFinding_RuleId:
+			var ev string
+			if err := d.ReadString(schemas.InventoryFinding_RuleId, &ev); err != nil {
+				return err
+			}
+			v.RuleId = FindingRuleId(ev)
+			return nil
+		case schemas.InventoryFinding_Scope:
+			return deserializeFindingScope(d, schemas.InventoryFinding_Scope, &v.Scope)
+		case schemas.InventoryFinding_Severity:
+			var ev string
+			if err := d.ReadString(schemas.InventoryFinding_Severity, &ev); err != nil {
+				return err
+			}
+			v.Severity = FindingSeverity(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Options for the HIGHEST_FINDING_SEVERITY aggregate.
+type InventoryHighestFindingSeverityOptions struct {
+
+	// Adds a second breakdown to the result. CERTIFICATE_TYPE returns the severity
+	// groups of each certificate type, in CertificateTypeGroups. These come from the
+	// same precomputed counts as Groups. The result is FAILED until the organization's
+	// per-type counts have first been computed. If you omit it, the result has only
+	// the severity groups.
+	GroupBy InventoryHighestFindingSeverityGroupBy
+
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryHighestFindingSeverityOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryHighestFindingSeverityOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryHighestFindingSeverityOptions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.GroupBy != "" {
+		s.WriteString(schemas.InventoryHighestFindingSeverityOptions_GroupBy, string(v.GroupBy))
+	}
+}
+func (v *InventoryHighestFindingSeverityOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryHighestFindingSeverityOptions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InventoryHighestFindingSeverityOptions_GroupBy:
+			var ev string
+			if err := d.ReadString(schemas.InventoryHighestFindingSeverityOptions_GroupBy, &ev); err != nil {
+				return err
+			}
+			v.GroupBy = InventoryHighestFindingSeverityGroupBy(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Options for the IN_USE aggregate. This aggregate has no options.
+type InventoryInUseOptions struct {
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryInUseOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryInUseOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryInUseOptions) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *InventoryInUseOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryInUseOptions, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// Options for the ISSUANCE_TYPE aggregate. This aggregate has no options.
+type InventoryIssuanceTypeOptions struct {
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryIssuanceTypeOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryIssuanceTypeOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryIssuanceTypeOptions) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *InventoryIssuanceTypeOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryIssuanceTypeOptions, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// Options for the KEY_ALGORITHM aggregate. This aggregate has no options.
+type InventoryKeyAlgorithmOptions struct {
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryKeyAlgorithmOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryKeyAlgorithmOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryKeyAlgorithmOptions) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *InventoryKeyAlgorithmOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryKeyAlgorithmOptions, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// The latest verification or delivery outcome for the configured topic.
+type InventoryNotificationDeliveryStatus struct {
+
+	// The latest outcome.
+	//
+	// This member is required.
+	Status InventoryNotificationDeliveryStatusCode
+
+	// Why verification or delivery failed. Present only for VERIFICATION_FAILED and
+	// DELIVERY_FAILED.
+	Message *string
+
+	// When Status last changed. Can be absent while PENDING_VERIFICATION.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryNotificationDeliveryStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryNotificationDeliveryStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryNotificationDeliveryStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.InventoryNotificationDeliveryStatus_Message, *v.Message)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.InventoryNotificationDeliveryStatus_Status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.InventoryNotificationDeliveryStatus_UpdatedAt, *v.UpdatedAt)
+	}
+}
+func (v *InventoryNotificationDeliveryStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryNotificationDeliveryStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InventoryNotificationDeliveryStatus_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.InventoryNotificationDeliveryStatus_Message, v.Message)
+		case schemas.InventoryNotificationDeliveryStatus_Status:
+			var ev string
+			if err := d.ReadString(schemas.InventoryNotificationDeliveryStatus_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = InventoryNotificationDeliveryStatusCode(ev)
+			return nil
+		case schemas.InventoryNotificationDeliveryStatus_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.InventoryNotificationDeliveryStatus_UpdatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Options for the REGION aggregate. This aggregate has no options.
+type InventoryRegionOptions struct {
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryRegionOptions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryRegionOptions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryRegionOptions) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *InventoryRegionOptions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryRegionOptions, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// An AWS Certificate Manager or AWS Private Certificate Authority (AWS Private
+// CA) resource that a certificate maps to.
+type InventoryRelatedResource struct {
+
+	// The resource's ARN.
+	//
+	// This member is required.
+	ResourceArn *string
+
+	// The type of the resource.
+	//
+	// This member is required.
+	ResourceType RelatedResourceType
+
+	// Whether the ACM certificate still holds this certificate. Present only for
+	// ACM_CERTIFICATE.
+	AssociationStatus InventoryAssociationStatus
+
+	// How AWS Certificate Manager holds the certificate. Present only for
+	// ACM_CERTIFICATE.
+	IssuanceType IssuanceType
+
+	// What AWS Certificate Manager (ACM) or AWS Private Certificate Authority (AWS
+	// Private CA) reported for the resource named by ResourceArn, when the inventory
+	// last read it. The metadata's UpdatedAt says when.
+	//
+	// It describes that resource, not necessarily this certificate. After a renewal
+	// or reimport (AssociationStatus REPLACED), an ACM certificate's metadata
+	// describes the certificate it holds now.
+	//
+	// It is a stored copy, not a live read, and can be as old as the inventory's last
+	// read of the resource. Before you act on it, read ACM or AWS Private CA in the
+	// owning account. Absent when the inventory holds no read of the resource. Always
+	// absent for PCA_CERTIFICATE.
+	Metadata InventoryRelatedResourceMetadata
+
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryRelatedResource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryRelatedResource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryRelatedResource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssociationStatus != "" {
+		s.WriteString(schemas.InventoryRelatedResource_AssociationStatus, string(v.AssociationStatus))
+	}
+	if v.IssuanceType != "" {
+		s.WriteString(schemas.InventoryRelatedResource_IssuanceType, string(v.IssuanceType))
+	}
+	if v.Metadata != nil {
+		serializeInventoryRelatedResourceMetadata(s, schemas.InventoryRelatedResource_Metadata, v.Metadata)
+	}
+	if v.ResourceArn != nil {
+		s.WriteString(schemas.InventoryRelatedResource_ResourceArn, *v.ResourceArn)
+	}
+	if v.ResourceType != "" {
+		s.WriteString(schemas.InventoryRelatedResource_ResourceType, string(v.ResourceType))
+	}
+}
+func (v *InventoryRelatedResource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryRelatedResource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InventoryRelatedResource_AssociationStatus:
+			var ev string
+			if err := d.ReadString(schemas.InventoryRelatedResource_AssociationStatus, &ev); err != nil {
+				return err
+			}
+			v.AssociationStatus = InventoryAssociationStatus(ev)
+			return nil
+		case schemas.InventoryRelatedResource_IssuanceType:
+			var ev string
+			if err := d.ReadString(schemas.InventoryRelatedResource_IssuanceType, &ev); err != nil {
+				return err
+			}
+			v.IssuanceType = IssuanceType(ev)
+			return nil
+		case schemas.InventoryRelatedResource_Metadata:
+			return deserializeInventoryRelatedResourceMetadata(d, schemas.InventoryRelatedResource_Metadata, &v.Metadata)
+		case schemas.InventoryRelatedResource_ResourceArn:
+			v.ResourceArn = new(string)
+			return d.ReadString(schemas.InventoryRelatedResource_ResourceArn, v.ResourceArn)
+		case schemas.InventoryRelatedResource_ResourceType:
+			var ev string
+			if err := d.ReadString(schemas.InventoryRelatedResource_ResourceType, &ev); err != nil {
+				return err
+			}
+			v.ResourceType = RelatedResourceType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Metadata for a related resource. Exactly one member is set. The service sets
+// the member that matches the resource's ResourceType:
+//
+//   - AcmCertificate for ACM_CERTIFICATE.
+//   - PcaCertificateAuthority for PCA_CERTIFICATE_AUTHORITY.
+//
+// Members can be added; clients must accept members they do not know.
+//
+// The following types satisfy this interface:
+//
+//	InventoryRelatedResourceMetadataMemberAcmCertificate
+//	InventoryRelatedResourceMetadataMemberPcaCertificateAuthority
+type InventoryRelatedResourceMetadata interface {
+	isInventoryRelatedResourceMetadata()
+}
+
+// Metadata of an ACM_CERTIFICATE, from ACM DescribeCertificate.
+type InventoryRelatedResourceMetadataMemberAcmCertificate struct {
+	Value AcmMetadataCertificate
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryRelatedResourceMetadataMemberAcmCertificate) isInventoryRelatedResourceMetadata() {}
+func (v *InventoryRelatedResourceMetadataMemberAcmCertificate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryRelatedResourceMetadata_AcmCertificate)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InventoryRelatedResourceMetadataMemberAcmCertificate) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Metadata of a PCA_CERTIFICATE_AUTHORITY, from AWS Private Certificate Authority
+// (AWS Private CA) DescribeCertificateAuthority.
+type InventoryRelatedResourceMetadataMemberPcaCertificateAuthority struct {
+	Value PrivateCaMetadataCertificateAuthority
+
+	noSmithyDocumentSerde
+}
+
+func (*InventoryRelatedResourceMetadataMemberPcaCertificateAuthority) isInventoryRelatedResourceMetadata() {
+}
+func (v *InventoryRelatedResourceMetadataMemberPcaCertificateAuthority) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryRelatedResourceMetadata_PcaCertificateAuthority)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *InventoryRelatedResourceMetadataMemberPcaCertificateAuthority) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The organization's ACM plan, whether it is in effect yet, and any scheduled
+// change to it.
+type InventoryTierConfiguration struct {
+
+	// PENDING while a requested plan is not yet in effect, usually for a few seconds
+	// after PutInventoryConfiguration. ACTIVE after the plan takes effect. A scheduled
+	// downgrade or end of the plan shows as ACTIVE with a ScheduledChange.
+	//
+	// This member is required.
+	Status InventoryTierStatus
+
+	// The plan in effect, or, while Status is PENDING, the plan being applied.
+	//
+	// This member is required.
+	Tier InventoryTier
+
+	// A change that is scheduled but not yet in effect: a move to a lower plan, or
+	// the end of the plan. Absent when no change is scheduled.
+	ScheduledChange *InventoryTierScheduledChange
+
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryTierConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryTierConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryTierConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ScheduledChange != nil {
+		s.WriteStruct(schemas.InventoryTierConfiguration_ScheduledChange)
+		v.ScheduledChange.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.InventoryTierConfiguration_Status, string(v.Status))
+	}
+	if v.Tier != "" {
+		s.WriteString(schemas.InventoryTierConfiguration_Tier, string(v.Tier))
+	}
+}
+func (v *InventoryTierConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryTierConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InventoryTierConfiguration_ScheduledChange:
+			v.ScheduledChange = &InventoryTierScheduledChange{}
+			return v.ScheduledChange.Deserialize(d)
+		case schemas.InventoryTierConfiguration_Status:
+			var ev string
+			if err := d.ReadString(schemas.InventoryTierConfiguration_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = InventoryTierStatus(ev)
+			return nil
+		case schemas.InventoryTierConfiguration_Tier:
+			var ev string
+			if err := d.ReadString(schemas.InventoryTierConfiguration_Tier, &ev); err != nil {
+				return err
+			}
+			v.Tier = InventoryTier(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A scheduled change to the ACM plan: a move to a lower plan, or the end of the
+// plan. A move to a higher plan takes effect immediately, so it is never
+// scheduled.
+type InventoryTierScheduledChange struct {
+
+	// When the change takes effect.
+	//
+	// This member is required.
+	EffectiveAt *time.Time
+
+	// The lower plan that takes effect. Absent when the plan ends with no plan to
+	// follow.
+	Tier InventoryTier
+
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryTierScheduledChange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryTierScheduledChange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryTierScheduledChange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EffectiveAt != nil {
+		s.WriteTime(schemas.InventoryTierScheduledChange_EffectiveAt, *v.EffectiveAt)
+	}
+	if v.Tier != "" {
+		s.WriteString(schemas.InventoryTierScheduledChange_Tier, string(v.Tier))
+	}
+}
+func (v *InventoryTierScheduledChange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryTierScheduledChange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InventoryTierScheduledChange_EffectiveAt:
+			v.EffectiveAt = new(time.Time)
+			return d.ReadTime(schemas.InventoryTierScheduledChange_EffectiveAt, v.EffectiveAt)
+		case schemas.InventoryTierScheduledChange_Tier:
+			var ev string
+			if err := d.ReadString(schemas.InventoryTierScheduledChange_Tier, &ev); err != nil {
+				return err
+			}
+			v.Tier = InventoryTier(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A time range that includes After and excludes Before. Set at least one of them.
+type InventoryTimeRange struct {
+
+	// The start of the range, included.
+	After *time.Time
+
+	// The end of the range, excluded. Must be later than After.
+	Before *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryTimeRange) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryTimeRange)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryTimeRange) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.After != nil {
+		s.WriteTime(schemas.InventoryTimeRange_After, *v.After)
+	}
+	if v.Before != nil {
+		s.WriteTime(schemas.InventoryTimeRange_Before, *v.Before)
+	}
+}
+func (v *InventoryTimeRange) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryTimeRange, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InventoryTimeRange_After:
+			v.After = new(time.Time)
+			return d.ReadTime(schemas.InventoryTimeRange_After, v.After)
+		case schemas.InventoryTimeRange_Before:
+			v.Before = new(time.Time)
+			return d.ReadTime(schemas.InventoryTimeRange_Before, v.Before)
+		}
+		return nil
+	})
+}
+
+// One place where a certificate was observed in use. This is a record of what was
+// observed, not an AWS resource.
+type InventoryUsage struct {
+
+	// The identifier of the certificate in use.
+	//
+	// This member is required.
+	CertificateIdentifier *string
+
+	// When the certificate was last observed at the target, to the second.
+	//
+	// This member is required.
+	LastObservedAt *time.Time
+
+	// Where the certificate is used.
+	//
+	// This member is required.
+	Target UsageTarget
+
+	// The account that holds the target. Absent when it is not known.
+	AccountId *string
+
+	// Detail about a usage that a provider reported. Absent for a usage that AWS
+	// Certificate Manager (ACM) reports.
+	AgentReported AgentUsageDetail
+
+	// The Region of the target. Absent for a global resource, such as an Amazon
+	// CloudFront distribution, and when it is not known.
+	Region *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryUsage) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryUsage)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryUsage) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.InventoryUsage_AccountId, *v.AccountId)
+	}
+	if v.AgentReported != nil {
+		serializeAgentUsageDetail(s, schemas.InventoryUsage_AgentReported, v.AgentReported)
+	}
+	if v.CertificateIdentifier != nil {
+		s.WriteString(schemas.InventoryUsage_CertificateIdentifier, *v.CertificateIdentifier)
+	}
+	if v.LastObservedAt != nil {
+		s.WriteTime(schemas.InventoryUsage_LastObservedAt, *v.LastObservedAt)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.InventoryUsage_Region, *v.Region)
+	}
+	if v.Target != nil {
+		serializeUsageTarget(s, schemas.InventoryUsage_Target, v.Target)
+	}
+}
+func (v *InventoryUsage) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryUsage, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InventoryUsage_AccountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.InventoryUsage_AccountId, v.AccountId)
+		case schemas.InventoryUsage_AgentReported:
+			return deserializeAgentUsageDetail(d, schemas.InventoryUsage_AgentReported, &v.AgentReported)
+		case schemas.InventoryUsage_CertificateIdentifier:
+			v.CertificateIdentifier = new(string)
+			return d.ReadString(schemas.InventoryUsage_CertificateIdentifier, v.CertificateIdentifier)
+		case schemas.InventoryUsage_LastObservedAt:
+			v.LastObservedAt = new(time.Time)
+			return d.ReadTime(schemas.InventoryUsage_LastObservedAt, v.LastObservedAt)
+		case schemas.InventoryUsage_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.InventoryUsage_Region, v.Region)
+		case schemas.InventoryUsage_Target:
+			return deserializeUsageTarget(d, schemas.InventoryUsage_Target, &v.Target)
+		}
+		return nil
+	})
+}
+
+// Details of an X.509 certificate.
+type InventoryX509Details struct {
+
+	// How the certificate was issued or brought into AWS.
+	//
+	// This member is required.
+	IssuanceType IssuanceType
+
+	// The issuer distinguished name, exactly as in the certificate.
+	//
+	// This member is required.
+	Issuer *string
+
+	// The algorithm of the certificate's public key.
+	//
+	// This member is required.
+	KeyAlgorithm InventoryKeyAlgorithm
+
+	// The end of the validity period.
+	//
+	// This member is required.
+	NotAfter *time.Time
+
+	// The start of the validity period.
+	//
+	// This member is required.
+	NotBefore *time.Time
+
+	// The serial number. Its format is not guaranteed: compare it, but do not parse
+	// it. Its format can differ from the format ACM or AWS Private CA reports for the
+	// same certificate.
+	//
+	// This member is required.
+	SerialNumber *string
+
+	// The subject alternative names.
+	//
+	// This member is required.
+	SubjectAlternativeNames []string
+
+	// The size of the public key in bits.
+	KeySizeBits *int32
+
+	// The algorithm the issuer used to sign the certificate, as read from the
+	// certificate, such as SHA256WITHRSA or SHA384WITHECDSA. The values are not a
+	// closed list. Certificates from any issuer can use any signature algorithm, and
+	// new algorithms are added over time. Absent when the algorithm was not recorded.
+	SignatureAlgorithm *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *InventoryX509Details) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.InventoryX509Details)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *InventoryX509Details) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IssuanceType != "" {
+		s.WriteString(schemas.InventoryX509Details_IssuanceType, string(v.IssuanceType))
+	}
+	if v.Issuer != nil {
+		s.WriteString(schemas.InventoryX509Details_Issuer, *v.Issuer)
+	}
+	if v.KeyAlgorithm != "" {
+		s.WriteString(schemas.InventoryX509Details_KeyAlgorithm, string(v.KeyAlgorithm))
+	}
+	if v.KeySizeBits != nil {
+		s.WriteInt32(schemas.InventoryX509Details_KeySizeBits, *v.KeySizeBits)
+	}
+	if v.NotAfter != nil {
+		s.WriteTime(schemas.InventoryX509Details_NotAfter, *v.NotAfter)
+	}
+	if v.NotBefore != nil {
+		s.WriteTime(schemas.InventoryX509Details_NotBefore, *v.NotBefore)
+	}
+	if v.SerialNumber != nil {
+		s.WriteString(schemas.InventoryX509Details_SerialNumber, *v.SerialNumber)
+	}
+	if v.SignatureAlgorithm != nil {
+		s.WriteString(schemas.InventoryX509Details_SignatureAlgorithm, *v.SignatureAlgorithm)
+	}
+	if v.SubjectAlternativeNames != nil {
+		serializeSubjectAlternativeNameList(s, schemas.InventoryX509Details_SubjectAlternativeNames, v.SubjectAlternativeNames)
+	}
+}
+func (v *InventoryX509Details) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.InventoryX509Details, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.InventoryX509Details_IssuanceType:
+			var ev string
+			if err := d.ReadString(schemas.InventoryX509Details_IssuanceType, &ev); err != nil {
+				return err
+			}
+			v.IssuanceType = IssuanceType(ev)
+			return nil
+		case schemas.InventoryX509Details_Issuer:
+			v.Issuer = new(string)
+			return d.ReadString(schemas.InventoryX509Details_Issuer, v.Issuer)
+		case schemas.InventoryX509Details_KeyAlgorithm:
+			var ev string
+			if err := d.ReadString(schemas.InventoryX509Details_KeyAlgorithm, &ev); err != nil {
+				return err
+			}
+			v.KeyAlgorithm = InventoryKeyAlgorithm(ev)
+			return nil
+		case schemas.InventoryX509Details_KeySizeBits:
+			v.KeySizeBits = new(int32)
+			return d.ReadInt32(schemas.InventoryX509Details_KeySizeBits, v.KeySizeBits)
+		case schemas.InventoryX509Details_NotAfter:
+			v.NotAfter = new(time.Time)
+			return d.ReadTime(schemas.InventoryX509Details_NotAfter, v.NotAfter)
+		case schemas.InventoryX509Details_NotBefore:
+			v.NotBefore = new(time.Time)
+			return d.ReadTime(schemas.InventoryX509Details_NotBefore, v.NotBefore)
+		case schemas.InventoryX509Details_SerialNumber:
+			v.SerialNumber = new(string)
+			return d.ReadString(schemas.InventoryX509Details_SerialNumber, v.SerialNumber)
+		case schemas.InventoryX509Details_SignatureAlgorithm:
+			v.SignatureAlgorithm = new(string)
+			return d.ReadString(schemas.InventoryX509Details_SignatureAlgorithm, v.SignatureAlgorithm)
+		case schemas.InventoryX509Details_SubjectAlternativeNames:
+			return deserializeSubjectAlternativeNameList(d, schemas.InventoryX509Details_SubjectAlternativeNames, &v.SubjectAlternativeNames)
+		}
+		return nil
+	})
+}
+
 // The Key Usage X.509 v3 extension defines the purpose of the public key
 // contained in the certificate.
 type KeyUsage struct {
@@ -3672,6 +6686,118 @@ func (v *KeyUsage) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.Name = KeyUsageName(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Turns Certificate actions for organizations on or off. Certificate actions are
+// the operations that act on certificates and certificate authorities in the
+// organization's member accounts. To turn them on, inventory Status must be
+// ENABLED. Turning them on starts setting up the access the service needs in every
+// member account. Setup requires AWS Organizations trusted access; if it is off,
+// setup fails and LifecycleManagement.ProvisioningStatus is FAILED.
+type LifecycleManagement struct {
+
+	// ENABLED turns Certificate actions for organizations on. DISABLED turns them off.
+	//
+	// This member is required.
+	Status LifecycleManagementStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *LifecycleManagement) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LifecycleManagement)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LifecycleManagement) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.LifecycleManagement_Status, string(v.Status))
+	}
+}
+func (v *LifecycleManagement) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LifecycleManagement, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LifecycleManagement_Status:
+			var ev string
+			if err := d.ReadString(schemas.LifecycleManagement_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = LifecycleManagementStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Whether Certificate actions for organizations are on, and how far their setup
+// has progressed. Certificate actions are the operations that act on certificates
+// and certificate authorities in the organization's member accounts, such as
+// RenewMemberCertificate.
+type LifecycleManagementConfiguration struct {
+
+	// How far setup of Certificate actions for organizations has progressed in the
+	// organization's member accounts.
+	//
+	// This member is required.
+	ProvisioningStatus ProvisioningStatus
+
+	// Whether Certificate actions for organizations are on. Certificate actions are
+	// the operations that act on certificates and certificate authorities in the
+	// organization's member accounts, such as RenewMemberCertificate. DISABLED until
+	// they are first turned on.
+	//
+	// This member is required.
+	Status LifecycleManagementStatus
+
+	// Why setup failed. Present only when ProvisioningStatus is FAILED.
+	ProvisioningStatusReason *ProvisioningStatusReason
+
+	noSmithyDocumentSerde
+}
+
+func (v *LifecycleManagementConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LifecycleManagementConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LifecycleManagementConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProvisioningStatus != "" {
+		s.WriteString(schemas.LifecycleManagementConfiguration_ProvisioningStatus, string(v.ProvisioningStatus))
+	}
+	if v.ProvisioningStatusReason != nil {
+		s.WriteStruct(schemas.LifecycleManagementConfiguration_ProvisioningStatusReason)
+		v.ProvisioningStatusReason.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.LifecycleManagementConfiguration_Status, string(v.Status))
+	}
+}
+func (v *LifecycleManagementConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LifecycleManagementConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LifecycleManagementConfiguration_ProvisioningStatus:
+			var ev string
+			if err := d.ReadString(schemas.LifecycleManagementConfiguration_ProvisioningStatus, &ev); err != nil {
+				return err
+			}
+			v.ProvisioningStatus = ProvisioningStatus(ev)
+			return nil
+		case schemas.LifecycleManagementConfiguration_ProvisioningStatusReason:
+			v.ProvisioningStatusReason = &ProvisioningStatusReason{}
+			return v.ProvisioningStatusReason.Deserialize(d)
+		case schemas.LifecycleManagementConfiguration_Status:
+			var ev string
+			if err := d.ReadString(schemas.LifecycleManagementConfiguration_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = LifecycleManagementStatus(ev)
 			return nil
 		}
 		return nil
@@ -3773,6 +6899,490 @@ func (v *PrevalidationOptionsMemberDnsPrevalidation) Deserialize(d smithy.ShapeD
 	return v.Value.Deserialize(d)
 }
 
+// An AWS Private Certificate Authority (AWS Private CA) certificate authority ARN
+// and how certificates relate to it. ISSUED_BY matches the certificates the
+// certificate authority issued. CA_CERTIFICATE matches the certificate authority's
+// own certificate. Both reflect the inventory as of its last update of each
+// certificate. An ARN the inventory has not collected matches nothing.
+type PrivateCaCertificateAuthorityArnPredicate struct {
+
+	// How a matching certificate relates to the certificate authority.
+	//
+	// This member is required.
+	Relationship PrivateCaCertificateAuthorityRelationship
+
+	// The ARN of the AWS Private CA certificate authority.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrivateCaCertificateAuthorityArnPredicate) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrivateCaCertificateAuthorityArnPredicate)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrivateCaCertificateAuthorityArnPredicate) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Relationship != "" {
+		s.WriteString(schemas.PrivateCaCertificateAuthorityArnPredicate_Relationship, string(v.Relationship))
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.PrivateCaCertificateAuthorityArnPredicate_Value, *v.Value)
+	}
+}
+func (v *PrivateCaCertificateAuthorityArnPredicate) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrivateCaCertificateAuthorityArnPredicate, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrivateCaCertificateAuthorityArnPredicate_Relationship:
+			var ev string
+			if err := d.ReadString(schemas.PrivateCaCertificateAuthorityArnPredicate_Relationship, &ev); err != nil {
+				return err
+			}
+			v.Relationship = PrivateCaCertificateAuthorityRelationship(ev)
+			return nil
+		case schemas.PrivateCaCertificateAuthorityArnPredicate_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.PrivateCaCertificateAuthorityArnPredicate_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// A certificate authority's certificate revocation list (CRL), as in the
+// CrlConfiguration type of AWS Private Certificate Authority (AWS Private CA). For
+// details, see CrlConfiguration in the AWS Private CA API Reference. AWS Private
+// CA writes CRLs to the Amazon S3 bucket named by S3BucketName in its own
+// CrlConfiguration, which you set with AWS Private CA in the member account.
+type PrivateCaCrlConfiguration struct {
+
+	// Whether the certificate authority publishes a CRL.
+	//
+	// This member is required.
+	Enabled *bool
+
+	// Whether certificates the certificate authority issues name the CRL distribution
+	// point.
+	CrlDistributionPointExtensionConfiguration *PrivateCaCrlDistributionPointExtensionConfiguration
+
+	// Whether the certificate authority publishes one complete CRL or partitioned
+	// CRLs.
+	CrlType PrivateCaCrlType
+
+	// A DNS name that certificates name as the CRL distribution point in place of the
+	// Amazon S3 bucket's name.
+	CustomCname *string
+
+	// The path of the CRL in the Amazon S3 bucket.
+	CustomPath *string
+
+	// How many days a published CRL is valid, 1 to 5,000.
+	ExpirationInDays *int32
+
+	// Who can read the CRL object in the Amazon S3 bucket.
+	S3ObjectAcl PrivateCaS3ObjectAcl
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrivateCaCrlConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrivateCaCrlConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrivateCaCrlConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CrlDistributionPointExtensionConfiguration != nil {
+		s.WriteStruct(schemas.PrivateCaCrlConfiguration_CrlDistributionPointExtensionConfiguration)
+		v.CrlDistributionPointExtensionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CrlType != "" {
+		s.WriteString(schemas.PrivateCaCrlConfiguration_CrlType, string(v.CrlType))
+	}
+	if v.CustomCname != nil {
+		s.WriteString(schemas.PrivateCaCrlConfiguration_CustomCname, *v.CustomCname)
+	}
+	if v.CustomPath != nil {
+		s.WriteString(schemas.PrivateCaCrlConfiguration_CustomPath, *v.CustomPath)
+	}
+	if v.Enabled != nil {
+		s.WriteBool(schemas.PrivateCaCrlConfiguration_Enabled, *v.Enabled)
+	}
+	if v.ExpirationInDays != nil {
+		s.WriteInt32(schemas.PrivateCaCrlConfiguration_ExpirationInDays, *v.ExpirationInDays)
+	}
+	if v.S3ObjectAcl != "" {
+		s.WriteString(schemas.PrivateCaCrlConfiguration_S3ObjectAcl, string(v.S3ObjectAcl))
+	}
+}
+func (v *PrivateCaCrlConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrivateCaCrlConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrivateCaCrlConfiguration_CrlDistributionPointExtensionConfiguration:
+			v.CrlDistributionPointExtensionConfiguration = &PrivateCaCrlDistributionPointExtensionConfiguration{}
+			return v.CrlDistributionPointExtensionConfiguration.Deserialize(d)
+		case schemas.PrivateCaCrlConfiguration_CrlType:
+			var ev string
+			if err := d.ReadString(schemas.PrivateCaCrlConfiguration_CrlType, &ev); err != nil {
+				return err
+			}
+			v.CrlType = PrivateCaCrlType(ev)
+			return nil
+		case schemas.PrivateCaCrlConfiguration_CustomCname:
+			v.CustomCname = new(string)
+			return d.ReadString(schemas.PrivateCaCrlConfiguration_CustomCname, v.CustomCname)
+		case schemas.PrivateCaCrlConfiguration_CustomPath:
+			v.CustomPath = new(string)
+			return d.ReadString(schemas.PrivateCaCrlConfiguration_CustomPath, v.CustomPath)
+		case schemas.PrivateCaCrlConfiguration_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.PrivateCaCrlConfiguration_Enabled, v.Enabled)
+		case schemas.PrivateCaCrlConfiguration_ExpirationInDays:
+			v.ExpirationInDays = new(int32)
+			return d.ReadInt32(schemas.PrivateCaCrlConfiguration_ExpirationInDays, v.ExpirationInDays)
+		case schemas.PrivateCaCrlConfiguration_S3ObjectAcl:
+			var ev string
+			if err := d.ReadString(schemas.PrivateCaCrlConfiguration_S3ObjectAcl, &ev); err != nil {
+				return err
+			}
+			v.S3ObjectAcl = PrivateCaS3ObjectAcl(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Whether issued certificates name the CRL distribution point, as in the
+// CrlDistributionPointExtensionConfiguration type of AWS Private Certificate
+// Authority (AWS Private CA).
+type PrivateCaCrlDistributionPointExtensionConfiguration struct {
+
+	// When true, certificates the certificate authority issues leave out the CRL
+	// distribution point extension.
+	//
+	// This member is required.
+	OmitExtension *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrivateCaCrlDistributionPointExtensionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrivateCaCrlDistributionPointExtensionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrivateCaCrlDistributionPointExtensionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OmitExtension != nil {
+		s.WriteBool(schemas.PrivateCaCrlDistributionPointExtensionConfiguration_OmitExtension, *v.OmitExtension)
+	}
+}
+func (v *PrivateCaCrlDistributionPointExtensionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrivateCaCrlDistributionPointExtensionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrivateCaCrlDistributionPointExtensionConfiguration_OmitExtension:
+			v.OmitExtension = new(bool)
+			return d.ReadBool(schemas.PrivateCaCrlDistributionPointExtensionConfiguration_OmitExtension, v.OmitExtension)
+		}
+		return nil
+	})
+}
+
+// What AWS Private Certificate Authority (AWS Private CA)
+// DescribeCertificateAuthority reported for a certificate authority when the
+// inventory read it. Members keep the names AWS Private CA uses in
+// CertificateAuthority. A member is absent when AWS Private CA did not report it
+// in that read.
+type PrivateCaMetadataCertificateAuthority struct {
+
+	// When the inventory last read this from AWS Private CA, in UTC. This is the
+	// inventory's time, not a time AWS Private CA reports.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// AWS Private CA CreatedAt: when the certificate authority was created.
+	CreatedAt *time.Time
+
+	// AWS Private CA KeyStorageSecurityStandard: how the certificate authority's
+	// private key is stored.
+	KeyStorageSecurityStandard PrivateCaKeyStorageSecurityStandard
+
+	// AWS Private CA LastStateChangeAt: when the certificate authority's Status last
+	// changed.
+	LastStateChangeAt *time.Time
+
+	// AWS Private CA NotAfter: the end of the validity period of the certificate
+	// authority's certificate.
+	NotAfter *time.Time
+
+	// AWS Private CA NotBefore: the start of the validity period of the certificate
+	// authority's certificate.
+	NotBefore *time.Time
+
+	// AWS Private CA RestorableUntil: until when a deleted certificate authority can
+	// be restored. Present only when Status is DELETED.
+	RestorableUntil *time.Time
+
+	// AWS Private CA Serial: the serial number of the certificate authority's
+	// certificate, as AWS Private CA reports it.
+	Serial *string
+
+	// AWS Private CA Status: where the certificate authority is in its lifecycle.
+	// Some values might never appear here, because the inventory records only the
+	// certificate authorities it tracks.
+	Status PrivateCaMetadataCertificateAuthorityStatus
+
+	// AWS Private CA Type: root or subordinate.
+	Type PrivateCaCertificateAuthorityType
+
+	// AWS Private CA UsageMode: what certificates the certificate authority issues.
+	UsageMode PrivateCaCertificateAuthorityUsageMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrivateCaMetadataCertificateAuthority) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrivateCaMetadataCertificateAuthority)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrivateCaMetadataCertificateAuthority) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PrivateCaMetadataCertificateAuthority_CreatedAt, *v.CreatedAt)
+	}
+	if v.KeyStorageSecurityStandard != "" {
+		s.WriteString(schemas.PrivateCaMetadataCertificateAuthority_KeyStorageSecurityStandard, string(v.KeyStorageSecurityStandard))
+	}
+	if v.LastStateChangeAt != nil {
+		s.WriteTime(schemas.PrivateCaMetadataCertificateAuthority_LastStateChangeAt, *v.LastStateChangeAt)
+	}
+	if v.NotAfter != nil {
+		s.WriteTime(schemas.PrivateCaMetadataCertificateAuthority_NotAfter, *v.NotAfter)
+	}
+	if v.NotBefore != nil {
+		s.WriteTime(schemas.PrivateCaMetadataCertificateAuthority_NotBefore, *v.NotBefore)
+	}
+	if v.RestorableUntil != nil {
+		s.WriteTime(schemas.PrivateCaMetadataCertificateAuthority_RestorableUntil, *v.RestorableUntil)
+	}
+	if v.Serial != nil {
+		s.WriteString(schemas.PrivateCaMetadataCertificateAuthority_Serial, *v.Serial)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PrivateCaMetadataCertificateAuthority_Status, string(v.Status))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.PrivateCaMetadataCertificateAuthority_Type, string(v.Type))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PrivateCaMetadataCertificateAuthority_UpdatedAt, *v.UpdatedAt)
+	}
+	if v.UsageMode != "" {
+		s.WriteString(schemas.PrivateCaMetadataCertificateAuthority_UsageMode, string(v.UsageMode))
+	}
+}
+func (v *PrivateCaMetadataCertificateAuthority) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrivateCaMetadataCertificateAuthority, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrivateCaMetadataCertificateAuthority_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PrivateCaMetadataCertificateAuthority_CreatedAt, v.CreatedAt)
+		case schemas.PrivateCaMetadataCertificateAuthority_KeyStorageSecurityStandard:
+			var ev string
+			if err := d.ReadString(schemas.PrivateCaMetadataCertificateAuthority_KeyStorageSecurityStandard, &ev); err != nil {
+				return err
+			}
+			v.KeyStorageSecurityStandard = PrivateCaKeyStorageSecurityStandard(ev)
+			return nil
+		case schemas.PrivateCaMetadataCertificateAuthority_LastStateChangeAt:
+			v.LastStateChangeAt = new(time.Time)
+			return d.ReadTime(schemas.PrivateCaMetadataCertificateAuthority_LastStateChangeAt, v.LastStateChangeAt)
+		case schemas.PrivateCaMetadataCertificateAuthority_NotAfter:
+			v.NotAfter = new(time.Time)
+			return d.ReadTime(schemas.PrivateCaMetadataCertificateAuthority_NotAfter, v.NotAfter)
+		case schemas.PrivateCaMetadataCertificateAuthority_NotBefore:
+			v.NotBefore = new(time.Time)
+			return d.ReadTime(schemas.PrivateCaMetadataCertificateAuthority_NotBefore, v.NotBefore)
+		case schemas.PrivateCaMetadataCertificateAuthority_RestorableUntil:
+			v.RestorableUntil = new(time.Time)
+			return d.ReadTime(schemas.PrivateCaMetadataCertificateAuthority_RestorableUntil, v.RestorableUntil)
+		case schemas.PrivateCaMetadataCertificateAuthority_Serial:
+			v.Serial = new(string)
+			return d.ReadString(schemas.PrivateCaMetadataCertificateAuthority_Serial, v.Serial)
+		case schemas.PrivateCaMetadataCertificateAuthority_Status:
+			var ev string
+			if err := d.ReadString(schemas.PrivateCaMetadataCertificateAuthority_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = PrivateCaMetadataCertificateAuthorityStatus(ev)
+			return nil
+		case schemas.PrivateCaMetadataCertificateAuthority_Type:
+			var ev string
+			if err := d.ReadString(schemas.PrivateCaMetadataCertificateAuthority_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = PrivateCaCertificateAuthorityType(ev)
+			return nil
+		case schemas.PrivateCaMetadataCertificateAuthority_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PrivateCaMetadataCertificateAuthority_UpdatedAt, v.UpdatedAt)
+		case schemas.PrivateCaMetadataCertificateAuthority_UsageMode:
+			var ev string
+			if err := d.ReadString(schemas.PrivateCaMetadataCertificateAuthority_UsageMode, &ev); err != nil {
+				return err
+			}
+			v.UsageMode = PrivateCaCertificateAuthorityUsageMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A certificate authority's Online Certificate Status Protocol (OCSP) support, as
+// in the OcspConfiguration type of AWS Private Certificate Authority (AWS Private
+// CA). For details, see OcspConfiguration in the AWS Private CA API Reference.
+type PrivateCaOcspConfiguration struct {
+
+	// Whether the certificate authority answers OCSP requests.
+	//
+	// This member is required.
+	Enabled *bool
+
+	// A DNS name that certificates name as the OCSP responder in place of the AWS
+	// Private CA endpoint.
+	OcspCustomCname *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrivateCaOcspConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrivateCaOcspConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrivateCaOcspConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.PrivateCaOcspConfiguration_Enabled, *v.Enabled)
+	}
+	if v.OcspCustomCname != nil {
+		s.WriteString(schemas.PrivateCaOcspConfiguration_OcspCustomCname, *v.OcspCustomCname)
+	}
+}
+func (v *PrivateCaOcspConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrivateCaOcspConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrivateCaOcspConfiguration_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.PrivateCaOcspConfiguration_Enabled, v.Enabled)
+		case schemas.PrivateCaOcspConfiguration_OcspCustomCname:
+			v.OcspCustomCname = new(string)
+			return d.ReadString(schemas.PrivateCaOcspConfiguration_OcspCustomCname, v.OcspCustomCname)
+		}
+		return nil
+	})
+}
+
+// How a certificate authority publishes revocation information, as in the
+// RevocationConfiguration type of AWS Private Certificate Authority (AWS Private
+// CA). For details, see RevocationConfiguration in the AWS Private CA API
+// Reference.
+type PrivateCaRevocationConfiguration struct {
+
+	// The certificate revocation list (CRL) the certificate authority maintains, if
+	// any.
+	CrlConfiguration *PrivateCaCrlConfiguration
+
+	// The Online Certificate Status Protocol (OCSP) support the certificate authority
+	// provides, if any.
+	OcspConfiguration *PrivateCaOcspConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *PrivateCaRevocationConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PrivateCaRevocationConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PrivateCaRevocationConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CrlConfiguration != nil {
+		s.WriteStruct(schemas.PrivateCaRevocationConfiguration_CrlConfiguration)
+		v.CrlConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OcspConfiguration != nil {
+		s.WriteStruct(schemas.PrivateCaRevocationConfiguration_OcspConfiguration)
+		v.OcspConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PrivateCaRevocationConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PrivateCaRevocationConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PrivateCaRevocationConfiguration_CrlConfiguration:
+			v.CrlConfiguration = &PrivateCaCrlConfiguration{}
+			return v.CrlConfiguration.Deserialize(d)
+		case schemas.PrivateCaRevocationConfiguration_OcspConfiguration:
+			v.OcspConfiguration = &PrivateCaOcspConfiguration{}
+			return v.OcspConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Why provisioning failed.
+type ProvisioningStatusReason struct {
+
+	// The cause, as a code.
+	//
+	// This member is required.
+	Code ProvisioningStatusReasonCode
+
+	// The cause and what to do about it, for a person to read.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProvisioningStatusReason) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProvisioningStatusReason)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProvisioningStatusReason) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.ProvisioningStatusReason_Code, string(v.Code))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.ProvisioningStatusReason_Message, *v.Message)
+	}
+}
+func (v *ProvisioningStatusReason) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProvisioningStatusReason, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProvisioningStatusReason_Code:
+			var ev string
+			if err := d.ReadString(schemas.ProvisioningStatusReason_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = ProvisioningStatusReasonCode(ev)
+			return nil
+		case schemas.ProvisioningStatusReason_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ProvisioningStatusReason_Message, v.Message)
+		}
+		return nil
+	})
+}
+
 // Configuration for a public certificate authority.
 type PublicCertificateAuthority struct {
 
@@ -3799,6 +7409,52 @@ func (v *PublicCertificateAuthority) Deserialize(d smithy.ShapeDeserializer) err
 		switch s {
 		case schemas.PublicCertificateAuthority_AllowedKeyAlgorithms:
 			return deserializePublicKeyAlgorithmList(d, schemas.PublicCertificateAuthority_AllowedKeyAlgorithms, &v.AllowedKeyAlgorithms)
+		}
+		return nil
+	})
+}
+
+// The Regions to collect from.
+type RegionalScope struct {
+
+	// How the Regions list is applied.
+	//
+	// This member is required.
+	Mode RegionalScopeMode
+
+	// The Regions to include or exclude. Required when Mode is INCLUDE or EXCLUDE,
+	// and not allowed when Mode is ALL_REGIONS.
+	Regions []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RegionalScope) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegionalScope)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegionalScope) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Mode != "" {
+		s.WriteString(schemas.RegionalScope_Mode, string(v.Mode))
+	}
+	if v.Regions != nil {
+		serializeRegionList(s, schemas.RegionalScope_Regions, v.Regions)
+	}
+}
+func (v *RegionalScope) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegionalScope, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegionalScope_Mode:
+			var ev string
+			if err := d.ReadString(schemas.RegionalScope_Mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = RegionalScopeMode(ev)
+			return nil
+		case schemas.RegionalScope_Regions:
+			return deserializeRegionList(d, schemas.RegionalScope_Regions, &v.Regions)
 		}
 		return nil
 	})
@@ -3885,6 +7541,54 @@ func (v *RenewalSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A target without an ARN, named by its type and identifier.
+type ResourceIdentifier struct {
+
+	// The type of the target.
+	//
+	// This member is required.
+	ResourceType UsageTargetResourceType
+
+	// The target's identifier, such as a host name.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ResourceIdentifier) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ResourceIdentifier)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ResourceIdentifier) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ResourceType != "" {
+		s.WriteString(schemas.ResourceIdentifier_ResourceType, string(v.ResourceType))
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.ResourceIdentifier_Value, *v.Value)
+	}
+}
+func (v *ResourceIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ResourceIdentifier, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ResourceIdentifier_ResourceType:
+			var ev string
+			if err := d.ReadString(schemas.ResourceIdentifier_ResourceType, &ev); err != nil {
+				return err
+			}
+			v.ResourceType = UsageTargetResourceType(ev)
+			return nil
+		case schemas.ResourceIdentifier_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.ResourceIdentifier_Value, v.Value)
+		}
+		return nil
+	})
+}
+
 // Contains a DNS record value that you can use to validate ownership or control
 // of a domain. This is used by the DescribeCertificateaction.
 type ResourceRecord struct {
@@ -3941,6 +7645,61 @@ func (v *ResourceRecord) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ResourceRecord_Value:
 			v.Value = new(string)
 			return d.ReadString(schemas.ResourceRecord_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// The ACM certificate a finding was evaluated on.
+type SeriesFindingContext struct {
+
+	// The account that holds the ACM certificate.
+	//
+	// This member is required.
+	AccountId *string
+
+	// The ARN of the ACM certificate.
+	//
+	// This member is required.
+	CertificateArn *string
+
+	// The Region of the ACM certificate.
+	//
+	// This member is required.
+	Region *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SeriesFindingContext) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SeriesFindingContext)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SeriesFindingContext) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.SeriesFindingContext_AccountId, *v.AccountId)
+	}
+	if v.CertificateArn != nil {
+		s.WriteString(schemas.SeriesFindingContext_CertificateArn, *v.CertificateArn)
+	}
+	if v.Region != nil {
+		s.WriteString(schemas.SeriesFindingContext_Region, *v.Region)
+	}
+}
+func (v *SeriesFindingContext) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SeriesFindingContext, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SeriesFindingContext_AccountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.SeriesFindingContext_AccountId, v.AccountId)
+		case schemas.SeriesFindingContext_CertificateArn:
+			v.CertificateArn = new(string)
+			return d.ReadString(schemas.SeriesFindingContext_CertificateArn, v.CertificateArn)
+		case schemas.SeriesFindingContext_Region:
+			v.Region = new(string)
+			return d.ReadString(schemas.SeriesFindingContext_Region, v.Region)
 		}
 		return nil
 	})
@@ -4211,6 +7970,48 @@ func (v *UpdateSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Where a certificate is used. Exactly one member is set.
+//
+// The following types satisfy this interface:
+//
+//	UsageTargetMemberArn
+//	UsageTargetMemberResourceIdentifier
+type UsageTarget interface {
+	isUsageTarget()
+}
+
+// The ARN of the resource the certificate is attached to, such as a load balancer.
+type UsageTargetMemberArn struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*UsageTargetMemberArn) isUsageTarget() {}
+func (v *UsageTargetMemberArn) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.UsageTarget_Arn, v.Value)
+}
+func (v *UsageTargetMemberArn) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.UsageTarget_Arn, &v.Value)
+}
+
+// The type and identifier of a target that has no ARN.
+type UsageTargetMemberResourceIdentifier struct {
+	Value ResourceIdentifier
+
+	noSmithyDocumentSerde
+}
+
+func (*UsageTargetMemberResourceIdentifier) isUsageTarget() {}
+func (v *UsageTargetMemberResourceIdentifier) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UsageTarget_ResourceIdentifier)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *UsageTargetMemberResourceIdentifier) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // Contains the challenge details that you use to prove domain ownership. Only one
 // member is set, depending on the validation method.
 //
@@ -4325,6 +8126,50 @@ func (v *ValidationConfiguration) Deserialize(d smithy.ShapeDeserializer) error 
 			}
 			v.ValidationStatus = DomainStatus(ev)
 			return nil
+		}
+		return nil
+	})
+}
+
+// When a certificate is valid.
+type ValidityWindow struct {
+
+	// The end of the validity period.
+	//
+	// This member is required.
+	NotAfter *time.Time
+
+	// The start of the validity period.
+	//
+	// This member is required.
+	NotBefore *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *ValidityWindow) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidityWindow)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ValidityWindow) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.NotAfter != nil {
+		s.WriteTime(schemas.ValidityWindow_NotAfter, *v.NotAfter)
+	}
+	if v.NotBefore != nil {
+		s.WriteTime(schemas.ValidityWindow_NotBefore, *v.NotBefore)
+	}
+}
+func (v *ValidityWindow) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ValidityWindow, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ValidityWindow_NotAfter:
+			v.NotAfter = new(time.Time)
+			return d.ReadTime(schemas.ValidityWindow_NotAfter, v.NotAfter)
+		case schemas.ValidityWindow_NotBefore:
+			v.NotBefore = new(time.Time)
+			return d.ReadTime(schemas.ValidityWindow_NotBefore, v.NotBefore)
 		}
 		return nil
 	})
@@ -4613,15 +8458,22 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
-func (*UnknownUnionMember) isAcmCertificateMetadataFilter() {}
-func (*UnknownUnionMember) isCertificateAuthority()         {}
-func (*UnknownUnionMember) isCertificateFilter()            {}
-func (*UnknownUnionMember) isCertificateFilterStatement()   {}
-func (*UnknownUnionMember) isCertificateMetadata()          {}
-func (*UnknownUnionMember) isGeneralName()                  {}
-func (*UnknownUnionMember) isPrevalidationDetails()         {}
-func (*UnknownUnionMember) isPrevalidationOptions()         {}
-func (*UnknownUnionMember) isSubjectAlternativeNameFilter() {}
-func (*UnknownUnionMember) isSubjectFilter()                {}
-func (*UnknownUnionMember) isValidationChallenge()          {}
-func (*UnknownUnionMember) isX509AttributeFilter()          {}
+func (*UnknownUnionMember) isAcmCertificateMetadataFilter()     {}
+func (*UnknownUnionMember) isAgentUsageDetail()                 {}
+func (*UnknownUnionMember) isCertificateAuthority()             {}
+func (*UnknownUnionMember) isCertificateFilter()                {}
+func (*UnknownUnionMember) isCertificateFilterStatement()       {}
+func (*UnknownUnionMember) isCertificateMetadata()              {}
+func (*UnknownUnionMember) isFindingScope()                     {}
+func (*UnknownUnionMember) isGeneralName()                      {}
+func (*UnknownUnionMember) isInventoryAggregateRequest()        {}
+func (*UnknownUnionMember) isInventoryFilterPredicate()         {}
+func (*UnknownUnionMember) isInventoryFilterStatement()         {}
+func (*UnknownUnionMember) isInventoryRelatedResourceMetadata() {}
+func (*UnknownUnionMember) isPrevalidationDetails()             {}
+func (*UnknownUnionMember) isPrevalidationOptions()             {}
+func (*UnknownUnionMember) isSubjectAlternativeNameFilter()     {}
+func (*UnknownUnionMember) isSubjectFilter()                    {}
+func (*UnknownUnionMember) isUsageTarget()                      {}
+func (*UnknownUnionMember) isValidationChallenge()              {}
+func (*UnknownUnionMember) isX509AttributeFilter()              {}

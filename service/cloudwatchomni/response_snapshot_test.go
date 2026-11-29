@@ -107,6 +107,365 @@ func serdeRespClient(status int, header http.Header, body []byte) *Client {
 		},
 	})
 }
+func TestCheckResponseSnapshot_BatchGetOmniSloReport(t *testing.T) {
+	want := &BatchGetOmniSloReportOutput{
+		Reports: []types.SloReport{
+			{
+				SloId: ptr.String("__SloId__"),
+				State: &types.SloReportState{
+					Value:          types.SloState("OK"),
+					NoDataReason:   ptr.String("__NoDataReason__"),
+					TransitionedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				MeasuredAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Attainment:               ptr.Float64(1.0),
+				ErrorBudgetConsumedRatio: ptr.Float64(1.0),
+				BurnRate: &types.SloReportBurnRate{
+					WindowMinutes:           ptr.Int32(1),
+					Value:                   ptr.Float64(1.0),
+					EstimatedExhaustionTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			{
+				SloId: ptr.String("__SloId__"),
+				State: &types.SloReportState{
+					Value:          types.SloState("OK"),
+					NoDataReason:   ptr.String("__NoDataReason__"),
+					TransitionedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				MeasuredAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Attainment:               ptr.Float64(1.0),
+				ErrorBudgetConsumedRatio: ptr.Float64(1.0),
+				BurnRate: &types.SloReportBurnRate{
+					WindowMinutes:           ptr.Int32(1),
+					Value:                   ptr.Float64(1.0),
+					EstimatedExhaustionTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
+		Errors: []types.SloReportError{
+			{
+				SloId:     ptr.String("__SloId__"),
+				ErrorCode: types.SloReportErrorCode("NOT_FOUND"),
+				Message:   ptr.String("__Message__"),
+			},
+			{
+				SloId:     ptr.String("__SloId__"),
+				ErrorCode: types.SloReportErrorCode("NOT_FOUND"),
+				Message:   ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("BatchGetOmniSloReport.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.BatchGetOmniSloReport(context.Background(), &BatchGetOmniSloReportInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		SloIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		BurnRate: &types.SloReportBurnRateInput{
+			WindowMinutes: ptr.Int32(1),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "BatchGetOmniSloReport.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CompleteExperimentRun(t *testing.T) {
+	want := &CompleteExperimentRunOutput{
+		Run: &types.ExperimentRunDetails{
+			ExperimentId: ptr.String("__ExperimentId__"),
+			RunId:        ptr.String("__RunId__"),
+			Source:       types.ExperimentRunSource("REPORTED"),
+			Status:       types.ExperimentRunStatus("RUNNING"),
+			StatusReason: types.ExperimentRunStatusReason("STOPPED"),
+			StatusDetail: ptr.String("__StatusDetail__"),
+			Producer: &types.ExperimentProducer{
+				Kind:       types.ProducerKind("SDK"),
+				Name:       ptr.String("__Name__"),
+				Version:    ptr.String("__Version__"),
+				ExternalId: ptr.String("__ExternalId__"),
+			},
+			ProducerPrincipal: ptr.String("__ProducerPrincipal__"),
+			Target: &types.TargetConfigMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeTarget{
+					EndpointArn:     ptr.String("__EndpointArn__"),
+					RequestTemplate: ptr.String("__RequestTemplate__"),
+					Version:         ptr.String("__Version__"),
+				},
+			},
+			Control: &types.ControlSourceMemberTarget{
+				Value: &types.TargetConfigMemberAgentCoreRuntime{
+					Value: types.AgentCoreRuntimeTarget{
+						EndpointArn:     ptr.String("__EndpointArn__"),
+						RequestTemplate: ptr.String("__RequestTemplate__"),
+						Version:         ptr.String("__Version__"),
+					},
+				},
+			},
+			ControlRunId: ptr.String("__ControlRunId__"),
+			Role:         types.RunRole("TARGET"),
+			TargetRunId:  ptr.String("__TargetRunId__"),
+			Dataset: &types.ExperimentRunDataset{
+				Source:      types.DatasetSourceType("AGENTCORE"),
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Version:     ptr.String("__Version__"),
+				CaseCount:   ptr.Int32(1),
+				ContentHash: ptr.String("__ContentHash__"),
+			},
+			Evaluators: []types.ExperimentEvaluator{
+				{
+					EvaluatorId:    ptr.String("__EvaluatorId__"),
+					RatingScale:    types.RatingScale("NUMERIC"),
+					ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+				},
+				{
+					EvaluatorId:    ptr.String("__EvaluatorId__"),
+					RatingScale:    types.RatingScale("NUMERIC"),
+					ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+				},
+			},
+			Rule: &types.ExperimentRule{
+				Source: types.RuleSource("FILE"),
+				Name:   ptr.String("__Name__"),
+				CaseCriteria: []types.CaseCriterion{
+					&types.CaseCriterionMemberEvaluator{
+						Value: types.EvaluatorCriterion{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Threshold: &types.RuleThresholdMemberMinScore{
+								Value: 1.0,
+							},
+						},
+					},
+					&types.CaseCriterionMemberEvaluator{
+						Value: types.EvaluatorCriterion{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Threshold: &types.RuleThresholdMemberMinScore{
+								Value: 1.0,
+							},
+						},
+					},
+				},
+				Gates: []types.RunGate{
+					{
+						Metric: &types.RunMetricMemberPassRate{
+							Value: types.Unit{},
+						},
+						Bound: &types.GateBoundMemberMin{
+							Value: 1.0,
+						},
+					},
+					{
+						Metric: &types.RunMetricMemberPassRate{
+							Value: types.Unit{},
+						},
+						Bound: &types.GateBoundMemberMin{
+							Value: 1.0,
+						},
+					},
+				},
+				ContentHash: ptr.String("__ContentHash__"),
+			},
+			Metadata: map[string]string{
+				"key0": "__Value__",
+			},
+			Description: ptr.String("__Description__"),
+			TraceStats: &types.RunTraceStats{
+				Status:         types.TraceStatsStatus("PENDING"),
+				StatusReason:   types.TraceStatsStatusReason("NO_TRACES"),
+				CasesRead:      ptr.Int32(1),
+				Sampled:        ptr.Bool(true),
+				CasesWithSpans: ptr.Int32(1),
+				Attributes: []types.TraceAttributeStats{
+					{
+						Name:       types.TraceAttributeName("MODEL"),
+						Version:    ptr.Int32(1),
+						Distinct:   ptr.Int32(1),
+						ValuesHash: ptr.String("__ValuesHash__"),
+						Values: []types.TraceAttributeValue{
+							{
+								Value: ptr.String("__Value__"),
+								Cases: ptr.Int32(1),
+							},
+							{
+								Value: ptr.String("__Value__"),
+								Cases: ptr.Int32(1),
+							},
+						},
+					},
+					{
+						Name:       types.TraceAttributeName("MODEL"),
+						Version:    ptr.Int32(1),
+						Distinct:   ptr.Int32(1),
+						ValuesHash: ptr.String("__ValuesHash__"),
+						Values: []types.TraceAttributeValue{
+							{
+								Value: ptr.String("__Value__"),
+								Cases: ptr.Int32(1),
+							},
+							{
+								Value: ptr.String("__Value__"),
+								Cases: ptr.Int32(1),
+							},
+						},
+					},
+				},
+				Metrics: []types.TraceMetricStats{
+					{
+						Name:    types.TraceMetricName("MODEL_CALLS"),
+						Version: ptr.Int32(1),
+						Count:   ptr.Int32(1),
+						Mean:    ptr.Float64(1.0),
+						P50:     ptr.Float64(1.0),
+						P90:     ptr.Float64(1.0),
+					},
+					{
+						Name:    types.TraceMetricName("MODEL_CALLS"),
+						Version: ptr.Int32(1),
+						Count:   ptr.Int32(1),
+						Mean:    ptr.Float64(1.0),
+						P50:     ptr.Float64(1.0),
+						P90:     ptr.Float64(1.0),
+					},
+				},
+				ComputedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			BatchEvaluation: &types.BatchEvaluationProgress{
+				BatchEvaluationArn: ptr.String("__BatchEvaluationArn__"),
+				TotalSessions:      ptr.Int32(1),
+				SessionsCompleted:  ptr.Int32(1),
+				SessionsInProgress: ptr.Int32(1),
+				SessionsFailed:     ptr.Int32(1),
+				SessionsIgnored:    ptr.Int32(1),
+			},
+			Summary: &types.ExperimentCaseSummary{
+				CasesTotal:    ptr.Int32(1),
+				CasesReported: ptr.Int32(1),
+				CasesDone:     ptr.Int32(1),
+				Passed:        ptr.Int32(1),
+				Failed:        ptr.Int32(1),
+				Completed:     ptr.Int32(1),
+				TargetError:   ptr.Int32(1),
+				TimedOut:      ptr.Int32(1),
+				NotScored:     ptr.Int32(1),
+				NotRun:        ptr.Int32(1),
+				PassRate:      ptr.Float64(1.0),
+				NotScoredRate: ptr.Float64(1.0),
+			},
+			Metrics: []types.EvaluatorMetric{
+				{
+					EvaluatorId: ptr.String("__EvaluatorId__"),
+					Average:     ptr.Float64(1.0),
+					Min:         ptr.Float64(1.0),
+					Max:         ptr.Float64(1.0),
+					LabelCounts: map[string]int32{
+						"key0": 1,
+					},
+					ScoredCount: ptr.Int32(1),
+					PassedCount: ptr.Int32(1),
+				},
+				{
+					EvaluatorId: ptr.String("__EvaluatorId__"),
+					Average:     ptr.Float64(1.0),
+					Min:         ptr.Float64(1.0),
+					Max:         ptr.Float64(1.0),
+					LabelCounts: map[string]int32{
+						"key0": 1,
+					},
+					ScoredCount: ptr.Int32(1),
+					PassedCount: ptr.Int32(1),
+				},
+			},
+			CaseRecordsWritten: ptr.Int32(1),
+			Verdict:            types.Verdict("PASSED"),
+			VerdictReasonCode:  types.VerdictReasonCode("PASSED"),
+			VerdictReason:      ptr.String("__VerdictReason__"),
+			Checks: []types.VerdictCheck{
+				{
+					Metric: &types.RunMetricMemberPassRate{
+						Value: types.Unit{},
+					},
+					Bound: &types.GateBoundMemberMin{
+						Value: 1.0,
+					},
+					Observed:        ptr.Float64(1.0),
+					ControlObserved: ptr.Float64(1.0),
+					Delta:           ptr.Float64(1.0),
+					Passed:          ptr.Bool(true),
+					Decisive:        ptr.Bool(true),
+					ObservedByEvaluator: []types.EvaluatorCount{
+						{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Count:       ptr.Int32(1),
+						},
+						{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Count:       ptr.Int32(1),
+						},
+					},
+				},
+				{
+					Metric: &types.RunMetricMemberPassRate{
+						Value: types.Unit{},
+					},
+					Bound: &types.GateBoundMemberMin{
+						Value: 1.0,
+					},
+					Observed:        ptr.Float64(1.0),
+					ControlObserved: ptr.Float64(1.0),
+					Delta:           ptr.Float64(1.0),
+					Passed:          ptr.Bool(true),
+					Decisive:        ptr.Bool(true),
+					ObservedByEvaluator: []types.EvaluatorCount{
+						{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Count:       ptr.Int32(1),
+						},
+						{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Count:       ptr.Int32(1),
+						},
+					},
+				},
+			},
+			CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			StartedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			CompletedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CompleteExperimentRun.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CompleteExperimentRun(context.Background(), &CompleteExperimentRunInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CompleteExperimentRun.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateAccessGrant(t *testing.T) {
 	want := &CreateAccessGrantOutput{
 		AccessGrant: &types.AccessGrant{
@@ -869,6 +1228,9 @@ func TestCheckResponseSnapshot_CreateDomain(t *testing.T) {
 			IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 				IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 					IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+					CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+						Enabled: ptr.Bool(true),
+					},
 				},
 			},
 			DomainEndpointUrl: ptr.String("__DomainEndpointUrl__"),
@@ -900,6 +1262,9 @@ func TestCheckResponseSnapshot_CreateDomain(t *testing.T) {
 		IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 			IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 				IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+				CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+					Enabled: ptr.Bool(true),
+				},
 			},
 		},
 		Tags: map[string]string{
@@ -1002,6 +1367,9 @@ func TestCheckResponseSnapshot_CreateDomainForOrganization(t *testing.T) {
 			IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 				IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 					IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+					CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+						Enabled: ptr.Bool(true),
+					},
 				},
 			},
 			IdentityCenterApplicationArn: ptr.String("__IdentityCenterApplicationArn__"),
@@ -1029,6 +1397,9 @@ func TestCheckResponseSnapshot_CreateDomainForOrganization(t *testing.T) {
 		IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 			IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 				IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+				CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+					Enabled: ptr.Bool(true),
+				},
 			},
 		},
 		DomainAccessRoleArn: ptr.String("__DomainAccessRoleArn__"),
@@ -1042,6 +1413,177 @@ func TestCheckResponseSnapshot_CreateDomainForOrganization(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateDomainForOrganization.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateExperiment(t *testing.T) {
+	want := &CreateExperimentOutput{
+		Experiment: &types.ExperimentDetails{
+			ExperimentId:  ptr.String("__ExperimentId__"),
+			ExperimentArn: ptr.String("__ExperimentArn__"),
+			Name:          ptr.String("__Name__"),
+			Description:   ptr.String("__Description__"),
+			Target: &types.ExperimentTarget{
+				Name:        ptr.String("__Name__"),
+				ServiceName: ptr.String("__ServiceName__"),
+				Environment: ptr.String("__Environment__"),
+				Definition: &types.TargetDefinitionMemberAgentCoreRuntime{
+					Value: types.AgentCoreRuntimeDefinition{
+						RuntimeArn: ptr.String("__RuntimeArn__"),
+					},
+				},
+			},
+			ExperimentType: types.ExperimentType("DATASET"),
+			ExperimentConfig: &types.ExperimentConfigMemberDataset{
+				Value: types.DatasetExperimentConfig{
+					ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
+					ResultsLogGroup:  ptr.String("__ResultsLogGroup__"),
+					TraceLogGroups: []string{
+						"__Member__",
+						"__Member__",
+					},
+					CollectTraceStats: ptr.Bool(true),
+				},
+			},
+			RunCount:       ptr.Int32(1),
+			TargetRunCount: ptr.Int32(1),
+			LatestRun: &types.ExperimentRunSummary{
+				RunId:           ptr.String("__RunId__"),
+				Source:          types.ExperimentRunSource("REPORTED"),
+				Status:          types.ExperimentRunStatus("RUNNING"),
+				StatusReason:    types.ExperimentRunStatusReason("STOPPED"),
+				ProducerKind:    types.ProducerKind("SDK"),
+				TargetVersion:   ptr.String("__TargetVersion__"),
+				DatasetSource:   types.DatasetSourceType("AGENTCORE"),
+				DatasetId:       ptr.String("__DatasetId__"),
+				DatasetName:     ptr.String("__DatasetName__"),
+				DatasetVersion:  ptr.String("__DatasetVersion__"),
+				RuleName:        ptr.String("__RuleName__"),
+				RuleContentHash: ptr.String("__RuleContentHash__"),
+				Metadata: map[string]string{
+					"key0": "__Value__",
+				},
+				Description: ptr.String("__Description__"),
+				TraceStats: &types.RunTraceStats{
+					Status:         types.TraceStatsStatus("PENDING"),
+					StatusReason:   types.TraceStatsStatusReason("NO_TRACES"),
+					CasesRead:      ptr.Int32(1),
+					Sampled:        ptr.Bool(true),
+					CasesWithSpans: ptr.Int32(1),
+					Attributes: []types.TraceAttributeStats{
+						{
+							Name:       types.TraceAttributeName("MODEL"),
+							Version:    ptr.Int32(1),
+							Distinct:   ptr.Int32(1),
+							ValuesHash: ptr.String("__ValuesHash__"),
+							Values: []types.TraceAttributeValue{
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+							},
+						},
+						{
+							Name:       types.TraceAttributeName("MODEL"),
+							Version:    ptr.Int32(1),
+							Distinct:   ptr.Int32(1),
+							ValuesHash: ptr.String("__ValuesHash__"),
+							Values: []types.TraceAttributeValue{
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+							},
+						},
+					},
+					Metrics: []types.TraceMetricStats{
+						{
+							Name:    types.TraceMetricName("MODEL_CALLS"),
+							Version: ptr.Int32(1),
+							Count:   ptr.Int32(1),
+							Mean:    ptr.Float64(1.0),
+							P50:     ptr.Float64(1.0),
+							P90:     ptr.Float64(1.0),
+						},
+						{
+							Name:    types.TraceMetricName("MODEL_CALLS"),
+							Version: ptr.Int32(1),
+							Count:   ptr.Int32(1),
+							Mean:    ptr.Float64(1.0),
+							P50:     ptr.Float64(1.0),
+							P90:     ptr.Float64(1.0),
+						},
+					},
+					ComputedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				Verdict:           types.Verdict("PASSED"),
+				VerdictReasonCode: types.VerdictReasonCode("PASSED"),
+				VerdictReason:     ptr.String("__VerdictReason__"),
+				PassRate:          ptr.Float64(1.0),
+				ControlPassRate:   ptr.Float64(1.0),
+				Role:              types.RunRole("TARGET"),
+				ControlRunId:      ptr.String("__ControlRunId__"),
+				CasesTotal:        ptr.Int32(1),
+				Passed:            ptr.Int32(1),
+				CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CompletedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			BaselineRunId: ptr.String("__BaselineRunId__"),
+			CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateExperiment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateExperiment(context.Background(), &CreateExperimentInput{
+		ClientToken: ptr.String("__ClientToken__"),
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		Target: &types.ExperimentTarget{
+			Name:        ptr.String("__Name__"),
+			ServiceName: ptr.String("__ServiceName__"),
+			Environment: ptr.String("__Environment__"),
+			Definition: &types.TargetDefinitionMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeDefinition{
+					RuntimeArn: ptr.String("__RuntimeArn__"),
+				},
+			},
+		},
+		ExperimentType: types.ExperimentType("DATASET"),
+		ExperimentConfig: &types.ExperimentConfigMemberDataset{
+			Value: types.DatasetExperimentConfig{
+				ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
+				ResultsLogGroup:  ptr.String("__ResultsLogGroup__"),
+				TraceLogGroups: []string{
+					"__Member__",
+					"__Member__",
+				},
+				CollectTraceStats: ptr.Bool(true),
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateExperiment.response", err)
 	}
 }
 
@@ -1099,6 +1641,38 @@ func TestCheckResponseSnapshot_CreateIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateLookup(t *testing.T) {
+	want := &CreateLookupOutput{
+		Arn:       ptr.String("__Arn__"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateLookup.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateLookup(context.Background(), &CreateLookupInput{
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		Body:        ptr.String("__Body__"),
+		QueryId:     ptr.String("__QueryId__"),
+		KmsKeyArn:   ptr.String("__KmsKeyArn__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateLookup.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateOmniDashboard(t *testing.T) {
 	want := &CreateOmniDashboardOutput{
 		OmniDashboard: &types.OmniDashboard{
@@ -1141,6 +1715,124 @@ func TestCheckResponseSnapshot_CreateOmniDashboard(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateOmniSlo(t *testing.T) {
+	want := &CreateOmniSloOutput{
+		Slo: &types.OmniSlo{
+			Name:        ptr.String("__Name__"),
+			SloId:       ptr.String("__SloId__"),
+			Description: ptr.String("__Description__"),
+			AccountId:   ptr.String("__AccountId__"),
+			SpaceId:     ptr.String("__SpaceId__"),
+			ServiceAttributes: &types.SloServiceAttributes{
+				ServiceName:               ptr.String("__ServiceName__"),
+				ServiceNamespace:          ptr.String("__ServiceNamespace__"),
+				CloudProvider:             ptr.String("__CloudProvider__"),
+				CloudAccountId:            ptr.String("__CloudAccountId__"),
+				CloudRegion:               ptr.String("__CloudRegion__"),
+				DeploymentEnvironmentName: ptr.String("__DeploymentEnvironmentName__"),
+			},
+			Sli: &types.SliMemberEvents{
+				Value: types.SliEvents{
+					Bad: &types.AlertRuleQuery{
+						Language:   types.QueryLanguage("SQL"),
+						Expression: ptr.String("__Expression__"),
+					},
+					Good: &types.AlertRuleQuery{
+						Language:   types.QueryLanguage("SQL"),
+						Expression: ptr.String("__Expression__"),
+					},
+					Total: &types.AlertRuleQuery{
+						Language:   types.QueryLanguage("SQL"),
+						Expression: ptr.String("__Expression__"),
+					},
+				},
+			},
+			Objective: &types.SloObjective{
+				Target:                     ptr.Float64(1.0),
+				WarningBudgetConsumedRatio: ptr.Float64(1.0),
+				TimeWindow: &types.SloTimeWindowMemberRolling{
+					Value: types.SloRollingWindow{
+						Days: ptr.Int32(1),
+					},
+				},
+			},
+			Revision: ptr.Int32(1),
+			State: &types.SloStateInfo{
+				Value:          types.SloState("OK"),
+				NoDataReason:   ptr.String("__NoDataReason__"),
+				TransitionedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				StateTransitionMeasurement: &types.SloStateTransitionMeasurement{
+					Attainment:               ptr.Float64(1.0),
+					ErrorBudgetConsumedRatio: ptr.Float64(1.0),
+					ErrorBudget: &types.SloErrorBudget{
+						Unit:     types.SloBudgetUnit("EVENTS"),
+						Total:    ptr.Float64(1.0),
+						Consumed: ptr.Float64(1.0),
+					},
+				},
+			},
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			SloArn:    ptr.String("__SloArn__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateOmniSlo.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateOmniSlo(context.Background(), &CreateOmniSloInput{
+		SpaceId:     ptr.String("__SpaceId__"),
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		ServiceAttributes: &types.SloServiceAttributes{
+			ServiceName:               ptr.String("__ServiceName__"),
+			ServiceNamespace:          ptr.String("__ServiceNamespace__"),
+			CloudProvider:             ptr.String("__CloudProvider__"),
+			CloudAccountId:            ptr.String("__CloudAccountId__"),
+			CloudRegion:               ptr.String("__CloudRegion__"),
+			DeploymentEnvironmentName: ptr.String("__DeploymentEnvironmentName__"),
+		},
+		Sli: &types.SliMemberEvents{
+			Value: types.SliEvents{
+				Bad: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+				Good: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+				Total: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+			},
+		},
+		Objective: &types.SloObjective{
+			Target:                     ptr.Float64(1.0),
+			WarningBudgetConsumedRatio: ptr.Float64(1.0),
+			TimeWindow: &types.SloTimeWindowMemberRolling{
+				Value: types.SloRollingWindow{
+					Days: ptr.Int32(1),
+				},
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateOmniSlo.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateOneTimeDeepLinkCode(t *testing.T) {
 	want := &CreateOneTimeDeepLinkCodeOutput{
 		Code:        ptr.String("__Code__"),
@@ -1168,14 +1860,60 @@ func TestCheckResponseSnapshot_CreateOneTimeDeepLinkCode(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateProvisioningRolesForOrganization(t *testing.T) {
+	want := &CreateProvisioningRolesForOrganizationOutput{
+		ProvisioningRole: &types.ProvisioningRole{
+			Arn: ptr.String("__Arn__"),
+		},
+		SpaceDataAccessRole: &types.SpaceDataAccessRole{
+			Arn: ptr.String("__Arn__"),
+		},
+		DatasetIntegrationRole: &types.DatasetIntegrationRole{
+			Arn: ptr.String("__Arn__"),
+		},
+		AgentCoreEvaluationRole: &types.AgentCoreEvaluationRole{
+			Arn: ptr.String("__Arn__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateProvisioningRolesForOrganization.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateProvisioningRolesForOrganization(context.Background(), &CreateProvisioningRolesForOrganizationInput{
+		DomainId:        ptr.String("__DomainId__"),
+		TargetAccountId: ptr.String("__TargetAccountId__"),
+		SpaceDataAccessRoleConfiguration: &types.SpaceDataAccessRoleConfiguration{
+			IncludePolicies: []types.SpaceDataAccessRoleManagedPolicy{
+				types.SpaceDataAccessRoleManagedPolicy("MODEL_INFERENCE"),
+				types.SpaceDataAccessRoleManagedPolicy("MODEL_INFERENCE"),
+			},
+		},
+		AgentCoreEvaluationRoleConfiguration: &types.AgentCoreEvaluationRoleConfiguration{},
+		ClientToken:                          ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateProvisioningRolesForOrganization.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateSpace(t *testing.T) {
 	want := &CreateSpaceOutput{
 		Space: &types.Space{
-			SpaceId:                    ptr.String("__SpaceId__"),
-			Name:                       ptr.String("__Name__"),
-			SpaceArn:                   ptr.String("__SpaceArn__"),
-			DomainArn:                  ptr.String("__DomainArn__"),
-			Region:                     ptr.String("__Region__"),
+			SpaceId:   ptr.String("__SpaceId__"),
+			Name:      ptr.String("__Name__"),
+			SpaceArn:  ptr.String("__SpaceArn__"),
+			DomainArn: ptr.String("__DomainArn__"),
+			Region:    ptr.String("__Region__"),
+			IdentityCenterConfiguration: &types.SpaceIdentityCenterConfiguration{
+				Region: ptr.String("__Region__"),
+			},
 			OwnerAccountId:             ptr.String("__OwnerAccountId__"),
 			DataAccessRoleArn:          ptr.String("__DataAccessRoleArn__"),
 			CreatedAt:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -1198,8 +1936,11 @@ func TestCheckResponseSnapshot_CreateSpace(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.CreateSpace(context.Background(), &CreateSpaceInput{
-		Name:                       ptr.String("__Name__"),
-		DomainId:                   ptr.String("__DomainId__"),
+		Name:     ptr.String("__Name__"),
+		DomainId: ptr.String("__DomainId__"),
+		IdentityCenterConfiguration: &types.SpaceIdentityCenterConfiguration{
+			Region: ptr.String("__Region__"),
+		},
 		DataAccessRoleArn:          ptr.String("__DataAccessRoleArn__"),
 		AgentCoreEvaluationRoleArn: ptr.String("__AgentCoreEvaluationRoleArn__"),
 		EncryptionConfiguration: &types.EncryptionConfiguration{
@@ -1382,6 +2123,49 @@ func TestCheckResponseSnapshot_DeleteDomainForOrganization(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteExperiment(t *testing.T) {
+	want := &DeleteExperimentOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteExperiment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteExperiment(context.Background(), &DeleteExperimentInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteExperiment.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteExperimentRun(t *testing.T) {
+	want := &DeleteExperimentRunOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteExperimentRun.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteExperimentRun(context.Background(), &DeleteExperimentRunInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteExperimentRun.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteIntegration(t *testing.T) {
 	want := &DeleteIntegrationOutput{}
 	status, header, body, err := serdeRespReadSnapshot("DeleteIntegration.response")
@@ -1405,6 +2189,27 @@ func TestCheckResponseSnapshot_DeleteIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteLookup(t *testing.T) {
+	want := &DeleteLookupOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteLookup.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteLookup(context.Background(), &DeleteLookupInput{
+		Identifier: ptr.String("__Identifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteLookup.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteOmniDashboard(t *testing.T) {
 	want := &DeleteOmniDashboardOutput{}
 	status, header, body, err := serdeRespReadSnapshot("DeleteOmniDashboard.response")
@@ -1424,6 +2229,29 @@ func TestCheckResponseSnapshot_DeleteOmniDashboard(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteOmniDashboard.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteOmniSlo(t *testing.T) {
+	want := &DeleteOmniSloOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteOmniSlo.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteOmniSlo(context.Background(), &DeleteOmniSloInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		SloId:   ptr.String("__SloId__"),
+		Force:   ptr.Bool(true),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteOmniSlo.response", err)
 	}
 }
 
@@ -1949,6 +2777,10 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 							},
 							AggregationTemporality: types.MetricAggregationTemporality("delta"),
 							Monotonicity:           types.MetricMonotonicity("monotonic"),
+							Operations: []string{
+								"__Member__",
+								"__Member__",
+							},
 						},
 						{
 							Name:          ptr.String("__Name__"),
@@ -1963,6 +2795,10 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 							},
 							AggregationTemporality: types.MetricAggregationTemporality("delta"),
 							Monotonicity:           types.MetricMonotonicity("monotonic"),
+							Operations: []string{
+								"__Member__",
+								"__Member__",
+							},
 						},
 					},
 					Semantics: &types.NodeSemantics{
@@ -1985,6 +2821,18 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 						},
 					},
 					Traces: []types.TraceMetadata{
+						{
+							Attributes: map[string]string{
+								"key0": "__Value__",
+							},
+						},
+						{
+							Attributes: map[string]string{
+								"key0": "__Value__",
+							},
+						},
+					},
+					Profiles: []types.ProfileMetadata{
 						{
 							Attributes: map[string]string{
 								"key0": "__Value__",
@@ -2052,6 +2900,10 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 									},
 									AggregationTemporality: types.MetricAggregationTemporality("delta"),
 									Monotonicity:           types.MetricMonotonicity("monotonic"),
+									Operations: []string{
+										"__Member__",
+										"__Member__",
+									},
 								},
 								{
 									Name:          ptr.String("__Name__"),
@@ -2066,6 +2918,10 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 									},
 									AggregationTemporality: types.MetricAggregationTemporality("delta"),
 									Monotonicity:           types.MetricMonotonicity("monotonic"),
+									Operations: []string{
+										"__Member__",
+										"__Member__",
+									},
 								},
 							},
 							Semantics: &types.NodeSemantics{
@@ -2088,6 +2944,18 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 								},
 							},
 							Traces: []types.TraceMetadata{
+								{
+									Attributes: map[string]string{
+										"key0": "__Value__",
+									},
+								},
+								{
+									Attributes: map[string]string{
+										"key0": "__Value__",
+									},
+								},
+							},
+							Profiles: []types.ProfileMetadata{
 								{
 									Attributes: map[string]string{
 										"key0": "__Value__",
@@ -2155,6 +3023,10 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 									},
 									AggregationTemporality: types.MetricAggregationTemporality("delta"),
 									Monotonicity:           types.MetricMonotonicity("monotonic"),
+									Operations: []string{
+										"__Member__",
+										"__Member__",
+									},
 								},
 								{
 									Name:          ptr.String("__Name__"),
@@ -2169,6 +3041,10 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 									},
 									AggregationTemporality: types.MetricAggregationTemporality("delta"),
 									Monotonicity:           types.MetricMonotonicity("monotonic"),
+									Operations: []string{
+										"__Member__",
+										"__Member__",
+									},
 								},
 							},
 							Semantics: &types.NodeSemantics{
@@ -2191,6 +3067,18 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 								},
 							},
 							Traces: []types.TraceMetadata{
+								{
+									Attributes: map[string]string{
+										"key0": "__Value__",
+									},
+								},
+								{
+									Attributes: map[string]string{
+										"key0": "__Value__",
+									},
+								},
+							},
+							Profiles: []types.ProfileMetadata{
 								{
 									Attributes: map[string]string{
 										"key0": "__Value__",
@@ -2263,6 +3151,10 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 							},
 							AggregationTemporality: types.MetricAggregationTemporality("delta"),
 							Monotonicity:           types.MetricMonotonicity("monotonic"),
+							Operations: []string{
+								"__Member__",
+								"__Member__",
+							},
 						},
 						{
 							Name:          ptr.String("__Name__"),
@@ -2277,6 +3169,10 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 							},
 							AggregationTemporality: types.MetricAggregationTemporality("delta"),
 							Monotonicity:           types.MetricMonotonicity("monotonic"),
+							Operations: []string{
+								"__Member__",
+								"__Member__",
+							},
 						},
 					},
 					Semantics: &types.NodeSemantics{
@@ -2299,6 +3195,18 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 						},
 					},
 					Traces: []types.TraceMetadata{
+						{
+							Attributes: map[string]string{
+								"key0": "__Value__",
+							},
+						},
+						{
+							Attributes: map[string]string{
+								"key0": "__Value__",
+							},
+						},
+					},
+					Profiles: []types.ProfileMetadata{
 						{
 							Attributes: map[string]string{
 								"key0": "__Value__",
@@ -2366,6 +3274,10 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 									},
 									AggregationTemporality: types.MetricAggregationTemporality("delta"),
 									Monotonicity:           types.MetricMonotonicity("monotonic"),
+									Operations: []string{
+										"__Member__",
+										"__Member__",
+									},
 								},
 								{
 									Name:          ptr.String("__Name__"),
@@ -2380,6 +3292,10 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 									},
 									AggregationTemporality: types.MetricAggregationTemporality("delta"),
 									Monotonicity:           types.MetricMonotonicity("monotonic"),
+									Operations: []string{
+										"__Member__",
+										"__Member__",
+									},
 								},
 							},
 							Semantics: &types.NodeSemantics{
@@ -2402,6 +3318,18 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 								},
 							},
 							Traces: []types.TraceMetadata{
+								{
+									Attributes: map[string]string{
+										"key0": "__Value__",
+									},
+								},
+								{
+									Attributes: map[string]string{
+										"key0": "__Value__",
+									},
+								},
+							},
+							Profiles: []types.ProfileMetadata{
 								{
 									Attributes: map[string]string{
 										"key0": "__Value__",
@@ -2469,6 +3397,10 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 									},
 									AggregationTemporality: types.MetricAggregationTemporality("delta"),
 									Monotonicity:           types.MetricMonotonicity("monotonic"),
+									Operations: []string{
+										"__Member__",
+										"__Member__",
+									},
 								},
 								{
 									Name:          ptr.String("__Name__"),
@@ -2483,6 +3415,10 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 									},
 									AggregationTemporality: types.MetricAggregationTemporality("delta"),
 									Monotonicity:           types.MetricMonotonicity("monotonic"),
+									Operations: []string{
+										"__Member__",
+										"__Member__",
+									},
 								},
 							},
 							Semantics: &types.NodeSemantics{
@@ -2505,6 +3441,18 @@ func TestCheckResponseSnapshot_GetContextGraph(t *testing.T) {
 								},
 							},
 							Traces: []types.TraceMetadata{
+								{
+									Attributes: map[string]string{
+										"key0": "__Value__",
+									},
+								},
+								{
+									Attributes: map[string]string{
+										"key0": "__Value__",
+									},
+								},
+							},
+							Profiles: []types.ProfileMetadata{
 								{
 									Attributes: map[string]string{
 										"key0": "__Value__",
@@ -2658,6 +3606,9 @@ func TestCheckResponseSnapshot_GetDomain(t *testing.T) {
 			IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 				IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 					IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+					CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+						Enabled: ptr.Bool(true),
+					},
 				},
 			},
 			DomainEndpointUrl: ptr.String("__DomainEndpointUrl__"),
@@ -2758,6 +3709,9 @@ func TestCheckResponseSnapshot_GetDomainForOrganization(t *testing.T) {
 			IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 				IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 					IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+					CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+						Enabled: ptr.Bool(true),
+					},
 				},
 			},
 			IdentityCenterApplicationArn: ptr.String("__IdentityCenterApplicationArn__"),
@@ -2784,6 +3738,434 @@ func TestCheckResponseSnapshot_GetDomainForOrganization(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetDomainForOrganization.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetExperiment(t *testing.T) {
+	want := &GetExperimentOutput{
+		Experiment: &types.ExperimentDetails{
+			ExperimentId:  ptr.String("__ExperimentId__"),
+			ExperimentArn: ptr.String("__ExperimentArn__"),
+			Name:          ptr.String("__Name__"),
+			Description:   ptr.String("__Description__"),
+			Target: &types.ExperimentTarget{
+				Name:        ptr.String("__Name__"),
+				ServiceName: ptr.String("__ServiceName__"),
+				Environment: ptr.String("__Environment__"),
+				Definition: &types.TargetDefinitionMemberAgentCoreRuntime{
+					Value: types.AgentCoreRuntimeDefinition{
+						RuntimeArn: ptr.String("__RuntimeArn__"),
+					},
+				},
+			},
+			ExperimentType: types.ExperimentType("DATASET"),
+			ExperimentConfig: &types.ExperimentConfigMemberDataset{
+				Value: types.DatasetExperimentConfig{
+					ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
+					ResultsLogGroup:  ptr.String("__ResultsLogGroup__"),
+					TraceLogGroups: []string{
+						"__Member__",
+						"__Member__",
+					},
+					CollectTraceStats: ptr.Bool(true),
+				},
+			},
+			RunCount:       ptr.Int32(1),
+			TargetRunCount: ptr.Int32(1),
+			LatestRun: &types.ExperimentRunSummary{
+				RunId:           ptr.String("__RunId__"),
+				Source:          types.ExperimentRunSource("REPORTED"),
+				Status:          types.ExperimentRunStatus("RUNNING"),
+				StatusReason:    types.ExperimentRunStatusReason("STOPPED"),
+				ProducerKind:    types.ProducerKind("SDK"),
+				TargetVersion:   ptr.String("__TargetVersion__"),
+				DatasetSource:   types.DatasetSourceType("AGENTCORE"),
+				DatasetId:       ptr.String("__DatasetId__"),
+				DatasetName:     ptr.String("__DatasetName__"),
+				DatasetVersion:  ptr.String("__DatasetVersion__"),
+				RuleName:        ptr.String("__RuleName__"),
+				RuleContentHash: ptr.String("__RuleContentHash__"),
+				Metadata: map[string]string{
+					"key0": "__Value__",
+				},
+				Description: ptr.String("__Description__"),
+				TraceStats: &types.RunTraceStats{
+					Status:         types.TraceStatsStatus("PENDING"),
+					StatusReason:   types.TraceStatsStatusReason("NO_TRACES"),
+					CasesRead:      ptr.Int32(1),
+					Sampled:        ptr.Bool(true),
+					CasesWithSpans: ptr.Int32(1),
+					Attributes: []types.TraceAttributeStats{
+						{
+							Name:       types.TraceAttributeName("MODEL"),
+							Version:    ptr.Int32(1),
+							Distinct:   ptr.Int32(1),
+							ValuesHash: ptr.String("__ValuesHash__"),
+							Values: []types.TraceAttributeValue{
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+							},
+						},
+						{
+							Name:       types.TraceAttributeName("MODEL"),
+							Version:    ptr.Int32(1),
+							Distinct:   ptr.Int32(1),
+							ValuesHash: ptr.String("__ValuesHash__"),
+							Values: []types.TraceAttributeValue{
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+							},
+						},
+					},
+					Metrics: []types.TraceMetricStats{
+						{
+							Name:    types.TraceMetricName("MODEL_CALLS"),
+							Version: ptr.Int32(1),
+							Count:   ptr.Int32(1),
+							Mean:    ptr.Float64(1.0),
+							P50:     ptr.Float64(1.0),
+							P90:     ptr.Float64(1.0),
+						},
+						{
+							Name:    types.TraceMetricName("MODEL_CALLS"),
+							Version: ptr.Int32(1),
+							Count:   ptr.Int32(1),
+							Mean:    ptr.Float64(1.0),
+							P50:     ptr.Float64(1.0),
+							P90:     ptr.Float64(1.0),
+						},
+					},
+					ComputedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				Verdict:           types.Verdict("PASSED"),
+				VerdictReasonCode: types.VerdictReasonCode("PASSED"),
+				VerdictReason:     ptr.String("__VerdictReason__"),
+				PassRate:          ptr.Float64(1.0),
+				ControlPassRate:   ptr.Float64(1.0),
+				Role:              types.RunRole("TARGET"),
+				ControlRunId:      ptr.String("__ControlRunId__"),
+				CasesTotal:        ptr.Int32(1),
+				Passed:            ptr.Int32(1),
+				CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CompletedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			BaselineRunId: ptr.String("__BaselineRunId__"),
+			CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetExperiment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetExperiment(context.Background(), &GetExperimentInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetExperiment.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetExperimentRun(t *testing.T) {
+	want := &GetExperimentRunOutput{
+		Run: &types.ExperimentRunDetails{
+			ExperimentId: ptr.String("__ExperimentId__"),
+			RunId:        ptr.String("__RunId__"),
+			Source:       types.ExperimentRunSource("REPORTED"),
+			Status:       types.ExperimentRunStatus("RUNNING"),
+			StatusReason: types.ExperimentRunStatusReason("STOPPED"),
+			StatusDetail: ptr.String("__StatusDetail__"),
+			Producer: &types.ExperimentProducer{
+				Kind:       types.ProducerKind("SDK"),
+				Name:       ptr.String("__Name__"),
+				Version:    ptr.String("__Version__"),
+				ExternalId: ptr.String("__ExternalId__"),
+			},
+			ProducerPrincipal: ptr.String("__ProducerPrincipal__"),
+			Target: &types.TargetConfigMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeTarget{
+					EndpointArn:     ptr.String("__EndpointArn__"),
+					RequestTemplate: ptr.String("__RequestTemplate__"),
+					Version:         ptr.String("__Version__"),
+				},
+			},
+			Control: &types.ControlSourceMemberTarget{
+				Value: &types.TargetConfigMemberAgentCoreRuntime{
+					Value: types.AgentCoreRuntimeTarget{
+						EndpointArn:     ptr.String("__EndpointArn__"),
+						RequestTemplate: ptr.String("__RequestTemplate__"),
+						Version:         ptr.String("__Version__"),
+					},
+				},
+			},
+			ControlRunId: ptr.String("__ControlRunId__"),
+			Role:         types.RunRole("TARGET"),
+			TargetRunId:  ptr.String("__TargetRunId__"),
+			Dataset: &types.ExperimentRunDataset{
+				Source:      types.DatasetSourceType("AGENTCORE"),
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Version:     ptr.String("__Version__"),
+				CaseCount:   ptr.Int32(1),
+				ContentHash: ptr.String("__ContentHash__"),
+			},
+			Evaluators: []types.ExperimentEvaluator{
+				{
+					EvaluatorId:    ptr.String("__EvaluatorId__"),
+					RatingScale:    types.RatingScale("NUMERIC"),
+					ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+				},
+				{
+					EvaluatorId:    ptr.String("__EvaluatorId__"),
+					RatingScale:    types.RatingScale("NUMERIC"),
+					ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+				},
+			},
+			Rule: &types.ExperimentRule{
+				Source: types.RuleSource("FILE"),
+				Name:   ptr.String("__Name__"),
+				CaseCriteria: []types.CaseCriterion{
+					&types.CaseCriterionMemberEvaluator{
+						Value: types.EvaluatorCriterion{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Threshold: &types.RuleThresholdMemberMinScore{
+								Value: 1.0,
+							},
+						},
+					},
+					&types.CaseCriterionMemberEvaluator{
+						Value: types.EvaluatorCriterion{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Threshold: &types.RuleThresholdMemberMinScore{
+								Value: 1.0,
+							},
+						},
+					},
+				},
+				Gates: []types.RunGate{
+					{
+						Metric: &types.RunMetricMemberPassRate{
+							Value: types.Unit{},
+						},
+						Bound: &types.GateBoundMemberMin{
+							Value: 1.0,
+						},
+					},
+					{
+						Metric: &types.RunMetricMemberPassRate{
+							Value: types.Unit{},
+						},
+						Bound: &types.GateBoundMemberMin{
+							Value: 1.0,
+						},
+					},
+				},
+				ContentHash: ptr.String("__ContentHash__"),
+			},
+			Metadata: map[string]string{
+				"key0": "__Value__",
+			},
+			Description: ptr.String("__Description__"),
+			TraceStats: &types.RunTraceStats{
+				Status:         types.TraceStatsStatus("PENDING"),
+				StatusReason:   types.TraceStatsStatusReason("NO_TRACES"),
+				CasesRead:      ptr.Int32(1),
+				Sampled:        ptr.Bool(true),
+				CasesWithSpans: ptr.Int32(1),
+				Attributes: []types.TraceAttributeStats{
+					{
+						Name:       types.TraceAttributeName("MODEL"),
+						Version:    ptr.Int32(1),
+						Distinct:   ptr.Int32(1),
+						ValuesHash: ptr.String("__ValuesHash__"),
+						Values: []types.TraceAttributeValue{
+							{
+								Value: ptr.String("__Value__"),
+								Cases: ptr.Int32(1),
+							},
+							{
+								Value: ptr.String("__Value__"),
+								Cases: ptr.Int32(1),
+							},
+						},
+					},
+					{
+						Name:       types.TraceAttributeName("MODEL"),
+						Version:    ptr.Int32(1),
+						Distinct:   ptr.Int32(1),
+						ValuesHash: ptr.String("__ValuesHash__"),
+						Values: []types.TraceAttributeValue{
+							{
+								Value: ptr.String("__Value__"),
+								Cases: ptr.Int32(1),
+							},
+							{
+								Value: ptr.String("__Value__"),
+								Cases: ptr.Int32(1),
+							},
+						},
+					},
+				},
+				Metrics: []types.TraceMetricStats{
+					{
+						Name:    types.TraceMetricName("MODEL_CALLS"),
+						Version: ptr.Int32(1),
+						Count:   ptr.Int32(1),
+						Mean:    ptr.Float64(1.0),
+						P50:     ptr.Float64(1.0),
+						P90:     ptr.Float64(1.0),
+					},
+					{
+						Name:    types.TraceMetricName("MODEL_CALLS"),
+						Version: ptr.Int32(1),
+						Count:   ptr.Int32(1),
+						Mean:    ptr.Float64(1.0),
+						P50:     ptr.Float64(1.0),
+						P90:     ptr.Float64(1.0),
+					},
+				},
+				ComputedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			BatchEvaluation: &types.BatchEvaluationProgress{
+				BatchEvaluationArn: ptr.String("__BatchEvaluationArn__"),
+				TotalSessions:      ptr.Int32(1),
+				SessionsCompleted:  ptr.Int32(1),
+				SessionsInProgress: ptr.Int32(1),
+				SessionsFailed:     ptr.Int32(1),
+				SessionsIgnored:    ptr.Int32(1),
+			},
+			Summary: &types.ExperimentCaseSummary{
+				CasesTotal:    ptr.Int32(1),
+				CasesReported: ptr.Int32(1),
+				CasesDone:     ptr.Int32(1),
+				Passed:        ptr.Int32(1),
+				Failed:        ptr.Int32(1),
+				Completed:     ptr.Int32(1),
+				TargetError:   ptr.Int32(1),
+				TimedOut:      ptr.Int32(1),
+				NotScored:     ptr.Int32(1),
+				NotRun:        ptr.Int32(1),
+				PassRate:      ptr.Float64(1.0),
+				NotScoredRate: ptr.Float64(1.0),
+			},
+			Metrics: []types.EvaluatorMetric{
+				{
+					EvaluatorId: ptr.String("__EvaluatorId__"),
+					Average:     ptr.Float64(1.0),
+					Min:         ptr.Float64(1.0),
+					Max:         ptr.Float64(1.0),
+					LabelCounts: map[string]int32{
+						"key0": 1,
+					},
+					ScoredCount: ptr.Int32(1),
+					PassedCount: ptr.Int32(1),
+				},
+				{
+					EvaluatorId: ptr.String("__EvaluatorId__"),
+					Average:     ptr.Float64(1.0),
+					Min:         ptr.Float64(1.0),
+					Max:         ptr.Float64(1.0),
+					LabelCounts: map[string]int32{
+						"key0": 1,
+					},
+					ScoredCount: ptr.Int32(1),
+					PassedCount: ptr.Int32(1),
+				},
+			},
+			CaseRecordsWritten: ptr.Int32(1),
+			Verdict:            types.Verdict("PASSED"),
+			VerdictReasonCode:  types.VerdictReasonCode("PASSED"),
+			VerdictReason:      ptr.String("__VerdictReason__"),
+			Checks: []types.VerdictCheck{
+				{
+					Metric: &types.RunMetricMemberPassRate{
+						Value: types.Unit{},
+					},
+					Bound: &types.GateBoundMemberMin{
+						Value: 1.0,
+					},
+					Observed:        ptr.Float64(1.0),
+					ControlObserved: ptr.Float64(1.0),
+					Delta:           ptr.Float64(1.0),
+					Passed:          ptr.Bool(true),
+					Decisive:        ptr.Bool(true),
+					ObservedByEvaluator: []types.EvaluatorCount{
+						{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Count:       ptr.Int32(1),
+						},
+						{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Count:       ptr.Int32(1),
+						},
+					},
+				},
+				{
+					Metric: &types.RunMetricMemberPassRate{
+						Value: types.Unit{},
+					},
+					Bound: &types.GateBoundMemberMin{
+						Value: 1.0,
+					},
+					Observed:        ptr.Float64(1.0),
+					ControlObserved: ptr.Float64(1.0),
+					Delta:           ptr.Float64(1.0),
+					Passed:          ptr.Bool(true),
+					Decisive:        ptr.Bool(true),
+					ObservedByEvaluator: []types.EvaluatorCount{
+						{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Count:       ptr.Int32(1),
+						},
+						{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Count:       ptr.Int32(1),
+						},
+					},
+				},
+			},
+			CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			StartedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			CompletedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetExperimentRun.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetExperimentRun(context.Background(), &GetExperimentRunInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetExperimentRun.response", err)
 	}
 }
 
@@ -2831,10 +4213,57 @@ func TestCheckResponseSnapshot_GetIntegration(t *testing.T) {
 
 func TestCheckResponseSnapshot_GetIntelligenceConfiguration(t *testing.T) {
 	want := &GetIntelligenceConfigurationOutput{
-		AccountId: ptr.String("__AccountId__"),
-		KmsKeyArn: ptr.String("__KmsKeyArn__"),
-		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		AccountId:           ptr.String("__AccountId__"),
+		IntelligenceEnabled: ptr.Bool(true),
+		KmsKeyArn:           ptr.String("__KmsKeyArn__"),
+		UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		NotificationTargets: []types.IntelligenceNotificationTargetEntry{
+			{
+				TargetId: ptr.String("__TargetId__"),
+				Target: &types.IntelligenceNotificationTarget{
+					Type: types.IntelligenceNotificationTargetType("sns"),
+					Arn:  ptr.String("__Arn__"),
+					Metadata: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				Filter: &types.IntelligenceNotificationFilter{
+					Services: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MinimumSeverity: types.ObservationSeverity("LOW"),
+				},
+			},
+			{
+				TargetId: ptr.String("__TargetId__"),
+				Target: &types.IntelligenceNotificationTarget{
+					Type: types.IntelligenceNotificationTargetType("sns"),
+					Arn:  ptr.String("__Arn__"),
+					Metadata: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				Filter: &types.IntelligenceNotificationFilter{
+					Services: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MinimumSeverity: types.ObservationSeverity("LOW"),
+				},
+			},
+		},
+		AutoInvestigations: []types.AutoInvestigationEntry{
+			{
+				IntegrationArn:  ptr.String("__IntegrationArn__"),
+				MinimumSeverity: types.ObservationSeverity("LOW"),
+			},
+			{
+				IntegrationArn:  ptr.String("__IntegrationArn__"),
+				MinimumSeverity: types.ObservationSeverity("LOW"),
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetIntelligenceConfiguration.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -2850,6 +4279,63 @@ func TestCheckResponseSnapshot_GetIntelligenceConfiguration(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetIntelligenceConfiguration.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetLookup(t *testing.T) {
+	want := &GetLookupOutput{
+		Name:        ptr.String("__Name__"),
+		Arn:         ptr.String("__Arn__"),
+		Description: ptr.String("__Description__"),
+		Columns: []string{
+			"__Member__",
+			"__Member__",
+		},
+		RowCount:  ptr.Int64(1),
+		SizeBytes: ptr.Int64(1),
+		KmsKeyArn: ptr.String("__KmsKeyArn__"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetLookup.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetLookup(context.Background(), &GetLookupInput{
+		Identifier: ptr.String("__Identifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetLookup.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetLookupData(t *testing.T) {
+	want := &GetLookupDataOutput{
+		Rows: ptr.String("__Rows__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetLookupData.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetLookupData(context.Background(), &GetLookupDataInput{
+		Identifier: ptr.String("__Identifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetLookupData.response", err)
 	}
 }
 
@@ -2889,14 +4375,97 @@ func TestCheckResponseSnapshot_GetOmniDashboard(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetOmniSlo(t *testing.T) {
+	want := &GetOmniSloOutput{
+		Slo: &types.OmniSlo{
+			Name:        ptr.String("__Name__"),
+			SloId:       ptr.String("__SloId__"),
+			Description: ptr.String("__Description__"),
+			AccountId:   ptr.String("__AccountId__"),
+			SpaceId:     ptr.String("__SpaceId__"),
+			ServiceAttributes: &types.SloServiceAttributes{
+				ServiceName:               ptr.String("__ServiceName__"),
+				ServiceNamespace:          ptr.String("__ServiceNamespace__"),
+				CloudProvider:             ptr.String("__CloudProvider__"),
+				CloudAccountId:            ptr.String("__CloudAccountId__"),
+				CloudRegion:               ptr.String("__CloudRegion__"),
+				DeploymentEnvironmentName: ptr.String("__DeploymentEnvironmentName__"),
+			},
+			Sli: &types.SliMemberEvents{
+				Value: types.SliEvents{
+					Bad: &types.AlertRuleQuery{
+						Language:   types.QueryLanguage("SQL"),
+						Expression: ptr.String("__Expression__"),
+					},
+					Good: &types.AlertRuleQuery{
+						Language:   types.QueryLanguage("SQL"),
+						Expression: ptr.String("__Expression__"),
+					},
+					Total: &types.AlertRuleQuery{
+						Language:   types.QueryLanguage("SQL"),
+						Expression: ptr.String("__Expression__"),
+					},
+				},
+			},
+			Objective: &types.SloObjective{
+				Target:                     ptr.Float64(1.0),
+				WarningBudgetConsumedRatio: ptr.Float64(1.0),
+				TimeWindow: &types.SloTimeWindowMemberRolling{
+					Value: types.SloRollingWindow{
+						Days: ptr.Int32(1),
+					},
+				},
+			},
+			Revision: ptr.Int32(1),
+			State: &types.SloStateInfo{
+				Value:          types.SloState("OK"),
+				NoDataReason:   ptr.String("__NoDataReason__"),
+				TransitionedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				StateTransitionMeasurement: &types.SloStateTransitionMeasurement{
+					Attainment:               ptr.Float64(1.0),
+					ErrorBudgetConsumedRatio: ptr.Float64(1.0),
+					ErrorBudget: &types.SloErrorBudget{
+						Unit:     types.SloBudgetUnit("EVENTS"),
+						Total:    ptr.Float64(1.0),
+						Consumed: ptr.Float64(1.0),
+					},
+				},
+			},
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			SloArn:    ptr.String("__SloArn__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetOmniSlo.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetOmniSlo(context.Background(), &GetOmniSloInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		SloId:   ptr.String("__SloId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetOmniSlo.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetSpace(t *testing.T) {
 	want := &GetSpaceOutput{
 		Space: &types.Space{
-			SpaceId:                    ptr.String("__SpaceId__"),
-			Name:                       ptr.String("__Name__"),
-			SpaceArn:                   ptr.String("__SpaceArn__"),
-			DomainArn:                  ptr.String("__DomainArn__"),
-			Region:                     ptr.String("__Region__"),
+			SpaceId:   ptr.String("__SpaceId__"),
+			Name:      ptr.String("__Name__"),
+			SpaceArn:  ptr.String("__SpaceArn__"),
+			DomainArn: ptr.String("__DomainArn__"),
+			Region:    ptr.String("__Region__"),
+			IdentityCenterConfiguration: &types.SpaceIdentityCenterConfiguration{
+				Region: ptr.String("__Region__"),
+			},
 			OwnerAccountId:             ptr.String("__OwnerAccountId__"),
 			DataAccessRoleArn:          ptr.String("__DataAccessRoleArn__"),
 			CreatedAt:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -3205,6 +4774,7 @@ func TestCheckResponseSnapshot_ListAlerts(t *testing.T) {
 				Name:               ptr.String("__Name__"),
 				AlertId:            ptr.String("__AlertId__"),
 				SpaceId:            ptr.String("__SpaceId__"),
+				SloId:              ptr.String("__SloId__"),
 				ProfileId:          ptr.String("__ProfileId__"),
 				NotificationStatus: types.NotificationStatus("ENABLED"),
 				State: &types.AlertStateInfo{
@@ -3226,6 +4796,7 @@ func TestCheckResponseSnapshot_ListAlerts(t *testing.T) {
 				Name:               ptr.String("__Name__"),
 				AlertId:            ptr.String("__AlertId__"),
 				SpaceId:            ptr.String("__SpaceId__"),
+				SloId:              ptr.String("__SloId__"),
 				ProfileId:          ptr.String("__ProfileId__"),
 				NotificationStatus: types.NotificationStatus("ENABLED"),
 				State: &types.AlertStateInfo{
@@ -3271,6 +4842,10 @@ func TestCheckResponseSnapshot_ListAlerts(t *testing.T) {
 				types.AlertState("OK"),
 			},
 			NotificationsEnabled: ptr.Bool(true),
+			SloIds: []string{
+				"__Member__",
+				"__Member__",
+			},
 		},
 		SortBy:     types.AlertSortField("NAME"),
 		SortOrder:  types.AlertSortOrder("ASC"),
@@ -3282,6 +4857,297 @@ func TestCheckResponseSnapshot_ListAlerts(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListAlerts.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListAnomalies(t *testing.T) {
+	want := &ListAnomaliesOutput{
+		Items: []types.Anomaly{
+			{
+				AnomalyId:   ptr.String("__AnomalyId__"),
+				Service:     ptr.String("__Service__"),
+				SignalType:  types.AnomalySignalType("logs"),
+				AnomalyType: ptr.String("__AnomalyType__"),
+				Severity:    types.Severity("info"),
+				Description: ptr.String("__Description__"),
+				LastSeenAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				FirstSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Details: map[string]string{
+					"key0": "__Value__",
+				},
+				Title:           ptr.String("__Title__"),
+				OccurrenceCount: ptr.Int32(1),
+				SourceAccountId: ptr.String("__SourceAccountId__"),
+				SourceRegion:    ptr.String("__SourceRegion__"),
+				NodeId:          ptr.String("__NodeId__"),
+				NodeType:        types.NodeType("SERVICE"),
+				CloudProvider:   ptr.String("__CloudProvider__"),
+				EvidenceSamples: []types.Evidence{
+					{
+						StartedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Measurement: &types.EvidenceMeasurement{
+							Quantity:      ptr.String("__Quantity__"),
+							Statistic:     ptr.String("__Statistic__"),
+							Unit:          ptr.String("__Unit__"),
+							Transform:     ptr.String("__Transform__"),
+							CurrentValue:  ptr.Float64(1.0),
+							ExpectedValue: ptr.Float64(1.0),
+							ExpectedLower: ptr.Float64(1.0),
+							ExpectedUpper: ptr.Float64(1.0),
+							Threshold:     ptr.Float64(1.0),
+							SampleCount:   ptr.Int32(1),
+							PeriodMinutes: ptr.Int32(1),
+							BaselineIsNew: ptr.Bool(true),
+						},
+						Detector:        ptr.String("__Detector__"),
+						Source:          ptr.String("__Source__"),
+						SampledFraction: ptr.Float64(1.0),
+						TopContributors: []types.TopContributor{
+							{
+								Dimension: ptr.String("__Dimension__"),
+								Name:      ptr.String("__Name__"),
+								Share:     ptr.Float64(1.0),
+							},
+							{
+								Dimension: ptr.String("__Dimension__"),
+								Name:      ptr.String("__Name__"),
+								Share:     ptr.Float64(1.0),
+							},
+						},
+						OmittedContributors: ptr.Int32(1),
+						TelemetrySamples: []types.TelemetrySample{
+							{
+								RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								Message:    ptr.String("__Message__"),
+							},
+							{
+								RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								Message:    ptr.String("__Message__"),
+							},
+						},
+						SignalDetails: &types.EvidenceDetailsMemberLog{
+							Value: types.LogEvidenceDetails{
+								StatusClass:     ptr.String("__StatusClass__"),
+								StatusCodeField: ptr.String("__StatusCodeField__"),
+							},
+						},
+					},
+					{
+						StartedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Measurement: &types.EvidenceMeasurement{
+							Quantity:      ptr.String("__Quantity__"),
+							Statistic:     ptr.String("__Statistic__"),
+							Unit:          ptr.String("__Unit__"),
+							Transform:     ptr.String("__Transform__"),
+							CurrentValue:  ptr.Float64(1.0),
+							ExpectedValue: ptr.Float64(1.0),
+							ExpectedLower: ptr.Float64(1.0),
+							ExpectedUpper: ptr.Float64(1.0),
+							Threshold:     ptr.Float64(1.0),
+							SampleCount:   ptr.Int32(1),
+							PeriodMinutes: ptr.Int32(1),
+							BaselineIsNew: ptr.Bool(true),
+						},
+						Detector:        ptr.String("__Detector__"),
+						Source:          ptr.String("__Source__"),
+						SampledFraction: ptr.Float64(1.0),
+						TopContributors: []types.TopContributor{
+							{
+								Dimension: ptr.String("__Dimension__"),
+								Name:      ptr.String("__Name__"),
+								Share:     ptr.Float64(1.0),
+							},
+							{
+								Dimension: ptr.String("__Dimension__"),
+								Name:      ptr.String("__Name__"),
+								Share:     ptr.Float64(1.0),
+							},
+						},
+						OmittedContributors: ptr.Int32(1),
+						TelemetrySamples: []types.TelemetrySample{
+							{
+								RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								Message:    ptr.String("__Message__"),
+							},
+							{
+								RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								Message:    ptr.String("__Message__"),
+							},
+						},
+						SignalDetails: &types.EvidenceDetailsMemberLog{
+							Value: types.LogEvidenceDetails{
+								StatusClass:     ptr.String("__StatusClass__"),
+								StatusCodeField: ptr.String("__StatusCodeField__"),
+							},
+						},
+					},
+				},
+			},
+			{
+				AnomalyId:   ptr.String("__AnomalyId__"),
+				Service:     ptr.String("__Service__"),
+				SignalType:  types.AnomalySignalType("logs"),
+				AnomalyType: ptr.String("__AnomalyType__"),
+				Severity:    types.Severity("info"),
+				Description: ptr.String("__Description__"),
+				LastSeenAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				FirstSeenAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Details: map[string]string{
+					"key0": "__Value__",
+				},
+				Title:           ptr.String("__Title__"),
+				OccurrenceCount: ptr.Int32(1),
+				SourceAccountId: ptr.String("__SourceAccountId__"),
+				SourceRegion:    ptr.String("__SourceRegion__"),
+				NodeId:          ptr.String("__NodeId__"),
+				NodeType:        types.NodeType("SERVICE"),
+				CloudProvider:   ptr.String("__CloudProvider__"),
+				EvidenceSamples: []types.Evidence{
+					{
+						StartedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Measurement: &types.EvidenceMeasurement{
+							Quantity:      ptr.String("__Quantity__"),
+							Statistic:     ptr.String("__Statistic__"),
+							Unit:          ptr.String("__Unit__"),
+							Transform:     ptr.String("__Transform__"),
+							CurrentValue:  ptr.Float64(1.0),
+							ExpectedValue: ptr.Float64(1.0),
+							ExpectedLower: ptr.Float64(1.0),
+							ExpectedUpper: ptr.Float64(1.0),
+							Threshold:     ptr.Float64(1.0),
+							SampleCount:   ptr.Int32(1),
+							PeriodMinutes: ptr.Int32(1),
+							BaselineIsNew: ptr.Bool(true),
+						},
+						Detector:        ptr.String("__Detector__"),
+						Source:          ptr.String("__Source__"),
+						SampledFraction: ptr.Float64(1.0),
+						TopContributors: []types.TopContributor{
+							{
+								Dimension: ptr.String("__Dimension__"),
+								Name:      ptr.String("__Name__"),
+								Share:     ptr.Float64(1.0),
+							},
+							{
+								Dimension: ptr.String("__Dimension__"),
+								Name:      ptr.String("__Name__"),
+								Share:     ptr.Float64(1.0),
+							},
+						},
+						OmittedContributors: ptr.Int32(1),
+						TelemetrySamples: []types.TelemetrySample{
+							{
+								RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								Message:    ptr.String("__Message__"),
+							},
+							{
+								RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								Message:    ptr.String("__Message__"),
+							},
+						},
+						SignalDetails: &types.EvidenceDetailsMemberLog{
+							Value: types.LogEvidenceDetails{
+								StatusClass:     ptr.String("__StatusClass__"),
+								StatusCodeField: ptr.String("__StatusCodeField__"),
+							},
+						},
+					},
+					{
+						StartedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						EndedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Measurement: &types.EvidenceMeasurement{
+							Quantity:      ptr.String("__Quantity__"),
+							Statistic:     ptr.String("__Statistic__"),
+							Unit:          ptr.String("__Unit__"),
+							Transform:     ptr.String("__Transform__"),
+							CurrentValue:  ptr.Float64(1.0),
+							ExpectedValue: ptr.Float64(1.0),
+							ExpectedLower: ptr.Float64(1.0),
+							ExpectedUpper: ptr.Float64(1.0),
+							Threshold:     ptr.Float64(1.0),
+							SampleCount:   ptr.Int32(1),
+							PeriodMinutes: ptr.Int32(1),
+							BaselineIsNew: ptr.Bool(true),
+						},
+						Detector:        ptr.String("__Detector__"),
+						Source:          ptr.String("__Source__"),
+						SampledFraction: ptr.Float64(1.0),
+						TopContributors: []types.TopContributor{
+							{
+								Dimension: ptr.String("__Dimension__"),
+								Name:      ptr.String("__Name__"),
+								Share:     ptr.Float64(1.0),
+							},
+							{
+								Dimension: ptr.String("__Dimension__"),
+								Name:      ptr.String("__Name__"),
+								Share:     ptr.Float64(1.0),
+							},
+						},
+						OmittedContributors: ptr.Int32(1),
+						TelemetrySamples: []types.TelemetrySample{
+							{
+								RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								Message:    ptr.String("__Message__"),
+							},
+							{
+								RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+								Message:    ptr.String("__Message__"),
+							},
+						},
+						SignalDetails: &types.EvidenceDetailsMemberLog{
+							Value: types.LogEvidenceDetails{
+								StatusClass:     ptr.String("__StatusClass__"),
+								StatusCodeField: ptr.String("__StatusCodeField__"),
+							},
+						},
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListAnomalies.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListAnomalies(context.Background(), &ListAnomaliesInput{
+		TimeRange: &types.IntelligenceTimeRange{
+			Start: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			End:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Services: []string{
+			"__Member__",
+			"__Member__",
+		},
+		SignalTypes: []types.AnomalySignalType{
+			types.AnomalySignalType("logs"),
+			types.AnomalySignalType("logs"),
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		Severity:   types.Severity("info"),
+		SourceAccountId: []string{
+			"__Member__",
+			"__Member__",
+		},
+		AnomalyIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListAnomalies.response", err)
 	}
 }
 
@@ -3409,6 +5275,481 @@ func TestCheckResponseSnapshot_ListDomains(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListExperimentRuns(t *testing.T) {
+	want := &ListExperimentRunsOutput{
+		Items: []types.ExperimentRunSummary{
+			{
+				RunId:           ptr.String("__RunId__"),
+				Source:          types.ExperimentRunSource("REPORTED"),
+				Status:          types.ExperimentRunStatus("RUNNING"),
+				StatusReason:    types.ExperimentRunStatusReason("STOPPED"),
+				ProducerKind:    types.ProducerKind("SDK"),
+				TargetVersion:   ptr.String("__TargetVersion__"),
+				DatasetSource:   types.DatasetSourceType("AGENTCORE"),
+				DatasetId:       ptr.String("__DatasetId__"),
+				DatasetName:     ptr.String("__DatasetName__"),
+				DatasetVersion:  ptr.String("__DatasetVersion__"),
+				RuleName:        ptr.String("__RuleName__"),
+				RuleContentHash: ptr.String("__RuleContentHash__"),
+				Metadata: map[string]string{
+					"key0": "__Value__",
+				},
+				Description: ptr.String("__Description__"),
+				TraceStats: &types.RunTraceStats{
+					Status:         types.TraceStatsStatus("PENDING"),
+					StatusReason:   types.TraceStatsStatusReason("NO_TRACES"),
+					CasesRead:      ptr.Int32(1),
+					Sampled:        ptr.Bool(true),
+					CasesWithSpans: ptr.Int32(1),
+					Attributes: []types.TraceAttributeStats{
+						{
+							Name:       types.TraceAttributeName("MODEL"),
+							Version:    ptr.Int32(1),
+							Distinct:   ptr.Int32(1),
+							ValuesHash: ptr.String("__ValuesHash__"),
+							Values: []types.TraceAttributeValue{
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+							},
+						},
+						{
+							Name:       types.TraceAttributeName("MODEL"),
+							Version:    ptr.Int32(1),
+							Distinct:   ptr.Int32(1),
+							ValuesHash: ptr.String("__ValuesHash__"),
+							Values: []types.TraceAttributeValue{
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+							},
+						},
+					},
+					Metrics: []types.TraceMetricStats{
+						{
+							Name:    types.TraceMetricName("MODEL_CALLS"),
+							Version: ptr.Int32(1),
+							Count:   ptr.Int32(1),
+							Mean:    ptr.Float64(1.0),
+							P50:     ptr.Float64(1.0),
+							P90:     ptr.Float64(1.0),
+						},
+						{
+							Name:    types.TraceMetricName("MODEL_CALLS"),
+							Version: ptr.Int32(1),
+							Count:   ptr.Int32(1),
+							Mean:    ptr.Float64(1.0),
+							P50:     ptr.Float64(1.0),
+							P90:     ptr.Float64(1.0),
+						},
+					},
+					ComputedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				Verdict:           types.Verdict("PASSED"),
+				VerdictReasonCode: types.VerdictReasonCode("PASSED"),
+				VerdictReason:     ptr.String("__VerdictReason__"),
+				PassRate:          ptr.Float64(1.0),
+				ControlPassRate:   ptr.Float64(1.0),
+				Role:              types.RunRole("TARGET"),
+				ControlRunId:      ptr.String("__ControlRunId__"),
+				CasesTotal:        ptr.Int32(1),
+				Passed:            ptr.Int32(1),
+				CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CompletedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				RunId:           ptr.String("__RunId__"),
+				Source:          types.ExperimentRunSource("REPORTED"),
+				Status:          types.ExperimentRunStatus("RUNNING"),
+				StatusReason:    types.ExperimentRunStatusReason("STOPPED"),
+				ProducerKind:    types.ProducerKind("SDK"),
+				TargetVersion:   ptr.String("__TargetVersion__"),
+				DatasetSource:   types.DatasetSourceType("AGENTCORE"),
+				DatasetId:       ptr.String("__DatasetId__"),
+				DatasetName:     ptr.String("__DatasetName__"),
+				DatasetVersion:  ptr.String("__DatasetVersion__"),
+				RuleName:        ptr.String("__RuleName__"),
+				RuleContentHash: ptr.String("__RuleContentHash__"),
+				Metadata: map[string]string{
+					"key0": "__Value__",
+				},
+				Description: ptr.String("__Description__"),
+				TraceStats: &types.RunTraceStats{
+					Status:         types.TraceStatsStatus("PENDING"),
+					StatusReason:   types.TraceStatsStatusReason("NO_TRACES"),
+					CasesRead:      ptr.Int32(1),
+					Sampled:        ptr.Bool(true),
+					CasesWithSpans: ptr.Int32(1),
+					Attributes: []types.TraceAttributeStats{
+						{
+							Name:       types.TraceAttributeName("MODEL"),
+							Version:    ptr.Int32(1),
+							Distinct:   ptr.Int32(1),
+							ValuesHash: ptr.String("__ValuesHash__"),
+							Values: []types.TraceAttributeValue{
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+							},
+						},
+						{
+							Name:       types.TraceAttributeName("MODEL"),
+							Version:    ptr.Int32(1),
+							Distinct:   ptr.Int32(1),
+							ValuesHash: ptr.String("__ValuesHash__"),
+							Values: []types.TraceAttributeValue{
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+							},
+						},
+					},
+					Metrics: []types.TraceMetricStats{
+						{
+							Name:    types.TraceMetricName("MODEL_CALLS"),
+							Version: ptr.Int32(1),
+							Count:   ptr.Int32(1),
+							Mean:    ptr.Float64(1.0),
+							P50:     ptr.Float64(1.0),
+							P90:     ptr.Float64(1.0),
+						},
+						{
+							Name:    types.TraceMetricName("MODEL_CALLS"),
+							Version: ptr.Int32(1),
+							Count:   ptr.Int32(1),
+							Mean:    ptr.Float64(1.0),
+							P50:     ptr.Float64(1.0),
+							P90:     ptr.Float64(1.0),
+						},
+					},
+					ComputedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				Verdict:           types.Verdict("PASSED"),
+				VerdictReasonCode: types.VerdictReasonCode("PASSED"),
+				VerdictReason:     ptr.String("__VerdictReason__"),
+				PassRate:          ptr.Float64(1.0),
+				ControlPassRate:   ptr.Float64(1.0),
+				Role:              types.RunRole("TARGET"),
+				ControlRunId:      ptr.String("__ControlRunId__"),
+				CasesTotal:        ptr.Int32(1),
+				Passed:            ptr.Int32(1),
+				CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CompletedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListExperimentRuns.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListExperimentRuns(context.Background(), &ListExperimentRunsInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListExperimentRuns.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListExperiments(t *testing.T) {
+	want := &ListExperimentsOutput{
+		Items: []types.ExperimentSummary{
+			{
+				ExperimentId:  ptr.String("__ExperimentId__"),
+				ExperimentArn: ptr.String("__ExperimentArn__"),
+				Name:          ptr.String("__Name__"),
+				Target: &types.ExperimentTarget{
+					Name:        ptr.String("__Name__"),
+					ServiceName: ptr.String("__ServiceName__"),
+					Environment: ptr.String("__Environment__"),
+					Definition: &types.TargetDefinitionMemberAgentCoreRuntime{
+						Value: types.AgentCoreRuntimeDefinition{
+							RuntimeArn: ptr.String("__RuntimeArn__"),
+						},
+					},
+				},
+				ExperimentType: types.ExperimentType("DATASET"),
+				ExperimentConfig: &types.ExperimentConfigMemberDataset{
+					Value: types.DatasetExperimentConfig{
+						ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
+						ResultsLogGroup:  ptr.String("__ResultsLogGroup__"),
+						TraceLogGroups: []string{
+							"__Member__",
+							"__Member__",
+						},
+						CollectTraceStats: ptr.Bool(true),
+					},
+				},
+				RunCount:       ptr.Int32(1),
+				TargetRunCount: ptr.Int32(1),
+				LatestRun: &types.ExperimentRunSummary{
+					RunId:           ptr.String("__RunId__"),
+					Source:          types.ExperimentRunSource("REPORTED"),
+					Status:          types.ExperimentRunStatus("RUNNING"),
+					StatusReason:    types.ExperimentRunStatusReason("STOPPED"),
+					ProducerKind:    types.ProducerKind("SDK"),
+					TargetVersion:   ptr.String("__TargetVersion__"),
+					DatasetSource:   types.DatasetSourceType("AGENTCORE"),
+					DatasetId:       ptr.String("__DatasetId__"),
+					DatasetName:     ptr.String("__DatasetName__"),
+					DatasetVersion:  ptr.String("__DatasetVersion__"),
+					RuleName:        ptr.String("__RuleName__"),
+					RuleContentHash: ptr.String("__RuleContentHash__"),
+					Metadata: map[string]string{
+						"key0": "__Value__",
+					},
+					Description: ptr.String("__Description__"),
+					TraceStats: &types.RunTraceStats{
+						Status:         types.TraceStatsStatus("PENDING"),
+						StatusReason:   types.TraceStatsStatusReason("NO_TRACES"),
+						CasesRead:      ptr.Int32(1),
+						Sampled:        ptr.Bool(true),
+						CasesWithSpans: ptr.Int32(1),
+						Attributes: []types.TraceAttributeStats{
+							{
+								Name:       types.TraceAttributeName("MODEL"),
+								Version:    ptr.Int32(1),
+								Distinct:   ptr.Int32(1),
+								ValuesHash: ptr.String("__ValuesHash__"),
+								Values: []types.TraceAttributeValue{
+									{
+										Value: ptr.String("__Value__"),
+										Cases: ptr.Int32(1),
+									},
+									{
+										Value: ptr.String("__Value__"),
+										Cases: ptr.Int32(1),
+									},
+								},
+							},
+							{
+								Name:       types.TraceAttributeName("MODEL"),
+								Version:    ptr.Int32(1),
+								Distinct:   ptr.Int32(1),
+								ValuesHash: ptr.String("__ValuesHash__"),
+								Values: []types.TraceAttributeValue{
+									{
+										Value: ptr.String("__Value__"),
+										Cases: ptr.Int32(1),
+									},
+									{
+										Value: ptr.String("__Value__"),
+										Cases: ptr.Int32(1),
+									},
+								},
+							},
+						},
+						Metrics: []types.TraceMetricStats{
+							{
+								Name:    types.TraceMetricName("MODEL_CALLS"),
+								Version: ptr.Int32(1),
+								Count:   ptr.Int32(1),
+								Mean:    ptr.Float64(1.0),
+								P50:     ptr.Float64(1.0),
+								P90:     ptr.Float64(1.0),
+							},
+							{
+								Name:    types.TraceMetricName("MODEL_CALLS"),
+								Version: ptr.Int32(1),
+								Count:   ptr.Int32(1),
+								Mean:    ptr.Float64(1.0),
+								P50:     ptr.Float64(1.0),
+								P90:     ptr.Float64(1.0),
+							},
+						},
+						ComputedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+					Verdict:           types.Verdict("PASSED"),
+					VerdictReasonCode: types.VerdictReasonCode("PASSED"),
+					VerdictReason:     ptr.String("__VerdictReason__"),
+					PassRate:          ptr.Float64(1.0),
+					ControlPassRate:   ptr.Float64(1.0),
+					Role:              types.RunRole("TARGET"),
+					ControlRunId:      ptr.String("__ControlRunId__"),
+					CasesTotal:        ptr.Int32(1),
+					Passed:            ptr.Int32(1),
+					CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					CompletedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				BaselineRunId: ptr.String("__BaselineRunId__"),
+				CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ExperimentId:  ptr.String("__ExperimentId__"),
+				ExperimentArn: ptr.String("__ExperimentArn__"),
+				Name:          ptr.String("__Name__"),
+				Target: &types.ExperimentTarget{
+					Name:        ptr.String("__Name__"),
+					ServiceName: ptr.String("__ServiceName__"),
+					Environment: ptr.String("__Environment__"),
+					Definition: &types.TargetDefinitionMemberAgentCoreRuntime{
+						Value: types.AgentCoreRuntimeDefinition{
+							RuntimeArn: ptr.String("__RuntimeArn__"),
+						},
+					},
+				},
+				ExperimentType: types.ExperimentType("DATASET"),
+				ExperimentConfig: &types.ExperimentConfigMemberDataset{
+					Value: types.DatasetExperimentConfig{
+						ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
+						ResultsLogGroup:  ptr.String("__ResultsLogGroup__"),
+						TraceLogGroups: []string{
+							"__Member__",
+							"__Member__",
+						},
+						CollectTraceStats: ptr.Bool(true),
+					},
+				},
+				RunCount:       ptr.Int32(1),
+				TargetRunCount: ptr.Int32(1),
+				LatestRun: &types.ExperimentRunSummary{
+					RunId:           ptr.String("__RunId__"),
+					Source:          types.ExperimentRunSource("REPORTED"),
+					Status:          types.ExperimentRunStatus("RUNNING"),
+					StatusReason:    types.ExperimentRunStatusReason("STOPPED"),
+					ProducerKind:    types.ProducerKind("SDK"),
+					TargetVersion:   ptr.String("__TargetVersion__"),
+					DatasetSource:   types.DatasetSourceType("AGENTCORE"),
+					DatasetId:       ptr.String("__DatasetId__"),
+					DatasetName:     ptr.String("__DatasetName__"),
+					DatasetVersion:  ptr.String("__DatasetVersion__"),
+					RuleName:        ptr.String("__RuleName__"),
+					RuleContentHash: ptr.String("__RuleContentHash__"),
+					Metadata: map[string]string{
+						"key0": "__Value__",
+					},
+					Description: ptr.String("__Description__"),
+					TraceStats: &types.RunTraceStats{
+						Status:         types.TraceStatsStatus("PENDING"),
+						StatusReason:   types.TraceStatsStatusReason("NO_TRACES"),
+						CasesRead:      ptr.Int32(1),
+						Sampled:        ptr.Bool(true),
+						CasesWithSpans: ptr.Int32(1),
+						Attributes: []types.TraceAttributeStats{
+							{
+								Name:       types.TraceAttributeName("MODEL"),
+								Version:    ptr.Int32(1),
+								Distinct:   ptr.Int32(1),
+								ValuesHash: ptr.String("__ValuesHash__"),
+								Values: []types.TraceAttributeValue{
+									{
+										Value: ptr.String("__Value__"),
+										Cases: ptr.Int32(1),
+									},
+									{
+										Value: ptr.String("__Value__"),
+										Cases: ptr.Int32(1),
+									},
+								},
+							},
+							{
+								Name:       types.TraceAttributeName("MODEL"),
+								Version:    ptr.Int32(1),
+								Distinct:   ptr.Int32(1),
+								ValuesHash: ptr.String("__ValuesHash__"),
+								Values: []types.TraceAttributeValue{
+									{
+										Value: ptr.String("__Value__"),
+										Cases: ptr.Int32(1),
+									},
+									{
+										Value: ptr.String("__Value__"),
+										Cases: ptr.Int32(1),
+									},
+								},
+							},
+						},
+						Metrics: []types.TraceMetricStats{
+							{
+								Name:    types.TraceMetricName("MODEL_CALLS"),
+								Version: ptr.Int32(1),
+								Count:   ptr.Int32(1),
+								Mean:    ptr.Float64(1.0),
+								P50:     ptr.Float64(1.0),
+								P90:     ptr.Float64(1.0),
+							},
+							{
+								Name:    types.TraceMetricName("MODEL_CALLS"),
+								Version: ptr.Int32(1),
+								Count:   ptr.Int32(1),
+								Mean:    ptr.Float64(1.0),
+								P50:     ptr.Float64(1.0),
+								P90:     ptr.Float64(1.0),
+							},
+						},
+						ComputedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+					Verdict:           types.Verdict("PASSED"),
+					VerdictReasonCode: types.VerdictReasonCode("PASSED"),
+					VerdictReason:     ptr.String("__VerdictReason__"),
+					PassRate:          ptr.Float64(1.0),
+					ControlPassRate:   ptr.Float64(1.0),
+					Role:              types.RunRole("TARGET"),
+					ControlRunId:      ptr.String("__ControlRunId__"),
+					CasesTotal:        ptr.Int32(1),
+					Passed:            ptr.Int32(1),
+					CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					CompletedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				BaselineRunId: ptr.String("__BaselineRunId__"),
+				CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListExperiments.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListExperiments(context.Background(), &ListExperimentsInput{
+		MaxResults:        ptr.Int32(1),
+		NextToken:         ptr.String("__NextToken__"),
+		ExperimentType:    types.ExperimentType("DATASET"),
+		TargetServiceName: ptr.String("__TargetServiceName__"),
+		CreatedAfter:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedBefore:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListExperiments.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListIntegrations(t *testing.T) {
 	want := &ListIntegrationsOutput{
 		Items: []types.Integration{
@@ -3474,6 +5815,244 @@ func TestCheckResponseSnapshot_ListIntegrations(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListLookups(t *testing.T) {
+	want := &ListLookupsOutput{
+		Items: []types.LookupSummary{
+			{
+				Name:        ptr.String("__Name__"),
+				Arn:         ptr.String("__Arn__"),
+				Description: ptr.String("__Description__"),
+				Columns: []string{
+					"__Member__",
+					"__Member__",
+				},
+				RowCount:  ptr.Int64(1),
+				SizeBytes: ptr.Int64(1),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Name:        ptr.String("__Name__"),
+				Arn:         ptr.String("__Arn__"),
+				Description: ptr.String("__Description__"),
+				Columns: []string{
+					"__Member__",
+					"__Member__",
+				},
+				RowCount:  ptr.Int64(1),
+				SizeBytes: ptr.Int64(1),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListLookups.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListLookups(context.Background(), &ListLookupsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListLookups.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListObservations(t *testing.T) {
+	want := &ListObservationsOutput{
+		Items: []types.Observation{
+			{
+				ObservationId: ptr.String("__ObservationId__"),
+				AccountId:     ptr.String("__AccountId__"),
+				Title:         ptr.String("__Title__"),
+				Summary:       ptr.String("__Summary__"),
+				Severity:      types.ObservationSeverity("LOW"),
+				Status:        types.ObservationStatus("ACTIVE"),
+				Reasoning:     ptr.String("__Reasoning__"),
+				Anomalies: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AffectedNodes: []types.ObservationNode{
+					{
+						Name:            ptr.String("__Name__"),
+						NodeType:        types.NodeType("SERVICE"),
+						AccountId:       ptr.String("__AccountId__"),
+						SourceAccountId: ptr.String("__SourceAccountId__"),
+						Region:          ptr.String("__Region__"),
+						CloudProvider:   ptr.String("__CloudProvider__"),
+						NodeId:          ptr.String("__NodeId__"),
+					},
+					{
+						Name:            ptr.String("__Name__"),
+						NodeType:        types.NodeType("SERVICE"),
+						AccountId:       ptr.String("__AccountId__"),
+						SourceAccountId: ptr.String("__SourceAccountId__"),
+						Region:          ptr.String("__Region__"),
+						CloudProvider:   ptr.String("__CloudProvider__"),
+						NodeId:          ptr.String("__NodeId__"),
+					},
+				},
+				RelatedChanges: []types.RelatedChange{
+					{
+						ChangeId:  ptr.String("__ChangeId__"),
+						ChangedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Type:      types.RelatedChangeType("DEPLOY"),
+						Source:    ptr.String("__Source__"),
+						Summary:   ptr.String("__Summary__"),
+						Node: &types.ObservationNode{
+							Name:            ptr.String("__Name__"),
+							NodeType:        types.NodeType("SERVICE"),
+							AccountId:       ptr.String("__AccountId__"),
+							SourceAccountId: ptr.String("__SourceAccountId__"),
+							Region:          ptr.String("__Region__"),
+							CloudProvider:   ptr.String("__CloudProvider__"),
+							NodeId:          ptr.String("__NodeId__"),
+						},
+					},
+					{
+						ChangeId:  ptr.String("__ChangeId__"),
+						ChangedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Type:      types.RelatedChangeType("DEPLOY"),
+						Source:    ptr.String("__Source__"),
+						Summary:   ptr.String("__Summary__"),
+						Node: &types.ObservationNode{
+							Name:            ptr.String("__Name__"),
+							NodeType:        types.NodeType("SERVICE"),
+							AccountId:       ptr.String("__AccountId__"),
+							SourceAccountId: ptr.String("__SourceAccountId__"),
+							Region:          ptr.String("__Region__"),
+							CloudProvider:   ptr.String("__CloudProvider__"),
+							NodeId:          ptr.String("__NodeId__"),
+						},
+					},
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ObservationId: ptr.String("__ObservationId__"),
+				AccountId:     ptr.String("__AccountId__"),
+				Title:         ptr.String("__Title__"),
+				Summary:       ptr.String("__Summary__"),
+				Severity:      types.ObservationSeverity("LOW"),
+				Status:        types.ObservationStatus("ACTIVE"),
+				Reasoning:     ptr.String("__Reasoning__"),
+				Anomalies: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AffectedNodes: []types.ObservationNode{
+					{
+						Name:            ptr.String("__Name__"),
+						NodeType:        types.NodeType("SERVICE"),
+						AccountId:       ptr.String("__AccountId__"),
+						SourceAccountId: ptr.String("__SourceAccountId__"),
+						Region:          ptr.String("__Region__"),
+						CloudProvider:   ptr.String("__CloudProvider__"),
+						NodeId:          ptr.String("__NodeId__"),
+					},
+					{
+						Name:            ptr.String("__Name__"),
+						NodeType:        types.NodeType("SERVICE"),
+						AccountId:       ptr.String("__AccountId__"),
+						SourceAccountId: ptr.String("__SourceAccountId__"),
+						Region:          ptr.String("__Region__"),
+						CloudProvider:   ptr.String("__CloudProvider__"),
+						NodeId:          ptr.String("__NodeId__"),
+					},
+				},
+				RelatedChanges: []types.RelatedChange{
+					{
+						ChangeId:  ptr.String("__ChangeId__"),
+						ChangedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Type:      types.RelatedChangeType("DEPLOY"),
+						Source:    ptr.String("__Source__"),
+						Summary:   ptr.String("__Summary__"),
+						Node: &types.ObservationNode{
+							Name:            ptr.String("__Name__"),
+							NodeType:        types.NodeType("SERVICE"),
+							AccountId:       ptr.String("__AccountId__"),
+							SourceAccountId: ptr.String("__SourceAccountId__"),
+							Region:          ptr.String("__Region__"),
+							CloudProvider:   ptr.String("__CloudProvider__"),
+							NodeId:          ptr.String("__NodeId__"),
+						},
+					},
+					{
+						ChangeId:  ptr.String("__ChangeId__"),
+						ChangedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Type:      types.RelatedChangeType("DEPLOY"),
+						Source:    ptr.String("__Source__"),
+						Summary:   ptr.String("__Summary__"),
+						Node: &types.ObservationNode{
+							Name:            ptr.String("__Name__"),
+							NodeType:        types.NodeType("SERVICE"),
+							AccountId:       ptr.String("__AccountId__"),
+							SourceAccountId: ptr.String("__SourceAccountId__"),
+							Region:          ptr.String("__Region__"),
+							CloudProvider:   ptr.String("__CloudProvider__"),
+							NodeId:          ptr.String("__NodeId__"),
+						},
+					},
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListObservations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListObservations(context.Background(), &ListObservationsInput{
+		Filters: &types.ObservationFilters{
+			Status: []types.ObservationStatus{
+				types.ObservationStatus("ACTIVE"),
+				types.ObservationStatus("ACTIVE"),
+			},
+			Severity: []types.ObservationSeverity{
+				types.ObservationSeverity("LOW"),
+				types.ObservationSeverity("LOW"),
+			},
+			Services: []string{
+				"__Member__",
+				"__Member__",
+			},
+			TimeRange: &types.IntelligenceTimeRange{
+				Start: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				End:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		ObservationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListObservations.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListOmniDashboards(t *testing.T) {
 	want := &ListOmniDashboardsOutput{
 		Items: []types.OmniDashboardSummary{
@@ -3523,6 +6102,126 @@ func TestCheckResponseSnapshot_ListOmniDashboards(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListOmniDashboards.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListOmniSlos(t *testing.T) {
+	want := &ListOmniSlosOutput{
+		Items: []types.OmniSloSummary{
+			{
+				Name:    ptr.String("__Name__"),
+				SloId:   ptr.String("__SloId__"),
+				SpaceId: ptr.String("__SpaceId__"),
+				ServiceAttributes: &types.SloServiceAttributes{
+					ServiceName:               ptr.String("__ServiceName__"),
+					ServiceNamespace:          ptr.String("__ServiceNamespace__"),
+					CloudProvider:             ptr.String("__CloudProvider__"),
+					CloudAccountId:            ptr.String("__CloudAccountId__"),
+					CloudRegion:               ptr.String("__CloudRegion__"),
+					DeploymentEnvironmentName: ptr.String("__DeploymentEnvironmentName__"),
+				},
+				Objective: &types.SloObjective{
+					Target:                     ptr.Float64(1.0),
+					WarningBudgetConsumedRatio: ptr.Float64(1.0),
+					TimeWindow: &types.SloTimeWindowMemberRolling{
+						Value: types.SloRollingWindow{
+							Days: ptr.Int32(1),
+						},
+					},
+				},
+				State: &types.SloStateInfo{
+					Value:          types.SloState("OK"),
+					NoDataReason:   ptr.String("__NoDataReason__"),
+					TransitionedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					StateTransitionMeasurement: &types.SloStateTransitionMeasurement{
+						Attainment:               ptr.Float64(1.0),
+						ErrorBudgetConsumedRatio: ptr.Float64(1.0),
+						ErrorBudget: &types.SloErrorBudget{
+							Unit:     types.SloBudgetUnit("EVENTS"),
+							Total:    ptr.Float64(1.0),
+							Consumed: ptr.Float64(1.0),
+						},
+					},
+				},
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SloArn:    ptr.String("__SloArn__"),
+			},
+			{
+				Name:    ptr.String("__Name__"),
+				SloId:   ptr.String("__SloId__"),
+				SpaceId: ptr.String("__SpaceId__"),
+				ServiceAttributes: &types.SloServiceAttributes{
+					ServiceName:               ptr.String("__ServiceName__"),
+					ServiceNamespace:          ptr.String("__ServiceNamespace__"),
+					CloudProvider:             ptr.String("__CloudProvider__"),
+					CloudAccountId:            ptr.String("__CloudAccountId__"),
+					CloudRegion:               ptr.String("__CloudRegion__"),
+					DeploymentEnvironmentName: ptr.String("__DeploymentEnvironmentName__"),
+				},
+				Objective: &types.SloObjective{
+					Target:                     ptr.Float64(1.0),
+					WarningBudgetConsumedRatio: ptr.Float64(1.0),
+					TimeWindow: &types.SloTimeWindowMemberRolling{
+						Value: types.SloRollingWindow{
+							Days: ptr.Int32(1),
+						},
+					},
+				},
+				State: &types.SloStateInfo{
+					Value:          types.SloState("OK"),
+					NoDataReason:   ptr.String("__NoDataReason__"),
+					TransitionedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					StateTransitionMeasurement: &types.SloStateTransitionMeasurement{
+						Attainment:               ptr.Float64(1.0),
+						ErrorBudgetConsumedRatio: ptr.Float64(1.0),
+						ErrorBudget: &types.SloErrorBudget{
+							Unit:     types.SloBudgetUnit("EVENTS"),
+							Total:    ptr.Float64(1.0),
+							Consumed: ptr.Float64(1.0),
+						},
+					},
+				},
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				SloArn:    ptr.String("__SloArn__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListOmniSlos.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListOmniSlos(context.Background(), &ListOmniSlosInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		FilterCriteria: &types.SloFilterCriteria{
+			NamePrefix: ptr.String("__NamePrefix__"),
+			Names: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Ids: []string{
+				"__Member__",
+				"__Member__",
+			},
+			StateValue: []types.SloState{
+				types.SloState("OK"),
+				types.SloState("OK"),
+			},
+		},
+		SortBy:     types.SloSortField("NAME"),
+		SortOrder:  types.SloSortOrder("ASC"),
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListOmniSlos.response", err)
 	}
 }
 
@@ -3749,12 +6448,286 @@ func TestCheckResponseSnapshot_ListViews(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_PutExperimentRunResults(t *testing.T) {
+	want := &PutExperimentRunResultsOutput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
+		CaseWrites: []types.CaseWriteResult{
+			{
+				CaseId:       ptr.String("__CaseId__"),
+				Status:       types.CaseStatus("PASSED"),
+				StatusReason: types.CaseStatusReason("TARGET_INVOKE_ERROR"),
+			},
+			{
+				CaseId:       ptr.String("__CaseId__"),
+				Status:       types.CaseStatus("PASSED"),
+				StatusReason: types.CaseStatusReason("TARGET_INVOKE_ERROR"),
+			},
+		},
+		RunCreated: ptr.Bool(true),
+	}
+	status, header, body, err := serdeRespReadSnapshot("PutExperimentRunResults.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutExperimentRunResults(context.Background(), &PutExperimentRunResultsInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
+		ClientToken:  ptr.String("__ClientToken__"),
+		Run: &types.ReportedRunInfo{
+			Producer: &types.ExperimentProducer{
+				Kind:       types.ProducerKind("SDK"),
+				Name:       ptr.String("__Name__"),
+				Version:    ptr.String("__Version__"),
+				ExternalId: ptr.String("__ExternalId__"),
+			},
+			Rule: &types.ExperimentRule{
+				Source: types.RuleSource("FILE"),
+				Name:   ptr.String("__Name__"),
+				CaseCriteria: []types.CaseCriterion{
+					&types.CaseCriterionMemberEvaluator{
+						Value: types.EvaluatorCriterion{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Threshold: &types.RuleThresholdMemberMinScore{
+								Value: 1.0,
+							},
+						},
+					},
+					&types.CaseCriterionMemberEvaluator{
+						Value: types.EvaluatorCriterion{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Threshold: &types.RuleThresholdMemberMinScore{
+								Value: 1.0,
+							},
+						},
+					},
+				},
+				Gates: []types.RunGate{
+					{
+						Metric: &types.RunMetricMemberPassRate{
+							Value: types.Unit{},
+						},
+						Bound: &types.GateBoundMemberMin{
+							Value: 1.0,
+						},
+					},
+					{
+						Metric: &types.RunMetricMemberPassRate{
+							Value: types.Unit{},
+						},
+						Bound: &types.GateBoundMemberMin{
+							Value: 1.0,
+						},
+					},
+				},
+				ContentHash: ptr.String("__ContentHash__"),
+			},
+			Control: &types.ControlSourceMemberTarget{
+				Value: &types.TargetConfigMemberAgentCoreRuntime{
+					Value: types.AgentCoreRuntimeTarget{
+						EndpointArn:     ptr.String("__EndpointArn__"),
+						RequestTemplate: ptr.String("__RequestTemplate__"),
+						Version:         ptr.String("__Version__"),
+					},
+				},
+			},
+			Evaluators: []types.ExperimentEvaluator{
+				{
+					EvaluatorId:    ptr.String("__EvaluatorId__"),
+					RatingScale:    types.RatingScale("NUMERIC"),
+					ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+				},
+				{
+					EvaluatorId:    ptr.String("__EvaluatorId__"),
+					RatingScale:    types.RatingScale("NUMERIC"),
+					ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+				},
+			},
+			Target: &types.TargetConfigMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeTarget{
+					EndpointArn:     ptr.String("__EndpointArn__"),
+					RequestTemplate: ptr.String("__RequestTemplate__"),
+					Version:         ptr.String("__Version__"),
+				},
+			},
+			Dataset: &types.ExperimentRunDataset{
+				Source:      types.DatasetSourceType("AGENTCORE"),
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Version:     ptr.String("__Version__"),
+				CaseCount:   ptr.Int32(1),
+				ContentHash: ptr.String("__ContentHash__"),
+			},
+			Metadata: map[string]string{
+				"key0": "__Value__",
+			},
+			Description: ptr.String("__Description__"),
+			StartedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Results: []types.ExperimentCaseResult{
+			{
+				CaseId:          ptr.String("__CaseId__"),
+				SessionId:       ptr.String("__SessionId__"),
+				ExecutionStatus: types.CaseExecutionStatus("COMPLETED"),
+				StatusReason:    types.CaseStatusReason("TARGET_INVOKE_ERROR"),
+				Turns: []types.CaseTurn{
+					{
+						TraceId: ptr.String("__TraceId__"),
+						Input:   ptr.String("__Input__"),
+						Output:  ptr.String("__Output__"),
+						Truncated: []types.TruncatedField{
+							types.TruncatedField("input"),
+							types.TruncatedField("input"),
+						},
+					},
+					{
+						TraceId: ptr.String("__TraceId__"),
+						Input:   ptr.String("__Input__"),
+						Output:  ptr.String("__Output__"),
+						Truncated: []types.TruncatedField{
+							types.TruncatedField("input"),
+							types.TruncatedField("input"),
+						},
+					},
+				},
+				Evaluators: []types.CaseEvaluatorResult{
+					{
+						EvaluatorId:          ptr.String("__EvaluatorId__"),
+						Score:                ptr.Float64(1.0),
+						Label:                ptr.String("__Label__"),
+						Explanation:          ptr.String("__Explanation__"),
+						ExplanationTruncated: ptr.Bool(true),
+						Error: &types.ScoringError{
+							Code: types.ScoringErrorCode("SCORING_THROTTLED"),
+						},
+					},
+					{
+						EvaluatorId:          ptr.String("__EvaluatorId__"),
+						Score:                ptr.Float64(1.0),
+						Label:                ptr.String("__Label__"),
+						Explanation:          ptr.String("__Explanation__"),
+						ExplanationTruncated: ptr.Bool(true),
+						Error: &types.ScoringError{
+							Code: types.ScoringErrorCode("SCORING_THROTTLED"),
+						},
+					},
+				},
+			},
+			{
+				CaseId:          ptr.String("__CaseId__"),
+				SessionId:       ptr.String("__SessionId__"),
+				ExecutionStatus: types.CaseExecutionStatus("COMPLETED"),
+				StatusReason:    types.CaseStatusReason("TARGET_INVOKE_ERROR"),
+				Turns: []types.CaseTurn{
+					{
+						TraceId: ptr.String("__TraceId__"),
+						Input:   ptr.String("__Input__"),
+						Output:  ptr.String("__Output__"),
+						Truncated: []types.TruncatedField{
+							types.TruncatedField("input"),
+							types.TruncatedField("input"),
+						},
+					},
+					{
+						TraceId: ptr.String("__TraceId__"),
+						Input:   ptr.String("__Input__"),
+						Output:  ptr.String("__Output__"),
+						Truncated: []types.TruncatedField{
+							types.TruncatedField("input"),
+							types.TruncatedField("input"),
+						},
+					},
+				},
+				Evaluators: []types.CaseEvaluatorResult{
+					{
+						EvaluatorId:          ptr.String("__EvaluatorId__"),
+						Score:                ptr.Float64(1.0),
+						Label:                ptr.String("__Label__"),
+						Explanation:          ptr.String("__Explanation__"),
+						ExplanationTruncated: ptr.Bool(true),
+						Error: &types.ScoringError{
+							Code: types.ScoringErrorCode("SCORING_THROTTLED"),
+						},
+					},
+					{
+						EvaluatorId:          ptr.String("__EvaluatorId__"),
+						Score:                ptr.Float64(1.0),
+						Label:                ptr.String("__Label__"),
+						Explanation:          ptr.String("__Explanation__"),
+						ExplanationTruncated: ptr.Bool(true),
+						Error: &types.ScoringError{
+							Code: types.ScoringErrorCode("SCORING_THROTTLED"),
+						},
+					},
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutExperimentRunResults.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_PutIntelligenceConfiguration(t *testing.T) {
 	want := &PutIntelligenceConfigurationOutput{
-		AccountId: ptr.String("__AccountId__"),
-		KmsKeyArn: ptr.String("__KmsKeyArn__"),
-		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		AccountId:           ptr.String("__AccountId__"),
+		IntelligenceEnabled: ptr.Bool(true),
+		KmsKeyArn:           ptr.String("__KmsKeyArn__"),
+		UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		NotificationTargets: []types.IntelligenceNotificationTargetEntry{
+			{
+				TargetId: ptr.String("__TargetId__"),
+				Target: &types.IntelligenceNotificationTarget{
+					Type: types.IntelligenceNotificationTargetType("sns"),
+					Arn:  ptr.String("__Arn__"),
+					Metadata: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				Filter: &types.IntelligenceNotificationFilter{
+					Services: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MinimumSeverity: types.ObservationSeverity("LOW"),
+				},
+			},
+			{
+				TargetId: ptr.String("__TargetId__"),
+				Target: &types.IntelligenceNotificationTarget{
+					Type: types.IntelligenceNotificationTargetType("sns"),
+					Arn:  ptr.String("__Arn__"),
+					Metadata: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				Filter: &types.IntelligenceNotificationFilter{
+					Services: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MinimumSeverity: types.ObservationSeverity("LOW"),
+				},
+			},
+		},
+		AutoInvestigations: []types.AutoInvestigationEntry{
+			{
+				IntegrationArn:  ptr.String("__IntegrationArn__"),
+				MinimumSeverity: types.ObservationSeverity("LOW"),
+			},
+			{
+				IntegrationArn:  ptr.String("__IntegrationArn__"),
+				MinimumSeverity: types.ObservationSeverity("LOW"),
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("PutIntelligenceConfiguration.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -3765,9 +6738,56 @@ func TestCheckResponseSnapshot_PutIntelligenceConfiguration(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.PutIntelligenceConfiguration(context.Background(), &PutIntelligenceConfigurationInput{
-		KmsKeyArn:    ptr.String("__KmsKeyArn__"),
-		RemoveKmsKey: ptr.Bool(true),
-		ClientToken:  ptr.String("__ClientToken__"),
+		IntelligenceEnabled: ptr.Bool(true),
+		KmsKeyArn:           ptr.String("__KmsKeyArn__"),
+		RemoveKmsKey:        ptr.Bool(true),
+		ClientToken:         ptr.String("__ClientToken__"),
+		NotificationTargets: []types.IntelligenceNotificationTargetEntry{
+			{
+				TargetId: ptr.String("__TargetId__"),
+				Target: &types.IntelligenceNotificationTarget{
+					Type: types.IntelligenceNotificationTargetType("sns"),
+					Arn:  ptr.String("__Arn__"),
+					Metadata: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				Filter: &types.IntelligenceNotificationFilter{
+					Services: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MinimumSeverity: types.ObservationSeverity("LOW"),
+				},
+			},
+			{
+				TargetId: ptr.String("__TargetId__"),
+				Target: &types.IntelligenceNotificationTarget{
+					Type: types.IntelligenceNotificationTargetType("sns"),
+					Arn:  ptr.String("__Arn__"),
+					Metadata: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				Filter: &types.IntelligenceNotificationFilter{
+					Services: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MinimumSeverity: types.ObservationSeverity("LOW"),
+				},
+			},
+		},
+		AutoInvestigations: []types.AutoInvestigationEntry{
+			{
+				IntegrationArn:  ptr.String("__IntegrationArn__"),
+				MinimumSeverity: types.ObservationSeverity("LOW"),
+			},
+			{
+				IntegrationArn:  ptr.String("__IntegrationArn__"),
+				MinimumSeverity: types.ObservationSeverity("LOW"),
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -3819,6 +6839,371 @@ func TestCheckResponseSnapshot_SearchPrincipals(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_StartExperimentRun(t *testing.T) {
+	want := &StartExperimentRunOutput{
+		Run: &types.ExperimentRunDetails{
+			ExperimentId: ptr.String("__ExperimentId__"),
+			RunId:        ptr.String("__RunId__"),
+			Source:       types.ExperimentRunSource("REPORTED"),
+			Status:       types.ExperimentRunStatus("RUNNING"),
+			StatusReason: types.ExperimentRunStatusReason("STOPPED"),
+			StatusDetail: ptr.String("__StatusDetail__"),
+			Producer: &types.ExperimentProducer{
+				Kind:       types.ProducerKind("SDK"),
+				Name:       ptr.String("__Name__"),
+				Version:    ptr.String("__Version__"),
+				ExternalId: ptr.String("__ExternalId__"),
+			},
+			ProducerPrincipal: ptr.String("__ProducerPrincipal__"),
+			Target: &types.TargetConfigMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeTarget{
+					EndpointArn:     ptr.String("__EndpointArn__"),
+					RequestTemplate: ptr.String("__RequestTemplate__"),
+					Version:         ptr.String("__Version__"),
+				},
+			},
+			Control: &types.ControlSourceMemberTarget{
+				Value: &types.TargetConfigMemberAgentCoreRuntime{
+					Value: types.AgentCoreRuntimeTarget{
+						EndpointArn:     ptr.String("__EndpointArn__"),
+						RequestTemplate: ptr.String("__RequestTemplate__"),
+						Version:         ptr.String("__Version__"),
+					},
+				},
+			},
+			ControlRunId: ptr.String("__ControlRunId__"),
+			Role:         types.RunRole("TARGET"),
+			TargetRunId:  ptr.String("__TargetRunId__"),
+			Dataset: &types.ExperimentRunDataset{
+				Source:      types.DatasetSourceType("AGENTCORE"),
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Version:     ptr.String("__Version__"),
+				CaseCount:   ptr.Int32(1),
+				ContentHash: ptr.String("__ContentHash__"),
+			},
+			Evaluators: []types.ExperimentEvaluator{
+				{
+					EvaluatorId:    ptr.String("__EvaluatorId__"),
+					RatingScale:    types.RatingScale("NUMERIC"),
+					ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+				},
+				{
+					EvaluatorId:    ptr.String("__EvaluatorId__"),
+					RatingScale:    types.RatingScale("NUMERIC"),
+					ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+				},
+			},
+			Rule: &types.ExperimentRule{
+				Source: types.RuleSource("FILE"),
+				Name:   ptr.String("__Name__"),
+				CaseCriteria: []types.CaseCriterion{
+					&types.CaseCriterionMemberEvaluator{
+						Value: types.EvaluatorCriterion{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Threshold: &types.RuleThresholdMemberMinScore{
+								Value: 1.0,
+							},
+						},
+					},
+					&types.CaseCriterionMemberEvaluator{
+						Value: types.EvaluatorCriterion{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Threshold: &types.RuleThresholdMemberMinScore{
+								Value: 1.0,
+							},
+						},
+					},
+				},
+				Gates: []types.RunGate{
+					{
+						Metric: &types.RunMetricMemberPassRate{
+							Value: types.Unit{},
+						},
+						Bound: &types.GateBoundMemberMin{
+							Value: 1.0,
+						},
+					},
+					{
+						Metric: &types.RunMetricMemberPassRate{
+							Value: types.Unit{},
+						},
+						Bound: &types.GateBoundMemberMin{
+							Value: 1.0,
+						},
+					},
+				},
+				ContentHash: ptr.String("__ContentHash__"),
+			},
+			Metadata: map[string]string{
+				"key0": "__Value__",
+			},
+			Description: ptr.String("__Description__"),
+			TraceStats: &types.RunTraceStats{
+				Status:         types.TraceStatsStatus("PENDING"),
+				StatusReason:   types.TraceStatsStatusReason("NO_TRACES"),
+				CasesRead:      ptr.Int32(1),
+				Sampled:        ptr.Bool(true),
+				CasesWithSpans: ptr.Int32(1),
+				Attributes: []types.TraceAttributeStats{
+					{
+						Name:       types.TraceAttributeName("MODEL"),
+						Version:    ptr.Int32(1),
+						Distinct:   ptr.Int32(1),
+						ValuesHash: ptr.String("__ValuesHash__"),
+						Values: []types.TraceAttributeValue{
+							{
+								Value: ptr.String("__Value__"),
+								Cases: ptr.Int32(1),
+							},
+							{
+								Value: ptr.String("__Value__"),
+								Cases: ptr.Int32(1),
+							},
+						},
+					},
+					{
+						Name:       types.TraceAttributeName("MODEL"),
+						Version:    ptr.Int32(1),
+						Distinct:   ptr.Int32(1),
+						ValuesHash: ptr.String("__ValuesHash__"),
+						Values: []types.TraceAttributeValue{
+							{
+								Value: ptr.String("__Value__"),
+								Cases: ptr.Int32(1),
+							},
+							{
+								Value: ptr.String("__Value__"),
+								Cases: ptr.Int32(1),
+							},
+						},
+					},
+				},
+				Metrics: []types.TraceMetricStats{
+					{
+						Name:    types.TraceMetricName("MODEL_CALLS"),
+						Version: ptr.Int32(1),
+						Count:   ptr.Int32(1),
+						Mean:    ptr.Float64(1.0),
+						P50:     ptr.Float64(1.0),
+						P90:     ptr.Float64(1.0),
+					},
+					{
+						Name:    types.TraceMetricName("MODEL_CALLS"),
+						Version: ptr.Int32(1),
+						Count:   ptr.Int32(1),
+						Mean:    ptr.Float64(1.0),
+						P50:     ptr.Float64(1.0),
+						P90:     ptr.Float64(1.0),
+					},
+				},
+				ComputedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			BatchEvaluation: &types.BatchEvaluationProgress{
+				BatchEvaluationArn: ptr.String("__BatchEvaluationArn__"),
+				TotalSessions:      ptr.Int32(1),
+				SessionsCompleted:  ptr.Int32(1),
+				SessionsInProgress: ptr.Int32(1),
+				SessionsFailed:     ptr.Int32(1),
+				SessionsIgnored:    ptr.Int32(1),
+			},
+			Summary: &types.ExperimentCaseSummary{
+				CasesTotal:    ptr.Int32(1),
+				CasesReported: ptr.Int32(1),
+				CasesDone:     ptr.Int32(1),
+				Passed:        ptr.Int32(1),
+				Failed:        ptr.Int32(1),
+				Completed:     ptr.Int32(1),
+				TargetError:   ptr.Int32(1),
+				TimedOut:      ptr.Int32(1),
+				NotScored:     ptr.Int32(1),
+				NotRun:        ptr.Int32(1),
+				PassRate:      ptr.Float64(1.0),
+				NotScoredRate: ptr.Float64(1.0),
+			},
+			Metrics: []types.EvaluatorMetric{
+				{
+					EvaluatorId: ptr.String("__EvaluatorId__"),
+					Average:     ptr.Float64(1.0),
+					Min:         ptr.Float64(1.0),
+					Max:         ptr.Float64(1.0),
+					LabelCounts: map[string]int32{
+						"key0": 1,
+					},
+					ScoredCount: ptr.Int32(1),
+					PassedCount: ptr.Int32(1),
+				},
+				{
+					EvaluatorId: ptr.String("__EvaluatorId__"),
+					Average:     ptr.Float64(1.0),
+					Min:         ptr.Float64(1.0),
+					Max:         ptr.Float64(1.0),
+					LabelCounts: map[string]int32{
+						"key0": 1,
+					},
+					ScoredCount: ptr.Int32(1),
+					PassedCount: ptr.Int32(1),
+				},
+			},
+			CaseRecordsWritten: ptr.Int32(1),
+			Verdict:            types.Verdict("PASSED"),
+			VerdictReasonCode:  types.VerdictReasonCode("PASSED"),
+			VerdictReason:      ptr.String("__VerdictReason__"),
+			Checks: []types.VerdictCheck{
+				{
+					Metric: &types.RunMetricMemberPassRate{
+						Value: types.Unit{},
+					},
+					Bound: &types.GateBoundMemberMin{
+						Value: 1.0,
+					},
+					Observed:        ptr.Float64(1.0),
+					ControlObserved: ptr.Float64(1.0),
+					Delta:           ptr.Float64(1.0),
+					Passed:          ptr.Bool(true),
+					Decisive:        ptr.Bool(true),
+					ObservedByEvaluator: []types.EvaluatorCount{
+						{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Count:       ptr.Int32(1),
+						},
+						{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Count:       ptr.Int32(1),
+						},
+					},
+				},
+				{
+					Metric: &types.RunMetricMemberPassRate{
+						Value: types.Unit{},
+					},
+					Bound: &types.GateBoundMemberMin{
+						Value: 1.0,
+					},
+					Observed:        ptr.Float64(1.0),
+					ControlObserved: ptr.Float64(1.0),
+					Delta:           ptr.Float64(1.0),
+					Passed:          ptr.Bool(true),
+					Decisive:        ptr.Bool(true),
+					ObservedByEvaluator: []types.EvaluatorCount{
+						{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Count:       ptr.Int32(1),
+						},
+						{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Count:       ptr.Int32(1),
+						},
+					},
+				},
+			},
+			CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			StartedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			CompletedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("StartExperimentRun.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StartExperimentRun(context.Background(), &StartExperimentRunInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		ClientToken:  ptr.String("__ClientToken__"),
+		Rule: &types.ExperimentRule{
+			Source: types.RuleSource("FILE"),
+			Name:   ptr.String("__Name__"),
+			CaseCriteria: []types.CaseCriterion{
+				&types.CaseCriterionMemberEvaluator{
+					Value: types.EvaluatorCriterion{
+						EvaluatorId: ptr.String("__EvaluatorId__"),
+						Threshold: &types.RuleThresholdMemberMinScore{
+							Value: 1.0,
+						},
+					},
+				},
+				&types.CaseCriterionMemberEvaluator{
+					Value: types.EvaluatorCriterion{
+						EvaluatorId: ptr.String("__EvaluatorId__"),
+						Threshold: &types.RuleThresholdMemberMinScore{
+							Value: 1.0,
+						},
+					},
+				},
+			},
+			Gates: []types.RunGate{
+				{
+					Metric: &types.RunMetricMemberPassRate{
+						Value: types.Unit{},
+					},
+					Bound: &types.GateBoundMemberMin{
+						Value: 1.0,
+					},
+				},
+				{
+					Metric: &types.RunMetricMemberPassRate{
+						Value: types.Unit{},
+					},
+					Bound: &types.GateBoundMemberMin{
+						Value: 1.0,
+					},
+				},
+			},
+			ContentHash: ptr.String("__ContentHash__"),
+		},
+		Evaluators: []types.ExperimentEvaluator{
+			{
+				EvaluatorId:    ptr.String("__EvaluatorId__"),
+				RatingScale:    types.RatingScale("NUMERIC"),
+				ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+			},
+			{
+				EvaluatorId:    ptr.String("__EvaluatorId__"),
+				RatingScale:    types.RatingScale("NUMERIC"),
+				ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+			},
+		},
+		Target: &types.TargetConfigMemberAgentCoreRuntime{
+			Value: types.AgentCoreRuntimeTarget{
+				EndpointArn:     ptr.String("__EndpointArn__"),
+				RequestTemplate: ptr.String("__RequestTemplate__"),
+				Version:         ptr.String("__Version__"),
+			},
+		},
+		Dataset: &types.ExperimentRunDataset{
+			Source:      types.DatasetSourceType("AGENTCORE"),
+			Id:          ptr.String("__Id__"),
+			Name:        ptr.String("__Name__"),
+			Version:     ptr.String("__Version__"),
+			CaseCount:   ptr.Int32(1),
+			ContentHash: ptr.String("__ContentHash__"),
+		},
+		Control: &types.ControlSourceMemberTarget{
+			Value: &types.TargetConfigMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeTarget{
+					EndpointArn:     ptr.String("__EndpointArn__"),
+					RequestTemplate: ptr.String("__RequestTemplate__"),
+					Version:         ptr.String("__Version__"),
+				},
+			},
+		},
+		Metadata: map[string]string{
+			"key0": "__Value__",
+		},
+		Description: ptr.String("__Description__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StartExperimentRun.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_StartTelemetryQuery(t *testing.T) {
 	want := &StartTelemetryQueryOutput{
 		QueryId:   ptr.String("__QueryId__"),
@@ -3867,6 +7252,291 @@ func TestCheckResponseSnapshot_StartTelemetryQuerySession(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_StopExperimentRun(t *testing.T) {
+	want := &StopExperimentRunOutput{
+		Run: &types.ExperimentRunDetails{
+			ExperimentId: ptr.String("__ExperimentId__"),
+			RunId:        ptr.String("__RunId__"),
+			Source:       types.ExperimentRunSource("REPORTED"),
+			Status:       types.ExperimentRunStatus("RUNNING"),
+			StatusReason: types.ExperimentRunStatusReason("STOPPED"),
+			StatusDetail: ptr.String("__StatusDetail__"),
+			Producer: &types.ExperimentProducer{
+				Kind:       types.ProducerKind("SDK"),
+				Name:       ptr.String("__Name__"),
+				Version:    ptr.String("__Version__"),
+				ExternalId: ptr.String("__ExternalId__"),
+			},
+			ProducerPrincipal: ptr.String("__ProducerPrincipal__"),
+			Target: &types.TargetConfigMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeTarget{
+					EndpointArn:     ptr.String("__EndpointArn__"),
+					RequestTemplate: ptr.String("__RequestTemplate__"),
+					Version:         ptr.String("__Version__"),
+				},
+			},
+			Control: &types.ControlSourceMemberTarget{
+				Value: &types.TargetConfigMemberAgentCoreRuntime{
+					Value: types.AgentCoreRuntimeTarget{
+						EndpointArn:     ptr.String("__EndpointArn__"),
+						RequestTemplate: ptr.String("__RequestTemplate__"),
+						Version:         ptr.String("__Version__"),
+					},
+				},
+			},
+			ControlRunId: ptr.String("__ControlRunId__"),
+			Role:         types.RunRole("TARGET"),
+			TargetRunId:  ptr.String("__TargetRunId__"),
+			Dataset: &types.ExperimentRunDataset{
+				Source:      types.DatasetSourceType("AGENTCORE"),
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Version:     ptr.String("__Version__"),
+				CaseCount:   ptr.Int32(1),
+				ContentHash: ptr.String("__ContentHash__"),
+			},
+			Evaluators: []types.ExperimentEvaluator{
+				{
+					EvaluatorId:    ptr.String("__EvaluatorId__"),
+					RatingScale:    types.RatingScale("NUMERIC"),
+					ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+				},
+				{
+					EvaluatorId:    ptr.String("__EvaluatorId__"),
+					RatingScale:    types.RatingScale("NUMERIC"),
+					ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+				},
+			},
+			Rule: &types.ExperimentRule{
+				Source: types.RuleSource("FILE"),
+				Name:   ptr.String("__Name__"),
+				CaseCriteria: []types.CaseCriterion{
+					&types.CaseCriterionMemberEvaluator{
+						Value: types.EvaluatorCriterion{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Threshold: &types.RuleThresholdMemberMinScore{
+								Value: 1.0,
+							},
+						},
+					},
+					&types.CaseCriterionMemberEvaluator{
+						Value: types.EvaluatorCriterion{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Threshold: &types.RuleThresholdMemberMinScore{
+								Value: 1.0,
+							},
+						},
+					},
+				},
+				Gates: []types.RunGate{
+					{
+						Metric: &types.RunMetricMemberPassRate{
+							Value: types.Unit{},
+						},
+						Bound: &types.GateBoundMemberMin{
+							Value: 1.0,
+						},
+					},
+					{
+						Metric: &types.RunMetricMemberPassRate{
+							Value: types.Unit{},
+						},
+						Bound: &types.GateBoundMemberMin{
+							Value: 1.0,
+						},
+					},
+				},
+				ContentHash: ptr.String("__ContentHash__"),
+			},
+			Metadata: map[string]string{
+				"key0": "__Value__",
+			},
+			Description: ptr.String("__Description__"),
+			TraceStats: &types.RunTraceStats{
+				Status:         types.TraceStatsStatus("PENDING"),
+				StatusReason:   types.TraceStatsStatusReason("NO_TRACES"),
+				CasesRead:      ptr.Int32(1),
+				Sampled:        ptr.Bool(true),
+				CasesWithSpans: ptr.Int32(1),
+				Attributes: []types.TraceAttributeStats{
+					{
+						Name:       types.TraceAttributeName("MODEL"),
+						Version:    ptr.Int32(1),
+						Distinct:   ptr.Int32(1),
+						ValuesHash: ptr.String("__ValuesHash__"),
+						Values: []types.TraceAttributeValue{
+							{
+								Value: ptr.String("__Value__"),
+								Cases: ptr.Int32(1),
+							},
+							{
+								Value: ptr.String("__Value__"),
+								Cases: ptr.Int32(1),
+							},
+						},
+					},
+					{
+						Name:       types.TraceAttributeName("MODEL"),
+						Version:    ptr.Int32(1),
+						Distinct:   ptr.Int32(1),
+						ValuesHash: ptr.String("__ValuesHash__"),
+						Values: []types.TraceAttributeValue{
+							{
+								Value: ptr.String("__Value__"),
+								Cases: ptr.Int32(1),
+							},
+							{
+								Value: ptr.String("__Value__"),
+								Cases: ptr.Int32(1),
+							},
+						},
+					},
+				},
+				Metrics: []types.TraceMetricStats{
+					{
+						Name:    types.TraceMetricName("MODEL_CALLS"),
+						Version: ptr.Int32(1),
+						Count:   ptr.Int32(1),
+						Mean:    ptr.Float64(1.0),
+						P50:     ptr.Float64(1.0),
+						P90:     ptr.Float64(1.0),
+					},
+					{
+						Name:    types.TraceMetricName("MODEL_CALLS"),
+						Version: ptr.Int32(1),
+						Count:   ptr.Int32(1),
+						Mean:    ptr.Float64(1.0),
+						P50:     ptr.Float64(1.0),
+						P90:     ptr.Float64(1.0),
+					},
+				},
+				ComputedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			BatchEvaluation: &types.BatchEvaluationProgress{
+				BatchEvaluationArn: ptr.String("__BatchEvaluationArn__"),
+				TotalSessions:      ptr.Int32(1),
+				SessionsCompleted:  ptr.Int32(1),
+				SessionsInProgress: ptr.Int32(1),
+				SessionsFailed:     ptr.Int32(1),
+				SessionsIgnored:    ptr.Int32(1),
+			},
+			Summary: &types.ExperimentCaseSummary{
+				CasesTotal:    ptr.Int32(1),
+				CasesReported: ptr.Int32(1),
+				CasesDone:     ptr.Int32(1),
+				Passed:        ptr.Int32(1),
+				Failed:        ptr.Int32(1),
+				Completed:     ptr.Int32(1),
+				TargetError:   ptr.Int32(1),
+				TimedOut:      ptr.Int32(1),
+				NotScored:     ptr.Int32(1),
+				NotRun:        ptr.Int32(1),
+				PassRate:      ptr.Float64(1.0),
+				NotScoredRate: ptr.Float64(1.0),
+			},
+			Metrics: []types.EvaluatorMetric{
+				{
+					EvaluatorId: ptr.String("__EvaluatorId__"),
+					Average:     ptr.Float64(1.0),
+					Min:         ptr.Float64(1.0),
+					Max:         ptr.Float64(1.0),
+					LabelCounts: map[string]int32{
+						"key0": 1,
+					},
+					ScoredCount: ptr.Int32(1),
+					PassedCount: ptr.Int32(1),
+				},
+				{
+					EvaluatorId: ptr.String("__EvaluatorId__"),
+					Average:     ptr.Float64(1.0),
+					Min:         ptr.Float64(1.0),
+					Max:         ptr.Float64(1.0),
+					LabelCounts: map[string]int32{
+						"key0": 1,
+					},
+					ScoredCount: ptr.Int32(1),
+					PassedCount: ptr.Int32(1),
+				},
+			},
+			CaseRecordsWritten: ptr.Int32(1),
+			Verdict:            types.Verdict("PASSED"),
+			VerdictReasonCode:  types.VerdictReasonCode("PASSED"),
+			VerdictReason:      ptr.String("__VerdictReason__"),
+			Checks: []types.VerdictCheck{
+				{
+					Metric: &types.RunMetricMemberPassRate{
+						Value: types.Unit{},
+					},
+					Bound: &types.GateBoundMemberMin{
+						Value: 1.0,
+					},
+					Observed:        ptr.Float64(1.0),
+					ControlObserved: ptr.Float64(1.0),
+					Delta:           ptr.Float64(1.0),
+					Passed:          ptr.Bool(true),
+					Decisive:        ptr.Bool(true),
+					ObservedByEvaluator: []types.EvaluatorCount{
+						{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Count:       ptr.Int32(1),
+						},
+						{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Count:       ptr.Int32(1),
+						},
+					},
+				},
+				{
+					Metric: &types.RunMetricMemberPassRate{
+						Value: types.Unit{},
+					},
+					Bound: &types.GateBoundMemberMin{
+						Value: 1.0,
+					},
+					Observed:        ptr.Float64(1.0),
+					ControlObserved: ptr.Float64(1.0),
+					Delta:           ptr.Float64(1.0),
+					Passed:          ptr.Bool(true),
+					Decisive:        ptr.Bool(true),
+					ObservedByEvaluator: []types.EvaluatorCount{
+						{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Count:       ptr.Int32(1),
+						},
+						{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Count:       ptr.Int32(1),
+						},
+					},
+				},
+			},
+			CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			StartedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			CompletedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("StopExperimentRun.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StopExperimentRun(context.Background(), &StopExperimentRunInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
+		Detail:       ptr.String("__Detail__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StopExperimentRun.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_StopTelemetryQuery(t *testing.T) {
 	want := &StopTelemetryQueryOutput{}
 	status, header, body, err := serdeRespReadSnapshot("StopTelemetryQuery.response")
@@ -3906,6 +7576,27 @@ func TestCheckResponseSnapshot_StopTelemetryQuerySession(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "StopTelemetryQuerySession.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_SubmitFeedback(t *testing.T) {
+	want := &SubmitFeedbackOutput{}
+	status, header, body, err := serdeRespReadSnapshot("SubmitFeedback.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.SubmitFeedback(context.Background(), &SubmitFeedbackInput{
+		Text: ptr.String("__Text__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "SubmitFeedback.response", err)
 	}
 }
 
@@ -4039,6 +7730,9 @@ func TestCheckResponseSnapshot_UpdateDomain(t *testing.T) {
 			IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 				IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 					IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+					CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+						Enabled: ptr.Bool(true),
+					},
 				},
 			},
 			DomainEndpointUrl: ptr.String("__DomainEndpointUrl__"),
@@ -4071,6 +7765,9 @@ func TestCheckResponseSnapshot_UpdateDomain(t *testing.T) {
 		IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 			IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 				IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+				CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+					Enabled: ptr.Bool(true),
+				},
 			},
 		},
 	})
@@ -4102,6 +7799,9 @@ func TestCheckResponseSnapshot_UpdateDomainForOrganization(t *testing.T) {
 			IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 				IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 					IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+					CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+						Enabled: ptr.Bool(true),
+					},
 				},
 			},
 			IdentityCenterApplicationArn: ptr.String("__IdentityCenterApplicationArn__"),
@@ -4130,6 +7830,9 @@ func TestCheckResponseSnapshot_UpdateDomainForOrganization(t *testing.T) {
 		IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 			IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 				IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+				CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+					Enabled: ptr.Bool(true),
+				},
 			},
 		},
 	})
@@ -4138,6 +7841,164 @@ func TestCheckResponseSnapshot_UpdateDomainForOrganization(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateDomainForOrganization.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateExperiment(t *testing.T) {
+	want := &UpdateExperimentOutput{
+		Experiment: &types.ExperimentDetails{
+			ExperimentId:  ptr.String("__ExperimentId__"),
+			ExperimentArn: ptr.String("__ExperimentArn__"),
+			Name:          ptr.String("__Name__"),
+			Description:   ptr.String("__Description__"),
+			Target: &types.ExperimentTarget{
+				Name:        ptr.String("__Name__"),
+				ServiceName: ptr.String("__ServiceName__"),
+				Environment: ptr.String("__Environment__"),
+				Definition: &types.TargetDefinitionMemberAgentCoreRuntime{
+					Value: types.AgentCoreRuntimeDefinition{
+						RuntimeArn: ptr.String("__RuntimeArn__"),
+					},
+				},
+			},
+			ExperimentType: types.ExperimentType("DATASET"),
+			ExperimentConfig: &types.ExperimentConfigMemberDataset{
+				Value: types.DatasetExperimentConfig{
+					ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
+					ResultsLogGroup:  ptr.String("__ResultsLogGroup__"),
+					TraceLogGroups: []string{
+						"__Member__",
+						"__Member__",
+					},
+					CollectTraceStats: ptr.Bool(true),
+				},
+			},
+			RunCount:       ptr.Int32(1),
+			TargetRunCount: ptr.Int32(1),
+			LatestRun: &types.ExperimentRunSummary{
+				RunId:           ptr.String("__RunId__"),
+				Source:          types.ExperimentRunSource("REPORTED"),
+				Status:          types.ExperimentRunStatus("RUNNING"),
+				StatusReason:    types.ExperimentRunStatusReason("STOPPED"),
+				ProducerKind:    types.ProducerKind("SDK"),
+				TargetVersion:   ptr.String("__TargetVersion__"),
+				DatasetSource:   types.DatasetSourceType("AGENTCORE"),
+				DatasetId:       ptr.String("__DatasetId__"),
+				DatasetName:     ptr.String("__DatasetName__"),
+				DatasetVersion:  ptr.String("__DatasetVersion__"),
+				RuleName:        ptr.String("__RuleName__"),
+				RuleContentHash: ptr.String("__RuleContentHash__"),
+				Metadata: map[string]string{
+					"key0": "__Value__",
+				},
+				Description: ptr.String("__Description__"),
+				TraceStats: &types.RunTraceStats{
+					Status:         types.TraceStatsStatus("PENDING"),
+					StatusReason:   types.TraceStatsStatusReason("NO_TRACES"),
+					CasesRead:      ptr.Int32(1),
+					Sampled:        ptr.Bool(true),
+					CasesWithSpans: ptr.Int32(1),
+					Attributes: []types.TraceAttributeStats{
+						{
+							Name:       types.TraceAttributeName("MODEL"),
+							Version:    ptr.Int32(1),
+							Distinct:   ptr.Int32(1),
+							ValuesHash: ptr.String("__ValuesHash__"),
+							Values: []types.TraceAttributeValue{
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+							},
+						},
+						{
+							Name:       types.TraceAttributeName("MODEL"),
+							Version:    ptr.Int32(1),
+							Distinct:   ptr.Int32(1),
+							ValuesHash: ptr.String("__ValuesHash__"),
+							Values: []types.TraceAttributeValue{
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+								{
+									Value: ptr.String("__Value__"),
+									Cases: ptr.Int32(1),
+								},
+							},
+						},
+					},
+					Metrics: []types.TraceMetricStats{
+						{
+							Name:    types.TraceMetricName("MODEL_CALLS"),
+							Version: ptr.Int32(1),
+							Count:   ptr.Int32(1),
+							Mean:    ptr.Float64(1.0),
+							P50:     ptr.Float64(1.0),
+							P90:     ptr.Float64(1.0),
+						},
+						{
+							Name:    types.TraceMetricName("MODEL_CALLS"),
+							Version: ptr.Int32(1),
+							Count:   ptr.Int32(1),
+							Mean:    ptr.Float64(1.0),
+							P50:     ptr.Float64(1.0),
+							P90:     ptr.Float64(1.0),
+						},
+					},
+					ComputedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				Verdict:           types.Verdict("PASSED"),
+				VerdictReasonCode: types.VerdictReasonCode("PASSED"),
+				VerdictReason:     ptr.String("__VerdictReason__"),
+				PassRate:          ptr.Float64(1.0),
+				ControlPassRate:   ptr.Float64(1.0),
+				Role:              types.RunRole("TARGET"),
+				ControlRunId:      ptr.String("__ControlRunId__"),
+				CasesTotal:        ptr.Int32(1),
+				Passed:            ptr.Int32(1),
+				CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CompletedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			BaselineRunId: ptr.String("__BaselineRunId__"),
+			CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateExperiment.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateExperiment(context.Background(), &UpdateExperimentInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		Name:         ptr.String("__Name__"),
+		Description:  ptr.String("__Description__"),
+		ExperimentConfig: &types.ExperimentConfigMemberDataset{
+			Value: types.DatasetExperimentConfig{
+				ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
+				ResultsLogGroup:  ptr.String("__ResultsLogGroup__"),
+				TraceLogGroups: []string{
+					"__Member__",
+					"__Member__",
+				},
+				CollectTraceStats: ptr.Bool(true),
+			},
+		},
+		BaselineRunId: ptr.String("__BaselineRunId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateExperiment.response", err)
 	}
 }
 
@@ -4192,6 +8053,34 @@ func TestCheckResponseSnapshot_UpdateIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateLookup(t *testing.T) {
+	want := &UpdateLookupOutput{
+		Arn:       ptr.String("__Arn__"),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateLookup.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateLookup(context.Background(), &UpdateLookupInput{
+		Identifier:  ptr.String("__Identifier__"),
+		Description: ptr.String("__Description__"),
+		Body:        ptr.String("__Body__"),
+		QueryId:     ptr.String("__QueryId__"),
+		KmsKeyArn:   ptr.String("__KmsKeyArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateLookup.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateOmniDashboard(t *testing.T) {
 	want := &UpdateOmniDashboardOutput{
 		OmniDashboard: &types.OmniDashboard{
@@ -4231,14 +8120,74 @@ func TestCheckResponseSnapshot_UpdateOmniDashboard(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateOmniSlo(t *testing.T) {
+	want := &UpdateOmniSloOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UpdateOmniSlo.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateOmniSlo(context.Background(), &UpdateOmniSloInput{
+		SpaceId:     ptr.String("__SpaceId__"),
+		SloId:       ptr.String("__SloId__"),
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		ServiceAttributes: &types.SloServiceAttributes{
+			ServiceName:               ptr.String("__ServiceName__"),
+			ServiceNamespace:          ptr.String("__ServiceNamespace__"),
+			CloudProvider:             ptr.String("__CloudProvider__"),
+			CloudAccountId:            ptr.String("__CloudAccountId__"),
+			CloudRegion:               ptr.String("__CloudRegion__"),
+			DeploymentEnvironmentName: ptr.String("__DeploymentEnvironmentName__"),
+		},
+		Sli: &types.SliMemberEvents{
+			Value: types.SliEvents{
+				Bad: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+				Good: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+				Total: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+			},
+		},
+		Objective: &types.SloObjective{
+			Target:                     ptr.Float64(1.0),
+			WarningBudgetConsumedRatio: ptr.Float64(1.0),
+			TimeWindow: &types.SloTimeWindowMemberRolling{
+				Value: types.SloRollingWindow{
+					Days: ptr.Int32(1),
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateOmniSlo.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateSpace(t *testing.T) {
 	want := &UpdateSpaceOutput{
 		Space: &types.Space{
-			SpaceId:                    ptr.String("__SpaceId__"),
-			Name:                       ptr.String("__Name__"),
-			SpaceArn:                   ptr.String("__SpaceArn__"),
-			DomainArn:                  ptr.String("__DomainArn__"),
-			Region:                     ptr.String("__Region__"),
+			SpaceId:   ptr.String("__SpaceId__"),
+			Name:      ptr.String("__Name__"),
+			SpaceArn:  ptr.String("__SpaceArn__"),
+			DomainArn: ptr.String("__DomainArn__"),
+			Region:    ptr.String("__Region__"),
+			IdentityCenterConfiguration: &types.SpaceIdentityCenterConfiguration{
+				Region: ptr.String("__Region__"),
+			},
 			OwnerAccountId:             ptr.String("__OwnerAccountId__"),
 			DataAccessRoleArn:          ptr.String("__DataAccessRoleArn__"),
 			CreatedAt:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -4261,7 +8210,10 @@ func TestCheckResponseSnapshot_UpdateSpace(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.UpdateSpace(context.Background(), &UpdateSpaceInput{
-		SpaceId:                    ptr.String("__SpaceId__"),
+		SpaceId: ptr.String("__SpaceId__"),
+		IdentityCenterConfiguration: &types.SpaceIdentityCenterConfiguration{
+			Region: ptr.String("__Region__"),
+		},
 		Name:                       ptr.String("__Name__"),
 		AgentCoreEvaluationRoleArn: ptr.String("__AgentCoreEvaluationRoleArn__"),
 		EncryptionConfiguration: &types.EncryptionConfiguration{
@@ -4310,7 +8262,8 @@ func TestCheckResponseSnapshot_UpdateView(t *testing.T) {
 
 func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 	want := &types.AccessDeniedException{
-		Message: ptr.String("__Message__"),
+		Message:    ptr.String("__Message__"),
+		ErrorCode_: ptr.String("__ErrorCode___"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("AccessDeniedException.error")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -4320,267 +8273,15 @@ func TestCheckResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateAccessGrant(context.Background(), &CreateAccessGrantInput{
-		DomainId: ptr.String("__DomainId__"),
-		SpaceId:  ptr.String("__SpaceId__"),
-		Name:     ptr.String("__Name__"),
-		Principal: &types.AccessGrantPrincipal{
-			PrincipalType: types.AccessGrantPrincipalType("IDC_USER"),
-			PrincipalId:   ptr.String("__PrincipalId__"),
-			PrincipalAttributes: []types.AccessGrantPrincipalAttribute{
-				{
-					Key:   ptr.String("__Key__"),
-					Value: ptr.String("__Value__"),
-				},
-				{
-					Key:   ptr.String("__Key__"),
-					Value: ptr.String("__Value__"),
-				},
-			},
+	_, opErr := svc.BatchGetOmniSloReport(context.Background(), &BatchGetOmniSloReportInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		SloIds: []string{
+			"__Member__",
+			"__Member__",
 		},
-		Permission: types.AccessGrantPermission("SPACE_ADMIN"),
-		ScopedActions: []types.ScopedActions{
-			{
-				Actions: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Resources: []types.ResourceScope{
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-				},
-				ContextConditions: map[string][]string{
-					"key0": {
-						"__Member__",
-						"__Member__",
-					},
-				},
-			},
-			{
-				Actions: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Resources: []types.ResourceScope{
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-				},
-				ContextConditions: map[string][]string{
-					"key0": {
-						"__Member__",
-						"__Member__",
-					},
-				},
-			},
+		BurnRate: &types.SloReportBurnRateInput{
+			WindowMinutes: ptr.Int32(1),
 		},
-		Tags: map[string]string{
-			"key0": "__Value__",
-		},
-		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -4610,267 +8311,9 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateAccessGrant(context.Background(), &CreateAccessGrantInput{
-		DomainId: ptr.String("__DomainId__"),
-		SpaceId:  ptr.String("__SpaceId__"),
-		Name:     ptr.String("__Name__"),
-		Principal: &types.AccessGrantPrincipal{
-			PrincipalType: types.AccessGrantPrincipalType("IDC_USER"),
-			PrincipalId:   ptr.String("__PrincipalId__"),
-			PrincipalAttributes: []types.AccessGrantPrincipalAttribute{
-				{
-					Key:   ptr.String("__Key__"),
-					Value: ptr.String("__Value__"),
-				},
-				{
-					Key:   ptr.String("__Key__"),
-					Value: ptr.String("__Value__"),
-				},
-			},
-		},
-		Permission: types.AccessGrantPermission("SPACE_ADMIN"),
-		ScopedActions: []types.ScopedActions{
-			{
-				Actions: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Resources: []types.ResourceScope{
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-				},
-				ContextConditions: map[string][]string{
-					"key0": {
-						"__Member__",
-						"__Member__",
-					},
-				},
-			},
-			{
-				Actions: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Resources: []types.ResourceScope{
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-				},
-				ContextConditions: map[string][]string{
-					"key0": {
-						"__Member__",
-						"__Member__",
-					},
-				},
-			},
-		},
-		Tags: map[string]string{
-			"key0": "__Value__",
-		},
-		ClientToken: ptr.String("__ClientToken__"),
+	_, opErr := svc.CompleteExperimentRun(context.Background(), &CompleteExperimentRunInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -4897,267 +8340,15 @@ func TestCheckResponseSnapshot_Error_InternalServerException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateAccessGrant(context.Background(), &CreateAccessGrantInput{
-		DomainId: ptr.String("__DomainId__"),
-		SpaceId:  ptr.String("__SpaceId__"),
-		Name:     ptr.String("__Name__"),
-		Principal: &types.AccessGrantPrincipal{
-			PrincipalType: types.AccessGrantPrincipalType("IDC_USER"),
-			PrincipalId:   ptr.String("__PrincipalId__"),
-			PrincipalAttributes: []types.AccessGrantPrincipalAttribute{
-				{
-					Key:   ptr.String("__Key__"),
-					Value: ptr.String("__Value__"),
-				},
-				{
-					Key:   ptr.String("__Key__"),
-					Value: ptr.String("__Value__"),
-				},
-			},
+	_, opErr := svc.BatchGetOmniSloReport(context.Background(), &BatchGetOmniSloReportInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		SloIds: []string{
+			"__Member__",
+			"__Member__",
 		},
-		Permission: types.AccessGrantPermission("SPACE_ADMIN"),
-		ScopedActions: []types.ScopedActions{
-			{
-				Actions: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Resources: []types.ResourceScope{
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-				},
-				ContextConditions: map[string][]string{
-					"key0": {
-						"__Member__",
-						"__Member__",
-					},
-				},
-			},
-			{
-				Actions: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Resources: []types.ResourceScope{
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-				},
-				ContextConditions: map[string][]string{
-					"key0": {
-						"__Member__",
-						"__Member__",
-					},
-				},
-			},
+		BurnRate: &types.SloReportBurnRateInput{
+			WindowMinutes: ptr.Int32(1),
 		},
-		Tags: map[string]string{
-			"key0": "__Value__",
-		},
-		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -5231,267 +8422,15 @@ func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateAccessGrant(context.Background(), &CreateAccessGrantInput{
-		DomainId: ptr.String("__DomainId__"),
-		SpaceId:  ptr.String("__SpaceId__"),
-		Name:     ptr.String("__Name__"),
-		Principal: &types.AccessGrantPrincipal{
-			PrincipalType: types.AccessGrantPrincipalType("IDC_USER"),
-			PrincipalId:   ptr.String("__PrincipalId__"),
-			PrincipalAttributes: []types.AccessGrantPrincipalAttribute{
-				{
-					Key:   ptr.String("__Key__"),
-					Value: ptr.String("__Value__"),
-				},
-				{
-					Key:   ptr.String("__Key__"),
-					Value: ptr.String("__Value__"),
-				},
-			},
+	_, opErr := svc.BatchGetOmniSloReport(context.Background(), &BatchGetOmniSloReportInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		SloIds: []string{
+			"__Member__",
+			"__Member__",
 		},
-		Permission: types.AccessGrantPermission("SPACE_ADMIN"),
-		ScopedActions: []types.ScopedActions{
-			{
-				Actions: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Resources: []types.ResourceScope{
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-				},
-				ContextConditions: map[string][]string{
-					"key0": {
-						"__Member__",
-						"__Member__",
-					},
-				},
-			},
-			{
-				Actions: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Resources: []types.ResourceScope{
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-				},
-				ContextConditions: map[string][]string{
-					"key0": {
-						"__Member__",
-						"__Member__",
-					},
-				},
-			},
+		BurnRate: &types.SloReportBurnRateInput{
+			WindowMinutes: ptr.Int32(1),
 		},
-		Tags: map[string]string{
-			"key0": "__Value__",
-		},
-		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -5804,267 +8743,15 @@ func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateAccessGrant(context.Background(), &CreateAccessGrantInput{
-		DomainId: ptr.String("__DomainId__"),
-		SpaceId:  ptr.String("__SpaceId__"),
-		Name:     ptr.String("__Name__"),
-		Principal: &types.AccessGrantPrincipal{
-			PrincipalType: types.AccessGrantPrincipalType("IDC_USER"),
-			PrincipalId:   ptr.String("__PrincipalId__"),
-			PrincipalAttributes: []types.AccessGrantPrincipalAttribute{
-				{
-					Key:   ptr.String("__Key__"),
-					Value: ptr.String("__Value__"),
-				},
-				{
-					Key:   ptr.String("__Key__"),
-					Value: ptr.String("__Value__"),
-				},
-			},
+	_, opErr := svc.BatchGetOmniSloReport(context.Background(), &BatchGetOmniSloReportInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		SloIds: []string{
+			"__Member__",
+			"__Member__",
 		},
-		Permission: types.AccessGrantPermission("SPACE_ADMIN"),
-		ScopedActions: []types.ScopedActions{
-			{
-				Actions: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Resources: []types.ResourceScope{
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-				},
-				ContextConditions: map[string][]string{
-					"key0": {
-						"__Member__",
-						"__Member__",
-					},
-				},
-			},
-			{
-				Actions: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Resources: []types.ResourceScope{
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-				},
-				ContextConditions: map[string][]string{
-					"key0": {
-						"__Member__",
-						"__Member__",
-					},
-				},
-			},
+		BurnRate: &types.SloReportBurnRateInput{
+			WindowMinutes: ptr.Int32(1),
 		},
-		Tags: map[string]string{
-			"key0": "__Value__",
-		},
-		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -6091,267 +8778,15 @@ func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateAccessGrant(context.Background(), &CreateAccessGrantInput{
-		DomainId: ptr.String("__DomainId__"),
-		SpaceId:  ptr.String("__SpaceId__"),
-		Name:     ptr.String("__Name__"),
-		Principal: &types.AccessGrantPrincipal{
-			PrincipalType: types.AccessGrantPrincipalType("IDC_USER"),
-			PrincipalId:   ptr.String("__PrincipalId__"),
-			PrincipalAttributes: []types.AccessGrantPrincipalAttribute{
-				{
-					Key:   ptr.String("__Key__"),
-					Value: ptr.String("__Value__"),
-				},
-				{
-					Key:   ptr.String("__Key__"),
-					Value: ptr.String("__Value__"),
-				},
-			},
+	_, opErr := svc.BatchGetOmniSloReport(context.Background(), &BatchGetOmniSloReportInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		SloIds: []string{
+			"__Member__",
+			"__Member__",
 		},
-		Permission: types.AccessGrantPermission("SPACE_ADMIN"),
-		ScopedActions: []types.ScopedActions{
-			{
-				Actions: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Resources: []types.ResourceScope{
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-				},
-				ContextConditions: map[string][]string{
-					"key0": {
-						"__Member__",
-						"__Member__",
-					},
-				},
-			},
-			{
-				Actions: []string{
-					"__Member__",
-					"__Member__",
-				},
-				Resources: []types.ResourceScope{
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-					{
-						ResourceType: ptr.String("__ResourceType__"),
-						ResourceArns: []string{
-							"__Member__",
-							"__Member__",
-						},
-						Tags: map[string]string{
-							"key0": "__Value__",
-						},
-						SignalTypes: []types.SignalType{
-							types.SignalType("LOGS"),
-							types.SignalType("LOGS"),
-						},
-						RowScopeGroups: [][]types.RowScope{
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-							{
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-								{
-									Field:    ptr.String("__Field__"),
-									Operator: types.RowScopeOperator("IN"),
-									Values: []string{
-										"__Member__",
-										"__Member__",
-									},
-								},
-							},
-						},
-					},
-				},
-				ContextConditions: map[string][]string{
-					"key0": {
-						"__Member__",
-						"__Member__",
-					},
-				},
-			},
+		BurnRate: &types.SloReportBurnRateInput{
+			WindowMinutes: ptr.Int32(1),
 		},
-		Tags: map[string]string{
-			"key0": "__Value__",
-		},
-		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

@@ -187,6 +187,9 @@ type ModifyClusterInput struct {
 	// Amazon Redshift cluster can use to retrieve and store keys in an HSM.
 	HsmConfigurationIdentifier *string
 
+	// The identity configuration for the cluster.
+	IdentityConfiguration *types.IdentityConfiguration
+
 	// The IP address types that the cluster supports. Possible values are ipv4 and
 	// dualstack .
 	IpAddressType *string
@@ -230,6 +233,10 @@ type ModifyClusterInput struct {
 	// PendingModifiedValues element of the operation response.
 	//
 	// You can't use MasterUserPassword if ManageMasterPassword is true .
+	//
+	// If your admin user account is locked, this operation also unlocks your account
+	// and resets the failed-login counter. This option is available only when account
+	// lockout security is enabled for the cluster.
 	//
 	// Operations never return the password, so this operation provides a way to
 	// regain access to the admin user account for a cluster if the password is lost.
@@ -387,6 +394,11 @@ func (v *ModifyClusterInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.HsmConfigurationIdentifier != nil {
 		s.WriteString(schemas.ModifyClusterMessage_HsmConfigurationIdentifier, *v.HsmConfigurationIdentifier)
+	}
+	if v.IdentityConfiguration != nil {
+		s.WriteStruct(schemas.ModifyClusterMessage_IdentityConfiguration)
+		v.IdentityConfiguration.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.IpAddressType != nil {
 		s.WriteString(schemas.ModifyClusterMessage_IpAddressType, *v.IpAddressType)

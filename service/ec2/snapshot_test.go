@@ -134,6 +134,18 @@ func TestCheckSnapshot_AcceptTransitGatewayPeeringAttachment(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_AcceptTransitGatewaySseConnectAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AcceptTransitGatewaySseConnectAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AcceptTransitGatewaySseConnectAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_AcceptTransitGatewayVpcAttachment(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AcceptTransitGatewayVpcAttachment(context.Background(), nil, func(o *Options) {
@@ -1694,6 +1706,42 @@ func TestCheckSnapshot_CreateSecondaryNetwork(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateSecondaryNetworkAcl(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateSecondaryNetworkAcl(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateSecondaryNetworkAcl")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateSecondaryNetworkAclAssociation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateSecondaryNetworkAclAssociation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateSecondaryNetworkAclAssociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateSecondaryNetworkAclEntries(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateSecondaryNetworkAclEntries(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateSecondaryNetworkAclEntries")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateSecondarySubnet(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateSecondarySubnet(context.Background(), nil, func(o *Options) {
@@ -2071,6 +2119,78 @@ func TestCheckSnapshot_CreateVerifiedAccessTrustProvider(t *testing.T) {
 	_, err := svc.CreateVerifiedAccessTrustProvider(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CreateVerifiedAccessTrustProvider")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateVirtualEdgeNetworkGateway(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateVirtualEdgeNetworkGateway(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateVirtualEdgeNetworkGateway")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateVirtualEdgeNetworkGatewayAllowedAdvertisement")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRoutes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateVirtualEdgeNetworkGatewayRoutes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateVirtualEdgeNetworkGatewayRouteTable(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRouteTable(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateVirtualEdgeNetworkGatewayRouteTable")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateVirtualEdgeNetworkGatewayRouteTableAssociation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRouteTableAssociation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateVirtualEdgeNetworkGatewayRouteTableAssociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateVirtualEdgeNetworkRouteServerPeer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateVirtualEdgeNetworkRouteServerPeer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateVirtualEdgeNetworkRouteServerPeer")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2918,6 +3038,42 @@ func TestCheckSnapshot_DeleteSecondaryNetwork(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteSecondaryNetworkAcl(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteSecondaryNetworkAcl(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteSecondaryNetworkAcl")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteSecondaryNetworkAclAssociation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteSecondaryNetworkAclAssociation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteSecondaryNetworkAclAssociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteSecondaryNetworkAclEntries(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteSecondaryNetworkAclEntries(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteSecondaryNetworkAclEntries")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteSecondarySubnet(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteSecondarySubnet(context.Background(), nil, func(o *Options) {
@@ -3283,6 +3439,78 @@ func TestCheckSnapshot_DeleteVerifiedAccessTrustProvider(t *testing.T) {
 	_, err := svc.DeleteVerifiedAccessTrustProvider(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteVerifiedAccessTrustProvider")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteVirtualEdgeNetworkGateway(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteVirtualEdgeNetworkGateway(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteVirtualEdgeNetworkGateway")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRoutes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteVirtualEdgeNetworkGatewayRoutes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteVirtualEdgeNetworkGatewayRouteTable(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRouteTable(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteVirtualEdgeNetworkGatewayRouteTable")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteVirtualEdgeNetworkGatewayRouteTableAssociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteVirtualEdgeNetworkRouteServerPeer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteVirtualEdgeNetworkRouteServerPeer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteVirtualEdgeNetworkRouteServerPeer")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -5126,6 +5354,42 @@ func TestCheckSnapshot_DescribeSecondaryInterfaces(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DescribeSecondaryNetworkAclAssociations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeSecondaryNetworkAclAssociations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeSecondaryNetworkAclAssociations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeSecondaryNetworkAclEntries(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeSecondaryNetworkAclEntries(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeSecondaryNetworkAclEntries")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeSecondaryNetworkAcls(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeSecondaryNetworkAcls(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeSecondaryNetworkAcls")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DescribeSecondaryNetworks(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DescribeSecondaryNetworks(context.Background(), nil, func(o *Options) {
@@ -5623,6 +5887,102 @@ func TestCheckSnapshot_DescribeVerifiedAccessTrustProviders(t *testing.T) {
 	_, err := svc.DescribeVerifiedAccessTrustProviders(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DescribeVerifiedAccessTrustProviders")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRoutes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeVirtualEdgeNetworkGatewayRoutes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeVirtualEdgeNetworkGatewayRouteTableAssociations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableFib(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableFib(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeVirtualEdgeNetworkGatewayRouteTableFib")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableRib(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableRib(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeVirtualEdgeNetworkGatewayRouteTableRib")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTables(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTables(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeVirtualEdgeNetworkGatewayRouteTables")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeVirtualEdgeNetworkGateways(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeVirtualEdgeNetworkGateways(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeVirtualEdgeNetworkGateways")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeVirtualEdgeNetworkRouteServerPeers(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeVirtualEdgeNetworkRouteServerPeers(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeVirtualEdgeNetworkRouteServerPeers")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -9302,6 +9662,18 @@ func TestCheckSnapshot_RejectTransitGatewayPeeringAttachment(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_RejectTransitGatewaySseConnectAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RejectTransitGatewaySseConnectAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "RejectTransitGatewaySseConnectAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_RejectTransitGatewayVpcAttachment(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.RejectTransitGatewayVpcAttachment(context.Background(), nil, func(o *Options) {
@@ -10086,6 +10458,18 @@ func TestUpdateSnapshot_AcceptTransitGatewayPeeringAttachment(t *testing.T) {
 	_, err := svc.AcceptTransitGatewayPeeringAttachment(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "AcceptTransitGatewayPeeringAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_AcceptTransitGatewaySseConnectAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AcceptTransitGatewaySseConnectAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AcceptTransitGatewaySseConnectAttachment")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -11653,6 +12037,42 @@ func TestUpdateSnapshot_CreateSecondaryNetwork(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateSecondaryNetworkAcl(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateSecondaryNetworkAcl(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateSecondaryNetworkAcl")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateSecondaryNetworkAclAssociation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateSecondaryNetworkAclAssociation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateSecondaryNetworkAclAssociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateSecondaryNetworkAclEntries(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateSecondaryNetworkAclEntries(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateSecondaryNetworkAclEntries")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateSecondarySubnet(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateSecondarySubnet(context.Background(), nil, func(o *Options) {
@@ -12030,6 +12450,78 @@ func TestUpdateSnapshot_CreateVerifiedAccessTrustProvider(t *testing.T) {
 	_, err := svc.CreateVerifiedAccessTrustProvider(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateVerifiedAccessTrustProvider")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateVirtualEdgeNetworkGateway(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateVirtualEdgeNetworkGateway(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateVirtualEdgeNetworkGateway")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateVirtualEdgeNetworkGatewayAllowedAdvertisement")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRoutes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateVirtualEdgeNetworkGatewayRoutes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateVirtualEdgeNetworkGatewayRouteTable(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRouteTable(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateVirtualEdgeNetworkGatewayRouteTable")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateVirtualEdgeNetworkGatewayRouteTableAssociation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRouteTableAssociation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateVirtualEdgeNetworkGatewayRouteTableAssociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateVirtualEdgeNetworkRouteServerPeer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateVirtualEdgeNetworkRouteServerPeer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateVirtualEdgeNetworkRouteServerPeer")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -12877,6 +13369,42 @@ func TestUpdateSnapshot_DeleteSecondaryNetwork(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteSecondaryNetworkAcl(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteSecondaryNetworkAcl(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteSecondaryNetworkAcl")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteSecondaryNetworkAclAssociation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteSecondaryNetworkAclAssociation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteSecondaryNetworkAclAssociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteSecondaryNetworkAclEntries(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteSecondaryNetworkAclEntries(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteSecondaryNetworkAclEntries")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteSecondarySubnet(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteSecondarySubnet(context.Background(), nil, func(o *Options) {
@@ -13242,6 +13770,78 @@ func TestUpdateSnapshot_DeleteVerifiedAccessTrustProvider(t *testing.T) {
 	_, err := svc.DeleteVerifiedAccessTrustProvider(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteVerifiedAccessTrustProvider")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteVirtualEdgeNetworkGateway(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteVirtualEdgeNetworkGateway(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteVirtualEdgeNetworkGateway")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRoutes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteVirtualEdgeNetworkGatewayRoutes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteVirtualEdgeNetworkGatewayRouteTable(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRouteTable(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteVirtualEdgeNetworkGatewayRouteTable")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteVirtualEdgeNetworkGatewayRouteTableAssociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteVirtualEdgeNetworkRouteServerPeer(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteVirtualEdgeNetworkRouteServerPeer(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteVirtualEdgeNetworkRouteServerPeer")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -15085,6 +15685,42 @@ func TestUpdateSnapshot_DescribeSecondaryInterfaces(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DescribeSecondaryNetworkAclAssociations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeSecondaryNetworkAclAssociations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeSecondaryNetworkAclAssociations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeSecondaryNetworkAclEntries(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeSecondaryNetworkAclEntries(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeSecondaryNetworkAclEntries")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeSecondaryNetworkAcls(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeSecondaryNetworkAcls(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeSecondaryNetworkAcls")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DescribeSecondaryNetworks(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DescribeSecondaryNetworks(context.Background(), nil, func(o *Options) {
@@ -15582,6 +16218,102 @@ func TestUpdateSnapshot_DescribeVerifiedAccessTrustProviders(t *testing.T) {
 	_, err := svc.DescribeVerifiedAccessTrustProviders(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DescribeVerifiedAccessTrustProviders")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRoutes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeVirtualEdgeNetworkGatewayRoutes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeVirtualEdgeNetworkGatewayRouteTableAssociations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableFib(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableFib(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeVirtualEdgeNetworkGatewayRouteTableFib")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableRib(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableRib(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeVirtualEdgeNetworkGatewayRouteTableRib")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTables(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTables(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeVirtualEdgeNetworkGatewayRouteTables")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeVirtualEdgeNetworkGateways(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeVirtualEdgeNetworkGateways(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeVirtualEdgeNetworkGateways")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeVirtualEdgeNetworkRouteServerPeers(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeVirtualEdgeNetworkRouteServerPeers(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeVirtualEdgeNetworkRouteServerPeers")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -19254,6 +19986,18 @@ func TestUpdateSnapshot_RejectTransitGatewayPeeringAttachment(t *testing.T) {
 	_, err := svc.RejectTransitGatewayPeeringAttachment(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "RejectTransitGatewayPeeringAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_RejectTransitGatewaySseConnectAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.RejectTransitGatewaySseConnectAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "RejectTransitGatewaySseConnectAttachment")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

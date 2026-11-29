@@ -203,6 +203,76 @@ func (v *Environment) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Describes whether scheduled runs of a workflow version can still carry the
+// identity context from the request that created that version. Amazon Managed
+// Workflows for Apache Airflow Serverless returns this information only for
+// workflows that have OnBehalfOf set to ORIGIN_IDENTITY .
+type IdentityContextStatus struct {
+
+	// This value is the latest time that scheduled runs can carry the identity
+	// context, in ISO 8601 date-time format. Amazon Managed Workflows for Apache
+	// Airflow Serverless can't renew the identity context past this time. For IAM
+	// Identity Center users, the background session duration that you configure sets
+	// this limit. To extend it, update the workflow with OnBehalfOf set to
+	// ORIGIN_IDENTITY again.
+	ExpiresAt *time.Time
+
+	// This message explains why Status is EXPIRED , for example because the identity
+	// context reached its maximum lifetime or was revoked. Amazon Managed Workflows
+	// for Apache Airflow Serverless returns this field only when Status is EXPIRED .
+	Reason *string
+
+	// The identity context has one of the following statuses:
+	//
+	//   - ACTIVE – Scheduled runs can carry the identity context.
+	//
+	//   - EXPIRED – Scheduled runs can't carry the identity context, and they fail
+	//   until you update the workflow with OnBehalfOf set to ORIGIN_IDENTITY again.
+	//   Sign the update request with credentials that include the identity context that
+	//   you want scheduled runs to carry.
+	Status IdentityContextStatusValue
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdentityContextStatus) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdentityContextStatus)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdentityContextStatus) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExpiresAt != nil {
+		s.WriteTime(schemas.IdentityContextStatus_ExpiresAt, *v.ExpiresAt)
+	}
+	if v.Reason != nil {
+		s.WriteString(schemas.IdentityContextStatus_Reason, *v.Reason)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.IdentityContextStatus_Status, string(v.Status))
+	}
+}
+func (v *IdentityContextStatus) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdentityContextStatus, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdentityContextStatus_ExpiresAt:
+			v.ExpiresAt = new(time.Time)
+			return d.ReadTime(schemas.IdentityContextStatus_ExpiresAt, v.ExpiresAt)
+		case schemas.IdentityContextStatus_Reason:
+			v.Reason = new(string)
+			return d.ReadString(schemas.IdentityContextStatus_Reason, v.Reason)
+		case schemas.IdentityContextStatus_Status:
+			var ev string
+			if err := d.ReadString(schemas.IdentityContextStatus_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = IdentityContextStatusValue(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Configuration for workflow logging that specifies where you should store your
 // workflow execution logs. Amazon Managed Workflows for Apache Airflow Serverless
 // provides comprehensive logging capabilities that capture workflow execution
@@ -284,6 +354,44 @@ func (v *NetworkConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeSecurityGroupIds(d, schemas.NetworkConfiguration_SecurityGroupIds, &v.SecurityGroupIds)
 		case schemas.NetworkConfiguration_SubnetIds:
 			return deserializeSubnetIds(d, schemas.NetworkConfiguration_SubnetIds, &v.SubnetIds)
+		}
+		return nil
+	})
+}
+
+// Describes the identity context that a workflow or workflow run carries in
+// addition to the execution role. For a workflow, Amazon Managed Workflows for
+// Apache Airflow Serverless returns this information only when the workflow has
+// OnBehalfOf set to ORIGIN_IDENTITY . For a workflow run, Amazon Managed Workflows
+// for Apache Airflow Serverless returns this information only when the run
+// executes with identity context, whatever the OnBehalfOf value of the workflow
+// is.
+type OnBehalfOfDetails struct {
+
+	// The display identifier from the identity context that the workflow or workflow
+	// run carries, such as an email address or user ID.
+	Subject *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *OnBehalfOfDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OnBehalfOfDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OnBehalfOfDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Subject != nil {
+		s.WriteString(schemas.OnBehalfOfDetails_Subject, *v.Subject)
+	}
+}
+func (v *OnBehalfOfDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OnBehalfOfDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OnBehalfOfDetails_Subject:
+			v.Subject = new(string)
+			return d.ReadString(schemas.OnBehalfOfDetails_Subject, v.Subject)
 		}
 		return nil
 	})

@@ -14,8 +14,9 @@ import (
 //
 // For a list of S3 resources that support tagging, see [Managing tags for Amazon S3 resources].
 //
-// Permissions For tables and table buckets, you must have the
-// s3tables:UntagResource permission to use this operation.
+// Permissions For tables, table buckets, and S3 Storage Lens for Tables
+// configurations, you must have the s3tables:UntagResource permission to use this
+// operation.
 //
 // [Managing tags for Amazon S3 resources]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags
 func (c *Client) UntagResource(ctx context.Context, params *UntagResourceInput, optFns ...func(*Options)) (*UntagResourceOutput, error) {
@@ -36,8 +37,9 @@ func (c *Client) UntagResource(ctx context.Context, params *UntagResourceInput, 
 type UntagResourceInput struct {
 
 	// The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you're
-	// removing tags from. The tagged resource can be a table bucket or a table. For a
-	// list of all S3 resources that support tagging, see [Managing tags for Amazon S3 resources].
+	// removing tags from. The tagged resource can be a table bucket, a table, or an S3
+	// Storage Lens for Tables configuration. For a list of all S3 resources that
+	// support tagging, see [Managing tags for Amazon S3 resources].
 	//
 	// [Managing tags for Amazon S3 resources]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags
 	//

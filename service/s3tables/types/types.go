@@ -14,13 +14,8 @@ import (
 // The maintenance settings and migration policies for the destination table.
 type DataMigrationOverview struct {
 
-	// The maintenance settings for the destination table. The migration applies them
-	// when it creates the table: snapshot management starts then, and compaction
-	// starts after you complete the migration. If you don't specify a setting, the
-	// migration uses its default: a target file size of 512 MB, the binpack compaction
-	// strategy, at least 3 snapshots, and a maximum snapshot age of 120 hours.
-	// Unreferenced file removal follows the table bucket's configuration after you
-	// complete the migration.
+	// The maintenance settings for the destination table. For when these settings
+	// take effect and their default values, see MaintenanceSettings .
 	//
 	// This member is required.
 	MaintenanceSettings *MaintenanceSettings
@@ -68,13 +63,8 @@ func (v *DataMigrationOverview) Deserialize(d smithy.ShapeDeserializer) error {
 // The maintenance settings and migration policies for the destination table.
 type DataMigrationSettings struct {
 
-	// The maintenance settings for the destination table. The migration applies them
-	// when it creates the table: snapshot management starts then, and compaction
-	// starts after you complete the migration. If you don't specify a setting, the
-	// migration uses its default: a target file size of 512 MB, the binpack compaction
-	// strategy, at least 3 snapshots, and a maximum snapshot age of 120 hours.
-	// Unreferenced file removal follows the table bucket's configuration after you
-	// complete the migration.
+	// The maintenance settings for the destination table. For when these settings
+	// take effect and their default values, see MaintenanceSettings .
 	MaintenanceSettings *MaintenanceSettings
 
 	// The policies for source data that doesn't fit the destination schema.
@@ -440,10 +430,10 @@ type IcebergMetadata struct {
 	// struct , list , or map , use schemaV2 instead.
 	Schema *IcebergSchema
 
-	// The schema for an Iceberg table using the V2 format. Use this property to
-	// define table schemas that include nested or complex data types such as struct ,
-	// list , or map , in addition to primitive types. For schemas with only primitive
-	// types, you can use either schema or schemaV2 .
+	// The schema for an Iceberg table. Use this property to define table schemas that
+	// include nested or complex data types such as struct , list , or map , in
+	// addition to primitive types. For schemas with only primitive types, you can use
+	// either schema or schemaV2 .
 	SchemaV2 *IcebergSchemaV2
 
 	// The sort order for the Iceberg table. Sort order defines how data is sorted
@@ -656,9 +646,9 @@ func (v *IcebergSchema) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Contains details about the schema for an Iceberg table using the V2 format.
-// This schema format supports nested and complex data types such as struct , list
-// , and map , in addition to primitive types.
+// Contains details about the schema for an Iceberg table. This schema format
+// supports nested and complex data types such as struct , list , and map , in
+// addition to primitive types.
 type IcebergSchemaV2 struct {
 
 	// The schema fields for the table. Each field defines a column in the table,
@@ -675,12 +665,11 @@ type IcebergSchemaV2 struct {
 	// This member is required.
 	Type SchemaV2FieldType
 
-	// A list of field IDs that are used as the identifier fields for the table.
-	// Identifier fields uniquely identify a row in the table.
+	// The IDs of the fields that uniquely identify each row in the table.
 	IdentifierFieldIds []int32
 
-	// An optional unique identifier for the schema. Schema IDs are used by Apache
-	// Iceberg to track schema evolution.
+	// An optional ID for the schema. Apache Iceberg uses schema IDs to track schema
+	// evolution.
 	SchemaId *int32
 
 	noSmithyDocumentSerde
@@ -854,15 +843,15 @@ func (v *IcebergSortField) Deserialize(d smithy.ShapeDeserializer) error {
 // improve query performance by enabling more efficient data skipping.
 type IcebergSortOrder struct {
 
-	// The list of sort fields that define how data is sorted within files. Each field
-	// specifies a source field, sort direction, and null ordering. This field is
-	// required if writeOrder is provided.
+	// The sort fields that define how data is sorted within files. Each field
+	// specifies a source field, sort direction, and null ordering. A sort order for a
+	// migration can have at most five fields.
 	//
 	// This member is required.
 	Fields []IcebergSortField
 
-	// The unique identifier for this sort order. If not specified, defaults to 1 . The
-	// order ID is used by Apache Iceberg to track sort order evolution.
+	// The ID of the sort order. Use 1 for a new sort order. Apache Iceberg uses the
+	// ID to track changes to a table's sort order.
 	//
 	// This member is required.
 	OrderId *int32
@@ -1139,6 +1128,7 @@ func (v *ManagedTableInformation) Deserialize(d smithy.ShapeDeserializer) error 
 type MigrationCompactionSettings struct {
 
 	// The compaction strategy. The only valid value is binpack , which is the default.
+	// The request fails if you specify auto , sort , or z-order .
 	Strategy IcebergCompactionStrategy
 
 	// The target size, from 64 to 512 MB, of the data files that the migration
@@ -1197,19 +1187,22 @@ type MigrationFailureReason struct {
 	//   the source bucket.
 	//
 	//   - destinationPermissions - The migration role couldn't write to the table
-	//   bucket or the report bucket. detail names the bucket.
+	//   bucket, the destination table or the report bucket. detail names the
+	//   destination table or the bucket.
 	//
 	//   - resourceNotFound - A resource that you specified doesn't exist, such as the
-	//   Amazon Web Services Glue table or the source bucket. detail names it.
+	//   Amazon Web Services Glue table, the source bucket, or the report bucket.
+	//   detail names it.
 	//
 	//   - sourceNotSupported - The source table can't be migrated, for example because
 	//   it is empty, has too many objects, or has columns or partitions that can't be
 	//   migrated. The table compatibility report lists the findings.
 	//
 	//   - tableCompatibilityReport - The migration couldn't create the destination
-	//   table, for example because a table with that name already exists or the KMS key
-	//   can't be used. For a sync, the destination table changed after the previous
-	//   migration. The table compatibility report lists the finding.
+	//   table, for example because a table with that name was created while the
+	//   migration ran, or the KMS key can't be used. For a sync, the destination table
+	//   changed after the previous migration. The table compatibility report lists the
+	//   finding.
 	//
 	//   - objectCompatibilityReport - Some source objects can't be migrated, for
 	//   example because they are archived, or because they were overwritten after an
@@ -1222,7 +1215,9 @@ type MigrationFailureReason struct {
 	//   reports, for example because it is in a different Region than the table bucket.
 	//
 	//   - internalError - S3 Tables encountered an internal error. Retry the
-	//   migration, and contact Amazon Web Services Support if the error persists.
+	//   migration, and contact Amazon Web Services Support if the error persists. A
+	//   migration that waits in the pendingReview state for more than 30 days also
+	//   fails with this code.
 	//
 	// This member is required.
 	Code MigrationFailureCode
@@ -1272,7 +1267,9 @@ func (v *MigrationFailureReason) Deserialize(d smithy.ShapeDeserializer) error {
 // goes to one bucket, each under its own prefix.
 type MigrationOutputConfiguration struct {
 
-	// The general purpose bucket that the migration writes every report to.
+	// The Amazon Resource Name (ARN) of the general purpose bucket that the migration
+	// writes every report to, for example arn:aws:s3:::amzn-s3-demo-bucket . Specify
+	// the ARN, not the bucket name.
 	//
 	// This member is required.
 	Bucket *string
@@ -1317,7 +1314,8 @@ func (v *MigrationOutputConfiguration) Deserialize(d smithy.ShapeDeserializer) e
 // is written.
 type MigrationOutputOverview struct {
 
-	// The general purpose bucket that the migration writes every report to.
+	// The Amazon Resource Name (ARN) of the general purpose bucket that the migration
+	// writes every report to.
 	//
 	// This member is required.
 	Bucket *string
@@ -1405,17 +1403,20 @@ type MigrationPolicies struct {
 	//   - fail - Fails the migration. This is the default.
 	//
 	//   - setNull - Writes null for a value that the destination column's type can't
-	//   hold. If a column's type in a source object is incompatible with the destination
-	//   column's type, the column is null for that whole object.
+	//   hold. If a column's or nested field's type in a source object is incompatible
+	//   with the destination type, that column or field is null for that whole object.
 	//
-	// A required column, or a type that migration doesn't support, fails the
-	// migration under either value.
+	// A value that would be written as null in a required column, or a type that
+	// migration doesn't support, fails the migration under either value.
 	IncompatibleValuesPolicy IncompatibleValuesPolicy
 
 	// The migration policy for a source field that has no matching column in the
 	// destination schema. Valid values:
 	//
-	//   - fail - Fails the migration. This is the default.
+	//   - fail - Fails the migration. Source objects under the table location that no
+	//   Amazon Web Services Glue partition references, including objects in a
+	//   subdirectory of an unpartitioned table, also fail the migration. This is the
+	//   default.
 	//
 	//   - drop - Leaves source columns that the destination schema doesn't have out of
 	//   the destination table, and doesn't migrate source objects outside the Amazon Web
@@ -1561,9 +1562,8 @@ func (v *MigrationSnapshotManagementSettings) Deserialize(d smithy.ShapeDeserial
 }
 
 // The number of source objects that migrated, failed or are pending. For a sync,
-// the counts cover every object of the table after the sync, including objects
-// that earlier migrations migrated. The counts are set when planning finishes and
-// updated when the migration ends.
+// the counts can include objects that earlier migrations migrated. The counts are
+// set when planning finishes and updated when the migration ends.
 type MigrationStats struct {
 
 	// The number of source objects that didn't migrate, because they failed or
@@ -1981,11 +1981,11 @@ func (v *PartitionedPrefix) Deserialize(d smithy.ShapeDeserializer) error {
 // Statistics about the source and the partitions in a migration.
 type PlanningStats struct {
 
-	// The number of source objects in the migration. For a start, these are the data
-	// files in the Amazon Web Services Glue table's partitions, or under the table's
-	// location if the table isn't partitioned. For a sync, these are all the data
-	// files of the table after the sync, including files that earlier migrations
-	// migrated.
+	// The number of source objects in the migration. For a start, these are the
+	// source objects in the Amazon Web Services Glue table's partitions, or under the
+	// table's location if the table isn't partitioned. For a sync, these are all the
+	// source objects of the table after the sync, including objects that earlier
+	// migrations migrated.
 	ObjectsPlanned *int64
 
 	// The number of source objects that the migration found under the source table's
@@ -2251,6 +2251,105 @@ func (v *ReportOverview) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A general purpose bucket that S3 Storage Lens exports daily metrics files to.
+// The bucket policy must allow S3 Storage Lens for Tables to write the export
+// files to the bucket.
+type S3BucketDestination struct {
+
+	// The ID of the account that owns the bucket.
+	//
+	// This member is required.
+	AccountId *string
+
+	// The Amazon Resource Name (ARN) of the bucket, such as
+	// arn:aws:s3:::amzn-s3-demo-bucket .
+	//
+	// This member is required.
+	Arn *string
+
+	// The format of the export files.
+	//
+	// This member is required.
+	Format StorageLensOutputFormat
+
+	// The schema version of the export files.
+	//
+	// This member is required.
+	OutputSchemaVersion StorageLensOutputSchemaVersion
+
+	// The server-side encryption for the export files. To use SSE-KMS, set
+	// sseAlgorithm to aws:kms and specify kmsKeyArn . The KMS key must be in the same
+	// Region as the configuration.
+	Encryption *EncryptionConfiguration
+
+	// The prefix in the bucket where S3 Storage Lens delivers the export files.
+	Prefix *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *S3BucketDestination) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.S3BucketDestination)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *S3BucketDestination) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.S3BucketDestination_accountId, *v.AccountId)
+	}
+	if v.Arn != nil {
+		s.WriteString(schemas.S3BucketDestination_arn, *v.Arn)
+	}
+	if v.Encryption != nil {
+		s.WriteStruct(schemas.S3BucketDestination_encryption)
+		v.Encryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Format != "" {
+		s.WriteString(schemas.S3BucketDestination_format, string(v.Format))
+	}
+	if v.OutputSchemaVersion != "" {
+		s.WriteString(schemas.S3BucketDestination_outputSchemaVersion, string(v.OutputSchemaVersion))
+	}
+	if v.Prefix != nil {
+		s.WriteString(schemas.S3BucketDestination_prefix, *v.Prefix)
+	}
+}
+func (v *S3BucketDestination) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.S3BucketDestination, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.S3BucketDestination_accountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.S3BucketDestination_accountId, v.AccountId)
+		case schemas.S3BucketDestination_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.S3BucketDestination_arn, v.Arn)
+		case schemas.S3BucketDestination_encryption:
+			v.Encryption = &EncryptionConfiguration{}
+			return v.Encryption.Deserialize(d)
+		case schemas.S3BucketDestination_format:
+			var ev string
+			if err := d.ReadString(schemas.S3BucketDestination_format, &ev); err != nil {
+				return err
+			}
+			v.Format = StorageLensOutputFormat(ev)
+			return nil
+		case schemas.S3BucketDestination_outputSchemaVersion:
+			var ev string
+			if err := d.ReadString(schemas.S3BucketDestination_outputSchemaVersion, &ev); err != nil {
+				return err
+			}
+			v.OutputSchemaVersion = StorageLensOutputSchemaVersion(ev)
+			return nil
+		case schemas.S3BucketDestination_prefix:
+			v.Prefix = new(string)
+			return d.ReadString(schemas.S3BucketDestination_prefix, v.Prefix)
+		}
+		return nil
+	})
+}
+
 // Contains details about a schema field.
 type SchemaField struct {
 
@@ -2319,9 +2418,9 @@ func (v *SchemaField) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Contains details about a schema field in the V2 format. This field format
-// supports nested and complex data types such as struct , list , and map , in
-// addition to primitive types.
+// Contains details about a schema field. This field format supports nested and
+// complex data types such as struct , list , and map , in addition to primitive
+// types.
 type SchemaV2Field struct {
 
 	// The unique identifier for the schema field. Field IDs are used by Apache
@@ -2478,6 +2577,426 @@ func (v *StorageClassConfiguration) Deserialize(d smithy.ShapeDeserializer) erro
 			}
 			v.StorageClass = StorageClass(ev)
 			return nil
+		}
+		return nil
+	})
+}
+
+// The Amazon Web Services organization for an organization-level S3 Storage Lens
+// configuration.
+type StorageLensAwsOrg struct {
+
+	// The Amazon Resource Name (ARN) of the Amazon Web Services organization that
+	// your account belongs to, such as
+	// arn:aws:organizations::111122223333:organization/o-exampleorgid .
+	Arn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *StorageLensAwsOrg) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StorageLensAwsOrg)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StorageLensAwsOrg) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.StorageLensAwsOrg_arn, *v.Arn)
+	}
+}
+func (v *StorageLensAwsOrg) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StorageLensAwsOrg, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StorageLensAwsOrg_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.StorageLensAwsOrg_arn, v.Arn)
+		}
+		return nil
+	})
+}
+
+// An Amazon S3 Storage Lens for Tables configuration.
+type StorageLensConfiguration struct {
+
+	// The metrics categories that S3 Storage Lens collects advanced metrics for.
+	// Every configuration includes the basic storage metrics. Advanced metrics are
+	// optional and incur charges. To collect only the basic storage metrics, specify
+	// an empty list. Each category can appear in the list only once. Valid values:
+	//
+	//   - StorageMetrics - How much data your tables store, such as meterable bytes
+	//   and file counts by Apache Iceberg file type (data files, delete files, metadata
+	//   files, and manifest files), and each table's maintenance settings. Specify this
+	//   category to collect the advanced storage metrics in addition to the basic
+	//   storage metrics.
+	//
+	//   - ActivityMetrics - How your tables are accessed, such as request counts by
+	//   request type, bytes uploaded and downloaded, error counts by status code, and
+	//   request latency.
+	//
+	//   - MaintenanceMetrics - What managed table maintenance did, such as the
+	//   outcomes of compaction, unreferenced file removal, and snapshot expiration,
+	//   including the files that each operation removed and any errors that occurred.
+	//
+	// This member is required.
+	AdvancedMetricsCategories []StorageLensMetricsCategoryType
+
+	// The ID of the S3 Storage Lens configuration. In a PutStorageLensConfiguration
+	// request, it must match storageLensId .
+	//
+	// This member is required.
+	Id *string
+
+	// Specifies whether the S3 Storage Lens configuration is enabled.
+	//
+	// This member is required.
+	IsEnabled *bool
+
+	// The Amazon Web Services organization for an organization-level configuration.
+	// To create an organization-level configuration, you must send the request from
+	// the organization's management account or from a delegated administrator account
+	// for S3 Storage Lens, and trusted access for S3 Storage Lens must be enabled in
+	// Amazon Web Services Organizations. An organization-level configuration can't
+	// include or exclude specific table buckets.
+	AwsOrg *StorageLensAwsOrg
+
+	// The properties of your S3 Storage Lens metrics export, including the
+	// destinations, schema, and format. If you specify dataExport , you must specify
+	// at least one destination.
+	DataExport *StorageLensDataExport
+
+	// The table buckets and Regions to exclude from the configuration. You can
+	// specify include or exclude , but not both. If you specify exclude , it must
+	// contain at least one table bucket or Region.
+	Exclude *StorageLensScope
+
+	// The table buckets and Regions to include in the configuration. You can specify
+	// include or exclude , but not both. If you specify include , it must contain at
+	// least one table bucket or Region.
+	Include *StorageLensScope
+
+	// The Amazon Resource Name (ARN) of the S3 Storage Lens configuration, such as
+	// arn:aws:s3tables:us-east-1:111122223333:storage-lens/example-configuration .
+	// This property is read-only. S3 Storage Lens ignores it in a
+	// PutStorageLensConfiguration request.
+	StorageLensArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *StorageLensConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StorageLensConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StorageLensConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdvancedMetricsCategories != nil {
+		serializeStorageLensMetricsCategoryList(s, schemas.StorageLensConfiguration_advancedMetricsCategories, v.AdvancedMetricsCategories)
+	}
+	if v.AwsOrg != nil {
+		s.WriteStruct(schemas.StorageLensConfiguration_awsOrg)
+		v.AwsOrg.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DataExport != nil {
+		s.WriteStruct(schemas.StorageLensConfiguration_dataExport)
+		v.DataExport.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Exclude != nil {
+		s.WriteStruct(schemas.StorageLensConfiguration_exclude)
+		v.Exclude.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.StorageLensConfiguration_id, *v.Id)
+	}
+	if v.Include != nil {
+		s.WriteStruct(schemas.StorageLensConfiguration_include)
+		v.Include.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IsEnabled != nil {
+		s.WriteBool(schemas.StorageLensConfiguration_isEnabled, *v.IsEnabled)
+	}
+	if v.StorageLensArn != nil {
+		s.WriteString(schemas.StorageLensConfiguration_storageLensArn, *v.StorageLensArn)
+	}
+}
+func (v *StorageLensConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StorageLensConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StorageLensConfiguration_advancedMetricsCategories:
+			return deserializeStorageLensMetricsCategoryList(d, schemas.StorageLensConfiguration_advancedMetricsCategories, &v.AdvancedMetricsCategories)
+		case schemas.StorageLensConfiguration_awsOrg:
+			v.AwsOrg = &StorageLensAwsOrg{}
+			return v.AwsOrg.Deserialize(d)
+		case schemas.StorageLensConfiguration_dataExport:
+			v.DataExport = &StorageLensDataExport{}
+			return v.DataExport.Deserialize(d)
+		case schemas.StorageLensConfiguration_exclude:
+			v.Exclude = &StorageLensScope{}
+			return v.Exclude.Deserialize(d)
+		case schemas.StorageLensConfiguration_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.StorageLensConfiguration_id, v.Id)
+		case schemas.StorageLensConfiguration_include:
+			v.Include = &StorageLensScope{}
+			return v.Include.Deserialize(d)
+		case schemas.StorageLensConfiguration_isEnabled:
+			v.IsEnabled = new(bool)
+			return d.ReadBool(schemas.StorageLensConfiguration_isEnabled, v.IsEnabled)
+		case schemas.StorageLensConfiguration_storageLensArn:
+			v.StorageLensArn = new(string)
+			return d.ReadString(schemas.StorageLensConfiguration_storageLensArn, v.StorageLensArn)
+		}
+		return nil
+	})
+}
+
+// Specifies whether an S3 Storage Lens feature, such as publishing metrics to
+// Amazon CloudWatch, is enabled.
+type StorageLensConfigurationItem struct {
+
+	// Specifies whether the feature is enabled.
+	//
+	// This member is required.
+	IsEnabled *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *StorageLensConfigurationItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StorageLensConfigurationItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StorageLensConfigurationItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IsEnabled != nil {
+		s.WriteBool(schemas.StorageLensConfigurationItem_isEnabled, *v.IsEnabled)
+	}
+}
+func (v *StorageLensConfigurationItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StorageLensConfigurationItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StorageLensConfigurationItem_isEnabled:
+			v.IsEnabled = new(bool)
+			return d.ReadBool(schemas.StorageLensConfigurationItem_isEnabled, v.IsEnabled)
+		}
+		return nil
+	})
+}
+
+// Contains details about an S3 Storage Lens configuration.
+type StorageLensConfigurationSummary struct {
+
+	// The home Region of the S3 Storage Lens configuration. S3 Storage Lens stores
+	// the configuration's metrics in this Region.
+	//
+	// This member is required.
+	HomeRegion *string
+
+	// The ID of the S3 Storage Lens configuration.
+	//
+	// This member is required.
+	Id *string
+
+	// The Amazon Resource Name (ARN) of the S3 Storage Lens configuration.
+	//
+	// This member is required.
+	StorageLensArn *string
+
+	// Specifies whether the S3 Storage Lens configuration is enabled.
+	IsEnabled *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *StorageLensConfigurationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StorageLensConfigurationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StorageLensConfigurationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HomeRegion != nil {
+		s.WriteString(schemas.StorageLensConfigurationSummary_homeRegion, *v.HomeRegion)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.StorageLensConfigurationSummary_id, *v.Id)
+	}
+	if v.IsEnabled != nil {
+		s.WriteBool(schemas.StorageLensConfigurationSummary_isEnabled, *v.IsEnabled)
+	}
+	if v.StorageLensArn != nil {
+		s.WriteString(schemas.StorageLensConfigurationSummary_storageLensArn, *v.StorageLensArn)
+	}
+}
+func (v *StorageLensConfigurationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StorageLensConfigurationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StorageLensConfigurationSummary_homeRegion:
+			v.HomeRegion = new(string)
+			return d.ReadString(schemas.StorageLensConfigurationSummary_homeRegion, v.HomeRegion)
+		case schemas.StorageLensConfigurationSummary_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.StorageLensConfigurationSummary_id, v.Id)
+		case schemas.StorageLensConfigurationSummary_isEnabled:
+			v.IsEnabled = new(bool)
+			return d.ReadBool(schemas.StorageLensConfigurationSummary_isEnabled, v.IsEnabled)
+		case schemas.StorageLensConfigurationSummary_storageLensArn:
+			v.StorageLensArn = new(string)
+			return d.ReadString(schemas.StorageLensConfigurationSummary_storageLensArn, v.StorageLensArn)
+		}
+		return nil
+	})
+}
+
+// The properties of your S3 Storage Lens metrics export, including the
+// destinations, schema, and format. You must specify at least one destination.
+type StorageLensDataExport struct {
+
+	// Specifies whether S3 Storage Lens publishes metrics to Amazon CloudWatch.
+	CloudWatchMetrics *StorageLensConfigurationItem
+
+	// The general purpose bucket that S3 Storage Lens exports metrics files to.
+	S3BucketDestination *S3BucketDestination
+
+	// Specifies whether S3 Storage Lens exports metrics to read-only tables in the
+	// Amazon Web Services managed table bucket aws-s3 .
+	StorageLensTableDestination *StorageLensTableDestination
+
+	noSmithyDocumentSerde
+}
+
+func (v *StorageLensDataExport) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StorageLensDataExport)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StorageLensDataExport) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CloudWatchMetrics != nil {
+		s.WriteStruct(schemas.StorageLensDataExport_cloudWatchMetrics)
+		v.CloudWatchMetrics.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.S3BucketDestination != nil {
+		s.WriteStruct(schemas.StorageLensDataExport_s3BucketDestination)
+		v.S3BucketDestination.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.StorageLensTableDestination != nil {
+		s.WriteStruct(schemas.StorageLensDataExport_storageLensTableDestination)
+		v.StorageLensTableDestination.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *StorageLensDataExport) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StorageLensDataExport, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StorageLensDataExport_cloudWatchMetrics:
+			v.CloudWatchMetrics = &StorageLensConfigurationItem{}
+			return v.CloudWatchMetrics.Deserialize(d)
+		case schemas.StorageLensDataExport_s3BucketDestination:
+			v.S3BucketDestination = &S3BucketDestination{}
+			return v.S3BucketDestination.Deserialize(d)
+		case schemas.StorageLensDataExport_storageLensTableDestination:
+			v.StorageLensTableDestination = &StorageLensTableDestination{}
+			return v.StorageLensTableDestination.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The table buckets and Regions that an S3 Storage Lens configuration includes or
+// excludes.
+type StorageLensScope struct {
+
+	// The Regions, such as us-east-1 , up to 50. A configuration can report on table
+	// buckets in Regions other than its home Region.
+	Regions []string
+
+	// The Amazon Resource Names (ARNs) of the table buckets, up to 50.
+	TableBuckets []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *StorageLensScope) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StorageLensScope)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StorageLensScope) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Regions != nil {
+		serializeRegionList(s, schemas.StorageLensScope_regions, v.Regions)
+	}
+	if v.TableBuckets != nil {
+		serializeTableBucketARNList(s, schemas.StorageLensScope_tableBuckets, v.TableBuckets)
+	}
+}
+func (v *StorageLensScope) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StorageLensScope, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StorageLensScope_regions:
+			return deserializeRegionList(d, schemas.StorageLensScope_regions, &v.Regions)
+		case schemas.StorageLensScope_tableBuckets:
+			return deserializeTableBucketARNList(d, schemas.StorageLensScope_tableBuckets, &v.TableBuckets)
+		}
+		return nil
+	})
+}
+
+// Configures S3 Storage Lens to export metrics to read-only Apache Iceberg tables
+// in the Amazon Web Services managed table bucket aws-s3 in your account. This
+// stores your metrics in a structured, queryable table format.
+type StorageLensTableDestination struct {
+
+	// Specifies whether the export to tables is enabled. When set to true , S3 Storage
+	// Lens exports metrics to tables in addition to any other destinations that you
+	// configure.
+	//
+	// This member is required.
+	IsEnabled *bool
+
+	// The server-side encryption for the tables that S3 Storage Lens exports metrics
+	// to. To use SSE-KMS, set sseAlgorithm to aws:kms and specify kmsKeyArn . The KMS
+	// key must be in the same Region as the configuration. After S3 Storage Lens
+	// creates the tables, you can't change their encryption.
+	Encryption *EncryptionConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *StorageLensTableDestination) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StorageLensTableDestination)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StorageLensTableDestination) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Encryption != nil {
+		s.WriteStruct(schemas.StorageLensTableDestination_encryption)
+		v.Encryption.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IsEnabled != nil {
+		s.WriteBool(schemas.StorageLensTableDestination_isEnabled, *v.IsEnabled)
+	}
+}
+func (v *StorageLensTableDestination) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StorageLensTableDestination, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StorageLensTableDestination_encryption:
+			v.Encryption = &EncryptionConfiguration{}
+			return v.Encryption.Deserialize(d)
+		case schemas.StorageLensTableDestination_isEnabled:
+			v.IsEnabled = new(bool)
+			return d.ReadBool(schemas.StorageLensTableDestination_isEnabled, v.IsEnabled)
 		}
 		return nil
 	})

@@ -1,0 +1,5 @@
+POST /apps/__AppId__/events?scope=sandbox
+
+Content-Type: application/json
+
+{"clientToken":"__ClientToken__","eventType":"__EventType__","properties":{"key0":"__Value__"},"quantity":"__Quantity__","timestamp":946684800,"userId":"__UserId__"}

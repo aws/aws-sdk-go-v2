@@ -340,6 +340,19 @@ func TestCheckRequestSnapshot_CreateNamespace(t *testing.T) {
 		ManageAdminPassword:         ptr.Bool(true),
 		AdminPasswordSecretKmsKeyId: ptr.String("__AdminPasswordSecretKmsKeyId__"),
 		RedshiftIdcApplicationArn:   ptr.String("__RedshiftIdcApplicationArn__"),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationMode("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2064,6 +2077,19 @@ func TestCheckRequestSnapshot_UpdateNamespace(t *testing.T) {
 		},
 		S3TableKmsKeyId:    ptr.String("__S3TableKmsKeyId__"),
 		S3TableGranularity: types.S3TableGranularity("namespace"),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationMode("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2415,6 +2441,19 @@ func TestUpdateRequestSnapshot_CreateNamespace(t *testing.T) {
 		ManageAdminPassword:         ptr.Bool(true),
 		AdminPasswordSecretKmsKeyId: ptr.String("__AdminPasswordSecretKmsKeyId__"),
 		RedshiftIdcApplicationArn:   ptr.String("__RedshiftIdcApplicationArn__"),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationMode("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4139,6 +4178,19 @@ func TestUpdateRequestSnapshot_UpdateNamespace(t *testing.T) {
 		},
 		S3TableKmsKeyId:    ptr.String("__S3TableKmsKeyId__"),
 		S3TableGranularity: types.S3TableGranularity("namespace"),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationMode("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""

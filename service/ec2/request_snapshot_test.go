@@ -397,6 +397,34 @@ func TestCheckRequestSnapshot_AcceptTransitGatewayPeeringAttachment(t *testing.T
 	}
 }
 
+func TestCheckRequestSnapshot_AcceptTransitGatewaySseConnectAttachment(t *testing.T) {
+	input := &AcceptTransitGatewaySseConnectAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AcceptTransitGatewaySseConnectAttachment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AcceptTransitGatewaySseConnectAttachment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_AcceptTransitGatewayVpcAttachment(t *testing.T) {
 	input := &AcceptTransitGatewayVpcAttachmentInput{
 		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
@@ -6655,6 +6683,17 @@ func TestCheckRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 				{
 					DeleteOnTermination: ptr.Bool(true),
@@ -6671,6 +6710,17 @@ func TestCheckRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 			},
 		},
@@ -7164,6 +7214,17 @@ func TestCheckRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 				{
 					DeleteOnTermination: ptr.Bool(true),
@@ -7180,6 +7241,17 @@ func TestCheckRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 			},
 		},
@@ -9348,6 +9420,68 @@ func TestCheckRequestSnapshot_CreateSecondaryNetwork(t *testing.T) {
 		DryRun:        ptr.Bool(true),
 		Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
 		NetworkType:   types.SecondaryNetworkType("rdma"),
+		VlanMode:      types.SecondaryNetworkVlanMode("access"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+		DefaultNativeVlan:  ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateSecondaryNetwork(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetwork"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateSecondaryNetworkAcl(t *testing.T) {
+	input := &CreateSecondaryNetworkAclInput{
+		AddressType:        types.SecondaryNetworkAclAddressType("ipv4"),
+		ClientToken:        ptr.String("__ClientToken__"),
+		DryRun:             ptr.Bool(true),
+		SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 		TagSpecifications: []types.TagSpecification{
 			{
 				ResourceType: types.ResourceType("capacity-reservation"),
@@ -9383,7 +9517,7 @@ func TestCheckRequestSnapshot_CreateSecondaryNetwork(t *testing.T) {
 	rawQuery := ""
 	header := map[string][]string{}
 	svc := serdeNewClient()
-	_, err := svc.CreateSecondaryNetwork(context.Background(), input, func(o *Options) {
+	_, err := svc.CreateSecondaryNetworkAcl(context.Background(), input, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			stack.Initialize.Remove("OperationInputValidation")
 			stack.Serialize.Remove("RequestCompression")
@@ -9395,7 +9529,127 @@ func TestCheckRequestSnapshot_CreateSecondaryNetwork(t *testing.T) {
 	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
 		t.Fatal(err)
 	}
-	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetwork"); err != nil {
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetworkAcl"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateSecondaryNetworkAclAssociation(t *testing.T) {
+	input := &CreateSecondaryNetworkAclAssociationInput{
+		ClientToken:           ptr.String("__ClientToken__"),
+		DryRun:                ptr.Bool(true),
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+		SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateSecondaryNetworkAclAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetworkAclAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateSecondaryNetworkAclEntries(t *testing.T) {
+	input := &CreateSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Entries: []types.SecondaryNetworkAclEntryRequest{
+			{
+				Action:    types.SecondaryNetworkAclEntryAction("allow"),
+				Direction: types.SecondaryNetworkAclEntryDirection("ingress"),
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCodeRequest{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				PortRange: &types.SecondaryNetworkAclEntryPortRangeRequest{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				Protocol:   ptr.Int32(1),
+				RuleNumber: ptr.Int32(1),
+			},
+			{
+				Action:    types.SecondaryNetworkAclEntryAction("allow"),
+				Direction: types.SecondaryNetworkAclEntryDirection("ingress"),
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCodeRequest{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				PortRange: &types.SecondaryNetworkAclEntryPortRangeRequest{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				Protocol:   ptr.Int32(1),
+				RuleNumber: ptr.Int32(1),
+			},
+		},
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateSecondaryNetworkAclEntries(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetworkAclEntries"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -9436,6 +9690,7 @@ func TestCheckRequestSnapshot_CreateSecondarySubnet(t *testing.T) {
 				},
 			},
 		},
+		Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -11294,6 +11549,373 @@ func TestCheckRequestSnapshot_CreateVerifiedAccessTrustProvider(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVerifiedAccessTrustProvider"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateVirtualEdgeNetworkGateway(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayInput{
+		ClientToken:        ptr.String("__ClientToken__"),
+		DryRun:             ptr.Bool(true),
+		SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGateway"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput{
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+		IpamPoolId:                  ptr.String("__IpamPoolId__"),
+		Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+		Ipv4NetmaskLength:           ptr.Int32(1),
+		Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+		Ipv6NetmaskLength:           ptr.Int32(1),
+		Types: []types.VirtualEdgeNetworkGatewayAllowedAdvertisementType{
+			types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+			types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGatewayAllowedAdvertisement"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayRoutesInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Routes: []types.VirtualEdgeNetworkGatewayRouteRequest{
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTargetRequest{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+			},
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTargetRequest{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRoutes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGatewayRoutes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateVirtualEdgeNetworkGatewayRouteTable(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayRouteTableInput{
+		ClientToken:                 ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		AddressType:                 types.VirtualEdgeNetworkGatewayRouteTableAddressType("ipv4"),
+		DryRun:                      ptr.Bool(true),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRouteTable(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGatewayRouteTable"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateVirtualEdgeNetworkGatewayRouteTableAssociation(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput{
+		BgpOptions: &types.VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest{
+			RoutePropagationEnabled: ptr.Bool(true),
+			RouteFilter: &types.VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest{
+				MaxPrefixLength: ptr.Int32(1),
+			},
+		},
+		ClientToken:                           ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		SecondarySubnetId:                     ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRouteTableAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGatewayRouteTableAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateVirtualEdgeNetworkRouteServerPeer(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkRouteServerPeerInput{
+		ClientToken:   ptr.String("__ClientToken__"),
+		AmazonSideAsn: ptr.Int64(1),
+		BgpOptions: &types.VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest{
+			PeerAsn:               ptr.Int64(1),
+			PeerLivenessDetection: types.VirtualEdgeNetworkRouteServerPeerLivenessDetection("bgp-keepalive"),
+			BfdConfiguration: &types.VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest{
+				Duration:   ptr.Int32(1),
+				Multiplier: ptr.Int32(1),
+			},
+		},
+		DryRun:               ptr.Bool(true),
+		Ipv4PeerAddressRange: ptr.String("__Ipv4PeerAddressRange__"),
+		Ipv6PeerAddressRange: ptr.String("__Ipv6PeerAddressRange__"),
+		SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		RouteServerEndpoint: types.VirtualEdgeNetworkRouteServerPeerEndpoint("endpoint-1"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkRouteServerPeer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkRouteServerPeer"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -13977,6 +14599,102 @@ func TestCheckRequestSnapshot_DeleteSecondaryNetwork(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteSecondaryNetworkAcl(t *testing.T) {
+	input := &DeleteSecondaryNetworkAclInput{
+		ClientToken:           ptr.String("__ClientToken__"),
+		DryRun:                ptr.Bool(true),
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteSecondaryNetworkAcl(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSecondaryNetworkAcl"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteSecondaryNetworkAclAssociation(t *testing.T) {
+	input := &DeleteSecondaryNetworkAclAssociationInput{
+		ClientToken:                      ptr.String("__ClientToken__"),
+		DryRun:                           ptr.Bool(true),
+		SecondaryNetworkAclAssociationId: ptr.String("__SecondaryNetworkAclAssociationId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteSecondaryNetworkAclAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSecondaryNetworkAclAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteSecondaryNetworkAclEntries(t *testing.T) {
+	input := &DeleteSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Entries: []types.SecondaryNetworkAclEntryKeyRequest{
+			{
+				Direction:  types.SecondaryNetworkAclEntryDirection("ingress"),
+				RuleNumber: ptr.Int32(1),
+			},
+			{
+				Direction:  types.SecondaryNetworkAclEntryDirection("ingress"),
+				RuleNumber: ptr.Int32(1),
+			},
+		},
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteSecondaryNetworkAclEntries(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSecondaryNetworkAclEntries"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteSecondarySubnet(t *testing.T) {
 	input := &DeleteSecondarySubnetInput{
 		ClientToken:       ptr.String("__ClientToken__"),
@@ -14863,6 +15581,188 @@ func TestCheckRequestSnapshot_DeleteVerifiedAccessTrustProvider(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVerifiedAccessTrustProvider"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteVirtualEdgeNetworkGateway(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayInput{
+		ClientToken:                 ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGateway"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput{
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+		Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+		Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayRoutesInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Ipv4DestinationCidrBlocks: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Ipv6DestinationCidrBlocks: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRoutes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGatewayRoutes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteVirtualEdgeNetworkGatewayRouteTable(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayRouteTableInput{
+		ClientToken:                           ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRouteTable(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGatewayRouteTable"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput{
+		ClientToken: ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableAssociationId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationId__"),
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGatewayRouteTableAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteVirtualEdgeNetworkRouteServerPeer(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkRouteServerPeerInput{
+		ClientToken:                         ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkRouteServerPeerId: ptr.String("__VirtualEdgeNetworkRouteServerPeerId__"),
+		DryRun:                              ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkRouteServerPeer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkRouteServerPeer"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -21676,6 +22576,149 @@ func TestCheckRequestSnapshot_DescribeSecondaryInterfaces(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DescribeSecondaryNetworkAclAssociations(t *testing.T) {
+	input := &DescribeSecondaryNetworkAclAssociationsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		SecondaryNetworkAclAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeSecondaryNetworkAclAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeSecondaryNetworkAclAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeSecondaryNetworkAclEntries(t *testing.T) {
+	input := &DescribeSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeSecondaryNetworkAclEntries(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeSecondaryNetworkAclEntries"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeSecondaryNetworkAcls(t *testing.T) {
+	input := &DescribeSecondaryNetworkAclsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		SecondaryNetworkAclIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeSecondaryNetworkAcls(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeSecondaryNetworkAcls"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DescribeSecondaryNetworks(t *testing.T) {
 	input := &DescribeSecondaryNetworksInput{
 		DryRun: ptr.Bool(true),
@@ -23611,6 +24654,384 @@ func TestCheckRequestSnapshot_DescribeVerifiedAccessTrustProviders(t *testing.T)
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVerifiedAccessTrustProviders"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRoutesInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRoutes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRoutes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput{
+		VirtualEdgeNetworkGatewayRouteTableAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRouteTableAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableFib(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRouteTableFibInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableFib(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRouteTableFib"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableRib(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRouteTableRibInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableRib(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRouteTableRib"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTables(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRouteTablesInput{
+		VirtualEdgeNetworkGatewayRouteTableIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTables(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRouteTables"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeVirtualEdgeNetworkGateways(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewaysInput{
+		VirtualEdgeNetworkGatewayIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGateways(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGateways"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeVirtualEdgeNetworkRouteServerPeers(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkRouteServerPeersInput{
+		VirtualEdgeNetworkRouteServerPeerIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkRouteServerPeers(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkRouteServerPeers"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -36624,6 +38045,34 @@ func TestCheckRequestSnapshot_RejectTransitGatewayPeeringAttachment(t *testing.T
 	}
 }
 
+func TestCheckRequestSnapshot_RejectTransitGatewaySseConnectAttachment(t *testing.T) {
+	input := &RejectTransitGatewaySseConnectAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RejectTransitGatewaySseConnectAttachment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RejectTransitGatewaySseConnectAttachment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_RejectTransitGatewayVpcAttachment(t *testing.T) {
 	input := &RejectTransitGatewayVpcAttachmentInput{
 		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
@@ -39636,9 +41085,20 @@ func TestCheckRequestSnapshot_RunInstances(t *testing.T) {
 					},
 				},
 				PrivateIpAddressCount: ptr.Int32(1),
-				SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
-				InterfaceType:         types.SecondaryInterfaceType("secondary"),
-				NetworkCardIndex:      ptr.Int32(1),
+				Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6AddressRequest{
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+				},
+				Ipv6AddressCount:  ptr.Int32(1),
+				SecondarySubnetId: ptr.String("__SecondarySubnetId__"),
+				InterfaceType:     types.SecondaryInterfaceType("secondary"),
+				NetworkCardIndex:  ptr.Int32(1),
+				EnaQueueCount:     ptr.Int32(1),
+				VlanMode:          types.SecondaryInterfaceVlanMode("access"),
 			},
 			{
 				DeleteOnTermination: ptr.Bool(true),
@@ -39652,9 +41112,20 @@ func TestCheckRequestSnapshot_RunInstances(t *testing.T) {
 					},
 				},
 				PrivateIpAddressCount: ptr.Int32(1),
-				SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
-				InterfaceType:         types.SecondaryInterfaceType("secondary"),
-				NetworkCardIndex:      ptr.Int32(1),
+				Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6AddressRequest{
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+				},
+				Ipv6AddressCount:  ptr.Int32(1),
+				SecondarySubnetId: ptr.String("__SecondarySubnetId__"),
+				InterfaceType:     types.SecondaryInterfaceType("secondary"),
+				NetworkCardIndex:  ptr.Int32(1),
+				EnaQueueCount:     ptr.Int32(1),
+				VlanMode:          types.SecondaryInterfaceVlanMode("access"),
 			},
 		},
 		DryRun:                            ptr.Bool(true),
@@ -41321,6 +42792,34 @@ func TestUpdateRequestSnapshot_AcceptTransitGatewayPeeringAttachment(t *testing.
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AcceptTransitGatewayPeeringAttachment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_AcceptTransitGatewaySseConnectAttachment(t *testing.T) {
+	input := &AcceptTransitGatewaySseConnectAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AcceptTransitGatewaySseConnectAttachment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AcceptTransitGatewaySseConnectAttachment"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -47583,6 +49082,17 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 				{
 					DeleteOnTermination: ptr.Bool(true),
@@ -47599,6 +49109,17 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplate(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 			},
 		},
@@ -48092,6 +49613,17 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 				{
 					DeleteOnTermination: ptr.Bool(true),
@@ -48108,6 +49640,17 @@ func TestUpdateRequestSnapshot_CreateLaunchTemplateVersion(t *testing.T) {
 					SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
 					InterfaceType:         types.SecondaryInterfaceType("secondary"),
 					NetworkCardIndex:      ptr.Int32(1),
+					Ipv6Addresses: []types.LaunchTemplateSecondaryInterfaceIpv6AddressRequest{
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+						{
+							Ipv6Address: ptr.String("__Ipv6Address__"),
+						},
+					},
+					Ipv6AddressCount: ptr.Int32(1),
+					EnaQueueCount:    ptr.Int32(1),
+					VlanMode:         types.SecondaryInterfaceVlanMode("access"),
 				},
 			},
 		},
@@ -50276,6 +51819,68 @@ func TestUpdateRequestSnapshot_CreateSecondaryNetwork(t *testing.T) {
 		DryRun:        ptr.Bool(true),
 		Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
 		NetworkType:   types.SecondaryNetworkType("rdma"),
+		VlanMode:      types.SecondaryNetworkVlanMode("access"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+		AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+		DefaultNativeVlan:  ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateSecondaryNetwork(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetwork"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateSecondaryNetworkAcl(t *testing.T) {
+	input := &CreateSecondaryNetworkAclInput{
+		AddressType:        types.SecondaryNetworkAclAddressType("ipv4"),
+		ClientToken:        ptr.String("__ClientToken__"),
+		DryRun:             ptr.Bool(true),
+		SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
 		TagSpecifications: []types.TagSpecification{
 			{
 				ResourceType: types.ResourceType("capacity-reservation"),
@@ -50311,7 +51916,7 @@ func TestUpdateRequestSnapshot_CreateSecondaryNetwork(t *testing.T) {
 	rawQuery := ""
 	header := map[string][]string{}
 	svc := serdeNewClient()
-	_, err := svc.CreateSecondaryNetwork(context.Background(), input, func(o *Options) {
+	_, err := svc.CreateSecondaryNetworkAcl(context.Background(), input, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			stack.Initialize.Remove("OperationInputValidation")
 			stack.Serialize.Remove("RequestCompression")
@@ -50323,7 +51928,127 @@ func TestUpdateRequestSnapshot_CreateSecondaryNetwork(t *testing.T) {
 	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
 		t.Fatal(err)
 	}
-	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetwork"); err != nil {
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetworkAcl"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateSecondaryNetworkAclAssociation(t *testing.T) {
+	input := &CreateSecondaryNetworkAclAssociationInput{
+		ClientToken:           ptr.String("__ClientToken__"),
+		DryRun:                ptr.Bool(true),
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+		SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateSecondaryNetworkAclAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetworkAclAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateSecondaryNetworkAclEntries(t *testing.T) {
+	input := &CreateSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Entries: []types.SecondaryNetworkAclEntryRequest{
+			{
+				Action:    types.SecondaryNetworkAclEntryAction("allow"),
+				Direction: types.SecondaryNetworkAclEntryDirection("ingress"),
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCodeRequest{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				PortRange: &types.SecondaryNetworkAclEntryPortRangeRequest{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				Protocol:   ptr.Int32(1),
+				RuleNumber: ptr.Int32(1),
+			},
+			{
+				Action:    types.SecondaryNetworkAclEntryAction("allow"),
+				Direction: types.SecondaryNetworkAclEntryDirection("ingress"),
+				IcmpTypeCode: &types.SecondaryNetworkAclEntryIcmpTypeCodeRequest{
+					Code: ptr.Int32(1),
+					Type: ptr.Int32(1),
+				},
+				Ipv4CidrBlock: ptr.String("__Ipv4CidrBlock__"),
+				Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
+				PortRange: &types.SecondaryNetworkAclEntryPortRangeRequest{
+					From: ptr.Int32(1),
+					To:   ptr.Int32(1),
+				},
+				Protocol:   ptr.Int32(1),
+				RuleNumber: ptr.Int32(1),
+			},
+		},
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateSecondaryNetworkAclEntries(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSecondaryNetworkAclEntries"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -50364,6 +52089,7 @@ func TestUpdateRequestSnapshot_CreateSecondarySubnet(t *testing.T) {
 				},
 			},
 		},
+		Ipv6CidrBlock: ptr.String("__Ipv6CidrBlock__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -52222,6 +53948,373 @@ func TestUpdateRequestSnapshot_CreateVerifiedAccessTrustProvider(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVerifiedAccessTrustProvider"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateVirtualEdgeNetworkGateway(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayInput{
+		ClientToken:        ptr.String("__ClientToken__"),
+		DryRun:             ptr.Bool(true),
+		SecondaryNetworkId: ptr.String("__SecondaryNetworkId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGateway"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayAllowedAdvertisementInput{
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+		IpamPoolId:                  ptr.String("__IpamPoolId__"),
+		Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+		Ipv4NetmaskLength:           ptr.Int32(1),
+		Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+		Ipv6NetmaskLength:           ptr.Int32(1),
+		Types: []types.VirtualEdgeNetworkGatewayAllowedAdvertisementType{
+			types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+			types.VirtualEdgeNetworkGatewayAllowedAdvertisementType("internet"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGatewayAllowedAdvertisement(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGatewayAllowedAdvertisement"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayRoutesInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Routes: []types.VirtualEdgeNetworkGatewayRouteRequest{
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTargetRequest{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+			},
+			{
+				Ipv4DestinationCidrBlock: ptr.String("__Ipv4DestinationCidrBlock__"),
+				Ipv6DestinationCidrBlock: ptr.String("__Ipv6DestinationCidrBlock__"),
+				TargetType:               types.VirtualEdgeNetworkGatewayRouteTargetType("blackhole"),
+				Targets: []types.VirtualEdgeNetworkGatewayRouteTargetRequest{
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+					{
+						SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+						SecondaryInterfaceId: ptr.String("__SecondaryInterfaceId__"),
+						Ipv4Address:          ptr.String("__Ipv4Address__"),
+						Ipv6Address:          ptr.String("__Ipv6Address__"),
+						Weight:               ptr.Int32(1),
+					},
+				},
+				ReachabilityScopes: []types.VirtualEdgeNetworkGatewayRouteReachabilityScope{
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+					types.VirtualEdgeNetworkGatewayRouteReachabilityScope("internet"),
+				},
+				RoutePreference: ptr.Int32(1),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRoutes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGatewayRoutes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateVirtualEdgeNetworkGatewayRouteTable(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayRouteTableInput{
+		ClientToken:                 ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		AddressType:                 types.VirtualEdgeNetworkGatewayRouteTableAddressType("ipv4"),
+		DryRun:                      ptr.Bool(true),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRouteTable(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGatewayRouteTable"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateVirtualEdgeNetworkGatewayRouteTableAssociation(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkGatewayRouteTableAssociationInput{
+		BgpOptions: &types.VirtualEdgeNetworkGatewayRouteTableAssociationBgpOptionsRequest{
+			RoutePropagationEnabled: ptr.Bool(true),
+			RouteFilter: &types.VirtualEdgeNetworkGatewayRouteTableAssociationRouteFilterRequest{
+				MaxPrefixLength: ptr.Int32(1),
+			},
+		},
+		ClientToken:                           ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		SecondarySubnetId:                     ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkGatewayRouteTableAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkGatewayRouteTableAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateVirtualEdgeNetworkRouteServerPeer(t *testing.T) {
+	input := &CreateVirtualEdgeNetworkRouteServerPeerInput{
+		ClientToken:   ptr.String("__ClientToken__"),
+		AmazonSideAsn: ptr.Int64(1),
+		BgpOptions: &types.VirtualEdgeNetworkRouteServerPeerBgpOptionsRequest{
+			PeerAsn:               ptr.Int64(1),
+			PeerLivenessDetection: types.VirtualEdgeNetworkRouteServerPeerLivenessDetection("bgp-keepalive"),
+			BfdConfiguration: &types.VirtualEdgeNetworkRouteServerPeerBfdConfigurationRequest{
+				Duration:   ptr.Int32(1),
+				Multiplier: ptr.Int32(1),
+			},
+		},
+		DryRun:               ptr.Bool(true),
+		Ipv4PeerAddressRange: ptr.String("__Ipv4PeerAddressRange__"),
+		Ipv6PeerAddressRange: ptr.String("__Ipv6PeerAddressRange__"),
+		SecondarySubnetId:    ptr.String("__SecondarySubnetId__"),
+		TagSpecifications: []types.TagSpecification{
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				ResourceType: types.ResourceType("capacity-reservation"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		RouteServerEndpoint: types.VirtualEdgeNetworkRouteServerPeerEndpoint("endpoint-1"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateVirtualEdgeNetworkRouteServerPeer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateVirtualEdgeNetworkRouteServerPeer"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -54905,6 +56998,102 @@ func TestUpdateRequestSnapshot_DeleteSecondaryNetwork(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteSecondaryNetworkAcl(t *testing.T) {
+	input := &DeleteSecondaryNetworkAclInput{
+		ClientToken:           ptr.String("__ClientToken__"),
+		DryRun:                ptr.Bool(true),
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteSecondaryNetworkAcl(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSecondaryNetworkAcl"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteSecondaryNetworkAclAssociation(t *testing.T) {
+	input := &DeleteSecondaryNetworkAclAssociationInput{
+		ClientToken:                      ptr.String("__ClientToken__"),
+		DryRun:                           ptr.Bool(true),
+		SecondaryNetworkAclAssociationId: ptr.String("__SecondaryNetworkAclAssociationId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteSecondaryNetworkAclAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSecondaryNetworkAclAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteSecondaryNetworkAclEntries(t *testing.T) {
+	input := &DeleteSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Entries: []types.SecondaryNetworkAclEntryKeyRequest{
+			{
+				Direction:  types.SecondaryNetworkAclEntryDirection("ingress"),
+				RuleNumber: ptr.Int32(1),
+			},
+			{
+				Direction:  types.SecondaryNetworkAclEntryDirection("ingress"),
+				RuleNumber: ptr.Int32(1),
+			},
+		},
+		SecondaryNetworkAclId: ptr.String("__SecondaryNetworkAclId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteSecondaryNetworkAclEntries(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSecondaryNetworkAclEntries"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteSecondarySubnet(t *testing.T) {
 	input := &DeleteSecondarySubnetInput{
 		ClientToken:       ptr.String("__ClientToken__"),
@@ -55791,6 +57980,188 @@ func TestUpdateRequestSnapshot_DeleteVerifiedAccessTrustProvider(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVerifiedAccessTrustProvider"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteVirtualEdgeNetworkGateway(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayInput{
+		ClientToken:                 ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGateway(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGateway"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementInput{
+		VirtualEdgeNetworkGatewayId: ptr.String("__VirtualEdgeNetworkGatewayId__"),
+		DryRun:                      ptr.Bool(true),
+		Ipv4CidrBlock:               ptr.String("__Ipv4CidrBlock__"),
+		Ipv6CidrBlock:               ptr.String("__Ipv6CidrBlock__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayRoutesInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Ipv4DestinationCidrBlocks: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Ipv6DestinationCidrBlocks: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRoutes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGatewayRoutes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteVirtualEdgeNetworkGatewayRouteTable(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayRouteTableInput{
+		ClientToken:                           ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRouteTable(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGatewayRouteTable"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkGatewayRouteTableAssociationInput{
+		ClientToken: ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkGatewayRouteTableAssociationId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableAssociationId__"),
+		DryRun: ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkGatewayRouteTableAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkGatewayRouteTableAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteVirtualEdgeNetworkRouteServerPeer(t *testing.T) {
+	input := &DeleteVirtualEdgeNetworkRouteServerPeerInput{
+		ClientToken:                         ptr.String("__ClientToken__"),
+		VirtualEdgeNetworkRouteServerPeerId: ptr.String("__VirtualEdgeNetworkRouteServerPeerId__"),
+		DryRun:                              ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteVirtualEdgeNetworkRouteServerPeer(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteVirtualEdgeNetworkRouteServerPeer"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -62604,6 +64975,149 @@ func TestUpdateRequestSnapshot_DescribeSecondaryInterfaces(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DescribeSecondaryNetworkAclAssociations(t *testing.T) {
+	input := &DescribeSecondaryNetworkAclAssociationsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		SecondaryNetworkAclAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeSecondaryNetworkAclAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeSecondaryNetworkAclAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeSecondaryNetworkAclEntries(t *testing.T) {
+	input := &DescribeSecondaryNetworkAclEntriesInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeSecondaryNetworkAclEntries(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeSecondaryNetworkAclEntries"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeSecondaryNetworkAcls(t *testing.T) {
+	input := &DescribeSecondaryNetworkAclsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		SecondaryNetworkAclIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeSecondaryNetworkAcls(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeSecondaryNetworkAcls"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DescribeSecondaryNetworks(t *testing.T) {
 	input := &DescribeSecondaryNetworksInput{
 		DryRun: ptr.Bool(true),
@@ -64539,6 +67053,384 @@ func TestUpdateRequestSnapshot_DescribeVerifiedAccessTrustProviders(t *testing.T
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVerifiedAccessTrustProviders"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRoutes(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRoutesInput{
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRoutes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRoutes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsInput{
+		VirtualEdgeNetworkGatewayRouteTableAssociationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRouteTableAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableFib(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRouteTableFibInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableFib(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRouteTableFib"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTableRib(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRouteTableRibInput{
+		VirtualEdgeNetworkGatewayRouteTableId: ptr.String("__VirtualEdgeNetworkGatewayRouteTableId__"),
+		DryRun:                                ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTableRib(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRouteTableRib"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeVirtualEdgeNetworkGatewayRouteTables(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewayRouteTablesInput{
+		VirtualEdgeNetworkGatewayRouteTableIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGatewayRouteTables(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGatewayRouteTables"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeVirtualEdgeNetworkGateways(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkGatewaysInput{
+		VirtualEdgeNetworkGatewayIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkGateways(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkGateways"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeVirtualEdgeNetworkRouteServerPeers(t *testing.T) {
+	input := &DescribeVirtualEdgeNetworkRouteServerPeersInput{
+		VirtualEdgeNetworkRouteServerPeerIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		DryRun: ptr.Bool(true),
+		Filters: []types.Filter{
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				Name: ptr.String("__Name__"),
+				Values: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeVirtualEdgeNetworkRouteServerPeers(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeVirtualEdgeNetworkRouteServerPeers"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -77552,6 +80444,34 @@ func TestUpdateRequestSnapshot_RejectTransitGatewayPeeringAttachment(t *testing.
 	}
 }
 
+func TestUpdateRequestSnapshot_RejectTransitGatewaySseConnectAttachment(t *testing.T) {
+	input := &RejectTransitGatewaySseConnectAttachmentInput{
+		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
+		DryRun:                     ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RejectTransitGatewaySseConnectAttachment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RejectTransitGatewaySseConnectAttachment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_RejectTransitGatewayVpcAttachment(t *testing.T) {
 	input := &RejectTransitGatewayVpcAttachmentInput{
 		TransitGatewayAttachmentId: ptr.String("__TransitGatewayAttachmentId__"),
@@ -80564,9 +83484,20 @@ func TestUpdateRequestSnapshot_RunInstances(t *testing.T) {
 					},
 				},
 				PrivateIpAddressCount: ptr.Int32(1),
-				SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
-				InterfaceType:         types.SecondaryInterfaceType("secondary"),
-				NetworkCardIndex:      ptr.Int32(1),
+				Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6AddressRequest{
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+				},
+				Ipv6AddressCount:  ptr.Int32(1),
+				SecondarySubnetId: ptr.String("__SecondarySubnetId__"),
+				InterfaceType:     types.SecondaryInterfaceType("secondary"),
+				NetworkCardIndex:  ptr.Int32(1),
+				EnaQueueCount:     ptr.Int32(1),
+				VlanMode:          types.SecondaryInterfaceVlanMode("access"),
 			},
 			{
 				DeleteOnTermination: ptr.Bool(true),
@@ -80580,9 +83511,20 @@ func TestUpdateRequestSnapshot_RunInstances(t *testing.T) {
 					},
 				},
 				PrivateIpAddressCount: ptr.Int32(1),
-				SecondarySubnetId:     ptr.String("__SecondarySubnetId__"),
-				InterfaceType:         types.SecondaryInterfaceType("secondary"),
-				NetworkCardIndex:      ptr.Int32(1),
+				Ipv6Addresses: []types.InstanceSecondaryInterfaceIpv6AddressRequest{
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+					{
+						Ipv6Address: ptr.String("__Ipv6Address__"),
+					},
+				},
+				Ipv6AddressCount:  ptr.Int32(1),
+				SecondarySubnetId: ptr.String("__SecondarySubnetId__"),
+				InterfaceType:     types.SecondaryInterfaceType("secondary"),
+				NetworkCardIndex:  ptr.Int32(1),
+				EnaQueueCount:     ptr.Int32(1),
+				VlanMode:          types.SecondaryInterfaceVlanMode("access"),
 			},
 		},
 		DryRun:                            ptr.Bool(true),

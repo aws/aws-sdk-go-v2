@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: CertificateManager.PutInventoryConfiguration
+
+{"Configuration":{"AccountScope":{"AccountIds":["__Member__","__Member__"],"Mode":"ALL_ACCOUNTS","OrganizationalUnitIds":["__Member__","__Member__"]},"DataRetentionDays":1,"ExpiryNotification":{"Channel":"SNS","Enabled":true,"Frequency":"ONCE","LeadTimeDays":1,"TopicArn":"__TopicArn__"},"HomeRegion":"__HomeRegion__","InventoryTierConfiguration":{"ScheduledChange":{"EffectiveAt":946684800,"Tier":"ESSENTIALS"},"Status":"PENDING","Tier":"ESSENTIALS"},"LastDeliveryStatus":{"Message":"__Message__","Status":"PENDING_VERIFICATION","UpdatedAt":946684800},"LifecycleManagement":{"ProvisioningStatus":"ENABLING","ProvisioningStatusReason":{"Code":"TRUSTED_ACCESS_DISABLED","Message":"__Message__"},"Status":"ENABLED"},"ProvisioningStatus":"ENABLING","ProvisioningStatusReason":{"Code":"TRUSTED_ACCESS_DISABLED","Message":"__Message__"},"RegionalScope":{"Mode":"ALL_REGIONS","Regions":["__Member__","__Member__"]},"Status":"ENABLED"}}

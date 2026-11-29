@@ -142,7 +142,8 @@ type UpdateFileSystemOutput struct {
 	// [Using EFS storage classes]: https://docs.aws.amazon.com/efs/latest/ug/storage-classes.html
 	AvailabilityZoneName *string
 
-	// A Boolean value that, if true, indicates that the file system is encrypted.
+	// Specifies whether the file system is encrypted. As of September 4, 2026, Amazon
+	// EFS encrypts all new file systems.
 	Encrypted *bool
 
 	// The Amazon Resource Name (ARN) for the EFS file system, in the format

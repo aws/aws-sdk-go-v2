@@ -91,6 +91,11 @@ type GetWorkflowOutput struct {
 	// The environment variables that tasks in the workflow use during execution.
 	Environment *types.Environment
 
+	// The status of the identity context that scheduled runs of the workflow carry.
+	// Amazon Managed Workflows for Apache Airflow Serverless returns this field only
+	// when the workflow has OnBehalfOf set to ORIGIN_IDENTITY .
+	IdentityContextStatus *types.IdentityContextStatus
+
 	// The logging configuration for the workflow.
 	LoggingConfiguration *types.LoggingConfiguration
 
@@ -102,6 +107,12 @@ type GetWorkflowOutput struct {
 
 	// The network configuration for the workflow execution environment.
 	NetworkConfiguration *types.NetworkConfiguration
+
+	// Details about the identity context that scheduled runs of the workflow carry in
+	// addition to the execution role. Amazon Managed Workflows for Apache Airflow
+	// Serverless returns this field only when the workflow has OnBehalfOf set to
+	// ORIGIN_IDENTITY .
+	OnBehalfOf *types.OnBehalfOfDetails
 
 	// The Amazon Resource Name (ARN) of the IAM role used for workflow execution.
 	RoleArn *string
@@ -165,6 +176,11 @@ func (v *GetWorkflowOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Environment.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.IdentityContextStatus != nil {
+		s.WriteStruct(schemas.GetWorkflowResponse_IdentityContextStatus)
+		v.IdentityContextStatus.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.LoggingConfiguration != nil {
 		s.WriteStruct(schemas.GetWorkflowResponse_LoggingConfiguration)
 		v.LoggingConfiguration.SerializeMembers(s)
@@ -179,6 +195,11 @@ func (v *GetWorkflowOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.NetworkConfiguration != nil {
 		s.WriteStruct(schemas.GetWorkflowResponse_NetworkConfiguration)
 		v.NetworkConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OnBehalfOf != nil {
+		s.WriteStruct(schemas.GetWorkflowResponse_OnBehalfOf)
+		v.OnBehalfOf.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.RoleArn != nil {
@@ -235,6 +256,9 @@ func (v *GetWorkflowOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetWorkflowResponse_Environment:
 			v.Environment = &types.Environment{}
 			return v.Environment.Deserialize(d)
+		case schemas.GetWorkflowResponse_IdentityContextStatus:
+			v.IdentityContextStatus = &types.IdentityContextStatus{}
+			return v.IdentityContextStatus.Deserialize(d)
 		case schemas.GetWorkflowResponse_LoggingConfiguration:
 			v.LoggingConfiguration = &types.LoggingConfiguration{}
 			return v.LoggingConfiguration.Deserialize(d)
@@ -247,6 +271,9 @@ func (v *GetWorkflowOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetWorkflowResponse_NetworkConfiguration:
 			v.NetworkConfiguration = &types.NetworkConfiguration{}
 			return v.NetworkConfiguration.Deserialize(d)
+		case schemas.GetWorkflowResponse_OnBehalfOf:
+			v.OnBehalfOf = &types.OnBehalfOfDetails{}
+			return v.OnBehalfOf.Deserialize(d)
 		case schemas.GetWorkflowResponse_RoleArn:
 			v.RoleArn = new(string)
 			return d.ReadString(schemas.GetWorkflowResponse_RoleArn, v.RoleArn)

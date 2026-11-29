@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"billingPortalUrl":"__BillingPortalUrl__","expiresAt":946684800,"manageToken":"__ManageToken__","sessionToken":"__SessionToken__"}

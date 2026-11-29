@@ -22,6 +22,13 @@ var CreateFileSystem = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/2015-02-01/file-systems",
 	Code: 201})
 
+var CreateMountSession = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.efs",
+	Name:      "CreateMountSession",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2015-02-01/file-systems/{FileSystemId}/mount-sessions",
+	Code: 200})
+
 var CreateMountTarget = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.efs",
 	Name:      "CreateMountTarget",
@@ -710,6 +717,33 @@ var _MaxResults = smithy.NewSchema(smithy.ShapeID{
 	Name:      "MaxResults",
 }, smithy.ShapeTypeInteger, 0)
 
+var MountSessionEndpoint = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.efs",
+	Name:      "MountSessionEndpoint",
+}, smithy.ShapeTypeStructure, 6)
+var MountSessionEndpoint_AvailabilityZoneId *smithy.Schema
+
+var MountSessionEndpoint_Ipv4Address *smithy.Schema
+
+var MountSessionEndpoint_Ipv6Address *smithy.Schema
+
+var MountSessionEndpoint_Port *smithy.Schema
+
+var MountSessionEndpoint_MountToken *smithy.Schema
+
+var MountSessionEndpoint_IssuedAt *smithy.Schema
+
+var _MountSessionEndpoints = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.efs",
+	Name:      "MountSessionEndpoints",
+}, smithy.ShapeTypeList, 1)
+var _MountSessionEndpoints_member *smithy.Schema
+
+var _MountSessionPort = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.efs",
+	Name:      "MountSessionPort",
+}, smithy.ShapeTypeInteger, 0)
+
 var MountTargetConflict = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.efs",
 	Name:      "MountTargetConflict",
@@ -727,7 +761,7 @@ var _MountTargetCount = smithy.NewSchema(smithy.ShapeID{
 var MountTargetDescription = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.efs",
 	Name:      "MountTargetDescription",
-}, smithy.ShapeTypeStructure, 11)
+}, smithy.ShapeTypeStructure, 12)
 var MountTargetDescription_OwnerId *smithy.Schema
 
 var MountTargetDescription_MountTargetId *smithy.Schema
@@ -750,6 +784,8 @@ var MountTargetDescription_AvailabilityZoneName *smithy.Schema
 
 var MountTargetDescription_VpcId *smithy.Schema
 
+var MountTargetDescription_StatusMessage *smithy.Schema
+
 var _MountTargetDescriptions = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.efs",
 	Name:      "MountTargetDescriptions",
@@ -770,6 +806,11 @@ var MountTargetNotFound_ErrorCode *smithy.Schema
 
 var MountTargetNotFound_Message *smithy.Schema
 
+var _MountToken = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.efs",
+	Name:      "MountToken",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
 var _Name = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.efs",
 	Name:      "Name",
@@ -788,6 +829,14 @@ var NetworkInterfaceLimitExceeded = smithy.NewSchema(smithy.ShapeID{
 var NetworkInterfaceLimitExceeded_ErrorCode *smithy.Schema
 
 var NetworkInterfaceLimitExceeded_Message *smithy.Schema
+
+var NetworkOrigin = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.efs",
+	Name:      "NetworkOrigin",
+}, smithy.ShapeTypeEnum, 2)
+var NetworkOrigin_AWS_NETWORK *smithy.Schema
+
+var NetworkOrigin_EXTERNAL_NETWORK *smithy.Schema
 
 var NoFreeAddressesInSubnet = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.efs",
@@ -1232,6 +1281,26 @@ var CreateFileSystemRequest_AvailabilityZoneName *smithy.Schema
 var CreateFileSystemRequest_Backup *smithy.Schema
 
 var CreateFileSystemRequest_Tags *smithy.Schema
+
+var CreateMountSessionRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.efs",
+	Name:      "CreateMountSessionRequest",
+}, smithy.ShapeTypeStructure, 3)
+var CreateMountSessionRequest_FileSystemId *smithy.Schema
+
+var CreateMountSessionRequest_PreferredAvailabilityZoneId *smithy.Schema
+
+var CreateMountSessionRequest_NetworkOrigin *smithy.Schema
+
+var CreateMountSessionResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.efs",
+	Name:      "CreateMountSessionResponse",
+}, smithy.ShapeTypeStructure, 3)
+var CreateMountSessionResponse_FileSystemId *smithy.Schema
+
+var CreateMountSessionResponse_PreferredAvailabilityZoneId *smithy.Schema
+
+var CreateMountSessionResponse_Endpoints *smithy.Schema
 
 var CreateMountTargetRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.efs",
@@ -1878,6 +1947,20 @@ func init() {
 
 	_LifecyclePolicies_member = _LifecyclePolicies.AddMember("member", LifecyclePolicy)
 
+	MountSessionEndpoint_AvailabilityZoneId = MountSessionEndpoint.AddMember("AvailabilityZoneId", _AvailabilityZoneId)
+
+	MountSessionEndpoint_Ipv4Address = MountSessionEndpoint.AddMember("Ipv4Address", _IpAddress)
+
+	MountSessionEndpoint_Ipv6Address = MountSessionEndpoint.AddMember("Ipv6Address", _Ipv6Address)
+
+	MountSessionEndpoint_Port = MountSessionEndpoint.AddMember("Port", _MountSessionPort)
+
+	MountSessionEndpoint_MountToken = MountSessionEndpoint.AddMember("MountToken", _MountToken)
+
+	MountSessionEndpoint_IssuedAt = MountSessionEndpoint.AddMember("IssuedAt", _Timestamp)
+
+	_MountSessionEndpoints_member = _MountSessionEndpoints.AddMember("member", MountSessionEndpoint)
+
 	MountTargetConflict_ErrorCode = MountTargetConflict.AddMember("ErrorCode", _ErrorCode)
 
 	MountTargetConflict_Message = MountTargetConflict.AddMember("Message", _ErrorMessage)
@@ -1904,6 +1987,8 @@ func init() {
 
 	MountTargetDescription_VpcId = MountTargetDescription.AddMember("VpcId", _VpcId)
 
+	MountTargetDescription_StatusMessage = MountTargetDescription.AddMember("StatusMessage", _StatusMessage)
+
 	_MountTargetDescriptions_member = _MountTargetDescriptions.AddMember("member", MountTargetDescription)
 
 	MountTargetNotFound_ErrorCode = MountTargetNotFound.AddMember("ErrorCode", _ErrorCode)
@@ -1913,6 +1998,10 @@ func init() {
 	NetworkInterfaceLimitExceeded_ErrorCode = NetworkInterfaceLimitExceeded.AddMember("ErrorCode", _ErrorCode)
 
 	NetworkInterfaceLimitExceeded_Message = NetworkInterfaceLimitExceeded.AddMember("Message", _ErrorMessage)
+
+	NetworkOrigin_AWS_NETWORK = NetworkOrigin.AddMember("AWS_NETWORK", smithyprelude.Unit)
+
+	NetworkOrigin_EXTERNAL_NETWORK = NetworkOrigin.AddMember("EXTERNAL_NETWORK", smithyprelude.Unit)
 
 	NoFreeAddressesInSubnet_ErrorCode = NoFreeAddressesInSubnet.AddMember("ErrorCode", _ErrorCode)
 
@@ -2024,6 +2113,18 @@ func init() {
 
 	CreateFileSystemRequest_Tags = CreateFileSystemRequest.AddMember("Tags", _Tags)
 
+	CreateMountSessionRequest_FileSystemId = CreateMountSessionRequest.AddMember("FileSystemId", _FileSystemId, &smithytraits.HTTPLabel{})
+
+	CreateMountSessionRequest_PreferredAvailabilityZoneId = CreateMountSessionRequest.AddMember("PreferredAvailabilityZoneId", _AvailabilityZoneId)
+
+	CreateMountSessionRequest_NetworkOrigin = CreateMountSessionRequest.AddMember("NetworkOrigin", NetworkOrigin)
+
+	CreateMountSessionResponse_FileSystemId = CreateMountSessionResponse.AddMember("FileSystemId", _FileSystemId)
+
+	CreateMountSessionResponse_PreferredAvailabilityZoneId = CreateMountSessionResponse.AddMember("PreferredAvailabilityZoneId", _AvailabilityZoneId)
+
+	CreateMountSessionResponse_Endpoints = CreateMountSessionResponse.AddMember("Endpoints", _MountSessionEndpoints)
+
 	CreateMountTargetRequest_FileSystemId = CreateMountTargetRequest.AddMember("FileSystemId", _FileSystemId)
 
 	CreateMountTargetRequest_SubnetId = CreateMountTargetRequest.AddMember("SubnetId", _SubnetId)
@@ -2072,9 +2173,9 @@ func init() {
 
 	DescribeAccessPointsResponse_NextToken = DescribeAccessPointsResponse.AddMember("NextToken", _Token)
 
-	DescribeAccountPreferencesRequest_NextToken = DescribeAccountPreferencesRequest.AddMember("NextToken", _Token)
+	DescribeAccountPreferencesRequest_NextToken = DescribeAccountPreferencesRequest.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
 
-	DescribeAccountPreferencesRequest_MaxResults = DescribeAccountPreferencesRequest.AddMember("MaxResults", _MaxResults)
+	DescribeAccountPreferencesRequest_MaxResults = DescribeAccountPreferencesRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
 	DescribeAccountPreferencesResponse_ResourceIdPreference = DescribeAccountPreferencesResponse.AddMember("ResourceIdPreference", ResourceIdPreference)
 

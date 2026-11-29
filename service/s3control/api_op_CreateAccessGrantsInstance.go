@@ -49,13 +49,16 @@ type CreateAccessGrantsInstanceInput struct {
 	// This member is required.
 	AccountId *string
 
-	// If you would like to associate your S3 Access Grants instance with an Amazon
-	// Web Services IAM Identity Center instance, use this field to pass the Amazon
-	// Resource Name (ARN) of the Amazon Web Services IAM Identity Center instance that
-	// you are associating with your S3 Access Grants instance. An IAM Identity Center
-	// instance is your corporate identity directory that you added to the IAM Identity
-	// Center. You can use the [ListInstances]API operation to retrieve a list of your Identity
-	// Center instances and their ARNs.
+	// The Amazon Resource Name (ARN) of the Amazon Web Services IAM Identity Center
+	// instance that you are associating with your S3 Access Grants instance. Pass this
+	// field only if your IAM Identity Center instance uses the legacy experience. IAM
+	// Identity Center instances, including new ones, use the legacy experience until
+	// you turn on the simplified experience for trusted identity propagation.
+	// Instances that use the simplified experience don't need an association. Neither
+	// do users who sign in through IAM federation. An IAM Identity Center instance is
+	// your corporate identity directory that you added to the IAM Identity Center. You
+	// can use the [ListInstances]API operation to retrieve a list of your Identity Center instances
+	// and their ARNs.
 	//
 	// [ListInstances]: https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_ListInstances.html
 	IdentityCenterArn *string

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"metric":{"appId":"__AppId__","arn":"__Arn__","definition":{"filters":[{"field":"__Field__","operator":"EQUALS","values":["__Member__","__Member__"]},{"field":"__Field__","operator":"EQUALS","values":["__Member__","__Member__"]}],"function":"SUM","functionField":"__FunctionField__","groupBy":["__Member__","__Member__"],"period":"MONTHLY"},"description":"__Description__","eventType":"__EventType__","metricId":"__MetricId__","name":"__Name__","stage":"DRAFT","unitName":"__UnitName__"}}

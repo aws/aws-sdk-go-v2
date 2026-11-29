@@ -15,9 +15,13 @@ import (
 // returns the migration ID and its initial state, and you track progress with
 // GetTableMigration .
 //
-// The namespace must already exist, and a table with the specified name must not.
+// The namespace must already exist. If a table with the specified name already
+// exists, the request fails with a ConflictException . The request has no client
+// token. If a request times out, call ListTableMigrations to check whether the
+// migration started before you retry.
+//
 // The migration creates the table during planning and commits data to it as it
-// runs. Until you call CompleteTableMigration , you can read the table but you
+// runs. Until you call CompleteTableMigration , you can read the table, but you
 // can't write to it. If the migration fails or is cancelled, the table and the
 // data already committed to it remain.
 //
@@ -25,9 +29,8 @@ import (
 // compatibility and object compatibility reports to the bucket that you specify in
 // migrationOutput . If you set reviewMigrationPlan to true , the migration waits
 // in the pendingReview state so that you can review the reports, and continues
-// only when you call UpdateTableMigration with requestedState set to queued . If
-// you don't continue or cancel the migration within 30 days, the migration fails.
-// Otherwise it continues to migrate the data, and writes the object migration
+// only when you call UpdateTableMigration with requestedState set to queued .
+// Otherwise, it continues to migrate the data, and writes the object migration
 // report when the migration ends. If planning fails, the migration writes no
 // object migration report.
 //
@@ -38,7 +41,8 @@ import (
 //
 //   - You must have the iam:PassRole permission on the role that you specify in
 //     roleARN , with a condition that allows passing it to
-//     migration.s3tables.amazonaws.com . The associated resource is the table bucket.
+//     migration.s3tables.amazonaws.com . Set the iam:AssociatedResourceArn condition
+//     key to the table bucket ARN.
 //
 //   - If destinationTable specifies SSE-KMS encryption, you must have the
 //     kms:DescribeKey and kms:GenerateDataKey permissions on the KMS key. You must
@@ -100,10 +104,15 @@ type StartTableMigrationInput struct {
 	DataMigration *types.DataMigrationSettings
 
 	// Specifies whether the migration waits in the pendingReview state, so that you
-	// can review the compatibility reports before it migrates any data. If true , the
-	// migration continues when you call UpdateTableMigration with requestedState set
-	// to queued . If you don't continue or cancel the migration within 30 days, the
-	// migration fails. The default is false .
+	// can review the compatibility reports before it migrates any data. Valid values:
+	//
+	//   - true - The migration waits in pendingReview until you call
+	//   UpdateTableMigration with requestedState set to queued . If you don't continue
+	//   or cancel the migration within 30 days, the migration fails with internalError
+	//   .
+	//
+	//   - false - The migration continues without waiting for review. This is the
+	//   default.
 	ReviewMigrationPlan bool
 
 	noSmithyDocumentSerde

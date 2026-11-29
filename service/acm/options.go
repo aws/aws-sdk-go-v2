@@ -113,7 +113,8 @@ type Options struct {
 	// within your applications.
 	RuntimeEnvironment aws.RuntimeEnvironment
 
-	// The service type: ACM or ACM-ACME. Injected via @staticContextParams.
+	// The service type: ACM, ACM-ACME or ACM-INVENTORY. Injected via
+	// @staticContextParams.
 	ServiceType *string
 
 	// The client tracer provider.

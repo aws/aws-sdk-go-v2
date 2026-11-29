@@ -1,0 +1,5 @@
+POST /sse-connect-tgw-attachments
+
+Content-Type: application/json
+
+{"ClientToken":"__ClientToken__","DryRun":true,"SseConnectId":"__SseConnectId__","Tags":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}],"TransitGatewayArn":"__TransitGatewayArn__"}

@@ -48,6 +48,16 @@ var DeleteCertificate = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteCertificate",
 }, smithy.ShapeTypeOperation, 0)
 
+var DeleteMemberCertificate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "DeleteMemberCertificate",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteMemberCertificateAuthority = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "DeleteMemberCertificateAuthority",
+}, smithy.ShapeTypeOperation, 0)
+
 var DescribeAcmeAccount = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "DescribeAcmeAccount",
@@ -93,6 +103,16 @@ var GetCertificate = smithy.NewSchema(smithy.ShapeID{
 	Name:      "GetCertificate",
 }, smithy.ShapeTypeOperation, 0)
 
+var GetInventoryConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "GetInventoryConfiguration",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetInventoryInsights = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "GetInventoryInsights",
+}, smithy.ShapeTypeOperation, 0)
+
 var ImportCertificate = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "ImportCertificate",
@@ -128,6 +148,21 @@ var ListCertificates = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ListCertificates",
 }, smithy.ShapeTypeOperation, 0)
 
+var ListInventoryFindings = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "ListInventoryFindings",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListInventoryRelatedResources = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "ListInventoryRelatedResources",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListInventoryUsages = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "ListInventoryUsages",
+}, smithy.ShapeTypeOperation, 0)
+
 var ListTagsForCertificate = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "ListTagsForCertificate",
@@ -143,6 +178,11 @@ var PutAccountConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Name:      "PutAccountConfiguration",
 }, smithy.ShapeTypeOperation, 0)
 
+var PutInventoryConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PutInventoryConfiguration",
+}, smithy.ShapeTypeOperation, 0)
+
 var RemoveTagsFromCertificate = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "RemoveTagsFromCertificate",
@@ -153,6 +193,11 @@ var RenewCertificate = smithy.NewSchema(smithy.ShapeID{
 	Name:      "RenewCertificate",
 }, smithy.ShapeTypeOperation, 0)
 
+var RenewMemberCertificate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "RenewMemberCertificate",
+}, smithy.ShapeTypeOperation, 0)
+
 var RequestCertificate = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "RequestCertificate",
@@ -161,6 +206,11 @@ var RequestCertificate = smithy.NewSchema(smithy.ShapeID{
 var ResendValidationEmail = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "ResendValidationEmail",
+}, smithy.ShapeTypeOperation, 0)
+
+var RestoreMemberCertificateAuthority = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "RestoreMemberCertificateAuthority",
 }, smithy.ShapeTypeOperation, 0)
 
 var RevokeAcmeAccount = smithy.NewSchema(smithy.ShapeID{
@@ -178,9 +228,24 @@ var RevokeCertificate = smithy.NewSchema(smithy.ShapeID{
 	Name:      "RevokeCertificate",
 }, smithy.ShapeTypeOperation, 0)
 
+var RevokeMemberCertificate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "RevokeMemberCertificate",
+}, smithy.ShapeTypeOperation, 0)
+
+var RevokeMemberIssuedCertificate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "RevokeMemberIssuedCertificate",
+}, smithy.ShapeTypeOperation, 0)
+
 var SearchCertificates = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "SearchCertificates",
+}, smithy.ShapeTypeOperation, 0)
+
+var SearchInventory = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "SearchInventory",
 }, smithy.ShapeTypeOperation, 0)
 
 var TagResource = smithy.NewSchema(smithy.ShapeID{
@@ -208,6 +273,16 @@ var UpdateCertificateOptions = smithy.NewSchema(smithy.ShapeID{
 	Name:      "UpdateCertificateOptions",
 }, smithy.ShapeTypeOperation, 0)
 
+var UpdateMemberCertificateAuthority = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "UpdateMemberCertificateAuthority",
+}, smithy.ShapeTypeOperation, 0)
+
+var UpdateMemberCertificateOptions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "UpdateMemberCertificateOptions",
+}, smithy.ShapeTypeOperation, 0)
+
 var _CertificateManager = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "CertificateManager",
@@ -223,6 +298,77 @@ var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
 	&smithytraits.AWSQueryError{ErrorCode: "AccessDenied",
 		StatusCode: 403})
 var AccessDeniedException_Message *smithy.Schema
+
+var _AccountId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AccountId",
+}, smithy.ShapeTypeString, 0)
+
+var _AccountIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AccountIdList",
+}, smithy.ShapeTypeList, 1)
+var _AccountIdList_member *smithy.Schema
+
+var AccountScope = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AccountScope",
+}, smithy.ShapeTypeStructure, 3)
+var AccountScope_Mode *smithy.Schema
+
+var AccountScope_OrganizationalUnitIds *smithy.Schema
+
+var AccountScope_AccountIds *smithy.Schema
+
+var AccountScopeMode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AccountScopeMode",
+}, smithy.ShapeTypeEnum, 3)
+var AccountScopeMode_ALL_ACCOUNTS *smithy.Schema
+
+var AccountScopeMode_INCLUDE *smithy.Schema
+
+var AccountScopeMode_EXCLUDE *smithy.Schema
+
+var AcmCertificateArnMatch = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmCertificateArnMatch",
+}, smithy.ShapeTypeEnum, 2)
+var AcmCertificateArnMatch_CURRENT *smithy.Schema
+
+var AcmCertificateArnMatch_ANY *smithy.Schema
+
+var AcmCertificateArnPredicate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmCertificateArnPredicate",
+}, smithy.ShapeTypeStructure, 2)
+var AcmCertificateArnPredicate_Value *smithy.Schema
+
+var AcmCertificateArnPredicate_Match *smithy.Schema
+
+var AcmCertificateExport = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmCertificateExport",
+}, smithy.ShapeTypeEnum, 2)
+var AcmCertificateExport_ENABLED *smithy.Schema
+
+var AcmCertificateExport_DISABLED *smithy.Schema
+
+var AcmCertificateKeyPairOrigin = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmCertificateKeyPairOrigin",
+}, smithy.ShapeTypeEnum, 3)
+var AcmCertificateKeyPairOrigin_AWS_MANAGED *smithy.Schema
+
+var AcmCertificateKeyPairOrigin_ACME *smithy.Schema
+
+var AcmCertificateKeyPairOrigin_CUSTOMER_PROVIDED *smithy.Schema
+
+var AcmCertificateManagedBy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmCertificateManagedBy",
+}, smithy.ShapeTypeEnum, 1)
+var AcmCertificateManagedBy_CLOUDFRONT *smithy.Schema
 
 var AcmCertificateMetadata = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -291,6 +437,42 @@ var AcmCertificateMetadataFilter_AcmeEndpointArn *smithy.Schema
 var AcmCertificateMetadataFilter_AcmeAccountId *smithy.Schema
 
 var AcmCertificateMetadataFilter_RootHierarchyType *smithy.Schema
+
+var AcmCertificateOptions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmCertificateOptions",
+}, smithy.ShapeTypeStructure, 2)
+var AcmCertificateOptions_Export *smithy.Schema
+
+var AcmCertificateOptions_ValidationMethod *smithy.Schema
+
+var AcmCertificateStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmCertificateStatus",
+}, smithy.ShapeTypeEnum, 7)
+var AcmCertificateStatus_PENDING_VALIDATION *smithy.Schema
+
+var AcmCertificateStatus_ISSUED *smithy.Schema
+
+var AcmCertificateStatus_INACTIVE *smithy.Schema
+
+var AcmCertificateStatus_EXPIRED *smithy.Schema
+
+var AcmCertificateStatus_VALIDATION_TIMED_OUT *smithy.Schema
+
+var AcmCertificateStatus_REVOKED *smithy.Schema
+
+var AcmCertificateStatus_FAILED *smithy.Schema
+
+var AcmCertificateType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmCertificateType",
+}, smithy.ShapeTypeEnum, 3)
+var AcmCertificateType_IMPORTED *smithy.Schema
+
+var AcmCertificateType_AMAZON_ISSUED *smithy.Schema
+
+var AcmCertificateType_PRIVATE *smithy.Schema
 
 var AcmeAccount = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -570,6 +752,258 @@ var AcmeExternalAccountBindingSummary_CreatedAt *smithy.Schema
 
 var AcmeExternalAccountBindingSummary_UpdatedAt *smithy.Schema
 
+var AcmFailureReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmFailureReason",
+}, smithy.ShapeTypeEnum, 17)
+var AcmFailureReason_NO_AVAILABLE_CONTACTS *smithy.Schema
+
+var AcmFailureReason_ADDITIONAL_VERIFICATION_REQUIRED *smithy.Schema
+
+var AcmFailureReason_DOMAIN_NOT_ALLOWED *smithy.Schema
+
+var AcmFailureReason_INVALID_PUBLIC_DOMAIN *smithy.Schema
+
+var AcmFailureReason_DOMAIN_VALIDATION_DENIED *smithy.Schema
+
+var AcmFailureReason_CAA_ERROR *smithy.Schema
+
+var AcmFailureReason_PCA_LIMIT_EXCEEDED *smithy.Schema
+
+var AcmFailureReason_PCA_INVALID_ARN *smithy.Schema
+
+var AcmFailureReason_PCA_INVALID_STATE *smithy.Schema
+
+var AcmFailureReason_PCA_REQUEST_FAILED *smithy.Schema
+
+var AcmFailureReason_PCA_NAME_CONSTRAINTS_VALIDATION *smithy.Schema
+
+var AcmFailureReason_PCA_RESOURCE_NOT_FOUND *smithy.Schema
+
+var AcmFailureReason_PCA_INVALID_ARGS *smithy.Schema
+
+var AcmFailureReason_PCA_INVALID_DURATION *smithy.Schema
+
+var AcmFailureReason_PCA_ACCESS_DENIED *smithy.Schema
+
+var AcmFailureReason_SLR_NOT_FOUND *smithy.Schema
+
+var AcmFailureReason_OTHER *smithy.Schema
+
+var AcmMetadataCertificate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmMetadataCertificate",
+}, smithy.ShapeTypeStructure, 21)
+var AcmMetadataCertificate_UpdatedAt *smithy.Schema
+
+var AcmMetadataCertificate_DomainName *smithy.Schema
+
+var AcmMetadataCertificate_Serial *smithy.Schema
+
+var AcmMetadataCertificate_NotAfter *smithy.Schema
+
+var AcmMetadataCertificate_Status *smithy.Schema
+
+var AcmMetadataCertificate_Type *smithy.Schema
+
+var AcmMetadataCertificate_InUseByCount *smithy.Schema
+
+var AcmMetadataCertificate_RenewalEligibility *smithy.Schema
+
+var AcmMetadataCertificate_RenewalSummary *smithy.Schema
+
+var AcmMetadataCertificate_Options *smithy.Schema
+
+var AcmMetadataCertificate_UpdateSummary *smithy.Schema
+
+var AcmMetadataCertificate_CertificateKeyPairOrigin *smithy.Schema
+
+var AcmMetadataCertificate_ManagedBy *smithy.Schema
+
+var AcmMetadataCertificate_CreatedAt *smithy.Schema
+
+var AcmMetadataCertificate_IssuedAt *smithy.Schema
+
+var AcmMetadataCertificate_ImportedAt *smithy.Schema
+
+var AcmMetadataCertificate_RevokedAt *smithy.Schema
+
+var AcmMetadataCertificate_RevocationReason *smithy.Schema
+
+var AcmMetadataCertificate_CertificateAuthorityArn *smithy.Schema
+
+var AcmMetadataCertificate_AcmeEndpointArn *smithy.Schema
+
+var AcmMetadataCertificate_AcmeAccountId *smithy.Schema
+
+var AcmMetadataCertificateExport = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmMetadataCertificateExport",
+}, smithy.ShapeTypeEnum, 2)
+var AcmMetadataCertificateExport_ENABLED *smithy.Schema
+
+var AcmMetadataCertificateExport_DISABLED *smithy.Schema
+
+var AcmMetadataCertificateOptions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmMetadataCertificateOptions",
+}, smithy.ShapeTypeStructure, 2)
+var AcmMetadataCertificateOptions_Export *smithy.Schema
+
+var AcmMetadataCertificateOptions_ValidationMethod *smithy.Schema
+
+var AcmMetadataRevocationReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmMetadataRevocationReason",
+}, smithy.ShapeTypeEnum, 11)
+var AcmMetadataRevocationReason_UNSPECIFIED *smithy.Schema
+
+var AcmMetadataRevocationReason_KEY_COMPROMISE *smithy.Schema
+
+var AcmMetadataRevocationReason_CA_COMPROMISE *smithy.Schema
+
+var AcmMetadataRevocationReason_AFFILIATION_CHANGED *smithy.Schema
+
+var AcmMetadataRevocationReason_SUPERCEDED *smithy.Schema
+
+var AcmMetadataRevocationReason_SUPERSEDED *smithy.Schema
+
+var AcmMetadataRevocationReason_CESSATION_OF_OPERATION *smithy.Schema
+
+var AcmMetadataRevocationReason_CERTIFICATE_HOLD *smithy.Schema
+
+var AcmMetadataRevocationReason_REMOVE_FROM_CRL *smithy.Schema
+
+var AcmMetadataRevocationReason_PRIVILEGE_WITHDRAWN *smithy.Schema
+
+var AcmMetadataRevocationReason_A_A_COMPROMISE *smithy.Schema
+
+var AcmMetadataValidationMethod = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmMetadataValidationMethod",
+}, smithy.ShapeTypeEnum, 3)
+var AcmMetadataValidationMethod_EMAIL *smithy.Schema
+
+var AcmMetadataValidationMethod_DNS *smithy.Schema
+
+var AcmMetadataValidationMethod_HTTP *smithy.Schema
+
+var AcmRenewalEligibility = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmRenewalEligibility",
+}, smithy.ShapeTypeEnum, 2)
+var AcmRenewalEligibility_ELIGIBLE *smithy.Schema
+
+var AcmRenewalEligibility_INELIGIBLE *smithy.Schema
+
+var AcmRenewalStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmRenewalStatus",
+}, smithy.ShapeTypeEnum, 4)
+var AcmRenewalStatus_PENDING_AUTO_RENEWAL *smithy.Schema
+
+var AcmRenewalStatus_PENDING_VALIDATION *smithy.Schema
+
+var AcmRenewalStatus_SUCCESS *smithy.Schema
+
+var AcmRenewalStatus_FAILED *smithy.Schema
+
+var AcmRenewalSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmRenewalSummary",
+}, smithy.ShapeTypeStructure, 3)
+var AcmRenewalSummary_RenewalStatus *smithy.Schema
+
+var AcmRenewalSummary_RenewalStatusReason *smithy.Schema
+
+var AcmRenewalSummary_UpdatedAt *smithy.Schema
+
+var AcmRevocationReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmRevocationReason",
+}, smithy.ShapeTypeEnum, 11)
+var AcmRevocationReason_UNSPECIFIED *smithy.Schema
+
+var AcmRevocationReason_KEY_COMPROMISE *smithy.Schema
+
+var AcmRevocationReason_CA_COMPROMISE *smithy.Schema
+
+var AcmRevocationReason_AFFILIATION_CHANGED *smithy.Schema
+
+var AcmRevocationReason_SUPERCEDED *smithy.Schema
+
+var AcmRevocationReason_SUPERSEDED *smithy.Schema
+
+var AcmRevocationReason_CESSATION_OF_OPERATION *smithy.Schema
+
+var AcmRevocationReason_CERTIFICATE_HOLD *smithy.Schema
+
+var AcmRevocationReason_REMOVE_FROM_CRL *smithy.Schema
+
+var AcmRevocationReason_PRIVILEGE_WITHDRAWN *smithy.Schema
+
+var AcmRevocationReason_A_A_COMPROMISE *smithy.Schema
+
+var AcmUpdateStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmUpdateStatus",
+}, smithy.ShapeTypeEnum, 3)
+var AcmUpdateStatus_PENDING_DOMAIN_VALIDATION *smithy.Schema
+
+var AcmUpdateStatus_SUCCESS *smithy.Schema
+
+var AcmUpdateStatus_FAILED *smithy.Schema
+
+var AcmUpdateSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmUpdateSummary",
+}, smithy.ShapeTypeStructure, 4)
+var AcmUpdateSummary_Status *smithy.Schema
+
+var AcmUpdateSummary_Type *smithy.Schema
+
+var AcmUpdateSummary_RequestedAt *smithy.Schema
+
+var AcmUpdateSummary_UpdatedAt *smithy.Schema
+
+var AcmUpdateType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmUpdateType",
+}, smithy.ShapeTypeEnum, 1)
+var AcmUpdateType_DOMAIN_VALIDATION_METHOD *smithy.Schema
+
+var AcmValidationMethod = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AcmValidationMethod",
+}, smithy.ShapeTypeEnum, 3)
+var AcmValidationMethod_EMAIL *smithy.Schema
+
+var AcmValidationMethod_DNS *smithy.Schema
+
+var AcmValidationMethod_HTTP *smithy.Schema
+
+var AgentAutomationDetail = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AgentAutomationDetail",
+}, smithy.ShapeTypeStructure, 1)
+var AgentAutomationDetail_CertificateArn *smithy.Schema
+
+var AgentDiscoveryDetail = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AgentDiscoveryDetail",
+}, smithy.ShapeTypeStructure, 2)
+var AgentDiscoveryDetail_Port *smithy.Schema
+
+var AgentDiscoveryDetail_ServerName *smithy.Schema
+
+var AgentUsageDetail = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "AgentUsageDetail",
+}, smithy.ShapeTypeUnion, 2)
+var AgentUsageDetail_Discovery *smithy.Schema
+
+var AgentUsageDetail_Automation *smithy.Schema
+
 var _Arn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "Arn",
@@ -717,6 +1151,26 @@ var _CertificateFilterStatementList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _CertificateFilterStatementList_member *smithy.Schema
 
+var CertificateHealthSeverity = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "CertificateHealthSeverity",
+}, smithy.ShapeTypeEnum, 8)
+var CertificateHealthSeverity_CRITICAL *smithy.Schema
+
+var CertificateHealthSeverity_HIGH *smithy.Schema
+
+var CertificateHealthSeverity_MEDIUM *smithy.Schema
+
+var CertificateHealthSeverity_LOW *smithy.Schema
+
+var CertificateHealthSeverity_INFORMATIONAL *smithy.Schema
+
+var CertificateHealthSeverity_HEALTHY *smithy.Schema
+
+var CertificateHealthSeverity_NOT_APPLICABLE *smithy.Schema
+
+var CertificateHealthSeverity_NOT_EVALUATED *smithy.Schema
+
 var CertificateKeyPairOrigin = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "CertificateKeyPairOrigin",
@@ -770,6 +1224,11 @@ var _CertificateSearchResultList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CertificateSearchResultList",
 }, smithy.ShapeTypeList, 1)
 var _CertificateSearchResultList_member *smithy.Schema
+
+var _CertificateSerialNumber = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "CertificateSerialNumber",
+}, smithy.ShapeTypeString, 0)
 
 var CertificateStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -905,6 +1364,11 @@ var _ContactList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
 var _ContactList_member *smithy.Schema
 
+var _ContentHashIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "ContentHashIdentifier",
+}, smithy.ShapeTypeString, 0)
+
 var _CoralAvailabilityThrottledResource = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "CoralAvailabilityThrottledResource",
@@ -1009,6 +1473,16 @@ var _DomainList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _DomainList_member *smithy.Schema
 
+var DomainMatch = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "DomainMatch",
+}, smithy.ShapeTypeEnum, 3)
+var DomainMatch_EQUALS *smithy.Schema
+
+var DomainMatch_IN_DOMAIN *smithy.Schema
+
+var DomainMatch_CONTAINS *smithy.Schema
+
 var _DomainName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "DomainName",
@@ -1018,6 +1492,14 @@ var _DomainNameString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "DomainNameString",
 }, smithy.ShapeTypeString, 0)
+
+var DomainPredicate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "DomainPredicate",
+}, smithy.ShapeTypeStructure, 2)
+var DomainPredicate_Value *smithy.Schema
+
+var DomainPredicate_Match *smithy.Schema
 
 var DomainScope = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -1250,6 +1732,74 @@ var _FilterString = smithy.NewSchema(smithy.ShapeID{
 	Name:      "FilterString",
 }, smithy.ShapeTypeString, 0)
 
+var _FindingCount = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "FindingCount",
+}, smithy.ShapeTypeLong, 0)
+
+var FindingCounts = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "FindingCounts",
+}, smithy.ShapeTypeStructure, 5)
+var FindingCounts_Critical *smithy.Schema
+
+var FindingCounts_High *smithy.Schema
+
+var FindingCounts_Medium *smithy.Schema
+
+var FindingCounts_Low *smithy.Schema
+
+var FindingCounts_Informational *smithy.Schema
+
+var _FindingId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "FindingId",
+}, smithy.ShapeTypeString, 0)
+
+var FindingReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "FindingReason",
+}, smithy.ShapeTypeEnum, 3)
+var FindingReason_USAGE_NOT_OBSERVABLE *smithy.Schema
+
+var FindingReason_EXPIRED_NOT_IN_USE *smithy.Schema
+
+var FindingReason_NOT_IN_USE *smithy.Schema
+
+var FindingRuleId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "FindingRuleId",
+}, smithy.ShapeTypeEnum, 5)
+var FindingRuleId_NO_VALID_CERTIFICATE *smithy.Schema
+
+var FindingRuleId_ACM_RENEWAL_OVERDUE *smithy.Schema
+
+var FindingRuleId_EXPIRING_SOON *smithy.Schema
+
+var FindingRuleId_NO_USAGE_EVIDENCE *smithy.Schema
+
+var FindingRuleId_EXPIRED_CERTIFICATE_IN_USE *smithy.Schema
+
+var FindingScope = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "FindingScope",
+}, smithy.ShapeTypeUnion, 1)
+var FindingScope_Series *smithy.Schema
+
+var FindingSeverity = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "FindingSeverity",
+}, smithy.ShapeTypeEnum, 5)
+var FindingSeverity_CRITICAL *smithy.Schema
+
+var FindingSeverity_HIGH *smithy.Schema
+
+var FindingSeverity_MEDIUM *smithy.Schema
+
+var FindingSeverity_LOW *smithy.Schema
+
+var FindingSeverity_INFORMATIONAL *smithy.Schema
+
 var GeneralName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "GeneralName",
@@ -1291,6 +1841,12 @@ var _IdempotencyToken = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "IdempotencyToken",
 }, smithy.ShapeTypeString, 0)
+
+var _IdentityIdentifierList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "IdentityIdentifierList",
+}, smithy.ShapeTypeList, 1)
+var _IdentityIdentifierList_member *smithy.Schema
 
 var InternalServerException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -1340,6 +1896,602 @@ var InvalidTagException = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
 var InvalidTagException_message *smithy.Schema
 
+var _InventoryAccountId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryAccountId",
+}, smithy.ShapeTypeString, 0)
+
+var _InventoryAcmCertificateArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryAcmCertificateArn",
+}, smithy.ShapeTypeString, 0)
+
+var _InventoryAcmeAccountId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryAcmeAccountId",
+}, smithy.ShapeTypeString, 0)
+
+var _InventoryAcmeEndpointArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryAcmeEndpointArn",
+}, smithy.ShapeTypeString, 0)
+
+var InventoryAggregate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryAggregate",
+}, smithy.ShapeTypeEnum, 6)
+var InventoryAggregate_EXPIRY_WINDOW *smithy.Schema
+
+var InventoryAggregate_ISSUANCE_TYPE *smithy.Schema
+
+var InventoryAggregate_REGION *smithy.Schema
+
+var InventoryAggregate_IN_USE *smithy.Schema
+
+var InventoryAggregate_KEY_ALGORITHM *smithy.Schema
+
+var InventoryAggregate_HIGHEST_FINDING_SEVERITY *smithy.Schema
+
+var InventoryAggregateGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryAggregateGroup",
+}, smithy.ShapeTypeStructure, 4)
+var InventoryAggregateGroup_Value *smithy.Schema
+
+var InventoryAggregateGroup_Count *smithy.Schema
+
+var InventoryAggregateGroup_MinDays *smithy.Schema
+
+var InventoryAggregateGroup_MaxDays *smithy.Schema
+
+var _InventoryAggregateGroupList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryAggregateGroupList",
+}, smithy.ShapeTypeList, 1)
+var _InventoryAggregateGroupList_member *smithy.Schema
+
+var InventoryAggregateRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryAggregateRequest",
+}, smithy.ShapeTypeUnion, 6)
+var InventoryAggregateRequest_ExpiryWindow *smithy.Schema
+
+var InventoryAggregateRequest_IssuanceType *smithy.Schema
+
+var InventoryAggregateRequest_Region *smithy.Schema
+
+var InventoryAggregateRequest_InUse *smithy.Schema
+
+var InventoryAggregateRequest_KeyAlgorithm *smithy.Schema
+
+var InventoryAggregateRequest_HighestFindingSeverity *smithy.Schema
+
+var _InventoryAggregateRequestList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryAggregateRequestList",
+}, smithy.ShapeTypeList, 1)
+var _InventoryAggregateRequestList_member *smithy.Schema
+
+var InventoryAggregateResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryAggregateResult",
+}, smithy.ShapeTypeStructure, 6)
+var InventoryAggregateResult_Aggregate *smithy.Schema
+
+var InventoryAggregateResult_Status *smithy.Schema
+
+var InventoryAggregateResult_UpdatedAt *smithy.Schema
+
+var InventoryAggregateResult_Groups *smithy.Schema
+
+var InventoryAggregateResult_OtherCount *smithy.Schema
+
+var InventoryAggregateResult_CertificateTypeGroups *smithy.Schema
+
+var _InventoryAggregateResultList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryAggregateResultList",
+}, smithy.ShapeTypeList, 1)
+var _InventoryAggregateResultList_member *smithy.Schema
+
+var InventoryAggregateStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryAggregateStatus",
+}, smithy.ShapeTypeEnum, 2)
+var InventoryAggregateStatus_COMPLETE *smithy.Schema
+
+var InventoryAggregateStatus_FAILED *smithy.Schema
+
+var InventoryAssociationStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryAssociationStatus",
+}, smithy.ShapeTypeEnum, 2)
+var InventoryAssociationStatus_CURRENT *smithy.Schema
+
+var InventoryAssociationStatus_REPLACED *smithy.Schema
+
+var _InventoryBoolean = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryBoolean",
+}, smithy.ShapeTypeBoolean, 0)
+
+var InventoryCertificate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryCertificate",
+}, smithy.ShapeTypeStructure, 9)
+var InventoryCertificate_Identifier *smithy.Schema
+
+var InventoryCertificate_MaterialType *smithy.Schema
+
+var InventoryCertificate_Validity *smithy.Schema
+
+var InventoryCertificate_Identity *smithy.Schema
+
+var InventoryCertificate_UsageCount *smithy.Schema
+
+var InventoryCertificate_FindingCounts *smithy.Schema
+
+var InventoryCertificate_X509Details *smithy.Schema
+
+var InventoryCertificate_HighestFindingSeverity *smithy.Schema
+
+var InventoryCertificate_RelatedResourceCount *smithy.Schema
+
+var _InventoryCertificateAuthorityArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryCertificateAuthorityArn",
+}, smithy.ShapeTypeString, 0)
+
+var InventoryCertificateIdentity = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryCertificateIdentity",
+}, smithy.ShapeTypeStructure, 3)
+var InventoryCertificateIdentity_Subject *smithy.Schema
+
+var InventoryCertificateIdentity_Identifiers *smithy.Schema
+
+var InventoryCertificateIdentity_HasAdditionalIdentifiers *smithy.Schema
+
+var _InventoryCertificateList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryCertificateList",
+}, smithy.ShapeTypeList, 1)
+var _InventoryCertificateList_member *smithy.Schema
+
+var InventoryCertificateType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryCertificateType",
+}, smithy.ShapeTypeEnum, 5)
+var InventoryCertificateType_PUBLIC_TLS *smithy.Schema
+
+var InventoryCertificateType_PRIVATE_TLS *smithy.Schema
+
+var InventoryCertificateType_ACME *smithy.Schema
+
+var InventoryCertificateType_IMPORTED *smithy.Schema
+
+var InventoryCertificateType_OTHER *smithy.Schema
+
+var InventoryCertificateTypeGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryCertificateTypeGroup",
+}, smithy.ShapeTypeStructure, 3)
+var InventoryCertificateTypeGroup_CertificateType *smithy.Schema
+
+var InventoryCertificateTypeGroup_CertificateCount *smithy.Schema
+
+var InventoryCertificateTypeGroup_Groups *smithy.Schema
+
+var _InventoryCertificateTypeGroupList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryCertificateTypeGroupList",
+}, smithy.ShapeTypeList, 1)
+var _InventoryCertificateTypeGroupList_member *smithy.Schema
+
+var InventoryConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryConfiguration",
+}, smithy.ShapeTypeStructure, 11)
+var InventoryConfiguration_RegionalScope *smithy.Schema
+
+var InventoryConfiguration_AccountScope *smithy.Schema
+
+var InventoryConfiguration_DataRetentionDays *smithy.Schema
+
+var InventoryConfiguration_Status *smithy.Schema
+
+var InventoryConfiguration_ProvisioningStatus *smithy.Schema
+
+var InventoryConfiguration_ProvisioningStatusReason *smithy.Schema
+
+var InventoryConfiguration_HomeRegion *smithy.Schema
+
+var InventoryConfiguration_LifecycleManagement *smithy.Schema
+
+var InventoryConfiguration_ExpiryNotification *smithy.Schema
+
+var InventoryConfiguration_LastDeliveryStatus *smithy.Schema
+
+var InventoryConfiguration_InventoryTierConfiguration *smithy.Schema
+
+var _InventoryDomainName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryDomainName",
+}, smithy.ShapeTypeString, 0)
+
+var InventoryExpiryNotification = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryExpiryNotification",
+}, smithy.ShapeTypeStructure, 5)
+var InventoryExpiryNotification_Enabled *smithy.Schema
+
+var InventoryExpiryNotification_Channel *smithy.Schema
+
+var InventoryExpiryNotification_TopicArn *smithy.Schema
+
+var InventoryExpiryNotification_LeadTimeDays *smithy.Schema
+
+var InventoryExpiryNotification_Frequency *smithy.Schema
+
+var InventoryExpiryWindowOptions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryExpiryWindowOptions",
+}, smithy.ShapeTypeStructure, 0)
+
+var InventoryFilterPredicate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryFilterPredicate",
+}, smithy.ShapeTypeUnion, 17)
+var InventoryFilterPredicate_Identifier *smithy.Schema
+
+var InventoryFilterPredicate_MaterialType *smithy.Schema
+
+var InventoryFilterPredicate_AccountId *smithy.Schema
+
+var InventoryFilterPredicate_Region *smithy.Schema
+
+var InventoryFilterPredicate_IssuanceType *smithy.Schema
+
+var InventoryFilterPredicate_KeyAlgorithm *smithy.Schema
+
+var InventoryFilterPredicate_UsageStatus *smithy.Schema
+
+var InventoryFilterPredicate_Issuer *smithy.Schema
+
+var InventoryFilterPredicate_Domain *smithy.Schema
+
+var InventoryFilterPredicate_NotAfter *smithy.Schema
+
+var InventoryFilterPredicate_RelatedResourceType *smithy.Schema
+
+var InventoryFilterPredicate_HighestFindingSeverity *smithy.Schema
+
+var InventoryFilterPredicate_AcmCertificateArn *smithy.Schema
+
+var InventoryFilterPredicate_PcaCertificateArn *smithy.Schema
+
+var InventoryFilterPredicate_PcaCertificateAuthorityArn *smithy.Schema
+
+var InventoryFilterPredicate_IssuerWords *smithy.Schema
+
+var InventoryFilterPredicate_SignatureAlgorithm *smithy.Schema
+
+var InventoryFilterStatement = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryFilterStatement",
+}, smithy.ShapeTypeUnion, 4)
+var InventoryFilterStatement_And *smithy.Schema
+
+var InventoryFilterStatement_Or *smithy.Schema
+
+var InventoryFilterStatement_Not *smithy.Schema
+
+var InventoryFilterStatement_Filter *smithy.Schema
+
+var _InventoryFilterStatementList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryFilterStatementList",
+}, smithy.ShapeTypeList, 1)
+var _InventoryFilterStatementList_member *smithy.Schema
+
+var InventoryFinding = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryFinding",
+}, smithy.ShapeTypeStructure, 10)
+var InventoryFinding_FindingId *smithy.Schema
+
+var InventoryFinding_CertificateIdentifier *smithy.Schema
+
+var InventoryFinding_RuleId *smithy.Schema
+
+var InventoryFinding_Severity *smithy.Schema
+
+var InventoryFinding_Scope *smithy.Schema
+
+var InventoryFinding_Reason *smithy.Schema
+
+var InventoryFinding_Expected *smithy.Schema
+
+var InventoryFinding_Actual *smithy.Schema
+
+var InventoryFinding_Remediation *smithy.Schema
+
+var InventoryFinding_EvaluatedAt *smithy.Schema
+
+var _InventoryFindingList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryFindingList",
+}, smithy.ShapeTypeList, 1)
+var _InventoryFindingList_member *smithy.Schema
+
+var InventoryHighestFindingSeverityGroupBy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryHighestFindingSeverityGroupBy",
+}, smithy.ShapeTypeEnum, 1)
+var InventoryHighestFindingSeverityGroupBy_CERTIFICATE_TYPE *smithy.Schema
+
+var InventoryHighestFindingSeverityOptions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryHighestFindingSeverityOptions",
+}, smithy.ShapeTypeStructure, 1)
+var InventoryHighestFindingSeverityOptions_GroupBy *smithy.Schema
+
+var InventoryInUseOptions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryInUseOptions",
+}, smithy.ShapeTypeStructure, 0)
+
+var InventoryIssuanceTypeOptions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryIssuanceTypeOptions",
+}, smithy.ShapeTypeStructure, 0)
+
+var _InventoryIssuerDn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryIssuerDn",
+}, smithy.ShapeTypeString, 0)
+
+var InventoryKeyAlgorithm = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryKeyAlgorithm",
+}, smithy.ShapeTypeEnum, 10)
+var InventoryKeyAlgorithm_RSA_1024 *smithy.Schema
+
+var InventoryKeyAlgorithm_RSA_2048 *smithy.Schema
+
+var InventoryKeyAlgorithm_RSA_3072 *smithy.Schema
+
+var InventoryKeyAlgorithm_RSA_4096 *smithy.Schema
+
+var InventoryKeyAlgorithm_EC_PRIME256V1 *smithy.Schema
+
+var InventoryKeyAlgorithm_EC_SECP384R1 *smithy.Schema
+
+var InventoryKeyAlgorithm_EC_SECP521R1 *smithy.Schema
+
+var InventoryKeyAlgorithm_ED25519 *smithy.Schema
+
+var InventoryKeyAlgorithm_ED448 *smithy.Schema
+
+var InventoryKeyAlgorithm_OTHER *smithy.Schema
+
+var InventoryKeyAlgorithmOptions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryKeyAlgorithmOptions",
+}, smithy.ShapeTypeStructure, 0)
+
+var InventoryNotificationChannel = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryNotificationChannel",
+}, smithy.ShapeTypeEnum, 1)
+var InventoryNotificationChannel_SNS *smithy.Schema
+
+var InventoryNotificationDeliveryStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryNotificationDeliveryStatus",
+}, smithy.ShapeTypeStructure, 3)
+var InventoryNotificationDeliveryStatus_Status *smithy.Schema
+
+var InventoryNotificationDeliveryStatus_UpdatedAt *smithy.Schema
+
+var InventoryNotificationDeliveryStatus_Message *smithy.Schema
+
+var InventoryNotificationDeliveryStatusCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryNotificationDeliveryStatusCode",
+}, smithy.ShapeTypeEnum, 5)
+var InventoryNotificationDeliveryStatusCode_PENDING_VERIFICATION *smithy.Schema
+
+var InventoryNotificationDeliveryStatusCode_VERIFIED *smithy.Schema
+
+var InventoryNotificationDeliveryStatusCode_VERIFICATION_FAILED *smithy.Schema
+
+var InventoryNotificationDeliveryStatusCode_DELIVERED *smithy.Schema
+
+var InventoryNotificationDeliveryStatusCode_DELIVERY_FAILED *smithy.Schema
+
+var InventoryNotificationFrequency = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryNotificationFrequency",
+}, smithy.ShapeTypeEnum, 3)
+var InventoryNotificationFrequency_ONCE *smithy.Schema
+
+var InventoryNotificationFrequency_DAILY *smithy.Schema
+
+var InventoryNotificationFrequency_WEEKLY *smithy.Schema
+
+var _InventoryNotificationTopicArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryNotificationTopicArn",
+}, smithy.ShapeTypeString, 0)
+
+var _InventoryRegion = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryRegion",
+}, smithy.ShapeTypeString, 0)
+
+var InventoryRegionOptions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryRegionOptions",
+}, smithy.ShapeTypeStructure, 0)
+
+var InventoryRelatedResource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryRelatedResource",
+}, smithy.ShapeTypeStructure, 5)
+var InventoryRelatedResource_ResourceType *smithy.Schema
+
+var InventoryRelatedResource_ResourceArn *smithy.Schema
+
+var InventoryRelatedResource_IssuanceType *smithy.Schema
+
+var InventoryRelatedResource_AssociationStatus *smithy.Schema
+
+var InventoryRelatedResource_Metadata *smithy.Schema
+
+var _InventoryRelatedResourceList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryRelatedResourceList",
+}, smithy.ShapeTypeList, 1)
+var _InventoryRelatedResourceList_member *smithy.Schema
+
+var InventoryRelatedResourceMetadata = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryRelatedResourceMetadata",
+}, smithy.ShapeTypeUnion, 2)
+var InventoryRelatedResourceMetadata_AcmCertificate *smithy.Schema
+
+var InventoryRelatedResourceMetadata_PcaCertificateAuthority *smithy.Schema
+
+var _InventorySignatureAlgorithm = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventorySignatureAlgorithm",
+}, smithy.ShapeTypeString, 0)
+
+var InventorySortOrder = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventorySortOrder",
+}, smithy.ShapeTypeEnum, 2)
+var InventorySortOrder_ASCENDING *smithy.Schema
+
+var InventorySortOrder_DESCENDING *smithy.Schema
+
+var InventoryStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryStatus",
+}, smithy.ShapeTypeEnum, 2)
+var InventoryStatus_ENABLED *smithy.Schema
+
+var InventoryStatus_DISABLED *smithy.Schema
+
+var InventoryTier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryTier",
+}, smithy.ShapeTypeEnum, 2)
+var InventoryTier_ESSENTIALS *smithy.Schema
+
+var InventoryTier_PRO *smithy.Schema
+
+var InventoryTierConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryTierConfiguration",
+}, smithy.ShapeTypeStructure, 3)
+var InventoryTierConfiguration_Tier *smithy.Schema
+
+var InventoryTierConfiguration_Status *smithy.Schema
+
+var InventoryTierConfiguration_ScheduledChange *smithy.Schema
+
+var InventoryTierScheduledChange = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryTierScheduledChange",
+}, smithy.ShapeTypeStructure, 2)
+var InventoryTierScheduledChange_Tier *smithy.Schema
+
+var InventoryTierScheduledChange_EffectiveAt *smithy.Schema
+
+var InventoryTierStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryTierStatus",
+}, smithy.ShapeTypeEnum, 2)
+var InventoryTierStatus_PENDING *smithy.Schema
+
+var InventoryTierStatus_ACTIVE *smithy.Schema
+
+var InventoryTimeRange = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryTimeRange",
+}, smithy.ShapeTypeStructure, 2)
+var InventoryTimeRange_After *smithy.Schema
+
+var InventoryTimeRange_Before *smithy.Schema
+
+var InventoryUsage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryUsage",
+}, smithy.ShapeTypeStructure, 6)
+var InventoryUsage_CertificateIdentifier *smithy.Schema
+
+var InventoryUsage_Target *smithy.Schema
+
+var InventoryUsage_LastObservedAt *smithy.Schema
+
+var InventoryUsage_AccountId *smithy.Schema
+
+var InventoryUsage_Region *smithy.Schema
+
+var InventoryUsage_AgentReported *smithy.Schema
+
+var _InventoryUsageList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryUsageList",
+}, smithy.ShapeTypeList, 1)
+var _InventoryUsageList_member *smithy.Schema
+
+var InventoryUsageStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryUsageStatus",
+}, smithy.ShapeTypeEnum, 2)
+var InventoryUsageStatus_IN_USE *smithy.Schema
+
+var InventoryUsageStatus_NOT_IN_USE *smithy.Schema
+
+var InventoryX509Details = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "InventoryX509Details",
+}, smithy.ShapeTypeStructure, 9)
+var InventoryX509Details_Issuer *smithy.Schema
+
+var InventoryX509Details_SerialNumber *smithy.Schema
+
+var InventoryX509Details_NotBefore *smithy.Schema
+
+var InventoryX509Details_NotAfter *smithy.Schema
+
+var InventoryX509Details_SubjectAlternativeNames *smithy.Schema
+
+var InventoryX509Details_KeyAlgorithm *smithy.Schema
+
+var InventoryX509Details_IssuanceType *smithy.Schema
+
+var InventoryX509Details_SignatureAlgorithm *smithy.Schema
+
+var InventoryX509Details_KeySizeBits *smithy.Schema
+
+var IssuanceType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "IssuanceType",
+}, smithy.ShapeTypeEnum, 5)
+var IssuanceType_AMAZON_ISSUED *smithy.Schema
+
+var IssuanceType_PRIVATE_CA_ISSUED *smithy.Schema
+
+var IssuanceType_IMPORTED *smithy.Schema
+
+var IssuanceType_EXTERNAL *smithy.Schema
+
+var IssuanceType_PRIVATE_CA_DIRECT *smithy.Schema
+
 var KeyAlgorithm = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "KeyAlgorithm",
@@ -1363,6 +2515,11 @@ var _KeyAlgorithmList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "KeyAlgorithmList",
 }, smithy.ShapeTypeList, 1)
 var _KeyAlgorithmList_member *smithy.Schema
+
+var _KeySizeBits = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "KeySizeBits",
+}, smithy.ShapeTypeInteger, 0)
 
 var KeyUsage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -1414,6 +2571,30 @@ var _KeyUsageNames = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _KeyUsageNames_member *smithy.Schema
 
+var LifecycleManagement = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "LifecycleManagement",
+}, smithy.ShapeTypeStructure, 1)
+var LifecycleManagement_Status *smithy.Schema
+
+var LifecycleManagementConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "LifecycleManagementConfiguration",
+}, smithy.ShapeTypeStructure, 3)
+var LifecycleManagementConfiguration_Status *smithy.Schema
+
+var LifecycleManagementConfiguration_ProvisioningStatus *smithy.Schema
+
+var LifecycleManagementConfiguration_ProvisioningStatusReason *smithy.Schema
+
+var LifecycleManagementStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "LifecycleManagementStatus",
+}, smithy.ShapeTypeEnum, 2)
+var LifecycleManagementStatus_ENABLED *smithy.Schema
+
+var LifecycleManagementStatus_DISABLED *smithy.Schema
+
 var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "LimitExceededException",
@@ -1425,10 +2606,26 @@ var _MacKey = smithy.NewSchema(smithy.ShapeID{
 	Name:      "MacKey",
 }, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
+var MaterialType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "MaterialType",
+}, smithy.ShapeTypeEnum, 1)
+var MaterialType_X509_CERTIFICATE *smithy.Schema
+
 var _MaxItems = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "MaxItems",
 }, smithy.ShapeTypeInteger, 0)
+
+var _MemberCertificateArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "MemberCertificateArn",
+}, smithy.ShapeTypeString, 0)
+
+var _MemberCertificateAuthorityArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "MemberCertificateAuthorityArn",
+}, smithy.ShapeTypeString, 0)
 
 var _NextToken = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -1439,6 +2636,17 @@ var _NullableBoolean = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "NullableBoolean",
 }, smithy.ShapeTypeBoolean, 0)
+
+var _OrganizationalUnitId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "OrganizationalUnitId",
+}, smithy.ShapeTypeString, 0)
+
+var _OrganizationalUnitIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "OrganizationalUnitIdList",
+}, smithy.ShapeTypeList, 1)
+var _OrganizationalUnitIdList_member *smithy.Schema
 
 var OtherName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -1481,6 +2689,196 @@ var PrevalidationType = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeEnum, 1)
 var PrevalidationType_DNS_PREVALIDATION *smithy.Schema
 
+var _PrivateCaBoolean = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaBoolean",
+}, smithy.ShapeTypeBoolean, 0)
+
+var _PrivateCaCertificateArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaCertificateArn",
+}, smithy.ShapeTypeString, 0)
+
+var PrivateCaCertificateAuthorityArnPredicate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaCertificateAuthorityArnPredicate",
+}, smithy.ShapeTypeStructure, 2)
+var PrivateCaCertificateAuthorityArnPredicate_Value *smithy.Schema
+
+var PrivateCaCertificateAuthorityArnPredicate_Relationship *smithy.Schema
+
+var PrivateCaCertificateAuthorityRelationship = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaCertificateAuthorityRelationship",
+}, smithy.ShapeTypeEnum, 2)
+var PrivateCaCertificateAuthorityRelationship_ISSUED_BY *smithy.Schema
+
+var PrivateCaCertificateAuthorityRelationship_CA_CERTIFICATE *smithy.Schema
+
+var PrivateCaCertificateAuthorityStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaCertificateAuthorityStatus",
+}, smithy.ShapeTypeEnum, 7)
+var PrivateCaCertificateAuthorityStatus_CREATING *smithy.Schema
+
+var PrivateCaCertificateAuthorityStatus_PENDING_CERTIFICATE *smithy.Schema
+
+var PrivateCaCertificateAuthorityStatus_ACTIVE *smithy.Schema
+
+var PrivateCaCertificateAuthorityStatus_DELETED *smithy.Schema
+
+var PrivateCaCertificateAuthorityStatus_DISABLED *smithy.Schema
+
+var PrivateCaCertificateAuthorityStatus_EXPIRED *smithy.Schema
+
+var PrivateCaCertificateAuthorityStatus_FAILED *smithy.Schema
+
+var PrivateCaCertificateAuthorityType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaCertificateAuthorityType",
+}, smithy.ShapeTypeEnum, 2)
+var PrivateCaCertificateAuthorityType_ROOT *smithy.Schema
+
+var PrivateCaCertificateAuthorityType_SUBORDINATE *smithy.Schema
+
+var PrivateCaCertificateAuthorityUsageMode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaCertificateAuthorityUsageMode",
+}, smithy.ShapeTypeEnum, 2)
+var PrivateCaCertificateAuthorityUsageMode_GENERAL_PURPOSE *smithy.Schema
+
+var PrivateCaCertificateAuthorityUsageMode_SHORT_LIVED_CERTIFICATE *smithy.Schema
+
+var PrivateCaCrlConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaCrlConfiguration",
+}, smithy.ShapeTypeStructure, 7)
+var PrivateCaCrlConfiguration_Enabled *smithy.Schema
+
+var PrivateCaCrlConfiguration_ExpirationInDays *smithy.Schema
+
+var PrivateCaCrlConfiguration_CustomCname *smithy.Schema
+
+var PrivateCaCrlConfiguration_S3ObjectAcl *smithy.Schema
+
+var PrivateCaCrlConfiguration_CrlDistributionPointExtensionConfiguration *smithy.Schema
+
+var PrivateCaCrlConfiguration_CrlType *smithy.Schema
+
+var PrivateCaCrlConfiguration_CustomPath *smithy.Schema
+
+var PrivateCaCrlDistributionPointExtensionConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaCrlDistributionPointExtensionConfiguration",
+}, smithy.ShapeTypeStructure, 1)
+var PrivateCaCrlDistributionPointExtensionConfiguration_OmitExtension *smithy.Schema
+
+var PrivateCaCrlType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaCrlType",
+}, smithy.ShapeTypeEnum, 2)
+var PrivateCaCrlType_COMPLETE *smithy.Schema
+
+var PrivateCaCrlType_PARTITIONED *smithy.Schema
+
+var PrivateCaKeyStorageSecurityStandard = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaKeyStorageSecurityStandard",
+}, smithy.ShapeTypeEnum, 3)
+var PrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_2_OR_HIGHER *smithy.Schema
+
+var PrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_3_OR_HIGHER *smithy.Schema
+
+var PrivateCaKeyStorageSecurityStandard_CCPC_LEVEL_1_OR_HIGHER *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthority = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaMetadataCertificateAuthority",
+}, smithy.ShapeTypeStructure, 11)
+var PrivateCaMetadataCertificateAuthority_UpdatedAt *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthority_Status *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthority_Type *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthority_UsageMode *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthority_KeyStorageSecurityStandard *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthority_Serial *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthority_NotBefore *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthority_NotAfter *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthority_CreatedAt *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthority_LastStateChangeAt *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthority_RestorableUntil *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthorityStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaMetadataCertificateAuthorityStatus",
+}, smithy.ShapeTypeEnum, 7)
+var PrivateCaMetadataCertificateAuthorityStatus_CREATING *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthorityStatus_PENDING_CERTIFICATE *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthorityStatus_ACTIVE *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthorityStatus_DELETED *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthorityStatus_DISABLED *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthorityStatus_EXPIRED *smithy.Schema
+
+var PrivateCaMetadataCertificateAuthorityStatus_FAILED *smithy.Schema
+
+var PrivateCaOcspConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaOcspConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var PrivateCaOcspConfiguration_Enabled *smithy.Schema
+
+var PrivateCaOcspConfiguration_OcspCustomCname *smithy.Schema
+
+var PrivateCaRevocationConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaRevocationConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var PrivateCaRevocationConfiguration_CrlConfiguration *smithy.Schema
+
+var PrivateCaRevocationConfiguration_OcspConfiguration *smithy.Schema
+
+var PrivateCaRevocationReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaRevocationReason",
+}, smithy.ShapeTypeEnum, 8)
+var PrivateCaRevocationReason_UNSPECIFIED *smithy.Schema
+
+var PrivateCaRevocationReason_KEY_COMPROMISE *smithy.Schema
+
+var PrivateCaRevocationReason_CERTIFICATE_AUTHORITY_COMPROMISE *smithy.Schema
+
+var PrivateCaRevocationReason_AFFILIATION_CHANGED *smithy.Schema
+
+var PrivateCaRevocationReason_SUPERSEDED *smithy.Schema
+
+var PrivateCaRevocationReason_CESSATION_OF_OPERATION *smithy.Schema
+
+var PrivateCaRevocationReason_PRIVILEGE_WITHDRAWN *smithy.Schema
+
+var PrivateCaRevocationReason_A_A_COMPROMISE *smithy.Schema
+
+var PrivateCaS3ObjectAcl = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PrivateCaS3ObjectAcl",
+}, smithy.ShapeTypeEnum, 2)
+var PrivateCaS3ObjectAcl_PUBLIC_READ *smithy.Schema
+
+var PrivateCaS3ObjectAcl_BUCKET_OWNER_FULL_CONTROL *smithy.Schema
+
 var _PrivateKey = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "PrivateKey",
@@ -1490,6 +2888,36 @@ var _PrivateKeyBlob = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "PrivateKeyBlob",
 }, smithy.ShapeTypeBlob, 0, &smithytraits.Sensitive{})
+
+var ProvisioningStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "ProvisioningStatus",
+}, smithy.ShapeTypeEnum, 5)
+var ProvisioningStatus_ENABLING *smithy.Schema
+
+var ProvisioningStatus_ENABLED *smithy.Schema
+
+var ProvisioningStatus_DISABLING *smithy.Schema
+
+var ProvisioningStatus_DISABLED *smithy.Schema
+
+var ProvisioningStatus_FAILED *smithy.Schema
+
+var ProvisioningStatusReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "ProvisioningStatusReason",
+}, smithy.ShapeTypeStructure, 2)
+var ProvisioningStatusReason_Code *smithy.Schema
+
+var ProvisioningStatusReason_Message *smithy.Schema
+
+var ProvisioningStatusReasonCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "ProvisioningStatusReasonCode",
+}, smithy.ShapeTypeEnum, 2)
+var ProvisioningStatusReasonCode_TRUSTED_ACCESS_DISABLED *smithy.Schema
+
+var ProvisioningStatusReasonCode_INTERNAL_FAILURE *smithy.Schema
 
 var PublicCertificateAuthority = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -1518,6 +2946,45 @@ var RecordType = smithy.NewSchema(smithy.ShapeID{
 	Name:      "RecordType",
 }, smithy.ShapeTypeEnum, 1)
 var RecordType_CNAME *smithy.Schema
+
+var _Region = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "Region",
+}, smithy.ShapeTypeString, 0)
+
+var RegionalScope = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "RegionalScope",
+}, smithy.ShapeTypeStructure, 2)
+var RegionalScope_Mode *smithy.Schema
+
+var RegionalScope_Regions *smithy.Schema
+
+var RegionalScopeMode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "RegionalScopeMode",
+}, smithy.ShapeTypeEnum, 3)
+var RegionalScopeMode_ALL_REGIONS *smithy.Schema
+
+var RegionalScopeMode_INCLUDE *smithy.Schema
+
+var RegionalScopeMode_EXCLUDE *smithy.Schema
+
+var _RegionList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "RegionList",
+}, smithy.ShapeTypeList, 1)
+var _RegionList_member *smithy.Schema
+
+var RelatedResourceType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "RelatedResourceType",
+}, smithy.ShapeTypeEnum, 3)
+var RelatedResourceType_ACM_CERTIFICATE *smithy.Schema
+
+var RelatedResourceType_PCA_CERTIFICATE *smithy.Schema
+
+var RelatedResourceType_PCA_CERTIFICATE_AUTHORITY *smithy.Schema
 
 var RenewalEligibility = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -1556,6 +3023,19 @@ var RequestInProgressException = smithy.NewSchema(smithy.ShapeID{
 	Name:      "RequestInProgressException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
 var RequestInProgressException_message *smithy.Schema
+
+var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "ResourceArn",
+}, smithy.ShapeTypeString, 0)
+
+var ResourceIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "ResourceIdentifier",
+}, smithy.ShapeTypeStructure, 2)
+var ResourceIdentifier_ResourceType *smithy.Schema
+
+var ResourceIdentifier_Value *smithy.Schema
 
 var ResourceInUseException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -1688,6 +3168,16 @@ var _SerialNumber = smithy.NewSchema(smithy.ShapeID{
 	Name:      "SerialNumber",
 }, smithy.ShapeTypeString, 0)
 
+var SeriesFindingContext = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "SeriesFindingContext",
+}, smithy.ShapeTypeStructure, 3)
+var SeriesFindingContext_CertificateArn *smithy.Schema
+
+var SeriesFindingContext_AccountId *smithy.Schema
+
+var SeriesFindingContext_Region *smithy.Schema
+
 var _ServiceErrorMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "ServiceErrorMessage",
@@ -1704,6 +3194,20 @@ var SortBy = smithy.NewSchema(smithy.ShapeID{
 	Name:      "SortBy",
 }, smithy.ShapeTypeEnum, 1)
 var SortBy_CREATED_AT *smithy.Schema
+
+var SortField = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "SortField",
+}, smithy.ShapeTypeEnum, 5)
+var SortField_NOT_AFTER *smithy.Schema
+
+var SortField_NOT_BEFORE *smithy.Schema
+
+var SortField_USAGE_COUNT *smithy.Schema
+
+var SortField_SUBJECT *smithy.Schema
+
+var SortField_HIGHEST_FINDING_SEVERITY *smithy.Schema
 
 var SortOrder = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -1723,6 +3227,12 @@ var SubjectAlternativeNameFilter = smithy.NewSchema(smithy.ShapeID{
 	Name:      "SubjectAlternativeNameFilter",
 }, smithy.ShapeTypeUnion, 1)
 var SubjectAlternativeNameFilter_DnsName *smithy.Schema
+
+var _SubjectAlternativeNameList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "SubjectAlternativeNameList",
+}, smithy.ShapeTypeList, 1)
+var _SubjectAlternativeNameList_member *smithy.Schema
 
 var SubjectFilter = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -1815,6 +3325,14 @@ var TooManyTagsException = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
 var TooManyTagsException_message *smithy.Schema
 
+var TotalCountRelation = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "TotalCountRelation",
+}, smithy.ShapeTypeEnum, 2)
+var TotalCountRelation_EXACT *smithy.Schema
+
+var TotalCountRelation_AT_LEAST *smithy.Schema
+
 var _TStamp = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "TStamp",
@@ -1849,6 +3367,22 @@ var UpdateType = smithy.NewSchema(smithy.ShapeID{
 	Name:      "UpdateType",
 }, smithy.ShapeTypeEnum, 1)
 var UpdateType_DOMAIN_VALIDATION_METHOD *smithy.Schema
+
+var UsageTarget = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "UsageTarget",
+}, smithy.ShapeTypeUnion, 2)
+var UsageTarget_Arn *smithy.Schema
+
+var UsageTarget_ResourceIdentifier *smithy.Schema
+
+var UsageTargetResourceType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "UsageTargetResourceType",
+}, smithy.ShapeTypeEnum, 2)
+var UsageTargetResourceType_HOST *smithy.Schema
+
+var UsageTargetResourceType_EKS_POD *smithy.Schema
 
 var ValidationChallenge = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -1897,6 +3431,14 @@ var ValidationMethod_EMAIL *smithy.Schema
 var ValidationMethod_DNS *smithy.Schema
 
 var ValidationMethod_HTTP *smithy.Schema
+
+var ValidityWindow = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "ValidityWindow",
+}, smithy.ShapeTypeStructure, 2)
+var ValidityWindow_NotBefore *smithy.Schema
+
+var ValidityWindow_NotAfter *smithy.Schema
 
 var X509AttributeFilter = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -2034,6 +3576,30 @@ var DeleteCertificateRequest = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var DeleteCertificateRequest_CertificateArn *smithy.Schema
 
+var DeleteMemberCertificateAuthorityInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "DeleteMemberCertificateAuthorityInput",
+}, smithy.ShapeTypeStructure, 2)
+var DeleteMemberCertificateAuthorityInput_CertificateAuthorityArn *smithy.Schema
+
+var DeleteMemberCertificateAuthorityInput_PermanentDeletionTimeInDays *smithy.Schema
+
+var DeleteMemberCertificateAuthorityOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "DeleteMemberCertificateAuthorityOutput",
+}, smithy.ShapeTypeStructure, 0)
+
+var DeleteMemberCertificateInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "DeleteMemberCertificateInput",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteMemberCertificateInput_CertificateArn *smithy.Schema
+
+var DeleteMemberCertificateOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "DeleteMemberCertificateOutput",
+}, smithy.ShapeTypeStructure, 0)
+
 var DescribeAcmeAccountRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "DescribeAcmeAccountRequest",
@@ -2147,6 +3713,33 @@ var GetCertificateResponse = smithy.NewSchema(smithy.ShapeID{
 var GetCertificateResponse_Certificate *smithy.Schema
 
 var GetCertificateResponse_CertificateChain *smithy.Schema
+
+var GetInventoryConfigurationInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "GetInventoryConfigurationInput",
+}, smithy.ShapeTypeStructure, 0)
+
+var GetInventoryConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "GetInventoryConfigurationOutput",
+}, smithy.ShapeTypeStructure, 1)
+var GetInventoryConfigurationOutput_Configuration *smithy.Schema
+
+var GetInventoryInsightsInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "GetInventoryInsightsInput",
+}, smithy.ShapeTypeStructure, 1)
+var GetInventoryInsightsInput_RequestedAggregates *smithy.Schema
+
+var GetInventoryInsightsOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "GetInventoryInsightsOutput",
+}, smithy.ShapeTypeStructure, 3)
+var GetInventoryInsightsOutput_CertificateCount *smithy.Schema
+
+var GetInventoryInsightsOutput_UpdatedAt *smithy.Schema
+
+var GetInventoryInsightsOutput_Aggregates *smithy.Schema
 
 var ImportCertificateRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -2284,6 +3877,76 @@ var ListCertificatesResponse_NextToken *smithy.Schema
 
 var ListCertificatesResponse_CertificateSummaryList *smithy.Schema
 
+var ListInventoryFindingsInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "ListInventoryFindingsInput",
+}, smithy.ShapeTypeStructure, 4)
+var ListInventoryFindingsInput_CertificateIdentifier *smithy.Schema
+
+var ListInventoryFindingsInput_Severity *smithy.Schema
+
+var ListInventoryFindingsInput_MaxResults *smithy.Schema
+
+var ListInventoryFindingsInput_NextToken *smithy.Schema
+
+var ListInventoryFindingsOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "ListInventoryFindingsOutput",
+}, smithy.ShapeTypeStructure, 5)
+var ListInventoryFindingsOutput_Findings *smithy.Schema
+
+var ListInventoryFindingsOutput_HighestFindingSeverity *smithy.Schema
+
+var ListInventoryFindingsOutput_NextToken *smithy.Schema
+
+var ListInventoryFindingsOutput_TotalCount *smithy.Schema
+
+var ListInventoryFindingsOutput_TotalCountRelation *smithy.Schema
+
+var ListInventoryRelatedResourcesInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "ListInventoryRelatedResourcesInput",
+}, smithy.ShapeTypeStructure, 3)
+var ListInventoryRelatedResourcesInput_CertificateIdentifier *smithy.Schema
+
+var ListInventoryRelatedResourcesInput_MaxResults *smithy.Schema
+
+var ListInventoryRelatedResourcesInput_NextToken *smithy.Schema
+
+var ListInventoryRelatedResourcesOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "ListInventoryRelatedResourcesOutput",
+}, smithy.ShapeTypeStructure, 4)
+var ListInventoryRelatedResourcesOutput_RelatedResources *smithy.Schema
+
+var ListInventoryRelatedResourcesOutput_NextToken *smithy.Schema
+
+var ListInventoryRelatedResourcesOutput_TotalCount *smithy.Schema
+
+var ListInventoryRelatedResourcesOutput_TotalCountRelation *smithy.Schema
+
+var ListInventoryUsagesInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "ListInventoryUsagesInput",
+}, smithy.ShapeTypeStructure, 3)
+var ListInventoryUsagesInput_CertificateIdentifier *smithy.Schema
+
+var ListInventoryUsagesInput_MaxResults *smithy.Schema
+
+var ListInventoryUsagesInput_NextToken *smithy.Schema
+
+var ListInventoryUsagesOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "ListInventoryUsagesOutput",
+}, smithy.ShapeTypeStructure, 4)
+var ListInventoryUsagesOutput_Usages *smithy.Schema
+
+var ListInventoryUsagesOutput_NextToken *smithy.Schema
+
+var ListInventoryUsagesOutput_TotalCount *smithy.Schema
+
+var ListInventoryUsagesOutput_TotalCountRelation *smithy.Schema
+
 var ListTagsForCertificateRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "ListTagsForCertificateRequest",
@@ -2316,6 +3979,30 @@ var PutAccountConfigurationRequest_ExpiryEvents *smithy.Schema
 
 var PutAccountConfigurationRequest_IdempotencyToken *smithy.Schema
 
+var PutInventoryConfigurationInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PutInventoryConfigurationInput",
+}, smithy.ShapeTypeStructure, 7)
+var PutInventoryConfigurationInput_RegionalScope *smithy.Schema
+
+var PutInventoryConfigurationInput_AccountScope *smithy.Schema
+
+var PutInventoryConfigurationInput_DataRetentionDays *smithy.Schema
+
+var PutInventoryConfigurationInput_Status *smithy.Schema
+
+var PutInventoryConfigurationInput_LifecycleManagement *smithy.Schema
+
+var PutInventoryConfigurationInput_ExpiryNotification *smithy.Schema
+
+var PutInventoryConfigurationInput_InventoryTier *smithy.Schema
+
+var PutInventoryConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "PutInventoryConfigurationOutput",
+}, smithy.ShapeTypeStructure, 1)
+var PutInventoryConfigurationOutput_Configuration *smithy.Schema
+
 var RemoveTagsFromCertificateRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "RemoveTagsFromCertificateRequest",
@@ -2329,6 +4016,17 @@ var RenewCertificateRequest = smithy.NewSchema(smithy.ShapeID{
 	Name:      "RenewCertificateRequest",
 }, smithy.ShapeTypeStructure, 1)
 var RenewCertificateRequest_CertificateArn *smithy.Schema
+
+var RenewMemberCertificateInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "RenewMemberCertificateInput",
+}, smithy.ShapeTypeStructure, 1)
+var RenewMemberCertificateInput_CertificateArn *smithy.Schema
+
+var RenewMemberCertificateOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "RenewMemberCertificateOutput",
+}, smithy.ShapeTypeStructure, 0)
 
 var RequestCertificateRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -2374,6 +4072,17 @@ var ResendValidationEmailRequest_Domain *smithy.Schema
 
 var ResendValidationEmailRequest_ValidationDomain *smithy.Schema
 
+var RestoreMemberCertificateAuthorityInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "RestoreMemberCertificateAuthorityInput",
+}, smithy.ShapeTypeStructure, 1)
+var RestoreMemberCertificateAuthorityInput_CertificateAuthorityArn *smithy.Schema
+
+var RestoreMemberCertificateAuthorityOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "RestoreMemberCertificateAuthorityOutput",
+}, smithy.ShapeTypeStructure, 0)
+
 var RevokeAcmeAccountRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "RevokeAcmeAccountRequest",
@@ -2402,6 +4111,35 @@ var RevokeCertificateResponse = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var RevokeCertificateResponse_CertificateArn *smithy.Schema
 
+var RevokeMemberCertificateInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "RevokeMemberCertificateInput",
+}, smithy.ShapeTypeStructure, 2)
+var RevokeMemberCertificateInput_CertificateArn *smithy.Schema
+
+var RevokeMemberCertificateInput_RevocationReason *smithy.Schema
+
+var RevokeMemberCertificateOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "RevokeMemberCertificateOutput",
+}, smithy.ShapeTypeStructure, 1)
+var RevokeMemberCertificateOutput_CertificateArn *smithy.Schema
+
+var RevokeMemberIssuedCertificateInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "RevokeMemberIssuedCertificateInput",
+}, smithy.ShapeTypeStructure, 3)
+var RevokeMemberIssuedCertificateInput_CertificateAuthorityArn *smithy.Schema
+
+var RevokeMemberIssuedCertificateInput_CertificateSerial *smithy.Schema
+
+var RevokeMemberIssuedCertificateInput_RevocationReason *smithy.Schema
+
+var RevokeMemberIssuedCertificateOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "RevokeMemberIssuedCertificateOutput",
+}, smithy.ShapeTypeStructure, 0)
+
 var SearchCertificatesRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
 	Name:      "SearchCertificatesRequest",
@@ -2423,6 +4161,32 @@ var SearchCertificatesResponse = smithy.NewSchema(smithy.ShapeID{
 var SearchCertificatesResponse_Results *smithy.Schema
 
 var SearchCertificatesResponse_NextToken *smithy.Schema
+
+var SearchInventoryInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "SearchInventoryInput",
+}, smithy.ShapeTypeStructure, 5)
+var SearchInventoryInput_Filter *smithy.Schema
+
+var SearchInventoryInput_SortBy *smithy.Schema
+
+var SearchInventoryInput_SortOrder *smithy.Schema
+
+var SearchInventoryInput_MaxResults *smithy.Schema
+
+var SearchInventoryInput_NextToken *smithy.Schema
+
+var SearchInventoryOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "SearchInventoryOutput",
+}, smithy.ShapeTypeStructure, 4)
+var SearchInventoryOutput_Certificates *smithy.Schema
+
+var SearchInventoryOutput_NextToken *smithy.Schema
+
+var SearchInventoryOutput_TotalCount *smithy.Schema
+
+var SearchInventoryOutput_TotalCountRelation *smithy.Schema
 
 var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acm",
@@ -2468,10 +4232,74 @@ var UpdateCertificateOptionsRequest_CertificateArn *smithy.Schema
 
 var UpdateCertificateOptionsRequest_Options *smithy.Schema
 
+var UpdateMemberCertificateAuthorityInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "UpdateMemberCertificateAuthorityInput",
+}, smithy.ShapeTypeStructure, 3)
+var UpdateMemberCertificateAuthorityInput_CertificateAuthorityArn *smithy.Schema
+
+var UpdateMemberCertificateAuthorityInput_Status *smithy.Schema
+
+var UpdateMemberCertificateAuthorityInput_RevocationConfiguration *smithy.Schema
+
+var UpdateMemberCertificateAuthorityOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "UpdateMemberCertificateAuthorityOutput",
+}, smithy.ShapeTypeStructure, 0)
+
+var UpdateMemberCertificateOptionsInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "UpdateMemberCertificateOptionsInput",
+}, smithy.ShapeTypeStructure, 2)
+var UpdateMemberCertificateOptionsInput_CertificateArn *smithy.Schema
+
+var UpdateMemberCertificateOptionsInput_Options *smithy.Schema
+
+var UpdateMemberCertificateOptionsOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acm",
+	Name:      "UpdateMemberCertificateOptionsOutput",
+}, smithy.ShapeTypeStructure, 0)
+
 // Initialize schema members after all schemas are declared to avoid
 // initialization cycles
 func init() {
 	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ServiceErrorMessage)
+
+	_AccountIdList_member = _AccountIdList.AddMember("member", _AccountId)
+
+	AccountScopeMode_ALL_ACCOUNTS = AccountScopeMode.AddMember("ALL_ACCOUNTS", smithyprelude.Unit)
+
+	AccountScopeMode_INCLUDE = AccountScopeMode.AddMember("INCLUDE", smithyprelude.Unit)
+
+	AccountScopeMode_EXCLUDE = AccountScopeMode.AddMember("EXCLUDE", smithyprelude.Unit)
+
+	_OrganizationalUnitIdList_member = _OrganizationalUnitIdList.AddMember("member", _OrganizationalUnitId)
+
+	AccountScope_Mode = AccountScope.AddMember("Mode", AccountScopeMode)
+
+	AccountScope_OrganizationalUnitIds = AccountScope.AddMember("OrganizationalUnitIds", _OrganizationalUnitIdList)
+
+	AccountScope_AccountIds = AccountScope.AddMember("AccountIds", _AccountIdList)
+
+	AcmCertificateArnMatch_CURRENT = AcmCertificateArnMatch.AddMember("CURRENT", smithyprelude.Unit)
+
+	AcmCertificateArnMatch_ANY = AcmCertificateArnMatch.AddMember("ANY", smithyprelude.Unit)
+
+	AcmCertificateArnPredicate_Value = AcmCertificateArnPredicate.AddMember("Value", _MemberCertificateArn)
+
+	AcmCertificateArnPredicate_Match = AcmCertificateArnPredicate.AddMember("Match", AcmCertificateArnMatch)
+
+	AcmCertificateExport_ENABLED = AcmCertificateExport.AddMember("ENABLED", smithyprelude.Unit)
+
+	AcmCertificateExport_DISABLED = AcmCertificateExport.AddMember("DISABLED", smithyprelude.Unit)
+
+	AcmCertificateKeyPairOrigin_AWS_MANAGED = AcmCertificateKeyPairOrigin.AddMember("AWS_MANAGED", smithyprelude.Unit)
+
+	AcmCertificateKeyPairOrigin_ACME = AcmCertificateKeyPairOrigin.AddMember("ACME", smithyprelude.Unit)
+
+	AcmCertificateKeyPairOrigin_CUSTOMER_PROVIDED = AcmCertificateKeyPairOrigin.AddMember("CUSTOMER_PROVIDED", smithyprelude.Unit)
+
+	AcmCertificateManagedBy_CLOUDFRONT = AcmCertificateManagedBy.AddMember("CLOUDFRONT", smithyprelude.Unit)
 
 	RenewalEligibility_ELIGIBLE = RenewalEligibility.AddMember("ELIGIBLE", smithyprelude.Unit)
 
@@ -2590,6 +4418,36 @@ func init() {
 	AcmCertificateMetadataFilter_AcmeAccountId = AcmCertificateMetadataFilter.AddMember("AcmeAccountId", _AcmeAccountId)
 
 	AcmCertificateMetadataFilter_RootHierarchyType = AcmCertificateMetadataFilter.AddMember("RootHierarchyType", RootHierarchyType)
+
+	AcmValidationMethod_EMAIL = AcmValidationMethod.AddMember("EMAIL", smithyprelude.Unit)
+
+	AcmValidationMethod_DNS = AcmValidationMethod.AddMember("DNS", smithyprelude.Unit)
+
+	AcmValidationMethod_HTTP = AcmValidationMethod.AddMember("HTTP", smithyprelude.Unit)
+
+	AcmCertificateOptions_Export = AcmCertificateOptions.AddMember("Export", AcmCertificateExport)
+
+	AcmCertificateOptions_ValidationMethod = AcmCertificateOptions.AddMember("ValidationMethod", AcmValidationMethod)
+
+	AcmCertificateStatus_PENDING_VALIDATION = AcmCertificateStatus.AddMember("PENDING_VALIDATION", smithyprelude.Unit)
+
+	AcmCertificateStatus_ISSUED = AcmCertificateStatus.AddMember("ISSUED", smithyprelude.Unit)
+
+	AcmCertificateStatus_INACTIVE = AcmCertificateStatus.AddMember("INACTIVE", smithyprelude.Unit)
+
+	AcmCertificateStatus_EXPIRED = AcmCertificateStatus.AddMember("EXPIRED", smithyprelude.Unit)
+
+	AcmCertificateStatus_VALIDATION_TIMED_OUT = AcmCertificateStatus.AddMember("VALIDATION_TIMED_OUT", smithyprelude.Unit)
+
+	AcmCertificateStatus_REVOKED = AcmCertificateStatus.AddMember("REVOKED", smithyprelude.Unit)
+
+	AcmCertificateStatus_FAILED = AcmCertificateStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	AcmCertificateType_IMPORTED = AcmCertificateType.AddMember("IMPORTED", smithyprelude.Unit)
+
+	AcmCertificateType_AMAZON_ISSUED = AcmCertificateType.AddMember("AMAZON_ISSUED", smithyprelude.Unit)
+
+	AcmCertificateType_PRIVATE = AcmCertificateType.AddMember("PRIVATE", smithyprelude.Unit)
 
 	AcmeAccountStatus_VALID = AcmeAccountStatus.AddMember("VALID", smithyprelude.Unit)
 
@@ -2828,6 +4686,184 @@ func init() {
 	AcmeExternalAccountBindingSummary_UpdatedAt = AcmeExternalAccountBindingSummary.AddMember("UpdatedAt", smithyprelude.Timestamp)
 
 	_AcmeExternalAccountBindingList_member = _AcmeExternalAccountBindingList.AddMember("member", AcmeExternalAccountBindingSummary)
+
+	AcmFailureReason_NO_AVAILABLE_CONTACTS = AcmFailureReason.AddMember("NO_AVAILABLE_CONTACTS", smithyprelude.Unit)
+
+	AcmFailureReason_ADDITIONAL_VERIFICATION_REQUIRED = AcmFailureReason.AddMember("ADDITIONAL_VERIFICATION_REQUIRED", smithyprelude.Unit)
+
+	AcmFailureReason_DOMAIN_NOT_ALLOWED = AcmFailureReason.AddMember("DOMAIN_NOT_ALLOWED", smithyprelude.Unit)
+
+	AcmFailureReason_INVALID_PUBLIC_DOMAIN = AcmFailureReason.AddMember("INVALID_PUBLIC_DOMAIN", smithyprelude.Unit)
+
+	AcmFailureReason_DOMAIN_VALIDATION_DENIED = AcmFailureReason.AddMember("DOMAIN_VALIDATION_DENIED", smithyprelude.Unit)
+
+	AcmFailureReason_CAA_ERROR = AcmFailureReason.AddMember("CAA_ERROR", smithyprelude.Unit)
+
+	AcmFailureReason_PCA_LIMIT_EXCEEDED = AcmFailureReason.AddMember("PCA_LIMIT_EXCEEDED", smithyprelude.Unit)
+
+	AcmFailureReason_PCA_INVALID_ARN = AcmFailureReason.AddMember("PCA_INVALID_ARN", smithyprelude.Unit)
+
+	AcmFailureReason_PCA_INVALID_STATE = AcmFailureReason.AddMember("PCA_INVALID_STATE", smithyprelude.Unit)
+
+	AcmFailureReason_PCA_REQUEST_FAILED = AcmFailureReason.AddMember("PCA_REQUEST_FAILED", smithyprelude.Unit)
+
+	AcmFailureReason_PCA_NAME_CONSTRAINTS_VALIDATION = AcmFailureReason.AddMember("PCA_NAME_CONSTRAINTS_VALIDATION", smithyprelude.Unit)
+
+	AcmFailureReason_PCA_RESOURCE_NOT_FOUND = AcmFailureReason.AddMember("PCA_RESOURCE_NOT_FOUND", smithyprelude.Unit)
+
+	AcmFailureReason_PCA_INVALID_ARGS = AcmFailureReason.AddMember("PCA_INVALID_ARGS", smithyprelude.Unit)
+
+	AcmFailureReason_PCA_INVALID_DURATION = AcmFailureReason.AddMember("PCA_INVALID_DURATION", smithyprelude.Unit)
+
+	AcmFailureReason_PCA_ACCESS_DENIED = AcmFailureReason.AddMember("PCA_ACCESS_DENIED", smithyprelude.Unit)
+
+	AcmFailureReason_SLR_NOT_FOUND = AcmFailureReason.AddMember("SLR_NOT_FOUND", smithyprelude.Unit)
+
+	AcmFailureReason_OTHER = AcmFailureReason.AddMember("OTHER", smithyprelude.Unit)
+
+	AcmRenewalEligibility_ELIGIBLE = AcmRenewalEligibility.AddMember("ELIGIBLE", smithyprelude.Unit)
+
+	AcmRenewalEligibility_INELIGIBLE = AcmRenewalEligibility.AddMember("INELIGIBLE", smithyprelude.Unit)
+
+	AcmRenewalStatus_PENDING_AUTO_RENEWAL = AcmRenewalStatus.AddMember("PENDING_AUTO_RENEWAL", smithyprelude.Unit)
+
+	AcmRenewalStatus_PENDING_VALIDATION = AcmRenewalStatus.AddMember("PENDING_VALIDATION", smithyprelude.Unit)
+
+	AcmRenewalStatus_SUCCESS = AcmRenewalStatus.AddMember("SUCCESS", smithyprelude.Unit)
+
+	AcmRenewalStatus_FAILED = AcmRenewalStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	AcmRenewalSummary_RenewalStatus = AcmRenewalSummary.AddMember("RenewalStatus", AcmRenewalStatus)
+
+	AcmRenewalSummary_RenewalStatusReason = AcmRenewalSummary.AddMember("RenewalStatusReason", AcmFailureReason)
+
+	AcmRenewalSummary_UpdatedAt = AcmRenewalSummary.AddMember("UpdatedAt", smithyprelude.Timestamp)
+
+	AcmMetadataCertificateExport_ENABLED = AcmMetadataCertificateExport.AddMember("ENABLED", smithyprelude.Unit)
+
+	AcmMetadataCertificateExport_DISABLED = AcmMetadataCertificateExport.AddMember("DISABLED", smithyprelude.Unit)
+
+	AcmMetadataValidationMethod_EMAIL = AcmMetadataValidationMethod.AddMember("EMAIL", smithyprelude.Unit)
+
+	AcmMetadataValidationMethod_DNS = AcmMetadataValidationMethod.AddMember("DNS", smithyprelude.Unit)
+
+	AcmMetadataValidationMethod_HTTP = AcmMetadataValidationMethod.AddMember("HTTP", smithyprelude.Unit)
+
+	AcmMetadataCertificateOptions_Export = AcmMetadataCertificateOptions.AddMember("Export", AcmMetadataCertificateExport)
+
+	AcmMetadataCertificateOptions_ValidationMethod = AcmMetadataCertificateOptions.AddMember("ValidationMethod", AcmMetadataValidationMethod)
+
+	AcmUpdateStatus_PENDING_DOMAIN_VALIDATION = AcmUpdateStatus.AddMember("PENDING_DOMAIN_VALIDATION", smithyprelude.Unit)
+
+	AcmUpdateStatus_SUCCESS = AcmUpdateStatus.AddMember("SUCCESS", smithyprelude.Unit)
+
+	AcmUpdateStatus_FAILED = AcmUpdateStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	AcmUpdateType_DOMAIN_VALIDATION_METHOD = AcmUpdateType.AddMember("DOMAIN_VALIDATION_METHOD", smithyprelude.Unit)
+
+	AcmUpdateSummary_Status = AcmUpdateSummary.AddMember("Status", AcmUpdateStatus)
+
+	AcmUpdateSummary_Type = AcmUpdateSummary.AddMember("Type", AcmUpdateType)
+
+	AcmUpdateSummary_RequestedAt = AcmUpdateSummary.AddMember("RequestedAt", smithyprelude.Timestamp)
+
+	AcmUpdateSummary_UpdatedAt = AcmUpdateSummary.AddMember("UpdatedAt", smithyprelude.Timestamp)
+
+	AcmMetadataRevocationReason_UNSPECIFIED = AcmMetadataRevocationReason.AddMember("UNSPECIFIED", smithyprelude.Unit)
+
+	AcmMetadataRevocationReason_KEY_COMPROMISE = AcmMetadataRevocationReason.AddMember("KEY_COMPROMISE", smithyprelude.Unit)
+
+	AcmMetadataRevocationReason_CA_COMPROMISE = AcmMetadataRevocationReason.AddMember("CA_COMPROMISE", smithyprelude.Unit)
+
+	AcmMetadataRevocationReason_AFFILIATION_CHANGED = AcmMetadataRevocationReason.AddMember("AFFILIATION_CHANGED", smithyprelude.Unit)
+
+	AcmMetadataRevocationReason_SUPERCEDED = AcmMetadataRevocationReason.AddMember("SUPERCEDED", smithyprelude.Unit)
+
+	AcmMetadataRevocationReason_SUPERSEDED = AcmMetadataRevocationReason.AddMember("SUPERSEDED", smithyprelude.Unit)
+
+	AcmMetadataRevocationReason_CESSATION_OF_OPERATION = AcmMetadataRevocationReason.AddMember("CESSATION_OF_OPERATION", smithyprelude.Unit)
+
+	AcmMetadataRevocationReason_CERTIFICATE_HOLD = AcmMetadataRevocationReason.AddMember("CERTIFICATE_HOLD", smithyprelude.Unit)
+
+	AcmMetadataRevocationReason_REMOVE_FROM_CRL = AcmMetadataRevocationReason.AddMember("REMOVE_FROM_CRL", smithyprelude.Unit)
+
+	AcmMetadataRevocationReason_PRIVILEGE_WITHDRAWN = AcmMetadataRevocationReason.AddMember("PRIVILEGE_WITHDRAWN", smithyprelude.Unit)
+
+	AcmMetadataRevocationReason_A_A_COMPROMISE = AcmMetadataRevocationReason.AddMember("A_A_COMPROMISE", smithyprelude.Unit)
+
+	AcmMetadataCertificate_UpdatedAt = AcmMetadataCertificate.AddMember("UpdatedAt", smithyprelude.Timestamp)
+
+	AcmMetadataCertificate_DomainName = AcmMetadataCertificate.AddMember("DomainName", _InventoryDomainName)
+
+	AcmMetadataCertificate_Serial = AcmMetadataCertificate.AddMember("Serial", _CertificateSerialNumber)
+
+	AcmMetadataCertificate_NotAfter = AcmMetadataCertificate.AddMember("NotAfter", smithyprelude.Timestamp)
+
+	AcmMetadataCertificate_Status = AcmMetadataCertificate.AddMember("Status", AcmCertificateStatus)
+
+	AcmMetadataCertificate_Type = AcmMetadataCertificate.AddMember("Type", AcmCertificateType)
+
+	AcmMetadataCertificate_InUseByCount = AcmMetadataCertificate.AddMember("InUseByCount", smithyprelude.Long)
+
+	AcmMetadataCertificate_RenewalEligibility = AcmMetadataCertificate.AddMember("RenewalEligibility", AcmRenewalEligibility)
+
+	AcmMetadataCertificate_RenewalSummary = AcmMetadataCertificate.AddMember("RenewalSummary", AcmRenewalSummary)
+
+	AcmMetadataCertificate_Options = AcmMetadataCertificate.AddMember("Options", AcmMetadataCertificateOptions)
+
+	AcmMetadataCertificate_UpdateSummary = AcmMetadataCertificate.AddMember("UpdateSummary", AcmUpdateSummary)
+
+	AcmMetadataCertificate_CertificateKeyPairOrigin = AcmMetadataCertificate.AddMember("CertificateKeyPairOrigin", AcmCertificateKeyPairOrigin)
+
+	AcmMetadataCertificate_ManagedBy = AcmMetadataCertificate.AddMember("ManagedBy", AcmCertificateManagedBy)
+
+	AcmMetadataCertificate_CreatedAt = AcmMetadataCertificate.AddMember("CreatedAt", smithyprelude.Timestamp)
+
+	AcmMetadataCertificate_IssuedAt = AcmMetadataCertificate.AddMember("IssuedAt", smithyprelude.Timestamp)
+
+	AcmMetadataCertificate_ImportedAt = AcmMetadataCertificate.AddMember("ImportedAt", smithyprelude.Timestamp)
+
+	AcmMetadataCertificate_RevokedAt = AcmMetadataCertificate.AddMember("RevokedAt", smithyprelude.Timestamp)
+
+	AcmMetadataCertificate_RevocationReason = AcmMetadataCertificate.AddMember("RevocationReason", AcmMetadataRevocationReason)
+
+	AcmMetadataCertificate_CertificateAuthorityArn = AcmMetadataCertificate.AddMember("CertificateAuthorityArn", _InventoryCertificateAuthorityArn)
+
+	AcmMetadataCertificate_AcmeEndpointArn = AcmMetadataCertificate.AddMember("AcmeEndpointArn", _InventoryAcmeEndpointArn)
+
+	AcmMetadataCertificate_AcmeAccountId = AcmMetadataCertificate.AddMember("AcmeAccountId", _InventoryAcmeAccountId)
+
+	AcmRevocationReason_UNSPECIFIED = AcmRevocationReason.AddMember("UNSPECIFIED", smithyprelude.Unit)
+
+	AcmRevocationReason_KEY_COMPROMISE = AcmRevocationReason.AddMember("KEY_COMPROMISE", smithyprelude.Unit)
+
+	AcmRevocationReason_CA_COMPROMISE = AcmRevocationReason.AddMember("CA_COMPROMISE", smithyprelude.Unit)
+
+	AcmRevocationReason_AFFILIATION_CHANGED = AcmRevocationReason.AddMember("AFFILIATION_CHANGED", smithyprelude.Unit)
+
+	AcmRevocationReason_SUPERCEDED = AcmRevocationReason.AddMember("SUPERCEDED", smithyprelude.Unit)
+
+	AcmRevocationReason_SUPERSEDED = AcmRevocationReason.AddMember("SUPERSEDED", smithyprelude.Unit)
+
+	AcmRevocationReason_CESSATION_OF_OPERATION = AcmRevocationReason.AddMember("CESSATION_OF_OPERATION", smithyprelude.Unit)
+
+	AcmRevocationReason_CERTIFICATE_HOLD = AcmRevocationReason.AddMember("CERTIFICATE_HOLD", smithyprelude.Unit)
+
+	AcmRevocationReason_REMOVE_FROM_CRL = AcmRevocationReason.AddMember("REMOVE_FROM_CRL", smithyprelude.Unit)
+
+	AcmRevocationReason_PRIVILEGE_WITHDRAWN = AcmRevocationReason.AddMember("PRIVILEGE_WITHDRAWN", smithyprelude.Unit)
+
+	AcmRevocationReason_A_A_COMPROMISE = AcmRevocationReason.AddMember("A_A_COMPROMISE", smithyprelude.Unit)
+
+	AgentAutomationDetail_CertificateArn = AgentAutomationDetail.AddMember("CertificateArn", _InventoryAcmCertificateArn)
+
+	AgentDiscoveryDetail_Port = AgentDiscoveryDetail.AddMember("Port", smithyprelude.Integer)
+
+	AgentDiscoveryDetail_ServerName = AgentDiscoveryDetail.AddMember("ServerName", smithyprelude.String)
+
+	AgentUsageDetail_Discovery = AgentUsageDetail.AddMember("Discovery", AgentDiscoveryDetail)
+
+	AgentUsageDetail_Automation = AgentUsageDetail.AddMember("Automation", AgentAutomationDetail)
 
 	_DomainList_member = _DomainList.AddMember("member", _DomainNameString)
 
@@ -3145,6 +5181,22 @@ func init() {
 
 	CertificateFilterStatement_Filter = CertificateFilterStatement.AddMember("Filter", CertificateFilter)
 
+	CertificateHealthSeverity_CRITICAL = CertificateHealthSeverity.AddMember("CRITICAL", smithyprelude.Unit)
+
+	CertificateHealthSeverity_HIGH = CertificateHealthSeverity.AddMember("HIGH", smithyprelude.Unit)
+
+	CertificateHealthSeverity_MEDIUM = CertificateHealthSeverity.AddMember("MEDIUM", smithyprelude.Unit)
+
+	CertificateHealthSeverity_LOW = CertificateHealthSeverity.AddMember("LOW", smithyprelude.Unit)
+
+	CertificateHealthSeverity_INFORMATIONAL = CertificateHealthSeverity.AddMember("INFORMATIONAL", smithyprelude.Unit)
+
+	CertificateHealthSeverity_HEALTHY = CertificateHealthSeverity.AddMember("HEALTHY", smithyprelude.Unit)
+
+	CertificateHealthSeverity_NOT_APPLICABLE = CertificateHealthSeverity.AddMember("NOT_APPLICABLE", smithyprelude.Unit)
+
+	CertificateHealthSeverity_NOT_EVALUATED = CertificateHealthSeverity.AddMember("NOT_EVALUATED", smithyprelude.Unit)
+
 	_CertificateKeyPairOrigins_member = _CertificateKeyPairOrigins.AddMember("member", CertificateKeyPairOrigin)
 
 	CertificateMetadata_AcmCertificateMetadata = CertificateMetadata.AddMember("AcmCertificateMetadata", AcmCertificateMetadata)
@@ -3297,6 +5349,16 @@ func init() {
 
 	DnsValidationChallenge_ResourceRecord = DnsValidationChallenge.AddMember("ResourceRecord", ResourceRecord)
 
+	DomainMatch_EQUALS = DomainMatch.AddMember("EQUALS", smithyprelude.Unit)
+
+	DomainMatch_IN_DOMAIN = DomainMatch.AddMember("IN_DOMAIN", smithyprelude.Unit)
+
+	DomainMatch_CONTAINS = DomainMatch.AddMember("CONTAINS", smithyprelude.Unit)
+
+	DomainPredicate_Value = DomainPredicate.AddMember("Value", _InventoryDomainName)
+
+	DomainPredicate_Match = DomainPredicate.AddMember("Match", DomainMatch)
+
 	DomainValidationOption_DomainName = DomainValidationOption.AddMember("DomainName", _DomainNameString)
 
 	DomainValidationOption_ValidationDomain = DomainValidationOption.AddMember("ValidationDomain", _DomainNameString)
@@ -3353,6 +5415,52 @@ func init() {
 
 	Filters_managedBy = Filters.AddMember("managedBy", CertificateManagedBy)
 
+	FindingCounts_Critical = FindingCounts.AddMember("Critical", _FindingCount)
+
+	FindingCounts_High = FindingCounts.AddMember("High", _FindingCount)
+
+	FindingCounts_Medium = FindingCounts.AddMember("Medium", _FindingCount)
+
+	FindingCounts_Low = FindingCounts.AddMember("Low", _FindingCount)
+
+	FindingCounts_Informational = FindingCounts.AddMember("Informational", _FindingCount)
+
+	FindingReason_USAGE_NOT_OBSERVABLE = FindingReason.AddMember("USAGE_NOT_OBSERVABLE", smithyprelude.Unit)
+
+	FindingReason_EXPIRED_NOT_IN_USE = FindingReason.AddMember("EXPIRED_NOT_IN_USE", smithyprelude.Unit)
+
+	FindingReason_NOT_IN_USE = FindingReason.AddMember("NOT_IN_USE", smithyprelude.Unit)
+
+	FindingRuleId_NO_VALID_CERTIFICATE = FindingRuleId.AddMember("NO_VALID_CERTIFICATE", smithyprelude.Unit)
+
+	FindingRuleId_ACM_RENEWAL_OVERDUE = FindingRuleId.AddMember("ACM_RENEWAL_OVERDUE", smithyprelude.Unit)
+
+	FindingRuleId_EXPIRING_SOON = FindingRuleId.AddMember("EXPIRING_SOON", smithyprelude.Unit)
+
+	FindingRuleId_NO_USAGE_EVIDENCE = FindingRuleId.AddMember("NO_USAGE_EVIDENCE", smithyprelude.Unit)
+
+	FindingRuleId_EXPIRED_CERTIFICATE_IN_USE = FindingRuleId.AddMember("EXPIRED_CERTIFICATE_IN_USE", smithyprelude.Unit)
+
+	SeriesFindingContext_CertificateArn = SeriesFindingContext.AddMember("CertificateArn", _MemberCertificateArn)
+
+	SeriesFindingContext_AccountId = SeriesFindingContext.AddMember("AccountId", _AccountId)
+
+	SeriesFindingContext_Region = SeriesFindingContext.AddMember("Region", _Region)
+
+	FindingScope_Series = FindingScope.AddMember("Series", SeriesFindingContext)
+
+	FindingSeverity_CRITICAL = FindingSeverity.AddMember("CRITICAL", smithyprelude.Unit)
+
+	FindingSeverity_HIGH = FindingSeverity.AddMember("HIGH", smithyprelude.Unit)
+
+	FindingSeverity_MEDIUM = FindingSeverity.AddMember("MEDIUM", smithyprelude.Unit)
+
+	FindingSeverity_LOW = FindingSeverity.AddMember("LOW", smithyprelude.Unit)
+
+	FindingSeverity_INFORMATIONAL = FindingSeverity.AddMember("INFORMATIONAL", smithyprelude.Unit)
+
+	_IdentityIdentifierList_member = _IdentityIdentifierList.AddMember("member", smithyprelude.String)
+
 	InternalServerException_message = InternalServerException.AddMember("message", _String)
 
 	InvalidArgsException_message = InvalidArgsException.AddMember("message", _String)
@@ -3367,9 +5475,537 @@ func init() {
 
 	InvalidTagException_message = InvalidTagException.AddMember("message", _String)
 
+	InventoryAggregate_EXPIRY_WINDOW = InventoryAggregate.AddMember("EXPIRY_WINDOW", smithyprelude.Unit)
+
+	InventoryAggregate_ISSUANCE_TYPE = InventoryAggregate.AddMember("ISSUANCE_TYPE", smithyprelude.Unit)
+
+	InventoryAggregate_REGION = InventoryAggregate.AddMember("REGION", smithyprelude.Unit)
+
+	InventoryAggregate_IN_USE = InventoryAggregate.AddMember("IN_USE", smithyprelude.Unit)
+
+	InventoryAggregate_KEY_ALGORITHM = InventoryAggregate.AddMember("KEY_ALGORITHM", smithyprelude.Unit)
+
+	InventoryAggregate_HIGHEST_FINDING_SEVERITY = InventoryAggregate.AddMember("HIGHEST_FINDING_SEVERITY", smithyprelude.Unit)
+
+	InventoryAggregateGroup_Value = InventoryAggregateGroup.AddMember("Value", smithyprelude.String)
+
+	InventoryAggregateGroup_Count = InventoryAggregateGroup.AddMember("Count", smithyprelude.Long)
+
+	InventoryAggregateGroup_MinDays = InventoryAggregateGroup.AddMember("MinDays", smithyprelude.Integer)
+
+	InventoryAggregateGroup_MaxDays = InventoryAggregateGroup.AddMember("MaxDays", smithyprelude.Integer)
+
+	_InventoryAggregateGroupList_member = _InventoryAggregateGroupList.AddMember("member", InventoryAggregateGroup)
+
+	InventoryHighestFindingSeverityGroupBy_CERTIFICATE_TYPE = InventoryHighestFindingSeverityGroupBy.AddMember("CERTIFICATE_TYPE", smithyprelude.Unit)
+
+	InventoryHighestFindingSeverityOptions_GroupBy = InventoryHighestFindingSeverityOptions.AddMember("GroupBy", InventoryHighestFindingSeverityGroupBy)
+
+	InventoryAggregateRequest_ExpiryWindow = InventoryAggregateRequest.AddMember("ExpiryWindow", InventoryExpiryWindowOptions)
+
+	InventoryAggregateRequest_IssuanceType = InventoryAggregateRequest.AddMember("IssuanceType", InventoryIssuanceTypeOptions)
+
+	InventoryAggregateRequest_Region = InventoryAggregateRequest.AddMember("Region", InventoryRegionOptions)
+
+	InventoryAggregateRequest_InUse = InventoryAggregateRequest.AddMember("InUse", InventoryInUseOptions)
+
+	InventoryAggregateRequest_KeyAlgorithm = InventoryAggregateRequest.AddMember("KeyAlgorithm", InventoryKeyAlgorithmOptions)
+
+	InventoryAggregateRequest_HighestFindingSeverity = InventoryAggregateRequest.AddMember("HighestFindingSeverity", InventoryHighestFindingSeverityOptions)
+
+	_InventoryAggregateRequestList_member = _InventoryAggregateRequestList.AddMember("member", InventoryAggregateRequest)
+
+	InventoryAggregateStatus_COMPLETE = InventoryAggregateStatus.AddMember("COMPLETE", smithyprelude.Unit)
+
+	InventoryAggregateStatus_FAILED = InventoryAggregateStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	InventoryCertificateType_PUBLIC_TLS = InventoryCertificateType.AddMember("PUBLIC_TLS", smithyprelude.Unit)
+
+	InventoryCertificateType_PRIVATE_TLS = InventoryCertificateType.AddMember("PRIVATE_TLS", smithyprelude.Unit)
+
+	InventoryCertificateType_ACME = InventoryCertificateType.AddMember("ACME", smithyprelude.Unit)
+
+	InventoryCertificateType_IMPORTED = InventoryCertificateType.AddMember("IMPORTED", smithyprelude.Unit)
+
+	InventoryCertificateType_OTHER = InventoryCertificateType.AddMember("OTHER", smithyprelude.Unit)
+
+	InventoryCertificateTypeGroup_CertificateType = InventoryCertificateTypeGroup.AddMember("CertificateType", InventoryCertificateType)
+
+	InventoryCertificateTypeGroup_CertificateCount = InventoryCertificateTypeGroup.AddMember("CertificateCount", smithyprelude.Long)
+
+	InventoryCertificateTypeGroup_Groups = InventoryCertificateTypeGroup.AddMember("Groups", _InventoryAggregateGroupList)
+
+	_InventoryCertificateTypeGroupList_member = _InventoryCertificateTypeGroupList.AddMember("member", InventoryCertificateTypeGroup)
+
+	InventoryAggregateResult_Aggregate = InventoryAggregateResult.AddMember("Aggregate", InventoryAggregate)
+
+	InventoryAggregateResult_Status = InventoryAggregateResult.AddMember("Status", InventoryAggregateStatus)
+
+	InventoryAggregateResult_UpdatedAt = InventoryAggregateResult.AddMember("UpdatedAt", smithyprelude.Timestamp)
+
+	InventoryAggregateResult_Groups = InventoryAggregateResult.AddMember("Groups", _InventoryAggregateGroupList)
+
+	InventoryAggregateResult_OtherCount = InventoryAggregateResult.AddMember("OtherCount", smithyprelude.Long)
+
+	InventoryAggregateResult_CertificateTypeGroups = InventoryAggregateResult.AddMember("CertificateTypeGroups", _InventoryCertificateTypeGroupList)
+
+	_InventoryAggregateResultList_member = _InventoryAggregateResultList.AddMember("member", InventoryAggregateResult)
+
+	InventoryAssociationStatus_CURRENT = InventoryAssociationStatus.AddMember("CURRENT", smithyprelude.Unit)
+
+	InventoryAssociationStatus_REPLACED = InventoryAssociationStatus.AddMember("REPLACED", smithyprelude.Unit)
+
+	MaterialType_X509_CERTIFICATE = MaterialType.AddMember("X509_CERTIFICATE", smithyprelude.Unit)
+
+	ValidityWindow_NotBefore = ValidityWindow.AddMember("NotBefore", smithyprelude.Timestamp)
+
+	ValidityWindow_NotAfter = ValidityWindow.AddMember("NotAfter", smithyprelude.Timestamp)
+
+	InventoryCertificateIdentity_Subject = InventoryCertificateIdentity.AddMember("Subject", smithyprelude.String)
+
+	InventoryCertificateIdentity_Identifiers = InventoryCertificateIdentity.AddMember("Identifiers", _IdentityIdentifierList)
+
+	InventoryCertificateIdentity_HasAdditionalIdentifiers = InventoryCertificateIdentity.AddMember("HasAdditionalIdentifiers", _InventoryBoolean)
+
+	_SubjectAlternativeNameList_member = _SubjectAlternativeNameList.AddMember("member", smithyprelude.String)
+
+	InventoryKeyAlgorithm_RSA_1024 = InventoryKeyAlgorithm.AddMember("RSA_1024", smithyprelude.Unit)
+
+	InventoryKeyAlgorithm_RSA_2048 = InventoryKeyAlgorithm.AddMember("RSA_2048", smithyprelude.Unit)
+
+	InventoryKeyAlgorithm_RSA_3072 = InventoryKeyAlgorithm.AddMember("RSA_3072", smithyprelude.Unit)
+
+	InventoryKeyAlgorithm_RSA_4096 = InventoryKeyAlgorithm.AddMember("RSA_4096", smithyprelude.Unit)
+
+	InventoryKeyAlgorithm_EC_PRIME256V1 = InventoryKeyAlgorithm.AddMember("EC_PRIME256V1", smithyprelude.Unit)
+
+	InventoryKeyAlgorithm_EC_SECP384R1 = InventoryKeyAlgorithm.AddMember("EC_SECP384R1", smithyprelude.Unit)
+
+	InventoryKeyAlgorithm_EC_SECP521R1 = InventoryKeyAlgorithm.AddMember("EC_SECP521R1", smithyprelude.Unit)
+
+	InventoryKeyAlgorithm_ED25519 = InventoryKeyAlgorithm.AddMember("ED25519", smithyprelude.Unit)
+
+	InventoryKeyAlgorithm_ED448 = InventoryKeyAlgorithm.AddMember("ED448", smithyprelude.Unit)
+
+	InventoryKeyAlgorithm_OTHER = InventoryKeyAlgorithm.AddMember("OTHER", smithyprelude.Unit)
+
+	IssuanceType_AMAZON_ISSUED = IssuanceType.AddMember("AMAZON_ISSUED", smithyprelude.Unit)
+
+	IssuanceType_PRIVATE_CA_ISSUED = IssuanceType.AddMember("PRIVATE_CA_ISSUED", smithyprelude.Unit)
+
+	IssuanceType_IMPORTED = IssuanceType.AddMember("IMPORTED", smithyprelude.Unit)
+
+	IssuanceType_EXTERNAL = IssuanceType.AddMember("EXTERNAL", smithyprelude.Unit)
+
+	IssuanceType_PRIVATE_CA_DIRECT = IssuanceType.AddMember("PRIVATE_CA_DIRECT", smithyprelude.Unit)
+
+	InventoryX509Details_Issuer = InventoryX509Details.AddMember("Issuer", smithyprelude.String)
+
+	InventoryX509Details_SerialNumber = InventoryX509Details.AddMember("SerialNumber", smithyprelude.String)
+
+	InventoryX509Details_NotBefore = InventoryX509Details.AddMember("NotBefore", smithyprelude.Timestamp)
+
+	InventoryX509Details_NotAfter = InventoryX509Details.AddMember("NotAfter", smithyprelude.Timestamp)
+
+	InventoryX509Details_SubjectAlternativeNames = InventoryX509Details.AddMember("SubjectAlternativeNames", _SubjectAlternativeNameList)
+
+	InventoryX509Details_KeyAlgorithm = InventoryX509Details.AddMember("KeyAlgorithm", InventoryKeyAlgorithm)
+
+	InventoryX509Details_IssuanceType = InventoryX509Details.AddMember("IssuanceType", IssuanceType)
+
+	InventoryX509Details_SignatureAlgorithm = InventoryX509Details.AddMember("SignatureAlgorithm", smithyprelude.String)
+
+	InventoryX509Details_KeySizeBits = InventoryX509Details.AddMember("KeySizeBits", _KeySizeBits)
+
+	InventoryCertificate_Identifier = InventoryCertificate.AddMember("Identifier", _ContentHashIdentifier)
+
+	InventoryCertificate_MaterialType = InventoryCertificate.AddMember("MaterialType", MaterialType)
+
+	InventoryCertificate_Validity = InventoryCertificate.AddMember("Validity", ValidityWindow)
+
+	InventoryCertificate_Identity = InventoryCertificate.AddMember("Identity", InventoryCertificateIdentity)
+
+	InventoryCertificate_UsageCount = InventoryCertificate.AddMember("UsageCount", smithyprelude.Long)
+
+	InventoryCertificate_FindingCounts = InventoryCertificate.AddMember("FindingCounts", FindingCounts)
+
+	InventoryCertificate_X509Details = InventoryCertificate.AddMember("X509Details", InventoryX509Details)
+
+	InventoryCertificate_HighestFindingSeverity = InventoryCertificate.AddMember("HighestFindingSeverity", CertificateHealthSeverity)
+
+	InventoryCertificate_RelatedResourceCount = InventoryCertificate.AddMember("RelatedResourceCount", smithyprelude.Long)
+
+	_InventoryCertificateList_member = _InventoryCertificateList.AddMember("member", InventoryCertificate)
+
+	RegionalScopeMode_ALL_REGIONS = RegionalScopeMode.AddMember("ALL_REGIONS", smithyprelude.Unit)
+
+	RegionalScopeMode_INCLUDE = RegionalScopeMode.AddMember("INCLUDE", smithyprelude.Unit)
+
+	RegionalScopeMode_EXCLUDE = RegionalScopeMode.AddMember("EXCLUDE", smithyprelude.Unit)
+
+	_RegionList_member = _RegionList.AddMember("member", _Region)
+
+	RegionalScope_Mode = RegionalScope.AddMember("Mode", RegionalScopeMode)
+
+	RegionalScope_Regions = RegionalScope.AddMember("Regions", _RegionList)
+
+	InventoryStatus_ENABLED = InventoryStatus.AddMember("ENABLED", smithyprelude.Unit)
+
+	InventoryStatus_DISABLED = InventoryStatus.AddMember("DISABLED", smithyprelude.Unit)
+
+	ProvisioningStatus_ENABLING = ProvisioningStatus.AddMember("ENABLING", smithyprelude.Unit)
+
+	ProvisioningStatus_ENABLED = ProvisioningStatus.AddMember("ENABLED", smithyprelude.Unit)
+
+	ProvisioningStatus_DISABLING = ProvisioningStatus.AddMember("DISABLING", smithyprelude.Unit)
+
+	ProvisioningStatus_DISABLED = ProvisioningStatus.AddMember("DISABLED", smithyprelude.Unit)
+
+	ProvisioningStatus_FAILED = ProvisioningStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	ProvisioningStatusReasonCode_TRUSTED_ACCESS_DISABLED = ProvisioningStatusReasonCode.AddMember("TRUSTED_ACCESS_DISABLED", smithyprelude.Unit)
+
+	ProvisioningStatusReasonCode_INTERNAL_FAILURE = ProvisioningStatusReasonCode.AddMember("INTERNAL_FAILURE", smithyprelude.Unit)
+
+	ProvisioningStatusReason_Code = ProvisioningStatusReason.AddMember("Code", ProvisioningStatusReasonCode)
+
+	ProvisioningStatusReason_Message = ProvisioningStatusReason.AddMember("Message", smithyprelude.String)
+
+	LifecycleManagementStatus_ENABLED = LifecycleManagementStatus.AddMember("ENABLED", smithyprelude.Unit)
+
+	LifecycleManagementStatus_DISABLED = LifecycleManagementStatus.AddMember("DISABLED", smithyprelude.Unit)
+
+	LifecycleManagementConfiguration_Status = LifecycleManagementConfiguration.AddMember("Status", LifecycleManagementStatus)
+
+	LifecycleManagementConfiguration_ProvisioningStatus = LifecycleManagementConfiguration.AddMember("ProvisioningStatus", ProvisioningStatus)
+
+	LifecycleManagementConfiguration_ProvisioningStatusReason = LifecycleManagementConfiguration.AddMember("ProvisioningStatusReason", ProvisioningStatusReason)
+
+	InventoryNotificationChannel_SNS = InventoryNotificationChannel.AddMember("SNS", smithyprelude.Unit)
+
+	InventoryNotificationFrequency_ONCE = InventoryNotificationFrequency.AddMember("ONCE", smithyprelude.Unit)
+
+	InventoryNotificationFrequency_DAILY = InventoryNotificationFrequency.AddMember("DAILY", smithyprelude.Unit)
+
+	InventoryNotificationFrequency_WEEKLY = InventoryNotificationFrequency.AddMember("WEEKLY", smithyprelude.Unit)
+
+	InventoryExpiryNotification_Enabled = InventoryExpiryNotification.AddMember("Enabled", _InventoryBoolean)
+
+	InventoryExpiryNotification_Channel = InventoryExpiryNotification.AddMember("Channel", InventoryNotificationChannel)
+
+	InventoryExpiryNotification_TopicArn = InventoryExpiryNotification.AddMember("TopicArn", _InventoryNotificationTopicArn)
+
+	InventoryExpiryNotification_LeadTimeDays = InventoryExpiryNotification.AddMember("LeadTimeDays", smithyprelude.Integer)
+
+	InventoryExpiryNotification_Frequency = InventoryExpiryNotification.AddMember("Frequency", InventoryNotificationFrequency)
+
+	InventoryNotificationDeliveryStatusCode_PENDING_VERIFICATION = InventoryNotificationDeliveryStatusCode.AddMember("PENDING_VERIFICATION", smithyprelude.Unit)
+
+	InventoryNotificationDeliveryStatusCode_VERIFIED = InventoryNotificationDeliveryStatusCode.AddMember("VERIFIED", smithyprelude.Unit)
+
+	InventoryNotificationDeliveryStatusCode_VERIFICATION_FAILED = InventoryNotificationDeliveryStatusCode.AddMember("VERIFICATION_FAILED", smithyprelude.Unit)
+
+	InventoryNotificationDeliveryStatusCode_DELIVERED = InventoryNotificationDeliveryStatusCode.AddMember("DELIVERED", smithyprelude.Unit)
+
+	InventoryNotificationDeliveryStatusCode_DELIVERY_FAILED = InventoryNotificationDeliveryStatusCode.AddMember("DELIVERY_FAILED", smithyprelude.Unit)
+
+	InventoryNotificationDeliveryStatus_Status = InventoryNotificationDeliveryStatus.AddMember("Status", InventoryNotificationDeliveryStatusCode)
+
+	InventoryNotificationDeliveryStatus_UpdatedAt = InventoryNotificationDeliveryStatus.AddMember("UpdatedAt", smithyprelude.Timestamp)
+
+	InventoryNotificationDeliveryStatus_Message = InventoryNotificationDeliveryStatus.AddMember("Message", smithyprelude.String)
+
+	InventoryTier_ESSENTIALS = InventoryTier.AddMember("ESSENTIALS", smithyprelude.Unit)
+
+	InventoryTier_PRO = InventoryTier.AddMember("PRO", smithyprelude.Unit)
+
+	InventoryTierStatus_PENDING = InventoryTierStatus.AddMember("PENDING", smithyprelude.Unit)
+
+	InventoryTierStatus_ACTIVE = InventoryTierStatus.AddMember("ACTIVE", smithyprelude.Unit)
+
+	InventoryTierScheduledChange_Tier = InventoryTierScheduledChange.AddMember("Tier", InventoryTier)
+
+	InventoryTierScheduledChange_EffectiveAt = InventoryTierScheduledChange.AddMember("EffectiveAt", smithyprelude.Timestamp)
+
+	InventoryTierConfiguration_Tier = InventoryTierConfiguration.AddMember("Tier", InventoryTier)
+
+	InventoryTierConfiguration_Status = InventoryTierConfiguration.AddMember("Status", InventoryTierStatus)
+
+	InventoryTierConfiguration_ScheduledChange = InventoryTierConfiguration.AddMember("ScheduledChange", InventoryTierScheduledChange)
+
+	InventoryConfiguration_RegionalScope = InventoryConfiguration.AddMember("RegionalScope", RegionalScope)
+
+	InventoryConfiguration_AccountScope = InventoryConfiguration.AddMember("AccountScope", AccountScope)
+
+	InventoryConfiguration_DataRetentionDays = InventoryConfiguration.AddMember("DataRetentionDays", smithyprelude.Integer)
+
+	InventoryConfiguration_Status = InventoryConfiguration.AddMember("Status", InventoryStatus)
+
+	InventoryConfiguration_ProvisioningStatus = InventoryConfiguration.AddMember("ProvisioningStatus", ProvisioningStatus)
+
+	InventoryConfiguration_ProvisioningStatusReason = InventoryConfiguration.AddMember("ProvisioningStatusReason", ProvisioningStatusReason)
+
+	InventoryConfiguration_HomeRegion = InventoryConfiguration.AddMember("HomeRegion", _Region)
+
+	InventoryConfiguration_LifecycleManagement = InventoryConfiguration.AddMember("LifecycleManagement", LifecycleManagementConfiguration)
+
+	InventoryConfiguration_ExpiryNotification = InventoryConfiguration.AddMember("ExpiryNotification", InventoryExpiryNotification)
+
+	InventoryConfiguration_LastDeliveryStatus = InventoryConfiguration.AddMember("LastDeliveryStatus", InventoryNotificationDeliveryStatus)
+
+	InventoryConfiguration_InventoryTierConfiguration = InventoryConfiguration.AddMember("InventoryTierConfiguration", InventoryTierConfiguration)
+
+	InventoryUsageStatus_IN_USE = InventoryUsageStatus.AddMember("IN_USE", smithyprelude.Unit)
+
+	InventoryUsageStatus_NOT_IN_USE = InventoryUsageStatus.AddMember("NOT_IN_USE", smithyprelude.Unit)
+
+	InventoryTimeRange_After = InventoryTimeRange.AddMember("After", smithyprelude.Timestamp)
+
+	InventoryTimeRange_Before = InventoryTimeRange.AddMember("Before", smithyprelude.Timestamp)
+
+	RelatedResourceType_ACM_CERTIFICATE = RelatedResourceType.AddMember("ACM_CERTIFICATE", smithyprelude.Unit)
+
+	RelatedResourceType_PCA_CERTIFICATE = RelatedResourceType.AddMember("PCA_CERTIFICATE", smithyprelude.Unit)
+
+	RelatedResourceType_PCA_CERTIFICATE_AUTHORITY = RelatedResourceType.AddMember("PCA_CERTIFICATE_AUTHORITY", smithyprelude.Unit)
+
+	PrivateCaCertificateAuthorityRelationship_ISSUED_BY = PrivateCaCertificateAuthorityRelationship.AddMember("ISSUED_BY", smithyprelude.Unit)
+
+	PrivateCaCertificateAuthorityRelationship_CA_CERTIFICATE = PrivateCaCertificateAuthorityRelationship.AddMember("CA_CERTIFICATE", smithyprelude.Unit)
+
+	PrivateCaCertificateAuthorityArnPredicate_Value = PrivateCaCertificateAuthorityArnPredicate.AddMember("Value", _InventoryCertificateAuthorityArn)
+
+	PrivateCaCertificateAuthorityArnPredicate_Relationship = PrivateCaCertificateAuthorityArnPredicate.AddMember("Relationship", PrivateCaCertificateAuthorityRelationship)
+
+	InventoryFilterPredicate_Identifier = InventoryFilterPredicate.AddMember("Identifier", _ContentHashIdentifier)
+
+	InventoryFilterPredicate_MaterialType = InventoryFilterPredicate.AddMember("MaterialType", MaterialType)
+
+	InventoryFilterPredicate_AccountId = InventoryFilterPredicate.AddMember("AccountId", _InventoryAccountId)
+
+	InventoryFilterPredicate_Region = InventoryFilterPredicate.AddMember("Region", _InventoryRegion)
+
+	InventoryFilterPredicate_IssuanceType = InventoryFilterPredicate.AddMember("IssuanceType", IssuanceType)
+
+	InventoryFilterPredicate_KeyAlgorithm = InventoryFilterPredicate.AddMember("KeyAlgorithm", InventoryKeyAlgorithm)
+
+	InventoryFilterPredicate_UsageStatus = InventoryFilterPredicate.AddMember("UsageStatus", InventoryUsageStatus)
+
+	InventoryFilterPredicate_Issuer = InventoryFilterPredicate.AddMember("Issuer", _InventoryIssuerDn)
+
+	InventoryFilterPredicate_Domain = InventoryFilterPredicate.AddMember("Domain", DomainPredicate)
+
+	InventoryFilterPredicate_NotAfter = InventoryFilterPredicate.AddMember("NotAfter", InventoryTimeRange)
+
+	InventoryFilterPredicate_RelatedResourceType = InventoryFilterPredicate.AddMember("RelatedResourceType", RelatedResourceType)
+
+	InventoryFilterPredicate_HighestFindingSeverity = InventoryFilterPredicate.AddMember("HighestFindingSeverity", CertificateHealthSeverity)
+
+	InventoryFilterPredicate_AcmCertificateArn = InventoryFilterPredicate.AddMember("AcmCertificateArn", AcmCertificateArnPredicate)
+
+	InventoryFilterPredicate_PcaCertificateArn = InventoryFilterPredicate.AddMember("PcaCertificateArn", _PrivateCaCertificateArn)
+
+	InventoryFilterPredicate_PcaCertificateAuthorityArn = InventoryFilterPredicate.AddMember("PcaCertificateAuthorityArn", PrivateCaCertificateAuthorityArnPredicate)
+
+	InventoryFilterPredicate_IssuerWords = InventoryFilterPredicate.AddMember("IssuerWords", _InventoryIssuerDn)
+
+	InventoryFilterPredicate_SignatureAlgorithm = InventoryFilterPredicate.AddMember("SignatureAlgorithm", _InventorySignatureAlgorithm)
+
+	_InventoryFilterStatementList_member = _InventoryFilterStatementList.AddMember("member", InventoryFilterStatement)
+
+	InventoryFilterStatement_And = InventoryFilterStatement.AddMember("And", _InventoryFilterStatementList)
+
+	InventoryFilterStatement_Or = InventoryFilterStatement.AddMember("Or", _InventoryFilterStatementList)
+
+	InventoryFilterStatement_Not = InventoryFilterStatement.AddMember("Not", InventoryFilterStatement)
+
+	InventoryFilterStatement_Filter = InventoryFilterStatement.AddMember("Filter", InventoryFilterPredicate)
+
+	InventoryFinding_FindingId = InventoryFinding.AddMember("FindingId", _FindingId)
+
+	InventoryFinding_CertificateIdentifier = InventoryFinding.AddMember("CertificateIdentifier", _ContentHashIdentifier)
+
+	InventoryFinding_RuleId = InventoryFinding.AddMember("RuleId", FindingRuleId)
+
+	InventoryFinding_Severity = InventoryFinding.AddMember("Severity", FindingSeverity)
+
+	InventoryFinding_Scope = InventoryFinding.AddMember("Scope", FindingScope)
+
+	InventoryFinding_Reason = InventoryFinding.AddMember("Reason", FindingReason)
+
+	InventoryFinding_Expected = InventoryFinding.AddMember("Expected", smithyprelude.String)
+
+	InventoryFinding_Actual = InventoryFinding.AddMember("Actual", smithyprelude.String)
+
+	InventoryFinding_Remediation = InventoryFinding.AddMember("Remediation", smithyprelude.String)
+
+	InventoryFinding_EvaluatedAt = InventoryFinding.AddMember("EvaluatedAt", smithyprelude.Timestamp)
+
+	_InventoryFindingList_member = _InventoryFindingList.AddMember("member", InventoryFinding)
+
+	PrivateCaMetadataCertificateAuthorityStatus_CREATING = PrivateCaMetadataCertificateAuthorityStatus.AddMember("CREATING", smithyprelude.Unit)
+
+	PrivateCaMetadataCertificateAuthorityStatus_PENDING_CERTIFICATE = PrivateCaMetadataCertificateAuthorityStatus.AddMember("PENDING_CERTIFICATE", smithyprelude.Unit)
+
+	PrivateCaMetadataCertificateAuthorityStatus_ACTIVE = PrivateCaMetadataCertificateAuthorityStatus.AddMember("ACTIVE", smithyprelude.Unit)
+
+	PrivateCaMetadataCertificateAuthorityStatus_DELETED = PrivateCaMetadataCertificateAuthorityStatus.AddMember("DELETED", smithyprelude.Unit)
+
+	PrivateCaMetadataCertificateAuthorityStatus_DISABLED = PrivateCaMetadataCertificateAuthorityStatus.AddMember("DISABLED", smithyprelude.Unit)
+
+	PrivateCaMetadataCertificateAuthorityStatus_EXPIRED = PrivateCaMetadataCertificateAuthorityStatus.AddMember("EXPIRED", smithyprelude.Unit)
+
+	PrivateCaMetadataCertificateAuthorityStatus_FAILED = PrivateCaMetadataCertificateAuthorityStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	PrivateCaCertificateAuthorityType_ROOT = PrivateCaCertificateAuthorityType.AddMember("ROOT", smithyprelude.Unit)
+
+	PrivateCaCertificateAuthorityType_SUBORDINATE = PrivateCaCertificateAuthorityType.AddMember("SUBORDINATE", smithyprelude.Unit)
+
+	PrivateCaCertificateAuthorityUsageMode_GENERAL_PURPOSE = PrivateCaCertificateAuthorityUsageMode.AddMember("GENERAL_PURPOSE", smithyprelude.Unit)
+
+	PrivateCaCertificateAuthorityUsageMode_SHORT_LIVED_CERTIFICATE = PrivateCaCertificateAuthorityUsageMode.AddMember("SHORT_LIVED_CERTIFICATE", smithyprelude.Unit)
+
+	PrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_2_OR_HIGHER = PrivateCaKeyStorageSecurityStandard.AddMember("FIPS_140_2_LEVEL_2_OR_HIGHER", smithyprelude.Unit)
+
+	PrivateCaKeyStorageSecurityStandard_FIPS_140_2_LEVEL_3_OR_HIGHER = PrivateCaKeyStorageSecurityStandard.AddMember("FIPS_140_2_LEVEL_3_OR_HIGHER", smithyprelude.Unit)
+
+	PrivateCaKeyStorageSecurityStandard_CCPC_LEVEL_1_OR_HIGHER = PrivateCaKeyStorageSecurityStandard.AddMember("CCPC_LEVEL_1_OR_HIGHER", smithyprelude.Unit)
+
+	PrivateCaMetadataCertificateAuthority_UpdatedAt = PrivateCaMetadataCertificateAuthority.AddMember("UpdatedAt", smithyprelude.Timestamp)
+
+	PrivateCaMetadataCertificateAuthority_Status = PrivateCaMetadataCertificateAuthority.AddMember("Status", PrivateCaMetadataCertificateAuthorityStatus)
+
+	PrivateCaMetadataCertificateAuthority_Type = PrivateCaMetadataCertificateAuthority.AddMember("Type", PrivateCaCertificateAuthorityType)
+
+	PrivateCaMetadataCertificateAuthority_UsageMode = PrivateCaMetadataCertificateAuthority.AddMember("UsageMode", PrivateCaCertificateAuthorityUsageMode)
+
+	PrivateCaMetadataCertificateAuthority_KeyStorageSecurityStandard = PrivateCaMetadataCertificateAuthority.AddMember("KeyStorageSecurityStandard", PrivateCaKeyStorageSecurityStandard)
+
+	PrivateCaMetadataCertificateAuthority_Serial = PrivateCaMetadataCertificateAuthority.AddMember("Serial", smithyprelude.String)
+
+	PrivateCaMetadataCertificateAuthority_NotBefore = PrivateCaMetadataCertificateAuthority.AddMember("NotBefore", smithyprelude.Timestamp)
+
+	PrivateCaMetadataCertificateAuthority_NotAfter = PrivateCaMetadataCertificateAuthority.AddMember("NotAfter", smithyprelude.Timestamp)
+
+	PrivateCaMetadataCertificateAuthority_CreatedAt = PrivateCaMetadataCertificateAuthority.AddMember("CreatedAt", smithyprelude.Timestamp)
+
+	PrivateCaMetadataCertificateAuthority_LastStateChangeAt = PrivateCaMetadataCertificateAuthority.AddMember("LastStateChangeAt", smithyprelude.Timestamp)
+
+	PrivateCaMetadataCertificateAuthority_RestorableUntil = PrivateCaMetadataCertificateAuthority.AddMember("RestorableUntil", smithyprelude.Timestamp)
+
+	InventoryRelatedResourceMetadata_AcmCertificate = InventoryRelatedResourceMetadata.AddMember("AcmCertificate", AcmMetadataCertificate)
+
+	InventoryRelatedResourceMetadata_PcaCertificateAuthority = InventoryRelatedResourceMetadata.AddMember("PcaCertificateAuthority", PrivateCaMetadataCertificateAuthority)
+
+	InventoryRelatedResource_ResourceType = InventoryRelatedResource.AddMember("ResourceType", RelatedResourceType)
+
+	InventoryRelatedResource_ResourceArn = InventoryRelatedResource.AddMember("ResourceArn", _ResourceArn)
+
+	InventoryRelatedResource_IssuanceType = InventoryRelatedResource.AddMember("IssuanceType", IssuanceType)
+
+	InventoryRelatedResource_AssociationStatus = InventoryRelatedResource.AddMember("AssociationStatus", InventoryAssociationStatus)
+
+	InventoryRelatedResource_Metadata = InventoryRelatedResource.AddMember("Metadata", InventoryRelatedResourceMetadata)
+
+	_InventoryRelatedResourceList_member = _InventoryRelatedResourceList.AddMember("member", InventoryRelatedResource)
+
+	InventorySortOrder_ASCENDING = InventorySortOrder.AddMember("ASCENDING", smithyprelude.Unit)
+
+	InventorySortOrder_DESCENDING = InventorySortOrder.AddMember("DESCENDING", smithyprelude.Unit)
+
+	UsageTargetResourceType_HOST = UsageTargetResourceType.AddMember("HOST", smithyprelude.Unit)
+
+	UsageTargetResourceType_EKS_POD = UsageTargetResourceType.AddMember("EKS_POD", smithyprelude.Unit)
+
+	ResourceIdentifier_ResourceType = ResourceIdentifier.AddMember("ResourceType", UsageTargetResourceType)
+
+	ResourceIdentifier_Value = ResourceIdentifier.AddMember("Value", smithyprelude.String)
+
+	UsageTarget_Arn = UsageTarget.AddMember("Arn", _ResourceArn)
+
+	UsageTarget_ResourceIdentifier = UsageTarget.AddMember("ResourceIdentifier", ResourceIdentifier)
+
+	InventoryUsage_CertificateIdentifier = InventoryUsage.AddMember("CertificateIdentifier", _ContentHashIdentifier)
+
+	InventoryUsage_Target = InventoryUsage.AddMember("Target", UsageTarget)
+
+	InventoryUsage_LastObservedAt = InventoryUsage.AddMember("LastObservedAt", smithyprelude.Timestamp)
+
+	InventoryUsage_AccountId = InventoryUsage.AddMember("AccountId", _AccountId)
+
+	InventoryUsage_Region = InventoryUsage.AddMember("Region", _Region)
+
+	InventoryUsage_AgentReported = InventoryUsage.AddMember("AgentReported", AgentUsageDetail)
+
+	_InventoryUsageList_member = _InventoryUsageList.AddMember("member", InventoryUsage)
+
+	LifecycleManagement_Status = LifecycleManagement.AddMember("Status", LifecycleManagementStatus)
+
 	LimitExceededException_message = LimitExceededException.AddMember("message", _String)
 
 	PrevalidationOptions_DnsPrevalidation = PrevalidationOptions.AddMember("DnsPrevalidation", DnsPrevalidationOptions)
+
+	PrivateCaCertificateAuthorityStatus_CREATING = PrivateCaCertificateAuthorityStatus.AddMember("CREATING", smithyprelude.Unit)
+
+	PrivateCaCertificateAuthorityStatus_PENDING_CERTIFICATE = PrivateCaCertificateAuthorityStatus.AddMember("PENDING_CERTIFICATE", smithyprelude.Unit)
+
+	PrivateCaCertificateAuthorityStatus_ACTIVE = PrivateCaCertificateAuthorityStatus.AddMember("ACTIVE", smithyprelude.Unit)
+
+	PrivateCaCertificateAuthorityStatus_DELETED = PrivateCaCertificateAuthorityStatus.AddMember("DELETED", smithyprelude.Unit)
+
+	PrivateCaCertificateAuthorityStatus_DISABLED = PrivateCaCertificateAuthorityStatus.AddMember("DISABLED", smithyprelude.Unit)
+
+	PrivateCaCertificateAuthorityStatus_EXPIRED = PrivateCaCertificateAuthorityStatus.AddMember("EXPIRED", smithyprelude.Unit)
+
+	PrivateCaCertificateAuthorityStatus_FAILED = PrivateCaCertificateAuthorityStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	PrivateCaS3ObjectAcl_PUBLIC_READ = PrivateCaS3ObjectAcl.AddMember("PUBLIC_READ", smithyprelude.Unit)
+
+	PrivateCaS3ObjectAcl_BUCKET_OWNER_FULL_CONTROL = PrivateCaS3ObjectAcl.AddMember("BUCKET_OWNER_FULL_CONTROL", smithyprelude.Unit)
+
+	PrivateCaCrlDistributionPointExtensionConfiguration_OmitExtension = PrivateCaCrlDistributionPointExtensionConfiguration.AddMember("OmitExtension", _PrivateCaBoolean)
+
+	PrivateCaCrlType_COMPLETE = PrivateCaCrlType.AddMember("COMPLETE", smithyprelude.Unit)
+
+	PrivateCaCrlType_PARTITIONED = PrivateCaCrlType.AddMember("PARTITIONED", smithyprelude.Unit)
+
+	PrivateCaCrlConfiguration_Enabled = PrivateCaCrlConfiguration.AddMember("Enabled", _PrivateCaBoolean)
+
+	PrivateCaCrlConfiguration_ExpirationInDays = PrivateCaCrlConfiguration.AddMember("ExpirationInDays", smithyprelude.Integer)
+
+	PrivateCaCrlConfiguration_CustomCname = PrivateCaCrlConfiguration.AddMember("CustomCname", smithyprelude.String)
+
+	PrivateCaCrlConfiguration_S3ObjectAcl = PrivateCaCrlConfiguration.AddMember("S3ObjectAcl", PrivateCaS3ObjectAcl)
+
+	PrivateCaCrlConfiguration_CrlDistributionPointExtensionConfiguration = PrivateCaCrlConfiguration.AddMember("CrlDistributionPointExtensionConfiguration", PrivateCaCrlDistributionPointExtensionConfiguration)
+
+	PrivateCaCrlConfiguration_CrlType = PrivateCaCrlConfiguration.AddMember("CrlType", PrivateCaCrlType)
+
+	PrivateCaCrlConfiguration_CustomPath = PrivateCaCrlConfiguration.AddMember("CustomPath", smithyprelude.String)
+
+	PrivateCaOcspConfiguration_Enabled = PrivateCaOcspConfiguration.AddMember("Enabled", _PrivateCaBoolean)
+
+	PrivateCaOcspConfiguration_OcspCustomCname = PrivateCaOcspConfiguration.AddMember("OcspCustomCname", smithyprelude.String)
+
+	PrivateCaRevocationConfiguration_CrlConfiguration = PrivateCaRevocationConfiguration.AddMember("CrlConfiguration", PrivateCaCrlConfiguration)
+
+	PrivateCaRevocationConfiguration_OcspConfiguration = PrivateCaRevocationConfiguration.AddMember("OcspConfiguration", PrivateCaOcspConfiguration)
+
+	PrivateCaRevocationReason_UNSPECIFIED = PrivateCaRevocationReason.AddMember("UNSPECIFIED", smithyprelude.Unit)
+
+	PrivateCaRevocationReason_KEY_COMPROMISE = PrivateCaRevocationReason.AddMember("KEY_COMPROMISE", smithyprelude.Unit)
+
+	PrivateCaRevocationReason_CERTIFICATE_AUTHORITY_COMPROMISE = PrivateCaRevocationReason.AddMember("CERTIFICATE_AUTHORITY_COMPROMISE", smithyprelude.Unit)
+
+	PrivateCaRevocationReason_AFFILIATION_CHANGED = PrivateCaRevocationReason.AddMember("AFFILIATION_CHANGED", smithyprelude.Unit)
+
+	PrivateCaRevocationReason_SUPERSEDED = PrivateCaRevocationReason.AddMember("SUPERSEDED", smithyprelude.Unit)
+
+	PrivateCaRevocationReason_CESSATION_OF_OPERATION = PrivateCaRevocationReason.AddMember("CESSATION_OF_OPERATION", smithyprelude.Unit)
+
+	PrivateCaRevocationReason_PRIVILEGE_WITHDRAWN = PrivateCaRevocationReason.AddMember("PRIVILEGE_WITHDRAWN", smithyprelude.Unit)
+
+	PrivateCaRevocationReason_A_A_COMPROMISE = PrivateCaRevocationReason.AddMember("A_A_COMPROMISE", smithyprelude.Unit)
 
 	RequestInProgressException_message = RequestInProgressException.AddMember("message", _String)
 
@@ -3429,6 +6065,16 @@ func init() {
 
 	SortBy_CREATED_AT = SortBy.AddMember("CREATED_AT", smithyprelude.Unit)
 
+	SortField_NOT_AFTER = SortField.AddMember("NOT_AFTER", smithyprelude.Unit)
+
+	SortField_NOT_BEFORE = SortField.AddMember("NOT_BEFORE", smithyprelude.Unit)
+
+	SortField_USAGE_COUNT = SortField.AddMember("USAGE_COUNT", smithyprelude.Unit)
+
+	SortField_SUBJECT = SortField.AddMember("SUBJECT", smithyprelude.Unit)
+
+	SortField_HIGHEST_FINDING_SEVERITY = SortField.AddMember("HIGHEST_FINDING_SEVERITY", smithyprelude.Unit)
+
 	SortOrder_ASCENDING = SortOrder.AddMember("ASCENDING", smithyprelude.Unit)
 
 	SortOrder_DESCENDING = SortOrder.AddMember("DESCENDING", smithyprelude.Unit)
@@ -3448,6 +6094,10 @@ func init() {
 	ThrottlingException_throttlingReasons = ThrottlingException.AddMember("throttlingReasons", _ThrottlingReasonList)
 
 	TooManyTagsException_message = TooManyTagsException.AddMember("message", _String)
+
+	TotalCountRelation_EXACT = TotalCountRelation.AddMember("EXACT", smithyprelude.Unit)
+
+	TotalCountRelation_AT_LEAST = TotalCountRelation.AddMember("AT_LEAST", smithyprelude.Unit)
 
 	ValidationException_message = ValidationException.AddMember("message", _ValidationExceptionMessage)
 
@@ -3501,6 +6151,12 @@ func init() {
 
 	DeleteCertificateRequest_CertificateArn = DeleteCertificateRequest.AddMember("CertificateArn", _Arn)
 
+	DeleteMemberCertificateAuthorityInput_CertificateAuthorityArn = DeleteMemberCertificateAuthorityInput.AddMember("CertificateAuthorityArn", _MemberCertificateAuthorityArn)
+
+	DeleteMemberCertificateAuthorityInput_PermanentDeletionTimeInDays = DeleteMemberCertificateAuthorityInput.AddMember("PermanentDeletionTimeInDays", smithyprelude.Integer)
+
+	DeleteMemberCertificateInput_CertificateArn = DeleteMemberCertificateInput.AddMember("CertificateArn", _MemberCertificateArn)
+
 	DescribeAcmeAccountRequest_AcmeEndpointArn = DescribeAcmeAccountRequest.AddMember("AcmeEndpointArn", _AcmeEndpointArn)
 
 	DescribeAcmeAccountRequest_AccountUrl = DescribeAcmeAccountRequest.AddMember("AccountUrl", smithyprelude.String)
@@ -3546,6 +6202,16 @@ func init() {
 	GetCertificateResponse_Certificate = GetCertificateResponse.AddMember("Certificate", _CertificateBody)
 
 	GetCertificateResponse_CertificateChain = GetCertificateResponse.AddMember("CertificateChain", _CertificateChain)
+
+	GetInventoryConfigurationOutput_Configuration = GetInventoryConfigurationOutput.AddMember("Configuration", InventoryConfiguration)
+
+	GetInventoryInsightsInput_RequestedAggregates = GetInventoryInsightsInput.AddMember("RequestedAggregates", _InventoryAggregateRequestList)
+
+	GetInventoryInsightsOutput_CertificateCount = GetInventoryInsightsOutput.AddMember("CertificateCount", smithyprelude.Long)
+
+	GetInventoryInsightsOutput_UpdatedAt = GetInventoryInsightsOutput.AddMember("UpdatedAt", smithyprelude.Timestamp)
+
+	GetInventoryInsightsOutput_Aggregates = GetInventoryInsightsOutput.AddMember("Aggregates", _InventoryAggregateResultList)
 
 	ImportCertificateRequest_CertificateArn = ImportCertificateRequest.AddMember("CertificateArn", _Arn)
 
@@ -3627,6 +6293,52 @@ func init() {
 
 	ListCertificatesResponse_CertificateSummaryList = ListCertificatesResponse.AddMember("CertificateSummaryList", _CertificateSummaryList)
 
+	ListInventoryFindingsInput_CertificateIdentifier = ListInventoryFindingsInput.AddMember("CertificateIdentifier", _ContentHashIdentifier)
+
+	ListInventoryFindingsInput_Severity = ListInventoryFindingsInput.AddMember("Severity", FindingSeverity)
+
+	ListInventoryFindingsInput_MaxResults = ListInventoryFindingsInput.AddMember("MaxResults", smithyprelude.Integer)
+
+	ListInventoryFindingsInput_NextToken = ListInventoryFindingsInput.AddMember("NextToken", smithyprelude.String)
+
+	ListInventoryFindingsOutput_Findings = ListInventoryFindingsOutput.AddMember("Findings", _InventoryFindingList)
+
+	ListInventoryFindingsOutput_HighestFindingSeverity = ListInventoryFindingsOutput.AddMember("HighestFindingSeverity", CertificateHealthSeverity)
+
+	ListInventoryFindingsOutput_NextToken = ListInventoryFindingsOutput.AddMember("NextToken", smithyprelude.String)
+
+	ListInventoryFindingsOutput_TotalCount = ListInventoryFindingsOutput.AddMember("TotalCount", smithyprelude.Long)
+
+	ListInventoryFindingsOutput_TotalCountRelation = ListInventoryFindingsOutput.AddMember("TotalCountRelation", TotalCountRelation)
+
+	ListInventoryRelatedResourcesInput_CertificateIdentifier = ListInventoryRelatedResourcesInput.AddMember("CertificateIdentifier", _ContentHashIdentifier)
+
+	ListInventoryRelatedResourcesInput_MaxResults = ListInventoryRelatedResourcesInput.AddMember("MaxResults", smithyprelude.Integer)
+
+	ListInventoryRelatedResourcesInput_NextToken = ListInventoryRelatedResourcesInput.AddMember("NextToken", smithyprelude.String)
+
+	ListInventoryRelatedResourcesOutput_RelatedResources = ListInventoryRelatedResourcesOutput.AddMember("RelatedResources", _InventoryRelatedResourceList)
+
+	ListInventoryRelatedResourcesOutput_NextToken = ListInventoryRelatedResourcesOutput.AddMember("NextToken", smithyprelude.String)
+
+	ListInventoryRelatedResourcesOutput_TotalCount = ListInventoryRelatedResourcesOutput.AddMember("TotalCount", smithyprelude.Long)
+
+	ListInventoryRelatedResourcesOutput_TotalCountRelation = ListInventoryRelatedResourcesOutput.AddMember("TotalCountRelation", TotalCountRelation)
+
+	ListInventoryUsagesInput_CertificateIdentifier = ListInventoryUsagesInput.AddMember("CertificateIdentifier", _ContentHashIdentifier)
+
+	ListInventoryUsagesInput_MaxResults = ListInventoryUsagesInput.AddMember("MaxResults", smithyprelude.Integer)
+
+	ListInventoryUsagesInput_NextToken = ListInventoryUsagesInput.AddMember("NextToken", smithyprelude.String)
+
+	ListInventoryUsagesOutput_Usages = ListInventoryUsagesOutput.AddMember("Usages", _InventoryUsageList)
+
+	ListInventoryUsagesOutput_NextToken = ListInventoryUsagesOutput.AddMember("NextToken", smithyprelude.String)
+
+	ListInventoryUsagesOutput_TotalCount = ListInventoryUsagesOutput.AddMember("TotalCount", smithyprelude.Long)
+
+	ListInventoryUsagesOutput_TotalCountRelation = ListInventoryUsagesOutput.AddMember("TotalCountRelation", TotalCountRelation)
+
 	ListTagsForCertificateRequest_CertificateArn = ListTagsForCertificateRequest.AddMember("CertificateArn", _Arn)
 
 	ListTagsForCertificateResponse_Tags = ListTagsForCertificateResponse.AddMember("Tags", _TagList)
@@ -3639,11 +6351,29 @@ func init() {
 
 	PutAccountConfigurationRequest_IdempotencyToken = PutAccountConfigurationRequest.AddMember("IdempotencyToken", _IdempotencyToken)
 
+	PutInventoryConfigurationInput_RegionalScope = PutInventoryConfigurationInput.AddMember("RegionalScope", RegionalScope)
+
+	PutInventoryConfigurationInput_AccountScope = PutInventoryConfigurationInput.AddMember("AccountScope", AccountScope)
+
+	PutInventoryConfigurationInput_DataRetentionDays = PutInventoryConfigurationInput.AddMember("DataRetentionDays", smithyprelude.Integer)
+
+	PutInventoryConfigurationInput_Status = PutInventoryConfigurationInput.AddMember("Status", InventoryStatus)
+
+	PutInventoryConfigurationInput_LifecycleManagement = PutInventoryConfigurationInput.AddMember("LifecycleManagement", LifecycleManagement)
+
+	PutInventoryConfigurationInput_ExpiryNotification = PutInventoryConfigurationInput.AddMember("ExpiryNotification", InventoryExpiryNotification)
+
+	PutInventoryConfigurationInput_InventoryTier = PutInventoryConfigurationInput.AddMember("InventoryTier", InventoryTier)
+
+	PutInventoryConfigurationOutput_Configuration = PutInventoryConfigurationOutput.AddMember("Configuration", InventoryConfiguration)
+
 	RemoveTagsFromCertificateRequest_CertificateArn = RemoveTagsFromCertificateRequest.AddMember("CertificateArn", _Arn)
 
 	RemoveTagsFromCertificateRequest_Tags = RemoveTagsFromCertificateRequest.AddMember("Tags", _TagList)
 
 	RenewCertificateRequest_CertificateArn = RenewCertificateRequest.AddMember("CertificateArn", _Arn)
+
+	RenewMemberCertificateInput_CertificateArn = RenewMemberCertificateInput.AddMember("CertificateArn", _MemberCertificateArn)
 
 	RequestCertificateRequest_DomainName = RequestCertificateRequest.AddMember("DomainName", _DomainNameString)
 
@@ -3677,6 +6407,8 @@ func init() {
 
 	ResendValidationEmailRequest_ValidationDomain = ResendValidationEmailRequest.AddMember("ValidationDomain", _DomainNameString)
 
+	RestoreMemberCertificateAuthorityInput_CertificateAuthorityArn = RestoreMemberCertificateAuthorityInput.AddMember("CertificateAuthorityArn", _MemberCertificateAuthorityArn)
+
 	RevokeAcmeAccountRequest_AcmeEndpointArn = RevokeAcmeAccountRequest.AddMember("AcmeEndpointArn", _AcmeEndpointArn)
 
 	RevokeAcmeAccountRequest_AccountUrl = RevokeAcmeAccountRequest.AddMember("AccountUrl", smithyprelude.String)
@@ -3688,6 +6420,18 @@ func init() {
 	RevokeCertificateRequest_RevocationReason = RevokeCertificateRequest.AddMember("RevocationReason", RevocationReason)
 
 	RevokeCertificateResponse_CertificateArn = RevokeCertificateResponse.AddMember("CertificateArn", _Arn)
+
+	RevokeMemberCertificateInput_CertificateArn = RevokeMemberCertificateInput.AddMember("CertificateArn", _MemberCertificateArn)
+
+	RevokeMemberCertificateInput_RevocationReason = RevokeMemberCertificateInput.AddMember("RevocationReason", AcmRevocationReason)
+
+	RevokeMemberCertificateOutput_CertificateArn = RevokeMemberCertificateOutput.AddMember("CertificateArn", _MemberCertificateArn)
+
+	RevokeMemberIssuedCertificateInput_CertificateAuthorityArn = RevokeMemberIssuedCertificateInput.AddMember("CertificateAuthorityArn", _MemberCertificateAuthorityArn)
+
+	RevokeMemberIssuedCertificateInput_CertificateSerial = RevokeMemberIssuedCertificateInput.AddMember("CertificateSerial", _CertificateSerialNumber)
+
+	RevokeMemberIssuedCertificateInput_RevocationReason = RevokeMemberIssuedCertificateInput.AddMember("RevocationReason", PrivateCaRevocationReason)
 
 	SearchCertificatesRequest_FilterStatement = SearchCertificatesRequest.AddMember("FilterStatement", CertificateFilterStatement)
 
@@ -3702,6 +6446,24 @@ func init() {
 	SearchCertificatesResponse_Results = SearchCertificatesResponse.AddMember("Results", _CertificateSearchResultList)
 
 	SearchCertificatesResponse_NextToken = SearchCertificatesResponse.AddMember("NextToken", _NextToken)
+
+	SearchInventoryInput_Filter = SearchInventoryInput.AddMember("Filter", InventoryFilterStatement)
+
+	SearchInventoryInput_SortBy = SearchInventoryInput.AddMember("SortBy", SortField)
+
+	SearchInventoryInput_SortOrder = SearchInventoryInput.AddMember("SortOrder", InventorySortOrder)
+
+	SearchInventoryInput_MaxResults = SearchInventoryInput.AddMember("MaxResults", smithyprelude.Integer)
+
+	SearchInventoryInput_NextToken = SearchInventoryInput.AddMember("NextToken", smithyprelude.String)
+
+	SearchInventoryOutput_Certificates = SearchInventoryOutput.AddMember("Certificates", _InventoryCertificateList)
+
+	SearchInventoryOutput_NextToken = SearchInventoryOutput.AddMember("NextToken", smithyprelude.String)
+
+	SearchInventoryOutput_TotalCount = SearchInventoryOutput.AddMember("TotalCount", smithyprelude.Long)
+
+	SearchInventoryOutput_TotalCountRelation = SearchInventoryOutput.AddMember("TotalCountRelation", TotalCountRelation)
 
 	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _Arn)
 
@@ -3726,5 +6488,15 @@ func init() {
 	UpdateCertificateOptionsRequest_CertificateArn = UpdateCertificateOptionsRequest.AddMember("CertificateArn", _Arn)
 
 	UpdateCertificateOptionsRequest_Options = UpdateCertificateOptionsRequest.AddMember("Options", CertificateOptions)
+
+	UpdateMemberCertificateAuthorityInput_CertificateAuthorityArn = UpdateMemberCertificateAuthorityInput.AddMember("CertificateAuthorityArn", _MemberCertificateAuthorityArn)
+
+	UpdateMemberCertificateAuthorityInput_Status = UpdateMemberCertificateAuthorityInput.AddMember("Status", PrivateCaCertificateAuthorityStatus)
+
+	UpdateMemberCertificateAuthorityInput_RevocationConfiguration = UpdateMemberCertificateAuthorityInput.AddMember("RevocationConfiguration", PrivateCaRevocationConfiguration)
+
+	UpdateMemberCertificateOptionsInput_CertificateArn = UpdateMemberCertificateOptionsInput.AddMember("CertificateArn", _MemberCertificateArn)
+
+	UpdateMemberCertificateOptionsInput_Options = UpdateMemberCertificateOptionsInput.AddMember("Options", AcmCertificateOptions)
 
 }

@@ -1,0 +1,5 @@
+PUT /resources/providers/__Arn__/migrate
+
+Content-Type: application/json
+
+{"DestinationApplianceArn":"__DestinationApplianceArn__"}

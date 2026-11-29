@@ -76,6 +76,28 @@ type UpdateWorkflowInput struct {
 	// Updated network configuration for the workflow execution environment.
 	NetworkConfiguration *types.NetworkConfiguration
 
+	// Specifies whether scheduled runs of the new workflow version carry your
+	// identity context in addition to the execution role. Identity context is
+	// information about your user identity that Amazon Web Services propagates with
+	// your credentials, for example when you sign in through IAM Identity Center.
+	// Specify one of the following values:
+	//
+	//   - EXECUTION_ROLE – If you specify this value, scheduled runs use only the
+	//   execution role that you specify in RoleArn .
+	//
+	//   - ORIGIN_IDENTITY – If you specify this value, scheduled runs use the
+	//   execution role that you specify in RoleArn , with your identity context
+	//   attached. To use this value, the workflow definition must include a schedule.
+	//   The credentials that you sign the request with must also include identity
+	//   context.
+	//
+	// If you don't specify this parameter, the new workflow version uses
+	// EXECUTION_ROLE , and its scheduled runs no longer carry your identity context.
+	// To keep your identity context attached to scheduled runs, specify
+	// ORIGIN_IDENTITY again. Scheduled runs of the new version then carry the identity
+	// context from your update request.
+	OnBehalfOf types.OnBehalfOfIdentity
+
 	// The trigger mode for the workflow execution.
 	TriggerMode *string
 
@@ -117,6 +139,9 @@ func (v *UpdateWorkflowInput) SerializeMembers(s smithy.ShapeSerializer) {
 		s.WriteStruct(schemas.UpdateWorkflowRequest_NetworkConfiguration)
 		v.NetworkConfiguration.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	if v.OnBehalfOf != "" {
+		s.WriteString(schemas.UpdateWorkflowRequest_OnBehalfOf, string(v.OnBehalfOf))
 	}
 	if v.RoleArn != nil {
 		s.WriteString(schemas.UpdateWorkflowRequest_RoleArn, *v.RoleArn)

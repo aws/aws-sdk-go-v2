@@ -1358,6 +1358,34 @@ func TestCheckRequestSnapshot_GetBucketCors(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetBucketDefaultStorageClass(t *testing.T) {
+	input := &GetBucketDefaultStorageClassInput{
+		Bucket:              ptr.String("__Bucket__"),
+		ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetBucketDefaultStorageClass(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetBucketDefaultStorageClass"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetBucketEncryption(t *testing.T) {
 	input := &GetBucketEncryptionInput{
 		Bucket:              ptr.String("__Bucket__"),
@@ -2167,6 +2195,40 @@ func TestCheckRequestSnapshot_GetObjectTorrent(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetPart(t *testing.T) {
+	input := &GetPartInput{
+		Bucket:              ptr.String("__Bucket__"),
+		Key:                 ptr.String("__Key__"),
+		Range:               ptr.String("__Range__"),
+		RequestPayer:        types.RequestPayer("requester"),
+		UploadId:            ptr.String("__UploadId__"),
+		PartNumber:          ptr.Int32(1),
+		ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+		ChecksumMode:        types.ChecksumMode("ENABLED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPart(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPart"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetPublicAccessBlock(t *testing.T) {
 	input := &GetPublicAccessBlockInput{
 		Bucket:              ptr.String("__Bucket__"),
@@ -2913,6 +2975,39 @@ func TestCheckRequestSnapshot_PutBucketCors(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutBucketCors"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_PutBucketDefaultStorageClass(t *testing.T) {
+	input := &PutBucketDefaultStorageClassInput{
+		Bucket:              ptr.String("__Bucket__"),
+		ContentMD5:          ptr.String("__ContentMD5__"),
+		ChecksumAlgorithm:   types.ChecksumAlgorithm("CRC32"),
+		ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+		DefaultStorageClassConfiguration: &types.DefaultStorageClassConfiguration{
+			DefaultStorageClass: types.BucketDefaultStorageClass("STANDARD"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutBucketDefaultStorageClass(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutBucketDefaultStorageClass"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -6099,6 +6194,34 @@ func TestUpdateRequestSnapshot_GetBucketCors(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetBucketDefaultStorageClass(t *testing.T) {
+	input := &GetBucketDefaultStorageClassInput{
+		Bucket:              ptr.String("__Bucket__"),
+		ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetBucketDefaultStorageClass(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetBucketDefaultStorageClass"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetBucketEncryption(t *testing.T) {
 	input := &GetBucketEncryptionInput{
 		Bucket:              ptr.String("__Bucket__"),
@@ -6908,6 +7031,40 @@ func TestUpdateRequestSnapshot_GetObjectTorrent(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetPart(t *testing.T) {
+	input := &GetPartInput{
+		Bucket:              ptr.String("__Bucket__"),
+		Key:                 ptr.String("__Key__"),
+		Range:               ptr.String("__Range__"),
+		RequestPayer:        types.RequestPayer("requester"),
+		UploadId:            ptr.String("__UploadId__"),
+		PartNumber:          ptr.Int32(1),
+		ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+		ChecksumMode:        types.ChecksumMode("ENABLED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPart(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPart"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetPublicAccessBlock(t *testing.T) {
 	input := &GetPublicAccessBlockInput{
 		Bucket:              ptr.String("__Bucket__"),
@@ -7654,6 +7811,39 @@ func TestUpdateRequestSnapshot_PutBucketCors(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutBucketCors"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_PutBucketDefaultStorageClass(t *testing.T) {
+	input := &PutBucketDefaultStorageClassInput{
+		Bucket:              ptr.String("__Bucket__"),
+		ContentMD5:          ptr.String("__ContentMD5__"),
+		ChecksumAlgorithm:   types.ChecksumAlgorithm("CRC32"),
+		ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+		DefaultStorageClassConfiguration: &types.DefaultStorageClassConfiguration{
+			DefaultStorageClass: types.BucketDefaultStorageClass("STANDARD"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutBucketDefaultStorageClass(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutBucketDefaultStorageClass"); err != nil {
 		t.Fatal(err)
 	}
 }

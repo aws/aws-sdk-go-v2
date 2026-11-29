@@ -1,0 +1,5 @@
+POST /tags/__ResourceArn__/remove
+
+Content-Type: application/json
+
+{"TagKeys":["__Member__","__Member__"]}

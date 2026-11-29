@@ -1717,6 +1717,73 @@ func TestUpdateResponseSnapshot_GetStudioSessionMapping(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetSystemTablesConfiguration(t *testing.T) {
+	want := &GetSystemTablesConfigurationOutput{
+		Configurations: []types.SystemTablesConfigurationSummary{
+			{
+				Platform: types.SystemTablesPlatform("EMR_EC2"),
+				SystemTables: &types.SystemTablesSelection{
+					Mode: types.SystemTablesMode("ALL"),
+				},
+				EncryptionConfiguration: &types.SystemTablesEncryptionConfiguration{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+				Tables: []types.SystemTable{
+					{
+						TableType:    types.SystemTableType("JOB_RUNS"),
+						Status:       types.SystemTableStatus("DISABLED"),
+						StatusReason: ptr.String("__StatusReason__"),
+					},
+					{
+						TableType:    types.SystemTableType("JOB_RUNS"),
+						Status:       types.SystemTableStatus("DISABLED"),
+						StatusReason: ptr.String("__StatusReason__"),
+					},
+				},
+			},
+			{
+				Platform: types.SystemTablesPlatform("EMR_EC2"),
+				SystemTables: &types.SystemTablesSelection{
+					Mode: types.SystemTablesMode("ALL"),
+				},
+				EncryptionConfiguration: &types.SystemTablesEncryptionConfiguration{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+				Tables: []types.SystemTable{
+					{
+						TableType:    types.SystemTableType("JOB_RUNS"),
+						Status:       types.SystemTableStatus("DISABLED"),
+						StatusReason: ptr.String("__StatusReason__"),
+					},
+					{
+						TableType:    types.SystemTableType("JOB_RUNS"),
+						Status:       types.SystemTableStatus("DISABLED"),
+						StatusReason: ptr.String("__StatusReason__"),
+					},
+				},
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.ElasticMapReduce)
+	opSchema := smithy.NewOperationSchema(schemas.GetSystemTablesConfiguration, schemas.GetSystemTablesConfigurationOutput, schemas.GetSystemTablesConfigurationOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetSystemTablesConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListBootstrapActions(t *testing.T) {
 	want := &ListBootstrapActionsOutput{
 		BootstrapActions: []types.Command{
@@ -3499,6 +3566,73 @@ func TestUpdateResponseSnapshot_PutManagedScalingPolicy(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_PutSystemTablesConfiguration(t *testing.T) {
+	want := &PutSystemTablesConfigurationOutput{
+		Configurations: []types.SystemTablesConfigurationSummary{
+			{
+				Platform: types.SystemTablesPlatform("EMR_EC2"),
+				SystemTables: &types.SystemTablesSelection{
+					Mode: types.SystemTablesMode("ALL"),
+				},
+				EncryptionConfiguration: &types.SystemTablesEncryptionConfiguration{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+				Tables: []types.SystemTable{
+					{
+						TableType:    types.SystemTableType("JOB_RUNS"),
+						Status:       types.SystemTableStatus("DISABLED"),
+						StatusReason: ptr.String("__StatusReason__"),
+					},
+					{
+						TableType:    types.SystemTableType("JOB_RUNS"),
+						Status:       types.SystemTableStatus("DISABLED"),
+						StatusReason: ptr.String("__StatusReason__"),
+					},
+				},
+			},
+			{
+				Platform: types.SystemTablesPlatform("EMR_EC2"),
+				SystemTables: &types.SystemTablesSelection{
+					Mode: types.SystemTablesMode("ALL"),
+				},
+				EncryptionConfiguration: &types.SystemTablesEncryptionConfiguration{
+					KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				},
+				Tables: []types.SystemTable{
+					{
+						TableType:    types.SystemTableType("JOB_RUNS"),
+						Status:       types.SystemTableStatus("DISABLED"),
+						StatusReason: ptr.String("__StatusReason__"),
+					},
+					{
+						TableType:    types.SystemTableType("JOB_RUNS"),
+						Status:       types.SystemTableStatus("DISABLED"),
+						StatusReason: ptr.String("__StatusReason__"),
+					},
+				},
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.ElasticMapReduce)
+	opSchema := smithy.NewOperationSchema(schemas.PutSystemTablesConfiguration, schemas.PutSystemTablesConfigurationOutput, schemas.PutSystemTablesConfigurationOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PutSystemTablesConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_RemoveAutoScalingPolicy(t *testing.T) {
 	want := &RemoveAutoScalingPolicyOutput{}
 	proto := awsjson.New11(schemas.ElasticMapReduce)
@@ -3866,6 +4000,56 @@ func TestUpdateResponseSnapshot_UpdateStudioSessionMapping(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
+	want := &types.AccessDeniedException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := awsjson.New11(schemas.ElasticMapReduce)
+	opSchema := smithy.NewOperationSchema(schemas.GetSystemTablesConfiguration, schemas.AccessDeniedException, schemas.AccessDeniedException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("AccessDeniedException.error", 403, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
+	want := &types.ConflictException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := awsjson.New11(schemas.ElasticMapReduce)
+	opSchema := smithy.NewOperationSchema(schemas.PutSystemTablesConfiguration, schemas.ConflictException, schemas.ConflictException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ConflictException.error", 409, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_InternalServerError(t *testing.T) {
 	want := &types.InternalServerError{}
 	proto := awsjson.New11(schemas.ElasticMapReduce)
@@ -3936,6 +4120,56 @@ func TestUpdateResponseSnapshot_Error_InvalidRequestException(t *testing.T) {
 	}
 	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("InvalidRequestException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_ThrottlingException(t *testing.T) {
+	want := &types.ThrottlingException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := awsjson.New11(schemas.ElasticMapReduce)
+	opSchema := smithy.NewOperationSchema(schemas.GetSystemTablesConfiguration, schemas.ThrottlingException, schemas.ThrottlingException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ThrottlingException.error", 429, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_ValidationException(t *testing.T) {
+	want := &types.ValidationException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := awsjson.New11(schemas.ElasticMapReduce)
+	opSchema := smithy.NewOperationSchema(schemas.GetSystemTablesConfiguration, schemas.ValidationException, schemas.ValidationException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ValidationException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

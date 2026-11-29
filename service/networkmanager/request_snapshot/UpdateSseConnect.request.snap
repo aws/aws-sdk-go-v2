@@ -1,0 +1,5 @@
+PATCH /sse-connects/__SseConnectId__
+
+Content-Type: application/json
+
+{"Description":"__Description__","DryRun":true,"SseRegions":["__Member__","__Member__"]}

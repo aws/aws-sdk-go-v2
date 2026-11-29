@@ -796,6 +796,14 @@ func TestCheckResponseSnapshot_BatchGetCrawlers(t *testing.T) {
 							MaximumTraversalDepth: ptr.Int32(1),
 						},
 					},
+					LineageTargets: []types.LineageTarget{
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+					},
 				},
 				DatabaseName: ptr.String("__DatabaseName__"),
 				Description:  ptr.String("__Description__"),
@@ -1009,6 +1017,14 @@ func TestCheckResponseSnapshot_BatchGetCrawlers(t *testing.T) {
 								"__Member__",
 							},
 							MaximumTraversalDepth: ptr.Int32(1),
+						},
+					},
+					LineageTargets: []types.LineageTarget{
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
 						},
 					},
 				},
@@ -10536,6 +10552,33 @@ func TestCheckResponseSnapshot_CreateCatalog(t *testing.T) {
 				Identifier:     ptr.String("__Identifier__"),
 				ConnectionName: ptr.String("__ConnectionName__"),
 				ConnectionType: ptr.String("__ConnectionType__"),
+				SyncConfiguration: &types.SyncConfiguration{
+					RoleArn: ptr.String("__RoleArn__"),
+					AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+					LineageSyncConfiguration: &types.LineageSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+				},
 			},
 			Parameters: map[string]string{
 				"key0": "__Value__",
@@ -10775,6 +10818,14 @@ func TestCheckResponseSnapshot_CreateConnection(t *testing.T) {
 				},
 				SecretArn: ptr.String("__SecretArn__"),
 				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				CredentialBrokerProperties: &types.CredentialBrokerProperties{
+					CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+					OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				BasicAuthenticationCredentials: &types.BasicAuthenticationCredentials{
 					Username: ptr.String("__Username__"),
 					Password: ptr.String("__Password__"),
@@ -10983,6 +11034,14 @@ func TestCheckResponseSnapshot_CreateCrawler(t *testing.T) {
 						"__Member__",
 					},
 					MaximumTraversalDepth: ptr.Int32(1),
+				},
+			},
+			LineageTargets: []types.LineageTarget{
+				{
+					ConnectionName: ptr.String("__ConnectionName__"),
+				},
+				{
+					ConnectionName: ptr.String("__ConnectionName__"),
 				},
 			},
 		},
@@ -15460,6 +15519,7 @@ func TestCheckResponseSnapshot_DeleteAttachment(t *testing.T) {
 		AssetId:          ptr.String("__AssetId__"),
 		IterableFormName: ptr.String("__IterableFormName__"),
 		ItemId:           ptr.String("__ItemId__"),
+		AttachmentName:   ptr.String("__AttachmentName__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeleteAttachment.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -17662,6 +17722,33 @@ func TestCheckResponseSnapshot_GetCatalog(t *testing.T) {
 				Identifier:     ptr.String("__Identifier__"),
 				ConnectionName: ptr.String("__ConnectionName__"),
 				ConnectionType: ptr.String("__ConnectionType__"),
+				SyncConfiguration: &types.SyncConfiguration{
+					RoleArn: ptr.String("__RoleArn__"),
+					AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+					LineageSyncConfiguration: &types.LineageSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+				},
 			},
 			CatalogProperties: &types.CatalogPropertiesOutput{
 				DataLakeAccessProperties: &types.DataLakeAccessPropertiesOutput{
@@ -17753,6 +17840,37 @@ func TestCheckResponseSnapshot_GetCatalog(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetCatalogDiscovery(t *testing.T) {
+	want := &GetCatalogDiscoveryOutput{
+		Mode: types.CatalogDiscoveryMode("OPTED_IN"),
+		Errors: []types.CatalogDiscoveryError{
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetCatalogDiscovery.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetCatalogDiscovery(context.Background(), &GetCatalogDiscoveryInput{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetCatalogDiscovery.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetCatalogImportStatus(t *testing.T) {
 	want := &GetCatalogImportStatusOutput{
 		ImportStatus: &types.CatalogImportStatus{
@@ -17800,6 +17918,33 @@ func TestCheckResponseSnapshot_GetCatalogs(t *testing.T) {
 					Identifier:     ptr.String("__Identifier__"),
 					ConnectionName: ptr.String("__ConnectionName__"),
 					ConnectionType: ptr.String("__ConnectionType__"),
+					SyncConfiguration: &types.SyncConfiguration{
+						RoleArn: ptr.String("__RoleArn__"),
+						AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+							Status:                 types.SyncStatus("ENABLED"),
+							RefreshIntervalMinutes: ptr.Int32(1),
+							ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+								CrawlerArn: ptr.String("__CrawlerArn__"),
+								Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+								Error: &types.ErrorDetail{
+									ErrorCode:    ptr.String("__ErrorCode__"),
+									ErrorMessage: ptr.String("__ErrorMessage__"),
+								},
+							},
+						},
+						LineageSyncConfiguration: &types.LineageSyncConfiguration{
+							Status:                 types.SyncStatus("ENABLED"),
+							RefreshIntervalMinutes: ptr.Int32(1),
+							ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+								CrawlerArn: ptr.String("__CrawlerArn__"),
+								Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+								Error: &types.ErrorDetail{
+									ErrorCode:    ptr.String("__ErrorCode__"),
+									ErrorMessage: ptr.String("__ErrorMessage__"),
+								},
+							},
+						},
+					},
 				},
 				CatalogProperties: &types.CatalogPropertiesOutput{
 					DataLakeAccessProperties: &types.DataLakeAccessPropertiesOutput{
@@ -17888,6 +18033,33 @@ func TestCheckResponseSnapshot_GetCatalogs(t *testing.T) {
 					Identifier:     ptr.String("__Identifier__"),
 					ConnectionName: ptr.String("__ConnectionName__"),
 					ConnectionType: ptr.String("__ConnectionType__"),
+					SyncConfiguration: &types.SyncConfiguration{
+						RoleArn: ptr.String("__RoleArn__"),
+						AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+							Status:                 types.SyncStatus("ENABLED"),
+							RefreshIntervalMinutes: ptr.Int32(1),
+							ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+								CrawlerArn: ptr.String("__CrawlerArn__"),
+								Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+								Error: &types.ErrorDetail{
+									ErrorCode:    ptr.String("__ErrorCode__"),
+									ErrorMessage: ptr.String("__ErrorMessage__"),
+								},
+							},
+						},
+						LineageSyncConfiguration: &types.LineageSyncConfiguration{
+							Status:                 types.SyncStatus("ENABLED"),
+							RefreshIntervalMinutes: ptr.Int32(1),
+							ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+								CrawlerArn: ptr.String("__CrawlerArn__"),
+								Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+								Error: &types.ErrorDetail{
+									ErrorCode:    ptr.String("__ErrorCode__"),
+									ErrorMessage: ptr.String("__ErrorMessage__"),
+								},
+							},
+						},
+					},
 				},
 				CatalogProperties: &types.CatalogPropertiesOutput{
 					DataLakeAccessProperties: &types.DataLakeAccessPropertiesOutput{
@@ -18698,6 +18870,14 @@ func TestCheckResponseSnapshot_GetConnection(t *testing.T) {
 				AuthenticationType: types.AuthenticationType("BASIC"),
 				SecretArn:          ptr.String("__SecretArn__"),
 				KmsKeyArn:          ptr.String("__KmsKeyArn__"),
+				CredentialBrokerProperties: &types.CredentialBrokerProperties{
+					CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+					OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				OAuth2Properties: &types.OAuth2Properties{
 					OAuth2GrantType: types.OAuth2GrantType("AUTHORIZATION_CODE"),
 					OAuth2ClientApplication: &types.OAuth2ClientApplication{
@@ -18780,6 +18960,14 @@ func TestCheckResponseSnapshot_GetConnections(t *testing.T) {
 					AuthenticationType: types.AuthenticationType("BASIC"),
 					SecretArn:          ptr.String("__SecretArn__"),
 					KmsKeyArn:          ptr.String("__KmsKeyArn__"),
+					CredentialBrokerProperties: &types.CredentialBrokerProperties{
+						CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+						OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+						Scopes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 					OAuth2Properties: &types.OAuth2Properties{
 						OAuth2GrantType: types.OAuth2GrantType("AUTHORIZATION_CODE"),
 						OAuth2ClientApplication: &types.OAuth2ClientApplication{
@@ -18836,6 +19024,14 @@ func TestCheckResponseSnapshot_GetConnections(t *testing.T) {
 					AuthenticationType: types.AuthenticationType("BASIC"),
 					SecretArn:          ptr.String("__SecretArn__"),
 					KmsKeyArn:          ptr.String("__KmsKeyArn__"),
+					CredentialBrokerProperties: &types.CredentialBrokerProperties{
+						CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+						OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+						Scopes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 					OAuth2Properties: &types.OAuth2Properties{
 						OAuth2GrantType: types.OAuth2GrantType("AUTHORIZATION_CODE"),
 						OAuth2ClientApplication: &types.OAuth2ClientApplication{
@@ -19061,6 +19257,14 @@ func TestCheckResponseSnapshot_GetCrawler(t *testing.T) {
 						MaximumTraversalDepth: ptr.Int32(1),
 					},
 				},
+				LineageTargets: []types.LineageTarget{
+					{
+						ConnectionName: ptr.String("__ConnectionName__"),
+					},
+					{
+						ConnectionName: ptr.String("__ConnectionName__"),
+					},
+				},
 			},
 			DatabaseName: ptr.String("__DatabaseName__"),
 			Description:  ptr.String("__Description__"),
@@ -19136,6 +19340,9 @@ func TestCheckResponseSnapshot_GetCrawlerMetrics(t *testing.T) {
 				TablesCreated:        1,
 				TablesUpdated:        1,
 				TablesDeleted:        1,
+				AssetsCreated:        1,
+				AssetsUpdated:        1,
+				AssetsDeleted:        1,
 			},
 			{
 				CrawlerName:          ptr.String("__CrawlerName__"),
@@ -19146,6 +19353,9 @@ func TestCheckResponseSnapshot_GetCrawlerMetrics(t *testing.T) {
 				TablesCreated:        1,
 				TablesUpdated:        1,
 				TablesDeleted:        1,
+				AssetsCreated:        1,
+				AssetsUpdated:        1,
+				AssetsDeleted:        1,
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -19349,6 +19559,14 @@ func TestCheckResponseSnapshot_GetCrawlers(t *testing.T) {
 							MaximumTraversalDepth: ptr.Int32(1),
 						},
 					},
+					LineageTargets: []types.LineageTarget{
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+					},
 				},
 				DatabaseName: ptr.String("__DatabaseName__"),
 				Description:  ptr.String("__Description__"),
@@ -19564,6 +19782,14 @@ func TestCheckResponseSnapshot_GetCrawlers(t *testing.T) {
 							MaximumTraversalDepth: ptr.Int32(1),
 						},
 					},
+					LineageTargets: []types.LineageTarget{
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+					},
 				},
 				DatabaseName: ptr.String("__DatabaseName__"),
 				Description:  ptr.String("__Description__"),
@@ -19728,6 +19954,18 @@ func TestCheckResponseSnapshot_GetDataCatalogExportConfiguration(t *testing.T) {
 			},
 		},
 		Assets: &types.AssetsExportResult{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+			S3TablesExportState: &types.S3TablesExportState{
+				Status: types.ExportStatus("ENABLING"),
+			},
+		},
+		Lineage: &types.LineageExportResult{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+			S3TablesExportState: &types.S3TablesExportState{
+				Status: types.ExportStatus("ENABLING"),
+			},
+		},
+		DataQuality: &types.DataQualityExportResult{
 			S3TablesExport: types.ExportSetting("ENABLED"),
 			S3TablesExportState: &types.S3TablesExportState{
 				Status: types.ExportStatus("ENABLING"),
@@ -20983,9 +21221,10 @@ func TestCheckResponseSnapshot_GetEntityRecords(t *testing.T) {
 
 func TestCheckResponseSnapshot_GetFormType(t *testing.T) {
 	want := &GetFormTypeOutput{
-		Id:     ptr.String("__Id__"),
-		Name:   ptr.String("__Name__"),
-		Schema: ptr.String("__Schema__"),
+		Id:        ptr.String("__Id__"),
+		Name:      ptr.String("__Name__"),
+		Schema:    ptr.String("__Schema__"),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetFormType.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -21011,6 +21250,8 @@ func TestCheckResponseSnapshot_GetGlossary(t *testing.T) {
 		Id:          ptr.String("__Id__"),
 		Name:        ptr.String("__Name__"),
 		Description: ptr.String("__Description__"),
+		CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetGlossary.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -21038,6 +21279,8 @@ func TestCheckResponseSnapshot_GetGlossaryTerm(t *testing.T) {
 		Name:             ptr.String("__Name__"),
 		ShortDescription: ptr.String("__ShortDescription__"),
 		LongDescription:  ptr.String("__LongDescription__"),
+		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetGlossaryTerm.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -29741,6 +29984,60 @@ func TestCheckResponseSnapshot_GetJobs(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetLineageNode(t *testing.T) {
+	want := &GetLineageNodeOutput{
+		Id:               ptr.String("__Id__"),
+		TypeName:         ptr.String("__TypeName__"),
+		SourceIdentifier: ptr.String("__SourceIdentifier__"),
+		EventTimestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Name:             ptr.String("__Name__"),
+		Description:      ptr.String("__Description__"),
+		UpstreamNodes: []types.LineageNodeReference{
+			{
+				Id: ptr.String("__Id__"),
+			},
+			{
+				Id: ptr.String("__Id__"),
+			},
+		},
+		DownstreamNodes: []types.LineageNodeReference{
+			{
+				Id: ptr.String("__Id__"),
+			},
+			{
+				Id: ptr.String("__Id__"),
+			},
+		},
+		FormsOutput: []types.LineageForm{
+			{
+				TypeName: ptr.String("__TypeName__"),
+				Content:  ptr.String("__Content__"),
+			},
+			{
+				TypeName: ptr.String("__TypeName__"),
+				Content:  ptr.String("__Content__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetLineageNode.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetLineageNode(context.Background(), &GetLineageNodeInput{
+		Identifier: ptr.String("__Identifier__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetLineageNode.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetMLTaskRun(t *testing.T) {
 	want := &GetMLTaskRunOutput{
 		TransformId:  ptr.String("__TransformId__"),
@@ -31471,6 +31768,39 @@ func TestCheckResponseSnapshot_GetSystemLogsForSession(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetSystemLogsForSession.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetSystemTable(t *testing.T) {
+	want := &GetSystemTableOutput{
+		SystemTableType: ptr.String("__SystemTableType__"),
+		Status:          ptr.String("__Status__"),
+		TableArn:        ptr.String("__TableArn__"),
+		StatusDetails:   ptr.String("__StatusDetails__"),
+		EncryptionConfiguration: &types.SystemTableEncryptionConfiguration{
+			EncryptionType: ptr.String("__EncryptionType__"),
+			KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+		},
+		AdditionalConfiguration: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetSystemTable.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetSystemTable(context.Background(), &GetSystemTableInput{
+		SystemTableType: ptr.String("__SystemTableType__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetSystemTable.response", err)
 	}
 }
 
@@ -38476,12 +38806,14 @@ func TestCheckResponseSnapshot_ListFormTypes(t *testing.T) {
 	want := &ListFormTypesOutput{
 		Items: []types.FormTypeItem{
 			{
-				Id:   ptr.String("__Id__"),
-				Name: ptr.String("__Name__"),
+				Id:        ptr.String("__Id__"),
+				Name:      ptr.String("__Name__"),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
-				Id:   ptr.String("__Id__"),
-				Name: ptr.String("__Name__"),
+				Id:        ptr.String("__Id__"),
+				Name:      ptr.String("__Name__"),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -38513,11 +38845,15 @@ func TestCheckResponseSnapshot_ListGlossaries(t *testing.T) {
 				Id:          ptr.String("__Id__"),
 				Name:        ptr.String("__Name__"),
 				Description: ptr.String("__Description__"),
+				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
 				Id:          ptr.String("__Id__"),
 				Name:        ptr.String("__Name__"),
 				Description: ptr.String("__Description__"),
+				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -38549,11 +38885,15 @@ func TestCheckResponseSnapshot_ListGlossaryTerms(t *testing.T) {
 				Id:               ptr.String("__Id__"),
 				Name:             ptr.String("__Name__"),
 				ShortDescription: ptr.String("__ShortDescription__"),
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
 				Id:               ptr.String("__Id__"),
 				Name:             ptr.String("__Name__"),
 				ShortDescription: ptr.String("__ShortDescription__"),
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -39538,6 +39878,27 @@ func TestCheckResponseSnapshot_ModifyIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_PostLineageEvent(t *testing.T) {
+	want := &PostLineageEventOutput{}
+	status, header, body, err := serdeRespReadSnapshot("PostLineageEvent.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PostLineageEvent(context.Background(), &PostLineageEventInput{
+		Event: ptr.String("__Event__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PostLineageEvent.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_PublishDataQualityResultV2(t *testing.T) {
 	want := &PublishDataQualityResultV2Output{
 		ResultId: ptr.String("__ResultId__"),
@@ -39839,6 +40200,7 @@ func TestCheckResponseSnapshot_PutAttachment(t *testing.T) {
 		IterableFormName: ptr.String("__IterableFormName__"),
 		ItemId:           ptr.String("__ItemId__"),
 		AttachmentName:   ptr.String("__AttachmentName__"),
+		Content:          ptr.String("__Content__"),
 		FormTypeId:       ptr.String("__FormTypeId__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("PutAttachment.response")
@@ -39863,6 +40225,39 @@ func TestCheckResponseSnapshot_PutAttachment(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "PutAttachment.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PutCatalogDiscovery(t *testing.T) {
+	want := &PutCatalogDiscoveryOutput{
+		Mode: types.CatalogDiscoveryMode("OPTED_IN"),
+		Errors: []types.CatalogDiscoveryError{
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("PutCatalogDiscovery.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutCatalogDiscovery(context.Background(), &PutCatalogDiscoveryInput{
+		Mode: types.CatalogDiscoveryMode("OPTED_IN"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutCatalogDiscovery.response", err)
 	}
 }
 
@@ -39909,6 +40304,12 @@ func TestCheckResponseSnapshot_PutDataCatalogExportConfiguration(t *testing.T) {
 		Assets: &types.AssetsExport{
 			S3TablesExport: types.ExportSetting("ENABLED"),
 		},
+		Lineage: &types.LineageExport{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+		},
+		DataQuality: &types.DataQualityExport{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("PutDataCatalogExportConfiguration.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -39927,6 +40328,12 @@ func TestCheckResponseSnapshot_PutDataCatalogExportConfiguration(t *testing.T) {
 			},
 		},
 		Assets: &types.AssetsExport{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+		},
+		Lineage: &types.LineageExport{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+		},
+		DataQuality: &types.DataQualityExport{
 			S3TablesExport: types.ExportSetting("ENABLED"),
 		},
 	})
@@ -42703,6 +43110,14 @@ func TestCheckResponseSnapshot_TestConnection(t *testing.T) {
 				},
 				SecretArn: ptr.String("__SecretArn__"),
 				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				CredentialBrokerProperties: &types.CredentialBrokerProperties{
+					CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+					OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				BasicAuthenticationCredentials: &types.BasicAuthenticationCredentials{
 					Username: ptr.String("__Username__"),
 					Password: ptr.String("__Password__"),
@@ -42818,6 +43233,33 @@ func TestCheckResponseSnapshot_UpdateCatalog(t *testing.T) {
 				Identifier:     ptr.String("__Identifier__"),
 				ConnectionName: ptr.String("__ConnectionName__"),
 				ConnectionType: ptr.String("__ConnectionType__"),
+				SyncConfiguration: &types.SyncConfiguration{
+					RoleArn: ptr.String("__RoleArn__"),
+					AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+					LineageSyncConfiguration: &types.LineageSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+				},
 			},
 			Parameters: map[string]string{
 				"key0": "__Value__",
@@ -43566,6 +44008,14 @@ func TestCheckResponseSnapshot_UpdateConnection(t *testing.T) {
 				},
 				SecretArn: ptr.String("__SecretArn__"),
 				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				CredentialBrokerProperties: &types.CredentialBrokerProperties{
+					CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+					OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				BasicAuthenticationCredentials: &types.BasicAuthenticationCredentials{
 					Username: ptr.String("__Username__"),
 					Password: ptr.String("__Password__"),
@@ -43771,6 +44221,14 @@ func TestCheckResponseSnapshot_UpdateCrawler(t *testing.T) {
 						"__Member__",
 					},
 					MaximumTraversalDepth: ptr.Int32(1),
+				},
+			},
+			LineageTargets: []types.LineageTarget{
+				{
+					ConnectionName: ptr.String("__ConnectionName__"),
+				},
+				{
+					ConnectionName: ptr.String("__ConnectionName__"),
 				},
 			},
 		},
@@ -47415,6 +47873,35 @@ func TestCheckResponseSnapshot_UpdateSourceControlFromJob(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_UpdateSystemTable(t *testing.T) {
+	want := &UpdateSystemTableOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UpdateSystemTable.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateSystemTable(context.Background(), &UpdateSystemTableInput{
+		SystemTableType: ptr.String("__SystemTableType__"),
+		Action:          ptr.String("__Action__"),
+		EncryptionConfiguration: &types.SystemTableEncryptionConfiguration{
+			EncryptionType: ptr.String("__EncryptionType__"),
+			KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+		},
+		AdditionalConfiguration: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateSystemTable.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_UpdateTable(t *testing.T) {
 	want := &UpdateTableOutput{}
 	status, header, body, err := serdeRespReadSnapshot("UpdateTable.response")
@@ -48707,6 +49194,33 @@ func TestCheckResponseSnapshot_Error_FederatedResourceAlreadyExistsException(t *
 				Identifier:     ptr.String("__Identifier__"),
 				ConnectionName: ptr.String("__ConnectionName__"),
 				ConnectionType: ptr.String("__ConnectionType__"),
+				SyncConfiguration: &types.SyncConfiguration{
+					RoleArn: ptr.String("__RoleArn__"),
+					AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+					LineageSyncConfiguration: &types.LineageSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+				},
 			},
 			Parameters: map[string]string{
 				"key0": "__Value__",

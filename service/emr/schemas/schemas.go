@@ -153,6 +153,11 @@ var GetStudioSessionMapping = smithy.NewSchema(smithy.ShapeID{
 	Name:      "GetStudioSessionMapping",
 }, smithy.ShapeTypeOperation, 0)
 
+var GetSystemTablesConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "GetSystemTablesConfiguration",
+}, smithy.ShapeTypeOperation, 0)
+
 var ListBootstrapActions = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.emr",
 	Name:      "ListBootstrapActions",
@@ -253,6 +258,11 @@ var PutManagedScalingPolicy = smithy.NewSchema(smithy.ShapeID{
 	Name:      "PutManagedScalingPolicy",
 }, smithy.ShapeTypeOperation, 0)
 
+var PutSystemTablesConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "PutSystemTablesConfiguration",
+}, smithy.ShapeTypeOperation, 0)
+
 var RemoveAutoScalingPolicy = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.emr",
 	Name:      "RemoveAutoScalingPolicy",
@@ -339,6 +349,15 @@ var _ElasticMapReduce = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeService, 0, &smithytraits.XMLNamespace{URI: "http://elasticmapreduce.amazonaws.com/doc/2009-03-31"})
 
 var ElasticMapReduce = smithy.NewServiceSchema(_ElasticMapReduce, "2009-03-31")
+
+var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "AccessDeniedException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 403},
+	&smithytraits.AWSQueryError{ErrorCode: "AccessDeniedException",
+		StatusCode: 403})
+var AccessDeniedException_Message *smithy.Schema
 
 var ActionOnFailure = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.emr",
@@ -828,6 +847,15 @@ var _ConfigurationList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ConfigurationList",
 }, smithy.ShapeTypeList, 1)
 var _ConfigurationList_member *smithy.Schema
+
+var ConflictException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "ConflictException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 409},
+	&smithytraits.AWSQueryError{ErrorCode: "ConflictException",
+		StatusCode: 409})
+var ConflictException_Message *smithy.Schema
 
 var Credentials = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.emr",
@@ -1846,6 +1874,11 @@ var _KeyValueList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "KeyValueList",
 }, smithy.ShapeTypeList, 1)
 var _KeyValueList_member *smithy.Schema
+
+var _KmsKeyArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "KmsKeyArn",
+}, smithy.ShapeTypeString, 0)
 
 var LogType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.emr",
@@ -2986,6 +3019,115 @@ var _SupportedProductsList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _SupportedProductsList_member *smithy.Schema
 
+var SystemTable = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "SystemTable",
+}, smithy.ShapeTypeStructure, 3)
+var SystemTable_TableType *smithy.Schema
+
+var SystemTable_Status *smithy.Schema
+
+var SystemTable_StatusReason *smithy.Schema
+
+var _SystemTableList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "SystemTableList",
+}, smithy.ShapeTypeList, 1)
+var _SystemTableList_member *smithy.Schema
+
+var SystemTablesConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "SystemTablesConfiguration",
+}, smithy.ShapeTypeStructure, 3)
+var SystemTablesConfiguration_Platform *smithy.Schema
+
+var SystemTablesConfiguration_SystemTables *smithy.Schema
+
+var SystemTablesConfiguration_EncryptionConfiguration *smithy.Schema
+
+var _SystemTablesConfigurationList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "SystemTablesConfigurationList",
+}, smithy.ShapeTypeList, 1)
+var _SystemTablesConfigurationList_member *smithy.Schema
+
+var SystemTablesConfigurationSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "SystemTablesConfigurationSummary",
+}, smithy.ShapeTypeStructure, 4)
+var SystemTablesConfigurationSummary_Platform *smithy.Schema
+
+var SystemTablesConfigurationSummary_SystemTables *smithy.Schema
+
+var SystemTablesConfigurationSummary_EncryptionConfiguration *smithy.Schema
+
+var SystemTablesConfigurationSummary_Tables *smithy.Schema
+
+var _SystemTablesConfigurationSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "SystemTablesConfigurationSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _SystemTablesConfigurationSummaryList_member *smithy.Schema
+
+var SystemTablesEncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "SystemTablesEncryptionConfiguration",
+}, smithy.ShapeTypeStructure, 1)
+var SystemTablesEncryptionConfiguration_KmsKeyArn *smithy.Schema
+
+var SystemTablesMode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "SystemTablesMode",
+}, smithy.ShapeTypeEnum, 2)
+var SystemTablesMode_ALL *smithy.Schema
+
+var SystemTablesMode_NONE *smithy.Schema
+
+var SystemTablesPlatform = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "SystemTablesPlatform",
+}, smithy.ShapeTypeEnum, 3)
+var SystemTablesPlatform_EMR_EC2 *smithy.Schema
+
+var SystemTablesPlatform_EMR_SERVERLESS *smithy.Schema
+
+var SystemTablesPlatform_EMR_EKS *smithy.Schema
+
+var SystemTablesSelection = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "SystemTablesSelection",
+}, smithy.ShapeTypeStructure, 1)
+var SystemTablesSelection_Mode *smithy.Schema
+
+var SystemTableStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "SystemTableStatus",
+}, smithy.ShapeTypeEnum, 4)
+var SystemTableStatus_DISABLED *smithy.Schema
+
+var SystemTableStatus_PROVISIONING *smithy.Schema
+
+var SystemTableStatus_ACTIVE *smithy.Schema
+
+var SystemTableStatus_FAILED *smithy.Schema
+
+var _SystemTableStatusReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "SystemTableStatusReason",
+}, smithy.ShapeTypeString, 0)
+
+var SystemTableType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "SystemTableType",
+}, smithy.ShapeTypeEnum, 4)
+var SystemTableType_JOB_RUNS *smithy.Schema
+
+var SystemTableType_JOB_LIFECYCLE *smithy.Schema
+
+var SystemTableType_SESSIONS *smithy.Schema
+
+var SystemTableType_SESSION_LIFECYCLE *smithy.Schema
+
 var Tag = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.emr",
 	Name:      "Tag",
@@ -2999,6 +3141,15 @@ var _TagList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "TagList",
 }, smithy.ShapeTypeList, 1)
 var _TagList_member *smithy.Schema
+
+var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "ThrottlingException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 429},
+	&smithytraits.AWSQueryError{ErrorCode: "ThrottlingException",
+		StatusCode: 429})
+var ThrottlingException_Message *smithy.Schema
 
 var _ThroughputVal = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.emr",
@@ -3080,6 +3231,15 @@ var _UtilizationPerformanceIndexInteger = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.emr",
 	Name:      "UtilizationPerformanceIndexInteger",
 }, smithy.ShapeTypeInteger, 0)
+
+var ValidationException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "ValidationException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400},
+	&smithytraits.AWSQueryError{ErrorCode: "ValidationException",
+		StatusCode: 400})
+var ValidationException_Message *smithy.Schema
 
 var VolumeSpecification = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.emr",
@@ -3597,6 +3757,18 @@ var GetStudioSessionMappingOutput = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var GetStudioSessionMappingOutput_SessionMapping *smithy.Schema
 
+var GetSystemTablesConfigurationInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "GetSystemTablesConfigurationInput",
+}, smithy.ShapeTypeStructure, 1)
+var GetSystemTablesConfigurationInput_Platform *smithy.Schema
+
+var GetSystemTablesConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "GetSystemTablesConfigurationOutput",
+}, smithy.ShapeTypeStructure, 1)
+var GetSystemTablesConfigurationOutput_Configurations *smithy.Schema
+
 var ListBootstrapActionsInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.emr",
 	Name:      "ListBootstrapActionsInput",
@@ -3928,6 +4100,18 @@ var PutManagedScalingPolicyOutput = smithy.NewSchema(smithy.ShapeID{
 	Name:      "PutManagedScalingPolicyOutput",
 }, smithy.ShapeTypeStructure, 0)
 
+var PutSystemTablesConfigurationInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "PutSystemTablesConfigurationInput",
+}, smithy.ShapeTypeStructure, 1)
+var PutSystemTablesConfigurationInput_Platforms *smithy.Schema
+
+var PutSystemTablesConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.emr",
+	Name:      "PutSystemTablesConfigurationOutput",
+}, smithy.ShapeTypeStructure, 1)
+var PutSystemTablesConfigurationOutput_Configurations *smithy.Schema
+
 var RemoveAutoScalingPolicyInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.emr",
 	Name:      "RemoveAutoScalingPolicyInput",
@@ -4223,6 +4407,8 @@ var UpdateStudioSessionMappingInput_SessionPolicyArn *smithy.Schema
 // Initialize schema members after all schemas are declared to avoid
 // initialization cycles
 func init() {
+	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ErrorMessage)
+
 	ActionOnFailure_TERMINATE_JOB_FLOW = ActionOnFailure.AddMember("TERMINATE_JOB_FLOW", smithyprelude.Unit)
 
 	ActionOnFailure_TERMINATE_CLUSTER = ActionOnFailure.AddMember("TERMINATE_CLUSTER", smithyprelude.Unit)
@@ -4756,6 +4942,8 @@ func init() {
 	ComputeLimits_MaximumOnDemandCapacityUnits = ComputeLimits.AddMember("MaximumOnDemandCapacityUnits", _Integer)
 
 	ComputeLimits_MaximumCoreCapacityUnits = ComputeLimits.AddMember("MaximumCoreCapacityUnits", _Integer)
+
+	ConflictException_Message = ConflictException.AddMember("Message", _ErrorMessage)
 
 	UsernamePassword_Username = UsernamePassword.AddMember("Username", _XmlStringMaxLen256)
 
@@ -5923,6 +6111,66 @@ func init() {
 
 	_SupportedInstanceTypesList_member = _SupportedInstanceTypesList.AddMember("member", SupportedInstanceType)
 
+	SystemTableType_JOB_RUNS = SystemTableType.AddMember("JOB_RUNS", smithyprelude.Unit)
+
+	SystemTableType_JOB_LIFECYCLE = SystemTableType.AddMember("JOB_LIFECYCLE", smithyprelude.Unit)
+
+	SystemTableType_SESSIONS = SystemTableType.AddMember("SESSIONS", smithyprelude.Unit)
+
+	SystemTableType_SESSION_LIFECYCLE = SystemTableType.AddMember("SESSION_LIFECYCLE", smithyprelude.Unit)
+
+	SystemTableStatus_DISABLED = SystemTableStatus.AddMember("DISABLED", smithyprelude.Unit)
+
+	SystemTableStatus_PROVISIONING = SystemTableStatus.AddMember("PROVISIONING", smithyprelude.Unit)
+
+	SystemTableStatus_ACTIVE = SystemTableStatus.AddMember("ACTIVE", smithyprelude.Unit)
+
+	SystemTableStatus_FAILED = SystemTableStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	SystemTable_TableType = SystemTable.AddMember("TableType", SystemTableType)
+
+	SystemTable_Status = SystemTable.AddMember("Status", SystemTableStatus)
+
+	SystemTable_StatusReason = SystemTable.AddMember("StatusReason", _SystemTableStatusReason)
+
+	_SystemTableList_member = _SystemTableList.AddMember("member", SystemTable)
+
+	SystemTablesPlatform_EMR_EC2 = SystemTablesPlatform.AddMember("EMR_EC2", smithyprelude.Unit)
+
+	SystemTablesPlatform_EMR_SERVERLESS = SystemTablesPlatform.AddMember("EMR_SERVERLESS", smithyprelude.Unit)
+
+	SystemTablesPlatform_EMR_EKS = SystemTablesPlatform.AddMember("EMR_EKS", smithyprelude.Unit)
+
+	SystemTablesMode_ALL = SystemTablesMode.AddMember("ALL", smithyprelude.Unit)
+
+	SystemTablesMode_NONE = SystemTablesMode.AddMember("NONE", smithyprelude.Unit)
+
+	SystemTablesSelection_Mode = SystemTablesSelection.AddMember("Mode", SystemTablesMode)
+
+	SystemTablesEncryptionConfiguration_KmsKeyArn = SystemTablesEncryptionConfiguration.AddMember("KmsKeyArn", _KmsKeyArn)
+
+	SystemTablesConfiguration_Platform = SystemTablesConfiguration.AddMember("Platform", SystemTablesPlatform)
+
+	SystemTablesConfiguration_SystemTables = SystemTablesConfiguration.AddMember("SystemTables", SystemTablesSelection)
+
+	SystemTablesConfiguration_EncryptionConfiguration = SystemTablesConfiguration.AddMember("EncryptionConfiguration", SystemTablesEncryptionConfiguration)
+
+	_SystemTablesConfigurationList_member = _SystemTablesConfigurationList.AddMember("member", SystemTablesConfiguration)
+
+	SystemTablesConfigurationSummary_Platform = SystemTablesConfigurationSummary.AddMember("Platform", SystemTablesPlatform)
+
+	SystemTablesConfigurationSummary_SystemTables = SystemTablesConfigurationSummary.AddMember("SystemTables", SystemTablesSelection)
+
+	SystemTablesConfigurationSummary_EncryptionConfiguration = SystemTablesConfigurationSummary.AddMember("EncryptionConfiguration", SystemTablesEncryptionConfiguration)
+
+	SystemTablesConfigurationSummary_Tables = SystemTablesConfigurationSummary.AddMember("Tables", _SystemTableList)
+
+	_SystemTablesConfigurationSummaryList_member = _SystemTablesConfigurationSummaryList.AddMember("member", SystemTablesConfigurationSummary)
+
+	ThrottlingException_Message = ThrottlingException.AddMember("Message", _ErrorMessage)
+
+	ValidationException_Message = ValidationException.AddMember("Message", _ErrorMessage)
+
 	AddInstanceFleetInput_ClusterId = AddInstanceFleetInput.AddMember("ClusterId", _XmlStringMaxLen256)
 
 	AddInstanceFleetInput_InstanceFleet = AddInstanceFleetInput.AddMember("InstanceFleet", InstanceFleetConfig)
@@ -6177,6 +6425,10 @@ func init() {
 
 	GetStudioSessionMappingOutput_SessionMapping = GetStudioSessionMappingOutput.AddMember("SessionMapping", SessionMappingDetail)
 
+	GetSystemTablesConfigurationInput_Platform = GetSystemTablesConfigurationInput.AddMember("Platform", SystemTablesPlatform)
+
+	GetSystemTablesConfigurationOutput_Configurations = GetSystemTablesConfigurationOutput.AddMember("Configurations", _SystemTablesConfigurationSummaryList)
+
 	ListBootstrapActionsInput_ClusterId = ListBootstrapActionsInput.AddMember("ClusterId", _ClusterId)
 
 	ListBootstrapActionsInput_Marker = ListBootstrapActionsInput.AddMember("Marker", _Marker)
@@ -6352,6 +6604,10 @@ func init() {
 	PutManagedScalingPolicyInput_ClusterId = PutManagedScalingPolicyInput.AddMember("ClusterId", _ClusterId)
 
 	PutManagedScalingPolicyInput_ManagedScalingPolicy = PutManagedScalingPolicyInput.AddMember("ManagedScalingPolicy", ManagedScalingPolicy)
+
+	PutSystemTablesConfigurationInput_Platforms = PutSystemTablesConfigurationInput.AddMember("Platforms", _SystemTablesConfigurationList)
+
+	PutSystemTablesConfigurationOutput_Configurations = PutSystemTablesConfigurationOutput.AddMember("Configurations", _SystemTablesConfigurationSummaryList)
 
 	RemoveAutoScalingPolicyInput_ClusterId = RemoveAutoScalingPolicyInput.AddMember("ClusterId", _ClusterId)
 

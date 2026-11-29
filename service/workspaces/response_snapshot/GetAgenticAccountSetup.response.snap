@@ -1,0 +1,6 @@
+200
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿sAgenticAccountSetup¿iErrorCodex INFERENCE_PROVIDER_ACCESS_DENIEDlErrorMessagep__ErrorMessage__fStatusjNOT_SET_UPÿÿ

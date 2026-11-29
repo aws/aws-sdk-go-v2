@@ -1,0 +1,7 @@
+POST /service/CloudWatchOmniFrontend/operation/DeleteOmniSlo
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿eforceõesloIdi__SloId__gspaceIdk__SpaceId__ÿ

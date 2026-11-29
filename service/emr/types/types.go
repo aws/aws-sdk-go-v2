@@ -8872,6 +8872,279 @@ func (v *SupportedProductConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A system table and its status for a platform.
+type SystemTable struct {
+
+	// The status of the system table for the platform.
+	//
+	// This member is required.
+	Status SystemTableStatus
+
+	// The type of the system table.
+	//
+	// This member is required.
+	TableType SystemTableType
+
+	// Why the table is FAILED . Present only when Status is FAILED .
+	StatusReason *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SystemTable) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SystemTable)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SystemTable) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Status != "" {
+		s.WriteString(schemas.SystemTable_Status, string(v.Status))
+	}
+	if v.StatusReason != nil {
+		s.WriteString(schemas.SystemTable_StatusReason, *v.StatusReason)
+	}
+	if v.TableType != "" {
+		s.WriteString(schemas.SystemTable_TableType, string(v.TableType))
+	}
+}
+func (v *SystemTable) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SystemTable, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SystemTable_Status:
+			var ev string
+			if err := d.ReadString(schemas.SystemTable_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = SystemTableStatus(ev)
+			return nil
+		case schemas.SystemTable_StatusReason:
+			v.StatusReason = new(string)
+			return d.ReadString(schemas.SystemTable_StatusReason, v.StatusReason)
+		case schemas.SystemTable_TableType:
+			var ev string
+			if err := d.ReadString(schemas.SystemTable_TableType, &ev); err != nil {
+				return err
+			}
+			v.TableType = SystemTableType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The system tables configuration to apply to one Amazon EMR platform.
+type SystemTablesConfiguration struct {
+
+	// The platform that the configuration applies to.
+	//
+	// This member is required.
+	Platform SystemTablesPlatform
+
+	// The system tables to enable for the platform.
+	//
+	// This member is required.
+	SystemTables *SystemTablesSelection
+
+	// The encryption of the system tables. Valid only when Mode is ALL . System tables
+	// are shared across platforms, so a KmsKeyArn that you specify for any platform
+	// applies to every platform that the request enables, and all platforms that
+	// specify a key must use the same KmsKeyArn .
+	EncryptionConfiguration *SystemTablesEncryptionConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *SystemTablesConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SystemTablesConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SystemTablesConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionConfiguration != nil {
+		s.WriteStruct(schemas.SystemTablesConfiguration_EncryptionConfiguration)
+		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Platform != "" {
+		s.WriteString(schemas.SystemTablesConfiguration_Platform, string(v.Platform))
+	}
+	if v.SystemTables != nil {
+		s.WriteStruct(schemas.SystemTablesConfiguration_SystemTables)
+		v.SystemTables.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SystemTablesConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SystemTablesConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SystemTablesConfiguration_EncryptionConfiguration:
+			v.EncryptionConfiguration = &SystemTablesEncryptionConfiguration{}
+			return v.EncryptionConfiguration.Deserialize(d)
+		case schemas.SystemTablesConfiguration_Platform:
+			var ev string
+			if err := d.ReadString(schemas.SystemTablesConfiguration_Platform, &ev); err != nil {
+				return err
+			}
+			v.Platform = SystemTablesPlatform(ev)
+			return nil
+		case schemas.SystemTablesConfiguration_SystemTables:
+			v.SystemTables = &SystemTablesSelection{}
+			return v.SystemTables.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The current system tables configuration of one Amazon EMR platform, with the
+// status of each system table.
+type SystemTablesConfigurationSummary struct {
+
+	// The platform that the configuration applies to.
+	//
+	// This member is required.
+	Platform SystemTablesPlatform
+
+	// The system tables that are enabled for the platform. Mode is ALL when the
+	// platform's tables are enabled and NONE otherwise.
+	//
+	// This member is required.
+	SystemTables *SystemTablesSelection
+
+	// The status of each system table type for the platform, including table types
+	// that the platform doesn't enable.
+	//
+	// This member is required.
+	Tables []SystemTable
+
+	// The encryption of the system tables. Present only when the tables are encrypted
+	// with a customer managed KMS key.
+	EncryptionConfiguration *SystemTablesEncryptionConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *SystemTablesConfigurationSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SystemTablesConfigurationSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SystemTablesConfigurationSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionConfiguration != nil {
+		s.WriteStruct(schemas.SystemTablesConfigurationSummary_EncryptionConfiguration)
+		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Platform != "" {
+		s.WriteString(schemas.SystemTablesConfigurationSummary_Platform, string(v.Platform))
+	}
+	if v.SystemTables != nil {
+		s.WriteStruct(schemas.SystemTablesConfigurationSummary_SystemTables)
+		v.SystemTables.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tables != nil {
+		serializeSystemTableList(s, schemas.SystemTablesConfigurationSummary_Tables, v.Tables)
+	}
+}
+func (v *SystemTablesConfigurationSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SystemTablesConfigurationSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SystemTablesConfigurationSummary_EncryptionConfiguration:
+			v.EncryptionConfiguration = &SystemTablesEncryptionConfiguration{}
+			return v.EncryptionConfiguration.Deserialize(d)
+		case schemas.SystemTablesConfigurationSummary_Platform:
+			var ev string
+			if err := d.ReadString(schemas.SystemTablesConfigurationSummary_Platform, &ev); err != nil {
+				return err
+			}
+			v.Platform = SystemTablesPlatform(ev)
+			return nil
+		case schemas.SystemTablesConfigurationSummary_SystemTables:
+			v.SystemTables = &SystemTablesSelection{}
+			return v.SystemTables.Deserialize(d)
+		case schemas.SystemTablesConfigurationSummary_Tables:
+			return deserializeSystemTableList(d, schemas.SystemTablesConfigurationSummary_Tables, &v.Tables)
+		}
+		return nil
+	})
+}
+
+// The encryption configuration of the system tables. If you specify a KmsKeyArn ,
+// the tables are encrypted with that customer managed KMS key. Otherwise,
+// service-managed encryption is used. You can't change the encryption of tables
+// that already exist.
+type SystemTablesEncryptionConfiguration struct {
+
+	// The Amazon Resource Name (ARN) of the customer managed KMS key that encrypts
+	// the system tables. Specify the full key ARN; key aliases and key IDs are not
+	// accepted.
+	KmsKeyArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SystemTablesEncryptionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SystemTablesEncryptionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SystemTablesEncryptionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.SystemTablesEncryptionConfiguration_KmsKeyArn, *v.KmsKeyArn)
+	}
+}
+func (v *SystemTablesEncryptionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SystemTablesEncryptionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SystemTablesEncryptionConfiguration_KmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.SystemTablesEncryptionConfiguration_KmsKeyArn, v.KmsKeyArn)
+		}
+		return nil
+	})
+}
+
+// Specifies which system tables are enabled for a platform.
+type SystemTablesSelection struct {
+
+	// ALL enables every system table type and NONE disables every system table type.
+	//
+	// This member is required.
+	Mode SystemTablesMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *SystemTablesSelection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SystemTablesSelection)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SystemTablesSelection) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Mode != "" {
+		s.WriteString(schemas.SystemTablesSelection_Mode, string(v.Mode))
+	}
+}
+func (v *SystemTablesSelection) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SystemTablesSelection, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SystemTablesSelection_Mode:
+			var ev string
+			if err := d.ReadString(schemas.SystemTablesSelection_Mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = SystemTablesMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A key-value pair containing user-defined metadata that you can associate with
 // an Amazon EMR resource. Tags make it easier to associate clusters in various
 // ways, such as grouping clusters to track your Amazon EMR resource allocation

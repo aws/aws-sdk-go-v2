@@ -278,6 +278,42 @@ func TestCheckSnapshot_CreateSiteToSiteVpnAttachment(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateSseConnect(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateSseConnect(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateSseConnect")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateSseConnectAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateSseConnectAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateSseConnectAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateSseConnectTransitGatewayAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateSseConnectTransitGatewayAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateSseConnectTransitGatewayAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateTransitGatewayPeering(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateTransitGatewayPeering(context.Background(), nil, func(o *Options) {
@@ -463,6 +499,30 @@ func TestCheckSnapshot_DeleteSite(t *testing.T) {
 	_, err := svc.DeleteSite(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteSite")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteSseConnect(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteSseConnect(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteSseConnect")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteSseConnectTransitGatewayAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteSseConnectTransitGatewayAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteSseConnectTransitGatewayAttachment")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -866,6 +926,54 @@ func TestCheckSnapshot_GetSiteToSiteVpnAttachment(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetSseConnect(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSseConnect(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSseConnect")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetSseConnectAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSseConnectAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSseConnectAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetSseConnectRoutes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSseConnectRoutes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSseConnectRoutes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetSseConnectTransitGatewayAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSseConnectTransitGatewayAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSseConnectTransitGatewayAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetTransitGatewayConnectPeerAssociations(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetTransitGatewayConnectPeerAssociations(context.Background(), nil, func(o *Options) {
@@ -1087,6 +1195,42 @@ func TestCheckSnapshot_ListPeerings(t *testing.T) {
 	_, err := svc.ListPeerings(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListPeerings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListSseConnects(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSseConnects(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListSseConnects")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListSseConnectTransitGatewayAttachments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSseConnectTransitGatewayAttachments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListSseConnectTransitGatewayAttachments")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListSSERegions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSSERegions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListSSERegions")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1358,6 +1502,18 @@ func TestCheckSnapshot_UpdateSite(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateSseConnect(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateSseConnect(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateSseConnect")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateVpcAttachment(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateVpcAttachment(context.Background(), nil, func(o *Options) {
@@ -1585,6 +1741,42 @@ func TestUpdateSnapshot_CreateSiteToSiteVpnAttachment(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateSseConnect(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateSseConnect(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateSseConnect")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateSseConnectAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateSseConnectAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateSseConnectAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateSseConnectTransitGatewayAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateSseConnectTransitGatewayAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateSseConnectTransitGatewayAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateTransitGatewayPeering(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateTransitGatewayPeering(context.Background(), nil, func(o *Options) {
@@ -1770,6 +1962,30 @@ func TestUpdateSnapshot_DeleteSite(t *testing.T) {
 	_, err := svc.DeleteSite(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteSite")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteSseConnect(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteSseConnect(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteSseConnect")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteSseConnectTransitGatewayAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteSseConnectTransitGatewayAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteSseConnectTransitGatewayAttachment")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2173,6 +2389,54 @@ func TestUpdateSnapshot_GetSiteToSiteVpnAttachment(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetSseConnect(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSseConnect(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSseConnect")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetSseConnectAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSseConnectAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSseConnectAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetSseConnectRoutes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSseConnectRoutes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSseConnectRoutes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetSseConnectTransitGatewayAttachment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSseConnectTransitGatewayAttachment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSseConnectTransitGatewayAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetTransitGatewayConnectPeerAssociations(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetTransitGatewayConnectPeerAssociations(context.Background(), nil, func(o *Options) {
@@ -2394,6 +2658,42 @@ func TestUpdateSnapshot_ListPeerings(t *testing.T) {
 	_, err := svc.ListPeerings(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListPeerings")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListSseConnects(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSseConnects(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListSseConnects")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListSseConnectTransitGatewayAttachments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSseConnectTransitGatewayAttachments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListSseConnectTransitGatewayAttachments")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListSSERegions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSSERegions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListSSERegions")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2658,6 +2958,18 @@ func TestUpdateSnapshot_UpdateSite(t *testing.T) {
 	_, err := svc.UpdateSite(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateSite")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateSseConnect(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateSseConnect(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateSseConnect")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

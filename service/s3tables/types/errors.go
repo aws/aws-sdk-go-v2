@@ -102,8 +102,10 @@ func (v *BadRequestException) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// The request failed because there is a conflict with a previous write. You can
-// retry the request.
+// The request conflicts with the resource's current state, such as a previous
+// write, an existing table, or a migration that's in progress or already in the
+// requested state. If the conflict is with a concurrent write, you can retry the
+// request.
 type ConflictException struct {
 	Message *string
 
@@ -335,6 +337,54 @@ func (v *NotFoundException) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.NotFoundException_message:
 			v.Message = new(string)
 			return d.ReadString(schemas.NotFoundException_message, v.Message)
+		}
+		return nil
+	})
+}
+
+// The request failed because the service is temporarily unavailable. Retry your
+// request.
+type ServiceUnavailableException struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *ServiceUnavailableException) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *ServiceUnavailableException) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *ServiceUnavailableException) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "ServiceUnavailableException"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *ServiceUnavailableException) ErrorFault() smithy.ErrorFault { return smithy.FaultServer }
+func (v *ServiceUnavailableException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ServiceUnavailableException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ServiceUnavailableException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.ServiceUnavailableException_message, *v.Message)
+	}
+}
+func (v *ServiceUnavailableException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ServiceUnavailableException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ServiceUnavailableException_message:
+			v.Message = new(string)
+			return d.ReadString(schemas.ServiceUnavailableException_message, v.Message)
 		}
 		return nil
 	})

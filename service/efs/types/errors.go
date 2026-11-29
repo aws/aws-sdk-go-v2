@@ -185,11 +185,10 @@ func (v *AccessPointNotFound) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Returned if the Availability Zone that was specified for a mount target is
-// different from the Availability Zone that was specified for One Zone storage.
-// For more information, see [Regional and One Zone storage redundancy].
+// Returned if the Availability Zone that was specified for the mount target is
+// different from the file system's Availability Zone. For more information, see [Regional and One Zone storage redundancy].
 //
-// [Regional and One Zone storage redundancy]: https://docs.aws.amazon.com/efs/latest/ug/availability-durability.html
+// [Regional and One Zone storage redundancy]: https://docs.aws.amazon.com/efs/latest/ug/accessing-fs
 type AvailabilityZonesMismatch struct {
 	Message *string
 
@@ -923,8 +922,8 @@ func (v *InvalidPolicyException) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Returned if the request specified an IpAddress that is already in use in the
-// subnet.
+// Returned if the request specified an IP address ( IpAddress or Ipv6Address )
+// that is already in use in the subnet.
 type IpAddressInUse struct {
 	Message *string
 
@@ -1152,8 +1151,8 @@ func (v *NetworkInterfaceLimitExceeded) Deserialize(d smithy.ShapeDeserializer) 
 	})
 }
 
-// Returned if IpAddress was not specified in the request and there are no free IP
-// addresses in the subnet.
+// Returned no IpAddress or Ipv6Address was provided in the request and there are
+// no free IP addresses in the specified subnet.
 type NoFreeAddressesInSubnet struct {
 	Message *string
 
@@ -1208,7 +1207,10 @@ func (v *NoFreeAddressesInSubnet) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
-// Returned if no backup is specified for a One Zone EFS file system.
+// Returned if the specified IAM policy or resource policy cannot be located or
+// accessed. Depending on the action being performed, the error may also be
+// returned if the default file system policy is in effect for the EFS file system
+// or if no backup policy is specified.
 type PolicyNotFound struct {
 	Message *string
 

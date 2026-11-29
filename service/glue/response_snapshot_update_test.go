@@ -615,6 +615,14 @@ func TestUpdateResponseSnapshot_BatchGetCrawlers(t *testing.T) {
 							MaximumTraversalDepth: ptr.Int32(1),
 						},
 					},
+					LineageTargets: []types.LineageTarget{
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+					},
 				},
 				DatabaseName: ptr.String("__DatabaseName__"),
 				Description:  ptr.String("__Description__"),
@@ -828,6 +836,14 @@ func TestUpdateResponseSnapshot_BatchGetCrawlers(t *testing.T) {
 								"__Member__",
 							},
 							MaximumTraversalDepth: ptr.Int32(1),
+						},
+					},
+					LineageTargets: []types.LineageTarget{
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
 						},
 					},
 				},
@@ -10946,6 +10962,7 @@ func TestUpdateResponseSnapshot_DeleteAttachment(t *testing.T) {
 		AssetId:          ptr.String("__AssetId__"),
 		IterableFormName: ptr.String("__IterableFormName__"),
 		ItemId:           ptr.String("__ItemId__"),
+		AttachmentName:   ptr.String("__AttachmentName__"),
 	}
 	proto := awsjson.New11(schemas.AWSGlue)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteAttachment, schemas.DeleteAttachmentResponse, schemas.DeleteAttachmentResponse)
@@ -13110,6 +13127,33 @@ func TestUpdateResponseSnapshot_GetCatalog(t *testing.T) {
 				Identifier:     ptr.String("__Identifier__"),
 				ConnectionName: ptr.String("__ConnectionName__"),
 				ConnectionType: ptr.String("__ConnectionType__"),
+				SyncConfiguration: &types.SyncConfiguration{
+					RoleArn: ptr.String("__RoleArn__"),
+					AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+					LineageSyncConfiguration: &types.LineageSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+				},
 			},
 			CatalogProperties: &types.CatalogPropertiesOutput{
 				DataLakeAccessProperties: &types.DataLakeAccessPropertiesOutput{
@@ -13202,6 +13246,40 @@ func TestUpdateResponseSnapshot_GetCatalog(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetCatalogDiscovery(t *testing.T) {
+	want := &GetCatalogDiscoveryOutput{
+		Mode: types.CatalogDiscoveryMode("OPTED_IN"),
+		Errors: []types.CatalogDiscoveryError{
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.AWSGlue)
+	opSchema := smithy.NewOperationSchema(schemas.GetCatalogDiscovery, schemas.GetCatalogDiscoveryOutput, schemas.GetCatalogDiscoveryOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetCatalogDiscovery.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetCatalogImportStatus(t *testing.T) {
 	want := &GetCatalogImportStatusOutput{
 		ImportStatus: &types.CatalogImportStatus{
@@ -13250,6 +13328,33 @@ func TestUpdateResponseSnapshot_GetCatalogs(t *testing.T) {
 					Identifier:     ptr.String("__Identifier__"),
 					ConnectionName: ptr.String("__ConnectionName__"),
 					ConnectionType: ptr.String("__ConnectionType__"),
+					SyncConfiguration: &types.SyncConfiguration{
+						RoleArn: ptr.String("__RoleArn__"),
+						AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+							Status:                 types.SyncStatus("ENABLED"),
+							RefreshIntervalMinutes: ptr.Int32(1),
+							ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+								CrawlerArn: ptr.String("__CrawlerArn__"),
+								Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+								Error: &types.ErrorDetail{
+									ErrorCode:    ptr.String("__ErrorCode__"),
+									ErrorMessage: ptr.String("__ErrorMessage__"),
+								},
+							},
+						},
+						LineageSyncConfiguration: &types.LineageSyncConfiguration{
+							Status:                 types.SyncStatus("ENABLED"),
+							RefreshIntervalMinutes: ptr.Int32(1),
+							ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+								CrawlerArn: ptr.String("__CrawlerArn__"),
+								Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+								Error: &types.ErrorDetail{
+									ErrorCode:    ptr.String("__ErrorCode__"),
+									ErrorMessage: ptr.String("__ErrorMessage__"),
+								},
+							},
+						},
+					},
 				},
 				CatalogProperties: &types.CatalogPropertiesOutput{
 					DataLakeAccessProperties: &types.DataLakeAccessPropertiesOutput{
@@ -13338,6 +13443,33 @@ func TestUpdateResponseSnapshot_GetCatalogs(t *testing.T) {
 					Identifier:     ptr.String("__Identifier__"),
 					ConnectionName: ptr.String("__ConnectionName__"),
 					ConnectionType: ptr.String("__ConnectionType__"),
+					SyncConfiguration: &types.SyncConfiguration{
+						RoleArn: ptr.String("__RoleArn__"),
+						AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+							Status:                 types.SyncStatus("ENABLED"),
+							RefreshIntervalMinutes: ptr.Int32(1),
+							ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+								CrawlerArn: ptr.String("__CrawlerArn__"),
+								Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+								Error: &types.ErrorDetail{
+									ErrorCode:    ptr.String("__ErrorCode__"),
+									ErrorMessage: ptr.String("__ErrorMessage__"),
+								},
+							},
+						},
+						LineageSyncConfiguration: &types.LineageSyncConfiguration{
+							Status:                 types.SyncStatus("ENABLED"),
+							RefreshIntervalMinutes: ptr.Int32(1),
+							ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+								CrawlerArn: ptr.String("__CrawlerArn__"),
+								Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+								Error: &types.ErrorDetail{
+									ErrorCode:    ptr.String("__ErrorCode__"),
+									ErrorMessage: ptr.String("__ErrorMessage__"),
+								},
+							},
+						},
+					},
 				},
 				CatalogProperties: &types.CatalogPropertiesOutput{
 					DataLakeAccessProperties: &types.DataLakeAccessPropertiesOutput{
@@ -14128,6 +14260,14 @@ func TestUpdateResponseSnapshot_GetConnection(t *testing.T) {
 				AuthenticationType: types.AuthenticationType("BASIC"),
 				SecretArn:          ptr.String("__SecretArn__"),
 				KmsKeyArn:          ptr.String("__KmsKeyArn__"),
+				CredentialBrokerProperties: &types.CredentialBrokerProperties{
+					CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+					OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				OAuth2Properties: &types.OAuth2Properties{
 					OAuth2GrantType: types.OAuth2GrantType("AUTHORIZATION_CODE"),
 					OAuth2ClientApplication: &types.OAuth2ClientApplication{
@@ -14208,6 +14348,14 @@ func TestUpdateResponseSnapshot_GetConnections(t *testing.T) {
 					AuthenticationType: types.AuthenticationType("BASIC"),
 					SecretArn:          ptr.String("__SecretArn__"),
 					KmsKeyArn:          ptr.String("__KmsKeyArn__"),
+					CredentialBrokerProperties: &types.CredentialBrokerProperties{
+						CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+						OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+						Scopes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 					OAuth2Properties: &types.OAuth2Properties{
 						OAuth2GrantType: types.OAuth2GrantType("AUTHORIZATION_CODE"),
 						OAuth2ClientApplication: &types.OAuth2ClientApplication{
@@ -14264,6 +14412,14 @@ func TestUpdateResponseSnapshot_GetConnections(t *testing.T) {
 					AuthenticationType: types.AuthenticationType("BASIC"),
 					SecretArn:          ptr.String("__SecretArn__"),
 					KmsKeyArn:          ptr.String("__KmsKeyArn__"),
+					CredentialBrokerProperties: &types.CredentialBrokerProperties{
+						CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+						OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+						Scopes: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 					OAuth2Properties: &types.OAuth2Properties{
 						OAuth2GrantType: types.OAuth2GrantType("AUTHORIZATION_CODE"),
 						OAuth2ClientApplication: &types.OAuth2ClientApplication{
@@ -14479,6 +14635,14 @@ func TestUpdateResponseSnapshot_GetCrawler(t *testing.T) {
 						MaximumTraversalDepth: ptr.Int32(1),
 					},
 				},
+				LineageTargets: []types.LineageTarget{
+					{
+						ConnectionName: ptr.String("__ConnectionName__"),
+					},
+					{
+						ConnectionName: ptr.String("__ConnectionName__"),
+					},
+				},
 			},
 			DatabaseName: ptr.String("__DatabaseName__"),
 			Description:  ptr.String("__Description__"),
@@ -14555,6 +14719,9 @@ func TestUpdateResponseSnapshot_GetCrawlerMetrics(t *testing.T) {
 				TablesCreated:        1,
 				TablesUpdated:        1,
 				TablesDeleted:        1,
+				AssetsCreated:        1,
+				AssetsUpdated:        1,
+				AssetsDeleted:        1,
 			},
 			{
 				CrawlerName:          ptr.String("__CrawlerName__"),
@@ -14565,6 +14732,9 @@ func TestUpdateResponseSnapshot_GetCrawlerMetrics(t *testing.T) {
 				TablesCreated:        1,
 				TablesUpdated:        1,
 				TablesDeleted:        1,
+				AssetsCreated:        1,
+				AssetsUpdated:        1,
+				AssetsDeleted:        1,
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -14764,6 +14934,14 @@ func TestUpdateResponseSnapshot_GetCrawlers(t *testing.T) {
 							MaximumTraversalDepth: ptr.Int32(1),
 						},
 					},
+					LineageTargets: []types.LineageTarget{
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+					},
 				},
 				DatabaseName: ptr.String("__DatabaseName__"),
 				Description:  ptr.String("__Description__"),
@@ -14979,6 +15157,14 @@ func TestUpdateResponseSnapshot_GetCrawlers(t *testing.T) {
 							MaximumTraversalDepth: ptr.Int32(1),
 						},
 					},
+					LineageTargets: []types.LineageTarget{
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+						{
+							ConnectionName: ptr.String("__ConnectionName__"),
+						},
+					},
 				},
 				DatabaseName: ptr.String("__DatabaseName__"),
 				Description:  ptr.String("__Description__"),
@@ -15144,6 +15330,18 @@ func TestUpdateResponseSnapshot_GetDataCatalogExportConfiguration(t *testing.T) 
 			},
 		},
 		Assets: &types.AssetsExportResult{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+			S3TablesExportState: &types.S3TablesExportState{
+				Status: types.ExportStatus("ENABLING"),
+			},
+		},
+		Lineage: &types.LineageExportResult{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+			S3TablesExportState: &types.S3TablesExportState{
+				Status: types.ExportStatus("ENABLING"),
+			},
+		},
+		DataQuality: &types.DataQualityExportResult{
 			S3TablesExport: types.ExportSetting("ENABLED"),
 			S3TablesExportState: &types.S3TablesExportState{
 				Status: types.ExportStatus("ENABLING"),
@@ -16391,9 +16589,10 @@ func TestUpdateResponseSnapshot_GetEntityRecords(t *testing.T) {
 
 func TestUpdateResponseSnapshot_GetFormType(t *testing.T) {
 	want := &GetFormTypeOutput{
-		Id:     ptr.String("__Id__"),
-		Name:   ptr.String("__Name__"),
-		Schema: ptr.String("__Schema__"),
+		Id:        ptr.String("__Id__"),
+		Name:      ptr.String("__Name__"),
+		Schema:    ptr.String("__Schema__"),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	proto := awsjson.New11(schemas.AWSGlue)
 	opSchema := smithy.NewOperationSchema(schemas.GetFormType, schemas.GetFormTypeResponse, schemas.GetFormTypeResponse)
@@ -16420,6 +16619,8 @@ func TestUpdateResponseSnapshot_GetGlossary(t *testing.T) {
 		Id:          ptr.String("__Id__"),
 		Name:        ptr.String("__Name__"),
 		Description: ptr.String("__Description__"),
+		CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	proto := awsjson.New11(schemas.AWSGlue)
 	opSchema := smithy.NewOperationSchema(schemas.GetGlossary, schemas.GetGlossaryResponse, schemas.GetGlossaryResponse)
@@ -16448,6 +16649,8 @@ func TestUpdateResponseSnapshot_GetGlossaryTerm(t *testing.T) {
 		Name:             ptr.String("__Name__"),
 		ShortDescription: ptr.String("__ShortDescription__"),
 		LongDescription:  ptr.String("__LongDescription__"),
+		CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
 	proto := awsjson.New11(schemas.AWSGlue)
 	opSchema := smithy.NewOperationSchema(schemas.GetGlossaryTerm, schemas.GetGlossaryTermResponse, schemas.GetGlossaryTermResponse)
@@ -25155,6 +25358,61 @@ func TestUpdateResponseSnapshot_GetJobs(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetLineageNode(t *testing.T) {
+	want := &GetLineageNodeOutput{
+		Id:               ptr.String("__Id__"),
+		TypeName:         ptr.String("__TypeName__"),
+		SourceIdentifier: ptr.String("__SourceIdentifier__"),
+		EventTimestamp:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Name:             ptr.String("__Name__"),
+		Description:      ptr.String("__Description__"),
+		UpstreamNodes: []types.LineageNodeReference{
+			{
+				Id: ptr.String("__Id__"),
+			},
+			{
+				Id: ptr.String("__Id__"),
+			},
+		},
+		DownstreamNodes: []types.LineageNodeReference{
+			{
+				Id: ptr.String("__Id__"),
+			},
+			{
+				Id: ptr.String("__Id__"),
+			},
+		},
+		FormsOutput: []types.LineageForm{
+			{
+				TypeName: ptr.String("__TypeName__"),
+				Content:  ptr.String("__Content__"),
+			},
+			{
+				TypeName: ptr.String("__TypeName__"),
+				Content:  ptr.String("__Content__"),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.AWSGlue)
+	opSchema := smithy.NewOperationSchema(schemas.GetLineageNode, schemas.GetLineageNodeResponse, schemas.GetLineageNodeResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetLineageNode.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetMLTaskRun(t *testing.T) {
 	want := &GetMLTaskRunOutput{
 		TransformId:  ptr.String("__TransformId__"),
@@ -26668,6 +26926,40 @@ func TestUpdateResponseSnapshot_GetSystemLogsForSession(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetSystemLogsForSession.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetSystemTable(t *testing.T) {
+	want := &GetSystemTableOutput{
+		SystemTableType: ptr.String("__SystemTableType__"),
+		Status:          ptr.String("__Status__"),
+		TableArn:        ptr.String("__TableArn__"),
+		StatusDetails:   ptr.String("__StatusDetails__"),
+		EncryptionConfiguration: &types.SystemTableEncryptionConfiguration{
+			EncryptionType: ptr.String("__EncryptionType__"),
+			KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+		},
+		AdditionalConfiguration: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	proto := awsjson.New11(schemas.AWSGlue)
+	opSchema := smithy.NewOperationSchema(schemas.GetSystemTable, schemas.GetSystemTableResponse, schemas.GetSystemTableResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetSystemTable.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -33350,12 +33642,14 @@ func TestUpdateResponseSnapshot_ListFormTypes(t *testing.T) {
 	want := &ListFormTypesOutput{
 		Items: []types.FormTypeItem{
 			{
-				Id:   ptr.String("__Id__"),
-				Name: ptr.String("__Name__"),
+				Id:        ptr.String("__Id__"),
+				Name:      ptr.String("__Name__"),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
-				Id:   ptr.String("__Id__"),
-				Name: ptr.String("__Name__"),
+				Id:        ptr.String("__Id__"),
+				Name:      ptr.String("__Name__"),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -33387,11 +33681,15 @@ func TestUpdateResponseSnapshot_ListGlossaries(t *testing.T) {
 				Id:          ptr.String("__Id__"),
 				Name:        ptr.String("__Name__"),
 				Description: ptr.String("__Description__"),
+				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
 				Id:          ptr.String("__Id__"),
 				Name:        ptr.String("__Name__"),
 				Description: ptr.String("__Description__"),
+				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -33423,11 +33721,15 @@ func TestUpdateResponseSnapshot_ListGlossaryTerms(t *testing.T) {
 				Id:               ptr.String("__Id__"),
 				Name:             ptr.String("__Name__"),
 				ShortDescription: ptr.String("__ShortDescription__"),
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
 				Id:               ptr.String("__Id__"),
 				Name:             ptr.String("__Name__"),
 				ShortDescription: ptr.String("__ShortDescription__"),
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -34312,6 +34614,28 @@ func TestUpdateResponseSnapshot_ModifyIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_PostLineageEvent(t *testing.T) {
+	want := &PostLineageEventOutput{}
+	proto := awsjson.New11(schemas.AWSGlue)
+	opSchema := smithy.NewOperationSchema(schemas.PostLineageEvent, schemas.PostLineageEventResponse, schemas.PostLineageEventResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PostLineageEvent.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_PublishDataQualityResultV2(t *testing.T) {
 	want := &PublishDataQualityResultV2Output{
 		ResultId: ptr.String("__ResultId__"),
@@ -34376,6 +34700,7 @@ func TestUpdateResponseSnapshot_PutAttachment(t *testing.T) {
 		IterableFormName: ptr.String("__IterableFormName__"),
 		ItemId:           ptr.String("__ItemId__"),
 		AttachmentName:   ptr.String("__AttachmentName__"),
+		Content:          ptr.String("__Content__"),
 		FormTypeId:       ptr.String("__FormTypeId__"),
 	}
 	proto := awsjson.New11(schemas.AWSGlue)
@@ -34394,6 +34719,40 @@ func TestUpdateResponseSnapshot_PutAttachment(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("PutAttachment.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_PutCatalogDiscovery(t *testing.T) {
+	want := &PutCatalogDiscoveryOutput{
+		Mode: types.CatalogDiscoveryMode("OPTED_IN"),
+		Errors: []types.CatalogDiscoveryError{
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+			{
+				ErrorCode:    ptr.String("__ErrorCode__"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.AWSGlue)
+	opSchema := smithy.NewOperationSchema(schemas.PutCatalogDiscovery, schemas.PutCatalogDiscoveryOutput, schemas.PutCatalogDiscoveryOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PutCatalogDiscovery.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -34429,6 +34788,12 @@ func TestUpdateResponseSnapshot_PutDataCatalogExportConfiguration(t *testing.T) 
 			},
 		},
 		Assets: &types.AssetsExport{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+		},
+		Lineage: &types.LineageExport{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+		},
+		DataQuality: &types.DataQualityExport{
 			S3TablesExport: types.ExportSetting("ENABLED"),
 		},
 	}
@@ -37204,6 +37569,28 @@ func TestUpdateResponseSnapshot_UpdateSourceControlFromJob(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateSourceControlFromJob.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateSystemTable(t *testing.T) {
+	want := &UpdateSystemTableOutput{}
+	proto := awsjson.New11(schemas.AWSGlue)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateSystemTable, schemas.UpdateSystemTableResponse, schemas.UpdateSystemTableResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateSystemTable.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

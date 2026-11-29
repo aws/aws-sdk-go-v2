@@ -15,11 +15,11 @@ import (
 )
 
 // Associate your S3 Access Grants instance with an Amazon Web Services IAM
-// Identity Center instance. Use this action if you want to create access grants
-// for users or groups from your corporate identity directory. First, you must add
-// your corporate identity directory to Amazon Web Services IAM Identity Center.
-// Then, you can associate this IAM Identity Center instance with your S3 Access
-// Grants instance.
+// Identity Center instance. IAM Identity Center instances, including new ones, use
+// the legacy experience until you turn on the [simplified experience for trusted identity propagation]. You need this association only if
+// your instance uses the legacy experience. If your instance uses the simplified
+// experience, or if your users sign in through IAM federation, you don't need an
+// association.
 //
 // Permissions You must have the s3:AssociateAccessGrantsIdentityCenter permission
 // to use this operation.
@@ -27,6 +27,8 @@ import (
 // Additional Permissions You must also have the following permissions:
 // sso:CreateApplication , sso:PutApplicationGrant , and
 // sso:PutApplicationAuthenticationMethod .
+//
+// [simplified experience for trusted identity propagation]: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html
 func (c *Client) AssociateAccessGrantsIdentityCenter(ctx context.Context, params *AssociateAccessGrantsIdentityCenterInput, optFns ...func(*Options)) (*AssociateAccessGrantsIdentityCenterOutput, error) {
 	if params == nil {
 		params = &AssociateAccessGrantsIdentityCenterInput{}

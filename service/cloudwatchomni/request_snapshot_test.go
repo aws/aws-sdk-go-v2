@@ -193,6 +193,68 @@ func serdeBodyEqual(got, expected []byte) bool {
 	}
 	return reflect.DeepEqual(gv, ev)
 }
+func TestCheckRequestSnapshot_BatchGetOmniSloReport(t *testing.T) {
+	input := &BatchGetOmniSloReportInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		SloIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		BurnRate: &types.SloReportBurnRateInput{
+			WindowMinutes: ptr.Int32(1),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetOmniSloReport(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetOmniSloReport"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CompleteExperimentRun(t *testing.T) {
+	input := &CompleteExperimentRunInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CompleteExperimentRun(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CompleteExperimentRun"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateAccessGrant(t *testing.T) {
 	input := &CreateAccessGrantInput{
 		DomainId: ptr.String("__DomainId__"),
@@ -612,6 +674,9 @@ func TestCheckRequestSnapshot_CreateDomain(t *testing.T) {
 		IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 			IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 				IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+				CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+					Enabled: ptr.Bool(true),
+				},
 			},
 		},
 		Tags: map[string]string{
@@ -699,6 +764,9 @@ func TestCheckRequestSnapshot_CreateDomainForOrganization(t *testing.T) {
 		IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 			IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 				IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+				CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+					Enabled: ptr.Bool(true),
+				},
 			},
 		},
 		DomainAccessRoleArn: ptr.String("__DomainAccessRoleArn__"),
@@ -726,6 +794,60 @@ func TestCheckRequestSnapshot_CreateDomainForOrganization(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDomainForOrganization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateExperiment(t *testing.T) {
+	input := &CreateExperimentInput{
+		ClientToken: ptr.String("__ClientToken__"),
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		Target: &types.ExperimentTarget{
+			Name:        ptr.String("__Name__"),
+			ServiceName: ptr.String("__ServiceName__"),
+			Environment: ptr.String("__Environment__"),
+			Definition: &types.TargetDefinitionMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeDefinition{
+					RuntimeArn: ptr.String("__RuntimeArn__"),
+				},
+			},
+		},
+		ExperimentType: types.ExperimentType("DATASET"),
+		ExperimentConfig: &types.ExperimentConfigMemberDataset{
+			Value: types.DatasetExperimentConfig{
+				ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
+				ResultsLogGroup:  ptr.String("__ResultsLogGroup__"),
+				TraceLogGroups: []string{
+					"__Member__",
+					"__Member__",
+				},
+				CollectTraceStats: ptr.Bool(true),
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateExperiment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateExperiment"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -771,6 +893,41 @@ func TestCheckRequestSnapshot_CreateIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreateLookup(t *testing.T) {
+	input := &CreateLookupInput{
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		Body:        ptr.String("__Body__"),
+		QueryId:     ptr.String("__QueryId__"),
+		KmsKeyArn:   ptr.String("__KmsKeyArn__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateLookup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateLookup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateOmniDashboard(t *testing.T) {
 	input := &CreateOmniDashboardInput{
 		SpaceId:     ptr.String("__SpaceId__"),
@@ -805,6 +962,72 @@ func TestCheckRequestSnapshot_CreateOmniDashboard(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreateOmniSlo(t *testing.T) {
+	input := &CreateOmniSloInput{
+		SpaceId:     ptr.String("__SpaceId__"),
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		ServiceAttributes: &types.SloServiceAttributes{
+			ServiceName:               ptr.String("__ServiceName__"),
+			ServiceNamespace:          ptr.String("__ServiceNamespace__"),
+			CloudProvider:             ptr.String("__CloudProvider__"),
+			CloudAccountId:            ptr.String("__CloudAccountId__"),
+			CloudRegion:               ptr.String("__CloudRegion__"),
+			DeploymentEnvironmentName: ptr.String("__DeploymentEnvironmentName__"),
+		},
+		Sli: &types.SliMemberEvents{
+			Value: types.SliEvents{
+				Bad: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+				Good: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+				Total: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+			},
+		},
+		Objective: &types.SloObjective{
+			Target:                     ptr.Float64(1.0),
+			WarningBudgetConsumedRatio: ptr.Float64(1.0),
+			TimeWindow: &types.SloTimeWindowMemberRolling{
+				Value: types.SloRollingWindow{
+					Days: ptr.Int32(1),
+				},
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateOmniSlo(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateOmniSlo"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateOneTimeDeepLinkCode(t *testing.T) {
 	input := &CreateOneTimeDeepLinkCodeInput{
 		DomainId:    ptr.String("__DomainId__"),
@@ -834,10 +1057,49 @@ func TestCheckRequestSnapshot_CreateOneTimeDeepLinkCode(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreateProvisioningRolesForOrganization(t *testing.T) {
+	input := &CreateProvisioningRolesForOrganizationInput{
+		DomainId:        ptr.String("__DomainId__"),
+		TargetAccountId: ptr.String("__TargetAccountId__"),
+		SpaceDataAccessRoleConfiguration: &types.SpaceDataAccessRoleConfiguration{
+			IncludePolicies: []types.SpaceDataAccessRoleManagedPolicy{
+				types.SpaceDataAccessRoleManagedPolicy("MODEL_INFERENCE"),
+				types.SpaceDataAccessRoleManagedPolicy("MODEL_INFERENCE"),
+			},
+		},
+		AgentCoreEvaluationRoleConfiguration: &types.AgentCoreEvaluationRoleConfiguration{},
+		ClientToken:                          ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateProvisioningRolesForOrganization(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateProvisioningRolesForOrganization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateSpace(t *testing.T) {
 	input := &CreateSpaceInput{
-		Name:                       ptr.String("__Name__"),
-		DomainId:                   ptr.String("__DomainId__"),
+		Name:     ptr.String("__Name__"),
+		DomainId: ptr.String("__DomainId__"),
+		IdentityCenterConfiguration: &types.SpaceIdentityCenterConfiguration{
+			Region: ptr.String("__Region__"),
+		},
 		DataAccessRoleArn:          ptr.String("__DataAccessRoleArn__"),
 		AgentCoreEvaluationRoleArn: ptr.String("__AgentCoreEvaluationRoleArn__"),
 		EncryptionConfiguration: &types.EncryptionConfiguration{
@@ -1069,6 +1331,61 @@ func TestCheckRequestSnapshot_DeleteDomainForOrganization(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteExperiment(t *testing.T) {
+	input := &DeleteExperimentInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteExperiment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteExperiment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteExperimentRun(t *testing.T) {
+	input := &DeleteExperimentRunInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteExperimentRun(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteExperimentRun"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteIntegration(t *testing.T) {
 	input := &DeleteIntegrationInput{
 		Identifier: &types.IntegrationIdentifierMemberIntegrationId{
@@ -1098,6 +1415,33 @@ func TestCheckRequestSnapshot_DeleteIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteLookup(t *testing.T) {
+	input := &DeleteLookupInput{
+		Identifier: ptr.String("__Identifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteLookup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteLookup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteOmniDashboard(t *testing.T) {
 	input := &DeleteOmniDashboardInput{
 		SpaceId:     ptr.String("__SpaceId__"),
@@ -1122,6 +1466,35 @@ func TestCheckRequestSnapshot_DeleteOmniDashboard(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteOmniDashboard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteOmniSlo(t *testing.T) {
+	input := &DeleteOmniSloInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		SloId:   ptr.String("__SloId__"),
+		Force:   ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteOmniSlo(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteOmniSlo"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1472,6 +1845,61 @@ func TestCheckRequestSnapshot_GetDomainForOrganization(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetExperiment(t *testing.T) {
+	input := &GetExperimentInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetExperiment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetExperiment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetExperimentRun(t *testing.T) {
+	input := &GetExperimentRunInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetExperimentRun(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetExperimentRun"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetIntegration(t *testing.T) {
 	input := &GetIntegrationInput{
 		Identifier: &types.IntegrationIdentifierMemberIntegrationId{
@@ -1526,6 +1954,60 @@ func TestCheckRequestSnapshot_GetIntelligenceConfiguration(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetLookup(t *testing.T) {
+	input := &GetLookupInput{
+		Identifier: ptr.String("__Identifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetLookup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetLookup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetLookupData(t *testing.T) {
+	input := &GetLookupDataInput{
+		Identifier: ptr.String("__Identifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetLookupData(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetLookupData"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetOmniDashboard(t *testing.T) {
 	input := &GetOmniDashboardInput{
 		SpaceId:     ptr.String("__SpaceId__"),
@@ -1550,6 +2032,34 @@ func TestCheckRequestSnapshot_GetOmniDashboard(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetOmniDashboard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetOmniSlo(t *testing.T) {
+	input := &GetOmniSloInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		SloId:   ptr.String("__SloId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetOmniSlo(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetOmniSlo"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1794,6 +2304,10 @@ func TestCheckRequestSnapshot_ListAlerts(t *testing.T) {
 				types.AlertState("OK"),
 			},
 			NotificationsEnabled: ptr.Bool(true),
+			SloIds: []string{
+				"__Member__",
+				"__Member__",
+			},
 		},
 		SortBy:     types.AlertSortField("NAME"),
 		SortOrder:  types.AlertSortOrder("ASC"),
@@ -1819,6 +2333,55 @@ func TestCheckRequestSnapshot_ListAlerts(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListAlerts"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListAnomalies(t *testing.T) {
+	input := &ListAnomaliesInput{
+		TimeRange: &types.IntelligenceTimeRange{
+			Start: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			End:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Services: []string{
+			"__Member__",
+			"__Member__",
+		},
+		SignalTypes: []types.AnomalySignalType{
+			types.AnomalySignalType("logs"),
+			types.AnomalySignalType("logs"),
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		Severity:   types.Severity("info"),
+		SourceAccountId: []string{
+			"__Member__",
+			"__Member__",
+		},
+		AnomalyIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListAnomalies(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListAnomalies"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1883,6 +2446,67 @@ func TestCheckRequestSnapshot_ListDomains(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListExperimentRuns(t *testing.T) {
+	input := &ListExperimentRunsInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListExperimentRuns(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListExperimentRuns"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListExperiments(t *testing.T) {
+	input := &ListExperimentsInput{
+		MaxResults:        ptr.Int32(1),
+		NextToken:         ptr.String("__NextToken__"),
+		ExperimentType:    types.ExperimentType("DATASET"),
+		TargetServiceName: ptr.String("__TargetServiceName__"),
+		CreatedAfter:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedBefore:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListExperiments(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListExperiments"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListIntegrations(t *testing.T) {
 	input := &ListIntegrationsInput{
 		IntegrationType: types.IntegrationType("AWS_CONFIG_SLREC"),
@@ -1914,6 +2538,84 @@ func TestCheckRequestSnapshot_ListIntegrations(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListLookups(t *testing.T) {
+	input := &ListLookupsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListLookups(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListLookups"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListObservations(t *testing.T) {
+	input := &ListObservationsInput{
+		Filters: &types.ObservationFilters{
+			Status: []types.ObservationStatus{
+				types.ObservationStatus("ACTIVE"),
+				types.ObservationStatus("ACTIVE"),
+			},
+			Severity: []types.ObservationSeverity{
+				types.ObservationSeverity("LOW"),
+				types.ObservationSeverity("LOW"),
+			},
+			Services: []string{
+				"__Member__",
+				"__Member__",
+			},
+			TimeRange: &types.IntelligenceTimeRange{
+				Start: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				End:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		ObservationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListObservations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListObservations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListOmniDashboards(t *testing.T) {
 	input := &ListOmniDashboardsInput{
 		SpaceId:    ptr.String("__SpaceId__"),
@@ -1940,6 +2642,52 @@ func TestCheckRequestSnapshot_ListOmniDashboards(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListOmniDashboards"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListOmniSlos(t *testing.T) {
+	input := &ListOmniSlosInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		FilterCriteria: &types.SloFilterCriteria{
+			NamePrefix: ptr.String("__NamePrefix__"),
+			Names: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Ids: []string{
+				"__Member__",
+				"__Member__",
+			},
+			StateValue: []types.SloState{
+				types.SloState("OK"),
+				types.SloState("OK"),
+			},
+		},
+		SortBy:     types.SloSortField("NAME"),
+		SortOrder:  types.SloSortOrder("ASC"),
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListOmniSlos(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListOmniSlos"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2089,11 +2837,275 @@ func TestCheckRequestSnapshot_ListViews(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_PutExperimentRunResults(t *testing.T) {
+	input := &PutExperimentRunResultsInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
+		ClientToken:  ptr.String("__ClientToken__"),
+		Run: &types.ReportedRunInfo{
+			Producer: &types.ExperimentProducer{
+				Kind:       types.ProducerKind("SDK"),
+				Name:       ptr.String("__Name__"),
+				Version:    ptr.String("__Version__"),
+				ExternalId: ptr.String("__ExternalId__"),
+			},
+			Rule: &types.ExperimentRule{
+				Source: types.RuleSource("FILE"),
+				Name:   ptr.String("__Name__"),
+				CaseCriteria: []types.CaseCriterion{
+					&types.CaseCriterionMemberEvaluator{
+						Value: types.EvaluatorCriterion{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Threshold: &types.RuleThresholdMemberMinScore{
+								Value: 1.0,
+							},
+						},
+					},
+					&types.CaseCriterionMemberEvaluator{
+						Value: types.EvaluatorCriterion{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Threshold: &types.RuleThresholdMemberMinScore{
+								Value: 1.0,
+							},
+						},
+					},
+				},
+				Gates: []types.RunGate{
+					{
+						Metric: &types.RunMetricMemberPassRate{
+							Value: types.Unit{},
+						},
+						Bound: &types.GateBoundMemberMin{
+							Value: 1.0,
+						},
+					},
+					{
+						Metric: &types.RunMetricMemberPassRate{
+							Value: types.Unit{},
+						},
+						Bound: &types.GateBoundMemberMin{
+							Value: 1.0,
+						},
+					},
+				},
+				ContentHash: ptr.String("__ContentHash__"),
+			},
+			Control: &types.ControlSourceMemberTarget{
+				Value: &types.TargetConfigMemberAgentCoreRuntime{
+					Value: types.AgentCoreRuntimeTarget{
+						EndpointArn:     ptr.String("__EndpointArn__"),
+						RequestTemplate: ptr.String("__RequestTemplate__"),
+						Version:         ptr.String("__Version__"),
+					},
+				},
+			},
+			Evaluators: []types.ExperimentEvaluator{
+				{
+					EvaluatorId:    ptr.String("__EvaluatorId__"),
+					RatingScale:    types.RatingScale("NUMERIC"),
+					ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+				},
+				{
+					EvaluatorId:    ptr.String("__EvaluatorId__"),
+					RatingScale:    types.RatingScale("NUMERIC"),
+					ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+				},
+			},
+			Target: &types.TargetConfigMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeTarget{
+					EndpointArn:     ptr.String("__EndpointArn__"),
+					RequestTemplate: ptr.String("__RequestTemplate__"),
+					Version:         ptr.String("__Version__"),
+				},
+			},
+			Dataset: &types.ExperimentRunDataset{
+				Source:      types.DatasetSourceType("AGENTCORE"),
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Version:     ptr.String("__Version__"),
+				CaseCount:   ptr.Int32(1),
+				ContentHash: ptr.String("__ContentHash__"),
+			},
+			Metadata: map[string]string{
+				"key0": "__Value__",
+			},
+			Description: ptr.String("__Description__"),
+			StartedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Results: []types.ExperimentCaseResult{
+			{
+				CaseId:          ptr.String("__CaseId__"),
+				SessionId:       ptr.String("__SessionId__"),
+				ExecutionStatus: types.CaseExecutionStatus("COMPLETED"),
+				StatusReason:    types.CaseStatusReason("TARGET_INVOKE_ERROR"),
+				Turns: []types.CaseTurn{
+					{
+						TraceId: ptr.String("__TraceId__"),
+						Input:   ptr.String("__Input__"),
+						Output:  ptr.String("__Output__"),
+						Truncated: []types.TruncatedField{
+							types.TruncatedField("input"),
+							types.TruncatedField("input"),
+						},
+					},
+					{
+						TraceId: ptr.String("__TraceId__"),
+						Input:   ptr.String("__Input__"),
+						Output:  ptr.String("__Output__"),
+						Truncated: []types.TruncatedField{
+							types.TruncatedField("input"),
+							types.TruncatedField("input"),
+						},
+					},
+				},
+				Evaluators: []types.CaseEvaluatorResult{
+					{
+						EvaluatorId:          ptr.String("__EvaluatorId__"),
+						Score:                ptr.Float64(1.0),
+						Label:                ptr.String("__Label__"),
+						Explanation:          ptr.String("__Explanation__"),
+						ExplanationTruncated: ptr.Bool(true),
+						Error: &types.ScoringError{
+							Code: types.ScoringErrorCode("SCORING_THROTTLED"),
+						},
+					},
+					{
+						EvaluatorId:          ptr.String("__EvaluatorId__"),
+						Score:                ptr.Float64(1.0),
+						Label:                ptr.String("__Label__"),
+						Explanation:          ptr.String("__Explanation__"),
+						ExplanationTruncated: ptr.Bool(true),
+						Error: &types.ScoringError{
+							Code: types.ScoringErrorCode("SCORING_THROTTLED"),
+						},
+					},
+				},
+			},
+			{
+				CaseId:          ptr.String("__CaseId__"),
+				SessionId:       ptr.String("__SessionId__"),
+				ExecutionStatus: types.CaseExecutionStatus("COMPLETED"),
+				StatusReason:    types.CaseStatusReason("TARGET_INVOKE_ERROR"),
+				Turns: []types.CaseTurn{
+					{
+						TraceId: ptr.String("__TraceId__"),
+						Input:   ptr.String("__Input__"),
+						Output:  ptr.String("__Output__"),
+						Truncated: []types.TruncatedField{
+							types.TruncatedField("input"),
+							types.TruncatedField("input"),
+						},
+					},
+					{
+						TraceId: ptr.String("__TraceId__"),
+						Input:   ptr.String("__Input__"),
+						Output:  ptr.String("__Output__"),
+						Truncated: []types.TruncatedField{
+							types.TruncatedField("input"),
+							types.TruncatedField("input"),
+						},
+					},
+				},
+				Evaluators: []types.CaseEvaluatorResult{
+					{
+						EvaluatorId:          ptr.String("__EvaluatorId__"),
+						Score:                ptr.Float64(1.0),
+						Label:                ptr.String("__Label__"),
+						Explanation:          ptr.String("__Explanation__"),
+						ExplanationTruncated: ptr.Bool(true),
+						Error: &types.ScoringError{
+							Code: types.ScoringErrorCode("SCORING_THROTTLED"),
+						},
+					},
+					{
+						EvaluatorId:          ptr.String("__EvaluatorId__"),
+						Score:                ptr.Float64(1.0),
+						Label:                ptr.String("__Label__"),
+						Explanation:          ptr.String("__Explanation__"),
+						ExplanationTruncated: ptr.Bool(true),
+						Error: &types.ScoringError{
+							Code: types.ScoringErrorCode("SCORING_THROTTLED"),
+						},
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutExperimentRunResults(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutExperimentRunResults"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_PutIntelligenceConfiguration(t *testing.T) {
 	input := &PutIntelligenceConfigurationInput{
-		KmsKeyArn:    ptr.String("__KmsKeyArn__"),
-		RemoveKmsKey: ptr.Bool(true),
-		ClientToken:  ptr.String("__ClientToken__"),
+		IntelligenceEnabled: ptr.Bool(true),
+		KmsKeyArn:           ptr.String("__KmsKeyArn__"),
+		RemoveKmsKey:        ptr.Bool(true),
+		ClientToken:         ptr.String("__ClientToken__"),
+		NotificationTargets: []types.IntelligenceNotificationTargetEntry{
+			{
+				TargetId: ptr.String("__TargetId__"),
+				Target: &types.IntelligenceNotificationTarget{
+					Type: types.IntelligenceNotificationTargetType("sns"),
+					Arn:  ptr.String("__Arn__"),
+					Metadata: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				Filter: &types.IntelligenceNotificationFilter{
+					Services: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MinimumSeverity: types.ObservationSeverity("LOW"),
+				},
+			},
+			{
+				TargetId: ptr.String("__TargetId__"),
+				Target: &types.IntelligenceNotificationTarget{
+					Type: types.IntelligenceNotificationTargetType("sns"),
+					Arn:  ptr.String("__Arn__"),
+					Metadata: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				Filter: &types.IntelligenceNotificationFilter{
+					Services: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MinimumSeverity: types.ObservationSeverity("LOW"),
+				},
+			},
+		},
+		AutoInvestigations: []types.AutoInvestigationEntry{
+			{
+				IntegrationArn:  ptr.String("__IntegrationArn__"),
+				MinimumSeverity: types.ObservationSeverity("LOW"),
+			},
+			{
+				IntegrationArn:  ptr.String("__IntegrationArn__"),
+				MinimumSeverity: types.ObservationSeverity("LOW"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2144,6 +3156,115 @@ func TestCheckRequestSnapshot_SearchPrincipals(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SearchPrincipals"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_StartExperimentRun(t *testing.T) {
+	input := &StartExperimentRunInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		ClientToken:  ptr.String("__ClientToken__"),
+		Rule: &types.ExperimentRule{
+			Source: types.RuleSource("FILE"),
+			Name:   ptr.String("__Name__"),
+			CaseCriteria: []types.CaseCriterion{
+				&types.CaseCriterionMemberEvaluator{
+					Value: types.EvaluatorCriterion{
+						EvaluatorId: ptr.String("__EvaluatorId__"),
+						Threshold: &types.RuleThresholdMemberMinScore{
+							Value: 1.0,
+						},
+					},
+				},
+				&types.CaseCriterionMemberEvaluator{
+					Value: types.EvaluatorCriterion{
+						EvaluatorId: ptr.String("__EvaluatorId__"),
+						Threshold: &types.RuleThresholdMemberMinScore{
+							Value: 1.0,
+						},
+					},
+				},
+			},
+			Gates: []types.RunGate{
+				{
+					Metric: &types.RunMetricMemberPassRate{
+						Value: types.Unit{},
+					},
+					Bound: &types.GateBoundMemberMin{
+						Value: 1.0,
+					},
+				},
+				{
+					Metric: &types.RunMetricMemberPassRate{
+						Value: types.Unit{},
+					},
+					Bound: &types.GateBoundMemberMin{
+						Value: 1.0,
+					},
+				},
+			},
+			ContentHash: ptr.String("__ContentHash__"),
+		},
+		Evaluators: []types.ExperimentEvaluator{
+			{
+				EvaluatorId:    ptr.String("__EvaluatorId__"),
+				RatingScale:    types.RatingScale("NUMERIC"),
+				ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+			},
+			{
+				EvaluatorId:    ptr.String("__EvaluatorId__"),
+				RatingScale:    types.RatingScale("NUMERIC"),
+				ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+			},
+		},
+		Target: &types.TargetConfigMemberAgentCoreRuntime{
+			Value: types.AgentCoreRuntimeTarget{
+				EndpointArn:     ptr.String("__EndpointArn__"),
+				RequestTemplate: ptr.String("__RequestTemplate__"),
+				Version:         ptr.String("__Version__"),
+			},
+		},
+		Dataset: &types.ExperimentRunDataset{
+			Source:      types.DatasetSourceType("AGENTCORE"),
+			Id:          ptr.String("__Id__"),
+			Name:        ptr.String("__Name__"),
+			Version:     ptr.String("__Version__"),
+			CaseCount:   ptr.Int32(1),
+			ContentHash: ptr.String("__ContentHash__"),
+		},
+		Control: &types.ControlSourceMemberTarget{
+			Value: &types.TargetConfigMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeTarget{
+					EndpointArn:     ptr.String("__EndpointArn__"),
+					RequestTemplate: ptr.String("__RequestTemplate__"),
+					Version:         ptr.String("__Version__"),
+				},
+			},
+		},
+		Metadata: map[string]string{
+			"key0": "__Value__",
+		},
+		Description: ptr.String("__Description__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartExperimentRun(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartExperimentRun"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2203,6 +3324,35 @@ func TestCheckRequestSnapshot_StartTelemetryQuerySession(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_StopExperimentRun(t *testing.T) {
+	input := &StopExperimentRunInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
+		Detail:       ptr.String("__Detail__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StopExperimentRun(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopExperimentRun"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_StopTelemetryQuery(t *testing.T) {
 	input := &StopTelemetryQueryInput{
 		QueryId: ptr.String("__QueryId__"),
@@ -2253,6 +3403,33 @@ func TestCheckRequestSnapshot_StopTelemetryQuerySession(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopTelemetryQuerySession"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_SubmitFeedback(t *testing.T) {
+	input := &SubmitFeedbackInput{
+		Text: ptr.String("__Text__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SubmitFeedback(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SubmitFeedback"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2385,6 +3562,9 @@ func TestCheckRequestSnapshot_UpdateDomain(t *testing.T) {
 		IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 			IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 				IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+				CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+					Enabled: ptr.Bool(true),
+				},
 			},
 		},
 	}
@@ -2422,6 +3602,9 @@ func TestCheckRequestSnapshot_UpdateDomainForOrganization(t *testing.T) {
 		IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 			IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 				IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+				CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+					Enabled: ptr.Bool(true),
+				},
 			},
 		},
 	}
@@ -2444,6 +3627,47 @@ func TestCheckRequestSnapshot_UpdateDomainForOrganization(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateDomainForOrganization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateExperiment(t *testing.T) {
+	input := &UpdateExperimentInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		Name:         ptr.String("__Name__"),
+		Description:  ptr.String("__Description__"),
+		ExperimentConfig: &types.ExperimentConfigMemberDataset{
+			Value: types.DatasetExperimentConfig{
+				ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
+				ResultsLogGroup:  ptr.String("__ResultsLogGroup__"),
+				TraceLogGroups: []string{
+					"__Member__",
+					"__Member__",
+				},
+				CollectTraceStats: ptr.Bool(true),
+			},
+		},
+		BaselineRunId: ptr.String("__BaselineRunId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateExperiment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateExperiment"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2486,6 +3710,37 @@ func TestCheckRequestSnapshot_UpdateIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_UpdateLookup(t *testing.T) {
+	input := &UpdateLookupInput{
+		Identifier:  ptr.String("__Identifier__"),
+		Description: ptr.String("__Description__"),
+		Body:        ptr.String("__Body__"),
+		QueryId:     ptr.String("__QueryId__"),
+		KmsKeyArn:   ptr.String("__KmsKeyArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateLookup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateLookup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_UpdateOmniDashboard(t *testing.T) {
 	input := &UpdateOmniDashboardInput{
 		SpaceId:     ptr.String("__SpaceId__"),
@@ -2517,9 +3772,75 @@ func TestCheckRequestSnapshot_UpdateOmniDashboard(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_UpdateOmniSlo(t *testing.T) {
+	input := &UpdateOmniSloInput{
+		SpaceId:     ptr.String("__SpaceId__"),
+		SloId:       ptr.String("__SloId__"),
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		ServiceAttributes: &types.SloServiceAttributes{
+			ServiceName:               ptr.String("__ServiceName__"),
+			ServiceNamespace:          ptr.String("__ServiceNamespace__"),
+			CloudProvider:             ptr.String("__CloudProvider__"),
+			CloudAccountId:            ptr.String("__CloudAccountId__"),
+			CloudRegion:               ptr.String("__CloudRegion__"),
+			DeploymentEnvironmentName: ptr.String("__DeploymentEnvironmentName__"),
+		},
+		Sli: &types.SliMemberEvents{
+			Value: types.SliEvents{
+				Bad: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+				Good: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+				Total: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+			},
+		},
+		Objective: &types.SloObjective{
+			Target:                     ptr.Float64(1.0),
+			WarningBudgetConsumedRatio: ptr.Float64(1.0),
+			TimeWindow: &types.SloTimeWindowMemberRolling{
+				Value: types.SloRollingWindow{
+					Days: ptr.Int32(1),
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateOmniSlo(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateOmniSlo"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_UpdateSpace(t *testing.T) {
 	input := &UpdateSpaceInput{
-		SpaceId:                    ptr.String("__SpaceId__"),
+		SpaceId: ptr.String("__SpaceId__"),
+		IdentityCenterConfiguration: &types.SpaceIdentityCenterConfiguration{
+			Region: ptr.String("__Region__"),
+		},
 		Name:                       ptr.String("__Name__"),
 		AgentCoreEvaluationRoleArn: ptr.String("__AgentCoreEvaluationRoleArn__"),
 		EncryptionConfiguration: &types.EncryptionConfiguration{
@@ -2578,6 +3899,68 @@ func TestCheckRequestSnapshot_UpdateView(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+func TestUpdateRequestSnapshot_BatchGetOmniSloReport(t *testing.T) {
+	input := &BatchGetOmniSloReportInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		SloIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		BurnRate: &types.SloReportBurnRateInput{
+			WindowMinutes: ptr.Int32(1),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetOmniSloReport(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetOmniSloReport"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CompleteExperimentRun(t *testing.T) {
+	input := &CompleteExperimentRunInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CompleteExperimentRun(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CompleteExperimentRun"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateAccessGrant(t *testing.T) {
 	input := &CreateAccessGrantInput{
 		DomainId: ptr.String("__DomainId__"),
@@ -2997,6 +4380,9 @@ func TestUpdateRequestSnapshot_CreateDomain(t *testing.T) {
 		IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 			IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 				IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+				CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+					Enabled: ptr.Bool(true),
+				},
 			},
 		},
 		Tags: map[string]string{
@@ -3084,6 +4470,9 @@ func TestUpdateRequestSnapshot_CreateDomainForOrganization(t *testing.T) {
 		IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 			IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 				IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+				CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+					Enabled: ptr.Bool(true),
+				},
 			},
 		},
 		DomainAccessRoleArn: ptr.String("__DomainAccessRoleArn__"),
@@ -3111,6 +4500,60 @@ func TestUpdateRequestSnapshot_CreateDomainForOrganization(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateDomainForOrganization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateExperiment(t *testing.T) {
+	input := &CreateExperimentInput{
+		ClientToken: ptr.String("__ClientToken__"),
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		Target: &types.ExperimentTarget{
+			Name:        ptr.String("__Name__"),
+			ServiceName: ptr.String("__ServiceName__"),
+			Environment: ptr.String("__Environment__"),
+			Definition: &types.TargetDefinitionMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeDefinition{
+					RuntimeArn: ptr.String("__RuntimeArn__"),
+				},
+			},
+		},
+		ExperimentType: types.ExperimentType("DATASET"),
+		ExperimentConfig: &types.ExperimentConfigMemberDataset{
+			Value: types.DatasetExperimentConfig{
+				ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
+				ResultsLogGroup:  ptr.String("__ResultsLogGroup__"),
+				TraceLogGroups: []string{
+					"__Member__",
+					"__Member__",
+				},
+				CollectTraceStats: ptr.Bool(true),
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateExperiment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateExperiment"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3156,6 +4599,41 @@ func TestUpdateRequestSnapshot_CreateIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CreateLookup(t *testing.T) {
+	input := &CreateLookupInput{
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		Body:        ptr.String("__Body__"),
+		QueryId:     ptr.String("__QueryId__"),
+		KmsKeyArn:   ptr.String("__KmsKeyArn__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateLookup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateLookup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateOmniDashboard(t *testing.T) {
 	input := &CreateOmniDashboardInput{
 		SpaceId:     ptr.String("__SpaceId__"),
@@ -3190,6 +4668,72 @@ func TestUpdateRequestSnapshot_CreateOmniDashboard(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CreateOmniSlo(t *testing.T) {
+	input := &CreateOmniSloInput{
+		SpaceId:     ptr.String("__SpaceId__"),
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		ServiceAttributes: &types.SloServiceAttributes{
+			ServiceName:               ptr.String("__ServiceName__"),
+			ServiceNamespace:          ptr.String("__ServiceNamespace__"),
+			CloudProvider:             ptr.String("__CloudProvider__"),
+			CloudAccountId:            ptr.String("__CloudAccountId__"),
+			CloudRegion:               ptr.String("__CloudRegion__"),
+			DeploymentEnvironmentName: ptr.String("__DeploymentEnvironmentName__"),
+		},
+		Sli: &types.SliMemberEvents{
+			Value: types.SliEvents{
+				Bad: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+				Good: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+				Total: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+			},
+		},
+		Objective: &types.SloObjective{
+			Target:                     ptr.Float64(1.0),
+			WarningBudgetConsumedRatio: ptr.Float64(1.0),
+			TimeWindow: &types.SloTimeWindowMemberRolling{
+				Value: types.SloRollingWindow{
+					Days: ptr.Int32(1),
+				},
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateOmniSlo(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateOmniSlo"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateOneTimeDeepLinkCode(t *testing.T) {
 	input := &CreateOneTimeDeepLinkCodeInput{
 		DomainId:    ptr.String("__DomainId__"),
@@ -3219,10 +4763,49 @@ func TestUpdateRequestSnapshot_CreateOneTimeDeepLinkCode(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CreateProvisioningRolesForOrganization(t *testing.T) {
+	input := &CreateProvisioningRolesForOrganizationInput{
+		DomainId:        ptr.String("__DomainId__"),
+		TargetAccountId: ptr.String("__TargetAccountId__"),
+		SpaceDataAccessRoleConfiguration: &types.SpaceDataAccessRoleConfiguration{
+			IncludePolicies: []types.SpaceDataAccessRoleManagedPolicy{
+				types.SpaceDataAccessRoleManagedPolicy("MODEL_INFERENCE"),
+				types.SpaceDataAccessRoleManagedPolicy("MODEL_INFERENCE"),
+			},
+		},
+		AgentCoreEvaluationRoleConfiguration: &types.AgentCoreEvaluationRoleConfiguration{},
+		ClientToken:                          ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateProvisioningRolesForOrganization(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateProvisioningRolesForOrganization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateSpace(t *testing.T) {
 	input := &CreateSpaceInput{
-		Name:                       ptr.String("__Name__"),
-		DomainId:                   ptr.String("__DomainId__"),
+		Name:     ptr.String("__Name__"),
+		DomainId: ptr.String("__DomainId__"),
+		IdentityCenterConfiguration: &types.SpaceIdentityCenterConfiguration{
+			Region: ptr.String("__Region__"),
+		},
 		DataAccessRoleArn:          ptr.String("__DataAccessRoleArn__"),
 		AgentCoreEvaluationRoleArn: ptr.String("__AgentCoreEvaluationRoleArn__"),
 		EncryptionConfiguration: &types.EncryptionConfiguration{
@@ -3454,6 +5037,61 @@ func TestUpdateRequestSnapshot_DeleteDomainForOrganization(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteExperiment(t *testing.T) {
+	input := &DeleteExperimentInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteExperiment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteExperiment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteExperimentRun(t *testing.T) {
+	input := &DeleteExperimentRunInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteExperimentRun(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteExperimentRun"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteIntegration(t *testing.T) {
 	input := &DeleteIntegrationInput{
 		Identifier: &types.IntegrationIdentifierMemberIntegrationId{
@@ -3483,6 +5121,33 @@ func TestUpdateRequestSnapshot_DeleteIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteLookup(t *testing.T) {
+	input := &DeleteLookupInput{
+		Identifier: ptr.String("__Identifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteLookup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteLookup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteOmniDashboard(t *testing.T) {
 	input := &DeleteOmniDashboardInput{
 		SpaceId:     ptr.String("__SpaceId__"),
@@ -3507,6 +5172,35 @@ func TestUpdateRequestSnapshot_DeleteOmniDashboard(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteOmniDashboard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteOmniSlo(t *testing.T) {
+	input := &DeleteOmniSloInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		SloId:   ptr.String("__SloId__"),
+		Force:   ptr.Bool(true),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteOmniSlo(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteOmniSlo"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3857,6 +5551,61 @@ func TestUpdateRequestSnapshot_GetDomainForOrganization(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetExperiment(t *testing.T) {
+	input := &GetExperimentInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetExperiment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetExperiment"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetExperimentRun(t *testing.T) {
+	input := &GetExperimentRunInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetExperimentRun(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetExperimentRun"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetIntegration(t *testing.T) {
 	input := &GetIntegrationInput{
 		Identifier: &types.IntegrationIdentifierMemberIntegrationId{
@@ -3911,6 +5660,60 @@ func TestUpdateRequestSnapshot_GetIntelligenceConfiguration(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetLookup(t *testing.T) {
+	input := &GetLookupInput{
+		Identifier: ptr.String("__Identifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetLookup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetLookup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetLookupData(t *testing.T) {
+	input := &GetLookupDataInput{
+		Identifier: ptr.String("__Identifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetLookupData(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetLookupData"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetOmniDashboard(t *testing.T) {
 	input := &GetOmniDashboardInput{
 		SpaceId:     ptr.String("__SpaceId__"),
@@ -3935,6 +5738,34 @@ func TestUpdateRequestSnapshot_GetOmniDashboard(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetOmniDashboard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetOmniSlo(t *testing.T) {
+	input := &GetOmniSloInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		SloId:   ptr.String("__SloId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetOmniSlo(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetOmniSlo"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4179,6 +6010,10 @@ func TestUpdateRequestSnapshot_ListAlerts(t *testing.T) {
 				types.AlertState("OK"),
 			},
 			NotificationsEnabled: ptr.Bool(true),
+			SloIds: []string{
+				"__Member__",
+				"__Member__",
+			},
 		},
 		SortBy:     types.AlertSortField("NAME"),
 		SortOrder:  types.AlertSortOrder("ASC"),
@@ -4204,6 +6039,55 @@ func TestUpdateRequestSnapshot_ListAlerts(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListAlerts"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListAnomalies(t *testing.T) {
+	input := &ListAnomaliesInput{
+		TimeRange: &types.IntelligenceTimeRange{
+			Start: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			End:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Services: []string{
+			"__Member__",
+			"__Member__",
+		},
+		SignalTypes: []types.AnomalySignalType{
+			types.AnomalySignalType("logs"),
+			types.AnomalySignalType("logs"),
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		Severity:   types.Severity("info"),
+		SourceAccountId: []string{
+			"__Member__",
+			"__Member__",
+		},
+		AnomalyIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListAnomalies(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListAnomalies"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4268,6 +6152,67 @@ func TestUpdateRequestSnapshot_ListDomains(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListExperimentRuns(t *testing.T) {
+	input := &ListExperimentRunsInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListExperimentRuns(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListExperimentRuns"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListExperiments(t *testing.T) {
+	input := &ListExperimentsInput{
+		MaxResults:        ptr.Int32(1),
+		NextToken:         ptr.String("__NextToken__"),
+		ExperimentType:    types.ExperimentType("DATASET"),
+		TargetServiceName: ptr.String("__TargetServiceName__"),
+		CreatedAfter:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CreatedBefore:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListExperiments(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListExperiments"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListIntegrations(t *testing.T) {
 	input := &ListIntegrationsInput{
 		IntegrationType: types.IntegrationType("AWS_CONFIG_SLREC"),
@@ -4299,6 +6244,84 @@ func TestUpdateRequestSnapshot_ListIntegrations(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListLookups(t *testing.T) {
+	input := &ListLookupsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListLookups(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListLookups"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListObservations(t *testing.T) {
+	input := &ListObservationsInput{
+		Filters: &types.ObservationFilters{
+			Status: []types.ObservationStatus{
+				types.ObservationStatus("ACTIVE"),
+				types.ObservationStatus("ACTIVE"),
+			},
+			Severity: []types.ObservationSeverity{
+				types.ObservationSeverity("LOW"),
+				types.ObservationSeverity("LOW"),
+			},
+			Services: []string{
+				"__Member__",
+				"__Member__",
+			},
+			TimeRange: &types.IntelligenceTimeRange{
+				Start: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				End:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+		ObservationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListObservations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListObservations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListOmniDashboards(t *testing.T) {
 	input := &ListOmniDashboardsInput{
 		SpaceId:    ptr.String("__SpaceId__"),
@@ -4325,6 +6348,52 @@ func TestUpdateRequestSnapshot_ListOmniDashboards(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListOmniDashboards"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListOmniSlos(t *testing.T) {
+	input := &ListOmniSlosInput{
+		SpaceId: ptr.String("__SpaceId__"),
+		FilterCriteria: &types.SloFilterCriteria{
+			NamePrefix: ptr.String("__NamePrefix__"),
+			Names: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Ids: []string{
+				"__Member__",
+				"__Member__",
+			},
+			StateValue: []types.SloState{
+				types.SloState("OK"),
+				types.SloState("OK"),
+			},
+		},
+		SortBy:     types.SloSortField("NAME"),
+		SortOrder:  types.SloSortOrder("ASC"),
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListOmniSlos(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListOmniSlos"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4474,11 +6543,275 @@ func TestUpdateRequestSnapshot_ListViews(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_PutExperimentRunResults(t *testing.T) {
+	input := &PutExperimentRunResultsInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
+		ClientToken:  ptr.String("__ClientToken__"),
+		Run: &types.ReportedRunInfo{
+			Producer: &types.ExperimentProducer{
+				Kind:       types.ProducerKind("SDK"),
+				Name:       ptr.String("__Name__"),
+				Version:    ptr.String("__Version__"),
+				ExternalId: ptr.String("__ExternalId__"),
+			},
+			Rule: &types.ExperimentRule{
+				Source: types.RuleSource("FILE"),
+				Name:   ptr.String("__Name__"),
+				CaseCriteria: []types.CaseCriterion{
+					&types.CaseCriterionMemberEvaluator{
+						Value: types.EvaluatorCriterion{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Threshold: &types.RuleThresholdMemberMinScore{
+								Value: 1.0,
+							},
+						},
+					},
+					&types.CaseCriterionMemberEvaluator{
+						Value: types.EvaluatorCriterion{
+							EvaluatorId: ptr.String("__EvaluatorId__"),
+							Threshold: &types.RuleThresholdMemberMinScore{
+								Value: 1.0,
+							},
+						},
+					},
+				},
+				Gates: []types.RunGate{
+					{
+						Metric: &types.RunMetricMemberPassRate{
+							Value: types.Unit{},
+						},
+						Bound: &types.GateBoundMemberMin{
+							Value: 1.0,
+						},
+					},
+					{
+						Metric: &types.RunMetricMemberPassRate{
+							Value: types.Unit{},
+						},
+						Bound: &types.GateBoundMemberMin{
+							Value: 1.0,
+						},
+					},
+				},
+				ContentHash: ptr.String("__ContentHash__"),
+			},
+			Control: &types.ControlSourceMemberTarget{
+				Value: &types.TargetConfigMemberAgentCoreRuntime{
+					Value: types.AgentCoreRuntimeTarget{
+						EndpointArn:     ptr.String("__EndpointArn__"),
+						RequestTemplate: ptr.String("__RequestTemplate__"),
+						Version:         ptr.String("__Version__"),
+					},
+				},
+			},
+			Evaluators: []types.ExperimentEvaluator{
+				{
+					EvaluatorId:    ptr.String("__EvaluatorId__"),
+					RatingScale:    types.RatingScale("NUMERIC"),
+					ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+				},
+				{
+					EvaluatorId:    ptr.String("__EvaluatorId__"),
+					RatingScale:    types.RatingScale("NUMERIC"),
+					ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+				},
+			},
+			Target: &types.TargetConfigMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeTarget{
+					EndpointArn:     ptr.String("__EndpointArn__"),
+					RequestTemplate: ptr.String("__RequestTemplate__"),
+					Version:         ptr.String("__Version__"),
+				},
+			},
+			Dataset: &types.ExperimentRunDataset{
+				Source:      types.DatasetSourceType("AGENTCORE"),
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Version:     ptr.String("__Version__"),
+				CaseCount:   ptr.Int32(1),
+				ContentHash: ptr.String("__ContentHash__"),
+			},
+			Metadata: map[string]string{
+				"key0": "__Value__",
+			},
+			Description: ptr.String("__Description__"),
+			StartedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Results: []types.ExperimentCaseResult{
+			{
+				CaseId:          ptr.String("__CaseId__"),
+				SessionId:       ptr.String("__SessionId__"),
+				ExecutionStatus: types.CaseExecutionStatus("COMPLETED"),
+				StatusReason:    types.CaseStatusReason("TARGET_INVOKE_ERROR"),
+				Turns: []types.CaseTurn{
+					{
+						TraceId: ptr.String("__TraceId__"),
+						Input:   ptr.String("__Input__"),
+						Output:  ptr.String("__Output__"),
+						Truncated: []types.TruncatedField{
+							types.TruncatedField("input"),
+							types.TruncatedField("input"),
+						},
+					},
+					{
+						TraceId: ptr.String("__TraceId__"),
+						Input:   ptr.String("__Input__"),
+						Output:  ptr.String("__Output__"),
+						Truncated: []types.TruncatedField{
+							types.TruncatedField("input"),
+							types.TruncatedField("input"),
+						},
+					},
+				},
+				Evaluators: []types.CaseEvaluatorResult{
+					{
+						EvaluatorId:          ptr.String("__EvaluatorId__"),
+						Score:                ptr.Float64(1.0),
+						Label:                ptr.String("__Label__"),
+						Explanation:          ptr.String("__Explanation__"),
+						ExplanationTruncated: ptr.Bool(true),
+						Error: &types.ScoringError{
+							Code: types.ScoringErrorCode("SCORING_THROTTLED"),
+						},
+					},
+					{
+						EvaluatorId:          ptr.String("__EvaluatorId__"),
+						Score:                ptr.Float64(1.0),
+						Label:                ptr.String("__Label__"),
+						Explanation:          ptr.String("__Explanation__"),
+						ExplanationTruncated: ptr.Bool(true),
+						Error: &types.ScoringError{
+							Code: types.ScoringErrorCode("SCORING_THROTTLED"),
+						},
+					},
+				},
+			},
+			{
+				CaseId:          ptr.String("__CaseId__"),
+				SessionId:       ptr.String("__SessionId__"),
+				ExecutionStatus: types.CaseExecutionStatus("COMPLETED"),
+				StatusReason:    types.CaseStatusReason("TARGET_INVOKE_ERROR"),
+				Turns: []types.CaseTurn{
+					{
+						TraceId: ptr.String("__TraceId__"),
+						Input:   ptr.String("__Input__"),
+						Output:  ptr.String("__Output__"),
+						Truncated: []types.TruncatedField{
+							types.TruncatedField("input"),
+							types.TruncatedField("input"),
+						},
+					},
+					{
+						TraceId: ptr.String("__TraceId__"),
+						Input:   ptr.String("__Input__"),
+						Output:  ptr.String("__Output__"),
+						Truncated: []types.TruncatedField{
+							types.TruncatedField("input"),
+							types.TruncatedField("input"),
+						},
+					},
+				},
+				Evaluators: []types.CaseEvaluatorResult{
+					{
+						EvaluatorId:          ptr.String("__EvaluatorId__"),
+						Score:                ptr.Float64(1.0),
+						Label:                ptr.String("__Label__"),
+						Explanation:          ptr.String("__Explanation__"),
+						ExplanationTruncated: ptr.Bool(true),
+						Error: &types.ScoringError{
+							Code: types.ScoringErrorCode("SCORING_THROTTLED"),
+						},
+					},
+					{
+						EvaluatorId:          ptr.String("__EvaluatorId__"),
+						Score:                ptr.Float64(1.0),
+						Label:                ptr.String("__Label__"),
+						Explanation:          ptr.String("__Explanation__"),
+						ExplanationTruncated: ptr.Bool(true),
+						Error: &types.ScoringError{
+							Code: types.ScoringErrorCode("SCORING_THROTTLED"),
+						},
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutExperimentRunResults(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutExperimentRunResults"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_PutIntelligenceConfiguration(t *testing.T) {
 	input := &PutIntelligenceConfigurationInput{
-		KmsKeyArn:    ptr.String("__KmsKeyArn__"),
-		RemoveKmsKey: ptr.Bool(true),
-		ClientToken:  ptr.String("__ClientToken__"),
+		IntelligenceEnabled: ptr.Bool(true),
+		KmsKeyArn:           ptr.String("__KmsKeyArn__"),
+		RemoveKmsKey:        ptr.Bool(true),
+		ClientToken:         ptr.String("__ClientToken__"),
+		NotificationTargets: []types.IntelligenceNotificationTargetEntry{
+			{
+				TargetId: ptr.String("__TargetId__"),
+				Target: &types.IntelligenceNotificationTarget{
+					Type: types.IntelligenceNotificationTargetType("sns"),
+					Arn:  ptr.String("__Arn__"),
+					Metadata: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				Filter: &types.IntelligenceNotificationFilter{
+					Services: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MinimumSeverity: types.ObservationSeverity("LOW"),
+				},
+			},
+			{
+				TargetId: ptr.String("__TargetId__"),
+				Target: &types.IntelligenceNotificationTarget{
+					Type: types.IntelligenceNotificationTargetType("sns"),
+					Arn:  ptr.String("__Arn__"),
+					Metadata: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+				Filter: &types.IntelligenceNotificationFilter{
+					Services: []string{
+						"__Member__",
+						"__Member__",
+					},
+					MinimumSeverity: types.ObservationSeverity("LOW"),
+				},
+			},
+		},
+		AutoInvestigations: []types.AutoInvestigationEntry{
+			{
+				IntegrationArn:  ptr.String("__IntegrationArn__"),
+				MinimumSeverity: types.ObservationSeverity("LOW"),
+			},
+			{
+				IntegrationArn:  ptr.String("__IntegrationArn__"),
+				MinimumSeverity: types.ObservationSeverity("LOW"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -4529,6 +6862,115 @@ func TestUpdateRequestSnapshot_SearchPrincipals(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SearchPrincipals"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_StartExperimentRun(t *testing.T) {
+	input := &StartExperimentRunInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		ClientToken:  ptr.String("__ClientToken__"),
+		Rule: &types.ExperimentRule{
+			Source: types.RuleSource("FILE"),
+			Name:   ptr.String("__Name__"),
+			CaseCriteria: []types.CaseCriterion{
+				&types.CaseCriterionMemberEvaluator{
+					Value: types.EvaluatorCriterion{
+						EvaluatorId: ptr.String("__EvaluatorId__"),
+						Threshold: &types.RuleThresholdMemberMinScore{
+							Value: 1.0,
+						},
+					},
+				},
+				&types.CaseCriterionMemberEvaluator{
+					Value: types.EvaluatorCriterion{
+						EvaluatorId: ptr.String("__EvaluatorId__"),
+						Threshold: &types.RuleThresholdMemberMinScore{
+							Value: 1.0,
+						},
+					},
+				},
+			},
+			Gates: []types.RunGate{
+				{
+					Metric: &types.RunMetricMemberPassRate{
+						Value: types.Unit{},
+					},
+					Bound: &types.GateBoundMemberMin{
+						Value: 1.0,
+					},
+				},
+				{
+					Metric: &types.RunMetricMemberPassRate{
+						Value: types.Unit{},
+					},
+					Bound: &types.GateBoundMemberMin{
+						Value: 1.0,
+					},
+				},
+			},
+			ContentHash: ptr.String("__ContentHash__"),
+		},
+		Evaluators: []types.ExperimentEvaluator{
+			{
+				EvaluatorId:    ptr.String("__EvaluatorId__"),
+				RatingScale:    types.RatingScale("NUMERIC"),
+				ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+			},
+			{
+				EvaluatorId:    ptr.String("__EvaluatorId__"),
+				RatingScale:    types.RatingScale("NUMERIC"),
+				ScoreDirection: types.ScoreDirection("HIGHER_IS_BETTER"),
+			},
+		},
+		Target: &types.TargetConfigMemberAgentCoreRuntime{
+			Value: types.AgentCoreRuntimeTarget{
+				EndpointArn:     ptr.String("__EndpointArn__"),
+				RequestTemplate: ptr.String("__RequestTemplate__"),
+				Version:         ptr.String("__Version__"),
+			},
+		},
+		Dataset: &types.ExperimentRunDataset{
+			Source:      types.DatasetSourceType("AGENTCORE"),
+			Id:          ptr.String("__Id__"),
+			Name:        ptr.String("__Name__"),
+			Version:     ptr.String("__Version__"),
+			CaseCount:   ptr.Int32(1),
+			ContentHash: ptr.String("__ContentHash__"),
+		},
+		Control: &types.ControlSourceMemberTarget{
+			Value: &types.TargetConfigMemberAgentCoreRuntime{
+				Value: types.AgentCoreRuntimeTarget{
+					EndpointArn:     ptr.String("__EndpointArn__"),
+					RequestTemplate: ptr.String("__RequestTemplate__"),
+					Version:         ptr.String("__Version__"),
+				},
+			},
+		},
+		Metadata: map[string]string{
+			"key0": "__Value__",
+		},
+		Description: ptr.String("__Description__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StartExperimentRun(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartExperimentRun"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4588,6 +7030,35 @@ func TestUpdateRequestSnapshot_StartTelemetryQuerySession(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_StopExperimentRun(t *testing.T) {
+	input := &StopExperimentRunInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		RunId:        ptr.String("__RunId__"),
+		Detail:       ptr.String("__Detail__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.StopExperimentRun(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopExperimentRun"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_StopTelemetryQuery(t *testing.T) {
 	input := &StopTelemetryQueryInput{
 		QueryId: ptr.String("__QueryId__"),
@@ -4638,6 +7109,33 @@ func TestUpdateRequestSnapshot_StopTelemetryQuerySession(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StopTelemetryQuerySession"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_SubmitFeedback(t *testing.T) {
+	input := &SubmitFeedbackInput{
+		Text: ptr.String("__Text__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SubmitFeedback(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SubmitFeedback"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4770,6 +7268,9 @@ func TestUpdateRequestSnapshot_UpdateDomain(t *testing.T) {
 		IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 			IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 				IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+				CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+					Enabled: ptr.Bool(true),
+				},
 			},
 		},
 	}
@@ -4807,6 +7308,9 @@ func TestUpdateRequestSnapshot_UpdateDomainForOrganization(t *testing.T) {
 		IdentityProviderConfiguration: &types.IdentityProviderConfiguration{
 			IdentityCenterConfiguration: &types.IdentityCenterConfiguration{
 				IdentityCenterInstanceArn: ptr.String("__IdentityCenterInstanceArn__"),
+				CrossRegionConfiguration: &types.IdentityCenterCrossRegionConfiguration{
+					Enabled: ptr.Bool(true),
+				},
 			},
 		},
 	}
@@ -4829,6 +7333,47 @@ func TestUpdateRequestSnapshot_UpdateDomainForOrganization(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateDomainForOrganization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateExperiment(t *testing.T) {
+	input := &UpdateExperimentInput{
+		ExperimentId: ptr.String("__ExperimentId__"),
+		Name:         ptr.String("__Name__"),
+		Description:  ptr.String("__Description__"),
+		ExperimentConfig: &types.ExperimentConfigMemberDataset{
+			Value: types.DatasetExperimentConfig{
+				ExecutionRoleArn: ptr.String("__ExecutionRoleArn__"),
+				ResultsLogGroup:  ptr.String("__ResultsLogGroup__"),
+				TraceLogGroups: []string{
+					"__Member__",
+					"__Member__",
+				},
+				CollectTraceStats: ptr.Bool(true),
+			},
+		},
+		BaselineRunId: ptr.String("__BaselineRunId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateExperiment(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateExperiment"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4871,6 +7416,37 @@ func TestUpdateRequestSnapshot_UpdateIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_UpdateLookup(t *testing.T) {
+	input := &UpdateLookupInput{
+		Identifier:  ptr.String("__Identifier__"),
+		Description: ptr.String("__Description__"),
+		Body:        ptr.String("__Body__"),
+		QueryId:     ptr.String("__QueryId__"),
+		KmsKeyArn:   ptr.String("__KmsKeyArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateLookup(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateLookup"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_UpdateOmniDashboard(t *testing.T) {
 	input := &UpdateOmniDashboardInput{
 		SpaceId:     ptr.String("__SpaceId__"),
@@ -4902,9 +7478,75 @@ func TestUpdateRequestSnapshot_UpdateOmniDashboard(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_UpdateOmniSlo(t *testing.T) {
+	input := &UpdateOmniSloInput{
+		SpaceId:     ptr.String("__SpaceId__"),
+		SloId:       ptr.String("__SloId__"),
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		ServiceAttributes: &types.SloServiceAttributes{
+			ServiceName:               ptr.String("__ServiceName__"),
+			ServiceNamespace:          ptr.String("__ServiceNamespace__"),
+			CloudProvider:             ptr.String("__CloudProvider__"),
+			CloudAccountId:            ptr.String("__CloudAccountId__"),
+			CloudRegion:               ptr.String("__CloudRegion__"),
+			DeploymentEnvironmentName: ptr.String("__DeploymentEnvironmentName__"),
+		},
+		Sli: &types.SliMemberEvents{
+			Value: types.SliEvents{
+				Bad: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+				Good: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+				Total: &types.AlertRuleQuery{
+					Language:   types.QueryLanguage("SQL"),
+					Expression: ptr.String("__Expression__"),
+				},
+			},
+		},
+		Objective: &types.SloObjective{
+			Target:                     ptr.Float64(1.0),
+			WarningBudgetConsumedRatio: ptr.Float64(1.0),
+			TimeWindow: &types.SloTimeWindowMemberRolling{
+				Value: types.SloRollingWindow{
+					Days: ptr.Int32(1),
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateOmniSlo(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateOmniSlo"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_UpdateSpace(t *testing.T) {
 	input := &UpdateSpaceInput{
-		SpaceId:                    ptr.String("__SpaceId__"),
+		SpaceId: ptr.String("__SpaceId__"),
+		IdentityCenterConfiguration: &types.SpaceIdentityCenterConfiguration{
+			Region: ptr.String("__Region__"),
+		},
 		Name:                       ptr.String("__Name__"),
 		AgentCoreEvaluationRoleArn: ptr.String("__AgentCoreEvaluationRoleArn__"),
 		EncryptionConfiguration: &types.EncryptionConfiguration{

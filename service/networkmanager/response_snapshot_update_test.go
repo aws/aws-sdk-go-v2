@@ -1184,6 +1184,214 @@ func TestUpdateResponseSnapshot_CreateSiteToSiteVpnAttachment(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateSseConnect(t *testing.T) {
+	want := &CreateSseConnectOutput{
+		SseConnect: &types.SseConnect{
+			SseConnectId:  ptr.String("__SseConnectId__"),
+			SseConnectArn: ptr.String("__SseConnectArn__"),
+			Description:   ptr.String("__Description__"),
+			SseRegions: []types.SseConnectSseRegion{
+				{
+					RegionName:       ptr.String("__RegionName__"),
+					PeerHealthStatus: types.SseConnectPeerHealthStatus("HEALTHY"),
+				},
+				{
+					RegionName:       ptr.String("__RegionName__"),
+					PeerHealthStatus: types.SseConnectPeerHealthStatus("HEALTHY"),
+				},
+			},
+			AttachmentRegions: []types.SseConnectAttachmentRegion{
+				{
+					RegionName: ptr.String("__RegionName__"),
+				},
+				{
+					RegionName: ptr.String("__RegionName__"),
+				},
+			},
+			SseVendor:         ptr.String("__SseVendor__"),
+			State:             types.SseConnectState("CREATING"),
+			PartnerLinkStatus: types.SseConnectPartnerLinkStatus("PENDING"),
+			CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.NetworkManager)
+	opSchema := smithy.NewOperationSchema(schemas.CreateSseConnect, schemas.CreateSseConnectResponse, schemas.CreateSseConnectResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateSseConnect.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateSseConnectAttachment(t *testing.T) {
+	want := &CreateSseConnectAttachmentOutput{
+		SseConnectAttachment: &types.SseConnectAttachment{
+			Attachment: &types.Attachment{
+				CoreNetworkId:  ptr.String("__CoreNetworkId__"),
+				CoreNetworkArn: ptr.String("__CoreNetworkArn__"),
+				AttachmentId:   ptr.String("__AttachmentId__"),
+				OwnerAccountId: ptr.String("__OwnerAccountId__"),
+				AttachmentType: types.AttachmentType("CONNECT"),
+				State:          types.AttachmentState("REJECTED"),
+				EdgeLocation:   ptr.String("__EdgeLocation__"),
+				EdgeLocations: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ResourceArn:                ptr.String("__ResourceArn__"),
+				AttachmentPolicyRuleNumber: ptr.Int32(1),
+				SegmentName:                ptr.String("__SegmentName__"),
+				NetworkFunctionGroupName:   ptr.String("__NetworkFunctionGroupName__"),
+				NatGatewaySupport:          types.NatGatewaySupportState("ENABLED"),
+				NatSystemRouteSupport:      ptr.Bool(true),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				ProposedSegmentChange: &types.ProposedSegmentChange{
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+					AttachmentPolicyRuleNumber: ptr.Int32(1),
+					SegmentName:                ptr.String("__SegmentName__"),
+				},
+				ProposedNetworkFunctionGroupChange: &types.ProposedNetworkFunctionGroupChange{
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+					AttachmentPolicyRuleNumber: ptr.Int32(1),
+					NetworkFunctionGroupName:   ptr.String("__NetworkFunctionGroupName__"),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModificationErrors: []types.AttachmentError{
+					{
+						Code:        types.AttachmentErrorCode("VPC_NOT_FOUND"),
+						Message:     ptr.String("__Message__"),
+						ResourceArn: ptr.String("__ResourceArn__"),
+						RequestId:   ptr.String("__RequestId__"),
+					},
+					{
+						Code:        types.AttachmentErrorCode("VPC_NOT_FOUND"),
+						Message:     ptr.String("__Message__"),
+						ResourceArn: ptr.String("__ResourceArn__"),
+						RequestId:   ptr.String("__RequestId__"),
+					},
+				},
+			},
+			SseConnectArn: ptr.String("__SseConnectArn__"),
+		},
+	}
+	proto := restjson1.New(schemas.NetworkManager)
+	opSchema := smithy.NewOperationSchema(schemas.CreateSseConnectAttachment, schemas.CreateSseConnectAttachmentResponse, schemas.CreateSseConnectAttachmentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateSseConnectAttachment.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateSseConnectTransitGatewayAttachment(t *testing.T) {
+	want := &CreateSseConnectTransitGatewayAttachmentOutput{
+		SseConnectTransitGatewayAttachment: &types.SseConnectTransitGatewayAttachment{
+			SseConnectTransitGatewayAttachmentId:  ptr.String("__SseConnectTransitGatewayAttachmentId__"),
+			SseConnectTransitGatewayAttachmentArn: ptr.String("__SseConnectTransitGatewayAttachmentArn__"),
+			SseConnectId:                          ptr.String("__SseConnectId__"),
+			OwnerAccountId:                        ptr.String("__OwnerAccountId__"),
+			TransitGatewayArn:                     ptr.String("__TransitGatewayArn__"),
+			TransitGatewayAttachmentId:            ptr.String("__TransitGatewayAttachmentId__"),
+			State:                                 types.SseConnectTransitGatewayAttachmentState("CREATING"),
+			StateReason: &types.SseConnectTransitGatewayAttachmentStateReason{
+				Code:    types.SseConnectTransitGatewayAttachmentStateReasonCode("TRANSIT_GATEWAY_OWNER_REJECTED"),
+				Message: ptr.String("__Message__"),
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.NetworkManager)
+	opSchema := smithy.NewOperationSchema(schemas.CreateSseConnectTransitGatewayAttachment, schemas.CreateSseConnectTransitGatewayAttachmentResponse, schemas.CreateSseConnectTransitGatewayAttachmentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateSseConnectTransitGatewayAttachment.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateTransitGatewayPeering(t *testing.T) {
 	want := &CreateTransitGatewayPeeringOutput{
 		TransitGatewayPeering: &types.TransitGatewayPeering{
@@ -2180,6 +2388,115 @@ func TestUpdateResponseSnapshot_DeleteSite(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteSite.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteSseConnect(t *testing.T) {
+	want := &DeleteSseConnectOutput{
+		SseConnect: &types.SseConnect{
+			SseConnectId:  ptr.String("__SseConnectId__"),
+			SseConnectArn: ptr.String("__SseConnectArn__"),
+			Description:   ptr.String("__Description__"),
+			SseRegions: []types.SseConnectSseRegion{
+				{
+					RegionName:       ptr.String("__RegionName__"),
+					PeerHealthStatus: types.SseConnectPeerHealthStatus("HEALTHY"),
+				},
+				{
+					RegionName:       ptr.String("__RegionName__"),
+					PeerHealthStatus: types.SseConnectPeerHealthStatus("HEALTHY"),
+				},
+			},
+			AttachmentRegions: []types.SseConnectAttachmentRegion{
+				{
+					RegionName: ptr.String("__RegionName__"),
+				},
+				{
+					RegionName: ptr.String("__RegionName__"),
+				},
+			},
+			SseVendor:         ptr.String("__SseVendor__"),
+			State:             types.SseConnectState("CREATING"),
+			PartnerLinkStatus: types.SseConnectPartnerLinkStatus("PENDING"),
+			CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.NetworkManager)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteSseConnect, schemas.DeleteSseConnectResponse, schemas.DeleteSseConnectResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteSseConnect.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteSseConnectTransitGatewayAttachment(t *testing.T) {
+	want := &DeleteSseConnectTransitGatewayAttachmentOutput{
+		SseConnectTransitGatewayAttachment: &types.SseConnectTransitGatewayAttachment{
+			SseConnectTransitGatewayAttachmentId:  ptr.String("__SseConnectTransitGatewayAttachmentId__"),
+			SseConnectTransitGatewayAttachmentArn: ptr.String("__SseConnectTransitGatewayAttachmentArn__"),
+			SseConnectId:                          ptr.String("__SseConnectId__"),
+			OwnerAccountId:                        ptr.String("__OwnerAccountId__"),
+			TransitGatewayArn:                     ptr.String("__TransitGatewayArn__"),
+			TransitGatewayAttachmentId:            ptr.String("__TransitGatewayAttachmentId__"),
+			State:                                 types.SseConnectTransitGatewayAttachmentState("CREATING"),
+			StateReason: &types.SseConnectTransitGatewayAttachmentStateReason{
+				Code:    types.SseConnectTransitGatewayAttachmentStateReasonCode("TRANSIT_GATEWAY_OWNER_REJECTED"),
+				Message: ptr.String("__Message__"),
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.NetworkManager)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteSseConnectTransitGatewayAttachment, schemas.DeleteSseConnectTransitGatewayAttachmentResponse, schemas.DeleteSseConnectTransitGatewayAttachmentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteSseConnectTransitGatewayAttachment.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4720,6 +5037,304 @@ func TestUpdateResponseSnapshot_GetSites(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetSseConnect(t *testing.T) {
+	want := &GetSseConnectOutput{
+		SseConnect: &types.SseConnect{
+			SseConnectId:  ptr.String("__SseConnectId__"),
+			SseConnectArn: ptr.String("__SseConnectArn__"),
+			Description:   ptr.String("__Description__"),
+			SseRegions: []types.SseConnectSseRegion{
+				{
+					RegionName:       ptr.String("__RegionName__"),
+					PeerHealthStatus: types.SseConnectPeerHealthStatus("HEALTHY"),
+				},
+				{
+					RegionName:       ptr.String("__RegionName__"),
+					PeerHealthStatus: types.SseConnectPeerHealthStatus("HEALTHY"),
+				},
+			},
+			AttachmentRegions: []types.SseConnectAttachmentRegion{
+				{
+					RegionName: ptr.String("__RegionName__"),
+				},
+				{
+					RegionName: ptr.String("__RegionName__"),
+				},
+			},
+			SseVendor:         ptr.String("__SseVendor__"),
+			State:             types.SseConnectState("CREATING"),
+			PartnerLinkStatus: types.SseConnectPartnerLinkStatus("PENDING"),
+			CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.NetworkManager)
+	opSchema := smithy.NewOperationSchema(schemas.GetSseConnect, schemas.GetSseConnectResponse, schemas.GetSseConnectResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetSseConnect.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetSseConnectAttachment(t *testing.T) {
+	want := &GetSseConnectAttachmentOutput{
+		SseConnectAttachment: &types.SseConnectAttachment{
+			Attachment: &types.Attachment{
+				CoreNetworkId:  ptr.String("__CoreNetworkId__"),
+				CoreNetworkArn: ptr.String("__CoreNetworkArn__"),
+				AttachmentId:   ptr.String("__AttachmentId__"),
+				OwnerAccountId: ptr.String("__OwnerAccountId__"),
+				AttachmentType: types.AttachmentType("CONNECT"),
+				State:          types.AttachmentState("REJECTED"),
+				EdgeLocation:   ptr.String("__EdgeLocation__"),
+				EdgeLocations: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ResourceArn:                ptr.String("__ResourceArn__"),
+				AttachmentPolicyRuleNumber: ptr.Int32(1),
+				SegmentName:                ptr.String("__SegmentName__"),
+				NetworkFunctionGroupName:   ptr.String("__NetworkFunctionGroupName__"),
+				NatGatewaySupport:          types.NatGatewaySupportState("ENABLED"),
+				NatSystemRouteSupport:      ptr.Bool(true),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				ProposedSegmentChange: &types.ProposedSegmentChange{
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+					AttachmentPolicyRuleNumber: ptr.Int32(1),
+					SegmentName:                ptr.String("__SegmentName__"),
+				},
+				ProposedNetworkFunctionGroupChange: &types.ProposedNetworkFunctionGroupChange{
+					Tags: []types.Tag{
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+						{
+							Key:   ptr.String("__Key__"),
+							Value: ptr.String("__Value__"),
+						},
+					},
+					AttachmentPolicyRuleNumber: ptr.Int32(1),
+					NetworkFunctionGroupName:   ptr.String("__NetworkFunctionGroupName__"),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModificationErrors: []types.AttachmentError{
+					{
+						Code:        types.AttachmentErrorCode("VPC_NOT_FOUND"),
+						Message:     ptr.String("__Message__"),
+						ResourceArn: ptr.String("__ResourceArn__"),
+						RequestId:   ptr.String("__RequestId__"),
+					},
+					{
+						Code:        types.AttachmentErrorCode("VPC_NOT_FOUND"),
+						Message:     ptr.String("__Message__"),
+						ResourceArn: ptr.String("__ResourceArn__"),
+						RequestId:   ptr.String("__RequestId__"),
+					},
+				},
+			},
+			SseConnectArn: ptr.String("__SseConnectArn__"),
+		},
+	}
+	proto := restjson1.New(schemas.NetworkManager)
+	opSchema := smithy.NewOperationSchema(schemas.GetSseConnectAttachment, schemas.GetSseConnectAttachmentResponse, schemas.GetSseConnectAttachmentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetSseConnectAttachment.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetSseConnectRoutes(t *testing.T) {
+	want := &GetSseConnectRoutesOutput{
+		Routes: []types.SseConnectRoute{
+			{
+				DestinationCidrBlock: ptr.String("__DestinationCidrBlock__"),
+				Destinations: []types.SseConnectRouteDestination{
+					{
+						SseDestination: &types.SseRouteSseDestination{
+							SseRegion:    ptr.String("__SseRegion__"),
+							SseVendor:    ptr.String("__SseVendor__"),
+							SseRouteType: types.SseRouteType("SNAT"),
+						},
+						TransitGatewayDestination: &types.SseRouteTransitGatewayDestination{
+							SseConnectTransitGatewayAttachmentId: ptr.String("__SseConnectTransitGatewayAttachmentId__"),
+						},
+						CoreNetworkDestination: &types.SseRouteCoreNetworkDestination{
+							SseConnectCoreNetworkAttachmentId: ptr.String("__SseConnectCoreNetworkAttachmentId__"),
+						},
+					},
+					{
+						SseDestination: &types.SseRouteSseDestination{
+							SseRegion:    ptr.String("__SseRegion__"),
+							SseVendor:    ptr.String("__SseVendor__"),
+							SseRouteType: types.SseRouteType("SNAT"),
+						},
+						TransitGatewayDestination: &types.SseRouteTransitGatewayDestination{
+							SseConnectTransitGatewayAttachmentId: ptr.String("__SseConnectTransitGatewayAttachmentId__"),
+						},
+						CoreNetworkDestination: &types.SseRouteCoreNetworkDestination{
+							SseConnectCoreNetworkAttachmentId: ptr.String("__SseConnectCoreNetworkAttachmentId__"),
+						},
+					},
+				},
+				Source: types.SseConnectRouteSource("SSE"),
+			},
+			{
+				DestinationCidrBlock: ptr.String("__DestinationCidrBlock__"),
+				Destinations: []types.SseConnectRouteDestination{
+					{
+						SseDestination: &types.SseRouteSseDestination{
+							SseRegion:    ptr.String("__SseRegion__"),
+							SseVendor:    ptr.String("__SseVendor__"),
+							SseRouteType: types.SseRouteType("SNAT"),
+						},
+						TransitGatewayDestination: &types.SseRouteTransitGatewayDestination{
+							SseConnectTransitGatewayAttachmentId: ptr.String("__SseConnectTransitGatewayAttachmentId__"),
+						},
+						CoreNetworkDestination: &types.SseRouteCoreNetworkDestination{
+							SseConnectCoreNetworkAttachmentId: ptr.String("__SseConnectCoreNetworkAttachmentId__"),
+						},
+					},
+					{
+						SseDestination: &types.SseRouteSseDestination{
+							SseRegion:    ptr.String("__SseRegion__"),
+							SseVendor:    ptr.String("__SseVendor__"),
+							SseRouteType: types.SseRouteType("SNAT"),
+						},
+						TransitGatewayDestination: &types.SseRouteTransitGatewayDestination{
+							SseConnectTransitGatewayAttachmentId: ptr.String("__SseConnectTransitGatewayAttachmentId__"),
+						},
+						CoreNetworkDestination: &types.SseRouteCoreNetworkDestination{
+							SseConnectCoreNetworkAttachmentId: ptr.String("__SseConnectCoreNetworkAttachmentId__"),
+						},
+					},
+				},
+				Source: types.SseConnectRouteSource("SSE"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.NetworkManager)
+	opSchema := smithy.NewOperationSchema(schemas.GetSseConnectRoutes, schemas.GetSseConnectRoutesResponse, schemas.GetSseConnectRoutesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetSseConnectRoutes.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetSseConnectTransitGatewayAttachment(t *testing.T) {
+	want := &GetSseConnectTransitGatewayAttachmentOutput{
+		SseConnectTransitGatewayAttachment: &types.SseConnectTransitGatewayAttachment{
+			SseConnectTransitGatewayAttachmentId:  ptr.String("__SseConnectTransitGatewayAttachmentId__"),
+			SseConnectTransitGatewayAttachmentArn: ptr.String("__SseConnectTransitGatewayAttachmentArn__"),
+			SseConnectId:                          ptr.String("__SseConnectId__"),
+			OwnerAccountId:                        ptr.String("__OwnerAccountId__"),
+			TransitGatewayArn:                     ptr.String("__TransitGatewayArn__"),
+			TransitGatewayAttachmentId:            ptr.String("__TransitGatewayAttachmentId__"),
+			State:                                 types.SseConnectTransitGatewayAttachmentState("CREATING"),
+			StateReason: &types.SseConnectTransitGatewayAttachmentStateReason{
+				Code:    types.SseConnectTransitGatewayAttachmentStateReasonCode("TRANSIT_GATEWAY_OWNER_REJECTED"),
+				Message: ptr.String("__Message__"),
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.NetworkManager)
+	opSchema := smithy.NewOperationSchema(schemas.GetSseConnectTransitGatewayAttachment, schemas.GetSseConnectTransitGatewayAttachmentResponse, schemas.GetSseConnectTransitGatewayAttachmentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetSseConnectTransitGatewayAttachment.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetTransitGatewayConnectPeerAssociations(t *testing.T) {
 	want := &GetTransitGatewayConnectPeerAssociationsOutput{
 		TransitGatewayConnectPeerAssociations: []types.TransitGatewayConnectPeerAssociation{
@@ -5980,6 +6595,212 @@ func TestUpdateResponseSnapshot_ListPeerings(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListSSERegions(t *testing.T) {
+	want := &ListSSERegionsOutput{
+		Regions: []string{
+			"__Member__",
+			"__Member__",
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.NetworkManager)
+	opSchema := smithy.NewOperationSchema(schemas.ListSSERegions, schemas.ListSSERegionsResponse, schemas.ListSSERegionsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListSSERegions.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListSseConnectTransitGatewayAttachments(t *testing.T) {
+	want := &ListSseConnectTransitGatewayAttachmentsOutput{
+		SseConnectTransitGatewayAttachments: []types.SseConnectTransitGatewayAttachment{
+			{
+				SseConnectTransitGatewayAttachmentId:  ptr.String("__SseConnectTransitGatewayAttachmentId__"),
+				SseConnectTransitGatewayAttachmentArn: ptr.String("__SseConnectTransitGatewayAttachmentArn__"),
+				SseConnectId:                          ptr.String("__SseConnectId__"),
+				OwnerAccountId:                        ptr.String("__OwnerAccountId__"),
+				TransitGatewayArn:                     ptr.String("__TransitGatewayArn__"),
+				TransitGatewayAttachmentId:            ptr.String("__TransitGatewayAttachmentId__"),
+				State:                                 types.SseConnectTransitGatewayAttachmentState("CREATING"),
+				StateReason: &types.SseConnectTransitGatewayAttachmentStateReason{
+					Code:    types.SseConnectTransitGatewayAttachmentStateReasonCode("TRANSIT_GATEWAY_OWNER_REJECTED"),
+					Message: ptr.String("__Message__"),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				SseConnectTransitGatewayAttachmentId:  ptr.String("__SseConnectTransitGatewayAttachmentId__"),
+				SseConnectTransitGatewayAttachmentArn: ptr.String("__SseConnectTransitGatewayAttachmentArn__"),
+				SseConnectId:                          ptr.String("__SseConnectId__"),
+				OwnerAccountId:                        ptr.String("__OwnerAccountId__"),
+				TransitGatewayArn:                     ptr.String("__TransitGatewayArn__"),
+				TransitGatewayAttachmentId:            ptr.String("__TransitGatewayAttachmentId__"),
+				State:                                 types.SseConnectTransitGatewayAttachmentState("CREATING"),
+				StateReason: &types.SseConnectTransitGatewayAttachmentStateReason{
+					Code:    types.SseConnectTransitGatewayAttachmentStateReasonCode("TRANSIT_GATEWAY_OWNER_REJECTED"),
+					Message: ptr.String("__Message__"),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.NetworkManager)
+	opSchema := smithy.NewOperationSchema(schemas.ListSseConnectTransitGatewayAttachments, schemas.ListSseConnectTransitGatewayAttachmentsResponse, schemas.ListSseConnectTransitGatewayAttachmentsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListSseConnectTransitGatewayAttachments.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListSseConnects(t *testing.T) {
+	want := &ListSseConnectsOutput{
+		SseConnects: []types.SseConnect{
+			{
+				SseConnectId:  ptr.String("__SseConnectId__"),
+				SseConnectArn: ptr.String("__SseConnectArn__"),
+				Description:   ptr.String("__Description__"),
+				SseRegions: []types.SseConnectSseRegion{
+					{
+						RegionName:       ptr.String("__RegionName__"),
+						PeerHealthStatus: types.SseConnectPeerHealthStatus("HEALTHY"),
+					},
+					{
+						RegionName:       ptr.String("__RegionName__"),
+						PeerHealthStatus: types.SseConnectPeerHealthStatus("HEALTHY"),
+					},
+				},
+				AttachmentRegions: []types.SseConnectAttachmentRegion{
+					{
+						RegionName: ptr.String("__RegionName__"),
+					},
+					{
+						RegionName: ptr.String("__RegionName__"),
+					},
+				},
+				SseVendor:         ptr.String("__SseVendor__"),
+				State:             types.SseConnectState("CREATING"),
+				PartnerLinkStatus: types.SseConnectPartnerLinkStatus("PENDING"),
+				CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+			{
+				SseConnectId:  ptr.String("__SseConnectId__"),
+				SseConnectArn: ptr.String("__SseConnectArn__"),
+				Description:   ptr.String("__Description__"),
+				SseRegions: []types.SseConnectSseRegion{
+					{
+						RegionName:       ptr.String("__RegionName__"),
+						PeerHealthStatus: types.SseConnectPeerHealthStatus("HEALTHY"),
+					},
+					{
+						RegionName:       ptr.String("__RegionName__"),
+						PeerHealthStatus: types.SseConnectPeerHealthStatus("HEALTHY"),
+					},
+				},
+				AttachmentRegions: []types.SseConnectAttachmentRegion{
+					{
+						RegionName: ptr.String("__RegionName__"),
+					},
+					{
+						RegionName: ptr.String("__RegionName__"),
+					},
+				},
+				SseVendor:         ptr.String("__SseVendor__"),
+				State:             types.SseConnectState("CREATING"),
+				PartnerLinkStatus: types.SseConnectPartnerLinkStatus("PENDING"),
+				CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.NetworkManager)
+	opSchema := smithy.NewOperationSchema(schemas.ListSseConnects, schemas.ListSseConnectsResponse, schemas.ListSseConnectsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListSseConnects.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListTagsForResource(t *testing.T) {
 	want := &ListTagsForResourceOutput{
 		TagList: []types.Tag{
@@ -7056,6 +7877,67 @@ func TestUpdateResponseSnapshot_UpdateSite(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_UpdateSseConnect(t *testing.T) {
+	want := &UpdateSseConnectOutput{
+		SseConnect: &types.SseConnect{
+			SseConnectId:  ptr.String("__SseConnectId__"),
+			SseConnectArn: ptr.String("__SseConnectArn__"),
+			Description:   ptr.String("__Description__"),
+			SseRegions: []types.SseConnectSseRegion{
+				{
+					RegionName:       ptr.String("__RegionName__"),
+					PeerHealthStatus: types.SseConnectPeerHealthStatus("HEALTHY"),
+				},
+				{
+					RegionName:       ptr.String("__RegionName__"),
+					PeerHealthStatus: types.SseConnectPeerHealthStatus("HEALTHY"),
+				},
+			},
+			AttachmentRegions: []types.SseConnectAttachmentRegion{
+				{
+					RegionName: ptr.String("__RegionName__"),
+				},
+				{
+					RegionName: ptr.String("__RegionName__"),
+				},
+			},
+			SseVendor:         ptr.String("__SseVendor__"),
+			State:             types.SseConnectState("CREATING"),
+			PartnerLinkStatus: types.SseConnectPartnerLinkStatus("PENDING"),
+			CreatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Tags: []types.Tag{
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+				{
+					Key:   ptr.String("__Key__"),
+					Value: ptr.String("__Value__"),
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.NetworkManager)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateSseConnect, schemas.UpdateSseConnectResponse, schemas.UpdateSseConnectResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateSseConnect.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_UpdateVpcAttachment(t *testing.T) {
 	want := &UpdateVpcAttachmentOutput{
 		VpcAttachment: &types.VpcAttachment{
@@ -7249,6 +8131,31 @@ func TestUpdateResponseSnapshot_Error_CoreNetworkPolicyException(t *testing.T) {
 	}
 	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("CoreNetworkPolicyException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_DryRunOperation(t *testing.T) {
+	want := &types.DryRunOperation{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restjson1.New(schemas.NetworkManager)
+	opSchema := smithy.NewOperationSchema(schemas.CreateSseConnect, schemas.DryRunOperation, schemas.DryRunOperation)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("DryRunOperation.error", 412, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

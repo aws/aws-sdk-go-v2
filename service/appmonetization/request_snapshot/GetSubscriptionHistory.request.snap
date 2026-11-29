@@ -1,0 +1,3 @@
+GET /apps/__AppId__/subscriptions/__UserId__/history?effectiveAfter=2000-01-01T00%3A00%3A00Z&effectiveBefore=2000-01-01T00%3A00%3A00Z&maxResults=1&nextToken=__NextToken__&scope=sandbox
+
+

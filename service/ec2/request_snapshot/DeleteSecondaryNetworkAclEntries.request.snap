@@ -1,0 +1,5 @@
+POST /
+
+Content-Type: application/x-www-form-urlencoded
+
+Action=DeleteSecondaryNetworkAclEntries&DryRun=true&Entry.1.Direction=ingress&Entry.1.RuleNumber=1&Entry.2.Direction=ingress&Entry.2.RuleNumber=1&SecondaryNetworkAclId=__SecondaryNetworkAclId__&Version=2016-11-15

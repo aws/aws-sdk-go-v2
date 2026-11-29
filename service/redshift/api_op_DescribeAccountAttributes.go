@@ -10,7 +10,8 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Returns a list of attributes attached to an account
+// Returns the attributes and account-level settings of your Amazon Redshift
+// account, grouped by functional area.
 func (c *Client) DescribeAccountAttributes(ctx context.Context, params *DescribeAccountAttributesInput, optFns ...func(*Options)) (*DescribeAccountAttributesOutput, error) {
 	if params == nil {
 		params = &DescribeAccountAttributesInput{}
@@ -51,6 +52,11 @@ type DescribeAccountAttributesOutput struct {
 	// A list of attributes assigned to an account.
 	AccountAttributes []types.AccountAttribute
 
+	// The account-level identity configuration. Account-level settings are the
+	// default for provisioned clusters and Redshift Serverless namespaces in the
+	// Region that don't override them.
+	IdentityConfiguration *types.AccountIdentityConfiguration
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -67,12 +73,20 @@ func (v *DescribeAccountAttributesOutput) SerializeMembers(s smithy.ShapeSeriali
 	if v.AccountAttributes != nil {
 		serializeAttributeList(s, schemas.AccountAttributeList_AccountAttributes, v.AccountAttributes)
 	}
+	if v.IdentityConfiguration != nil {
+		s.WriteStruct(schemas.AccountAttributeList_IdentityConfiguration)
+		v.IdentityConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *DescribeAccountAttributesOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AccountAttributeList, func(s *smithy.Schema) error {
 		switch s {
 		case schemas.AccountAttributeList_AccountAttributes:
 			return deserializeAttributeList(d, schemas.AccountAttributeList_AccountAttributes, &v.AccountAttributes)
+		case schemas.AccountAttributeList_IdentityConfiguration:
+			v.IdentityConfiguration = &types.AccountIdentityConfiguration{}
+			return v.IdentityConfiguration.Deserialize(d)
 		}
 		return nil
 	})

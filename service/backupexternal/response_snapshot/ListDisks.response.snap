@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"Disks":[{"AssociatedAt":946684800,"DevicePath":"__DevicePath__","DiskIdentifier":"__DiskIdentifier__","DiskType":"DATA","SizeInBytes":1,"Status":"AVAILABLE"},{"AssociatedAt":946684800,"DevicePath":"__DevicePath__","DiskIdentifier":"__DiskIdentifier__","DiskType":"DATA","SizeInBytes":1,"Status":"AVAILABLE"}],"NextToken":"__NextToken__"}

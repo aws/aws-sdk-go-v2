@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: CertificateManager.ListInventoryUsages
+
+{"NextToken":"__NextToken__","TotalCount":1,"TotalCountRelation":"EXACT","Usages":[{"AccountId":"__AccountId__","AgentReported":{"Discovery":{"Port":1,"ServerName":"__ServerName__"}},"CertificateIdentifier":"__CertificateIdentifier__","LastObservedAt":946684800,"Region":"__Region__","Target":{"Arn":"__UsageTargetMemberArn__"}},{"AccountId":"__AccountId__","AgentReported":{"Discovery":{"Port":1,"ServerName":"__ServerName__"}},"CertificateIdentifier":"__CertificateIdentifier__","LastObservedAt":946684800,"Region":"__Region__","Target":{"Arn":"__UsageTargetMemberArn__"}}]}

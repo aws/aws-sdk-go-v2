@@ -136,6 +136,52 @@ func TestCheckResponseSnapshot_AcceptAccountLinkInvitation(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_AssociateAccountModels(t *testing.T) {
+	want := &AssociateAccountModelsOutput{}
+	status, header, body, err := serdeRespReadSnapshot("AssociateAccountModels.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AssociateAccountModels(context.Background(), &AssociateAccountModelsInput{
+		ModelIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AssociateAccountModels.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_AssociateAgentEnforcedPolicy(t *testing.T) {
+	want := &AssociateAgentEnforcedPolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("AssociateAgentEnforcedPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AssociateAgentEnforcedPolicy(context.Background(), &AssociateAgentEnforcedPolicyInput{
+		WorkspaceId: ptr.String("__WorkspaceId__"),
+		PolicyId:    ptr.String("__PolicyId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AssociateAgentEnforcedPolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_AssociateConnectionAlias(t *testing.T) {
 	want := &AssociateConnectionAliasOutput{
 		ConnectionIdentifier: ptr.String("__ConnectionIdentifier__"),
@@ -185,6 +231,56 @@ func TestCheckResponseSnapshot_AssociateIpGroups(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_AssociateWorkspaceAgenticConnectors(t *testing.T) {
+	want := &AssociateWorkspaceAgenticConnectorsOutput{}
+	status, header, body, err := serdeRespReadSnapshot("AssociateWorkspaceAgenticConnectors.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AssociateWorkspaceAgenticConnectors(context.Background(), &AssociateWorkspaceAgenticConnectorsInput{
+		WorkspaceId: ptr.String("__WorkspaceId__"),
+		AgenticConnectorIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AssociateWorkspaceAgenticConnectors.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_AssociateWorkspaceAgenticContexts(t *testing.T) {
+	want := &AssociateWorkspaceAgenticContextsOutput{}
+	status, header, body, err := serdeRespReadSnapshot("AssociateWorkspaceAgenticContexts.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AssociateWorkspaceAgenticContexts(context.Background(), &AssociateWorkspaceAgenticContextsInput{
+		WorkspaceId: ptr.String("__WorkspaceId__"),
+		AgenticContextIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AssociateWorkspaceAgenticContexts.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_AssociateWorkspaceApplication(t *testing.T) {
 	want := &AssociateWorkspaceApplicationOutput{
 		Association: &types.WorkspaceResourceAssociation{
@@ -220,6 +316,53 @@ func TestCheckResponseSnapshot_AssociateWorkspaceApplication(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_AssociateWorkspaceEnforcedPolicy(t *testing.T) {
+	want := &AssociateWorkspaceEnforcedPolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("AssociateWorkspaceEnforcedPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AssociateWorkspaceEnforcedPolicy(context.Background(), &AssociateWorkspaceEnforcedPolicyInput{
+		WorkspaceId: ptr.String("__WorkspaceId__"),
+		PolicyId:    ptr.String("__PolicyId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AssociateWorkspaceEnforcedPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_AssociateWorkspaceModels(t *testing.T) {
+	want := &AssociateWorkspaceModelsOutput{}
+	status, header, body, err := serdeRespReadSnapshot("AssociateWorkspaceModels.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AssociateWorkspaceModels(context.Background(), &AssociateWorkspaceModelsInput{
+		WorkspaceId: ptr.String("__WorkspaceId__"),
+		ModelIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AssociateWorkspaceModels.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_AuthorizeIpRules(t *testing.T) {
 	want := &AuthorizeIpRulesOutput{}
 	status, header, body, err := serdeRespReadSnapshot("AuthorizeIpRules.response")
@@ -248,6 +391,455 @@ func TestCheckResponseSnapshot_AuthorizeIpRules(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "AuthorizeIpRules.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_BatchGetAgentEnforcedPolicy(t *testing.T) {
+	want := &BatchGetAgentEnforcedPolicyOutput{
+		Policies: []types.AgentEnforcedPolicy{
+			{
+				Id:         ptr.String("__Id__"),
+				Name:       ptr.String("__Name__"),
+				PolicyBody: ptr.String("__PolicyBody__"),
+				CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Owner:      types.ResourceOwnerType("SELF"),
+			},
+			{
+				Id:         ptr.String("__Id__"),
+				Name:       ptr.String("__Name__"),
+				PolicyBody: ptr.String("__PolicyBody__"),
+				CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Owner:      types.ResourceOwnerType("SELF"),
+			},
+		},
+		Errors: []types.AgentEnforcedPolicyError{
+			{
+				PolicyId:  ptr.String("__PolicyId__"),
+				ErrorCode: types.AgentEnforcedPolicyErrorCode("NOT_FOUND"),
+				Message:   ptr.String("__Message__"),
+			},
+			{
+				PolicyId:  ptr.String("__PolicyId__"),
+				ErrorCode: types.AgentEnforcedPolicyErrorCode("NOT_FOUND"),
+				Message:   ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("BatchGetAgentEnforcedPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.BatchGetAgentEnforcedPolicy(context.Background(), &BatchGetAgentEnforcedPolicyInput{
+		PolicyIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "BatchGetAgentEnforcedPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_BatchGetAgentRuntime(t *testing.T) {
+	want := &BatchGetAgentRuntimeOutput{
+		AgentRuntimes: []types.AgentRuntime{
+			{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+			{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+		},
+		Errors: []types.AgentRuntimeError{
+			{
+				AgentRuntimeId: ptr.String("__AgentRuntimeId__"),
+				ErrorCode:      types.AgentRuntimeErrorCode("NOT_FOUND"),
+				Message:        ptr.String("__Message__"),
+			},
+			{
+				AgentRuntimeId: ptr.String("__AgentRuntimeId__"),
+				ErrorCode:      types.AgentRuntimeErrorCode("NOT_FOUND"),
+				Message:        ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("BatchGetAgentRuntime.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.BatchGetAgentRuntime(context.Background(), &BatchGetAgentRuntimeInput{
+		AgentRuntimeIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "BatchGetAgentRuntime.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_BatchGetAgenticConnector(t *testing.T) {
+	want := &BatchGetAgenticConnectorOutput{
+		Connectors: []types.AgenticConnector{
+			{
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Description: ptr.String("__Description__"),
+				ServerType:  types.AgenticConnectorServerType("HOSTED"),
+				Url:         ptr.String("__Url__"),
+				Command:     ptr.String("__Command__"),
+				Args: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AuthType: types.AgenticConnectorAuthType("OAUTH"),
+				OAuthConfig: &types.AgenticConnectorOAuthConfig{
+					ClientId:        ptr.String("__ClientId__"),
+					ClientSecretArn: ptr.String("__ClientSecretArn__"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+					AuthorizationUrl: ptr.String("__AuthorizationUrl__"),
+					TokenUrl:         ptr.String("__TokenUrl__"),
+				},
+				ApiKeySecretArn: ptr.String("__ApiKeySecretArn__"),
+				AllowedTools: []string{
+					"__Member__",
+					"__Member__",
+				},
+				BlockedTools: []string{
+					"__Member__",
+					"__Member__",
+				},
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ActivationStatus: types.AgenticConnectorActivationStatus("ACTIVATED"),
+			},
+			{
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Description: ptr.String("__Description__"),
+				ServerType:  types.AgenticConnectorServerType("HOSTED"),
+				Url:         ptr.String("__Url__"),
+				Command:     ptr.String("__Command__"),
+				Args: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AuthType: types.AgenticConnectorAuthType("OAUTH"),
+				OAuthConfig: &types.AgenticConnectorOAuthConfig{
+					ClientId:        ptr.String("__ClientId__"),
+					ClientSecretArn: ptr.String("__ClientSecretArn__"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+					AuthorizationUrl: ptr.String("__AuthorizationUrl__"),
+					TokenUrl:         ptr.String("__TokenUrl__"),
+				},
+				ApiKeySecretArn: ptr.String("__ApiKeySecretArn__"),
+				AllowedTools: []string{
+					"__Member__",
+					"__Member__",
+				},
+				BlockedTools: []string{
+					"__Member__",
+					"__Member__",
+				},
+				CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ActivationStatus: types.AgenticConnectorActivationStatus("ACTIVATED"),
+			},
+		},
+		Errors: []types.AgenticConnectorError{
+			{
+				AgenticConnectorId: ptr.String("__AgenticConnectorId__"),
+				ErrorCode:          types.AgenticConnectorErrorCode("NOT_FOUND"),
+				Message:            ptr.String("__Message__"),
+			},
+			{
+				AgenticConnectorId: ptr.String("__AgenticConnectorId__"),
+				ErrorCode:          types.AgenticConnectorErrorCode("NOT_FOUND"),
+				Message:            ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("BatchGetAgenticConnector.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.BatchGetAgenticConnector(context.Background(), &BatchGetAgenticConnectorInput{
+		AgenticConnectorIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "BatchGetAgenticConnector.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_BatchGetAgenticContextMetadata(t *testing.T) {
+	want := &BatchGetAgenticContextMetadataOutput{
+		AgenticContextMetadata: []types.AgenticContextMetadata{
+			{
+				Id:                   ptr.String("__Id__"),
+				Name:                 ptr.String("__Name__"),
+				Description:          ptr.String("__Description__"),
+				ContextType:          types.AgenticContextType("STEERING"),
+				TargetFilePath:       ptr.String("__TargetFilePath__"),
+				ContextBodySizeBytes: ptr.Int32(1),
+				CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Id:                   ptr.String("__Id__"),
+				Name:                 ptr.String("__Name__"),
+				Description:          ptr.String("__Description__"),
+				ContextType:          types.AgenticContextType("STEERING"),
+				TargetFilePath:       ptr.String("__TargetFilePath__"),
+				ContextBodySizeBytes: ptr.Int32(1),
+				CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		Errors: []types.AgenticContextError{
+			{
+				AgenticContextId: ptr.String("__AgenticContextId__"),
+				ErrorCode:        types.AgenticContextErrorCode("NOT_FOUND"),
+				Message:          ptr.String("__Message__"),
+			},
+			{
+				AgenticContextId: ptr.String("__AgenticContextId__"),
+				ErrorCode:        types.AgenticContextErrorCode("NOT_FOUND"),
+				Message:          ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("BatchGetAgenticContextMetadata.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.BatchGetAgenticContextMetadata(context.Background(), &BatchGetAgenticContextMetadataInput{
+		AgenticContextIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "BatchGetAgenticContextMetadata.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_BatchGetAgenticPersonaConfiguration(t *testing.T) {
+	want := &BatchGetAgenticPersonaConfigurationOutput{
+		AgenticPersonaConfigurations: []types.AgenticPersonaConfiguration{
+			{
+				Id:             ptr.String("__Id__"),
+				Name:           ptr.String("__Name__"),
+				Description:    ptr.String("__Description__"),
+				AgentRuntimeId: ptr.String("__AgentRuntimeId__"),
+				ModelIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AgenticConnectorIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AgenticContextIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				CreatedAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				WorkspaceEnforcedPolicyId: ptr.String("__WorkspaceEnforcedPolicyId__"),
+				AgentEnforcedPolicyId:     ptr.String("__AgentEnforcedPolicyId__"),
+			},
+			{
+				Id:             ptr.String("__Id__"),
+				Name:           ptr.String("__Name__"),
+				Description:    ptr.String("__Description__"),
+				AgentRuntimeId: ptr.String("__AgentRuntimeId__"),
+				ModelIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AgenticConnectorIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AgenticContextIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				CreatedAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				WorkspaceEnforcedPolicyId: ptr.String("__WorkspaceEnforcedPolicyId__"),
+				AgentEnforcedPolicyId:     ptr.String("__AgentEnforcedPolicyId__"),
+			},
+		},
+		Errors: []types.AgenticPersonaConfigurationError{
+			{
+				AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+				ErrorCode:                     types.AgenticPersonaConfigurationErrorCode("NOT_FOUND"),
+				Message:                       ptr.String("__Message__"),
+			},
+			{
+				AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+				ErrorCode:                     types.AgenticPersonaConfigurationErrorCode("NOT_FOUND"),
+				Message:                       ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("BatchGetAgenticPersonaConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.BatchGetAgenticPersonaConfiguration(context.Background(), &BatchGetAgenticPersonaConfigurationInput{
+		AgenticPersonaConfigurationIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "BatchGetAgenticPersonaConfiguration.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_BatchGetModel(t *testing.T) {
+	want := &BatchGetModelOutput{
+		Models: []types.Model{
+			{
+				ModelId: ptr.String("__ModelId__"),
+				Name:    ptr.String("__Name__"),
+			},
+			{
+				ModelId: ptr.String("__ModelId__"),
+				Name:    ptr.String("__Name__"),
+			},
+		},
+		Errors: []types.ModelError{
+			{
+				ModelId:   ptr.String("__ModelId__"),
+				ErrorCode: types.ModelErrorCode("NOT_FOUND"),
+				Message:   ptr.String("__Message__"),
+			},
+			{
+				ModelId:   ptr.String("__ModelId__"),
+				ErrorCode: types.ModelErrorCode("NOT_FOUND"),
+				Message:   ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("BatchGetModel.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.BatchGetModel(context.Background(), &BatchGetModelInput{
+		ModelIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "BatchGetModel.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_BatchGetWorkspaceEnforcedPolicy(t *testing.T) {
+	want := &BatchGetWorkspaceEnforcedPolicyOutput{
+		Policies: []types.WorkspaceEnforcedPolicy{
+			{
+				Id:         ptr.String("__Id__"),
+				Name:       ptr.String("__Name__"),
+				PolicyBody: ptr.String("__PolicyBody__"),
+				CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Owner:      types.ResourceOwnerType("SELF"),
+			},
+			{
+				Id:         ptr.String("__Id__"),
+				Name:       ptr.String("__Name__"),
+				PolicyBody: ptr.String("__PolicyBody__"),
+				CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Owner:      types.ResourceOwnerType("SELF"),
+			},
+		},
+		Errors: []types.WorkspaceEnforcedPolicyError{
+			{
+				PolicyId:  ptr.String("__PolicyId__"),
+				ErrorCode: types.WorkspaceEnforcedPolicyErrorCode("NOT_FOUND"),
+				Message:   ptr.String("__Message__"),
+			},
+			{
+				PolicyId:  ptr.String("__PolicyId__"),
+				ErrorCode: types.WorkspaceEnforcedPolicyErrorCode("NOT_FOUND"),
+				Message:   ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("BatchGetWorkspaceEnforcedPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.BatchGetWorkspaceEnforcedPolicy(context.Background(), &BatchGetWorkspaceEnforcedPolicyInput{
+		PolicyIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "BatchGetWorkspaceEnforcedPolicy.response", err)
 	}
 }
 
@@ -313,6 +905,133 @@ func TestCheckResponseSnapshot_CreateAccountLinkInvitation(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateAccountLinkInvitation.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateAgentEnforcedPolicy(t *testing.T) {
+	want := &CreateAgentEnforcedPolicyOutput{
+		PolicySummary: &types.AgentEnforcedPolicySummary{
+			Id:        ptr.String("__Id__"),
+			Name:      ptr.String("__Name__"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Owner:     types.ResourceOwnerType("SELF"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateAgentEnforcedPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateAgentEnforcedPolicy(context.Background(), &CreateAgentEnforcedPolicyInput{
+		ClientToken: ptr.String("__ClientToken__"),
+		Name:        ptr.String("__Name__"),
+		PolicyBody:  ptr.String("__PolicyBody__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateAgentEnforcedPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateAgenticContext(t *testing.T) {
+	want := &CreateAgenticContextOutput{
+		AgenticContextId: ptr.String("__AgenticContextId__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateAgenticContext.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateAgenticContext(context.Background(), &CreateAgenticContextInput{
+		ClientToken:    ptr.String("__ClientToken__"),
+		Name:           ptr.String("__Name__"),
+		Description:    ptr.String("__Description__"),
+		ContextType:    types.AgenticContextType("STEERING"),
+		TargetFilePath: ptr.String("__TargetFilePath__"),
+		ContextBody:    ptr.String("__ContextBody__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateAgenticContext.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateAgenticPersonaConfiguration(t *testing.T) {
+	want := &CreateAgenticPersonaConfigurationOutput{
+		AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateAgenticPersonaConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateAgenticPersonaConfiguration(context.Background(), &CreateAgenticPersonaConfigurationInput{
+		ClientToken: ptr.String("__ClientToken__"),
+		Name:        ptr.String("__Name__"),
+		Description: ptr.String("__Description__"),
+		ModelIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		AgenticConnectorIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		AgenticContextIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+		WorkspaceEnforcedPolicyId: ptr.String("__WorkspaceEnforcedPolicyId__"),
+		AgentEnforcedPolicyId:     ptr.String("__AgentEnforcedPolicyId__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateAgenticPersonaConfiguration.response", err)
 	}
 }
 
@@ -659,6 +1378,46 @@ func TestCheckResponseSnapshot_CreateWorkspaceBundle(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateWorkspaceEnforcedPolicy(t *testing.T) {
+	want := &CreateWorkspaceEnforcedPolicyOutput{
+		PolicySummary: &types.WorkspaceEnforcedPolicySummary{
+			Id:        ptr.String("__Id__"),
+			Name:      ptr.String("__Name__"),
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			Owner:     types.ResourceOwnerType("SELF"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateWorkspaceEnforcedPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateWorkspaceEnforcedPolicy(context.Background(), &CreateWorkspaceEnforcedPolicyInput{
+		ClientToken: ptr.String("__ClientToken__"),
+		Name:        ptr.String("__Name__"),
+		PolicyBody:  ptr.String("__PolicyBody__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateWorkspaceEnforcedPolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateWorkspaceImage(t *testing.T) {
 	want := &CreateWorkspaceImageOutput{
 		ImageId:     ptr.String("__ImageId__"),
@@ -741,8 +1500,9 @@ func TestCheckResponseSnapshot_CreateWorkspaces(t *testing.T) {
 							Value: ptr.String("__Value__"),
 						},
 					},
-					WorkspaceName: ptr.String("__WorkspaceName__"),
-					Ipv6Address:   ptr.String("__Ipv6Address__"),
+					WorkspaceName:                 ptr.String("__WorkspaceName__"),
+					Ipv6Address:                   ptr.String("__Ipv6Address__"),
+					AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
 				},
 				ErrorCode:    ptr.String("__ErrorCode__"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
@@ -782,8 +1542,9 @@ func TestCheckResponseSnapshot_CreateWorkspaces(t *testing.T) {
 							Value: ptr.String("__Value__"),
 						},
 					},
-					WorkspaceName: ptr.String("__WorkspaceName__"),
-					Ipv6Address:   ptr.String("__Ipv6Address__"),
+					WorkspaceName:                 ptr.String("__WorkspaceName__"),
+					Ipv6Address:                   ptr.String("__Ipv6Address__"),
+					AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
 				},
 				ErrorCode:    ptr.String("__ErrorCode__"),
 				ErrorMessage: ptr.String("__ErrorMessage__"),
@@ -863,6 +1624,7 @@ func TestCheckResponseSnapshot_CreateWorkspaces(t *testing.T) {
 						RecoverySnapshotTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					},
 				},
+				WorkspaceCategory: types.WorkspaceCategory("PERSONAL"),
 			},
 			{
 				WorkspaceId:                 ptr.String("__WorkspaceId__"),
@@ -937,6 +1699,7 @@ func TestCheckResponseSnapshot_CreateWorkspaces(t *testing.T) {
 						RecoverySnapshotTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					},
 				},
+				WorkspaceCategory: types.WorkspaceCategory("PERSONAL"),
 			},
 		},
 	}
@@ -984,8 +1747,9 @@ func TestCheckResponseSnapshot_CreateWorkspaces(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
-				WorkspaceName: ptr.String("__WorkspaceName__"),
-				Ipv6Address:   ptr.String("__Ipv6Address__"),
+				WorkspaceName:                 ptr.String("__WorkspaceName__"),
+				Ipv6Address:                   ptr.String("__Ipv6Address__"),
+				AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
 			},
 			{
 				DirectoryId:                 ptr.String("__DirectoryId__"),
@@ -1021,8 +1785,9 @@ func TestCheckResponseSnapshot_CreateWorkspaces(t *testing.T) {
 						Value: ptr.String("__Value__"),
 					},
 				},
-				WorkspaceName: ptr.String("__WorkspaceName__"),
-				Ipv6Address:   ptr.String("__Ipv6Address__"),
+				WorkspaceName:                 ptr.String("__WorkspaceName__"),
+				Ipv6Address:                   ptr.String("__Ipv6Address__"),
+				AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
 			},
 		},
 	})
@@ -1145,6 +1910,69 @@ func TestCheckResponseSnapshot_DeleteAccountLinkInvitation(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteAccountLinkInvitation.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteAgentEnforcedPolicy(t *testing.T) {
+	want := &DeleteAgentEnforcedPolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteAgentEnforcedPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteAgentEnforcedPolicy(context.Background(), &DeleteAgentEnforcedPolicyInput{
+		PolicyId: ptr.String("__PolicyId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteAgentEnforcedPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteAgenticContext(t *testing.T) {
+	want := &DeleteAgenticContextOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteAgenticContext.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteAgenticContext(context.Background(), &DeleteAgenticContextInput{
+		AgenticContextId: ptr.String("__AgenticContextId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteAgenticContext.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteAgenticPersonaConfiguration(t *testing.T) {
+	want := &DeleteAgenticPersonaConfigurationOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteAgenticPersonaConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteAgenticPersonaConfiguration(context.Background(), &DeleteAgenticPersonaConfigurationInput{
+		AgenticPersonaConfigurationId: ptr.String("__AgenticPersonaConfigurationId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteAgenticPersonaConfiguration.response", err)
 	}
 }
 
@@ -1280,6 +2108,27 @@ func TestCheckResponseSnapshot_DeleteWorkspaceBundle(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteWorkspaceBundle.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteWorkspaceEnforcedPolicy(t *testing.T) {
+	want := &DeleteWorkspaceEnforcedPolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteWorkspaceEnforcedPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteWorkspaceEnforcedPolicy(context.Background(), &DeleteWorkspaceEnforcedPolicyInput{
+		PolicyId: ptr.String("__PolicyId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteWorkspaceEnforcedPolicy.response", err)
 	}
 }
 
@@ -2741,6 +3590,7 @@ func TestCheckResponseSnapshot_DescribeWorkspaces(t *testing.T) {
 						RecoverySnapshotTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					},
 				},
+				WorkspaceCategory: types.WorkspaceCategory("PERSONAL"),
 			},
 			{
 				WorkspaceId:                 ptr.String("__WorkspaceId__"),
@@ -2815,6 +3665,7 @@ func TestCheckResponseSnapshot_DescribeWorkspaces(t *testing.T) {
 						RecoverySnapshotTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					},
 				},
+				WorkspaceCategory: types.WorkspaceCategory("PERSONAL"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3066,6 +3917,30 @@ func TestCheckResponseSnapshot_DescribeWorkspacesPools(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DisassociateAccountModels(t *testing.T) {
+	want := &DisassociateAccountModelsOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DisassociateAccountModels.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisassociateAccountModels(context.Background(), &DisassociateAccountModelsInput{
+		ModelIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisassociateAccountModels.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DisassociateConnectionAlias(t *testing.T) {
 	want := &DisassociateConnectionAliasOutput{}
 	status, header, body, err := serdeRespReadSnapshot("DisassociateConnectionAlias.response")
@@ -3112,6 +3987,56 @@ func TestCheckResponseSnapshot_DisassociateIpGroups(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DisassociateWorkspaceAgenticConnectors(t *testing.T) {
+	want := &DisassociateWorkspaceAgenticConnectorsOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DisassociateWorkspaceAgenticConnectors.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisassociateWorkspaceAgenticConnectors(context.Background(), &DisassociateWorkspaceAgenticConnectorsInput{
+		WorkspaceId: ptr.String("__WorkspaceId__"),
+		AgenticConnectorIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisassociateWorkspaceAgenticConnectors.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DisassociateWorkspaceAgenticContexts(t *testing.T) {
+	want := &DisassociateWorkspaceAgenticContextsOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DisassociateWorkspaceAgenticContexts.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisassociateWorkspaceAgenticContexts(context.Background(), &DisassociateWorkspaceAgenticContextsInput{
+		WorkspaceId: ptr.String("__WorkspaceId__"),
+		AgenticContextIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisassociateWorkspaceAgenticContexts.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DisassociateWorkspaceApplication(t *testing.T) {
 	want := &DisassociateWorkspaceApplicationOutput{
 		Association: &types.WorkspaceResourceAssociation{
@@ -3147,6 +4072,31 @@ func TestCheckResponseSnapshot_DisassociateWorkspaceApplication(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DisassociateWorkspaceModels(t *testing.T) {
+	want := &DisassociateWorkspaceModelsOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DisassociateWorkspaceModels.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisassociateWorkspaceModels(context.Background(), &DisassociateWorkspaceModelsInput{
+		WorkspaceId: ptr.String("__WorkspaceId__"),
+		ModelIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisassociateWorkspaceModels.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetAccountLink(t *testing.T) {
 	want := &GetAccountLinkOutput{
 		AccountLink: &types.AccountLink{
@@ -3173,6 +4123,143 @@ func TestCheckResponseSnapshot_GetAccountLink(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetAccountLink.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetAgenticAccountSetup(t *testing.T) {
+	want := &GetAgenticAccountSetupOutput{
+		AgenticAccountSetup: &types.AgenticAccountSetup{
+			Status:       types.AgenticAccountSetupStatus("NOT_SET_UP"),
+			ErrorCode:    types.AgenticAccountSetupErrorCode("INFERENCE_PROVIDER_ACCESS_DENIED"),
+			ErrorMessage: ptr.String("__ErrorMessage__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetAgenticAccountSetup.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetAgenticAccountSetup(context.Background(), &GetAgenticAccountSetupInput{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetAgenticAccountSetup.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetAgenticContext(t *testing.T) {
+	want := &GetAgenticContextOutput{
+		AgenticContext: &types.AgenticContext{
+			Id:                   ptr.String("__Id__"),
+			Name:                 ptr.String("__Name__"),
+			Description:          ptr.String("__Description__"),
+			ContextType:          types.AgenticContextType("STEERING"),
+			TargetFilePath:       ptr.String("__TargetFilePath__"),
+			ContextBody:          ptr.String("__ContextBody__"),
+			ContextBodySizeBytes: ptr.Int32(1),
+			CreatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetAgenticContext.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetAgenticContext(context.Background(), &GetAgenticContextInput{
+		AgenticContextId: ptr.String("__AgenticContextId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetAgenticContext.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetAgenticWorkspaceConfiguration(t *testing.T) {
+	want := &GetAgenticWorkspaceConfigurationOutput{
+		AgenticWorkspaceConfiguration: &types.AgenticWorkspaceConfiguration{
+			Models: []types.WorkspaceModel{
+				{
+					Id:   ptr.String("__Id__"),
+					Name: ptr.String("__Name__"),
+				},
+				{
+					Id:   ptr.String("__Id__"),
+					Name: ptr.String("__Name__"),
+				},
+			},
+			AgentRuntime: &types.WorkspaceAgentRuntime{
+				Id:   ptr.String("__Id__"),
+				Name: ptr.String("__Name__"),
+			},
+			Connectors: []types.WorkspaceAgenticConnector{
+				{
+					Id:   ptr.String("__Id__"),
+					Name: ptr.String("__Name__"),
+				},
+				{
+					Id:   ptr.String("__Id__"),
+					Name: ptr.String("__Name__"),
+				},
+			},
+			Contexts: []types.WorkspaceAgenticContext{
+				{
+					Id:          ptr.String("__Id__"),
+					Name:        ptr.String("__Name__"),
+					ContextType: types.AgenticContextType("STEERING"),
+					FileName:    ptr.String("__FileName__"),
+				},
+				{
+					Id:          ptr.String("__Id__"),
+					Name:        ptr.String("__Name__"),
+					ContextType: types.AgenticContextType("STEERING"),
+					FileName:    ptr.String("__FileName__"),
+				},
+			},
+			WorkspaceEnforcedPolicy: &types.WorkspaceEnforcedPolicyAssociation{
+				PolicyId:     ptr.String("__PolicyId__"),
+				SyncStatus:   types.EnforcedPolicySyncStatus("PENDING_UPDATE"),
+				ErrorCode:    types.EnforcedPolicyErrorCode("POLICY_APPLY_FAILED"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+			AgentEnforcedPolicy: &types.AgentEnforcedPolicyAssociation{
+				PolicyId:     ptr.String("__PolicyId__"),
+				SyncStatus:   types.EnforcedPolicySyncStatus("PENDING_UPDATE"),
+				ErrorCode:    types.EnforcedPolicyErrorCode("POLICY_APPLY_FAILED"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+			AgenticRuntimeState: &types.AgenticRuntimeState{
+				Status:       types.AgenticRuntimeStatus("AVAILABLE"),
+				ErrorCode:    types.AgenticRuntimeErrorCode("BOOT"),
+				ErrorMessage: ptr.String("__ErrorMessage__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetAgenticWorkspaceConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetAgenticWorkspaceConfiguration(context.Background(), &GetAgenticWorkspaceConfigurationInput{
+		WorkspaceId: ptr.String("__WorkspaceId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetAgenticWorkspaceConfiguration.response", err)
 	}
 }
 
@@ -3436,6 +4523,197 @@ func TestCheckResponseSnapshot_ListAccountLinks(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListAccountModels(t *testing.T) {
+	want := &ListAccountModelsOutput{
+		Models: []types.AccountModel{
+			{
+				ModelId: ptr.String("__ModelId__"),
+				Name:    ptr.String("__Name__"),
+				Status:  types.AccountModelStatus("ASSOCIATED"),
+			},
+			{
+				ModelId: ptr.String("__ModelId__"),
+				Name:    ptr.String("__Name__"),
+				Status:  types.AccountModelStatus("ASSOCIATED"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListAccountModels.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListAccountModels(context.Background(), &ListAccountModelsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListAccountModels.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListAgentEnforcedPolicies(t *testing.T) {
+	want := &ListAgentEnforcedPoliciesOutput{
+		PolicySummaries: []types.AgentEnforcedPolicyListSummary{
+			{
+				Id:    ptr.String("__Id__"),
+				Name:  ptr.String("__Name__"),
+				Owner: types.ResourceOwnerType("SELF"),
+			},
+			{
+				Id:    ptr.String("__Id__"),
+				Name:  ptr.String("__Name__"),
+				Owner: types.ResourceOwnerType("SELF"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListAgentEnforcedPolicies.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListAgentEnforcedPolicies(context.Background(), &ListAgentEnforcedPoliciesInput{
+		Owner:      types.ResourceOwnerType("SELF"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListAgentEnforcedPolicies.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListAgenticConnectors(t *testing.T) {
+	want := &ListAgenticConnectorsOutput{
+		AgenticConnectorSummaries: []types.AgenticConnectorSummary{
+			{
+				Id:               ptr.String("__Id__"),
+				Name:             ptr.String("__Name__"),
+				Description:      ptr.String("__Description__"),
+				ServerType:       types.AgenticConnectorServerType("HOSTED"),
+				AuthType:         types.AgenticConnectorAuthType("OAUTH"),
+				ActivationStatus: types.AgenticConnectorActivationStatus("ACTIVATED"),
+			},
+			{
+				Id:               ptr.String("__Id__"),
+				Name:             ptr.String("__Name__"),
+				Description:      ptr.String("__Description__"),
+				ServerType:       types.AgenticConnectorServerType("HOSTED"),
+				AuthType:         types.AgenticConnectorAuthType("OAUTH"),
+				ActivationStatus: types.AgenticConnectorActivationStatus("ACTIVATED"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListAgenticConnectors.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListAgenticConnectors(context.Background(), &ListAgenticConnectorsInput{
+		ActivationStatus: types.AgenticConnectorActivationStatus("ACTIVATED"),
+		MaxResults:       ptr.Int32(1),
+		NextToken:        ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListAgenticConnectors.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListAgenticContexts(t *testing.T) {
+	want := &ListAgenticContextsOutput{
+		AgenticContextSummaries: []types.AgenticContextSummary{
+			{
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Description: ptr.String("__Description__"),
+				ContextType: types.AgenticContextType("STEERING"),
+			},
+			{
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Description: ptr.String("__Description__"),
+				ContextType: types.AgenticContextType("STEERING"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListAgenticContexts.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListAgenticContexts(context.Background(), &ListAgenticContextsInput{
+		ContextType: types.AgenticContextType("STEERING"),
+		MaxResults:  ptr.Int32(1),
+		NextToken:   ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListAgenticContexts.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListAgenticPersonaConfigurations(t *testing.T) {
+	want := &ListAgenticPersonaConfigurationsOutput{
+		AgenticPersonaConfigurationSummaries: []types.AgenticPersonaConfigurationSummary{
+			{
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Description: ptr.String("__Description__"),
+			},
+			{
+				Id:          ptr.String("__Id__"),
+				Name:        ptr.String("__Name__"),
+				Description: ptr.String("__Description__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListAgenticPersonaConfigurations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListAgenticPersonaConfigurations(context.Background(), &ListAgenticPersonaConfigurationsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListAgenticPersonaConfigurations.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListAvailableManagementCidrRanges(t *testing.T) {
 	want := &ListAvailableManagementCidrRangesOutput{
 		ManagementCidrRanges: []string{
@@ -3462,6 +4740,77 @@ func TestCheckResponseSnapshot_ListAvailableManagementCidrRanges(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListAvailableManagementCidrRanges.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListSupportedModels(t *testing.T) {
+	want := &ListSupportedModelsOutput{
+		ModelSummaries: []types.ModelSummary{
+			{
+				ModelId: ptr.String("__ModelId__"),
+				Name:    ptr.String("__Name__"),
+			},
+			{
+				ModelId: ptr.String("__ModelId__"),
+				Name:    ptr.String("__Name__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListSupportedModels.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListSupportedModels(context.Background(), &ListSupportedModelsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListSupportedModels.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListWorkspaceEnforcedPolicies(t *testing.T) {
+	want := &ListWorkspaceEnforcedPoliciesOutput{
+		PolicySummaries: []types.WorkspaceEnforcedPolicyListSummary{
+			{
+				Id:    ptr.String("__Id__"),
+				Name:  ptr.String("__Name__"),
+				Owner: types.ResourceOwnerType("SELF"),
+			},
+			{
+				Id:    ptr.String("__Id__"),
+				Name:  ptr.String("__Name__"),
+				Owner: types.ResourceOwnerType("SELF"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListWorkspaceEnforcedPolicies.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListWorkspaceEnforcedPolicies(context.Background(), &ListWorkspaceEnforcedPoliciesInput{
+		Owner:      types.ResourceOwnerType("SELF"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListWorkspaceEnforcedPolicies.response", err)
 	}
 }
 
@@ -4050,6 +5399,33 @@ func TestCheckResponseSnapshot_RevokeIpRules(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_StartAgenticAccountSetup(t *testing.T) {
+	want := &StartAgenticAccountSetupOutput{
+		AgenticAccountSetup: &types.AgenticAccountSetup{
+			Status:       types.AgenticAccountSetupStatus("NOT_SET_UP"),
+			ErrorCode:    types.AgenticAccountSetupErrorCode("INFERENCE_PROVIDER_ACCESS_DENIED"),
+			ErrorMessage: ptr.String("__ErrorMessage__"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("StartAgenticAccountSetup.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.StartAgenticAccountSetup(context.Background(), &StartAgenticAccountSetupInput{
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "StartAgenticAccountSetup.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_StartWorkspaces(t *testing.T) {
 	want := &StartWorkspacesOutput{
 		FailedRequests: []types.FailedWorkspaceChangeRequest{
@@ -4254,6 +5630,64 @@ func TestCheckResponseSnapshot_TerminateWorkspacesPoolSession(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "TerminateWorkspacesPoolSession.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateAgenticConnectorActivationStatus(t *testing.T) {
+	want := &UpdateAgenticConnectorActivationStatusOutput{
+		AgenticConnector: &types.AgenticConnector{
+			Id:          ptr.String("__Id__"),
+			Name:        ptr.String("__Name__"),
+			Description: ptr.String("__Description__"),
+			ServerType:  types.AgenticConnectorServerType("HOSTED"),
+			Url:         ptr.String("__Url__"),
+			Command:     ptr.String("__Command__"),
+			Args: []string{
+				"__Member__",
+				"__Member__",
+			},
+			AuthType: types.AgenticConnectorAuthType("OAUTH"),
+			OAuthConfig: &types.AgenticConnectorOAuthConfig{
+				ClientId:        ptr.String("__ClientId__"),
+				ClientSecretArn: ptr.String("__ClientSecretArn__"),
+				Scopes: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AuthorizationUrl: ptr.String("__AuthorizationUrl__"),
+				TokenUrl:         ptr.String("__TokenUrl__"),
+			},
+			ApiKeySecretArn: ptr.String("__ApiKeySecretArn__"),
+			AllowedTools: []string{
+				"__Member__",
+				"__Member__",
+			},
+			BlockedTools: []string{
+				"__Member__",
+				"__Member__",
+			},
+			CreatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			ActivationStatus: types.AgenticConnectorActivationStatus("ACTIVATED"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateAgenticConnectorActivationStatus.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateAgenticConnectorActivationStatus(context.Background(), &UpdateAgenticConnectorActivationStatusInput{
+		AgenticConnectorId: ptr.String("__AgenticConnectorId__"),
+		ActivationStatus:   types.AgenticConnectorTargetActivationStatus("ACTIVATED"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateAgenticConnectorActivationStatus.response", err)
 	}
 }
 
@@ -4539,7 +5973,8 @@ func TestCheckResponseSnapshot_Error_ComputeNotCompatibleException(t *testing.T)
 
 func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 	want := &types.ConflictException{
-		Message: ptr.String("__Message__"),
+		Message:    ptr.String("__Message__"),
+		ResourceId: ptr.String("__ResourceId__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("ConflictException.error")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -4812,6 +6247,34 @@ func TestCheckResponseSnapshot_Error_OperationNotSupportedException(t *testing.T
 	}
 }
 
+func TestCheckResponseSnapshot_Error_PolicyApplyFailedException(t *testing.T) {
+	want := &types.PolicyApplyFailedException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("PolicyApplyFailedException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.AssociateAgentEnforcedPolicy(context.Background(), &AssociateAgentEnforcedPolicyInput{
+		WorkspaceId: ptr.String("__WorkspaceId__"),
+		PolicyId:    ptr.String("__PolicyId__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.PolicyApplyFailedException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.PolicyApplyFailedException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "PolicyApplyFailedException.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_ResourceAlreadyExistsException(t *testing.T) {
 	want := &types.ResourceAlreadyExistsException{
 		Message: ptr.String("__Message__"),
@@ -4959,8 +6422,9 @@ func TestCheckResponseSnapshot_Error_ResourceLimitExceededException(t *testing.T
 
 func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 	want := &types.ResourceNotFoundException{
-		Message:    ptr.String("__Message__"),
-		ResourceId: ptr.String("__ResourceId__"),
+		Message:      ptr.String("__Message__"),
+		ResourceId:   ptr.String("__ResourceId__"),
+		ResourceType: ptr.String("__ResourceType__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("ResourceNotFoundException.error")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -5024,6 +6488,70 @@ func TestCheckResponseSnapshot_Error_ResourceUnavailableException(t *testing.T) 
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "ResourceUnavailableException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T) {
+	want := &types.ServiceQuotaExceededException{
+		Message:      ptr.String("__Message__"),
+		ResourceId:   ptr.String("__ResourceId__"),
+		ResourceType: ptr.String("__ResourceType__"),
+		ServiceCode:  ptr.String("__ServiceCode__"),
+		QuotaCode:    ptr.String("__QuotaCode__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ServiceQuotaExceededException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.AssociateAccountModels(context.Background(), &AssociateAccountModelsInput{
+		ModelIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ServiceQuotaExceededException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ServiceQuotaExceededException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ServiceQuotaExceededException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ThrottlingException(t *testing.T) {
+	want := &types.ThrottlingException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ThrottlingException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.AssociateAccountModels(context.Background(), &AssociateAccountModelsInput{
+		ModelIds: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ThrottlingException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ThrottlingException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ThrottlingException.error", err)
 	}
 }
 

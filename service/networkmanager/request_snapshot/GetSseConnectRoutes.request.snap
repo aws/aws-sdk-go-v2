@@ -1,0 +1,5 @@
+POST /sse-connects/__SseConnectId__/routes
+
+Content-Type: application/json
+
+{"DestinationFilters":{"key0":["__Member__","__Member__"]},"ExactCidrMatches":["__Member__","__Member__"],"MaxResults":1,"NextToken":"__NextToken__","RegionName":"__RegionName__"}

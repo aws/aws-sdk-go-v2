@@ -248,6 +248,50 @@ func TestCheckResponseSnapshot_CreateFileSystem(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateMountSession(t *testing.T) {
+	want := &CreateMountSessionOutput{
+		FileSystemId:                ptr.String("__FileSystemId__"),
+		PreferredAvailabilityZoneId: ptr.String("__PreferredAvailabilityZoneId__"),
+		Endpoints: []types.MountSessionEndpoint{
+			{
+				AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				Ipv4Address:        ptr.String("__Ipv4Address__"),
+				Ipv6Address:        ptr.String("__Ipv6Address__"),
+				Port:               ptr.Int32(1),
+				MountToken:         ptr.String("__MountToken__"),
+				IssuedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),
+				Ipv4Address:        ptr.String("__Ipv4Address__"),
+				Ipv6Address:        ptr.String("__Ipv6Address__"),
+				Port:               ptr.Int32(1),
+				MountToken:         ptr.String("__MountToken__"),
+				IssuedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateMountSession.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateMountSession(context.Background(), &CreateMountSessionInput{
+		FileSystemId:                ptr.String("__FileSystemId__"),
+		PreferredAvailabilityZoneId: ptr.String("__PreferredAvailabilityZoneId__"),
+		NetworkOrigin:               types.NetworkOrigin("AWS_NETWORK"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateMountSession.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateMountTarget(t *testing.T) {
 	want := &CreateMountTargetOutput{
 		AvailabilityZoneId: ptr.String("__AvailabilityZoneId__"),

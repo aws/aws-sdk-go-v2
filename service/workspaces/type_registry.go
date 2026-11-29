@@ -59,6 +59,10 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.OperationNotSupportedException,
 			New:    func() any { return &types.OperationNotSupportedException{} },
 		},
+		"com.amazonaws.workspaces#PolicyApplyFailedException": {
+			Schema: schemas.PolicyApplyFailedException,
+			New:    func() any { return &types.PolicyApplyFailedException{} },
+		},
 		"com.amazonaws.workspaces#ResourceAlreadyExistsException": {
 			Schema: schemas.ResourceAlreadyExistsException,
 			New:    func() any { return &types.ResourceAlreadyExistsException{} },
@@ -86,6 +90,14 @@ var TypeRegistry = &smithy.TypeRegistry{
 		"com.amazonaws.workspaces#ResourceUnavailableException": {
 			Schema: schemas.ResourceUnavailableException,
 			New:    func() any { return &types.ResourceUnavailableException{} },
+		},
+		"com.amazonaws.workspaces#ServiceQuotaExceededException": {
+			Schema: schemas.ServiceQuotaExceededException,
+			New:    func() any { return &types.ServiceQuotaExceededException{} },
+		},
+		"com.amazonaws.workspaces#ThrottlingException": {
+			Schema: schemas.ThrottlingException,
+			New:    func() any { return &types.ThrottlingException{} },
 		},
 		"com.amazonaws.workspaces#UnsupportedNetworkConfigurationException": {
 			Schema: schemas.UnsupportedNetworkConfigurationException,

@@ -17,12 +17,12 @@ import (
 
 // Use this API to list the access grants that grant the caller access to Amazon
 // S3 data through S3 Access Grants. The caller (grantee) can be an Identity and
-// Access Management (IAM) identity or Amazon Web Services Identity Center
-// corporate directory identity. You must pass the Amazon Web Services account of
-// the S3 data owner (grantor) in the request. By default, S3 Access Grants returns
-// grants from the instance of the Amazon Web Services account ID in the request.
-// To return grants from all instances shared with the caller's account through
-// Amazon Web Services Resource Access Manager (RAM), set the InstanceScope
+// Access Management (IAM) identity or a corporate directory identity from IAM
+// Identity Center or IAM federation. You must pass the Amazon Web Services account
+// of the S3 data owner (grantor) in the request. By default, S3 Access Grants
+// returns grants from the instance of the Amazon Web Services account ID in the
+// request. To return grants from all instances shared with the caller's account
+// through Amazon Web Services Resource Access Manager (RAM), set the InstanceScope
 // parameter to ALL . You can, optionally, narrow the results by GrantScope , using
 // a fragment of the data's S3 path, and S3 Access Grants will return only the
 // grants with a path that contains the path fragment. You can also pass the
@@ -31,9 +31,23 @@ import (
 // Center application or any other application ( ALL ). For more information, see [List the caller's access grants]
 // in the Amazon S3 User Guide.
 //
+// For a corporate user, the results include grants for the IAM role, the user,
+// and the user's groups. For users who sign in through IAM federation, they also
+// include grants for the user's attributes. S3 Access Grants denies the request if
+// it can't find the user in IAM Identity Center. This applies when your IAM
+// identity provider is configured for [group-based access], or when your IAM Identity Center instance
+// uses the simplified experience.
+//
+// Some sessions come from IAM federation or from an IAM Identity Center instance
+// that uses the simplified experience for trusted identity propagation. The
+// results for these sessions don't include grants with an application ARN, because
+// those grants don't match them. For these sessions, the AllowedByApplication
+// filter doesn't change the results.
+//
 // Permissions You must have the s3:ListCallerAccessGrants permission to use this
 // operation.
 //
+// [group-based access]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html
 // [List the caller's access grants]: https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-grants-list-grants.html
 func (c *Client) ListCallerAccessGrants(ctx context.Context, params *ListCallerAccessGrantsInput, optFns ...func(*Options)) (*ListCallerAccessGrantsOutput, error) {
 	if params == nil {
@@ -60,6 +74,11 @@ type ListCallerAccessGrantsInput struct {
 	// If this optional parameter is passed in the request, a filter is applied to the
 	// results. The results will include only the access grants for the caller's
 	// Identity Center application or for any other applications ( ALL ).
+	//
+	// Some sessions come from IAM federation or from an IAM Identity Center instance
+	// that uses the simplified experience for trusted identity propagation. The
+	// results for these sessions never include grants with an application ARN, so this
+	// filter doesn't change them.
 	AllowedByApplication bool
 
 	// The S3 path of the data that you would like to access. Must start with s3:// .
@@ -86,6 +105,10 @@ type ListCallerAccessGrantsInput struct {
 	// A pagination token to request the next page of results. Pass this value into a
 	// subsequent List Caller Access Grants request in order to retrieve the next page
 	// of results.
+	//
+	// If the caller's identity changes between requests, the request fails with an
+	// InvalidNextToken error. For example, this happens when the user is renamed.
+	// Start a new request without NextToken .
 	NextToken *string
 
 	noSmithyDocumentSerde

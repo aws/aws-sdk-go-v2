@@ -1,0 +1,8 @@
+{
+    "id": "473e8017-8520-4c25-b7bb-ea6f4428b4e7",
+    "type": "feature",
+    "description": "Added S3 API GetPart allowing users to retrieve individual parts of in-progress and complete multipart uploads. Also introduced bucket default storage classes for users to change bucket default to intelligent tiering, and apply to all new objects stored in the bucket.",
+    "modules": [
+        "service/s3"
+    ]
+}

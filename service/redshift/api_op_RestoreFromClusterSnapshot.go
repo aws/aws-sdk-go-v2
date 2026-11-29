@@ -203,6 +203,9 @@ type RestoreFromClusterSnapshotInput struct {
 	// [Quotas and limits]: https://docs.aws.amazon.com/redshift/latest/mgmt/amazon-redshift-limits.html
 	IamRoles []string
 
+	// The identity configuration for the restored cluster.
+	IdentityConfiguration *types.IdentityConfiguration
+
 	// The IP address type for the cluster. Possible values are ipv4 and dualstack .
 	IpAddressType *string
 
@@ -394,6 +397,11 @@ func (v *RestoreFromClusterSnapshotInput) SerializeMembers(s smithy.ShapeSeriali
 	}
 	if v.IamRoles != nil {
 		serializeIamRoleArnList(s, schemas.RestoreFromClusterSnapshotMessage_IamRoles, v.IamRoles)
+	}
+	if v.IdentityConfiguration != nil {
+		s.WriteStruct(schemas.RestoreFromClusterSnapshotMessage_IdentityConfiguration)
+		v.IdentityConfiguration.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.IpAddressType != nil {
 		s.WriteString(schemas.RestoreFromClusterSnapshotMessage_IpAddressType, *v.IpAddressType)

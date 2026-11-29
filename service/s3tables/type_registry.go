@@ -39,6 +39,10 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.NotFoundException,
 			New:    func() any { return &types.NotFoundException{} },
 		},
+		"com.amazonaws.s3tables#ServiceUnavailableException": {
+			Schema: schemas.ServiceUnavailableException,
+			New:    func() any { return &types.ServiceUnavailableException{} },
+		},
 		"com.amazonaws.s3tables#TooManyRequestsException": {
 			Schema: schemas.TooManyRequestsException,
 			New:    func() any { return &types.TooManyRequestsException{} },

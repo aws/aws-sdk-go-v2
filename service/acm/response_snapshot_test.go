@@ -368,6 +368,49 @@ func TestCheckResponseSnapshot_DeleteCertificate(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteMemberCertificate(t *testing.T) {
+	want := &DeleteMemberCertificateOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteMemberCertificate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteMemberCertificate(context.Background(), &DeleteMemberCertificateInput{
+		CertificateArn: ptr.String("__CertificateArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteMemberCertificate.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteMemberCertificateAuthority(t *testing.T) {
+	want := &DeleteMemberCertificateAuthorityOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteMemberCertificateAuthority.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteMemberCertificateAuthority(context.Background(), &DeleteMemberCertificateAuthorityInput{
+		CertificateAuthorityArn:     ptr.String("__CertificateAuthorityArn__"),
+		PermanentDeletionTimeInDays: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteMemberCertificateAuthority.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeAcmeAccount(t *testing.T) {
 	want := &DescribeAcmeAccountOutput{
 		AcmeAccount: &types.AcmeAccount{
@@ -803,6 +846,231 @@ func TestCheckResponseSnapshot_GetCertificate(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetCertificate.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetInventoryConfiguration(t *testing.T) {
+	want := &GetInventoryConfigurationOutput{
+		Configuration: &types.InventoryConfiguration{
+			RegionalScope: &types.RegionalScope{
+				Mode: types.RegionalScopeMode("ALL_REGIONS"),
+				Regions: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			AccountScope: &types.AccountScope{
+				Mode: types.AccountScopeMode("ALL_ACCOUNTS"),
+				OrganizationalUnitIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AccountIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			DataRetentionDays:  ptr.Int32(1),
+			Status:             types.InventoryStatus("ENABLED"),
+			ProvisioningStatus: types.ProvisioningStatus("ENABLING"),
+			ProvisioningStatusReason: &types.ProvisioningStatusReason{
+				Code:    types.ProvisioningStatusReasonCode("TRUSTED_ACCESS_DISABLED"),
+				Message: ptr.String("__Message__"),
+			},
+			HomeRegion: ptr.String("__HomeRegion__"),
+			LifecycleManagement: &types.LifecycleManagementConfiguration{
+				Status:             types.LifecycleManagementStatus("ENABLED"),
+				ProvisioningStatus: types.ProvisioningStatus("ENABLING"),
+				ProvisioningStatusReason: &types.ProvisioningStatusReason{
+					Code:    types.ProvisioningStatusReasonCode("TRUSTED_ACCESS_DISABLED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ExpiryNotification: &types.InventoryExpiryNotification{
+				Enabled:      ptr.Bool(true),
+				Channel:      types.InventoryNotificationChannel("SNS"),
+				TopicArn:     ptr.String("__TopicArn__"),
+				LeadTimeDays: ptr.Int32(1),
+				Frequency:    types.InventoryNotificationFrequency("ONCE"),
+			},
+			LastDeliveryStatus: &types.InventoryNotificationDeliveryStatus{
+				Status:    types.InventoryNotificationDeliveryStatusCode("PENDING_VERIFICATION"),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Message:   ptr.String("__Message__"),
+			},
+			InventoryTierConfiguration: &types.InventoryTierConfiguration{
+				Tier:   types.InventoryTier("ESSENTIALS"),
+				Status: types.InventoryTierStatus("PENDING"),
+				ScheduledChange: &types.InventoryTierScheduledChange{
+					Tier:        types.InventoryTier("ESSENTIALS"),
+					EffectiveAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetInventoryConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetInventoryConfiguration(context.Background(), &GetInventoryConfigurationInput{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetInventoryConfiguration.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetInventoryInsights(t *testing.T) {
+	want := &GetInventoryInsightsOutput{
+		CertificateCount: ptr.Int64(1),
+		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Aggregates: []types.InventoryAggregateResult{
+			{
+				Aggregate: types.InventoryAggregate("EXPIRY_WINDOW"),
+				Status:    types.InventoryAggregateStatus("COMPLETE"),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Groups: []types.InventoryAggregateGroup{
+					{
+						Value:   ptr.String("__Value__"),
+						Count:   ptr.Int64(1),
+						MinDays: ptr.Int32(1),
+						MaxDays: ptr.Int32(1),
+					},
+					{
+						Value:   ptr.String("__Value__"),
+						Count:   ptr.Int64(1),
+						MinDays: ptr.Int32(1),
+						MaxDays: ptr.Int32(1),
+					},
+				},
+				OtherCount: ptr.Int64(1),
+				CertificateTypeGroups: []types.InventoryCertificateTypeGroup{
+					{
+						CertificateType:  types.InventoryCertificateType("PUBLIC_TLS"),
+						CertificateCount: ptr.Int64(1),
+						Groups: []types.InventoryAggregateGroup{
+							{
+								Value:   ptr.String("__Value__"),
+								Count:   ptr.Int64(1),
+								MinDays: ptr.Int32(1),
+								MaxDays: ptr.Int32(1),
+							},
+							{
+								Value:   ptr.String("__Value__"),
+								Count:   ptr.Int64(1),
+								MinDays: ptr.Int32(1),
+								MaxDays: ptr.Int32(1),
+							},
+						},
+					},
+					{
+						CertificateType:  types.InventoryCertificateType("PUBLIC_TLS"),
+						CertificateCount: ptr.Int64(1),
+						Groups: []types.InventoryAggregateGroup{
+							{
+								Value:   ptr.String("__Value__"),
+								Count:   ptr.Int64(1),
+								MinDays: ptr.Int32(1),
+								MaxDays: ptr.Int32(1),
+							},
+							{
+								Value:   ptr.String("__Value__"),
+								Count:   ptr.Int64(1),
+								MinDays: ptr.Int32(1),
+								MaxDays: ptr.Int32(1),
+							},
+						},
+					},
+				},
+			},
+			{
+				Aggregate: types.InventoryAggregate("EXPIRY_WINDOW"),
+				Status:    types.InventoryAggregateStatus("COMPLETE"),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Groups: []types.InventoryAggregateGroup{
+					{
+						Value:   ptr.String("__Value__"),
+						Count:   ptr.Int64(1),
+						MinDays: ptr.Int32(1),
+						MaxDays: ptr.Int32(1),
+					},
+					{
+						Value:   ptr.String("__Value__"),
+						Count:   ptr.Int64(1),
+						MinDays: ptr.Int32(1),
+						MaxDays: ptr.Int32(1),
+					},
+				},
+				OtherCount: ptr.Int64(1),
+				CertificateTypeGroups: []types.InventoryCertificateTypeGroup{
+					{
+						CertificateType:  types.InventoryCertificateType("PUBLIC_TLS"),
+						CertificateCount: ptr.Int64(1),
+						Groups: []types.InventoryAggregateGroup{
+							{
+								Value:   ptr.String("__Value__"),
+								Count:   ptr.Int64(1),
+								MinDays: ptr.Int32(1),
+								MaxDays: ptr.Int32(1),
+							},
+							{
+								Value:   ptr.String("__Value__"),
+								Count:   ptr.Int64(1),
+								MinDays: ptr.Int32(1),
+								MaxDays: ptr.Int32(1),
+							},
+						},
+					},
+					{
+						CertificateType:  types.InventoryCertificateType("PUBLIC_TLS"),
+						CertificateCount: ptr.Int64(1),
+						Groups: []types.InventoryAggregateGroup{
+							{
+								Value:   ptr.String("__Value__"),
+								Count:   ptr.Int64(1),
+								MinDays: ptr.Int32(1),
+								MaxDays: ptr.Int32(1),
+							},
+							{
+								Value:   ptr.String("__Value__"),
+								Count:   ptr.Int64(1),
+								MinDays: ptr.Int32(1),
+								MaxDays: ptr.Int32(1),
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetInventoryInsights.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetInventoryInsights(context.Background(), &GetInventoryInsightsInput{
+		RequestedAggregates: []types.InventoryAggregateRequest{
+			&types.InventoryAggregateRequestMemberExpiryWindow{
+				Value: types.InventoryExpiryWindowOptions{},
+			},
+			&types.InventoryAggregateRequestMemberExpiryWindow{
+				Value: types.InventoryExpiryWindowOptions{},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetInventoryInsights.response", err)
 	}
 }
 
@@ -1312,6 +1580,247 @@ func TestCheckResponseSnapshot_ListCertificates(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListInventoryFindings(t *testing.T) {
+	want := &ListInventoryFindingsOutput{
+		Findings: []types.InventoryFinding{
+			{
+				FindingId:             ptr.String("__FindingId__"),
+				CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+				RuleId:                types.FindingRuleId("NO_VALID_CERTIFICATE"),
+				Severity:              types.FindingSeverity("CRITICAL"),
+				Scope: &types.FindingScopeMemberSeries{
+					Value: types.SeriesFindingContext{
+						CertificateArn: ptr.String("__CertificateArn__"),
+						AccountId:      ptr.String("__AccountId__"),
+						Region:         ptr.String("__Region__"),
+					},
+				},
+				Reason:      types.FindingReason("USAGE_NOT_OBSERVABLE"),
+				Expected:    ptr.String("__Expected__"),
+				Actual:      ptr.String("__Actual__"),
+				Remediation: ptr.String("__Remediation__"),
+				EvaluatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				FindingId:             ptr.String("__FindingId__"),
+				CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+				RuleId:                types.FindingRuleId("NO_VALID_CERTIFICATE"),
+				Severity:              types.FindingSeverity("CRITICAL"),
+				Scope: &types.FindingScopeMemberSeries{
+					Value: types.SeriesFindingContext{
+						CertificateArn: ptr.String("__CertificateArn__"),
+						AccountId:      ptr.String("__AccountId__"),
+						Region:         ptr.String("__Region__"),
+					},
+				},
+				Reason:      types.FindingReason("USAGE_NOT_OBSERVABLE"),
+				Expected:    ptr.String("__Expected__"),
+				Actual:      ptr.String("__Actual__"),
+				Remediation: ptr.String("__Remediation__"),
+				EvaluatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		HighestFindingSeverity: types.CertificateHealthSeverity("CRITICAL"),
+		NextToken:              ptr.String("__NextToken__"),
+		TotalCount:             ptr.Int64(1),
+		TotalCountRelation:     types.TotalCountRelation("EXACT"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListInventoryFindings.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListInventoryFindings(context.Background(), &ListInventoryFindingsInput{
+		CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+		Severity:              types.FindingSeverity("CRITICAL"),
+		MaxResults:            ptr.Int32(1),
+		NextToken:             ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListInventoryFindings.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListInventoryRelatedResources(t *testing.T) {
+	want := &ListInventoryRelatedResourcesOutput{
+		RelatedResources: []types.InventoryRelatedResource{
+			{
+				ResourceType:      types.RelatedResourceType("ACM_CERTIFICATE"),
+				ResourceArn:       ptr.String("__ResourceArn__"),
+				IssuanceType:      types.IssuanceType("AMAZON_ISSUED"),
+				AssociationStatus: types.InventoryAssociationStatus("CURRENT"),
+				Metadata: &types.InventoryRelatedResourceMetadataMemberAcmCertificate{
+					Value: types.AcmMetadataCertificate{
+						UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						DomainName:         ptr.String("__DomainName__"),
+						Serial:             ptr.String("__Serial__"),
+						NotAfter:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Status:             types.AcmCertificateStatus("PENDING_VALIDATION"),
+						Type:               types.AcmCertificateType("IMPORTED"),
+						InUseByCount:       ptr.Int64(1),
+						RenewalEligibility: types.AcmRenewalEligibility("ELIGIBLE"),
+						RenewalSummary: &types.AcmRenewalSummary{
+							RenewalStatus:       types.AcmRenewalStatus("PENDING_AUTO_RENEWAL"),
+							RenewalStatusReason: types.AcmFailureReason("NO_AVAILABLE_CONTACTS"),
+							UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						},
+						Options: &types.AcmMetadataCertificateOptions{
+							Export:           types.AcmMetadataCertificateExport("ENABLED"),
+							ValidationMethod: types.AcmMetadataValidationMethod("EMAIL"),
+						},
+						UpdateSummary: &types.AcmUpdateSummary{
+							Status:      types.AcmUpdateStatus("PENDING_DOMAIN_VALIDATION"),
+							Type:        types.AcmUpdateType("DOMAIN_VALIDATION_METHOD"),
+							RequestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+							UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						},
+						CertificateKeyPairOrigin: types.AcmCertificateKeyPairOrigin("AWS_MANAGED"),
+						ManagedBy:                types.AcmCertificateManagedBy("CLOUDFRONT"),
+						CreatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						IssuedAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						ImportedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						RevokedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						RevocationReason:         types.AcmMetadataRevocationReason("UNSPECIFIED"),
+						CertificateAuthorityArn:  ptr.String("__CertificateAuthorityArn__"),
+						AcmeEndpointArn:          ptr.String("__AcmeEndpointArn__"),
+						AcmeAccountId:            ptr.String("__AcmeAccountId__"),
+					},
+				},
+			},
+			{
+				ResourceType:      types.RelatedResourceType("ACM_CERTIFICATE"),
+				ResourceArn:       ptr.String("__ResourceArn__"),
+				IssuanceType:      types.IssuanceType("AMAZON_ISSUED"),
+				AssociationStatus: types.InventoryAssociationStatus("CURRENT"),
+				Metadata: &types.InventoryRelatedResourceMetadataMemberAcmCertificate{
+					Value: types.AcmMetadataCertificate{
+						UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						DomainName:         ptr.String("__DomainName__"),
+						Serial:             ptr.String("__Serial__"),
+						NotAfter:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Status:             types.AcmCertificateStatus("PENDING_VALIDATION"),
+						Type:               types.AcmCertificateType("IMPORTED"),
+						InUseByCount:       ptr.Int64(1),
+						RenewalEligibility: types.AcmRenewalEligibility("ELIGIBLE"),
+						RenewalSummary: &types.AcmRenewalSummary{
+							RenewalStatus:       types.AcmRenewalStatus("PENDING_AUTO_RENEWAL"),
+							RenewalStatusReason: types.AcmFailureReason("NO_AVAILABLE_CONTACTS"),
+							UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						},
+						Options: &types.AcmMetadataCertificateOptions{
+							Export:           types.AcmMetadataCertificateExport("ENABLED"),
+							ValidationMethod: types.AcmMetadataValidationMethod("EMAIL"),
+						},
+						UpdateSummary: &types.AcmUpdateSummary{
+							Status:      types.AcmUpdateStatus("PENDING_DOMAIN_VALIDATION"),
+							Type:        types.AcmUpdateType("DOMAIN_VALIDATION_METHOD"),
+							RequestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+							UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						},
+						CertificateKeyPairOrigin: types.AcmCertificateKeyPairOrigin("AWS_MANAGED"),
+						ManagedBy:                types.AcmCertificateManagedBy("CLOUDFRONT"),
+						CreatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						IssuedAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						ImportedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						RevokedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						RevocationReason:         types.AcmMetadataRevocationReason("UNSPECIFIED"),
+						CertificateAuthorityArn:  ptr.String("__CertificateAuthorityArn__"),
+						AcmeEndpointArn:          ptr.String("__AcmeEndpointArn__"),
+						AcmeAccountId:            ptr.String("__AcmeAccountId__"),
+					},
+				},
+			},
+		},
+		NextToken:          ptr.String("__NextToken__"),
+		TotalCount:         ptr.Int64(1),
+		TotalCountRelation: types.TotalCountRelation("EXACT"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListInventoryRelatedResources.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListInventoryRelatedResources(context.Background(), &ListInventoryRelatedResourcesInput{
+		CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+		MaxResults:            ptr.Int32(1),
+		NextToken:             ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListInventoryRelatedResources.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListInventoryUsages(t *testing.T) {
+	want := &ListInventoryUsagesOutput{
+		Usages: []types.InventoryUsage{
+			{
+				CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+				Target: &types.UsageTargetMemberArn{
+					Value: "__UsageTargetMemberArn__",
+				},
+				LastObservedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AccountId:      ptr.String("__AccountId__"),
+				Region:         ptr.String("__Region__"),
+				AgentReported: &types.AgentUsageDetailMemberDiscovery{
+					Value: types.AgentDiscoveryDetail{
+						Port:       ptr.Int32(1),
+						ServerName: ptr.String("__ServerName__"),
+					},
+				},
+			},
+			{
+				CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+				Target: &types.UsageTargetMemberArn{
+					Value: "__UsageTargetMemberArn__",
+				},
+				LastObservedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AccountId:      ptr.String("__AccountId__"),
+				Region:         ptr.String("__Region__"),
+				AgentReported: &types.AgentUsageDetailMemberDiscovery{
+					Value: types.AgentDiscoveryDetail{
+						Port:       ptr.Int32(1),
+						ServerName: ptr.String("__ServerName__"),
+					},
+				},
+			},
+		},
+		NextToken:          ptr.String("__NextToken__"),
+		TotalCount:         ptr.Int64(1),
+		TotalCountRelation: types.TotalCountRelation("EXACT"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListInventoryUsages.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListInventoryUsages(context.Background(), &ListInventoryUsagesInput{
+		CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+		MaxResults:            ptr.Int32(1),
+		NextToken:             ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListInventoryUsages.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListTagsForCertificate(t *testing.T) {
 	want := &ListTagsForCertificateOutput{
 		Tags: []types.Tag{
@@ -1400,6 +1909,114 @@ func TestCheckResponseSnapshot_PutAccountConfiguration(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_PutInventoryConfiguration(t *testing.T) {
+	want := &PutInventoryConfigurationOutput{
+		Configuration: &types.InventoryConfiguration{
+			RegionalScope: &types.RegionalScope{
+				Mode: types.RegionalScopeMode("ALL_REGIONS"),
+				Regions: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			AccountScope: &types.AccountScope{
+				Mode: types.AccountScopeMode("ALL_ACCOUNTS"),
+				OrganizationalUnitIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AccountIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			DataRetentionDays:  ptr.Int32(1),
+			Status:             types.InventoryStatus("ENABLED"),
+			ProvisioningStatus: types.ProvisioningStatus("ENABLING"),
+			ProvisioningStatusReason: &types.ProvisioningStatusReason{
+				Code:    types.ProvisioningStatusReasonCode("TRUSTED_ACCESS_DISABLED"),
+				Message: ptr.String("__Message__"),
+			},
+			HomeRegion: ptr.String("__HomeRegion__"),
+			LifecycleManagement: &types.LifecycleManagementConfiguration{
+				Status:             types.LifecycleManagementStatus("ENABLED"),
+				ProvisioningStatus: types.ProvisioningStatus("ENABLING"),
+				ProvisioningStatusReason: &types.ProvisioningStatusReason{
+					Code:    types.ProvisioningStatusReasonCode("TRUSTED_ACCESS_DISABLED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ExpiryNotification: &types.InventoryExpiryNotification{
+				Enabled:      ptr.Bool(true),
+				Channel:      types.InventoryNotificationChannel("SNS"),
+				TopicArn:     ptr.String("__TopicArn__"),
+				LeadTimeDays: ptr.Int32(1),
+				Frequency:    types.InventoryNotificationFrequency("ONCE"),
+			},
+			LastDeliveryStatus: &types.InventoryNotificationDeliveryStatus{
+				Status:    types.InventoryNotificationDeliveryStatusCode("PENDING_VERIFICATION"),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Message:   ptr.String("__Message__"),
+			},
+			InventoryTierConfiguration: &types.InventoryTierConfiguration{
+				Tier:   types.InventoryTier("ESSENTIALS"),
+				Status: types.InventoryTierStatus("PENDING"),
+				ScheduledChange: &types.InventoryTierScheduledChange{
+					Tier:        types.InventoryTier("ESSENTIALS"),
+					EffectiveAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("PutInventoryConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutInventoryConfiguration(context.Background(), &PutInventoryConfigurationInput{
+		RegionalScope: &types.RegionalScope{
+			Mode: types.RegionalScopeMode("ALL_REGIONS"),
+			Regions: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		AccountScope: &types.AccountScope{
+			Mode: types.AccountScopeMode("ALL_ACCOUNTS"),
+			OrganizationalUnitIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			AccountIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		DataRetentionDays: ptr.Int32(1),
+		Status:            types.InventoryStatus("ENABLED"),
+		LifecycleManagement: &types.LifecycleManagement{
+			Status: types.LifecycleManagementStatus("ENABLED"),
+		},
+		ExpiryNotification: &types.InventoryExpiryNotification{
+			Enabled:      ptr.Bool(true),
+			Channel:      types.InventoryNotificationChannel("SNS"),
+			TopicArn:     ptr.String("__TopicArn__"),
+			LeadTimeDays: ptr.Int32(1),
+			Frequency:    types.InventoryNotificationFrequency("ONCE"),
+		},
+		InventoryTier: types.InventoryTier("ESSENTIALS"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutInventoryConfiguration.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_RemoveTagsFromCertificate(t *testing.T) {
 	want := &RemoveTagsFromCertificateOutput{}
 	status, header, body, err := serdeRespReadSnapshot("RemoveTagsFromCertificate.response")
@@ -1449,6 +2066,27 @@ func TestCheckResponseSnapshot_RenewCertificate(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "RenewCertificate.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_RenewMemberCertificate(t *testing.T) {
+	want := &RenewMemberCertificateOutput{}
+	status, header, body, err := serdeRespReadSnapshot("RenewMemberCertificate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RenewMemberCertificate(context.Background(), &RenewMemberCertificateInput{
+		CertificateArn: ptr.String("__CertificateArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RenewMemberCertificate.response", err)
 	}
 }
 
@@ -1534,6 +2172,27 @@ func TestCheckResponseSnapshot_ResendValidationEmail(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_RestoreMemberCertificateAuthority(t *testing.T) {
+	want := &RestoreMemberCertificateAuthorityOutput{}
+	status, header, body, err := serdeRespReadSnapshot("RestoreMemberCertificateAuthority.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RestoreMemberCertificateAuthority(context.Background(), &RestoreMemberCertificateAuthorityInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RestoreMemberCertificateAuthority.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_RevokeAcmeAccount(t *testing.T) {
 	want := &RevokeAcmeAccountOutput{}
 	status, header, body, err := serdeRespReadSnapshot("RevokeAcmeAccount.response")
@@ -1598,6 +2257,53 @@ func TestCheckResponseSnapshot_RevokeCertificate(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "RevokeCertificate.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_RevokeMemberCertificate(t *testing.T) {
+	want := &RevokeMemberCertificateOutput{
+		CertificateArn: ptr.String("__CertificateArn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("RevokeMemberCertificate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RevokeMemberCertificate(context.Background(), &RevokeMemberCertificateInput{
+		CertificateArn:   ptr.String("__CertificateArn__"),
+		RevocationReason: types.AcmRevocationReason("UNSPECIFIED"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RevokeMemberCertificate.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_RevokeMemberIssuedCertificate(t *testing.T) {
+	want := &RevokeMemberIssuedCertificateOutput{}
+	status, header, body, err := serdeRespReadSnapshot("RevokeMemberIssuedCertificate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.RevokeMemberIssuedCertificate(context.Background(), &RevokeMemberIssuedCertificateInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		CertificateSerial:       ptr.String("__CertificateSerial__"),
+		RevocationReason:        types.PrivateCaRevocationReason("UNSPECIFIED"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "RevokeMemberIssuedCertificate.response", err)
 	}
 }
 
@@ -1973,6 +2679,130 @@ func TestCheckResponseSnapshot_SearchCertificates(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_SearchInventory(t *testing.T) {
+	want := &SearchInventoryOutput{
+		Certificates: []types.InventoryCertificate{
+			{
+				Identifier:   ptr.String("__Identifier__"),
+				MaterialType: types.MaterialType("X509_CERTIFICATE"),
+				Validity: &types.ValidityWindow{
+					NotBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					NotAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				Identity: &types.InventoryCertificateIdentity{
+					Subject: ptr.String("__Subject__"),
+					Identifiers: []string{
+						"__Member__",
+						"__Member__",
+					},
+					HasAdditionalIdentifiers: ptr.Bool(true),
+				},
+				UsageCount: ptr.Int64(1),
+				FindingCounts: &types.FindingCounts{
+					Critical:      ptr.Int64(1),
+					High:          ptr.Int64(1),
+					Medium:        ptr.Int64(1),
+					Low:           ptr.Int64(1),
+					Informational: ptr.Int64(1),
+				},
+				X509Details: &types.InventoryX509Details{
+					Issuer:       ptr.String("__Issuer__"),
+					SerialNumber: ptr.String("__SerialNumber__"),
+					NotBefore:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					NotAfter:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					SubjectAlternativeNames: []string{
+						"__Member__",
+						"__Member__",
+					},
+					KeyAlgorithm:       types.InventoryKeyAlgorithm("RSA_1024"),
+					IssuanceType:       types.IssuanceType("AMAZON_ISSUED"),
+					SignatureAlgorithm: ptr.String("__SignatureAlgorithm__"),
+					KeySizeBits:        ptr.Int32(1),
+				},
+				HighestFindingSeverity: types.CertificateHealthSeverity("CRITICAL"),
+				RelatedResourceCount:   ptr.Int64(1),
+			},
+			{
+				Identifier:   ptr.String("__Identifier__"),
+				MaterialType: types.MaterialType("X509_CERTIFICATE"),
+				Validity: &types.ValidityWindow{
+					NotBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					NotAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				Identity: &types.InventoryCertificateIdentity{
+					Subject: ptr.String("__Subject__"),
+					Identifiers: []string{
+						"__Member__",
+						"__Member__",
+					},
+					HasAdditionalIdentifiers: ptr.Bool(true),
+				},
+				UsageCount: ptr.Int64(1),
+				FindingCounts: &types.FindingCounts{
+					Critical:      ptr.Int64(1),
+					High:          ptr.Int64(1),
+					Medium:        ptr.Int64(1),
+					Low:           ptr.Int64(1),
+					Informational: ptr.Int64(1),
+				},
+				X509Details: &types.InventoryX509Details{
+					Issuer:       ptr.String("__Issuer__"),
+					SerialNumber: ptr.String("__SerialNumber__"),
+					NotBefore:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					NotAfter:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					SubjectAlternativeNames: []string{
+						"__Member__",
+						"__Member__",
+					},
+					KeyAlgorithm:       types.InventoryKeyAlgorithm("RSA_1024"),
+					IssuanceType:       types.IssuanceType("AMAZON_ISSUED"),
+					SignatureAlgorithm: ptr.String("__SignatureAlgorithm__"),
+					KeySizeBits:        ptr.Int32(1),
+				},
+				HighestFindingSeverity: types.CertificateHealthSeverity("CRITICAL"),
+				RelatedResourceCount:   ptr.Int64(1),
+			},
+		},
+		NextToken:          ptr.String("__NextToken__"),
+		TotalCount:         ptr.Int64(1),
+		TotalCountRelation: types.TotalCountRelation("EXACT"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("SearchInventory.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.SearchInventory(context.Background(), &SearchInventoryInput{
+		Filter: &types.InventoryFilterStatementMemberAnd{
+			Value: []types.InventoryFilterStatement{
+				&types.InventoryFilterStatementMemberFilter{
+					Value: &types.InventoryFilterPredicateMemberIdentifier{
+						Value: "__InventoryFilterPredicateMemberIdentifier__",
+					},
+				},
+				&types.InventoryFilterStatementMemberFilter{
+					Value: &types.InventoryFilterPredicateMemberIdentifier{
+						Value: "__InventoryFilterPredicateMemberIdentifier__",
+					},
+				},
+			},
+		},
+		SortBy:     types.SortField("NOT_AFTER"),
+		SortOrder:  types.InventorySortOrder("ASCENDING"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "SearchInventory.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_TagResource(t *testing.T) {
 	want := &TagResourceOutput{}
 	status, header, body, err := serdeRespReadSnapshot("TagResource.response")
@@ -2114,6 +2944,70 @@ func TestCheckResponseSnapshot_UpdateCertificateOptions(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateCertificateOptions.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateMemberCertificateAuthority(t *testing.T) {
+	want := &UpdateMemberCertificateAuthorityOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UpdateMemberCertificateAuthority.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateMemberCertificateAuthority(context.Background(), &UpdateMemberCertificateAuthorityInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		Status:                  types.PrivateCaCertificateAuthorityStatus("CREATING"),
+		RevocationConfiguration: &types.PrivateCaRevocationConfiguration{
+			CrlConfiguration: &types.PrivateCaCrlConfiguration{
+				Enabled:          ptr.Bool(true),
+				ExpirationInDays: ptr.Int32(1),
+				CustomCname:      ptr.String("__CustomCname__"),
+				S3ObjectAcl:      types.PrivateCaS3ObjectAcl("PUBLIC_READ"),
+				CrlDistributionPointExtensionConfiguration: &types.PrivateCaCrlDistributionPointExtensionConfiguration{
+					OmitExtension: ptr.Bool(true),
+				},
+				CrlType:    types.PrivateCaCrlType("COMPLETE"),
+				CustomPath: ptr.String("__CustomPath__"),
+			},
+			OcspConfiguration: &types.PrivateCaOcspConfiguration{
+				Enabled:         ptr.Bool(true),
+				OcspCustomCname: ptr.String("__OcspCustomCname__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateMemberCertificateAuthority.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateMemberCertificateOptions(t *testing.T) {
+	want := &UpdateMemberCertificateOptionsOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UpdateMemberCertificateOptions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateMemberCertificateOptions(context.Background(), &UpdateMemberCertificateOptionsInput{
+		CertificateArn: ptr.String("__CertificateArn__"),
+		Options: &types.AcmCertificateOptions{
+			Export:           types.AcmCertificateExport("ENABLED"),
+			ValidationMethod: types.AcmValidationMethod("EMAIL"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateMemberCertificateOptions.response", err)
 	}
 }
 

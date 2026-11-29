@@ -2,6 +2,160 @@
 
 package types
 
+type AccountScopeMode string
+
+// Enum values for AccountScopeMode
+const (
+	// Collect from every account in the organization. AccountIds and
+	// OrganizationalUnitIds must be absent or empty.
+	AccountScopeModeAllAccounts AccountScopeMode = "ALL_ACCOUNTS"
+	// Collect only from the listed accounts and organizational units.
+	AccountScopeModeInclude AccountScopeMode = "INCLUDE"
+	// Collect from every account except the listed accounts and organizational units.
+	AccountScopeModeExclude AccountScopeMode = "EXCLUDE"
+)
+
+// Values returns all known values for AccountScopeMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AccountScopeMode) Values() []AccountScopeMode {
+	return []AccountScopeMode{
+		"ALL_ACCOUNTS",
+		"INCLUDE",
+		"EXCLUDE",
+	}
+}
+
+type AcmCertificateArnMatch string
+
+// Enum values for AcmCertificateArnMatch
+const (
+	// The certificate the ACM certificate holds now.
+	AcmCertificateArnMatchCurrent AcmCertificateArnMatch = "CURRENT"
+	// Every certificate the ACM certificate has held, including the current one and
+	// ones a renewal or reimport replaced.
+	AcmCertificateArnMatchAny AcmCertificateArnMatch = "ANY"
+)
+
+// Values returns all known values for AcmCertificateArnMatch. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcmCertificateArnMatch) Values() []AcmCertificateArnMatch {
+	return []AcmCertificateArnMatch{
+		"CURRENT",
+		"ANY",
+	}
+}
+
+type AcmCertificateExport string
+
+// Enum values for AcmCertificateExport
+const (
+	AcmCertificateExportEnabled  AcmCertificateExport = "ENABLED"
+	AcmCertificateExportDisabled AcmCertificateExport = "DISABLED"
+)
+
+// Values returns all known values for AcmCertificateExport. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcmCertificateExport) Values() []AcmCertificateExport {
+	return []AcmCertificateExport{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
+type AcmCertificateKeyPairOrigin string
+
+// Enum values for AcmCertificateKeyPairOrigin
+const (
+	AcmCertificateKeyPairOriginAwsManaged       AcmCertificateKeyPairOrigin = "AWS_MANAGED"
+	AcmCertificateKeyPairOriginAcme             AcmCertificateKeyPairOrigin = "ACME"
+	AcmCertificateKeyPairOriginCustomerProvided AcmCertificateKeyPairOrigin = "CUSTOMER_PROVIDED"
+)
+
+// Values returns all known values for AcmCertificateKeyPairOrigin. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcmCertificateKeyPairOrigin) Values() []AcmCertificateKeyPairOrigin {
+	return []AcmCertificateKeyPairOrigin{
+		"AWS_MANAGED",
+		"ACME",
+		"CUSTOMER_PROVIDED",
+	}
+}
+
+type AcmCertificateManagedBy string
+
+// Enum values for AcmCertificateManagedBy
+const (
+	AcmCertificateManagedByCloudfront AcmCertificateManagedBy = "CLOUDFRONT"
+)
+
+// Values returns all known values for AcmCertificateManagedBy. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcmCertificateManagedBy) Values() []AcmCertificateManagedBy {
+	return []AcmCertificateManagedBy{
+		"CLOUDFRONT",
+	}
+}
+
+type AcmCertificateStatus string
+
+// Enum values for AcmCertificateStatus
+const (
+	AcmCertificateStatusPendingValidation  AcmCertificateStatus = "PENDING_VALIDATION"
+	AcmCertificateStatusIssued             AcmCertificateStatus = "ISSUED"
+	AcmCertificateStatusInactive           AcmCertificateStatus = "INACTIVE"
+	AcmCertificateStatusExpired            AcmCertificateStatus = "EXPIRED"
+	AcmCertificateStatusValidationTimedOut AcmCertificateStatus = "VALIDATION_TIMED_OUT"
+	AcmCertificateStatusRevoked            AcmCertificateStatus = "REVOKED"
+	AcmCertificateStatusFailed             AcmCertificateStatus = "FAILED"
+)
+
+// Values returns all known values for AcmCertificateStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcmCertificateStatus) Values() []AcmCertificateStatus {
+	return []AcmCertificateStatus{
+		"PENDING_VALIDATION",
+		"ISSUED",
+		"INACTIVE",
+		"EXPIRED",
+		"VALIDATION_TIMED_OUT",
+		"REVOKED",
+		"FAILED",
+	}
+}
+
+type AcmCertificateType string
+
+// Enum values for AcmCertificateType
+const (
+	AcmCertificateTypeImported     AcmCertificateType = "IMPORTED"
+	AcmCertificateTypeAmazonIssued AcmCertificateType = "AMAZON_ISSUED"
+	AcmCertificateTypePrivate      AcmCertificateType = "PRIVATE"
+)
+
+// Values returns all known values for AcmCertificateType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcmCertificateType) Values() []AcmCertificateType {
+	return []AcmCertificateType{
+		"IMPORTED",
+		"AMAZON_ISSUED",
+		"PRIVATE",
+	}
+}
+
 type AcmeAccountStatus string
 
 // Enum values for AcmeAccountStatus
@@ -139,6 +293,271 @@ func (AcmeEndpointStatus) Values() []AcmeEndpointStatus {
 	}
 }
 
+type AcmFailureReason string
+
+// Enum values for AcmFailureReason
+const (
+	AcmFailureReasonNoAvailableContacts            AcmFailureReason = "NO_AVAILABLE_CONTACTS"
+	AcmFailureReasonAdditionalVerificationRequired AcmFailureReason = "ADDITIONAL_VERIFICATION_REQUIRED"
+	AcmFailureReasonDomainNotAllowed               AcmFailureReason = "DOMAIN_NOT_ALLOWED"
+	AcmFailureReasonInvalidPublicDomain            AcmFailureReason = "INVALID_PUBLIC_DOMAIN"
+	AcmFailureReasonDomainValidationDenied         AcmFailureReason = "DOMAIN_VALIDATION_DENIED"
+	AcmFailureReasonCaaError                       AcmFailureReason = "CAA_ERROR"
+	AcmFailureReasonPcaLimitExceeded               AcmFailureReason = "PCA_LIMIT_EXCEEDED"
+	AcmFailureReasonPcaInvalidArn                  AcmFailureReason = "PCA_INVALID_ARN"
+	AcmFailureReasonPcaInvalidState                AcmFailureReason = "PCA_INVALID_STATE"
+	AcmFailureReasonPcaRequestFailed               AcmFailureReason = "PCA_REQUEST_FAILED"
+	AcmFailureReasonPcaNameConstraintsValidation   AcmFailureReason = "PCA_NAME_CONSTRAINTS_VALIDATION"
+	AcmFailureReasonPcaResourceNotFound            AcmFailureReason = "PCA_RESOURCE_NOT_FOUND"
+	AcmFailureReasonPcaInvalidArgs                 AcmFailureReason = "PCA_INVALID_ARGS"
+	AcmFailureReasonPcaInvalidDuration             AcmFailureReason = "PCA_INVALID_DURATION"
+	AcmFailureReasonPcaAccessDenied                AcmFailureReason = "PCA_ACCESS_DENIED"
+	AcmFailureReasonSlrNotFound                    AcmFailureReason = "SLR_NOT_FOUND"
+	AcmFailureReasonOther                          AcmFailureReason = "OTHER"
+)
+
+// Values returns all known values for AcmFailureReason. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcmFailureReason) Values() []AcmFailureReason {
+	return []AcmFailureReason{
+		"NO_AVAILABLE_CONTACTS",
+		"ADDITIONAL_VERIFICATION_REQUIRED",
+		"DOMAIN_NOT_ALLOWED",
+		"INVALID_PUBLIC_DOMAIN",
+		"DOMAIN_VALIDATION_DENIED",
+		"CAA_ERROR",
+		"PCA_LIMIT_EXCEEDED",
+		"PCA_INVALID_ARN",
+		"PCA_INVALID_STATE",
+		"PCA_REQUEST_FAILED",
+		"PCA_NAME_CONSTRAINTS_VALIDATION",
+		"PCA_RESOURCE_NOT_FOUND",
+		"PCA_INVALID_ARGS",
+		"PCA_INVALID_DURATION",
+		"PCA_ACCESS_DENIED",
+		"SLR_NOT_FOUND",
+		"OTHER",
+	}
+}
+
+type AcmMetadataCertificateExport string
+
+// Enum values for AcmMetadataCertificateExport
+const (
+	AcmMetadataCertificateExportEnabled  AcmMetadataCertificateExport = "ENABLED"
+	AcmMetadataCertificateExportDisabled AcmMetadataCertificateExport = "DISABLED"
+)
+
+// Values returns all known values for AcmMetadataCertificateExport. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcmMetadataCertificateExport) Values() []AcmMetadataCertificateExport {
+	return []AcmMetadataCertificateExport{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
+type AcmMetadataRevocationReason string
+
+// Enum values for AcmMetadataRevocationReason
+const (
+	AcmMetadataRevocationReasonUnspecified          AcmMetadataRevocationReason = "UNSPECIFIED"
+	AcmMetadataRevocationReasonKeyCompromise        AcmMetadataRevocationReason = "KEY_COMPROMISE"
+	AcmMetadataRevocationReasonCaCompromise         AcmMetadataRevocationReason = "CA_COMPROMISE"
+	AcmMetadataRevocationReasonAffiliationChanged   AcmMetadataRevocationReason = "AFFILIATION_CHANGED"
+	AcmMetadataRevocationReasonSuperceded           AcmMetadataRevocationReason = "SUPERCEDED"
+	AcmMetadataRevocationReasonSuperseded           AcmMetadataRevocationReason = "SUPERSEDED"
+	AcmMetadataRevocationReasonCessationOfOperation AcmMetadataRevocationReason = "CESSATION_OF_OPERATION"
+	AcmMetadataRevocationReasonCertificateHold      AcmMetadataRevocationReason = "CERTIFICATE_HOLD"
+	AcmMetadataRevocationReasonRemoveFromCrl        AcmMetadataRevocationReason = "REMOVE_FROM_CRL"
+	AcmMetadataRevocationReasonPrivilegeWithdrawn   AcmMetadataRevocationReason = "PRIVILEGE_WITHDRAWN"
+	AcmMetadataRevocationReasonAACompromise         AcmMetadataRevocationReason = "A_A_COMPROMISE"
+)
+
+// Values returns all known values for AcmMetadataRevocationReason. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcmMetadataRevocationReason) Values() []AcmMetadataRevocationReason {
+	return []AcmMetadataRevocationReason{
+		"UNSPECIFIED",
+		"KEY_COMPROMISE",
+		"CA_COMPROMISE",
+		"AFFILIATION_CHANGED",
+		"SUPERCEDED",
+		"SUPERSEDED",
+		"CESSATION_OF_OPERATION",
+		"CERTIFICATE_HOLD",
+		"REMOVE_FROM_CRL",
+		"PRIVILEGE_WITHDRAWN",
+		"A_A_COMPROMISE",
+	}
+}
+
+type AcmMetadataValidationMethod string
+
+// Enum values for AcmMetadataValidationMethod
+const (
+	AcmMetadataValidationMethodEmail AcmMetadataValidationMethod = "EMAIL"
+	AcmMetadataValidationMethodDns   AcmMetadataValidationMethod = "DNS"
+	AcmMetadataValidationMethodHttp  AcmMetadataValidationMethod = "HTTP"
+)
+
+// Values returns all known values for AcmMetadataValidationMethod. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcmMetadataValidationMethod) Values() []AcmMetadataValidationMethod {
+	return []AcmMetadataValidationMethod{
+		"EMAIL",
+		"DNS",
+		"HTTP",
+	}
+}
+
+type AcmRenewalEligibility string
+
+// Enum values for AcmRenewalEligibility
+const (
+	AcmRenewalEligibilityEligible   AcmRenewalEligibility = "ELIGIBLE"
+	AcmRenewalEligibilityIneligible AcmRenewalEligibility = "INELIGIBLE"
+)
+
+// Values returns all known values for AcmRenewalEligibility. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcmRenewalEligibility) Values() []AcmRenewalEligibility {
+	return []AcmRenewalEligibility{
+		"ELIGIBLE",
+		"INELIGIBLE",
+	}
+}
+
+type AcmRenewalStatus string
+
+// Enum values for AcmRenewalStatus
+const (
+	AcmRenewalStatusPendingAutoRenewal AcmRenewalStatus = "PENDING_AUTO_RENEWAL"
+	AcmRenewalStatusPendingValidation  AcmRenewalStatus = "PENDING_VALIDATION"
+	AcmRenewalStatusSuccess            AcmRenewalStatus = "SUCCESS"
+	AcmRenewalStatusFailed             AcmRenewalStatus = "FAILED"
+)
+
+// Values returns all known values for AcmRenewalStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcmRenewalStatus) Values() []AcmRenewalStatus {
+	return []AcmRenewalStatus{
+		"PENDING_AUTO_RENEWAL",
+		"PENDING_VALIDATION",
+		"SUCCESS",
+		"FAILED",
+	}
+}
+
+type AcmRevocationReason string
+
+// Enum values for AcmRevocationReason
+const (
+	AcmRevocationReasonUnspecified          AcmRevocationReason = "UNSPECIFIED"
+	AcmRevocationReasonKeyCompromise        AcmRevocationReason = "KEY_COMPROMISE"
+	AcmRevocationReasonCaCompromise         AcmRevocationReason = "CA_COMPROMISE"
+	AcmRevocationReasonAffiliationChanged   AcmRevocationReason = "AFFILIATION_CHANGED"
+	AcmRevocationReasonSuperceded           AcmRevocationReason = "SUPERCEDED"
+	AcmRevocationReasonSuperseded           AcmRevocationReason = "SUPERSEDED"
+	AcmRevocationReasonCessationOfOperation AcmRevocationReason = "CESSATION_OF_OPERATION"
+	AcmRevocationReasonCertificateHold      AcmRevocationReason = "CERTIFICATE_HOLD"
+	AcmRevocationReasonRemoveFromCrl        AcmRevocationReason = "REMOVE_FROM_CRL"
+	AcmRevocationReasonPrivilegeWithdrawn   AcmRevocationReason = "PRIVILEGE_WITHDRAWN"
+	AcmRevocationReasonAACompromise         AcmRevocationReason = "A_A_COMPROMISE"
+)
+
+// Values returns all known values for AcmRevocationReason. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcmRevocationReason) Values() []AcmRevocationReason {
+	return []AcmRevocationReason{
+		"UNSPECIFIED",
+		"KEY_COMPROMISE",
+		"CA_COMPROMISE",
+		"AFFILIATION_CHANGED",
+		"SUPERCEDED",
+		"SUPERSEDED",
+		"CESSATION_OF_OPERATION",
+		"CERTIFICATE_HOLD",
+		"REMOVE_FROM_CRL",
+		"PRIVILEGE_WITHDRAWN",
+		"A_A_COMPROMISE",
+	}
+}
+
+type AcmUpdateStatus string
+
+// Enum values for AcmUpdateStatus
+const (
+	AcmUpdateStatusPendingDomainValidation AcmUpdateStatus = "PENDING_DOMAIN_VALIDATION"
+	AcmUpdateStatusSuccess                 AcmUpdateStatus = "SUCCESS"
+	AcmUpdateStatusFailed                  AcmUpdateStatus = "FAILED"
+)
+
+// Values returns all known values for AcmUpdateStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcmUpdateStatus) Values() []AcmUpdateStatus {
+	return []AcmUpdateStatus{
+		"PENDING_DOMAIN_VALIDATION",
+		"SUCCESS",
+		"FAILED",
+	}
+}
+
+type AcmUpdateType string
+
+// Enum values for AcmUpdateType
+const (
+	AcmUpdateTypeDomainValidationMethod AcmUpdateType = "DOMAIN_VALIDATION_METHOD"
+)
+
+// Values returns all known values for AcmUpdateType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcmUpdateType) Values() []AcmUpdateType {
+	return []AcmUpdateType{
+		"DOMAIN_VALIDATION_METHOD",
+	}
+}
+
+type AcmValidationMethod string
+
+// Enum values for AcmValidationMethod
+const (
+	AcmValidationMethodEmail AcmValidationMethod = "EMAIL"
+	AcmValidationMethodDns   AcmValidationMethod = "DNS"
+	AcmValidationMethodHttp  AcmValidationMethod = "HTTP"
+)
+
+// Values returns all known values for AcmValidationMethod. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AcmValidationMethod) Values() []AcmValidationMethod {
+	return []AcmValidationMethod{
+		"EMAIL",
+		"DNS",
+		"HTTP",
+	}
+}
+
 type CertificateExport string
 
 // Enum values for CertificateExport
@@ -155,6 +574,46 @@ func (CertificateExport) Values() []CertificateExport {
 	return []CertificateExport{
 		"ENABLED",
 		"DISABLED",
+	}
+}
+
+type CertificateHealthSeverity string
+
+// Enum values for CertificateHealthSeverity
+const (
+	// The highest open finding is critical.
+	CertificateHealthSeverityCritical CertificateHealthSeverity = "CRITICAL"
+	// The highest open finding is high.
+	CertificateHealthSeverityHigh CertificateHealthSeverity = "HIGH"
+	// The highest open finding is medium.
+	CertificateHealthSeverityMedium CertificateHealthSeverity = "MEDIUM"
+	// The highest open finding is low.
+	CertificateHealthSeverityLow CertificateHealthSeverity = "LOW"
+	// The only open findings are informational.
+	CertificateHealthSeverityInformational CertificateHealthSeverity = "INFORMATIONAL"
+	// Rules apply to the certificate and it has no open findings.
+	CertificateHealthSeverityHealthy CertificateHealthSeverity = "HEALTHY"
+	// Findings were evaluated and no rule applies to the certificate, for example
+	// because it is not current in any ACM certificate.
+	CertificateHealthSeverityNotApplicable CertificateHealthSeverity = "NOT_APPLICABLE"
+	// No evaluation has run for this certificate yet.
+	CertificateHealthSeverityNotEvaluated CertificateHealthSeverity = "NOT_EVALUATED"
+)
+
+// Values returns all known values for CertificateHealthSeverity. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CertificateHealthSeverity) Values() []CertificateHealthSeverity {
+	return []CertificateHealthSeverity{
+		"CRITICAL",
+		"HIGH",
+		"MEDIUM",
+		"LOW",
+		"INFORMATIONAL",
+		"HEALTHY",
+		"NOT_APPLICABLE",
+		"NOT_EVALUATED",
 	}
 }
 
@@ -304,6 +763,31 @@ func (ComparisonOperator) Values() []ComparisonOperator {
 	}
 }
 
+type DomainMatch string
+
+// Enum values for DomainMatch
+const (
+	// The name exactly.
+	DomainMatchEquals DomainMatch = "EQUALS"
+	// The name and every name under it.
+	DomainMatchInDomain DomainMatch = "IN_DOMAIN"
+	// Every name that contains the value anywhere. The value must be at least 3
+	// characters.
+	DomainMatchContains DomainMatch = "CONTAINS"
+)
+
+// Values returns all known values for DomainMatch. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DomainMatch) Values() []DomainMatch {
+	return []DomainMatch{
+		"EQUALS",
+		"IN_DOMAIN",
+		"CONTAINS",
+	}
+}
+
 type DomainScopeOption string
 
 // Enum values for DomainScopeOption
@@ -432,6 +916,510 @@ func (FailureReason) Values() []FailureReason {
 	}
 }
 
+type FindingReason string
+
+// Enum values for FindingReason
+const (
+	// Returned by NO_USAGE_EVIDENCE. The certificate is imported, issued through
+	// ACME, or exported, so it might be used outside ACM-integrated services, where
+	// the inventory cannot observe its usage.
+	FindingReasonUsageNotObservable FindingReason = "USAGE_NOT_OBSERVABLE"
+	// Returned by NO_USAGE_EVIDENCE. Every current certificate in the series is
+	// expired or revoked, and none is in use.
+	FindingReasonExpiredNotInUse FindingReason = "EXPIRED_NOT_IN_USE"
+	// Returned by NO_USAGE_EVIDENCE. The inventory can observe where the certificate
+	// is used, and no usage has been observed.
+	FindingReasonNotInUse FindingReason = "NOT_IN_USE"
+)
+
+// Values returns all known values for FindingReason. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FindingReason) Values() []FindingReason {
+	return []FindingReason{
+		"USAGE_NOT_OBSERVABLE",
+		"EXPIRED_NOT_IN_USE",
+		"NOT_IN_USE",
+	}
+}
+
+type FindingRuleId string
+
+// Enum values for FindingRuleId
+const (
+	// Every current certificate in the series is expired or revoked, and the series
+	// is in use. If at least one current certificate is valid and a resource uses an
+	// expired or revoked one, EXPIRED_CERTIFICATE_IN_USE is returned instead.
+	FindingRuleIdNoValidCertificate FindingRuleId = "NO_VALID_CERTIFICATE"
+	// ACM has not renewed the series, and the valid current certificate that expires
+	// first is past the point where renewal should have started.
+	FindingRuleIdAcmRenewalOverdue FindingRuleId = "ACM_RENEWAL_OVERDUE"
+	// ACM does not renew the series, because it was imported or issued through ACME,
+	// and the valid current certificate that expires first is within its expiry
+	// window. By default, the window is 45 days. For a certificate valid less than 141
+	// days, the window is a third of its validity, minus 2 days. For an ACME
+	// certificate, the window is at most 25 days. The rule does not apply to a
+	// certificate valid 51 days or less.
+	FindingRuleIdExpiringSoon FindingRuleId = "EXPIRING_SOON"
+	// No current certificate in the series has an observed usage.
+	FindingRuleIdNoUsageEvidence FindingRuleId = "NO_USAGE_EVIDENCE"
+	// A resource uses a current certificate in the series that is expired or revoked.
+	// At least one other current certificate in the series is valid. Move the resource
+	// to a valid certificate. If no current certificate in the series is valid,
+	// NO_VALID_CERTIFICATE is returned instead, so the two rules never apply to the
+	// same series.
+	FindingRuleIdExpiredCertificateInUse FindingRuleId = "EXPIRED_CERTIFICATE_IN_USE"
+)
+
+// Values returns all known values for FindingRuleId. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FindingRuleId) Values() []FindingRuleId {
+	return []FindingRuleId{
+		"NO_VALID_CERTIFICATE",
+		"ACM_RENEWAL_OVERDUE",
+		"EXPIRING_SOON",
+		"NO_USAGE_EVIDENCE",
+		"EXPIRED_CERTIFICATE_IN_USE",
+	}
+}
+
+type FindingSeverity string
+
+// Enum values for FindingSeverity
+const (
+	// Needs action now: the certificate is failing or about to fail.
+	FindingSeverityCritical FindingSeverity = "CRITICAL"
+	// Serious: the certificate fails soon unless someone acts.
+	FindingSeverityHigh FindingSeverity = "HIGH"
+	// Should be fixed: left alone, the problem can cause a failure later.
+	FindingSeverityMedium FindingSeverity = "MEDIUM"
+	// Minor: worth cleaning up.
+	FindingSeverityLow FindingSeverity = "LOW"
+	// Worth knowing; no action needed.
+	FindingSeverityInformational FindingSeverity = "INFORMATIONAL"
+)
+
+// Values returns all known values for FindingSeverity. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FindingSeverity) Values() []FindingSeverity {
+	return []FindingSeverity{
+		"CRITICAL",
+		"HIGH",
+		"MEDIUM",
+		"LOW",
+		"INFORMATIONAL",
+	}
+}
+
+type InventoryAggregate string
+
+// Enum values for InventoryAggregate
+const (
+	// Groups certificates by fixed expiry windows. Each window counts whole days from
+	// the result's UpdatedAt to NotAfter, rounded down. The windows are: expired, 0 to
+	// 7, 8 to 30, 31 to 60, 61 to 90, and 91 or more.
+	InventoryAggregateExpiryWindow InventoryAggregate = "EXPIRY_WINDOW"
+	// Groups certificates by X509Details.IssuanceType.
+	InventoryAggregateIssuanceType InventoryAggregate = "ISSUANCE_TYPE"
+	// Groups certificates by Region code.
+	InventoryAggregateRegion InventoryAggregate = "REGION"
+	// Groups certificates by usage presence. Value is "true" for certificates with at
+	// least one observed usage, and "false" for certificates with none.
+	InventoryAggregateInUse InventoryAggregate = "IN_USE"
+	// Groups certificates by X509Details.KeyAlgorithm. A key algorithm without its
+	// own InventoryKeyAlgorithm value counts under OTHER.
+	InventoryAggregateKeyAlgorithm InventoryAggregate = "KEY_ALGORITHM"
+	// Groups certificates by InventoryCertificate.HighestFindingSeverity. Each
+	// group's Value is the CertificateHealthSeverity value. The NOT_EVALUATED group
+	// counts the certificates whose findings have not been evaluated yet. This is
+	// CertificateCount minus the evaluated groups. Like every ranked group, it is
+	// omitted when its count is 0.
+	InventoryAggregateHighestFindingSeverity InventoryAggregate = "HIGHEST_FINDING_SEVERITY"
+)
+
+// Values returns all known values for InventoryAggregate. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InventoryAggregate) Values() []InventoryAggregate {
+	return []InventoryAggregate{
+		"EXPIRY_WINDOW",
+		"ISSUANCE_TYPE",
+		"REGION",
+		"IN_USE",
+		"KEY_ALGORITHM",
+		"HIGHEST_FINDING_SEVERITY",
+	}
+}
+
+type InventoryAggregateStatus string
+
+// Enum values for InventoryAggregateStatus
+const (
+	// The aggregate was computed, and Groups holds the result.
+	InventoryAggregateStatusComplete InventoryAggregateStatus = "COMPLETE"
+	// The precomputed data for this aggregate is not ready, so Groups and UpdatedAt
+	// are absent. For example, EXPIRY_WINDOW is FAILED before its counts are first
+	// computed, and when its latest computation is more than 48 hours old.
+	// HIGHEST_FINDING_SEVERITY with GroupBy is FAILED until the organization's
+	// per-type counts have first been computed. Other aggregates in the same response
+	// are not affected. Retry later.
+	InventoryAggregateStatusFailed InventoryAggregateStatus = "FAILED"
+)
+
+// Values returns all known values for InventoryAggregateStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InventoryAggregateStatus) Values() []InventoryAggregateStatus {
+	return []InventoryAggregateStatus{
+		"COMPLETE",
+		"FAILED",
+	}
+}
+
+type InventoryAssociationStatus string
+
+// Enum values for InventoryAssociationStatus
+const (
+	// The ACM certificate holds this certificate now.
+	InventoryAssociationStatusCurrent InventoryAssociationStatus = "CURRENT"
+	// A renewal or reimport replaced this certificate in the ACM certificate.
+	InventoryAssociationStatusReplaced InventoryAssociationStatus = "REPLACED"
+)
+
+// Values returns all known values for InventoryAssociationStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InventoryAssociationStatus) Values() []InventoryAssociationStatus {
+	return []InventoryAssociationStatus{
+		"CURRENT",
+		"REPLACED",
+	}
+}
+
+type InventoryCertificateType string
+
+// Enum values for InventoryCertificateType
+const (
+	// A publicly trusted certificate that ACM issued.
+	InventoryCertificateTypePublicTls InventoryCertificateType = "PUBLIC_TLS"
+	// A privately trusted certificate that ACM issued from AWS Private Certificate
+	// Authority (AWS Private CA).
+	InventoryCertificateTypePrivateTls InventoryCertificateType = "PRIVATE_TLS"
+	// A certificate that ACM issued and manages through Automatic Certificate
+	// Management Environment (ACME).
+	InventoryCertificateTypeAcme InventoryCertificateType = "ACME"
+	// A certificate imported into ACM.
+	InventoryCertificateTypeImported InventoryCertificateType = "IMPORTED"
+	// Any other certificate, such as one that AWS Private CA issued outside ACM, or
+	// one that is held in neither ACM nor AWS Private CA.
+	InventoryCertificateTypeOther InventoryCertificateType = "OTHER"
+)
+
+// Values returns all known values for InventoryCertificateType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InventoryCertificateType) Values() []InventoryCertificateType {
+	return []InventoryCertificateType{
+		"PUBLIC_TLS",
+		"PRIVATE_TLS",
+		"ACME",
+		"IMPORTED",
+		"OTHER",
+	}
+}
+
+type InventoryHighestFindingSeverityGroupBy string
+
+// Enum values for InventoryHighestFindingSeverityGroupBy
+const (
+	// Breaks the severity groups down by InventoryCertificateType.
+	InventoryHighestFindingSeverityGroupByCertificateType InventoryHighestFindingSeverityGroupBy = "CERTIFICATE_TYPE"
+)
+
+// Values returns all known values for InventoryHighestFindingSeverityGroupBy.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InventoryHighestFindingSeverityGroupBy) Values() []InventoryHighestFindingSeverityGroupBy {
+	return []InventoryHighestFindingSeverityGroupBy{
+		"CERTIFICATE_TYPE",
+	}
+}
+
+type InventoryKeyAlgorithm string
+
+// Enum values for InventoryKeyAlgorithm
+const (
+	// RSA with a 1024-bit key.
+	InventoryKeyAlgorithmRsa1024 InventoryKeyAlgorithm = "RSA_1024"
+	// RSA with a 2048-bit key.
+	InventoryKeyAlgorithmRsa2048 InventoryKeyAlgorithm = "RSA_2048"
+	// RSA with a 3072-bit key.
+	InventoryKeyAlgorithmRsa3072 InventoryKeyAlgorithm = "RSA_3072"
+	// RSA with a 4096-bit key.
+	InventoryKeyAlgorithmRsa4096 InventoryKeyAlgorithm = "RSA_4096"
+	// Elliptic curve P-256 (prime256v1).
+	InventoryKeyAlgorithmEcPrime256v1 InventoryKeyAlgorithm = "EC_prime256v1"
+	// Elliptic curve P-384 (secp384r1).
+	InventoryKeyAlgorithmEcSecp384r1 InventoryKeyAlgorithm = "EC_secp384r1"
+	// Elliptic curve P-521 (secp521r1).
+	InventoryKeyAlgorithmEcSecp521r1 InventoryKeyAlgorithm = "EC_secp521r1"
+	// EdDSA with the Ed25519 curve.
+	InventoryKeyAlgorithmEd25519 InventoryKeyAlgorithm = "ED25519"
+	// EdDSA with the Ed448 curve.
+	InventoryKeyAlgorithmEd448 InventoryKeyAlgorithm = "ED448"
+	// A key algorithm that has no value of its own in this list.
+	InventoryKeyAlgorithmOther InventoryKeyAlgorithm = "OTHER"
+)
+
+// Values returns all known values for InventoryKeyAlgorithm. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InventoryKeyAlgorithm) Values() []InventoryKeyAlgorithm {
+	return []InventoryKeyAlgorithm{
+		"RSA_1024",
+		"RSA_2048",
+		"RSA_3072",
+		"RSA_4096",
+		"EC_prime256v1",
+		"EC_secp384r1",
+		"EC_secp521r1",
+		"ED25519",
+		"ED448",
+		"OTHER",
+	}
+}
+
+type InventoryNotificationChannel string
+
+// Enum values for InventoryNotificationChannel
+const (
+	// An Amazon SNS topic.
+	InventoryNotificationChannelSns InventoryNotificationChannel = "SNS"
+)
+
+// Values returns all known values for InventoryNotificationChannel. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InventoryNotificationChannel) Values() []InventoryNotificationChannel {
+	return []InventoryNotificationChannel{
+		"SNS",
+	}
+}
+
+type InventoryNotificationDeliveryStatusCode string
+
+// Enum values for InventoryNotificationDeliveryStatusCode
+const (
+	// The topic has not been verified since the latest save with Enabled true.
+	// Nothing is delivered.
+	InventoryNotificationDeliveryStatusCodePendingVerification InventoryNotificationDeliveryStatusCode = "PENDING_VERIFICATION"
+	// The topic accepted a verification message. Notifications are delivered.
+	InventoryNotificationDeliveryStatusCodeVerified InventoryNotificationDeliveryStatusCode = "VERIFIED"
+	// The topic rejected the verification message, for example because its policy or
+	// key policy does not allow AWS Certificate Manager to publish. Nothing is
+	// delivered.
+	InventoryNotificationDeliveryStatusCodeVerificationFailed InventoryNotificationDeliveryStatusCode = "VERIFICATION_FAILED"
+	// The latest notification was delivered.
+	InventoryNotificationDeliveryStatusCodeDelivered InventoryNotificationDeliveryStatusCode = "DELIVERED"
+	// The latest notification could not be delivered. The configuration is kept.
+	InventoryNotificationDeliveryStatusCodeDeliveryFailed InventoryNotificationDeliveryStatusCode = "DELIVERY_FAILED"
+)
+
+// Values returns all known values for InventoryNotificationDeliveryStatusCode.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InventoryNotificationDeliveryStatusCode) Values() []InventoryNotificationDeliveryStatusCode {
+	return []InventoryNotificationDeliveryStatusCode{
+		"PENDING_VERIFICATION",
+		"VERIFIED",
+		"VERIFICATION_FAILED",
+		"DELIVERED",
+		"DELIVERY_FAILED",
+	}
+}
+
+type InventoryNotificationFrequency string
+
+// Enum values for InventoryNotificationFrequency
+const (
+	// One notification per certificate.
+	InventoryNotificationFrequencyOnce InventoryNotificationFrequency = "ONCE"
+	// One notification per certificate each day.
+	InventoryNotificationFrequencyDaily InventoryNotificationFrequency = "DAILY"
+	// One notification per certificate each week.
+	InventoryNotificationFrequencyWeekly InventoryNotificationFrequency = "WEEKLY"
+)
+
+// Values returns all known values for InventoryNotificationFrequency. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InventoryNotificationFrequency) Values() []InventoryNotificationFrequency {
+	return []InventoryNotificationFrequency{
+		"ONCE",
+		"DAILY",
+		"WEEKLY",
+	}
+}
+
+type InventorySortOrder string
+
+// Enum values for InventorySortOrder
+const (
+	// Smallest or earliest first.
+	InventorySortOrderAscending InventorySortOrder = "ASCENDING"
+	// Largest or latest first.
+	InventorySortOrderDescending InventorySortOrder = "DESCENDING"
+)
+
+// Values returns all known values for InventorySortOrder. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InventorySortOrder) Values() []InventorySortOrder {
+	return []InventorySortOrder{
+		"ASCENDING",
+		"DESCENDING",
+	}
+}
+
+type InventoryStatus string
+
+// Enum values for InventoryStatus
+const (
+	// Collection is on.
+	InventoryStatusEnabled InventoryStatus = "ENABLED"
+	// Collection is off, and the configuration is kept. If the organization has an
+	// ACM plan, a DISABLED request keeps collection on until the plan ends at the end
+	// of the billing period. Status stays ENABLED until then.
+	InventoryStatusDisabled InventoryStatus = "DISABLED"
+)
+
+// Values returns all known values for InventoryStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InventoryStatus) Values() []InventoryStatus {
+	return []InventoryStatus{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
+type InventoryTier string
+
+// Enum values for InventoryTier
+const (
+	// The Essentials plan.
+	InventoryTierEssentials InventoryTier = "ESSENTIALS"
+	// The Pro plan.
+	InventoryTierPro InventoryTier = "PRO"
+)
+
+// Values returns all known values for InventoryTier. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InventoryTier) Values() []InventoryTier {
+	return []InventoryTier{
+		"ESSENTIALS",
+		"PRO",
+	}
+}
+
+type InventoryTierStatus string
+
+// Enum values for InventoryTierStatus
+const (
+	// The plan was requested and is not yet in effect.
+	InventoryTierStatusPending InventoryTierStatus = "PENDING"
+	// The plan is in effect.
+	InventoryTierStatusActive InventoryTierStatus = "ACTIVE"
+)
+
+// Values returns all known values for InventoryTierStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InventoryTierStatus) Values() []InventoryTierStatus {
+	return []InventoryTierStatus{
+		"PENDING",
+		"ACTIVE",
+	}
+}
+
+type InventoryUsageStatus string
+
+// Enum values for InventoryUsageStatus
+const (
+	// Observed in use at least once.
+	InventoryUsageStatusInUse InventoryUsageStatus = "IN_USE"
+	// No observed usages.
+	InventoryUsageStatusNotInUse InventoryUsageStatus = "NOT_IN_USE"
+)
+
+// Values returns all known values for InventoryUsageStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InventoryUsageStatus) Values() []InventoryUsageStatus {
+	return []InventoryUsageStatus{
+		"IN_USE",
+		"NOT_IN_USE",
+	}
+}
+
+type IssuanceType string
+
+// Enum values for IssuanceType
+const (
+	// Issued by AWS Certificate Manager.
+	IssuanceTypeAmazonIssued IssuanceType = "AMAZON_ISSUED"
+	// Issued by AWS Certificate Manager (ACM) from a certificate authority in AWS
+	// Private Certificate Authority (AWS Private CA). ACM manages and renews it.
+	IssuanceTypePrivateCaIssued IssuanceType = "PRIVATE_CA_ISSUED"
+	// Issued elsewhere and imported into AWS Certificate Manager (ACM).
+	IssuanceTypeImported IssuanceType = "IMPORTED"
+	// Issued elsewhere and observed in use, without being held in AWS Certificate
+	// Manager (ACM).
+	IssuanceTypeExternal IssuanceType = "EXTERNAL"
+	// Issued by a certificate authority in AWS Private CA without ACM, such as
+	// through the AWS Private CA IssueCertificate operation. ACM does not manage or
+	// renew it.
+	IssuanceTypePrivateCaDirect IssuanceType = "PRIVATE_CA_DIRECT"
+)
+
+// Values returns all known values for IssuanceType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IssuanceType) Values() []IssuanceType {
+	return []IssuanceType{
+		"AMAZON_ISSUED",
+		"PRIVATE_CA_ISSUED",
+		"IMPORTED",
+		"EXTERNAL",
+		"PRIVATE_CA_DIRECT",
+	}
+}
+
 type KeyAlgorithm string
 
 // Enum values for KeyAlgorithm
@@ -498,6 +1486,45 @@ func (KeyUsageName) Values() []KeyUsageName {
 	}
 }
 
+type LifecycleManagementStatus string
+
+// Enum values for LifecycleManagementStatus
+const (
+	// Certificate actions are on.
+	LifecycleManagementStatusEnabled LifecycleManagementStatus = "ENABLED"
+	// Certificate actions are off.
+	LifecycleManagementStatusDisabled LifecycleManagementStatus = "DISABLED"
+)
+
+// Values returns all known values for LifecycleManagementStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LifecycleManagementStatus) Values() []LifecycleManagementStatus {
+	return []LifecycleManagementStatus{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
+type MaterialType string
+
+// Enum values for MaterialType
+const (
+	// An X.509 certificate.
+	MaterialTypeX509Certificate MaterialType = "X509_CERTIFICATE"
+)
+
+// Values returns all known values for MaterialType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MaterialType) Values() []MaterialType {
+	return []MaterialType{
+		"X509_CERTIFICATE",
+	}
+}
+
 type PrevalidationType string
 
 // Enum values for PrevalidationType
@@ -512,6 +1539,276 @@ const (
 func (PrevalidationType) Values() []PrevalidationType {
 	return []PrevalidationType{
 		"DNS_PREVALIDATION",
+	}
+}
+
+type PrivateCaCertificateAuthorityRelationship string
+
+// Enum values for PrivateCaCertificateAuthorityRelationship
+const (
+	// The certificate authority issued the certificate.
+	PrivateCaCertificateAuthorityRelationshipIssuedBy PrivateCaCertificateAuthorityRelationship = "ISSUED_BY"
+	// The certificate is the certificate authority's own certificate.
+	PrivateCaCertificateAuthorityRelationshipCaCertificate PrivateCaCertificateAuthorityRelationship = "CA_CERTIFICATE"
+)
+
+// Values returns all known values for PrivateCaCertificateAuthorityRelationship.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PrivateCaCertificateAuthorityRelationship) Values() []PrivateCaCertificateAuthorityRelationship {
+	return []PrivateCaCertificateAuthorityRelationship{
+		"ISSUED_BY",
+		"CA_CERTIFICATE",
+	}
+}
+
+type PrivateCaCertificateAuthorityStatus string
+
+// Enum values for PrivateCaCertificateAuthorityStatus
+const (
+	PrivateCaCertificateAuthorityStatusCreating           PrivateCaCertificateAuthorityStatus = "CREATING"
+	PrivateCaCertificateAuthorityStatusPendingCertificate PrivateCaCertificateAuthorityStatus = "PENDING_CERTIFICATE"
+	PrivateCaCertificateAuthorityStatusActive             PrivateCaCertificateAuthorityStatus = "ACTIVE"
+	PrivateCaCertificateAuthorityStatusDeleted            PrivateCaCertificateAuthorityStatus = "DELETED"
+	PrivateCaCertificateAuthorityStatusDisabled           PrivateCaCertificateAuthorityStatus = "DISABLED"
+	PrivateCaCertificateAuthorityStatusExpired            PrivateCaCertificateAuthorityStatus = "EXPIRED"
+	PrivateCaCertificateAuthorityStatusFailed             PrivateCaCertificateAuthorityStatus = "FAILED"
+)
+
+// Values returns all known values for PrivateCaCertificateAuthorityStatus. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PrivateCaCertificateAuthorityStatus) Values() []PrivateCaCertificateAuthorityStatus {
+	return []PrivateCaCertificateAuthorityStatus{
+		"CREATING",
+		"PENDING_CERTIFICATE",
+		"ACTIVE",
+		"DELETED",
+		"DISABLED",
+		"EXPIRED",
+		"FAILED",
+	}
+}
+
+type PrivateCaCertificateAuthorityType string
+
+// Enum values for PrivateCaCertificateAuthorityType
+const (
+	PrivateCaCertificateAuthorityTypeRoot        PrivateCaCertificateAuthorityType = "ROOT"
+	PrivateCaCertificateAuthorityTypeSubordinate PrivateCaCertificateAuthorityType = "SUBORDINATE"
+)
+
+// Values returns all known values for PrivateCaCertificateAuthorityType. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PrivateCaCertificateAuthorityType) Values() []PrivateCaCertificateAuthorityType {
+	return []PrivateCaCertificateAuthorityType{
+		"ROOT",
+		"SUBORDINATE",
+	}
+}
+
+type PrivateCaCertificateAuthorityUsageMode string
+
+// Enum values for PrivateCaCertificateAuthorityUsageMode
+const (
+	PrivateCaCertificateAuthorityUsageModeGeneralPurpose        PrivateCaCertificateAuthorityUsageMode = "GENERAL_PURPOSE"
+	PrivateCaCertificateAuthorityUsageModeShortLivedCertificate PrivateCaCertificateAuthorityUsageMode = "SHORT_LIVED_CERTIFICATE"
+)
+
+// Values returns all known values for PrivateCaCertificateAuthorityUsageMode.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PrivateCaCertificateAuthorityUsageMode) Values() []PrivateCaCertificateAuthorityUsageMode {
+	return []PrivateCaCertificateAuthorityUsageMode{
+		"GENERAL_PURPOSE",
+		"SHORT_LIVED_CERTIFICATE",
+	}
+}
+
+type PrivateCaCrlType string
+
+// Enum values for PrivateCaCrlType
+const (
+	PrivateCaCrlTypeComplete    PrivateCaCrlType = "COMPLETE"
+	PrivateCaCrlTypePartitioned PrivateCaCrlType = "PARTITIONED"
+)
+
+// Values returns all known values for PrivateCaCrlType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PrivateCaCrlType) Values() []PrivateCaCrlType {
+	return []PrivateCaCrlType{
+		"COMPLETE",
+		"PARTITIONED",
+	}
+}
+
+type PrivateCaKeyStorageSecurityStandard string
+
+// Enum values for PrivateCaKeyStorageSecurityStandard
+const (
+	PrivateCaKeyStorageSecurityStandardFips1402Level2OrHigher PrivateCaKeyStorageSecurityStandard = "FIPS_140_2_LEVEL_2_OR_HIGHER"
+	PrivateCaKeyStorageSecurityStandardFips1402Level3OrHigher PrivateCaKeyStorageSecurityStandard = "FIPS_140_2_LEVEL_3_OR_HIGHER"
+	PrivateCaKeyStorageSecurityStandardCcpcLevel1OrHigher     PrivateCaKeyStorageSecurityStandard = "CCPC_LEVEL_1_OR_HIGHER"
+)
+
+// Values returns all known values for PrivateCaKeyStorageSecurityStandard. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PrivateCaKeyStorageSecurityStandard) Values() []PrivateCaKeyStorageSecurityStandard {
+	return []PrivateCaKeyStorageSecurityStandard{
+		"FIPS_140_2_LEVEL_2_OR_HIGHER",
+		"FIPS_140_2_LEVEL_3_OR_HIGHER",
+		"CCPC_LEVEL_1_OR_HIGHER",
+	}
+}
+
+type PrivateCaMetadataCertificateAuthorityStatus string
+
+// Enum values for PrivateCaMetadataCertificateAuthorityStatus
+const (
+	PrivateCaMetadataCertificateAuthorityStatusCreating           PrivateCaMetadataCertificateAuthorityStatus = "CREATING"
+	PrivateCaMetadataCertificateAuthorityStatusPendingCertificate PrivateCaMetadataCertificateAuthorityStatus = "PENDING_CERTIFICATE"
+	PrivateCaMetadataCertificateAuthorityStatusActive             PrivateCaMetadataCertificateAuthorityStatus = "ACTIVE"
+	PrivateCaMetadataCertificateAuthorityStatusDeleted            PrivateCaMetadataCertificateAuthorityStatus = "DELETED"
+	PrivateCaMetadataCertificateAuthorityStatusDisabled           PrivateCaMetadataCertificateAuthorityStatus = "DISABLED"
+	PrivateCaMetadataCertificateAuthorityStatusExpired            PrivateCaMetadataCertificateAuthorityStatus = "EXPIRED"
+	PrivateCaMetadataCertificateAuthorityStatusFailed             PrivateCaMetadataCertificateAuthorityStatus = "FAILED"
+)
+
+// Values returns all known values for
+// PrivateCaMetadataCertificateAuthorityStatus. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PrivateCaMetadataCertificateAuthorityStatus) Values() []PrivateCaMetadataCertificateAuthorityStatus {
+	return []PrivateCaMetadataCertificateAuthorityStatus{
+		"CREATING",
+		"PENDING_CERTIFICATE",
+		"ACTIVE",
+		"DELETED",
+		"DISABLED",
+		"EXPIRED",
+		"FAILED",
+	}
+}
+
+type PrivateCaRevocationReason string
+
+// Enum values for PrivateCaRevocationReason
+const (
+	PrivateCaRevocationReasonUnspecified                    PrivateCaRevocationReason = "UNSPECIFIED"
+	PrivateCaRevocationReasonKeyCompromise                  PrivateCaRevocationReason = "KEY_COMPROMISE"
+	PrivateCaRevocationReasonCertificateAuthorityCompromise PrivateCaRevocationReason = "CERTIFICATE_AUTHORITY_COMPROMISE"
+	PrivateCaRevocationReasonAffiliationChanged             PrivateCaRevocationReason = "AFFILIATION_CHANGED"
+	PrivateCaRevocationReasonSuperseded                     PrivateCaRevocationReason = "SUPERSEDED"
+	PrivateCaRevocationReasonCessationOfOperation           PrivateCaRevocationReason = "CESSATION_OF_OPERATION"
+	PrivateCaRevocationReasonPrivilegeWithdrawn             PrivateCaRevocationReason = "PRIVILEGE_WITHDRAWN"
+	PrivateCaRevocationReasonAACompromise                   PrivateCaRevocationReason = "A_A_COMPROMISE"
+)
+
+// Values returns all known values for PrivateCaRevocationReason. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PrivateCaRevocationReason) Values() []PrivateCaRevocationReason {
+	return []PrivateCaRevocationReason{
+		"UNSPECIFIED",
+		"KEY_COMPROMISE",
+		"CERTIFICATE_AUTHORITY_COMPROMISE",
+		"AFFILIATION_CHANGED",
+		"SUPERSEDED",
+		"CESSATION_OF_OPERATION",
+		"PRIVILEGE_WITHDRAWN",
+		"A_A_COMPROMISE",
+	}
+}
+
+type PrivateCaS3ObjectAcl string
+
+// Enum values for PrivateCaS3ObjectAcl
+const (
+	PrivateCaS3ObjectAclPublicRead             PrivateCaS3ObjectAcl = "PUBLIC_READ"
+	PrivateCaS3ObjectAclBucketOwnerFullControl PrivateCaS3ObjectAcl = "BUCKET_OWNER_FULL_CONTROL"
+)
+
+// Values returns all known values for PrivateCaS3ObjectAcl. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PrivateCaS3ObjectAcl) Values() []PrivateCaS3ObjectAcl {
+	return []PrivateCaS3ObjectAcl{
+		"PUBLIC_READ",
+		"BUCKET_OWNER_FULL_CONTROL",
+	}
+}
+
+type ProvisioningStatus string
+
+// Enum values for ProvisioningStatus
+const (
+	// The feature is being set up in the organization's accounts.
+	ProvisioningStatusEnabling ProvisioningStatus = "ENABLING"
+	// The feature is set up in every account in scope.
+	ProvisioningStatusEnabled ProvisioningStatus = "ENABLED"
+	// The feature is being removed from the organization's accounts.
+	ProvisioningStatusDisabling ProvisioningStatus = "DISABLING"
+	// The feature is not set up.
+	ProvisioningStatusDisabled ProvisioningStatus = "DISABLED"
+	// Setup or removal stopped. ProvisioningStatusReason says why.
+	ProvisioningStatusFailed ProvisioningStatus = "FAILED"
+)
+
+// Values returns all known values for ProvisioningStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ProvisioningStatus) Values() []ProvisioningStatus {
+	return []ProvisioningStatus{
+		"ENABLING",
+		"ENABLED",
+		"DISABLING",
+		"DISABLED",
+		"FAILED",
+	}
+}
+
+type ProvisioningStatusReasonCode string
+
+// Enum values for ProvisioningStatusReasonCode
+const (
+	// AWS Organizations trusted access for AWS Certificate Manager is turned off.
+	ProvisioningStatusReasonCodeTrustedAccessDisabled ProvisioningStatusReasonCode = "TRUSTED_ACCESS_DISABLED"
+	// Setup or removal stopped for a reason that has no code of its own. The message
+	// describes the cause. For example, a requested opt-in Region is not enabled in
+	// the management account or the delegated administrator account. The message then
+	// names that account and each Region that is not enabled. After the account
+	// enables those Regions, call PutInventoryConfiguration again with Status ENABLED
+	// to retry setup.
+	ProvisioningStatusReasonCodeInternalFailure ProvisioningStatusReasonCode = "INTERNAL_FAILURE"
+)
+
+// Values returns all known values for ProvisioningStatusReasonCode. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ProvisioningStatusReasonCode) Values() []ProvisioningStatusReasonCode {
+	return []ProvisioningStatusReasonCode{
+		"TRUSTED_ACCESS_DISABLED",
+		"INTERNAL_FAILURE",
 	}
 }
 
@@ -550,6 +1847,54 @@ const (
 func (RecordType) Values() []RecordType {
 	return []RecordType{
 		"CNAME",
+	}
+}
+
+type RegionalScopeMode string
+
+// Enum values for RegionalScopeMode
+const (
+	// Collect from every Region. Regions must be absent.
+	RegionalScopeModeAllRegions RegionalScopeMode = "ALL_REGIONS"
+	// Collect only from the listed Regions.
+	RegionalScopeModeInclude RegionalScopeMode = "INCLUDE"
+	// Collect from every Region except the listed ones.
+	RegionalScopeModeExclude RegionalScopeMode = "EXCLUDE"
+)
+
+// Values returns all known values for RegionalScopeMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RegionalScopeMode) Values() []RegionalScopeMode {
+	return []RegionalScopeMode{
+		"ALL_REGIONS",
+		"INCLUDE",
+		"EXCLUDE",
+	}
+}
+
+type RelatedResourceType string
+
+// Enum values for RelatedResourceType
+const (
+	// A certificate in AWS Certificate Manager (ACM).
+	RelatedResourceTypeAcmCertificate RelatedResourceType = "ACM_CERTIFICATE"
+	// A certificate that AWS Private CA issued.
+	RelatedResourceTypePcaCertificate RelatedResourceType = "PCA_CERTIFICATE"
+	// A certificate authority in AWS Private CA.
+	RelatedResourceTypePcaCertificateAuthority RelatedResourceType = "PCA_CERTIFICATE_AUTHORITY"
+)
+
+// Values returns all known values for RelatedResourceType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RelatedResourceType) Values() []RelatedResourceType {
+	return []RelatedResourceType{
+		"ACM_CERTIFICATE",
+		"PCA_CERTIFICATE",
+		"PCA_CERTIFICATE_AUTHORITY",
 	}
 }
 
@@ -744,6 +2089,40 @@ func (SortBy) Values() []SortBy {
 	}
 }
 
+type SortField string
+
+// Enum values for SortField
+const (
+	// The end of the validity period.
+	SortFieldNotAfter SortField = "NOT_AFTER"
+	// The start of the validity period.
+	SortFieldNotBefore SortField = "NOT_BEFORE"
+	// The number of observed usages.
+	SortFieldUsageCount SortField = "USAGE_COUNT"
+	// The subject distinguished name, compared character by character as stored.
+	// Certificates without a subject sort last.
+	SortFieldSubject SortField = "SUBJECT"
+	// HighestFindingSeverity, in severity order. Descending order is CRITICAL, HIGH,
+	// MEDIUM, LOW, INFORMATIONAL, HEALTHY, NOT_APPLICABLE, then NOT_EVALUATED.
+	// Ascending order is the reverse. NOT_EVALUATED ranks below every evaluated
+	// severity, so it sorts last when descending and first when ascending.
+	SortFieldHighestFindingSeverity SortField = "HIGHEST_FINDING_SEVERITY"
+)
+
+// Values returns all known values for SortField. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SortField) Values() []SortField {
+	return []SortField{
+		"NOT_AFTER",
+		"NOT_BEFORE",
+		"USAGE_COUNT",
+		"SUBJECT",
+		"HIGHEST_FINDING_SEVERITY",
+	}
+}
+
 type SortOrder string
 
 // Enum values for SortOrder
@@ -784,6 +2163,27 @@ func (TimeType) Values() []TimeType {
 	}
 }
 
+type TotalCountRelation string
+
+// Enum values for TotalCountRelation
+const (
+	// The count is exact.
+	TotalCountRelationExact TotalCountRelation = "EXACT"
+	// The count is a lower bound: at least this many match.
+	TotalCountRelationAtLeast TotalCountRelation = "AT_LEAST"
+)
+
+// Values returns all known values for TotalCountRelation. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (TotalCountRelation) Values() []TotalCountRelation {
+	return []TotalCountRelation{
+		"EXACT",
+		"AT_LEAST",
+	}
+}
+
 type UpdateStatus string
 
 // Enum values for UpdateStatus
@@ -819,6 +2219,27 @@ const (
 func (UpdateType) Values() []UpdateType {
 	return []UpdateType{
 		"DOMAIN_VALIDATION_METHOD",
+	}
+}
+
+type UsageTargetResourceType string
+
+// Enum values for UsageTargetResourceType
+const (
+	// A host, named by its host name.
+	UsageTargetResourceTypeHost UsageTargetResourceType = "HOST"
+	// A Kubernetes pod in an Amazon EKS cluster. Value is namespace/pod-name/pod-UID.
+	UsageTargetResourceTypeEksPod UsageTargetResourceType = "EKS_POD"
+)
+
+// Values returns all known values for UsageTargetResourceType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (UsageTargetResourceType) Values() []UsageTargetResourceType {
+	return []UsageTargetResourceType{
+		"HOST",
+		"EKS_POD",
 	}
 }
 

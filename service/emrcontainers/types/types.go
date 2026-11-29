@@ -2208,6 +2208,9 @@ type VirtualCluster struct {
 	// The date and time when the virtual cluster is created.
 	CreatedAt *time.Time
 
+	// The reason for the virtual cluster to be in its current state.
+	FailureReason FailureReason
+
 	// The ID of the virtual cluster.
 	Id *string
 
@@ -2228,8 +2231,31 @@ type VirtualCluster struct {
 	// Specifies whether the virtual cluster has session support enabled.
 	SessionEnabled *bool
 
-	// The state of the virtual cluster.
+	// The state of the virtual cluster. Virtual clusters that are created
+	// asynchronously start in SUBMITTED and move through BOOTSTRAPPING to RUNNING .
+	// Valid values:
+	//
+	//   - SUBMITTED - The service accepted the request to create the virtual cluster,
+	//   and creation hasn't started yet.
+	//
+	//   - BOOTSTRAPPING - The service is provisioning the virtual cluster.
+	//
+	//   - RUNNING - The virtual cluster is ready.
+	//
+	//   - TERMINATING - The virtual cluster is being deleted, or is being cleaned up
+	//   after its creation failed.
+	//
+	//   - TERMINATED - The virtual cluster is deleted. This is a terminal state.
+	//
+	//   - TERMINATED_WITH_ERRORS - The virtual cluster terminated with errors. This is
+	//   a terminal state. For the cause, see stateDetails and failureReason .
+	//
+	//   - ARRESTED - The virtual cluster can't be used, and action is required before
+	//   it can return to service.
 	State VirtualClusterState
+
+	// The details about the current state of the virtual cluster.
+	StateDetails *string
 
 	// The assigned tags of the virtual cluster.
 	Tags map[string]string
@@ -2254,6 +2280,9 @@ func (v *VirtualCluster) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.VirtualCluster_createdAt, *v.CreatedAt)
+	}
+	if v.FailureReason != "" {
+		s.WriteString(schemas.VirtualCluster_failureReason, string(v.FailureReason))
 	}
 	if v.Id != nil {
 		s.WriteString(schemas.VirtualCluster_id, *v.Id)
@@ -2280,6 +2309,9 @@ func (v *VirtualCluster) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.State != "" {
 		s.WriteString(schemas.VirtualCluster_state, string(v.State))
 	}
+	if v.StateDetails != nil {
+		s.WriteString(schemas.VirtualCluster_stateDetails, *v.StateDetails)
+	}
 	if v.Tags != nil {
 		serializeTagMap(s, schemas.VirtualCluster_tags, v.Tags)
 	}
@@ -2296,6 +2328,13 @@ func (v *VirtualCluster) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.VirtualCluster_createdAt:
 			v.CreatedAt = new(time.Time)
 			return d.ReadTime(schemas.VirtualCluster_createdAt, v.CreatedAt)
+		case schemas.VirtualCluster_failureReason:
+			var ev string
+			if err := d.ReadString(schemas.VirtualCluster_failureReason, &ev); err != nil {
+				return err
+			}
+			v.FailureReason = FailureReason(ev)
+			return nil
 		case schemas.VirtualCluster_id:
 			v.Id = new(string)
 			return d.ReadString(schemas.VirtualCluster_id, v.Id)
@@ -2321,6 +2360,9 @@ func (v *VirtualCluster) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.State = VirtualClusterState(ev)
 			return nil
+		case schemas.VirtualCluster_stateDetails:
+			v.StateDetails = new(string)
+			return d.ReadString(schemas.VirtualCluster_stateDetails, v.StateDetails)
 		case schemas.VirtualCluster_tags:
 			return deserializeTagMap(d, schemas.VirtualCluster_tags, &v.Tags)
 		}

@@ -60,12 +60,15 @@ type UpdateAlertInput struct {
 	// The ID of the access profile associated with the alert.
 	ProfileId *string
 
-	// The rule that defines how the alert is evaluated. Omit to leave unchanged. Each
-	// sub-block is replaced whole when present: {@code query}, {@code condition},
-	// {@code evaluation} and {@code noData} are applied only when supplied, and within
-	// a supplied block an omitted optional member is cleared to unset (null/absent)
-	// rather than preserved from the stored alert or defaulted. See {@link
-	// AlertCondition} and {@link AlertEvaluation}.
+	// The rule that defines how the alert is evaluated. Omit to leave unchanged. For
+	// a telemetryRule, each of {@code query}, {@code condition}, {@code evaluation}
+	// and {@code noData} is replaced whole when present. For an sloRule, each of
+	// {@code sloId}, {@code condition}, {@code evaluation} and {@code noData} is
+	// applied only when supplied; omitted members keep their stored value, and a
+	// supplied block is replaced whole. Within any supplied block, an omitted optional
+	// member is cleared to unset (null/absent), not preserved from the stored alert or
+	// defaulted. The rule kind cannot change: supplying a sloRule for a telemetry
+	// alert, or a telemetryRule for an SLO alert, is a validation error.
 	Rule types.Rule
 
 	noSmithyDocumentSerde

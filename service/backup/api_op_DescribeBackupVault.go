@@ -59,6 +59,10 @@ func (v *DescribeBackupVaultInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type DescribeBackupVaultOutput struct {
 
+	// The Amazon Resource Name (ARN) of the backup appliance that the local backup
+	// vault is associated with. This value is returned only for local backup vaults.
+	ApplianceArn *string
+
 	// An Amazon Resource Name (ARN) that uniquely identifies a backup vault; for
 	// example, arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault .
 	BackupVaultArn *string
@@ -173,6 +177,9 @@ func (v *DescribeBackupVaultOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *DescribeBackupVaultOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplianceArn != nil {
+		s.WriteString(schemas.DescribeBackupVaultOutput_ApplianceArn, *v.ApplianceArn)
+	}
 	if v.BackupVaultArn != nil {
 		s.WriteString(schemas.DescribeBackupVaultOutput_BackupVaultArn, *v.BackupVaultArn)
 	}
@@ -230,6 +237,9 @@ func (v *DescribeBackupVaultOutput) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *DescribeBackupVaultOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribeBackupVaultOutput, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.DescribeBackupVaultOutput_ApplianceArn:
+			v.ApplianceArn = new(string)
+			return d.ReadString(schemas.DescribeBackupVaultOutput_ApplianceArn, v.ApplianceArn)
 		case schemas.DescribeBackupVaultOutput_BackupVaultArn:
 			v.BackupVaultArn = new(string)
 			return d.ReadString(schemas.DescribeBackupVaultOutput_BackupVaultArn, v.BackupVaultArn)

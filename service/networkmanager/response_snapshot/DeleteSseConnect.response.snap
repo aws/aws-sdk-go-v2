@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"SseConnect":{"AttachmentRegions":[{"RegionName":"__RegionName__"},{"RegionName":"__RegionName__"}],"CreatedAt":946684800,"Description":"__Description__","PartnerLinkStatus":"PENDING","SseConnectArn":"__SseConnectArn__","SseConnectId":"__SseConnectId__","SseRegions":[{"PeerHealthStatus":"HEALTHY","RegionName":"__RegionName__"},{"PeerHealthStatus":"HEALTHY","RegionName":"__RegionName__"}],"SseVendor":"__SseVendor__","State":"CREATING","Tags":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}],"UpdatedAt":946684800}}

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"ApplianceArn":"__ApplianceArn__","NodeArn":"__NodeArn__","NodeManagementStatus":"PENDING_VERIFICATION"}

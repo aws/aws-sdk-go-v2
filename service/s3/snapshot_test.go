@@ -458,6 +458,18 @@ func TestCheckSnapshot_GetBucketCors(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetBucketDefaultStorageClass(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBucketDefaultStorageClass(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetBucketDefaultStorageClass")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetBucketEncryption(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetBucketEncryption(context.Background(), nil, func(o *Options) {
@@ -782,6 +794,18 @@ func TestCheckSnapshot_GetObjectTorrent(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetPart(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPart(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetPart")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetPublicAccessBlock(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetPublicAccessBlock(context.Background(), nil, func(o *Options) {
@@ -1015,6 +1039,18 @@ func TestCheckSnapshot_PutBucketCors(t *testing.T) {
 	_, err := svc.PutBucketCors(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "PutBucketCors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutBucketDefaultStorageClass(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutBucketDefaultStorageClass(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutBucketDefaultStorageClass")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1801,6 +1837,18 @@ func TestUpdateSnapshot_GetBucketCors(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetBucketDefaultStorageClass(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetBucketDefaultStorageClass(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetBucketDefaultStorageClass")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetBucketEncryption(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetBucketEncryption(context.Background(), nil, func(o *Options) {
@@ -2125,6 +2173,18 @@ func TestUpdateSnapshot_GetObjectTorrent(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetPart(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPart(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetPart")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetPublicAccessBlock(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetPublicAccessBlock(context.Background(), nil, func(o *Options) {
@@ -2358,6 +2418,18 @@ func TestUpdateSnapshot_PutBucketCors(t *testing.T) {
 	_, err := svc.PutBucketCors(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "PutBucketCors")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutBucketDefaultStorageClass(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutBucketDefaultStorageClass(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutBucketDefaultStorageClass")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

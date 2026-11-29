@@ -13,6 +13,16 @@ var AcceptAccountLinkInvitation = smithy.NewSchema(smithy.ShapeID{
 	Name:      "AcceptAccountLinkInvitation",
 }, smithy.ShapeTypeOperation, 0)
 
+var AssociateAccountModels = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateAccountModels",
+}, smithy.ShapeTypeOperation, 0)
+
+var AssociateAgentEnforcedPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateAgentEnforcedPolicy",
+}, smithy.ShapeTypeOperation, 0)
+
 var AssociateConnectionAlias = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "AssociateConnectionAlias",
@@ -23,14 +33,69 @@ var AssociateIpGroups = smithy.NewSchema(smithy.ShapeID{
 	Name:      "AssociateIpGroups",
 }, smithy.ShapeTypeOperation, 0)
 
+var AssociateWorkspaceAgenticConnectors = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateWorkspaceAgenticConnectors",
+}, smithy.ShapeTypeOperation, 0)
+
+var AssociateWorkspaceAgenticContexts = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateWorkspaceAgenticContexts",
+}, smithy.ShapeTypeOperation, 0)
+
 var AssociateWorkspaceApplication = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "AssociateWorkspaceApplication",
 }, smithy.ShapeTypeOperation, 0)
 
+var AssociateWorkspaceEnforcedPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateWorkspaceEnforcedPolicy",
+}, smithy.ShapeTypeOperation, 0)
+
+var AssociateWorkspaceModels = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateWorkspaceModels",
+}, smithy.ShapeTypeOperation, 0)
+
 var AuthorizeIpRules = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "AuthorizeIpRules",
+}, smithy.ShapeTypeOperation, 0)
+
+var BatchGetAgentEnforcedPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetAgentEnforcedPolicy",
+}, smithy.ShapeTypeOperation, 0)
+
+var BatchGetAgenticConnector = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetAgenticConnector",
+}, smithy.ShapeTypeOperation, 0)
+
+var BatchGetAgenticContextMetadata = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetAgenticContextMetadata",
+}, smithy.ShapeTypeOperation, 0)
+
+var BatchGetAgenticPersonaConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetAgenticPersonaConfiguration",
+}, smithy.ShapeTypeOperation, 0)
+
+var BatchGetAgentRuntime = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetAgentRuntime",
+}, smithy.ShapeTypeOperation, 0)
+
+var BatchGetModel = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetModel",
+}, smithy.ShapeTypeOperation, 0)
+
+var BatchGetWorkspaceEnforcedPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetWorkspaceEnforcedPolicy",
 }, smithy.ShapeTypeOperation, 0)
 
 var CopyWorkspaceImage = smithy.NewSchema(smithy.ShapeID{
@@ -41,6 +106,21 @@ var CopyWorkspaceImage = smithy.NewSchema(smithy.ShapeID{
 var CreateAccountLinkInvitation = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "CreateAccountLinkInvitation",
+}, smithy.ShapeTypeOperation, 0)
+
+var CreateAgentEnforcedPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "CreateAgentEnforcedPolicy",
+}, smithy.ShapeTypeOperation, 0)
+
+var CreateAgenticContext = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "CreateAgenticContext",
+}, smithy.ShapeTypeOperation, 0)
+
+var CreateAgenticPersonaConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "CreateAgenticPersonaConfiguration",
 }, smithy.ShapeTypeOperation, 0)
 
 var CreateConnectClientAddIn = smithy.NewSchema(smithy.ShapeID{
@@ -78,6 +158,11 @@ var CreateWorkspaceBundle = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CreateWorkspaceBundle",
 }, smithy.ShapeTypeOperation, 0)
 
+var CreateWorkspaceEnforcedPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "CreateWorkspaceEnforcedPolicy",
+}, smithy.ShapeTypeOperation, 0)
+
 var CreateWorkspaceImage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "CreateWorkspaceImage",
@@ -96,6 +181,21 @@ var CreateWorkspacesPool = smithy.NewSchema(smithy.ShapeID{
 var DeleteAccountLinkInvitation = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "DeleteAccountLinkInvitation",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteAgentEnforcedPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DeleteAgentEnforcedPolicy",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteAgenticContext = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DeleteAgenticContext",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteAgenticPersonaConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DeleteAgenticPersonaConfiguration",
 }, smithy.ShapeTypeOperation, 0)
 
 var DeleteClientBranding = smithy.NewSchema(smithy.ShapeID{
@@ -126,6 +226,11 @@ var DeleteTags = smithy.NewSchema(smithy.ShapeID{
 var DeleteWorkspaceBundle = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "DeleteWorkspaceBundle",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteWorkspaceEnforcedPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DeleteWorkspaceEnforcedPolicy",
 }, smithy.ShapeTypeOperation, 0)
 
 var DeleteWorkspaceImage = smithy.NewSchema(smithy.ShapeID{
@@ -263,6 +368,11 @@ var DescribeWorkspacesPoolSessions = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DescribeWorkspacesPoolSessions",
 }, smithy.ShapeTypeOperation, 0)
 
+var DisassociateAccountModels = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DisassociateAccountModels",
+}, smithy.ShapeTypeOperation, 0)
+
 var DisassociateConnectionAlias = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "DisassociateConnectionAlias",
@@ -273,14 +383,44 @@ var DisassociateIpGroups = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DisassociateIpGroups",
 }, smithy.ShapeTypeOperation, 0)
 
+var DisassociateWorkspaceAgenticConnectors = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DisassociateWorkspaceAgenticConnectors",
+}, smithy.ShapeTypeOperation, 0)
+
+var DisassociateWorkspaceAgenticContexts = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DisassociateWorkspaceAgenticContexts",
+}, smithy.ShapeTypeOperation, 0)
+
 var DisassociateWorkspaceApplication = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "DisassociateWorkspaceApplication",
 }, smithy.ShapeTypeOperation, 0)
 
+var DisassociateWorkspaceModels = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DisassociateWorkspaceModels",
+}, smithy.ShapeTypeOperation, 0)
+
 var GetAccountLink = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "GetAccountLink",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetAgenticAccountSetup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "GetAgenticAccountSetup",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetAgenticContext = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "GetAgenticContext",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetAgenticWorkspaceConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "GetAgenticWorkspaceConfiguration",
 }, smithy.ShapeTypeOperation, 0)
 
 var ImportClientBranding = smithy.NewSchema(smithy.ShapeID{
@@ -303,9 +443,44 @@ var ListAccountLinks = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ListAccountLinks",
 }, smithy.ShapeTypeOperation, 0)
 
+var ListAccountModels = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListAccountModels",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListAgentEnforcedPolicies = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListAgentEnforcedPolicies",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListAgenticConnectors = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListAgenticConnectors",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListAgenticContexts = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListAgenticContexts",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListAgenticPersonaConfigurations = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListAgenticPersonaConfigurations",
+}, smithy.ShapeTypeOperation, 0)
+
 var ListAvailableManagementCidrRanges = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "ListAvailableManagementCidrRanges",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListSupportedModels = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListSupportedModels",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListWorkspaceEnforcedPolicies = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListWorkspaceEnforcedPolicies",
 }, smithy.ShapeTypeOperation, 0)
 
 var MigrateWorkspace = smithy.NewSchema(smithy.ShapeID{
@@ -398,6 +573,11 @@ var RevokeIpRules = smithy.NewSchema(smithy.ShapeID{
 	Name:      "RevokeIpRules",
 }, smithy.ShapeTypeOperation, 0)
 
+var StartAgenticAccountSetup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "StartAgenticAccountSetup",
+}, smithy.ShapeTypeOperation, 0)
+
 var StartWorkspaces = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "StartWorkspaces",
@@ -431,6 +611,11 @@ var TerminateWorkspacesPool = smithy.NewSchema(smithy.ShapeID{
 var TerminateWorkspacesPoolSession = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "TerminateWorkspacesPoolSession",
+}, smithy.ShapeTypeOperation, 0)
+
+var UpdateAgenticConnectorActivationStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "UpdateAgenticConnectorActivationStatus",
 }, smithy.ShapeTypeOperation, 0)
 
 var UpdateConnectClientAddIn = smithy.NewSchema(smithy.ShapeID{
@@ -544,6 +729,34 @@ var AccountLinkStatusEnum_PENDING_ACCEPTANCE_BY_TARGET_ACCOUNT *smithy.Schema
 
 var AccountLinkStatusEnum_REJECTED *smithy.Schema
 
+var AccountModel = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AccountModel",
+}, smithy.ShapeTypeStructure, 3)
+var AccountModel_ModelId *smithy.Schema
+
+var AccountModel_Name *smithy.Schema
+
+var AccountModel_Status *smithy.Schema
+
+var _AccountModelIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AccountModelIdList",
+}, smithy.ShapeTypeList, 1)
+var _AccountModelIdList_member *smithy.Schema
+
+var _AccountModelList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AccountModelList",
+}, smithy.ShapeTypeList, 1)
+var _AccountModelList_member *smithy.Schema
+
+var AccountModelStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AccountModelStatus",
+}, smithy.ShapeTypeEnum, 1)
+var AccountModelStatus_ASSOCIATED *smithy.Schema
+
 var AccountModification = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "AccountModification",
@@ -629,6 +842,726 @@ var AGAPreferredProtocolForWorkSpace_TCP *smithy.Schema
 var AGAPreferredProtocolForWorkSpace_NONE *smithy.Schema
 
 var AGAPreferredProtocolForWorkSpace_INHERITED *smithy.Schema
+
+var AgentEnforcedPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentEnforcedPolicy",
+}, smithy.ShapeTypeStructure, 5)
+var AgentEnforcedPolicy_Id *smithy.Schema
+
+var AgentEnforcedPolicy_Name *smithy.Schema
+
+var AgentEnforcedPolicy_PolicyBody *smithy.Schema
+
+var AgentEnforcedPolicy_CreatedAt *smithy.Schema
+
+var AgentEnforcedPolicy_Owner *smithy.Schema
+
+var AgentEnforcedPolicyAssociation = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentEnforcedPolicyAssociation",
+}, smithy.ShapeTypeStructure, 4)
+var AgentEnforcedPolicyAssociation_PolicyId *smithy.Schema
+
+var AgentEnforcedPolicyAssociation_SyncStatus *smithy.Schema
+
+var AgentEnforcedPolicyAssociation_ErrorCode *smithy.Schema
+
+var AgentEnforcedPolicyAssociation_ErrorMessage *smithy.Schema
+
+var AgentEnforcedPolicyError = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentEnforcedPolicyError",
+}, smithy.ShapeTypeStructure, 3)
+var AgentEnforcedPolicyError_PolicyId *smithy.Schema
+
+var AgentEnforcedPolicyError_ErrorCode *smithy.Schema
+
+var AgentEnforcedPolicyError_Message *smithy.Schema
+
+var AgentEnforcedPolicyErrorCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentEnforcedPolicyErrorCode",
+}, smithy.ShapeTypeEnum, 1)
+var AgentEnforcedPolicyErrorCode_NOT_FOUND *smithy.Schema
+
+var _AgentEnforcedPolicyErrorList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentEnforcedPolicyErrorList",
+}, smithy.ShapeTypeList, 1)
+var _AgentEnforcedPolicyErrorList_member *smithy.Schema
+
+var _AgentEnforcedPolicyId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentEnforcedPolicyId",
+}, smithy.ShapeTypeString, 0)
+
+var _AgentEnforcedPolicyList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentEnforcedPolicyList",
+}, smithy.ShapeTypeList, 1)
+var _AgentEnforcedPolicyList_member *smithy.Schema
+
+var AgentEnforcedPolicyListSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentEnforcedPolicyListSummary",
+}, smithy.ShapeTypeStructure, 3)
+var AgentEnforcedPolicyListSummary_Id *smithy.Schema
+
+var AgentEnforcedPolicyListSummary_Name *smithy.Schema
+
+var AgentEnforcedPolicyListSummary_Owner *smithy.Schema
+
+var _AgentEnforcedPolicyListSummaryPage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentEnforcedPolicyListSummaryPage",
+}, smithy.ShapeTypeList, 1)
+var _AgentEnforcedPolicyListSummaryPage_member *smithy.Schema
+
+var _AgentEnforcedPolicyLookupIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentEnforcedPolicyLookupIdList",
+}, smithy.ShapeTypeList, 1)
+var _AgentEnforcedPolicyLookupIdList_member *smithy.Schema
+
+var AgentEnforcedPolicySummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentEnforcedPolicySummary",
+}, smithy.ShapeTypeStructure, 4)
+var AgentEnforcedPolicySummary_Id *smithy.Schema
+
+var AgentEnforcedPolicySummary_Name *smithy.Schema
+
+var AgentEnforcedPolicySummary_CreatedAt *smithy.Schema
+
+var AgentEnforcedPolicySummary_Owner *smithy.Schema
+
+var AgenticAccountSetup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticAccountSetup",
+}, smithy.ShapeTypeStructure, 3)
+var AgenticAccountSetup_Status *smithy.Schema
+
+var AgenticAccountSetup_ErrorCode *smithy.Schema
+
+var AgenticAccountSetup_ErrorMessage *smithy.Schema
+
+var AgenticAccountSetupErrorCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticAccountSetupErrorCode",
+}, smithy.ShapeTypeEnum, 6)
+var AgenticAccountSetupErrorCode_INFERENCE_PROVIDER_ACCESS_DENIED *smithy.Schema
+
+var AgenticAccountSetupErrorCode_GATEWAY_FAILED *smithy.Schema
+
+var AgenticAccountSetupErrorCode_ROLE_NOT_ASSUMABLE *smithy.Schema
+
+var AgenticAccountSetupErrorCode_INSUFFICIENT_CAPACITY *smithy.Schema
+
+var AgenticAccountSetupErrorCode_UNKNOWN *smithy.Schema
+
+var AgenticAccountSetupErrorCode_INTERNAL_ERROR *smithy.Schema
+
+var _AgenticAccountSetupErrorMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticAccountSetupErrorMessage",
+}, smithy.ShapeTypeString, 0)
+
+var AgenticAccountSetupStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticAccountSetupStatus",
+}, smithy.ShapeTypeEnum, 7)
+var AgenticAccountSetupStatus_NOT_SET_UP *smithy.Schema
+
+var AgenticAccountSetupStatus_SETTING_UP *smithy.Schema
+
+var AgenticAccountSetupStatus_READY *smithy.Schema
+
+var AgenticAccountSetupStatus_SETUP_FAILED *smithy.Schema
+
+var AgenticAccountSetupStatus_FAILED *smithy.Schema
+
+var AgenticAccountSetupStatus_UPDATING *smithy.Schema
+
+var AgenticAccountSetupStatus_UPDATE_FAILED *smithy.Schema
+
+var _AgenticBatchErrorMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticBatchErrorMessage",
+}, smithy.ShapeTypeString, 0)
+
+var AgenticConnector = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnector",
+}, smithy.ShapeTypeStructure, 15)
+var AgenticConnector_Id *smithy.Schema
+
+var AgenticConnector_Name *smithy.Schema
+
+var AgenticConnector_Description *smithy.Schema
+
+var AgenticConnector_ServerType *smithy.Schema
+
+var AgenticConnector_Url *smithy.Schema
+
+var AgenticConnector_Command *smithy.Schema
+
+var AgenticConnector_Args *smithy.Schema
+
+var AgenticConnector_AuthType *smithy.Schema
+
+var AgenticConnector_OAuthConfig *smithy.Schema
+
+var AgenticConnector_ApiKeySecretArn *smithy.Schema
+
+var AgenticConnector_AllowedTools *smithy.Schema
+
+var AgenticConnector_BlockedTools *smithy.Schema
+
+var AgenticConnector_CreatedAt *smithy.Schema
+
+var AgenticConnector_UpdatedAt *smithy.Schema
+
+var AgenticConnector_ActivationStatus *smithy.Schema
+
+var AgenticConnectorActivationStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorActivationStatus",
+}, smithy.ShapeTypeEnum, 6)
+var AgenticConnectorActivationStatus_ACTIVATED *smithy.Schema
+
+var AgenticConnectorActivationStatus_DEACTIVATED *smithy.Schema
+
+var AgenticConnectorActivationStatus_PENDING *smithy.Schema
+
+var AgenticConnectorActivationStatus_PENDING_DELETE *smithy.Schema
+
+var AgenticConnectorActivationStatus_ACTIVATION_ERROR *smithy.Schema
+
+var AgenticConnectorActivationStatus_DEACTIVATION_ERROR *smithy.Schema
+
+var _AgenticConnectorArgument = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorArgument",
+}, smithy.ShapeTypeString, 0)
+
+var _AgenticConnectorArguments = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorArguments",
+}, smithy.ShapeTypeList, 1)
+var _AgenticConnectorArguments_member *smithy.Schema
+
+var AgenticConnectorAuthType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorAuthType",
+}, smithy.ShapeTypeEnum, 3)
+var AgenticConnectorAuthType_OAUTH *smithy.Schema
+
+var AgenticConnectorAuthType_API_KEY *smithy.Schema
+
+var AgenticConnectorAuthType_NONE *smithy.Schema
+
+var _AgenticConnectorCommand = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorCommand",
+}, smithy.ShapeTypeString, 0)
+
+var _AgenticConnectorDescription = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorDescription",
+}, smithy.ShapeTypeString, 0)
+
+var _AgenticConnectorDetailList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorDetailList",
+}, smithy.ShapeTypeList, 1)
+var _AgenticConnectorDetailList_member *smithy.Schema
+
+var AgenticConnectorError = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorError",
+}, smithy.ShapeTypeStructure, 3)
+var AgenticConnectorError_AgenticConnectorId *smithy.Schema
+
+var AgenticConnectorError_ErrorCode *smithy.Schema
+
+var AgenticConnectorError_Message *smithy.Schema
+
+var AgenticConnectorErrorCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorErrorCode",
+}, smithy.ShapeTypeEnum, 1)
+var AgenticConnectorErrorCode_NOT_FOUND *smithy.Schema
+
+var _AgenticConnectorErrorList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorErrorList",
+}, smithy.ShapeTypeList, 1)
+var _AgenticConnectorErrorList_member *smithy.Schema
+
+var _AgenticConnectorId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorId",
+}, smithy.ShapeTypeString, 0)
+
+var _AgenticConnectorIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorIdList",
+}, smithy.ShapeTypeList, 1)
+var _AgenticConnectorIdList_member *smithy.Schema
+
+var _AgenticConnectorLookupIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorLookupIdList",
+}, smithy.ShapeTypeList, 1)
+var _AgenticConnectorLookupIdList_member *smithy.Schema
+
+var _AgenticConnectorName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorName",
+}, smithy.ShapeTypeString, 0)
+
+var AgenticConnectorOAuthConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorOAuthConfig",
+}, smithy.ShapeTypeStructure, 5)
+var AgenticConnectorOAuthConfig_ClientId *smithy.Schema
+
+var AgenticConnectorOAuthConfig_ClientSecretArn *smithy.Schema
+
+var AgenticConnectorOAuthConfig_Scopes *smithy.Schema
+
+var AgenticConnectorOAuthConfig_AuthorizationUrl *smithy.Schema
+
+var AgenticConnectorOAuthConfig_TokenUrl *smithy.Schema
+
+var AgenticConnectorServerType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorServerType",
+}, smithy.ShapeTypeEnum, 2)
+var AgenticConnectorServerType_HOSTED *smithy.Schema
+
+var AgenticConnectorServerType_LOCAL *smithy.Schema
+
+var AgenticConnectorSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorSummary",
+}, smithy.ShapeTypeStructure, 6)
+var AgenticConnectorSummary_Id *smithy.Schema
+
+var AgenticConnectorSummary_Name *smithy.Schema
+
+var AgenticConnectorSummary_Description *smithy.Schema
+
+var AgenticConnectorSummary_ServerType *smithy.Schema
+
+var AgenticConnectorSummary_AuthType *smithy.Schema
+
+var AgenticConnectorSummary_ActivationStatus *smithy.Schema
+
+var _AgenticConnectorSummaryPage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorSummaryPage",
+}, smithy.ShapeTypeList, 1)
+var _AgenticConnectorSummaryPage_member *smithy.Schema
+
+var AgenticConnectorTargetActivationStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorTargetActivationStatus",
+}, smithy.ShapeTypeEnum, 2)
+var AgenticConnectorTargetActivationStatus_ACTIVATED *smithy.Schema
+
+var AgenticConnectorTargetActivationStatus_DEACTIVATED *smithy.Schema
+
+var _AgenticConnectorToolName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorToolName",
+}, smithy.ShapeTypeString, 0)
+
+var _AgenticConnectorToolNames = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorToolNames",
+}, smithy.ShapeTypeList, 1)
+var _AgenticConnectorToolNames_member *smithy.Schema
+
+var _AgenticConnectorUrl = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticConnectorUrl",
+}, smithy.ShapeTypeString, 0)
+
+var AgenticContext = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContext",
+}, smithy.ShapeTypeStructure, 9)
+var AgenticContext_Id *smithy.Schema
+
+var AgenticContext_Name *smithy.Schema
+
+var AgenticContext_Description *smithy.Schema
+
+var AgenticContext_ContextType *smithy.Schema
+
+var AgenticContext_TargetFilePath *smithy.Schema
+
+var AgenticContext_ContextBody *smithy.Schema
+
+var AgenticContext_ContextBodySizeBytes *smithy.Schema
+
+var AgenticContext_CreatedAt *smithy.Schema
+
+var AgenticContext_UpdatedAt *smithy.Schema
+
+var _AgenticContextBody = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContextBody",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _AgenticContextBodySizeBytes = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContextBodySizeBytes",
+}, smithy.ShapeTypeInteger, 0)
+
+var _AgenticContextDescription = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContextDescription",
+}, smithy.ShapeTypeString, 0)
+
+var AgenticContextError = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContextError",
+}, smithy.ShapeTypeStructure, 3)
+var AgenticContextError_AgenticContextId *smithy.Schema
+
+var AgenticContextError_ErrorCode *smithy.Schema
+
+var AgenticContextError_Message *smithy.Schema
+
+var AgenticContextErrorCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContextErrorCode",
+}, smithy.ShapeTypeEnum, 1)
+var AgenticContextErrorCode_NOT_FOUND *smithy.Schema
+
+var _AgenticContextErrorList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContextErrorList",
+}, smithy.ShapeTypeList, 1)
+var _AgenticContextErrorList_member *smithy.Schema
+
+var _AgenticContextId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContextId",
+}, smithy.ShapeTypeString, 0)
+
+var _AgenticContextIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContextIdList",
+}, smithy.ShapeTypeList, 1)
+var _AgenticContextIdList_member *smithy.Schema
+
+var _AgenticContextLookupIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContextLookupIdList",
+}, smithy.ShapeTypeList, 1)
+var _AgenticContextLookupIdList_member *smithy.Schema
+
+var AgenticContextMetadata = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContextMetadata",
+}, smithy.ShapeTypeStructure, 8)
+var AgenticContextMetadata_Id *smithy.Schema
+
+var AgenticContextMetadata_Name *smithy.Schema
+
+var AgenticContextMetadata_Description *smithy.Schema
+
+var AgenticContextMetadata_ContextType *smithy.Schema
+
+var AgenticContextMetadata_TargetFilePath *smithy.Schema
+
+var AgenticContextMetadata_ContextBodySizeBytes *smithy.Schema
+
+var AgenticContextMetadata_CreatedAt *smithy.Schema
+
+var AgenticContextMetadata_UpdatedAt *smithy.Schema
+
+var _AgenticContextMetadataList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContextMetadataList",
+}, smithy.ShapeTypeList, 1)
+var _AgenticContextMetadataList_member *smithy.Schema
+
+var _AgenticContextName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContextName",
+}, smithy.ShapeTypeString, 0)
+
+var AgenticContextSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContextSummary",
+}, smithy.ShapeTypeStructure, 4)
+var AgenticContextSummary_Id *smithy.Schema
+
+var AgenticContextSummary_Name *smithy.Schema
+
+var AgenticContextSummary_Description *smithy.Schema
+
+var AgenticContextSummary_ContextType *smithy.Schema
+
+var _AgenticContextSummaryPage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContextSummaryPage",
+}, smithy.ShapeTypeList, 1)
+var _AgenticContextSummaryPage_member *smithy.Schema
+
+var _AgenticContextTargetFilePath = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContextTargetFilePath",
+}, smithy.ShapeTypeString, 0)
+
+var AgenticContextType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticContextType",
+}, smithy.ShapeTypeEnum, 3)
+var AgenticContextType_STEERING *smithy.Schema
+
+var AgenticContextType_SKILL *smithy.Schema
+
+var AgenticContextType_WORKFLOW *smithy.Schema
+
+var _AgenticModelIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticModelIdList",
+}, smithy.ShapeTypeList, 1)
+var _AgenticModelIdList_member *smithy.Schema
+
+var AgenticPersonaConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticPersonaConfiguration",
+}, smithy.ShapeTypeStructure, 10)
+var AgenticPersonaConfiguration_Id *smithy.Schema
+
+var AgenticPersonaConfiguration_Name *smithy.Schema
+
+var AgenticPersonaConfiguration_Description *smithy.Schema
+
+var AgenticPersonaConfiguration_AgentRuntimeId *smithy.Schema
+
+var AgenticPersonaConfiguration_ModelIds *smithy.Schema
+
+var AgenticPersonaConfiguration_AgenticConnectorIds *smithy.Schema
+
+var AgenticPersonaConfiguration_AgenticContextIds *smithy.Schema
+
+var AgenticPersonaConfiguration_CreatedAt *smithy.Schema
+
+var AgenticPersonaConfiguration_WorkspaceEnforcedPolicyId *smithy.Schema
+
+var AgenticPersonaConfiguration_AgentEnforcedPolicyId *smithy.Schema
+
+var _AgenticPersonaConfigurationDescription = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticPersonaConfigurationDescription",
+}, smithy.ShapeTypeString, 0)
+
+var AgenticPersonaConfigurationError = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticPersonaConfigurationError",
+}, smithy.ShapeTypeStructure, 3)
+var AgenticPersonaConfigurationError_AgenticPersonaConfigurationId *smithy.Schema
+
+var AgenticPersonaConfigurationError_ErrorCode *smithy.Schema
+
+var AgenticPersonaConfigurationError_Message *smithy.Schema
+
+var AgenticPersonaConfigurationErrorCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticPersonaConfigurationErrorCode",
+}, smithy.ShapeTypeEnum, 1)
+var AgenticPersonaConfigurationErrorCode_NOT_FOUND *smithy.Schema
+
+var _AgenticPersonaConfigurationErrorList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticPersonaConfigurationErrorList",
+}, smithy.ShapeTypeList, 1)
+var _AgenticPersonaConfigurationErrorList_member *smithy.Schema
+
+var _AgenticPersonaConfigurationId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticPersonaConfigurationId",
+}, smithy.ShapeTypeString, 0)
+
+var _AgenticPersonaConfigurationList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticPersonaConfigurationList",
+}, smithy.ShapeTypeList, 1)
+var _AgenticPersonaConfigurationList_member *smithy.Schema
+
+var _AgenticPersonaConfigurationLookupIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticPersonaConfigurationLookupIdList",
+}, smithy.ShapeTypeList, 1)
+var _AgenticPersonaConfigurationLookupIdList_member *smithy.Schema
+
+var _AgenticPersonaConfigurationName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticPersonaConfigurationName",
+}, smithy.ShapeTypeString, 0)
+
+var AgenticPersonaConfigurationSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticPersonaConfigurationSummary",
+}, smithy.ShapeTypeStructure, 3)
+var AgenticPersonaConfigurationSummary_Id *smithy.Schema
+
+var AgenticPersonaConfigurationSummary_Name *smithy.Schema
+
+var AgenticPersonaConfigurationSummary_Description *smithy.Schema
+
+var _AgenticPersonaConfigurationSummaryPage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticPersonaConfigurationSummaryPage",
+}, smithy.ShapeTypeList, 1)
+var _AgenticPersonaConfigurationSummaryPage_member *smithy.Schema
+
+var AgenticRuntimeErrorCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticRuntimeErrorCode",
+}, smithy.ShapeTypeEnum, 18)
+var AgenticRuntimeErrorCode_BOOT *smithy.Schema
+
+var AgenticRuntimeErrorCode_INSTALL *smithy.Schema
+
+var AgenticRuntimeErrorCode_RECONCILE *smithy.Schema
+
+var AgenticRuntimeErrorCode_SELF_UPDATE *smithy.Schema
+
+var AgenticRuntimeErrorCode_ROLLBACK *smithy.Schema
+
+var AgenticRuntimeErrorCode_AGENT_UPDATE_REQUIRED *smithy.Schema
+
+var AgenticRuntimeErrorCode_CREDENTIAL_REFRESH_FAILING *smithy.Schema
+
+var AgenticRuntimeErrorCode_PERMISSION_DENIED *smithy.Schema
+
+var AgenticRuntimeErrorCode_SESSION_CAPACITY_EXHAUSTED *smithy.Schema
+
+var AgenticRuntimeErrorCode_BOOT_TIMED_OUT *smithy.Schema
+
+var AgenticRuntimeErrorCode_RECONCILE_TIMED_OUT *smithy.Schema
+
+var AgenticRuntimeErrorCode_CODING_AGENT_BINARY_MISSING *smithy.Schema
+
+var AgenticRuntimeErrorCode_CODING_AGENT_BINARY_CORRUPT *smithy.Schema
+
+var AgenticRuntimeErrorCode_CREDENTIALS_EXPIRED *smithy.Schema
+
+var AgenticRuntimeErrorCode_CONFIG_APPLY_FAILED *smithy.Schema
+
+var AgenticRuntimeErrorCode_DCV_CHANNEL_UNAVAILABLE *smithy.Schema
+
+var AgenticRuntimeErrorCode_WORKSPACE_NOT_RUNNING *smithy.Schema
+
+var AgenticRuntimeErrorCode_AGENT_UNREACHABLE *smithy.Schema
+
+var _AgenticRuntimeErrorMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticRuntimeErrorMessage",
+}, smithy.ShapeTypeString, 0)
+
+var AgenticRuntimeState = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticRuntimeState",
+}, smithy.ShapeTypeStructure, 3)
+var AgenticRuntimeState_Status *smithy.Schema
+
+var AgenticRuntimeState_ErrorCode *smithy.Schema
+
+var AgenticRuntimeState_ErrorMessage *smithy.Schema
+
+var AgenticRuntimeStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticRuntimeStatus",
+}, smithy.ShapeTypeEnum, 5)
+var AgenticRuntimeStatus_AVAILABLE *smithy.Schema
+
+var AgenticRuntimeStatus_PENDING *smithy.Schema
+
+var AgenticRuntimeStatus_IMPAIRED *smithy.Schema
+
+var AgenticRuntimeStatus_ERROR *smithy.Schema
+
+var AgenticRuntimeStatus_UNKNOWN *smithy.Schema
+
+var AgenticWorkspaceConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgenticWorkspaceConfiguration",
+}, smithy.ShapeTypeStructure, 7)
+var AgenticWorkspaceConfiguration_Models *smithy.Schema
+
+var AgenticWorkspaceConfiguration_AgentRuntime *smithy.Schema
+
+var AgenticWorkspaceConfiguration_Connectors *smithy.Schema
+
+var AgenticWorkspaceConfiguration_Contexts *smithy.Schema
+
+var AgenticWorkspaceConfiguration_WorkspaceEnforcedPolicy *smithy.Schema
+
+var AgenticWorkspaceConfiguration_AgentEnforcedPolicy *smithy.Schema
+
+var AgenticWorkspaceConfiguration_AgenticRuntimeState *smithy.Schema
+
+var AgentRuntime = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentRuntime",
+}, smithy.ShapeTypeStructure, 2)
+var AgentRuntime_Id *smithy.Schema
+
+var AgentRuntime_Name *smithy.Schema
+
+var AgentRuntimeError = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentRuntimeError",
+}, smithy.ShapeTypeStructure, 3)
+var AgentRuntimeError_AgentRuntimeId *smithy.Schema
+
+var AgentRuntimeError_ErrorCode *smithy.Schema
+
+var AgentRuntimeError_Message *smithy.Schema
+
+var AgentRuntimeErrorCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentRuntimeErrorCode",
+}, smithy.ShapeTypeEnum, 1)
+var AgentRuntimeErrorCode_NOT_FOUND *smithy.Schema
+
+var _AgentRuntimeErrorList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentRuntimeErrorList",
+}, smithy.ShapeTypeList, 1)
+var _AgentRuntimeErrorList_member *smithy.Schema
+
+var _AgentRuntimeId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentRuntimeId",
+}, smithy.ShapeTypeString, 0)
+
+var _AgentRuntimeList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentRuntimeList",
+}, smithy.ShapeTypeList, 1)
+var _AgentRuntimeList_member *smithy.Schema
+
+var _AgentRuntimeLookupIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentRuntimeLookupIdList",
+}, smithy.ShapeTypeList, 1)
+var _AgentRuntimeLookupIdList_member *smithy.Schema
+
+var _AgentRuntimeName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AgentRuntimeName",
+}, smithy.ShapeTypeString, 0)
 
 var _Alias = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -1080,8 +2013,10 @@ var ComputeType_Name *smithy.Schema
 var ConflictException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
+}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
 var ConflictException_message *smithy.Schema
+
+var ConflictException_ResourceId *smithy.Schema
 
 var ConnectClientAddIn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -1192,6 +2127,11 @@ var ConnectionState_UNKNOWN *smithy.Schema
 var _ConnectionString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "ConnectionString",
+}, smithy.ShapeTypeString, 0)
+
+var _ContextFileName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ContextFileName",
 }, smithy.ShapeTypeString, 0)
 
 var CustomImageProtocol = smithy.NewSchema(smithy.ShapeID{
@@ -1539,6 +2479,32 @@ var EndpointEncryptionMode_STANDARD_TLS *smithy.Schema
 
 var EndpointEncryptionMode_FIPS_VALIDATED *smithy.Schema
 
+var _EnforcedPolicyBody = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "EnforcedPolicyBody",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var EnforcedPolicyErrorCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "EnforcedPolicyErrorCode",
+}, smithy.ShapeTypeEnum, 1)
+var EnforcedPolicyErrorCode_POLICY_APPLY_FAILED *smithy.Schema
+
+var _EnforcedPolicyName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "EnforcedPolicyName",
+}, smithy.ShapeTypeString, 0)
+
+var EnforcedPolicySyncStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "EnforcedPolicySyncStatus",
+}, smithy.ShapeTypeEnum, 3)
+var EnforcedPolicySyncStatus_PENDING_UPDATE *smithy.Schema
+
+var EnforcedPolicySyncStatus_IN_SYNC *smithy.Schema
+
+var EnforcedPolicySyncStatus_FAILED *smithy.Schema
+
 var _ErrorCode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "ErrorCode",
@@ -1576,6 +2542,26 @@ var _ExceptionErrorCode = smithy.NewSchema(smithy.ShapeID{
 var _ExceptionMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "ExceptionMessage",
+}, smithy.ShapeTypeString, 0)
+
+var _ExceptionQuotaCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ExceptionQuotaCode",
+}, smithy.ShapeTypeString, 0)
+
+var _ExceptionResourceId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ExceptionResourceId",
+}, smithy.ShapeTypeString, 0)
+
+var _ExceptionResourceType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ExceptionResourceType",
+}, smithy.ShapeTypeString, 0)
+
+var _ExceptionServiceCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ExceptionServiceCode",
 }, smithy.ShapeTypeString, 0)
 
 var FailedCreateStandbyWorkspacesRequest = smithy.NewSchema(smithy.ShapeID{
@@ -1673,6 +2659,11 @@ var IDCConfig = smithy.NewSchema(smithy.ShapeID{
 var IDCConfig_InstanceArn *smithy.Schema
 
 var IDCConfig_ApplicationArn *smithy.Schema
+
+var _IdempotencyToken = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "IdempotencyToken",
+}, smithy.ShapeTypeString, 0)
 
 var _IdleDisconnectTimeoutInSeconds = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -1938,6 +2929,11 @@ var _Limit = smithy.NewSchema(smithy.ShapeID{
 	Name:      "Limit",
 }, smithy.ShapeTypeInteger, 0)
 
+var _Limit100 = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "Limit100",
+}, smithy.ShapeTypeInteger, 0)
+
 var _Limit50 = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "Limit50",
@@ -2008,6 +3004,72 @@ var _MicrosoftEntraConfigTenantId = smithy.NewSchema(smithy.ShapeID{
 	Name:      "MicrosoftEntraConfigTenantId",
 }, smithy.ShapeTypeString, 0)
 
+var Model = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "Model",
+}, smithy.ShapeTypeStructure, 2)
+var Model_ModelId *smithy.Schema
+
+var Model_Name *smithy.Schema
+
+var ModelError = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ModelError",
+}, smithy.ShapeTypeStructure, 3)
+var ModelError_ModelId *smithy.Schema
+
+var ModelError_ErrorCode *smithy.Schema
+
+var ModelError_Message *smithy.Schema
+
+var ModelErrorCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ModelErrorCode",
+}, smithy.ShapeTypeEnum, 1)
+var ModelErrorCode_NOT_FOUND *smithy.Schema
+
+var _ModelErrorList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ModelErrorList",
+}, smithy.ShapeTypeList, 1)
+var _ModelErrorList_member *smithy.Schema
+
+var _ModelId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ModelId",
+}, smithy.ShapeTypeString, 0)
+
+var _ModelList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ModelList",
+}, smithy.ShapeTypeList, 1)
+var _ModelList_member *smithy.Schema
+
+var _ModelLookupIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ModelLookupIdList",
+}, smithy.ShapeTypeList, 1)
+var _ModelLookupIdList_member *smithy.Schema
+
+var _ModelName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ModelName",
+}, smithy.ShapeTypeString, 0)
+
+var ModelSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ModelSummary",
+}, smithy.ShapeTypeStructure, 2)
+var ModelSummary_ModelId *smithy.Schema
+
+var ModelSummary_Name *smithy.Schema
+
+var _ModelSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ModelSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _ModelSummaryList_member *smithy.Schema
+
 var ModificationResourceEnum = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "ModificationResourceEnum",
@@ -2058,6 +3120,22 @@ var _NonEmptyString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "NonEmptyString",
 }, smithy.ShapeTypeString, 0)
+
+var _OAuthClientId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "OAuthClientId",
+}, smithy.ShapeTypeString, 0)
+
+var _OAuthScope = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "OAuthScope",
+}, smithy.ShapeTypeString, 0)
+
+var _OAuthScopes = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "OAuthScopes",
+}, smithy.ShapeTypeList, 1)
+var _OAuthScopes_member *smithy.Schema
 
 var OperatingSystem = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -2184,6 +3262,12 @@ var Platform = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeEnum, 1)
 var Platform_WINDOWS *smithy.Schema
 
+var PolicyApplyFailedException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "PolicyApplyFailedException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
+var PolicyApplyFailedException_message *smithy.Schema
+
 var PoolsRunningMode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "PoolsRunningMode",
@@ -2307,10 +3391,20 @@ var ResourceLimitExceededException_message *smithy.Schema
 var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
+}, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"})
 var ResourceNotFoundException_message *smithy.Schema
 
 var ResourceNotFoundException_ResourceId *smithy.Schema
+
+var ResourceNotFoundException_ResourceType *smithy.Schema
+
+var ResourceOwnerType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ResourceOwnerType",
+}, smithy.ShapeTypeEnum, 2)
+var ResourceOwnerType_SELF *smithy.Schema
+
+var ResourceOwnerType_AMAZON *smithy.Schema
 
 var ResourceUnavailableException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -2403,6 +3497,20 @@ var SelfservicePermissions_RebuildWorkspace *smithy.Schema
 var SelfservicePermissions_NestedVirtualization *smithy.Schema
 
 var SelfservicePermissions_EnableEndUserAdvisor *smithy.Schema
+
+var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ServiceQuotaExceededException",
+}, smithy.ShapeTypeStructure, 5, &smithytraits.Error{Type: "client"})
+var ServiceQuotaExceededException_message *smithy.Schema
+
+var ServiceQuotaExceededException_ResourceId *smithy.Schema
+
+var ServiceQuotaExceededException_ResourceType *smithy.Schema
+
+var ServiceQuotaExceededException_ServiceCode *smithy.Schema
+
+var ServiceQuotaExceededException_QuotaCode *smithy.Schema
 
 var SessionConnectionState = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -2624,6 +3732,12 @@ var _TerminateWorkspaceRequests = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _TerminateWorkspaceRequests_member *smithy.Schema
 
+var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ThrottlingException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
+var ThrottlingException_message *smithy.Schema
+
 var TimeoutSettings = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "TimeoutSettings",
@@ -2745,7 +3859,7 @@ var _WorkflowStateMessage = smithy.NewSchema(smithy.ShapeID{
 var Workspace = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "Workspace",
-}, smithy.ShapeTypeStructure, 20)
+}, smithy.ShapeTypeStructure, 21)
 var Workspace_WorkspaceId *smithy.Schema
 
 var Workspace_DirectoryId *smithy.Schema
@@ -2786,6 +3900,8 @@ var Workspace_DataReplicationSettings *smithy.Schema
 
 var Workspace_StandbyWorkspacesProperties *smithy.Schema
 
+var Workspace_WorkspaceCategory *smithy.Schema
+
 var WorkspaceAccessProperties = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "WorkspaceAccessProperties",
@@ -2809,6 +3925,58 @@ var WorkspaceAccessProperties_DeviceTypeLinux *smithy.Schema
 var WorkspaceAccessProperties_DeviceTypeWorkSpacesThinClient *smithy.Schema
 
 var WorkspaceAccessProperties_AccessEndpointConfig *smithy.Schema
+
+var WorkspaceAgenticConnector = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceAgenticConnector",
+}, smithy.ShapeTypeStructure, 2)
+var WorkspaceAgenticConnector_Id *smithy.Schema
+
+var WorkspaceAgenticConnector_Name *smithy.Schema
+
+var _WorkspaceAgenticConnectorIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceAgenticConnectorIdList",
+}, smithy.ShapeTypeList, 1)
+var _WorkspaceAgenticConnectorIdList_member *smithy.Schema
+
+var _WorkspaceAgenticConnectorList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceAgenticConnectorList",
+}, smithy.ShapeTypeList, 1)
+var _WorkspaceAgenticConnectorList_member *smithy.Schema
+
+var WorkspaceAgenticContext = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceAgenticContext",
+}, smithy.ShapeTypeStructure, 4)
+var WorkspaceAgenticContext_Id *smithy.Schema
+
+var WorkspaceAgenticContext_Name *smithy.Schema
+
+var WorkspaceAgenticContext_ContextType *smithy.Schema
+
+var WorkspaceAgenticContext_FileName *smithy.Schema
+
+var _WorkspaceAgenticContextIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceAgenticContextIdList",
+}, smithy.ShapeTypeList, 1)
+var _WorkspaceAgenticContextIdList_member *smithy.Schema
+
+var _WorkspaceAgenticContextList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceAgenticContextList",
+}, smithy.ShapeTypeList, 1)
+var _WorkspaceAgenticContextList_member *smithy.Schema
+
+var WorkspaceAgentRuntime = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceAgentRuntime",
+}, smithy.ShapeTypeStructure, 2)
+var WorkspaceAgentRuntime_Id *smithy.Schema
+
+var WorkspaceAgentRuntime_Name *smithy.Schema
 
 var WorkSpaceApplication = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -2939,6 +4107,14 @@ var WorkspaceBundleState_AVAILABLE *smithy.Schema
 var WorkspaceBundleState_PENDING *smithy.Schema
 
 var WorkspaceBundleState_ERROR *smithy.Schema
+
+var WorkspaceCategory = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceCategory",
+}, smithy.ShapeTypeEnum, 2)
+var WorkspaceCategory_PERSONAL *smithy.Schema
+
+var WorkspaceCategory_AGENTIC *smithy.Schema
 
 var WorkspaceConnectionStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -3079,6 +4255,99 @@ var WorkspaceDirectoryType_AD_CONNECTOR *smithy.Schema
 var WorkspaceDirectoryType_CUSTOMER_MANAGED *smithy.Schema
 
 var WorkspaceDirectoryType_AWS_IAM_IDENTITY_CENTER *smithy.Schema
+
+var WorkspaceEnforcedPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceEnforcedPolicy",
+}, smithy.ShapeTypeStructure, 5)
+var WorkspaceEnforcedPolicy_Id *smithy.Schema
+
+var WorkspaceEnforcedPolicy_Name *smithy.Schema
+
+var WorkspaceEnforcedPolicy_PolicyBody *smithy.Schema
+
+var WorkspaceEnforcedPolicy_CreatedAt *smithy.Schema
+
+var WorkspaceEnforcedPolicy_Owner *smithy.Schema
+
+var WorkspaceEnforcedPolicyAssociation = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceEnforcedPolicyAssociation",
+}, smithy.ShapeTypeStructure, 4)
+var WorkspaceEnforcedPolicyAssociation_PolicyId *smithy.Schema
+
+var WorkspaceEnforcedPolicyAssociation_SyncStatus *smithy.Schema
+
+var WorkspaceEnforcedPolicyAssociation_ErrorCode *smithy.Schema
+
+var WorkspaceEnforcedPolicyAssociation_ErrorMessage *smithy.Schema
+
+var WorkspaceEnforcedPolicyError = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceEnforcedPolicyError",
+}, smithy.ShapeTypeStructure, 3)
+var WorkspaceEnforcedPolicyError_PolicyId *smithy.Schema
+
+var WorkspaceEnforcedPolicyError_ErrorCode *smithy.Schema
+
+var WorkspaceEnforcedPolicyError_Message *smithy.Schema
+
+var WorkspaceEnforcedPolicyErrorCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceEnforcedPolicyErrorCode",
+}, smithy.ShapeTypeEnum, 1)
+var WorkspaceEnforcedPolicyErrorCode_NOT_FOUND *smithy.Schema
+
+var _WorkspaceEnforcedPolicyErrorList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceEnforcedPolicyErrorList",
+}, smithy.ShapeTypeList, 1)
+var _WorkspaceEnforcedPolicyErrorList_member *smithy.Schema
+
+var _WorkspaceEnforcedPolicyId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceEnforcedPolicyId",
+}, smithy.ShapeTypeString, 0)
+
+var _WorkspaceEnforcedPolicyList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceEnforcedPolicyList",
+}, smithy.ShapeTypeList, 1)
+var _WorkspaceEnforcedPolicyList_member *smithy.Schema
+
+var WorkspaceEnforcedPolicyListSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceEnforcedPolicyListSummary",
+}, smithy.ShapeTypeStructure, 3)
+var WorkspaceEnforcedPolicyListSummary_Id *smithy.Schema
+
+var WorkspaceEnforcedPolicyListSummary_Name *smithy.Schema
+
+var WorkspaceEnforcedPolicyListSummary_Owner *smithy.Schema
+
+var _WorkspaceEnforcedPolicyListSummaryPage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceEnforcedPolicyListSummaryPage",
+}, smithy.ShapeTypeList, 1)
+var _WorkspaceEnforcedPolicyListSummaryPage_member *smithy.Schema
+
+var _WorkspaceEnforcedPolicyLookupIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceEnforcedPolicyLookupIdList",
+}, smithy.ShapeTypeList, 1)
+var _WorkspaceEnforcedPolicyLookupIdList_member *smithy.Schema
+
+var WorkspaceEnforcedPolicySummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceEnforcedPolicySummary",
+}, smithy.ShapeTypeStructure, 4)
+var WorkspaceEnforcedPolicySummary_Id *smithy.Schema
+
+var WorkspaceEnforcedPolicySummary_Name *smithy.Schema
+
+var WorkspaceEnforcedPolicySummary_CreatedAt *smithy.Schema
+
+var WorkspaceEnforcedPolicySummary_Owner *smithy.Schema
 
 var _WorkspaceErrorCode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -3300,6 +4569,26 @@ var _WorkspaceList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _WorkspaceList_member *smithy.Schema
 
+var WorkspaceModel = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceModel",
+}, smithy.ShapeTypeStructure, 2)
+var WorkspaceModel_Id *smithy.Schema
+
+var WorkspaceModel_Name *smithy.Schema
+
+var _WorkspaceModelIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceModelIdList",
+}, smithy.ShapeTypeList, 1)
+var _WorkspaceModelIdList_member *smithy.Schema
+
+var _WorkspaceModelList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "WorkspaceModelList",
+}, smithy.ShapeTypeList, 1)
+var _WorkspaceModelList_member *smithy.Schema
+
 var _WorkspaceName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "WorkspaceName",
@@ -3342,7 +4631,7 @@ var WorkspaceProperties_NestedVirtualizationEnabled *smithy.Schema
 var WorkspaceRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "WorkspaceRequest",
-}, smithy.ShapeTypeStructure, 10)
+}, smithy.ShapeTypeStructure, 11)
 var WorkspaceRequest_DirectoryId *smithy.Schema
 
 var WorkspaceRequest_UserName *smithy.Schema
@@ -3362,6 +4651,8 @@ var WorkspaceRequest_Tags *smithy.Schema
 var WorkspaceRequest_WorkspaceName *smithy.Schema
 
 var WorkspaceRequest_Ipv6Address *smithy.Schema
+
+var WorkspaceRequest_AgenticPersonaConfigurationId *smithy.Schema
 
 var _WorkspaceRequestList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -3678,6 +4969,30 @@ var AcceptAccountLinkInvitationResult = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var AcceptAccountLinkInvitationResult_AccountLink *smithy.Schema
 
+var AssociateAccountModelsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateAccountModelsRequest",
+}, smithy.ShapeTypeStructure, 1)
+var AssociateAccountModelsRequest_ModelIds *smithy.Schema
+
+var AssociateAccountModelsResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateAccountModelsResult",
+}, smithy.ShapeTypeStructure, 0)
+
+var AssociateAgentEnforcedPolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateAgentEnforcedPolicyRequest",
+}, smithy.ShapeTypeStructure, 2)
+var AssociateAgentEnforcedPolicyRequest_WorkspaceId *smithy.Schema
+
+var AssociateAgentEnforcedPolicyRequest_PolicyId *smithy.Schema
+
+var AssociateAgentEnforcedPolicyResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateAgentEnforcedPolicyResult",
+}, smithy.ShapeTypeStructure, 0)
+
 var AssociateConnectionAliasRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "AssociateConnectionAliasRequest",
@@ -3705,6 +5020,32 @@ var AssociateIpGroupsResult = smithy.NewSchema(smithy.ShapeID{
 	Name:      "AssociateIpGroupsResult",
 }, smithy.ShapeTypeStructure, 0)
 
+var AssociateWorkspaceAgenticConnectorsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateWorkspaceAgenticConnectorsRequest",
+}, smithy.ShapeTypeStructure, 2)
+var AssociateWorkspaceAgenticConnectorsRequest_WorkspaceId *smithy.Schema
+
+var AssociateWorkspaceAgenticConnectorsRequest_AgenticConnectorIds *smithy.Schema
+
+var AssociateWorkspaceAgenticConnectorsResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateWorkspaceAgenticConnectorsResult",
+}, smithy.ShapeTypeStructure, 0)
+
+var AssociateWorkspaceAgenticContextsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateWorkspaceAgenticContextsRequest",
+}, smithy.ShapeTypeStructure, 2)
+var AssociateWorkspaceAgenticContextsRequest_WorkspaceId *smithy.Schema
+
+var AssociateWorkspaceAgenticContextsRequest_AgenticContextIds *smithy.Schema
+
+var AssociateWorkspaceAgenticContextsResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateWorkspaceAgenticContextsResult",
+}, smithy.ShapeTypeStructure, 0)
+
 var AssociateWorkspaceApplicationRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "AssociateWorkspaceApplicationRequest",
@@ -3719,6 +5060,32 @@ var AssociateWorkspaceApplicationResult = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var AssociateWorkspaceApplicationResult_Association *smithy.Schema
 
+var AssociateWorkspaceEnforcedPolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateWorkspaceEnforcedPolicyRequest",
+}, smithy.ShapeTypeStructure, 2)
+var AssociateWorkspaceEnforcedPolicyRequest_WorkspaceId *smithy.Schema
+
+var AssociateWorkspaceEnforcedPolicyRequest_PolicyId *smithy.Schema
+
+var AssociateWorkspaceEnforcedPolicyResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateWorkspaceEnforcedPolicyResult",
+}, smithy.ShapeTypeStructure, 0)
+
+var AssociateWorkspaceModelsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateWorkspaceModelsRequest",
+}, smithy.ShapeTypeStructure, 2)
+var AssociateWorkspaceModelsRequest_WorkspaceId *smithy.Schema
+
+var AssociateWorkspaceModelsRequest_ModelIds *smithy.Schema
+
+var AssociateWorkspaceModelsResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "AssociateWorkspaceModelsResult",
+}, smithy.ShapeTypeStructure, 0)
+
 var AuthorizeIpRulesRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "AuthorizeIpRulesRequest",
@@ -3731,6 +5098,104 @@ var AuthorizeIpRulesResult = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "AuthorizeIpRulesResult",
 }, smithy.ShapeTypeStructure, 0)
+
+var BatchGetAgentEnforcedPolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetAgentEnforcedPolicyRequest",
+}, smithy.ShapeTypeStructure, 1)
+var BatchGetAgentEnforcedPolicyRequest_PolicyIds *smithy.Schema
+
+var BatchGetAgentEnforcedPolicyResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetAgentEnforcedPolicyResult",
+}, smithy.ShapeTypeStructure, 2)
+var BatchGetAgentEnforcedPolicyResult_Policies *smithy.Schema
+
+var BatchGetAgentEnforcedPolicyResult_Errors *smithy.Schema
+
+var BatchGetAgenticConnectorRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetAgenticConnectorRequest",
+}, smithy.ShapeTypeStructure, 1)
+var BatchGetAgenticConnectorRequest_AgenticConnectorIds *smithy.Schema
+
+var BatchGetAgenticConnectorResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetAgenticConnectorResult",
+}, smithy.ShapeTypeStructure, 2)
+var BatchGetAgenticConnectorResult_Connectors *smithy.Schema
+
+var BatchGetAgenticConnectorResult_Errors *smithy.Schema
+
+var BatchGetAgenticContextMetadataRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetAgenticContextMetadataRequest",
+}, smithy.ShapeTypeStructure, 1)
+var BatchGetAgenticContextMetadataRequest_AgenticContextIds *smithy.Schema
+
+var BatchGetAgenticContextMetadataResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetAgenticContextMetadataResult",
+}, smithy.ShapeTypeStructure, 2)
+var BatchGetAgenticContextMetadataResult_AgenticContextMetadata *smithy.Schema
+
+var BatchGetAgenticContextMetadataResult_Errors *smithy.Schema
+
+var BatchGetAgenticPersonaConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetAgenticPersonaConfigurationRequest",
+}, smithy.ShapeTypeStructure, 1)
+var BatchGetAgenticPersonaConfigurationRequest_AgenticPersonaConfigurationIds *smithy.Schema
+
+var BatchGetAgenticPersonaConfigurationResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetAgenticPersonaConfigurationResult",
+}, smithy.ShapeTypeStructure, 2)
+var BatchGetAgenticPersonaConfigurationResult_AgenticPersonaConfigurations *smithy.Schema
+
+var BatchGetAgenticPersonaConfigurationResult_Errors *smithy.Schema
+
+var BatchGetAgentRuntimeRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetAgentRuntimeRequest",
+}, smithy.ShapeTypeStructure, 1)
+var BatchGetAgentRuntimeRequest_AgentRuntimeIds *smithy.Schema
+
+var BatchGetAgentRuntimeResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetAgentRuntimeResult",
+}, smithy.ShapeTypeStructure, 2)
+var BatchGetAgentRuntimeResult_AgentRuntimes *smithy.Schema
+
+var BatchGetAgentRuntimeResult_Errors *smithy.Schema
+
+var BatchGetModelRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetModelRequest",
+}, smithy.ShapeTypeStructure, 1)
+var BatchGetModelRequest_ModelIds *smithy.Schema
+
+var BatchGetModelResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetModelResult",
+}, smithy.ShapeTypeStructure, 2)
+var BatchGetModelResult_Models *smithy.Schema
+
+var BatchGetModelResult_Errors *smithy.Schema
+
+var BatchGetWorkspaceEnforcedPolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetWorkspaceEnforcedPolicyRequest",
+}, smithy.ShapeTypeStructure, 1)
+var BatchGetWorkspaceEnforcedPolicyRequest_PolicyIds *smithy.Schema
+
+var BatchGetWorkspaceEnforcedPolicyResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "BatchGetWorkspaceEnforcedPolicyResult",
+}, smithy.ShapeTypeStructure, 2)
+var BatchGetWorkspaceEnforcedPolicyResult_Policies *smithy.Schema
+
+var BatchGetWorkspaceEnforcedPolicyResult_Errors *smithy.Schema
 
 var CopyWorkspaceImageRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -3765,6 +5230,76 @@ var CreateAccountLinkInvitationResult = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CreateAccountLinkInvitationResult",
 }, smithy.ShapeTypeStructure, 1)
 var CreateAccountLinkInvitationResult_AccountLink *smithy.Schema
+
+var CreateAgentEnforcedPolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "CreateAgentEnforcedPolicyRequest",
+}, smithy.ShapeTypeStructure, 4)
+var CreateAgentEnforcedPolicyRequest_ClientToken *smithy.Schema
+
+var CreateAgentEnforcedPolicyRequest_Name *smithy.Schema
+
+var CreateAgentEnforcedPolicyRequest_PolicyBody *smithy.Schema
+
+var CreateAgentEnforcedPolicyRequest_Tags *smithy.Schema
+
+var CreateAgentEnforcedPolicyResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "CreateAgentEnforcedPolicyResult",
+}, smithy.ShapeTypeStructure, 1)
+var CreateAgentEnforcedPolicyResult_PolicySummary *smithy.Schema
+
+var CreateAgenticContextRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "CreateAgenticContextRequest",
+}, smithy.ShapeTypeStructure, 7)
+var CreateAgenticContextRequest_ClientToken *smithy.Schema
+
+var CreateAgenticContextRequest_Name *smithy.Schema
+
+var CreateAgenticContextRequest_Description *smithy.Schema
+
+var CreateAgenticContextRequest_ContextType *smithy.Schema
+
+var CreateAgenticContextRequest_TargetFilePath *smithy.Schema
+
+var CreateAgenticContextRequest_ContextBody *smithy.Schema
+
+var CreateAgenticContextRequest_Tags *smithy.Schema
+
+var CreateAgenticContextResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "CreateAgenticContextResult",
+}, smithy.ShapeTypeStructure, 1)
+var CreateAgenticContextResult_AgenticContextId *smithy.Schema
+
+var CreateAgenticPersonaConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "CreateAgenticPersonaConfigurationRequest",
+}, smithy.ShapeTypeStructure, 9)
+var CreateAgenticPersonaConfigurationRequest_ClientToken *smithy.Schema
+
+var CreateAgenticPersonaConfigurationRequest_Name *smithy.Schema
+
+var CreateAgenticPersonaConfigurationRequest_Description *smithy.Schema
+
+var CreateAgenticPersonaConfigurationRequest_ModelIds *smithy.Schema
+
+var CreateAgenticPersonaConfigurationRequest_AgenticConnectorIds *smithy.Schema
+
+var CreateAgenticPersonaConfigurationRequest_AgenticContextIds *smithy.Schema
+
+var CreateAgenticPersonaConfigurationRequest_WorkspaceEnforcedPolicyId *smithy.Schema
+
+var CreateAgenticPersonaConfigurationRequest_AgentEnforcedPolicyId *smithy.Schema
+
+var CreateAgenticPersonaConfigurationRequest_Tags *smithy.Schema
+
+var CreateAgenticPersonaConfigurationResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "CreateAgenticPersonaConfigurationResult",
+}, smithy.ShapeTypeStructure, 1)
+var CreateAgenticPersonaConfigurationResult_AgenticPersonaConfigurationId *smithy.Schema
 
 var CreateConnectClientAddInRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -3885,6 +5420,24 @@ var CreateWorkspaceBundleResult = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var CreateWorkspaceBundleResult_WorkspaceBundle *smithy.Schema
 
+var CreateWorkspaceEnforcedPolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "CreateWorkspaceEnforcedPolicyRequest",
+}, smithy.ShapeTypeStructure, 4)
+var CreateWorkspaceEnforcedPolicyRequest_ClientToken *smithy.Schema
+
+var CreateWorkspaceEnforcedPolicyRequest_Name *smithy.Schema
+
+var CreateWorkspaceEnforcedPolicyRequest_PolicyBody *smithy.Schema
+
+var CreateWorkspaceEnforcedPolicyRequest_Tags *smithy.Schema
+
+var CreateWorkspaceEnforcedPolicyResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "CreateWorkspaceEnforcedPolicyResult",
+}, smithy.ShapeTypeStructure, 1)
+var CreateWorkspaceEnforcedPolicyResult_PolicySummary *smithy.Schema
+
 var CreateWorkspaceImageRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "CreateWorkspaceImageRequest",
@@ -3973,6 +5526,39 @@ var DeleteAccountLinkInvitationResult = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var DeleteAccountLinkInvitationResult_AccountLink *smithy.Schema
 
+var DeleteAgentEnforcedPolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DeleteAgentEnforcedPolicyRequest",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteAgentEnforcedPolicyRequest_PolicyId *smithy.Schema
+
+var DeleteAgentEnforcedPolicyResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DeleteAgentEnforcedPolicyResult",
+}, smithy.ShapeTypeStructure, 0)
+
+var DeleteAgenticContextRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DeleteAgenticContextRequest",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteAgenticContextRequest_AgenticContextId *smithy.Schema
+
+var DeleteAgenticContextResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DeleteAgenticContextResult",
+}, smithy.ShapeTypeStructure, 0)
+
+var DeleteAgenticPersonaConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DeleteAgenticPersonaConfigurationRequest",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteAgenticPersonaConfigurationRequest_AgenticPersonaConfigurationId *smithy.Schema
+
+var DeleteAgenticPersonaConfigurationResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DeleteAgenticPersonaConfigurationResult",
+}, smithy.ShapeTypeStructure, 0)
+
 var DeleteClientBrandingRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "DeleteClientBrandingRequest",
@@ -4043,6 +5629,17 @@ var DeleteWorkspaceBundleRequest_BundleId *smithy.Schema
 var DeleteWorkspaceBundleResult = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "DeleteWorkspaceBundleResult",
+}, smithy.ShapeTypeStructure, 0)
+
+var DeleteWorkspaceEnforcedPolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DeleteWorkspaceEnforcedPolicyRequest",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteWorkspaceEnforcedPolicyRequest_PolicyId *smithy.Schema
+
+var DeleteWorkspaceEnforcedPolicyResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DeleteWorkspaceEnforcedPolicyResult",
 }, smithy.ShapeTypeStructure, 0)
 
 var DeleteWorkspaceImageRequest = smithy.NewSchema(smithy.ShapeID{
@@ -4528,6 +6125,17 @@ var DescribeWorkspacesPoolsResult_WorkspacesPools *smithy.Schema
 
 var DescribeWorkspacesPoolsResult_NextToken *smithy.Schema
 
+var DisassociateAccountModelsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DisassociateAccountModelsRequest",
+}, smithy.ShapeTypeStructure, 1)
+var DisassociateAccountModelsRequest_ModelIds *smithy.Schema
+
+var DisassociateAccountModelsResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DisassociateAccountModelsResult",
+}, smithy.ShapeTypeStructure, 0)
+
 var DisassociateConnectionAliasRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "DisassociateConnectionAliasRequest",
@@ -4552,6 +6160,32 @@ var DisassociateIpGroupsResult = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DisassociateIpGroupsResult",
 }, smithy.ShapeTypeStructure, 0)
 
+var DisassociateWorkspaceAgenticConnectorsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DisassociateWorkspaceAgenticConnectorsRequest",
+}, smithy.ShapeTypeStructure, 2)
+var DisassociateWorkspaceAgenticConnectorsRequest_WorkspaceId *smithy.Schema
+
+var DisassociateWorkspaceAgenticConnectorsRequest_AgenticConnectorIds *smithy.Schema
+
+var DisassociateWorkspaceAgenticConnectorsResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DisassociateWorkspaceAgenticConnectorsResult",
+}, smithy.ShapeTypeStructure, 0)
+
+var DisassociateWorkspaceAgenticContextsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DisassociateWorkspaceAgenticContextsRequest",
+}, smithy.ShapeTypeStructure, 2)
+var DisassociateWorkspaceAgenticContextsRequest_WorkspaceId *smithy.Schema
+
+var DisassociateWorkspaceAgenticContextsRequest_AgenticContextIds *smithy.Schema
+
+var DisassociateWorkspaceAgenticContextsResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DisassociateWorkspaceAgenticContextsResult",
+}, smithy.ShapeTypeStructure, 0)
+
 var DisassociateWorkspaceApplicationRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "DisassociateWorkspaceApplicationRequest",
@@ -4566,6 +6200,19 @@ var DisassociateWorkspaceApplicationResult = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var DisassociateWorkspaceApplicationResult_Association *smithy.Schema
 
+var DisassociateWorkspaceModelsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DisassociateWorkspaceModelsRequest",
+}, smithy.ShapeTypeStructure, 2)
+var DisassociateWorkspaceModelsRequest_WorkspaceId *smithy.Schema
+
+var DisassociateWorkspaceModelsRequest_ModelIds *smithy.Schema
+
+var DisassociateWorkspaceModelsResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "DisassociateWorkspaceModelsResult",
+}, smithy.ShapeTypeStructure, 0)
+
 var GetAccountLinkRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "GetAccountLinkRequest",
@@ -4579,6 +6226,41 @@ var GetAccountLinkResult = smithy.NewSchema(smithy.ShapeID{
 	Name:      "GetAccountLinkResult",
 }, smithy.ShapeTypeStructure, 1)
 var GetAccountLinkResult_AccountLink *smithy.Schema
+
+var GetAgenticAccountSetupRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "GetAgenticAccountSetupRequest",
+}, smithy.ShapeTypeStructure, 0)
+
+var GetAgenticAccountSetupResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "GetAgenticAccountSetupResult",
+}, smithy.ShapeTypeStructure, 1)
+var GetAgenticAccountSetupResult_AgenticAccountSetup *smithy.Schema
+
+var GetAgenticContextRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "GetAgenticContextRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetAgenticContextRequest_AgenticContextId *smithy.Schema
+
+var GetAgenticContextResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "GetAgenticContextResult",
+}, smithy.ShapeTypeStructure, 1)
+var GetAgenticContextResult_AgenticContext *smithy.Schema
+
+var GetAgenticWorkspaceConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "GetAgenticWorkspaceConfigurationRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetAgenticWorkspaceConfigurationRequest_WorkspaceId *smithy.Schema
+
+var GetAgenticWorkspaceConfigurationResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "GetAgenticWorkspaceConfigurationResult",
+}, smithy.ShapeTypeStructure, 1)
+var GetAgenticWorkspaceConfigurationResult_AgenticWorkspaceConfiguration *smithy.Schema
 
 var ImportClientBrandingRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -4686,6 +6368,92 @@ var ListAccountLinksResult_AccountLinks *smithy.Schema
 
 var ListAccountLinksResult_NextToken *smithy.Schema
 
+var ListAccountModelsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListAccountModelsRequest",
+}, smithy.ShapeTypeStructure, 2)
+var ListAccountModelsRequest_MaxResults *smithy.Schema
+
+var ListAccountModelsRequest_NextToken *smithy.Schema
+
+var ListAccountModelsResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListAccountModelsResult",
+}, smithy.ShapeTypeStructure, 2)
+var ListAccountModelsResult_Models *smithy.Schema
+
+var ListAccountModelsResult_NextToken *smithy.Schema
+
+var ListAgentEnforcedPoliciesRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListAgentEnforcedPoliciesRequest",
+}, smithy.ShapeTypeStructure, 3)
+var ListAgentEnforcedPoliciesRequest_Owner *smithy.Schema
+
+var ListAgentEnforcedPoliciesRequest_MaxResults *smithy.Schema
+
+var ListAgentEnforcedPoliciesRequest_NextToken *smithy.Schema
+
+var ListAgentEnforcedPoliciesResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListAgentEnforcedPoliciesResult",
+}, smithy.ShapeTypeStructure, 2)
+var ListAgentEnforcedPoliciesResult_PolicySummaries *smithy.Schema
+
+var ListAgentEnforcedPoliciesResult_NextToken *smithy.Schema
+
+var ListAgenticConnectorsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListAgenticConnectorsRequest",
+}, smithy.ShapeTypeStructure, 3)
+var ListAgenticConnectorsRequest_ActivationStatus *smithy.Schema
+
+var ListAgenticConnectorsRequest_MaxResults *smithy.Schema
+
+var ListAgenticConnectorsRequest_NextToken *smithy.Schema
+
+var ListAgenticConnectorsResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListAgenticConnectorsResult",
+}, smithy.ShapeTypeStructure, 2)
+var ListAgenticConnectorsResult_AgenticConnectorSummaries *smithy.Schema
+
+var ListAgenticConnectorsResult_NextToken *smithy.Schema
+
+var ListAgenticContextsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListAgenticContextsRequest",
+}, smithy.ShapeTypeStructure, 3)
+var ListAgenticContextsRequest_ContextType *smithy.Schema
+
+var ListAgenticContextsRequest_MaxResults *smithy.Schema
+
+var ListAgenticContextsRequest_NextToken *smithy.Schema
+
+var ListAgenticContextsResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListAgenticContextsResult",
+}, smithy.ShapeTypeStructure, 2)
+var ListAgenticContextsResult_AgenticContextSummaries *smithy.Schema
+
+var ListAgenticContextsResult_NextToken *smithy.Schema
+
+var ListAgenticPersonaConfigurationsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListAgenticPersonaConfigurationsRequest",
+}, smithy.ShapeTypeStructure, 2)
+var ListAgenticPersonaConfigurationsRequest_MaxResults *smithy.Schema
+
+var ListAgenticPersonaConfigurationsRequest_NextToken *smithy.Schema
+
+var ListAgenticPersonaConfigurationsResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListAgenticPersonaConfigurationsResult",
+}, smithy.ShapeTypeStructure, 2)
+var ListAgenticPersonaConfigurationsResult_AgenticPersonaConfigurationSummaries *smithy.Schema
+
+var ListAgenticPersonaConfigurationsResult_NextToken *smithy.Schema
+
 var ListAvailableManagementCidrRangesRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "ListAvailableManagementCidrRangesRequest",
@@ -4703,6 +6471,40 @@ var ListAvailableManagementCidrRangesResult = smithy.NewSchema(smithy.ShapeID{
 var ListAvailableManagementCidrRangesResult_ManagementCidrRanges *smithy.Schema
 
 var ListAvailableManagementCidrRangesResult_NextToken *smithy.Schema
+
+var ListSupportedModelsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListSupportedModelsRequest",
+}, smithy.ShapeTypeStructure, 2)
+var ListSupportedModelsRequest_MaxResults *smithy.Schema
+
+var ListSupportedModelsRequest_NextToken *smithy.Schema
+
+var ListSupportedModelsResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListSupportedModelsResult",
+}, smithy.ShapeTypeStructure, 2)
+var ListSupportedModelsResult_ModelSummaries *smithy.Schema
+
+var ListSupportedModelsResult_NextToken *smithy.Schema
+
+var ListWorkspaceEnforcedPoliciesRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListWorkspaceEnforcedPoliciesRequest",
+}, smithy.ShapeTypeStructure, 3)
+var ListWorkspaceEnforcedPoliciesRequest_Owner *smithy.Schema
+
+var ListWorkspaceEnforcedPoliciesRequest_MaxResults *smithy.Schema
+
+var ListWorkspaceEnforcedPoliciesRequest_NextToken *smithy.Schema
+
+var ListWorkspaceEnforcedPoliciesResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "ListWorkspaceEnforcedPoliciesResult",
+}, smithy.ShapeTypeStructure, 2)
+var ListWorkspaceEnforcedPoliciesResult_PolicySummaries *smithy.Schema
+
+var ListWorkspaceEnforcedPoliciesResult_NextToken *smithy.Schema
 
 var MigrateWorkspaceRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -4970,6 +6772,18 @@ var RevokeIpRulesResult = smithy.NewSchema(smithy.ShapeID{
 	Name:      "RevokeIpRulesResult",
 }, smithy.ShapeTypeStructure, 0)
 
+var StartAgenticAccountSetupRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "StartAgenticAccountSetupRequest",
+}, smithy.ShapeTypeStructure, 1)
+var StartAgenticAccountSetupRequest_ClientToken *smithy.Schema
+
+var StartAgenticAccountSetupResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "StartAgenticAccountSetupResult",
+}, smithy.ShapeTypeStructure, 1)
+var StartAgenticAccountSetupResult_AgenticAccountSetup *smithy.Schema
+
 var StartWorkspacesRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "StartWorkspacesRequest",
@@ -5049,6 +6863,20 @@ var TerminateWorkspacesPoolSessionResult = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
 	Name:      "TerminateWorkspacesPoolSessionResult",
 }, smithy.ShapeTypeStructure, 0)
+
+var UpdateAgenticConnectorActivationStatusRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "UpdateAgenticConnectorActivationStatusRequest",
+}, smithy.ShapeTypeStructure, 2)
+var UpdateAgenticConnectorActivationStatusRequest_AgenticConnectorId *smithy.Schema
+
+var UpdateAgenticConnectorActivationStatusRequest_ActivationStatus *smithy.Schema
+
+var UpdateAgenticConnectorActivationStatusResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.workspaces",
+	Name:      "UpdateAgenticConnectorActivationStatusResult",
+}, smithy.ShapeTypeStructure, 1)
+var UpdateAgenticConnectorActivationStatusResult_AgenticConnector *smithy.Schema
 
 var UpdateConnectClientAddInRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.workspaces",
@@ -5192,6 +7020,18 @@ func init() {
 
 	_AccountLinkList_member = _AccountLinkList.AddMember("member", AccountLink)
 
+	AccountModelStatus_ASSOCIATED = AccountModelStatus.AddMember("ASSOCIATED", smithyprelude.Unit)
+
+	AccountModel_ModelId = AccountModel.AddMember("ModelId", _ModelId)
+
+	AccountModel_Name = AccountModel.AddMember("Name", _ModelName)
+
+	AccountModel_Status = AccountModel.AddMember("Status", AccountModelStatus)
+
+	_AccountModelIdList_member = _AccountModelIdList.AddMember("member", _ModelId)
+
+	_AccountModelList_member = _AccountModelList.AddMember("member", AccountModel)
+
 	DedicatedTenancyModificationStateEnum_PENDING = DedicatedTenancyModificationStateEnum.AddMember("PENDING", smithyprelude.Unit)
 
 	DedicatedTenancyModificationStateEnum_COMPLETED = DedicatedTenancyModificationStateEnum.AddMember("COMPLETED", smithyprelude.Unit)
@@ -5239,6 +7079,428 @@ func init() {
 	AGAPreferredProtocolForWorkSpace_NONE = AGAPreferredProtocolForWorkSpace.AddMember("NONE", smithyprelude.Unit)
 
 	AGAPreferredProtocolForWorkSpace_INHERITED = AGAPreferredProtocolForWorkSpace.AddMember("INHERITED", smithyprelude.Unit)
+
+	ResourceOwnerType_SELF = ResourceOwnerType.AddMember("SELF", smithyprelude.Unit)
+
+	ResourceOwnerType_AMAZON = ResourceOwnerType.AddMember("AMAZON", smithyprelude.Unit)
+
+	AgentEnforcedPolicy_Id = AgentEnforcedPolicy.AddMember("Id", _AgentEnforcedPolicyId)
+
+	AgentEnforcedPolicy_Name = AgentEnforcedPolicy.AddMember("Name", _EnforcedPolicyName)
+
+	AgentEnforcedPolicy_PolicyBody = AgentEnforcedPolicy.AddMember("PolicyBody", _EnforcedPolicyBody)
+
+	AgentEnforcedPolicy_CreatedAt = AgentEnforcedPolicy.AddMember("CreatedAt", _Timestamp)
+
+	AgentEnforcedPolicy_Owner = AgentEnforcedPolicy.AddMember("Owner", ResourceOwnerType)
+
+	EnforcedPolicySyncStatus_PENDING_UPDATE = EnforcedPolicySyncStatus.AddMember("PENDING_UPDATE", smithyprelude.Unit)
+
+	EnforcedPolicySyncStatus_IN_SYNC = EnforcedPolicySyncStatus.AddMember("IN_SYNC", smithyprelude.Unit)
+
+	EnforcedPolicySyncStatus_FAILED = EnforcedPolicySyncStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	EnforcedPolicyErrorCode_POLICY_APPLY_FAILED = EnforcedPolicyErrorCode.AddMember("POLICY_APPLY_FAILED", smithyprelude.Unit)
+
+	AgentEnforcedPolicyAssociation_PolicyId = AgentEnforcedPolicyAssociation.AddMember("PolicyId", _AgentEnforcedPolicyId)
+
+	AgentEnforcedPolicyAssociation_SyncStatus = AgentEnforcedPolicyAssociation.AddMember("SyncStatus", EnforcedPolicySyncStatus)
+
+	AgentEnforcedPolicyAssociation_ErrorCode = AgentEnforcedPolicyAssociation.AddMember("ErrorCode", EnforcedPolicyErrorCode)
+
+	AgentEnforcedPolicyAssociation_ErrorMessage = AgentEnforcedPolicyAssociation.AddMember("ErrorMessage", _AgenticRuntimeErrorMessage)
+
+	AgentEnforcedPolicyErrorCode_NOT_FOUND = AgentEnforcedPolicyErrorCode.AddMember("NOT_FOUND", smithyprelude.Unit)
+
+	AgentEnforcedPolicyError_PolicyId = AgentEnforcedPolicyError.AddMember("PolicyId", _AgentEnforcedPolicyId)
+
+	AgentEnforcedPolicyError_ErrorCode = AgentEnforcedPolicyError.AddMember("ErrorCode", AgentEnforcedPolicyErrorCode)
+
+	AgentEnforcedPolicyError_Message = AgentEnforcedPolicyError.AddMember("Message", _AgenticBatchErrorMessage)
+
+	_AgentEnforcedPolicyErrorList_member = _AgentEnforcedPolicyErrorList.AddMember("member", AgentEnforcedPolicyError)
+
+	_AgentEnforcedPolicyList_member = _AgentEnforcedPolicyList.AddMember("member", AgentEnforcedPolicy)
+
+	AgentEnforcedPolicyListSummary_Id = AgentEnforcedPolicyListSummary.AddMember("Id", _AgentEnforcedPolicyId)
+
+	AgentEnforcedPolicyListSummary_Name = AgentEnforcedPolicyListSummary.AddMember("Name", _EnforcedPolicyName)
+
+	AgentEnforcedPolicyListSummary_Owner = AgentEnforcedPolicyListSummary.AddMember("Owner", ResourceOwnerType)
+
+	_AgentEnforcedPolicyListSummaryPage_member = _AgentEnforcedPolicyListSummaryPage.AddMember("member", AgentEnforcedPolicyListSummary)
+
+	_AgentEnforcedPolicyLookupIdList_member = _AgentEnforcedPolicyLookupIdList.AddMember("member", _AgentEnforcedPolicyId)
+
+	AgentEnforcedPolicySummary_Id = AgentEnforcedPolicySummary.AddMember("Id", _AgentEnforcedPolicyId)
+
+	AgentEnforcedPolicySummary_Name = AgentEnforcedPolicySummary.AddMember("Name", _EnforcedPolicyName)
+
+	AgentEnforcedPolicySummary_CreatedAt = AgentEnforcedPolicySummary.AddMember("CreatedAt", _Timestamp)
+
+	AgentEnforcedPolicySummary_Owner = AgentEnforcedPolicySummary.AddMember("Owner", ResourceOwnerType)
+
+	AgenticAccountSetupStatus_NOT_SET_UP = AgenticAccountSetupStatus.AddMember("NOT_SET_UP", smithyprelude.Unit)
+
+	AgenticAccountSetupStatus_SETTING_UP = AgenticAccountSetupStatus.AddMember("SETTING_UP", smithyprelude.Unit)
+
+	AgenticAccountSetupStatus_READY = AgenticAccountSetupStatus.AddMember("READY", smithyprelude.Unit)
+
+	AgenticAccountSetupStatus_SETUP_FAILED = AgenticAccountSetupStatus.AddMember("SETUP_FAILED", smithyprelude.Unit)
+
+	AgenticAccountSetupStatus_FAILED = AgenticAccountSetupStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	AgenticAccountSetupStatus_UPDATING = AgenticAccountSetupStatus.AddMember("UPDATING", smithyprelude.Unit)
+
+	AgenticAccountSetupStatus_UPDATE_FAILED = AgenticAccountSetupStatus.AddMember("UPDATE_FAILED", smithyprelude.Unit)
+
+	AgenticAccountSetupErrorCode_INFERENCE_PROVIDER_ACCESS_DENIED = AgenticAccountSetupErrorCode.AddMember("INFERENCE_PROVIDER_ACCESS_DENIED", smithyprelude.Unit)
+
+	AgenticAccountSetupErrorCode_GATEWAY_FAILED = AgenticAccountSetupErrorCode.AddMember("GATEWAY_FAILED", smithyprelude.Unit)
+
+	AgenticAccountSetupErrorCode_ROLE_NOT_ASSUMABLE = AgenticAccountSetupErrorCode.AddMember("ROLE_NOT_ASSUMABLE", smithyprelude.Unit)
+
+	AgenticAccountSetupErrorCode_INSUFFICIENT_CAPACITY = AgenticAccountSetupErrorCode.AddMember("INSUFFICIENT_CAPACITY", smithyprelude.Unit)
+
+	AgenticAccountSetupErrorCode_UNKNOWN = AgenticAccountSetupErrorCode.AddMember("UNKNOWN", smithyprelude.Unit)
+
+	AgenticAccountSetupErrorCode_INTERNAL_ERROR = AgenticAccountSetupErrorCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
+
+	AgenticAccountSetup_Status = AgenticAccountSetup.AddMember("Status", AgenticAccountSetupStatus)
+
+	AgenticAccountSetup_ErrorCode = AgenticAccountSetup.AddMember("ErrorCode", AgenticAccountSetupErrorCode)
+
+	AgenticAccountSetup_ErrorMessage = AgenticAccountSetup.AddMember("ErrorMessage", _AgenticAccountSetupErrorMessage)
+
+	AgenticConnectorServerType_HOSTED = AgenticConnectorServerType.AddMember("HOSTED", smithyprelude.Unit)
+
+	AgenticConnectorServerType_LOCAL = AgenticConnectorServerType.AddMember("LOCAL", smithyprelude.Unit)
+
+	_AgenticConnectorArguments_member = _AgenticConnectorArguments.AddMember("member", _AgenticConnectorArgument)
+
+	AgenticConnectorAuthType_OAUTH = AgenticConnectorAuthType.AddMember("OAUTH", smithyprelude.Unit)
+
+	AgenticConnectorAuthType_API_KEY = AgenticConnectorAuthType.AddMember("API_KEY", smithyprelude.Unit)
+
+	AgenticConnectorAuthType_NONE = AgenticConnectorAuthType.AddMember("NONE", smithyprelude.Unit)
+
+	_OAuthScopes_member = _OAuthScopes.AddMember("member", _OAuthScope)
+
+	AgenticConnectorOAuthConfig_ClientId = AgenticConnectorOAuthConfig.AddMember("ClientId", _OAuthClientId)
+
+	AgenticConnectorOAuthConfig_ClientSecretArn = AgenticConnectorOAuthConfig.AddMember("ClientSecretArn", _SecretsManagerArn)
+
+	AgenticConnectorOAuthConfig_Scopes = AgenticConnectorOAuthConfig.AddMember("Scopes", _OAuthScopes)
+
+	AgenticConnectorOAuthConfig_AuthorizationUrl = AgenticConnectorOAuthConfig.AddMember("AuthorizationUrl", _AgenticConnectorUrl)
+
+	AgenticConnectorOAuthConfig_TokenUrl = AgenticConnectorOAuthConfig.AddMember("TokenUrl", _AgenticConnectorUrl)
+
+	_AgenticConnectorToolNames_member = _AgenticConnectorToolNames.AddMember("member", _AgenticConnectorToolName)
+
+	AgenticConnectorActivationStatus_ACTIVATED = AgenticConnectorActivationStatus.AddMember("ACTIVATED", smithyprelude.Unit)
+
+	AgenticConnectorActivationStatus_DEACTIVATED = AgenticConnectorActivationStatus.AddMember("DEACTIVATED", smithyprelude.Unit)
+
+	AgenticConnectorActivationStatus_PENDING = AgenticConnectorActivationStatus.AddMember("PENDING", smithyprelude.Unit)
+
+	AgenticConnectorActivationStatus_PENDING_DELETE = AgenticConnectorActivationStatus.AddMember("PENDING_DELETE", smithyprelude.Unit)
+
+	AgenticConnectorActivationStatus_ACTIVATION_ERROR = AgenticConnectorActivationStatus.AddMember("ACTIVATION_ERROR", smithyprelude.Unit)
+
+	AgenticConnectorActivationStatus_DEACTIVATION_ERROR = AgenticConnectorActivationStatus.AddMember("DEACTIVATION_ERROR", smithyprelude.Unit)
+
+	AgenticConnector_Id = AgenticConnector.AddMember("Id", _AgenticConnectorId)
+
+	AgenticConnector_Name = AgenticConnector.AddMember("Name", _AgenticConnectorName)
+
+	AgenticConnector_Description = AgenticConnector.AddMember("Description", _AgenticConnectorDescription)
+
+	AgenticConnector_ServerType = AgenticConnector.AddMember("ServerType", AgenticConnectorServerType)
+
+	AgenticConnector_Url = AgenticConnector.AddMember("Url", _AgenticConnectorUrl)
+
+	AgenticConnector_Command = AgenticConnector.AddMember("Command", _AgenticConnectorCommand)
+
+	AgenticConnector_Args = AgenticConnector.AddMember("Args", _AgenticConnectorArguments)
+
+	AgenticConnector_AuthType = AgenticConnector.AddMember("AuthType", AgenticConnectorAuthType)
+
+	AgenticConnector_OAuthConfig = AgenticConnector.AddMember("OAuthConfig", AgenticConnectorOAuthConfig)
+
+	AgenticConnector_ApiKeySecretArn = AgenticConnector.AddMember("ApiKeySecretArn", _SecretsManagerArn)
+
+	AgenticConnector_AllowedTools = AgenticConnector.AddMember("AllowedTools", _AgenticConnectorToolNames)
+
+	AgenticConnector_BlockedTools = AgenticConnector.AddMember("BlockedTools", _AgenticConnectorToolNames)
+
+	AgenticConnector_CreatedAt = AgenticConnector.AddMember("CreatedAt", _Timestamp)
+
+	AgenticConnector_UpdatedAt = AgenticConnector.AddMember("UpdatedAt", _Timestamp)
+
+	AgenticConnector_ActivationStatus = AgenticConnector.AddMember("ActivationStatus", AgenticConnectorActivationStatus)
+
+	_AgenticConnectorDetailList_member = _AgenticConnectorDetailList.AddMember("member", AgenticConnector)
+
+	AgenticConnectorErrorCode_NOT_FOUND = AgenticConnectorErrorCode.AddMember("NOT_FOUND", smithyprelude.Unit)
+
+	AgenticConnectorError_AgenticConnectorId = AgenticConnectorError.AddMember("AgenticConnectorId", _AgenticConnectorId)
+
+	AgenticConnectorError_ErrorCode = AgenticConnectorError.AddMember("ErrorCode", AgenticConnectorErrorCode)
+
+	AgenticConnectorError_Message = AgenticConnectorError.AddMember("Message", _AgenticBatchErrorMessage)
+
+	_AgenticConnectorErrorList_member = _AgenticConnectorErrorList.AddMember("member", AgenticConnectorError)
+
+	_AgenticConnectorIdList_member = _AgenticConnectorIdList.AddMember("member", _AgenticConnectorId)
+
+	_AgenticConnectorLookupIdList_member = _AgenticConnectorLookupIdList.AddMember("member", _AgenticConnectorId)
+
+	AgenticConnectorSummary_Id = AgenticConnectorSummary.AddMember("Id", _AgenticConnectorId)
+
+	AgenticConnectorSummary_Name = AgenticConnectorSummary.AddMember("Name", _AgenticConnectorName)
+
+	AgenticConnectorSummary_Description = AgenticConnectorSummary.AddMember("Description", _AgenticConnectorDescription)
+
+	AgenticConnectorSummary_ServerType = AgenticConnectorSummary.AddMember("ServerType", AgenticConnectorServerType)
+
+	AgenticConnectorSummary_AuthType = AgenticConnectorSummary.AddMember("AuthType", AgenticConnectorAuthType)
+
+	AgenticConnectorSummary_ActivationStatus = AgenticConnectorSummary.AddMember("ActivationStatus", AgenticConnectorActivationStatus)
+
+	_AgenticConnectorSummaryPage_member = _AgenticConnectorSummaryPage.AddMember("member", AgenticConnectorSummary)
+
+	AgenticConnectorTargetActivationStatus_ACTIVATED = AgenticConnectorTargetActivationStatus.AddMember("ACTIVATED", smithyprelude.Unit)
+
+	AgenticConnectorTargetActivationStatus_DEACTIVATED = AgenticConnectorTargetActivationStatus.AddMember("DEACTIVATED", smithyprelude.Unit)
+
+	AgenticContextType_STEERING = AgenticContextType.AddMember("STEERING", smithyprelude.Unit)
+
+	AgenticContextType_SKILL = AgenticContextType.AddMember("SKILL", smithyprelude.Unit)
+
+	AgenticContextType_WORKFLOW = AgenticContextType.AddMember("WORKFLOW", smithyprelude.Unit)
+
+	AgenticContext_Id = AgenticContext.AddMember("Id", _AgenticContextId)
+
+	AgenticContext_Name = AgenticContext.AddMember("Name", _AgenticContextName)
+
+	AgenticContext_Description = AgenticContext.AddMember("Description", _AgenticContextDescription)
+
+	AgenticContext_ContextType = AgenticContext.AddMember("ContextType", AgenticContextType)
+
+	AgenticContext_TargetFilePath = AgenticContext.AddMember("TargetFilePath", _AgenticContextTargetFilePath)
+
+	AgenticContext_ContextBody = AgenticContext.AddMember("ContextBody", _AgenticContextBody)
+
+	AgenticContext_ContextBodySizeBytes = AgenticContext.AddMember("ContextBodySizeBytes", _AgenticContextBodySizeBytes)
+
+	AgenticContext_CreatedAt = AgenticContext.AddMember("CreatedAt", _Timestamp)
+
+	AgenticContext_UpdatedAt = AgenticContext.AddMember("UpdatedAt", _Timestamp)
+
+	AgenticContextErrorCode_NOT_FOUND = AgenticContextErrorCode.AddMember("NOT_FOUND", smithyprelude.Unit)
+
+	AgenticContextError_AgenticContextId = AgenticContextError.AddMember("AgenticContextId", _AgenticContextId)
+
+	AgenticContextError_ErrorCode = AgenticContextError.AddMember("ErrorCode", AgenticContextErrorCode)
+
+	AgenticContextError_Message = AgenticContextError.AddMember("Message", _AgenticBatchErrorMessage)
+
+	_AgenticContextErrorList_member = _AgenticContextErrorList.AddMember("member", AgenticContextError)
+
+	_AgenticContextIdList_member = _AgenticContextIdList.AddMember("member", _AgenticContextId)
+
+	_AgenticContextLookupIdList_member = _AgenticContextLookupIdList.AddMember("member", _AgenticContextId)
+
+	AgenticContextMetadata_Id = AgenticContextMetadata.AddMember("Id", _AgenticContextId)
+
+	AgenticContextMetadata_Name = AgenticContextMetadata.AddMember("Name", _AgenticContextName)
+
+	AgenticContextMetadata_Description = AgenticContextMetadata.AddMember("Description", _AgenticContextDescription)
+
+	AgenticContextMetadata_ContextType = AgenticContextMetadata.AddMember("ContextType", AgenticContextType)
+
+	AgenticContextMetadata_TargetFilePath = AgenticContextMetadata.AddMember("TargetFilePath", _AgenticContextTargetFilePath)
+
+	AgenticContextMetadata_ContextBodySizeBytes = AgenticContextMetadata.AddMember("ContextBodySizeBytes", _AgenticContextBodySizeBytes)
+
+	AgenticContextMetadata_CreatedAt = AgenticContextMetadata.AddMember("CreatedAt", _Timestamp)
+
+	AgenticContextMetadata_UpdatedAt = AgenticContextMetadata.AddMember("UpdatedAt", _Timestamp)
+
+	_AgenticContextMetadataList_member = _AgenticContextMetadataList.AddMember("member", AgenticContextMetadata)
+
+	AgenticContextSummary_Id = AgenticContextSummary.AddMember("Id", _AgenticContextId)
+
+	AgenticContextSummary_Name = AgenticContextSummary.AddMember("Name", _AgenticContextName)
+
+	AgenticContextSummary_Description = AgenticContextSummary.AddMember("Description", _AgenticContextDescription)
+
+	AgenticContextSummary_ContextType = AgenticContextSummary.AddMember("ContextType", AgenticContextType)
+
+	_AgenticContextSummaryPage_member = _AgenticContextSummaryPage.AddMember("member", AgenticContextSummary)
+
+	_AgenticModelIdList_member = _AgenticModelIdList.AddMember("member", _ModelId)
+
+	AgenticPersonaConfiguration_Id = AgenticPersonaConfiguration.AddMember("Id", _AgenticPersonaConfigurationId)
+
+	AgenticPersonaConfiguration_Name = AgenticPersonaConfiguration.AddMember("Name", _AgenticPersonaConfigurationName)
+
+	AgenticPersonaConfiguration_Description = AgenticPersonaConfiguration.AddMember("Description", _AgenticPersonaConfigurationDescription)
+
+	AgenticPersonaConfiguration_AgentRuntimeId = AgenticPersonaConfiguration.AddMember("AgentRuntimeId", _AgentRuntimeId)
+
+	AgenticPersonaConfiguration_ModelIds = AgenticPersonaConfiguration.AddMember("ModelIds", _AgenticModelIdList)
+
+	AgenticPersonaConfiguration_AgenticConnectorIds = AgenticPersonaConfiguration.AddMember("AgenticConnectorIds", _AgenticConnectorIdList)
+
+	AgenticPersonaConfiguration_AgenticContextIds = AgenticPersonaConfiguration.AddMember("AgenticContextIds", _AgenticContextIdList)
+
+	AgenticPersonaConfiguration_CreatedAt = AgenticPersonaConfiguration.AddMember("CreatedAt", _Timestamp)
+
+	AgenticPersonaConfiguration_WorkspaceEnforcedPolicyId = AgenticPersonaConfiguration.AddMember("WorkspaceEnforcedPolicyId", _WorkspaceEnforcedPolicyId)
+
+	AgenticPersonaConfiguration_AgentEnforcedPolicyId = AgenticPersonaConfiguration.AddMember("AgentEnforcedPolicyId", _AgentEnforcedPolicyId)
+
+	AgenticPersonaConfigurationErrorCode_NOT_FOUND = AgenticPersonaConfigurationErrorCode.AddMember("NOT_FOUND", smithyprelude.Unit)
+
+	AgenticPersonaConfigurationError_AgenticPersonaConfigurationId = AgenticPersonaConfigurationError.AddMember("AgenticPersonaConfigurationId", _AgenticPersonaConfigurationId)
+
+	AgenticPersonaConfigurationError_ErrorCode = AgenticPersonaConfigurationError.AddMember("ErrorCode", AgenticPersonaConfigurationErrorCode)
+
+	AgenticPersonaConfigurationError_Message = AgenticPersonaConfigurationError.AddMember("Message", _AgenticBatchErrorMessage)
+
+	_AgenticPersonaConfigurationErrorList_member = _AgenticPersonaConfigurationErrorList.AddMember("member", AgenticPersonaConfigurationError)
+
+	_AgenticPersonaConfigurationList_member = _AgenticPersonaConfigurationList.AddMember("member", AgenticPersonaConfiguration)
+
+	_AgenticPersonaConfigurationLookupIdList_member = _AgenticPersonaConfigurationLookupIdList.AddMember("member", _AgenticPersonaConfigurationId)
+
+	AgenticPersonaConfigurationSummary_Id = AgenticPersonaConfigurationSummary.AddMember("Id", _AgenticPersonaConfigurationId)
+
+	AgenticPersonaConfigurationSummary_Name = AgenticPersonaConfigurationSummary.AddMember("Name", _AgenticPersonaConfigurationName)
+
+	AgenticPersonaConfigurationSummary_Description = AgenticPersonaConfigurationSummary.AddMember("Description", _AgenticPersonaConfigurationDescription)
+
+	_AgenticPersonaConfigurationSummaryPage_member = _AgenticPersonaConfigurationSummaryPage.AddMember("member", AgenticPersonaConfigurationSummary)
+
+	AgenticRuntimeErrorCode_BOOT = AgenticRuntimeErrorCode.AddMember("BOOT", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_INSTALL = AgenticRuntimeErrorCode.AddMember("INSTALL", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_RECONCILE = AgenticRuntimeErrorCode.AddMember("RECONCILE", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_SELF_UPDATE = AgenticRuntimeErrorCode.AddMember("SELF_UPDATE", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_ROLLBACK = AgenticRuntimeErrorCode.AddMember("ROLLBACK", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_AGENT_UPDATE_REQUIRED = AgenticRuntimeErrorCode.AddMember("AGENT_UPDATE_REQUIRED", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_CREDENTIAL_REFRESH_FAILING = AgenticRuntimeErrorCode.AddMember("CREDENTIAL_REFRESH_FAILING", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_PERMISSION_DENIED = AgenticRuntimeErrorCode.AddMember("PERMISSION_DENIED", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_SESSION_CAPACITY_EXHAUSTED = AgenticRuntimeErrorCode.AddMember("SESSION_CAPACITY_EXHAUSTED", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_BOOT_TIMED_OUT = AgenticRuntimeErrorCode.AddMember("BOOT_TIMED_OUT", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_RECONCILE_TIMED_OUT = AgenticRuntimeErrorCode.AddMember("RECONCILE_TIMED_OUT", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_CODING_AGENT_BINARY_MISSING = AgenticRuntimeErrorCode.AddMember("CODING_AGENT_BINARY_MISSING", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_CODING_AGENT_BINARY_CORRUPT = AgenticRuntimeErrorCode.AddMember("CODING_AGENT_BINARY_CORRUPT", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_CREDENTIALS_EXPIRED = AgenticRuntimeErrorCode.AddMember("CREDENTIALS_EXPIRED", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_CONFIG_APPLY_FAILED = AgenticRuntimeErrorCode.AddMember("CONFIG_APPLY_FAILED", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_DCV_CHANNEL_UNAVAILABLE = AgenticRuntimeErrorCode.AddMember("DCV_CHANNEL_UNAVAILABLE", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_WORKSPACE_NOT_RUNNING = AgenticRuntimeErrorCode.AddMember("WORKSPACE_NOT_RUNNING", smithyprelude.Unit)
+
+	AgenticRuntimeErrorCode_AGENT_UNREACHABLE = AgenticRuntimeErrorCode.AddMember("AGENT_UNREACHABLE", smithyprelude.Unit)
+
+	AgenticRuntimeStatus_AVAILABLE = AgenticRuntimeStatus.AddMember("AVAILABLE", smithyprelude.Unit)
+
+	AgenticRuntimeStatus_PENDING = AgenticRuntimeStatus.AddMember("PENDING", smithyprelude.Unit)
+
+	AgenticRuntimeStatus_IMPAIRED = AgenticRuntimeStatus.AddMember("IMPAIRED", smithyprelude.Unit)
+
+	AgenticRuntimeStatus_ERROR = AgenticRuntimeStatus.AddMember("ERROR", smithyprelude.Unit)
+
+	AgenticRuntimeStatus_UNKNOWN = AgenticRuntimeStatus.AddMember("UNKNOWN", smithyprelude.Unit)
+
+	AgenticRuntimeState_Status = AgenticRuntimeState.AddMember("Status", AgenticRuntimeStatus)
+
+	AgenticRuntimeState_ErrorCode = AgenticRuntimeState.AddMember("ErrorCode", AgenticRuntimeErrorCode)
+
+	AgenticRuntimeState_ErrorMessage = AgenticRuntimeState.AddMember("ErrorMessage", _AgenticRuntimeErrorMessage)
+
+	WorkspaceModel_Id = WorkspaceModel.AddMember("Id", _ModelId)
+
+	WorkspaceModel_Name = WorkspaceModel.AddMember("Name", _ModelName)
+
+	_WorkspaceModelList_member = _WorkspaceModelList.AddMember("member", WorkspaceModel)
+
+	WorkspaceAgentRuntime_Id = WorkspaceAgentRuntime.AddMember("Id", _AgentRuntimeId)
+
+	WorkspaceAgentRuntime_Name = WorkspaceAgentRuntime.AddMember("Name", _AgentRuntimeName)
+
+	WorkspaceAgenticConnector_Id = WorkspaceAgenticConnector.AddMember("Id", _AgenticConnectorId)
+
+	WorkspaceAgenticConnector_Name = WorkspaceAgenticConnector.AddMember("Name", _AgenticConnectorName)
+
+	_WorkspaceAgenticConnectorList_member = _WorkspaceAgenticConnectorList.AddMember("member", WorkspaceAgenticConnector)
+
+	WorkspaceAgenticContext_Id = WorkspaceAgenticContext.AddMember("Id", _AgenticContextId)
+
+	WorkspaceAgenticContext_Name = WorkspaceAgenticContext.AddMember("Name", _AgenticContextName)
+
+	WorkspaceAgenticContext_ContextType = WorkspaceAgenticContext.AddMember("ContextType", AgenticContextType)
+
+	WorkspaceAgenticContext_FileName = WorkspaceAgenticContext.AddMember("FileName", _ContextFileName)
+
+	_WorkspaceAgenticContextList_member = _WorkspaceAgenticContextList.AddMember("member", WorkspaceAgenticContext)
+
+	WorkspaceEnforcedPolicyAssociation_PolicyId = WorkspaceEnforcedPolicyAssociation.AddMember("PolicyId", _WorkspaceEnforcedPolicyId)
+
+	WorkspaceEnforcedPolicyAssociation_SyncStatus = WorkspaceEnforcedPolicyAssociation.AddMember("SyncStatus", EnforcedPolicySyncStatus)
+
+	WorkspaceEnforcedPolicyAssociation_ErrorCode = WorkspaceEnforcedPolicyAssociation.AddMember("ErrorCode", EnforcedPolicyErrorCode)
+
+	WorkspaceEnforcedPolicyAssociation_ErrorMessage = WorkspaceEnforcedPolicyAssociation.AddMember("ErrorMessage", _AgenticRuntimeErrorMessage)
+
+	AgenticWorkspaceConfiguration_Models = AgenticWorkspaceConfiguration.AddMember("Models", _WorkspaceModelList)
+
+	AgenticWorkspaceConfiguration_AgentRuntime = AgenticWorkspaceConfiguration.AddMember("AgentRuntime", WorkspaceAgentRuntime)
+
+	AgenticWorkspaceConfiguration_Connectors = AgenticWorkspaceConfiguration.AddMember("Connectors", _WorkspaceAgenticConnectorList)
+
+	AgenticWorkspaceConfiguration_Contexts = AgenticWorkspaceConfiguration.AddMember("Contexts", _WorkspaceAgenticContextList)
+
+	AgenticWorkspaceConfiguration_WorkspaceEnforcedPolicy = AgenticWorkspaceConfiguration.AddMember("WorkspaceEnforcedPolicy", WorkspaceEnforcedPolicyAssociation)
+
+	AgenticWorkspaceConfiguration_AgentEnforcedPolicy = AgenticWorkspaceConfiguration.AddMember("AgentEnforcedPolicy", AgentEnforcedPolicyAssociation)
+
+	AgenticWorkspaceConfiguration_AgenticRuntimeState = AgenticWorkspaceConfiguration.AddMember("AgenticRuntimeState", AgenticRuntimeState)
+
+	AgentRuntime_Id = AgentRuntime.AddMember("Id", _AgentRuntimeId)
+
+	AgentRuntime_Name = AgentRuntime.AddMember("Name", _AgentRuntimeName)
+
+	AgentRuntimeErrorCode_NOT_FOUND = AgentRuntimeErrorCode.AddMember("NOT_FOUND", smithyprelude.Unit)
+
+	AgentRuntimeError_AgentRuntimeId = AgentRuntimeError.AddMember("AgentRuntimeId", _AgentRuntimeId)
+
+	AgentRuntimeError_ErrorCode = AgentRuntimeError.AddMember("ErrorCode", AgentRuntimeErrorCode)
+
+	AgentRuntimeError_Message = AgentRuntimeError.AddMember("Message", _AgenticBatchErrorMessage)
+
+	_AgentRuntimeErrorList_member = _AgentRuntimeErrorList.AddMember("member", AgentRuntimeError)
+
+	_AgentRuntimeList_member = _AgentRuntimeList.AddMember("member", AgentRuntime)
+
+	_AgentRuntimeLookupIdList_member = _AgentRuntimeLookupIdList.AddMember("member", _AgentRuntimeId)
 
 	Application_Microsoft_Office_2016 = Application.AddMember("Microsoft_Office_2016", smithyprelude.Unit)
 
@@ -5503,6 +7765,8 @@ func init() {
 	_ComputeList_member = _ComputeList.AddMember("member", Compute)
 
 	ConflictException_message = ConflictException.AddMember("message", _ExceptionMessage)
+
+	ConflictException_ResourceId = ConflictException.AddMember("ResourceId", _ExceptionResourceId)
 
 	ConnectClientAddIn_AddInId = ConnectClientAddIn.AddMember("AddInId", _AmazonUuid)
 
@@ -6128,6 +8392,8 @@ func init() {
 
 	WorkspaceRequest_Ipv6Address = WorkspaceRequest.AddMember("Ipv6Address", _Ipv6Address)
 
+	WorkspaceRequest_AgenticPersonaConfigurationId = WorkspaceRequest.AddMember("AgenticPersonaConfigurationId", _AgenticPersonaConfigurationId)
+
 	FailedCreateWorkspaceRequest_WorkspaceRequest = FailedCreateWorkspaceRequest.AddMember("WorkspaceRequest", WorkspaceRequest)
 
 	FailedCreateWorkspaceRequest_ErrorCode = FailedCreateWorkspaceRequest.AddMember("ErrorCode", _ErrorType)
@@ -6244,6 +8510,30 @@ func init() {
 
 	_LinkStatusFilterList_member = _LinkStatusFilterList.AddMember("member", AccountLinkStatusEnum)
 
+	Model_ModelId = Model.AddMember("ModelId", _ModelId)
+
+	Model_Name = Model.AddMember("Name", _ModelName)
+
+	ModelErrorCode_NOT_FOUND = ModelErrorCode.AddMember("NOT_FOUND", smithyprelude.Unit)
+
+	ModelError_ModelId = ModelError.AddMember("ModelId", _ModelId)
+
+	ModelError_ErrorCode = ModelError.AddMember("ErrorCode", ModelErrorCode)
+
+	ModelError_Message = ModelError.AddMember("Message", _AgenticBatchErrorMessage)
+
+	_ModelErrorList_member = _ModelErrorList.AddMember("member", ModelError)
+
+	_ModelList_member = _ModelList.AddMember("member", Model)
+
+	_ModelLookupIdList_member = _ModelLookupIdList.AddMember("member", _ModelId)
+
+	ModelSummary_ModelId = ModelSummary.AddMember("ModelId", _ModelId)
+
+	ModelSummary_Name = ModelSummary.AddMember("Name", _ModelName)
+
+	_ModelSummaryList_member = _ModelSummaryList.AddMember("member", ModelSummary)
+
 	ModificationResourceEnum_ROOT_VOLUME = ModificationResourceEnum.AddMember("ROOT_VOLUME", smithyprelude.Unit)
 
 	ModificationResourceEnum_USER_VOLUME = ModificationResourceEnum.AddMember("USER_VOLUME", smithyprelude.Unit)
@@ -6334,6 +8624,8 @@ func init() {
 
 	Platform_WINDOWS = Platform.AddMember("WINDOWS", smithyprelude.Unit)
 
+	PolicyApplyFailedException_message = PolicyApplyFailedException.AddMember("message", _ExceptionMessage)
+
 	PoolsRunningMode_AUTO_STOP = PoolsRunningMode.AddMember("AUTO_STOP", smithyprelude.Unit)
 
 	PoolsRunningMode_ALWAYS_ON = PoolsRunningMode.AddMember("ALWAYS_ON", smithyprelude.Unit)
@@ -6378,9 +8670,21 @@ func init() {
 
 	ResourceNotFoundException_ResourceId = ResourceNotFoundException.AddMember("ResourceId", _NonEmptyString)
 
+	ResourceNotFoundException_ResourceType = ResourceNotFoundException.AddMember("ResourceType", _ExceptionResourceType)
+
 	ResourceUnavailableException_message = ResourceUnavailableException.AddMember("message", _ExceptionMessage)
 
 	ResourceUnavailableException_ResourceId = ResourceUnavailableException.AddMember("ResourceId", _NonEmptyString)
+
+	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", _ExceptionMessage)
+
+	ServiceQuotaExceededException_ResourceId = ServiceQuotaExceededException.AddMember("ResourceId", _ExceptionResourceId)
+
+	ServiceQuotaExceededException_ResourceType = ServiceQuotaExceededException.AddMember("ResourceType", _ExceptionResourceType)
+
+	ServiceQuotaExceededException_ServiceCode = ServiceQuotaExceededException.AddMember("ServiceCode", _ExceptionServiceCode)
+
+	ServiceQuotaExceededException_QuotaCode = ServiceQuotaExceededException.AddMember("QuotaCode", _ExceptionQuotaCode)
 
 	SessionConnectionState_CONNECTED = SessionConnectionState.AddMember("CONNECTED", smithyprelude.Unit)
 
@@ -6418,6 +8722,8 @@ func init() {
 
 	_TerminateWorkspaceRequests_member = _TerminateWorkspaceRequests.AddMember("member", TerminateRequest)
 
+	ThrottlingException_message = ThrottlingException.AddMember("message", _ExceptionMessage)
+
 	TimeoutSettings_DisconnectTimeoutInSeconds = TimeoutSettings.AddMember("DisconnectTimeoutInSeconds", _DisconnectTimeoutInSeconds)
 
 	TimeoutSettings_IdleDisconnectTimeoutInSeconds = TimeoutSettings.AddMember("IdleDisconnectTimeoutInSeconds", _IdleDisconnectTimeoutInSeconds)
@@ -6433,6 +8739,10 @@ func init() {
 	UpdateResult_Description = UpdateResult.AddMember("Description", _UpdateDescription)
 
 	ValidationException_message = ValidationException.AddMember("message", _ExceptionMessage)
+
+	WorkspaceCategory_PERSONAL = WorkspaceCategory.AddMember("PERSONAL", smithyprelude.Unit)
+
+	WorkspaceCategory_AGENTIC = WorkspaceCategory.AddMember("AGENTIC", smithyprelude.Unit)
 
 	Workspace_WorkspaceId = Workspace.AddMember("WorkspaceId", _WorkspaceId)
 
@@ -6473,6 +8783,12 @@ func init() {
 	Workspace_DataReplicationSettings = Workspace.AddMember("DataReplicationSettings", DataReplicationSettings)
 
 	Workspace_StandbyWorkspacesProperties = Workspace.AddMember("StandbyWorkspacesProperties", _StandbyWorkspacesPropertiesList)
+
+	Workspace_WorkspaceCategory = Workspace.AddMember("WorkspaceCategory", WorkspaceCategory)
+
+	_WorkspaceAgenticConnectorIdList_member = _WorkspaceAgenticConnectorIdList.AddMember("member", _AgenticConnectorId)
+
+	_WorkspaceAgenticContextIdList_member = _WorkspaceAgenticContextIdList.AddMember("member", _AgenticContextId)
 
 	WorkSpaceApplicationLicenseType_LICENSED = WorkSpaceApplicationLicenseType.AddMember("LICENSED", smithyprelude.Unit)
 
@@ -6554,6 +8870,46 @@ func init() {
 
 	_WorkspaceDirectoryNameList_member = _WorkspaceDirectoryNameList.AddMember("member", _WorkspaceDirectoryName)
 
+	WorkspaceEnforcedPolicy_Id = WorkspaceEnforcedPolicy.AddMember("Id", _WorkspaceEnforcedPolicyId)
+
+	WorkspaceEnforcedPolicy_Name = WorkspaceEnforcedPolicy.AddMember("Name", _EnforcedPolicyName)
+
+	WorkspaceEnforcedPolicy_PolicyBody = WorkspaceEnforcedPolicy.AddMember("PolicyBody", _EnforcedPolicyBody)
+
+	WorkspaceEnforcedPolicy_CreatedAt = WorkspaceEnforcedPolicy.AddMember("CreatedAt", _Timestamp)
+
+	WorkspaceEnforcedPolicy_Owner = WorkspaceEnforcedPolicy.AddMember("Owner", ResourceOwnerType)
+
+	WorkspaceEnforcedPolicyErrorCode_NOT_FOUND = WorkspaceEnforcedPolicyErrorCode.AddMember("NOT_FOUND", smithyprelude.Unit)
+
+	WorkspaceEnforcedPolicyError_PolicyId = WorkspaceEnforcedPolicyError.AddMember("PolicyId", _WorkspaceEnforcedPolicyId)
+
+	WorkspaceEnforcedPolicyError_ErrorCode = WorkspaceEnforcedPolicyError.AddMember("ErrorCode", WorkspaceEnforcedPolicyErrorCode)
+
+	WorkspaceEnforcedPolicyError_Message = WorkspaceEnforcedPolicyError.AddMember("Message", _AgenticBatchErrorMessage)
+
+	_WorkspaceEnforcedPolicyErrorList_member = _WorkspaceEnforcedPolicyErrorList.AddMember("member", WorkspaceEnforcedPolicyError)
+
+	_WorkspaceEnforcedPolicyList_member = _WorkspaceEnforcedPolicyList.AddMember("member", WorkspaceEnforcedPolicy)
+
+	WorkspaceEnforcedPolicyListSummary_Id = WorkspaceEnforcedPolicyListSummary.AddMember("Id", _WorkspaceEnforcedPolicyId)
+
+	WorkspaceEnforcedPolicyListSummary_Name = WorkspaceEnforcedPolicyListSummary.AddMember("Name", _EnforcedPolicyName)
+
+	WorkspaceEnforcedPolicyListSummary_Owner = WorkspaceEnforcedPolicyListSummary.AddMember("Owner", ResourceOwnerType)
+
+	_WorkspaceEnforcedPolicyListSummaryPage_member = _WorkspaceEnforcedPolicyListSummaryPage.AddMember("member", WorkspaceEnforcedPolicyListSummary)
+
+	_WorkspaceEnforcedPolicyLookupIdList_member = _WorkspaceEnforcedPolicyLookupIdList.AddMember("member", _WorkspaceEnforcedPolicyId)
+
+	WorkspaceEnforcedPolicySummary_Id = WorkspaceEnforcedPolicySummary.AddMember("Id", _WorkspaceEnforcedPolicyId)
+
+	WorkspaceEnforcedPolicySummary_Name = WorkspaceEnforcedPolicySummary.AddMember("Name", _EnforcedPolicyName)
+
+	WorkspaceEnforcedPolicySummary_CreatedAt = WorkspaceEnforcedPolicySummary.AddMember("CreatedAt", _Timestamp)
+
+	WorkspaceEnforcedPolicySummary_Owner = WorkspaceEnforcedPolicySummary.AddMember("Owner", ResourceOwnerType)
+
 	_WorkspaceIdList_member = _WorkspaceIdList.AddMember("member", _WorkspaceId)
 
 	WorkspaceImageState_AVAILABLE = WorkspaceImageState.AddMember("AVAILABLE", smithyprelude.Unit)
@@ -6611,6 +8967,8 @@ func init() {
 	_WorkspaceImageList_member = _WorkspaceImageList.AddMember("member", WorkspaceImage)
 
 	_WorkspaceList_member = _WorkspaceList.AddMember("member", Workspace)
+
+	_WorkspaceModelIdList_member = _WorkspaceModelIdList.AddMember("member", _ModelId)
 
 	_WorkspaceRequestList_member = _WorkspaceRequestList.AddMember("member", WorkspaceRequest)
 
@@ -6782,6 +9140,12 @@ func init() {
 
 	AcceptAccountLinkInvitationResult_AccountLink = AcceptAccountLinkInvitationResult.AddMember("AccountLink", AccountLink)
 
+	AssociateAccountModelsRequest_ModelIds = AssociateAccountModelsRequest.AddMember("ModelIds", _AccountModelIdList)
+
+	AssociateAgentEnforcedPolicyRequest_WorkspaceId = AssociateAgentEnforcedPolicyRequest.AddMember("WorkspaceId", _WorkspaceId)
+
+	AssociateAgentEnforcedPolicyRequest_PolicyId = AssociateAgentEnforcedPolicyRequest.AddMember("PolicyId", _AgentEnforcedPolicyId)
+
 	AssociateConnectionAliasRequest_AliasId = AssociateConnectionAliasRequest.AddMember("AliasId", _ConnectionAliasId)
 
 	AssociateConnectionAliasRequest_ResourceId = AssociateConnectionAliasRequest.AddMember("ResourceId", _NonEmptyString)
@@ -6792,15 +9156,73 @@ func init() {
 
 	AssociateIpGroupsRequest_GroupIds = AssociateIpGroupsRequest.AddMember("GroupIds", _IpGroupIdList)
 
+	AssociateWorkspaceAgenticConnectorsRequest_WorkspaceId = AssociateWorkspaceAgenticConnectorsRequest.AddMember("WorkspaceId", _WorkspaceId)
+
+	AssociateWorkspaceAgenticConnectorsRequest_AgenticConnectorIds = AssociateWorkspaceAgenticConnectorsRequest.AddMember("AgenticConnectorIds", _WorkspaceAgenticConnectorIdList)
+
+	AssociateWorkspaceAgenticContextsRequest_WorkspaceId = AssociateWorkspaceAgenticContextsRequest.AddMember("WorkspaceId", _WorkspaceId)
+
+	AssociateWorkspaceAgenticContextsRequest_AgenticContextIds = AssociateWorkspaceAgenticContextsRequest.AddMember("AgenticContextIds", _WorkspaceAgenticContextIdList)
+
 	AssociateWorkspaceApplicationRequest_WorkspaceId = AssociateWorkspaceApplicationRequest.AddMember("WorkspaceId", _WorkspaceId)
 
 	AssociateWorkspaceApplicationRequest_ApplicationId = AssociateWorkspaceApplicationRequest.AddMember("ApplicationId", _WorkSpaceApplicationId)
 
 	AssociateWorkspaceApplicationResult_Association = AssociateWorkspaceApplicationResult.AddMember("Association", WorkspaceResourceAssociation)
 
+	AssociateWorkspaceEnforcedPolicyRequest_WorkspaceId = AssociateWorkspaceEnforcedPolicyRequest.AddMember("WorkspaceId", _WorkspaceId)
+
+	AssociateWorkspaceEnforcedPolicyRequest_PolicyId = AssociateWorkspaceEnforcedPolicyRequest.AddMember("PolicyId", _WorkspaceEnforcedPolicyId)
+
+	AssociateWorkspaceModelsRequest_WorkspaceId = AssociateWorkspaceModelsRequest.AddMember("WorkspaceId", _WorkspaceId)
+
+	AssociateWorkspaceModelsRequest_ModelIds = AssociateWorkspaceModelsRequest.AddMember("ModelIds", _WorkspaceModelIdList)
+
 	AuthorizeIpRulesRequest_GroupId = AuthorizeIpRulesRequest.AddMember("GroupId", _IpGroupId)
 
 	AuthorizeIpRulesRequest_UserRules = AuthorizeIpRulesRequest.AddMember("UserRules", _IpRuleList)
+
+	BatchGetAgentEnforcedPolicyRequest_PolicyIds = BatchGetAgentEnforcedPolicyRequest.AddMember("PolicyIds", _AgentEnforcedPolicyLookupIdList)
+
+	BatchGetAgentEnforcedPolicyResult_Policies = BatchGetAgentEnforcedPolicyResult.AddMember("Policies", _AgentEnforcedPolicyList)
+
+	BatchGetAgentEnforcedPolicyResult_Errors = BatchGetAgentEnforcedPolicyResult.AddMember("Errors", _AgentEnforcedPolicyErrorList)
+
+	BatchGetAgenticConnectorRequest_AgenticConnectorIds = BatchGetAgenticConnectorRequest.AddMember("AgenticConnectorIds", _AgenticConnectorLookupIdList)
+
+	BatchGetAgenticConnectorResult_Connectors = BatchGetAgenticConnectorResult.AddMember("Connectors", _AgenticConnectorDetailList)
+
+	BatchGetAgenticConnectorResult_Errors = BatchGetAgenticConnectorResult.AddMember("Errors", _AgenticConnectorErrorList)
+
+	BatchGetAgenticContextMetadataRequest_AgenticContextIds = BatchGetAgenticContextMetadataRequest.AddMember("AgenticContextIds", _AgenticContextLookupIdList)
+
+	BatchGetAgenticContextMetadataResult_AgenticContextMetadata = BatchGetAgenticContextMetadataResult.AddMember("AgenticContextMetadata", _AgenticContextMetadataList)
+
+	BatchGetAgenticContextMetadataResult_Errors = BatchGetAgenticContextMetadataResult.AddMember("Errors", _AgenticContextErrorList)
+
+	BatchGetAgenticPersonaConfigurationRequest_AgenticPersonaConfigurationIds = BatchGetAgenticPersonaConfigurationRequest.AddMember("AgenticPersonaConfigurationIds", _AgenticPersonaConfigurationLookupIdList)
+
+	BatchGetAgenticPersonaConfigurationResult_AgenticPersonaConfigurations = BatchGetAgenticPersonaConfigurationResult.AddMember("AgenticPersonaConfigurations", _AgenticPersonaConfigurationList)
+
+	BatchGetAgenticPersonaConfigurationResult_Errors = BatchGetAgenticPersonaConfigurationResult.AddMember("Errors", _AgenticPersonaConfigurationErrorList)
+
+	BatchGetAgentRuntimeRequest_AgentRuntimeIds = BatchGetAgentRuntimeRequest.AddMember("AgentRuntimeIds", _AgentRuntimeLookupIdList)
+
+	BatchGetAgentRuntimeResult_AgentRuntimes = BatchGetAgentRuntimeResult.AddMember("AgentRuntimes", _AgentRuntimeList)
+
+	BatchGetAgentRuntimeResult_Errors = BatchGetAgentRuntimeResult.AddMember("Errors", _AgentRuntimeErrorList)
+
+	BatchGetModelRequest_ModelIds = BatchGetModelRequest.AddMember("ModelIds", _ModelLookupIdList)
+
+	BatchGetModelResult_Models = BatchGetModelResult.AddMember("Models", _ModelList)
+
+	BatchGetModelResult_Errors = BatchGetModelResult.AddMember("Errors", _ModelErrorList)
+
+	BatchGetWorkspaceEnforcedPolicyRequest_PolicyIds = BatchGetWorkspaceEnforcedPolicyRequest.AddMember("PolicyIds", _WorkspaceEnforcedPolicyLookupIdList)
+
+	BatchGetWorkspaceEnforcedPolicyResult_Policies = BatchGetWorkspaceEnforcedPolicyResult.AddMember("Policies", _WorkspaceEnforcedPolicyList)
+
+	BatchGetWorkspaceEnforcedPolicyResult_Errors = BatchGetWorkspaceEnforcedPolicyResult.AddMember("Errors", _WorkspaceEnforcedPolicyErrorList)
 
 	CopyWorkspaceImageRequest_Name = CopyWorkspaceImageRequest.AddMember("Name", _WorkspaceImageName)
 
@@ -6819,6 +9241,52 @@ func init() {
 	CreateAccountLinkInvitationRequest_ClientToken = CreateAccountLinkInvitationRequest.AddMember("ClientToken", _ClientToken)
 
 	CreateAccountLinkInvitationResult_AccountLink = CreateAccountLinkInvitationResult.AddMember("AccountLink", AccountLink)
+
+	CreateAgentEnforcedPolicyRequest_ClientToken = CreateAgentEnforcedPolicyRequest.AddMember("ClientToken", _IdempotencyToken)
+
+	CreateAgentEnforcedPolicyRequest_Name = CreateAgentEnforcedPolicyRequest.AddMember("Name", _EnforcedPolicyName)
+
+	CreateAgentEnforcedPolicyRequest_PolicyBody = CreateAgentEnforcedPolicyRequest.AddMember("PolicyBody", _EnforcedPolicyBody)
+
+	CreateAgentEnforcedPolicyRequest_Tags = CreateAgentEnforcedPolicyRequest.AddMember("Tags", _TagList)
+
+	CreateAgentEnforcedPolicyResult_PolicySummary = CreateAgentEnforcedPolicyResult.AddMember("PolicySummary", AgentEnforcedPolicySummary)
+
+	CreateAgenticContextRequest_ClientToken = CreateAgenticContextRequest.AddMember("ClientToken", _IdempotencyToken)
+
+	CreateAgenticContextRequest_Name = CreateAgenticContextRequest.AddMember("Name", _AgenticContextName)
+
+	CreateAgenticContextRequest_Description = CreateAgenticContextRequest.AddMember("Description", _AgenticContextDescription)
+
+	CreateAgenticContextRequest_ContextType = CreateAgenticContextRequest.AddMember("ContextType", AgenticContextType)
+
+	CreateAgenticContextRequest_TargetFilePath = CreateAgenticContextRequest.AddMember("TargetFilePath", _AgenticContextTargetFilePath)
+
+	CreateAgenticContextRequest_ContextBody = CreateAgenticContextRequest.AddMember("ContextBody", _AgenticContextBody)
+
+	CreateAgenticContextRequest_Tags = CreateAgenticContextRequest.AddMember("Tags", _TagList)
+
+	CreateAgenticContextResult_AgenticContextId = CreateAgenticContextResult.AddMember("AgenticContextId", _AgenticContextId)
+
+	CreateAgenticPersonaConfigurationRequest_ClientToken = CreateAgenticPersonaConfigurationRequest.AddMember("ClientToken", _IdempotencyToken)
+
+	CreateAgenticPersonaConfigurationRequest_Name = CreateAgenticPersonaConfigurationRequest.AddMember("Name", _AgenticPersonaConfigurationName)
+
+	CreateAgenticPersonaConfigurationRequest_Description = CreateAgenticPersonaConfigurationRequest.AddMember("Description", _AgenticPersonaConfigurationDescription)
+
+	CreateAgenticPersonaConfigurationRequest_ModelIds = CreateAgenticPersonaConfigurationRequest.AddMember("ModelIds", _AgenticModelIdList)
+
+	CreateAgenticPersonaConfigurationRequest_AgenticConnectorIds = CreateAgenticPersonaConfigurationRequest.AddMember("AgenticConnectorIds", _AgenticConnectorIdList)
+
+	CreateAgenticPersonaConfigurationRequest_AgenticContextIds = CreateAgenticPersonaConfigurationRequest.AddMember("AgenticContextIds", _AgenticContextIdList)
+
+	CreateAgenticPersonaConfigurationRequest_WorkspaceEnforcedPolicyId = CreateAgenticPersonaConfigurationRequest.AddMember("WorkspaceEnforcedPolicyId", _WorkspaceEnforcedPolicyId)
+
+	CreateAgenticPersonaConfigurationRequest_AgentEnforcedPolicyId = CreateAgenticPersonaConfigurationRequest.AddMember("AgentEnforcedPolicyId", _AgentEnforcedPolicyId)
+
+	CreateAgenticPersonaConfigurationRequest_Tags = CreateAgenticPersonaConfigurationRequest.AddMember("Tags", _TagList)
+
+	CreateAgenticPersonaConfigurationResult_AgenticPersonaConfigurationId = CreateAgenticPersonaConfigurationResult.AddMember("AgenticPersonaConfigurationId", _AgenticPersonaConfigurationId)
 
 	CreateConnectClientAddInRequest_ResourceId = CreateConnectClientAddInRequest.AddMember("ResourceId", _DirectoryId)
 
@@ -6882,6 +9350,16 @@ func init() {
 
 	CreateWorkspaceBundleResult_WorkspaceBundle = CreateWorkspaceBundleResult.AddMember("WorkspaceBundle", WorkspaceBundle)
 
+	CreateWorkspaceEnforcedPolicyRequest_ClientToken = CreateWorkspaceEnforcedPolicyRequest.AddMember("ClientToken", _IdempotencyToken)
+
+	CreateWorkspaceEnforcedPolicyRequest_Name = CreateWorkspaceEnforcedPolicyRequest.AddMember("Name", _EnforcedPolicyName)
+
+	CreateWorkspaceEnforcedPolicyRequest_PolicyBody = CreateWorkspaceEnforcedPolicyRequest.AddMember("PolicyBody", _EnforcedPolicyBody)
+
+	CreateWorkspaceEnforcedPolicyRequest_Tags = CreateWorkspaceEnforcedPolicyRequest.AddMember("Tags", _TagList)
+
+	CreateWorkspaceEnforcedPolicyResult_PolicySummary = CreateWorkspaceEnforcedPolicyResult.AddMember("PolicySummary", WorkspaceEnforcedPolicySummary)
+
 	CreateWorkspaceImageRequest_Name = CreateWorkspaceImageRequest.AddMember("Name", _WorkspaceImageName)
 
 	CreateWorkspaceImageRequest_Description = CreateWorkspaceImageRequest.AddMember("Description", _WorkspaceImageDescription)
@@ -6938,6 +9416,12 @@ func init() {
 
 	DeleteAccountLinkInvitationResult_AccountLink = DeleteAccountLinkInvitationResult.AddMember("AccountLink", AccountLink)
 
+	DeleteAgentEnforcedPolicyRequest_PolicyId = DeleteAgentEnforcedPolicyRequest.AddMember("PolicyId", _AgentEnforcedPolicyId)
+
+	DeleteAgenticContextRequest_AgenticContextId = DeleteAgenticContextRequest.AddMember("AgenticContextId", _AgenticContextId)
+
+	DeleteAgenticPersonaConfigurationRequest_AgenticPersonaConfigurationId = DeleteAgenticPersonaConfigurationRequest.AddMember("AgenticPersonaConfigurationId", _AgenticPersonaConfigurationId)
+
 	DeleteClientBrandingRequest_ResourceId = DeleteClientBrandingRequest.AddMember("ResourceId", _DirectoryId)
 
 	DeleteClientBrandingRequest_Platforms = DeleteClientBrandingRequest.AddMember("Platforms", _ClientDeviceTypeList)
@@ -6955,6 +9439,8 @@ func init() {
 	DeleteTagsRequest_TagKeys = DeleteTagsRequest.AddMember("TagKeys", _TagKeyList)
 
 	DeleteWorkspaceBundleRequest_BundleId = DeleteWorkspaceBundleRequest.AddMember("BundleId", _BundleId)
+
+	DeleteWorkspaceEnforcedPolicyRequest_PolicyId = DeleteWorkspaceEnforcedPolicyRequest.AddMember("PolicyId", _WorkspaceEnforcedPolicyId)
 
 	DeleteWorkspaceImageRequest_ImageId = DeleteWorkspaceImageRequest.AddMember("ImageId", _WorkspaceImageId)
 
@@ -7220,11 +9706,21 @@ func init() {
 
 	DescribeWorkspacesPoolsResult_NextToken = DescribeWorkspacesPoolsResult.AddMember("NextToken", _PaginationToken)
 
+	DisassociateAccountModelsRequest_ModelIds = DisassociateAccountModelsRequest.AddMember("ModelIds", _AccountModelIdList)
+
 	DisassociateConnectionAliasRequest_AliasId = DisassociateConnectionAliasRequest.AddMember("AliasId", _ConnectionAliasId)
 
 	DisassociateIpGroupsRequest_DirectoryId = DisassociateIpGroupsRequest.AddMember("DirectoryId", _DirectoryId)
 
 	DisassociateIpGroupsRequest_GroupIds = DisassociateIpGroupsRequest.AddMember("GroupIds", _IpGroupIdList)
+
+	DisassociateWorkspaceAgenticConnectorsRequest_WorkspaceId = DisassociateWorkspaceAgenticConnectorsRequest.AddMember("WorkspaceId", _WorkspaceId)
+
+	DisassociateWorkspaceAgenticConnectorsRequest_AgenticConnectorIds = DisassociateWorkspaceAgenticConnectorsRequest.AddMember("AgenticConnectorIds", _WorkspaceAgenticConnectorIdList)
+
+	DisassociateWorkspaceAgenticContextsRequest_WorkspaceId = DisassociateWorkspaceAgenticContextsRequest.AddMember("WorkspaceId", _WorkspaceId)
+
+	DisassociateWorkspaceAgenticContextsRequest_AgenticContextIds = DisassociateWorkspaceAgenticContextsRequest.AddMember("AgenticContextIds", _WorkspaceAgenticContextIdList)
 
 	DisassociateWorkspaceApplicationRequest_WorkspaceId = DisassociateWorkspaceApplicationRequest.AddMember("WorkspaceId", _WorkspaceId)
 
@@ -7232,11 +9728,25 @@ func init() {
 
 	DisassociateWorkspaceApplicationResult_Association = DisassociateWorkspaceApplicationResult.AddMember("Association", WorkspaceResourceAssociation)
 
+	DisassociateWorkspaceModelsRequest_WorkspaceId = DisassociateWorkspaceModelsRequest.AddMember("WorkspaceId", _WorkspaceId)
+
+	DisassociateWorkspaceModelsRequest_ModelIds = DisassociateWorkspaceModelsRequest.AddMember("ModelIds", _WorkspaceModelIdList)
+
 	GetAccountLinkRequest_LinkId = GetAccountLinkRequest.AddMember("LinkId", _LinkId)
 
 	GetAccountLinkRequest_LinkedAccountId = GetAccountLinkRequest.AddMember("LinkedAccountId", _AwsAccount)
 
 	GetAccountLinkResult_AccountLink = GetAccountLinkResult.AddMember("AccountLink", AccountLink)
+
+	GetAgenticAccountSetupResult_AgenticAccountSetup = GetAgenticAccountSetupResult.AddMember("AgenticAccountSetup", AgenticAccountSetup)
+
+	GetAgenticContextRequest_AgenticContextId = GetAgenticContextRequest.AddMember("AgenticContextId", _AgenticContextId)
+
+	GetAgenticContextResult_AgenticContext = GetAgenticContextResult.AddMember("AgenticContext", AgenticContext)
+
+	GetAgenticWorkspaceConfigurationRequest_WorkspaceId = GetAgenticWorkspaceConfigurationRequest.AddMember("WorkspaceId", _WorkspaceId)
+
+	GetAgenticWorkspaceConfigurationResult_AgenticWorkspaceConfiguration = GetAgenticWorkspaceConfigurationResult.AddMember("AgenticWorkspaceConfiguration", AgenticWorkspaceConfiguration)
 
 	ImportClientBrandingRequest_ResourceId = ImportClientBrandingRequest.AddMember("ResourceId", _DirectoryId)
 
@@ -7312,6 +9822,52 @@ func init() {
 
 	ListAccountLinksResult_NextToken = ListAccountLinksResult.AddMember("NextToken", _PaginationToken)
 
+	ListAccountModelsRequest_MaxResults = ListAccountModelsRequest.AddMember("MaxResults", _Limit100)
+
+	ListAccountModelsRequest_NextToken = ListAccountModelsRequest.AddMember("NextToken", _PaginationToken)
+
+	ListAccountModelsResult_Models = ListAccountModelsResult.AddMember("Models", _AccountModelList)
+
+	ListAccountModelsResult_NextToken = ListAccountModelsResult.AddMember("NextToken", _PaginationToken)
+
+	ListAgentEnforcedPoliciesRequest_Owner = ListAgentEnforcedPoliciesRequest.AddMember("Owner", ResourceOwnerType)
+
+	ListAgentEnforcedPoliciesRequest_MaxResults = ListAgentEnforcedPoliciesRequest.AddMember("MaxResults", _Limit100)
+
+	ListAgentEnforcedPoliciesRequest_NextToken = ListAgentEnforcedPoliciesRequest.AddMember("NextToken", _PaginationToken)
+
+	ListAgentEnforcedPoliciesResult_PolicySummaries = ListAgentEnforcedPoliciesResult.AddMember("PolicySummaries", _AgentEnforcedPolicyListSummaryPage)
+
+	ListAgentEnforcedPoliciesResult_NextToken = ListAgentEnforcedPoliciesResult.AddMember("NextToken", _PaginationToken)
+
+	ListAgenticConnectorsRequest_ActivationStatus = ListAgenticConnectorsRequest.AddMember("ActivationStatus", AgenticConnectorActivationStatus)
+
+	ListAgenticConnectorsRequest_MaxResults = ListAgenticConnectorsRequest.AddMember("MaxResults", _Limit)
+
+	ListAgenticConnectorsRequest_NextToken = ListAgenticConnectorsRequest.AddMember("NextToken", _PaginationToken)
+
+	ListAgenticConnectorsResult_AgenticConnectorSummaries = ListAgenticConnectorsResult.AddMember("AgenticConnectorSummaries", _AgenticConnectorSummaryPage)
+
+	ListAgenticConnectorsResult_NextToken = ListAgenticConnectorsResult.AddMember("NextToken", _PaginationToken)
+
+	ListAgenticContextsRequest_ContextType = ListAgenticContextsRequest.AddMember("ContextType", AgenticContextType)
+
+	ListAgenticContextsRequest_MaxResults = ListAgenticContextsRequest.AddMember("MaxResults", _Limit100)
+
+	ListAgenticContextsRequest_NextToken = ListAgenticContextsRequest.AddMember("NextToken", _PaginationToken)
+
+	ListAgenticContextsResult_AgenticContextSummaries = ListAgenticContextsResult.AddMember("AgenticContextSummaries", _AgenticContextSummaryPage)
+
+	ListAgenticContextsResult_NextToken = ListAgenticContextsResult.AddMember("NextToken", _PaginationToken)
+
+	ListAgenticPersonaConfigurationsRequest_MaxResults = ListAgenticPersonaConfigurationsRequest.AddMember("MaxResults", _Limit100)
+
+	ListAgenticPersonaConfigurationsRequest_NextToken = ListAgenticPersonaConfigurationsRequest.AddMember("NextToken", _PaginationToken)
+
+	ListAgenticPersonaConfigurationsResult_AgenticPersonaConfigurationSummaries = ListAgenticPersonaConfigurationsResult.AddMember("AgenticPersonaConfigurationSummaries", _AgenticPersonaConfigurationSummaryPage)
+
+	ListAgenticPersonaConfigurationsResult_NextToken = ListAgenticPersonaConfigurationsResult.AddMember("NextToken", _PaginationToken)
+
 	ListAvailableManagementCidrRangesRequest_ManagementCidrRangeConstraint = ListAvailableManagementCidrRangesRequest.AddMember("ManagementCidrRangeConstraint", _ManagementCidrRangeConstraint)
 
 	ListAvailableManagementCidrRangesRequest_MaxResults = ListAvailableManagementCidrRangesRequest.AddMember("MaxResults", _ManagementCidrRangeMaxResults)
@@ -7321,6 +9877,24 @@ func init() {
 	ListAvailableManagementCidrRangesResult_ManagementCidrRanges = ListAvailableManagementCidrRangesResult.AddMember("ManagementCidrRanges", _DedicatedTenancyCidrRangeList)
 
 	ListAvailableManagementCidrRangesResult_NextToken = ListAvailableManagementCidrRangesResult.AddMember("NextToken", _PaginationToken)
+
+	ListSupportedModelsRequest_MaxResults = ListSupportedModelsRequest.AddMember("MaxResults", _Limit100)
+
+	ListSupportedModelsRequest_NextToken = ListSupportedModelsRequest.AddMember("NextToken", _PaginationToken)
+
+	ListSupportedModelsResult_ModelSummaries = ListSupportedModelsResult.AddMember("ModelSummaries", _ModelSummaryList)
+
+	ListSupportedModelsResult_NextToken = ListSupportedModelsResult.AddMember("NextToken", _PaginationToken)
+
+	ListWorkspaceEnforcedPoliciesRequest_Owner = ListWorkspaceEnforcedPoliciesRequest.AddMember("Owner", ResourceOwnerType)
+
+	ListWorkspaceEnforcedPoliciesRequest_MaxResults = ListWorkspaceEnforcedPoliciesRequest.AddMember("MaxResults", _Limit100)
+
+	ListWorkspaceEnforcedPoliciesRequest_NextToken = ListWorkspaceEnforcedPoliciesRequest.AddMember("NextToken", _PaginationToken)
+
+	ListWorkspaceEnforcedPoliciesResult_PolicySummaries = ListWorkspaceEnforcedPoliciesResult.AddMember("PolicySummaries", _WorkspaceEnforcedPolicyListSummaryPage)
+
+	ListWorkspaceEnforcedPoliciesResult_NextToken = ListWorkspaceEnforcedPoliciesResult.AddMember("NextToken", _PaginationToken)
 
 	MigrateWorkspaceRequest_SourceWorkspaceId = MigrateWorkspaceRequest.AddMember("SourceWorkspaceId", _WorkspaceId)
 
@@ -7432,6 +10006,10 @@ func init() {
 
 	RevokeIpRulesRequest_UserRules = RevokeIpRulesRequest.AddMember("UserRules", _IpRevokedRuleList)
 
+	StartAgenticAccountSetupRequest_ClientToken = StartAgenticAccountSetupRequest.AddMember("ClientToken", _IdempotencyToken)
+
+	StartAgenticAccountSetupResult_AgenticAccountSetup = StartAgenticAccountSetupResult.AddMember("AgenticAccountSetup", AgenticAccountSetup)
+
 	StartWorkspacesRequest_StartWorkspaceRequests = StartWorkspacesRequest.AddMember("StartWorkspaceRequests", _StartWorkspaceRequests)
 
 	StartWorkspacesResult_FailedRequests = StartWorkspacesResult.AddMember("FailedRequests", _FailedStartWorkspaceRequests)
@@ -7451,6 +10029,12 @@ func init() {
 	TerminateWorkspacesPoolRequest_PoolId = TerminateWorkspacesPoolRequest.AddMember("PoolId", _WorkspacesPoolId)
 
 	TerminateWorkspacesPoolSessionRequest_SessionId = TerminateWorkspacesPoolSessionRequest.AddMember("SessionId", _AmazonUuid)
+
+	UpdateAgenticConnectorActivationStatusRequest_AgenticConnectorId = UpdateAgenticConnectorActivationStatusRequest.AddMember("AgenticConnectorId", _AgenticConnectorId)
+
+	UpdateAgenticConnectorActivationStatusRequest_ActivationStatus = UpdateAgenticConnectorActivationStatusRequest.AddMember("ActivationStatus", AgenticConnectorTargetActivationStatus)
+
+	UpdateAgenticConnectorActivationStatusResult_AgenticConnector = UpdateAgenticConnectorActivationStatusResult.AddMember("AgenticConnector", AgenticConnector)
 
 	UpdateConnectClientAddInRequest_AddInId = UpdateConnectClientAddInRequest.AddMember("AddInId", _AmazonUuid)
 

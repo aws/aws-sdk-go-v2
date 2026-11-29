@@ -1,0 +1,5 @@
+POST /StartOAuthSession
+
+Content-Type: application/json
+
+{"audiences":["__Member__","__Member__"],"credentialProviderArn":"__CredentialProviderArn__","customParameters":{"key0":"__Value__"},"customState":"__CustomState__","resources":["__Member__","__Member__"],"scopes":["__Member__","__Member__"],"sessionBindingUrl":"__SessionBindingUrl__"}

@@ -310,6 +310,19 @@ func TestCheckResponseSnapshot_CreateNamespace(t *testing.T) {
 					"key0": "__Value__",
 				},
 			},
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationMode("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateNamespace.response")
@@ -348,6 +361,19 @@ func TestCheckResponseSnapshot_CreateNamespace(t *testing.T) {
 		ManageAdminPassword:         ptr.Bool(true),
 		AdminPasswordSecretKmsKeyId: ptr.String("__AdminPasswordSecretKmsKeyId__"),
 		RedshiftIdcApplicationArn:   ptr.String("__RedshiftIdcApplicationArn__"),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationMode("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -891,6 +917,19 @@ func TestCheckResponseSnapshot_DeleteNamespace(t *testing.T) {
 					"key0": "__Value__",
 				},
 			},
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationMode("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeleteNamespace.response")
@@ -1402,6 +1441,19 @@ func TestCheckResponseSnapshot_GetNamespace(t *testing.T) {
 				EnabledAll:         ptr.Bool(true),
 				LastIngestionTimes: map[string]string{
 					"key0": "__Value__",
+				},
+			},
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationMode("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
 				},
 			},
 		},
@@ -2116,6 +2168,19 @@ func TestCheckResponseSnapshot_ListNamespaces(t *testing.T) {
 						"key0": "__Value__",
 					},
 				},
+				IdentityConfiguration: &types.IdentityConfiguration{
+					IdentityFederation: &types.IdentityFederationSetting{
+						Mode:      types.IdentityFederationMode("DEFAULT"),
+						Inherited: ptr.Bool(true),
+					},
+					SystemRolesFederation: &types.SystemRolesFederationSetting{
+						Roles: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Inherited: ptr.Bool(true),
+					},
+				},
 			},
 			{
 				NamespaceArn:      ptr.String("__NamespaceArn__"),
@@ -2149,6 +2214,19 @@ func TestCheckResponseSnapshot_ListNamespaces(t *testing.T) {
 					EnabledAll:         ptr.Bool(true),
 					LastIngestionTimes: map[string]string{
 						"key0": "__Value__",
+					},
+				},
+				IdentityConfiguration: &types.IdentityConfiguration{
+					IdentityFederation: &types.IdentityFederationSetting{
+						Mode:      types.IdentityFederationMode("DEFAULT"),
+						Inherited: ptr.Bool(true),
+					},
+					SystemRolesFederation: &types.SystemRolesFederationSetting{
+						Roles: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Inherited: ptr.Bool(true),
 					},
 				},
 			},
@@ -2964,6 +3042,19 @@ func TestCheckResponseSnapshot_RestoreFromRecoveryPoint(t *testing.T) {
 					"key0": "__Value__",
 				},
 			},
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationMode("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("RestoreFromRecoveryPoint.response")
@@ -3024,6 +3115,19 @@ func TestCheckResponseSnapshot_RestoreFromSnapshot(t *testing.T) {
 				EnabledAll:         ptr.Bool(true),
 				LastIngestionTimes: map[string]string{
 					"key0": "__Value__",
+				},
+			},
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationMode("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
 				},
 			},
 		},
@@ -3372,6 +3476,19 @@ func TestCheckResponseSnapshot_UpdateNamespace(t *testing.T) {
 					"key0": "__Value__",
 				},
 			},
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationMode("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateNamespace.response")
@@ -3406,6 +3523,19 @@ func TestCheckResponseSnapshot_UpdateNamespace(t *testing.T) {
 		},
 		S3TableKmsKeyId:    ptr.String("__S3TableKmsKeyId__"),
 		S3TableGranularity: types.S3TableGranularity("namespace"),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationMode("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)

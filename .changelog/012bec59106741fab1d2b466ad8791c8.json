@@ -1,0 +1,8 @@
+{
+    "id": "012bec59-1067-41fa-b1d2-b466ad8791c8",
+    "type": "feature",
+    "description": "Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path.",
+    "modules": [
+        "service/redshift"
+    ]
+}

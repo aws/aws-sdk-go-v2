@@ -371,6 +371,32 @@ func TestUpdateResponseSnapshot_CreateLegalHold(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateLocalBackupVault(t *testing.T) {
+	want := &CreateLocalBackupVaultOutput{
+		BackupVaultName: ptr.String("__BackupVaultName__"),
+		BackupVaultArn:  ptr.String("__BackupVaultArn__"),
+		CreationDate:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.CryoControllerUserManager)
+	opSchema := smithy.NewOperationSchema(schemas.CreateLocalBackupVault, schemas.CreateLocalBackupVaultOutput, schemas.CreateLocalBackupVaultOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateLocalBackupVault.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateLogicallyAirGappedBackupVault(t *testing.T) {
 	want := &CreateLogicallyAirGappedBackupVaultOutput{
 		BackupVaultName: ptr.String("__BackupVaultName__"),
@@ -909,6 +935,7 @@ func TestUpdateResponseSnapshot_DescribeBackupJob(t *testing.T) {
 		ResourceName:    ptr.String("__ResourceName__"),
 		InitiationDate:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		MessageCategory: ptr.String("__MessageCategory__"),
+		JobStatusCode:   ptr.String("__JobStatusCode__"),
 	}
 	proto := restjson1.New(schemas.CryoControllerUserManager)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeBackupJob, schemas.DescribeBackupJobOutput, schemas.DescribeBackupJobOutput)
@@ -955,6 +982,7 @@ func TestUpdateResponseSnapshot_DescribeBackupVault(t *testing.T) {
 			ExpiryDate:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 		EncryptionKeyType: types.EncryptionKeyType("AWS_OWNED_KMS_KEY"),
+		ApplianceArn:      ptr.String("__ApplianceArn__"),
 	}
 	proto := restjson1.New(schemas.CryoControllerUserManager)
 	opSchema := smithy.NewOperationSchema(schemas.DescribeBackupVault, schemas.DescribeBackupVaultOutput, schemas.DescribeBackupVaultOutput)
@@ -1664,6 +1692,11 @@ func TestUpdateResponseSnapshot_GetBackupPlan(t *testing.T) {
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
 					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
+					},
 				},
 				{
 					RuleName:                               ptr.String("__RuleName__"),
@@ -1727,6 +1760,11 @@ func TestUpdateResponseSnapshot_GetBackupPlan(t *testing.T) {
 							MalwareScanner: types.MalwareScanner("GUARDDUTY"),
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
+					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
 					},
 				},
 			},
@@ -1885,6 +1923,11 @@ func TestUpdateResponseSnapshot_GetBackupPlanFromJSON(t *testing.T) {
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
 					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
+					},
 				},
 				{
 					RuleName:                               ptr.String("__RuleName__"),
@@ -1948,6 +1991,11 @@ func TestUpdateResponseSnapshot_GetBackupPlanFromJSON(t *testing.T) {
 							MalwareScanner: types.MalwareScanner("GUARDDUTY"),
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
+					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
 					},
 				},
 			},
@@ -2073,6 +2121,11 @@ func TestUpdateResponseSnapshot_GetBackupPlanFromTemplate(t *testing.T) {
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
 					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
+					},
 				},
 				{
 					RuleName:                               ptr.String("__RuleName__"),
@@ -2136,6 +2189,11 @@ func TestUpdateResponseSnapshot_GetBackupPlanFromTemplate(t *testing.T) {
 							MalwareScanner: types.MalwareScanner("GUARDDUTY"),
 							ScanMode:       types.ScanMode("FULL_SCAN"),
 						},
+					},
+					LocalBackupConfiguration: &types.LocalBackupConfiguration{
+						BackupToLocalVaultOnly: ptr.Bool(true),
+						DeleteAfterDays:        ptr.Int64(1),
+						DeleteAfterNextBackup:  ptr.Bool(true),
 					},
 				},
 			},
@@ -2320,6 +2378,15 @@ func TestUpdateResponseSnapshot_GetBackupVaultNotifications(t *testing.T) {
 		BackupVaultEvents: []types.BackupVaultEvent{
 			types.BackupVaultEvent("BACKUP_JOB_STARTED"),
 			types.BackupVaultEvent("BACKUP_JOB_STARTED"),
+		},
+		ReportsInS3: &types.ReportsInS3Configuration{
+			BucketName:          ptr.String("__BucketName__"),
+			KeyPrefix:           ptr.String("__KeyPrefix__"),
+			ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+			ResourceTypes: []string{
+				"__Member__",
+				"__Member__",
+			},
 		},
 	}
 	proto := restjson1.New(schemas.CryoControllerUserManager)
@@ -3297,6 +3364,7 @@ func TestUpdateResponseSnapshot_ListBackupVaults(t *testing.T) {
 				MaxRetentionDays:       ptr.Int64(1),
 				LockDate:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				EncryptionKeyType:      types.EncryptionKeyType("AWS_OWNED_KMS_KEY"),
+				ApplianceArn:           ptr.String("__ApplianceArn__"),
 			},
 			{
 				BackupVaultName:        ptr.String("__BackupVaultName__"),
@@ -3312,6 +3380,7 @@ func TestUpdateResponseSnapshot_ListBackupVaults(t *testing.T) {
 				MaxRetentionDays:       ptr.Int64(1),
 				LockDate:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				EncryptionKeyType:      types.EncryptionKeyType("AWS_OWNED_KMS_KEY"),
+				ApplianceArn:           ptr.String("__ApplianceArn__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),

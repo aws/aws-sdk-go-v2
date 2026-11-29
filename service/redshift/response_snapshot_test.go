@@ -760,7 +760,20 @@ func TestCheckResponseSnapshot_CreateAuthenticationProfile(t *testing.T) {
 func TestCheckResponseSnapshot_CreateCluster(t *testing.T) {
 	want := &CreateClusterOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -1114,6 +1127,19 @@ func TestCheckResponseSnapshot_CreateCluster(t *testing.T) {
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2359,7 +2385,20 @@ func TestCheckResponseSnapshot_DeleteAuthenticationProfile(t *testing.T) {
 func TestCheckResponseSnapshot_DeleteCluster(t *testing.T) {
 	want := &DeleteClusterOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -3268,6 +3307,17 @@ func TestCheckResponseSnapshot_DescribeAccountAttributes(t *testing.T) {
 				},
 			},
 		},
+		IdentityConfiguration: &types.AccountIdentityConfiguration{
+			IdentityFederation: &types.AccountIdentityFederation{
+				Mode: types.IdentityFederationValue("DEFAULT"),
+			},
+			SystemRolesFederation: &types.AccountSystemRolesFederation{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeAccountAttributes.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -4127,7 +4177,20 @@ func TestCheckResponseSnapshot_DescribeClusters(t *testing.T) {
 		Marker: ptr.String("__Marker__"),
 		Clusters: []types.Cluster{
 			{
-				ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+				ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+				IdentityConfiguration: &types.IdentityConfiguration{
+					IdentityFederation: &types.IdentityFederationSetting{
+						Mode:      types.IdentityFederationValue("DEFAULT"),
+						Inherited: ptr.Bool(true),
+					},
+					SystemRolesFederation: &types.SystemRolesFederationSetting{
+						Roles: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Inherited: ptr.Bool(true),
+					},
+				},
 				NodeType:                  ptr.String("__NodeType__"),
 				ClusterStatus:             ptr.String("__ClusterStatus__"),
 				ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -4413,7 +4476,20 @@ func TestCheckResponseSnapshot_DescribeClusters(t *testing.T) {
 				},
 			},
 			{
-				ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+				ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+				IdentityConfiguration: &types.IdentityConfiguration{
+					IdentityFederation: &types.IdentityFederationSetting{
+						Mode:      types.IdentityFederationValue("DEFAULT"),
+						Inherited: ptr.Bool(true),
+					},
+					SystemRolesFederation: &types.SystemRolesFederationSetting{
+						Roles: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Inherited: ptr.Bool(true),
+					},
+				},
 				NodeType:                  ptr.String("__NodeType__"),
 				ClusterStatus:             ptr.String("__ClusterStatus__"),
 				ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -7006,7 +7082,20 @@ func TestCheckResponseSnapshot_DisableLogging(t *testing.T) {
 func TestCheckResponseSnapshot_DisableSnapshotCopy(t *testing.T) {
 	want := &DisableSnapshotCopyOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -7418,7 +7507,20 @@ func TestCheckResponseSnapshot_EnableLogging(t *testing.T) {
 func TestCheckResponseSnapshot_EnableSnapshotCopy(t *testing.T) {
 	want := &EnableSnapshotCopyOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -7730,7 +7832,20 @@ func TestCheckResponseSnapshot_EnableSnapshotCopy(t *testing.T) {
 func TestCheckResponseSnapshot_FailoverPrimaryCompute(t *testing.T) {
 	want := &FailoverPrimaryComputeOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -8441,6 +8556,49 @@ func TestCheckResponseSnapshot_ListRecommendations(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ModifyAccountAttributes(t *testing.T) {
+	want := &ModifyAccountAttributesOutput{
+		IdentityConfiguration: &types.AccountIdentityConfiguration{
+			IdentityFederation: &types.AccountIdentityFederation{
+				Mode: types.IdentityFederationValue("DEFAULT"),
+			},
+			SystemRolesFederation: &types.AccountSystemRolesFederation{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ModifyAccountAttributes.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ModifyAccountAttributes(context.Background(), &ModifyAccountAttributesInput{
+		IdentityConfiguration: &types.AccountIdentityConfiguration{
+			IdentityFederation: &types.AccountIdentityFederation{
+				Mode: types.IdentityFederationValue("DEFAULT"),
+			},
+			SystemRolesFederation: &types.AccountSystemRolesFederation{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ModifyAccountAttributes.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ModifyAquaConfiguration(t *testing.T) {
 	want := &ModifyAquaConfigurationOutput{
 		AquaConfiguration: &types.AquaConfiguration{
@@ -8496,7 +8654,20 @@ func TestCheckResponseSnapshot_ModifyAuthenticationProfile(t *testing.T) {
 func TestCheckResponseSnapshot_ModifyCluster(t *testing.T) {
 	want := &ModifyClusterOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -8827,6 +8998,19 @@ func TestCheckResponseSnapshot_ModifyCluster(t *testing.T) {
 		IpAddressType:                        ptr.String("__IpAddressType__"),
 		MultiAZ:                              ptr.Bool(true),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -8839,7 +9023,20 @@ func TestCheckResponseSnapshot_ModifyCluster(t *testing.T) {
 func TestCheckResponseSnapshot_ModifyClusterDbRevision(t *testing.T) {
 	want := &ModifyClusterDbRevisionOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -9148,7 +9345,20 @@ func TestCheckResponseSnapshot_ModifyClusterDbRevision(t *testing.T) {
 func TestCheckResponseSnapshot_ModifyClusterIamRoles(t *testing.T) {
 	want := &ModifyClusterIamRolesOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -9465,7 +9675,20 @@ func TestCheckResponseSnapshot_ModifyClusterIamRoles(t *testing.T) {
 func TestCheckResponseSnapshot_ModifyClusterMaintenance(t *testing.T) {
 	want := &ModifyClusterMaintenanceOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -10508,7 +10731,20 @@ func TestCheckResponseSnapshot_ModifyScheduledAction(t *testing.T) {
 func TestCheckResponseSnapshot_ModifySnapshotCopyRetentionPeriod(t *testing.T) {
 	want := &ModifySnapshotCopyRetentionPeriodOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -10916,7 +11152,20 @@ func TestCheckResponseSnapshot_ModifyUsageLimit(t *testing.T) {
 func TestCheckResponseSnapshot_PauseCluster(t *testing.T) {
 	want := &PauseClusterOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -11298,7 +11547,20 @@ func TestCheckResponseSnapshot_PutResourcePolicy(t *testing.T) {
 func TestCheckResponseSnapshot_RebootCluster(t *testing.T) {
 	want := &RebootClusterOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -11734,7 +11996,20 @@ func TestCheckResponseSnapshot_ResetClusterParameterGroup(t *testing.T) {
 func TestCheckResponseSnapshot_ResizeCluster(t *testing.T) {
 	want := &ResizeClusterOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -12048,7 +12323,20 @@ func TestCheckResponseSnapshot_ResizeCluster(t *testing.T) {
 func TestCheckResponseSnapshot_RestoreFromClusterSnapshot(t *testing.T) {
 	want := &RestoreFromClusterSnapshotOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -12391,6 +12679,19 @@ func TestCheckResponseSnapshot_RestoreFromClusterSnapshot(t *testing.T) {
 		MultiAZ:                      ptr.Bool(true),
 		CatalogName:                  ptr.String("__CatalogName__"),
 		RedshiftIdcApplicationArn:    ptr.String("__RedshiftIdcApplicationArn__"),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -12449,7 +12750,20 @@ func TestCheckResponseSnapshot_RestoreTableFromClusterSnapshot(t *testing.T) {
 func TestCheckResponseSnapshot_ResumeCluster(t *testing.T) {
 	want := &ResumeClusterOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -12983,7 +13297,20 @@ func TestCheckResponseSnapshot_RevokeSnapshotAccess(t *testing.T) {
 func TestCheckResponseSnapshot_RotateEncryptionKey(t *testing.T) {
 	want := &RotateEncryptionKeyOutput{
 		Cluster: &types.Cluster{
-			ClusterIdentifier:         ptr.String("__ClusterIdentifier__"),
+			ClusterIdentifier: ptr.String("__ClusterIdentifier__"),
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationValue("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 			NodeType:                  ptr.String("__NodeType__"),
 			ClusterStatus:             ptr.String("__ClusterStatus__"),
 			ClusterAvailabilityStatus: ptr.String("__ClusterAvailabilityStatus__"),
@@ -13751,6 +14078,19 @@ func TestCheckResponseSnapshot_Error_ClusterAlreadyExistsFault(t *testing.T) {
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -13933,6 +14273,19 @@ func TestCheckResponseSnapshot_Error_ClusterParameterGroupNotFoundFault(t *testi
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -14057,6 +14410,19 @@ func TestCheckResponseSnapshot_Error_ClusterQuotaExceededFault(t *testing.T) {
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -14380,6 +14746,19 @@ func TestCheckResponseSnapshot_Error_ClusterSubnetGroupNotFoundFault(t *testing.
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -14665,6 +15044,19 @@ func TestCheckResponseSnapshot_Error_DependentServiceAccessDeniedFault(t *testin
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -15120,6 +15512,19 @@ func TestCheckResponseSnapshot_Error_HsmClientCertificateNotFoundFault(t *testin
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -15284,6 +15689,19 @@ func TestCheckResponseSnapshot_Error_HsmConfigurationNotFoundFault(t *testing.T)
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -15477,6 +15895,19 @@ func TestCheckResponseSnapshot_Error_InsufficientClusterCapacityFault(t *testing
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -16078,6 +16509,19 @@ func TestCheckResponseSnapshot_Error_InvalidClusterSubnetGroupStateFault(t *test
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -16190,6 +16634,19 @@ func TestCheckResponseSnapshot_Error_InvalidClusterTrackFault(t *testing.T) {
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -16306,6 +16763,19 @@ func TestCheckResponseSnapshot_Error_InvalidElasticIpFault(t *testing.T) {
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -16547,6 +17017,19 @@ func TestCheckResponseSnapshot_Error_InvalidRestoreFault(t *testing.T) {
 		MultiAZ:                      ptr.Bool(true),
 		CatalogName:                  ptr.String("__CatalogName__"),
 		RedshiftIdcApplicationArn:    ptr.String("__RedshiftIdcApplicationArn__"),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -16863,6 +17346,19 @@ func TestCheckResponseSnapshot_Error_InvalidSubnet(t *testing.T) {
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -17010,6 +17506,19 @@ func TestCheckResponseSnapshot_Error_InvalidTagFault(t *testing.T) {
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -17137,6 +17646,19 @@ func TestCheckResponseSnapshot_Error_InvalidVPCNetworkStateFault(t *testing.T) {
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -17222,6 +17744,19 @@ func TestCheckResponseSnapshot_Error_Ipv6CidrBlockNotFoundFault(t *testing.T) {
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -17337,6 +17872,19 @@ func TestCheckResponseSnapshot_Error_NumberOfNodesPerClusterLimitExceededFault(t
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -17422,6 +17970,19 @@ func TestCheckResponseSnapshot_Error_NumberOfNodesQuotaExceededFault(t *testing.
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -17695,6 +18256,19 @@ func TestCheckResponseSnapshot_Error_RedshiftIdcApplicationNotExistsFault(t *tes
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -18738,6 +19312,19 @@ func TestCheckResponseSnapshot_Error_SnapshotScheduleNotFoundFault(t *testing.T)
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -19179,6 +19766,19 @@ func TestCheckResponseSnapshot_Error_TableLimitExceededFault(t *testing.T) {
 		IpAddressType:                        ptr.String("__IpAddressType__"),
 		MultiAZ:                              ptr.Bool(true),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -19294,6 +19894,19 @@ func TestCheckResponseSnapshot_Error_TagLimitExceededFault(t *testing.T) {
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -19379,6 +19992,19 @@ func TestCheckResponseSnapshot_Error_UnauthorizedOperation(t *testing.T) {
 		RedshiftIdcApplicationArn:            ptr.String("__RedshiftIdcApplicationArn__"),
 		CatalogName:                          ptr.String("__CatalogName__"),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -19530,6 +20156,19 @@ func TestCheckResponseSnapshot_Error_UnsupportedOptionFault(t *testing.T) {
 		IpAddressType:                        ptr.String("__IpAddressType__"),
 		MultiAZ:                              ptr.Bool(true),
 		ExtraComputeForAutomaticOptimization: ptr.Bool(true),
+		IdentityConfiguration: &types.IdentityConfiguration{
+			IdentityFederation: &types.IdentityFederationSetting{
+				Mode:      types.IdentityFederationValue("DEFAULT"),
+				Inherited: ptr.Bool(true),
+			},
+			SystemRolesFederation: &types.SystemRolesFederationSetting{
+				Roles: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Inherited: ptr.Bool(true),
+			},
+		},
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"appId":"__AppId__","groupBy":"STATUS","groups":[{"count":1,"key":"__Key__"},{"count":1,"key":"__Key__"}],"totalSubscribers":1,"updatedAt":946684800}

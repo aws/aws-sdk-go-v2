@@ -1301,6 +1301,32 @@ func TestCheckResponseSnapshot_GetBucketCors(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetBucketDefaultStorageClass(t *testing.T) {
+	want := &GetBucketDefaultStorageClassOutput{
+		DefaultStorageClassConfiguration: &types.DefaultStorageClassConfiguration{
+			DefaultStorageClass: types.BucketDefaultStorageClass("STANDARD"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetBucketDefaultStorageClass.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetBucketDefaultStorageClass(context.Background(), &GetBucketDefaultStorageClassInput{
+		Bucket:              ptr.String("__Bucket__"),
+		ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetBucketDefaultStorageClass.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetBucketEncryption(t *testing.T) {
 	want := &GetBucketEncryptionOutput{
 		ServerSideEncryptionConfiguration: &types.ServerSideEncryptionConfiguration{
@@ -2792,6 +2818,10 @@ func TestCheckResponseSnapshot_GetObjectTorrent(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetPart(t *testing.T) {
+	t.Skip("asymmetric")
+}
+
 func TestCheckResponseSnapshot_GetPublicAccessBlock(t *testing.T) {
 	want := &GetPublicAccessBlockOutput{
 		PublicAccessBlockConfiguration: &types.PublicAccessBlockConfiguration{
@@ -3989,6 +4019,33 @@ func TestCheckResponseSnapshot_PutBucketCors(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "PutBucketCors.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PutBucketDefaultStorageClass(t *testing.T) {
+	want := &PutBucketDefaultStorageClassOutput{}
+	status, header, body, err := serdeRespReadSnapshot("PutBucketDefaultStorageClass.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutBucketDefaultStorageClass(context.Background(), &PutBucketDefaultStorageClassInput{
+		Bucket:              ptr.String("__Bucket__"),
+		ContentMD5:          ptr.String("__ContentMD5__"),
+		ChecksumAlgorithm:   types.ChecksumAlgorithm("CRC32"),
+		ExpectedBucketOwner: ptr.String("__ExpectedBucketOwner__"),
+		DefaultStorageClassConfiguration: &types.DefaultStorageClassConfiguration{
+			DefaultStorageClass: types.BucketDefaultStorageClass("STANDARD"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutBucketDefaultStorageClass.response", err)
 	}
 }
 

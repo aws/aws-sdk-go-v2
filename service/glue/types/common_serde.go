@@ -410,6 +410,16 @@ func serializeBoundedPartitionValueList(s smithy.ShapeSerializer, schema *smithy
 	s.CloseList()
 }
 
+func serializeCatalogDiscoveryErrors(s smithy.ShapeSerializer, schema *smithy.Schema, v []CatalogDiscoveryError) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeCatalogEntries(s smithy.ShapeSerializer, schema *smithy.Schema, v []CatalogEntry) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -1586,6 +1596,36 @@ func serializeLimitedStringList(s smithy.ShapeSerializer, schema *smithy.Schema,
 	s.CloseList()
 }
 
+func serializeLineageFormList(s smithy.ShapeSerializer, schema *smithy.Schema, v []LineageForm) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeLineageNodeReferenceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []LineageNodeReference) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeLineageTargetList(s smithy.ShapeSerializer, schema *smithy.Schema, v []LineageTarget) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeListOfString(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -1976,6 +2016,14 @@ func serializeSchemaVersionList(s smithy.ShapeSerializer, schema *smithy.Schema,
 		s.WriteStruct(schema.ListMember())
 		vv.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeScopes(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
 	}
 	s.CloseList()
 }
@@ -3022,6 +3070,28 @@ func deserializeBoundedPartitionValueList(d smithy.ShapeDeserializer, s *smithy.
 		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeCatalogDiscoveryErrors(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]CatalogDiscoveryError) error {
+	*v = make([]CatalogDiscoveryError, 0)
+	var vv CatalogDiscoveryError
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero CatalogDiscoveryError
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = CatalogDiscoveryError{}
+		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
 
@@ -5762,6 +5832,72 @@ func deserializeLimitedStringList(d smithy.ShapeDeserializer, s *smithy.Schema, 
 	})
 }
 
+func deserializeLineageFormList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]LineageForm) error {
+	*v = make([]LineageForm, 0)
+	var vv LineageForm
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero LineageForm
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = LineageForm{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeLineageNodeReferenceList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]LineageNodeReference) error {
+	*v = make([]LineageNodeReference, 0)
+	var vv LineageNodeReference
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero LineageNodeReference
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = LineageNodeReference{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeLineageTargetList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]LineageTarget) error {
+	*v = make([]LineageTarget, 0)
+	var vv LineageTarget
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero LineageTarget
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = LineageTarget{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeListOfString(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
 	*v = make([]string, 0)
 	var vv string
@@ -6687,6 +6823,27 @@ func deserializeSchemaVersionList(d smithy.ShapeDeserializer, s *smithy.Schema, 
 
 		vv = SchemaVersionListItem{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeScopes(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
 		}
 
@@ -8077,6 +8234,15 @@ func serializeStringToStringMap(s smithy.ShapeSerializer, schema *smithy.Schema,
 	s.CloseMap()
 }
 
+func serializeSystemTablesConfigurationMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteString(schema.MapValue(), string(vv))
+	}
+	s.CloseMap()
+}
+
 func serializeTagsMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
 	s.WriteMap(schema)
 	for k, vv := range v {
@@ -9085,6 +9251,27 @@ func deserializeStatisticPropertiesMap(d smithy.ShapeDeserializer, s *smithy.Sch
 }
 
 func deserializeStringToStringMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
+	*v = make(map[string]string)
+	var vv string
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			(*v)[k] = zero
+			return nil
+		}
+
+		if err := d.ReadString(s.MapValue(), &vv); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
+}
+
+func deserializeSystemTablesConfigurationMap(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]string) error {
 	*v = make(map[string]string)
 	var vv string
 	return smithy.ReadMap(d, s, func(k string) error {

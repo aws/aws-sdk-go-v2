@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"nextToken":"__NextToken__","usage":[{"metricId":"__MetricId__","quantity":"__Quantity__"},{"metricId":"__MetricId__","quantity":"__Quantity__"}]}

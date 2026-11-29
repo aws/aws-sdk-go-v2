@@ -48,6 +48,160 @@ func (v *AccountAttribute) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The account-level identity configuration for Amazon Redshift in the current
+// Amazon Web Services Region. These settings are the default for provisioned
+// clusters and Redshift Serverless namespaces in the Region that don't override
+// them.
+type AccountIdentityConfiguration struct {
+
+	// The account-level identity federation setting, which controls how a TIP for IAM
+	// federated user's login is handled.
+	IdentityFederation *AccountIdentityFederation
+
+	// The account-level system roles federation setting, which controls the Amazon
+	// Redshift system-defined roles that an identity provider (IdP) group can grant.
+	SystemRolesFederation *AccountSystemRolesFederation
+
+	noSmithyDocumentSerde
+}
+
+func (v *AccountIdentityConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccountIdentityConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccountIdentityConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IdentityFederation != nil {
+		s.WriteStruct(schemas.AccountIdentityConfiguration_IdentityFederation)
+		v.IdentityFederation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SystemRolesFederation != nil {
+		s.WriteStruct(schemas.AccountIdentityConfiguration_SystemRolesFederation)
+		v.SystemRolesFederation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *AccountIdentityConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccountIdentityConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccountIdentityConfiguration_IdentityFederation:
+			v.IdentityFederation = &AccountIdentityFederation{}
+			return v.IdentityFederation.Deserialize(d)
+		case schemas.AccountIdentityConfiguration_SystemRolesFederation:
+			v.SystemRolesFederation = &AccountSystemRolesFederation{}
+			return v.SystemRolesFederation.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The account-level identity federation setting for Amazon Redshift in the
+// current Amazon Web Services Region, which controls how a TIP for IAM federated
+// user's login is handled. This is the default for provisioned clusters and
+// Redshift Serverless namespaces in the Region that don't override it.
+type AccountIdentityFederation struct {
+
+	// The identity federation mode for the account, which determines how a TIP for
+	// IAM federated user's login is handled. This is the default mode for provisioned
+	// clusters and Redshift Serverless namespaces in the Region that don't override
+	// it.
+	//
+	// Default: DEFAULT
+	//
+	// Valid values are:
+	//
+	//   - DEFAULT – Preserves existing IAM role-based access and records the IAM
+	//   federated user's subject in [STL_CONNECTION_LOG]. If the IAM role has no database user, the
+	//   federated user logs in as the database user with the same name, which is created
+	//   if it doesn't exist. The login fails if that database user exists but is not
+	//   enabled for federation. Does not associate IdP groups with database roles.
+	//
+	//   - FEDERATED – Logs the IAM federated user in as the database user with the
+	//   same name, or creates that user if none exists. Does not associate IdP groups
+	//   with database roles.
+	//
+	//   - FEDERATED_WITH_GROUPS – Everything in FEDERATED . In addition, associates
+	//   each IdP group with the existing database role with the same name. Associates a
+	//   group with a system-defined role only if the system roles federation setting
+	//   allows it.
+	//
+	// [STL_CONNECTION_LOG]: https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html
+	//
+	// This member is required.
+	Mode IdentityFederationValue
+
+	noSmithyDocumentSerde
+}
+
+func (v *AccountIdentityFederation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccountIdentityFederation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccountIdentityFederation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Mode != "" {
+		s.WriteString(schemas.AccountIdentityFederation_Mode, string(v.Mode))
+	}
+}
+func (v *AccountIdentityFederation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccountIdentityFederation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccountIdentityFederation_Mode:
+			var ev string
+			if err := d.ReadString(schemas.AccountIdentityFederation_Mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = IdentityFederationValue(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The account-level system roles federation setting for Amazon Redshift in the
+// current Amazon Web Services Region, which controls the Amazon Redshift
+// system-defined roles that an identity provider (IdP) group can grant to a TIP
+// for IAM federated user with groups. This is the default for provisioned clusters
+// and Redshift Serverless namespaces in the Region that don't override it.
+type AccountSystemRolesFederation struct {
+
+	// The Amazon Redshift system-defined roles that an identity provider (IdP) group
+	// can grant to a TIP for IAM federated user with groups. An empty list means no
+	// system-defined roles. For the available roles, see [System-defined roles]in the Amazon Redshift
+	// Database Developer Guide.
+	//
+	// Default: no system-defined roles
+	//
+	// [System-defined roles]: https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html
+	Roles []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AccountSystemRolesFederation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccountSystemRolesFederation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccountSystemRolesFederation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Roles != nil {
+		serializeSystemRoleNameList(s, schemas.AccountSystemRolesFederation_Roles, v.Roles)
+	}
+}
+func (v *AccountSystemRolesFederation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccountSystemRolesFederation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccountSystemRolesFederation_Roles:
+			return deserializeSystemRoleNameList(d, schemas.AccountSystemRolesFederation_Roles, &v.Roles)
+		}
+		return nil
+	})
+}
+
 // Describes an Amazon Web Services account authorized to restore a snapshot.
 type AccountWithRestoreAccess struct {
 
@@ -589,6 +743,9 @@ type Cluster struct {
 	// cluster to access other Amazon Web Services services.
 	IamRoles []ClusterIamRole
 
+	// The identity configuration of the cluster.
+	IdentityConfiguration *IdentityConfiguration
+
 	// The IP address type for the cluster. Possible values are ipv4 and dualstack .
 	IpAddressType *string
 
@@ -827,6 +984,11 @@ func (v *Cluster) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IamRoles != nil {
 		serializeClusterIamRoleList(s, schemas.Cluster_IamRoles, v.IamRoles)
 	}
+	if v.IdentityConfiguration != nil {
+		s.WriteStruct(schemas.Cluster_IdentityConfiguration)
+		v.IdentityConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.IpAddressType != nil {
 		s.WriteString(schemas.Cluster_IpAddressType, *v.IpAddressType)
 	}
@@ -1030,6 +1192,9 @@ func (v *Cluster) Deserialize(d smithy.ShapeDeserializer) error {
 			return v.HsmStatus.Deserialize(d)
 		case schemas.Cluster_IamRoles:
 			return deserializeClusterIamRoleList(d, schemas.Cluster_IamRoles, &v.IamRoles)
+		case schemas.Cluster_IdentityConfiguration:
+			v.IdentityConfiguration = &IdentityConfiguration{}
+			return v.IdentityConfiguration.Deserialize(d)
 		case schemas.Cluster_IpAddressType:
 			v.IpAddressType = new(string)
 			return d.ReadString(schemas.Cluster_IpAddressType, v.IpAddressType)
@@ -3161,6 +3326,118 @@ func (v *HsmStatus) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.HsmStatus_Status:
 			v.Status = new(string)
 			return d.ReadString(schemas.HsmStatus_Status, v.Status)
+		}
+		return nil
+	})
+}
+
+// The identity configuration of a cluster.
+type IdentityConfiguration struct {
+
+	// The identity federation setting for the cluster, which controls how a TIP for
+	// IAM federated user's login is handled.
+	IdentityFederation *IdentityFederationSetting
+
+	// The system roles federation setting for the cluster, which controls the Amazon
+	// Redshift system-defined roles that an identity provider (IdP) group can grant.
+	SystemRolesFederation *SystemRolesFederationSetting
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdentityConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdentityConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdentityConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IdentityFederation != nil {
+		s.WriteStruct(schemas.IdentityConfiguration_IdentityFederation)
+		v.IdentityFederation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SystemRolesFederation != nil {
+		s.WriteStruct(schemas.IdentityConfiguration_SystemRolesFederation)
+		v.SystemRolesFederation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *IdentityConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdentityConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdentityConfiguration_IdentityFederation:
+			v.IdentityFederation = &IdentityFederationSetting{}
+			return v.IdentityFederation.Deserialize(d)
+		case schemas.IdentityConfiguration_SystemRolesFederation:
+			v.SystemRolesFederation = &SystemRolesFederationSetting{}
+			return v.SystemRolesFederation.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The identity federation setting for a cluster, which controls how a TIP for IAM
+// federated user's login is handled, and whether it is inherited from the account.
+type IdentityFederationSetting struct {
+
+	// Whether the identity federation mode is inherited from the account. If false ,
+	// the account-level mode is overridden for this cluster.
+	Inherited *bool
+
+	// The identity federation mode for the cluster, which determines how a TIP for
+	// IAM federated user's login is handled.
+	//
+	// Valid values are:
+	//
+	//   - DEFAULT – Preserves existing IAM role-based access and records the IAM
+	//   federated user's subject in [STL_CONNECTION_LOG]. If the IAM role has no database user, the
+	//   federated user logs in as the database user with the same name, which is created
+	//   if it doesn't exist. The login fails if that database user exists but is not
+	//   enabled for federation. Does not associate IdP groups with database roles.
+	//
+	//   - FEDERATED – Logs the IAM federated user in as the database user with the
+	//   same name, or creates that user if none exists. Does not associate IdP groups
+	//   with database roles.
+	//
+	//   - FEDERATED_WITH_GROUPS – Everything in FEDERATED . In addition, associates
+	//   each IdP group with the existing database role with the same name. Associates a
+	//   group with a system-defined role only if the system roles federation setting
+	//   allows it.
+	//
+	// [STL_CONNECTION_LOG]: https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html
+	Mode IdentityFederationValue
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdentityFederationSetting) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdentityFederationSetting)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdentityFederationSetting) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Inherited != nil {
+		s.WriteBool(schemas.IdentityFederationSetting_Inherited, *v.Inherited)
+	}
+	if v.Mode != "" {
+		s.WriteString(schemas.IdentityFederationSetting_Mode, string(v.Mode))
+	}
+}
+func (v *IdentityFederationSetting) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdentityFederationSetting, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdentityFederationSetting_Inherited:
+			v.Inherited = new(bool)
+			return d.ReadBool(schemas.IdentityFederationSetting_Inherited, v.Inherited)
+		case schemas.IdentityFederationSetting_Mode:
+			var ev string
+			if err := d.ReadString(schemas.IdentityFederationSetting_Mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = IdentityFederationValue(ev)
+			return nil
 		}
 		return nil
 	})
@@ -6876,6 +7153,53 @@ func (v *SupportedPlatform) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.SupportedPlatform_Name:
 			v.Name = new(string)
 			return d.ReadString(schemas.SupportedPlatform_Name, v.Name)
+		}
+		return nil
+	})
+}
+
+// The system roles federation setting for a cluster, which controls the Amazon
+// Redshift system-defined roles that an identity provider (IdP) group can grant to
+// a TIP for IAM federated user with groups, and whether it is inherited from the
+// account.
+type SystemRolesFederationSetting struct {
+
+	// Whether the system roles federation setting is inherited from the account. If
+	// false , the account-level setting is overridden for this cluster.
+	Inherited *bool
+
+	// The Amazon Redshift system-defined roles that an IdP group can grant to a TIP
+	// for IAM federated user with groups. An empty list means no system-defined roles.
+	// For the available roles, see [System-defined roles]in the Amazon Redshift Database Developer Guide.
+	//
+	// [System-defined roles]: https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html
+	Roles []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SystemRolesFederationSetting) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SystemRolesFederationSetting)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SystemRolesFederationSetting) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Inherited != nil {
+		s.WriteBool(schemas.SystemRolesFederationSetting_Inherited, *v.Inherited)
+	}
+	if v.Roles != nil {
+		serializeSystemRoleNameList(s, schemas.SystemRolesFederationSetting_Roles, v.Roles)
+	}
+}
+func (v *SystemRolesFederationSetting) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SystemRolesFederationSetting, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SystemRolesFederationSetting_Inherited:
+			v.Inherited = new(bool)
+			return d.ReadBool(schemas.SystemRolesFederationSetting_Inherited, v.Inherited)
+		case schemas.SystemRolesFederationSetting_Roles:
+			return deserializeSystemRoleNameList(d, schemas.SystemRolesFederationSetting_Roles, &v.Roles)
 		}
 		return nil
 	})

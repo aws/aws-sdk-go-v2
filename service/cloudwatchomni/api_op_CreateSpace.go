@@ -62,6 +62,9 @@ type CreateSpaceInput struct {
 	// which is equivalent to passing encryptionStrategy AWS_OWNED.
 	EncryptionConfiguration *types.EncryptionConfiguration
 
+	// Identity Center settings for this space. Omit to use the space's Region.
+	IdentityCenterConfiguration *types.SpaceIdentityCenterConfiguration
+
 	// The tags to associate with the space.
 	Tags map[string]string
 
@@ -90,6 +93,11 @@ func (v *CreateSpaceInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EncryptionConfiguration != nil {
 		s.WriteStruct(schemas.CreateSpaceInput_encryptionConfiguration)
 		v.EncryptionConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.IdentityCenterConfiguration != nil {
+		s.WriteStruct(schemas.CreateSpaceInput_identityCenterConfiguration)
+		v.IdentityCenterConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.Name != nil {

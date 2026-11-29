@@ -8,6 +8,16 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
+var BatchGetOmniSloReport = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "BatchGetOmniSloReport",
+}, smithy.ShapeTypeOperation, 0)
+
+var CompleteExperimentRun = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CompleteExperimentRun",
+}, smithy.ShapeTypeOperation, 0)
+
 var CreateAccessGrant = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "CreateAccessGrant",
@@ -38,9 +48,19 @@ var CreateDomainForOrganization = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CreateDomainForOrganization",
 }, smithy.ShapeTypeOperation, 0)
 
+var CreateExperiment = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CreateExperiment",
+}, smithy.ShapeTypeOperation, 0)
+
 var CreateIntegration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "CreateIntegration",
+}, smithy.ShapeTypeOperation, 0)
+
+var CreateLookup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CreateLookup",
 }, smithy.ShapeTypeOperation, 0)
 
 var CreateOmniDashboard = smithy.NewSchema(smithy.ShapeID{
@@ -48,9 +68,19 @@ var CreateOmniDashboard = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CreateOmniDashboard",
 }, smithy.ShapeTypeOperation, 0)
 
+var CreateOmniSlo = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CreateOmniSlo",
+}, smithy.ShapeTypeOperation, 0)
+
 var CreateOneTimeDeepLinkCode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "CreateOneTimeDeepLinkCode",
+}, smithy.ShapeTypeOperation, 0)
+
+var CreateProvisioningRolesForOrganization = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CreateProvisioningRolesForOrganization",
 }, smithy.ShapeTypeOperation, 0)
 
 var CreateSpace = smithy.NewSchema(smithy.ShapeID{
@@ -93,14 +123,34 @@ var DeleteDomainForOrganization = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteDomainForOrganization",
 }, smithy.ShapeTypeOperation, 0)
 
+var DeleteExperiment = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DeleteExperiment",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteExperimentRun = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DeleteExperimentRun",
+}, smithy.ShapeTypeOperation, 0)
+
 var DeleteIntegration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "DeleteIntegration",
 }, smithy.ShapeTypeOperation, 0)
 
+var DeleteLookup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DeleteLookup",
+}, smithy.ShapeTypeOperation, 0)
+
 var DeleteOmniDashboard = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "DeleteOmniDashboard",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteOmniSlo = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DeleteOmniSlo",
 }, smithy.ShapeTypeOperation, 0)
 
 var DeleteSpace = smithy.NewSchema(smithy.ShapeID{
@@ -148,6 +198,16 @@ var GetDomainForOrganization = smithy.NewSchema(smithy.ShapeID{
 	Name:      "GetDomainForOrganization",
 }, smithy.ShapeTypeOperation, 0)
 
+var GetExperiment = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "GetExperiment",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetExperimentRun = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "GetExperimentRun",
+}, smithy.ShapeTypeOperation, 0)
+
 var GetIntegration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "GetIntegration",
@@ -158,9 +218,24 @@ var GetIntelligenceConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Name:      "GetIntelligenceConfiguration",
 }, smithy.ShapeTypeOperation, 0)
 
+var GetLookup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "GetLookup",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetLookupData = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "GetLookupData",
+}, smithy.ShapeTypeOperation, 0)
+
 var GetOmniDashboard = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "GetOmniDashboard",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetOmniSlo = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "GetOmniSlo",
 }, smithy.ShapeTypeOperation, 0)
 
 var GetSpace = smithy.NewSchema(smithy.ShapeID{
@@ -203,6 +278,11 @@ var ListAlerts = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ListAlerts",
 }, smithy.ShapeTypeOperation, 0)
 
+var ListAnomalies = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListAnomalies",
+}, smithy.ShapeTypeOperation, 0)
+
 var ListDomainAccessGrantsForOrganization = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "ListDomainAccessGrantsForOrganization",
@@ -213,14 +293,39 @@ var ListDomains = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ListDomains",
 }, smithy.ShapeTypeOperation, 0)
 
+var ListExperimentRuns = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListExperimentRuns",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListExperiments = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListExperiments",
+}, smithy.ShapeTypeOperation, 0)
+
 var ListIntegrations = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "ListIntegrations",
 }, smithy.ShapeTypeOperation, 0)
 
+var ListLookups = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListLookups",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListObservations = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListObservations",
+}, smithy.ShapeTypeOperation, 0)
+
 var ListOmniDashboards = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "ListOmniDashboards",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListOmniSlos = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListOmniSlos",
 }, smithy.ShapeTypeOperation, 0)
 
 var ListSpaces = smithy.NewSchema(smithy.ShapeID{
@@ -248,6 +353,11 @@ var ListViews = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ListViews",
 }, smithy.ShapeTypeOperation, 0)
 
+var PutExperimentRunResults = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "PutExperimentRunResults",
+}, smithy.ShapeTypeOperation, 0)
+
 var PutIntelligenceConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "PutIntelligenceConfiguration",
@@ -256,6 +366,11 @@ var PutIntelligenceConfiguration = smithy.NewSchema(smithy.ShapeID{
 var SearchPrincipals = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "SearchPrincipals",
+}, smithy.ShapeTypeOperation, 0)
+
+var StartExperimentRun = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "StartExperimentRun",
 }, smithy.ShapeTypeOperation, 0)
 
 var StartTelemetryQuery = smithy.NewSchema(smithy.ShapeID{
@@ -268,6 +383,11 @@ var StartTelemetryQuerySession = smithy.NewSchema(smithy.ShapeID{
 	Name:      "StartTelemetryQuerySession",
 }, smithy.ShapeTypeOperation, 0)
 
+var StopExperimentRun = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "StopExperimentRun",
+}, smithy.ShapeTypeOperation, 0)
+
 var StopTelemetryQuery = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "StopTelemetryQuery",
@@ -276,6 +396,11 @@ var StopTelemetryQuery = smithy.NewSchema(smithy.ShapeID{
 var StopTelemetryQuerySession = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "StopTelemetryQuerySession",
+}, smithy.ShapeTypeOperation, 0)
+
+var SubmitFeedback = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SubmitFeedback",
 }, smithy.ShapeTypeOperation, 0)
 
 var UpdateAccessProfile = smithy.NewSchema(smithy.ShapeID{
@@ -298,14 +423,29 @@ var UpdateDomainForOrganization = smithy.NewSchema(smithy.ShapeID{
 	Name:      "UpdateDomainForOrganization",
 }, smithy.ShapeTypeOperation, 0)
 
+var UpdateExperiment = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "UpdateExperiment",
+}, smithy.ShapeTypeOperation, 0)
+
 var UpdateIntegration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "UpdateIntegration",
 }, smithy.ShapeTypeOperation, 0)
 
+var UpdateLookup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "UpdateLookup",
+}, smithy.ShapeTypeOperation, 0)
+
 var UpdateOmniDashboard = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "UpdateOmniDashboard",
+}, smithy.ShapeTypeOperation, 0)
+
+var UpdateOmniSlo = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "UpdateOmniSlo",
 }, smithy.ShapeTypeOperation, 0)
 
 var UpdateSpace = smithy.NewSchema(smithy.ShapeID{
@@ -328,9 +468,11 @@ var CloudWatchOmniFrontend = smithy.NewServiceSchema(_CloudWatchOmniFrontend, "2
 var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
 	&smithytraits.HTTPError{Code: 403})
 var AccessDeniedException_message *smithy.Schema
+
+var AccessDeniedException_errorCode *smithy.Schema
 
 var AccessGrant = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -401,7 +543,7 @@ var _AccessGrantPrincipalAttributeList_member *smithy.Schema
 var AccessGrantPrincipalType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "AccessGrantPrincipalType",
-}, smithy.ShapeTypeEnum, 8)
+}, smithy.ShapeTypeEnum, 9)
 var AccessGrantPrincipalType_IDC_USER *smithy.Schema
 
 var AccessGrantPrincipalType_IDC_GROUP *smithy.Schema
@@ -417,6 +559,8 @@ var AccessGrantPrincipalType_ACCESS_PROFILE *smithy.Schema
 var AccessGrantPrincipalType_ALERT *smithy.Schema
 
 var AccessGrantPrincipalType_AGENT *smithy.Schema
+
+var AccessGrantPrincipalType_SLO *smithy.Schema
 
 var AccessGrantSummary = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -517,6 +661,33 @@ var _AccountId = smithy.NewSchema(smithy.ShapeID{
 	Name:      "AccountId",
 }, smithy.ShapeTypeString, 0)
 
+var AgentCoreEvaluationRole = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "AgentCoreEvaluationRole",
+}, smithy.ShapeTypeStructure, 1)
+var AgentCoreEvaluationRole_arn *smithy.Schema
+
+var AgentCoreEvaluationRoleConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "AgentCoreEvaluationRoleConfiguration",
+}, smithy.ShapeTypeStructure, 0)
+
+var AgentCoreRuntimeDefinition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "AgentCoreRuntimeDefinition",
+}, smithy.ShapeTypeStructure, 1)
+var AgentCoreRuntimeDefinition_runtimeArn *smithy.Schema
+
+var AgentCoreRuntimeTarget = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "AgentCoreRuntimeTarget",
+}, smithy.ShapeTypeStructure, 3)
+var AgentCoreRuntimeTarget_endpointArn *smithy.Schema
+
+var AgentCoreRuntimeTarget_requestTemplate *smithy.Schema
+
+var AgentCoreRuntimeTarget_version *smithy.Schema
+
 var Alert = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "Alert",
@@ -574,7 +745,7 @@ var AlertEvaluation_recoveryDurationSeconds *smithy.Schema
 var AlertFilterCriteria = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "AlertFilterCriteria",
-}, smithy.ShapeTypeStructure, 5)
+}, smithy.ShapeTypeStructure, 6)
 var AlertFilterCriteria_names *smithy.Schema
 
 var AlertFilterCriteria_namePrefix *smithy.Schema
@@ -584,6 +755,8 @@ var AlertFilterCriteria_ids *smithy.Schema
 var AlertFilterCriteria_stateValue *smithy.Schema
 
 var AlertFilterCriteria_notificationsEnabled *smithy.Schema
+
+var AlertFilterCriteria_sloIds *smithy.Schema
 
 var _AlertId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -665,12 +838,14 @@ var _AlertStateList_member *smithy.Schema
 var AlertSummary = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "AlertSummary",
-}, smithy.ShapeTypeStructure, 9)
+}, smithy.ShapeTypeStructure, 10)
 var AlertSummary_name *smithy.Schema
 
 var AlertSummary_alertId *smithy.Schema
 
 var AlertSummary_spaceId *smithy.Schema
+
+var AlertSummary_sloId *smithy.Schema
 
 var AlertSummary_profileId *smithy.Schema
 
@@ -689,6 +864,90 @@ var _AlertSummaryList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "AlertSummaryList",
 }, smithy.ShapeTypeList, 1)
 var _AlertSummaryList_member *smithy.Schema
+
+var Anomaly = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "Anomaly",
+}, smithy.ShapeTypeStructure, 17)
+var Anomaly_anomalyId *smithy.Schema
+
+var Anomaly_service *smithy.Schema
+
+var Anomaly_signalType *smithy.Schema
+
+var Anomaly_anomalyType *smithy.Schema
+
+var Anomaly_severity *smithy.Schema
+
+var Anomaly_description *smithy.Schema
+
+var Anomaly_lastSeenAt *smithy.Schema
+
+var Anomaly_firstSeenAt *smithy.Schema
+
+var Anomaly_details *smithy.Schema
+
+var Anomaly_title *smithy.Schema
+
+var Anomaly_occurrenceCount *smithy.Schema
+
+var Anomaly_sourceAccountId *smithy.Schema
+
+var Anomaly_sourceRegion *smithy.Schema
+
+var Anomaly_nodeId *smithy.Schema
+
+var Anomaly_nodeType *smithy.Schema
+
+var Anomaly_cloudProvider *smithy.Schema
+
+var Anomaly_evidenceSamples *smithy.Schema
+
+var _AnomalyDescription = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "AnomalyDescription",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _AnomalyDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "AnomalyDetails",
+}, smithy.ShapeTypeMap, 2, &smithytraits.Sensitive{})
+var _AnomalyDetails_key *smithy.Schema
+
+var _AnomalyDetails_value *smithy.Schema
+
+var _AnomalyId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "AnomalyId",
+}, smithy.ShapeTypeString, 0)
+
+var _AnomalyIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "AnomalyIdList",
+}, smithy.ShapeTypeList, 1)
+var _AnomalyIdList_member *smithy.Schema
+
+var _AnomalyList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "AnomalyList",
+}, smithy.ShapeTypeList, 1)
+var _AnomalyList_member *smithy.Schema
+
+var AnomalySignalType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "AnomalySignalType",
+}, smithy.ShapeTypeEnum, 3)
+var AnomalySignalType_LOGS *smithy.Schema
+
+var AnomalySignalType_METRICS *smithy.Schema
+
+var AnomalySignalType_TRACES *smithy.Schema
+
+var _AnomalySignalTypeList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "AnomalySignalTypeList",
+}, smithy.ShapeTypeList, 1)
+var _AnomalySignalTypeList_member *smithy.Schema
 
 var ApiKeyCredential = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -719,6 +978,20 @@ var AuthType_OAUTH2 *smithy.Schema
 
 var AuthType_API_KEY *smithy.Schema
 
+var AutoInvestigationEntry = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "AutoInvestigationEntry",
+}, smithy.ShapeTypeStructure, 2)
+var AutoInvestigationEntry_integrationArn *smithy.Schema
+
+var AutoInvestigationEntry_minimumSeverity *smithy.Schema
+
+var _AutoInvestigationEntryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "AutoInvestigationEntryList",
+}, smithy.ShapeTypeList, 1)
+var _AutoInvestigationEntryList_member *smithy.Schema
+
 var AwsCredentials = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "AwsCredentials",
@@ -730,6 +1003,150 @@ var AwsCredentials_secretAccessKey *smithy.Schema
 var AwsCredentials_sessionToken *smithy.Schema
 
 var AwsCredentials_expiration *smithy.Schema
+
+var BatchEvaluationProgress = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "BatchEvaluationProgress",
+}, smithy.ShapeTypeStructure, 6)
+var BatchEvaluationProgress_batchEvaluationArn *smithy.Schema
+
+var BatchEvaluationProgress_totalSessions *smithy.Schema
+
+var BatchEvaluationProgress_sessionsCompleted *smithy.Schema
+
+var BatchEvaluationProgress_sessionsInProgress *smithy.Schema
+
+var BatchEvaluationProgress_sessionsFailed *smithy.Schema
+
+var BatchEvaluationProgress_sessionsIgnored *smithy.Schema
+
+var CaseCriterion = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CaseCriterion",
+}, smithy.ShapeTypeUnion, 1)
+var CaseCriterion_evaluator *smithy.Schema
+
+var _CaseCriterionList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CaseCriterionList",
+}, smithy.ShapeTypeList, 1)
+var _CaseCriterionList_member *smithy.Schema
+
+var CaseEvaluatorResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CaseEvaluatorResult",
+}, smithy.ShapeTypeStructure, 6)
+var CaseEvaluatorResult_evaluatorId *smithy.Schema
+
+var CaseEvaluatorResult_score *smithy.Schema
+
+var CaseEvaluatorResult_label *smithy.Schema
+
+var CaseEvaluatorResult_explanation *smithy.Schema
+
+var CaseEvaluatorResult_explanationTruncated *smithy.Schema
+
+var CaseEvaluatorResult_error *smithy.Schema
+
+var _CaseEvaluatorResultList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CaseEvaluatorResultList",
+}, smithy.ShapeTypeList, 1)
+var _CaseEvaluatorResultList_member *smithy.Schema
+
+var CaseExecutionStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CaseExecutionStatus",
+}, smithy.ShapeTypeEnum, 4)
+var CaseExecutionStatus_COMPLETED *smithy.Schema
+
+var CaseExecutionStatus_TARGET_ERROR *smithy.Schema
+
+var CaseExecutionStatus_TIMED_OUT *smithy.Schema
+
+var CaseExecutionStatus_NOT_RUN *smithy.Schema
+
+var _CaseId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CaseId",
+}, smithy.ShapeTypeString, 0)
+
+var CaseStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CaseStatus",
+}, smithy.ShapeTypeEnum, 7)
+var CaseStatus_PASSED *smithy.Schema
+
+var CaseStatus_FAILED *smithy.Schema
+
+var CaseStatus_COMPLETED *smithy.Schema
+
+var CaseStatus_TARGET_ERROR *smithy.Schema
+
+var CaseStatus_TIMED_OUT *smithy.Schema
+
+var CaseStatus_NOT_SCORED *smithy.Schema
+
+var CaseStatus_NOT_RUN *smithy.Schema
+
+var CaseStatusReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CaseStatusReason",
+}, smithy.ShapeTypeEnum, 8)
+var CaseStatusReason_TARGET_INVOKE_ERROR *smithy.Schema
+
+var CaseStatusReason_TARGET_RESPONSE_INVALID *smithy.Schema
+
+var CaseStatusReason_TURN_TIME_LIMIT *smithy.Schema
+
+var CaseStatusReason_RUN_STOPPED *smithy.Schema
+
+var CaseStatusReason_SCORING_THROTTLED *smithy.Schema
+
+var CaseStatusReason_SCORING_ERROR *smithy.Schema
+
+var CaseStatusReason_EVALUATOR_ERROR *smithy.Schema
+
+var CaseStatusReason_SPANS_MISSING *smithy.Schema
+
+var _CaseText = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CaseText",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var CaseTurn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CaseTurn",
+}, smithy.ShapeTypeStructure, 4)
+var CaseTurn_traceId *smithy.Schema
+
+var CaseTurn_input *smithy.Schema
+
+var CaseTurn_output *smithy.Schema
+
+var CaseTurn_truncated *smithy.Schema
+
+var _CaseTurnList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CaseTurnList",
+}, smithy.ShapeTypeList, 1)
+var _CaseTurnList_member *smithy.Schema
+
+var CaseWriteResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CaseWriteResult",
+}, smithy.ShapeTypeStructure, 3)
+var CaseWriteResult_caseId *smithy.Schema
+
+var CaseWriteResult_status *smithy.Schema
+
+var CaseWriteResult_statusReason *smithy.Schema
+
+var _CaseWriteResultList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CaseWriteResultList",
+}, smithy.ShapeTypeList, 1)
+var _CaseWriteResultList_member *smithy.Schema
 
 var _ClientToken = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -789,6 +1206,16 @@ var _ContextGraphName = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ContextGraphName",
 }, smithy.ShapeTypeString, 0)
 
+var _ContributorDimension = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ContributorDimension",
+}, smithy.ShapeTypeString, 0)
+
+var _ContributorName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ContributorName",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
 var ContributorSummary = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "ContributorSummary",
@@ -796,6 +1223,32 @@ var ContributorSummary = smithy.NewSchema(smithy.ShapeID{
 var ContributorSummary_warningCount *smithy.Schema
 
 var ContributorSummary_criticalCount *smithy.Schema
+
+var ControlBound = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ControlBound",
+}, smithy.ShapeTypeStructure, 2)
+var ControlBound_minDelta *smithy.Schema
+
+var ControlBound_mode *smithy.Schema
+
+var ControlSource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ControlSource",
+}, smithy.ShapeTypeUnion, 3)
+var ControlSource_target *smithy.Schema
+
+var ControlSource_runId *smithy.Schema
+
+var ControlSource_latestPassed *smithy.Schema
+
+var CustomTarget = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CustomTarget",
+}, smithy.ShapeTypeStructure, 2)
+var CustomTarget_version *smithy.Schema
+
+var CustomTarget_endpoint *smithy.Schema
 
 var _DashboardId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -833,6 +1286,34 @@ var _DataAccessTargetList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _DataAccessTargetList_member *smithy.Schema
 
+var DatasetExperimentConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DatasetExperimentConfig",
+}, smithy.ShapeTypeStructure, 4)
+var DatasetExperimentConfig_executionRoleArn *smithy.Schema
+
+var DatasetExperimentConfig_resultsLogGroup *smithy.Schema
+
+var DatasetExperimentConfig_traceLogGroups *smithy.Schema
+
+var DatasetExperimentConfig_collectTraceStats *smithy.Schema
+
+var DatasetIntegrationRole = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DatasetIntegrationRole",
+}, smithy.ShapeTypeStructure, 1)
+var DatasetIntegrationRole_arn *smithy.Schema
+
+var DatasetSourceType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DatasetSourceType",
+}, smithy.ShapeTypeEnum, 3)
+var DatasetSourceType_AGENTCORE *smithy.Schema
+
+var DatasetSourceType_FILE *smithy.Schema
+
+var DatasetSourceType_OTHER *smithy.Schema
+
 var _DeepLinkCode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "DeepLinkCode",
@@ -841,6 +1322,24 @@ var _DeepLinkCode = smithy.NewSchema(smithy.ShapeID{
 var _DeepLinkUrl = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "DeepLinkUrl",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var DeltaMode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DeltaMode",
+}, smithy.ShapeTypeEnum, 2)
+var DeltaMode_ABSOLUTE *smithy.Schema
+
+var DeltaMode_RATIO *smithy.Schema
+
+var _Description = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "Description",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _DetailText = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DetailText",
 }, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
 var Domain = smithy.NewSchema(smithy.ShapeID{
@@ -1022,6 +1521,537 @@ var EncryptionStrategy_AWS_OWNED *smithy.Schema
 
 var EncryptionStrategy_CUSTOMER_MANAGED *smithy.Schema
 
+var EvaluatorCount = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "EvaluatorCount",
+}, smithy.ShapeTypeStructure, 2)
+var EvaluatorCount_evaluatorId *smithy.Schema
+
+var EvaluatorCount_count *smithy.Schema
+
+var _EvaluatorCountList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "EvaluatorCountList",
+}, smithy.ShapeTypeList, 1)
+var _EvaluatorCountList_member *smithy.Schema
+
+var EvaluatorCriterion = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "EvaluatorCriterion",
+}, smithy.ShapeTypeStructure, 2)
+var EvaluatorCriterion_evaluatorId *smithy.Schema
+
+var EvaluatorCriterion_threshold *smithy.Schema
+
+var _EvaluatorIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "EvaluatorIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var _EvaluatorLabel = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "EvaluatorLabel",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var EvaluatorMetric = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "EvaluatorMetric",
+}, smithy.ShapeTypeStructure, 7)
+var EvaluatorMetric_evaluatorId *smithy.Schema
+
+var EvaluatorMetric_average *smithy.Schema
+
+var EvaluatorMetric_min *smithy.Schema
+
+var EvaluatorMetric_max *smithy.Schema
+
+var EvaluatorMetric_labelCounts *smithy.Schema
+
+var EvaluatorMetric_scoredCount *smithy.Schema
+
+var EvaluatorMetric_passedCount *smithy.Schema
+
+var _EvaluatorMetricList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "EvaluatorMetricList",
+}, smithy.ShapeTypeList, 1)
+var _EvaluatorMetricList_member *smithy.Schema
+
+var EvaluatorRef = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "EvaluatorRef",
+}, smithy.ShapeTypeStructure, 1)
+var EvaluatorRef_evaluatorId *smithy.Schema
+
+var Evidence = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "Evidence",
+}, smithy.ShapeTypeStructure, 10, &smithytraits.Sensitive{})
+var Evidence_startedAt *smithy.Schema
+
+var Evidence_endedAt *smithy.Schema
+
+var Evidence_measurement *smithy.Schema
+
+var Evidence_detector *smithy.Schema
+
+var Evidence_source *smithy.Schema
+
+var Evidence_sampledFraction *smithy.Schema
+
+var Evidence_topContributors *smithy.Schema
+
+var Evidence_omittedContributors *smithy.Schema
+
+var Evidence_telemetrySamples *smithy.Schema
+
+var Evidence_signalDetails *smithy.Schema
+
+var EvidenceDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "EvidenceDetails",
+}, smithy.ShapeTypeUnion, 3)
+var EvidenceDetails_log *smithy.Schema
+
+var EvidenceDetails_metric *smithy.Schema
+
+var EvidenceDetails_trace *smithy.Schema
+
+var _EvidenceList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "EvidenceList",
+}, smithy.ShapeTypeList, 1)
+var _EvidenceList_member *smithy.Schema
+
+var EvidenceMeasurement = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "EvidenceMeasurement",
+}, smithy.ShapeTypeStructure, 12)
+var EvidenceMeasurement_quantity *smithy.Schema
+
+var EvidenceMeasurement_statistic *smithy.Schema
+
+var EvidenceMeasurement_unit *smithy.Schema
+
+var EvidenceMeasurement_transform *smithy.Schema
+
+var EvidenceMeasurement_currentValue *smithy.Schema
+
+var EvidenceMeasurement_expectedValue *smithy.Schema
+
+var EvidenceMeasurement_expectedLower *smithy.Schema
+
+var EvidenceMeasurement_expectedUpper *smithy.Schema
+
+var EvidenceMeasurement_threshold *smithy.Schema
+
+var EvidenceMeasurement_sampleCount *smithy.Schema
+
+var EvidenceMeasurement_periodMinutes *smithy.Schema
+
+var EvidenceMeasurement_baselineIsNew *smithy.Schema
+
+var _EvidenceSource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "EvidenceSource",
+}, smithy.ShapeTypeString, 0)
+
+var _ExecutionRoleArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExecutionRoleArn",
+}, smithy.ShapeTypeString, 0)
+
+var _ExperimentArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentArn",
+}, smithy.ShapeTypeString, 0)
+
+var ExperimentCaseResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentCaseResult",
+}, smithy.ShapeTypeStructure, 6)
+var ExperimentCaseResult_caseId *smithy.Schema
+
+var ExperimentCaseResult_sessionId *smithy.Schema
+
+var ExperimentCaseResult_executionStatus *smithy.Schema
+
+var ExperimentCaseResult_statusReason *smithy.Schema
+
+var ExperimentCaseResult_turns *smithy.Schema
+
+var ExperimentCaseResult_evaluators *smithy.Schema
+
+var _ExperimentCaseResultList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentCaseResultList",
+}, smithy.ShapeTypeList, 1)
+var _ExperimentCaseResultList_member *smithy.Schema
+
+var ExperimentCaseSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentCaseSummary",
+}, smithy.ShapeTypeStructure, 12)
+var ExperimentCaseSummary_casesTotal *smithy.Schema
+
+var ExperimentCaseSummary_casesReported *smithy.Schema
+
+var ExperimentCaseSummary_casesDone *smithy.Schema
+
+var ExperimentCaseSummary_passed *smithy.Schema
+
+var ExperimentCaseSummary_failed *smithy.Schema
+
+var ExperimentCaseSummary_completed *smithy.Schema
+
+var ExperimentCaseSummary_targetError *smithy.Schema
+
+var ExperimentCaseSummary_timedOut *smithy.Schema
+
+var ExperimentCaseSummary_notScored *smithy.Schema
+
+var ExperimentCaseSummary_notRun *smithy.Schema
+
+var ExperimentCaseSummary_passRate *smithy.Schema
+
+var ExperimentCaseSummary_notScoredRate *smithy.Schema
+
+var ExperimentConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentConfig",
+}, smithy.ShapeTypeUnion, 1)
+var ExperimentConfig_dataset *smithy.Schema
+
+var ExperimentDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentDetails",
+}, smithy.ShapeTypeStructure, 13)
+var ExperimentDetails_experimentId *smithy.Schema
+
+var ExperimentDetails_experimentArn *smithy.Schema
+
+var ExperimentDetails_name *smithy.Schema
+
+var ExperimentDetails_description *smithy.Schema
+
+var ExperimentDetails_target *smithy.Schema
+
+var ExperimentDetails_experimentType *smithy.Schema
+
+var ExperimentDetails_experimentConfig *smithy.Schema
+
+var ExperimentDetails_runCount *smithy.Schema
+
+var ExperimentDetails_targetRunCount *smithy.Schema
+
+var ExperimentDetails_latestRun *smithy.Schema
+
+var ExperimentDetails_baselineRunId *smithy.Schema
+
+var ExperimentDetails_createdAt *smithy.Schema
+
+var ExperimentDetails_updatedAt *smithy.Schema
+
+var ExperimentEvaluator = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentEvaluator",
+}, smithy.ShapeTypeStructure, 3)
+var ExperimentEvaluator_evaluatorId *smithy.Schema
+
+var ExperimentEvaluator_ratingScale *smithy.Schema
+
+var ExperimentEvaluator_scoreDirection *smithy.Schema
+
+var _ExperimentEvaluatorList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentEvaluatorList",
+}, smithy.ShapeTypeList, 1)
+var _ExperimentEvaluatorList_member *smithy.Schema
+
+var _ExperimentId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentId",
+}, smithy.ShapeTypeString, 0)
+
+var _ExperimentName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentName",
+}, smithy.ShapeTypeString, 0)
+
+var ExperimentProducer = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentProducer",
+}, smithy.ShapeTypeStructure, 4)
+var ExperimentProducer_kind *smithy.Schema
+
+var ExperimentProducer_name *smithy.Schema
+
+var ExperimentProducer_version *smithy.Schema
+
+var ExperimentProducer_externalId *smithy.Schema
+
+var ExperimentRule = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentRule",
+}, smithy.ShapeTypeStructure, 5)
+var ExperimentRule_source *smithy.Schema
+
+var ExperimentRule_name *smithy.Schema
+
+var ExperimentRule_caseCriteria *smithy.Schema
+
+var ExperimentRule_gates *smithy.Schema
+
+var ExperimentRule_contentHash *smithy.Schema
+
+var ExperimentRunDataset = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentRunDataset",
+}, smithy.ShapeTypeStructure, 6)
+var ExperimentRunDataset_source *smithy.Schema
+
+var ExperimentRunDataset_id *smithy.Schema
+
+var ExperimentRunDataset_name *smithy.Schema
+
+var ExperimentRunDataset_version *smithy.Schema
+
+var ExperimentRunDataset_caseCount *smithy.Schema
+
+var ExperimentRunDataset_contentHash *smithy.Schema
+
+var ExperimentRunDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentRunDetails",
+}, smithy.ShapeTypeStructure, 31)
+var ExperimentRunDetails_experimentId *smithy.Schema
+
+var ExperimentRunDetails_runId *smithy.Schema
+
+var ExperimentRunDetails_source *smithy.Schema
+
+var ExperimentRunDetails_status *smithy.Schema
+
+var ExperimentRunDetails_statusReason *smithy.Schema
+
+var ExperimentRunDetails_statusDetail *smithy.Schema
+
+var ExperimentRunDetails_producer *smithy.Schema
+
+var ExperimentRunDetails_producerPrincipal *smithy.Schema
+
+var ExperimentRunDetails_target *smithy.Schema
+
+var ExperimentRunDetails_control *smithy.Schema
+
+var ExperimentRunDetails_controlRunId *smithy.Schema
+
+var ExperimentRunDetails_role *smithy.Schema
+
+var ExperimentRunDetails_targetRunId *smithy.Schema
+
+var ExperimentRunDetails_dataset *smithy.Schema
+
+var ExperimentRunDetails_evaluators *smithy.Schema
+
+var ExperimentRunDetails_rule *smithy.Schema
+
+var ExperimentRunDetails_metadata *smithy.Schema
+
+var ExperimentRunDetails_description *smithy.Schema
+
+var ExperimentRunDetails_traceStats *smithy.Schema
+
+var ExperimentRunDetails_batchEvaluation *smithy.Schema
+
+var ExperimentRunDetails_summary *smithy.Schema
+
+var ExperimentRunDetails_metrics *smithy.Schema
+
+var ExperimentRunDetails_caseRecordsWritten *smithy.Schema
+
+var ExperimentRunDetails_verdict *smithy.Schema
+
+var ExperimentRunDetails_verdictReasonCode *smithy.Schema
+
+var ExperimentRunDetails_verdictReason *smithy.Schema
+
+var ExperimentRunDetails_checks *smithy.Schema
+
+var ExperimentRunDetails_createdAt *smithy.Schema
+
+var ExperimentRunDetails_startedAt *smithy.Schema
+
+var ExperimentRunDetails_completedAt *smithy.Schema
+
+var ExperimentRunDetails_updatedAt *smithy.Schema
+
+var _ExperimentRunId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentRunId",
+}, smithy.ShapeTypeString, 0)
+
+var _ExperimentRunIdOrEmpty = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentRunIdOrEmpty",
+}, smithy.ShapeTypeString, 0)
+
+var ExperimentRunSource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentRunSource",
+}, smithy.ShapeTypeEnum, 2)
+var ExperimentRunSource_REPORTED *smithy.Schema
+
+var ExperimentRunSource_HOSTED *smithy.Schema
+
+var ExperimentRunStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentRunStatus",
+}, smithy.ShapeTypeEnum, 4)
+var ExperimentRunStatus_RUNNING *smithy.Schema
+
+var ExperimentRunStatus_STOPPING *smithy.Schema
+
+var ExperimentRunStatus_COMPLETED *smithy.Schema
+
+var ExperimentRunStatus_DID_NOT_FINISH *smithy.Schema
+
+var ExperimentRunStatusReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentRunStatusReason",
+}, smithy.ShapeTypeEnum, 5)
+var ExperimentRunStatusReason_STOPPED *smithy.Schema
+
+var ExperimentRunStatusReason_RUNNER_FAILED *smithy.Schema
+
+var ExperimentRunStatusReason_RESULTS_WRITE_DENIED *smithy.Schema
+
+var ExperimentRunStatusReason_INTERNAL_ERROR *smithy.Schema
+
+var ExperimentRunStatusReason_RESULTS_WRITE_FAILED *smithy.Schema
+
+var ExperimentRunSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentRunSummary",
+}, smithy.ShapeTypeStructure, 26)
+var ExperimentRunSummary_runId *smithy.Schema
+
+var ExperimentRunSummary_source *smithy.Schema
+
+var ExperimentRunSummary_status *smithy.Schema
+
+var ExperimentRunSummary_statusReason *smithy.Schema
+
+var ExperimentRunSummary_producerKind *smithy.Schema
+
+var ExperimentRunSummary_targetVersion *smithy.Schema
+
+var ExperimentRunSummary_datasetSource *smithy.Schema
+
+var ExperimentRunSummary_datasetId *smithy.Schema
+
+var ExperimentRunSummary_datasetName *smithy.Schema
+
+var ExperimentRunSummary_datasetVersion *smithy.Schema
+
+var ExperimentRunSummary_ruleName *smithy.Schema
+
+var ExperimentRunSummary_ruleContentHash *smithy.Schema
+
+var ExperimentRunSummary_metadata *smithy.Schema
+
+var ExperimentRunSummary_description *smithy.Schema
+
+var ExperimentRunSummary_traceStats *smithy.Schema
+
+var ExperimentRunSummary_verdict *smithy.Schema
+
+var ExperimentRunSummary_verdictReasonCode *smithy.Schema
+
+var ExperimentRunSummary_verdictReason *smithy.Schema
+
+var ExperimentRunSummary_passRate *smithy.Schema
+
+var ExperimentRunSummary_controlPassRate *smithy.Schema
+
+var ExperimentRunSummary_role *smithy.Schema
+
+var ExperimentRunSummary_controlRunId *smithy.Schema
+
+var ExperimentRunSummary_casesTotal *smithy.Schema
+
+var ExperimentRunSummary_passed *smithy.Schema
+
+var ExperimentRunSummary_createdAt *smithy.Schema
+
+var ExperimentRunSummary_completedAt *smithy.Schema
+
+var _ExperimentRunSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentRunSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _ExperimentRunSummaryList_member *smithy.Schema
+
+var ExperimentSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentSummary",
+}, smithy.ShapeTypeStructure, 11)
+var ExperimentSummary_experimentId *smithy.Schema
+
+var ExperimentSummary_experimentArn *smithy.Schema
+
+var ExperimentSummary_name *smithy.Schema
+
+var ExperimentSummary_target *smithy.Schema
+
+var ExperimentSummary_experimentType *smithy.Schema
+
+var ExperimentSummary_experimentConfig *smithy.Schema
+
+var ExperimentSummary_runCount *smithy.Schema
+
+var ExperimentSummary_targetRunCount *smithy.Schema
+
+var ExperimentSummary_latestRun *smithy.Schema
+
+var ExperimentSummary_baselineRunId *smithy.Schema
+
+var ExperimentSummary_createdAt *smithy.Schema
+
+var _ExperimentSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _ExperimentSummaryList_member *smithy.Schema
+
+var ExperimentTarget = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentTarget",
+}, smithy.ShapeTypeStructure, 4)
+var ExperimentTarget_name *smithy.Schema
+
+var ExperimentTarget_serviceName *smithy.Schema
+
+var ExperimentTarget_environment *smithy.Schema
+
+var ExperimentTarget_definition *smithy.Schema
+
+var _ExperimentTraceId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentTraceId",
+}, smithy.ShapeTypeString, 0)
+
+var ExperimentType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ExperimentType",
+}, smithy.ShapeTypeEnum, 1)
+var ExperimentType_DATASET *smithy.Schema
+
+var _FeedbackText = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "FeedbackText",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
 var Field = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "Field",
@@ -1036,10 +2066,34 @@ var _FieldList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _FieldList_member *smithy.Schema
 
+var GateBound = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "GateBound",
+}, smithy.ShapeTypeUnion, 3)
+var GateBound_min *smithy.Schema
+
+var GateBound_max *smithy.Schema
+
+var GateBound_vsControl *smithy.Schema
+
 var _GrantId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "GrantId",
 }, smithy.ShapeTypeString, 0)
+
+var HttpsEndpointDefinition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "HttpsEndpointDefinition",
+}, smithy.ShapeTypeStructure, 1)
+var HttpsEndpointDefinition_baseUrl *smithy.Schema
+
+var HttpsEndpointTarget = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "HttpsEndpointTarget",
+}, smithy.ShapeTypeStructure, 2)
+var HttpsEndpointTarget_url *smithy.Schema
+
+var HttpsEndpointTarget_version *smithy.Schema
 
 var _IamRoleArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -1049,8 +2103,16 @@ var _IamRoleArn = smithy.NewSchema(smithy.ShapeID{
 var IdentityCenterConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "IdentityCenterConfiguration",
-}, smithy.ShapeTypeStructure, 1)
+}, smithy.ShapeTypeStructure, 2)
 var IdentityCenterConfiguration_identityCenterInstanceArn *smithy.Schema
+
+var IdentityCenterConfiguration_crossRegionConfiguration *smithy.Schema
+
+var IdentityCenterCrossRegionConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "IdentityCenterCrossRegionConfiguration",
+}, smithy.ShapeTypeStructure, 1)
+var IdentityCenterCrossRegionConfiguration_enabled *smithy.Schema
 
 var _IdentityCenterInstanceArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -1159,10 +2221,12 @@ var IntegrationStatus_FAILED *smithy.Schema
 var IntegrationType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "IntegrationType",
-}, smithy.ShapeTypeEnum, 5)
+}, smithy.ShapeTypeEnum, 8)
 var IntegrationType_AWS_CONFIG_SLREC *smithy.Schema
 
 var IntegrationType_AWS_CONFIG_AZURE_SLREC *smithy.Schema
+
+var IntegrationType_GITHUB *smithy.Schema
 
 var IntegrationType_SLACK *smithy.Schema
 
@@ -1170,10 +2234,83 @@ var IntegrationType_EXTERNAL_AGENT *smithy.Schema
 
 var IntegrationType_AWS_INTEGRATION *smithy.Schema
 
+var IntegrationType_PAGERDUTY *smithy.Schema
+
+var IntegrationType_GITHUB_ENTERPRISE *smithy.Schema
+
 var _IntelligenceKmsKeyArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "IntelligenceKmsKeyArn",
 }, smithy.ShapeTypeString, 0)
+
+var IntelligenceNotificationFilter = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "IntelligenceNotificationFilter",
+}, smithy.ShapeTypeStructure, 2)
+var IntelligenceNotificationFilter_services *smithy.Schema
+
+var IntelligenceNotificationFilter_minimumSeverity *smithy.Schema
+
+var _IntelligenceNotificationServiceName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "IntelligenceNotificationServiceName",
+}, smithy.ShapeTypeString, 0)
+
+var _IntelligenceNotificationServiceNameList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "IntelligenceNotificationServiceNameList",
+}, smithy.ShapeTypeList, 1)
+var _IntelligenceNotificationServiceNameList_member *smithy.Schema
+
+var IntelligenceNotificationTarget = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "IntelligenceNotificationTarget",
+}, smithy.ShapeTypeStructure, 3)
+var IntelligenceNotificationTarget_type *smithy.Schema
+
+var IntelligenceNotificationTarget_arn *smithy.Schema
+
+var IntelligenceNotificationTarget_metadata *smithy.Schema
+
+var IntelligenceNotificationTargetEntry = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "IntelligenceNotificationTargetEntry",
+}, smithy.ShapeTypeStructure, 3)
+var IntelligenceNotificationTargetEntry_targetId *smithy.Schema
+
+var IntelligenceNotificationTargetEntry_target *smithy.Schema
+
+var IntelligenceNotificationTargetEntry_filter *smithy.Schema
+
+var _IntelligenceNotificationTargetList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "IntelligenceNotificationTargetList",
+}, smithy.ShapeTypeList, 1)
+var _IntelligenceNotificationTargetList_member *smithy.Schema
+
+var _IntelligenceNotificationTargetMetadata = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "IntelligenceNotificationTargetMetadata",
+}, smithy.ShapeTypeMap, 2)
+var _IntelligenceNotificationTargetMetadata_key *smithy.Schema
+
+var _IntelligenceNotificationTargetMetadata_value *smithy.Schema
+
+var IntelligenceNotificationTargetType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "IntelligenceNotificationTargetType",
+}, smithy.ShapeTypeEnum, 3)
+var IntelligenceNotificationTargetType_SNS *smithy.Schema
+
+var IntelligenceNotificationTargetType_SLACK *smithy.Schema
+
+var IntelligenceNotificationTargetType_PAGERDUTY *smithy.Schema
+
+var _IntelligenceServiceNameList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "IntelligenceServiceNameList",
+}, smithy.ShapeTypeList, 1)
+var _IntelligenceServiceNameList_member *smithy.Schema
 
 var _IntelligenceTagMap = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -1182,6 +2319,14 @@ var _IntelligenceTagMap = smithy.NewSchema(smithy.ShapeID{
 var _IntelligenceTagMap_key *smithy.Schema
 
 var _IntelligenceTagMap_value *smithy.Schema
+
+var IntelligenceTimeRange = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "IntelligenceTimeRange",
+}, smithy.ShapeTypeStructure, 2)
+var IntelligenceTimeRange_start *smithy.Schema
+
+var IntelligenceTimeRange_end *smithy.Schema
 
 var InternalServerException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -1227,6 +2372,33 @@ var _KmsKeyArn = smithy.NewSchema(smithy.ShapeID{
 	Name:      "KmsKeyArn",
 }, smithy.ShapeTypeString, 0)
 
+var _LabelCountMap = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "LabelCountMap",
+}, smithy.ShapeTypeMap, 2)
+var _LabelCountMap_key *smithy.Schema
+
+var _LabelCountMap_value *smithy.Schema
+
+var LatestPassedFilter = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "LatestPassedFilter",
+}, smithy.ShapeTypeStructure, 1)
+var LatestPassedFilter_endpointArn *smithy.Schema
+
+var LogEvidenceDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "LogEvidenceDetails",
+}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
+var LogEvidenceDetails_statusClass *smithy.Schema
+
+var LogEvidenceDetails_statusCodeField *smithy.Schema
+
+var _LogGroupName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "LogGroupName",
+}, smithy.ShapeTypeString, 0)
+
 var LogMetadata = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "LogMetadata",
@@ -1247,10 +2419,92 @@ var _LogMetadataList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _LogMetadataList_member *smithy.Schema
 
+var _LookupBody = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "LookupBody",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _LookupColumnList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "LookupColumnList",
+}, smithy.ShapeTypeList, 1)
+var _LookupColumnList_member *smithy.Schema
+
+var _LookupColumnName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "LookupColumnName",
+}, smithy.ShapeTypeString, 0)
+
+var _LookupDescription = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "LookupDescription",
+}, smithy.ShapeTypeString, 0)
+
+var _LookupIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "LookupIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var _LookupName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "LookupName",
+}, smithy.ShapeTypeString, 0)
+
+var _LookupQueryId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "LookupQueryId",
+}, smithy.ShapeTypeString, 0)
+
+var LookupSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "LookupSummary",
+}, smithy.ShapeTypeStructure, 8)
+var LookupSummary_name *smithy.Schema
+
+var LookupSummary_arn *smithy.Schema
+
+var LookupSummary_description *smithy.Schema
+
+var LookupSummary_columns *smithy.Schema
+
+var LookupSummary_rowCount *smithy.Schema
+
+var LookupSummary_sizeBytes *smithy.Schema
+
+var LookupSummary_createdAt *smithy.Schema
+
+var LookupSummary_updatedAt *smithy.Schema
+
+var _LookupSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "LookupSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _LookupSummaryList_member *smithy.Schema
+
+var _MeasurementQuantity = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "MeasurementQuantity",
+}, smithy.ShapeTypeString, 0)
+
+var _MeasurementStatistic = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "MeasurementStatistic",
+}, smithy.ShapeTypeString, 0)
+
+var _MeasurementTransform = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "MeasurementTransform",
+}, smithy.ShapeTypeString, 0)
+
+var _MeasurementUnit = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "MeasurementUnit",
+}, smithy.ShapeTypeString, 0)
+
 var Metadata = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "Metadata",
-}, smithy.ShapeTypeStructure, 4)
+}, smithy.ShapeTypeStructure, 5)
 var Metadata_metrics *smithy.Schema
 
 var Metadata_semantics *smithy.Schema
@@ -1258,6 +2512,8 @@ var Metadata_semantics *smithy.Schema
 var Metadata_logs *smithy.Schema
 
 var Metadata_traces *smithy.Schema
+
+var Metadata_profiles *smithy.Schema
 
 var _MetadataAttributeMap = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -1275,10 +2531,28 @@ var MetricAggregationTemporality_DELTA *smithy.Schema
 
 var MetricAggregationTemporality_CUMULATIVE *smithy.Schema
 
+var MetricCountDrop = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "MetricCountDrop",
+}, smithy.ShapeTypeStructure, 2)
+var MetricCountDrop_zeroCount *smithy.Schema
+
+var MetricCountDrop_tailProbability *smithy.Schema
+
+var MetricEvidenceDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "MetricEvidenceDetails",
+}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
+var MetricEvidenceDetails_signalLoss *smithy.Schema
+
+var MetricEvidenceDetails_signalOnset *smithy.Schema
+
+var MetricEvidenceDetails_countDrop *smithy.Schema
+
 var MetricMetadata = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "MetricMetadata",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 8)
 var MetricMetadata_name *smithy.Schema
 
 var MetricMetadata_preferredStat *smithy.Schema
@@ -1292,6 +2566,8 @@ var MetricMetadata_semantics *smithy.Schema
 var MetricMetadata_aggregationTemporality *smithy.Schema
 
 var MetricMetadata_monotonicity *smithy.Schema
+
+var MetricMetadata_operations *smithy.Schema
 
 var _MetricMetadataList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -1307,6 +2583,12 @@ var MetricMonotonicity_MONOTONIC *smithy.Schema
 
 var MetricMonotonicity_NON_MONOTONIC *smithy.Schema
 
+var _MetricOperationList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "MetricOperationList",
+}, smithy.ShapeTypeList, 1)
+var _MetricOperationList_member *smithy.Schema
+
 var MetricSemantics = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "MetricSemantics",
@@ -1314,6 +2596,24 @@ var MetricSemantics = smithy.NewSchema(smithy.ShapeID{
 var MetricSemantics_description *smithy.Schema
 
 var MetricSemantics_unit *smithy.Schema
+
+var MetricSignalLoss = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "MetricSignalLoss",
+}, smithy.ShapeTypeStructure, 3)
+var MetricSignalLoss_lastReportedAt *smithy.Schema
+
+var MetricSignalLoss_missingMinutes *smithy.Schema
+
+var MetricSignalLoss_lastValue *smithy.Schema
+
+var MetricSignalOnset = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "MetricSignalOnset",
+}, smithy.ShapeTypeStructure, 2)
+var MetricSignalOnset_firstValue *smithy.Schema
+
+var MetricSignalOnset_absentMinutes *smithy.Schema
 
 var _NextToken = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -1499,12 +2799,14 @@ var _NotificationTargetMetadata_value *smithy.Schema
 var NotificationTargetType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "NotificationTargetType",
-}, smithy.ShapeTypeEnum, 3)
+}, smithy.ShapeTypeEnum, 4)
 var NotificationTargetType_SNS *smithy.Schema
 
 var NotificationTargetType_SLACK *smithy.Schema
 
 var NotificationTargetType_PAGERDUTY *smithy.Schema
+
+var NotificationTargetType_INVESTIGATION *smithy.Schema
 
 var NotificationTrigger = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -1527,6 +2829,138 @@ var OAuthCodeCredential = smithy.NewSchema(smithy.ShapeID{
 	Name:      "OAuthCodeCredential",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Sensitive{})
 var OAuthCodeCredential_authCode *smithy.Schema
+
+var Observation = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "Observation",
+}, smithy.ShapeTypeStructure, 12)
+var Observation_observationId *smithy.Schema
+
+var Observation_accountId *smithy.Schema
+
+var Observation_title *smithy.Schema
+
+var Observation_summary *smithy.Schema
+
+var Observation_severity *smithy.Schema
+
+var Observation_status *smithy.Schema
+
+var Observation_reasoning *smithy.Schema
+
+var Observation_anomalies *smithy.Schema
+
+var Observation_affectedNodes *smithy.Schema
+
+var Observation_relatedChanges *smithy.Schema
+
+var Observation_createdAt *smithy.Schema
+
+var Observation_updatedAt *smithy.Schema
+
+var _ObservationAnomalyList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ObservationAnomalyList",
+}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
+var _ObservationAnomalyList_member *smithy.Schema
+
+var ObservationFilters = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ObservationFilters",
+}, smithy.ShapeTypeStructure, 4)
+var ObservationFilters_status *smithy.Schema
+
+var ObservationFilters_severity *smithy.Schema
+
+var ObservationFilters_services *smithy.Schema
+
+var ObservationFilters_timeRange *smithy.Schema
+
+var _ObservationId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ObservationId",
+}, smithy.ShapeTypeString, 0)
+
+var _ObservationIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ObservationIdList",
+}, smithy.ShapeTypeList, 1)
+var _ObservationIdList_member *smithy.Schema
+
+var _ObservationList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ObservationList",
+}, smithy.ShapeTypeList, 1)
+var _ObservationList_member *smithy.Schema
+
+var ObservationNode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ObservationNode",
+}, smithy.ShapeTypeStructure, 7)
+var ObservationNode_name *smithy.Schema
+
+var ObservationNode_nodeType *smithy.Schema
+
+var ObservationNode_accountId *smithy.Schema
+
+var ObservationNode_sourceAccountId *smithy.Schema
+
+var ObservationNode_region *smithy.Schema
+
+var ObservationNode_cloudProvider *smithy.Schema
+
+var ObservationNode_nodeId *smithy.Schema
+
+var _ObservationNodeList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ObservationNodeList",
+}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
+var _ObservationNodeList_member *smithy.Schema
+
+var _ObservationReasoning = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ObservationReasoning",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var ObservationSeverity = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ObservationSeverity",
+}, smithy.ShapeTypeEnum, 3)
+var ObservationSeverity_LOW *smithy.Schema
+
+var ObservationSeverity_MEDIUM *smithy.Schema
+
+var ObservationSeverity_HIGH *smithy.Schema
+
+var _ObservationSeverityList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ObservationSeverityList",
+}, smithy.ShapeTypeList, 1)
+var _ObservationSeverityList_member *smithy.Schema
+
+var ObservationStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ObservationStatus",
+}, smithy.ShapeTypeEnum, 2)
+var ObservationStatus_ACTIVE *smithy.Schema
+
+var ObservationStatus_INACTIVE *smithy.Schema
+
+var _ObservationStatusList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ObservationStatusList",
+}, smithy.ShapeTypeList, 1)
+var _ObservationStatusList_member *smithy.Schema
+
+var _ObservationSummaryText = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ObservationSummaryText",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _ObservationTitle = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ObservationTitle",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
 var OmniDashboard = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -1575,6 +3009,60 @@ var _OmniDashboardSummaryList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "OmniDashboardSummaryList",
 }, smithy.ShapeTypeList, 1)
 var _OmniDashboardSummaryList_member *smithy.Schema
+
+var OmniSlo = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "OmniSlo",
+}, smithy.ShapeTypeStructure, 12)
+var OmniSlo_name *smithy.Schema
+
+var OmniSlo_sloId *smithy.Schema
+
+var OmniSlo_description *smithy.Schema
+
+var OmniSlo_accountId *smithy.Schema
+
+var OmniSlo_spaceId *smithy.Schema
+
+var OmniSlo_serviceAttributes *smithy.Schema
+
+var OmniSlo_sli *smithy.Schema
+
+var OmniSlo_objective *smithy.Schema
+
+var OmniSlo_revision *smithy.Schema
+
+var OmniSlo_state *smithy.Schema
+
+var OmniSlo_updatedAt *smithy.Schema
+
+var OmniSlo_sloArn *smithy.Schema
+
+var OmniSloSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "OmniSloSummary",
+}, smithy.ShapeTypeStructure, 8)
+var OmniSloSummary_name *smithy.Schema
+
+var OmniSloSummary_sloId *smithy.Schema
+
+var OmniSloSummary_spaceId *smithy.Schema
+
+var OmniSloSummary_serviceAttributes *smithy.Schema
+
+var OmniSloSummary_objective *smithy.Schema
+
+var OmniSloSummary_state *smithy.Schema
+
+var OmniSloSummary_updatedAt *smithy.Schema
+
+var OmniSloSummary_sloArn *smithy.Schema
+
+var _OmniSloSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "OmniSloSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _OmniSloSummaryList_member *smithy.Schema
 
 var _OperationDetails = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -1678,8 +3166,10 @@ var _OrganizationAccessGrantSummaryList_member *smithy.Schema
 var OrganizationCredentialType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "OrganizationCredentialType",
-}, smithy.ShapeTypeEnum, 1)
+}, smithy.ShapeTypeEnum, 2)
 var OrganizationCredentialType_SPACE_OPERATION *smithy.Schema
+
+var OrganizationCredentialType_PROVISIONING *smithy.Schema
 
 var OrganizationDomain = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -1751,6 +3241,12 @@ var PartialResults = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var PartialResults_partialResultsDetected *smithy.Schema
 
+var _PassLabelList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "PassLabelList",
+}, smithy.ShapeTypeList, 1)
+var _PassLabelList_member *smithy.Schema
+
 var PolicyTooLargeException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "PolicyTooLargeException",
@@ -1791,10 +3287,54 @@ var PrincipalType_USER *smithy.Schema
 
 var PrincipalType_GROUP *smithy.Schema
 
+var ProducerKind = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ProducerKind",
+}, smithy.ShapeTypeEnum, 2)
+var ProducerKind_SDK *smithy.Schema
+
+var ProducerKind_CUSTOM *smithy.Schema
+
 var _ProfileId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "ProfileId",
 }, smithy.ShapeTypeString, 0)
+
+var ProfileMetadata = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ProfileMetadata",
+}, smithy.ShapeTypeStructure, 1)
+var ProfileMetadata_attributes *smithy.Schema
+
+var _ProfileMetadataAttributeMap = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ProfileMetadataAttributeMap",
+}, smithy.ShapeTypeMap, 2)
+var _ProfileMetadataAttributeMap_key *smithy.Schema
+
+var _ProfileMetadataAttributeMap_value *smithy.Schema
+
+var _ProfileMetadataAttributeName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ProfileMetadataAttributeName",
+}, smithy.ShapeTypeString, 0)
+
+var _ProfileMetadataAttributeValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ProfileMetadataAttributeValue",
+}, smithy.ShapeTypeString, 0)
+
+var _ProfileMetadataList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ProfileMetadataList",
+}, smithy.ShapeTypeList, 1)
+var _ProfileMetadataList_member *smithy.Schema
+
+var ProvisioningRole = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ProvisioningRole",
+}, smithy.ShapeTypeStructure, 1)
+var ProvisioningRole_arn *smithy.Schema
 
 var QueryLanguage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -1829,6 +3369,91 @@ var QueryStatus_FAILED *smithy.Schema
 var QueryStatus_COMPLETE *smithy.Schema
 
 var QueryStatus_CANCELLED *smithy.Schema
+
+var RatingScale = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RatingScale",
+}, smithy.ShapeTypeEnum, 2)
+var RatingScale_NUMERIC *smithy.Schema
+
+var RatingScale_CATEGORICAL *smithy.Schema
+
+var _RegionName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RegionName",
+}, smithy.ShapeTypeString, 0)
+
+var RelatedChange = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RelatedChange",
+}, smithy.ShapeTypeStructure, 6)
+var RelatedChange_changeId *smithy.Schema
+
+var RelatedChange_changedAt *smithy.Schema
+
+var RelatedChange_type *smithy.Schema
+
+var RelatedChange_source *smithy.Schema
+
+var RelatedChange_summary *smithy.Schema
+
+var RelatedChange_node *smithy.Schema
+
+var _RelatedChangeId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RelatedChangeId",
+}, smithy.ShapeTypeString, 0)
+
+var _RelatedChangeList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RelatedChangeList",
+}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
+var _RelatedChangeList_member *smithy.Schema
+
+var _RelatedChangeSource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RelatedChangeSource",
+}, smithy.ShapeTypeString, 0)
+
+var _RelatedChangeSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RelatedChangeSummary",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var RelatedChangeType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RelatedChangeType",
+}, smithy.ShapeTypeEnum, 2)
+var RelatedChangeType_DEPLOY *smithy.Schema
+
+var RelatedChangeType_CONFIG_CHANGE *smithy.Schema
+
+var ReportedRunInfo = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ReportedRunInfo",
+}, smithy.ShapeTypeStructure, 9)
+var ReportedRunInfo_producer *smithy.Schema
+
+var ReportedRunInfo_rule *smithy.Schema
+
+var ReportedRunInfo_control *smithy.Schema
+
+var ReportedRunInfo_evaluators *smithy.Schema
+
+var ReportedRunInfo_target *smithy.Schema
+
+var ReportedRunInfo_dataset *smithy.Schema
+
+var ReportedRunInfo_metadata *smithy.Schema
+
+var ReportedRunInfo_description *smithy.Schema
+
+var ReportedRunInfo_startedAt *smithy.Schema
+
+var _RequestTemplate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RequestTemplate",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
 var _ResourceArnList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -1933,8 +3558,101 @@ var _RowScopeValueList_member *smithy.Schema
 var Rule = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "Rule",
-}, smithy.ShapeTypeUnion, 1)
+}, smithy.ShapeTypeUnion, 2)
 var Rule_telemetryRule *smithy.Schema
+
+var Rule_sloRule *smithy.Schema
+
+var RuleSource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RuleSource",
+}, smithy.ShapeTypeEnum, 2)
+var RuleSource_FILE *smithy.Schema
+
+var RuleSource_INLINE *smithy.Schema
+
+var RuleThreshold = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RuleThreshold",
+}, smithy.ShapeTypeUnion, 3)
+var RuleThreshold_minScore *smithy.Schema
+
+var RuleThreshold_maxScore *smithy.Schema
+
+var RuleThreshold_passLabels *smithy.Schema
+
+var RunGate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RunGate",
+}, smithy.ShapeTypeStructure, 2)
+var RunGate_metric *smithy.Schema
+
+var RunGate_bound *smithy.Schema
+
+var _RunGateList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RunGateList",
+}, smithy.ShapeTypeList, 1)
+var _RunGateList_member *smithy.Schema
+
+var _RunMetadataMap = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RunMetadataMap",
+}, smithy.ShapeTypeMap, 2)
+var _RunMetadataMap_key *smithy.Schema
+
+var _RunMetadataMap_value *smithy.Schema
+
+var _RunMetadataValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RunMetadataValue",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var RunMetric = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RunMetric",
+}, smithy.ShapeTypeUnion, 7)
+var RunMetric_passRate *smithy.Schema
+
+var RunMetric_notScoredRate *smithy.Schema
+
+var RunMetric_evaluatorAverage *smithy.Schema
+
+var RunMetric_regressedCases *smithy.Schema
+
+var RunMetric_fixedCases *smithy.Schema
+
+var RunMetric_regressedScores *smithy.Schema
+
+var RunMetric_unpairedCaseRate *smithy.Schema
+
+var RunRole = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RunRole",
+}, smithy.ShapeTypeEnum, 2)
+var RunRole_TARGET *smithy.Schema
+
+var RunRole_CONTROL *smithy.Schema
+
+var RunTraceStats = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "RunTraceStats",
+}, smithy.ShapeTypeStructure, 8)
+var RunTraceStats_status *smithy.Schema
+
+var RunTraceStats_statusReason *smithy.Schema
+
+var RunTraceStats_casesRead *smithy.Schema
+
+var RunTraceStats_sampled *smithy.Schema
+
+var RunTraceStats_casesWithSpans *smithy.Schema
+
+var RunTraceStats_attributes *smithy.Schema
+
+var RunTraceStats_metrics *smithy.Schema
+
+var RunTraceStats_computedAt *smithy.Schema
 
 var Scope = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -1971,6 +3689,32 @@ var _ScopedActionsList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _ScopedActionsList_member *smithy.Schema
 
+var ScoreDirection = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ScoreDirection",
+}, smithy.ShapeTypeEnum, 2)
+var ScoreDirection_HIGHER_IS_BETTER *smithy.Schema
+
+var ScoreDirection_LOWER_IS_BETTER *smithy.Schema
+
+var ScoringError = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ScoringError",
+}, smithy.ShapeTypeStructure, 1)
+var ScoringError_code *smithy.Schema
+
+var ScoringErrorCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ScoringErrorCode",
+}, smithy.ShapeTypeEnum, 4)
+var ScoringErrorCode_SCORING_THROTTLED *smithy.Schema
+
+var ScoringErrorCode_SCORING_ERROR *smithy.Schema
+
+var ScoringErrorCode_EVALUATOR_ERROR *smithy.Schema
+
+var ScoringErrorCode_SPANS_MISSING *smithy.Schema
+
 var _SearchPrincipalsNextToken = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "SearchPrincipalsNextToken",
@@ -1985,6 +3729,11 @@ var _SensitiveString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "SensitiveString",
 }, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _ServiceName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ServiceName",
+}, smithy.ShapeTypeString, 0)
 
 var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -2016,10 +3765,24 @@ var _SessionToken = smithy.NewSchema(smithy.ShapeID{
 	Name:      "SessionToken",
 }, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
+var Severity = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "Severity",
+}, smithy.ShapeTypeEnum, 5)
+var Severity_INFO *smithy.Schema
+
+var Severity_LOW *smithy.Schema
+
+var Severity_MEDIUM *smithy.Schema
+
+var Severity_HIGH *smithy.Schema
+
+var Severity_CRITICAL *smithy.Schema
+
 var Signal = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "Signal",
-}, smithy.ShapeTypeEnum, 5)
+}, smithy.ShapeTypeEnum, 6)
 var Signal_LOGS *smithy.Schema
 
 var Signal_METRICS *smithy.Schema
@@ -2029,6 +3792,8 @@ var Signal_TRACES *smithy.Schema
 var Signal_CONFIG *smithy.Schema
 
 var Signal_UNKNOWN *smithy.Schema
+
+var Signal_PROFILES *smithy.Schema
 
 var _SignalSet = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -2049,6 +3814,359 @@ var _SignalTypeList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "SignalTypeList",
 }, smithy.ShapeTypeList, 1)
 var _SignalTypeList_member *smithy.Schema
+
+var Sli = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "Sli",
+}, smithy.ShapeTypeUnion, 2)
+var Sli_events *smithy.Schema
+
+var Sli_periods *smithy.Schema
+
+var SliEvents = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SliEvents",
+}, smithy.ShapeTypeStructure, 3)
+var SliEvents_bad *smithy.Schema
+
+var SliEvents_good *smithy.Schema
+
+var SliEvents_total *smithy.Schema
+
+var SliPeriodCondition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SliPeriodCondition",
+}, smithy.ShapeTypeStructure, 2)
+var SliPeriodCondition_comparator *smithy.Schema
+
+var SliPeriodCondition_threshold *smithy.Schema
+
+var SliPeriods = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SliPeriods",
+}, smithy.ShapeTypeStructure, 4)
+var SliPeriods_periodMinutes *smithy.Schema
+
+var SliPeriods_query *smithy.Schema
+
+var SliPeriods_good *smithy.Schema
+
+var SliPeriods_bad *smithy.Schema
+
+var SloAlertCondition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloAlertCondition",
+}, smithy.ShapeTypeUnion, 2)
+var SloAlertCondition_burnRate *smithy.Schema
+
+var SloAlertCondition_errorBudget *smithy.Schema
+
+var SloBudgetUnit = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloBudgetUnit",
+}, smithy.ShapeTypeEnum, 2)
+var SloBudgetUnit_EVENTS *smithy.Schema
+
+var SloBudgetUnit_PERIODS *smithy.Schema
+
+var SloBurnRateCondition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloBurnRateCondition",
+}, smithy.ShapeTypeStructure, 4)
+var SloBurnRateCondition_windowMinutes *smithy.Schema
+
+var SloBurnRateCondition_shortWindowMinutes *smithy.Schema
+
+var SloBurnRateCondition_warningThreshold *smithy.Schema
+
+var SloBurnRateCondition_criticalThreshold *smithy.Schema
+
+var SloCalendarUnit = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloCalendarUnit",
+}, smithy.ShapeTypeEnum, 2)
+var SloCalendarUnit_WEEK *smithy.Schema
+
+var SloCalendarUnit_MONTH *smithy.Schema
+
+var SloCalendarWindow = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloCalendarWindow",
+}, smithy.ShapeTypeStructure, 3)
+var SloCalendarWindow_unit *smithy.Schema
+
+var SloCalendarWindow_weekStartDay *smithy.Schema
+
+var SloCalendarWindow_timeZone *smithy.Schema
+
+var _SloDescription = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloDescription",
+}, smithy.ShapeTypeString, 0)
+
+var SloErrorBudget = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloErrorBudget",
+}, smithy.ShapeTypeStructure, 3)
+var SloErrorBudget_unit *smithy.Schema
+
+var SloErrorBudget_total *smithy.Schema
+
+var SloErrorBudget_consumed *smithy.Schema
+
+var SloErrorBudgetCondition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloErrorBudgetCondition",
+}, smithy.ShapeTypeStructure, 2)
+var SloErrorBudgetCondition_warningThreshold *smithy.Schema
+
+var SloErrorBudgetCondition_criticalThreshold *smithy.Schema
+
+var SloFilterCriteria = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloFilterCriteria",
+}, smithy.ShapeTypeStructure, 4)
+var SloFilterCriteria_namePrefix *smithy.Schema
+
+var SloFilterCriteria_names *smithy.Schema
+
+var SloFilterCriteria_ids *smithy.Schema
+
+var SloFilterCriteria_stateValue *smithy.Schema
+
+var _SloId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloId",
+}, smithy.ShapeTypeString, 0)
+
+var _SloIdFilterList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloIdFilterList",
+}, smithy.ShapeTypeList, 1)
+var _SloIdFilterList_member *smithy.Schema
+
+var _SloName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloName",
+}, smithy.ShapeTypeString, 0)
+
+var _SloNameFilterList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloNameFilterList",
+}, smithy.ShapeTypeList, 1)
+var _SloNameFilterList_member *smithy.Schema
+
+var _SloNoDataReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloNoDataReason",
+}, smithy.ShapeTypeString, 0)
+
+var SloObjective = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloObjective",
+}, smithy.ShapeTypeStructure, 3)
+var SloObjective_target *smithy.Schema
+
+var SloObjective_warningBudgetConsumedRatio *smithy.Schema
+
+var SloObjective_timeWindow *smithy.Schema
+
+var SloReport = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloReport",
+}, smithy.ShapeTypeStructure, 6)
+var SloReport_sloId *smithy.Schema
+
+var SloReport_state *smithy.Schema
+
+var SloReport_measuredAt *smithy.Schema
+
+var SloReport_attainment *smithy.Schema
+
+var SloReport_errorBudgetConsumedRatio *smithy.Schema
+
+var SloReport_burnRate *smithy.Schema
+
+var SloReportBurnRate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloReportBurnRate",
+}, smithy.ShapeTypeStructure, 3)
+var SloReportBurnRate_windowMinutes *smithy.Schema
+
+var SloReportBurnRate_value *smithy.Schema
+
+var SloReportBurnRate_estimatedExhaustionTime *smithy.Schema
+
+var SloReportBurnRateInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloReportBurnRateInput",
+}, smithy.ShapeTypeStructure, 1)
+var SloReportBurnRateInput_windowMinutes *smithy.Schema
+
+var SloReportError = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloReportError",
+}, smithy.ShapeTypeStructure, 3)
+var SloReportError_sloId *smithy.Schema
+
+var SloReportError_errorCode *smithy.Schema
+
+var SloReportError_message *smithy.Schema
+
+var SloReportErrorCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloReportErrorCode",
+}, smithy.ShapeTypeEnum, 1)
+var SloReportErrorCode_NOT_FOUND *smithy.Schema
+
+var _SloReportErrorList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloReportErrorList",
+}, smithy.ShapeTypeList, 1)
+var _SloReportErrorList_member *smithy.Schema
+
+var _SloReportIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloReportIdList",
+}, smithy.ShapeTypeList, 1)
+var _SloReportIdList_member *smithy.Schema
+
+var _SloReportList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloReportList",
+}, smithy.ShapeTypeList, 1)
+var _SloReportList_member *smithy.Schema
+
+var SloReportState = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloReportState",
+}, smithy.ShapeTypeStructure, 3)
+var SloReportState_value *smithy.Schema
+
+var SloReportState_noDataReason *smithy.Schema
+
+var SloReportState_transitionedAt *smithy.Schema
+
+var SloRollingWindow = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloRollingWindow",
+}, smithy.ShapeTypeStructure, 1)
+var SloRollingWindow_days *smithy.Schema
+
+var SloRule = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloRule",
+}, smithy.ShapeTypeStructure, 4)
+var SloRule_sloId *smithy.Schema
+
+var SloRule_condition *smithy.Schema
+
+var SloRule_evaluation *smithy.Schema
+
+var SloRule_noData *smithy.Schema
+
+var SloServiceAttributes = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloServiceAttributes",
+}, smithy.ShapeTypeStructure, 6)
+var SloServiceAttributes_serviceName *smithy.Schema
+
+var SloServiceAttributes_serviceNamespace *smithy.Schema
+
+var SloServiceAttributes_cloudProvider *smithy.Schema
+
+var SloServiceAttributes_cloudAccountId *smithy.Schema
+
+var SloServiceAttributes_cloudRegion *smithy.Schema
+
+var SloServiceAttributes_deploymentEnvironmentName *smithy.Schema
+
+var _SloServiceAttributeValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloServiceAttributeValue",
+}, smithy.ShapeTypeString, 0)
+
+var SloSortField = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloSortField",
+}, smithy.ShapeTypeEnum, 2)
+var SloSortField_NAME *smithy.Schema
+
+var SloSortField_STATE *smithy.Schema
+
+var SloSortOrder = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloSortOrder",
+}, smithy.ShapeTypeEnum, 2)
+var SloSortOrder_ASC *smithy.Schema
+
+var SloSortOrder_DESC *smithy.Schema
+
+var SloState = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloState",
+}, smithy.ShapeTypeEnum, 4)
+var SloState_OK *smithy.Schema
+
+var SloState_WARNING *smithy.Schema
+
+var SloState_CRITICAL *smithy.Schema
+
+var SloState_NODATA *smithy.Schema
+
+var SloStateInfo = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloStateInfo",
+}, smithy.ShapeTypeStructure, 4)
+var SloStateInfo_value *smithy.Schema
+
+var SloStateInfo_noDataReason *smithy.Schema
+
+var SloStateInfo_transitionedAt *smithy.Schema
+
+var SloStateInfo_stateTransitionMeasurement *smithy.Schema
+
+var _SloStateList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloStateList",
+}, smithy.ShapeTypeList, 1)
+var _SloStateList_member *smithy.Schema
+
+var SloStateTransitionMeasurement = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloStateTransitionMeasurement",
+}, smithy.ShapeTypeStructure, 3)
+var SloStateTransitionMeasurement_attainment *smithy.Schema
+
+var SloStateTransitionMeasurement_errorBudgetConsumedRatio *smithy.Schema
+
+var SloStateTransitionMeasurement_errorBudget *smithy.Schema
+
+var SloTimeWindow = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloTimeWindow",
+}, smithy.ShapeTypeUnion, 2)
+var SloTimeWindow_rolling *smithy.Schema
+
+var SloTimeWindow_calendar *smithy.Schema
+
+var SloWeekDay = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SloWeekDay",
+}, smithy.ShapeTypeEnum, 7)
+var SloWeekDay_MONDAY *smithy.Schema
+
+var SloWeekDay_TUESDAY *smithy.Schema
+
+var SloWeekDay_WEDNESDAY *smithy.Schema
+
+var SloWeekDay_THURSDAY *smithy.Schema
+
+var SloWeekDay_FRIDAY *smithy.Schema
+
+var SloWeekDay_SATURDAY *smithy.Schema
+
+var SloWeekDay_SUNDAY *smithy.Schema
 
 var Source = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -2078,6 +4196,12 @@ var Source_AWS_INTEGRATION *smithy.Schema
 
 var Source_CONFIG *smithy.Schema
 
+var _SourceAccountIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SourceAccountIdList",
+}, smithy.ShapeTypeList, 1)
+var _SourceAccountIdList_member *smithy.Schema
+
 var _SourceSet = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "SourceSet",
@@ -2087,7 +4211,7 @@ var _SourceSet_member *smithy.Schema
 var Space = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "Space",
-}, smithy.ShapeTypeStructure, 13)
+}, smithy.ShapeTypeStructure, 14)
 var Space_spaceId *smithy.Schema
 
 var Space_name *smithy.Schema
@@ -2097,6 +4221,8 @@ var Space_spaceArn *smithy.Schema
 var Space_domainArn *smithy.Schema
 
 var Space_region *smithy.Schema
+
+var Space_identityCenterConfiguration *smithy.Schema
 
 var Space_ownerAccountId *smithy.Schema
 
@@ -2124,10 +4250,44 @@ var SpaceCredentialRequestContext_domainId *smithy.Schema
 
 var SpaceCredentialRequestContext_targetAccountId *smithy.Schema
 
+var SpaceDataAccessRole = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SpaceDataAccessRole",
+}, smithy.ShapeTypeStructure, 1)
+var SpaceDataAccessRole_arn *smithy.Schema
+
+var SpaceDataAccessRoleConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SpaceDataAccessRoleConfiguration",
+}, smithy.ShapeTypeStructure, 1)
+var SpaceDataAccessRoleConfiguration_includePolicies *smithy.Schema
+
+var SpaceDataAccessRoleManagedPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SpaceDataAccessRoleManagedPolicy",
+}, smithy.ShapeTypeEnum, 3)
+var SpaceDataAccessRoleManagedPolicy_MODEL_INFERENCE *smithy.Schema
+
+var SpaceDataAccessRoleManagedPolicy_DEVOPS_AGENT *smithy.Schema
+
+var SpaceDataAccessRoleManagedPolicy_AWS_INTEGRATION *smithy.Schema
+
+var _SpaceDataAccessRoleManagedPolicyList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SpaceDataAccessRoleManagedPolicyList",
+}, smithy.ShapeTypeList, 1)
+var _SpaceDataAccessRoleManagedPolicyList_member *smithy.Schema
+
 var _SpaceId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "SpaceId",
 }, smithy.ShapeTypeString, 0)
+
+var SpaceIdentityCenterConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SpaceIdentityCenterConfiguration",
+}, smithy.ShapeTypeStructure, 1)
+var SpaceIdentityCenterConfiguration_region *smithy.Schema
 
 var SpaceStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -2207,6 +4367,26 @@ var _TagValue = smithy.NewSchema(smithy.ShapeID{
 	Name:      "TagValue",
 }, smithy.ShapeTypeString, 0)
 
+var TargetConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TargetConfig",
+}, smithy.ShapeTypeUnion, 3)
+var TargetConfig_agentCoreRuntime *smithy.Schema
+
+var TargetConfig_httpsEndpoint *smithy.Schema
+
+var TargetConfig_custom *smithy.Schema
+
+var TargetDefinition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TargetDefinition",
+}, smithy.ShapeTypeUnion, 3)
+var TargetDefinition_agentCoreRuntime *smithy.Schema
+
+var TargetDefinition_httpsEndpoint *smithy.Schema
+
+var TargetDefinition_custom *smithy.Schema
+
 var TelemetryRule = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "TelemetryRule",
@@ -2218,6 +4398,25 @@ var TelemetryRule_condition *smithy.Schema
 var TelemetryRule_evaluation *smithy.Schema
 
 var TelemetryRule_noData *smithy.Schema
+
+var TelemetrySample = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TelemetrySample",
+}, smithy.ShapeTypeStructure, 2)
+var TelemetrySample_recordedAt *smithy.Schema
+
+var TelemetrySample_message *smithy.Schema
+
+var _TelemetrySampleList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TelemetrySampleList",
+}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
+var _TelemetrySampleList_member *smithy.Schema
+
+var _TelemetrySampleText = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TelemetrySampleText",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
 var TelemetryType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -2244,6 +4443,93 @@ var ThrottlingException_message *smithy.Schema
 
 var ThrottlingException_retryAfterSeconds *smithy.Schema
 
+var _ToolName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ToolName",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _ToolNameList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ToolNameList",
+}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
+var _ToolNameList_member *smithy.Schema
+
+var TopContributor = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TopContributor",
+}, smithy.ShapeTypeStructure, 3)
+var TopContributor_dimension *smithy.Schema
+
+var TopContributor_name *smithy.Schema
+
+var TopContributor_share *smithy.Schema
+
+var _TopContributorList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TopContributorList",
+}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
+var _TopContributorList_member *smithy.Schema
+
+var TraceAttributeName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TraceAttributeName",
+}, smithy.ShapeTypeEnum, 3)
+var TraceAttributeName_MODEL *smithy.Schema
+
+var TraceAttributeName_TOOL_NAME *smithy.Schema
+
+var TraceAttributeName_SYSTEM_INSTRUCTIONS *smithy.Schema
+
+var TraceAttributeStats = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TraceAttributeStats",
+}, smithy.ShapeTypeStructure, 5)
+var TraceAttributeStats_name *smithy.Schema
+
+var TraceAttributeStats_version *smithy.Schema
+
+var TraceAttributeStats_distinct *smithy.Schema
+
+var TraceAttributeStats_valuesHash *smithy.Schema
+
+var TraceAttributeStats_values *smithy.Schema
+
+var _TraceAttributeStatsList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TraceAttributeStatsList",
+}, smithy.ShapeTypeList, 1)
+var _TraceAttributeStatsList_member *smithy.Schema
+
+var TraceAttributeValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TraceAttributeValue",
+}, smithy.ShapeTypeStructure, 2)
+var TraceAttributeValue_value *smithy.Schema
+
+var TraceAttributeValue_cases *smithy.Schema
+
+var _TraceAttributeValueList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TraceAttributeValueList",
+}, smithy.ShapeTypeList, 1)
+var _TraceAttributeValueList_member *smithy.Schema
+
+var TraceEvidenceDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TraceEvidenceDetails",
+}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
+var TraceEvidenceDetails_errorCount *smithy.Schema
+
+var TraceEvidenceDetails_alarmedTools *smithy.Schema
+
+var TraceEvidenceDetails_alarmedToolsOmitted *smithy.Schema
+
+var _TraceLogGroupList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TraceLogGroupList",
+}, smithy.ShapeTypeList, 1)
+var _TraceLogGroupList_member *smithy.Schema
+
 var TraceMetadata = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "TraceMetadata",
@@ -2264,6 +4550,84 @@ var _TraceMetadataList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _TraceMetadataList_member *smithy.Schema
 
+var TraceMetricName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TraceMetricName",
+}, smithy.ShapeTypeEnum, 6)
+var TraceMetricName_MODEL_CALLS *smithy.Schema
+
+var TraceMetricName_TOOL_CALLS *smithy.Schema
+
+var TraceMetricName_INPUT_TOKENS *smithy.Schema
+
+var TraceMetricName_OUTPUT_TOKENS *smithy.Schema
+
+var TraceMetricName_TURN_LATENCY_MS *smithy.Schema
+
+var TraceMetricName_FAILED *smithy.Schema
+
+var TraceMetricStats = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TraceMetricStats",
+}, smithy.ShapeTypeStructure, 6)
+var TraceMetricStats_name *smithy.Schema
+
+var TraceMetricStats_version *smithy.Schema
+
+var TraceMetricStats_count *smithy.Schema
+
+var TraceMetricStats_mean *smithy.Schema
+
+var TraceMetricStats_p50 *smithy.Schema
+
+var TraceMetricStats_p90 *smithy.Schema
+
+var _TraceMetricStatsList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TraceMetricStatsList",
+}, smithy.ShapeTypeList, 1)
+var _TraceMetricStatsList_member *smithy.Schema
+
+var TraceStatsStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TraceStatsStatus",
+}, smithy.ShapeTypeEnum, 3)
+var TraceStatsStatus_PENDING *smithy.Schema
+
+var TraceStatsStatus_AVAILABLE *smithy.Schema
+
+var TraceStatsStatus_UNAVAILABLE *smithy.Schema
+
+var TraceStatsStatusReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TraceStatsStatusReason",
+}, smithy.ShapeTypeEnum, 6)
+var TraceStatsStatusReason_NO_TRACES *smithy.Schema
+
+var TraceStatsStatusReason_SPANS_NOT_FOUND *smithy.Schema
+
+var TraceStatsStatusReason_ACCESS_DENIED *smithy.Schema
+
+var TraceStatsStatusReason_SCAN_LIMIT *smithy.Schema
+
+var TraceStatsStatusReason_QUERY_FAILED *smithy.Schema
+
+var TraceStatsStatusReason_INTERNAL_ERROR *smithy.Schema
+
+var TruncatedField = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TruncatedField",
+}, smithy.ShapeTypeEnum, 2)
+var TruncatedField_INPUT *smithy.Schema
+
+var TruncatedField_OUTPUT *smithy.Schema
+
+var _TruncatedFieldList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "TruncatedFieldList",
+}, smithy.ShapeTypeList, 1)
+var _TruncatedFieldList_member *smithy.Schema
+
 var ValidationException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "ValidationException",
@@ -2272,6 +4636,78 @@ var ValidationException = smithy.NewSchema(smithy.ShapeID{
 var ValidationException_message *smithy.Schema
 
 var ValidationException_errorCode *smithy.Schema
+
+var Verdict = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "Verdict",
+}, smithy.ShapeTypeEnum, 3)
+var Verdict_PASSED *smithy.Schema
+
+var Verdict_FAILED *smithy.Schema
+
+var Verdict_DID_NOT_FINISH *smithy.Schema
+
+var VerdictCheck = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "VerdictCheck",
+}, smithy.ShapeTypeStructure, 8)
+var VerdictCheck_metric *smithy.Schema
+
+var VerdictCheck_bound *smithy.Schema
+
+var VerdictCheck_observed *smithy.Schema
+
+var VerdictCheck_controlObserved *smithy.Schema
+
+var VerdictCheck_delta *smithy.Schema
+
+var VerdictCheck_passed *smithy.Schema
+
+var VerdictCheck_decisive *smithy.Schema
+
+var VerdictCheck_observedByEvaluator *smithy.Schema
+
+var _VerdictCheckList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "VerdictCheckList",
+}, smithy.ShapeTypeList, 1)
+var _VerdictCheckList_member *smithy.Schema
+
+var VerdictReasonCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "VerdictReasonCode",
+}, smithy.ShapeTypeEnum, 16)
+var VerdictReasonCode_PASSED *smithy.Schema
+
+var VerdictReasonCode_NOT_SCORED_RATE_ABOVE_MAX *smithy.Schema
+
+var VerdictReasonCode_PASS_RATE_BELOW_MIN *smithy.Schema
+
+var VerdictReasonCode_AVERAGE_BELOW_MIN *smithy.Schema
+
+var VerdictReasonCode_AVERAGE_ABOVE_MAX *smithy.Schema
+
+var VerdictReasonCode_STOPPED *smithy.Schema
+
+var VerdictReasonCode_RUNNER_FAILED *smithy.Schema
+
+var VerdictReasonCode_RESULTS_WRITE_DENIED *smithy.Schema
+
+var VerdictReasonCode_INTERNAL_ERROR *smithy.Schema
+
+var VerdictReasonCode_BELOW_CONTROL *smithy.Schema
+
+var VerdictReasonCode_REGRESSED_CASES_ABOVE_MAX *smithy.Schema
+
+var VerdictReasonCode_FIXED_CASES_BELOW_MIN *smithy.Schema
+
+var VerdictReasonCode_UNPAIRED_CASE_RATE_ABOVE_MAX *smithy.Schema
+
+var VerdictReasonCode_SCORE_REGRESSED *smithy.Schema
+
+var VerdictReasonCode_CONTROL_DID_NOT_FINISH *smithy.Schema
+
+var VerdictReasonCode_RESULTS_WRITE_FAILED *smithy.Schema
 
 var _ViewDefinition = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -2315,6 +4751,38 @@ var ViewType = smithy.NewSchema(smithy.ShapeID{
 var ViewType_USER *smithy.Schema
 
 var ViewType_MANAGED *smithy.Schema
+
+var BatchGetOmniSloReportInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "BatchGetOmniSloReportInput",
+}, smithy.ShapeTypeStructure, 3)
+var BatchGetOmniSloReportInput_spaceId *smithy.Schema
+
+var BatchGetOmniSloReportInput_sloIds *smithy.Schema
+
+var BatchGetOmniSloReportInput_burnRate *smithy.Schema
+
+var BatchGetOmniSloReportOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "BatchGetOmniSloReportOutput",
+}, smithy.ShapeTypeStructure, 2)
+var BatchGetOmniSloReportOutput_reports *smithy.Schema
+
+var BatchGetOmniSloReportOutput_errors *smithy.Schema
+
+var CompleteExperimentRunInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CompleteExperimentRunInput",
+}, smithy.ShapeTypeStructure, 2)
+var CompleteExperimentRunInput_experimentId *smithy.Schema
+
+var CompleteExperimentRunInput_runId *smithy.Schema
+
+var CompleteExperimentRunOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CompleteExperimentRunOutput",
+}, smithy.ShapeTypeStructure, 1)
+var CompleteExperimentRunOutput_run *smithy.Schema
 
 var CreateAccessGrantInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -2456,6 +4924,30 @@ var CreateDomainOutput = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var CreateDomainOutput_domain *smithy.Schema
 
+var CreateExperimentInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CreateExperimentInput",
+}, smithy.ShapeTypeStructure, 7)
+var CreateExperimentInput_clientToken *smithy.Schema
+
+var CreateExperimentInput_name *smithy.Schema
+
+var CreateExperimentInput_description *smithy.Schema
+
+var CreateExperimentInput_target *smithy.Schema
+
+var CreateExperimentInput_experimentType *smithy.Schema
+
+var CreateExperimentInput_experimentConfig *smithy.Schema
+
+var CreateExperimentInput_tags *smithy.Schema
+
+var CreateExperimentOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CreateExperimentOutput",
+}, smithy.ShapeTypeStructure, 1)
+var CreateExperimentOutput_experiment *smithy.Schema
+
 var CreateIntegrationInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "CreateIntegrationInput",
@@ -2480,6 +4972,32 @@ var CreateIntegrationOutput = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var CreateIntegrationOutput_integration *smithy.Schema
 
+var CreateLookupRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CreateLookupRequest",
+}, smithy.ShapeTypeStructure, 7)
+var CreateLookupRequest_name *smithy.Schema
+
+var CreateLookupRequest_description *smithy.Schema
+
+var CreateLookupRequest_body *smithy.Schema
+
+var CreateLookupRequest_queryId *smithy.Schema
+
+var CreateLookupRequest_kmsKeyArn *smithy.Schema
+
+var CreateLookupRequest_tags *smithy.Schema
+
+var CreateLookupRequest_clientToken *smithy.Schema
+
+var CreateLookupResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CreateLookupResponse",
+}, smithy.ShapeTypeStructure, 2)
+var CreateLookupResponse_arn *smithy.Schema
+
+var CreateLookupResponse_createdAt *smithy.Schema
+
 var CreateOmniDashboardInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "CreateOmniDashboardInput",
@@ -2502,6 +5020,32 @@ var CreateOmniDashboardOutput = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var CreateOmniDashboardOutput_omniDashboard *smithy.Schema
 
+var CreateOmniSloInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CreateOmniSloInput",
+}, smithy.ShapeTypeStructure, 8)
+var CreateOmniSloInput_spaceId *smithy.Schema
+
+var CreateOmniSloInput_name *smithy.Schema
+
+var CreateOmniSloInput_description *smithy.Schema
+
+var CreateOmniSloInput_serviceAttributes *smithy.Schema
+
+var CreateOmniSloInput_sli *smithy.Schema
+
+var CreateOmniSloInput_objective *smithy.Schema
+
+var CreateOmniSloInput_tags *smithy.Schema
+
+var CreateOmniSloInput_clientToken *smithy.Schema
+
+var CreateOmniSloOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CreateOmniSloOutput",
+}, smithy.ShapeTypeStructure, 1)
+var CreateOmniSloOutput_slo *smithy.Schema
+
 var CreateOneTimeDeepLinkCodeInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "CreateOneTimeDeepLinkCodeInput",
@@ -2522,13 +5066,41 @@ var CreateOneTimeDeepLinkCodeOutput_deepLinkUrl *smithy.Schema
 
 var CreateOneTimeDeepLinkCodeOutput_expiresAt *smithy.Schema
 
+var CreateProvisioningRolesForOrganizationInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CreateProvisioningRolesForOrganizationInput",
+}, smithy.ShapeTypeStructure, 5)
+var CreateProvisioningRolesForOrganizationInput_domainId *smithy.Schema
+
+var CreateProvisioningRolesForOrganizationInput_targetAccountId *smithy.Schema
+
+var CreateProvisioningRolesForOrganizationInput_spaceDataAccessRoleConfiguration *smithy.Schema
+
+var CreateProvisioningRolesForOrganizationInput_agentCoreEvaluationRoleConfiguration *smithy.Schema
+
+var CreateProvisioningRolesForOrganizationInput_clientToken *smithy.Schema
+
+var CreateProvisioningRolesForOrganizationOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "CreateProvisioningRolesForOrganizationOutput",
+}, smithy.ShapeTypeStructure, 4)
+var CreateProvisioningRolesForOrganizationOutput_provisioningRole *smithy.Schema
+
+var CreateProvisioningRolesForOrganizationOutput_spaceDataAccessRole *smithy.Schema
+
+var CreateProvisioningRolesForOrganizationOutput_datasetIntegrationRole *smithy.Schema
+
+var CreateProvisioningRolesForOrganizationOutput_agentCoreEvaluationRole *smithy.Schema
+
 var CreateSpaceInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "CreateSpaceInput",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 8)
 var CreateSpaceInput_name *smithy.Schema
 
 var CreateSpaceInput_domainId *smithy.Schema
+
+var CreateSpaceInput_identityCenterConfiguration *smithy.Schema
 
 var CreateSpaceInput_dataAccessRoleArn *smithy.Schema
 
@@ -2648,6 +5220,30 @@ var DeleteDomainOutput = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteDomainOutput",
 }, smithy.ShapeTypeStructure, 0)
 
+var DeleteExperimentInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DeleteExperimentInput",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteExperimentInput_experimentId *smithy.Schema
+
+var DeleteExperimentOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DeleteExperimentOutput",
+}, smithy.ShapeTypeStructure, 0)
+
+var DeleteExperimentRunInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DeleteExperimentRunInput",
+}, smithy.ShapeTypeStructure, 2)
+var DeleteExperimentRunInput_experimentId *smithy.Schema
+
+var DeleteExperimentRunInput_runId *smithy.Schema
+
+var DeleteExperimentRunOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DeleteExperimentRunOutput",
+}, smithy.ShapeTypeStructure, 0)
+
 var DeleteIntegrationInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "DeleteIntegrationInput",
@@ -2657,6 +5253,17 @@ var DeleteIntegrationInput_identifier *smithy.Schema
 var DeleteIntegrationOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "DeleteIntegrationOutput",
+}, smithy.ShapeTypeStructure, 0)
+
+var DeleteLookupRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DeleteLookupRequest",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteLookupRequest_identifier *smithy.Schema
+
+var DeleteLookupResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DeleteLookupResponse",
 }, smithy.ShapeTypeStructure, 0)
 
 var DeleteOmniDashboardInput = smithy.NewSchema(smithy.ShapeID{
@@ -2670,6 +5277,21 @@ var DeleteOmniDashboardInput_dashboardId *smithy.Schema
 var DeleteOmniDashboardOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "DeleteOmniDashboardOutput",
+}, smithy.ShapeTypeStructure, 0)
+
+var DeleteOmniSloInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DeleteOmniSloInput",
+}, smithy.ShapeTypeStructure, 3)
+var DeleteOmniSloInput_spaceId *smithy.Schema
+
+var DeleteOmniSloInput_sloId *smithy.Schema
+
+var DeleteOmniSloInput_force *smithy.Schema
+
+var DeleteOmniSloOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "DeleteOmniSloOutput",
 }, smithy.ShapeTypeStructure, 0)
 
 var DeleteSpaceInput = smithy.NewSchema(smithy.ShapeID{
@@ -2800,6 +5422,32 @@ var GetDomainOutput = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var GetDomainOutput_domain *smithy.Schema
 
+var GetExperimentInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "GetExperimentInput",
+}, smithy.ShapeTypeStructure, 1)
+var GetExperimentInput_experimentId *smithy.Schema
+
+var GetExperimentOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "GetExperimentOutput",
+}, smithy.ShapeTypeStructure, 1)
+var GetExperimentOutput_experiment *smithy.Schema
+
+var GetExperimentRunInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "GetExperimentRunInput",
+}, smithy.ShapeTypeStructure, 2)
+var GetExperimentRunInput_experimentId *smithy.Schema
+
+var GetExperimentRunInput_runId *smithy.Schema
+
+var GetExperimentRunOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "GetExperimentRunOutput",
+}, smithy.ShapeTypeStructure, 1)
+var GetExperimentRunOutput_run *smithy.Schema
+
 var GetIntegrationInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "GetIntegrationInput",
@@ -2820,14 +5468,60 @@ var GetIntelligenceConfigurationInput = smithy.NewSchema(smithy.ShapeID{
 var GetIntelligenceConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "GetIntelligenceConfigurationOutput",
-}, smithy.ShapeTypeStructure, 4)
+}, smithy.ShapeTypeStructure, 7)
 var GetIntelligenceConfigurationOutput_accountId *smithy.Schema
+
+var GetIntelligenceConfigurationOutput_intelligenceEnabled *smithy.Schema
 
 var GetIntelligenceConfigurationOutput_kmsKeyArn *smithy.Schema
 
 var GetIntelligenceConfigurationOutput_updatedAt *smithy.Schema
 
 var GetIntelligenceConfigurationOutput_createdAt *smithy.Schema
+
+var GetIntelligenceConfigurationOutput_notificationTargets *smithy.Schema
+
+var GetIntelligenceConfigurationOutput_autoInvestigations *smithy.Schema
+
+var GetLookupDataRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "GetLookupDataRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetLookupDataRequest_identifier *smithy.Schema
+
+var GetLookupDataResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "GetLookupDataResponse",
+}, smithy.ShapeTypeStructure, 1)
+var GetLookupDataResponse_rows *smithy.Schema
+
+var GetLookupRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "GetLookupRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetLookupRequest_identifier *smithy.Schema
+
+var GetLookupResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "GetLookupResponse",
+}, smithy.ShapeTypeStructure, 9)
+var GetLookupResponse_name *smithy.Schema
+
+var GetLookupResponse_arn *smithy.Schema
+
+var GetLookupResponse_description *smithy.Schema
+
+var GetLookupResponse_columns *smithy.Schema
+
+var GetLookupResponse_rowCount *smithy.Schema
+
+var GetLookupResponse_sizeBytes *smithy.Schema
+
+var GetLookupResponse_kmsKeyArn *smithy.Schema
+
+var GetLookupResponse_createdAt *smithy.Schema
+
+var GetLookupResponse_updatedAt *smithy.Schema
 
 var GetOmniDashboardInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -2842,6 +5536,20 @@ var GetOmniDashboardOutput = smithy.NewSchema(smithy.ShapeID{
 	Name:      "GetOmniDashboardOutput",
 }, smithy.ShapeTypeStructure, 1)
 var GetOmniDashboardOutput_omniDashboard *smithy.Schema
+
+var GetOmniSloInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "GetOmniSloInput",
+}, smithy.ShapeTypeStructure, 2)
+var GetOmniSloInput_spaceId *smithy.Schema
+
+var GetOmniSloInput_sloId *smithy.Schema
+
+var GetOmniSloOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "GetOmniSloOutput",
+}, smithy.ShapeTypeStructure, 1)
+var GetOmniSloOutput_slo *smithy.Schema
 
 var GetSpaceCredentialsForOrganizationInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -3001,6 +5709,34 @@ var ListAlertsOutput_items *smithy.Schema
 
 var ListAlertsOutput_nextToken *smithy.Schema
 
+var ListAnomaliesInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListAnomaliesInput",
+}, smithy.ShapeTypeStructure, 8)
+var ListAnomaliesInput_timeRange *smithy.Schema
+
+var ListAnomaliesInput_services *smithy.Schema
+
+var ListAnomaliesInput_signalTypes *smithy.Schema
+
+var ListAnomaliesInput_maxResults *smithy.Schema
+
+var ListAnomaliesInput_nextToken *smithy.Schema
+
+var ListAnomaliesInput_severity *smithy.Schema
+
+var ListAnomaliesInput_sourceAccountId *smithy.Schema
+
+var ListAnomaliesInput_anomalyIds *smithy.Schema
+
+var ListAnomaliesOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListAnomaliesOutput",
+}, smithy.ShapeTypeStructure, 2)
+var ListAnomaliesOutput_items *smithy.Schema
+
+var ListAnomaliesOutput_nextToken *smithy.Schema
+
 var ListDomainAccessGrantsForOrganizationInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "ListDomainAccessGrantsForOrganizationInput",
@@ -3041,6 +5777,48 @@ var ListDomainsOutput_items *smithy.Schema
 
 var ListDomainsOutput_nextToken *smithy.Schema
 
+var ListExperimentRunsInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListExperimentRunsInput",
+}, smithy.ShapeTypeStructure, 3)
+var ListExperimentRunsInput_experimentId *smithy.Schema
+
+var ListExperimentRunsInput_maxResults *smithy.Schema
+
+var ListExperimentRunsInput_nextToken *smithy.Schema
+
+var ListExperimentRunsOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListExperimentRunsOutput",
+}, smithy.ShapeTypeStructure, 2)
+var ListExperimentRunsOutput_items *smithy.Schema
+
+var ListExperimentRunsOutput_nextToken *smithy.Schema
+
+var ListExperimentsInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListExperimentsInput",
+}, smithy.ShapeTypeStructure, 6)
+var ListExperimentsInput_maxResults *smithy.Schema
+
+var ListExperimentsInput_nextToken *smithy.Schema
+
+var ListExperimentsInput_experimentType *smithy.Schema
+
+var ListExperimentsInput_targetServiceName *smithy.Schema
+
+var ListExperimentsInput_createdAfter *smithy.Schema
+
+var ListExperimentsInput_createdBefore *smithy.Schema
+
+var ListExperimentsOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListExperimentsOutput",
+}, smithy.ShapeTypeStructure, 2)
+var ListExperimentsOutput_items *smithy.Schema
+
+var ListExperimentsOutput_nextToken *smithy.Schema
+
 var ListIntegrationsInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "ListIntegrationsInput",
@@ -3063,6 +5841,42 @@ var ListIntegrationsOutput_items *smithy.Schema
 
 var ListIntegrationsOutput_nextToken *smithy.Schema
 
+var ListLookupsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListLookupsRequest",
+}, smithy.ShapeTypeStructure, 2)
+var ListLookupsRequest_maxResults *smithy.Schema
+
+var ListLookupsRequest_nextToken *smithy.Schema
+
+var ListLookupsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListLookupsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListLookupsResponse_items *smithy.Schema
+
+var ListLookupsResponse_nextToken *smithy.Schema
+
+var ListObservationsInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListObservationsInput",
+}, smithy.ShapeTypeStructure, 4)
+var ListObservationsInput_filters *smithy.Schema
+
+var ListObservationsInput_maxResults *smithy.Schema
+
+var ListObservationsInput_nextToken *smithy.Schema
+
+var ListObservationsInput_observationIds *smithy.Schema
+
+var ListObservationsOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListObservationsOutput",
+}, smithy.ShapeTypeStructure, 2)
+var ListObservationsOutput_items *smithy.Schema
+
+var ListObservationsOutput_nextToken *smithy.Schema
+
 var ListOmniDashboardsInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "ListOmniDashboardsInput",
@@ -3082,6 +5896,30 @@ var ListOmniDashboardsOutput = smithy.NewSchema(smithy.ShapeID{
 var ListOmniDashboardsOutput_items *smithy.Schema
 
 var ListOmniDashboardsOutput_nextToken *smithy.Schema
+
+var ListOmniSlosInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListOmniSlosInput",
+}, smithy.ShapeTypeStructure, 6)
+var ListOmniSlosInput_spaceId *smithy.Schema
+
+var ListOmniSlosInput_filterCriteria *smithy.Schema
+
+var ListOmniSlosInput_sortBy *smithy.Schema
+
+var ListOmniSlosInput_sortOrder *smithy.Schema
+
+var ListOmniSlosInput_nextToken *smithy.Schema
+
+var ListOmniSlosInput_maxResults *smithy.Schema
+
+var ListOmniSlosOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "ListOmniSlosOutput",
+}, smithy.ShapeTypeStructure, 2)
+var ListOmniSlosOutput_items *smithy.Schema
+
+var ListOmniSlosOutput_nextToken *smithy.Schema
 
 var ListSpacesForOrganizationInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -3173,27 +6011,65 @@ var ListViewsResponse_items *smithy.Schema
 
 var ListViewsResponse_nextToken *smithy.Schema
 
+var PutExperimentRunResultsInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "PutExperimentRunResultsInput",
+}, smithy.ShapeTypeStructure, 5)
+var PutExperimentRunResultsInput_experimentId *smithy.Schema
+
+var PutExperimentRunResultsInput_runId *smithy.Schema
+
+var PutExperimentRunResultsInput_clientToken *smithy.Schema
+
+var PutExperimentRunResultsInput_run *smithy.Schema
+
+var PutExperimentRunResultsInput_results *smithy.Schema
+
+var PutExperimentRunResultsOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "PutExperimentRunResultsOutput",
+}, smithy.ShapeTypeStructure, 4)
+var PutExperimentRunResultsOutput_experimentId *smithy.Schema
+
+var PutExperimentRunResultsOutput_runId *smithy.Schema
+
+var PutExperimentRunResultsOutput_caseWrites *smithy.Schema
+
+var PutExperimentRunResultsOutput_runCreated *smithy.Schema
+
 var PutIntelligenceConfigurationInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "PutIntelligenceConfigurationInput",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 6)
+var PutIntelligenceConfigurationInput_intelligenceEnabled *smithy.Schema
+
 var PutIntelligenceConfigurationInput_kmsKeyArn *smithy.Schema
 
 var PutIntelligenceConfigurationInput_removeKmsKey *smithy.Schema
 
 var PutIntelligenceConfigurationInput_clientToken *smithy.Schema
 
+var PutIntelligenceConfigurationInput_notificationTargets *smithy.Schema
+
+var PutIntelligenceConfigurationInput_autoInvestigations *smithy.Schema
+
 var PutIntelligenceConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "PutIntelligenceConfigurationOutput",
-}, smithy.ShapeTypeStructure, 4)
+}, smithy.ShapeTypeStructure, 7)
 var PutIntelligenceConfigurationOutput_accountId *smithy.Schema
+
+var PutIntelligenceConfigurationOutput_intelligenceEnabled *smithy.Schema
 
 var PutIntelligenceConfigurationOutput_kmsKeyArn *smithy.Schema
 
 var PutIntelligenceConfigurationOutput_updatedAt *smithy.Schema
 
 var PutIntelligenceConfigurationOutput_createdAt *smithy.Schema
+
+var PutIntelligenceConfigurationOutput_notificationTargets *smithy.Schema
+
+var PutIntelligenceConfigurationOutput_autoInvestigations *smithy.Schema
 
 var SearchPrincipalsInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -3214,6 +6090,34 @@ var SearchPrincipalsOutput = smithy.NewSchema(smithy.ShapeID{
 var SearchPrincipalsOutput_results *smithy.Schema
 
 var SearchPrincipalsOutput_nextToken *smithy.Schema
+
+var StartExperimentRunInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "StartExperimentRunInput",
+}, smithy.ShapeTypeStructure, 9)
+var StartExperimentRunInput_experimentId *smithy.Schema
+
+var StartExperimentRunInput_clientToken *smithy.Schema
+
+var StartExperimentRunInput_rule *smithy.Schema
+
+var StartExperimentRunInput_evaluators *smithy.Schema
+
+var StartExperimentRunInput_target *smithy.Schema
+
+var StartExperimentRunInput_dataset *smithy.Schema
+
+var StartExperimentRunInput_control *smithy.Schema
+
+var StartExperimentRunInput_metadata *smithy.Schema
+
+var StartExperimentRunInput_description *smithy.Schema
+
+var StartExperimentRunOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "StartExperimentRunOutput",
+}, smithy.ShapeTypeStructure, 1)
+var StartExperimentRunOutput_run *smithy.Schema
 
 var StartTelemetryQueryRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -3243,6 +6147,22 @@ var StartTelemetryQuerySessionResponse = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var StartTelemetryQuerySessionResponse_sessionId *smithy.Schema
 
+var StopExperimentRunInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "StopExperimentRunInput",
+}, smithy.ShapeTypeStructure, 3)
+var StopExperimentRunInput_experimentId *smithy.Schema
+
+var StopExperimentRunInput_runId *smithy.Schema
+
+var StopExperimentRunInput_detail *smithy.Schema
+
+var StopExperimentRunOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "StopExperimentRunOutput",
+}, smithy.ShapeTypeStructure, 1)
+var StopExperimentRunOutput_run *smithy.Schema
+
 var StopTelemetryQueryRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "StopTelemetryQueryRequest",
@@ -3263,6 +6183,17 @@ var StopTelemetryQuerySessionRequest_sessionId *smithy.Schema
 var StopTelemetryQuerySessionResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "StopTelemetryQuerySessionResponse",
+}, smithy.ShapeTypeStructure, 0)
+
+var SubmitFeedbackInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SubmitFeedbackInput",
+}, smithy.ShapeTypeStructure, 1)
+var SubmitFeedbackInput_text *smithy.Schema
+
+var SubmitFeedbackOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "SubmitFeedbackOutput",
 }, smithy.ShapeTypeStructure, 0)
 
 var UpdateAccessProfileInput = smithy.NewSchema(smithy.ShapeID{
@@ -3344,6 +6275,26 @@ var UpdateDomainOutput = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var UpdateDomainOutput_domain *smithy.Schema
 
+var UpdateExperimentInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "UpdateExperimentInput",
+}, smithy.ShapeTypeStructure, 5)
+var UpdateExperimentInput_experimentId *smithy.Schema
+
+var UpdateExperimentInput_name *smithy.Schema
+
+var UpdateExperimentInput_description *smithy.Schema
+
+var UpdateExperimentInput_experimentConfig *smithy.Schema
+
+var UpdateExperimentInput_baselineRunId *smithy.Schema
+
+var UpdateExperimentOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "UpdateExperimentOutput",
+}, smithy.ShapeTypeStructure, 1)
+var UpdateExperimentOutput_experiment *smithy.Schema
+
 var UpdateIntegrationInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "UpdateIntegrationInput",
@@ -3361,6 +6312,28 @@ var UpdateIntegrationOutput = smithy.NewSchema(smithy.ShapeID{
 	Name:      "UpdateIntegrationOutput",
 }, smithy.ShapeTypeStructure, 1)
 var UpdateIntegrationOutput_integration *smithy.Schema
+
+var UpdateLookupRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "UpdateLookupRequest",
+}, smithy.ShapeTypeStructure, 5)
+var UpdateLookupRequest_identifier *smithy.Schema
+
+var UpdateLookupRequest_description *smithy.Schema
+
+var UpdateLookupRequest_body *smithy.Schema
+
+var UpdateLookupRequest_queryId *smithy.Schema
+
+var UpdateLookupRequest_kmsKeyArn *smithy.Schema
+
+var UpdateLookupResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "UpdateLookupResponse",
+}, smithy.ShapeTypeStructure, 2)
+var UpdateLookupResponse_arn *smithy.Schema
+
+var UpdateLookupResponse_updatedAt *smithy.Schema
 
 var UpdateOmniDashboardInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
@@ -3382,11 +6355,36 @@ var UpdateOmniDashboardOutput = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var UpdateOmniDashboardOutput_omniDashboard *smithy.Schema
 
+var UpdateOmniSloInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "UpdateOmniSloInput",
+}, smithy.ShapeTypeStructure, 7)
+var UpdateOmniSloInput_spaceId *smithy.Schema
+
+var UpdateOmniSloInput_sloId *smithy.Schema
+
+var UpdateOmniSloInput_name *smithy.Schema
+
+var UpdateOmniSloInput_description *smithy.Schema
+
+var UpdateOmniSloInput_serviceAttributes *smithy.Schema
+
+var UpdateOmniSloInput_sli *smithy.Schema
+
+var UpdateOmniSloInput_objective *smithy.Schema
+
+var UpdateOmniSloOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudwatchomni",
+	Name:      "UpdateOmniSloOutput",
+}, smithy.ShapeTypeStructure, 0)
+
 var UpdateSpaceInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudwatchomni",
 	Name:      "UpdateSpaceInput",
-}, smithy.ShapeTypeStructure, 4)
+}, smithy.ShapeTypeStructure, 5)
 var UpdateSpaceInput_spaceId *smithy.Schema
+
+var UpdateSpaceInput_identityCenterConfiguration *smithy.Schema
 
 var UpdateSpaceInput_name *smithy.Schema
 
@@ -3433,6 +6431,8 @@ var UpdateViewResponse_arn *smithy.Schema
 func init() {
 	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
 
+	AccessDeniedException_errorCode = AccessDeniedException.AddMember("errorCode", smithyprelude.String)
+
 	AccessGrantPrincipalType_IDC_USER = AccessGrantPrincipalType.AddMember("IDC_USER", smithyprelude.Unit)
 
 	AccessGrantPrincipalType_IDC_GROUP = AccessGrantPrincipalType.AddMember("IDC_GROUP", smithyprelude.Unit)
@@ -3448,6 +6448,8 @@ func init() {
 	AccessGrantPrincipalType_ALERT = AccessGrantPrincipalType.AddMember("ALERT", smithyprelude.Unit)
 
 	AccessGrantPrincipalType_AGENT = AccessGrantPrincipalType.AddMember("AGENT", smithyprelude.Unit)
+
+	AccessGrantPrincipalType_SLO = AccessGrantPrincipalType.AddMember("SLO", smithyprelude.Unit)
 
 	AccessGrantPrincipalAttribute_key = AccessGrantPrincipalAttribute.AddMember("key", smithyprelude.String)
 
@@ -3609,6 +6611,16 @@ func init() {
 
 	_AccessProfileSummaryList_member = _AccessProfileSummaryList.AddMember("member", AccessProfileSummary)
 
+	AgentCoreEvaluationRole_arn = AgentCoreEvaluationRole.AddMember("arn", _Arn)
+
+	AgentCoreRuntimeDefinition_runtimeArn = AgentCoreRuntimeDefinition.AddMember("runtimeArn", smithyprelude.String)
+
+	AgentCoreRuntimeTarget_endpointArn = AgentCoreRuntimeTarget.AddMember("endpointArn", smithyprelude.String)
+
+	AgentCoreRuntimeTarget_requestTemplate = AgentCoreRuntimeTarget.AddMember("requestTemplate", _RequestTemplate)
+
+	AgentCoreRuntimeTarget_version = AgentCoreRuntimeTarget.AddMember("version", smithyprelude.String)
+
 	QueryLanguage_SQL = QueryLanguage.AddMember("SQL", smithyprelude.Unit)
 
 	QueryLanguage_PROMQL = QueryLanguage.AddMember("PROMQL", smithyprelude.Unit)
@@ -3663,7 +6675,33 @@ func init() {
 
 	TelemetryRule_noData = TelemetryRule.AddMember("noData", NoData)
 
+	SloBurnRateCondition_windowMinutes = SloBurnRateCondition.AddMember("windowMinutes", smithyprelude.Integer)
+
+	SloBurnRateCondition_shortWindowMinutes = SloBurnRateCondition.AddMember("shortWindowMinutes", smithyprelude.Integer)
+
+	SloBurnRateCondition_warningThreshold = SloBurnRateCondition.AddMember("warningThreshold", smithyprelude.Double)
+
+	SloBurnRateCondition_criticalThreshold = SloBurnRateCondition.AddMember("criticalThreshold", smithyprelude.Double)
+
+	SloErrorBudgetCondition_warningThreshold = SloErrorBudgetCondition.AddMember("warningThreshold", smithyprelude.Double)
+
+	SloErrorBudgetCondition_criticalThreshold = SloErrorBudgetCondition.AddMember("criticalThreshold", smithyprelude.Double)
+
+	SloAlertCondition_burnRate = SloAlertCondition.AddMember("burnRate", SloBurnRateCondition)
+
+	SloAlertCondition_errorBudget = SloAlertCondition.AddMember("errorBudget", SloErrorBudgetCondition)
+
+	SloRule_sloId = SloRule.AddMember("sloId", _SloId)
+
+	SloRule_condition = SloRule.AddMember("condition", SloAlertCondition)
+
+	SloRule_evaluation = SloRule.AddMember("evaluation", AlertEvaluation)
+
+	SloRule_noData = SloRule.AddMember("noData", NoData)
+
 	Rule_telemetryRule = Rule.AddMember("telemetryRule", TelemetryRule)
+
+	Rule_sloRule = Rule.AddMember("sloRule", SloRule)
 
 	NotificationStatus_ENABLED = NotificationStatus.AddMember("ENABLED", smithyprelude.Unit)
 
@@ -3692,6 +6730,8 @@ func init() {
 	NotificationTargetType_SLACK = NotificationTargetType.AddMember("SLACK", smithyprelude.Unit)
 
 	NotificationTargetType_PAGERDUTY = NotificationTargetType.AddMember("PAGERDUTY", smithyprelude.Unit)
+
+	NotificationTargetType_INVESTIGATION = NotificationTargetType.AddMember("INVESTIGATION", smithyprelude.Unit)
 
 	_NotificationTargetMetadata_key = _NotificationTargetMetadata.AddMember("key", smithyprelude.String)
 
@@ -3739,6 +6779,8 @@ func init() {
 
 	_AlertIdFilterList_member = _AlertIdFilterList.AddMember("member", _AlertId)
 
+	_SloIdFilterList_member = _SloIdFilterList.AddMember("member", _SloId)
+
 	AlertFilterCriteria_names = AlertFilterCriteria.AddMember("names", _AlertNameFilterList)
 
 	AlertFilterCriteria_namePrefix = AlertFilterCriteria.AddMember("namePrefix", smithyprelude.String)
@@ -3748,6 +6790,8 @@ func init() {
 	AlertFilterCriteria_stateValue = AlertFilterCriteria.AddMember("stateValue", _AlertStateList)
 
 	AlertFilterCriteria_notificationsEnabled = AlertFilterCriteria.AddMember("notificationsEnabled", smithyprelude.Boolean)
+
+	AlertFilterCriteria_sloIds = AlertFilterCriteria.AddMember("sloIds", _SloIdFilterList)
 
 	AlertSortField_NAME = AlertSortField.AddMember("NAME", smithyprelude.Unit)
 
@@ -3763,6 +6807,8 @@ func init() {
 
 	AlertSummary_spaceId = AlertSummary.AddMember("spaceId", _SpaceId)
 
+	AlertSummary_sloId = AlertSummary.AddMember("sloId", _SloId)
+
 	AlertSummary_profileId = AlertSummary.AddMember("profileId", _ProfileId)
 
 	AlertSummary_notificationStatus = AlertSummary.AddMember("notificationStatus", NotificationStatus)
@@ -3777,6 +6823,170 @@ func init() {
 
 	_AlertSummaryList_member = _AlertSummaryList.AddMember("member", AlertSummary)
 
+	AnomalySignalType_LOGS = AnomalySignalType.AddMember("LOGS", smithyprelude.Unit)
+
+	AnomalySignalType_METRICS = AnomalySignalType.AddMember("METRICS", smithyprelude.Unit)
+
+	AnomalySignalType_TRACES = AnomalySignalType.AddMember("TRACES", smithyprelude.Unit)
+
+	Severity_INFO = Severity.AddMember("INFO", smithyprelude.Unit)
+
+	Severity_LOW = Severity.AddMember("LOW", smithyprelude.Unit)
+
+	Severity_MEDIUM = Severity.AddMember("MEDIUM", smithyprelude.Unit)
+
+	Severity_HIGH = Severity.AddMember("HIGH", smithyprelude.Unit)
+
+	Severity_CRITICAL = Severity.AddMember("CRITICAL", smithyprelude.Unit)
+
+	_AnomalyDetails_key = _AnomalyDetails.AddMember("key", smithyprelude.String)
+
+	_AnomalyDetails_value = _AnomalyDetails.AddMember("value", smithyprelude.String)
+
+	NodeType_SERVICE = NodeType.AddMember("SERVICE", smithyprelude.Unit)
+
+	NodeType_RESOURCE = NodeType.AddMember("RESOURCE", smithyprelude.Unit)
+
+	NodeType_REMOTE_SERVICE = NodeType.AddMember("REMOTE_SERVICE", smithyprelude.Unit)
+
+	EvidenceMeasurement_quantity = EvidenceMeasurement.AddMember("quantity", _MeasurementQuantity)
+
+	EvidenceMeasurement_statistic = EvidenceMeasurement.AddMember("statistic", _MeasurementStatistic)
+
+	EvidenceMeasurement_unit = EvidenceMeasurement.AddMember("unit", _MeasurementUnit)
+
+	EvidenceMeasurement_transform = EvidenceMeasurement.AddMember("transform", _MeasurementTransform)
+
+	EvidenceMeasurement_currentValue = EvidenceMeasurement.AddMember("currentValue", smithyprelude.Double)
+
+	EvidenceMeasurement_expectedValue = EvidenceMeasurement.AddMember("expectedValue", smithyprelude.Double)
+
+	EvidenceMeasurement_expectedLower = EvidenceMeasurement.AddMember("expectedLower", smithyprelude.Double)
+
+	EvidenceMeasurement_expectedUpper = EvidenceMeasurement.AddMember("expectedUpper", smithyprelude.Double)
+
+	EvidenceMeasurement_threshold = EvidenceMeasurement.AddMember("threshold", smithyprelude.Double)
+
+	EvidenceMeasurement_sampleCount = EvidenceMeasurement.AddMember("sampleCount", smithyprelude.Integer)
+
+	EvidenceMeasurement_periodMinutes = EvidenceMeasurement.AddMember("periodMinutes", smithyprelude.Integer)
+
+	EvidenceMeasurement_baselineIsNew = EvidenceMeasurement.AddMember("baselineIsNew", smithyprelude.Boolean)
+
+	TopContributor_dimension = TopContributor.AddMember("dimension", _ContributorDimension)
+
+	TopContributor_name = TopContributor.AddMember("name", _ContributorName)
+
+	TopContributor_share = TopContributor.AddMember("share", smithyprelude.Double)
+
+	_TopContributorList_member = _TopContributorList.AddMember("member", TopContributor)
+
+	TelemetrySample_recordedAt = TelemetrySample.AddMember("recordedAt", smithyprelude.Timestamp)
+
+	TelemetrySample_message = TelemetrySample.AddMember("message", _TelemetrySampleText)
+
+	_TelemetrySampleList_member = _TelemetrySampleList.AddMember("member", TelemetrySample)
+
+	LogEvidenceDetails_statusClass = LogEvidenceDetails.AddMember("statusClass", smithyprelude.String)
+
+	LogEvidenceDetails_statusCodeField = LogEvidenceDetails.AddMember("statusCodeField", smithyprelude.String)
+
+	MetricSignalLoss_lastReportedAt = MetricSignalLoss.AddMember("lastReportedAt", smithyprelude.Timestamp)
+
+	MetricSignalLoss_missingMinutes = MetricSignalLoss.AddMember("missingMinutes", smithyprelude.Integer)
+
+	MetricSignalLoss_lastValue = MetricSignalLoss.AddMember("lastValue", smithyprelude.Double)
+
+	MetricSignalOnset_firstValue = MetricSignalOnset.AddMember("firstValue", smithyprelude.Double)
+
+	MetricSignalOnset_absentMinutes = MetricSignalOnset.AddMember("absentMinutes", smithyprelude.Integer)
+
+	MetricCountDrop_zeroCount = MetricCountDrop.AddMember("zeroCount", smithyprelude.Integer)
+
+	MetricCountDrop_tailProbability = MetricCountDrop.AddMember("tailProbability", smithyprelude.Double)
+
+	MetricEvidenceDetails_signalLoss = MetricEvidenceDetails.AddMember("signalLoss", MetricSignalLoss)
+
+	MetricEvidenceDetails_signalOnset = MetricEvidenceDetails.AddMember("signalOnset", MetricSignalOnset)
+
+	MetricEvidenceDetails_countDrop = MetricEvidenceDetails.AddMember("countDrop", MetricCountDrop)
+
+	_ToolNameList_member = _ToolNameList.AddMember("member", _ToolName)
+
+	TraceEvidenceDetails_errorCount = TraceEvidenceDetails.AddMember("errorCount", smithyprelude.Integer)
+
+	TraceEvidenceDetails_alarmedTools = TraceEvidenceDetails.AddMember("alarmedTools", _ToolNameList)
+
+	TraceEvidenceDetails_alarmedToolsOmitted = TraceEvidenceDetails.AddMember("alarmedToolsOmitted", smithyprelude.Integer)
+
+	EvidenceDetails_log = EvidenceDetails.AddMember("log", LogEvidenceDetails)
+
+	EvidenceDetails_metric = EvidenceDetails.AddMember("metric", MetricEvidenceDetails)
+
+	EvidenceDetails_trace = EvidenceDetails.AddMember("trace", TraceEvidenceDetails)
+
+	Evidence_startedAt = Evidence.AddMember("startedAt", smithyprelude.Timestamp)
+
+	Evidence_endedAt = Evidence.AddMember("endedAt", smithyprelude.Timestamp)
+
+	Evidence_measurement = Evidence.AddMember("measurement", EvidenceMeasurement)
+
+	Evidence_detector = Evidence.AddMember("detector", smithyprelude.String)
+
+	Evidence_source = Evidence.AddMember("source", _EvidenceSource)
+
+	Evidence_sampledFraction = Evidence.AddMember("sampledFraction", smithyprelude.Double)
+
+	Evidence_topContributors = Evidence.AddMember("topContributors", _TopContributorList)
+
+	Evidence_omittedContributors = Evidence.AddMember("omittedContributors", smithyprelude.Integer)
+
+	Evidence_telemetrySamples = Evidence.AddMember("telemetrySamples", _TelemetrySampleList)
+
+	Evidence_signalDetails = Evidence.AddMember("signalDetails", EvidenceDetails)
+
+	_EvidenceList_member = _EvidenceList.AddMember("member", Evidence)
+
+	Anomaly_anomalyId = Anomaly.AddMember("anomalyId", _AnomalyId)
+
+	Anomaly_service = Anomaly.AddMember("service", _ServiceName)
+
+	Anomaly_signalType = Anomaly.AddMember("signalType", AnomalySignalType)
+
+	Anomaly_anomalyType = Anomaly.AddMember("anomalyType", smithyprelude.String)
+
+	Anomaly_severity = Anomaly.AddMember("severity", Severity)
+
+	Anomaly_description = Anomaly.AddMember("description", _AnomalyDescription)
+
+	Anomaly_lastSeenAt = Anomaly.AddMember("lastSeenAt", smithyprelude.Timestamp)
+
+	Anomaly_firstSeenAt = Anomaly.AddMember("firstSeenAt", smithyprelude.Timestamp)
+
+	Anomaly_details = Anomaly.AddMember("details", _AnomalyDetails)
+
+	Anomaly_title = Anomaly.AddMember("title", _AnomalyDescription)
+
+	Anomaly_occurrenceCount = Anomaly.AddMember("occurrenceCount", smithyprelude.Integer)
+
+	Anomaly_sourceAccountId = Anomaly.AddMember("sourceAccountId", smithyprelude.String)
+
+	Anomaly_sourceRegion = Anomaly.AddMember("sourceRegion", smithyprelude.String)
+
+	Anomaly_nodeId = Anomaly.AddMember("nodeId", smithyprelude.String)
+
+	Anomaly_nodeType = Anomaly.AddMember("nodeType", NodeType)
+
+	Anomaly_cloudProvider = Anomaly.AddMember("cloudProvider", smithyprelude.String)
+
+	Anomaly_evidenceSamples = Anomaly.AddMember("evidenceSamples", _EvidenceList)
+
+	_AnomalyIdList_member = _AnomalyIdList.AddMember("member", _AnomalyId)
+
+	_AnomalyList_member = _AnomalyList.AddMember("member", Anomaly)
+
+	_AnomalySignalTypeList_member = _AnomalySignalTypeList.AddMember("member", AnomalySignalType)
+
 	ApiKeyCredential_apiKeyValue = ApiKeyCredential.AddMember("apiKeyValue", _SensitiveString)
 
 	AuthType_NONE = AuthType.AddMember("NONE", smithyprelude.Unit)
@@ -3785,6 +6995,18 @@ func init() {
 
 	AuthType_API_KEY = AuthType.AddMember("API_KEY", smithyprelude.Unit)
 
+	ObservationSeverity_LOW = ObservationSeverity.AddMember("LOW", smithyprelude.Unit)
+
+	ObservationSeverity_MEDIUM = ObservationSeverity.AddMember("MEDIUM", smithyprelude.Unit)
+
+	ObservationSeverity_HIGH = ObservationSeverity.AddMember("HIGH", smithyprelude.Unit)
+
+	AutoInvestigationEntry_integrationArn = AutoInvestigationEntry.AddMember("integrationArn", _Arn)
+
+	AutoInvestigationEntry_minimumSeverity = AutoInvestigationEntry.AddMember("minimumSeverity", ObservationSeverity)
+
+	_AutoInvestigationEntryList_member = _AutoInvestigationEntryList.AddMember("member", AutoInvestigationEntry)
+
 	AwsCredentials_accessKeyId = AwsCredentials.AddMember("accessKeyId", _AccessKeyId)
 
 	AwsCredentials_secretAccessKey = AwsCredentials.AddMember("secretAccessKey", _SecretAccessKey)
@@ -3792,6 +7014,120 @@ func init() {
 	AwsCredentials_sessionToken = AwsCredentials.AddMember("sessionToken", _SessionToken)
 
 	AwsCredentials_expiration = AwsCredentials.AddMember("expiration", smithyprelude.Timestamp)
+
+	BatchEvaluationProgress_batchEvaluationArn = BatchEvaluationProgress.AddMember("batchEvaluationArn", smithyprelude.String)
+
+	BatchEvaluationProgress_totalSessions = BatchEvaluationProgress.AddMember("totalSessions", smithyprelude.Integer)
+
+	BatchEvaluationProgress_sessionsCompleted = BatchEvaluationProgress.AddMember("sessionsCompleted", smithyprelude.Integer)
+
+	BatchEvaluationProgress_sessionsInProgress = BatchEvaluationProgress.AddMember("sessionsInProgress", smithyprelude.Integer)
+
+	BatchEvaluationProgress_sessionsFailed = BatchEvaluationProgress.AddMember("sessionsFailed", smithyprelude.Integer)
+
+	BatchEvaluationProgress_sessionsIgnored = BatchEvaluationProgress.AddMember("sessionsIgnored", smithyprelude.Integer)
+
+	_PassLabelList_member = _PassLabelList.AddMember("member", _EvaluatorLabel)
+
+	RuleThreshold_minScore = RuleThreshold.AddMember("minScore", smithyprelude.Double)
+
+	RuleThreshold_maxScore = RuleThreshold.AddMember("maxScore", smithyprelude.Double)
+
+	RuleThreshold_passLabels = RuleThreshold.AddMember("passLabels", _PassLabelList)
+
+	EvaluatorCriterion_evaluatorId = EvaluatorCriterion.AddMember("evaluatorId", _EvaluatorIdentifier)
+
+	EvaluatorCriterion_threshold = EvaluatorCriterion.AddMember("threshold", RuleThreshold)
+
+	CaseCriterion_evaluator = CaseCriterion.AddMember("evaluator", EvaluatorCriterion)
+
+	_CaseCriterionList_member = _CaseCriterionList.AddMember("member", CaseCriterion)
+
+	ScoringErrorCode_SCORING_THROTTLED = ScoringErrorCode.AddMember("SCORING_THROTTLED", smithyprelude.Unit)
+
+	ScoringErrorCode_SCORING_ERROR = ScoringErrorCode.AddMember("SCORING_ERROR", smithyprelude.Unit)
+
+	ScoringErrorCode_EVALUATOR_ERROR = ScoringErrorCode.AddMember("EVALUATOR_ERROR", smithyprelude.Unit)
+
+	ScoringErrorCode_SPANS_MISSING = ScoringErrorCode.AddMember("SPANS_MISSING", smithyprelude.Unit)
+
+	ScoringError_code = ScoringError.AddMember("code", ScoringErrorCode)
+
+	CaseEvaluatorResult_evaluatorId = CaseEvaluatorResult.AddMember("evaluatorId", _EvaluatorIdentifier)
+
+	CaseEvaluatorResult_score = CaseEvaluatorResult.AddMember("score", smithyprelude.Double)
+
+	CaseEvaluatorResult_label = CaseEvaluatorResult.AddMember("label", _EvaluatorLabel)
+
+	CaseEvaluatorResult_explanation = CaseEvaluatorResult.AddMember("explanation", _CaseText)
+
+	CaseEvaluatorResult_explanationTruncated = CaseEvaluatorResult.AddMember("explanationTruncated", smithyprelude.Boolean)
+
+	CaseEvaluatorResult_error = CaseEvaluatorResult.AddMember("error", ScoringError)
+
+	_CaseEvaluatorResultList_member = _CaseEvaluatorResultList.AddMember("member", CaseEvaluatorResult)
+
+	CaseExecutionStatus_COMPLETED = CaseExecutionStatus.AddMember("COMPLETED", smithyprelude.Unit)
+
+	CaseExecutionStatus_TARGET_ERROR = CaseExecutionStatus.AddMember("TARGET_ERROR", smithyprelude.Unit)
+
+	CaseExecutionStatus_TIMED_OUT = CaseExecutionStatus.AddMember("TIMED_OUT", smithyprelude.Unit)
+
+	CaseExecutionStatus_NOT_RUN = CaseExecutionStatus.AddMember("NOT_RUN", smithyprelude.Unit)
+
+	CaseStatus_PASSED = CaseStatus.AddMember("PASSED", smithyprelude.Unit)
+
+	CaseStatus_FAILED = CaseStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	CaseStatus_COMPLETED = CaseStatus.AddMember("COMPLETED", smithyprelude.Unit)
+
+	CaseStatus_TARGET_ERROR = CaseStatus.AddMember("TARGET_ERROR", smithyprelude.Unit)
+
+	CaseStatus_TIMED_OUT = CaseStatus.AddMember("TIMED_OUT", smithyprelude.Unit)
+
+	CaseStatus_NOT_SCORED = CaseStatus.AddMember("NOT_SCORED", smithyprelude.Unit)
+
+	CaseStatus_NOT_RUN = CaseStatus.AddMember("NOT_RUN", smithyprelude.Unit)
+
+	CaseStatusReason_TARGET_INVOKE_ERROR = CaseStatusReason.AddMember("TARGET_INVOKE_ERROR", smithyprelude.Unit)
+
+	CaseStatusReason_TARGET_RESPONSE_INVALID = CaseStatusReason.AddMember("TARGET_RESPONSE_INVALID", smithyprelude.Unit)
+
+	CaseStatusReason_TURN_TIME_LIMIT = CaseStatusReason.AddMember("TURN_TIME_LIMIT", smithyprelude.Unit)
+
+	CaseStatusReason_RUN_STOPPED = CaseStatusReason.AddMember("RUN_STOPPED", smithyprelude.Unit)
+
+	CaseStatusReason_SCORING_THROTTLED = CaseStatusReason.AddMember("SCORING_THROTTLED", smithyprelude.Unit)
+
+	CaseStatusReason_SCORING_ERROR = CaseStatusReason.AddMember("SCORING_ERROR", smithyprelude.Unit)
+
+	CaseStatusReason_EVALUATOR_ERROR = CaseStatusReason.AddMember("EVALUATOR_ERROR", smithyprelude.Unit)
+
+	CaseStatusReason_SPANS_MISSING = CaseStatusReason.AddMember("SPANS_MISSING", smithyprelude.Unit)
+
+	TruncatedField_INPUT = TruncatedField.AddMember("INPUT", smithyprelude.Unit)
+
+	TruncatedField_OUTPUT = TruncatedField.AddMember("OUTPUT", smithyprelude.Unit)
+
+	_TruncatedFieldList_member = _TruncatedFieldList.AddMember("member", TruncatedField)
+
+	CaseTurn_traceId = CaseTurn.AddMember("traceId", _ExperimentTraceId)
+
+	CaseTurn_input = CaseTurn.AddMember("input", _CaseText)
+
+	CaseTurn_output = CaseTurn.AddMember("output", _CaseText)
+
+	CaseTurn_truncated = CaseTurn.AddMember("truncated", _TruncatedFieldList)
+
+	_CaseTurnList_member = _CaseTurnList.AddMember("member", CaseTurn)
+
+	CaseWriteResult_caseId = CaseWriteResult.AddMember("caseId", _CaseId)
+
+	CaseWriteResult_status = CaseWriteResult.AddMember("status", CaseStatus)
+
+	CaseWriteResult_statusReason = CaseWriteResult.AddMember("statusReason", CaseStatusReason)
+
+	_CaseWriteResultList_member = _CaseWriteResultList.AddMember("member", CaseWriteResult)
 
 	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
 
@@ -3807,6 +7143,36 @@ func init() {
 
 	_ContextGraphAttributeMap_value = _ContextGraphAttributeMap.AddMember("value", smithyprelude.String)
 
+	DeltaMode_ABSOLUTE = DeltaMode.AddMember("ABSOLUTE", smithyprelude.Unit)
+
+	DeltaMode_RATIO = DeltaMode.AddMember("RATIO", smithyprelude.Unit)
+
+	ControlBound_minDelta = ControlBound.AddMember("minDelta", smithyprelude.Double)
+
+	ControlBound_mode = ControlBound.AddMember("mode", DeltaMode)
+
+	HttpsEndpointTarget_url = HttpsEndpointTarget.AddMember("url", smithyprelude.String)
+
+	HttpsEndpointTarget_version = HttpsEndpointTarget.AddMember("version", smithyprelude.String)
+
+	CustomTarget_version = CustomTarget.AddMember("version", smithyprelude.String)
+
+	CustomTarget_endpoint = CustomTarget.AddMember("endpoint", smithyprelude.String)
+
+	TargetConfig_agentCoreRuntime = TargetConfig.AddMember("agentCoreRuntime", AgentCoreRuntimeTarget)
+
+	TargetConfig_httpsEndpoint = TargetConfig.AddMember("httpsEndpoint", HttpsEndpointTarget)
+
+	TargetConfig_custom = TargetConfig.AddMember("custom", CustomTarget)
+
+	LatestPassedFilter_endpointArn = LatestPassedFilter.AddMember("endpointArn", smithyprelude.String)
+
+	ControlSource_target = ControlSource.AddMember("target", TargetConfig)
+
+	ControlSource_runId = ControlSource.AddMember("runId", _ExperimentRunId)
+
+	ControlSource_latestPassed = ControlSource.AddMember("latestPassed", LatestPassedFilter)
+
 	_DataAccessActionList_member = _DataAccessActionList.AddMember("member", _DataAccessActionName)
 
 	_DataAccessAuditContext_key = _DataAccessAuditContext.AddMember("key", smithyprelude.String)
@@ -3817,13 +7183,35 @@ func init() {
 
 	_DataAccessTargetList_member = _DataAccessTargetList.AddMember("member", DataAccessTarget)
 
+	_TraceLogGroupList_member = _TraceLogGroupList.AddMember("member", _LogGroupName)
+
+	DatasetExperimentConfig_executionRoleArn = DatasetExperimentConfig.AddMember("executionRoleArn", _ExecutionRoleArn)
+
+	DatasetExperimentConfig_resultsLogGroup = DatasetExperimentConfig.AddMember("resultsLogGroup", _LogGroupName)
+
+	DatasetExperimentConfig_traceLogGroups = DatasetExperimentConfig.AddMember("traceLogGroups", _TraceLogGroupList)
+
+	DatasetExperimentConfig_collectTraceStats = DatasetExperimentConfig.AddMember("collectTraceStats", smithyprelude.Boolean)
+
+	DatasetIntegrationRole_arn = DatasetIntegrationRole.AddMember("arn", _Arn)
+
+	DatasetSourceType_AGENTCORE = DatasetSourceType.AddMember("AGENTCORE", smithyprelude.Unit)
+
+	DatasetSourceType_FILE = DatasetSourceType.AddMember("FILE", smithyprelude.Unit)
+
+	DatasetSourceType_OTHER = DatasetSourceType.AddMember("OTHER", smithyprelude.Unit)
+
 	IdentityProvider_IAM = IdentityProvider.AddMember("IAM", smithyprelude.Unit)
 
 	IdentityProvider_IDC = IdentityProvider.AddMember("IDC", smithyprelude.Unit)
 
 	_IdentityProviderList_member = _IdentityProviderList.AddMember("member", IdentityProvider)
 
+	IdentityCenterCrossRegionConfiguration_enabled = IdentityCenterCrossRegionConfiguration.AddMember("enabled", smithyprelude.Boolean)
+
 	IdentityCenterConfiguration_identityCenterInstanceArn = IdentityCenterConfiguration.AddMember("identityCenterInstanceArn", _IdentityCenterInstanceArn)
+
+	IdentityCenterConfiguration_crossRegionConfiguration = IdentityCenterConfiguration.AddMember("crossRegionConfiguration", IdentityCenterCrossRegionConfiguration)
 
 	IdentityProviderConfiguration_identityCenterConfiguration = IdentityProviderConfiguration.AddMember("identityCenterConfiguration", IdentityCenterConfiguration)
 
@@ -3917,6 +7305,8 @@ func init() {
 
 	Signal_UNKNOWN = Signal.AddMember("UNKNOWN", smithyprelude.Unit)
 
+	Signal_PROFILES = Signal.AddMember("PROFILES", smithyprelude.Unit)
+
 	_SignalSet_member = _SignalSet.AddMember("member", Signal)
 
 	Source_VPC_FLOW_LOG = Source.AddMember("VPC_FLOW_LOG", smithyprelude.Unit)
@@ -3961,6 +7351,8 @@ func init() {
 
 	MetricMonotonicity_NON_MONOTONIC = MetricMonotonicity.AddMember("NON_MONOTONIC", smithyprelude.Unit)
 
+	_MetricOperationList_member = _MetricOperationList.AddMember("member", _OperationName)
+
 	MetricMetadata_name = MetricMetadata.AddMember("name", smithyprelude.String)
 
 	MetricMetadata_preferredStat = MetricMetadata.AddMember("preferredStat", smithyprelude.String)
@@ -3974,6 +7366,8 @@ func init() {
 	MetricMetadata_aggregationTemporality = MetricMetadata.AddMember("aggregationTemporality", MetricAggregationTemporality)
 
 	MetricMetadata_monotonicity = MetricMetadata.AddMember("monotonicity", MetricMonotonicity)
+
+	MetricMetadata_operations = MetricMetadata.AddMember("operations", _MetricOperationList)
 
 	_MetricMetadataList_member = _MetricMetadataList.AddMember("member", MetricMetadata)
 
@@ -4003,6 +7397,14 @@ func init() {
 
 	_TraceMetadataList_member = _TraceMetadataList.AddMember("member", TraceMetadata)
 
+	_ProfileMetadataAttributeMap_key = _ProfileMetadataAttributeMap.AddMember("key", _ProfileMetadataAttributeName)
+
+	_ProfileMetadataAttributeMap_value = _ProfileMetadataAttributeMap.AddMember("value", _ProfileMetadataAttributeValue)
+
+	ProfileMetadata_attributes = ProfileMetadata.AddMember("attributes", _ProfileMetadataAttributeMap)
+
+	_ProfileMetadataList_member = _ProfileMetadataList.AddMember("member", ProfileMetadata)
+
 	Metadata_metrics = Metadata.AddMember("metrics", _MetricMetadataList)
 
 	Metadata_semantics = Metadata.AddMember("semantics", NodeSemantics)
@@ -4010,6 +7412,8 @@ func init() {
 	Metadata_logs = Metadata.AddMember("logs", _LogMetadataList)
 
 	Metadata_traces = Metadata.AddMember("traces", _TraceMetadataList)
+
+	Metadata_profiles = Metadata.AddMember("profiles", _ProfileMetadataList)
 
 	Edge_edgeId = Edge.AddMember("edgeId", _ContextGraphId)
 
@@ -4067,6 +7471,508 @@ func init() {
 
 	EncryptionConfiguration_kmsKeyArn = EncryptionConfiguration.AddMember("kmsKeyArn", _KmsKeyArn)
 
+	EvaluatorCount_evaluatorId = EvaluatorCount.AddMember("evaluatorId", _EvaluatorIdentifier)
+
+	EvaluatorCount_count = EvaluatorCount.AddMember("count", smithyprelude.Integer)
+
+	_EvaluatorCountList_member = _EvaluatorCountList.AddMember("member", EvaluatorCount)
+
+	_LabelCountMap_key = _LabelCountMap.AddMember("key", smithyprelude.String)
+
+	_LabelCountMap_value = _LabelCountMap.AddMember("value", smithyprelude.Integer)
+
+	EvaluatorMetric_evaluatorId = EvaluatorMetric.AddMember("evaluatorId", _EvaluatorIdentifier)
+
+	EvaluatorMetric_average = EvaluatorMetric.AddMember("average", smithyprelude.Double)
+
+	EvaluatorMetric_min = EvaluatorMetric.AddMember("min", smithyprelude.Double)
+
+	EvaluatorMetric_max = EvaluatorMetric.AddMember("max", smithyprelude.Double)
+
+	EvaluatorMetric_labelCounts = EvaluatorMetric.AddMember("labelCounts", _LabelCountMap)
+
+	EvaluatorMetric_scoredCount = EvaluatorMetric.AddMember("scoredCount", smithyprelude.Integer)
+
+	EvaluatorMetric_passedCount = EvaluatorMetric.AddMember("passedCount", smithyprelude.Integer)
+
+	_EvaluatorMetricList_member = _EvaluatorMetricList.AddMember("member", EvaluatorMetric)
+
+	EvaluatorRef_evaluatorId = EvaluatorRef.AddMember("evaluatorId", _EvaluatorIdentifier)
+
+	ExperimentCaseResult_caseId = ExperimentCaseResult.AddMember("caseId", _CaseId)
+
+	ExperimentCaseResult_sessionId = ExperimentCaseResult.AddMember("sessionId", smithyprelude.String)
+
+	ExperimentCaseResult_executionStatus = ExperimentCaseResult.AddMember("executionStatus", CaseExecutionStatus)
+
+	ExperimentCaseResult_statusReason = ExperimentCaseResult.AddMember("statusReason", CaseStatusReason)
+
+	ExperimentCaseResult_turns = ExperimentCaseResult.AddMember("turns", _CaseTurnList)
+
+	ExperimentCaseResult_evaluators = ExperimentCaseResult.AddMember("evaluators", _CaseEvaluatorResultList)
+
+	_ExperimentCaseResultList_member = _ExperimentCaseResultList.AddMember("member", ExperimentCaseResult)
+
+	ExperimentCaseSummary_casesTotal = ExperimentCaseSummary.AddMember("casesTotal", smithyprelude.Integer)
+
+	ExperimentCaseSummary_casesReported = ExperimentCaseSummary.AddMember("casesReported", smithyprelude.Integer)
+
+	ExperimentCaseSummary_casesDone = ExperimentCaseSummary.AddMember("casesDone", smithyprelude.Integer)
+
+	ExperimentCaseSummary_passed = ExperimentCaseSummary.AddMember("passed", smithyprelude.Integer)
+
+	ExperimentCaseSummary_failed = ExperimentCaseSummary.AddMember("failed", smithyprelude.Integer)
+
+	ExperimentCaseSummary_completed = ExperimentCaseSummary.AddMember("completed", smithyprelude.Integer)
+
+	ExperimentCaseSummary_targetError = ExperimentCaseSummary.AddMember("targetError", smithyprelude.Integer)
+
+	ExperimentCaseSummary_timedOut = ExperimentCaseSummary.AddMember("timedOut", smithyprelude.Integer)
+
+	ExperimentCaseSummary_notScored = ExperimentCaseSummary.AddMember("notScored", smithyprelude.Integer)
+
+	ExperimentCaseSummary_notRun = ExperimentCaseSummary.AddMember("notRun", smithyprelude.Integer)
+
+	ExperimentCaseSummary_passRate = ExperimentCaseSummary.AddMember("passRate", smithyprelude.Double)
+
+	ExperimentCaseSummary_notScoredRate = ExperimentCaseSummary.AddMember("notScoredRate", smithyprelude.Double)
+
+	ExperimentConfig_dataset = ExperimentConfig.AddMember("dataset", DatasetExperimentConfig)
+
+	HttpsEndpointDefinition_baseUrl = HttpsEndpointDefinition.AddMember("baseUrl", smithyprelude.String)
+
+	TargetDefinition_agentCoreRuntime = TargetDefinition.AddMember("agentCoreRuntime", AgentCoreRuntimeDefinition)
+
+	TargetDefinition_httpsEndpoint = TargetDefinition.AddMember("httpsEndpoint", HttpsEndpointDefinition)
+
+	TargetDefinition_custom = TargetDefinition.AddMember("custom", smithyprelude.Unit)
+
+	ExperimentTarget_name = ExperimentTarget.AddMember("name", smithyprelude.String)
+
+	ExperimentTarget_serviceName = ExperimentTarget.AddMember("serviceName", smithyprelude.String)
+
+	ExperimentTarget_environment = ExperimentTarget.AddMember("environment", smithyprelude.String)
+
+	ExperimentTarget_definition = ExperimentTarget.AddMember("definition", TargetDefinition)
+
+	ExperimentType_DATASET = ExperimentType.AddMember("DATASET", smithyprelude.Unit)
+
+	ExperimentRunSource_REPORTED = ExperimentRunSource.AddMember("REPORTED", smithyprelude.Unit)
+
+	ExperimentRunSource_HOSTED = ExperimentRunSource.AddMember("HOSTED", smithyprelude.Unit)
+
+	ExperimentRunStatus_RUNNING = ExperimentRunStatus.AddMember("RUNNING", smithyprelude.Unit)
+
+	ExperimentRunStatus_STOPPING = ExperimentRunStatus.AddMember("STOPPING", smithyprelude.Unit)
+
+	ExperimentRunStatus_COMPLETED = ExperimentRunStatus.AddMember("COMPLETED", smithyprelude.Unit)
+
+	ExperimentRunStatus_DID_NOT_FINISH = ExperimentRunStatus.AddMember("DID_NOT_FINISH", smithyprelude.Unit)
+
+	ExperimentRunStatusReason_STOPPED = ExperimentRunStatusReason.AddMember("STOPPED", smithyprelude.Unit)
+
+	ExperimentRunStatusReason_RUNNER_FAILED = ExperimentRunStatusReason.AddMember("RUNNER_FAILED", smithyprelude.Unit)
+
+	ExperimentRunStatusReason_RESULTS_WRITE_DENIED = ExperimentRunStatusReason.AddMember("RESULTS_WRITE_DENIED", smithyprelude.Unit)
+
+	ExperimentRunStatusReason_INTERNAL_ERROR = ExperimentRunStatusReason.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
+
+	ExperimentRunStatusReason_RESULTS_WRITE_FAILED = ExperimentRunStatusReason.AddMember("RESULTS_WRITE_FAILED", smithyprelude.Unit)
+
+	ProducerKind_SDK = ProducerKind.AddMember("SDK", smithyprelude.Unit)
+
+	ProducerKind_CUSTOM = ProducerKind.AddMember("CUSTOM", smithyprelude.Unit)
+
+	_RunMetadataMap_key = _RunMetadataMap.AddMember("key", smithyprelude.String)
+
+	_RunMetadataMap_value = _RunMetadataMap.AddMember("value", _RunMetadataValue)
+
+	TraceStatsStatus_PENDING = TraceStatsStatus.AddMember("PENDING", smithyprelude.Unit)
+
+	TraceStatsStatus_AVAILABLE = TraceStatsStatus.AddMember("AVAILABLE", smithyprelude.Unit)
+
+	TraceStatsStatus_UNAVAILABLE = TraceStatsStatus.AddMember("UNAVAILABLE", smithyprelude.Unit)
+
+	TraceStatsStatusReason_NO_TRACES = TraceStatsStatusReason.AddMember("NO_TRACES", smithyprelude.Unit)
+
+	TraceStatsStatusReason_SPANS_NOT_FOUND = TraceStatsStatusReason.AddMember("SPANS_NOT_FOUND", smithyprelude.Unit)
+
+	TraceStatsStatusReason_ACCESS_DENIED = TraceStatsStatusReason.AddMember("ACCESS_DENIED", smithyprelude.Unit)
+
+	TraceStatsStatusReason_SCAN_LIMIT = TraceStatsStatusReason.AddMember("SCAN_LIMIT", smithyprelude.Unit)
+
+	TraceStatsStatusReason_QUERY_FAILED = TraceStatsStatusReason.AddMember("QUERY_FAILED", smithyprelude.Unit)
+
+	TraceStatsStatusReason_INTERNAL_ERROR = TraceStatsStatusReason.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
+
+	TraceAttributeName_MODEL = TraceAttributeName.AddMember("MODEL", smithyprelude.Unit)
+
+	TraceAttributeName_TOOL_NAME = TraceAttributeName.AddMember("TOOL_NAME", smithyprelude.Unit)
+
+	TraceAttributeName_SYSTEM_INSTRUCTIONS = TraceAttributeName.AddMember("SYSTEM_INSTRUCTIONS", smithyprelude.Unit)
+
+	TraceAttributeValue_value = TraceAttributeValue.AddMember("value", smithyprelude.String)
+
+	TraceAttributeValue_cases = TraceAttributeValue.AddMember("cases", smithyprelude.Integer)
+
+	_TraceAttributeValueList_member = _TraceAttributeValueList.AddMember("member", TraceAttributeValue)
+
+	TraceAttributeStats_name = TraceAttributeStats.AddMember("name", TraceAttributeName)
+
+	TraceAttributeStats_version = TraceAttributeStats.AddMember("version", smithyprelude.Integer)
+
+	TraceAttributeStats_distinct = TraceAttributeStats.AddMember("distinct", smithyprelude.Integer)
+
+	TraceAttributeStats_valuesHash = TraceAttributeStats.AddMember("valuesHash", smithyprelude.String)
+
+	TraceAttributeStats_values = TraceAttributeStats.AddMember("values", _TraceAttributeValueList)
+
+	_TraceAttributeStatsList_member = _TraceAttributeStatsList.AddMember("member", TraceAttributeStats)
+
+	TraceMetricName_MODEL_CALLS = TraceMetricName.AddMember("MODEL_CALLS", smithyprelude.Unit)
+
+	TraceMetricName_TOOL_CALLS = TraceMetricName.AddMember("TOOL_CALLS", smithyprelude.Unit)
+
+	TraceMetricName_INPUT_TOKENS = TraceMetricName.AddMember("INPUT_TOKENS", smithyprelude.Unit)
+
+	TraceMetricName_OUTPUT_TOKENS = TraceMetricName.AddMember("OUTPUT_TOKENS", smithyprelude.Unit)
+
+	TraceMetricName_TURN_LATENCY_MS = TraceMetricName.AddMember("TURN_LATENCY_MS", smithyprelude.Unit)
+
+	TraceMetricName_FAILED = TraceMetricName.AddMember("FAILED", smithyprelude.Unit)
+
+	TraceMetricStats_name = TraceMetricStats.AddMember("name", TraceMetricName)
+
+	TraceMetricStats_version = TraceMetricStats.AddMember("version", smithyprelude.Integer)
+
+	TraceMetricStats_count = TraceMetricStats.AddMember("count", smithyprelude.Integer)
+
+	TraceMetricStats_mean = TraceMetricStats.AddMember("mean", smithyprelude.Double)
+
+	TraceMetricStats_p50 = TraceMetricStats.AddMember("p50", smithyprelude.Double)
+
+	TraceMetricStats_p90 = TraceMetricStats.AddMember("p90", smithyprelude.Double)
+
+	_TraceMetricStatsList_member = _TraceMetricStatsList.AddMember("member", TraceMetricStats)
+
+	RunTraceStats_status = RunTraceStats.AddMember("status", TraceStatsStatus)
+
+	RunTraceStats_statusReason = RunTraceStats.AddMember("statusReason", TraceStatsStatusReason)
+
+	RunTraceStats_casesRead = RunTraceStats.AddMember("casesRead", smithyprelude.Integer)
+
+	RunTraceStats_sampled = RunTraceStats.AddMember("sampled", smithyprelude.Boolean)
+
+	RunTraceStats_casesWithSpans = RunTraceStats.AddMember("casesWithSpans", smithyprelude.Integer)
+
+	RunTraceStats_attributes = RunTraceStats.AddMember("attributes", _TraceAttributeStatsList)
+
+	RunTraceStats_metrics = RunTraceStats.AddMember("metrics", _TraceMetricStatsList)
+
+	RunTraceStats_computedAt = RunTraceStats.AddMember("computedAt", smithyprelude.Timestamp)
+
+	Verdict_PASSED = Verdict.AddMember("PASSED", smithyprelude.Unit)
+
+	Verdict_FAILED = Verdict.AddMember("FAILED", smithyprelude.Unit)
+
+	Verdict_DID_NOT_FINISH = Verdict.AddMember("DID_NOT_FINISH", smithyprelude.Unit)
+
+	VerdictReasonCode_PASSED = VerdictReasonCode.AddMember("PASSED", smithyprelude.Unit)
+
+	VerdictReasonCode_NOT_SCORED_RATE_ABOVE_MAX = VerdictReasonCode.AddMember("NOT_SCORED_RATE_ABOVE_MAX", smithyprelude.Unit)
+
+	VerdictReasonCode_PASS_RATE_BELOW_MIN = VerdictReasonCode.AddMember("PASS_RATE_BELOW_MIN", smithyprelude.Unit)
+
+	VerdictReasonCode_AVERAGE_BELOW_MIN = VerdictReasonCode.AddMember("AVERAGE_BELOW_MIN", smithyprelude.Unit)
+
+	VerdictReasonCode_AVERAGE_ABOVE_MAX = VerdictReasonCode.AddMember("AVERAGE_ABOVE_MAX", smithyprelude.Unit)
+
+	VerdictReasonCode_STOPPED = VerdictReasonCode.AddMember("STOPPED", smithyprelude.Unit)
+
+	VerdictReasonCode_RUNNER_FAILED = VerdictReasonCode.AddMember("RUNNER_FAILED", smithyprelude.Unit)
+
+	VerdictReasonCode_RESULTS_WRITE_DENIED = VerdictReasonCode.AddMember("RESULTS_WRITE_DENIED", smithyprelude.Unit)
+
+	VerdictReasonCode_INTERNAL_ERROR = VerdictReasonCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
+
+	VerdictReasonCode_BELOW_CONTROL = VerdictReasonCode.AddMember("BELOW_CONTROL", smithyprelude.Unit)
+
+	VerdictReasonCode_REGRESSED_CASES_ABOVE_MAX = VerdictReasonCode.AddMember("REGRESSED_CASES_ABOVE_MAX", smithyprelude.Unit)
+
+	VerdictReasonCode_FIXED_CASES_BELOW_MIN = VerdictReasonCode.AddMember("FIXED_CASES_BELOW_MIN", smithyprelude.Unit)
+
+	VerdictReasonCode_UNPAIRED_CASE_RATE_ABOVE_MAX = VerdictReasonCode.AddMember("UNPAIRED_CASE_RATE_ABOVE_MAX", smithyprelude.Unit)
+
+	VerdictReasonCode_SCORE_REGRESSED = VerdictReasonCode.AddMember("SCORE_REGRESSED", smithyprelude.Unit)
+
+	VerdictReasonCode_CONTROL_DID_NOT_FINISH = VerdictReasonCode.AddMember("CONTROL_DID_NOT_FINISH", smithyprelude.Unit)
+
+	VerdictReasonCode_RESULTS_WRITE_FAILED = VerdictReasonCode.AddMember("RESULTS_WRITE_FAILED", smithyprelude.Unit)
+
+	RunRole_TARGET = RunRole.AddMember("TARGET", smithyprelude.Unit)
+
+	RunRole_CONTROL = RunRole.AddMember("CONTROL", smithyprelude.Unit)
+
+	ExperimentRunSummary_runId = ExperimentRunSummary.AddMember("runId", _ExperimentRunId)
+
+	ExperimentRunSummary_source = ExperimentRunSummary.AddMember("source", ExperimentRunSource)
+
+	ExperimentRunSummary_status = ExperimentRunSummary.AddMember("status", ExperimentRunStatus)
+
+	ExperimentRunSummary_statusReason = ExperimentRunSummary.AddMember("statusReason", ExperimentRunStatusReason)
+
+	ExperimentRunSummary_producerKind = ExperimentRunSummary.AddMember("producerKind", ProducerKind)
+
+	ExperimentRunSummary_targetVersion = ExperimentRunSummary.AddMember("targetVersion", smithyprelude.String)
+
+	ExperimentRunSummary_datasetSource = ExperimentRunSummary.AddMember("datasetSource", DatasetSourceType)
+
+	ExperimentRunSummary_datasetId = ExperimentRunSummary.AddMember("datasetId", smithyprelude.String)
+
+	ExperimentRunSummary_datasetName = ExperimentRunSummary.AddMember("datasetName", smithyprelude.String)
+
+	ExperimentRunSummary_datasetVersion = ExperimentRunSummary.AddMember("datasetVersion", smithyprelude.String)
+
+	ExperimentRunSummary_ruleName = ExperimentRunSummary.AddMember("ruleName", smithyprelude.String)
+
+	ExperimentRunSummary_ruleContentHash = ExperimentRunSummary.AddMember("ruleContentHash", smithyprelude.String)
+
+	ExperimentRunSummary_metadata = ExperimentRunSummary.AddMember("metadata", _RunMetadataMap)
+
+	ExperimentRunSummary_description = ExperimentRunSummary.AddMember("description", _Description)
+
+	ExperimentRunSummary_traceStats = ExperimentRunSummary.AddMember("traceStats", RunTraceStats)
+
+	ExperimentRunSummary_verdict = ExperimentRunSummary.AddMember("verdict", Verdict)
+
+	ExperimentRunSummary_verdictReasonCode = ExperimentRunSummary.AddMember("verdictReasonCode", VerdictReasonCode)
+
+	ExperimentRunSummary_verdictReason = ExperimentRunSummary.AddMember("verdictReason", smithyprelude.String)
+
+	ExperimentRunSummary_passRate = ExperimentRunSummary.AddMember("passRate", smithyprelude.Double)
+
+	ExperimentRunSummary_controlPassRate = ExperimentRunSummary.AddMember("controlPassRate", smithyprelude.Double)
+
+	ExperimentRunSummary_role = ExperimentRunSummary.AddMember("role", RunRole)
+
+	ExperimentRunSummary_controlRunId = ExperimentRunSummary.AddMember("controlRunId", _ExperimentRunId)
+
+	ExperimentRunSummary_casesTotal = ExperimentRunSummary.AddMember("casesTotal", smithyprelude.Integer)
+
+	ExperimentRunSummary_passed = ExperimentRunSummary.AddMember("passed", smithyprelude.Integer)
+
+	ExperimentRunSummary_createdAt = ExperimentRunSummary.AddMember("createdAt", smithyprelude.Timestamp)
+
+	ExperimentRunSummary_completedAt = ExperimentRunSummary.AddMember("completedAt", smithyprelude.Timestamp)
+
+	ExperimentDetails_experimentId = ExperimentDetails.AddMember("experimentId", _ExperimentId)
+
+	ExperimentDetails_experimentArn = ExperimentDetails.AddMember("experimentArn", _ExperimentArn)
+
+	ExperimentDetails_name = ExperimentDetails.AddMember("name", _ExperimentName)
+
+	ExperimentDetails_description = ExperimentDetails.AddMember("description", _Description)
+
+	ExperimentDetails_target = ExperimentDetails.AddMember("target", ExperimentTarget)
+
+	ExperimentDetails_experimentType = ExperimentDetails.AddMember("experimentType", ExperimentType)
+
+	ExperimentDetails_experimentConfig = ExperimentDetails.AddMember("experimentConfig", ExperimentConfig)
+
+	ExperimentDetails_runCount = ExperimentDetails.AddMember("runCount", smithyprelude.Integer)
+
+	ExperimentDetails_targetRunCount = ExperimentDetails.AddMember("targetRunCount", smithyprelude.Integer)
+
+	ExperimentDetails_latestRun = ExperimentDetails.AddMember("latestRun", ExperimentRunSummary)
+
+	ExperimentDetails_baselineRunId = ExperimentDetails.AddMember("baselineRunId", _ExperimentRunId)
+
+	ExperimentDetails_createdAt = ExperimentDetails.AddMember("createdAt", smithyprelude.Timestamp)
+
+	ExperimentDetails_updatedAt = ExperimentDetails.AddMember("updatedAt", smithyprelude.Timestamp)
+
+	RatingScale_NUMERIC = RatingScale.AddMember("NUMERIC", smithyprelude.Unit)
+
+	RatingScale_CATEGORICAL = RatingScale.AddMember("CATEGORICAL", smithyprelude.Unit)
+
+	ScoreDirection_HIGHER_IS_BETTER = ScoreDirection.AddMember("HIGHER_IS_BETTER", smithyprelude.Unit)
+
+	ScoreDirection_LOWER_IS_BETTER = ScoreDirection.AddMember("LOWER_IS_BETTER", smithyprelude.Unit)
+
+	ExperimentEvaluator_evaluatorId = ExperimentEvaluator.AddMember("evaluatorId", _EvaluatorIdentifier)
+
+	ExperimentEvaluator_ratingScale = ExperimentEvaluator.AddMember("ratingScale", RatingScale)
+
+	ExperimentEvaluator_scoreDirection = ExperimentEvaluator.AddMember("scoreDirection", ScoreDirection)
+
+	_ExperimentEvaluatorList_member = _ExperimentEvaluatorList.AddMember("member", ExperimentEvaluator)
+
+	ExperimentProducer_kind = ExperimentProducer.AddMember("kind", ProducerKind)
+
+	ExperimentProducer_name = ExperimentProducer.AddMember("name", smithyprelude.String)
+
+	ExperimentProducer_version = ExperimentProducer.AddMember("version", smithyprelude.String)
+
+	ExperimentProducer_externalId = ExperimentProducer.AddMember("externalId", smithyprelude.String)
+
+	RuleSource_FILE = RuleSource.AddMember("FILE", smithyprelude.Unit)
+
+	RuleSource_INLINE = RuleSource.AddMember("INLINE", smithyprelude.Unit)
+
+	RunMetric_passRate = RunMetric.AddMember("passRate", smithyprelude.Unit)
+
+	RunMetric_notScoredRate = RunMetric.AddMember("notScoredRate", smithyprelude.Unit)
+
+	RunMetric_evaluatorAverage = RunMetric.AddMember("evaluatorAverage", EvaluatorRef)
+
+	RunMetric_regressedCases = RunMetric.AddMember("regressedCases", smithyprelude.Unit)
+
+	RunMetric_fixedCases = RunMetric.AddMember("fixedCases", smithyprelude.Unit)
+
+	RunMetric_regressedScores = RunMetric.AddMember("regressedScores", smithyprelude.Unit)
+
+	RunMetric_unpairedCaseRate = RunMetric.AddMember("unpairedCaseRate", smithyprelude.Unit)
+
+	GateBound_min = GateBound.AddMember("min", smithyprelude.Double)
+
+	GateBound_max = GateBound.AddMember("max", smithyprelude.Double)
+
+	GateBound_vsControl = GateBound.AddMember("vsControl", ControlBound)
+
+	RunGate_metric = RunGate.AddMember("metric", RunMetric)
+
+	RunGate_bound = RunGate.AddMember("bound", GateBound)
+
+	_RunGateList_member = _RunGateList.AddMember("member", RunGate)
+
+	ExperimentRule_source = ExperimentRule.AddMember("source", RuleSource)
+
+	ExperimentRule_name = ExperimentRule.AddMember("name", smithyprelude.String)
+
+	ExperimentRule_caseCriteria = ExperimentRule.AddMember("caseCriteria", _CaseCriterionList)
+
+	ExperimentRule_gates = ExperimentRule.AddMember("gates", _RunGateList)
+
+	ExperimentRule_contentHash = ExperimentRule.AddMember("contentHash", smithyprelude.String)
+
+	ExperimentRunDataset_source = ExperimentRunDataset.AddMember("source", DatasetSourceType)
+
+	ExperimentRunDataset_id = ExperimentRunDataset.AddMember("id", smithyprelude.String)
+
+	ExperimentRunDataset_name = ExperimentRunDataset.AddMember("name", smithyprelude.String)
+
+	ExperimentRunDataset_version = ExperimentRunDataset.AddMember("version", smithyprelude.String)
+
+	ExperimentRunDataset_caseCount = ExperimentRunDataset.AddMember("caseCount", smithyprelude.Integer)
+
+	ExperimentRunDataset_contentHash = ExperimentRunDataset.AddMember("contentHash", smithyprelude.String)
+
+	VerdictCheck_metric = VerdictCheck.AddMember("metric", RunMetric)
+
+	VerdictCheck_bound = VerdictCheck.AddMember("bound", GateBound)
+
+	VerdictCheck_observed = VerdictCheck.AddMember("observed", smithyprelude.Double)
+
+	VerdictCheck_controlObserved = VerdictCheck.AddMember("controlObserved", smithyprelude.Double)
+
+	VerdictCheck_delta = VerdictCheck.AddMember("delta", smithyprelude.Double)
+
+	VerdictCheck_passed = VerdictCheck.AddMember("passed", smithyprelude.Boolean)
+
+	VerdictCheck_decisive = VerdictCheck.AddMember("decisive", smithyprelude.Boolean)
+
+	VerdictCheck_observedByEvaluator = VerdictCheck.AddMember("observedByEvaluator", _EvaluatorCountList)
+
+	_VerdictCheckList_member = _VerdictCheckList.AddMember("member", VerdictCheck)
+
+	ExperimentRunDetails_experimentId = ExperimentRunDetails.AddMember("experimentId", _ExperimentId)
+
+	ExperimentRunDetails_runId = ExperimentRunDetails.AddMember("runId", _ExperimentRunId)
+
+	ExperimentRunDetails_source = ExperimentRunDetails.AddMember("source", ExperimentRunSource)
+
+	ExperimentRunDetails_status = ExperimentRunDetails.AddMember("status", ExperimentRunStatus)
+
+	ExperimentRunDetails_statusReason = ExperimentRunDetails.AddMember("statusReason", ExperimentRunStatusReason)
+
+	ExperimentRunDetails_statusDetail = ExperimentRunDetails.AddMember("statusDetail", _DetailText)
+
+	ExperimentRunDetails_producer = ExperimentRunDetails.AddMember("producer", ExperimentProducer)
+
+	ExperimentRunDetails_producerPrincipal = ExperimentRunDetails.AddMember("producerPrincipal", smithyprelude.String)
+
+	ExperimentRunDetails_target = ExperimentRunDetails.AddMember("target", TargetConfig)
+
+	ExperimentRunDetails_control = ExperimentRunDetails.AddMember("control", ControlSource)
+
+	ExperimentRunDetails_controlRunId = ExperimentRunDetails.AddMember("controlRunId", _ExperimentRunId)
+
+	ExperimentRunDetails_role = ExperimentRunDetails.AddMember("role", RunRole)
+
+	ExperimentRunDetails_targetRunId = ExperimentRunDetails.AddMember("targetRunId", _ExperimentRunId)
+
+	ExperimentRunDetails_dataset = ExperimentRunDetails.AddMember("dataset", ExperimentRunDataset)
+
+	ExperimentRunDetails_evaluators = ExperimentRunDetails.AddMember("evaluators", _ExperimentEvaluatorList)
+
+	ExperimentRunDetails_rule = ExperimentRunDetails.AddMember("rule", ExperimentRule)
+
+	ExperimentRunDetails_metadata = ExperimentRunDetails.AddMember("metadata", _RunMetadataMap)
+
+	ExperimentRunDetails_description = ExperimentRunDetails.AddMember("description", _Description)
+
+	ExperimentRunDetails_traceStats = ExperimentRunDetails.AddMember("traceStats", RunTraceStats)
+
+	ExperimentRunDetails_batchEvaluation = ExperimentRunDetails.AddMember("batchEvaluation", BatchEvaluationProgress)
+
+	ExperimentRunDetails_summary = ExperimentRunDetails.AddMember("summary", ExperimentCaseSummary)
+
+	ExperimentRunDetails_metrics = ExperimentRunDetails.AddMember("metrics", _EvaluatorMetricList)
+
+	ExperimentRunDetails_caseRecordsWritten = ExperimentRunDetails.AddMember("caseRecordsWritten", smithyprelude.Integer)
+
+	ExperimentRunDetails_verdict = ExperimentRunDetails.AddMember("verdict", Verdict)
+
+	ExperimentRunDetails_verdictReasonCode = ExperimentRunDetails.AddMember("verdictReasonCode", VerdictReasonCode)
+
+	ExperimentRunDetails_verdictReason = ExperimentRunDetails.AddMember("verdictReason", smithyprelude.String)
+
+	ExperimentRunDetails_checks = ExperimentRunDetails.AddMember("checks", _VerdictCheckList)
+
+	ExperimentRunDetails_createdAt = ExperimentRunDetails.AddMember("createdAt", smithyprelude.Timestamp)
+
+	ExperimentRunDetails_startedAt = ExperimentRunDetails.AddMember("startedAt", smithyprelude.Timestamp)
+
+	ExperimentRunDetails_completedAt = ExperimentRunDetails.AddMember("completedAt", smithyprelude.Timestamp)
+
+	ExperimentRunDetails_updatedAt = ExperimentRunDetails.AddMember("updatedAt", smithyprelude.Timestamp)
+
+	_ExperimentRunSummaryList_member = _ExperimentRunSummaryList.AddMember("member", ExperimentRunSummary)
+
+	ExperimentSummary_experimentId = ExperimentSummary.AddMember("experimentId", _ExperimentId)
+
+	ExperimentSummary_experimentArn = ExperimentSummary.AddMember("experimentArn", _ExperimentArn)
+
+	ExperimentSummary_name = ExperimentSummary.AddMember("name", _ExperimentName)
+
+	ExperimentSummary_target = ExperimentSummary.AddMember("target", ExperimentTarget)
+
+	ExperimentSummary_experimentType = ExperimentSummary.AddMember("experimentType", ExperimentType)
+
+	ExperimentSummary_experimentConfig = ExperimentSummary.AddMember("experimentConfig", ExperimentConfig)
+
+	ExperimentSummary_runCount = ExperimentSummary.AddMember("runCount", smithyprelude.Integer)
+
+	ExperimentSummary_targetRunCount = ExperimentSummary.AddMember("targetRunCount", smithyprelude.Integer)
+
+	ExperimentSummary_latestRun = ExperimentSummary.AddMember("latestRun", ExperimentRunSummary)
+
+	ExperimentSummary_baselineRunId = ExperimentSummary.AddMember("baselineRunId", _ExperimentRunId)
+
+	ExperimentSummary_createdAt = ExperimentSummary.AddMember("createdAt", smithyprelude.Timestamp)
+
+	_ExperimentSummaryList_member = _ExperimentSummaryList.AddMember("member", ExperimentSummary)
+
 	_FieldList_member = _FieldList.AddMember("member", Field)
 
 	Field_name = Field.AddMember("name", smithyprelude.String)
@@ -4077,11 +7983,17 @@ func init() {
 
 	IntegrationType_AWS_CONFIG_AZURE_SLREC = IntegrationType.AddMember("AWS_CONFIG_AZURE_SLREC", smithyprelude.Unit)
 
+	IntegrationType_GITHUB = IntegrationType.AddMember("GITHUB", smithyprelude.Unit)
+
 	IntegrationType_SLACK = IntegrationType.AddMember("SLACK", smithyprelude.Unit)
 
 	IntegrationType_EXTERNAL_AGENT = IntegrationType.AddMember("EXTERNAL_AGENT", smithyprelude.Unit)
 
 	IntegrationType_AWS_INTEGRATION = IntegrationType.AddMember("AWS_INTEGRATION", smithyprelude.Unit)
+
+	IntegrationType_PAGERDUTY = IntegrationType.AddMember("PAGERDUTY", smithyprelude.Unit)
+
+	IntegrationType_GITHUB_ENTERPRISE = IntegrationType.AddMember("GITHUB_ENTERPRISE", smithyprelude.Unit)
 
 	IntegrationStatus_ACTIVE = IntegrationStatus.AddMember("ACTIVE", smithyprelude.Unit)
 
@@ -4153,19 +8065,69 @@ func init() {
 
 	_IntegrationList_member = _IntegrationList.AddMember("member", Integration)
 
+	_IntelligenceNotificationServiceNameList_member = _IntelligenceNotificationServiceNameList.AddMember("member", _IntelligenceNotificationServiceName)
+
+	IntelligenceNotificationFilter_services = IntelligenceNotificationFilter.AddMember("services", _IntelligenceNotificationServiceNameList)
+
+	IntelligenceNotificationFilter_minimumSeverity = IntelligenceNotificationFilter.AddMember("minimumSeverity", ObservationSeverity)
+
+	IntelligenceNotificationTargetType_SNS = IntelligenceNotificationTargetType.AddMember("SNS", smithyprelude.Unit)
+
+	IntelligenceNotificationTargetType_SLACK = IntelligenceNotificationTargetType.AddMember("SLACK", smithyprelude.Unit)
+
+	IntelligenceNotificationTargetType_PAGERDUTY = IntelligenceNotificationTargetType.AddMember("PAGERDUTY", smithyprelude.Unit)
+
+	_IntelligenceNotificationTargetMetadata_key = _IntelligenceNotificationTargetMetadata.AddMember("key", smithyprelude.String)
+
+	_IntelligenceNotificationTargetMetadata_value = _IntelligenceNotificationTargetMetadata.AddMember("value", smithyprelude.String)
+
+	IntelligenceNotificationTarget_type = IntelligenceNotificationTarget.AddMember("type", IntelligenceNotificationTargetType)
+
+	IntelligenceNotificationTarget_arn = IntelligenceNotificationTarget.AddMember("arn", _Arn)
+
+	IntelligenceNotificationTarget_metadata = IntelligenceNotificationTarget.AddMember("metadata", _IntelligenceNotificationTargetMetadata)
+
+	IntelligenceNotificationTargetEntry_targetId = IntelligenceNotificationTargetEntry.AddMember("targetId", smithyprelude.String)
+
+	IntelligenceNotificationTargetEntry_target = IntelligenceNotificationTargetEntry.AddMember("target", IntelligenceNotificationTarget)
+
+	IntelligenceNotificationTargetEntry_filter = IntelligenceNotificationTargetEntry.AddMember("filter", IntelligenceNotificationFilter)
+
+	_IntelligenceNotificationTargetList_member = _IntelligenceNotificationTargetList.AddMember("member", IntelligenceNotificationTargetEntry)
+
+	_IntelligenceServiceNameList_member = _IntelligenceServiceNameList.AddMember("member", _ServiceName)
+
 	_IntelligenceTagMap_key = _IntelligenceTagMap.AddMember("key", smithyprelude.String)
 
 	_IntelligenceTagMap_value = _IntelligenceTagMap.AddMember("value", smithyprelude.String)
+
+	IntelligenceTimeRange_start = IntelligenceTimeRange.AddMember("start", smithyprelude.Timestamp)
+
+	IntelligenceTimeRange_end = IntelligenceTimeRange.AddMember("end", smithyprelude.Timestamp)
 
 	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
 
 	InternalServerException_errorCode = InternalServerException.AddMember("errorCode", smithyprelude.String)
 
-	NodeType_SERVICE = NodeType.AddMember("SERVICE", smithyprelude.Unit)
+	_LookupColumnList_member = _LookupColumnList.AddMember("member", _LookupColumnName)
 
-	NodeType_RESOURCE = NodeType.AddMember("RESOURCE", smithyprelude.Unit)
+	LookupSummary_name = LookupSummary.AddMember("name", _LookupName)
 
-	NodeType_REMOTE_SERVICE = NodeType.AddMember("REMOTE_SERVICE", smithyprelude.Unit)
+	LookupSummary_arn = LookupSummary.AddMember("arn", _Arn)
+
+	LookupSummary_description = LookupSummary.AddMember("description", _LookupDescription)
+
+	LookupSummary_columns = LookupSummary.AddMember("columns", _LookupColumnList)
+
+	LookupSummary_rowCount = LookupSummary.AddMember("rowCount", smithyprelude.Long)
+
+	LookupSummary_sizeBytes = LookupSummary.AddMember("sizeBytes", smithyprelude.Long)
+
+	LookupSummary_createdAt = LookupSummary.AddMember("createdAt", smithyprelude.Timestamp)
+
+	LookupSummary_updatedAt = LookupSummary.AddMember("updatedAt", smithyprelude.Timestamp)
+
+	_LookupSummaryList_member = _LookupSummaryList.AddMember("member", LookupSummary)
 
 	NodeCategory_GEN_AI_AGENT = NodeCategory.AddMember("GEN_AI_AGENT", smithyprelude.Unit)
 
@@ -4259,6 +8221,86 @@ func init() {
 
 	_NodeList_member = _NodeList.AddMember("member", Node)
 
+	ObservationStatus_ACTIVE = ObservationStatus.AddMember("ACTIVE", smithyprelude.Unit)
+
+	ObservationStatus_INACTIVE = ObservationStatus.AddMember("INACTIVE", smithyprelude.Unit)
+
+	_ObservationAnomalyList_member = _ObservationAnomalyList.AddMember("member", smithyprelude.String)
+
+	ObservationNode_name = ObservationNode.AddMember("name", smithyprelude.String)
+
+	ObservationNode_nodeType = ObservationNode.AddMember("nodeType", NodeType)
+
+	ObservationNode_accountId = ObservationNode.AddMember("accountId", smithyprelude.String)
+
+	ObservationNode_sourceAccountId = ObservationNode.AddMember("sourceAccountId", smithyprelude.String)
+
+	ObservationNode_region = ObservationNode.AddMember("region", smithyprelude.String)
+
+	ObservationNode_cloudProvider = ObservationNode.AddMember("cloudProvider", smithyprelude.String)
+
+	ObservationNode_nodeId = ObservationNode.AddMember("nodeId", smithyprelude.String)
+
+	_ObservationNodeList_member = _ObservationNodeList.AddMember("member", ObservationNode)
+
+	RelatedChangeType_DEPLOY = RelatedChangeType.AddMember("DEPLOY", smithyprelude.Unit)
+
+	RelatedChangeType_CONFIG_CHANGE = RelatedChangeType.AddMember("CONFIG_CHANGE", smithyprelude.Unit)
+
+	RelatedChange_changeId = RelatedChange.AddMember("changeId", _RelatedChangeId)
+
+	RelatedChange_changedAt = RelatedChange.AddMember("changedAt", smithyprelude.Timestamp)
+
+	RelatedChange_type = RelatedChange.AddMember("type", RelatedChangeType)
+
+	RelatedChange_source = RelatedChange.AddMember("source", _RelatedChangeSource)
+
+	RelatedChange_summary = RelatedChange.AddMember("summary", _RelatedChangeSummary)
+
+	RelatedChange_node = RelatedChange.AddMember("node", ObservationNode)
+
+	_RelatedChangeList_member = _RelatedChangeList.AddMember("member", RelatedChange)
+
+	Observation_observationId = Observation.AddMember("observationId", _ObservationId)
+
+	Observation_accountId = Observation.AddMember("accountId", _AccountId)
+
+	Observation_title = Observation.AddMember("title", _ObservationTitle)
+
+	Observation_summary = Observation.AddMember("summary", _ObservationSummaryText)
+
+	Observation_severity = Observation.AddMember("severity", ObservationSeverity)
+
+	Observation_status = Observation.AddMember("status", ObservationStatus)
+
+	Observation_reasoning = Observation.AddMember("reasoning", _ObservationReasoning)
+
+	Observation_anomalies = Observation.AddMember("anomalies", _ObservationAnomalyList)
+
+	Observation_affectedNodes = Observation.AddMember("affectedNodes", _ObservationNodeList)
+
+	Observation_relatedChanges = Observation.AddMember("relatedChanges", _RelatedChangeList)
+
+	Observation_createdAt = Observation.AddMember("createdAt", smithyprelude.Timestamp)
+
+	Observation_updatedAt = Observation.AddMember("updatedAt", smithyprelude.Timestamp)
+
+	_ObservationStatusList_member = _ObservationStatusList.AddMember("member", ObservationStatus)
+
+	_ObservationSeverityList_member = _ObservationSeverityList.AddMember("member", ObservationSeverity)
+
+	ObservationFilters_status = ObservationFilters.AddMember("status", _ObservationStatusList)
+
+	ObservationFilters_severity = ObservationFilters.AddMember("severity", _ObservationSeverityList)
+
+	ObservationFilters_services = ObservationFilters.AddMember("services", _IntelligenceServiceNameList)
+
+	ObservationFilters_timeRange = ObservationFilters.AddMember("timeRange", IntelligenceTimeRange)
+
+	_ObservationIdList_member = _ObservationIdList.AddMember("member", _ObservationId)
+
+	_ObservationList_member = _ObservationList.AddMember("member", Observation)
+
 	_TagMap_key = _TagMap.AddMember("key", _TagKey)
 
 	_TagMap_value = _TagMap.AddMember("value", _TagValue)
@@ -4298,6 +8340,150 @@ func init() {
 	OmniDashboardSummary_updatedAt = OmniDashboardSummary.AddMember("updatedAt", smithyprelude.Timestamp)
 
 	_OmniDashboardSummaryList_member = _OmniDashboardSummaryList.AddMember("member", OmniDashboardSummary)
+
+	SloServiceAttributes_serviceName = SloServiceAttributes.AddMember("serviceName", _SloServiceAttributeValue)
+
+	SloServiceAttributes_serviceNamespace = SloServiceAttributes.AddMember("serviceNamespace", _SloServiceAttributeValue)
+
+	SloServiceAttributes_cloudProvider = SloServiceAttributes.AddMember("cloudProvider", _SloServiceAttributeValue)
+
+	SloServiceAttributes_cloudAccountId = SloServiceAttributes.AddMember("cloudAccountId", _SloServiceAttributeValue)
+
+	SloServiceAttributes_cloudRegion = SloServiceAttributes.AddMember("cloudRegion", _SloServiceAttributeValue)
+
+	SloServiceAttributes_deploymentEnvironmentName = SloServiceAttributes.AddMember("deploymentEnvironmentName", _SloServiceAttributeValue)
+
+	SliEvents_bad = SliEvents.AddMember("bad", AlertRuleQuery)
+
+	SliEvents_good = SliEvents.AddMember("good", AlertRuleQuery)
+
+	SliEvents_total = SliEvents.AddMember("total", AlertRuleQuery)
+
+	SliPeriodCondition_comparator = SliPeriodCondition.AddMember("comparator", Comparator)
+
+	SliPeriodCondition_threshold = SliPeriodCondition.AddMember("threshold", smithyprelude.Double)
+
+	SliPeriods_periodMinutes = SliPeriods.AddMember("periodMinutes", smithyprelude.Integer)
+
+	SliPeriods_query = SliPeriods.AddMember("query", AlertRuleQuery)
+
+	SliPeriods_good = SliPeriods.AddMember("good", SliPeriodCondition)
+
+	SliPeriods_bad = SliPeriods.AddMember("bad", SliPeriodCondition)
+
+	Sli_events = Sli.AddMember("events", SliEvents)
+
+	Sli_periods = Sli.AddMember("periods", SliPeriods)
+
+	SloRollingWindow_days = SloRollingWindow.AddMember("days", smithyprelude.Integer)
+
+	SloCalendarUnit_WEEK = SloCalendarUnit.AddMember("WEEK", smithyprelude.Unit)
+
+	SloCalendarUnit_MONTH = SloCalendarUnit.AddMember("MONTH", smithyprelude.Unit)
+
+	SloWeekDay_MONDAY = SloWeekDay.AddMember("MONDAY", smithyprelude.Unit)
+
+	SloWeekDay_TUESDAY = SloWeekDay.AddMember("TUESDAY", smithyprelude.Unit)
+
+	SloWeekDay_WEDNESDAY = SloWeekDay.AddMember("WEDNESDAY", smithyprelude.Unit)
+
+	SloWeekDay_THURSDAY = SloWeekDay.AddMember("THURSDAY", smithyprelude.Unit)
+
+	SloWeekDay_FRIDAY = SloWeekDay.AddMember("FRIDAY", smithyprelude.Unit)
+
+	SloWeekDay_SATURDAY = SloWeekDay.AddMember("SATURDAY", smithyprelude.Unit)
+
+	SloWeekDay_SUNDAY = SloWeekDay.AddMember("SUNDAY", smithyprelude.Unit)
+
+	SloCalendarWindow_unit = SloCalendarWindow.AddMember("unit", SloCalendarUnit)
+
+	SloCalendarWindow_weekStartDay = SloCalendarWindow.AddMember("weekStartDay", SloWeekDay)
+
+	SloCalendarWindow_timeZone = SloCalendarWindow.AddMember("timeZone", smithyprelude.String)
+
+	SloTimeWindow_rolling = SloTimeWindow.AddMember("rolling", SloRollingWindow)
+
+	SloTimeWindow_calendar = SloTimeWindow.AddMember("calendar", SloCalendarWindow)
+
+	SloObjective_target = SloObjective.AddMember("target", smithyprelude.Double)
+
+	SloObjective_warningBudgetConsumedRatio = SloObjective.AddMember("warningBudgetConsumedRatio", smithyprelude.Double)
+
+	SloObjective_timeWindow = SloObjective.AddMember("timeWindow", SloTimeWindow)
+
+	SloState_OK = SloState.AddMember("OK", smithyprelude.Unit)
+
+	SloState_WARNING = SloState.AddMember("WARNING", smithyprelude.Unit)
+
+	SloState_CRITICAL = SloState.AddMember("CRITICAL", smithyprelude.Unit)
+
+	SloState_NODATA = SloState.AddMember("NODATA", smithyprelude.Unit)
+
+	SloBudgetUnit_EVENTS = SloBudgetUnit.AddMember("EVENTS", smithyprelude.Unit)
+
+	SloBudgetUnit_PERIODS = SloBudgetUnit.AddMember("PERIODS", smithyprelude.Unit)
+
+	SloErrorBudget_unit = SloErrorBudget.AddMember("unit", SloBudgetUnit)
+
+	SloErrorBudget_total = SloErrorBudget.AddMember("total", smithyprelude.Double)
+
+	SloErrorBudget_consumed = SloErrorBudget.AddMember("consumed", smithyprelude.Double)
+
+	SloStateTransitionMeasurement_attainment = SloStateTransitionMeasurement.AddMember("attainment", smithyprelude.Double)
+
+	SloStateTransitionMeasurement_errorBudgetConsumedRatio = SloStateTransitionMeasurement.AddMember("errorBudgetConsumedRatio", smithyprelude.Double)
+
+	SloStateTransitionMeasurement_errorBudget = SloStateTransitionMeasurement.AddMember("errorBudget", SloErrorBudget)
+
+	SloStateInfo_value = SloStateInfo.AddMember("value", SloState)
+
+	SloStateInfo_noDataReason = SloStateInfo.AddMember("noDataReason", _SloNoDataReason)
+
+	SloStateInfo_transitionedAt = SloStateInfo.AddMember("transitionedAt", smithyprelude.Timestamp)
+
+	SloStateInfo_stateTransitionMeasurement = SloStateInfo.AddMember("stateTransitionMeasurement", SloStateTransitionMeasurement)
+
+	OmniSlo_name = OmniSlo.AddMember("name", _SloName)
+
+	OmniSlo_sloId = OmniSlo.AddMember("sloId", _SloId)
+
+	OmniSlo_description = OmniSlo.AddMember("description", _SloDescription)
+
+	OmniSlo_accountId = OmniSlo.AddMember("accountId", _AccountId)
+
+	OmniSlo_spaceId = OmniSlo.AddMember("spaceId", _SpaceId)
+
+	OmniSlo_serviceAttributes = OmniSlo.AddMember("serviceAttributes", SloServiceAttributes)
+
+	OmniSlo_sli = OmniSlo.AddMember("sli", Sli)
+
+	OmniSlo_objective = OmniSlo.AddMember("objective", SloObjective)
+
+	OmniSlo_revision = OmniSlo.AddMember("revision", smithyprelude.Integer)
+
+	OmniSlo_state = OmniSlo.AddMember("state", SloStateInfo)
+
+	OmniSlo_updatedAt = OmniSlo.AddMember("updatedAt", smithyprelude.Timestamp)
+
+	OmniSlo_sloArn = OmniSlo.AddMember("sloArn", _Arn)
+
+	OmniSloSummary_name = OmniSloSummary.AddMember("name", _SloName)
+
+	OmniSloSummary_sloId = OmniSloSummary.AddMember("sloId", _SloId)
+
+	OmniSloSummary_spaceId = OmniSloSummary.AddMember("spaceId", _SpaceId)
+
+	OmniSloSummary_serviceAttributes = OmniSloSummary.AddMember("serviceAttributes", SloServiceAttributes)
+
+	OmniSloSummary_objective = OmniSloSummary.AddMember("objective", SloObjective)
+
+	OmniSloSummary_state = OmniSloSummary.AddMember("state", SloStateInfo)
+
+	OmniSloSummary_updatedAt = OmniSloSummary.AddMember("updatedAt", smithyprelude.Timestamp)
+
+	OmniSloSummary_sloArn = OmniSloSummary.AddMember("sloArn", _Arn)
+
+	_OmniSloSummaryList_member = _OmniSloSummaryList.AddMember("member", OmniSloSummary)
 
 	OrganizationGrantPrincipalType_IDC_USER = OrganizationGrantPrincipalType.AddMember("IDC_USER", smithyprelude.Unit)
 
@@ -4359,6 +8545,8 @@ func init() {
 
 	OrganizationCredentialType_SPACE_OPERATION = OrganizationCredentialType.AddMember("SPACE_OPERATION", smithyprelude.Unit)
 
+	OrganizationCredentialType_PROVISIONING = OrganizationCredentialType.AddMember("PROVISIONING", smithyprelude.Unit)
+
 	OrganizationDomain_domainId = OrganizationDomain.AddMember("domainId", _DomainId)
 
 	OrganizationDomain_domainArn = OrganizationDomain.AddMember("domainArn", _Arn)
@@ -4409,6 +8597,8 @@ func init() {
 
 	_PrincipalSearchResultList_member = _PrincipalSearchResultList.AddMember("member", PrincipalSearchResult)
 
+	ProvisioningRole_arn = ProvisioningRole.AddMember("arn", _Arn)
+
 	QueryStatistics_bytesScanned = QueryStatistics.AddMember("bytesScanned", smithyprelude.Double)
 
 	QueryStatistics_percentComplete = QueryStatistics.AddMember("percentComplete", smithyprelude.Integer)
@@ -4426,6 +8616,24 @@ func init() {
 	QueryStatus_COMPLETE = QueryStatus.AddMember("COMPLETE", smithyprelude.Unit)
 
 	QueryStatus_CANCELLED = QueryStatus.AddMember("CANCELLED", smithyprelude.Unit)
+
+	ReportedRunInfo_producer = ReportedRunInfo.AddMember("producer", ExperimentProducer)
+
+	ReportedRunInfo_rule = ReportedRunInfo.AddMember("rule", ExperimentRule)
+
+	ReportedRunInfo_control = ReportedRunInfo.AddMember("control", ControlSource)
+
+	ReportedRunInfo_evaluators = ReportedRunInfo.AddMember("evaluators", _ExperimentEvaluatorList)
+
+	ReportedRunInfo_target = ReportedRunInfo.AddMember("target", TargetConfig)
+
+	ReportedRunInfo_dataset = ReportedRunInfo.AddMember("dataset", ExperimentRunDataset)
+
+	ReportedRunInfo_metadata = ReportedRunInfo.AddMember("metadata", _RunMetadataMap)
+
+	ReportedRunInfo_description = ReportedRunInfo.AddMember("description", _Description)
+
+	ReportedRunInfo_startedAt = ReportedRunInfo.AddMember("startedAt", smithyprelude.Timestamp)
 
 	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
 
@@ -4453,6 +8661,70 @@ func init() {
 
 	_SessionSummaryList_member = _SessionSummaryList.AddMember("member", SessionSummary)
 
+	_SloNameFilterList_member = _SloNameFilterList.AddMember("member", _SloName)
+
+	_SloStateList_member = _SloStateList.AddMember("member", SloState)
+
+	SloFilterCriteria_namePrefix = SloFilterCriteria.AddMember("namePrefix", _SloName)
+
+	SloFilterCriteria_names = SloFilterCriteria.AddMember("names", _SloNameFilterList)
+
+	SloFilterCriteria_ids = SloFilterCriteria.AddMember("ids", _SloIdFilterList)
+
+	SloFilterCriteria_stateValue = SloFilterCriteria.AddMember("stateValue", _SloStateList)
+
+	SloReportState_value = SloReportState.AddMember("value", SloState)
+
+	SloReportState_noDataReason = SloReportState.AddMember("noDataReason", _SloNoDataReason)
+
+	SloReportState_transitionedAt = SloReportState.AddMember("transitionedAt", smithyprelude.Timestamp)
+
+	SloReportBurnRate_windowMinutes = SloReportBurnRate.AddMember("windowMinutes", smithyprelude.Integer)
+
+	SloReportBurnRate_value = SloReportBurnRate.AddMember("value", smithyprelude.Double)
+
+	SloReportBurnRate_estimatedExhaustionTime = SloReportBurnRate.AddMember("estimatedExhaustionTime", smithyprelude.Timestamp)
+
+	SloReport_sloId = SloReport.AddMember("sloId", _SloId)
+
+	SloReport_state = SloReport.AddMember("state", SloReportState)
+
+	SloReport_measuredAt = SloReport.AddMember("measuredAt", smithyprelude.Timestamp)
+
+	SloReport_attainment = SloReport.AddMember("attainment", smithyprelude.Double)
+
+	SloReport_errorBudgetConsumedRatio = SloReport.AddMember("errorBudgetConsumedRatio", smithyprelude.Double)
+
+	SloReport_burnRate = SloReport.AddMember("burnRate", SloReportBurnRate)
+
+	SloReportBurnRateInput_windowMinutes = SloReportBurnRateInput.AddMember("windowMinutes", smithyprelude.Integer)
+
+	SloReportErrorCode_NOT_FOUND = SloReportErrorCode.AddMember("NOT_FOUND", smithyprelude.Unit)
+
+	SloReportError_sloId = SloReportError.AddMember("sloId", _SloId)
+
+	SloReportError_errorCode = SloReportError.AddMember("errorCode", SloReportErrorCode)
+
+	SloReportError_message = SloReportError.AddMember("message", smithyprelude.String)
+
+	_SloReportErrorList_member = _SloReportErrorList.AddMember("member", SloReportError)
+
+	_SloReportIdList_member = _SloReportIdList.AddMember("member", _SloId)
+
+	_SloReportList_member = _SloReportList.AddMember("member", SloReport)
+
+	SloSortField_NAME = SloSortField.AddMember("NAME", smithyprelude.Unit)
+
+	SloSortField_STATE = SloSortField.AddMember("STATE", smithyprelude.Unit)
+
+	SloSortOrder_ASC = SloSortOrder.AddMember("ASC", smithyprelude.Unit)
+
+	SloSortOrder_DESC = SloSortOrder.AddMember("DESC", smithyprelude.Unit)
+
+	_SourceAccountIdList_member = _SourceAccountIdList.AddMember("member", smithyprelude.String)
+
+	SpaceIdentityCenterConfiguration_region = SpaceIdentityCenterConfiguration.AddMember("region", _RegionName)
+
 	SpaceStatus_ACTIVE = SpaceStatus.AddMember("ACTIVE", smithyprelude.Unit)
 
 	SpaceStatus_SUSPENDED = SpaceStatus.AddMember("SUSPENDED", smithyprelude.Unit)
@@ -4468,6 +8740,8 @@ func init() {
 	Space_domainArn = Space.AddMember("domainArn", _Arn)
 
 	Space_region = Space.AddMember("region", smithyprelude.String)
+
+	Space_identityCenterConfiguration = Space.AddMember("identityCenterConfiguration", SpaceIdentityCenterConfiguration)
 
 	Space_ownerAccountId = Space.AddMember("ownerAccountId", _AccountId)
 
@@ -4490,6 +8764,18 @@ func init() {
 	SpaceCredentialRequestContext_domainId = SpaceCredentialRequestContext.AddMember("domainId", _DomainId)
 
 	SpaceCredentialRequestContext_targetAccountId = SpaceCredentialRequestContext.AddMember("targetAccountId", _AccountId)
+
+	SpaceDataAccessRole_arn = SpaceDataAccessRole.AddMember("arn", _Arn)
+
+	SpaceDataAccessRoleManagedPolicy_MODEL_INFERENCE = SpaceDataAccessRoleManagedPolicy.AddMember("MODEL_INFERENCE", smithyprelude.Unit)
+
+	SpaceDataAccessRoleManagedPolicy_DEVOPS_AGENT = SpaceDataAccessRoleManagedPolicy.AddMember("DEVOPS_AGENT", smithyprelude.Unit)
+
+	SpaceDataAccessRoleManagedPolicy_AWS_INTEGRATION = SpaceDataAccessRoleManagedPolicy.AddMember("AWS_INTEGRATION", smithyprelude.Unit)
+
+	_SpaceDataAccessRoleManagedPolicyList_member = _SpaceDataAccessRoleManagedPolicyList.AddMember("member", SpaceDataAccessRoleManagedPolicy)
+
+	SpaceDataAccessRoleConfiguration_includePolicies = SpaceDataAccessRoleConfiguration.AddMember("includePolicies", _SpaceDataAccessRoleManagedPolicyList)
 
 	SpaceSummary_spaceId = SpaceSummary.AddMember("spaceId", _SpaceId)
 
@@ -4540,6 +8826,22 @@ func init() {
 	ViewSummary_updatedAt = ViewSummary.AddMember("updatedAt", smithyprelude.Timestamp)
 
 	_ViewSummaryList_member = _ViewSummaryList.AddMember("member", ViewSummary)
+
+	BatchGetOmniSloReportInput_spaceId = BatchGetOmniSloReportInput.AddMember("spaceId", _SpaceId)
+
+	BatchGetOmniSloReportInput_sloIds = BatchGetOmniSloReportInput.AddMember("sloIds", _SloReportIdList)
+
+	BatchGetOmniSloReportInput_burnRate = BatchGetOmniSloReportInput.AddMember("burnRate", SloReportBurnRateInput)
+
+	BatchGetOmniSloReportOutput_reports = BatchGetOmniSloReportOutput.AddMember("reports", _SloReportList)
+
+	BatchGetOmniSloReportOutput_errors = BatchGetOmniSloReportOutput.AddMember("errors", _SloReportErrorList)
+
+	CompleteExperimentRunInput_experimentId = CompleteExperimentRunInput.AddMember("experimentId", _ExperimentId)
+
+	CompleteExperimentRunInput_runId = CompleteExperimentRunInput.AddMember("runId", _ExperimentRunId)
+
+	CompleteExperimentRunOutput_run = CompleteExperimentRunOutput.AddMember("run", ExperimentRunDetails)
 
 	CreateAccessGrantInput_domainId = CreateAccessGrantInput.AddMember("domainId", _DomainId)
 
@@ -4633,6 +8935,22 @@ func init() {
 
 	CreateDomainOutput_domain = CreateDomainOutput.AddMember("domain", Domain)
 
+	CreateExperimentInput_clientToken = CreateExperimentInput.AddMember("clientToken", _ClientToken)
+
+	CreateExperimentInput_name = CreateExperimentInput.AddMember("name", _ExperimentName)
+
+	CreateExperimentInput_description = CreateExperimentInput.AddMember("description", _Description)
+
+	CreateExperimentInput_target = CreateExperimentInput.AddMember("target", ExperimentTarget)
+
+	CreateExperimentInput_experimentType = CreateExperimentInput.AddMember("experimentType", ExperimentType)
+
+	CreateExperimentInput_experimentConfig = CreateExperimentInput.AddMember("experimentConfig", ExperimentConfig)
+
+	CreateExperimentInput_tags = CreateExperimentInput.AddMember("tags", _TagMap)
+
+	CreateExperimentOutput_experiment = CreateExperimentOutput.AddMember("experiment", ExperimentDetails)
+
 	CreateIntegrationInput_integrationType = CreateIntegrationInput.AddMember("integrationType", IntegrationType)
 
 	CreateIntegrationInput_name = CreateIntegrationInput.AddMember("name", smithyprelude.String)
@@ -4649,6 +8967,24 @@ func init() {
 
 	CreateIntegrationOutput_integration = CreateIntegrationOutput.AddMember("integration", Integration)
 
+	CreateLookupRequest_name = CreateLookupRequest.AddMember("name", _LookupName)
+
+	CreateLookupRequest_description = CreateLookupRequest.AddMember("description", _LookupDescription)
+
+	CreateLookupRequest_body = CreateLookupRequest.AddMember("body", _LookupBody)
+
+	CreateLookupRequest_queryId = CreateLookupRequest.AddMember("queryId", _LookupQueryId)
+
+	CreateLookupRequest_kmsKeyArn = CreateLookupRequest.AddMember("kmsKeyArn", _KmsKeyArn)
+
+	CreateLookupRequest_tags = CreateLookupRequest.AddMember("tags", _TagMap)
+
+	CreateLookupRequest_clientToken = CreateLookupRequest.AddMember("clientToken", _ClientToken)
+
+	CreateLookupResponse_arn = CreateLookupResponse.AddMember("arn", _Arn)
+
+	CreateLookupResponse_createdAt = CreateLookupResponse.AddMember("createdAt", smithyprelude.Timestamp)
+
 	CreateOmniDashboardInput_spaceId = CreateOmniDashboardInput.AddMember("spaceId", _SpaceId)
 
 	CreateOmniDashboardInput_name = CreateOmniDashboardInput.AddMember("name", smithyprelude.String)
@@ -4663,6 +8999,24 @@ func init() {
 
 	CreateOmniDashboardOutput_omniDashboard = CreateOmniDashboardOutput.AddMember("omniDashboard", OmniDashboard)
 
+	CreateOmniSloInput_spaceId = CreateOmniSloInput.AddMember("spaceId", _SpaceId)
+
+	CreateOmniSloInput_name = CreateOmniSloInput.AddMember("name", _SloName)
+
+	CreateOmniSloInput_description = CreateOmniSloInput.AddMember("description", _SloDescription)
+
+	CreateOmniSloInput_serviceAttributes = CreateOmniSloInput.AddMember("serviceAttributes", SloServiceAttributes)
+
+	CreateOmniSloInput_sli = CreateOmniSloInput.AddMember("sli", Sli)
+
+	CreateOmniSloInput_objective = CreateOmniSloInput.AddMember("objective", SloObjective)
+
+	CreateOmniSloInput_tags = CreateOmniSloInput.AddMember("tags", _TagMap)
+
+	CreateOmniSloInput_clientToken = CreateOmniSloInput.AddMember("clientToken", _ClientToken)
+
+	CreateOmniSloOutput_slo = CreateOmniSloOutput.AddMember("slo", OmniSlo)
+
 	CreateOneTimeDeepLinkCodeInput_domainId = CreateOneTimeDeepLinkCodeInput.AddMember("domainId", _DomainId)
 
 	CreateOneTimeDeepLinkCodeInput_ttlSeconds = CreateOneTimeDeepLinkCodeInput.AddMember("ttlSeconds", smithyprelude.Integer)
@@ -4675,9 +9029,29 @@ func init() {
 
 	CreateOneTimeDeepLinkCodeOutput_expiresAt = CreateOneTimeDeepLinkCodeOutput.AddMember("expiresAt", smithyprelude.Timestamp)
 
+	CreateProvisioningRolesForOrganizationInput_domainId = CreateProvisioningRolesForOrganizationInput.AddMember("domainId", _DomainId)
+
+	CreateProvisioningRolesForOrganizationInput_targetAccountId = CreateProvisioningRolesForOrganizationInput.AddMember("targetAccountId", _AccountId)
+
+	CreateProvisioningRolesForOrganizationInput_spaceDataAccessRoleConfiguration = CreateProvisioningRolesForOrganizationInput.AddMember("spaceDataAccessRoleConfiguration", SpaceDataAccessRoleConfiguration)
+
+	CreateProvisioningRolesForOrganizationInput_agentCoreEvaluationRoleConfiguration = CreateProvisioningRolesForOrganizationInput.AddMember("agentCoreEvaluationRoleConfiguration", AgentCoreEvaluationRoleConfiguration)
+
+	CreateProvisioningRolesForOrganizationInput_clientToken = CreateProvisioningRolesForOrganizationInput.AddMember("clientToken", _ClientToken)
+
+	CreateProvisioningRolesForOrganizationOutput_provisioningRole = CreateProvisioningRolesForOrganizationOutput.AddMember("provisioningRole", ProvisioningRole)
+
+	CreateProvisioningRolesForOrganizationOutput_spaceDataAccessRole = CreateProvisioningRolesForOrganizationOutput.AddMember("spaceDataAccessRole", SpaceDataAccessRole)
+
+	CreateProvisioningRolesForOrganizationOutput_datasetIntegrationRole = CreateProvisioningRolesForOrganizationOutput.AddMember("datasetIntegrationRole", DatasetIntegrationRole)
+
+	CreateProvisioningRolesForOrganizationOutput_agentCoreEvaluationRole = CreateProvisioningRolesForOrganizationOutput.AddMember("agentCoreEvaluationRole", AgentCoreEvaluationRole)
+
 	CreateSpaceInput_name = CreateSpaceInput.AddMember("name", smithyprelude.String)
 
 	CreateSpaceInput_domainId = CreateSpaceInput.AddMember("domainId", _DomainId)
+
+	CreateSpaceInput_identityCenterConfiguration = CreateSpaceInput.AddMember("identityCenterConfiguration", SpaceIdentityCenterConfiguration)
 
 	CreateSpaceInput_dataAccessRoleArn = CreateSpaceInput.AddMember("dataAccessRoleArn", _Arn)
 
@@ -4731,11 +9105,25 @@ func init() {
 
 	DeleteDomainInput_domainId = DeleteDomainInput.AddMember("domainId", _DomainId)
 
+	DeleteExperimentInput_experimentId = DeleteExperimentInput.AddMember("experimentId", _ExperimentId)
+
+	DeleteExperimentRunInput_experimentId = DeleteExperimentRunInput.AddMember("experimentId", _ExperimentId)
+
+	DeleteExperimentRunInput_runId = DeleteExperimentRunInput.AddMember("runId", _ExperimentRunId)
+
 	DeleteIntegrationInput_identifier = DeleteIntegrationInput.AddMember("identifier", IntegrationIdentifier)
+
+	DeleteLookupRequest_identifier = DeleteLookupRequest.AddMember("identifier", _LookupIdentifier)
 
 	DeleteOmniDashboardInput_spaceId = DeleteOmniDashboardInput.AddMember("spaceId", _SpaceId)
 
 	DeleteOmniDashboardInput_dashboardId = DeleteOmniDashboardInput.AddMember("dashboardId", _DashboardId)
+
+	DeleteOmniSloInput_spaceId = DeleteOmniSloInput.AddMember("spaceId", _SpaceId)
+
+	DeleteOmniSloInput_sloId = DeleteOmniSloInput.AddMember("sloId", _SloId)
+
+	DeleteOmniSloInput_force = DeleteOmniSloInput.AddMember("force", smithyprelude.Boolean)
 
 	DeleteSpaceInput_spaceId = DeleteSpaceInput.AddMember("spaceId", _SpaceId)
 
@@ -4791,11 +9179,23 @@ func init() {
 
 	GetDomainOutput_domain = GetDomainOutput.AddMember("domain", Domain)
 
+	GetExperimentInput_experimentId = GetExperimentInput.AddMember("experimentId", _ExperimentId)
+
+	GetExperimentOutput_experiment = GetExperimentOutput.AddMember("experiment", ExperimentDetails)
+
+	GetExperimentRunInput_experimentId = GetExperimentRunInput.AddMember("experimentId", _ExperimentId)
+
+	GetExperimentRunInput_runId = GetExperimentRunInput.AddMember("runId", _ExperimentRunId)
+
+	GetExperimentRunOutput_run = GetExperimentRunOutput.AddMember("run", ExperimentRunDetails)
+
 	GetIntegrationInput_identifier = GetIntegrationInput.AddMember("identifier", IntegrationIdentifier)
 
 	GetIntegrationOutput_integration = GetIntegrationOutput.AddMember("integration", Integration)
 
 	GetIntelligenceConfigurationOutput_accountId = GetIntelligenceConfigurationOutput.AddMember("accountId", _AccountId)
+
+	GetIntelligenceConfigurationOutput_intelligenceEnabled = GetIntelligenceConfigurationOutput.AddMember("intelligenceEnabled", smithyprelude.Boolean)
 
 	GetIntelligenceConfigurationOutput_kmsKeyArn = GetIntelligenceConfigurationOutput.AddMember("kmsKeyArn", _IntelligenceKmsKeyArn)
 
@@ -4803,11 +9203,45 @@ func init() {
 
 	GetIntelligenceConfigurationOutput_createdAt = GetIntelligenceConfigurationOutput.AddMember("createdAt", smithyprelude.Timestamp)
 
+	GetIntelligenceConfigurationOutput_notificationTargets = GetIntelligenceConfigurationOutput.AddMember("notificationTargets", _IntelligenceNotificationTargetList)
+
+	GetIntelligenceConfigurationOutput_autoInvestigations = GetIntelligenceConfigurationOutput.AddMember("autoInvestigations", _AutoInvestigationEntryList)
+
+	GetLookupDataRequest_identifier = GetLookupDataRequest.AddMember("identifier", _LookupIdentifier)
+
+	GetLookupDataResponse_rows = GetLookupDataResponse.AddMember("rows", _LookupBody)
+
+	GetLookupRequest_identifier = GetLookupRequest.AddMember("identifier", _LookupIdentifier)
+
+	GetLookupResponse_name = GetLookupResponse.AddMember("name", _LookupName)
+
+	GetLookupResponse_arn = GetLookupResponse.AddMember("arn", _Arn)
+
+	GetLookupResponse_description = GetLookupResponse.AddMember("description", _LookupDescription)
+
+	GetLookupResponse_columns = GetLookupResponse.AddMember("columns", _LookupColumnList)
+
+	GetLookupResponse_rowCount = GetLookupResponse.AddMember("rowCount", smithyprelude.Long)
+
+	GetLookupResponse_sizeBytes = GetLookupResponse.AddMember("sizeBytes", smithyprelude.Long)
+
+	GetLookupResponse_kmsKeyArn = GetLookupResponse.AddMember("kmsKeyArn", _KmsKeyArn)
+
+	GetLookupResponse_createdAt = GetLookupResponse.AddMember("createdAt", smithyprelude.Timestamp)
+
+	GetLookupResponse_updatedAt = GetLookupResponse.AddMember("updatedAt", smithyprelude.Timestamp)
+
 	GetOmniDashboardInput_spaceId = GetOmniDashboardInput.AddMember("spaceId", _SpaceId)
 
 	GetOmniDashboardInput_dashboardId = GetOmniDashboardInput.AddMember("dashboardId", _DashboardId)
 
 	GetOmniDashboardOutput_omniDashboard = GetOmniDashboardOutput.AddMember("omniDashboard", OmniDashboard)
+
+	GetOmniSloInput_spaceId = GetOmniSloInput.AddMember("spaceId", _SpaceId)
+
+	GetOmniSloInput_sloId = GetOmniSloInput.AddMember("sloId", _SloId)
+
+	GetOmniSloOutput_slo = GetOmniSloOutput.AddMember("slo", OmniSlo)
 
 	GetSpaceCredentialsForOrganizationInput_context = GetSpaceCredentialsForOrganizationInput.AddMember("context", SpaceCredentialRequestContext)
 
@@ -4903,6 +9337,26 @@ func init() {
 
 	ListAlertsOutput_nextToken = ListAlertsOutput.AddMember("nextToken", _NextToken)
 
+	ListAnomaliesInput_timeRange = ListAnomaliesInput.AddMember("timeRange", IntelligenceTimeRange)
+
+	ListAnomaliesInput_services = ListAnomaliesInput.AddMember("services", _IntelligenceServiceNameList)
+
+	ListAnomaliesInput_signalTypes = ListAnomaliesInput.AddMember("signalTypes", _AnomalySignalTypeList)
+
+	ListAnomaliesInput_maxResults = ListAnomaliesInput.AddMember("maxResults", smithyprelude.Integer)
+
+	ListAnomaliesInput_nextToken = ListAnomaliesInput.AddMember("nextToken", _PaginationToken)
+
+	ListAnomaliesInput_severity = ListAnomaliesInput.AddMember("severity", Severity)
+
+	ListAnomaliesInput_sourceAccountId = ListAnomaliesInput.AddMember("sourceAccountId", _SourceAccountIdList)
+
+	ListAnomaliesInput_anomalyIds = ListAnomaliesInput.AddMember("anomalyIds", _AnomalyIdList)
+
+	ListAnomaliesOutput_items = ListAnomaliesOutput.AddMember("items", _AnomalyList)
+
+	ListAnomaliesOutput_nextToken = ListAnomaliesOutput.AddMember("nextToken", _PaginationToken)
+
 	ListDomainAccessGrantsForOrganizationInput_domainId = ListDomainAccessGrantsForOrganizationInput.AddMember("domainId", _DomainId)
 
 	ListDomainAccessGrantsForOrganizationInput_principalId = ListDomainAccessGrantsForOrganizationInput.AddMember("principalId", _PrincipalId)
@@ -4927,6 +9381,32 @@ func init() {
 
 	ListDomainsOutput_nextToken = ListDomainsOutput.AddMember("nextToken", _NextToken)
 
+	ListExperimentRunsInput_experimentId = ListExperimentRunsInput.AddMember("experimentId", _ExperimentId)
+
+	ListExperimentRunsInput_maxResults = ListExperimentRunsInput.AddMember("maxResults", smithyprelude.Integer)
+
+	ListExperimentRunsInput_nextToken = ListExperimentRunsInput.AddMember("nextToken", _NextToken)
+
+	ListExperimentRunsOutput_items = ListExperimentRunsOutput.AddMember("items", _ExperimentRunSummaryList)
+
+	ListExperimentRunsOutput_nextToken = ListExperimentRunsOutput.AddMember("nextToken", _NextToken)
+
+	ListExperimentsInput_maxResults = ListExperimentsInput.AddMember("maxResults", smithyprelude.Integer)
+
+	ListExperimentsInput_nextToken = ListExperimentsInput.AddMember("nextToken", _NextToken)
+
+	ListExperimentsInput_experimentType = ListExperimentsInput.AddMember("experimentType", ExperimentType)
+
+	ListExperimentsInput_targetServiceName = ListExperimentsInput.AddMember("targetServiceName", smithyprelude.String)
+
+	ListExperimentsInput_createdAfter = ListExperimentsInput.AddMember("createdAfter", smithyprelude.Timestamp)
+
+	ListExperimentsInput_createdBefore = ListExperimentsInput.AddMember("createdBefore", smithyprelude.Timestamp)
+
+	ListExperimentsOutput_items = ListExperimentsOutput.AddMember("items", _ExperimentSummaryList)
+
+	ListExperimentsOutput_nextToken = ListExperimentsOutput.AddMember("nextToken", _NextToken)
+
 	ListIntegrationsInput_integrationType = ListIntegrationsInput.AddMember("integrationType", IntegrationType)
 
 	ListIntegrationsInput_status = ListIntegrationsInput.AddMember("status", IntegrationStatus)
@@ -4941,6 +9421,26 @@ func init() {
 
 	ListIntegrationsOutput_nextToken = ListIntegrationsOutput.AddMember("nextToken", smithyprelude.String)
 
+	ListLookupsRequest_maxResults = ListLookupsRequest.AddMember("maxResults", smithyprelude.Integer)
+
+	ListLookupsRequest_nextToken = ListLookupsRequest.AddMember("nextToken", smithyprelude.String)
+
+	ListLookupsResponse_items = ListLookupsResponse.AddMember("items", _LookupSummaryList)
+
+	ListLookupsResponse_nextToken = ListLookupsResponse.AddMember("nextToken", smithyprelude.String)
+
+	ListObservationsInput_filters = ListObservationsInput.AddMember("filters", ObservationFilters)
+
+	ListObservationsInput_maxResults = ListObservationsInput.AddMember("maxResults", smithyprelude.Integer)
+
+	ListObservationsInput_nextToken = ListObservationsInput.AddMember("nextToken", _PaginationToken)
+
+	ListObservationsInput_observationIds = ListObservationsInput.AddMember("observationIds", _ObservationIdList)
+
+	ListObservationsOutput_items = ListObservationsOutput.AddMember("items", _ObservationList)
+
+	ListObservationsOutput_nextToken = ListObservationsOutput.AddMember("nextToken", _PaginationToken)
+
 	ListOmniDashboardsInput_spaceId = ListOmniDashboardsInput.AddMember("spaceId", _SpaceId)
 
 	ListOmniDashboardsInput_namePrefix = ListOmniDashboardsInput.AddMember("namePrefix", smithyprelude.String)
@@ -4952,6 +9452,22 @@ func init() {
 	ListOmniDashboardsOutput_items = ListOmniDashboardsOutput.AddMember("items", _OmniDashboardSummaryList)
 
 	ListOmniDashboardsOutput_nextToken = ListOmniDashboardsOutput.AddMember("nextToken", _NextToken)
+
+	ListOmniSlosInput_spaceId = ListOmniSlosInput.AddMember("spaceId", _SpaceId)
+
+	ListOmniSlosInput_filterCriteria = ListOmniSlosInput.AddMember("filterCriteria", SloFilterCriteria)
+
+	ListOmniSlosInput_sortBy = ListOmniSlosInput.AddMember("sortBy", SloSortField)
+
+	ListOmniSlosInput_sortOrder = ListOmniSlosInput.AddMember("sortOrder", SloSortOrder)
+
+	ListOmniSlosInput_nextToken = ListOmniSlosInput.AddMember("nextToken", _NextToken)
+
+	ListOmniSlosInput_maxResults = ListOmniSlosInput.AddMember("maxResults", smithyprelude.Integer)
+
+	ListOmniSlosOutput_items = ListOmniSlosOutput.AddMember("items", _OmniSloSummaryList)
+
+	ListOmniSlosOutput_nextToken = ListOmniSlosOutput.AddMember("nextToken", _NextToken)
 
 	ListSpacesForOrganizationInput_nextToken = ListSpacesForOrganizationInput.AddMember("nextToken", _NextToken)
 
@@ -5003,19 +9519,49 @@ func init() {
 
 	ListViewsResponse_nextToken = ListViewsResponse.AddMember("nextToken", smithyprelude.String)
 
+	PutExperimentRunResultsInput_experimentId = PutExperimentRunResultsInput.AddMember("experimentId", _ExperimentId)
+
+	PutExperimentRunResultsInput_runId = PutExperimentRunResultsInput.AddMember("runId", _ExperimentRunId)
+
+	PutExperimentRunResultsInput_clientToken = PutExperimentRunResultsInput.AddMember("clientToken", _ClientToken)
+
+	PutExperimentRunResultsInput_run = PutExperimentRunResultsInput.AddMember("run", ReportedRunInfo)
+
+	PutExperimentRunResultsInput_results = PutExperimentRunResultsInput.AddMember("results", _ExperimentCaseResultList)
+
+	PutExperimentRunResultsOutput_experimentId = PutExperimentRunResultsOutput.AddMember("experimentId", _ExperimentId)
+
+	PutExperimentRunResultsOutput_runId = PutExperimentRunResultsOutput.AddMember("runId", _ExperimentRunId)
+
+	PutExperimentRunResultsOutput_caseWrites = PutExperimentRunResultsOutput.AddMember("caseWrites", _CaseWriteResultList)
+
+	PutExperimentRunResultsOutput_runCreated = PutExperimentRunResultsOutput.AddMember("runCreated", smithyprelude.Boolean)
+
+	PutIntelligenceConfigurationInput_intelligenceEnabled = PutIntelligenceConfigurationInput.AddMember("intelligenceEnabled", smithyprelude.Boolean)
+
 	PutIntelligenceConfigurationInput_kmsKeyArn = PutIntelligenceConfigurationInput.AddMember("kmsKeyArn", _IntelligenceKmsKeyArn)
 
 	PutIntelligenceConfigurationInput_removeKmsKey = PutIntelligenceConfigurationInput.AddMember("removeKmsKey", smithyprelude.Boolean)
 
 	PutIntelligenceConfigurationInput_clientToken = PutIntelligenceConfigurationInput.AddMember("clientToken", _ClientToken)
 
+	PutIntelligenceConfigurationInput_notificationTargets = PutIntelligenceConfigurationInput.AddMember("notificationTargets", _IntelligenceNotificationTargetList)
+
+	PutIntelligenceConfigurationInput_autoInvestigations = PutIntelligenceConfigurationInput.AddMember("autoInvestigations", _AutoInvestigationEntryList)
+
 	PutIntelligenceConfigurationOutput_accountId = PutIntelligenceConfigurationOutput.AddMember("accountId", _AccountId)
+
+	PutIntelligenceConfigurationOutput_intelligenceEnabled = PutIntelligenceConfigurationOutput.AddMember("intelligenceEnabled", smithyprelude.Boolean)
 
 	PutIntelligenceConfigurationOutput_kmsKeyArn = PutIntelligenceConfigurationOutput.AddMember("kmsKeyArn", _IntelligenceKmsKeyArn)
 
 	PutIntelligenceConfigurationOutput_updatedAt = PutIntelligenceConfigurationOutput.AddMember("updatedAt", smithyprelude.Timestamp)
 
 	PutIntelligenceConfigurationOutput_createdAt = PutIntelligenceConfigurationOutput.AddMember("createdAt", smithyprelude.Timestamp)
+
+	PutIntelligenceConfigurationOutput_notificationTargets = PutIntelligenceConfigurationOutput.AddMember("notificationTargets", _IntelligenceNotificationTargetList)
+
+	PutIntelligenceConfigurationOutput_autoInvestigations = PutIntelligenceConfigurationOutput.AddMember("autoInvestigations", _AutoInvestigationEntryList)
 
 	SearchPrincipalsInput_domainId = SearchPrincipalsInput.AddMember("domainId", _DomainId)
 
@@ -5029,6 +9575,26 @@ func init() {
 
 	SearchPrincipalsOutput_nextToken = SearchPrincipalsOutput.AddMember("nextToken", _SearchPrincipalsNextToken)
 
+	StartExperimentRunInput_experimentId = StartExperimentRunInput.AddMember("experimentId", _ExperimentId)
+
+	StartExperimentRunInput_clientToken = StartExperimentRunInput.AddMember("clientToken", _ClientToken)
+
+	StartExperimentRunInput_rule = StartExperimentRunInput.AddMember("rule", ExperimentRule)
+
+	StartExperimentRunInput_evaluators = StartExperimentRunInput.AddMember("evaluators", _ExperimentEvaluatorList)
+
+	StartExperimentRunInput_target = StartExperimentRunInput.AddMember("target", TargetConfig)
+
+	StartExperimentRunInput_dataset = StartExperimentRunInput.AddMember("dataset", ExperimentRunDataset)
+
+	StartExperimentRunInput_control = StartExperimentRunInput.AddMember("control", ControlSource)
+
+	StartExperimentRunInput_metadata = StartExperimentRunInput.AddMember("metadata", _RunMetadataMap)
+
+	StartExperimentRunInput_description = StartExperimentRunInput.AddMember("description", _Description)
+
+	StartExperimentRunOutput_run = StartExperimentRunOutput.AddMember("run", ExperimentRunDetails)
+
 	StartTelemetryQueryRequest_queryString = StartTelemetryQueryRequest.AddMember("queryString", smithyprelude.String)
 
 	StartTelemetryQueryRequest_sessionId = StartTelemetryQueryRequest.AddMember("sessionId", smithyprelude.String)
@@ -5041,9 +9607,19 @@ func init() {
 
 	StartTelemetryQuerySessionResponse_sessionId = StartTelemetryQuerySessionResponse.AddMember("sessionId", smithyprelude.String)
 
+	StopExperimentRunInput_experimentId = StopExperimentRunInput.AddMember("experimentId", _ExperimentId)
+
+	StopExperimentRunInput_runId = StopExperimentRunInput.AddMember("runId", _ExperimentRunId)
+
+	StopExperimentRunInput_detail = StopExperimentRunInput.AddMember("detail", _DetailText)
+
+	StopExperimentRunOutput_run = StopExperimentRunOutput.AddMember("run", ExperimentRunDetails)
+
 	StopTelemetryQueryRequest_queryId = StopTelemetryQueryRequest.AddMember("queryId", smithyprelude.String)
 
 	StopTelemetryQuerySessionRequest_sessionId = StopTelemetryQuerySessionRequest.AddMember("sessionId", smithyprelude.String)
+
+	SubmitFeedbackInput_text = SubmitFeedbackInput.AddMember("text", _FeedbackText)
 
 	UpdateAccessProfileInput_spaceId = UpdateAccessProfileInput.AddMember("spaceId", _SpaceId)
 
@@ -5091,6 +9667,18 @@ func init() {
 
 	UpdateDomainOutput_domain = UpdateDomainOutput.AddMember("domain", Domain)
 
+	UpdateExperimentInput_experimentId = UpdateExperimentInput.AddMember("experimentId", _ExperimentId)
+
+	UpdateExperimentInput_name = UpdateExperimentInput.AddMember("name", _ExperimentName)
+
+	UpdateExperimentInput_description = UpdateExperimentInput.AddMember("description", _Description)
+
+	UpdateExperimentInput_experimentConfig = UpdateExperimentInput.AddMember("experimentConfig", ExperimentConfig)
+
+	UpdateExperimentInput_baselineRunId = UpdateExperimentInput.AddMember("baselineRunId", _ExperimentRunIdOrEmpty)
+
+	UpdateExperimentOutput_experiment = UpdateExperimentOutput.AddMember("experiment", ExperimentDetails)
+
 	UpdateIntegrationInput_identifier = UpdateIntegrationInput.AddMember("identifier", IntegrationIdentifier)
 
 	UpdateIntegrationInput_credential = UpdateIntegrationInput.AddMember("credential", IntegrationCredential)
@@ -5100,6 +9688,20 @@ func init() {
 	UpdateIntegrationInput_roleArn = UpdateIntegrationInput.AddMember("roleArn", smithyprelude.String)
 
 	UpdateIntegrationOutput_integration = UpdateIntegrationOutput.AddMember("integration", Integration)
+
+	UpdateLookupRequest_identifier = UpdateLookupRequest.AddMember("identifier", _LookupIdentifier)
+
+	UpdateLookupRequest_description = UpdateLookupRequest.AddMember("description", _LookupDescription)
+
+	UpdateLookupRequest_body = UpdateLookupRequest.AddMember("body", _LookupBody)
+
+	UpdateLookupRequest_queryId = UpdateLookupRequest.AddMember("queryId", _LookupQueryId)
+
+	UpdateLookupRequest_kmsKeyArn = UpdateLookupRequest.AddMember("kmsKeyArn", _KmsKeyArn)
+
+	UpdateLookupResponse_arn = UpdateLookupResponse.AddMember("arn", _Arn)
+
+	UpdateLookupResponse_updatedAt = UpdateLookupResponse.AddMember("updatedAt", smithyprelude.Timestamp)
 
 	UpdateOmniDashboardInput_spaceId = UpdateOmniDashboardInput.AddMember("spaceId", _SpaceId)
 
@@ -5113,7 +9715,23 @@ func init() {
 
 	UpdateOmniDashboardOutput_omniDashboard = UpdateOmniDashboardOutput.AddMember("omniDashboard", OmniDashboard)
 
+	UpdateOmniSloInput_spaceId = UpdateOmniSloInput.AddMember("spaceId", _SpaceId)
+
+	UpdateOmniSloInput_sloId = UpdateOmniSloInput.AddMember("sloId", _SloId)
+
+	UpdateOmniSloInput_name = UpdateOmniSloInput.AddMember("name", _SloName)
+
+	UpdateOmniSloInput_description = UpdateOmniSloInput.AddMember("description", _SloDescription)
+
+	UpdateOmniSloInput_serviceAttributes = UpdateOmniSloInput.AddMember("serviceAttributes", SloServiceAttributes)
+
+	UpdateOmniSloInput_sli = UpdateOmniSloInput.AddMember("sli", Sli)
+
+	UpdateOmniSloInput_objective = UpdateOmniSloInput.AddMember("objective", SloObjective)
+
 	UpdateSpaceInput_spaceId = UpdateSpaceInput.AddMember("spaceId", _SpaceId)
+
+	UpdateSpaceInput_identityCenterConfiguration = UpdateSpaceInput.AddMember("identityCenterConfiguration", SpaceIdentityCenterConfiguration)
 
 	UpdateSpaceInput_name = UpdateSpaceInput.AddMember("name", smithyprelude.String)
 

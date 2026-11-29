@@ -1,0 +1,8 @@
+{
+    "id": "ad4ee839-1609-4978-9fb6-753baf7717d3",
+    "type": "feature",
+    "description": "Amazon EFS file systems supports mounting from outside your virtual private cloud (VPC).",
+    "modules": [
+        "service/efs"
+    ]
+}

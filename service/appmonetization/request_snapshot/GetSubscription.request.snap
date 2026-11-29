@@ -1,0 +1,3 @@
+GET /apps/__AppId__/subscriptions/__UserId__?scope=sandbox
+
+

@@ -1072,7 +1072,7 @@ var ValidationException_message *smithy.Schema
 var VirtualCluster = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.emrcontainers",
 	Name:      "VirtualCluster",
-}, smithy.ShapeTypeStructure, 11)
+}, smithy.ShapeTypeStructure, 13)
 var VirtualCluster_id *smithy.Schema
 
 var VirtualCluster_name *smithy.Schema
@@ -1095,6 +1095,10 @@ var VirtualCluster_schedulerConfiguration *smithy.Schema
 
 var VirtualCluster_schedulerStatus *smithy.Schema
 
+var VirtualCluster_stateDetails *smithy.Schema
+
+var VirtualCluster_failureReason *smithy.Schema
+
 var _VirtualClusterArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.emrcontainers",
 	Name:      "VirtualClusterArn",
@@ -1109,7 +1113,7 @@ var _VirtualClusters_member *smithy.Schema
 var VirtualClusterState = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.emrcontainers",
 	Name:      "VirtualClusterState",
-}, smithy.ShapeTypeEnum, 4)
+}, smithy.ShapeTypeEnum, 7)
 var VirtualClusterState_RUNNING *smithy.Schema
 
 var VirtualClusterState_TERMINATING *smithy.Schema
@@ -1117,6 +1121,12 @@ var VirtualClusterState_TERMINATING *smithy.Schema
 var VirtualClusterState_TERMINATED *smithy.Schema
 
 var VirtualClusterState_ARRESTED *smithy.Schema
+
+var VirtualClusterState_SUBMITTED *smithy.Schema
+
+var VirtualClusterState_BOOTSTRAPPING *smithy.Schema
+
+var VirtualClusterState_TERMINATED_WITH_ERRORS *smithy.Schema
 
 var _VirtualClusterStates = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.emrcontainers",
@@ -1979,6 +1989,12 @@ func init() {
 
 	VirtualClusterState_ARRESTED = VirtualClusterState.AddMember("ARRESTED", smithyprelude.Unit)
 
+	VirtualClusterState_SUBMITTED = VirtualClusterState.AddMember("SUBMITTED", smithyprelude.Unit)
+
+	VirtualClusterState_BOOTSTRAPPING = VirtualClusterState.AddMember("BOOTSTRAPPING", smithyprelude.Unit)
+
+	VirtualClusterState_TERMINATED_WITH_ERRORS = VirtualClusterState.AddMember("TERMINATED_WITH_ERRORS", smithyprelude.Unit)
+
 	VirtualCluster_id = VirtualCluster.AddMember("id", _ResourceIdString)
 
 	VirtualCluster_name = VirtualCluster.AddMember("name", _ResourceNameString)
@@ -2000,6 +2016,10 @@ func init() {
 	VirtualCluster_schedulerConfiguration = VirtualCluster.AddMember("schedulerConfiguration", SchedulerConfiguration)
 
 	VirtualCluster_schedulerStatus = VirtualCluster.AddMember("schedulerStatus", SchedulerStatus)
+
+	VirtualCluster_stateDetails = VirtualCluster.AddMember("stateDetails", _String256)
+
+	VirtualCluster_failureReason = VirtualCluster.AddMember("failureReason", FailureReason)
 
 	_VirtualClusters_member = _VirtualClusters.AddMember("member", VirtualCluster)
 

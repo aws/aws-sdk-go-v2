@@ -124,7 +124,22 @@ func (*defaultAuthSchemeResolver) ResolveAuthSchemes(ctx context.Context, params
 	return serviceAuthOptions(params), nil
 }
 
-var operationAuthOptions = map[string]func(*AuthResolverParameters) []*smithyauth.Option{}
+var operationAuthOptions = map[string]func(*AuthResolverParameters) []*smithyauth.Option{
+	"PutRows": func(params *AuthResolverParameters) []*smithyauth.Option {
+		return []*smithyauth.Option{
+			{
+				SchemeID: smithyauth.SchemeIDSigV4,
+				SignerProperties: func() smithy.Properties {
+					var props smithy.Properties
+					smithyhttp.SetSigV4SigningName(&props, "s3tables")
+					smithyhttp.SetSigV4SigningRegion(&props, params.Region)
+					smithyhttp.SetIsUnsignedPayload(&props, true)
+					return props
+				}(),
+			},
+		}
+	},
+}
 
 func serviceAuthOptions(params *AuthResolverParameters) []*smithyauth.Option {
 	return []*smithyauth.Option{

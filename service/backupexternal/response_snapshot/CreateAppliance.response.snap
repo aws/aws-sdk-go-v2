@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"ActivationToken":"__ActivationToken__","ActivationTokenExpiresAt":946684800,"ApplianceArn":"__ApplianceArn__","AwsOvaImageRootCertificateDownloadUrl":"__AwsOvaImageRootCertificateDownloadUrl__","CreatedAt":946684800,"Image":"__Image__"}

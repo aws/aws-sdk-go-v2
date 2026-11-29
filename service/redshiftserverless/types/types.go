@@ -72,14 +72,15 @@ func (v *Association) Deserialize(d smithy.ShapeDeserializer) error {
 type ConfigParameter struct {
 
 	// The key of the parameter. The options are auto_mv , datestyle ,
-	// enable_case_sensitive_identifier , enable_user_activity_logging , query_group ,
-	// search_path , require_ssl , use_fips_ssl , and either wlm_json_configuration or
-	// query monitoring metrics that let you define performance boundaries. You can
-	// either specify individual query monitoring metrics (such as max_scan_row_count ,
-	// max_query_execution_time ) or use wlm_json_configuration to define query queues
-	// with rules, but not both. If you're using wlm_json_configuration , the maximum
-	// size of parameterValue is 8000 characters. For more information about query
-	// monitoring rules and available metrics, see [Query monitoring metrics for Amazon Redshift Serverless].
+	// enable_case_sensitive_identifier , enable_large_strings_opt_in ,
+	// enable_user_activity_logging , query_group , search_path , require_ssl ,
+	// use_fips_ssl , and either wlm_json_configuration or query monitoring metrics
+	// that let you define performance boundaries. You can either specify individual
+	// query monitoring metrics (such as max_scan_row_count , max_query_execution_time
+	// ) or use wlm_json_configuration to define query queues with rules, but not
+	// both. If you're using wlm_json_configuration , the maximum size of
+	// parameterValue is 8000 characters. For more information about query monitoring
+	// rules and available metrics, see [Query monitoring metrics for Amazon Redshift Serverless].
 	//
 	// [Query monitoring metrics for Amazon Redshift Serverless]: https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless
 	ParameterKey *string
@@ -350,6 +351,120 @@ func (v *EndpointAccess) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The identity configuration of a namespace.
+type IdentityConfiguration struct {
+
+	// The identity federation setting for the namespace, which controls how a TIP for
+	// IAM federated user's login is handled.
+	IdentityFederation *IdentityFederationSetting
+
+	// The system roles federation setting for the namespace, which controls the
+	// Amazon Redshift system-defined roles that an identity provider (IdP) group can
+	// grant.
+	SystemRolesFederation *SystemRolesFederationSetting
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdentityConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdentityConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdentityConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IdentityFederation != nil {
+		s.WriteStruct(schemas.IdentityConfiguration_identityFederation)
+		v.IdentityFederation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SystemRolesFederation != nil {
+		s.WriteStruct(schemas.IdentityConfiguration_systemRolesFederation)
+		v.SystemRolesFederation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *IdentityConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdentityConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdentityConfiguration_identityFederation:
+			v.IdentityFederation = &IdentityFederationSetting{}
+			return v.IdentityFederation.Deserialize(d)
+		case schemas.IdentityConfiguration_systemRolesFederation:
+			v.SystemRolesFederation = &SystemRolesFederationSetting{}
+			return v.SystemRolesFederation.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The identity federation setting for a namespace, which controls how a TIP for
+// IAM federated user's login is handled, and whether it is inherited from the
+// account.
+type IdentityFederationSetting struct {
+
+	// Whether the identity federation mode is inherited from the account. If false ,
+	// the account-level mode is overridden for this namespace.
+	Inherited *bool
+
+	// The identity federation mode for the namespace, which determines how a TIP for
+	// IAM federated user's login is handled.
+	//
+	// Valid values are:
+	//
+	//   - DEFAULT – Preserves existing IAM role-based access and records the IAM
+	//   federated user's subject in [STL_CONNECTION_LOG]. If the IAM role has no database user, the
+	//   federated user logs in as the database user with the same name, which is created
+	//   if it doesn't exist. The login fails if that database user exists but is not
+	//   enabled for federation. Does not associate IdP groups with database roles.
+	//
+	//   - FEDERATED – Logs the IAM federated user in as the database user with the
+	//   same name, or creates that user if none exists. Does not associate IdP groups
+	//   with database roles.
+	//
+	//   - FEDERATED_WITH_GROUPS – Everything in FEDERATED . In addition, associates
+	//   each IdP group with the existing database role with the same name. Associates a
+	//   group with a system-defined role only if the system roles federation setting
+	//   allows it.
+	//
+	// [STL_CONNECTION_LOG]: https://docs.aws.amazon.com/redshift/latest/dg/r_STL_CONNECTION_LOG.html
+	Mode IdentityFederationMode
+
+	noSmithyDocumentSerde
+}
+
+func (v *IdentityFederationSetting) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IdentityFederationSetting)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IdentityFederationSetting) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Inherited != nil {
+		s.WriteBool(schemas.IdentityFederationSetting_inherited, *v.Inherited)
+	}
+	if v.Mode != "" {
+		s.WriteString(schemas.IdentityFederationSetting_mode, string(v.Mode))
+	}
+}
+func (v *IdentityFederationSetting) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IdentityFederationSetting, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IdentityFederationSetting_inherited:
+			v.Inherited = new(bool)
+			return d.ReadBool(schemas.IdentityFederationSetting_inherited, v.Inherited)
+		case schemas.IdentityFederationSetting_mode:
+			var ev string
+			if err := d.ReadString(schemas.IdentityFederationSetting_mode, &ev); err != nil {
+				return err
+			}
+			v.Mode = IdentityFederationMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A collection of Amazon Redshift compute resources managed by Glue.
 type ManagedWorkgroupListItem struct {
 
@@ -454,6 +569,9 @@ type Namespace struct {
 	// A list of IAM roles to associate with the namespace.
 	IamRoles []string
 
+	// The identity configuration of the namespace.
+	IdentityConfiguration *IdentityConfiguration
+
 	// The ID of the Amazon Web Services Key Management Service key used to encrypt
 	// your data.
 	KmsKeyId *string
@@ -521,6 +639,11 @@ func (v *Namespace) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IamRoles != nil {
 		serializeIamRoleArnList(s, schemas.Namespace_iamRoles, v.IamRoles)
 	}
+	if v.IdentityConfiguration != nil {
+		s.WriteStruct(schemas.Namespace_identityConfiguration)
+		v.IdentityConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.KmsKeyId != nil {
 		s.WriteString(schemas.Namespace_kmsKeyId, *v.KmsKeyId)
 	}
@@ -574,6 +697,9 @@ func (v *Namespace) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadString(schemas.Namespace_defaultIamRoleArn, v.DefaultIamRoleArn)
 		case schemas.Namespace_iamRoles:
 			return deserializeIamRoleArnList(d, schemas.Namespace_iamRoles, &v.IamRoles)
+		case schemas.Namespace_identityConfiguration:
+			v.IdentityConfiguration = &IdentityConfiguration{}
+			return v.IdentityConfiguration.Deserialize(d)
 		case schemas.Namespace_kmsKeyId:
 			v.KmsKeyId = new(string)
 			return d.ReadString(schemas.Namespace_kmsKeyId, v.KmsKeyId)
@@ -1685,6 +1811,53 @@ func (v *SnapshotCopyConfiguration) Deserialize(d smithy.ShapeDeserializer) erro
 	})
 }
 
+// The system roles federation setting for a namespace, which controls the Amazon
+// Redshift system-defined roles that an identity provider (IdP) group can grant to
+// a TIP for IAM federated user with groups, and whether it is inherited from the
+// account.
+type SystemRolesFederationSetting struct {
+
+	// Whether the system roles federation setting is inherited from the account. If
+	// false , the account-level setting is overridden for this namespace.
+	Inherited *bool
+
+	// The Amazon Redshift system-defined roles that an IdP group can grant to a TIP
+	// for IAM federated user with groups. An empty list means no system-defined roles.
+	// For the available roles, see [System-defined roles]in the Amazon Redshift Database Developer Guide.
+	//
+	// [System-defined roles]: https://docs.aws.amazon.com/redshift/latest/dg/r_roles-default.html
+	Roles []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SystemRolesFederationSetting) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SystemRolesFederationSetting)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SystemRolesFederationSetting) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Inherited != nil {
+		s.WriteBool(schemas.SystemRolesFederationSetting_inherited, *v.Inherited)
+	}
+	if v.Roles != nil {
+		serializeSystemRoleNameList(s, schemas.SystemRolesFederationSetting_roles, v.Roles)
+	}
+}
+func (v *SystemRolesFederationSetting) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SystemRolesFederationSetting, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SystemRolesFederationSetting_inherited:
+			v.Inherited = new(bool)
+			return d.ReadBool(schemas.SystemRolesFederationSetting_inherited, v.Inherited)
+		case schemas.SystemRolesFederationSetting_roles:
+			return deserializeSystemRoleNameList(d, schemas.SystemRolesFederationSetting_roles, &v.Roles)
+		}
+		return nil
+	})
+}
+
 // Contains information about a table restore request.
 type TableRestoreStatus struct {
 
@@ -2172,14 +2345,14 @@ type Workgroup struct {
 
 	// An array of parameters to set for advanced control over a database. The options
 	// are auto_mv , datestyle , enable_case_sensitive_identifier ,
-	// enable_user_activity_logging , query_group , search_path , require_ssl ,
-	// use_fips_ssl , and either wlm_json_configuration or query monitoring metrics
-	// that let you define performance boundaries. You can either specify individual
-	// query monitoring metrics (such as max_scan_row_count , max_query_execution_time
-	// ) or use wlm_json_configuration to define query queues with rules, but not
-	// both. If you're using wlm_json_configuration , the maximum size of
-	// parameterValue is 8000 characters. For more information about query monitoring
-	// rules and available metrics, see [Query monitoring metrics for Amazon Redshift Serverless].
+	// enable_large_strings_opt_in , enable_user_activity_logging , query_group ,
+	// search_path , require_ssl , use_fips_ssl , and either wlm_json_configuration or
+	// query monitoring metrics that let you define performance boundaries. You can
+	// either specify individual query monitoring metrics (such as max_scan_row_count ,
+	// max_query_execution_time ) or use wlm_json_configuration to define query queues
+	// with rules, but not both. If you're using wlm_json_configuration , the maximum
+	// size of parameterValue is 8000 characters. For more information about query
+	// monitoring rules and available metrics, see [Query monitoring metrics for Amazon Redshift Serverless].
 	//
 	// [Query monitoring metrics for Amazon Redshift Serverless]: https://docs.aws.amazon.com/redshift/latest/dg/cm-c-wlm-query-monitoring-rules.html#cm-c-wlm-query-monitoring-metrics-serverless
 	ConfigParameters []ConfigParameter

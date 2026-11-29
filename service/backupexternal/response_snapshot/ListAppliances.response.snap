@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"Appliances":[{"ApplianceArn":"__ApplianceArn__","ApplianceManagementStatus":"PENDING","ApplianceName":"__ApplianceName__","ApplianceOperationMode":"PENDING","CreatedAt":946684800,"DeletedAt":946684800,"EnvironmentType":"EC2","HealthStatus":"UNKNOWN","Notifications":[{"Message":"__Message__"},{"Message":"__Message__"}],"PatchedAt":946684800},{"ApplianceArn":"__ApplianceArn__","ApplianceManagementStatus":"PENDING","ApplianceName":"__ApplianceName__","ApplianceOperationMode":"PENDING","CreatedAt":946684800,"DeletedAt":946684800,"EnvironmentType":"EC2","HealthStatus":"UNKNOWN","Notifications":[{"Message":"__Message__"},{"Message":"__Message__"}],"PatchedAt":946684800}],"NextToken":"__NextToken__"}

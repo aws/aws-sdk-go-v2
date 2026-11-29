@@ -582,6 +582,13 @@ var GetCatalog = smithy.NewSchema(smithy.ShapeID{
 	Name:      "GetCatalog",
 }, smithy.ShapeTypeOperation, 0)
 
+var GetCatalogDiscovery = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "GetCatalogDiscovery",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/catalog-discovery",
+	Code: 200})
+
 var GetCatalogImportStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "GetCatalogImportStatus",
@@ -810,6 +817,13 @@ var GetJobUpgradeAnalysis = smithy.NewSchema(smithy.ShapeID{
 	Name:      "GetJobUpgradeAnalysis",
 }, smithy.ShapeTypeOperation, 0)
 
+var GetLineageNode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "GetLineageNode",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/lineage/nodes/{Identifier}",
+	Code: 200})
+
 var GetMapping = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "GetMapping",
@@ -928,6 +942,11 @@ var GetSystemLogsForJobRun = smithy.NewSchema(smithy.ShapeID{
 var GetSystemLogsForSession = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "GetSystemLogsForSession",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetSystemTable = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "GetSystemTable",
 }, smithy.ShapeTypeOperation, 0)
 
 var GetTable = smithy.NewSchema(smithy.ShapeID{
@@ -1215,6 +1234,13 @@ var ModifyIntegration = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ModifyIntegration",
 }, smithy.ShapeTypeOperation, 0)
 
+var PostLineageEvent = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "PostLineageEvent",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/lineage/events",
+	Code: 200})
+
 var PublishDataQualityResultV2 = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "PublishDataQualityResultV2",
@@ -1232,6 +1258,13 @@ var PutAttachment = smithy.NewSchema(smithy.ShapeID{
 	Name:      "PutAttachment",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
 	URI:  "/assets/{AssetIdentifier}/attachment",
+	Code: 200})
+
+var PutCatalogDiscovery = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "PutCatalogDiscovery",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/catalog-discovery",
 	Code: 200})
 
 var PutDataCatalogEncryptionSettings = smithy.NewSchema(smithy.ShapeID{
@@ -1594,6 +1627,11 @@ var UpdateSchema = smithy.NewSchema(smithy.ShapeID{
 var UpdateSourceControlFromJob = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "UpdateSourceControlFromJob",
+}, smithy.ShapeTypeOperation, 0)
+
+var UpdateSystemTable = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "UpdateSystemTable",
 }, smithy.ShapeTypeOperation, 0)
 
 var UpdateTable = smithy.NewSchema(smithy.ShapeID{
@@ -2016,6 +2054,16 @@ var AssetsExportResult_S3TablesExport *smithy.Schema
 
 var AssetsExportResult_S3TablesExportState *smithy.Schema
 
+var AssetsSyncConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "AssetsSyncConfiguration",
+}, smithy.ShapeTypeStructure, 3)
+var AssetsSyncConfiguration_Status *smithy.Schema
+
+var AssetsSyncConfiguration_RefreshIntervalMinutes *smithy.Schema
+
+var AssetsSyncConfiguration_ManagedCrawlerDetails *smithy.Schema
+
 var _AssetTypeFormKey = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "AssetTypeFormKey",
@@ -2130,19 +2178,21 @@ var AuthConfiguration_CustomAuthenticationProperties *smithy.Schema
 var AuthenticationConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "AuthenticationConfiguration",
-}, smithy.ShapeTypeStructure, 4)
+}, smithy.ShapeTypeStructure, 5)
 var AuthenticationConfiguration_AuthenticationType *smithy.Schema
 
 var AuthenticationConfiguration_SecretArn *smithy.Schema
 
 var AuthenticationConfiguration_KmsKeyArn *smithy.Schema
 
+var AuthenticationConfiguration_CredentialBrokerProperties *smithy.Schema
+
 var AuthenticationConfiguration_OAuth2Properties *smithy.Schema
 
 var AuthenticationConfigurationInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "AuthenticationConfigurationInput",
-}, smithy.ShapeTypeStructure, 6)
+}, smithy.ShapeTypeStructure, 7)
 var AuthenticationConfigurationInput_AuthenticationType *smithy.Schema
 
 var AuthenticationConfigurationInput_OAuth2Properties *smithy.Schema
@@ -2150,6 +2200,8 @@ var AuthenticationConfigurationInput_OAuth2Properties *smithy.Schema
 var AuthenticationConfigurationInput_SecretArn *smithy.Schema
 
 var AuthenticationConfigurationInput_KmsKeyArn *smithy.Schema
+
+var AuthenticationConfigurationInput_CredentialBrokerProperties *smithy.Schema
 
 var AuthenticationConfigurationInput_BasicAuthenticationCredentials *smithy.Schema
 
@@ -2719,6 +2771,38 @@ var CatalogDeltaSource_Table *smithy.Schema
 var CatalogDeltaSource_AdditionalDeltaOptions *smithy.Schema
 
 var CatalogDeltaSource_OutputSchemas *smithy.Schema
+
+var CatalogDiscoveryError = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "CatalogDiscoveryError",
+}, smithy.ShapeTypeStructure, 2)
+var CatalogDiscoveryError_ErrorCode *smithy.Schema
+
+var CatalogDiscoveryError_ErrorMessage *smithy.Schema
+
+var _CatalogDiscoveryErrorCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "CatalogDiscoveryErrorCode",
+}, smithy.ShapeTypeString, 0)
+
+var _CatalogDiscoveryErrorMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "CatalogDiscoveryErrorMessage",
+}, smithy.ShapeTypeString, 0)
+
+var _CatalogDiscoveryErrors = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "CatalogDiscoveryErrors",
+}, smithy.ShapeTypeList, 1)
+var _CatalogDiscoveryErrors_member *smithy.Schema
+
+var CatalogDiscoveryMode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "CatalogDiscoveryMode",
+}, smithy.ShapeTypeEnum, 2)
+var CatalogDiscoveryMode_OPTED_IN *smithy.Schema
+
+var CatalogDiscoveryMode_OPTED_OUT *smithy.Schema
 
 var CatalogEncryptionMode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -3709,6 +3793,11 @@ var _ConditionList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _ConditionList_member *smithy.Schema
 
+var _ConfigurationKey = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "ConfigurationKey",
+}, smithy.ShapeTypeString, 0)
+
 var _ConfigurationMap = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "ConfigurationMap",
@@ -3736,6 +3825,11 @@ var ConfigurationSource = smithy.NewSchema(smithy.ShapeID{
 var ConfigurationSource_CATALOG *smithy.Schema
 
 var ConfigurationSource_TABLE *smithy.Schema
+
+var _ConfigurationValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "ConfigurationValue",
+}, smithy.ShapeTypeString, 0)
 
 var _ConfigValueString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -4512,6 +4606,11 @@ var CrawlerHistoryState_FAILED *smithy.Schema
 
 var CrawlerHistoryState_STOPPED *smithy.Schema
 
+var _CrawlerHistorySummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "CrawlerHistorySummary",
+}, smithy.ShapeTypeString, 0)
+
 var CrawlerLineageSettings = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "CrawlerLineageSettings",
@@ -4529,7 +4628,7 @@ var _CrawlerList_member *smithy.Schema
 var CrawlerMetrics = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "CrawlerMetrics",
-}, smithy.ShapeTypeStructure, 8)
+}, smithy.ShapeTypeStructure, 11)
 var CrawlerMetrics_CrawlerName *smithy.Schema
 
 var CrawlerMetrics_TimeLeftSeconds *smithy.Schema
@@ -4545,6 +4644,12 @@ var CrawlerMetrics_TablesCreated *smithy.Schema
 var CrawlerMetrics_TablesUpdated *smithy.Schema
 
 var CrawlerMetrics_TablesDeleted *smithy.Schema
+
+var CrawlerMetrics_AssetsCreated *smithy.Schema
+
+var CrawlerMetrics_AssetsUpdated *smithy.Schema
+
+var CrawlerMetrics_AssetsDeleted *smithy.Schema
 
 var _CrawlerMetricsList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -4569,6 +4674,16 @@ var CrawlerNotRunningException = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CrawlerNotRunningException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
 var CrawlerNotRunningException_Message *smithy.Schema
+
+var CrawlerProvisioningStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "CrawlerProvisioningStatus",
+}, smithy.ShapeTypeEnum, 3)
+var CrawlerProvisioningStatus_PROVISIONING *smithy.Schema
+
+var CrawlerProvisioningStatus_PROVISIONED *smithy.Schema
+
+var CrawlerProvisioningStatus_FAILED *smithy.Schema
 
 var CrawlerRunningException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -4600,7 +4715,7 @@ var CrawlerStoppingException_Message *smithy.Schema
 var CrawlerTargets = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "CrawlerTargets",
-}, smithy.ShapeTypeStructure, 8)
+}, smithy.ShapeTypeStructure, 9)
 var CrawlerTargets_S3Targets *smithy.Schema
 
 var CrawlerTargets_JdbcTargets *smithy.Schema
@@ -4616,6 +4731,8 @@ var CrawlerTargets_DeltaTargets *smithy.Schema
 var CrawlerTargets_IcebergTargets *smithy.Schema
 
 var CrawlerTargets_HudiTargets *smithy.Schema
+
+var CrawlerTargets_LineageTargets *smithy.Schema
 
 var _CrawlId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -4738,6 +4855,16 @@ var CreateXMLClassifierRequest_Name *smithy.Schema
 
 var CreateXMLClassifierRequest_RowTag *smithy.Schema
 
+var CredentialBrokerProperties = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "CredentialBrokerProperties",
+}, smithy.ShapeTypeStructure, 3)
+var CredentialBrokerProperties_CredentialProviderArn *smithy.Schema
+
+var CredentialBrokerProperties_OAuth2GrantType *smithy.Schema
+
+var CredentialBrokerProperties_Scopes *smithy.Schema
+
 var _CredentialKey = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "CredentialKey",
@@ -4750,6 +4877,11 @@ var _CredentialMap = smithy.NewSchema(smithy.ShapeID{
 var _CredentialMap_key *smithy.Schema
 
 var _CredentialMap_value *smithy.Schema
+
+var _CredentialProviderArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "CredentialProviderArn",
+}, smithy.ShapeTypeString, 0)
 
 var _CredentialValue = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -5316,6 +5448,20 @@ var DataQualityEvaluationRunMode = smithy.NewSchema(smithy.ShapeID{
 var DataQualityEvaluationRunMode_ON_DEMAND *smithy.Schema
 
 var DataQualityEvaluationRunMode_EVALUATION_CONFIG *smithy.Schema
+
+var DataQualityExport = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "DataQualityExport",
+}, smithy.ShapeTypeStructure, 1)
+var DataQualityExport_S3TablesExport *smithy.Schema
+
+var DataQualityExportResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "DataQualityExportResult",
+}, smithy.ShapeTypeStructure, 2)
+var DataQualityExportResult_S3TablesExport *smithy.Schema
+
+var DataQualityExportResult_S3TablesExportState *smithy.Schema
 
 var _DataQualityFlagsEnabled = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -6683,12 +6829,14 @@ var ExtractedParameter_Value *smithy.Schema
 var FederatedCatalog = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "FederatedCatalog",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 4)
 var FederatedCatalog_Identifier *smithy.Schema
 
 var FederatedCatalog_ConnectionName *smithy.Schema
 
 var FederatedCatalog_ConnectionType *smithy.Schema
+
+var FederatedCatalog_SyncConfiguration *smithy.Schema
 
 var FederatedDatabase = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -7147,6 +7295,16 @@ var _FormContent = smithy.NewSchema(smithy.ShapeID{
 	Name:      "FormContent",
 }, smithy.ShapeTypeString, 0)
 
+var _FormOutputContent = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "FormOutputContent",
+}, smithy.ShapeTypeString, 0)
+
+var _FormOutputTypeName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "FormOutputTypeName",
+}, smithy.ShapeTypeString, 0)
+
 var _FormTypeId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "FormTypeId",
@@ -7155,10 +7313,12 @@ var _FormTypeId = smithy.NewSchema(smithy.ShapeID{
 var FormTypeItem = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "FormTypeItem",
-}, smithy.ShapeTypeStructure, 2)
+}, smithy.ShapeTypeStructure, 3)
 var FormTypeItem_Id *smithy.Schema
 
 var FormTypeItem_Name *smithy.Schema
+
+var FormTypeItem_UpdatedAt *smithy.Schema
 
 var _FormTypeItemList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -7255,12 +7415,16 @@ var _GlossaryId = smithy.NewSchema(smithy.ShapeID{
 var GlossaryItem = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "GlossaryItem",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 5)
 var GlossaryItem_Id *smithy.Schema
 
 var GlossaryItem_Name *smithy.Schema
 
 var GlossaryItem_Description *smithy.Schema
+
+var GlossaryItem_CreatedAt *smithy.Schema
+
+var GlossaryItem_UpdatedAt *smithy.Schema
 
 var _GlossaryItemList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -7298,12 +7462,16 @@ var _GlossaryTermIdOutputList_member *smithy.Schema
 var GlossaryTermItem = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "GlossaryTermItem",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 5)
 var GlossaryTermItem_Id *smithy.Schema
 
 var GlossaryTermItem_Name *smithy.Schema
 
 var GlossaryTermItem_ShortDescription *smithy.Schema
+
+var GlossaryTermItem_CreatedAt *smithy.Schema
+
+var GlossaryTermItem_UpdatedAt *smithy.Schema
 
 var _GlossaryTermItemList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -9326,6 +9494,103 @@ var LineageConfiguration = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var LineageConfiguration_CrawlerLineageSettings *smithy.Schema
 
+var _LineageEvent = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "LineageEvent",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _LineageEventTimestamp = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "LineageEventTimestamp",
+}, smithy.ShapeTypeTimestamp, 0)
+
+var LineageExport = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "LineageExport",
+}, smithy.ShapeTypeStructure, 1)
+var LineageExport_S3TablesExport *smithy.Schema
+
+var LineageExportResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "LineageExportResult",
+}, smithy.ShapeTypeStructure, 2)
+var LineageExportResult_S3TablesExport *smithy.Schema
+
+var LineageExportResult_S3TablesExportState *smithy.Schema
+
+var LineageForm = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "LineageForm",
+}, smithy.ShapeTypeStructure, 2)
+var LineageForm_TypeName *smithy.Schema
+
+var LineageForm_Content *smithy.Schema
+
+var _LineageFormList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "LineageFormList",
+}, smithy.ShapeTypeList, 1)
+var _LineageFormList_member *smithy.Schema
+
+var _LineageNodeId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "LineageNodeId",
+}, smithy.ShapeTypeString, 0)
+
+var _LineageNodeIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "LineageNodeIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var _LineageNodeName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "LineageNodeName",
+}, smithy.ShapeTypeString, 0)
+
+var LineageNodeReference = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "LineageNodeReference",
+}, smithy.ShapeTypeStructure, 1)
+var LineageNodeReference_Id *smithy.Schema
+
+var _LineageNodeReferenceList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "LineageNodeReferenceList",
+}, smithy.ShapeTypeList, 1)
+var _LineageNodeReferenceList_member *smithy.Schema
+
+var _LineageNodeSourceIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "LineageNodeSourceIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var _LineageNodeTypeName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "LineageNodeTypeName",
+}, smithy.ShapeTypeString, 0)
+
+var LineageSyncConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "LineageSyncConfiguration",
+}, smithy.ShapeTypeStructure, 3)
+var LineageSyncConfiguration_Status *smithy.Schema
+
+var LineageSyncConfiguration_RefreshIntervalMinutes *smithy.Schema
+
+var LineageSyncConfiguration_ManagedCrawlerDetails *smithy.Schema
+
+var LineageTarget = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "LineageTarget",
+}, smithy.ShapeTypeStructure, 1)
+var LineageTarget_ConnectionName *smithy.Schema
+
+var _LineageTargetList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "LineageTargetList",
+}, smithy.ShapeTypeList, 1)
+var _LineageTargetList_member *smithy.Schema
+
 var _ListOfString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "ListOfString",
@@ -9421,6 +9686,16 @@ var _MaintenanceWindow = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "MaintenanceWindow",
 }, smithy.ShapeTypeString, 0)
+
+var ManagedCrawlerDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "ManagedCrawlerDetails",
+}, smithy.ShapeTypeStructure, 3)
+var ManagedCrawlerDetails_CrawlerArn *smithy.Schema
+
+var ManagedCrawlerDetails_Status *smithy.Schema
+
+var ManagedCrawlerDetails_Error *smithy.Schema
 
 var _ManyInputs = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -10006,7 +10281,7 @@ var OAuth2Credentials_JwtToken *smithy.Schema
 var OAuth2GrantType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "OAuth2GrantType",
-}, smithy.ShapeTypeEnum, 4)
+}, smithy.ShapeTypeEnum, 5)
 var OAuth2GrantType_AUTHORIZATION_CODE *smithy.Schema
 
 var OAuth2GrantType_CLIENT_CREDENTIALS *smithy.Schema
@@ -10014,6 +10289,8 @@ var OAuth2GrantType_CLIENT_CREDENTIALS *smithy.Schema
 var OAuth2GrantType_JWT_BEARER *smithy.Schema
 
 var OAuth2GrantType_REFRESH_TOKEN *smithy.Schema
+
+var OAuth2GrantType_TOKEN_EXCHANGE *smithy.Schema
 
 var OAuth2Properties = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -12081,6 +12358,17 @@ var SchemaVersionStatus_FAILURE *smithy.Schema
 
 var SchemaVersionStatus_DELETING *smithy.Schema
 
+var _Scopes = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "Scopes",
+}, smithy.ShapeTypeList, 1)
+var _Scopes_member *smithy.Schema
+
+var _ScopeValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "ScopeValue",
+}, smithy.ShapeTypeString, 0)
+
 var _ScriptLocationString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "ScriptLocationString",
@@ -13076,6 +13364,50 @@ var SupportedDialect_Dialect *smithy.Schema
 
 var SupportedDialect_DialectVersion *smithy.Schema
 
+var SyncConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "SyncConfiguration",
+}, smithy.ShapeTypeStructure, 3)
+var SyncConfiguration_RoleArn *smithy.Schema
+
+var SyncConfiguration_AssetsSyncConfiguration *smithy.Schema
+
+var SyncConfiguration_LineageSyncConfiguration *smithy.Schema
+
+var _SyncRefreshIntervalMinutes = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "SyncRefreshIntervalMinutes",
+}, smithy.ShapeTypeInteger, 0)
+
+var SyncStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "SyncStatus",
+}, smithy.ShapeTypeEnum, 2)
+var SyncStatus_ENABLED *smithy.Schema
+
+var SyncStatus_DISABLED *smithy.Schema
+
+var SystemTableEncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "SystemTableEncryptionConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var SystemTableEncryptionConfiguration_EncryptionType *smithy.Schema
+
+var SystemTableEncryptionConfiguration_KmsKeyArn *smithy.Schema
+
+var _SystemTablesConfigurationMap = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "SystemTablesConfigurationMap",
+}, smithy.ShapeTypeMap, 2)
+var _SystemTablesConfigurationMap_key *smithy.Schema
+
+var _SystemTablesConfigurationMap_value *smithy.Schema
+
+var _SystemTableType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "SystemTableType",
+}, smithy.ShapeTypeString, 0)
+
 var Table = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "Table",
@@ -13133,6 +13465,11 @@ var Table_IcebergTableMetadata *smithy.Schema
 var Table_Status *smithy.Schema
 
 var Table_RLSProperties *smithy.Schema
+
+var _TableAction = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "TableAction",
+}, smithy.ShapeTypeString, 0)
 
 var TableAttributes = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -14413,7 +14750,7 @@ var _ViewValidationList_member *smithy.Schema
 var WorkerType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "WorkerType",
-}, smithy.ShapeTypeEnum, 13)
+}, smithy.ShapeTypeEnum, 23)
 var WorkerType_Standard *smithy.Schema
 
 var WorkerType_G_1X *smithy.Schema
@@ -14439,6 +14776,26 @@ var WorkerType_R_2X *smithy.Schema
 var WorkerType_R_4X *smithy.Schema
 
 var WorkerType_R_8X *smithy.Schema
+
+var WorkerType_G_1X_GRAVITON *smithy.Schema
+
+var WorkerType_G_2X_GRAVITON *smithy.Schema
+
+var WorkerType_G_4X_GRAVITON *smithy.Schema
+
+var WorkerType_G_8X_GRAVITON *smithy.Schema
+
+var WorkerType_G_12X_GRAVITON *smithy.Schema
+
+var WorkerType_G_16X_GRAVITON *smithy.Schema
+
+var WorkerType_R_1X_GRAVITON *smithy.Schema
+
+var WorkerType_R_2X_GRAVITON *smithy.Schema
+
+var WorkerType_R_4X_GRAVITON *smithy.Schema
+
+var WorkerType_R_8X_GRAVITON *smithy.Schema
 
 var Workflow = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -15909,12 +16266,14 @@ var DeleteAttachmentRequest_AttachmentName *smithy.Schema
 var DeleteAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "DeleteAttachmentResponse",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 4)
 var DeleteAttachmentResponse_AssetId *smithy.Schema
 
 var DeleteAttachmentResponse_IterableFormName *smithy.Schema
 
 var DeleteAttachmentResponse_ItemId *smithy.Schema
+
+var DeleteAttachmentResponse_AttachmentName *smithy.Schema
 
 var DeleteBlueprintRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -16654,6 +17013,19 @@ var GetBlueprintRunsResponse_BlueprintRuns *smithy.Schema
 
 var GetBlueprintRunsResponse_NextToken *smithy.Schema
 
+var GetCatalogDiscoveryInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "GetCatalogDiscoveryInput",
+}, smithy.ShapeTypeStructure, 0)
+
+var GetCatalogDiscoveryOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "GetCatalogDiscoveryOutput",
+}, smithy.ShapeTypeStructure, 2)
+var GetCatalogDiscoveryOutput_Mode *smithy.Schema
+
+var GetCatalogDiscoveryOutput_Errors *smithy.Schema
+
 var GetCatalogImportStatusRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "GetCatalogImportStatusRequest",
@@ -16996,7 +17368,7 @@ var GetDataCatalogExportConfigurationInput = smithy.NewSchema(smithy.ShapeID{
 var GetDataCatalogExportConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "GetDataCatalogExportConfigurationOutput",
-}, smithy.ShapeTypeStructure, 4)
+}, smithy.ShapeTypeStructure, 6)
 var GetDataCatalogExportConfigurationOutput_CreatedAt *smithy.Schema
 
 var GetDataCatalogExportConfigurationOutput_UpdatedAt *smithy.Schema
@@ -17004,6 +17376,10 @@ var GetDataCatalogExportConfigurationOutput_UpdatedAt *smithy.Schema
 var GetDataCatalogExportConfigurationOutput_S3TablesConfiguration *smithy.Schema
 
 var GetDataCatalogExportConfigurationOutput_Assets *smithy.Schema
+
+var GetDataCatalogExportConfigurationOutput_Lineage *smithy.Schema
+
+var GetDataCatalogExportConfigurationOutput_DataQuality *smithy.Schema
 
 var GetDataflowGraphRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -17368,12 +17744,14 @@ var GetFormTypeRequest_Identifier *smithy.Schema
 var GetFormTypeResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "GetFormTypeResponse",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 4)
 var GetFormTypeResponse_Id *smithy.Schema
 
 var GetFormTypeResponse_Name *smithy.Schema
 
 var GetFormTypeResponse_Schema *smithy.Schema
+
+var GetFormTypeResponse_UpdatedAt *smithy.Schema
 
 var GetGlossaryRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -17384,12 +17762,16 @@ var GetGlossaryRequest_Identifier *smithy.Schema
 var GetGlossaryResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "GetGlossaryResponse",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 5)
 var GetGlossaryResponse_Id *smithy.Schema
 
 var GetGlossaryResponse_Name *smithy.Schema
 
 var GetGlossaryResponse_Description *smithy.Schema
+
+var GetGlossaryResponse_CreatedAt *smithy.Schema
+
+var GetGlossaryResponse_UpdatedAt *smithy.Schema
 
 var GetGlossaryTermRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -17400,7 +17782,7 @@ var GetGlossaryTermRequest_Identifier *smithy.Schema
 var GetGlossaryTermResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "GetGlossaryTermResponse",
-}, smithy.ShapeTypeStructure, 5)
+}, smithy.ShapeTypeStructure, 7)
 var GetGlossaryTermResponse_Id *smithy.Schema
 
 var GetGlossaryTermResponse_GlossaryId *smithy.Schema
@@ -17410,6 +17792,10 @@ var GetGlossaryTermResponse_Name *smithy.Schema
 var GetGlossaryTermResponse_ShortDescription *smithy.Schema
 
 var GetGlossaryTermResponse_LongDescription *smithy.Schema
+
+var GetGlossaryTermResponse_CreatedAt *smithy.Schema
+
+var GetGlossaryTermResponse_UpdatedAt *smithy.Schema
 
 var GetGlueIdentityCenterConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -17571,6 +17957,34 @@ var GetJobUpgradeAnalysisResponse_autoUpgradeEvaluationSummary *smithy.Schema
 var GetJobUpgradeAnalysisResponse_errorMessage *smithy.Schema
 
 var GetJobUpgradeAnalysisResponse_autoUpgradeEligibilitySummary *smithy.Schema
+
+var GetLineageNodeRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "GetLineageNodeRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetLineageNodeRequest_Identifier *smithy.Schema
+
+var GetLineageNodeResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "GetLineageNodeResponse",
+}, smithy.ShapeTypeStructure, 9)
+var GetLineageNodeResponse_Id *smithy.Schema
+
+var GetLineageNodeResponse_TypeName *smithy.Schema
+
+var GetLineageNodeResponse_SourceIdentifier *smithy.Schema
+
+var GetLineageNodeResponse_EventTimestamp *smithy.Schema
+
+var GetLineageNodeResponse_Name *smithy.Schema
+
+var GetLineageNodeResponse_Description *smithy.Schema
+
+var GetLineageNodeResponse_UpstreamNodes *smithy.Schema
+
+var GetLineageNodeResponse_DownstreamNodes *smithy.Schema
+
+var GetLineageNodeResponse_FormsOutput *smithy.Schema
 
 var GetMappingRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -18077,6 +18491,28 @@ var GetSystemLogsForSessionResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "GetSystemLogsForSessionResponse",
 }, smithy.ShapeTypeStructure, 1)
 var GetSystemLogsForSessionResponse_SystemLogsUrl *smithy.Schema
+
+var GetSystemTableRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "GetSystemTableRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetSystemTableRequest_SystemTableType *smithy.Schema
+
+var GetSystemTableResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "GetSystemTableResponse",
+}, smithy.ShapeTypeStructure, 6)
+var GetSystemTableResponse_SystemTableType *smithy.Schema
+
+var GetSystemTableResponse_Status *smithy.Schema
+
+var GetSystemTableResponse_TableArn *smithy.Schema
+
+var GetSystemTableResponse_StatusDetails *smithy.Schema
+
+var GetSystemTableResponse_EncryptionConfiguration *smithy.Schema
+
+var GetSystemTableResponse_AdditionalConfiguration *smithy.Schema
 
 var GetTableRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -19203,6 +19639,17 @@ var ModifyIntegrationResponse_DataFilter *smithy.Schema
 
 var ModifyIntegrationResponse_IntegrationConfig *smithy.Schema
 
+var PostLineageEventRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "PostLineageEventRequest",
+}, smithy.ShapeTypeStructure, 1)
+var PostLineageEventRequest_Event *smithy.Schema
+
+var PostLineageEventResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "PostLineageEventResponse",
+}, smithy.ShapeTypeStructure, 0)
+
 var PublishDataQualityResultV2Request = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "PublishDataQualityResultV2Request",
@@ -19300,7 +19747,7 @@ var PutAttachmentRequest_ClientToken *smithy.Schema
 var PutAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "PutAttachmentResponse",
-}, smithy.ShapeTypeStructure, 5)
+}, smithy.ShapeTypeStructure, 6)
 var PutAttachmentResponse_AssetId *smithy.Schema
 
 var PutAttachmentResponse_IterableFormName *smithy.Schema
@@ -19309,7 +19756,23 @@ var PutAttachmentResponse_ItemId *smithy.Schema
 
 var PutAttachmentResponse_AttachmentName *smithy.Schema
 
+var PutAttachmentResponse_Content *smithy.Schema
+
 var PutAttachmentResponse_FormTypeId *smithy.Schema
+
+var PutCatalogDiscoveryInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "PutCatalogDiscoveryInput",
+}, smithy.ShapeTypeStructure, 1)
+var PutCatalogDiscoveryInput_Mode *smithy.Schema
+
+var PutCatalogDiscoveryOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "PutCatalogDiscoveryOutput",
+}, smithy.ShapeTypeStructure, 2)
+var PutCatalogDiscoveryOutput_Mode *smithy.Schema
+
+var PutCatalogDiscoveryOutput_Errors *smithy.Schema
 
 var PutDataCatalogEncryptionSettingsRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -19327,20 +19790,28 @@ var PutDataCatalogEncryptionSettingsResponse = smithy.NewSchema(smithy.ShapeID{
 var PutDataCatalogExportConfigurationInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "PutDataCatalogExportConfigurationInput",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 5)
 var PutDataCatalogExportConfigurationInput_ClientToken *smithy.Schema
 
 var PutDataCatalogExportConfigurationInput_S3TablesConfiguration *smithy.Schema
 
 var PutDataCatalogExportConfigurationInput_Assets *smithy.Schema
 
+var PutDataCatalogExportConfigurationInput_Lineage *smithy.Schema
+
+var PutDataCatalogExportConfigurationInput_DataQuality *smithy.Schema
+
 var PutDataCatalogExportConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "PutDataCatalogExportConfigurationOutput",
-}, smithy.ShapeTypeStructure, 2)
+}, smithy.ShapeTypeStructure, 4)
 var PutDataCatalogExportConfigurationOutput_S3TablesConfiguration *smithy.Schema
 
 var PutDataCatalogExportConfigurationOutput_Assets *smithy.Schema
+
+var PutDataCatalogExportConfigurationOutput_Lineage *smithy.Schema
+
+var PutDataCatalogExportConfigurationOutput_DataQuality *smithy.Schema
 
 var PutDataQualityProfileAnnotationRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
@@ -20678,6 +21149,23 @@ var UpdateSourceControlFromJobResponse = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var UpdateSourceControlFromJobResponse_JobName *smithy.Schema
 
+var UpdateSystemTableRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "UpdateSystemTableRequest",
+}, smithy.ShapeTypeStructure, 4)
+var UpdateSystemTableRequest_SystemTableType *smithy.Schema
+
+var UpdateSystemTableRequest_Action *smithy.Schema
+
+var UpdateSystemTableRequest_EncryptionConfiguration *smithy.Schema
+
+var UpdateSystemTableRequest_AdditionalConfiguration *smithy.Schema
+
+var UpdateSystemTableResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.glue",
+	Name:      "UpdateSystemTableResponse",
+}, smithy.ShapeTypeStructure, 0)
+
 var UpdateTableRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.glue",
 	Name:      "UpdateTableRequest",
@@ -21060,6 +21548,32 @@ func init() {
 
 	AssetsExportResult_S3TablesExportState = AssetsExportResult.AddMember("S3TablesExportState", S3TablesExportState)
 
+	SyncStatus_ENABLED = SyncStatus.AddMember("ENABLED", smithyprelude.Unit)
+
+	SyncStatus_DISABLED = SyncStatus.AddMember("DISABLED", smithyprelude.Unit)
+
+	CrawlerProvisioningStatus_PROVISIONING = CrawlerProvisioningStatus.AddMember("PROVISIONING", smithyprelude.Unit)
+
+	CrawlerProvisioningStatus_PROVISIONED = CrawlerProvisioningStatus.AddMember("PROVISIONED", smithyprelude.Unit)
+
+	CrawlerProvisioningStatus_FAILED = CrawlerProvisioningStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	ErrorDetail_ErrorCode = ErrorDetail.AddMember("ErrorCode", _NameString)
+
+	ErrorDetail_ErrorMessage = ErrorDetail.AddMember("ErrorMessage", _DescriptionString)
+
+	ManagedCrawlerDetails_CrawlerArn = ManagedCrawlerDetails.AddMember("CrawlerArn", _ResourceArnString)
+
+	ManagedCrawlerDetails_Status = ManagedCrawlerDetails.AddMember("Status", CrawlerProvisioningStatus)
+
+	ManagedCrawlerDetails_Error = ManagedCrawlerDetails.AddMember("Error", ErrorDetail)
+
+	AssetsSyncConfiguration_Status = AssetsSyncConfiguration.AddMember("Status", SyncStatus)
+
+	AssetsSyncConfiguration_RefreshIntervalMinutes = AssetsSyncConfiguration.AddMember("RefreshIntervalMinutes", _SyncRefreshIntervalMinutes)
+
+	AssetsSyncConfiguration_ManagedCrawlerDetails = AssetsSyncConfiguration.AddMember("ManagedCrawlerDetails", ManagedCrawlerDetails)
+
 	AssetTypeFormOutput_FormTypeId = AssetTypeFormOutput.AddMember("FormTypeId", _FormTypeId)
 
 	_AssetTypeFormOutputMap_key = _AssetTypeFormOutputMap.AddMember("key", _AssetTypeFormKey)
@@ -21180,6 +21694,16 @@ func init() {
 
 	OAuth2GrantType_REFRESH_TOKEN = OAuth2GrantType.AddMember("REFRESH_TOKEN", smithyprelude.Unit)
 
+	OAuth2GrantType_TOKEN_EXCHANGE = OAuth2GrantType.AddMember("TOKEN_EXCHANGE", smithyprelude.Unit)
+
+	_Scopes_member = _Scopes.AddMember("member", _ScopeValue)
+
+	CredentialBrokerProperties_CredentialProviderArn = CredentialBrokerProperties.AddMember("CredentialProviderArn", _CredentialProviderArn)
+
+	CredentialBrokerProperties_OAuth2GrantType = CredentialBrokerProperties.AddMember("OAuth2GrantType", OAuth2GrantType)
+
+	CredentialBrokerProperties_Scopes = CredentialBrokerProperties.AddMember("Scopes", _Scopes)
+
 	OAuth2ClientApplication_UserManagedClientApplicationClientId = OAuth2ClientApplication.AddMember("UserManagedClientApplicationClientId", _UserManagedClientApplicationClientId)
 
 	OAuth2ClientApplication_AWSManagedClientApplicationReference = OAuth2ClientApplication.AddMember("AWSManagedClientApplicationReference", _AWSManagedClientApplicationReference)
@@ -21201,6 +21725,8 @@ func init() {
 	AuthenticationConfiguration_SecretArn = AuthenticationConfiguration.AddMember("SecretArn", _SecretArn)
 
 	AuthenticationConfiguration_KmsKeyArn = AuthenticationConfiguration.AddMember("KmsKeyArn", _KmsKeyArn)
+
+	AuthenticationConfiguration_CredentialBrokerProperties = AuthenticationConfiguration.AddMember("CredentialBrokerProperties", CredentialBrokerProperties)
 
 	AuthenticationConfiguration_OAuth2Properties = AuthenticationConfiguration.AddMember("OAuth2Properties", OAuth2Properties)
 
@@ -21243,6 +21769,8 @@ func init() {
 	AuthenticationConfigurationInput_SecretArn = AuthenticationConfigurationInput.AddMember("SecretArn", _SecretArn)
 
 	AuthenticationConfigurationInput_KmsKeyArn = AuthenticationConfigurationInput.AddMember("KmsKeyArn", _KmsKeyArn)
+
+	AuthenticationConfigurationInput_CredentialBrokerProperties = AuthenticationConfigurationInput.AddMember("CredentialBrokerProperties", CredentialBrokerProperties)
 
 	AuthenticationConfigurationInput_BasicAuthenticationCredentials = AuthenticationConfigurationInput.AddMember("BasicAuthenticationCredentials", BasicAuthenticationCredentials)
 
@@ -21353,10 +21881,6 @@ func init() {
 	BatchGetTableOptimizerEntry_type = BatchGetTableOptimizerEntry.AddMember("type", TableOptimizerType)
 
 	_BatchGetTableOptimizerEntries_member = _BatchGetTableOptimizerEntries.AddMember("member", BatchGetTableOptimizerEntry)
-
-	ErrorDetail_ErrorCode = ErrorDetail.AddMember("ErrorCode", _NameString)
-
-	ErrorDetail_ErrorMessage = ErrorDetail.AddMember("ErrorMessage", _DescriptionString)
 
 	BatchGetTableOptimizerError_error = BatchGetTableOptimizerError.AddMember("error", ErrorDetail)
 
@@ -21742,11 +22266,25 @@ func init() {
 
 	TargetRedshiftCatalog_CatalogArn = TargetRedshiftCatalog.AddMember("CatalogArn", _ResourceArnString)
 
+	LineageSyncConfiguration_Status = LineageSyncConfiguration.AddMember("Status", SyncStatus)
+
+	LineageSyncConfiguration_RefreshIntervalMinutes = LineageSyncConfiguration.AddMember("RefreshIntervalMinutes", _SyncRefreshIntervalMinutes)
+
+	LineageSyncConfiguration_ManagedCrawlerDetails = LineageSyncConfiguration.AddMember("ManagedCrawlerDetails", ManagedCrawlerDetails)
+
+	SyncConfiguration_RoleArn = SyncConfiguration.AddMember("RoleArn", _IAMRoleArn)
+
+	SyncConfiguration_AssetsSyncConfiguration = SyncConfiguration.AddMember("AssetsSyncConfiguration", AssetsSyncConfiguration)
+
+	SyncConfiguration_LineageSyncConfiguration = SyncConfiguration.AddMember("LineageSyncConfiguration", LineageSyncConfiguration)
+
 	FederatedCatalog_Identifier = FederatedCatalog.AddMember("Identifier", _FederationIdentifier)
 
 	FederatedCatalog_ConnectionName = FederatedCatalog.AddMember("ConnectionName", _NameString)
 
 	FederatedCatalog_ConnectionType = FederatedCatalog.AddMember("ConnectionType", _NameString)
+
+	FederatedCatalog_SyncConfiguration = FederatedCatalog.AddMember("SyncConfiguration", SyncConfiguration)
 
 	DataLakeAccessPropertiesOutput_DataLakeAccess = DataLakeAccessPropertiesOutput.AddMember("DataLakeAccess", _Boolean)
 
@@ -21843,6 +22381,16 @@ func init() {
 	CatalogDeltaSource_AdditionalDeltaOptions = CatalogDeltaSource.AddMember("AdditionalDeltaOptions", _AdditionalOptions)
 
 	CatalogDeltaSource_OutputSchemas = CatalogDeltaSource.AddMember("OutputSchemas", _GlueSchemas)
+
+	CatalogDiscoveryError_ErrorCode = CatalogDiscoveryError.AddMember("ErrorCode", _CatalogDiscoveryErrorCode)
+
+	CatalogDiscoveryError_ErrorMessage = CatalogDiscoveryError.AddMember("ErrorMessage", _CatalogDiscoveryErrorMessage)
+
+	_CatalogDiscoveryErrors_member = _CatalogDiscoveryErrors.AddMember("member", CatalogDiscoveryError)
+
+	CatalogDiscoveryMode_OPTED_IN = CatalogDiscoveryMode.AddMember("OPTED_IN", smithyprelude.Unit)
+
+	CatalogDiscoveryMode_OPTED_OUT = CatalogDiscoveryMode.AddMember("OPTED_OUT", smithyprelude.Unit)
 
 	CatalogEncryptionMode_DISABLED = CatalogEncryptionMode.AddMember("DISABLED", smithyprelude.Unit)
 
@@ -24606,6 +25154,10 @@ func init() {
 
 	_HudiTargetList_member = _HudiTargetList.AddMember("member", HudiTarget)
 
+	LineageTarget_ConnectionName = LineageTarget.AddMember("ConnectionName", _ConnectionName)
+
+	_LineageTargetList_member = _LineageTargetList.AddMember("member", LineageTarget)
+
 	CrawlerTargets_S3Targets = CrawlerTargets.AddMember("S3Targets", _S3TargetList)
 
 	CrawlerTargets_JdbcTargets = CrawlerTargets.AddMember("JdbcTargets", _JdbcTargetList)
@@ -24621,6 +25173,8 @@ func init() {
 	CrawlerTargets_IcebergTargets = CrawlerTargets.AddMember("IcebergTargets", _IcebergTargetList)
 
 	CrawlerTargets_HudiTargets = CrawlerTargets.AddMember("HudiTargets", _HudiTargetList)
+
+	CrawlerTargets_LineageTargets = CrawlerTargets.AddMember("LineageTargets", _LineageTargetList)
 
 	RecrawlBehavior_CRAWL_EVERYTHING = RecrawlBehavior.AddMember("CRAWL_EVERYTHING", smithyprelude.Unit)
 
@@ -24736,7 +25290,7 @@ func init() {
 
 	CrawlerHistory_EndTime = CrawlerHistory.AddMember("EndTime", _Timestamp)
 
-	CrawlerHistory_Summary = CrawlerHistory.AddMember("Summary", _NameString)
+	CrawlerHistory_Summary = CrawlerHistory.AddMember("Summary", _CrawlerHistorySummary)
 
 	CrawlerHistory_ErrorMessage = CrawlerHistory.AddMember("ErrorMessage", _DescriptionString)
 
@@ -24767,6 +25321,12 @@ func init() {
 	CrawlerMetrics_TablesUpdated = CrawlerMetrics.AddMember("TablesUpdated", _NonNegativeInteger)
 
 	CrawlerMetrics_TablesDeleted = CrawlerMetrics.AddMember("TablesDeleted", _NonNegativeInteger)
+
+	CrawlerMetrics_AssetsCreated = CrawlerMetrics.AddMember("AssetsCreated", _NonNegativeInteger)
+
+	CrawlerMetrics_AssetsUpdated = CrawlerMetrics.AddMember("AssetsUpdated", _NonNegativeInteger)
+
+	CrawlerMetrics_AssetsDeleted = CrawlerMetrics.AddMember("AssetsDeleted", _NonNegativeInteger)
 
 	_CrawlerMetricsList_member = _CrawlerMetricsList.AddMember("member", CrawlerMetrics)
 
@@ -25240,6 +25800,12 @@ func init() {
 
 	DataQualityEvaluationRunAdditionalRunOptions_ObservationResults = DataQualityEvaluationRunAdditionalRunOptions.AddMember("ObservationResults", ObservationResultsOptions)
 
+	DataQualityExport_S3TablesExport = DataQualityExport.AddMember("S3TablesExport", ExportSetting)
+
+	DataQualityExportResult_S3TablesExport = DataQualityExportResult.AddMember("S3TablesExport", ExportSetting)
+
+	DataQualityExportResult_S3TablesExportState = DataQualityExportResult.AddMember("S3TablesExportState", S3TablesExportState)
+
 	_DataQualityFlagsEnabled_key = _DataQualityFlagsEnabled.AddMember("key", _NameString)
 
 	_DataQualityFlagsEnabled_value = _DataQualityFlagsEnabled.AddMember("value", _NameString)
@@ -25660,6 +26226,26 @@ func init() {
 
 	WorkerType_R_8X = WorkerType.AddMember("R_8X", smithyprelude.Unit)
 
+	WorkerType_G_1X_GRAVITON = WorkerType.AddMember("G_1X_GRAVITON", smithyprelude.Unit)
+
+	WorkerType_G_2X_GRAVITON = WorkerType.AddMember("G_2X_GRAVITON", smithyprelude.Unit)
+
+	WorkerType_G_4X_GRAVITON = WorkerType.AddMember("G_4X_GRAVITON", smithyprelude.Unit)
+
+	WorkerType_G_8X_GRAVITON = WorkerType.AddMember("G_8X_GRAVITON", smithyprelude.Unit)
+
+	WorkerType_G_12X_GRAVITON = WorkerType.AddMember("G_12X_GRAVITON", smithyprelude.Unit)
+
+	WorkerType_G_16X_GRAVITON = WorkerType.AddMember("G_16X_GRAVITON", smithyprelude.Unit)
+
+	WorkerType_R_1X_GRAVITON = WorkerType.AddMember("R_1X_GRAVITON", smithyprelude.Unit)
+
+	WorkerType_R_2X_GRAVITON = WorkerType.AddMember("R_2X_GRAVITON", smithyprelude.Unit)
+
+	WorkerType_R_4X_GRAVITON = WorkerType.AddMember("R_4X_GRAVITON", smithyprelude.Unit)
+
+	WorkerType_R_8X_GRAVITON = WorkerType.AddMember("R_8X_GRAVITON", smithyprelude.Unit)
+
 	_PublicKeysList_member = _PublicKeysList.AddMember("member", _GenericString)
 
 	_MapValue_key = _MapValue.AddMember("key", _GenericString)
@@ -26062,6 +26648,8 @@ func init() {
 
 	FormTypeItem_Name = FormTypeItem.AddMember("Name", _FormTypeName)
 
+	FormTypeItem_UpdatedAt = FormTypeItem.AddMember("UpdatedAt", _UpdatedAt)
+
 	_FormTypeItemList_member = _FormTypeItemList.AddMember("member", FormTypeItem)
 
 	FunctionType_REGULAR_FUNCTION = FunctionType.AddMember("REGULAR_FUNCTION", smithyprelude.Unit)
@@ -26322,6 +26910,10 @@ func init() {
 
 	GlossaryItem_Description = GlossaryItem.AddMember("Description", _MetadataDescription)
 
+	GlossaryItem_CreatedAt = GlossaryItem.AddMember("CreatedAt", _CreatedAt)
+
+	GlossaryItem_UpdatedAt = GlossaryItem.AddMember("UpdatedAt", _UpdatedAt)
+
 	_GlossaryItemList_member = _GlossaryItemList.AddMember("member", GlossaryItem)
 
 	_GlossaryTermIdList_member = _GlossaryTermIdList.AddMember("member", _GlossaryTermId)
@@ -26333,6 +26925,10 @@ func init() {
 	GlossaryTermItem_Name = GlossaryTermItem.AddMember("Name", _GlossaryTermName)
 
 	GlossaryTermItem_ShortDescription = GlossaryTermItem.AddMember("ShortDescription", _GlossaryTermShortDescription)
+
+	GlossaryTermItem_CreatedAt = GlossaryTermItem.AddMember("CreatedAt", _CreatedAt)
+
+	GlossaryTermItem_UpdatedAt = GlossaryTermItem.AddMember("UpdatedAt", _UpdatedAt)
 
 	_GlossaryTermItemList_member = _GlossaryTermItemList.AddMember("member", GlossaryTermItem)
 
@@ -26899,6 +27495,22 @@ func init() {
 	Language_PYTHON = Language.AddMember("PYTHON", smithyprelude.Unit)
 
 	Language_SCALA = Language.AddMember("SCALA", smithyprelude.Unit)
+
+	LineageExport_S3TablesExport = LineageExport.AddMember("S3TablesExport", ExportSetting)
+
+	LineageExportResult_S3TablesExport = LineageExportResult.AddMember("S3TablesExport", ExportSetting)
+
+	LineageExportResult_S3TablesExportState = LineageExportResult.AddMember("S3TablesExportState", S3TablesExportState)
+
+	LineageForm_TypeName = LineageForm.AddMember("TypeName", _FormOutputTypeName)
+
+	LineageForm_Content = LineageForm.AddMember("Content", _FormOutputContent)
+
+	_LineageFormList_member = _LineageFormList.AddMember("member", LineageForm)
+
+	LineageNodeReference_Id = LineageNodeReference.AddMember("Id", _LineageNodeId)
+
+	_LineageNodeReferenceList_member = _LineageNodeReferenceList.AddMember("member", LineageNodeReference)
 
 	Location_Jdbc = Location.AddMember("Jdbc", _CodeGenNodeArgs)
 
@@ -27649,6 +28261,14 @@ func init() {
 	SupportedDialect_Dialect = SupportedDialect.AddMember("Dialect", ViewDialect)
 
 	SupportedDialect_DialectVersion = SupportedDialect.AddMember("DialectVersion", _ViewDialectVersionString)
+
+	SystemTableEncryptionConfiguration_EncryptionType = SystemTableEncryptionConfiguration.AddMember("EncryptionType", _GenericString)
+
+	SystemTableEncryptionConfiguration_KmsKeyArn = SystemTableEncryptionConfiguration.AddMember("KmsKeyArn", _ArnString)
+
+	_SystemTablesConfigurationMap_key = _SystemTablesConfigurationMap.AddMember("key", _ConfigurationKey)
+
+	_SystemTablesConfigurationMap_value = _SystemTablesConfigurationMap.AddMember("value", _ConfigurationValue)
 
 	TableAttributes_NAME = TableAttributes.AddMember("NAME", smithyprelude.Unit)
 
@@ -28916,6 +29536,8 @@ func init() {
 
 	DeleteAttachmentResponse_ItemId = DeleteAttachmentResponse.AddMember("ItemId", _ItemId)
 
+	DeleteAttachmentResponse_AttachmentName = DeleteAttachmentResponse.AddMember("AttachmentName", _AttachmentName)
+
 	DeleteBlueprintRequest_Name = DeleteBlueprintRequest.AddMember("Name", _NameString)
 
 	DeleteBlueprintResponse_Name = DeleteBlueprintResponse.AddMember("Name", _NameString)
@@ -29242,6 +29864,10 @@ func init() {
 
 	GetBlueprintRunsResponse_NextToken = GetBlueprintRunsResponse.AddMember("NextToken", _GenericString)
 
+	GetCatalogDiscoveryOutput_Mode = GetCatalogDiscoveryOutput.AddMember("Mode", CatalogDiscoveryMode)
+
+	GetCatalogDiscoveryOutput_Errors = GetCatalogDiscoveryOutput.AddMember("Errors", _CatalogDiscoveryErrors)
+
 	GetCatalogImportStatusRequest_CatalogId = GetCatalogImportStatusRequest.AddMember("CatalogId", _CatalogIdString)
 
 	GetCatalogImportStatusResponse_ImportStatus = GetCatalogImportStatusResponse.AddMember("ImportStatus", CatalogImportStatus)
@@ -29423,6 +30049,10 @@ func init() {
 	GetDataCatalogExportConfigurationOutput_S3TablesConfiguration = GetDataCatalogExportConfigurationOutput.AddMember("S3TablesConfiguration", S3TablesConfigurationResult)
 
 	GetDataCatalogExportConfigurationOutput_Assets = GetDataCatalogExportConfigurationOutput.AddMember("Assets", AssetsExportResult)
+
+	GetDataCatalogExportConfigurationOutput_Lineage = GetDataCatalogExportConfigurationOutput.AddMember("Lineage", LineageExportResult)
+
+	GetDataCatalogExportConfigurationOutput_DataQuality = GetDataCatalogExportConfigurationOutput.AddMember("DataQuality", DataQualityExportResult)
 
 	GetDataflowGraphRequest_PythonScript = GetDataflowGraphRequest.AddMember("PythonScript", _PythonScript)
 
@@ -29690,6 +30320,8 @@ func init() {
 
 	GetFormTypeResponse_Schema = GetFormTypeResponse.AddMember("Schema", _FormTypeSchema)
 
+	GetFormTypeResponse_UpdatedAt = GetFormTypeResponse.AddMember("UpdatedAt", _UpdatedAt)
+
 	GetGlossaryRequest_Identifier = GetGlossaryRequest.AddMember("Identifier", _GlossaryId, &smithytraits.HTTPLabel{})
 
 	GetGlossaryResponse_Id = GetGlossaryResponse.AddMember("Id", _GlossaryId)
@@ -29697,6 +30329,10 @@ func init() {
 	GetGlossaryResponse_Name = GetGlossaryResponse.AddMember("Name", _GlossaryName)
 
 	GetGlossaryResponse_Description = GetGlossaryResponse.AddMember("Description", _MetadataDescription)
+
+	GetGlossaryResponse_CreatedAt = GetGlossaryResponse.AddMember("CreatedAt", _CreatedAt)
+
+	GetGlossaryResponse_UpdatedAt = GetGlossaryResponse.AddMember("UpdatedAt", _UpdatedAt)
 
 	GetGlossaryTermRequest_Identifier = GetGlossaryTermRequest.AddMember("Identifier", _GlossaryTermId, &smithytraits.HTTPLabel{})
 
@@ -29709,6 +30345,10 @@ func init() {
 	GetGlossaryTermResponse_ShortDescription = GetGlossaryTermResponse.AddMember("ShortDescription", _GlossaryTermShortDescription)
 
 	GetGlossaryTermResponse_LongDescription = GetGlossaryTermResponse.AddMember("LongDescription", _GlossaryTermLongDescription)
+
+	GetGlossaryTermResponse_CreatedAt = GetGlossaryTermResponse.AddMember("CreatedAt", _CreatedAt)
+
+	GetGlossaryTermResponse_UpdatedAt = GetGlossaryTermResponse.AddMember("UpdatedAt", _UpdatedAt)
 
 	GetGlueIdentityCenterConfigurationResponse_ApplicationArn = GetGlueIdentityCenterConfigurationResponse.AddMember("ApplicationArn", _ApplicationArn)
 
@@ -29797,6 +30437,26 @@ func init() {
 	GetJobUpgradeAnalysisResponse_errorMessage = GetJobUpgradeAnalysisResponse.AddMember("errorMessage", smithyprelude.String)
 
 	GetJobUpgradeAnalysisResponse_autoUpgradeEligibilitySummary = GetJobUpgradeAnalysisResponse.AddMember("autoUpgradeEligibilitySummary", smithyprelude.String)
+
+	GetLineageNodeRequest_Identifier = GetLineageNodeRequest.AddMember("Identifier", _LineageNodeIdentifier, &smithytraits.HTTPLabel{})
+
+	GetLineageNodeResponse_Id = GetLineageNodeResponse.AddMember("Id", _LineageNodeId)
+
+	GetLineageNodeResponse_TypeName = GetLineageNodeResponse.AddMember("TypeName", _LineageNodeTypeName)
+
+	GetLineageNodeResponse_SourceIdentifier = GetLineageNodeResponse.AddMember("SourceIdentifier", _LineageNodeSourceIdentifier)
+
+	GetLineageNodeResponse_EventTimestamp = GetLineageNodeResponse.AddMember("EventTimestamp", _LineageEventTimestamp)
+
+	GetLineageNodeResponse_Name = GetLineageNodeResponse.AddMember("Name", _LineageNodeName)
+
+	GetLineageNodeResponse_Description = GetLineageNodeResponse.AddMember("Description", _MetadataDescription)
+
+	GetLineageNodeResponse_UpstreamNodes = GetLineageNodeResponse.AddMember("UpstreamNodes", _LineageNodeReferenceList)
+
+	GetLineageNodeResponse_DownstreamNodes = GetLineageNodeResponse.AddMember("DownstreamNodes", _LineageNodeReferenceList)
+
+	GetLineageNodeResponse_FormsOutput = GetLineageNodeResponse.AddMember("FormsOutput", _LineageFormList)
 
 	GetMappingRequest_Source = GetMappingRequest.AddMember("Source", CatalogEntry)
 
@@ -30111,6 +30771,20 @@ func init() {
 	GetSystemLogsForSessionRequest_Id = GetSystemLogsForSessionRequest.AddMember("Id", _NameString)
 
 	GetSystemLogsForSessionResponse_SystemLogsUrl = GetSystemLogsForSessionResponse.AddMember("SystemLogsUrl", _Url)
+
+	GetSystemTableRequest_SystemTableType = GetSystemTableRequest.AddMember("SystemTableType", _SystemTableType)
+
+	GetSystemTableResponse_SystemTableType = GetSystemTableResponse.AddMember("SystemTableType", _SystemTableType)
+
+	GetSystemTableResponse_Status = GetSystemTableResponse.AddMember("Status", _GenericString)
+
+	GetSystemTableResponse_TableArn = GetSystemTableResponse.AddMember("TableArn", _ArnString)
+
+	GetSystemTableResponse_StatusDetails = GetSystemTableResponse.AddMember("StatusDetails", _GenericString)
+
+	GetSystemTableResponse_EncryptionConfiguration = GetSystemTableResponse.AddMember("EncryptionConfiguration", SystemTableEncryptionConfiguration)
+
+	GetSystemTableResponse_AdditionalConfiguration = GetSystemTableResponse.AddMember("AdditionalConfiguration", _SystemTablesConfigurationMap)
 
 	GetTableRequest_CatalogId = GetTableRequest.AddMember("CatalogId", _CatalogIdString)
 
@@ -30796,6 +31470,8 @@ func init() {
 
 	ModifyIntegrationResponse_IntegrationConfig = ModifyIntegrationResponse.AddMember("IntegrationConfig", IntegrationConfig)
 
+	PostLineageEventRequest_Event = PostLineageEventRequest.AddMember("Event", _LineageEvent)
+
 	PublishDataQualityResultV2Request_Dimensions = PublishDataQualityResultV2Request.AddMember("Dimensions", _PublishDataQualityResultDimensions)
 
 	PublishDataQualityResultV2Request_Tags = PublishDataQualityResultV2Request.AddMember("Tags", _PublishDataQualityResultTags)
@@ -30878,7 +31554,15 @@ func init() {
 
 	PutAttachmentResponse_AttachmentName = PutAttachmentResponse.AddMember("AttachmentName", _AttachmentName)
 
+	PutAttachmentResponse_Content = PutAttachmentResponse.AddMember("Content", _FormContent)
+
 	PutAttachmentResponse_FormTypeId = PutAttachmentResponse.AddMember("FormTypeId", _FormTypeId)
+
+	PutCatalogDiscoveryInput_Mode = PutCatalogDiscoveryInput.AddMember("Mode", CatalogDiscoveryMode)
+
+	PutCatalogDiscoveryOutput_Mode = PutCatalogDiscoveryOutput.AddMember("Mode", CatalogDiscoveryMode)
+
+	PutCatalogDiscoveryOutput_Errors = PutCatalogDiscoveryOutput.AddMember("Errors", _CatalogDiscoveryErrors)
 
 	PutDataCatalogEncryptionSettingsRequest_CatalogId = PutDataCatalogEncryptionSettingsRequest.AddMember("CatalogId", _CatalogIdString)
 
@@ -30890,9 +31574,17 @@ func init() {
 
 	PutDataCatalogExportConfigurationInput_Assets = PutDataCatalogExportConfigurationInput.AddMember("Assets", AssetsExport)
 
+	PutDataCatalogExportConfigurationInput_Lineage = PutDataCatalogExportConfigurationInput.AddMember("Lineage", LineageExport)
+
+	PutDataCatalogExportConfigurationInput_DataQuality = PutDataCatalogExportConfigurationInput.AddMember("DataQuality", DataQualityExport)
+
 	PutDataCatalogExportConfigurationOutput_S3TablesConfiguration = PutDataCatalogExportConfigurationOutput.AddMember("S3TablesConfiguration", S3TablesConfiguration)
 
 	PutDataCatalogExportConfigurationOutput_Assets = PutDataCatalogExportConfigurationOutput.AddMember("Assets", AssetsExport)
+
+	PutDataCatalogExportConfigurationOutput_Lineage = PutDataCatalogExportConfigurationOutput.AddMember("Lineage", LineageExport)
+
+	PutDataCatalogExportConfigurationOutput_DataQuality = PutDataCatalogExportConfigurationOutput.AddMember("DataQuality", DataQualityExport)
 
 	PutDataQualityProfileAnnotationRequest_ProfileId = PutDataQualityProfileAnnotationRequest.AddMember("ProfileId", _HashString)
 
@@ -31659,6 +32351,14 @@ func init() {
 	UpdateSourceControlFromJobRequest_AuthToken = UpdateSourceControlFromJobRequest.AddMember("AuthToken", _AuthTokenString)
 
 	UpdateSourceControlFromJobResponse_JobName = UpdateSourceControlFromJobResponse.AddMember("JobName", _NameString)
+
+	UpdateSystemTableRequest_SystemTableType = UpdateSystemTableRequest.AddMember("SystemTableType", _SystemTableType)
+
+	UpdateSystemTableRequest_Action = UpdateSystemTableRequest.AddMember("Action", _TableAction)
+
+	UpdateSystemTableRequest_EncryptionConfiguration = UpdateSystemTableRequest.AddMember("EncryptionConfiguration", SystemTableEncryptionConfiguration)
+
+	UpdateSystemTableRequest_AdditionalConfiguration = UpdateSystemTableRequest.AddMember("AdditionalConfiguration", _SystemTablesConfigurationMap)
 
 	UpdateTableRequest_CatalogId = UpdateTableRequest.AddMember("CatalogId", _CatalogIdString)
 

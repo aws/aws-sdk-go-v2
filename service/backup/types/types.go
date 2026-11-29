@@ -318,8 +318,9 @@ type BackupJob struct {
 	VaultLockState *string
 
 	// The type of backup vault where the recovery point is stored. Valid values are
-	// BACKUP_VAULT for standard backup vaults and LOGICALLY_AIR_GAPPED_BACKUP_VAULT
-	// for logically air-gapped vaults.
+	// BACKUP_VAULT for standard backup vaults, LOGICALLY_AIR_GAPPED_BACKUP_VAULT for
+	// logically air-gapped vaults, and LOCAL_BACKUP_VAULT for local backup vaults on
+	// a backup appliance.
 	VaultType *string
 
 	noSmithyDocumentSerde
@@ -988,6 +989,12 @@ type BackupRule struct {
 	// [Feature availability by resource]: https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-resource
 	Lifecycle *Lifecycle
 
+	// Contains the backup settings for resources that you register with a backup
+	// appliance. These settings apply only to registered resources, which always back
+	// up to the local backup vault of their appliance. For other resources, Backup
+	// ignores this setting.
+	LocalBackupConfiguration *LocalBackupConfiguration
+
 	// The tags that are assigned to resources that are associated with this rule when
 	// restored from backup.
 	RecoveryPointTags map[string]string
@@ -1067,6 +1074,11 @@ func (v *BackupRule) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Lifecycle.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.LocalBackupConfiguration != nil {
+		s.WriteStruct(schemas.BackupRule_LocalBackupConfiguration)
+		v.LocalBackupConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.RecoveryPointTags != nil {
 		serializeTags(s, schemas.BackupRule_RecoveryPointTags, v.RecoveryPointTags)
 	}
@@ -1111,6 +1123,9 @@ func (v *BackupRule) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.BackupRule_Lifecycle:
 			v.Lifecycle = &Lifecycle{}
 			return v.Lifecycle.Deserialize(d)
+		case schemas.BackupRule_LocalBackupConfiguration:
+			v.LocalBackupConfiguration = &LocalBackupConfiguration{}
+			return v.LocalBackupConfiguration.Deserialize(d)
 		case schemas.BackupRule_RecoveryPointTags:
 			return deserializeTags(d, schemas.BackupRule_RecoveryPointTags, &v.RecoveryPointTags)
 		case schemas.BackupRule_RuleId:
@@ -1199,6 +1214,19 @@ type BackupRuleInput struct {
 	// [Feature availability by resource]: https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-resource
 	Lifecycle *Lifecycle
 
+	// Contains the backup settings for resources that you register with a backup
+	// appliance. These settings apply only to registered resources, which always back
+	// up to the local backup vault of their appliance. For other resources, Backup
+	// ignores this setting.
+	//
+	// If you don't specify this setting, local backups are copied to the target
+	// backup vault of the rule and are retained in the local backup vault for the
+	// number of days in the rule's Lifecycle . For snapshot backups, Backup also
+	// deletes a local backup earlier if a newer backup of the same resource exists in
+	// the local backup vault and the copy to the target backup vault has completed
+	// successfully.
+	LocalBackupConfiguration *LocalBackupConfiguration
+
 	// The tags to assign to the resources.
 	RecoveryPointTags map[string]string
 
@@ -1264,6 +1292,11 @@ func (v *BackupRuleInput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Lifecycle.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.LocalBackupConfiguration != nil {
+		s.WriteStruct(schemas.BackupRuleInput_LocalBackupConfiguration)
+		v.LocalBackupConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.RecoveryPointTags != nil {
 		serializeTags(s, schemas.BackupRuleInput_RecoveryPointTags, v.RecoveryPointTags)
 	}
@@ -1305,6 +1338,9 @@ func (v *BackupRuleInput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.BackupRuleInput_Lifecycle:
 			v.Lifecycle = &Lifecycle{}
 			return v.Lifecycle.Deserialize(d)
+		case schemas.BackupRuleInput_LocalBackupConfiguration:
+			v.LocalBackupConfiguration = &LocalBackupConfiguration{}
+			return v.LocalBackupConfiguration.Deserialize(d)
 		case schemas.BackupRuleInput_RecoveryPointTags:
 			return deserializeTags(d, schemas.BackupRuleInput_RecoveryPointTags, &v.RecoveryPointTags)
 		case schemas.BackupRuleInput_RuleName:
@@ -1541,6 +1577,10 @@ func (v *BackupSelectionsListMember) Deserialize(d smithy.ShapeDeserializer) err
 // Contains metadata about a backup vault.
 type BackupVaultListMember struct {
 
+	// The Amazon Resource Name (ARN) of the backup appliance that the local backup
+	// vault is associated with. This value is returned only for local backup vaults.
+	ApplianceArn *string
+
 	// An Amazon Resource Name (ARN) that uniquely identifies a backup vault; for
 	// example, arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault .
 	BackupVaultArn *string
@@ -1643,6 +1683,9 @@ func (v *BackupVaultListMember) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *BackupVaultListMember) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ApplianceArn != nil {
+		s.WriteString(schemas.BackupVaultListMember_ApplianceArn, *v.ApplianceArn)
+	}
 	if v.BackupVaultArn != nil {
 		s.WriteString(schemas.BackupVaultListMember_BackupVaultArn, *v.BackupVaultArn)
 	}
@@ -1686,6 +1729,9 @@ func (v *BackupVaultListMember) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *BackupVaultListMember) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.BackupVaultListMember, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.BackupVaultListMember_ApplianceArn:
+			v.ApplianceArn = new(string)
+			return d.ReadString(schemas.BackupVaultListMember_ApplianceArn, v.ApplianceArn)
 		case schemas.BackupVaultListMember_BackupVaultArn:
 			v.BackupVaultArn = new(string)
 			return d.ReadString(schemas.BackupVaultListMember_BackupVaultArn, v.BackupVaultArn)
@@ -3277,6 +3323,8 @@ type Lifecycle struct {
 	// The event after which a recovery point is deleted. A recovery point with both
 	// DeleteAfterDays and DeleteAfterEvent will delete after whichever condition is
 	// satisfied first. Not valid as an input.
+	//
+	// Valid values: DELETE_AFTER_COPY | DELETE_AFTER_NEXT_BACKUP .
 	DeleteAfterEvent LifecycleDeleteAfterEvent
 
 	// The number of days after creation that a recovery point is moved to cold
@@ -3484,6 +3532,76 @@ func (v *ListAccessPointsMember) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ListAccessPointsMember_StatusMessage:
 			v.StatusMessage = new(string)
 			return d.ReadString(schemas.ListAccessPointsMember_StatusMessage, v.StatusMessage)
+		}
+		return nil
+	})
+}
+
+// Specifies how Backup handles backups of resources that you register with a
+// backup appliance. Backups of these resources are stored in the local backup
+// vault of the appliance. By default, Backup then copies each backup to the target
+// backup vault of the backup rule.
+//
+// Retention that you set here applies only to the backup in the local backup
+// vault. It doesn't apply to copies in other vaults. Local backup vaults don't
+// support cold storage.
+type LocalBackupConfiguration struct {
+
+	// The number of days after creation that a backup in the local backup vault is
+	// deleted. This retention period applies only to the local backup, not to its
+	// copies in other backup vaults.
+	//
+	// This member is required.
+	DeleteAfterDays *int64
+
+	// If the value is true, Backup stores backups only in the local backup vault of
+	// the appliance and doesn't copy them to the target backup vault of the backup
+	// rule. The default is false.
+	BackupToLocalVaultOnly *bool
+
+	// If the value is true, Backup deletes a backup in the local backup vault only
+	// when both of the following are true: a newer backup of the same resource exists
+	// in the same local backup vault, and the scheduled copy of the backup to the
+	// target backup vault has completed successfully. If BackupToLocalVaultOnly is
+	// true, there is no copy, so only the first condition applies. The backup is also
+	// deleted when the DeleteAfterDays retention period ends, whichever happens first.
+	//
+	// This setting applies only to snapshot backups. Log backups follow the
+	// DeleteAfterDays retention period.
+	DeleteAfterNextBackup *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *LocalBackupConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LocalBackupConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LocalBackupConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BackupToLocalVaultOnly != nil {
+		s.WriteBool(schemas.LocalBackupConfiguration_BackupToLocalVaultOnly, *v.BackupToLocalVaultOnly)
+	}
+	if v.DeleteAfterDays != nil {
+		s.WriteInt64(schemas.LocalBackupConfiguration_DeleteAfterDays, *v.DeleteAfterDays)
+	}
+	if v.DeleteAfterNextBackup != nil {
+		s.WriteBool(schemas.LocalBackupConfiguration_DeleteAfterNextBackup, *v.DeleteAfterNextBackup)
+	}
+}
+func (v *LocalBackupConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LocalBackupConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LocalBackupConfiguration_BackupToLocalVaultOnly:
+			v.BackupToLocalVaultOnly = new(bool)
+			return d.ReadBool(schemas.LocalBackupConfiguration_BackupToLocalVaultOnly, v.BackupToLocalVaultOnly)
+		case schemas.LocalBackupConfiguration_DeleteAfterDays:
+			v.DeleteAfterDays = new(int64)
+			return d.ReadInt64(schemas.LocalBackupConfiguration_DeleteAfterDays, v.DeleteAfterDays)
+		case schemas.LocalBackupConfiguration_DeleteAfterNextBackup:
+			v.DeleteAfterNextBackup = new(bool)
+			return d.ReadBool(schemas.LocalBackupConfiguration_DeleteAfterNextBackup, v.DeleteAfterNextBackup)
 		}
 		return nil
 	})
@@ -4799,6 +4917,85 @@ func (v *ReportSetting) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ReportSetting_ReportTemplate:
 			v.ReportTemplate = new(string)
 			return d.ReadString(schemas.ReportSetting_ReportTemplate, v.ReportTemplate)
+		}
+		return nil
+	})
+}
+
+// Contains information about where Backup delivers file-level error reports for
+// jobs in a local backup vault, and which resource types the reports cover.
+type ReportsInS3Configuration struct {
+
+	// The name of the Amazon S3 bucket that receives the reports.
+	//
+	// The name must be between 3 and 63 characters and can contain only lowercase
+	// letters, numbers, periods (.), and hyphens (-).
+	//
+	// This member is required.
+	BucketName *string
+
+	// The 12-digit account ID of the owner of the Amazon S3 bucket. The account must
+	// be your own account or an account in the same organization in Amazon Web
+	// Services Organizations. If the bucket is owned by a different account, Backup
+	// doesn't deliver the report.
+	//
+	// This member is required.
+	ExpectedBucketOwner *string
+
+	// The resource types to deliver file-level error reports for. Specify at least
+	// one resource type, and specify each resource type only once. Each resource type
+	// must support file-level error reports.
+	//
+	// To get the resource types available in your account, use the
+	// GetSupportedResourceTypes API.
+	//
+	// This member is required.
+	ResourceTypes []string
+
+	// The prefix that Backup adds to the object key of each report. If not specified,
+	// there is no prefix.
+	//
+	// The prefix can be up to 200 characters and can contain letters, numbers, and
+	// the characters ! - _ . * ' ( ) /.
+	KeyPrefix *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ReportsInS3Configuration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ReportsInS3Configuration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ReportsInS3Configuration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BucketName != nil {
+		s.WriteString(schemas.ReportsInS3Configuration_BucketName, *v.BucketName)
+	}
+	if v.ExpectedBucketOwner != nil {
+		s.WriteString(schemas.ReportsInS3Configuration_ExpectedBucketOwner, *v.ExpectedBucketOwner)
+	}
+	if v.KeyPrefix != nil {
+		s.WriteString(schemas.ReportsInS3Configuration_KeyPrefix, *v.KeyPrefix)
+	}
+	if v.ResourceTypes != nil {
+		serializeResourceTypes(s, schemas.ReportsInS3Configuration_ResourceTypes, v.ResourceTypes)
+	}
+}
+func (v *ReportsInS3Configuration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ReportsInS3Configuration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ReportsInS3Configuration_BucketName:
+			v.BucketName = new(string)
+			return d.ReadString(schemas.ReportsInS3Configuration_BucketName, v.BucketName)
+		case schemas.ReportsInS3Configuration_ExpectedBucketOwner:
+			v.ExpectedBucketOwner = new(string)
+			return d.ReadString(schemas.ReportsInS3Configuration_ExpectedBucketOwner, v.ExpectedBucketOwner)
+		case schemas.ReportsInS3Configuration_KeyPrefix:
+			v.KeyPrefix = new(string)
+			return d.ReadString(schemas.ReportsInS3Configuration_KeyPrefix, v.KeyPrefix)
+		case schemas.ReportsInS3Configuration_ResourceTypes:
+			return deserializeResourceTypes(d, schemas.ReportsInS3Configuration_ResourceTypes, &v.ResourceTypes)
 		}
 		return nil
 	})

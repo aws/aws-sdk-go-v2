@@ -5,14 +5,16 @@ package cloudwatchomni
 import (
 	"context"
 	"github.com/aws/aws-sdk-go-v2/service/cloudwatchomni/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/cloudwatchomni/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 	"time"
 )
 
-// Retrieves the intelligence configuration for the calling account. Account is
-// identified via FAS (caller identity). Returns the default configuration if none
-// exists yet.
+// Retrieves the intelligence configuration for the calling account in the current
+// Region. The account is the account of the caller's credentials; the request does
+// not name it. If the account has no configuration yet, the response is the
+// default configuration, with intelligenceEnabled set to false.
 func (c *Client) GetIntelligenceConfiguration(ctx context.Context, params *GetIntelligenceConfigurationInput, optFns ...func(*Options)) (*GetIntelligenceConfigurationOutput, error) {
 	if params == nil {
 		params = &GetIntelligenceConfigurationInput{}
@@ -61,8 +63,27 @@ type GetIntelligenceConfigurationOutput struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
+	// The automatic-investigation entries for the account in this Region. Absent or
+	// empty means automatic investigations are off.
+	//
+	// Observations is in preview release and is subject to change.
+	AutoInvestigations []types.AutoInvestigationEntry
+
+	// Whether Observations, which detects anomalies and correlates them into
+	// observations, is enabled for the account. It is false when the account has not
+	// enabled it.
+	//
+	// Observations is in preview release and is subject to change.
+	IntelligenceEnabled *bool
+
 	// The currently active KMS key ARN for customer-managed encryption, if configured.
 	KmsKeyArn *string
+
+	// The destinations Intelligence notifications are sent to. Every entry carries
+	// its service-assigned targetId.
+	//
+	// Observations is in preview release and is subject to change.
+	NotificationTargets []types.IntelligenceNotificationTargetEntry
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -80,11 +101,20 @@ func (v *GetIntelligenceConfigurationOutput) SerializeMembers(s smithy.ShapeSeri
 	if v.AccountId != nil {
 		s.WriteString(schemas.GetIntelligenceConfigurationOutput_accountId, *v.AccountId)
 	}
+	if v.AutoInvestigations != nil {
+		serializeAutoInvestigationEntryList(s, schemas.GetIntelligenceConfigurationOutput_autoInvestigations, v.AutoInvestigations)
+	}
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.GetIntelligenceConfigurationOutput_createdAt, *v.CreatedAt)
 	}
+	if v.IntelligenceEnabled != nil {
+		s.WriteBool(schemas.GetIntelligenceConfigurationOutput_intelligenceEnabled, *v.IntelligenceEnabled)
+	}
 	if v.KmsKeyArn != nil {
 		s.WriteString(schemas.GetIntelligenceConfigurationOutput_kmsKeyArn, *v.KmsKeyArn)
+	}
+	if v.NotificationTargets != nil {
+		serializeIntelligenceNotificationTargetList(s, schemas.GetIntelligenceConfigurationOutput_notificationTargets, v.NotificationTargets)
 	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.GetIntelligenceConfigurationOutput_updatedAt, *v.UpdatedAt)
@@ -96,12 +126,19 @@ func (v *GetIntelligenceConfigurationOutput) Deserialize(d smithy.ShapeDeseriali
 		case schemas.GetIntelligenceConfigurationOutput_accountId:
 			v.AccountId = new(string)
 			return d.ReadString(schemas.GetIntelligenceConfigurationOutput_accountId, v.AccountId)
+		case schemas.GetIntelligenceConfigurationOutput_autoInvestigations:
+			return deserializeAutoInvestigationEntryList(d, schemas.GetIntelligenceConfigurationOutput_autoInvestigations, &v.AutoInvestigations)
 		case schemas.GetIntelligenceConfigurationOutput_createdAt:
 			v.CreatedAt = new(time.Time)
 			return d.ReadTime(schemas.GetIntelligenceConfigurationOutput_createdAt, v.CreatedAt)
+		case schemas.GetIntelligenceConfigurationOutput_intelligenceEnabled:
+			v.IntelligenceEnabled = new(bool)
+			return d.ReadBool(schemas.GetIntelligenceConfigurationOutput_intelligenceEnabled, v.IntelligenceEnabled)
 		case schemas.GetIntelligenceConfigurationOutput_kmsKeyArn:
 			v.KmsKeyArn = new(string)
 			return d.ReadString(schemas.GetIntelligenceConfigurationOutput_kmsKeyArn, v.KmsKeyArn)
+		case schemas.GetIntelligenceConfigurationOutput_notificationTargets:
+			return deserializeIntelligenceNotificationTargetList(d, schemas.GetIntelligenceConfigurationOutput_notificationTargets, &v.NotificationTargets)
 		case schemas.GetIntelligenceConfigurationOutput_updatedAt:
 			v.UpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.GetIntelligenceConfigurationOutput_updatedAt, v.UpdatedAt)

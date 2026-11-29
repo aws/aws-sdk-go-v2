@@ -538,6 +538,36 @@ func serializeSupportedProductsList(s smithy.ShapeSerializer, schema *smithy.Sch
 	s.CloseList()
 }
 
+func serializeSystemTableList(s smithy.ShapeSerializer, schema *smithy.Schema, v []SystemTable) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeSystemTablesConfigurationList(s smithy.ShapeSerializer, schema *smithy.Schema, v []SystemTablesConfiguration) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeSystemTablesConfigurationSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []SystemTablesConfigurationSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeTagList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Tag) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -1729,6 +1759,72 @@ func deserializeSupportedProductsList(d smithy.ShapeDeserializer, s *smithy.Sche
 		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeSystemTableList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]SystemTable) error {
+	*v = make([]SystemTable, 0)
+	var vv SystemTable
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero SystemTable
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = SystemTable{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeSystemTablesConfigurationList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]SystemTablesConfiguration) error {
+	*v = make([]SystemTablesConfiguration, 0)
+	var vv SystemTablesConfiguration
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero SystemTablesConfiguration
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = SystemTablesConfiguration{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeSystemTablesConfigurationSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]SystemTablesConfigurationSummary) error {
+	*v = make([]SystemTablesConfigurationSummary, 0)
+	var vv SystemTablesConfigurationSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero SystemTablesConfigurationSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = SystemTablesConfigurationSummary{}
+		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
 

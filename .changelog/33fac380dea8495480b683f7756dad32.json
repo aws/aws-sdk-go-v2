@@ -1,0 +1,8 @@
+{
+    "id": "33fac380-dea8-4954-80b6-83f7756dad32",
+    "type": "feature",
+    "description": "Initial release of AWS AppMonetization, a service that helps developers charge for applications built on AWS. Define pricing plans and usage metrics, record usage, check entitlements, manage subscriptions and checkout, and view revenue, usage, and infrastructure cost analytics.",
+    "modules": [
+        "service/appmonetization"
+    ]
+}

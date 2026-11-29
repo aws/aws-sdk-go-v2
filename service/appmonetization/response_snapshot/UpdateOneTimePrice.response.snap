@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"oneTimePrice":{"appId":"__AppId__","arn":"__Arn__","definition":{"capacity":1,"metricId":"__MetricId__","name":"__Name__","price":{"amount":"__Amount__","currencyCode":"__CurrencyCode__"}},"oneTimePriceId":"__OneTimePriceId__","stage":"DRAFT"}}

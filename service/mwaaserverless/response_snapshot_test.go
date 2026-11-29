@@ -200,6 +200,7 @@ func TestCheckResponseSnapshot_CreateWorkflow(t *testing.T) {
 			"key0": "__Value__",
 		},
 		TriggerMode: ptr.String("__TriggerMode__"),
+		OnBehalfOf:  types.OnBehalfOfIdentity("EXECUTION_ROLE"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -326,6 +327,14 @@ func TestCheckResponseSnapshot_GetWorkflow(t *testing.T) {
 		},
 		TriggerMode:        ptr.String("__TriggerMode__"),
 		WorkflowDefinition: ptr.String("__WorkflowDefinition__"),
+		OnBehalfOf: &types.OnBehalfOfDetails{
+			Subject: ptr.String("__Subject__"),
+		},
+		IdentityContextStatus: &types.IdentityContextStatus{
+			Status:    types.IdentityContextStatusValue("ACTIVE"),
+			Reason:    ptr.String("__Reason__"),
+			ExpiresAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetWorkflow.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -372,6 +381,9 @@ func TestCheckResponseSnapshot_GetWorkflowRun(t *testing.T) {
 				"__Member__",
 			},
 			RunState: types.WorkflowRunStatus("STARTING"),
+		},
+		OnBehalfOf: &types.OnBehalfOfDetails{
+			Subject: ptr.String("__Subject__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetWorkflowRun.response")
@@ -782,6 +794,7 @@ func TestCheckResponseSnapshot_UpdateWorkflow(t *testing.T) {
 			},
 		},
 		TriggerMode: ptr.String("__TriggerMode__"),
+		OnBehalfOf:  types.OnBehalfOfIdentity("EXECUTION_ROLE"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -996,6 +1009,7 @@ func TestCheckResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T)
 			"key0": "__Value__",
 		},
 		TriggerMode: ptr.String("__TriggerMode__"),
+		OnBehalfOf:  types.OnBehalfOfIdentity("EXECUTION_ROLE"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

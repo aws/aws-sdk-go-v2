@@ -245,6 +245,24 @@ var _IdempotencyTokenString = smithy.NewSchema(smithy.ShapeID{
 	Name:      "IdempotencyTokenString",
 }, smithy.ShapeTypeString, 0)
 
+var IdentityContextStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.mwaaserverless",
+	Name:      "IdentityContextStatus",
+}, smithy.ShapeTypeStructure, 3)
+var IdentityContextStatus_Status *smithy.Schema
+
+var IdentityContextStatus_Reason *smithy.Schema
+
+var IdentityContextStatus_ExpiresAt *smithy.Schema
+
+var IdentityContextStatusValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.mwaaserverless",
+	Name:      "IdentityContextStatusValue",
+}, smithy.ShapeTypeEnum, 2)
+var IdentityContextStatusValue_ACTIVE *smithy.Schema
+
+var IdentityContextStatusValue_EXPIRED *smithy.Schema
+
 var _IdString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.mwaaserverless",
 	Name:      "IdString",
@@ -290,6 +308,25 @@ var _ObjectMap = smithy.NewSchema(smithy.ShapeID{
 var _ObjectMap_key *smithy.Schema
 
 var _ObjectMap_value *smithy.Schema
+
+var OnBehalfOfDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.mwaaserverless",
+	Name:      "OnBehalfOfDetails",
+}, smithy.ShapeTypeStructure, 1)
+var OnBehalfOfDetails_Subject *smithy.Schema
+
+var OnBehalfOfIdentity = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.mwaaserverless",
+	Name:      "OnBehalfOfIdentity",
+}, smithy.ShapeTypeEnum, 2)
+var OnBehalfOfIdentity_EXECUTION_ROLE *smithy.Schema
+
+var OnBehalfOfIdentity_ORIGIN_IDENTITY *smithy.Schema
+
+var _OnBehalfOfPrincipalString = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.mwaaserverless",
+	Name:      "OnBehalfOfPrincipalString",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
 var OperationTimeoutException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.mwaaserverless",
@@ -715,7 +752,7 @@ var CreateAirflowUiUrlResponse_SessionExpiresAt *smithy.Schema
 var CreateWorkflowRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.mwaaserverless",
 	Name:      "CreateWorkflowRequest",
-}, smithy.ShapeTypeStructure, 13)
+}, smithy.ShapeTypeStructure, 14)
 var CreateWorkflowRequest_Name *smithy.Schema
 
 var CreateWorkflowRequest_ClientToken *smithy.Schema
@@ -741,6 +778,8 @@ var CreateWorkflowRequest_Environment *smithy.Schema
 var CreateWorkflowRequest_Tags *smithy.Schema
 
 var CreateWorkflowRequest_TriggerMode *smithy.Schema
+
+var CreateWorkflowRequest_OnBehalfOf *smithy.Schema
 
 var CreateWorkflowResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.mwaaserverless",
@@ -831,7 +870,7 @@ var GetWorkflowRequest_WorkflowVersion *smithy.Schema
 var GetWorkflowResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.mwaaserverless",
 	Name:      "GetWorkflowResponse",
-}, smithy.ShapeTypeStructure, 19)
+}, smithy.ShapeTypeStructure, 21)
 var GetWorkflowResponse_WorkflowArn *smithy.Schema
 
 var GetWorkflowResponse_WorkflowVersion *smithy.Schema
@@ -870,6 +909,10 @@ var GetWorkflowResponse_TriggerMode *smithy.Schema
 
 var GetWorkflowResponse_WorkflowDefinition *smithy.Schema
 
+var GetWorkflowResponse_OnBehalfOf *smithy.Schema
+
+var GetWorkflowResponse_IdentityContextStatus *smithy.Schema
+
 var GetWorkflowRunRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.mwaaserverless",
 	Name:      "GetWorkflowRunRequest",
@@ -881,7 +924,7 @@ var GetWorkflowRunRequest_RunId *smithy.Schema
 var GetWorkflowRunResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.mwaaserverless",
 	Name:      "GetWorkflowRunResponse",
-}, smithy.ShapeTypeStructure, 6)
+}, smithy.ShapeTypeStructure, 7)
 var GetWorkflowRunResponse_WorkflowArn *smithy.Schema
 
 var GetWorkflowRunResponse_WorkflowVersion *smithy.Schema
@@ -893,6 +936,8 @@ var GetWorkflowRunResponse_RunType *smithy.Schema
 var GetWorkflowRunResponse_OverrideParameters *smithy.Schema
 
 var GetWorkflowRunResponse_RunDetail *smithy.Schema
+
+var GetWorkflowRunResponse_OnBehalfOf *smithy.Schema
 
 var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.mwaaserverless",
@@ -1051,7 +1096,7 @@ var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
 var UpdateWorkflowRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.mwaaserverless",
 	Name:      "UpdateWorkflowRequest",
-}, smithy.ShapeTypeStructure, 10)
+}, smithy.ShapeTypeStructure, 11)
 var UpdateWorkflowRequest_WorkflowArn *smithy.Schema
 
 var UpdateWorkflowRequest_DefinitionS3Location *smithy.Schema
@@ -1071,6 +1116,8 @@ var UpdateWorkflowRequest_NetworkConfiguration *smithy.Schema
 var UpdateWorkflowRequest_Environment *smithy.Schema
 
 var UpdateWorkflowRequest_TriggerMode *smithy.Schema
+
+var UpdateWorkflowRequest_OnBehalfOf *smithy.Schema
 
 var UpdateWorkflowResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.mwaaserverless",
@@ -1129,6 +1176,16 @@ func init() {
 
 	_GenericMap_value = _GenericMap.AddMember("value", _GenericString)
 
+	IdentityContextStatusValue_ACTIVE = IdentityContextStatusValue.AddMember("ACTIVE", smithyprelude.Unit)
+
+	IdentityContextStatusValue_EXPIRED = IdentityContextStatusValue.AddMember("EXPIRED", smithyprelude.Unit)
+
+	IdentityContextStatus_Status = IdentityContextStatus.AddMember("Status", IdentityContextStatusValue)
+
+	IdentityContextStatus_Reason = IdentityContextStatus.AddMember("Reason", smithyprelude.String)
+
+	IdentityContextStatus_ExpiresAt = IdentityContextStatus.AddMember("ExpiresAt", _TimestampValue)
+
 	InternalServerException_Message = InternalServerException.AddMember("Message", _ErrorMessage)
 
 	InternalServerException_RetryAfterSeconds = InternalServerException.AddMember("RetryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
@@ -1146,6 +1203,12 @@ func init() {
 	_ObjectMap_key = _ObjectMap.AddMember("key", smithyprelude.String)
 
 	_ObjectMap_value = _ObjectMap.AddMember("value", smithyprelude.Document)
+
+	OnBehalfOfDetails_Subject = OnBehalfOfDetails.AddMember("Subject", _OnBehalfOfPrincipalString)
+
+	OnBehalfOfIdentity_EXECUTION_ROLE = OnBehalfOfIdentity.AddMember("EXECUTION_ROLE", smithyprelude.Unit)
+
+	OnBehalfOfIdentity_ORIGIN_IDENTITY = OnBehalfOfIdentity.AddMember("ORIGIN_IDENTITY", smithyprelude.Unit)
 
 	OperationTimeoutException_Message = OperationTimeoutException.AddMember("Message", _ErrorMessage)
 
@@ -1391,6 +1454,8 @@ func init() {
 
 	CreateWorkflowRequest_TriggerMode = CreateWorkflowRequest.AddMember("TriggerMode", _GenericString)
 
+	CreateWorkflowRequest_OnBehalfOf = CreateWorkflowRequest.AddMember("OnBehalfOf", OnBehalfOfIdentity)
+
 	CreateWorkflowResponse_WorkflowArn = CreateWorkflowResponse.AddMember("WorkflowArn", _WorkflowArn)
 
 	CreateWorkflowResponse_CreatedAt = CreateWorkflowResponse.AddMember("CreatedAt", _TimestampValue)
@@ -1491,6 +1556,10 @@ func init() {
 
 	GetWorkflowResponse_WorkflowDefinition = GetWorkflowResponse.AddMember("WorkflowDefinition", _GenericString)
 
+	GetWorkflowResponse_OnBehalfOf = GetWorkflowResponse.AddMember("OnBehalfOf", OnBehalfOfDetails)
+
+	GetWorkflowResponse_IdentityContextStatus = GetWorkflowResponse.AddMember("IdentityContextStatus", IdentityContextStatus)
+
 	GetWorkflowRunRequest_WorkflowArn = GetWorkflowRunRequest.AddMember("WorkflowArn", _WorkflowArn, &smithytraits.HTTPLabel{})
 
 	GetWorkflowRunRequest_RunId = GetWorkflowRunRequest.AddMember("RunId", _IdString, &smithytraits.HTTPLabel{})
@@ -1506,6 +1575,8 @@ func init() {
 	GetWorkflowRunResponse_OverrideParameters = GetWorkflowRunResponse.AddMember("OverrideParameters", _ObjectMap)
 
 	GetWorkflowRunResponse_RunDetail = GetWorkflowRunResponse.AddMember("RunDetail", WorkflowRunDetail)
+
+	GetWorkflowRunResponse_OnBehalfOf = GetWorkflowRunResponse.AddMember("OnBehalfOf", OnBehalfOfDetails)
 
 	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _TaggableResourceArn, &smithytraits.HTTPLabel{})
 
@@ -1606,6 +1677,8 @@ func init() {
 	UpdateWorkflowRequest_Environment = UpdateWorkflowRequest.AddMember("Environment", Environment)
 
 	UpdateWorkflowRequest_TriggerMode = UpdateWorkflowRequest.AddMember("TriggerMode", _GenericString)
+
+	UpdateWorkflowRequest_OnBehalfOf = UpdateWorkflowRequest.AddMember("OnBehalfOf", OnBehalfOfIdentity)
 
 	UpdateWorkflowResponse_WorkflowArn = UpdateWorkflowResponse.AddMember("WorkflowArn", _WorkflowArn)
 

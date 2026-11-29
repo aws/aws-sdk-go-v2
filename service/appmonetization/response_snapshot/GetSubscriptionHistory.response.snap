@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"items":[{"appId":"__AppId__","billingAnchorDate":946684800,"billingCycle":"MONTHLY","effectiveAt":946684800,"planId":"__PlanId__","userId":"__UserId__"},{"appId":"__AppId__","billingAnchorDate":946684800,"billingCycle":"MONTHLY","effectiveAt":946684800,"planId":"__PlanId__","userId":"__UserId__"}],"nextToken":"__NextToken__"}

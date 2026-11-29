@@ -102,6 +102,9 @@ type PutAttachmentOutput struct {
 	// The name of the attachment.
 	AttachmentName *string
 
+	// The JSON content of the form that was attached.
+	Content *string
+
 	// The identifier of the form type for this attachment.
 	FormTypeId *string
 
@@ -130,6 +133,9 @@ func (v *PutAttachmentOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AttachmentName != nil {
 		s.WriteString(schemas.PutAttachmentResponse_AttachmentName, *v.AttachmentName)
 	}
+	if v.Content != nil {
+		s.WriteString(schemas.PutAttachmentResponse_Content, *v.Content)
+	}
 	if v.FormTypeId != nil {
 		s.WriteString(schemas.PutAttachmentResponse_FormTypeId, *v.FormTypeId)
 	}
@@ -149,6 +155,9 @@ func (v *PutAttachmentOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.PutAttachmentResponse_AttachmentName:
 			v.AttachmentName = new(string)
 			return d.ReadString(schemas.PutAttachmentResponse_AttachmentName, v.AttachmentName)
+		case schemas.PutAttachmentResponse_Content:
+			v.Content = new(string)
+			return d.ReadString(schemas.PutAttachmentResponse_Content, v.Content)
 		case schemas.PutAttachmentResponse_FormTypeId:
 			v.FormTypeId = new(string)
 			return d.ReadString(schemas.PutAttachmentResponse_FormTypeId, v.FormTypeId)

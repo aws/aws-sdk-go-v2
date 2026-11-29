@@ -1,0 +1,13 @@
+{
+    "id": "41575353-444b-40ff-bf47-4f4155544f00",
+    "type": "release",
+    "description": "New AWS service client module",
+    "modules": [
+        "service/appconfigcloudextension",
+        "service/appmonetization",
+        "service/backupexternal",
+        "service/cloudextensions",
+        "service/credentialbroker",
+        "service/credentialbrokercontrol"
+    ]
+}

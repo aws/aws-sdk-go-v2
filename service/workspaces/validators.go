@@ -30,6 +30,46 @@ func (m *validateOpAcceptAccountLinkInvitation) HandleInitialize(ctx context.Con
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpAssociateAccountModels struct {
+}
+
+func (*validateOpAssociateAccountModels) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociateAccountModels) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociateAccountModelsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociateAccountModelsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpAssociateAgentEnforcedPolicy struct {
+}
+
+func (*validateOpAssociateAgentEnforcedPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociateAgentEnforcedPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociateAgentEnforcedPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociateAgentEnforcedPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpAssociateConnectionAlias struct {
 }
 
@@ -70,6 +110,46 @@ func (m *validateOpAssociateIpGroups) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpAssociateWorkspaceAgenticConnectors struct {
+}
+
+func (*validateOpAssociateWorkspaceAgenticConnectors) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociateWorkspaceAgenticConnectors) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociateWorkspaceAgenticConnectorsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociateWorkspaceAgenticConnectorsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpAssociateWorkspaceAgenticContexts struct {
+}
+
+func (*validateOpAssociateWorkspaceAgenticContexts) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociateWorkspaceAgenticContexts) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociateWorkspaceAgenticContextsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociateWorkspaceAgenticContextsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpAssociateWorkspaceApplication struct {
 }
 
@@ -90,6 +170,46 @@ func (m *validateOpAssociateWorkspaceApplication) HandleInitialize(ctx context.C
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpAssociateWorkspaceEnforcedPolicy struct {
+}
+
+func (*validateOpAssociateWorkspaceEnforcedPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociateWorkspaceEnforcedPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociateWorkspaceEnforcedPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociateWorkspaceEnforcedPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpAssociateWorkspaceModels struct {
+}
+
+func (*validateOpAssociateWorkspaceModels) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAssociateWorkspaceModels) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AssociateWorkspaceModelsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAssociateWorkspaceModelsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpAuthorizeIpRules struct {
 }
 
@@ -105,6 +225,146 @@ func (m *validateOpAuthorizeIpRules) HandleInitialize(ctx context.Context, in mi
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpAuthorizeIpRulesInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetAgentEnforcedPolicy struct {
+}
+
+func (*validateOpBatchGetAgentEnforcedPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetAgentEnforcedPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetAgentEnforcedPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetAgentEnforcedPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetAgenticConnector struct {
+}
+
+func (*validateOpBatchGetAgenticConnector) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetAgenticConnector) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetAgenticConnectorInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetAgenticConnectorInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetAgenticContextMetadata struct {
+}
+
+func (*validateOpBatchGetAgenticContextMetadata) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetAgenticContextMetadata) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetAgenticContextMetadataInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetAgenticContextMetadataInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetAgenticPersonaConfiguration struct {
+}
+
+func (*validateOpBatchGetAgenticPersonaConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetAgenticPersonaConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetAgenticPersonaConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetAgenticPersonaConfigurationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetAgentRuntime struct {
+}
+
+func (*validateOpBatchGetAgentRuntime) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetAgentRuntime) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetAgentRuntimeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetAgentRuntimeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetModel struct {
+}
+
+func (*validateOpBatchGetModel) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetModel) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetModelInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetModelInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpBatchGetWorkspaceEnforcedPolicy struct {
+}
+
+func (*validateOpBatchGetWorkspaceEnforcedPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetWorkspaceEnforcedPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetWorkspaceEnforcedPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetWorkspaceEnforcedPolicyInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -145,6 +405,66 @@ func (m *validateOpCreateAccountLinkInvitation) HandleInitialize(ctx context.Con
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreateAccountLinkInvitationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateAgentEnforcedPolicy struct {
+}
+
+func (*validateOpCreateAgentEnforcedPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateAgentEnforcedPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateAgentEnforcedPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateAgentEnforcedPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateAgenticContext struct {
+}
+
+func (*validateOpCreateAgenticContext) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateAgenticContext) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateAgenticContextInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateAgenticContextInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateAgenticPersonaConfiguration struct {
+}
+
+func (*validateOpCreateAgenticPersonaConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateAgenticPersonaConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateAgenticPersonaConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateAgenticPersonaConfigurationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -290,6 +610,26 @@ func (m *validateOpCreateWorkspaceBundle) HandleInitialize(ctx context.Context, 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateWorkspaceEnforcedPolicy struct {
+}
+
+func (*validateOpCreateWorkspaceEnforcedPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateWorkspaceEnforcedPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateWorkspaceEnforcedPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateWorkspaceEnforcedPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateWorkspaceImage struct {
 }
 
@@ -365,6 +705,66 @@ func (m *validateOpDeleteAccountLinkInvitation) HandleInitialize(ctx context.Con
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteAccountLinkInvitationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteAgentEnforcedPolicy struct {
+}
+
+func (*validateOpDeleteAgentEnforcedPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteAgentEnforcedPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteAgentEnforcedPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteAgentEnforcedPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteAgenticContext struct {
+}
+
+func (*validateOpDeleteAgenticContext) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteAgenticContext) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteAgenticContextInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteAgenticContextInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteAgenticPersonaConfiguration struct {
+}
+
+func (*validateOpDeleteAgenticPersonaConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteAgenticPersonaConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteAgenticPersonaConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteAgenticPersonaConfigurationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -465,6 +865,26 @@ func (m *validateOpDeleteTags) HandleInitialize(ctx context.Context, in middlewa
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteTagsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteWorkspaceEnforcedPolicy struct {
+}
+
+func (*validateOpDeleteWorkspaceEnforcedPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteWorkspaceEnforcedPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteWorkspaceEnforcedPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteWorkspaceEnforcedPolicyInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -830,6 +1250,26 @@ func (m *validateOpDescribeWorkspacesPools) HandleInitialize(ctx context.Context
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDisassociateAccountModels struct {
+}
+
+func (*validateOpDisassociateAccountModels) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDisassociateAccountModels) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DisassociateAccountModelsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDisassociateAccountModelsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDisassociateConnectionAlias struct {
 }
 
@@ -870,6 +1310,46 @@ func (m *validateOpDisassociateIpGroups) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDisassociateWorkspaceAgenticConnectors struct {
+}
+
+func (*validateOpDisassociateWorkspaceAgenticConnectors) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDisassociateWorkspaceAgenticConnectors) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DisassociateWorkspaceAgenticConnectorsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDisassociateWorkspaceAgenticConnectorsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDisassociateWorkspaceAgenticContexts struct {
+}
+
+func (*validateOpDisassociateWorkspaceAgenticContexts) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDisassociateWorkspaceAgenticContexts) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DisassociateWorkspaceAgenticContextsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDisassociateWorkspaceAgenticContextsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDisassociateWorkspaceApplication struct {
 }
 
@@ -885,6 +1365,66 @@ func (m *validateOpDisassociateWorkspaceApplication) HandleInitialize(ctx contex
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDisassociateWorkspaceApplicationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDisassociateWorkspaceModels struct {
+}
+
+func (*validateOpDisassociateWorkspaceModels) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDisassociateWorkspaceModels) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DisassociateWorkspaceModelsInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDisassociateWorkspaceModelsInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetAgenticContext struct {
+}
+
+func (*validateOpGetAgenticContext) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetAgenticContext) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetAgenticContextInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetAgenticContextInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetAgenticWorkspaceConfiguration struct {
+}
+
+func (*validateOpGetAgenticWorkspaceConfiguration) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetAgenticWorkspaceConfiguration) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetAgenticWorkspaceConfigurationInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetAgenticWorkspaceConfigurationInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1450,6 +1990,26 @@ func (m *validateOpTerminateWorkspacesPoolSession) HandleInitialize(ctx context.
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateAgenticConnectorActivationStatus struct {
+}
+
+func (*validateOpUpdateAgenticConnectorActivationStatus) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateAgenticConnectorActivationStatus) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateAgenticConnectorActivationStatusInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateAgenticConnectorActivationStatusInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateConnectClientAddIn struct {
 }
 
@@ -1554,6 +2114,14 @@ func addOpAcceptAccountLinkInvitationValidationMiddleware(stack *middleware.Stac
 	return stack.Initialize.Add(&validateOpAcceptAccountLinkInvitation{}, middleware.After)
 }
 
+func addOpAssociateAccountModelsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociateAccountModels{}, middleware.After)
+}
+
+func addOpAssociateAgentEnforcedPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociateAgentEnforcedPolicy{}, middleware.After)
+}
+
 func addOpAssociateConnectionAliasValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAssociateConnectionAlias{}, middleware.After)
 }
@@ -1562,12 +2130,56 @@ func addOpAssociateIpGroupsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAssociateIpGroups{}, middleware.After)
 }
 
+func addOpAssociateWorkspaceAgenticConnectorsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociateWorkspaceAgenticConnectors{}, middleware.After)
+}
+
+func addOpAssociateWorkspaceAgenticContextsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociateWorkspaceAgenticContexts{}, middleware.After)
+}
+
 func addOpAssociateWorkspaceApplicationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAssociateWorkspaceApplication{}, middleware.After)
 }
 
+func addOpAssociateWorkspaceEnforcedPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociateWorkspaceEnforcedPolicy{}, middleware.After)
+}
+
+func addOpAssociateWorkspaceModelsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAssociateWorkspaceModels{}, middleware.After)
+}
+
 func addOpAuthorizeIpRulesValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAuthorizeIpRules{}, middleware.After)
+}
+
+func addOpBatchGetAgentEnforcedPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetAgentEnforcedPolicy{}, middleware.After)
+}
+
+func addOpBatchGetAgenticConnectorValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetAgenticConnector{}, middleware.After)
+}
+
+func addOpBatchGetAgenticContextMetadataValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetAgenticContextMetadata{}, middleware.After)
+}
+
+func addOpBatchGetAgenticPersonaConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetAgenticPersonaConfiguration{}, middleware.After)
+}
+
+func addOpBatchGetAgentRuntimeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetAgentRuntime{}, middleware.After)
+}
+
+func addOpBatchGetModelValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetModel{}, middleware.After)
+}
+
+func addOpBatchGetWorkspaceEnforcedPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetWorkspaceEnforcedPolicy{}, middleware.After)
 }
 
 func addOpCopyWorkspaceImageValidationMiddleware(stack *middleware.Stack) error {
@@ -1576,6 +2188,18 @@ func addOpCopyWorkspaceImageValidationMiddleware(stack *middleware.Stack) error 
 
 func addOpCreateAccountLinkInvitationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateAccountLinkInvitation{}, middleware.After)
+}
+
+func addOpCreateAgentEnforcedPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateAgentEnforcedPolicy{}, middleware.After)
+}
+
+func addOpCreateAgenticContextValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateAgenticContext{}, middleware.After)
+}
+
+func addOpCreateAgenticPersonaConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateAgenticPersonaConfiguration{}, middleware.After)
 }
 
 func addOpCreateConnectClientAddInValidationMiddleware(stack *middleware.Stack) error {
@@ -1606,6 +2230,10 @@ func addOpCreateWorkspaceBundleValidationMiddleware(stack *middleware.Stack) err
 	return stack.Initialize.Add(&validateOpCreateWorkspaceBundle{}, middleware.After)
 }
 
+func addOpCreateWorkspaceEnforcedPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateWorkspaceEnforcedPolicy{}, middleware.After)
+}
+
 func addOpCreateWorkspaceImageValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateWorkspaceImage{}, middleware.After)
 }
@@ -1620,6 +2248,18 @@ func addOpCreateWorkspacesPoolValidationMiddleware(stack *middleware.Stack) erro
 
 func addOpDeleteAccountLinkInvitationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteAccountLinkInvitation{}, middleware.After)
+}
+
+func addOpDeleteAgentEnforcedPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteAgentEnforcedPolicy{}, middleware.After)
+}
+
+func addOpDeleteAgenticContextValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteAgenticContext{}, middleware.After)
+}
+
+func addOpDeleteAgenticPersonaConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteAgenticPersonaConfiguration{}, middleware.After)
 }
 
 func addOpDeleteClientBrandingValidationMiddleware(stack *middleware.Stack) error {
@@ -1640,6 +2280,10 @@ func addOpDeleteIpGroupValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpDeleteTagsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteTags{}, middleware.After)
+}
+
+func addOpDeleteWorkspaceEnforcedPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteWorkspaceEnforcedPolicy{}, middleware.After)
 }
 
 func addOpDeleteWorkspaceImageValidationMiddleware(stack *middleware.Stack) error {
@@ -1714,6 +2358,10 @@ func addOpDescribeWorkspacesPoolsValidationMiddleware(stack *middleware.Stack) e
 	return stack.Initialize.Add(&validateOpDescribeWorkspacesPools{}, middleware.After)
 }
 
+func addOpDisassociateAccountModelsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDisassociateAccountModels{}, middleware.After)
+}
+
 func addOpDisassociateConnectionAliasValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDisassociateConnectionAlias{}, middleware.After)
 }
@@ -1722,8 +2370,28 @@ func addOpDisassociateIpGroupsValidationMiddleware(stack *middleware.Stack) erro
 	return stack.Initialize.Add(&validateOpDisassociateIpGroups{}, middleware.After)
 }
 
+func addOpDisassociateWorkspaceAgenticConnectorsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDisassociateWorkspaceAgenticConnectors{}, middleware.After)
+}
+
+func addOpDisassociateWorkspaceAgenticContextsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDisassociateWorkspaceAgenticContexts{}, middleware.After)
+}
+
 func addOpDisassociateWorkspaceApplicationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDisassociateWorkspaceApplication{}, middleware.After)
+}
+
+func addOpDisassociateWorkspaceModelsValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDisassociateWorkspaceModels{}, middleware.After)
+}
+
+func addOpGetAgenticContextValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetAgenticContext{}, middleware.After)
+}
+
+func addOpGetAgenticWorkspaceConfigurationValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetAgenticWorkspaceConfiguration{}, middleware.After)
 }
 
 func addOpImportClientBrandingValidationMiddleware(stack *middleware.Stack) error {
@@ -1836,6 +2504,10 @@ func addOpTerminateWorkspacesPoolValidationMiddleware(stack *middleware.Stack) e
 
 func addOpTerminateWorkspacesPoolSessionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpTerminateWorkspacesPoolSession{}, middleware.After)
+}
+
+func addOpUpdateAgenticConnectorActivationStatusValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateAgenticConnectorActivationStatus{}, middleware.After)
 }
 
 func addOpUpdateConnectClientAddInValidationMiddleware(stack *middleware.Stack) error {
@@ -2434,6 +3106,39 @@ func validateOpAcceptAccountLinkInvitationInput(v *AcceptAccountLinkInvitationIn
 	}
 }
 
+func validateOpAssociateAccountModelsInput(v *AssociateAccountModelsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociateAccountModelsInput"}
+	if v.ModelIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ModelIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAssociateAgentEnforcedPolicyInput(v *AssociateAgentEnforcedPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociateAgentEnforcedPolicyInput"}
+	if v.WorkspaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WorkspaceId"))
+	}
+	if v.PolicyId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PolicyId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpAssociateConnectionAliasInput(v *AssociateConnectionAliasInput) error {
 	if v == nil {
 		return nil
@@ -2470,6 +3175,42 @@ func validateOpAssociateIpGroupsInput(v *AssociateIpGroupsInput) error {
 	}
 }
 
+func validateOpAssociateWorkspaceAgenticConnectorsInput(v *AssociateWorkspaceAgenticConnectorsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociateWorkspaceAgenticConnectorsInput"}
+	if v.WorkspaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WorkspaceId"))
+	}
+	if v.AgenticConnectorIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgenticConnectorIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAssociateWorkspaceAgenticContextsInput(v *AssociateWorkspaceAgenticContextsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociateWorkspaceAgenticContextsInput"}
+	if v.WorkspaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WorkspaceId"))
+	}
+	if v.AgenticContextIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgenticContextIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpAssociateWorkspaceApplicationInput(v *AssociateWorkspaceApplicationInput) error {
 	if v == nil {
 		return nil
@@ -2488,6 +3229,42 @@ func validateOpAssociateWorkspaceApplicationInput(v *AssociateWorkspaceApplicati
 	}
 }
 
+func validateOpAssociateWorkspaceEnforcedPolicyInput(v *AssociateWorkspaceEnforcedPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociateWorkspaceEnforcedPolicyInput"}
+	if v.WorkspaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WorkspaceId"))
+	}
+	if v.PolicyId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PolicyId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpAssociateWorkspaceModelsInput(v *AssociateWorkspaceModelsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssociateWorkspaceModelsInput"}
+	if v.WorkspaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WorkspaceId"))
+	}
+	if v.ModelIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ModelIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpAuthorizeIpRulesInput(v *AuthorizeIpRulesInput) error {
 	if v == nil {
 		return nil
@@ -2498,6 +3275,111 @@ func validateOpAuthorizeIpRulesInput(v *AuthorizeIpRulesInput) error {
 	}
 	if v.UserRules == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("UserRules"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetAgentEnforcedPolicyInput(v *BatchGetAgentEnforcedPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetAgentEnforcedPolicyInput"}
+	if v.PolicyIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PolicyIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetAgenticConnectorInput(v *BatchGetAgenticConnectorInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetAgenticConnectorInput"}
+	if v.AgenticConnectorIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgenticConnectorIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetAgenticContextMetadataInput(v *BatchGetAgenticContextMetadataInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetAgenticContextMetadataInput"}
+	if v.AgenticContextIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgenticContextIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetAgenticPersonaConfigurationInput(v *BatchGetAgenticPersonaConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetAgenticPersonaConfigurationInput"}
+	if v.AgenticPersonaConfigurationIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgenticPersonaConfigurationIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetAgentRuntimeInput(v *BatchGetAgentRuntimeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetAgentRuntimeInput"}
+	if v.AgentRuntimeIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgentRuntimeIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetModelInput(v *BatchGetModelInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetModelInput"}
+	if v.ModelIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ModelIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetWorkspaceEnforcedPolicyInput(v *BatchGetWorkspaceEnforcedPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetWorkspaceEnforcedPolicyInput"}
+	if v.PolicyIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PolicyIds"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2539,6 +3421,78 @@ func validateOpCreateAccountLinkInvitationInput(v *CreateAccountLinkInvitationIn
 	invalidParams := smithy.InvalidParamsError{Context: "CreateAccountLinkInvitationInput"}
 	if v.TargetAccountId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TargetAccountId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateAgentEnforcedPolicyInput(v *CreateAgentEnforcedPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateAgentEnforcedPolicyInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.PolicyBody == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PolicyBody"))
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateAgenticContextInput(v *CreateAgenticContextInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateAgenticContextInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if len(v.ContextType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ContextType"))
+	}
+	if v.TargetFilePath == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TargetFilePath"))
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateAgenticPersonaConfigurationInput(v *CreateAgenticPersonaConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateAgenticPersonaConfigurationInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.ModelIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ModelIds"))
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2719,6 +3673,29 @@ func validateOpCreateWorkspaceBundleInput(v *CreateWorkspaceBundleInput) error {
 	}
 }
 
+func validateOpCreateWorkspaceEnforcedPolicyInput(v *CreateWorkspaceEnforcedPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateWorkspaceEnforcedPolicyInput"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.PolicyBody == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PolicyBody"))
+	}
+	if v.Tags != nil {
+		if err := validateTagList(v.Tags); err != nil {
+			invalidParams.AddNested("Tags", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCreateWorkspaceImageInput(v *CreateWorkspaceImageInput) error {
 	if v == nil {
 		return nil
@@ -2820,6 +3797,51 @@ func validateOpDeleteAccountLinkInvitationInput(v *DeleteAccountLinkInvitationIn
 	}
 }
 
+func validateOpDeleteAgentEnforcedPolicyInput(v *DeleteAgentEnforcedPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteAgentEnforcedPolicyInput"}
+	if v.PolicyId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PolicyId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteAgenticContextInput(v *DeleteAgenticContextInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteAgenticContextInput"}
+	if v.AgenticContextId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgenticContextId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteAgenticPersonaConfigurationInput(v *DeleteAgenticPersonaConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteAgenticPersonaConfigurationInput"}
+	if v.AgenticPersonaConfigurationId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgenticPersonaConfigurationId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteClientBrandingInput(v *DeleteClientBrandingInput) error {
 	if v == nil {
 		return nil
@@ -2896,6 +3918,21 @@ func validateOpDeleteTagsInput(v *DeleteTagsInput) error {
 	}
 	if v.TagKeys == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TagKeys"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteWorkspaceEnforcedPolicyInput(v *DeleteWorkspaceEnforcedPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteWorkspaceEnforcedPolicyInput"}
+	if v.PolicyId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PolicyId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3190,6 +4227,21 @@ func validateOpDescribeWorkspacesPoolsInput(v *DescribeWorkspacesPoolsInput) err
 	}
 }
 
+func validateOpDisassociateAccountModelsInput(v *DisassociateAccountModelsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DisassociateAccountModelsInput"}
+	if v.ModelIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ModelIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDisassociateConnectionAliasInput(v *DisassociateConnectionAliasInput) error {
 	if v == nil {
 		return nil
@@ -3223,6 +4275,42 @@ func validateOpDisassociateIpGroupsInput(v *DisassociateIpGroupsInput) error {
 	}
 }
 
+func validateOpDisassociateWorkspaceAgenticConnectorsInput(v *DisassociateWorkspaceAgenticConnectorsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DisassociateWorkspaceAgenticConnectorsInput"}
+	if v.WorkspaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WorkspaceId"))
+	}
+	if v.AgenticConnectorIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgenticConnectorIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDisassociateWorkspaceAgenticContextsInput(v *DisassociateWorkspaceAgenticContextsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DisassociateWorkspaceAgenticContextsInput"}
+	if v.WorkspaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WorkspaceId"))
+	}
+	if v.AgenticContextIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgenticContextIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDisassociateWorkspaceApplicationInput(v *DisassociateWorkspaceApplicationInput) error {
 	if v == nil {
 		return nil
@@ -3233,6 +4321,54 @@ func validateOpDisassociateWorkspaceApplicationInput(v *DisassociateWorkspaceApp
 	}
 	if v.ApplicationId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ApplicationId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDisassociateWorkspaceModelsInput(v *DisassociateWorkspaceModelsInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DisassociateWorkspaceModelsInput"}
+	if v.WorkspaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WorkspaceId"))
+	}
+	if v.ModelIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ModelIds"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetAgenticContextInput(v *GetAgenticContextInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetAgenticContextInput"}
+	if v.AgenticContextId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgenticContextId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetAgenticWorkspaceConfigurationInput(v *GetAgenticWorkspaceConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetAgenticWorkspaceConfigurationInput"}
+	if v.WorkspaceId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WorkspaceId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3750,6 +4886,24 @@ func validateOpTerminateWorkspacesPoolSessionInput(v *TerminateWorkspacesPoolSes
 	invalidParams := smithy.InvalidParamsError{Context: "TerminateWorkspacesPoolSessionInput"}
 	if v.SessionId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SessionId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateAgenticConnectorActivationStatusInput(v *UpdateAgenticConnectorActivationStatusInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateAgenticConnectorActivationStatusInput"}
+	if v.AgenticConnectorId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AgenticConnectorId"))
+	}
+	if len(v.ActivationStatus) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ActivationStatus"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

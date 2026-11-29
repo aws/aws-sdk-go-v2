@@ -161,6 +161,11 @@ type DescribeBackupJobOutput struct {
 	// This returns the boolean value that a backup job is a parent (composite) job.
 	IsParent bool
 
+	// A code that gives more detail about the progress of a running backup job. For
+	// example, for log backups of resources that you register with a backup appliance,
+	// this code shows the log capture status of the job.
+	JobStatusCode *string
+
 	// The job count for the specified message category.
 	//
 	// Example strings may include AccessDenied , SUCCESS , AGGREGATE_ALL , and
@@ -236,8 +241,9 @@ type DescribeBackupJobOutput struct {
 	VaultLockState *string
 
 	// The type of backup vault where the recovery point is stored. Valid values are
-	// BACKUP_VAULT for standard backup vaults and LOGICALLY_AIR_GAPPED_BACKUP_VAULT
-	// for logically air-gapped vaults.
+	// BACKUP_VAULT for standard backup vaults, LOGICALLY_AIR_GAPPED_BACKUP_VAULT for
+	// logically air-gapped vaults, and LOCAL_BACKUP_VAULT for local backup vaults on
+	// a backup appliance.
 	VaultType *string
 
 	// Metadata pertaining to the operation's result.
@@ -308,6 +314,9 @@ func (v *DescribeBackupJobOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.IsParent != false {
 		s.WriteBool(schemas.DescribeBackupJobOutput_IsParent, v.IsParent)
+	}
+	if v.JobStatusCode != nil {
+		s.WriteString(schemas.DescribeBackupJobOutput_JobStatusCode, *v.JobStatusCode)
 	}
 	if v.MessageCategory != nil {
 		s.WriteString(schemas.DescribeBackupJobOutput_MessageCategory, *v.MessageCategory)
@@ -407,6 +416,9 @@ func (v *DescribeBackupJobOutput) Deserialize(d smithy.ShapeDeserializer) error 
 			return d.ReadBool(schemas.DescribeBackupJobOutput_IsEncrypted, &v.IsEncrypted)
 		case schemas.DescribeBackupJobOutput_IsParent:
 			return d.ReadBool(schemas.DescribeBackupJobOutput_IsParent, &v.IsParent)
+		case schemas.DescribeBackupJobOutput_JobStatusCode:
+			v.JobStatusCode = new(string)
+			return d.ReadString(schemas.DescribeBackupJobOutput_JobStatusCode, v.JobStatusCode)
 		case schemas.DescribeBackupJobOutput_MessageCategory:
 			v.MessageCategory = new(string)
 			return d.ReadString(schemas.DescribeBackupJobOutput_MessageCategory, v.MessageCategory)

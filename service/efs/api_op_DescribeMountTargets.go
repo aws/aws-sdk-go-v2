@@ -19,6 +19,8 @@ import (
 // elasticfilesystem:DescribeMountTargets action, on either the file system ID that
 // you specify in FileSystemId , or on the file system of the mount target that you
 // specify in MountTargetId .
+//
+// The corresponding CLI command is describe-mount-targets .
 func (c *Client) DescribeMountTargets(ctx context.Context, params *DescribeMountTargetsInput, optFns ...func(*Options)) (*DescribeMountTargetsOutput, error) {
 	if params == nil {
 		params = &DescribeMountTargetsInput{}

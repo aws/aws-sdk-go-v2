@@ -1,0 +1,8 @@
+{
+    "id": "2131e850-8680-45d0-8408-a206df28445a",
+    "type": "feature",
+    "description": "This release adds support for data lineage in AWS Glue, support for managing operational system tables for Glue ETL, support for synchronizing federated catalog metadata with AWS Glue Data Catalog using the configured connection and support for the new auto-discovery APIs for the Glue Data Catalog.",
+    "modules": [
+        "service/glue"
+    ]
+}

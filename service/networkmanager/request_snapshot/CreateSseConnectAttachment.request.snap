@@ -1,0 +1,5 @@
+POST /sse-connect-attachments
+
+Content-Type: application/json
+
+{"ClientToken":"__ClientToken__","CoreNetworkId":"__CoreNetworkId__","SseConnectArn":"__SseConnectArn__","Tags":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}]}

@@ -170,6 +170,26 @@ func (m *validateOpCreateLegalHold) HandleInitialize(ctx context.Context, in mid
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateLocalBackupVault struct {
+}
+
+func (*validateOpCreateLocalBackupVault) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateLocalBackupVault) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateLocalBackupVaultInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateLocalBackupVaultInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateLogicallyAirGappedBackupVault struct {
 }
 
@@ -1842,6 +1862,10 @@ func addOpCreateLegalHoldValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateLegalHold{}, middleware.After)
 }
 
+func addOpCreateLocalBackupVaultValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateLocalBackupVault{}, middleware.After)
+}
+
 func addOpCreateLogicallyAirGappedBackupVaultValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateLogicallyAirGappedBackupVault{}, middleware.After)
 }
@@ -2208,6 +2232,11 @@ func validateBackupRuleInput(v *types.BackupRuleInput) error {
 			invalidParams.AddNested("CopyActions", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.LocalBackupConfiguration != nil {
+		if err := validateLocalBackupConfiguration(v.LocalBackupConfiguration); err != nil {
+			invalidParams.AddNested("LocalBackupConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -2410,6 +2439,21 @@ func validateListOfTags(v []types.Condition) error {
 	}
 }
 
+func validateLocalBackupConfiguration(v *types.LocalBackupConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LocalBackupConfiguration"}
+	if v.DeleteAfterDays == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DeleteAfterDays"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateProtectedResourceConditions(v *types.ProtectedResourceConditions) error {
 	if v == nil {
 		return nil
@@ -2471,6 +2515,27 @@ func validateReportSetting(v *types.ReportSetting) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ReportSetting"}
 	if v.ReportTemplate == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ReportTemplate"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateReportsInS3Configuration(v *types.ReportsInS3Configuration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ReportsInS3Configuration"}
+	if v.BucketName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BucketName"))
+	}
+	if v.ExpectedBucketOwner == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExpectedBucketOwner"))
+	}
+	if v.ResourceTypes == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceTypes"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2775,6 +2840,27 @@ func validateOpCreateLegalHoldInput(v *CreateLegalHoldInput) error {
 		if err := validateRecoveryPointSelection(v.RecoveryPointSelection); err != nil {
 			invalidParams.AddNested("RecoveryPointSelection", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateLocalBackupVaultInput(v *CreateLocalBackupVaultInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateLocalBackupVaultInput"}
+	if v.ApplianceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ApplianceArn"))
+	}
+	if v.BackupVaultName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BackupVaultName"))
+	}
+	if v.EncryptionKeyArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EncryptionKeyArn"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3818,6 +3904,11 @@ func validateOpPutBackupVaultNotificationsInput(v *PutBackupVaultNotificationsIn
 	}
 	if v.BackupVaultEvents == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("BackupVaultEvents"))
+	}
+	if v.ReportsInS3 != nil {
+		if err := validateReportsInS3Configuration(v.ReportsInS3); err != nil {
+			invalidParams.AddNested("ReportsInS3", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

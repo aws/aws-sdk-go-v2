@@ -7,6 +7,7 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/glue/schemas"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
+	"time"
 )
 
 // Retrieves a form type in Glue Data Catalog by its identifier.
@@ -58,6 +59,10 @@ type GetFormTypeOutput struct {
 	// The Smithy IDL schema of the form type.
 	Schema *string
 
+	// The timestamp at which the form type was last updated. This value is not
+	// returned for built-in form types.
+	UpdatedAt *time.Time
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -80,6 +85,9 @@ func (v *GetFormTypeOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Schema != nil {
 		s.WriteString(schemas.GetFormTypeResponse_Schema, *v.Schema)
 	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.GetFormTypeResponse_UpdatedAt, *v.UpdatedAt)
+	}
 }
 func (v *GetFormTypeOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetFormTypeResponse, func(s *smithy.Schema) error {
@@ -93,6 +101,9 @@ func (v *GetFormTypeOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetFormTypeResponse_Schema:
 			v.Schema = new(string)
 			return d.ReadString(schemas.GetFormTypeResponse_Schema, v.Schema)
+		case schemas.GetFormTypeResponse_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.GetFormTypeResponse_UpdatedAt, v.UpdatedAt)
 		}
 		return nil
 	})

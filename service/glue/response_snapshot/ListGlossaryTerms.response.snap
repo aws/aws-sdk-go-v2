@@ -2,4 +2,4 @@
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSGlue.ListGlossaryTerms
 
-{"Items":[{"Id":"__Id__","Name":"__Name__","ShortDescription":"__ShortDescription__"},{"Id":"__Id__","Name":"__Name__","ShortDescription":"__ShortDescription__"}],"NextToken":"__NextToken__"}
+{"Items":[{"CreatedAt":946684800,"Id":"__Id__","Name":"__Name__","ShortDescription":"__ShortDescription__","UpdatedAt":946684800},{"CreatedAt":946684800,"Id":"__Id__","Name":"__Name__","ShortDescription":"__ShortDescription__","UpdatedAt":946684800}],"NextToken":"__NextToken__"}

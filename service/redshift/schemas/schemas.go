@@ -548,6 +548,11 @@ var ListRecommendations = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ListRecommendations",
 }, smithy.ShapeTypeOperation, 0)
 
+var ModifyAccountAttributes = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshift",
+	Name:      "ModifyAccountAttributes",
+}, smithy.ShapeTypeOperation, 0)
+
 var ModifyAquaConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshift",
 	Name:      "ModifyAquaConfiguration",
@@ -766,11 +771,31 @@ var AccountAttribute_AttributeName *smithy.Schema
 
 var AccountAttribute_AttributeValues *smithy.Schema
 
+var AccountIdentityConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshift",
+	Name:      "AccountIdentityConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var AccountIdentityConfiguration_IdentityFederation *smithy.Schema
+
+var AccountIdentityConfiguration_SystemRolesFederation *smithy.Schema
+
+var AccountIdentityFederation = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshift",
+	Name:      "AccountIdentityFederation",
+}, smithy.ShapeTypeStructure, 1)
+var AccountIdentityFederation_Mode *smithy.Schema
+
 var _AccountsWithRestoreAccessList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshift",
 	Name:      "AccountsWithRestoreAccessList",
 }, smithy.ShapeTypeList, 1)
 var _AccountsWithRestoreAccessList_member *smithy.Schema
+
+var AccountSystemRolesFederation = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshift",
+	Name:      "AccountSystemRolesFederation",
+}, smithy.ShapeTypeStructure, 1)
+var AccountSystemRolesFederation_Roles *smithy.Schema
 
 var AccountWithRestoreAccess = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshift",
@@ -1058,8 +1083,10 @@ var _CertificateAssociationList_member *smithy.Schema
 var Cluster = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshift",
 	Name:      "Cluster",
-}, smithy.ShapeTypeStructure, 64)
+}, smithy.ShapeTypeStructure, 65)
 var Cluster_ClusterIdentifier *smithy.Schema
+
+var Cluster_IdentityConfiguration *smithy.Schema
 
 var Cluster_NodeType *smithy.Schema
 
@@ -2217,6 +2244,32 @@ var _IdcDisplayNameString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshift",
 	Name:      "IdcDisplayNameString",
 }, smithy.ShapeTypeString, 0)
+
+var IdentityConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshift",
+	Name:      "IdentityConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var IdentityConfiguration_IdentityFederation *smithy.Schema
+
+var IdentityConfiguration_SystemRolesFederation *smithy.Schema
+
+var IdentityFederationSetting = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshift",
+	Name:      "IdentityFederationSetting",
+}, smithy.ShapeTypeStructure, 2)
+var IdentityFederationSetting_Mode *smithy.Schema
+
+var IdentityFederationSetting_Inherited *smithy.Schema
+
+var IdentityFederationValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshift",
+	Name:      "IdentityFederationValue",
+}, smithy.ShapeTypeEnum, 3)
+var IdentityFederationValue_DEFAULT *smithy.Schema
+
+var IdentityFederationValue_FEDERATED *smithy.Schema
+
+var IdentityFederationValue_FEDERATED_WITH_GROUPS *smithy.Schema
 
 var _IdentityNamespaceString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshift",
@@ -4320,6 +4373,25 @@ var _SupportedPlatformsList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _SupportedPlatformsList_member *smithy.Schema
 
+var _SystemRoleName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshift",
+	Name:      "SystemRoleName",
+}, smithy.ShapeTypeString, 0)
+
+var _SystemRoleNameList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshift",
+	Name:      "SystemRoleNameList",
+}, smithy.ShapeTypeList, 1)
+var _SystemRoleNameList_member *smithy.Schema
+
+var SystemRolesFederationSetting = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshift",
+	Name:      "SystemRolesFederationSetting",
+}, smithy.ShapeTypeStructure, 2)
+var SystemRolesFederationSetting_Roles *smithy.Schema
+
+var SystemRolesFederationSetting_Inherited *smithy.Schema
+
 var TableLimitExceededFault = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshift",
 	Name:      "TableLimitExceededFault",
@@ -4877,7 +4949,7 @@ var CreateAuthenticationProfileResult_AuthenticationProfileContent *smithy.Schem
 var CreateClusterMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshift",
 	Name:      "CreateClusterMessage",
-}, smithy.ShapeTypeStructure, 41)
+}, smithy.ShapeTypeStructure, 42)
 var CreateClusterMessage_DBName *smithy.Schema
 
 var CreateClusterMessage_ClusterIdentifier *smithy.Schema
@@ -4959,6 +5031,8 @@ var CreateClusterMessage_RedshiftIdcApplicationArn *smithy.Schema
 var CreateClusterMessage_CatalogName *smithy.Schema
 
 var CreateClusterMessage_ExtraComputeForAutomaticOptimization *smithy.Schema
+
+var CreateClusterMessage_IdentityConfiguration *smithy.Schema
 
 var CreateClusterResult = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshift",
@@ -5453,8 +5527,10 @@ var DescribeAccountAttributesMessage_AttributeNames *smithy.Schema
 var AccountAttributeList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshift",
 	Name:      "AccountAttributeList",
-}, smithy.ShapeTypeStructure, 1)
+}, smithy.ShapeTypeStructure, 2)
 var AccountAttributeList_AccountAttributes *smithy.Schema
+
+var AccountAttributeList_IdentityConfiguration *smithy.Schema
 
 var DescribeAuthenticationProfilesMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshift",
@@ -6520,6 +6596,18 @@ var ListRecommendationsResult_Recommendations *smithy.Schema
 
 var ListRecommendationsResult_Marker *smithy.Schema
 
+var ModifyAccountAttributesMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshift",
+	Name:      "ModifyAccountAttributesMessage",
+}, smithy.ShapeTypeStructure, 1)
+var ModifyAccountAttributesMessage_IdentityConfiguration *smithy.Schema
+
+var ModifyAccountAttributesResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshift",
+	Name:      "ModifyAccountAttributesResult",
+}, smithy.ShapeTypeStructure, 1)
+var ModifyAccountAttributesResult_IdentityConfiguration *smithy.Schema
+
 var ModifyAquaInputMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshift",
 	Name:      "ModifyAquaInputMessage",
@@ -6585,7 +6673,7 @@ var ModifyClusterIamRolesResult_Cluster *smithy.Schema
 var ModifyClusterMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshift",
 	Name:      "ModifyClusterMessage",
-}, smithy.ShapeTypeStructure, 30)
+}, smithy.ShapeTypeStructure, 31)
 var ModifyClusterMessage_ClusterIdentifier *smithy.Schema
 
 var ModifyClusterMessage_ClusterType *smithy.Schema
@@ -6645,6 +6733,8 @@ var ModifyClusterMessage_IpAddressType *smithy.Schema
 var ModifyClusterMessage_MultiAZ *smithy.Schema
 
 var ModifyClusterMessage_ExtraComputeForAutomaticOptimization *smithy.Schema
+
+var ModifyClusterMessage_IdentityConfiguration *smithy.Schema
 
 var ModifyClusterMaintenanceMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshift",
@@ -6999,7 +7089,7 @@ var ResizeClusterResult_Cluster *smithy.Schema
 var RestoreFromClusterSnapshotMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshift",
 	Name:      "RestoreFromClusterSnapshotMessage",
-}, smithy.ShapeTypeStructure, 39)
+}, smithy.ShapeTypeStructure, 40)
 var RestoreFromClusterSnapshotMessage_ClusterIdentifier *smithy.Schema
 
 var RestoreFromClusterSnapshotMessage_SnapshotIdentifier *smithy.Schema
@@ -7077,6 +7167,8 @@ var RestoreFromClusterSnapshotMessage_MultiAZ *smithy.Schema
 var RestoreFromClusterSnapshotMessage_CatalogName *smithy.Schema
 
 var RestoreFromClusterSnapshotMessage_RedshiftIdcApplicationArn *smithy.Schema
+
+var RestoreFromClusterSnapshotMessage_IdentityConfiguration *smithy.Schema
 
 var RestoreFromClusterSnapshotResult = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshift",
@@ -7209,6 +7301,22 @@ func init() {
 
 	AccountAttribute_AttributeValues = AccountAttribute.AddMember("AttributeValues", _AttributeValueList)
 
+	IdentityFederationValue_DEFAULT = IdentityFederationValue.AddMember("DEFAULT", smithyprelude.Unit)
+
+	IdentityFederationValue_FEDERATED = IdentityFederationValue.AddMember("FEDERATED", smithyprelude.Unit)
+
+	IdentityFederationValue_FEDERATED_WITH_GROUPS = IdentityFederationValue.AddMember("FEDERATED_WITH_GROUPS", smithyprelude.Unit)
+
+	AccountIdentityFederation_Mode = AccountIdentityFederation.AddMember("Mode", IdentityFederationValue)
+
+	_SystemRoleNameList_member = _SystemRoleNameList.AddMember("member", _SystemRoleName, &smithytraits.XMLName{Name: "SystemRoleName"})
+
+	AccountSystemRolesFederation_Roles = AccountSystemRolesFederation.AddMember("Roles", _SystemRoleNameList)
+
+	AccountIdentityConfiguration_IdentityFederation = AccountIdentityConfiguration.AddMember("IdentityFederation", AccountIdentityFederation)
+
+	AccountIdentityConfiguration_SystemRolesFederation = AccountIdentityConfiguration.AddMember("SystemRolesFederation", AccountSystemRolesFederation)
+
 	AccountWithRestoreAccess_AccountId = AccountWithRestoreAccess.AddMember("AccountId", _String)
 
 	AccountWithRestoreAccess_AccountAlias = AccountWithRestoreAccess.AddMember("AccountAlias", _String)
@@ -7328,6 +7436,18 @@ func init() {
 	_BatchSnapshotOperationErrors_member = _BatchSnapshotOperationErrors.AddMember("member", SnapshotErrorMessage, &smithytraits.XMLName{Name: "SnapshotErrorMessage"})
 
 	BucketNotFoundFault_message = BucketNotFoundFault.AddMember("message", _ExceptionMessage)
+
+	IdentityFederationSetting_Mode = IdentityFederationSetting.AddMember("Mode", IdentityFederationValue)
+
+	IdentityFederationSetting_Inherited = IdentityFederationSetting.AddMember("Inherited", _BooleanOptional)
+
+	SystemRolesFederationSetting_Roles = SystemRolesFederationSetting.AddMember("Roles", _SystemRoleNameList)
+
+	SystemRolesFederationSetting_Inherited = SystemRolesFederationSetting.AddMember("Inherited", _BooleanOptional)
+
+	IdentityConfiguration_IdentityFederation = IdentityConfiguration.AddMember("IdentityFederation", IdentityFederationSetting)
+
+	IdentityConfiguration_SystemRolesFederation = IdentityConfiguration.AddMember("SystemRolesFederation", SystemRolesFederationSetting)
 
 	NetworkInterface_NetworkInterfaceId = NetworkInterface.AddMember("NetworkInterfaceId", _String)
 
@@ -7534,6 +7654,8 @@ func init() {
 	LoggingPublishStatus_S3Tables = LoggingPublishStatus.AddMember("S3Tables", S3TablePublishStatus)
 
 	Cluster_ClusterIdentifier = Cluster.AddMember("ClusterIdentifier", _String)
+
+	Cluster_IdentityConfiguration = Cluster.AddMember("IdentityConfiguration", IdentityConfiguration)
 
 	Cluster_NodeType = Cluster.AddMember("NodeType", _String)
 
@@ -9169,6 +9291,8 @@ func init() {
 
 	CreateClusterMessage_ExtraComputeForAutomaticOptimization = CreateClusterMessage.AddMember("ExtraComputeForAutomaticOptimization", _BooleanOptional)
 
+	CreateClusterMessage_IdentityConfiguration = CreateClusterMessage.AddMember("IdentityConfiguration", IdentityConfiguration)
+
 	CreateClusterResult_Cluster = CreateClusterResult.AddMember("Cluster", Cluster)
 
 	CreateClusterParameterGroupMessage_ParameterGroupName = CreateClusterParameterGroupMessage.AddMember("ParameterGroupName", _String)
@@ -9440,6 +9564,8 @@ func init() {
 	DescribeAccountAttributesMessage_AttributeNames = DescribeAccountAttributesMessage.AddMember("AttributeNames", _AttributeNameList)
 
 	AccountAttributeList_AccountAttributes = AccountAttributeList.AddMember("AccountAttributes", _AttributeList)
+
+	AccountAttributeList_IdentityConfiguration = AccountAttributeList.AddMember("IdentityConfiguration", AccountIdentityConfiguration)
 
 	DescribeAuthenticationProfilesMessage_AuthenticationProfileName = DescribeAuthenticationProfilesMessage.AddMember("AuthenticationProfileName", _AuthenticationProfileNameString)
 
@@ -10093,6 +10219,10 @@ func init() {
 
 	ListRecommendationsResult_Marker = ListRecommendationsResult.AddMember("Marker", _String)
 
+	ModifyAccountAttributesMessage_IdentityConfiguration = ModifyAccountAttributesMessage.AddMember("IdentityConfiguration", AccountIdentityConfiguration)
+
+	ModifyAccountAttributesResult_IdentityConfiguration = ModifyAccountAttributesResult.AddMember("IdentityConfiguration", AccountIdentityConfiguration)
+
 	ModifyAquaInputMessage_ClusterIdentifier = ModifyAquaInputMessage.AddMember("ClusterIdentifier", _String)
 
 	ModifyAquaInputMessage_AquaConfigurationStatus = ModifyAquaInputMessage.AddMember("AquaConfigurationStatus", AquaConfigurationStatus)
@@ -10182,6 +10312,8 @@ func init() {
 	ModifyClusterMessage_MultiAZ = ModifyClusterMessage.AddMember("MultiAZ", _BooleanOptional)
 
 	ModifyClusterMessage_ExtraComputeForAutomaticOptimization = ModifyClusterMessage.AddMember("ExtraComputeForAutomaticOptimization", _BooleanOptional)
+
+	ModifyClusterMessage_IdentityConfiguration = ModifyClusterMessage.AddMember("IdentityConfiguration", IdentityConfiguration)
 
 	ModifyClusterMaintenanceMessage_ClusterIdentifier = ModifyClusterMaintenanceMessage.AddMember("ClusterIdentifier", _String)
 
@@ -10454,6 +10586,8 @@ func init() {
 	RestoreFromClusterSnapshotMessage_CatalogName = RestoreFromClusterSnapshotMessage.AddMember("CatalogName", _CatalogNameString)
 
 	RestoreFromClusterSnapshotMessage_RedshiftIdcApplicationArn = RestoreFromClusterSnapshotMessage.AddMember("RedshiftIdcApplicationArn", _String)
+
+	RestoreFromClusterSnapshotMessage_IdentityConfiguration = RestoreFromClusterSnapshotMessage.AddMember("IdentityConfiguration", IdentityConfiguration)
 
 	RestoreFromClusterSnapshotResult_Cluster = RestoreFromClusterSnapshotResult.AddMember("Cluster", Cluster)
 

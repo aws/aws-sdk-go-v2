@@ -1,0 +1,5 @@
+POST /
+
+Content-Type: application/x-www-form-urlencoded
+
+Action=CreateVirtualEdgeNetworkGatewayAllowedAdvertisement&DryRun=true&IpamPoolId=__IpamPoolId__&Ipv4CidrBlock=__Ipv4CidrBlock__&Ipv4NetmaskLength=1&Ipv6CidrBlock=__Ipv6CidrBlock__&Ipv6NetmaskLength=1&Type.1=internet&Type.2=internet&Version=2016-11-15&VirtualEdgeNetworkGatewayId=__VirtualEdgeNetworkGatewayId__

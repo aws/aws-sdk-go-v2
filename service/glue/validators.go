@@ -2750,6 +2750,26 @@ func (m *validateOpGetJobUpgradeAnalysis) HandleInitialize(ctx context.Context, 
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetLineageNode struct {
+}
+
+func (*validateOpGetLineageNode) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetLineageNode) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetLineageNodeInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetLineageNodeInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetMapping struct {
 }
 
@@ -3145,6 +3165,26 @@ func (m *validateOpGetSystemLogsForSession) HandleInitialize(ctx context.Context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetSystemLogsForSessionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetSystemTable struct {
+}
+
+func (*validateOpGetSystemTable) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetSystemTable) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetSystemTableInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetSystemTableInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -3765,6 +3805,26 @@ func (m *validateOpModifyIntegration) HandleInitialize(ctx context.Context, in m
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpModifyIntegrationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpPostLineageEvent struct {
+}
+
+func (*validateOpPostLineageEvent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPostLineageEvent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PostLineageEventInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPostLineageEventInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -5110,6 +5170,26 @@ func (m *validateOpUpdateSchema) HandleInitialize(ctx context.Context, in middle
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateSystemTable struct {
+}
+
+func (*validateOpUpdateSystemTable) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateSystemTable) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateSystemTableInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateSystemTableInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpUpdateTable struct {
 }
 
@@ -5778,6 +5858,10 @@ func addOpGetJobUpgradeAnalysisValidationMiddleware(stack *middleware.Stack) err
 	return stack.Initialize.Add(&validateOpGetJobUpgradeAnalysis{}, middleware.After)
 }
 
+func addOpGetLineageNodeValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetLineageNode{}, middleware.After)
+}
+
 func addOpGetMappingValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetMapping{}, middleware.After)
 }
@@ -5856,6 +5940,10 @@ func addOpGetSystemLogsForJobRunValidationMiddleware(stack *middleware.Stack) er
 
 func addOpGetSystemLogsForSessionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetSystemLogsForSession{}, middleware.After)
+}
+
+func addOpGetSystemTableValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetSystemTable{}, middleware.After)
 }
 
 func addOpGetTableValidationMiddleware(stack *middleware.Stack) error {
@@ -5980,6 +6068,10 @@ func addOpListTableOptimizerRunsValidationMiddleware(stack *middleware.Stack) er
 
 func addOpModifyIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpModifyIntegration{}, middleware.After)
+}
+
+func addOpPostLineageEventValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPostLineageEvent{}, middleware.After)
 }
 
 func addOpPublishDataQualityResultV2ValidationMiddleware(stack *middleware.Stack) error {
@@ -6250,6 +6342,10 @@ func addOpUpdateSchemaValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateSchema{}, middleware.After)
 }
 
+func addOpUpdateSystemTableValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateSystemTable{}, middleware.After)
+}
+
 func addOpUpdateTableValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateTable{}, middleware.After)
 }
@@ -6350,6 +6446,26 @@ func validateApplyMapping(v *types.ApplyMapping) error {
 	}
 	if v.Mapping == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Mapping"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateAssetsSyncConfiguration(v *types.AssetsSyncConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AssetsSyncConfiguration"}
+	if len(v.Status) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Status"))
+	}
+	if v.ManagedCrawlerDetails != nil {
+		if err := validateManagedCrawlerDetails(v.ManagedCrawlerDetails); err != nil {
+			invalidParams.AddNested("ManagedCrawlerDetails", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -6651,6 +6767,11 @@ func validateCatalogInput(v *types.CatalogInput) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "CatalogInput"}
+	if v.FederatedCatalog != nil {
+		if err := validateFederatedCatalog(v.FederatedCatalog); err != nil {
+			invalidParams.AddNested("FederatedCatalog", err.(smithy.InvalidParamsError))
+		}
+	}
 	if v.TargetRedshiftCatalog != nil {
 		if err := validateTargetRedshiftCatalog(v.TargetRedshiftCatalog); err != nil {
 			invalidParams.AddNested("TargetRedshiftCatalog", err.(smithy.InvalidParamsError))
@@ -7708,6 +7829,11 @@ func validateCrawlerTargets(v *types.CrawlerTargets) error {
 			invalidParams.AddNested("CatalogTargets", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.LineageTargets != nil {
+		if err := validateLineageTargetList(v.LineageTargets); err != nil {
+			invalidParams.AddNested("LineageTargets", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -8563,6 +8689,23 @@ func validateEventBatchingCondition(v *types.EventBatchingCondition) error {
 	}
 }
 
+func validateFederatedCatalog(v *types.FederatedCatalog) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "FederatedCatalog"}
+	if v.SyncConfiguration != nil {
+		if err := validateSyncConfiguration(v.SyncConfiguration); err != nil {
+			invalidParams.AddNested("SyncConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateFieldDefinition(v *types.FieldDefinition) error {
 	if v == nil {
 		return nil
@@ -9373,6 +9516,58 @@ func validateJWTBearerProperties(v *types.JWTBearerProperties) error {
 	}
 }
 
+func validateLineageSyncConfiguration(v *types.LineageSyncConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LineageSyncConfiguration"}
+	if len(v.Status) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Status"))
+	}
+	if v.ManagedCrawlerDetails != nil {
+		if err := validateManagedCrawlerDetails(v.ManagedCrawlerDetails); err != nil {
+			invalidParams.AddNested("ManagedCrawlerDetails", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLineageTarget(v *types.LineageTarget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LineageTarget"}
+	if v.ConnectionName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ConnectionName"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLineageTargetList(v []types.LineageTarget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LineageTargetList"}
+	for i := range v {
+		if err := validateLineageTarget(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateLocation(v *types.Location) error {
 	if v == nil {
 		return nil
@@ -9405,6 +9600,21 @@ func validateLongColumnStatisticsData(v *types.LongColumnStatisticsData) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "LongColumnStatisticsData"}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateManagedCrawlerDetails(v *types.ManagedCrawlerDetails) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ManagedCrawlerDetails"}
+	if len(v.Status) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Status"))
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -11070,6 +11280,46 @@ func validateStringColumnStatisticsData(v *types.StringColumnStatisticsData) err
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "StringColumnStatisticsData"}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSyncConfiguration(v *types.SyncConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SyncConfiguration"}
+	if v.RoleArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RoleArn"))
+	}
+	if v.AssetsSyncConfiguration != nil {
+		if err := validateAssetsSyncConfiguration(v.AssetsSyncConfiguration); err != nil {
+			invalidParams.AddNested("AssetsSyncConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.LineageSyncConfiguration != nil {
+		if err := validateLineageSyncConfiguration(v.LineageSyncConfiguration); err != nil {
+			invalidParams.AddNested("LineageSyncConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSystemTableEncryptionConfiguration(v *types.SystemTableEncryptionConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SystemTableEncryptionConfiguration"}
+	if v.EncryptionType == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("EncryptionType"))
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -13849,6 +14099,21 @@ func validateOpGetJobUpgradeAnalysisInput(v *GetJobUpgradeAnalysisInput) error {
 	}
 }
 
+func validateOpGetLineageNodeInput(v *GetLineageNodeInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetLineageNodeInput"}
+	if v.Identifier == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Identifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetMappingInput(v *GetMappingInput) error {
 	if v == nil {
 		return nil
@@ -14217,6 +14482,21 @@ func validateOpGetSystemLogsForSessionInput(v *GetSystemLogsForSessionInput) err
 	invalidParams := smithy.InvalidParamsError{Context: "GetSystemLogsForSessionInput"}
 	if v.Id == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Id"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetSystemTableInput(v *GetSystemTableInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetSystemTableInput"}
+	if v.SystemTableType == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SystemTableType"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -14768,6 +15048,21 @@ func validateOpModifyIntegrationInput(v *ModifyIntegrationInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "ModifyIntegrationInput"}
 	if v.IntegrationIdentifier == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("IntegrationIdentifier"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpPostLineageEventInput(v *PostLineageEventInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PostLineageEventInput"}
+	if v.Event == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Event"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -16041,6 +16336,29 @@ func validateOpUpdateSchemaInput(v *UpdateSchemaInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "UpdateSchemaInput"}
 	if v.SchemaId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SchemaId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateSystemTableInput(v *UpdateSystemTableInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateSystemTableInput"}
+	if v.SystemTableType == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("SystemTableType"))
+	}
+	if v.Action == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Action"))
+	}
+	if v.EncryptionConfiguration != nil {
+		if err := validateSystemTableEncryptionConfiguration(v.EncryptionConfiguration); err != nil {
+			invalidParams.AddNested("EncryptionConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

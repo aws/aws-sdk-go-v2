@@ -1,0 +1,5 @@
+POST /apps/__AppId__/third-party-cost
+
+Content-Type: application/json
+
+{"amount":"__Amount__","clientToken":"__ClientToken__","costId":"__CostId__","currency":"USD","description":"__Description__","effectiveFrom":"__EffectiveFrom__","effectiveTo":"__EffectiveTo__","frequency":"MONTHLY","label":"__Label__"}

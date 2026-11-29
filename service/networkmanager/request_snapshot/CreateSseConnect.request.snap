@@ -1,0 +1,5 @@
+POST /sse-connects
+
+Content-Type: application/json
+
+{"ClientToken":"__ClientToken__","Description":"__Description__","DryRun":true,"SseLicenseModel":"BRING_YOUR_OWN_LICENSE","SseRegions":["__Member__","__Member__"],"SseVendor":"__SseVendor__","Tags":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}]}

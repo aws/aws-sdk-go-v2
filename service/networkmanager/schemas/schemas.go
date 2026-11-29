@@ -134,6 +134,27 @@ var CreateSiteToSiteVpnAttachment = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/site-to-site-vpn-attachments",
 	Code: 200})
 
+var CreateSseConnect = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "CreateSseConnect",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sse-connects",
+	Code: 200})
+
+var CreateSseConnectAttachment = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "CreateSseConnectAttachment",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sse-connect-attachments",
+	Code: 200})
+
+var CreateSseConnectTransitGatewayAttachment = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "CreateSseConnectTransitGatewayAttachment",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sse-connect-tgw-attachments",
+	Code: 200})
+
 var CreateTransitGatewayPeering = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "CreateTransitGatewayPeering",
@@ -244,6 +265,20 @@ var DeleteSite = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteSite",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/global-networks/{GlobalNetworkId}/sites/{SiteId}",
+	Code: 200})
+
+var DeleteSseConnect = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DeleteSseConnect",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/sse-connects/{SseConnectId}",
+	Code: 200})
+
+var DeleteSseConnectTransitGatewayAttachment = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DeleteSseConnectTransitGatewayAttachment",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}",
 	Code: 200})
 
 var DeregisterTransitGateway = smithy.NewSchema(smithy.ShapeID{
@@ -477,6 +512,34 @@ var GetSiteToSiteVpnAttachment = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/site-to-site-vpn-attachments/{AttachmentId}",
 	Code: 200})
 
+var GetSseConnect = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "GetSseConnect",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sse-connects/{SseConnectId}",
+	Code: 200})
+
+var GetSseConnectAttachment = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "GetSseConnectAttachment",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sse-connect-attachments/{AttachmentId}",
+	Code: 200})
+
+var GetSseConnectRoutes = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "GetSseConnectRoutes",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sse-connects/{SseConnectId}/routes",
+	Code: 200})
+
+var GetSseConnectTransitGatewayAttachment = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "GetSseConnectTransitGatewayAttachment",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}",
+	Code: 200})
+
 var GetTransitGatewayConnectPeerAssociations = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "GetTransitGatewayConnectPeerAssociations",
@@ -608,6 +671,27 @@ var ListPeerings = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ListPeerings",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
 	URI:  "/peerings",
+	Code: 200})
+
+var ListSseConnects = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListSseConnects",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sse-connects",
+	Code: 200})
+
+var ListSseConnectTransitGatewayAttachments = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListSseConnectTransitGatewayAttachments",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sse-connect-tgw-attachments",
+	Code: 200})
+
+var ListSSERegions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListSSERegions",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sse-regions",
 	Code: 200})
 
 var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
@@ -762,6 +846,13 @@ var UpdateSite = smithy.NewSchema(smithy.ShapeID{
 	Name:      "UpdateSite",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/global-networks/{GlobalNetworkId}/sites/{SiteId}",
+	Code: 200})
+
+var UpdateSseConnect = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "UpdateSseConnect",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/sse-connects/{SseConnectId}",
 	Code: 200})
 
 var UpdateVpcAttachment = smithy.NewSchema(smithy.ShapeID{
@@ -2002,6 +2093,13 @@ var DirectConnectGatewayAttachment_Attachment *smithy.Schema
 
 var DirectConnectGatewayAttachment_DirectConnectGatewayArn *smithy.Schema
 
+var DryRunOperation = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DryRunOperation",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 412})
+var DryRunOperation_Message *smithy.Schema
+
 var EdgeOverride = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "EdgeOverride",
@@ -3077,6 +3175,301 @@ var _SLRDeploymentStatus = smithy.NewSchema(smithy.ShapeID{
 	Name:      "SLRDeploymentStatus",
 }, smithy.ShapeTypeString, 0)
 
+var SseConnect = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnect",
+}, smithy.ShapeTypeStructure, 11)
+var SseConnect_SseConnectId *smithy.Schema
+
+var SseConnect_SseConnectArn *smithy.Schema
+
+var SseConnect_Description *smithy.Schema
+
+var SseConnect_SseRegions *smithy.Schema
+
+var SseConnect_AttachmentRegions *smithy.Schema
+
+var SseConnect_SseVendor *smithy.Schema
+
+var SseConnect_State *smithy.Schema
+
+var SseConnect_PartnerLinkStatus *smithy.Schema
+
+var SseConnect_CreatedAt *smithy.Schema
+
+var SseConnect_UpdatedAt *smithy.Schema
+
+var SseConnect_Tags *smithy.Schema
+
+var _SseConnectArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectArn",
+}, smithy.ShapeTypeString, 0)
+
+var SseConnectAttachment = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectAttachment",
+}, smithy.ShapeTypeStructure, 2)
+var SseConnectAttachment_Attachment *smithy.Schema
+
+var SseConnectAttachment_SseConnectArn *smithy.Schema
+
+var SseConnectAttachmentRegion = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectAttachmentRegion",
+}, smithy.ShapeTypeStructure, 1)
+var SseConnectAttachmentRegion_RegionName *smithy.Schema
+
+var _SseConnectAttachmentRegionList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectAttachmentRegionList",
+}, smithy.ShapeTypeList, 1)
+var _SseConnectAttachmentRegionList_member *smithy.Schema
+
+var _SseConnectId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectId",
+}, smithy.ShapeTypeString, 0)
+
+var _SseConnectList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectList",
+}, smithy.ShapeTypeList, 1)
+var _SseConnectList_member *smithy.Schema
+
+var SseConnectPartnerLinkStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectPartnerLinkStatus",
+}, smithy.ShapeTypeEnum, 3)
+var SseConnectPartnerLinkStatus_PENDING *smithy.Schema
+
+var SseConnectPartnerLinkStatus_LINKED *smithy.Schema
+
+var SseConnectPartnerLinkStatus_NOT_LINKED *smithy.Schema
+
+var SseConnectPeerHealthStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectPeerHealthStatus",
+}, smithy.ShapeTypeEnum, 2)
+var SseConnectPeerHealthStatus_HEALTHY *smithy.Schema
+
+var SseConnectPeerHealthStatus_UNHEALTHY *smithy.Schema
+
+var SseConnectRoute = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectRoute",
+}, smithy.ShapeTypeStructure, 3)
+var SseConnectRoute_DestinationCidrBlock *smithy.Schema
+
+var SseConnectRoute_Destinations *smithy.Schema
+
+var SseConnectRoute_Source *smithy.Schema
+
+var _SseConnectRouteCidrMatchList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectRouteCidrMatchList",
+}, smithy.ShapeTypeList, 1)
+var _SseConnectRouteCidrMatchList_member *smithy.Schema
+
+var SseConnectRouteDestination = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectRouteDestination",
+}, smithy.ShapeTypeStructure, 3)
+var SseConnectRouteDestination_SseDestination *smithy.Schema
+
+var SseConnectRouteDestination_TransitGatewayDestination *smithy.Schema
+
+var SseConnectRouteDestination_CoreNetworkDestination *smithy.Schema
+
+var _SseConnectRouteDestinationFilterMap = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectRouteDestinationFilterMap",
+}, smithy.ShapeTypeMap, 2)
+var _SseConnectRouteDestinationFilterMap_key *smithy.Schema
+
+var _SseConnectRouteDestinationFilterMap_value *smithy.Schema
+
+var _SseConnectRouteDestinationList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectRouteDestinationList",
+}, smithy.ShapeTypeList, 1)
+var _SseConnectRouteDestinationList_member *smithy.Schema
+
+var _SseConnectRouteFilterValues = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectRouteFilterValues",
+}, smithy.ShapeTypeList, 1)
+var _SseConnectRouteFilterValues_member *smithy.Schema
+
+var _SseConnectRouteList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectRouteList",
+}, smithy.ShapeTypeList, 1)
+var _SseConnectRouteList_member *smithy.Schema
+
+var SseConnectRouteSource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectRouteSource",
+}, smithy.ShapeTypeEnum, 2)
+var SseConnectRouteSource_SSE *smithy.Schema
+
+var SseConnectRouteSource_ATTACHED_NETWORK *smithy.Schema
+
+var SseConnectSseRegion = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectSseRegion",
+}, smithy.ShapeTypeStructure, 2)
+var SseConnectSseRegion_RegionName *smithy.Schema
+
+var SseConnectSseRegion_PeerHealthStatus *smithy.Schema
+
+var SseConnectState = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectState",
+}, smithy.ShapeTypeEnum, 6)
+var SseConnectState_CREATING *smithy.Schema
+
+var SseConnectState_AVAILABLE *smithy.Schema
+
+var SseConnectState_UPDATING *smithy.Schema
+
+var SseConnectState_FAILED *smithy.Schema
+
+var SseConnectState_DELETING *smithy.Schema
+
+var SseConnectState_DELETED *smithy.Schema
+
+var SseConnectTransitGatewayAttachment = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectTransitGatewayAttachment",
+}, smithy.ShapeTypeStructure, 11)
+var SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentId *smithy.Schema
+
+var SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentArn *smithy.Schema
+
+var SseConnectTransitGatewayAttachment_SseConnectId *smithy.Schema
+
+var SseConnectTransitGatewayAttachment_OwnerAccountId *smithy.Schema
+
+var SseConnectTransitGatewayAttachment_TransitGatewayArn *smithy.Schema
+
+var SseConnectTransitGatewayAttachment_TransitGatewayAttachmentId *smithy.Schema
+
+var SseConnectTransitGatewayAttachment_State *smithy.Schema
+
+var SseConnectTransitGatewayAttachment_StateReason *smithy.Schema
+
+var SseConnectTransitGatewayAttachment_CreatedAt *smithy.Schema
+
+var SseConnectTransitGatewayAttachment_UpdatedAt *smithy.Schema
+
+var SseConnectTransitGatewayAttachment_Tags *smithy.Schema
+
+var _SseConnectTransitGatewayAttachmentArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectTransitGatewayAttachmentArn",
+}, smithy.ShapeTypeString, 0)
+
+var _SseConnectTransitGatewayAttachmentId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectTransitGatewayAttachmentId",
+}, smithy.ShapeTypeString, 0)
+
+var _SseConnectTransitGatewayAttachmentList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectTransitGatewayAttachmentList",
+}, smithy.ShapeTypeList, 1)
+var _SseConnectTransitGatewayAttachmentList_member *smithy.Schema
+
+var SseConnectTransitGatewayAttachmentState = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectTransitGatewayAttachmentState",
+}, smithy.ShapeTypeEnum, 8)
+var SseConnectTransitGatewayAttachmentState_CREATING *smithy.Schema
+
+var SseConnectTransitGatewayAttachmentState_PENDING_ATTACHMENT_ACCEPTANCE *smithy.Schema
+
+var SseConnectTransitGatewayAttachmentState_AVAILABLE *smithy.Schema
+
+var SseConnectTransitGatewayAttachmentState_UPDATING *smithy.Schema
+
+var SseConnectTransitGatewayAttachmentState_FAILED *smithy.Schema
+
+var SseConnectTransitGatewayAttachmentState_REJECTED *smithy.Schema
+
+var SseConnectTransitGatewayAttachmentState_DELETING *smithy.Schema
+
+var SseConnectTransitGatewayAttachmentState_DELETED *smithy.Schema
+
+var SseConnectTransitGatewayAttachmentStateReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectTransitGatewayAttachmentStateReason",
+}, smithy.ShapeTypeStructure, 2)
+var SseConnectTransitGatewayAttachmentStateReason_Code *smithy.Schema
+
+var SseConnectTransitGatewayAttachmentStateReason_Message *smithy.Schema
+
+var SseConnectTransitGatewayAttachmentStateReasonCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseConnectTransitGatewayAttachmentStateReasonCode",
+}, smithy.ShapeTypeEnum, 1)
+var SseConnectTransitGatewayAttachmentStateReasonCode_TRANSIT_GATEWAY_OWNER_REJECTED *smithy.Schema
+
+var SseLicenseModel = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseLicenseModel",
+}, smithy.ShapeTypeEnum, 2)
+var SseLicenseModel_BRING_YOUR_OWN_LICENSE *smithy.Schema
+
+var SseLicenseModel_AWS_MARKETPLACE *smithy.Schema
+
+var _SseRegionList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseRegionList",
+}, smithy.ShapeTypeList, 1)
+var _SseRegionList_member *smithy.Schema
+
+var _SseRegionNameList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseRegionNameList",
+}, smithy.ShapeTypeList, 1)
+var _SseRegionNameList_member *smithy.Schema
+
+var SseRouteCoreNetworkDestination = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseRouteCoreNetworkDestination",
+}, smithy.ShapeTypeStructure, 1)
+var SseRouteCoreNetworkDestination_SseConnectCoreNetworkAttachmentId *smithy.Schema
+
+var SseRouteSseDestination = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseRouteSseDestination",
+}, smithy.ShapeTypeStructure, 3)
+var SseRouteSseDestination_SseRegion *smithy.Schema
+
+var SseRouteSseDestination_SseVendor *smithy.Schema
+
+var SseRouteSseDestination_SseRouteType *smithy.Schema
+
+var SseRouteTransitGatewayDestination = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseRouteTransitGatewayDestination",
+}, smithy.ShapeTypeStructure, 1)
+var SseRouteTransitGatewayDestination_SseConnectTransitGatewayAttachmentId *smithy.Schema
+
+var SseRouteType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseRouteType",
+}, smithy.ShapeTypeEnum, 2)
+var SseRouteType_SNAT *smithy.Schema
+
+var SseRouteType_DEFAULT *smithy.Schema
+
+var _SseVendor = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "SseVendor",
+}, smithy.ShapeTypeString, 0)
+
 var _SubnetArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "SubnetArn",
@@ -3746,6 +4139,68 @@ var CreateSiteToSiteVpnAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var CreateSiteToSiteVpnAttachmentResponse_SiteToSiteVpnAttachment *smithy.Schema
 
+var CreateSseConnectAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "CreateSseConnectAttachmentRequest",
+}, smithy.ShapeTypeStructure, 4)
+var CreateSseConnectAttachmentRequest_CoreNetworkId *smithy.Schema
+
+var CreateSseConnectAttachmentRequest_SseConnectArn *smithy.Schema
+
+var CreateSseConnectAttachmentRequest_Tags *smithy.Schema
+
+var CreateSseConnectAttachmentRequest_ClientToken *smithy.Schema
+
+var CreateSseConnectAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "CreateSseConnectAttachmentResponse",
+}, smithy.ShapeTypeStructure, 1)
+var CreateSseConnectAttachmentResponse_SseConnectAttachment *smithy.Schema
+
+var CreateSseConnectRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "CreateSseConnectRequest",
+}, smithy.ShapeTypeStructure, 7)
+var CreateSseConnectRequest_Description *smithy.Schema
+
+var CreateSseConnectRequest_SseRegions *smithy.Schema
+
+var CreateSseConnectRequest_SseVendor *smithy.Schema
+
+var CreateSseConnectRequest_SseLicenseModel *smithy.Schema
+
+var CreateSseConnectRequest_DryRun *smithy.Schema
+
+var CreateSseConnectRequest_Tags *smithy.Schema
+
+var CreateSseConnectRequest_ClientToken *smithy.Schema
+
+var CreateSseConnectResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "CreateSseConnectResponse",
+}, smithy.ShapeTypeStructure, 1)
+var CreateSseConnectResponse_SseConnect *smithy.Schema
+
+var CreateSseConnectTransitGatewayAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "CreateSseConnectTransitGatewayAttachmentRequest",
+}, smithy.ShapeTypeStructure, 5)
+var CreateSseConnectTransitGatewayAttachmentRequest_SseConnectId *smithy.Schema
+
+var CreateSseConnectTransitGatewayAttachmentRequest_TransitGatewayArn *smithy.Schema
+
+var CreateSseConnectTransitGatewayAttachmentRequest_DryRun *smithy.Schema
+
+var CreateSseConnectTransitGatewayAttachmentRequest_Tags *smithy.Schema
+
+var CreateSseConnectTransitGatewayAttachmentRequest_ClientToken *smithy.Schema
+
+var CreateSseConnectTransitGatewayAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "CreateSseConnectTransitGatewayAttachmentResponse",
+}, smithy.ShapeTypeStructure, 1)
+var CreateSseConnectTransitGatewayAttachmentResponse_SseConnectTransitGatewayAttachment *smithy.Schema
+
 var CreateTransitGatewayPeeringRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "CreateTransitGatewayPeeringRequest",
@@ -3980,6 +4435,34 @@ var DeleteSiteResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteSiteResponse",
 }, smithy.ShapeTypeStructure, 1)
 var DeleteSiteResponse_Site *smithy.Schema
+
+var DeleteSseConnectRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DeleteSseConnectRequest",
+}, smithy.ShapeTypeStructure, 2)
+var DeleteSseConnectRequest_SseConnectId *smithy.Schema
+
+var DeleteSseConnectRequest_DryRun *smithy.Schema
+
+var DeleteSseConnectResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DeleteSseConnectResponse",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteSseConnectResponse_SseConnect *smithy.Schema
+
+var DeleteSseConnectTransitGatewayAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DeleteSseConnectTransitGatewayAttachmentRequest",
+}, smithy.ShapeTypeStructure, 2)
+var DeleteSseConnectTransitGatewayAttachmentRequest_SseConnectTransitGatewayAttachmentId *smithy.Schema
+
+var DeleteSseConnectTransitGatewayAttachmentRequest_DryRun *smithy.Schema
+
+var DeleteSseConnectTransitGatewayAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "DeleteSseConnectTransitGatewayAttachmentResponse",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteSseConnectTransitGatewayAttachmentResponse_SseConnectTransitGatewayAttachment *smithy.Schema
 
 var DeregisterTransitGatewayRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
@@ -4586,6 +5069,66 @@ var GetSiteToSiteVpnAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var GetSiteToSiteVpnAttachmentResponse_SiteToSiteVpnAttachment *smithy.Schema
 
+var GetSseConnectAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "GetSseConnectAttachmentRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetSseConnectAttachmentRequest_AttachmentId *smithy.Schema
+
+var GetSseConnectAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "GetSseConnectAttachmentResponse",
+}, smithy.ShapeTypeStructure, 1)
+var GetSseConnectAttachmentResponse_SseConnectAttachment *smithy.Schema
+
+var GetSseConnectRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "GetSseConnectRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetSseConnectRequest_SseConnectId *smithy.Schema
+
+var GetSseConnectResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "GetSseConnectResponse",
+}, smithy.ShapeTypeStructure, 1)
+var GetSseConnectResponse_SseConnect *smithy.Schema
+
+var GetSseConnectRoutesRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "GetSseConnectRoutesRequest",
+}, smithy.ShapeTypeStructure, 6)
+var GetSseConnectRoutesRequest_SseConnectId *smithy.Schema
+
+var GetSseConnectRoutesRequest_RegionName *smithy.Schema
+
+var GetSseConnectRoutesRequest_MaxResults *smithy.Schema
+
+var GetSseConnectRoutesRequest_NextToken *smithy.Schema
+
+var GetSseConnectRoutesRequest_DestinationFilters *smithy.Schema
+
+var GetSseConnectRoutesRequest_ExactCidrMatches *smithy.Schema
+
+var GetSseConnectRoutesResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "GetSseConnectRoutesResponse",
+}, smithy.ShapeTypeStructure, 2)
+var GetSseConnectRoutesResponse_Routes *smithy.Schema
+
+var GetSseConnectRoutesResponse_NextToken *smithy.Schema
+
+var GetSseConnectTransitGatewayAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "GetSseConnectTransitGatewayAttachmentRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetSseConnectTransitGatewayAttachmentRequest_SseConnectTransitGatewayAttachmentId *smithy.Schema
+
+var GetSseConnectTransitGatewayAttachmentResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "GetSseConnectTransitGatewayAttachmentResponse",
+}, smithy.ShapeTypeStructure, 1)
+var GetSseConnectTransitGatewayAttachmentResponse_SseConnectTransitGatewayAttachment *smithy.Schema
+
 var GetTransitGatewayConnectPeerAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "GetTransitGatewayConnectPeerAssociationsRequest",
@@ -4962,6 +5505,58 @@ var ListPeeringsResponse_Peerings *smithy.Schema
 
 var ListPeeringsResponse_NextToken *smithy.Schema
 
+var ListSseConnectsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListSseConnectsRequest",
+}, smithy.ShapeTypeStructure, 2)
+var ListSseConnectsRequest_MaxResults *smithy.Schema
+
+var ListSseConnectsRequest_NextToken *smithy.Schema
+
+var ListSseConnectsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListSseConnectsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListSseConnectsResponse_SseConnects *smithy.Schema
+
+var ListSseConnectsResponse_NextToken *smithy.Schema
+
+var ListSseConnectTransitGatewayAttachmentsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListSseConnectTransitGatewayAttachmentsRequest",
+}, smithy.ShapeTypeStructure, 3)
+var ListSseConnectTransitGatewayAttachmentsRequest_SseConnectId *smithy.Schema
+
+var ListSseConnectTransitGatewayAttachmentsRequest_MaxResults *smithy.Schema
+
+var ListSseConnectTransitGatewayAttachmentsRequest_NextToken *smithy.Schema
+
+var ListSseConnectTransitGatewayAttachmentsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListSseConnectTransitGatewayAttachmentsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListSseConnectTransitGatewayAttachmentsResponse_SseConnectTransitGatewayAttachments *smithy.Schema
+
+var ListSseConnectTransitGatewayAttachmentsResponse_NextToken *smithy.Schema
+
+var ListSSERegionsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListSSERegionsRequest",
+}, smithy.ShapeTypeStructure, 3)
+var ListSSERegionsRequest_SseVendor *smithy.Schema
+
+var ListSSERegionsRequest_MaxResults *smithy.Schema
+
+var ListSSERegionsRequest_NextToken *smithy.Schema
+
+var ListSSERegionsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "ListSSERegionsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListSSERegionsResponse_Regions *smithy.Schema
+
+var ListSSERegionsResponse_NextToken *smithy.Schema
+
 var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
 	Name:      "ListTagsForResourceRequest",
@@ -5334,6 +5929,24 @@ var UpdateSiteResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "UpdateSiteResponse",
 }, smithy.ShapeTypeStructure, 1)
 var UpdateSiteResponse_Site *smithy.Schema
+
+var UpdateSseConnectRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "UpdateSseConnectRequest",
+}, smithy.ShapeTypeStructure, 4)
+var UpdateSseConnectRequest_SseConnectId *smithy.Schema
+
+var UpdateSseConnectRequest_SseRegions *smithy.Schema
+
+var UpdateSseConnectRequest_Description *smithy.Schema
+
+var UpdateSseConnectRequest_DryRun *smithy.Schema
+
+var UpdateSseConnectResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.networkmanager",
+	Name:      "UpdateSseConnectResponse",
+}, smithy.ShapeTypeStructure, 1)
+var UpdateSseConnectResponse_SseConnect *smithy.Schema
 
 var UpdateVpcAttachmentRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.networkmanager",
@@ -6242,6 +6855,8 @@ func init() {
 
 	DirectConnectGatewayAttachment_DirectConnectGatewayArn = DirectConnectGatewayAttachment.AddMember("DirectConnectGatewayArn", _DirectConnectGatewayArn)
 
+	DryRunOperation_Message = DryRunOperation.AddMember("Message", _ServerSideString)
+
 	_ExceptionContextMap_key = _ExceptionContextMap.AddMember("key", _ExceptionContextKey)
 
 	_ExceptionContextMap_value = _ExceptionContextMap.AddMember("value", _ExceptionContextValue)
@@ -6688,6 +7303,160 @@ func init() {
 
 	SiteToSiteVpnAttachment_VpnConnectionArn = SiteToSiteVpnAttachment.AddMember("VpnConnectionArn", _VpnConnectionArn)
 
+	SseConnectPeerHealthStatus_HEALTHY = SseConnectPeerHealthStatus.AddMember("HEALTHY", smithyprelude.Unit)
+
+	SseConnectPeerHealthStatus_UNHEALTHY = SseConnectPeerHealthStatus.AddMember("UNHEALTHY", smithyprelude.Unit)
+
+	SseConnectSseRegion_RegionName = SseConnectSseRegion.AddMember("RegionName", _ExternalRegionCode)
+
+	SseConnectSseRegion_PeerHealthStatus = SseConnectSseRegion.AddMember("PeerHealthStatus", SseConnectPeerHealthStatus)
+
+	_SseRegionList_member = _SseRegionList.AddMember("member", SseConnectSseRegion)
+
+	SseConnectAttachmentRegion_RegionName = SseConnectAttachmentRegion.AddMember("RegionName", _ExternalRegionCode)
+
+	_SseConnectAttachmentRegionList_member = _SseConnectAttachmentRegionList.AddMember("member", SseConnectAttachmentRegion)
+
+	SseConnectState_CREATING = SseConnectState.AddMember("CREATING", smithyprelude.Unit)
+
+	SseConnectState_AVAILABLE = SseConnectState.AddMember("AVAILABLE", smithyprelude.Unit)
+
+	SseConnectState_UPDATING = SseConnectState.AddMember("UPDATING", smithyprelude.Unit)
+
+	SseConnectState_FAILED = SseConnectState.AddMember("FAILED", smithyprelude.Unit)
+
+	SseConnectState_DELETING = SseConnectState.AddMember("DELETING", smithyprelude.Unit)
+
+	SseConnectState_DELETED = SseConnectState.AddMember("DELETED", smithyprelude.Unit)
+
+	SseConnectPartnerLinkStatus_PENDING = SseConnectPartnerLinkStatus.AddMember("PENDING", smithyprelude.Unit)
+
+	SseConnectPartnerLinkStatus_LINKED = SseConnectPartnerLinkStatus.AddMember("LINKED", smithyprelude.Unit)
+
+	SseConnectPartnerLinkStatus_NOT_LINKED = SseConnectPartnerLinkStatus.AddMember("NOT_LINKED", smithyprelude.Unit)
+
+	SseConnect_SseConnectId = SseConnect.AddMember("SseConnectId", _SseConnectId)
+
+	SseConnect_SseConnectArn = SseConnect.AddMember("SseConnectArn", _SseConnectArn)
+
+	SseConnect_Description = SseConnect.AddMember("Description", _ConstrainedString)
+
+	SseConnect_SseRegions = SseConnect.AddMember("SseRegions", _SseRegionList)
+
+	SseConnect_AttachmentRegions = SseConnect.AddMember("AttachmentRegions", _SseConnectAttachmentRegionList)
+
+	SseConnect_SseVendor = SseConnect.AddMember("SseVendor", _SseVendor)
+
+	SseConnect_State = SseConnect.AddMember("State", SseConnectState)
+
+	SseConnect_PartnerLinkStatus = SseConnect.AddMember("PartnerLinkStatus", SseConnectPartnerLinkStatus)
+
+	SseConnect_CreatedAt = SseConnect.AddMember("CreatedAt", _DateTime)
+
+	SseConnect_UpdatedAt = SseConnect.AddMember("UpdatedAt", _DateTime)
+
+	SseConnect_Tags = SseConnect.AddMember("Tags", _TagList)
+
+	SseConnectAttachment_Attachment = SseConnectAttachment.AddMember("Attachment", Attachment)
+
+	SseConnectAttachment_SseConnectArn = SseConnectAttachment.AddMember("SseConnectArn", _SseConnectArn)
+
+	_SseConnectList_member = _SseConnectList.AddMember("member", SseConnect)
+
+	SseRouteType_SNAT = SseRouteType.AddMember("SNAT", smithyprelude.Unit)
+
+	SseRouteType_DEFAULT = SseRouteType.AddMember("DEFAULT", smithyprelude.Unit)
+
+	SseRouteSseDestination_SseRegion = SseRouteSseDestination.AddMember("SseRegion", _ExternalRegionCode)
+
+	SseRouteSseDestination_SseVendor = SseRouteSseDestination.AddMember("SseVendor", _SseVendor)
+
+	SseRouteSseDestination_SseRouteType = SseRouteSseDestination.AddMember("SseRouteType", SseRouteType)
+
+	SseRouteTransitGatewayDestination_SseConnectTransitGatewayAttachmentId = SseRouteTransitGatewayDestination.AddMember("SseConnectTransitGatewayAttachmentId", _SseConnectTransitGatewayAttachmentId)
+
+	SseRouteCoreNetworkDestination_SseConnectCoreNetworkAttachmentId = SseRouteCoreNetworkDestination.AddMember("SseConnectCoreNetworkAttachmentId", _AttachmentId)
+
+	SseConnectRouteDestination_SseDestination = SseConnectRouteDestination.AddMember("SseDestination", SseRouteSseDestination)
+
+	SseConnectRouteDestination_TransitGatewayDestination = SseConnectRouteDestination.AddMember("TransitGatewayDestination", SseRouteTransitGatewayDestination)
+
+	SseConnectRouteDestination_CoreNetworkDestination = SseConnectRouteDestination.AddMember("CoreNetworkDestination", SseRouteCoreNetworkDestination)
+
+	_SseConnectRouteDestinationList_member = _SseConnectRouteDestinationList.AddMember("member", SseConnectRouteDestination)
+
+	SseConnectRouteSource_SSE = SseConnectRouteSource.AddMember("SSE", smithyprelude.Unit)
+
+	SseConnectRouteSource_ATTACHED_NETWORK = SseConnectRouteSource.AddMember("ATTACHED_NETWORK", smithyprelude.Unit)
+
+	SseConnectRoute_DestinationCidrBlock = SseConnectRoute.AddMember("DestinationCidrBlock", _ConstrainedString)
+
+	SseConnectRoute_Destinations = SseConnectRoute.AddMember("Destinations", _SseConnectRouteDestinationList)
+
+	SseConnectRoute_Source = SseConnectRoute.AddMember("Source", SseConnectRouteSource)
+
+	_SseConnectRouteCidrMatchList_member = _SseConnectRouteCidrMatchList.AddMember("member", _ConstrainedString)
+
+	_SseConnectRouteFilterValues_member = _SseConnectRouteFilterValues.AddMember("member", _FilterValue)
+
+	_SseConnectRouteDestinationFilterMap_key = _SseConnectRouteDestinationFilterMap.AddMember("key", _FilterName)
+
+	_SseConnectRouteDestinationFilterMap_value = _SseConnectRouteDestinationFilterMap.AddMember("value", _SseConnectRouteFilterValues)
+
+	_SseConnectRouteList_member = _SseConnectRouteList.AddMember("member", SseConnectRoute)
+
+	SseConnectTransitGatewayAttachmentState_CREATING = SseConnectTransitGatewayAttachmentState.AddMember("CREATING", smithyprelude.Unit)
+
+	SseConnectTransitGatewayAttachmentState_PENDING_ATTACHMENT_ACCEPTANCE = SseConnectTransitGatewayAttachmentState.AddMember("PENDING_ATTACHMENT_ACCEPTANCE", smithyprelude.Unit)
+
+	SseConnectTransitGatewayAttachmentState_AVAILABLE = SseConnectTransitGatewayAttachmentState.AddMember("AVAILABLE", smithyprelude.Unit)
+
+	SseConnectTransitGatewayAttachmentState_UPDATING = SseConnectTransitGatewayAttachmentState.AddMember("UPDATING", smithyprelude.Unit)
+
+	SseConnectTransitGatewayAttachmentState_FAILED = SseConnectTransitGatewayAttachmentState.AddMember("FAILED", smithyprelude.Unit)
+
+	SseConnectTransitGatewayAttachmentState_REJECTED = SseConnectTransitGatewayAttachmentState.AddMember("REJECTED", smithyprelude.Unit)
+
+	SseConnectTransitGatewayAttachmentState_DELETING = SseConnectTransitGatewayAttachmentState.AddMember("DELETING", smithyprelude.Unit)
+
+	SseConnectTransitGatewayAttachmentState_DELETED = SseConnectTransitGatewayAttachmentState.AddMember("DELETED", smithyprelude.Unit)
+
+	SseConnectTransitGatewayAttachmentStateReasonCode_TRANSIT_GATEWAY_OWNER_REJECTED = SseConnectTransitGatewayAttachmentStateReasonCode.AddMember("TRANSIT_GATEWAY_OWNER_REJECTED", smithyprelude.Unit)
+
+	SseConnectTransitGatewayAttachmentStateReason_Code = SseConnectTransitGatewayAttachmentStateReason.AddMember("Code", SseConnectTransitGatewayAttachmentStateReasonCode)
+
+	SseConnectTransitGatewayAttachmentStateReason_Message = SseConnectTransitGatewayAttachmentStateReason.AddMember("Message", _ServerSideString)
+
+	SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentId = SseConnectTransitGatewayAttachment.AddMember("SseConnectTransitGatewayAttachmentId", _SseConnectTransitGatewayAttachmentId)
+
+	SseConnectTransitGatewayAttachment_SseConnectTransitGatewayAttachmentArn = SseConnectTransitGatewayAttachment.AddMember("SseConnectTransitGatewayAttachmentArn", _SseConnectTransitGatewayAttachmentArn)
+
+	SseConnectTransitGatewayAttachment_SseConnectId = SseConnectTransitGatewayAttachment.AddMember("SseConnectId", _SseConnectId)
+
+	SseConnectTransitGatewayAttachment_OwnerAccountId = SseConnectTransitGatewayAttachment.AddMember("OwnerAccountId", _AWSAccountId)
+
+	SseConnectTransitGatewayAttachment_TransitGatewayArn = SseConnectTransitGatewayAttachment.AddMember("TransitGatewayArn", _TransitGatewayArn)
+
+	SseConnectTransitGatewayAttachment_TransitGatewayAttachmentId = SseConnectTransitGatewayAttachment.AddMember("TransitGatewayAttachmentId", _TransitGatewayAttachmentId)
+
+	SseConnectTransitGatewayAttachment_State = SseConnectTransitGatewayAttachment.AddMember("State", SseConnectTransitGatewayAttachmentState)
+
+	SseConnectTransitGatewayAttachment_StateReason = SseConnectTransitGatewayAttachment.AddMember("StateReason", SseConnectTransitGatewayAttachmentStateReason)
+
+	SseConnectTransitGatewayAttachment_CreatedAt = SseConnectTransitGatewayAttachment.AddMember("CreatedAt", _DateTime)
+
+	SseConnectTransitGatewayAttachment_UpdatedAt = SseConnectTransitGatewayAttachment.AddMember("UpdatedAt", _DateTime)
+
+	SseConnectTransitGatewayAttachment_Tags = SseConnectTransitGatewayAttachment.AddMember("Tags", _TagList)
+
+	_SseConnectTransitGatewayAttachmentList_member = _SseConnectTransitGatewayAttachmentList.AddMember("member", SseConnectTransitGatewayAttachment)
+
+	SseLicenseModel_BRING_YOUR_OWN_LICENSE = SseLicenseModel.AddMember("BRING_YOUR_OWN_LICENSE", smithyprelude.Unit)
+
+	SseLicenseModel_AWS_MARKETPLACE = SseLicenseModel.AddMember("AWS_MARKETPLACE", smithyprelude.Unit)
+
+	_SseRegionNameList_member = _SseRegionNameList.AddMember("member", _ExternalRegionCode)
+
 	_SubnetArnList_member = _SubnetArnList.AddMember("member", _SubnetArn)
 
 	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
@@ -7018,6 +7787,44 @@ func init() {
 
 	CreateSiteToSiteVpnAttachmentResponse_SiteToSiteVpnAttachment = CreateSiteToSiteVpnAttachmentResponse.AddMember("SiteToSiteVpnAttachment", SiteToSiteVpnAttachment)
 
+	CreateSseConnectAttachmentRequest_CoreNetworkId = CreateSseConnectAttachmentRequest.AddMember("CoreNetworkId", _CoreNetworkId)
+
+	CreateSseConnectAttachmentRequest_SseConnectArn = CreateSseConnectAttachmentRequest.AddMember("SseConnectArn", _SseConnectArn)
+
+	CreateSseConnectAttachmentRequest_Tags = CreateSseConnectAttachmentRequest.AddMember("Tags", _TagList)
+
+	CreateSseConnectAttachmentRequest_ClientToken = CreateSseConnectAttachmentRequest.AddMember("ClientToken", _ClientToken)
+
+	CreateSseConnectAttachmentResponse_SseConnectAttachment = CreateSseConnectAttachmentResponse.AddMember("SseConnectAttachment", SseConnectAttachment)
+
+	CreateSseConnectRequest_Description = CreateSseConnectRequest.AddMember("Description", _ConstrainedString)
+
+	CreateSseConnectRequest_SseRegions = CreateSseConnectRequest.AddMember("SseRegions", _SseRegionNameList)
+
+	CreateSseConnectRequest_SseVendor = CreateSseConnectRequest.AddMember("SseVendor", _SseVendor)
+
+	CreateSseConnectRequest_SseLicenseModel = CreateSseConnectRequest.AddMember("SseLicenseModel", SseLicenseModel)
+
+	CreateSseConnectRequest_DryRun = CreateSseConnectRequest.AddMember("DryRun", _Boolean)
+
+	CreateSseConnectRequest_Tags = CreateSseConnectRequest.AddMember("Tags", _TagList)
+
+	CreateSseConnectRequest_ClientToken = CreateSseConnectRequest.AddMember("ClientToken", _ClientToken)
+
+	CreateSseConnectResponse_SseConnect = CreateSseConnectResponse.AddMember("SseConnect", SseConnect)
+
+	CreateSseConnectTransitGatewayAttachmentRequest_SseConnectId = CreateSseConnectTransitGatewayAttachmentRequest.AddMember("SseConnectId", _SseConnectId)
+
+	CreateSseConnectTransitGatewayAttachmentRequest_TransitGatewayArn = CreateSseConnectTransitGatewayAttachmentRequest.AddMember("TransitGatewayArn", _TransitGatewayArn)
+
+	CreateSseConnectTransitGatewayAttachmentRequest_DryRun = CreateSseConnectTransitGatewayAttachmentRequest.AddMember("DryRun", _Boolean)
+
+	CreateSseConnectTransitGatewayAttachmentRequest_Tags = CreateSseConnectTransitGatewayAttachmentRequest.AddMember("Tags", _TagList)
+
+	CreateSseConnectTransitGatewayAttachmentRequest_ClientToken = CreateSseConnectTransitGatewayAttachmentRequest.AddMember("ClientToken", _ClientToken)
+
+	CreateSseConnectTransitGatewayAttachmentResponse_SseConnectTransitGatewayAttachment = CreateSseConnectTransitGatewayAttachmentResponse.AddMember("SseConnectTransitGatewayAttachment", SseConnectTransitGatewayAttachment)
+
 	CreateTransitGatewayPeeringRequest_CoreNetworkId = CreateTransitGatewayPeeringRequest.AddMember("CoreNetworkId", _CoreNetworkId)
 
 	CreateTransitGatewayPeeringRequest_TransitGatewayArn = CreateTransitGatewayPeeringRequest.AddMember("TransitGatewayArn", _TransitGatewayArn)
@@ -7123,6 +7930,18 @@ func init() {
 	DeleteSiteRequest_SiteId = DeleteSiteRequest.AddMember("SiteId", _SiteId, &smithytraits.HTTPLabel{})
 
 	DeleteSiteResponse_Site = DeleteSiteResponse.AddMember("Site", Site)
+
+	DeleteSseConnectRequest_SseConnectId = DeleteSseConnectRequest.AddMember("SseConnectId", _SseConnectId, &smithytraits.HTTPLabel{})
+
+	DeleteSseConnectRequest_DryRun = DeleteSseConnectRequest.AddMember("DryRun", _Boolean, &smithytraits.HTTPQuery{Name: "dryRun"})
+
+	DeleteSseConnectResponse_SseConnect = DeleteSseConnectResponse.AddMember("SseConnect", SseConnect)
+
+	DeleteSseConnectTransitGatewayAttachmentRequest_SseConnectTransitGatewayAttachmentId = DeleteSseConnectTransitGatewayAttachmentRequest.AddMember("SseConnectTransitGatewayAttachmentId", _SseConnectTransitGatewayAttachmentId, &smithytraits.HTTPLabel{})
+
+	DeleteSseConnectTransitGatewayAttachmentRequest_DryRun = DeleteSseConnectTransitGatewayAttachmentRequest.AddMember("DryRun", _Boolean, &smithytraits.HTTPQuery{Name: "dryRun"})
+
+	DeleteSseConnectTransitGatewayAttachmentResponse_SseConnectTransitGatewayAttachment = DeleteSseConnectTransitGatewayAttachmentResponse.AddMember("SseConnectTransitGatewayAttachment", SseConnectTransitGatewayAttachment)
 
 	DeregisterTransitGatewayRequest_GlobalNetworkId = DeregisterTransitGatewayRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
 
@@ -7464,6 +8283,34 @@ func init() {
 
 	GetSiteToSiteVpnAttachmentResponse_SiteToSiteVpnAttachment = GetSiteToSiteVpnAttachmentResponse.AddMember("SiteToSiteVpnAttachment", SiteToSiteVpnAttachment)
 
+	GetSseConnectAttachmentRequest_AttachmentId = GetSseConnectAttachmentRequest.AddMember("AttachmentId", _AttachmentId, &smithytraits.HTTPLabel{})
+
+	GetSseConnectAttachmentResponse_SseConnectAttachment = GetSseConnectAttachmentResponse.AddMember("SseConnectAttachment", SseConnectAttachment)
+
+	GetSseConnectRequest_SseConnectId = GetSseConnectRequest.AddMember("SseConnectId", _SseConnectId, &smithytraits.HTTPLabel{})
+
+	GetSseConnectResponse_SseConnect = GetSseConnectResponse.AddMember("SseConnect", SseConnect)
+
+	GetSseConnectRoutesRequest_SseConnectId = GetSseConnectRoutesRequest.AddMember("SseConnectId", _SseConnectId, &smithytraits.HTTPLabel{})
+
+	GetSseConnectRoutesRequest_RegionName = GetSseConnectRoutesRequest.AddMember("RegionName", _ExternalRegionCode)
+
+	GetSseConnectRoutesRequest_MaxResults = GetSseConnectRoutesRequest.AddMember("MaxResults", _MaxResults)
+
+	GetSseConnectRoutesRequest_NextToken = GetSseConnectRoutesRequest.AddMember("NextToken", _NextToken)
+
+	GetSseConnectRoutesRequest_DestinationFilters = GetSseConnectRoutesRequest.AddMember("DestinationFilters", _SseConnectRouteDestinationFilterMap)
+
+	GetSseConnectRoutesRequest_ExactCidrMatches = GetSseConnectRoutesRequest.AddMember("ExactCidrMatches", _SseConnectRouteCidrMatchList)
+
+	GetSseConnectRoutesResponse_Routes = GetSseConnectRoutesResponse.AddMember("Routes", _SseConnectRouteList)
+
+	GetSseConnectRoutesResponse_NextToken = GetSseConnectRoutesResponse.AddMember("NextToken", _NextToken)
+
+	GetSseConnectTransitGatewayAttachmentRequest_SseConnectTransitGatewayAttachmentId = GetSseConnectTransitGatewayAttachmentRequest.AddMember("SseConnectTransitGatewayAttachmentId", _SseConnectTransitGatewayAttachmentId, &smithytraits.HTTPLabel{})
+
+	GetSseConnectTransitGatewayAttachmentResponse_SseConnectTransitGatewayAttachment = GetSseConnectTransitGatewayAttachmentResponse.AddMember("SseConnectTransitGatewayAttachment", SseConnectTransitGatewayAttachment)
+
 	GetTransitGatewayConnectPeerAssociationsRequest_GlobalNetworkId = GetTransitGatewayConnectPeerAssociationsRequest.AddMember("GlobalNetworkId", _GlobalNetworkId, &smithytraits.HTTPLabel{})
 
 	GetTransitGatewayConnectPeerAssociationsRequest_TransitGatewayConnectPeerArns = GetTransitGatewayConnectPeerAssociationsRequest.AddMember("TransitGatewayConnectPeerArns", _TransitGatewayConnectPeerArnList, &smithytraits.HTTPQuery{Name: "transitGatewayConnectPeerArns"})
@@ -7688,6 +8535,34 @@ func init() {
 
 	ListPeeringsResponse_NextToken = ListPeeringsResponse.AddMember("NextToken", _NextToken)
 
+	ListSseConnectsRequest_MaxResults = ListSseConnectsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
+
+	ListSseConnectsRequest_NextToken = ListSseConnectsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
+
+	ListSseConnectsResponse_SseConnects = ListSseConnectsResponse.AddMember("SseConnects", _SseConnectList)
+
+	ListSseConnectsResponse_NextToken = ListSseConnectsResponse.AddMember("NextToken", _NextToken)
+
+	ListSseConnectTransitGatewayAttachmentsRequest_SseConnectId = ListSseConnectTransitGatewayAttachmentsRequest.AddMember("SseConnectId", _SseConnectId, &smithytraits.HTTPQuery{Name: "sseConnectId"})
+
+	ListSseConnectTransitGatewayAttachmentsRequest_MaxResults = ListSseConnectTransitGatewayAttachmentsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
+
+	ListSseConnectTransitGatewayAttachmentsRequest_NextToken = ListSseConnectTransitGatewayAttachmentsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
+
+	ListSseConnectTransitGatewayAttachmentsResponse_SseConnectTransitGatewayAttachments = ListSseConnectTransitGatewayAttachmentsResponse.AddMember("SseConnectTransitGatewayAttachments", _SseConnectTransitGatewayAttachmentList)
+
+	ListSseConnectTransitGatewayAttachmentsResponse_NextToken = ListSseConnectTransitGatewayAttachmentsResponse.AddMember("NextToken", _NextToken)
+
+	ListSSERegionsRequest_SseVendor = ListSSERegionsRequest.AddMember("SseVendor", _SseVendor, &smithytraits.HTTPQuery{Name: "sseVendor"})
+
+	ListSSERegionsRequest_MaxResults = ListSSERegionsRequest.AddMember("MaxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
+
+	ListSSERegionsRequest_NextToken = ListSSERegionsRequest.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
+
+	ListSSERegionsResponse_Regions = ListSSERegionsResponse.AddMember("Regions", _ExternalRegionCodeList)
+
+	ListSSERegionsResponse_NextToken = ListSSERegionsResponse.AddMember("NextToken", _NextToken)
+
 	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
 
 	ListTagsForResourceResponse_TagList = ListTagsForResourceResponse.AddMember("TagList", _TagList)
@@ -7881,6 +8756,16 @@ func init() {
 	UpdateSiteRequest_Location = UpdateSiteRequest.AddMember("Location", Location)
 
 	UpdateSiteResponse_Site = UpdateSiteResponse.AddMember("Site", Site)
+
+	UpdateSseConnectRequest_SseConnectId = UpdateSseConnectRequest.AddMember("SseConnectId", _SseConnectId, &smithytraits.HTTPLabel{})
+
+	UpdateSseConnectRequest_SseRegions = UpdateSseConnectRequest.AddMember("SseRegions", _SseRegionNameList)
+
+	UpdateSseConnectRequest_Description = UpdateSseConnectRequest.AddMember("Description", _ConstrainedString)
+
+	UpdateSseConnectRequest_DryRun = UpdateSseConnectRequest.AddMember("DryRun", _Boolean)
+
+	UpdateSseConnectResponse_SseConnect = UpdateSseConnectResponse.AddMember("SseConnect", SseConnect)
 
 	UpdateVpcAttachmentRequest_AttachmentId = UpdateVpcAttachmentRequest.AddMember("AttachmentId", _AttachmentId, &smithytraits.HTTPLabel{})
 

@@ -1,0 +1,5 @@
+POST /apps/__AppId__/analytics/subscription?scope=sandbox
+
+Content-Type: application/json
+
+{"filterBy":{"key0":["__Member__","__Member__"]},"groupBy":"STATUS"}

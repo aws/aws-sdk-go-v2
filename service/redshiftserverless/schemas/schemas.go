@@ -519,6 +519,27 @@ var _IamRoleArnList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _IamRoleArnList_member *smithy.Schema
 
+var IdentityConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "IdentityConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var IdentityConfiguration_identityFederation *smithy.Schema
+
+var IdentityConfiguration_systemRolesFederation *smithy.Schema
+
+var _IdentityFederationMode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "IdentityFederationMode",
+}, smithy.ShapeTypeString, 0)
+
+var IdentityFederationSetting = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "IdentityFederationSetting",
+}, smithy.ShapeTypeStructure, 2)
+var IdentityFederationSetting_mode *smithy.Schema
+
+var IdentityFederationSetting_inherited *smithy.Schema
+
 var InsufficientCapacityException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
 	Name:      "InsufficientCapacityException",
@@ -625,7 +646,7 @@ var ManagedWorkgroupStatus_NOT_AVAILABLE *smithy.Schema
 var Namespace = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
 	Name:      "Namespace",
-}, smithy.ShapeTypeStructure, 16)
+}, smithy.ShapeTypeStructure, 17)
 var Namespace_namespaceArn *smithy.Schema
 
 var Namespace_namespaceId *smithy.Schema
@@ -657,6 +678,8 @@ var Namespace_lakehouseRegistrationStatus *smithy.Schema
 var Namespace_catalogArn *smithy.Schema
 
 var Namespace_s3TablePublishStatus *smithy.Schema
+
+var Namespace_identityConfiguration *smithy.Schema
 
 var _NamespaceList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
@@ -1079,6 +1102,25 @@ var _SubnetIdList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _SubnetIdList_member *smithy.Schema
 
+var _SystemRoleName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "SystemRoleName",
+}, smithy.ShapeTypeString, 0)
+
+var _SystemRoleNameList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "SystemRoleNameList",
+}, smithy.ShapeTypeList, 1)
+var _SystemRoleNameList_member *smithy.Schema
+
+var SystemRolesFederationSetting = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "SystemRolesFederationSetting",
+}, smithy.ShapeTypeStructure, 2)
+var SystemRolesFederationSetting_roles *smithy.Schema
+
+var SystemRolesFederationSetting_inherited *smithy.Schema
+
 var TableRestoreStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
 	Name:      "TableRestoreStatus",
@@ -1434,7 +1476,7 @@ var CreateEndpointAccessResponse_endpoint *smithy.Schema
 var CreateNamespaceRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
 	Name:      "CreateNamespaceRequest",
-}, smithy.ShapeTypeStructure, 12)
+}, smithy.ShapeTypeStructure, 13)
 var CreateNamespaceRequest_namespaceName *smithy.Schema
 
 var CreateNamespaceRequest_adminUsername *smithy.Schema
@@ -1458,6 +1500,8 @@ var CreateNamespaceRequest_manageAdminPassword *smithy.Schema
 var CreateNamespaceRequest_adminPasswordSecretKmsKeyId *smithy.Schema
 
 var CreateNamespaceRequest_redshiftIdcApplicationArn *smithy.Schema
+
+var CreateNamespaceRequest_identityConfiguration *smithy.Schema
 
 var CreateNamespaceResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
@@ -2420,7 +2464,7 @@ var UpdateLakehouseConfigurationResponse_catalogArn *smithy.Schema
 var UpdateNamespaceRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
 	Name:      "UpdateNamespaceRequest",
-}, smithy.ShapeTypeStructure, 14)
+}, smithy.ShapeTypeStructure, 15)
 var UpdateNamespaceRequest_namespaceName *smithy.Schema
 
 var UpdateNamespaceRequest_adminUserPassword *smithy.Schema
@@ -2448,6 +2492,8 @@ var UpdateNamespaceRequest_s3TableNames *smithy.Schema
 var UpdateNamespaceRequest_s3TableKmsKeyId *smithy.Schema
 
 var UpdateNamespaceRequest_s3TableGranularity *smithy.Schema
+
+var UpdateNamespaceRequest_identityConfiguration *smithy.Schema
 
 var UpdateNamespaceResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
@@ -2662,6 +2708,20 @@ func init() {
 
 	_IamRoleArnList_member = _IamRoleArnList.AddMember("member", _IamRoleArn)
 
+	IdentityFederationSetting_mode = IdentityFederationSetting.AddMember("mode", _IdentityFederationMode)
+
+	IdentityFederationSetting_inherited = IdentityFederationSetting.AddMember("inherited", smithyprelude.Boolean)
+
+	_SystemRoleNameList_member = _SystemRoleNameList.AddMember("member", _SystemRoleName)
+
+	SystemRolesFederationSetting_roles = SystemRolesFederationSetting.AddMember("roles", _SystemRoleNameList)
+
+	SystemRolesFederationSetting_inherited = SystemRolesFederationSetting.AddMember("inherited", smithyprelude.Boolean)
+
+	IdentityConfiguration_identityFederation = IdentityConfiguration.AddMember("identityFederation", IdentityFederationSetting)
+
+	IdentityConfiguration_systemRolesFederation = IdentityConfiguration.AddMember("systemRolesFederation", SystemRolesFederationSetting)
+
 	InsufficientCapacityException_message = InsufficientCapacityException.AddMember("message", smithyprelude.String)
 
 	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
@@ -2741,6 +2801,8 @@ func init() {
 	Namespace_catalogArn = Namespace.AddMember("catalogArn", smithyprelude.String)
 
 	Namespace_s3TablePublishStatus = Namespace.AddMember("s3TablePublishStatus", S3TablePublishStatus)
+
+	Namespace_identityConfiguration = Namespace.AddMember("identityConfiguration", IdentityConfiguration)
 
 	_NamespaceList_member = _NamespaceList.AddMember("member", Namespace)
 
@@ -3095,6 +3157,8 @@ func init() {
 	CreateNamespaceRequest_adminPasswordSecretKmsKeyId = CreateNamespaceRequest.AddMember("adminPasswordSecretKmsKeyId", _KmsKeyId)
 
 	CreateNamespaceRequest_redshiftIdcApplicationArn = CreateNamespaceRequest.AddMember("redshiftIdcApplicationArn", _RedshiftIdcApplicationArn)
+
+	CreateNamespaceRequest_identityConfiguration = CreateNamespaceRequest.AddMember("identityConfiguration", IdentityConfiguration)
 
 	CreateNamespaceResponse_namespace = CreateNamespaceResponse.AddMember("namespace", Namespace)
 
@@ -3634,6 +3698,8 @@ func init() {
 	UpdateNamespaceRequest_s3TableKmsKeyId = UpdateNamespaceRequest.AddMember("s3TableKmsKeyId", _KmsKeyId)
 
 	UpdateNamespaceRequest_s3TableGranularity = UpdateNamespaceRequest.AddMember("s3TableGranularity", _S3TableGranularity)
+
+	UpdateNamespaceRequest_identityConfiguration = UpdateNamespaceRequest.AddMember("identityConfiguration", IdentityConfiguration)
 
 	UpdateNamespaceResponse_namespace = UpdateNamespaceResponse.AddMember("namespace", Namespace)
 

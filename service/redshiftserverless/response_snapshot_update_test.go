@@ -323,6 +323,19 @@ func TestUpdateResponseSnapshot_CreateNamespace(t *testing.T) {
 					"key0": "__Value__",
 				},
 			},
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationMode("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 		},
 	}
 	proto := awsjson.New11(schemas.RedshiftServerless)
@@ -796,6 +809,19 @@ func TestUpdateResponseSnapshot_DeleteNamespace(t *testing.T) {
 				EnabledAll:         ptr.Bool(true),
 				LastIngestionTimes: map[string]string{
 					"key0": "__Value__",
+				},
+			},
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationMode("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
 				},
 			},
 		},
@@ -1311,6 +1337,19 @@ func TestUpdateResponseSnapshot_GetNamespace(t *testing.T) {
 				EnabledAll:         ptr.Bool(true),
 				LastIngestionTimes: map[string]string{
 					"key0": "__Value__",
+				},
+			},
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationMode("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
 				},
 			},
 		},
@@ -2028,6 +2067,19 @@ func TestUpdateResponseSnapshot_ListNamespaces(t *testing.T) {
 						"key0": "__Value__",
 					},
 				},
+				IdentityConfiguration: &types.IdentityConfiguration{
+					IdentityFederation: &types.IdentityFederationSetting{
+						Mode:      types.IdentityFederationMode("DEFAULT"),
+						Inherited: ptr.Bool(true),
+					},
+					SystemRolesFederation: &types.SystemRolesFederationSetting{
+						Roles: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Inherited: ptr.Bool(true),
+					},
+				},
 			},
 			{
 				NamespaceArn:      ptr.String("__NamespaceArn__"),
@@ -2061,6 +2113,19 @@ func TestUpdateResponseSnapshot_ListNamespaces(t *testing.T) {
 					EnabledAll:         ptr.Bool(true),
 					LastIngestionTimes: map[string]string{
 						"key0": "__Value__",
+					},
+				},
+				IdentityConfiguration: &types.IdentityConfiguration{
+					IdentityFederation: &types.IdentityFederationSetting{
+						Mode:      types.IdentityFederationMode("DEFAULT"),
+						Inherited: ptr.Bool(true),
+					},
+					SystemRolesFederation: &types.SystemRolesFederationSetting{
+						Roles: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Inherited: ptr.Bool(true),
 					},
 				},
 			},
@@ -2861,6 +2926,19 @@ func TestUpdateResponseSnapshot_RestoreFromRecoveryPoint(t *testing.T) {
 					"key0": "__Value__",
 				},
 			},
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationMode("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
+				},
+			},
 		},
 	}
 	proto := awsjson.New11(schemas.RedshiftServerless)
@@ -2919,6 +2997,19 @@ func TestUpdateResponseSnapshot_RestoreFromSnapshot(t *testing.T) {
 				EnabledAll:         ptr.Bool(true),
 				LastIngestionTimes: map[string]string{
 					"key0": "__Value__",
+				},
+			},
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationMode("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
 				},
 			},
 		},
@@ -3223,6 +3314,19 @@ func TestUpdateResponseSnapshot_UpdateNamespace(t *testing.T) {
 				EnabledAll:         ptr.Bool(true),
 				LastIngestionTimes: map[string]string{
 					"key0": "__Value__",
+				},
+			},
+			IdentityConfiguration: &types.IdentityConfiguration{
+				IdentityFederation: &types.IdentityFederationSetting{
+					Mode:      types.IdentityFederationMode("DEFAULT"),
+					Inherited: ptr.Bool(true),
+				},
+				SystemRolesFederation: &types.SystemRolesFederationSetting{
+					Roles: []string{
+						"__Member__",
+						"__Member__",
+					},
+					Inherited: ptr.Bool(true),
 				},
 			},
 		},

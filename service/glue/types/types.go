@@ -953,6 +953,64 @@ func (v *AssetsExportResult) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Configuration for synchronizing assets from the external data source.
+type AssetsSyncConfiguration struct {
+
+	// Whether assets synchronization is ENABLED or DISABLED .
+	//
+	// This member is required.
+	Status SyncStatus
+
+	// Details of the managed crawler that performs assets synchronization.
+	ManagedCrawlerDetails *ManagedCrawlerDetails
+
+	// How often assets are synchronized, in minutes. The minimum is 1440 (one day)
+	// and the maximum is 10080 (seven days).
+	RefreshIntervalMinutes *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *AssetsSyncConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AssetsSyncConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AssetsSyncConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ManagedCrawlerDetails != nil {
+		s.WriteStruct(schemas.AssetsSyncConfiguration_ManagedCrawlerDetails)
+		v.ManagedCrawlerDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RefreshIntervalMinutes != nil {
+		s.WriteInt32(schemas.AssetsSyncConfiguration_RefreshIntervalMinutes, *v.RefreshIntervalMinutes)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AssetsSyncConfiguration_Status, string(v.Status))
+	}
+}
+func (v *AssetsSyncConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AssetsSyncConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AssetsSyncConfiguration_ManagedCrawlerDetails:
+			v.ManagedCrawlerDetails = &ManagedCrawlerDetails{}
+			return v.ManagedCrawlerDetails.Deserialize(d)
+		case schemas.AssetsSyncConfiguration_RefreshIntervalMinutes:
+			v.RefreshIntervalMinutes = new(int32)
+			return d.ReadInt32(schemas.AssetsSyncConfiguration_RefreshIntervalMinutes, v.RefreshIntervalMinutes)
+		case schemas.AssetsSyncConfiguration_Status:
+			var ev string
+			if err := d.ReadString(schemas.AssetsSyncConfiguration_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = SyncStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A form that is included in an asset type, identified by the form type that
 // defines its schema.
 type AssetTypeFormOutput struct {
@@ -1250,6 +1308,9 @@ type AuthenticationConfiguration struct {
 	// A structure containing the authentication configuration.
 	AuthenticationType AuthenticationType
 
+	// Credential broker settings used to obtain OAuth tokens for this connection.
+	CredentialBrokerProperties *CredentialBrokerProperties
+
 	// The Amazon Resource Name (ARN) of the KMS key used to encrypt sensitive
 	// authentication information. This key is used to protect credentials and other
 	// sensitive data stored within the authentication configuration.
@@ -1274,6 +1335,11 @@ func (v *AuthenticationConfiguration) SerializeMembers(s smithy.ShapeSerializer)
 	if v.AuthenticationType != "" {
 		s.WriteString(schemas.AuthenticationConfiguration_AuthenticationType, string(v.AuthenticationType))
 	}
+	if v.CredentialBrokerProperties != nil {
+		s.WriteStruct(schemas.AuthenticationConfiguration_CredentialBrokerProperties)
+		v.CredentialBrokerProperties.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.KmsKeyArn != nil {
 		s.WriteString(schemas.AuthenticationConfiguration_KmsKeyArn, *v.KmsKeyArn)
 	}
@@ -1296,6 +1362,9 @@ func (v *AuthenticationConfiguration) Deserialize(d smithy.ShapeDeserializer) er
 			}
 			v.AuthenticationType = AuthenticationType(ev)
 			return nil
+		case schemas.AuthenticationConfiguration_CredentialBrokerProperties:
+			v.CredentialBrokerProperties = &CredentialBrokerProperties{}
+			return v.CredentialBrokerProperties.Deserialize(d)
 		case schemas.AuthenticationConfiguration_KmsKeyArn:
 			v.KmsKeyArn = new(string)
 			return d.ReadString(schemas.AuthenticationConfiguration_KmsKeyArn, v.KmsKeyArn)
@@ -1320,6 +1389,9 @@ type AuthenticationConfigurationInput struct {
 
 	// The credentials used when the authentication type is basic authentication.
 	BasicAuthenticationCredentials *BasicAuthenticationCredentials
+
+	// Credential broker settings used to obtain OAuth tokens for this connection.
+	CredentialBrokerProperties *CredentialBrokerProperties
 
 	// The credentials used when the authentication type is custom authentication.
 	CustomAuthenticationCredentials map[string]string
@@ -1352,6 +1424,11 @@ func (v *AuthenticationConfigurationInput) SerializeMembers(s smithy.ShapeSerial
 		v.BasicAuthenticationCredentials.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.CredentialBrokerProperties != nil {
+		s.WriteStruct(schemas.AuthenticationConfigurationInput_CredentialBrokerProperties)
+		v.CredentialBrokerProperties.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.CustomAuthenticationCredentials != nil {
 		serializeCredentialMap(s, schemas.AuthenticationConfigurationInput_CustomAuthenticationCredentials, v.CustomAuthenticationCredentials)
 	}
@@ -1380,6 +1457,9 @@ func (v *AuthenticationConfigurationInput) Deserialize(d smithy.ShapeDeserialize
 		case schemas.AuthenticationConfigurationInput_BasicAuthenticationCredentials:
 			v.BasicAuthenticationCredentials = &BasicAuthenticationCredentials{}
 			return v.BasicAuthenticationCredentials.Deserialize(d)
+		case schemas.AuthenticationConfigurationInput_CredentialBrokerProperties:
+			v.CredentialBrokerProperties = &CredentialBrokerProperties{}
+			return v.CredentialBrokerProperties.Deserialize(d)
 		case schemas.AuthenticationConfigurationInput_CustomAuthenticationCredentials:
 			return deserializeCredentialMap(d, schemas.AuthenticationConfigurationInput_CustomAuthenticationCredentials, &v.CustomAuthenticationCredentials)
 		case schemas.AuthenticationConfigurationInput_KmsKeyArn:
@@ -2873,6 +2953,46 @@ func (v *CatalogDeltaSource) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CatalogDeltaSource_Table:
 			v.Table = new(string)
 			return d.ReadString(schemas.CatalogDeltaSource_Table, v.Table)
+		}
+		return nil
+	})
+}
+
+// A problem with a change to the catalog discovery mode.
+type CatalogDiscoveryError struct {
+
+	// The code that identifies the problem.
+	ErrorCode *string
+
+	// A description of the problem.
+	ErrorMessage *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CatalogDiscoveryError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CatalogDiscoveryError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CatalogDiscoveryError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode != nil {
+		s.WriteString(schemas.CatalogDiscoveryError_ErrorCode, *v.ErrorCode)
+	}
+	if v.ErrorMessage != nil {
+		s.WriteString(schemas.CatalogDiscoveryError_ErrorMessage, *v.ErrorMessage)
+	}
+}
+func (v *CatalogDiscoveryError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CatalogDiscoveryError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CatalogDiscoveryError_ErrorCode:
+			v.ErrorCode = new(string)
+			return d.ReadString(schemas.CatalogDiscoveryError_ErrorCode, v.ErrorCode)
+		case schemas.CatalogDiscoveryError_ErrorMessage:
+			v.ErrorMessage = new(string)
+			return d.ReadString(schemas.CatalogDiscoveryError_ErrorMessage, v.ErrorMessage)
 		}
 		return nil
 	})
@@ -8188,6 +8308,15 @@ func (v *CrawlerHistory) Deserialize(d smithy.ShapeDeserializer) error {
 // Metrics for a specified crawler.
 type CrawlerMetrics struct {
 
+	// The number of assets created by this crawler.
+	AssetsCreated int32
+
+	// The number of assets deleted by this crawler.
+	AssetsDeleted int32
+
+	// The number of assets updated by this crawler.
+	AssetsUpdated int32
+
 	// The name of the crawler.
 	CrawlerName *string
 
@@ -8223,6 +8352,15 @@ func (v *CrawlerMetrics) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CrawlerMetrics) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssetsCreated != 0 {
+		s.WriteInt32(schemas.CrawlerMetrics_AssetsCreated, v.AssetsCreated)
+	}
+	if v.AssetsDeleted != 0 {
+		s.WriteInt32(schemas.CrawlerMetrics_AssetsDeleted, v.AssetsDeleted)
+	}
+	if v.AssetsUpdated != 0 {
+		s.WriteInt32(schemas.CrawlerMetrics_AssetsUpdated, v.AssetsUpdated)
+	}
 	if v.CrawlerName != nil {
 		s.WriteString(schemas.CrawlerMetrics_CrawlerName, *v.CrawlerName)
 	}
@@ -8251,6 +8389,12 @@ func (v *CrawlerMetrics) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *CrawlerMetrics) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CrawlerMetrics, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.CrawlerMetrics_AssetsCreated:
+			return d.ReadInt32(schemas.CrawlerMetrics_AssetsCreated, &v.AssetsCreated)
+		case schemas.CrawlerMetrics_AssetsDeleted:
+			return d.ReadInt32(schemas.CrawlerMetrics_AssetsDeleted, &v.AssetsDeleted)
+		case schemas.CrawlerMetrics_AssetsUpdated:
+			return d.ReadInt32(schemas.CrawlerMetrics_AssetsUpdated, &v.AssetsUpdated)
 		case schemas.CrawlerMetrics_CrawlerName:
 			v.CrawlerName = new(string)
 			return d.ReadString(schemas.CrawlerMetrics_CrawlerName, v.CrawlerName)
@@ -8324,6 +8468,9 @@ type CrawlerTargets struct {
 	// Specifies JDBC targets.
 	JdbcTargets []JdbcTarget
 
+	// Specifies lineage targets.
+	LineageTargets []LineageTarget
+
 	// Specifies Amazon DocumentDB or MongoDB targets.
 	MongoDBTargets []MongoDBTarget
 
@@ -8358,6 +8505,9 @@ func (v *CrawlerTargets) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.JdbcTargets != nil {
 		serializeJdbcTargetList(s, schemas.CrawlerTargets_JdbcTargets, v.JdbcTargets)
 	}
+	if v.LineageTargets != nil {
+		serializeLineageTargetList(s, schemas.CrawlerTargets_LineageTargets, v.LineageTargets)
+	}
 	if v.MongoDBTargets != nil {
 		serializeMongoDBTargetList(s, schemas.CrawlerTargets_MongoDBTargets, v.MongoDBTargets)
 	}
@@ -8380,6 +8530,8 @@ func (v *CrawlerTargets) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeIcebergTargetList(d, schemas.CrawlerTargets_IcebergTargets, &v.IcebergTargets)
 		case schemas.CrawlerTargets_JdbcTargets:
 			return deserializeJdbcTargetList(d, schemas.CrawlerTargets_JdbcTargets, &v.JdbcTargets)
+		case schemas.CrawlerTargets_LineageTargets:
+			return deserializeLineageTargetList(d, schemas.CrawlerTargets_LineageTargets, &v.LineageTargets)
 		case schemas.CrawlerTargets_MongoDBTargets:
 			return deserializeMongoDBTargetList(d, schemas.CrawlerTargets_MongoDBTargets, &v.MongoDBTargets)
 		case schemas.CrawlerTargets_S3Targets:
@@ -8836,6 +8988,61 @@ func (v *CreateXMLClassifierRequest) Deserialize(d smithy.ShapeDeserializer) err
 		case schemas.CreateXMLClassifierRequest_RowTag:
 			v.RowTag = new(string)
 			return d.ReadString(schemas.CreateXMLClassifierRequest_RowTag, v.RowTag)
+		}
+		return nil
+	})
+}
+
+// Credential broker settings used to obtain OAuth tokens for a connection.
+type CredentialBrokerProperties struct {
+
+	// The Amazon Resource Name (ARN) of the credential broker OAuth credential
+	// provider used to obtain credentials for this connection.
+	CredentialProviderArn *string
+
+	// The OAuth2 grant type the credential broker uses to obtain tokens. Must be one
+	// of CLIENT_CREDENTIALS , TOKEN_EXCHANGE , JWT_BEARER , or AUTHORIZATION_CODE .
+	OAuth2GrantType OAuth2GrantType
+
+	// The list of OAuth scopes requested from the credential broker. If omitted, the
+	// credential provider's default scopes are used.
+	Scopes []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CredentialBrokerProperties) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CredentialBrokerProperties)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CredentialBrokerProperties) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CredentialProviderArn != nil {
+		s.WriteString(schemas.CredentialBrokerProperties_CredentialProviderArn, *v.CredentialProviderArn)
+	}
+	if v.OAuth2GrantType != "" {
+		s.WriteString(schemas.CredentialBrokerProperties_OAuth2GrantType, string(v.OAuth2GrantType))
+	}
+	if v.Scopes != nil {
+		serializeScopes(s, schemas.CredentialBrokerProperties_Scopes, v.Scopes)
+	}
+}
+func (v *CredentialBrokerProperties) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CredentialBrokerProperties, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CredentialBrokerProperties_CredentialProviderArn:
+			v.CredentialProviderArn = new(string)
+			return d.ReadString(schemas.CredentialBrokerProperties_CredentialProviderArn, v.CredentialProviderArn)
+		case schemas.CredentialBrokerProperties_OAuth2GrantType:
+			var ev string
+			if err := d.ReadString(schemas.CredentialBrokerProperties_OAuth2GrantType, &ev); err != nil {
+				return err
+			}
+			v.OAuth2GrantType = OAuth2GrantType(ev)
+			return nil
+		case schemas.CredentialBrokerProperties_Scopes:
+			return deserializeScopes(d, schemas.CredentialBrokerProperties_Scopes, &v.Scopes)
 		}
 		return nil
 	})
@@ -10603,6 +10810,90 @@ func (v *DataQualityEvaluationRunAdditionalRunOptions) Deserialize(d smithy.Shap
 		case schemas.DataQualityEvaluationRunAdditionalRunOptions_RowLevelResults:
 			v.RowLevelResults = &RowLevelResultsOptions{}
 			return v.RowLevelResults.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The export setting for data quality results.
+type DataQualityExport struct {
+
+	// Whether data quality results are exported to S3 Tables. Valid values are ENABLED
+	// and DISABLED .
+	S3TablesExport ExportSetting
+
+	noSmithyDocumentSerde
+}
+
+func (v *DataQualityExport) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataQualityExport)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataQualityExport) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.S3TablesExport != "" {
+		s.WriteString(schemas.DataQualityExport_S3TablesExport, string(v.S3TablesExport))
+	}
+}
+func (v *DataQualityExport) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataQualityExport, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataQualityExport_S3TablesExport:
+			var ev string
+			if err := d.ReadString(schemas.DataQualityExport_S3TablesExport, &ev); err != nil {
+				return err
+			}
+			v.S3TablesExport = ExportSetting(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The export setting and current export state for data quality results.
+type DataQualityExportResult struct {
+
+	// Whether data quality results are exported to S3 Tables. Valid values are ENABLED
+	// and DISABLED .
+	S3TablesExport ExportSetting
+
+	// The current state of the data quality results export to S3 Tables. Data quality
+	// results are exported as they are produced, so this export has no ENABLING state.
+	S3TablesExportState *S3TablesExportState
+
+	noSmithyDocumentSerde
+}
+
+func (v *DataQualityExportResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataQualityExportResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataQualityExportResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.S3TablesExport != "" {
+		s.WriteString(schemas.DataQualityExportResult_S3TablesExport, string(v.S3TablesExport))
+	}
+	if v.S3TablesExportState != nil {
+		s.WriteStruct(schemas.DataQualityExportResult_S3TablesExportState)
+		v.S3TablesExportState.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *DataQualityExportResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataQualityExportResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataQualityExportResult_S3TablesExport:
+			var ev string
+			if err := d.ReadString(schemas.DataQualityExportResult_S3TablesExport, &ev); err != nil {
+				return err
+			}
+			v.S3TablesExport = ExportSetting(ev)
+			return nil
+		case schemas.DataQualityExportResult_S3TablesExportState:
+			v.S3TablesExportState = &S3TablesExportState{}
+			return v.S3TablesExportState.Deserialize(d)
 		}
 		return nil
 	})
@@ -15200,6 +15491,10 @@ type FederatedCatalog struct {
 	// A unique identifier for the federated catalog.
 	Identifier *string
 
+	// Configuration for synchronizing assets and lineage from the external data
+	// source into the federated catalog.
+	SyncConfiguration *SyncConfiguration
+
 	noSmithyDocumentSerde
 }
 
@@ -15219,6 +15514,11 @@ func (v *FederatedCatalog) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Identifier != nil {
 		s.WriteString(schemas.FederatedCatalog_Identifier, *v.Identifier)
 	}
+	if v.SyncConfiguration != nil {
+		s.WriteStruct(schemas.FederatedCatalog_SyncConfiguration)
+		v.SyncConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *FederatedCatalog) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FederatedCatalog, func(s *smithy.Schema) error {
@@ -15232,6 +15532,9 @@ func (v *FederatedCatalog) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.FederatedCatalog_Identifier:
 			v.Identifier = new(string)
 			return d.ReadString(schemas.FederatedCatalog_Identifier, v.Identifier)
+		case schemas.FederatedCatalog_SyncConfiguration:
+			v.SyncConfiguration = &SyncConfiguration{}
+			return v.SyncConfiguration.Deserialize(d)
 		}
 		return nil
 	})
@@ -16360,6 +16663,10 @@ type FormTypeItem struct {
 	// The name of the form type.
 	Name *string
 
+	// The timestamp at which the form type was last updated. This value is not
+	// returned for built-in form types.
+	UpdatedAt *time.Time
+
 	noSmithyDocumentSerde
 }
 
@@ -16376,6 +16683,9 @@ func (v *FormTypeItem) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.FormTypeItem_Name, *v.Name)
 	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.FormTypeItem_UpdatedAt, *v.UpdatedAt)
+	}
 }
 func (v *FormTypeItem) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.FormTypeItem, func(s *smithy.Schema) error {
@@ -16386,6 +16696,9 @@ func (v *FormTypeItem) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.FormTypeItem_Name:
 			v.Name = new(string)
 			return d.ReadString(schemas.FormTypeItem_Name, v.Name)
+		case schemas.FormTypeItem_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.FormTypeItem_UpdatedAt, v.UpdatedAt)
 		}
 		return nil
 	})
@@ -16448,6 +16761,9 @@ func (v *GetConnectionsFilter) Deserialize(d smithy.ShapeDeserializer) error {
 // A summary of a business glossary.
 type GlossaryItem struct {
 
+	// The timestamp at which the glossary was created.
+	CreatedAt *time.Time
+
 	// The description of the glossary.
 	Description *string
 
@@ -16456,6 +16772,9 @@ type GlossaryItem struct {
 
 	// The name of the glossary.
 	Name *string
+
+	// The timestamp at which the glossary was last updated.
+	UpdatedAt *time.Time
 
 	noSmithyDocumentSerde
 }
@@ -16467,6 +16786,9 @@ func (v *GlossaryItem) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GlossaryItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GlossaryItem_CreatedAt, *v.CreatedAt)
+	}
 	if v.Description != nil {
 		s.WriteString(schemas.GlossaryItem_Description, *v.Description)
 	}
@@ -16476,10 +16798,16 @@ func (v *GlossaryItem) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.GlossaryItem_Name, *v.Name)
 	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.GlossaryItem_UpdatedAt, *v.UpdatedAt)
+	}
 }
 func (v *GlossaryItem) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GlossaryItem, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.GlossaryItem_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GlossaryItem_CreatedAt, v.CreatedAt)
 		case schemas.GlossaryItem_Description:
 			v.Description = new(string)
 			return d.ReadString(schemas.GlossaryItem_Description, v.Description)
@@ -16489,6 +16817,9 @@ func (v *GlossaryItem) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GlossaryItem_Name:
 			v.Name = new(string)
 			return d.ReadString(schemas.GlossaryItem_Name, v.Name)
+		case schemas.GlossaryItem_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.GlossaryItem_UpdatedAt, v.UpdatedAt)
 		}
 		return nil
 	})
@@ -16496,6 +16827,9 @@ func (v *GlossaryItem) Deserialize(d smithy.ShapeDeserializer) error {
 
 // A summary of a glossary term.
 type GlossaryTermItem struct {
+
+	// The timestamp at which the glossary term was created.
+	CreatedAt *time.Time
 
 	// The unique identifier of the glossary term.
 	Id *string
@@ -16505,6 +16839,9 @@ type GlossaryTermItem struct {
 
 	// The short description of the glossary term.
 	ShortDescription *string
+
+	// The timestamp at which the glossary term was last updated.
+	UpdatedAt *time.Time
 
 	noSmithyDocumentSerde
 }
@@ -16516,6 +16853,9 @@ func (v *GlossaryTermItem) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GlossaryTermItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.GlossaryTermItem_CreatedAt, *v.CreatedAt)
+	}
 	if v.Id != nil {
 		s.WriteString(schemas.GlossaryTermItem_Id, *v.Id)
 	}
@@ -16525,10 +16865,16 @@ func (v *GlossaryTermItem) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShortDescription != nil {
 		s.WriteString(schemas.GlossaryTermItem_ShortDescription, *v.ShortDescription)
 	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.GlossaryTermItem_UpdatedAt, *v.UpdatedAt)
+	}
 }
 func (v *GlossaryTermItem) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GlossaryTermItem, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.GlossaryTermItem_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.GlossaryTermItem_CreatedAt, v.CreatedAt)
 		case schemas.GlossaryTermItem_Id:
 			v.Id = new(string)
 			return d.ReadString(schemas.GlossaryTermItem_Id, v.Id)
@@ -16538,6 +16884,9 @@ func (v *GlossaryTermItem) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GlossaryTermItem_ShortDescription:
 			v.ShortDescription = new(string)
 			return d.ReadString(schemas.GlossaryTermItem_ShortDescription, v.ShortDescription)
+		case schemas.GlossaryTermItem_UpdatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.GlossaryTermItem_UpdatedAt, v.UpdatedAt)
 		}
 		return nil
 	})
@@ -22503,6 +22852,252 @@ func (v *LineageConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The export setting for lineage events.
+type LineageExport struct {
+
+	// Whether lineage events are exported to S3 Tables. Valid values are ENABLED and
+	// DISABLED .
+	S3TablesExport ExportSetting
+
+	noSmithyDocumentSerde
+}
+
+func (v *LineageExport) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LineageExport)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LineageExport) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.S3TablesExport != "" {
+		s.WriteString(schemas.LineageExport_S3TablesExport, string(v.S3TablesExport))
+	}
+}
+func (v *LineageExport) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LineageExport, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LineageExport_S3TablesExport:
+			var ev string
+			if err := d.ReadString(schemas.LineageExport_S3TablesExport, &ev); err != nil {
+				return err
+			}
+			v.S3TablesExport = ExportSetting(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The export setting and current export state for lineage events.
+type LineageExportResult struct {
+
+	// Whether lineage events are exported to S3 Tables. Valid values are ENABLED and
+	// DISABLED .
+	S3TablesExport ExportSetting
+
+	// The current state of the lineage events export to S3 Tables.
+	S3TablesExportState *S3TablesExportState
+
+	noSmithyDocumentSerde
+}
+
+func (v *LineageExportResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LineageExportResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LineageExportResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.S3TablesExport != "" {
+		s.WriteString(schemas.LineageExportResult_S3TablesExport, string(v.S3TablesExport))
+	}
+	if v.S3TablesExportState != nil {
+		s.WriteStruct(schemas.LineageExportResult_S3TablesExportState)
+		v.S3TablesExportState.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *LineageExportResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LineageExportResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LineageExportResult_S3TablesExport:
+			var ev string
+			if err := d.ReadString(schemas.LineageExportResult_S3TablesExport, &ev); err != nil {
+				return err
+			}
+			v.S3TablesExport = ExportSetting(ev)
+			return nil
+		case schemas.LineageExportResult_S3TablesExportState:
+			v.S3TablesExportState = &S3TablesExportState{}
+			return v.S3TablesExportState.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The details of a metadata form on a lineage node.
+type LineageForm struct {
+
+	// The content of the metadata form, as a JSON string.
+	Content *string
+
+	// The name of the metadata form type.
+	TypeName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LineageForm) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LineageForm)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LineageForm) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Content != nil {
+		s.WriteString(schemas.LineageForm_Content, *v.Content)
+	}
+	if v.TypeName != nil {
+		s.WriteString(schemas.LineageForm_TypeName, *v.TypeName)
+	}
+}
+func (v *LineageForm) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LineageForm, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LineageForm_Content:
+			v.Content = new(string)
+			return d.ReadString(schemas.LineageForm_Content, v.Content)
+		case schemas.LineageForm_TypeName:
+			v.TypeName = new(string)
+			return d.ReadString(schemas.LineageForm_TypeName, v.TypeName)
+		}
+		return nil
+	})
+}
+
+// A reference to a lineage node, returned in the upstream and downstream node
+// lists. Use its ID with GetLineageNode to retrieve the full node.
+type LineageNodeReference struct {
+
+	// The ID of the referenced lineage node.
+	Id *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LineageNodeReference) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LineageNodeReference)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LineageNodeReference) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.LineageNodeReference_Id, *v.Id)
+	}
+}
+func (v *LineageNodeReference) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LineageNodeReference, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LineageNodeReference_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.LineageNodeReference_Id, v.Id)
+		}
+		return nil
+	})
+}
+
+// Configuration for synchronizing lineage from the external data source.
+type LineageSyncConfiguration struct {
+
+	// Whether lineage synchronization is ENABLED or DISABLED .
+	//
+	// This member is required.
+	Status SyncStatus
+
+	// Details of the managed crawler that performs lineage synchronization.
+	ManagedCrawlerDetails *ManagedCrawlerDetails
+
+	// How often lineage is synchronized, in minutes. The minimum is 1440 (one day)
+	// and the maximum is 10080 (seven days).
+	RefreshIntervalMinutes *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *LineageSyncConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LineageSyncConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LineageSyncConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ManagedCrawlerDetails != nil {
+		s.WriteStruct(schemas.LineageSyncConfiguration_ManagedCrawlerDetails)
+		v.ManagedCrawlerDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RefreshIntervalMinutes != nil {
+		s.WriteInt32(schemas.LineageSyncConfiguration_RefreshIntervalMinutes, *v.RefreshIntervalMinutes)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.LineageSyncConfiguration_Status, string(v.Status))
+	}
+}
+func (v *LineageSyncConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LineageSyncConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LineageSyncConfiguration_ManagedCrawlerDetails:
+			v.ManagedCrawlerDetails = &ManagedCrawlerDetails{}
+			return v.ManagedCrawlerDetails.Deserialize(d)
+		case schemas.LineageSyncConfiguration_RefreshIntervalMinutes:
+			v.RefreshIntervalMinutes = new(int32)
+			return d.ReadInt32(schemas.LineageSyncConfiguration_RefreshIntervalMinutes, v.RefreshIntervalMinutes)
+		case schemas.LineageSyncConfiguration_Status:
+			var ev string
+			if err := d.ReadString(schemas.LineageSyncConfiguration_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = SyncStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Specifies a lineage source from which the crawler synchronizes lineage.
+type LineageTarget struct {
+
+	// The name of the connection to use to connect to the lineage source.
+	//
+	// This member is required.
+	ConnectionName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LineageTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LineageTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LineageTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectionName != nil {
+		s.WriteString(schemas.LineageTarget_ConnectionName, *v.ConnectionName)
+	}
+}
+func (v *LineageTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LineageTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LineageTarget_ConnectionName:
+			v.ConnectionName = new(string)
+			return d.ReadString(schemas.LineageTarget_ConnectionName, v.ConnectionName)
+		}
+		return nil
+	})
+}
+
 // The location of resources.
 type Location struct {
 
@@ -22598,6 +23193,65 @@ func (v *LongColumnStatisticsData) Deserialize(d smithy.ShapeDeserializer) error
 			return d.ReadInt64(schemas.LongColumnStatisticsData_NumberOfDistinctValues, &v.NumberOfDistinctValues)
 		case schemas.LongColumnStatisticsData_NumberOfNulls:
 			return d.ReadInt64(schemas.LongColumnStatisticsData_NumberOfNulls, &v.NumberOfNulls)
+		}
+		return nil
+	})
+}
+
+// Details of a crawler that Glue creates and manages to synchronize a federated
+// catalog.
+type ManagedCrawlerDetails struct {
+
+	// The provisioning status of the managed crawler: PROVISIONING , PROVISIONED , or
+	// FAILED .
+	//
+	// This member is required.
+	Status CrawlerProvisioningStatus
+
+	// The ARN of the managed crawler.
+	CrawlerArn *string
+
+	// The error that occurred when provisioning the managed crawler failed.
+	Error *ErrorDetail
+
+	noSmithyDocumentSerde
+}
+
+func (v *ManagedCrawlerDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedCrawlerDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedCrawlerDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CrawlerArn != nil {
+		s.WriteString(schemas.ManagedCrawlerDetails_CrawlerArn, *v.CrawlerArn)
+	}
+	if v.Error != nil {
+		s.WriteStruct(schemas.ManagedCrawlerDetails_Error)
+		v.Error.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ManagedCrawlerDetails_Status, string(v.Status))
+	}
+}
+func (v *ManagedCrawlerDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedCrawlerDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedCrawlerDetails_CrawlerArn:
+			v.CrawlerArn = new(string)
+			return d.ReadString(schemas.ManagedCrawlerDetails_CrawlerArn, v.CrawlerArn)
+		case schemas.ManagedCrawlerDetails_Error:
+			v.Error = &ErrorDetail{}
+			return v.Error.Deserialize(d)
+		case schemas.ManagedCrawlerDetails_Status:
+			var ev string
+			if err := d.ReadString(schemas.ManagedCrawlerDetails_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = CrawlerProvisioningStatus(ev)
+			return nil
 		}
 		return nil
 	})
@@ -33251,6 +33905,107 @@ func (v *SupportedDialect) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.SupportedDialect_DialectVersion:
 			v.DialectVersion = new(string)
 			return d.ReadString(schemas.SupportedDialect_DialectVersion, v.DialectVersion)
+		}
+		return nil
+	})
+}
+
+// Configures how a federated catalog is kept in sync with its external data
+// source.
+type SyncConfiguration struct {
+
+	// The ARN of the IAM role that Glue assumes to synchronize the federated catalog.
+	//
+	// This member is required.
+	RoleArn *string
+
+	// Configuration for synchronizing assets, such as databases and tables.
+	AssetsSyncConfiguration *AssetsSyncConfiguration
+
+	// Configuration for synchronizing lineage.
+	LineageSyncConfiguration *LineageSyncConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *SyncConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SyncConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SyncConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AssetsSyncConfiguration != nil {
+		s.WriteStruct(schemas.SyncConfiguration_AssetsSyncConfiguration)
+		v.AssetsSyncConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.LineageSyncConfiguration != nil {
+		s.WriteStruct(schemas.SyncConfiguration_LineageSyncConfiguration)
+		v.LineageSyncConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RoleArn != nil {
+		s.WriteString(schemas.SyncConfiguration_RoleArn, *v.RoleArn)
+	}
+}
+func (v *SyncConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SyncConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SyncConfiguration_AssetsSyncConfiguration:
+			v.AssetsSyncConfiguration = &AssetsSyncConfiguration{}
+			return v.AssetsSyncConfiguration.Deserialize(d)
+		case schemas.SyncConfiguration_LineageSyncConfiguration:
+			v.LineageSyncConfiguration = &LineageSyncConfiguration{}
+			return v.LineageSyncConfiguration.Deserialize(d)
+		case schemas.SyncConfiguration_RoleArn:
+			v.RoleArn = new(string)
+			return d.ReadString(schemas.SyncConfiguration_RoleArn, v.RoleArn)
+		}
+		return nil
+	})
+}
+
+// Specifies the encryption configuration for an Glue system table.
+type SystemTableEncryptionConfiguration struct {
+
+	// The type of encryption to use for the system table. Valid values are SSE_S3 and
+	// SSE_KMS .
+	//
+	// This member is required.
+	EncryptionType *string
+
+	// The Amazon Resource Name (ARN) of the KMS key used to encrypt the system table.
+	// This field is required when EncryptionType is SSE_KMS , and must not be
+	// specified when EncryptionType is SSE_S3 .
+	KmsKeyArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SystemTableEncryptionConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SystemTableEncryptionConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SystemTableEncryptionConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EncryptionType != nil {
+		s.WriteString(schemas.SystemTableEncryptionConfiguration_EncryptionType, *v.EncryptionType)
+	}
+	if v.KmsKeyArn != nil {
+		s.WriteString(schemas.SystemTableEncryptionConfiguration_KmsKeyArn, *v.KmsKeyArn)
+	}
+}
+func (v *SystemTableEncryptionConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SystemTableEncryptionConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SystemTableEncryptionConfiguration_EncryptionType:
+			v.EncryptionType = new(string)
+			return d.ReadString(schemas.SystemTableEncryptionConfiguration_EncryptionType, v.EncryptionType)
+		case schemas.SystemTableEncryptionConfiguration_KmsKeyArn:
+			v.KmsKeyArn = new(string)
+			return d.ReadString(schemas.SystemTableEncryptionConfiguration_KmsKeyArn, v.KmsKeyArn)
 		}
 		return nil
 	})

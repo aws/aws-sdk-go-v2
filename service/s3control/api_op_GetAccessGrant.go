@@ -80,6 +80,10 @@ type GetAccessGrantOutput struct {
 	// application associated with your Identity Center instance. If the grant includes
 	// an application ARN, the grantee can only access the S3 data through this
 	// application.
+	//
+	// Grants with an application ARN match only users who sign in through an IAM
+	// Identity Center instance that uses the legacy experience, not the simplified
+	// experience for trusted identity propagation.
 	ApplicationArn *string
 
 	// The date and time when you created the access grant.
@@ -89,11 +93,15 @@ type GetAccessGrantOutput struct {
 	// appending the Subprefix to the location scope.
 	GrantScope *string
 
-	// The user, group, or role to which you are granting access. You can grant access
-	// to an IAM user or role. If you have added a corporate directory to Amazon Web
-	// Services IAM Identity Center and associated this Identity Center instance with
-	// the S3 Access Grants instance, the grantee can also be a corporate directory
-	// user or group.
+	// The user, group, role, or attribute to which you are granting access. The
+	// grantee can be an IAM user or role, a directory user or group, or an attribute.
+	// A directory user or group comes from your corporate directory. Your users can
+	// sign in through IAM Identity Center or through [IAM federation with trusted identity propagation (TIP)]. IAM Identity Center instances
+	// use the legacy experience until you turn on the [simplified experience for trusted identity propagation]. If your instance uses the
+	// legacy experience, associate it with your S3 Access Grants instance.
+	//
+	// [simplified experience for trusted identity propagation]: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html
+	// [IAM federation with trusted identity propagation (TIP)]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation.html
 	Grantee *types.Grantee
 
 	// The type of permission that was granted in the access grant. Can be one of the

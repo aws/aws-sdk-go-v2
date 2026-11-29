@@ -75,6 +75,9 @@ type DeleteAttachmentOutput struct {
 	// The unique identifier of the asset.
 	AssetId *string
 
+	// The name of the attachment that was deleted.
+	AttachmentName *string
+
 	// The identifier of the item within the iterable form, if applicable.
 	ItemId *string
 
@@ -97,6 +100,9 @@ func (v *DeleteAttachmentOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.AssetId != nil {
 		s.WriteString(schemas.DeleteAttachmentResponse_AssetId, *v.AssetId)
 	}
+	if v.AttachmentName != nil {
+		s.WriteString(schemas.DeleteAttachmentResponse_AttachmentName, *v.AttachmentName)
+	}
 	if v.ItemId != nil {
 		s.WriteString(schemas.DeleteAttachmentResponse_ItemId, *v.ItemId)
 	}
@@ -110,6 +116,9 @@ func (v *DeleteAttachmentOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DeleteAttachmentResponse_AssetId:
 			v.AssetId = new(string)
 			return d.ReadString(schemas.DeleteAttachmentResponse_AssetId, v.AssetId)
+		case schemas.DeleteAttachmentResponse_AttachmentName:
+			v.AttachmentName = new(string)
+			return d.ReadString(schemas.DeleteAttachmentResponse_AttachmentName, v.AttachmentName)
 		case schemas.DeleteAttachmentResponse_ItemId:
 			v.ItemId = new(string)
 			return d.ReadString(schemas.DeleteAttachmentResponse_ItemId, v.ItemId)

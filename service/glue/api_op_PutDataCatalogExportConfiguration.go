@@ -38,6 +38,19 @@ type PutDataCatalogExportConfigurationInput struct {
 	// of the request.
 	ClientToken *string
 
+	// The export setting for data quality results. Set S3TablesExport to ENABLED to
+	// start exporting Glue Data Quality results to tables in the same aws-catalog
+	// table bucket and with the same encryption configuration as the catalog metadata
+	// export, or to DISABLED to stop exporting. Results produced before the export is
+	// enabled are not exported.
+	DataQuality *types.DataQualityExport
+
+	// The export setting for lineage events. Set S3TablesExport to ENABLED to start
+	// exporting lineage events to the lineage.events table in the same aws-catalog
+	// table bucket and with the same encryption configuration as the catalog metadata
+	// export, or to DISABLED to stop exporting.
+	Lineage *types.LineageExport
+
 	// The S3 Tables configuration for the export. The encryption configuration
 	// applies only when Glue creates the table bucket that holds the exported catalog
 	// metadata. If not specified, the default encryption settings are used.
@@ -61,6 +74,16 @@ func (v *PutDataCatalogExportConfigurationInput) SerializeMembers(s smithy.Shape
 	if v.ClientToken != nil {
 		s.WriteString(schemas.PutDataCatalogExportConfigurationInput_ClientToken, *v.ClientToken)
 	}
+	if v.DataQuality != nil {
+		s.WriteStruct(schemas.PutDataCatalogExportConfigurationInput_DataQuality)
+		v.DataQuality.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Lineage != nil {
+		s.WriteStruct(schemas.PutDataCatalogExportConfigurationInput_Lineage)
+		v.Lineage.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.S3TablesConfiguration != nil {
 		s.WriteStruct(schemas.PutDataCatalogExportConfigurationInput_S3TablesConfiguration)
 		v.S3TablesConfiguration.SerializeMembers(s)
@@ -74,6 +97,12 @@ type PutDataCatalogExportConfigurationOutput struct {
 
 	// The export setting for asset metadata.
 	Assets *types.AssetsExport
+
+	// The export setting for data quality results.
+	DataQuality *types.DataQualityExport
+
+	// The export setting for lineage events.
+	Lineage *types.LineageExport
 
 	// The S3 Tables configuration for the export.
 	S3TablesConfiguration *types.S3TablesConfiguration
@@ -96,6 +125,16 @@ func (v *PutDataCatalogExportConfigurationOutput) SerializeMembers(s smithy.Shap
 		v.Assets.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.DataQuality != nil {
+		s.WriteStruct(schemas.PutDataCatalogExportConfigurationOutput_DataQuality)
+		v.DataQuality.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Lineage != nil {
+		s.WriteStruct(schemas.PutDataCatalogExportConfigurationOutput_Lineage)
+		v.Lineage.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.S3TablesConfiguration != nil {
 		s.WriteStruct(schemas.PutDataCatalogExportConfigurationOutput_S3TablesConfiguration)
 		v.S3TablesConfiguration.SerializeMembers(s)
@@ -108,6 +147,12 @@ func (v *PutDataCatalogExportConfigurationOutput) Deserialize(d smithy.ShapeDese
 		case schemas.PutDataCatalogExportConfigurationOutput_Assets:
 			v.Assets = &types.AssetsExport{}
 			return v.Assets.Deserialize(d)
+		case schemas.PutDataCatalogExportConfigurationOutput_DataQuality:
+			v.DataQuality = &types.DataQualityExport{}
+			return v.DataQuality.Deserialize(d)
+		case schemas.PutDataCatalogExportConfigurationOutput_Lineage:
+			v.Lineage = &types.LineageExport{}
+			return v.Lineage.Deserialize(d)
 		case schemas.PutDataCatalogExportConfigurationOutput_S3TablesConfiguration:
 			v.S3TablesConfiguration = &types.S3TablesConfiguration{}
 			return v.S3TablesConfiguration.Deserialize(d)

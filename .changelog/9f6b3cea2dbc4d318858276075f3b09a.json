@@ -1,0 +1,8 @@
+{
+    "id": "9f6b3cea-2dbc-4d31-8858-276075f3b09a",
+    "type": "feature",
+    "description": "Adds support for S3 Tables metrics in S3 Storage Lens and adds support for direct streaming ingestion with PutRows",
+    "modules": [
+        "service/s3tables"
+    ]
+}

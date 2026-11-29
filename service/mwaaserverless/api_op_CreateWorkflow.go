@@ -116,6 +116,24 @@ type CreateWorkflowInput struct {
 	// RDS databases or private endpoints.
 	NetworkConfiguration *types.NetworkConfiguration
 
+	// Specifies whether scheduled runs of the workflow carry your identity context in
+	// addition to the execution role. Identity context is information about your user
+	// identity that Amazon Web Services propagates with your credentials, for example
+	// when you sign in through IAM Identity Center. Specify one of the following
+	// values:
+	//
+	//   - EXECUTION_ROLE – If you specify this value, scheduled runs use only the
+	//   execution role that you specify in RoleArn . This is the default value.
+	//
+	//   - ORIGIN_IDENTITY – If you specify this value, scheduled runs use the
+	//   execution role that you specify in RoleArn , with your identity context
+	//   attached. To use this value, the workflow definition must include a schedule.
+	//   The credentials that you sign the request with must also include identity
+	//   context.
+	//
+	// If you don't specify this parameter, scheduled runs use EXECUTION_ROLE .
+	OnBehalfOf types.OnBehalfOfIdentity
+
 	// A map of tags to assign to the workflow resource. Tags are key-value pairs that
 	// are used for resource organization and cost allocation.
 	Tags map[string]string
@@ -172,6 +190,9 @@ func (v *CreateWorkflowInput) SerializeMembers(s smithy.ShapeSerializer) {
 		s.WriteStruct(schemas.CreateWorkflowRequest_NetworkConfiguration)
 		v.NetworkConfiguration.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	if v.OnBehalfOf != "" {
+		s.WriteString(schemas.CreateWorkflowRequest_OnBehalfOf, string(v.OnBehalfOf))
 	}
 	if v.RoleArn != nil {
 		s.WriteString(schemas.CreateWorkflowRequest_RoleArn, *v.RoleArn)

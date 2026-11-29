@@ -1,0 +1,5 @@
+POST /profiles/__ProfileIdentifier__/entries
+
+Content-Type: application/json
+
+{"approve":["__Member__","__Member__"],"clientToken":"__ClientToken__","description":"__Description__","executionRole":"__ExecutionRole__","extensionIdentifier":"__ExtensionIdentifier__","interfaces":{"key0":{"http":{"authentication":{"none":true},"basePath":"__BasePath__"}}},"name":"__Name__","settings":"__Document__","tags":{"key0":"__Value__"},"versionPolicy":{"updateStrategy":"AUTOMATIC","versionSelector":"__VersionSelector__"}}

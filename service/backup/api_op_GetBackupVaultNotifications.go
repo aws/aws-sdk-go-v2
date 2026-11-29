@@ -65,6 +65,11 @@ type GetBackupVaultNotificationsOutput struct {
 	// Region where they are created.
 	BackupVaultName *string
 
+	// The configuration that Backup uses to deliver file-level error reports for jobs
+	// in this local backup vault to an Amazon S3 bucket. This value is returned only
+	// for local backup vaults that have reports configured.
+	ReportsInS3 *types.ReportsInS3Configuration
+
 	// An ARN that uniquely identifies an Amazon Simple Notification Service (Amazon
 	// SNS) topic; for example, arn:aws:sns:us-west-2:111122223333:MyTopic .
 	SNSTopicArn *string
@@ -91,6 +96,11 @@ func (v *GetBackupVaultNotificationsOutput) SerializeMembers(s smithy.ShapeSeria
 	if v.BackupVaultName != nil {
 		s.WriteString(schemas.GetBackupVaultNotificationsOutput_BackupVaultName, *v.BackupVaultName)
 	}
+	if v.ReportsInS3 != nil {
+		s.WriteStruct(schemas.GetBackupVaultNotificationsOutput_ReportsInS3)
+		v.ReportsInS3.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.SNSTopicArn != nil {
 		s.WriteString(schemas.GetBackupVaultNotificationsOutput_SNSTopicArn, *v.SNSTopicArn)
 	}
@@ -106,6 +116,9 @@ func (v *GetBackupVaultNotificationsOutput) Deserialize(d smithy.ShapeDeserializ
 		case schemas.GetBackupVaultNotificationsOutput_BackupVaultName:
 			v.BackupVaultName = new(string)
 			return d.ReadString(schemas.GetBackupVaultNotificationsOutput_BackupVaultName, v.BackupVaultName)
+		case schemas.GetBackupVaultNotificationsOutput_ReportsInS3:
+			v.ReportsInS3 = &types.ReportsInS3Configuration{}
+			return v.ReportsInS3.Deserialize(d)
 		case schemas.GetBackupVaultNotificationsOutput_SNSTopicArn:
 			v.SNSTopicArn = new(string)
 			return d.ReadString(schemas.GetBackupVaultNotificationsOutput_SNSTopicArn, v.SNSTopicArn)

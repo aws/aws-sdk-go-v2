@@ -1,0 +1,6 @@
+200
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿mAgentRuntimesŸ¿bIdf__Id__dNameh__Name__ÿ¿bIdf__Id__dNameh__Name__ÿÿfErrorsŸ¿nAgentRuntimeIdr__AgentRuntimeId__iErrorCodeiNOT_FOUNDgMessagek__Message__ÿ¿nAgentRuntimeIdr__AgentRuntimeId__iErrorCodeiNOT_FOUNDgMessagek__Message__ÿÿÿ

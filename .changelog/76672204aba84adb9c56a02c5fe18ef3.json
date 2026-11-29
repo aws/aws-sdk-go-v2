@@ -1,0 +1,8 @@
+{
+    "id": "76672204-aba8-4adb-9c56-a02c5fe18ef3",
+    "type": "feature",
+    "description": "Added support for EMR system tables, which automatically capture your usage data in Amazon S3 Tables, making it available for observability, usage analysis, and audit use cases.",
+    "modules": [
+        "service/emr"
+    ]
+}

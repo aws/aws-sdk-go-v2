@@ -318,6 +318,14 @@ func TestUpdateResponseSnapshot_GetWorkflow(t *testing.T) {
 		},
 		TriggerMode:        ptr.String("__TriggerMode__"),
 		WorkflowDefinition: ptr.String("__WorkflowDefinition__"),
+		OnBehalfOf: &types.OnBehalfOfDetails{
+			Subject: ptr.String("__Subject__"),
+		},
+		IdentityContextStatus: &types.IdentityContextStatus{
+			Status:    types.IdentityContextStatusValue("ACTIVE"),
+			Reason:    ptr.String("__Reason__"),
+			ExpiresAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
 	}
 	proto := awsjson.New10(schemas.AmazonMWAAServerless)
 	opSchema := smithy.NewOperationSchema(schemas.GetWorkflow, schemas.GetWorkflowResponse, schemas.GetWorkflowResponse)
@@ -364,6 +372,9 @@ func TestUpdateResponseSnapshot_GetWorkflowRun(t *testing.T) {
 				"__Member__",
 			},
 			RunState: types.WorkflowRunStatus("STARTING"),
+		},
+		OnBehalfOf: &types.OnBehalfOfDetails{
+			Subject: ptr.String("__Subject__"),
 		},
 	}
 	proto := awsjson.New10(schemas.AmazonMWAAServerless)

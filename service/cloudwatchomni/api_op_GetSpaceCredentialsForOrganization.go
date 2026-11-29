@@ -39,7 +39,7 @@ type GetSpaceCredentialsForOrganizationInput struct {
 	// This member is required.
 	Context *types.SpaceCredentialRequestContext
 
-	// Selects which member-account credential to return. Set this to SPACE_OPERATION.
+	// Selects which member-account credential to return.
 	//
 	// This member is required.
 	CredentialType types.OrganizationCredentialType

@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"outcome":{"paymentRequired":{"checkoutUrl":"__CheckoutUrl__","expiresAt":946684800}}}

@@ -279,6 +279,7 @@ func TestCheckRequestSnapshot_CreateWorkflow(t *testing.T) {
 			"key0": "__Value__",
 		},
 		TriggerMode: ptr.String("__TriggerMode__"),
+		OnBehalfOf:  types.OnBehalfOfIdentity("EXECUTION_ROLE"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -718,6 +719,7 @@ func TestCheckRequestSnapshot_UpdateWorkflow(t *testing.T) {
 			},
 		},
 		TriggerMode: ptr.String("__TriggerMode__"),
+		OnBehalfOf:  types.OnBehalfOfIdentity("EXECUTION_ROLE"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -814,6 +816,7 @@ func TestUpdateRequestSnapshot_CreateWorkflow(t *testing.T) {
 			"key0": "__Value__",
 		},
 		TriggerMode: ptr.String("__TriggerMode__"),
+		OnBehalfOf:  types.OnBehalfOfIdentity("EXECUTION_ROLE"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1253,6 +1256,7 @@ func TestUpdateRequestSnapshot_UpdateWorkflow(t *testing.T) {
 			},
 		},
 		TriggerMode: ptr.String("__TriggerMode__"),
+		OnBehalfOf:  types.OnBehalfOfIdentity("EXECUTION_ROLE"),
 	}
 	body := &bytes.Buffer{}
 	method := ""

@@ -46,6 +46,16 @@ func serializeImportDataRuleList(s smithy.ShapeSerializer, schema *smithy.Schema
 	s.CloseList()
 }
 
+func serializeMountSessionEndpoints(s smithy.ShapeSerializer, schema *smithy.Schema, v []MountSessionEndpoint) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeMountTargets(s smithy.ShapeSerializer, schema *smithy.Schema, v []ListMountTargetsDescription) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -169,6 +179,28 @@ func deserializeImportDataRuleList(d smithy.ShapeDeserializer, s *smithy.Schema,
 		}
 
 		vv = ImportDataRule{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeMountSessionEndpoints(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]MountSessionEndpoint) error {
+	*v = make([]MountSessionEndpoint, 0)
+	var vv MountSessionEndpoint
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero MountSessionEndpoint
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = MountSessionEndpoint{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

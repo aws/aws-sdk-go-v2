@@ -1,0 +1,3 @@
+POST /apps/__AppId__/plans/__PlanId__/archive
+
+

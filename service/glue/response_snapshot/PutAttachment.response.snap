@@ -2,4 +2,4 @@
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSGlue.PutAttachment
 
-{"AssetId":"__AssetId__","AttachmentName":"__AttachmentName__","FormTypeId":"__FormTypeId__","ItemId":"__ItemId__","IterableFormName":"__IterableFormName__"}
+{"AssetId":"__AssetId__","AttachmentName":"__AttachmentName__","Content":"__Content__","FormTypeId":"__FormTypeId__","ItemId":"__ItemId__","IterableFormName":"__IterableFormName__"}

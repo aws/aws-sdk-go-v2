@@ -332,6 +332,50 @@ func TestUpdateResponseSnapshot_DeleteCertificate(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteMemberCertificate(t *testing.T) {
+	want := &DeleteMemberCertificateOutput{}
+	proto := awsjson.New11(schemas.CertificateManager)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteMemberCertificate, schemas.DeleteMemberCertificateOutput, schemas.DeleteMemberCertificateOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteMemberCertificate.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteMemberCertificateAuthority(t *testing.T) {
+	want := &DeleteMemberCertificateAuthorityOutput{}
+	proto := awsjson.New11(schemas.CertificateManager)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteMemberCertificateAuthority, schemas.DeleteMemberCertificateAuthorityOutput, schemas.DeleteMemberCertificateAuthorityOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteMemberCertificateAuthority.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DescribeAcmeAccount(t *testing.T) {
 	want := &DescribeAcmeAccountOutput{
 		AcmeAccount: &types.AcmeAccount{
@@ -775,6 +819,228 @@ func TestUpdateResponseSnapshot_GetCertificate(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetCertificate.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetInventoryConfiguration(t *testing.T) {
+	want := &GetInventoryConfigurationOutput{
+		Configuration: &types.InventoryConfiguration{
+			RegionalScope: &types.RegionalScope{
+				Mode: types.RegionalScopeMode("ALL_REGIONS"),
+				Regions: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			AccountScope: &types.AccountScope{
+				Mode: types.AccountScopeMode("ALL_ACCOUNTS"),
+				OrganizationalUnitIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AccountIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			DataRetentionDays:  ptr.Int32(1),
+			Status:             types.InventoryStatus("ENABLED"),
+			ProvisioningStatus: types.ProvisioningStatus("ENABLING"),
+			ProvisioningStatusReason: &types.ProvisioningStatusReason{
+				Code:    types.ProvisioningStatusReasonCode("TRUSTED_ACCESS_DISABLED"),
+				Message: ptr.String("__Message__"),
+			},
+			HomeRegion: ptr.String("__HomeRegion__"),
+			LifecycleManagement: &types.LifecycleManagementConfiguration{
+				Status:             types.LifecycleManagementStatus("ENABLED"),
+				ProvisioningStatus: types.ProvisioningStatus("ENABLING"),
+				ProvisioningStatusReason: &types.ProvisioningStatusReason{
+					Code:    types.ProvisioningStatusReasonCode("TRUSTED_ACCESS_DISABLED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ExpiryNotification: &types.InventoryExpiryNotification{
+				Enabled:      ptr.Bool(true),
+				Channel:      types.InventoryNotificationChannel("SNS"),
+				TopicArn:     ptr.String("__TopicArn__"),
+				LeadTimeDays: ptr.Int32(1),
+				Frequency:    types.InventoryNotificationFrequency("ONCE"),
+			},
+			LastDeliveryStatus: &types.InventoryNotificationDeliveryStatus{
+				Status:    types.InventoryNotificationDeliveryStatusCode("PENDING_VERIFICATION"),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Message:   ptr.String("__Message__"),
+			},
+			InventoryTierConfiguration: &types.InventoryTierConfiguration{
+				Tier:   types.InventoryTier("ESSENTIALS"),
+				Status: types.InventoryTierStatus("PENDING"),
+				ScheduledChange: &types.InventoryTierScheduledChange{
+					Tier:        types.InventoryTier("ESSENTIALS"),
+					EffectiveAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.CertificateManager)
+	opSchema := smithy.NewOperationSchema(schemas.GetInventoryConfiguration, schemas.GetInventoryConfigurationOutput, schemas.GetInventoryConfigurationOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetInventoryConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetInventoryInsights(t *testing.T) {
+	want := &GetInventoryInsightsOutput{
+		CertificateCount: ptr.Int64(1),
+		UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Aggregates: []types.InventoryAggregateResult{
+			{
+				Aggregate: types.InventoryAggregate("EXPIRY_WINDOW"),
+				Status:    types.InventoryAggregateStatus("COMPLETE"),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Groups: []types.InventoryAggregateGroup{
+					{
+						Value:   ptr.String("__Value__"),
+						Count:   ptr.Int64(1),
+						MinDays: ptr.Int32(1),
+						MaxDays: ptr.Int32(1),
+					},
+					{
+						Value:   ptr.String("__Value__"),
+						Count:   ptr.Int64(1),
+						MinDays: ptr.Int32(1),
+						MaxDays: ptr.Int32(1),
+					},
+				},
+				OtherCount: ptr.Int64(1),
+				CertificateTypeGroups: []types.InventoryCertificateTypeGroup{
+					{
+						CertificateType:  types.InventoryCertificateType("PUBLIC_TLS"),
+						CertificateCount: ptr.Int64(1),
+						Groups: []types.InventoryAggregateGroup{
+							{
+								Value:   ptr.String("__Value__"),
+								Count:   ptr.Int64(1),
+								MinDays: ptr.Int32(1),
+								MaxDays: ptr.Int32(1),
+							},
+							{
+								Value:   ptr.String("__Value__"),
+								Count:   ptr.Int64(1),
+								MinDays: ptr.Int32(1),
+								MaxDays: ptr.Int32(1),
+							},
+						},
+					},
+					{
+						CertificateType:  types.InventoryCertificateType("PUBLIC_TLS"),
+						CertificateCount: ptr.Int64(1),
+						Groups: []types.InventoryAggregateGroup{
+							{
+								Value:   ptr.String("__Value__"),
+								Count:   ptr.Int64(1),
+								MinDays: ptr.Int32(1),
+								MaxDays: ptr.Int32(1),
+							},
+							{
+								Value:   ptr.String("__Value__"),
+								Count:   ptr.Int64(1),
+								MinDays: ptr.Int32(1),
+								MaxDays: ptr.Int32(1),
+							},
+						},
+					},
+				},
+			},
+			{
+				Aggregate: types.InventoryAggregate("EXPIRY_WINDOW"),
+				Status:    types.InventoryAggregateStatus("COMPLETE"),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Groups: []types.InventoryAggregateGroup{
+					{
+						Value:   ptr.String("__Value__"),
+						Count:   ptr.Int64(1),
+						MinDays: ptr.Int32(1),
+						MaxDays: ptr.Int32(1),
+					},
+					{
+						Value:   ptr.String("__Value__"),
+						Count:   ptr.Int64(1),
+						MinDays: ptr.Int32(1),
+						MaxDays: ptr.Int32(1),
+					},
+				},
+				OtherCount: ptr.Int64(1),
+				CertificateTypeGroups: []types.InventoryCertificateTypeGroup{
+					{
+						CertificateType:  types.InventoryCertificateType("PUBLIC_TLS"),
+						CertificateCount: ptr.Int64(1),
+						Groups: []types.InventoryAggregateGroup{
+							{
+								Value:   ptr.String("__Value__"),
+								Count:   ptr.Int64(1),
+								MinDays: ptr.Int32(1),
+								MaxDays: ptr.Int32(1),
+							},
+							{
+								Value:   ptr.String("__Value__"),
+								Count:   ptr.Int64(1),
+								MinDays: ptr.Int32(1),
+								MaxDays: ptr.Int32(1),
+							},
+						},
+					},
+					{
+						CertificateType:  types.InventoryCertificateType("PUBLIC_TLS"),
+						CertificateCount: ptr.Int64(1),
+						Groups: []types.InventoryAggregateGroup{
+							{
+								Value:   ptr.String("__Value__"),
+								Count:   ptr.Int64(1),
+								MinDays: ptr.Int32(1),
+								MaxDays: ptr.Int32(1),
+							},
+							{
+								Value:   ptr.String("__Value__"),
+								Count:   ptr.Int64(1),
+								MinDays: ptr.Int32(1),
+								MaxDays: ptr.Int32(1),
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.CertificateManager)
+	opSchema := smithy.NewOperationSchema(schemas.GetInventoryInsights, schemas.GetInventoryInsightsOutput, schemas.GetInventoryInsightsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetInventoryInsights.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1239,6 +1505,243 @@ func TestUpdateResponseSnapshot_ListCertificates(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListInventoryFindings(t *testing.T) {
+	want := &ListInventoryFindingsOutput{
+		Findings: []types.InventoryFinding{
+			{
+				FindingId:             ptr.String("__FindingId__"),
+				CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+				RuleId:                types.FindingRuleId("NO_VALID_CERTIFICATE"),
+				Severity:              types.FindingSeverity("CRITICAL"),
+				Scope: &types.FindingScopeMemberSeries{
+					Value: types.SeriesFindingContext{
+						CertificateArn: ptr.String("__CertificateArn__"),
+						AccountId:      ptr.String("__AccountId__"),
+						Region:         ptr.String("__Region__"),
+					},
+				},
+				Reason:      types.FindingReason("USAGE_NOT_OBSERVABLE"),
+				Expected:    ptr.String("__Expected__"),
+				Actual:      ptr.String("__Actual__"),
+				Remediation: ptr.String("__Remediation__"),
+				EvaluatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				FindingId:             ptr.String("__FindingId__"),
+				CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+				RuleId:                types.FindingRuleId("NO_VALID_CERTIFICATE"),
+				Severity:              types.FindingSeverity("CRITICAL"),
+				Scope: &types.FindingScopeMemberSeries{
+					Value: types.SeriesFindingContext{
+						CertificateArn: ptr.String("__CertificateArn__"),
+						AccountId:      ptr.String("__AccountId__"),
+						Region:         ptr.String("__Region__"),
+					},
+				},
+				Reason:      types.FindingReason("USAGE_NOT_OBSERVABLE"),
+				Expected:    ptr.String("__Expected__"),
+				Actual:      ptr.String("__Actual__"),
+				Remediation: ptr.String("__Remediation__"),
+				EvaluatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		HighestFindingSeverity: types.CertificateHealthSeverity("CRITICAL"),
+		NextToken:              ptr.String("__NextToken__"),
+		TotalCount:             ptr.Int64(1),
+		TotalCountRelation:     types.TotalCountRelation("EXACT"),
+	}
+	proto := awsjson.New11(schemas.CertificateManager)
+	opSchema := smithy.NewOperationSchema(schemas.ListInventoryFindings, schemas.ListInventoryFindingsOutput, schemas.ListInventoryFindingsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListInventoryFindings.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListInventoryRelatedResources(t *testing.T) {
+	want := &ListInventoryRelatedResourcesOutput{
+		RelatedResources: []types.InventoryRelatedResource{
+			{
+				ResourceType:      types.RelatedResourceType("ACM_CERTIFICATE"),
+				ResourceArn:       ptr.String("__ResourceArn__"),
+				IssuanceType:      types.IssuanceType("AMAZON_ISSUED"),
+				AssociationStatus: types.InventoryAssociationStatus("CURRENT"),
+				Metadata: &types.InventoryRelatedResourceMetadataMemberAcmCertificate{
+					Value: types.AcmMetadataCertificate{
+						UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						DomainName:         ptr.String("__DomainName__"),
+						Serial:             ptr.String("__Serial__"),
+						NotAfter:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Status:             types.AcmCertificateStatus("PENDING_VALIDATION"),
+						Type:               types.AcmCertificateType("IMPORTED"),
+						InUseByCount:       ptr.Int64(1),
+						RenewalEligibility: types.AcmRenewalEligibility("ELIGIBLE"),
+						RenewalSummary: &types.AcmRenewalSummary{
+							RenewalStatus:       types.AcmRenewalStatus("PENDING_AUTO_RENEWAL"),
+							RenewalStatusReason: types.AcmFailureReason("NO_AVAILABLE_CONTACTS"),
+							UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						},
+						Options: &types.AcmMetadataCertificateOptions{
+							Export:           types.AcmMetadataCertificateExport("ENABLED"),
+							ValidationMethod: types.AcmMetadataValidationMethod("EMAIL"),
+						},
+						UpdateSummary: &types.AcmUpdateSummary{
+							Status:      types.AcmUpdateStatus("PENDING_DOMAIN_VALIDATION"),
+							Type:        types.AcmUpdateType("DOMAIN_VALIDATION_METHOD"),
+							RequestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+							UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						},
+						CertificateKeyPairOrigin: types.AcmCertificateKeyPairOrigin("AWS_MANAGED"),
+						ManagedBy:                types.AcmCertificateManagedBy("CLOUDFRONT"),
+						CreatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						IssuedAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						ImportedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						RevokedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						RevocationReason:         types.AcmMetadataRevocationReason("UNSPECIFIED"),
+						CertificateAuthorityArn:  ptr.String("__CertificateAuthorityArn__"),
+						AcmeEndpointArn:          ptr.String("__AcmeEndpointArn__"),
+						AcmeAccountId:            ptr.String("__AcmeAccountId__"),
+					},
+				},
+			},
+			{
+				ResourceType:      types.RelatedResourceType("ACM_CERTIFICATE"),
+				ResourceArn:       ptr.String("__ResourceArn__"),
+				IssuanceType:      types.IssuanceType("AMAZON_ISSUED"),
+				AssociationStatus: types.InventoryAssociationStatus("CURRENT"),
+				Metadata: &types.InventoryRelatedResourceMetadataMemberAcmCertificate{
+					Value: types.AcmMetadataCertificate{
+						UpdatedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						DomainName:         ptr.String("__DomainName__"),
+						Serial:             ptr.String("__Serial__"),
+						NotAfter:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						Status:             types.AcmCertificateStatus("PENDING_VALIDATION"),
+						Type:               types.AcmCertificateType("IMPORTED"),
+						InUseByCount:       ptr.Int64(1),
+						RenewalEligibility: types.AcmRenewalEligibility("ELIGIBLE"),
+						RenewalSummary: &types.AcmRenewalSummary{
+							RenewalStatus:       types.AcmRenewalStatus("PENDING_AUTO_RENEWAL"),
+							RenewalStatusReason: types.AcmFailureReason("NO_AVAILABLE_CONTACTS"),
+							UpdatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						},
+						Options: &types.AcmMetadataCertificateOptions{
+							Export:           types.AcmMetadataCertificateExport("ENABLED"),
+							ValidationMethod: types.AcmMetadataValidationMethod("EMAIL"),
+						},
+						UpdateSummary: &types.AcmUpdateSummary{
+							Status:      types.AcmUpdateStatus("PENDING_DOMAIN_VALIDATION"),
+							Type:        types.AcmUpdateType("DOMAIN_VALIDATION_METHOD"),
+							RequestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+							UpdatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						},
+						CertificateKeyPairOrigin: types.AcmCertificateKeyPairOrigin("AWS_MANAGED"),
+						ManagedBy:                types.AcmCertificateManagedBy("CLOUDFRONT"),
+						CreatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						IssuedAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						ImportedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						RevokedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						RevocationReason:         types.AcmMetadataRevocationReason("UNSPECIFIED"),
+						CertificateAuthorityArn:  ptr.String("__CertificateAuthorityArn__"),
+						AcmeEndpointArn:          ptr.String("__AcmeEndpointArn__"),
+						AcmeAccountId:            ptr.String("__AcmeAccountId__"),
+					},
+				},
+			},
+		},
+		NextToken:          ptr.String("__NextToken__"),
+		TotalCount:         ptr.Int64(1),
+		TotalCountRelation: types.TotalCountRelation("EXACT"),
+	}
+	proto := awsjson.New11(schemas.CertificateManager)
+	opSchema := smithy.NewOperationSchema(schemas.ListInventoryRelatedResources, schemas.ListInventoryRelatedResourcesOutput, schemas.ListInventoryRelatedResourcesOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListInventoryRelatedResources.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListInventoryUsages(t *testing.T) {
+	want := &ListInventoryUsagesOutput{
+		Usages: []types.InventoryUsage{
+			{
+				CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+				Target: &types.UsageTargetMemberArn{
+					Value: "__UsageTargetMemberArn__",
+				},
+				LastObservedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AccountId:      ptr.String("__AccountId__"),
+				Region:         ptr.String("__Region__"),
+				AgentReported: &types.AgentUsageDetailMemberDiscovery{
+					Value: types.AgentDiscoveryDetail{
+						Port:       ptr.Int32(1),
+						ServerName: ptr.String("__ServerName__"),
+					},
+				},
+			},
+			{
+				CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+				Target: &types.UsageTargetMemberArn{
+					Value: "__UsageTargetMemberArn__",
+				},
+				LastObservedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AccountId:      ptr.String("__AccountId__"),
+				Region:         ptr.String("__Region__"),
+				AgentReported: &types.AgentUsageDetailMemberDiscovery{
+					Value: types.AgentDiscoveryDetail{
+						Port:       ptr.Int32(1),
+						ServerName: ptr.String("__ServerName__"),
+					},
+				},
+			},
+		},
+		NextToken:          ptr.String("__NextToken__"),
+		TotalCount:         ptr.Int64(1),
+		TotalCountRelation: types.TotalCountRelation("EXACT"),
+	}
+	proto := awsjson.New11(schemas.CertificateManager)
+	opSchema := smithy.NewOperationSchema(schemas.ListInventoryUsages, schemas.ListInventoryUsagesOutput, schemas.ListInventoryUsagesOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListInventoryUsages.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListTagsForCertificate(t *testing.T) {
 	want := &ListTagsForCertificateOutput{
 		Tags: []types.Tag{
@@ -1327,6 +1830,85 @@ func TestUpdateResponseSnapshot_PutAccountConfiguration(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_PutInventoryConfiguration(t *testing.T) {
+	want := &PutInventoryConfigurationOutput{
+		Configuration: &types.InventoryConfiguration{
+			RegionalScope: &types.RegionalScope{
+				Mode: types.RegionalScopeMode("ALL_REGIONS"),
+				Regions: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			AccountScope: &types.AccountScope{
+				Mode: types.AccountScopeMode("ALL_ACCOUNTS"),
+				OrganizationalUnitIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AccountIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			DataRetentionDays:  ptr.Int32(1),
+			Status:             types.InventoryStatus("ENABLED"),
+			ProvisioningStatus: types.ProvisioningStatus("ENABLING"),
+			ProvisioningStatusReason: &types.ProvisioningStatusReason{
+				Code:    types.ProvisioningStatusReasonCode("TRUSTED_ACCESS_DISABLED"),
+				Message: ptr.String("__Message__"),
+			},
+			HomeRegion: ptr.String("__HomeRegion__"),
+			LifecycleManagement: &types.LifecycleManagementConfiguration{
+				Status:             types.LifecycleManagementStatus("ENABLED"),
+				ProvisioningStatus: types.ProvisioningStatus("ENABLING"),
+				ProvisioningStatusReason: &types.ProvisioningStatusReason{
+					Code:    types.ProvisioningStatusReasonCode("TRUSTED_ACCESS_DISABLED"),
+					Message: ptr.String("__Message__"),
+				},
+			},
+			ExpiryNotification: &types.InventoryExpiryNotification{
+				Enabled:      ptr.Bool(true),
+				Channel:      types.InventoryNotificationChannel("SNS"),
+				TopicArn:     ptr.String("__TopicArn__"),
+				LeadTimeDays: ptr.Int32(1),
+				Frequency:    types.InventoryNotificationFrequency("ONCE"),
+			},
+			LastDeliveryStatus: &types.InventoryNotificationDeliveryStatus{
+				Status:    types.InventoryNotificationDeliveryStatusCode("PENDING_VERIFICATION"),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Message:   ptr.String("__Message__"),
+			},
+			InventoryTierConfiguration: &types.InventoryTierConfiguration{
+				Tier:   types.InventoryTier("ESSENTIALS"),
+				Status: types.InventoryTierStatus("PENDING"),
+				ScheduledChange: &types.InventoryTierScheduledChange{
+					Tier:        types.InventoryTier("ESSENTIALS"),
+					EffectiveAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.CertificateManager)
+	opSchema := smithy.NewOperationSchema(schemas.PutInventoryConfiguration, schemas.PutInventoryConfigurationOutput, schemas.PutInventoryConfigurationOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PutInventoryConfiguration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_RemoveTagsFromCertificate(t *testing.T) {
 	want := &RemoveTagsFromCertificateOutput{}
 	proto := awsjson.New11(schemas.CertificateManager)
@@ -1367,6 +1949,28 @@ func TestUpdateResponseSnapshot_RenewCertificate(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("RenewCertificate.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_RenewMemberCertificate(t *testing.T) {
+	want := &RenewMemberCertificateOutput{}
+	proto := awsjson.New11(schemas.CertificateManager)
+	opSchema := smithy.NewOperationSchema(schemas.RenewMemberCertificate, schemas.RenewMemberCertificateOutput, schemas.RenewMemberCertificateOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("RenewMemberCertificate.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1413,6 +2017,28 @@ func TestUpdateResponseSnapshot_ResendValidationEmail(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ResendValidationEmail.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_RestoreMemberCertificateAuthority(t *testing.T) {
+	want := &RestoreMemberCertificateAuthorityOutput{}
+	proto := awsjson.New11(schemas.CertificateManager)
+	opSchema := smithy.NewOperationSchema(schemas.RestoreMemberCertificateAuthority, schemas.RestoreMemberCertificateAuthorityOutput, schemas.RestoreMemberCertificateAuthorityOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("RestoreMemberCertificateAuthority.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1481,6 +2107,52 @@ func TestUpdateResponseSnapshot_RevokeCertificate(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("RevokeCertificate.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_RevokeMemberCertificate(t *testing.T) {
+	want := &RevokeMemberCertificateOutput{
+		CertificateArn: ptr.String("__CertificateArn__"),
+	}
+	proto := awsjson.New11(schemas.CertificateManager)
+	opSchema := smithy.NewOperationSchema(schemas.RevokeMemberCertificate, schemas.RevokeMemberCertificateOutput, schemas.RevokeMemberCertificateOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("RevokeMemberCertificate.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_RevokeMemberIssuedCertificate(t *testing.T) {
+	want := &RevokeMemberIssuedCertificateOutput{}
+	proto := awsjson.New11(schemas.CertificateManager)
+	opSchema := smithy.NewOperationSchema(schemas.RevokeMemberIssuedCertificate, schemas.RevokeMemberIssuedCertificateOutput, schemas.RevokeMemberIssuedCertificateOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("RevokeMemberIssuedCertificate.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1841,6 +2513,114 @@ func TestUpdateResponseSnapshot_SearchCertificates(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_SearchInventory(t *testing.T) {
+	want := &SearchInventoryOutput{
+		Certificates: []types.InventoryCertificate{
+			{
+				Identifier:   ptr.String("__Identifier__"),
+				MaterialType: types.MaterialType("X509_CERTIFICATE"),
+				Validity: &types.ValidityWindow{
+					NotBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					NotAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				Identity: &types.InventoryCertificateIdentity{
+					Subject: ptr.String("__Subject__"),
+					Identifiers: []string{
+						"__Member__",
+						"__Member__",
+					},
+					HasAdditionalIdentifiers: ptr.Bool(true),
+				},
+				UsageCount: ptr.Int64(1),
+				FindingCounts: &types.FindingCounts{
+					Critical:      ptr.Int64(1),
+					High:          ptr.Int64(1),
+					Medium:        ptr.Int64(1),
+					Low:           ptr.Int64(1),
+					Informational: ptr.Int64(1),
+				},
+				X509Details: &types.InventoryX509Details{
+					Issuer:       ptr.String("__Issuer__"),
+					SerialNumber: ptr.String("__SerialNumber__"),
+					NotBefore:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					NotAfter:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					SubjectAlternativeNames: []string{
+						"__Member__",
+						"__Member__",
+					},
+					KeyAlgorithm:       types.InventoryKeyAlgorithm("RSA_1024"),
+					IssuanceType:       types.IssuanceType("AMAZON_ISSUED"),
+					SignatureAlgorithm: ptr.String("__SignatureAlgorithm__"),
+					KeySizeBits:        ptr.Int32(1),
+				},
+				HighestFindingSeverity: types.CertificateHealthSeverity("CRITICAL"),
+				RelatedResourceCount:   ptr.Int64(1),
+			},
+			{
+				Identifier:   ptr.String("__Identifier__"),
+				MaterialType: types.MaterialType("X509_CERTIFICATE"),
+				Validity: &types.ValidityWindow{
+					NotBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					NotAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				Identity: &types.InventoryCertificateIdentity{
+					Subject: ptr.String("__Subject__"),
+					Identifiers: []string{
+						"__Member__",
+						"__Member__",
+					},
+					HasAdditionalIdentifiers: ptr.Bool(true),
+				},
+				UsageCount: ptr.Int64(1),
+				FindingCounts: &types.FindingCounts{
+					Critical:      ptr.Int64(1),
+					High:          ptr.Int64(1),
+					Medium:        ptr.Int64(1),
+					Low:           ptr.Int64(1),
+					Informational: ptr.Int64(1),
+				},
+				X509Details: &types.InventoryX509Details{
+					Issuer:       ptr.String("__Issuer__"),
+					SerialNumber: ptr.String("__SerialNumber__"),
+					NotBefore:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					NotAfter:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					SubjectAlternativeNames: []string{
+						"__Member__",
+						"__Member__",
+					},
+					KeyAlgorithm:       types.InventoryKeyAlgorithm("RSA_1024"),
+					IssuanceType:       types.IssuanceType("AMAZON_ISSUED"),
+					SignatureAlgorithm: ptr.String("__SignatureAlgorithm__"),
+					KeySizeBits:        ptr.Int32(1),
+				},
+				HighestFindingSeverity: types.CertificateHealthSeverity("CRITICAL"),
+				RelatedResourceCount:   ptr.Int64(1),
+			},
+		},
+		NextToken:          ptr.String("__NextToken__"),
+		TotalCount:         ptr.Int64(1),
+		TotalCountRelation: types.TotalCountRelation("EXACT"),
+	}
+	proto := awsjson.New11(schemas.CertificateManager)
+	opSchema := smithy.NewOperationSchema(schemas.SearchInventory, schemas.SearchInventoryOutput, schemas.SearchInventoryOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("SearchInventory.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_TagResource(t *testing.T) {
 	want := &TagResourceOutput{}
 	proto := awsjson.New11(schemas.CertificateManager)
@@ -1947,6 +2727,50 @@ func TestUpdateResponseSnapshot_UpdateCertificateOptions(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateCertificateOptions.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateMemberCertificateAuthority(t *testing.T) {
+	want := &UpdateMemberCertificateAuthorityOutput{}
+	proto := awsjson.New11(schemas.CertificateManager)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateMemberCertificateAuthority, schemas.UpdateMemberCertificateAuthorityOutput, schemas.UpdateMemberCertificateAuthorityOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateMemberCertificateAuthority.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateMemberCertificateOptions(t *testing.T) {
+	want := &UpdateMemberCertificateOptionsOutput{}
+	proto := awsjson.New11(schemas.CertificateManager)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateMemberCertificateOptions, schemas.UpdateMemberCertificateOptionsOutput, schemas.UpdateMemberCertificateOptionsOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateMemberCertificateOptions.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

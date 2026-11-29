@@ -61,6 +61,23 @@ func serializeAcmCertificateMetadataFilter(s smithy.ShapeSerializer, schema *smi
 	}
 }
 
+func serializeAgentUsageDetail(s smithy.ShapeSerializer, schema *smithy.Schema, v types.AgentUsageDetail) {
+	switch vv := v.(type) {
+	case *types.AgentUsageDetailMemberAutomation:
+		s.WriteUnion(schema, schemas.AgentUsageDetail_Automation)
+		s.WriteStruct(schemas.AgentUsageDetail_Automation)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.AgentUsageDetailMemberDiscovery:
+		s.WriteUnion(schema, schemas.AgentUsageDetail_Discovery)
+		s.WriteStruct(schemas.AgentUsageDetail_Discovery)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func serializeCertificateAuthority(s smithy.ShapeSerializer, schema *smithy.Schema, v types.CertificateAuthority) {
 	switch vv := v.(type) {
 	case *types.CertificateAuthorityMemberPublicCertificateAuthority:
@@ -121,6 +138,17 @@ func serializeCertificateMetadata(s smithy.ShapeSerializer, schema *smithy.Schem
 	}
 }
 
+func serializeFindingScope(s smithy.ShapeSerializer, schema *smithy.Schema, v types.FindingScope) {
+	switch vv := v.(type) {
+	case *types.FindingScopeMemberSeries:
+		s.WriteUnion(schema, schemas.FindingScope_Series)
+		s.WriteStruct(schemas.FindingScope_Series)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func serializeGeneralName(s smithy.ShapeSerializer, schema *smithy.Schema, v types.GeneralName) {
 	switch vv := v.(type) {
 	case *types.GeneralNameMemberDirectoryName:
@@ -154,6 +182,166 @@ func serializeGeneralName(s smithy.ShapeSerializer, schema *smithy.Schema, v typ
 	case *types.GeneralNameMemberUniformResourceIdentifier:
 		s.WriteUnion(schema, schemas.GeneralName_UniformResourceIdentifier)
 		s.WriteString(schemas.GeneralName_UniformResourceIdentifier, vv.Value)
+		s.CloseUnion()
+	}
+}
+
+func serializeInventoryAggregateRequest(s smithy.ShapeSerializer, schema *smithy.Schema, v types.InventoryAggregateRequest) {
+	switch vv := v.(type) {
+	case *types.InventoryAggregateRequestMemberExpiryWindow:
+		s.WriteUnion(schema, schemas.InventoryAggregateRequest_ExpiryWindow)
+		s.WriteStruct(schemas.InventoryAggregateRequest_ExpiryWindow)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.InventoryAggregateRequestMemberHighestFindingSeverity:
+		s.WriteUnion(schema, schemas.InventoryAggregateRequest_HighestFindingSeverity)
+		s.WriteStruct(schemas.InventoryAggregateRequest_HighestFindingSeverity)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.InventoryAggregateRequestMemberInUse:
+		s.WriteUnion(schema, schemas.InventoryAggregateRequest_InUse)
+		s.WriteStruct(schemas.InventoryAggregateRequest_InUse)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.InventoryAggregateRequestMemberIssuanceType:
+		s.WriteUnion(schema, schemas.InventoryAggregateRequest_IssuanceType)
+		s.WriteStruct(schemas.InventoryAggregateRequest_IssuanceType)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.InventoryAggregateRequestMemberKeyAlgorithm:
+		s.WriteUnion(schema, schemas.InventoryAggregateRequest_KeyAlgorithm)
+		s.WriteStruct(schemas.InventoryAggregateRequest_KeyAlgorithm)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.InventoryAggregateRequestMemberRegion:
+		s.WriteUnion(schema, schemas.InventoryAggregateRequest_Region)
+		s.WriteStruct(schemas.InventoryAggregateRequest_Region)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
+func serializeInventoryFilterPredicate(s smithy.ShapeSerializer, schema *smithy.Schema, v types.InventoryFilterPredicate) {
+	switch vv := v.(type) {
+	case *types.InventoryFilterPredicateMemberAccountId:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_AccountId)
+		s.WriteString(schemas.InventoryFilterPredicate_AccountId, vv.Value)
+		s.CloseUnion()
+	case *types.InventoryFilterPredicateMemberAcmCertificateArn:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_AcmCertificateArn)
+		s.WriteStruct(schemas.InventoryFilterPredicate_AcmCertificateArn)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.InventoryFilterPredicateMemberDomain:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_Domain)
+		s.WriteStruct(schemas.InventoryFilterPredicate_Domain)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.InventoryFilterPredicateMemberHighestFindingSeverity:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_HighestFindingSeverity)
+		s.WriteString(schemas.InventoryFilterPredicate_HighestFindingSeverity, string(vv.Value))
+		s.CloseUnion()
+	case *types.InventoryFilterPredicateMemberIdentifier:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_Identifier)
+		s.WriteString(schemas.InventoryFilterPredicate_Identifier, vv.Value)
+		s.CloseUnion()
+	case *types.InventoryFilterPredicateMemberIssuanceType:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_IssuanceType)
+		s.WriteString(schemas.InventoryFilterPredicate_IssuanceType, string(vv.Value))
+		s.CloseUnion()
+	case *types.InventoryFilterPredicateMemberIssuer:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_Issuer)
+		s.WriteString(schemas.InventoryFilterPredicate_Issuer, vv.Value)
+		s.CloseUnion()
+	case *types.InventoryFilterPredicateMemberIssuerWords:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_IssuerWords)
+		s.WriteString(schemas.InventoryFilterPredicate_IssuerWords, vv.Value)
+		s.CloseUnion()
+	case *types.InventoryFilterPredicateMemberKeyAlgorithm:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_KeyAlgorithm)
+		s.WriteString(schemas.InventoryFilterPredicate_KeyAlgorithm, string(vv.Value))
+		s.CloseUnion()
+	case *types.InventoryFilterPredicateMemberMaterialType:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_MaterialType)
+		s.WriteString(schemas.InventoryFilterPredicate_MaterialType, string(vv.Value))
+		s.CloseUnion()
+	case *types.InventoryFilterPredicateMemberNotAfter:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_NotAfter)
+		s.WriteStruct(schemas.InventoryFilterPredicate_NotAfter)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.InventoryFilterPredicateMemberPcaCertificateArn:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_PcaCertificateArn)
+		s.WriteString(schemas.InventoryFilterPredicate_PcaCertificateArn, vv.Value)
+		s.CloseUnion()
+	case *types.InventoryFilterPredicateMemberPcaCertificateAuthorityArn:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_PcaCertificateAuthorityArn)
+		s.WriteStruct(schemas.InventoryFilterPredicate_PcaCertificateAuthorityArn)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.InventoryFilterPredicateMemberRegion:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_Region)
+		s.WriteString(schemas.InventoryFilterPredicate_Region, vv.Value)
+		s.CloseUnion()
+	case *types.InventoryFilterPredicateMemberRelatedResourceType:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_RelatedResourceType)
+		s.WriteString(schemas.InventoryFilterPredicate_RelatedResourceType, string(vv.Value))
+		s.CloseUnion()
+	case *types.InventoryFilterPredicateMemberSignatureAlgorithm:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_SignatureAlgorithm)
+		s.WriteString(schemas.InventoryFilterPredicate_SignatureAlgorithm, vv.Value)
+		s.CloseUnion()
+	case *types.InventoryFilterPredicateMemberUsageStatus:
+		s.WriteUnion(schema, schemas.InventoryFilterPredicate_UsageStatus)
+		s.WriteString(schemas.InventoryFilterPredicate_UsageStatus, string(vv.Value))
+		s.CloseUnion()
+	}
+}
+
+func serializeInventoryFilterStatement(s smithy.ShapeSerializer, schema *smithy.Schema, v types.InventoryFilterStatement) {
+	switch vv := v.(type) {
+	case *types.InventoryFilterStatementMemberAnd:
+		s.WriteUnion(schema, schemas.InventoryFilterStatement_And)
+		serializeInventoryFilterStatementList(s, schemas.InventoryFilterStatement_And, vv.Value)
+		s.CloseUnion()
+	case *types.InventoryFilterStatementMemberFilter:
+		s.WriteUnion(schema, schemas.InventoryFilterStatement_Filter)
+		serializeInventoryFilterPredicate(s, schemas.InventoryFilterStatement_Filter, vv.Value)
+		s.CloseUnion()
+	case *types.InventoryFilterStatementMemberNot:
+		s.WriteUnion(schema, schemas.InventoryFilterStatement_Not)
+		serializeInventoryFilterStatement(s, schemas.InventoryFilterStatement_Not, vv.Value)
+		s.CloseUnion()
+	case *types.InventoryFilterStatementMemberOr:
+		s.WriteUnion(schema, schemas.InventoryFilterStatement_Or)
+		serializeInventoryFilterStatementList(s, schemas.InventoryFilterStatement_Or, vv.Value)
+		s.CloseUnion()
+	}
+}
+
+func serializeInventoryRelatedResourceMetadata(s smithy.ShapeSerializer, schema *smithy.Schema, v types.InventoryRelatedResourceMetadata) {
+	switch vv := v.(type) {
+	case *types.InventoryRelatedResourceMetadataMemberAcmCertificate:
+		s.WriteUnion(schema, schemas.InventoryRelatedResourceMetadata_AcmCertificate)
+		s.WriteStruct(schemas.InventoryRelatedResourceMetadata_AcmCertificate)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.InventoryRelatedResourceMetadataMemberPcaCertificateAuthority:
+		s.WriteUnion(schema, schemas.InventoryRelatedResourceMetadata_PcaCertificateAuthority)
+		s.WriteStruct(schemas.InventoryRelatedResourceMetadata_PcaCertificateAuthority)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
 		s.CloseUnion()
 	}
 }
@@ -196,6 +384,21 @@ func serializeSubjectFilter(s smithy.ShapeSerializer, schema *smithy.Schema, v t
 	case *types.SubjectFilterMemberCommonName:
 		s.WriteUnion(schema, schemas.SubjectFilter_CommonName)
 		s.WriteStruct(schemas.SubjectFilter_CommonName)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
+func serializeUsageTarget(s smithy.ShapeSerializer, schema *smithy.Schema, v types.UsageTarget) {
+	switch vv := v.(type) {
+	case *types.UsageTargetMemberArn:
+		s.WriteUnion(schema, schemas.UsageTarget_Arn)
+		s.WriteString(schemas.UsageTarget_Arn, vv.Value)
+		s.CloseUnion()
+	case *types.UsageTargetMemberResourceIdentifier:
+		s.WriteUnion(schema, schemas.UsageTarget_ResourceIdentifier)
+		s.WriteStruct(schemas.UsageTarget_ResourceIdentifier)
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
@@ -316,6 +519,22 @@ func deserializeAcmCertificateMetadataFilter(d smithy.ShapeDeserializer, s *smit
 	})
 }
 
+func deserializeAgentUsageDetail(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.AgentUsageDetail) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.AgentUsageDetail_Automation:
+			vv := &types.AgentUsageDetailMemberAutomation{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.AgentUsageDetail_Discovery:
+			vv := &types.AgentUsageDetailMemberDiscovery{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 func deserializeCertificateAuthority(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.CertificateAuthority) error {
 	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
 		switch ms {
@@ -384,6 +603,18 @@ func deserializeCertificateMetadata(d smithy.ShapeDeserializer, s *smithy.Schema
 	})
 }
 
+func deserializeFindingScope(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.FindingScope) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.FindingScope_Series:
+			vv := &types.FindingScopeMemberSeries{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 func deserializeGeneralName(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.GeneralName) error {
 	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
 		switch ms {
@@ -413,6 +644,154 @@ func deserializeGeneralName(d smithy.ShapeDeserializer, s *smithy.Schema, v *typ
 			return vv.Deserialize(d)
 		case schemas.GeneralName_UniformResourceIdentifier:
 			vv := &types.GeneralNameMemberUniformResourceIdentifier{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeInventoryAggregateRequest(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.InventoryAggregateRequest) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.InventoryAggregateRequest_ExpiryWindow:
+			vv := &types.InventoryAggregateRequestMemberExpiryWindow{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryAggregateRequest_HighestFindingSeverity:
+			vv := &types.InventoryAggregateRequestMemberHighestFindingSeverity{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryAggregateRequest_InUse:
+			vv := &types.InventoryAggregateRequestMemberInUse{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryAggregateRequest_IssuanceType:
+			vv := &types.InventoryAggregateRequestMemberIssuanceType{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryAggregateRequest_KeyAlgorithm:
+			vv := &types.InventoryAggregateRequestMemberKeyAlgorithm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryAggregateRequest_Region:
+			vv := &types.InventoryAggregateRequestMemberRegion{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeInventoryFilterPredicate(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.InventoryFilterPredicate) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.InventoryFilterPredicate_AccountId:
+			vv := &types.InventoryFilterPredicateMemberAccountId{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterPredicate_AcmCertificateArn:
+			vv := &types.InventoryFilterPredicateMemberAcmCertificateArn{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterPredicate_Domain:
+			vv := &types.InventoryFilterPredicateMemberDomain{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterPredicate_HighestFindingSeverity:
+			vv := &types.InventoryFilterPredicateMemberHighestFindingSeverity{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterPredicate_Identifier:
+			vv := &types.InventoryFilterPredicateMemberIdentifier{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterPredicate_IssuanceType:
+			vv := &types.InventoryFilterPredicateMemberIssuanceType{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterPredicate_Issuer:
+			vv := &types.InventoryFilterPredicateMemberIssuer{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterPredicate_IssuerWords:
+			vv := &types.InventoryFilterPredicateMemberIssuerWords{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterPredicate_KeyAlgorithm:
+			vv := &types.InventoryFilterPredicateMemberKeyAlgorithm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterPredicate_MaterialType:
+			vv := &types.InventoryFilterPredicateMemberMaterialType{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterPredicate_NotAfter:
+			vv := &types.InventoryFilterPredicateMemberNotAfter{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterPredicate_PcaCertificateArn:
+			vv := &types.InventoryFilterPredicateMemberPcaCertificateArn{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterPredicate_PcaCertificateAuthorityArn:
+			vv := &types.InventoryFilterPredicateMemberPcaCertificateAuthorityArn{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterPredicate_Region:
+			vv := &types.InventoryFilterPredicateMemberRegion{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterPredicate_RelatedResourceType:
+			vv := &types.InventoryFilterPredicateMemberRelatedResourceType{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterPredicate_SignatureAlgorithm:
+			vv := &types.InventoryFilterPredicateMemberSignatureAlgorithm{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterPredicate_UsageStatus:
+			vv := &types.InventoryFilterPredicateMemberUsageStatus{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeInventoryFilterStatement(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.InventoryFilterStatement) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.InventoryFilterStatement_And:
+			vv := &types.InventoryFilterStatementMemberAnd{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterStatement_Filter:
+			vv := &types.InventoryFilterStatementMemberFilter{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterStatement_Not:
+			vv := &types.InventoryFilterStatementMemberNot{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryFilterStatement_Or:
+			vv := &types.InventoryFilterStatementMemberOr{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeInventoryRelatedResourceMetadata(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.InventoryRelatedResourceMetadata) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.InventoryRelatedResourceMetadata_AcmCertificate:
+			vv := &types.InventoryRelatedResourceMetadataMemberAcmCertificate{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.InventoryRelatedResourceMetadata_PcaCertificateAuthority:
+			vv := &types.InventoryRelatedResourceMetadataMemberPcaCertificateAuthority{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -461,6 +840,22 @@ func deserializeSubjectFilter(d smithy.ShapeDeserializer, s *smithy.Schema, v *t
 		switch ms {
 		case schemas.SubjectFilter_CommonName:
 			vv := &types.SubjectFilterMemberCommonName{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeUsageTarget(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.UsageTarget) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.UsageTarget_Arn:
+			vv := &types.UsageTargetMemberArn{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.UsageTarget_ResourceIdentifier:
+			vv := &types.UsageTargetMemberResourceIdentifier{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -522,6 +917,14 @@ func deserializeX509AttributeFilter(d smithy.ShapeDeserializer, s *smithy.Schema
 		}
 		return nil
 	})
+}
+
+func serializeAccountIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
 }
 
 func serializeAcmeAccountList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.AcmeAccountSummary) {
@@ -706,10 +1109,104 @@ func serializeGeneralNameList(s smithy.ShapeSerializer, schema *smithy.Schema, v
 	s.CloseList()
 }
 
+func serializeIdentityIdentifierList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeInUseList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeInventoryAggregateGroupList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.InventoryAggregateGroup) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeInventoryAggregateRequestList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.InventoryAggregateRequest) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		serializeInventoryAggregateRequest(s, schema.ListMember(), vv)
+	}
+	s.CloseList()
+}
+
+func serializeInventoryAggregateResultList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.InventoryAggregateResult) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeInventoryCertificateList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.InventoryCertificate) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeInventoryCertificateTypeGroupList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.InventoryCertificateTypeGroup) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeInventoryFilterStatementList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.InventoryFilterStatement) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		serializeInventoryFilterStatement(s, schema.ListMember(), vv)
+	}
+	s.CloseList()
+}
+
+func serializeInventoryFindingList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.InventoryFinding) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeInventoryRelatedResourceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.InventoryRelatedResource) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeInventoryUsageList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.InventoryUsage) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	s.CloseList()
 }
@@ -748,6 +1245,14 @@ func serializeKeyUsageNames(s smithy.ShapeSerializer, schema *smithy.Schema, v [
 	s.CloseList()
 }
 
+func serializeOrganizationalUnitIdList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializePublicKeyAlgorithmList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.PublicKeyAlgorithm) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -756,7 +1261,23 @@ func serializePublicKeyAlgorithmList(s smithy.ShapeSerializer, schema *smithy.Sc
 	s.CloseList()
 }
 
+func serializeRegionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeRootHierarchyTypes(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.RootHierarchyType) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeSubjectAlternativeNameList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -798,6 +1319,27 @@ func serializeValidationEmailList(s smithy.ShapeSerializer, schema *smithy.Schem
 		s.WriteString(schema.ListMember(), string(vv))
 	}
 	s.CloseList()
+}
+
+func deserializeAccountIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
 }
 
 func deserializeAcmeAccountList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.AcmeAccountSummary) error {
@@ -1231,6 +1773,27 @@ func deserializeGeneralNameList(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	})
 }
 
+func deserializeIdentityIdentifierList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeInUseList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
 	*v = make([]string, 0)
 	var vv string
@@ -1244,6 +1807,202 @@ func deserializeInUseList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]str
 		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeInventoryAggregateGroupList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.InventoryAggregateGroup) error {
+	*v = make([]types.InventoryAggregateGroup, 0)
+	var vv types.InventoryAggregateGroup
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.InventoryAggregateGroup
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.InventoryAggregateGroup{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeInventoryAggregateRequestList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.InventoryAggregateRequest) error {
+	*v = make([]types.InventoryAggregateRequest, 0)
+	var vv types.InventoryAggregateRequest
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.InventoryAggregateRequest
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := deserializeInventoryAggregateRequest(d, s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeInventoryAggregateResultList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.InventoryAggregateResult) error {
+	*v = make([]types.InventoryAggregateResult, 0)
+	var vv types.InventoryAggregateResult
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.InventoryAggregateResult
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.InventoryAggregateResult{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeInventoryCertificateList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.InventoryCertificate) error {
+	*v = make([]types.InventoryCertificate, 0)
+	var vv types.InventoryCertificate
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.InventoryCertificate
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.InventoryCertificate{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeInventoryCertificateTypeGroupList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.InventoryCertificateTypeGroup) error {
+	*v = make([]types.InventoryCertificateTypeGroup, 0)
+	var vv types.InventoryCertificateTypeGroup
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.InventoryCertificateTypeGroup
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.InventoryCertificateTypeGroup{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeInventoryFilterStatementList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.InventoryFilterStatement) error {
+	*v = make([]types.InventoryFilterStatement, 0)
+	var vv types.InventoryFilterStatement
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.InventoryFilterStatement
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := deserializeInventoryFilterStatement(d, s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeInventoryFindingList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.InventoryFinding) error {
+	*v = make([]types.InventoryFinding, 0)
+	var vv types.InventoryFinding
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.InventoryFinding
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.InventoryFinding{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeInventoryRelatedResourceList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.InventoryRelatedResource) error {
+	*v = make([]types.InventoryRelatedResource, 0)
+	var vv types.InventoryRelatedResource
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.InventoryRelatedResource
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.InventoryRelatedResource{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeInventoryUsageList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.InventoryUsage) error {
+	*v = make([]types.InventoryUsage, 0)
+	var vv types.InventoryUsage
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.InventoryUsage
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.InventoryUsage{}
+		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
 
@@ -1337,6 +2096,27 @@ func deserializeKeyUsageNames(d smithy.ShapeDeserializer, s *smithy.Schema, v *[
 	})
 }
 
+func deserializeOrganizationalUnitIdList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializePublicKeyAlgorithmList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.PublicKeyAlgorithm) error {
 	*v = make([]types.PublicKeyAlgorithm, 0)
 	var vv string
@@ -1358,6 +2138,27 @@ func deserializePublicKeyAlgorithmList(d smithy.ShapeDeserializer, s *smithy.Sch
 	})
 }
 
+func deserializeRegionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeRootHierarchyTypes(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.RootHierarchyType) error {
 	*v = make([]types.RootHierarchyType, 0)
 	var vv string
@@ -1375,6 +2176,27 @@ func deserializeRootHierarchyTypes(d smithy.ShapeDeserializer, s *smithy.Schema,
 		}
 
 		*v = append(*v, types.RootHierarchyType(vv))
+		return nil
+	})
+}
+
+func deserializeSubjectAlternativeNameList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
 		return nil
 	})
 }

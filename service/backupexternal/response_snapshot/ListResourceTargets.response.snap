@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"Items":[{"Arn":"__Arn__","CreatedAt":946684800,"ExternalIdentifier":"__ExternalIdentifier__","ExternalName":"__ExternalName__","LastSyncedAt":946684800,"Name":"__Name__","ProviderArn":"__ProviderArn__","ProviderType":"MSSQL_SERVER","Status":"AVAILABLE","StatusMessage":"__StatusMessage__","TargetType":"MSSQL_DATABASE","UpdatedAt":946684800},{"Arn":"__Arn__","CreatedAt":946684800,"ExternalIdentifier":"__ExternalIdentifier__","ExternalName":"__ExternalName__","LastSyncedAt":946684800,"Name":"__Name__","ProviderArn":"__ProviderArn__","ProviderType":"MSSQL_SERVER","Status":"AVAILABLE","StatusMessage":"__StatusMessage__","TargetType":"MSSQL_DATABASE","UpdatedAt":946684800}],"NextToken":"__NextToken__"}

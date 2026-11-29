@@ -10,6 +10,7 @@
         "api_client_test.go",
         "api_op_CreateAccessPoint.go",
         "api_op_CreateFileSystem.go",
+        "api_op_CreateMountSession.go",
         "api_op_CreateMountTarget.go",
         "api_op_DeleteAccessPoint.go",
         "api_op_DeleteFileSystem.go",

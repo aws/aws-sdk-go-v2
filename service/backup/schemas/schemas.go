@@ -64,6 +64,13 @@ var CreateLegalHold = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/legal-holds",
 	Code: 200})
 
+var CreateLocalBackupVault = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.backup",
+	Name:      "CreateLocalBackupVault",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/local-backup-vaults/{BackupVaultName}",
+	Code: 200})
+
 var CreateLogicallyAirGappedBackupVault = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
 	Name:      "CreateLogicallyAirGappedBackupVault",
@@ -1187,7 +1194,7 @@ var _BackupPlanVersionsList_member *smithy.Schema
 var BackupRule = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
 	Name:      "BackupRule",
-}, smithy.ShapeTypeStructure, 14)
+}, smithy.ShapeTypeStructure, 15)
 var BackupRule_RuleName *smithy.Schema
 
 var BackupRule_TargetBackupVaultName *smithy.Schema
@@ -1216,10 +1223,12 @@ var BackupRule_IndexActions *smithy.Schema
 
 var BackupRule_ScanActions *smithy.Schema
 
+var BackupRule_LocalBackupConfiguration *smithy.Schema
+
 var BackupRuleInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
 	Name:      "BackupRuleInput",
-}, smithy.ShapeTypeStructure, 13)
+}, smithy.ShapeTypeStructure, 14)
 var BackupRuleInput_RuleName *smithy.Schema
 
 var BackupRuleInput_TargetBackupVaultName *smithy.Schema
@@ -1245,6 +1254,8 @@ var BackupRuleInput_ScheduleExpressionTimezone *smithy.Schema
 var BackupRuleInput_IndexActions *smithy.Schema
 
 var BackupRuleInput_ScanActions *smithy.Schema
+
+var BackupRuleInput_LocalBackupConfiguration *smithy.Schema
 
 var _BackupRuleName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
@@ -1314,7 +1325,7 @@ var _BackupVaultArn = smithy.NewSchema(smithy.ShapeID{
 var BackupVaultEvent = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
 	Name:      "BackupVaultEvent",
-}, smithy.ShapeTypeEnum, 32)
+}, smithy.ShapeTypeEnum, 37)
 var BackupVaultEvent_BACKUP_JOB_STARTED *smithy.Schema
 
 var BackupVaultEvent_BACKUP_JOB_COMPLETED *smithy.Schema
@@ -1367,6 +1378,16 @@ var BackupVaultEvent_EKS_RESTORE_MODIFICATION_SUCCESS *smithy.Schema
 
 var BackupVaultEvent_EKS_RESTORE_MODIFICATION_FAILED *smithy.Schema
 
+var BackupVaultEvent_LOG_BACKUP_PENDING *smithy.Schema
+
+var BackupVaultEvent_LOG_BACKUP_CAPTURING *smithy.Schema
+
+var BackupVaultEvent_LOG_BACKUP_NOT_CAPTURING *smithy.Schema
+
+var BackupVaultEvent_LOG_BACKUP_UNKNOWN *smithy.Schema
+
+var BackupVaultEvent_LOG_BACKUP_RANGE_BREAK *smithy.Schema
+
 var BackupVaultEvent_ACCESS_POINT_AVAILABLE *smithy.Schema
 
 var BackupVaultEvent_ACCESS_POINT_CREATION_FAILED *smithy.Schema
@@ -1394,7 +1415,7 @@ var _BackupVaultList_member *smithy.Schema
 var BackupVaultListMember = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
 	Name:      "BackupVaultListMember",
-}, smithy.ShapeTypeStructure, 13)
+}, smithy.ShapeTypeStructure, 14)
 var BackupVaultListMember_BackupVaultName *smithy.Schema
 
 var BackupVaultListMember_BackupVaultArn *smithy.Schema
@@ -1420,6 +1441,8 @@ var BackupVaultListMember_MaxRetentionDays *smithy.Schema
 var BackupVaultListMember_LockDate *smithy.Schema
 
 var BackupVaultListMember_EncryptionKeyType *smithy.Schema
+
+var BackupVaultListMember_ApplianceArn *smithy.Schema
 
 var _BackupVaultName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
@@ -2022,8 +2045,10 @@ var Lifecycle_DeleteAfterEvent *smithy.Schema
 var LifecycleDeleteAfterEvent = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
 	Name:      "LifecycleDeleteAfterEvent",
-}, smithy.ShapeTypeEnum, 1)
+}, smithy.ShapeTypeEnum, 2)
 var LifecycleDeleteAfterEvent_DELETE_AFTER_COPY *smithy.Schema
+
+var LifecycleDeleteAfterEvent_DELETE_AFTER_NEXT_BACKUP *smithy.Schema
 
 var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
@@ -2098,6 +2123,16 @@ var _ListScanJobsInputMaxResultsInteger = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
 	Name:      "ListScanJobsInputMaxResultsInteger",
 }, smithy.ShapeTypeInteger, 0)
+
+var LocalBackupConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.backup",
+	Name:      "LocalBackupConfiguration",
+}, smithy.ShapeTypeStructure, 3)
+var LocalBackupConfiguration_BackupToLocalVaultOnly *smithy.Schema
+
+var LocalBackupConfiguration_DeleteAfterDays *smithy.Schema
+
+var LocalBackupConfiguration_DeleteAfterNextBackup *smithy.Schema
 
 var _Long = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
@@ -2507,6 +2542,18 @@ var ReportSetting_Accounts *smithy.Schema
 var ReportSetting_OrganizationUnits *smithy.Schema
 
 var ReportSetting_Regions *smithy.Schema
+
+var ReportsInS3Configuration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.backup",
+	Name:      "ReportsInS3Configuration",
+}, smithy.ShapeTypeStructure, 4)
+var ReportsInS3Configuration_BucketName *smithy.Schema
+
+var ReportsInS3Configuration_KeyPrefix *smithy.Schema
+
+var ReportsInS3Configuration_ExpectedBucketOwner *smithy.Schema
+
+var ReportsInS3Configuration_ResourceTypes *smithy.Schema
 
 var _RequesterComment = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
@@ -2966,6 +3013,16 @@ var RuleExecutionType_SNAPSHOTS *smithy.Schema
 
 var RuleExecutionType_CONTINUOUS_AND_SNAPSHOTS *smithy.Schema
 
+var _S3BucketName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.backup",
+	Name:      "S3BucketName",
+}, smithy.ShapeTypeString, 0)
+
+var _S3KeyPrefix = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.backup",
+	Name:      "S3KeyPrefix",
+}, smithy.ShapeTypeString, 0)
+
 var ScanAction = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
 	Name:      "ScanAction",
@@ -3404,12 +3461,14 @@ var VaultState_FAILED *smithy.Schema
 var VaultType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
 	Name:      "VaultType",
-}, smithy.ShapeTypeEnum, 3)
+}, smithy.ShapeTypeEnum, 4)
 var VaultType_BACKUP_VAULT *smithy.Schema
 
 var VaultType_LOGICALLY_AIR_GAPPED_BACKUP_VAULT *smithy.Schema
 
 var VaultType_RESTORE_ACCESS_BACKUP_VAULT *smithy.Schema
+
+var VaultType_LOCAL_BACKUP_VAULT *smithy.Schema
 
 var _WindowMinutes = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
@@ -3582,6 +3641,30 @@ var CreateLegalHoldOutput_LegalHoldArn *smithy.Schema
 var CreateLegalHoldOutput_CreationDate *smithy.Schema
 
 var CreateLegalHoldOutput_RecoveryPointSelection *smithy.Schema
+
+var CreateLocalBackupVaultInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.backup",
+	Name:      "CreateLocalBackupVaultInput",
+}, smithy.ShapeTypeStructure, 5)
+var CreateLocalBackupVaultInput_ApplianceArn *smithy.Schema
+
+var CreateLocalBackupVaultInput_BackupVaultName *smithy.Schema
+
+var CreateLocalBackupVaultInput_BackupVaultTags *smithy.Schema
+
+var CreateLocalBackupVaultInput_EncryptionKeyArn *smithy.Schema
+
+var CreateLocalBackupVaultInput_CreatorRequestId *smithy.Schema
+
+var CreateLocalBackupVaultOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.backup",
+	Name:      "CreateLocalBackupVaultOutput",
+}, smithy.ShapeTypeStructure, 3)
+var CreateLocalBackupVaultOutput_BackupVaultName *smithy.Schema
+
+var CreateLocalBackupVaultOutput_BackupVaultArn *smithy.Schema
+
+var CreateLocalBackupVaultOutput_CreationDate *smithy.Schema
 
 var CreateLogicallyAirGappedBackupVaultInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
@@ -3867,7 +3950,7 @@ var DescribeBackupJobInput_BackupJobId *smithy.Schema
 var DescribeBackupJobOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
 	Name:      "DescribeBackupJobOutput",
-}, smithy.ShapeTypeStructure, 32)
+}, smithy.ShapeTypeStructure, 33)
 var DescribeBackupJobOutput_AccountId *smithy.Schema
 
 var DescribeBackupJobOutput_BackupJobId *smithy.Schema
@@ -3932,6 +4015,8 @@ var DescribeBackupJobOutput_InitiationDate *smithy.Schema
 
 var DescribeBackupJobOutput_MessageCategory *smithy.Schema
 
+var DescribeBackupJobOutput_JobStatusCode *smithy.Schema
+
 var DescribeBackupVaultInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
 	Name:      "DescribeBackupVaultInput",
@@ -3943,7 +4028,7 @@ var DescribeBackupVaultInput_BackupVaultAccountId *smithy.Schema
 var DescribeBackupVaultOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
 	Name:      "DescribeBackupVaultOutput",
-}, smithy.ShapeTypeStructure, 17)
+}, smithy.ShapeTypeStructure, 18)
 var DescribeBackupVaultOutput_BackupVaultName *smithy.Schema
 
 var DescribeBackupVaultOutput_BackupVaultArn *smithy.Schema
@@ -3977,6 +4062,8 @@ var DescribeBackupVaultOutput_MpaSessionArn *smithy.Schema
 var DescribeBackupVaultOutput_LatestMpaApprovalTeamUpdate *smithy.Schema
 
 var DescribeBackupVaultOutput_EncryptionKeyType *smithy.Schema
+
+var DescribeBackupVaultOutput_ApplianceArn *smithy.Schema
 
 var DescribeCopyJobInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
@@ -4419,7 +4506,7 @@ var GetBackupVaultNotificationsInput_BackupVaultName *smithy.Schema
 var GetBackupVaultNotificationsOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
 	Name:      "GetBackupVaultNotificationsOutput",
-}, smithy.ShapeTypeStructure, 4)
+}, smithy.ShapeTypeStructure, 5)
 var GetBackupVaultNotificationsOutput_BackupVaultName *smithy.Schema
 
 var GetBackupVaultNotificationsOutput_BackupVaultArn *smithy.Schema
@@ -4427,6 +4514,8 @@ var GetBackupVaultNotificationsOutput_BackupVaultArn *smithy.Schema
 var GetBackupVaultNotificationsOutput_SNSTopicArn *smithy.Schema
 
 var GetBackupVaultNotificationsOutput_BackupVaultEvents *smithy.Schema
+
+var GetBackupVaultNotificationsOutput_ReportsInS3 *smithy.Schema
 
 var GetLegalHoldInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
@@ -5349,12 +5438,14 @@ var PutBackupVaultLockConfigurationInput_ChangeableForDays *smithy.Schema
 var PutBackupVaultNotificationsInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
 	Name:      "PutBackupVaultNotificationsInput",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 4)
 var PutBackupVaultNotificationsInput_BackupVaultName *smithy.Schema
 
 var PutBackupVaultNotificationsInput_SNSTopicArn *smithy.Schema
 
 var PutBackupVaultNotificationsInput_BackupVaultEvents *smithy.Schema
+
+var PutBackupVaultNotificationsInput_ReportsInS3 *smithy.Schema
 
 var PutRestoreValidationResultInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.backup",
@@ -5809,6 +5900,8 @@ func init() {
 
 	LifecycleDeleteAfterEvent_DELETE_AFTER_COPY = LifecycleDeleteAfterEvent.AddMember("DELETE_AFTER_COPY", smithyprelude.Unit)
 
+	LifecycleDeleteAfterEvent_DELETE_AFTER_NEXT_BACKUP = LifecycleDeleteAfterEvent.AddMember("DELETE_AFTER_NEXT_BACKUP", smithyprelude.Unit)
+
 	Lifecycle_MoveToColdStorageAfterDays = Lifecycle.AddMember("MoveToColdStorageAfterDays", _Long)
 
 	Lifecycle_DeleteAfterDays = Lifecycle.AddMember("DeleteAfterDays", _Long)
@@ -5985,6 +6078,12 @@ func init() {
 
 	_ScanActions_member = _ScanActions.AddMember("member", ScanAction)
 
+	LocalBackupConfiguration_BackupToLocalVaultOnly = LocalBackupConfiguration.AddMember("BackupToLocalVaultOnly", _Boolean)
+
+	LocalBackupConfiguration_DeleteAfterDays = LocalBackupConfiguration.AddMember("DeleteAfterDays", _Long)
+
+	LocalBackupConfiguration_DeleteAfterNextBackup = LocalBackupConfiguration.AddMember("DeleteAfterNextBackup", _Boolean)
+
 	BackupRule_RuleName = BackupRule.AddMember("RuleName", _BackupRuleName)
 
 	BackupRule_TargetBackupVaultName = BackupRule.AddMember("TargetBackupVaultName", _BackupVaultName)
@@ -6012,6 +6111,8 @@ func init() {
 	BackupRule_IndexActions = BackupRule.AddMember("IndexActions", _IndexActions)
 
 	BackupRule_ScanActions = BackupRule.AddMember("ScanActions", _ScanActions)
+
+	BackupRule_LocalBackupConfiguration = BackupRule.AddMember("LocalBackupConfiguration", LocalBackupConfiguration)
 
 	_BackupRules_member = _BackupRules.AddMember("member", BackupRule)
 
@@ -6056,6 +6157,8 @@ func init() {
 	BackupRuleInput_IndexActions = BackupRuleInput.AddMember("IndexActions", _IndexActions)
 
 	BackupRuleInput_ScanActions = BackupRuleInput.AddMember("ScanActions", _ScanActions)
+
+	BackupRuleInput_LocalBackupConfiguration = BackupRuleInput.AddMember("LocalBackupConfiguration", LocalBackupConfiguration)
 
 	_BackupRulesInput_member = _BackupRulesInput.AddMember("member", BackupRuleInput)
 
@@ -6199,6 +6302,16 @@ func init() {
 
 	BackupVaultEvent_EKS_RESTORE_MODIFICATION_FAILED = BackupVaultEvent.AddMember("EKS_RESTORE_MODIFICATION_FAILED", smithyprelude.Unit)
 
+	BackupVaultEvent_LOG_BACKUP_PENDING = BackupVaultEvent.AddMember("LOG_BACKUP_PENDING", smithyprelude.Unit)
+
+	BackupVaultEvent_LOG_BACKUP_CAPTURING = BackupVaultEvent.AddMember("LOG_BACKUP_CAPTURING", smithyprelude.Unit)
+
+	BackupVaultEvent_LOG_BACKUP_NOT_CAPTURING = BackupVaultEvent.AddMember("LOG_BACKUP_NOT_CAPTURING", smithyprelude.Unit)
+
+	BackupVaultEvent_LOG_BACKUP_UNKNOWN = BackupVaultEvent.AddMember("LOG_BACKUP_UNKNOWN", smithyprelude.Unit)
+
+	BackupVaultEvent_LOG_BACKUP_RANGE_BREAK = BackupVaultEvent.AddMember("LOG_BACKUP_RANGE_BREAK", smithyprelude.Unit)
+
 	BackupVaultEvent_ACCESS_POINT_AVAILABLE = BackupVaultEvent.AddMember("ACCESS_POINT_AVAILABLE", smithyprelude.Unit)
 
 	BackupVaultEvent_ACCESS_POINT_CREATION_FAILED = BackupVaultEvent.AddMember("ACCESS_POINT_CREATION_FAILED", smithyprelude.Unit)
@@ -6218,6 +6331,8 @@ func init() {
 	VaultType_LOGICALLY_AIR_GAPPED_BACKUP_VAULT = VaultType.AddMember("LOGICALLY_AIR_GAPPED_BACKUP_VAULT", smithyprelude.Unit)
 
 	VaultType_RESTORE_ACCESS_BACKUP_VAULT = VaultType.AddMember("RESTORE_ACCESS_BACKUP_VAULT", smithyprelude.Unit)
+
+	VaultType_LOCAL_BACKUP_VAULT = VaultType.AddMember("LOCAL_BACKUP_VAULT", smithyprelude.Unit)
 
 	VaultState_CREATING = VaultState.AddMember("CREATING", smithyprelude.Unit)
 
@@ -6254,6 +6369,8 @@ func init() {
 	BackupVaultListMember_LockDate = BackupVaultListMember.AddMember("LockDate", _timestamp)
 
 	BackupVaultListMember_EncryptionKeyType = BackupVaultListMember.AddMember("EncryptionKeyType", EncryptionKeyType)
+
+	BackupVaultListMember_ApplianceArn = BackupVaultListMember.AddMember("ApplianceArn", _ARN)
 
 	_BackupVaultList_member = _BackupVaultList.AddMember("member", BackupVaultListMember)
 
@@ -6778,6 +6895,14 @@ func init() {
 	ReportPlan_LastSuccessfulExecutionTime = ReportPlan.AddMember("LastSuccessfulExecutionTime", _timestamp)
 
 	_ReportPlanList_member = _ReportPlanList.AddMember("member", ReportPlan)
+
+	ReportsInS3Configuration_BucketName = ReportsInS3Configuration.AddMember("BucketName", _S3BucketName)
+
+	ReportsInS3Configuration_KeyPrefix = ReportsInS3Configuration.AddMember("KeyPrefix", _S3KeyPrefix)
+
+	ReportsInS3Configuration_ExpectedBucketOwner = ReportsInS3Configuration.AddMember("ExpectedBucketOwner", _AccountId)
+
+	ReportsInS3Configuration_ResourceTypes = ReportsInS3Configuration.AddMember("ResourceTypes", _ResourceTypes)
 
 	ResourceNotFoundException_Code = ResourceNotFoundException.AddMember("Code", _string)
 
@@ -7373,6 +7498,22 @@ func init() {
 
 	CreateLegalHoldOutput_RecoveryPointSelection = CreateLegalHoldOutput.AddMember("RecoveryPointSelection", RecoveryPointSelection)
 
+	CreateLocalBackupVaultInput_ApplianceArn = CreateLocalBackupVaultInput.AddMember("ApplianceArn", _string)
+
+	CreateLocalBackupVaultInput_BackupVaultName = CreateLocalBackupVaultInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
+
+	CreateLocalBackupVaultInput_BackupVaultTags = CreateLocalBackupVaultInput.AddMember("BackupVaultTags", _Tags)
+
+	CreateLocalBackupVaultInput_EncryptionKeyArn = CreateLocalBackupVaultInput.AddMember("EncryptionKeyArn", _ARN)
+
+	CreateLocalBackupVaultInput_CreatorRequestId = CreateLocalBackupVaultInput.AddMember("CreatorRequestId", _string)
+
+	CreateLocalBackupVaultOutput_BackupVaultName = CreateLocalBackupVaultOutput.AddMember("BackupVaultName", _BackupVaultName)
+
+	CreateLocalBackupVaultOutput_BackupVaultArn = CreateLocalBackupVaultOutput.AddMember("BackupVaultArn", _ARN)
+
+	CreateLocalBackupVaultOutput_CreationDate = CreateLocalBackupVaultOutput.AddMember("CreationDate", _timestamp)
+
 	CreateLogicallyAirGappedBackupVaultInput_BackupVaultName = CreateLogicallyAirGappedBackupVaultInput.AddMember("BackupVaultName", _BackupVaultName, &smithytraits.HTTPLabel{})
 
 	CreateLogicallyAirGappedBackupVaultInput_BackupVaultTags = CreateLogicallyAirGappedBackupVaultInput.AddMember("BackupVaultTags", _Tags)
@@ -7597,6 +7738,8 @@ func init() {
 
 	DescribeBackupJobOutput_MessageCategory = DescribeBackupJobOutput.AddMember("MessageCategory", _string)
 
+	DescribeBackupJobOutput_JobStatusCode = DescribeBackupJobOutput.AddMember("JobStatusCode", _string)
+
 	DescribeBackupVaultInput_BackupVaultName = DescribeBackupVaultInput.AddMember("BackupVaultName", _string, &smithytraits.HTTPLabel{})
 
 	DescribeBackupVaultInput_BackupVaultAccountId = DescribeBackupVaultInput.AddMember("BackupVaultAccountId", _string, &smithytraits.HTTPQuery{Name: "backupVaultAccountId"})
@@ -7634,6 +7777,8 @@ func init() {
 	DescribeBackupVaultOutput_LatestMpaApprovalTeamUpdate = DescribeBackupVaultOutput.AddMember("LatestMpaApprovalTeamUpdate", LatestMpaApprovalTeamUpdate)
 
 	DescribeBackupVaultOutput_EncryptionKeyType = DescribeBackupVaultOutput.AddMember("EncryptionKeyType", EncryptionKeyType)
+
+	DescribeBackupVaultOutput_ApplianceArn = DescribeBackupVaultOutput.AddMember("ApplianceArn", _ARN)
 
 	DescribeCopyJobInput_CopyJobId = DescribeCopyJobInput.AddMember("CopyJobId", _string, &smithytraits.HTTPLabel{})
 
@@ -7934,6 +8079,8 @@ func init() {
 	GetBackupVaultNotificationsOutput_SNSTopicArn = GetBackupVaultNotificationsOutput.AddMember("SNSTopicArn", _ARN)
 
 	GetBackupVaultNotificationsOutput_BackupVaultEvents = GetBackupVaultNotificationsOutput.AddMember("BackupVaultEvents", _BackupVaultEvents)
+
+	GetBackupVaultNotificationsOutput_ReportsInS3 = GetBackupVaultNotificationsOutput.AddMember("ReportsInS3", ReportsInS3Configuration)
 
 	GetLegalHoldInput_LegalHoldId = GetLegalHoldInput.AddMember("LegalHoldId", _string, &smithytraits.HTTPLabel{})
 
@@ -8518,6 +8665,8 @@ func init() {
 	PutBackupVaultNotificationsInput_SNSTopicArn = PutBackupVaultNotificationsInput.AddMember("SNSTopicArn", _ARN)
 
 	PutBackupVaultNotificationsInput_BackupVaultEvents = PutBackupVaultNotificationsInput.AddMember("BackupVaultEvents", _BackupVaultEvents)
+
+	PutBackupVaultNotificationsInput_ReportsInS3 = PutBackupVaultNotificationsInput.AddMember("ReportsInS3", ReportsInS3Configuration)
 
 	PutRestoreValidationResultInput_RestoreJobId = PutRestoreValidationResultInput.AddMember("RestoreJobId", _RestoreJobId, &smithytraits.HTTPLabel{})
 

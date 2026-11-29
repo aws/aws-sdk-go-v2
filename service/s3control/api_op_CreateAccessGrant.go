@@ -17,21 +17,18 @@ import (
 )
 
 // Creates an access grant that gives a grantee access to your S3 data. The
-// grantee can be an IAM user or role or a directory user, or group. Before you can
-// create a grant, you must have an S3 Access Grants instance in the same Region as
-// the S3 data. You can create an S3 Access Grants instance using the [CreateAccessGrantsInstance]. You must
-// also have registered at least one S3 data location in your S3 Access Grants
-// instance using [CreateAccessGrantsLocation].
+// grantee can be an IAM user or role, a directory user or group, or an attribute.
+// Before you can create a grant, you must have an S3 Access Grants instance in the
+// same Region as the S3 data. You can create an S3 Access Grants instance using
+// the [CreateAccessGrantsInstance]. You must also have registered at least one S3 data location in your S3
+// Access Grants instance using [CreateAccessGrantsLocation].
 //
 // Permissions You must have the s3:CreateAccessGrant permission to use this
 // operation.
 //
-// Additional Permissions For any directory identity - sso:DescribeInstance and
-// sso:DescribeApplication
-//
-// For directory users - identitystore:DescribeUser
-//
-// For directory groups - identitystore:DescribeGroup
+// Additional Permissions To create a grant with an ApplicationArn , you must also
+// have the sso:DescribeInstance permission. Other grants don't require additional
+// permissions.
 //
 // [CreateAccessGrantsLocation]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsLocation.html
 // [CreateAccessGrantsInstance]: https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsInstance.html
@@ -69,11 +66,15 @@ type CreateAccessGrantInput struct {
 	// This member is required.
 	AccountId *string
 
-	// The user, group, or role to which you are granting access. You can grant access
-	// to an IAM user or role. If you have added your corporate directory to Amazon Web
-	// Services IAM Identity Center and associated your Identity Center instance with
-	// your S3 Access Grants instance, the grantee can also be a corporate directory
-	// user or group.
+	// The user, group, role, or attribute to which you are granting access. The
+	// grantee can be an IAM user or role, a directory user or group, or an attribute.
+	// A directory user or group comes from your corporate directory. Your users can
+	// sign in through IAM Identity Center or through [IAM federation with trusted identity propagation (TIP)]. IAM Identity Center instances
+	// use the legacy experience until you turn on the [simplified experience for trusted identity propagation]. If your instance uses the
+	// legacy experience, associate it with your S3 Access Grants instance.
+	//
+	// [simplified experience for trusted identity propagation]: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html
+	// [IAM federation with trusted identity propagation (TIP)]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation.html
 	//
 	// This member is required.
 	Grantee *types.Grantee
@@ -97,9 +98,13 @@ type CreateAccessGrantInput struct {
 	AccessGrantsLocationConfiguration *types.AccessGrantsLocationConfiguration
 
 	// The Amazon Resource Name (ARN) of an Amazon Web Services IAM Identity Center
-	// application associated with your Identity Center instance. If an application ARN
-	// is included in the request to create an access grant, the grantee can only
-	// access the S3 data through this application.
+	// application associated with your Identity Center instance. If you include an
+	// application ARN in the request, the grantee can access the S3 data only through
+	// this application. This is an application-scoped grant. You can create one only
+	// for a directory user or group. Your S3 Access Grants instance must also be
+	// associated with an IAM Identity Center instance that uses the legacy experience,
+	// not the simplified experience for trusted identity propagation. Otherwise, the
+	// request fails with an InvalidRequest error.
 	ApplicationArn *string
 
 	// The type of S3SubPrefix . The only possible value is Object . Pass this value if
@@ -144,6 +149,10 @@ type CreateAccessGrantOutput struct {
 	// application associated with your Identity Center instance. If the grant includes
 	// an application ARN, the grantee can only access the S3 data through this
 	// application.
+	//
+	// Grants with an application ARN match only users who sign in through an IAM
+	// Identity Center instance that uses the legacy experience, not the simplified
+	// experience for trusted identity propagation.
 	ApplicationArn *string
 
 	// The date and time when you created the access grant.
@@ -153,11 +162,15 @@ type CreateAccessGrantOutput struct {
 	// appending the Subprefix to the location scope.
 	GrantScope *string
 
-	// The user, group, or role to which you are granting access. You can grant access
-	// to an IAM user or role. If you have added your corporate directory to Amazon Web
-	// Services IAM Identity Center and associated your Identity Center instance with
-	// your S3 Access Grants instance, the grantee can also be a corporate directory
-	// user or group.
+	// The user, group, role, or attribute to which you are granting access. The
+	// grantee can be an IAM user or role, a directory user or group, or an attribute.
+	// A directory user or group comes from your corporate directory. Your users can
+	// sign in through IAM Identity Center or through [IAM federation with trusted identity propagation (TIP)]. IAM Identity Center instances
+	// use the legacy experience until you turn on the [simplified experience for trusted identity propagation]. If your instance uses the
+	// legacy experience, associate it with your S3 Access Grants instance.
+	//
+	// [simplified experience for trusted identity propagation]: https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html
+	// [IAM federation with trusted identity propagation (TIP)]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation.html
 	Grantee *types.Grantee
 
 	// The type of access that you are granting to your S3 data, which can be set to

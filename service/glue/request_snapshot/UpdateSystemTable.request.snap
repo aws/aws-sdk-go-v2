@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: AWSGlue.UpdateSystemTable
+
+{"Action":"__Action__","AdditionalConfiguration":{"key0":"__Value__"},"EncryptionConfiguration":{"EncryptionType":"__EncryptionType__","KmsKeyArn":"__KmsKeyArn__"},"SystemTableType":"__SystemTableType__"}

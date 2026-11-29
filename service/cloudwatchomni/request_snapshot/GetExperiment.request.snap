@@ -1,0 +1,7 @@
+POST /service/CloudWatchOmniFrontend/operation/GetExperiment
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿lexperimentIdp__ExperimentId__ÿ

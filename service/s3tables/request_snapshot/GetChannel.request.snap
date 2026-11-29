@@ -1,0 +1,3 @@
+GET /tables/channel?channelId=__ChannelId__&tableArn=__TableARN__
+
+

@@ -499,6 +499,61 @@ func TestCheckRequestSnapshot_DeleteCertificate(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteMemberCertificate(t *testing.T) {
+	input := &DeleteMemberCertificateInput{
+		CertificateArn: ptr.String("__CertificateArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteMemberCertificate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteMemberCertificate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteMemberCertificateAuthority(t *testing.T) {
+	input := &DeleteMemberCertificateAuthorityInput{
+		CertificateAuthorityArn:     ptr.String("__CertificateAuthorityArn__"),
+		PermanentDeletionTimeInDays: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteMemberCertificateAuthority(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteMemberCertificateAuthority"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DescribeAcmeAccount(t *testing.T) {
 	input := &DescribeAcmeAccountInput{
 		AcmeEndpointArn: ptr.String("__AcmeEndpointArn__"),
@@ -738,6 +793,65 @@ func TestCheckRequestSnapshot_GetCertificate(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCertificate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetInventoryConfiguration(t *testing.T) {
+	input := &GetInventoryConfigurationInput{}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetInventoryConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetInventoryConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetInventoryInsights(t *testing.T) {
+	input := &GetInventoryInsightsInput{
+		RequestedAggregates: []types.InventoryAggregateRequest{
+			&types.InventoryAggregateRequestMemberExpiryWindow{
+				Value: types.InventoryExpiryWindowOptions{},
+			},
+			&types.InventoryAggregateRequestMemberExpiryWindow{
+				Value: types.InventoryExpiryWindowOptions{},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetInventoryInsights(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetInventoryInsights"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -984,6 +1098,94 @@ func TestCheckRequestSnapshot_ListCertificates(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListInventoryFindings(t *testing.T) {
+	input := &ListInventoryFindingsInput{
+		CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+		Severity:              types.FindingSeverity("CRITICAL"),
+		MaxResults:            ptr.Int32(1),
+		NextToken:             ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListInventoryFindings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListInventoryFindings"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListInventoryRelatedResources(t *testing.T) {
+	input := &ListInventoryRelatedResourcesInput{
+		CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+		MaxResults:            ptr.Int32(1),
+		NextToken:             ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListInventoryRelatedResources(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListInventoryRelatedResources"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListInventoryUsages(t *testing.T) {
+	input := &ListInventoryUsagesInput{
+		CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+		MaxResults:            ptr.Int32(1),
+		NextToken:             ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListInventoryUsages(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListInventoryUsages"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListTagsForCertificate(t *testing.T) {
 	input := &ListTagsForCertificateInput{
 		CertificateArn: ptr.String("__CertificateArn__"),
@@ -1068,6 +1270,63 @@ func TestCheckRequestSnapshot_PutAccountConfiguration(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_PutInventoryConfiguration(t *testing.T) {
+	input := &PutInventoryConfigurationInput{
+		RegionalScope: &types.RegionalScope{
+			Mode: types.RegionalScopeMode("ALL_REGIONS"),
+			Regions: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		AccountScope: &types.AccountScope{
+			Mode: types.AccountScopeMode("ALL_ACCOUNTS"),
+			OrganizationalUnitIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			AccountIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		DataRetentionDays: ptr.Int32(1),
+		Status:            types.InventoryStatus("ENABLED"),
+		LifecycleManagement: &types.LifecycleManagement{
+			Status: types.LifecycleManagementStatus("ENABLED"),
+		},
+		ExpiryNotification: &types.InventoryExpiryNotification{
+			Enabled:      ptr.Bool(true),
+			Channel:      types.InventoryNotificationChannel("SNS"),
+			TopicArn:     ptr.String("__TopicArn__"),
+			LeadTimeDays: ptr.Int32(1),
+			Frequency:    types.InventoryNotificationFrequency("ONCE"),
+		},
+		InventoryTier: types.InventoryTier("ESSENTIALS"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutInventoryConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutInventoryConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_RemoveTagsFromCertificate(t *testing.T) {
 	input := &RemoveTagsFromCertificateInput{
 		CertificateArn: ptr.String("__CertificateArn__"),
@@ -1128,6 +1387,33 @@ func TestCheckRequestSnapshot_RenewCertificate(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RenewCertificate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_RenewMemberCertificate(t *testing.T) {
+	input := &RenewMemberCertificateInput{
+		CertificateArn: ptr.String("__CertificateArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RenewMemberCertificate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RenewMemberCertificate"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1224,6 +1510,33 @@ func TestCheckRequestSnapshot_ResendValidationEmail(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_RestoreMemberCertificateAuthority(t *testing.T) {
+	input := &RestoreMemberCertificateAuthorityInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RestoreMemberCertificateAuthority(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RestoreMemberCertificateAuthority"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_RevokeAcmeAccount(t *testing.T) {
 	input := &RevokeAcmeAccountInput{
 		AcmeEndpointArn: ptr.String("__AcmeEndpointArn__"),
@@ -1307,6 +1620,63 @@ func TestCheckRequestSnapshot_RevokeCertificate(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_RevokeMemberCertificate(t *testing.T) {
+	input := &RevokeMemberCertificateInput{
+		CertificateArn:   ptr.String("__CertificateArn__"),
+		RevocationReason: types.AcmRevocationReason("UNSPECIFIED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RevokeMemberCertificate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RevokeMemberCertificate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_RevokeMemberIssuedCertificate(t *testing.T) {
+	input := &RevokeMemberIssuedCertificateInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		CertificateSerial:       ptr.String("__CertificateSerial__"),
+		RevocationReason:        types.PrivateCaRevocationReason("UNSPECIFIED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RevokeMemberIssuedCertificate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RevokeMemberIssuedCertificate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_SearchCertificates(t *testing.T) {
 	input := &SearchCertificatesInput{
 		FilterStatement: &types.CertificateFilterStatementMemberAnd{
@@ -1347,6 +1717,50 @@ func TestCheckRequestSnapshot_SearchCertificates(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SearchCertificates"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_SearchInventory(t *testing.T) {
+	input := &SearchInventoryInput{
+		Filter: &types.InventoryFilterStatementMemberAnd{
+			Value: []types.InventoryFilterStatement{
+				&types.InventoryFilterStatementMemberFilter{
+					Value: &types.InventoryFilterPredicateMemberIdentifier{
+						Value: "__InventoryFilterPredicateMemberIdentifier__",
+					},
+				},
+				&types.InventoryFilterStatementMemberFilter{
+					Value: &types.InventoryFilterPredicateMemberIdentifier{
+						Value: "__InventoryFilterPredicateMemberIdentifier__",
+					},
+				},
+			},
+		},
+		SortBy:     types.SortField("NOT_AFTER"),
+		SortOrder:  types.InventorySortOrder("ASCENDING"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SearchInventory(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SearchInventory"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1521,6 +1935,82 @@ func TestCheckRequestSnapshot_UpdateCertificateOptions(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateCertificateOptions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateMemberCertificateAuthority(t *testing.T) {
+	input := &UpdateMemberCertificateAuthorityInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		Status:                  types.PrivateCaCertificateAuthorityStatus("CREATING"),
+		RevocationConfiguration: &types.PrivateCaRevocationConfiguration{
+			CrlConfiguration: &types.PrivateCaCrlConfiguration{
+				Enabled:          ptr.Bool(true),
+				ExpirationInDays: ptr.Int32(1),
+				CustomCname:      ptr.String("__CustomCname__"),
+				S3ObjectAcl:      types.PrivateCaS3ObjectAcl("PUBLIC_READ"),
+				CrlDistributionPointExtensionConfiguration: &types.PrivateCaCrlDistributionPointExtensionConfiguration{
+					OmitExtension: ptr.Bool(true),
+				},
+				CrlType:    types.PrivateCaCrlType("COMPLETE"),
+				CustomPath: ptr.String("__CustomPath__"),
+			},
+			OcspConfiguration: &types.PrivateCaOcspConfiguration{
+				Enabled:         ptr.Bool(true),
+				OcspCustomCname: ptr.String("__OcspCustomCname__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateMemberCertificateAuthority(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateMemberCertificateAuthority"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateMemberCertificateOptions(t *testing.T) {
+	input := &UpdateMemberCertificateOptionsInput{
+		CertificateArn: ptr.String("__CertificateArn__"),
+		Options: &types.AcmCertificateOptions{
+			Export:           types.AcmCertificateExport("ENABLED"),
+			ValidationMethod: types.AcmValidationMethod("EMAIL"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateMemberCertificateOptions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateMemberCertificateOptions"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1818,6 +2308,61 @@ func TestUpdateRequestSnapshot_DeleteCertificate(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteMemberCertificate(t *testing.T) {
+	input := &DeleteMemberCertificateInput{
+		CertificateArn: ptr.String("__CertificateArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteMemberCertificate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteMemberCertificate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteMemberCertificateAuthority(t *testing.T) {
+	input := &DeleteMemberCertificateAuthorityInput{
+		CertificateAuthorityArn:     ptr.String("__CertificateAuthorityArn__"),
+		PermanentDeletionTimeInDays: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteMemberCertificateAuthority(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteMemberCertificateAuthority"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DescribeAcmeAccount(t *testing.T) {
 	input := &DescribeAcmeAccountInput{
 		AcmeEndpointArn: ptr.String("__AcmeEndpointArn__"),
@@ -2057,6 +2602,65 @@ func TestUpdateRequestSnapshot_GetCertificate(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCertificate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetInventoryConfiguration(t *testing.T) {
+	input := &GetInventoryConfigurationInput{}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetInventoryConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetInventoryConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetInventoryInsights(t *testing.T) {
+	input := &GetInventoryInsightsInput{
+		RequestedAggregates: []types.InventoryAggregateRequest{
+			&types.InventoryAggregateRequestMemberExpiryWindow{
+				Value: types.InventoryExpiryWindowOptions{},
+			},
+			&types.InventoryAggregateRequestMemberExpiryWindow{
+				Value: types.InventoryExpiryWindowOptions{},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetInventoryInsights(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetInventoryInsights"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2303,6 +2907,94 @@ func TestUpdateRequestSnapshot_ListCertificates(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListInventoryFindings(t *testing.T) {
+	input := &ListInventoryFindingsInput{
+		CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+		Severity:              types.FindingSeverity("CRITICAL"),
+		MaxResults:            ptr.Int32(1),
+		NextToken:             ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListInventoryFindings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListInventoryFindings"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListInventoryRelatedResources(t *testing.T) {
+	input := &ListInventoryRelatedResourcesInput{
+		CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+		MaxResults:            ptr.Int32(1),
+		NextToken:             ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListInventoryRelatedResources(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListInventoryRelatedResources"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListInventoryUsages(t *testing.T) {
+	input := &ListInventoryUsagesInput{
+		CertificateIdentifier: ptr.String("__CertificateIdentifier__"),
+		MaxResults:            ptr.Int32(1),
+		NextToken:             ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListInventoryUsages(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListInventoryUsages"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListTagsForCertificate(t *testing.T) {
 	input := &ListTagsForCertificateInput{
 		CertificateArn: ptr.String("__CertificateArn__"),
@@ -2387,6 +3079,63 @@ func TestUpdateRequestSnapshot_PutAccountConfiguration(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_PutInventoryConfiguration(t *testing.T) {
+	input := &PutInventoryConfigurationInput{
+		RegionalScope: &types.RegionalScope{
+			Mode: types.RegionalScopeMode("ALL_REGIONS"),
+			Regions: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		AccountScope: &types.AccountScope{
+			Mode: types.AccountScopeMode("ALL_ACCOUNTS"),
+			OrganizationalUnitIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			AccountIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+		},
+		DataRetentionDays: ptr.Int32(1),
+		Status:            types.InventoryStatus("ENABLED"),
+		LifecycleManagement: &types.LifecycleManagement{
+			Status: types.LifecycleManagementStatus("ENABLED"),
+		},
+		ExpiryNotification: &types.InventoryExpiryNotification{
+			Enabled:      ptr.Bool(true),
+			Channel:      types.InventoryNotificationChannel("SNS"),
+			TopicArn:     ptr.String("__TopicArn__"),
+			LeadTimeDays: ptr.Int32(1),
+			Frequency:    types.InventoryNotificationFrequency("ONCE"),
+		},
+		InventoryTier: types.InventoryTier("ESSENTIALS"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutInventoryConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutInventoryConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_RemoveTagsFromCertificate(t *testing.T) {
 	input := &RemoveTagsFromCertificateInput{
 		CertificateArn: ptr.String("__CertificateArn__"),
@@ -2447,6 +3196,33 @@ func TestUpdateRequestSnapshot_RenewCertificate(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RenewCertificate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_RenewMemberCertificate(t *testing.T) {
+	input := &RenewMemberCertificateInput{
+		CertificateArn: ptr.String("__CertificateArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RenewMemberCertificate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RenewMemberCertificate"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2543,6 +3319,33 @@ func TestUpdateRequestSnapshot_ResendValidationEmail(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_RestoreMemberCertificateAuthority(t *testing.T) {
+	input := &RestoreMemberCertificateAuthorityInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RestoreMemberCertificateAuthority(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RestoreMemberCertificateAuthority"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_RevokeAcmeAccount(t *testing.T) {
 	input := &RevokeAcmeAccountInput{
 		AcmeEndpointArn: ptr.String("__AcmeEndpointArn__"),
@@ -2626,6 +3429,63 @@ func TestUpdateRequestSnapshot_RevokeCertificate(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_RevokeMemberCertificate(t *testing.T) {
+	input := &RevokeMemberCertificateInput{
+		CertificateArn:   ptr.String("__CertificateArn__"),
+		RevocationReason: types.AcmRevocationReason("UNSPECIFIED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RevokeMemberCertificate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RevokeMemberCertificate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_RevokeMemberIssuedCertificate(t *testing.T) {
+	input := &RevokeMemberIssuedCertificateInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		CertificateSerial:       ptr.String("__CertificateSerial__"),
+		RevocationReason:        types.PrivateCaRevocationReason("UNSPECIFIED"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.RevokeMemberIssuedCertificate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "RevokeMemberIssuedCertificate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_SearchCertificates(t *testing.T) {
 	input := &SearchCertificatesInput{
 		FilterStatement: &types.CertificateFilterStatementMemberAnd{
@@ -2666,6 +3526,50 @@ func TestUpdateRequestSnapshot_SearchCertificates(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SearchCertificates"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_SearchInventory(t *testing.T) {
+	input := &SearchInventoryInput{
+		Filter: &types.InventoryFilterStatementMemberAnd{
+			Value: []types.InventoryFilterStatement{
+				&types.InventoryFilterStatementMemberFilter{
+					Value: &types.InventoryFilterPredicateMemberIdentifier{
+						Value: "__InventoryFilterPredicateMemberIdentifier__",
+					},
+				},
+				&types.InventoryFilterStatementMemberFilter{
+					Value: &types.InventoryFilterPredicateMemberIdentifier{
+						Value: "__InventoryFilterPredicateMemberIdentifier__",
+					},
+				},
+			},
+		},
+		SortBy:     types.SortField("NOT_AFTER"),
+		SortOrder:  types.InventorySortOrder("ASCENDING"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SearchInventory(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SearchInventory"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2840,6 +3744,82 @@ func TestUpdateRequestSnapshot_UpdateCertificateOptions(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateCertificateOptions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateMemberCertificateAuthority(t *testing.T) {
+	input := &UpdateMemberCertificateAuthorityInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		Status:                  types.PrivateCaCertificateAuthorityStatus("CREATING"),
+		RevocationConfiguration: &types.PrivateCaRevocationConfiguration{
+			CrlConfiguration: &types.PrivateCaCrlConfiguration{
+				Enabled:          ptr.Bool(true),
+				ExpirationInDays: ptr.Int32(1),
+				CustomCname:      ptr.String("__CustomCname__"),
+				S3ObjectAcl:      types.PrivateCaS3ObjectAcl("PUBLIC_READ"),
+				CrlDistributionPointExtensionConfiguration: &types.PrivateCaCrlDistributionPointExtensionConfiguration{
+					OmitExtension: ptr.Bool(true),
+				},
+				CrlType:    types.PrivateCaCrlType("COMPLETE"),
+				CustomPath: ptr.String("__CustomPath__"),
+			},
+			OcspConfiguration: &types.PrivateCaOcspConfiguration{
+				Enabled:         ptr.Bool(true),
+				OcspCustomCname: ptr.String("__OcspCustomCname__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateMemberCertificateAuthority(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateMemberCertificateAuthority"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateMemberCertificateOptions(t *testing.T) {
+	input := &UpdateMemberCertificateOptionsInput{
+		CertificateArn: ptr.String("__CertificateArn__"),
+		Options: &types.AcmCertificateOptions{
+			Export:           types.AcmCertificateExport("ENABLED"),
+			ValidationMethod: types.AcmValidationMethod("EMAIL"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateMemberCertificateOptions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateMemberCertificateOptions"); err != nil {
 		t.Fatal(err)
 	}
 }

@@ -1488,6 +1488,33 @@ func TestCheckRequestSnapshot_CreateCatalog(t *testing.T) {
 				Identifier:     ptr.String("__Identifier__"),
 				ConnectionName: ptr.String("__ConnectionName__"),
 				ConnectionType: ptr.String("__ConnectionType__"),
+				SyncConfiguration: &types.SyncConfiguration{
+					RoleArn: ptr.String("__RoleArn__"),
+					AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+					LineageSyncConfiguration: &types.LineageSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+				},
 			},
 			Parameters: map[string]string{
 				"key0": "__Value__",
@@ -1743,6 +1770,14 @@ func TestCheckRequestSnapshot_CreateConnection(t *testing.T) {
 				},
 				SecretArn: ptr.String("__SecretArn__"),
 				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				CredentialBrokerProperties: &types.CredentialBrokerProperties{
+					CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+					OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				BasicAuthenticationCredentials: &types.BasicAuthenticationCredentials{
 					Username: ptr.String("__Username__"),
 					Password: ptr.String("__Password__"),
@@ -1957,6 +1992,14 @@ func TestCheckRequestSnapshot_CreateCrawler(t *testing.T) {
 						"__Member__",
 					},
 					MaximumTraversalDepth: ptr.Int32(1),
+				},
+			},
+			LineageTargets: []types.LineageTarget{
+				{
+					ConnectionName: ptr.String("__ConnectionName__"),
+				},
+				{
+					ConnectionName: ptr.String("__ConnectionName__"),
 				},
 			},
 		},
@@ -7872,6 +7915,31 @@ func TestCheckRequestSnapshot_GetCatalog(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetCatalogDiscovery(t *testing.T) {
+	input := &GetCatalogDiscoveryInput{}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetCatalogDiscovery(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCatalogDiscovery"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetCatalogImportStatus(t *testing.T) {
 	input := &GetCatalogImportStatusInput{
 		CatalogId: ptr.String("__CatalogId__"),
@@ -9139,6 +9207,33 @@ func TestCheckRequestSnapshot_GetJobUpgradeAnalysis(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetLineageNode(t *testing.T) {
+	input := &GetLineageNodeInput{
+		Identifier: ptr.String("__Identifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetLineageNode(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetLineageNode"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetMapping(t *testing.T) {
 	input := &GetMappingInput{
 		Source: &types.CatalogEntry{
@@ -10023,6 +10118,33 @@ func TestCheckRequestSnapshot_GetSystemLogsForSession(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSystemLogsForSession"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetSystemTable(t *testing.T) {
+	input := &GetSystemTableInput{
+		SystemTableType: ptr.String("__SystemTableType__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetSystemTable(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSystemTable"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -11991,6 +12113,33 @@ func TestCheckRequestSnapshot_ModifyIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_PostLineageEvent(t *testing.T) {
+	input := &PostLineageEventInput{
+		Event: ptr.String("__Event__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PostLineageEvent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PostLineageEvent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_PublishDataQualityResultV2(t *testing.T) {
 	input := &PublishDataQualityResultV2Input{
 		Dimensions: map[string]string{
@@ -12317,6 +12466,33 @@ func TestCheckRequestSnapshot_PutAttachment(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_PutCatalogDiscovery(t *testing.T) {
+	input := &PutCatalogDiscoveryInput{
+		Mode: types.CatalogDiscoveryMode("OPTED_IN"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutCatalogDiscovery(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutCatalogDiscovery"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_PutDataCatalogEncryptionSettings(t *testing.T) {
 	input := &PutDataCatalogEncryptionSettingsInput{
 		CatalogId: ptr.String("__CatalogId__"),
@@ -12365,6 +12541,12 @@ func TestCheckRequestSnapshot_PutDataCatalogExportConfiguration(t *testing.T) {
 			},
 		},
 		Assets: &types.AssetsExport{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+		},
+		Lineage: &types.LineageExport{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+		},
+		DataQuality: &types.DataQualityExport{
 			S3TablesExport: types.ExportSetting("ENABLED"),
 		},
 	}
@@ -14529,6 +14711,14 @@ func TestCheckRequestSnapshot_TestConnection(t *testing.T) {
 				},
 				SecretArn: ptr.String("__SecretArn__"),
 				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				CredentialBrokerProperties: &types.CredentialBrokerProperties{
+					CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+					OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				BasicAuthenticationCredentials: &types.BasicAuthenticationCredentials{
 					Username: ptr.String("__Username__"),
 					Password: ptr.String("__Password__"),
@@ -14661,6 +14851,33 @@ func TestCheckRequestSnapshot_UpdateCatalog(t *testing.T) {
 				Identifier:     ptr.String("__Identifier__"),
 				ConnectionName: ptr.String("__ConnectionName__"),
 				ConnectionType: ptr.String("__ConnectionType__"),
+				SyncConfiguration: &types.SyncConfiguration{
+					RoleArn: ptr.String("__RoleArn__"),
+					AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+					LineageSyncConfiguration: &types.LineageSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+				},
 			},
 			Parameters: map[string]string{
 				"key0": "__Value__",
@@ -15193,6 +15410,14 @@ func TestCheckRequestSnapshot_UpdateConnection(t *testing.T) {
 				},
 				SecretArn: ptr.String("__SecretArn__"),
 				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				CredentialBrokerProperties: &types.CredentialBrokerProperties{
+					CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+					OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				BasicAuthenticationCredentials: &types.BasicAuthenticationCredentials{
 					Username: ptr.String("__Username__"),
 					Password: ptr.String("__Password__"),
@@ -15404,6 +15629,14 @@ func TestCheckRequestSnapshot_UpdateCrawler(t *testing.T) {
 						"__Member__",
 					},
 					MaximumTraversalDepth: ptr.Int32(1),
+				},
+			},
+			LineageTargets: []types.LineageTarget{
+				{
+					ConnectionName: ptr.String("__ConnectionName__"),
+				},
+				{
+					ConnectionName: ptr.String("__ConnectionName__"),
 				},
 			},
 		},
@@ -19016,6 +19249,41 @@ func TestCheckRequestSnapshot_UpdateSourceControlFromJob(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_UpdateSystemTable(t *testing.T) {
+	input := &UpdateSystemTableInput{
+		SystemTableType: ptr.String("__SystemTableType__"),
+		Action:          ptr.String("__Action__"),
+		EncryptionConfiguration: &types.SystemTableEncryptionConfiguration{
+			EncryptionType: ptr.String("__EncryptionType__"),
+			KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+		},
+		AdditionalConfiguration: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateSystemTable(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSystemTable"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_UpdateTable(t *testing.T) {
 	input := &UpdateTableInput{
 		CatalogId:    ptr.String("__CatalogId__"),
@@ -20940,6 +21208,33 @@ func TestUpdateRequestSnapshot_CreateCatalog(t *testing.T) {
 				Identifier:     ptr.String("__Identifier__"),
 				ConnectionName: ptr.String("__ConnectionName__"),
 				ConnectionType: ptr.String("__ConnectionType__"),
+				SyncConfiguration: &types.SyncConfiguration{
+					RoleArn: ptr.String("__RoleArn__"),
+					AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+					LineageSyncConfiguration: &types.LineageSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+				},
 			},
 			Parameters: map[string]string{
 				"key0": "__Value__",
@@ -21195,6 +21490,14 @@ func TestUpdateRequestSnapshot_CreateConnection(t *testing.T) {
 				},
 				SecretArn: ptr.String("__SecretArn__"),
 				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				CredentialBrokerProperties: &types.CredentialBrokerProperties{
+					CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+					OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				BasicAuthenticationCredentials: &types.BasicAuthenticationCredentials{
 					Username: ptr.String("__Username__"),
 					Password: ptr.String("__Password__"),
@@ -21409,6 +21712,14 @@ func TestUpdateRequestSnapshot_CreateCrawler(t *testing.T) {
 						"__Member__",
 					},
 					MaximumTraversalDepth: ptr.Int32(1),
+				},
+			},
+			LineageTargets: []types.LineageTarget{
+				{
+					ConnectionName: ptr.String("__ConnectionName__"),
+				},
+				{
+					ConnectionName: ptr.String("__ConnectionName__"),
 				},
 			},
 		},
@@ -27324,6 +27635,31 @@ func TestUpdateRequestSnapshot_GetCatalog(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetCatalogDiscovery(t *testing.T) {
+	input := &GetCatalogDiscoveryInput{}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetCatalogDiscovery(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCatalogDiscovery"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetCatalogImportStatus(t *testing.T) {
 	input := &GetCatalogImportStatusInput{
 		CatalogId: ptr.String("__CatalogId__"),
@@ -28591,6 +28927,33 @@ func TestUpdateRequestSnapshot_GetJobUpgradeAnalysis(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetLineageNode(t *testing.T) {
+	input := &GetLineageNodeInput{
+		Identifier: ptr.String("__Identifier__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetLineageNode(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetLineageNode"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetMapping(t *testing.T) {
 	input := &GetMappingInput{
 		Source: &types.CatalogEntry{
@@ -29475,6 +29838,33 @@ func TestUpdateRequestSnapshot_GetSystemLogsForSession(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSystemLogsForSession"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetSystemTable(t *testing.T) {
+	input := &GetSystemTableInput{
+		SystemTableType: ptr.String("__SystemTableType__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetSystemTable(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSystemTable"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -31443,6 +31833,33 @@ func TestUpdateRequestSnapshot_ModifyIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_PostLineageEvent(t *testing.T) {
+	input := &PostLineageEventInput{
+		Event: ptr.String("__Event__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PostLineageEvent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PostLineageEvent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_PublishDataQualityResultV2(t *testing.T) {
 	input := &PublishDataQualityResultV2Input{
 		Dimensions: map[string]string{
@@ -31769,6 +32186,33 @@ func TestUpdateRequestSnapshot_PutAttachment(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_PutCatalogDiscovery(t *testing.T) {
+	input := &PutCatalogDiscoveryInput{
+		Mode: types.CatalogDiscoveryMode("OPTED_IN"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutCatalogDiscovery(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutCatalogDiscovery"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_PutDataCatalogEncryptionSettings(t *testing.T) {
 	input := &PutDataCatalogEncryptionSettingsInput{
 		CatalogId: ptr.String("__CatalogId__"),
@@ -31817,6 +32261,12 @@ func TestUpdateRequestSnapshot_PutDataCatalogExportConfiguration(t *testing.T) {
 			},
 		},
 		Assets: &types.AssetsExport{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+		},
+		Lineage: &types.LineageExport{
+			S3TablesExport: types.ExportSetting("ENABLED"),
+		},
+		DataQuality: &types.DataQualityExport{
 			S3TablesExport: types.ExportSetting("ENABLED"),
 		},
 	}
@@ -33981,6 +34431,14 @@ func TestUpdateRequestSnapshot_TestConnection(t *testing.T) {
 				},
 				SecretArn: ptr.String("__SecretArn__"),
 				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				CredentialBrokerProperties: &types.CredentialBrokerProperties{
+					CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+					OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				BasicAuthenticationCredentials: &types.BasicAuthenticationCredentials{
 					Username: ptr.String("__Username__"),
 					Password: ptr.String("__Password__"),
@@ -34113,6 +34571,33 @@ func TestUpdateRequestSnapshot_UpdateCatalog(t *testing.T) {
 				Identifier:     ptr.String("__Identifier__"),
 				ConnectionName: ptr.String("__ConnectionName__"),
 				ConnectionType: ptr.String("__ConnectionType__"),
+				SyncConfiguration: &types.SyncConfiguration{
+					RoleArn: ptr.String("__RoleArn__"),
+					AssetsSyncConfiguration: &types.AssetsSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+					LineageSyncConfiguration: &types.LineageSyncConfiguration{
+						Status:                 types.SyncStatus("ENABLED"),
+						RefreshIntervalMinutes: ptr.Int32(1),
+						ManagedCrawlerDetails: &types.ManagedCrawlerDetails{
+							CrawlerArn: ptr.String("__CrawlerArn__"),
+							Status:     types.CrawlerProvisioningStatus("PROVISIONING"),
+							Error: &types.ErrorDetail{
+								ErrorCode:    ptr.String("__ErrorCode__"),
+								ErrorMessage: ptr.String("__ErrorMessage__"),
+							},
+						},
+					},
+				},
 			},
 			Parameters: map[string]string{
 				"key0": "__Value__",
@@ -34645,6 +35130,14 @@ func TestUpdateRequestSnapshot_UpdateConnection(t *testing.T) {
 				},
 				SecretArn: ptr.String("__SecretArn__"),
 				KmsKeyArn: ptr.String("__KmsKeyArn__"),
+				CredentialBrokerProperties: &types.CredentialBrokerProperties{
+					CredentialProviderArn: ptr.String("__CredentialProviderArn__"),
+					OAuth2GrantType:       types.OAuth2GrantType("AUTHORIZATION_CODE"),
+					Scopes: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
 				BasicAuthenticationCredentials: &types.BasicAuthenticationCredentials{
 					Username: ptr.String("__Username__"),
 					Password: ptr.String("__Password__"),
@@ -34856,6 +35349,14 @@ func TestUpdateRequestSnapshot_UpdateCrawler(t *testing.T) {
 						"__Member__",
 					},
 					MaximumTraversalDepth: ptr.Int32(1),
+				},
+			},
+			LineageTargets: []types.LineageTarget{
+				{
+					ConnectionName: ptr.String("__ConnectionName__"),
+				},
+				{
+					ConnectionName: ptr.String("__ConnectionName__"),
 				},
 			},
 		},
@@ -38464,6 +38965,41 @@ func TestUpdateRequestSnapshot_UpdateSourceControlFromJob(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSourceControlFromJob"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateSystemTable(t *testing.T) {
+	input := &UpdateSystemTableInput{
+		SystemTableType: ptr.String("__SystemTableType__"),
+		Action:          ptr.String("__Action__"),
+		EncryptionConfiguration: &types.SystemTableEncryptionConfiguration{
+			EncryptionType: ptr.String("__EncryptionType__"),
+			KmsKeyArn:      ptr.String("__KmsKeyArn__"),
+		},
+		AdditionalConfiguration: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateSystemTable(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSystemTable"); err != nil {
 		t.Fatal(err)
 	}
 }

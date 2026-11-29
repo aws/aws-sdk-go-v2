@@ -410,6 +410,18 @@ func TestCheckSnapshot_GetStudioSessionMapping(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetSystemTablesConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSystemTablesConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSystemTablesConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListBootstrapActions(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListBootstrapActions(context.Background(), nil, func(o *Options) {
@@ -643,6 +655,18 @@ func TestCheckSnapshot_PutManagedScalingPolicy(t *testing.T) {
 	_, err := svc.PutManagedScalingPolicy(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "PutManagedScalingPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutSystemTablesConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutSystemTablesConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutSystemTablesConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1189,6 +1213,18 @@ func TestUpdateSnapshot_GetStudioSessionMapping(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetSystemTablesConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSystemTablesConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSystemTablesConfiguration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListBootstrapActions(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListBootstrapActions(context.Background(), nil, func(o *Options) {
@@ -1422,6 +1458,18 @@ func TestUpdateSnapshot_PutManagedScalingPolicy(t *testing.T) {
 	_, err := svc.PutManagedScalingPolicy(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "PutManagedScalingPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutSystemTablesConfiguration(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutSystemTablesConfiguration(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutSystemTablesConfiguration")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

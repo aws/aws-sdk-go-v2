@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: AWSGlue.GetLineageNode
+
+{"Description":"__Description__","DownstreamNodes":[{"Id":"__Id__"},{"Id":"__Id__"}],"EventTimestamp":946684800,"FormsOutput":[{"Content":"__Content__","TypeName":"__TypeName__"},{"Content":"__Content__","TypeName":"__TypeName__"}],"Id":"__Id__","Name":"__Name__","SourceIdentifier":"__SourceIdentifier__","TypeName":"__TypeName__","UpstreamNodes":[{"Id":"__Id__"},{"Id":"__Id__"}]}

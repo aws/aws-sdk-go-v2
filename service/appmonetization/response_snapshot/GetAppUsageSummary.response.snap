@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"appId":"__AppId__","endedAt":946684800,"groupBy":"METRIC","groups":[{"key":"__Key__","metricName":"__MetricName__","usage":1},{"key":"__Key__","metricName":"__MetricName__","usage":1}],"startedAt":946684800,"totalEvents":1,"updatedAt":946684800}

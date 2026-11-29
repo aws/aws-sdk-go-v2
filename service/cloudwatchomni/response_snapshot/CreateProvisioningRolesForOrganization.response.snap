@@ -1,0 +1,6 @@
+200
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿wagentCoreEvaluationRole¿carng__Arn__ÿvdatasetIntegrationRole¿carng__Arn__ÿpprovisioningRole¿carng__Arn__ÿsspaceDataAccessRole¿carng__Arn__ÿÿ

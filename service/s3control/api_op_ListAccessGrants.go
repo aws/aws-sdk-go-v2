@@ -45,18 +45,51 @@ type ListAccessGrantsInput struct {
 	// application associated with your Identity Center instance. If the grant includes
 	// an application ARN, the grantee can only access the S3 data through this
 	// application.
+	//
+	// Grants with an application ARN match only users who sign in through an IAM
+	// Identity Center instance that uses the legacy experience, not the simplified
+	// experience for trusted identity propagation.
 	ApplicationArn *string
 
 	// The S3 path of the data to which you are granting access. It is the result of
 	// appending the Subprefix to the location scope.
 	GrantScope *string
 
-	// The unique identifer of the Grantee . If the grantee type is IAM , the
-	// identifier is the IAM Amazon Resource Name (ARN) of the user or role. If the
-	// grantee type is a directory user or group, the identifier is 128-bit universally
-	// unique identifier (UUID) in the format a1b2c3d4-5678-90ab-cdef-EXAMPLE11111 .
-	// You can obtain this UUID from your Amazon Web Services IAM Identity Center
-	// instance.
+	// The unique identifier of the Grantee . The format depends on the grantee type:
+	//
+	//   - IAM - The IAM Amazon Resource Name (ARN) of the user or role.
+	//
+	//   - DIRECTORY_USER - The user's name, or the ID that IAM Identity Center uses
+	//   for the user, for example, a1b2c3d4-5678-90ab-cdef-EXAMPLE11111 . For IAM
+	//   federation, the name is the subject that IAM sets from your identity provider
+	//   token, for example, the user ID 00u1a2b3c4EXAMPLE . For IAM Identity Center,
+	//   the name is the user's username.
+	//
+	//   - DIRECTORY_GROUP - The group's display name in IAM Identity Center, for
+	//   example, finance-analysts , or the group's IAM Identity Center ID.
+	//
+	//   - ATTRIBUTE - One runtime claim and its value, in the form
+	//   aws:TransactionContext/IdentityProvider/key=value , for example,
+	//   aws:TransactionContext/IdentityProvider/department=Finance . Each attribute
+	//   grant contains one key and one value.
+	//
+	// S3 Access Grants stores the identifier exactly as you enter it. It compares
+	// identifiers exactly, and the comparison is case sensitive. S3 Access Grants
+	// doesn't check that the user, group, or attribute exists when you create the
+	// grant.
+	//
+	// User names can be up to 128 characters long. They can contain letters, numbers,
+	// spaces, and the characters _ . : / = + - @ . Group names can be up to 128
+	// characters long. They can contain any character that IAM Identity Center allows
+	// in a group display name, such as R&D or Finance (EU) . Attribute keys and values
+	// can each be up to 128 characters long. Both can contain letters, numbers, and
+	// the characters _ . : / + - @ . Values can also contain spaces and = . As a best
+	// practice, use an immutable user ID from your identity provider instead of an
+	// email address.
+	//
+	// The filter matches the identifier stored in the grant. A grant for a user's
+	// name and a grant for the same user's IAM Identity Center user ID are separate
+	// grants.
 	GranteeIdentifier *string
 
 	// The type of the grantee to which access has been granted. It can be one of the
@@ -64,13 +97,19 @@ type ListAccessGrantsInput struct {
 	//
 	//   - IAM - An IAM user or role.
 	//
-	//   - DIRECTORY_USER - Your corporate directory user. You can use this option if
-	//   you have added your corporate identity directory to IAM Identity Center and
-	//   associated the IAM Identity Center instance with your S3 Access Grants instance.
+	//   - DIRECTORY_USER - A user from your corporate directory. The user can sign in
+	//   through IAM Identity Center or through IAM federation with your external
+	//   identity provider.
 	//
-	//   - DIRECTORY_GROUP - Your corporate directory group. You can use this option if
-	//   you have added your corporate identity directory to IAM Identity Center and
-	//   associated the IAM Identity Center instance with your S3 Access Grants instance.
+	//   - DIRECTORY_GROUP - A group from your corporate directory. Group grants match
+	//   users who sign in through IAM Identity Center. They also match users who sign in
+	//   through IAM federation when the IAM identity provider is configured for [group-based access].
+	//
+	//   - ATTRIBUTE - A runtime claim that you map on your IAM identity provider, such
+	//   as a department. The grant matches every user who signs in through IAM
+	//   federation with this runtime claim and value.
+	//
+	// [group-based access]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html
 	GranteeType types.GranteeType
 
 	// The maximum number of access grants that you would like returned in the List

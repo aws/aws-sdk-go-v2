@@ -1,0 +1,5 @@
+POST /apps/__AppId__/one-time-price
+
+Content-Type: application/json
+
+{"clientToken":"__ClientToken__","definition":{"capacity":1,"metricId":"__MetricId__","name":"__Name__","price":{"amount":"__Amount__","currencyCode":"__CurrencyCode__"}},"tags":{"key0":"__Value__"}}

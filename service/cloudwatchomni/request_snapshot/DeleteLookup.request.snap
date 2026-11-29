@@ -1,0 +1,7 @@
+POST /service/CloudWatchOmniFrontend/operation/DeleteLookup
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿jidentifiern__Identifier__ÿ

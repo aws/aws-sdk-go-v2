@@ -30,7 +30,9 @@ type CreateTagsInput struct {
 
 	// The identifier of the WorkSpaces resource. The supported resource types are
 	// WorkSpaces, registered directories, images, custom bundles, IP access control
-	// groups, and connection aliases.
+	// groups, connection aliases, agentic persona configurations, agentic contexts
+	// (Markdown content files for agents), WorkSpace-enforced policies, and
+	// agent-enforced policies.
 	//
 	// This member is required.
 	ResourceId *string

@@ -1,0 +1,5 @@
+POST /apps/__AppId__/analytics/usage?scope=sandbox
+
+Content-Type: application/json
+
+{"endedAt":946684800,"filterBy":{"key0":["__Member__","__Member__"]},"groupBy":"METRIC","startedAt":946684800}

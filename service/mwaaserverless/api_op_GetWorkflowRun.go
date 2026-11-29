@@ -60,6 +60,14 @@ func (v *GetWorkflowRunInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type GetWorkflowRunOutput struct {
 
+	// Details about the identity context that the workflow run carries in addition to
+	// the execution role. Amazon Managed Workflows for Apache Airflow Serverless
+	// returns this field only for runs that execute with identity context, such as
+	// scheduled runs of a workflow that has OnBehalfOf set to ORIGIN_IDENTITY . A run
+	// that you start with credentials that include identity context can also return
+	// this field, whatever the OnBehalfOf value of the workflow is.
+	OnBehalfOf *types.OnBehalfOfDetails
+
 	// Parameters that were overridden for this specific workflow run.
 	OverrideParameters map[string]document.Interface
 
@@ -93,6 +101,11 @@ func (v *GetWorkflowRunOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *GetWorkflowRunOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OnBehalfOf != nil {
+		s.WriteStruct(schemas.GetWorkflowRunResponse_OnBehalfOf)
+		v.OnBehalfOf.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.OverrideParameters != nil {
 		serializeObjectMap(s, schemas.GetWorkflowRunResponse_OverrideParameters, v.OverrideParameters)
 	}
@@ -117,6 +130,9 @@ func (v *GetWorkflowRunOutput) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *GetWorkflowRunOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.GetWorkflowRunResponse, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.GetWorkflowRunResponse_OnBehalfOf:
+			v.OnBehalfOf = &types.OnBehalfOfDetails{}
+			return v.OnBehalfOf.Deserialize(d)
 		case schemas.GetWorkflowRunResponse_OverrideParameters:
 			return deserializeObjectMap(d, schemas.GetWorkflowRunResponse_OverrideParameters, &v.OverrideParameters)
 		case schemas.GetWorkflowRunResponse_RunDetail:

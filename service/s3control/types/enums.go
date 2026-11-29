@@ -259,6 +259,7 @@ const (
 	GranteeTypeDirectoryUser  GranteeType = "DIRECTORY_USER"
 	GranteeTypeDirectoryGroup GranteeType = "DIRECTORY_GROUP"
 	GranteeTypeIam            GranteeType = "IAM"
+	GranteeTypeAttribute      GranteeType = "ATTRIBUTE"
 )
 
 // Values returns all known values for GranteeType. Note that this can be expanded
@@ -270,6 +271,7 @@ func (GranteeType) Values() []GranteeType {
 		"DIRECTORY_USER",
 		"DIRECTORY_GROUP",
 		"IAM",
+		"ATTRIBUTE",
 	}
 }
 

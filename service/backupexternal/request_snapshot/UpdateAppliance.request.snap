@@ -1,0 +1,5 @@
+PATCH /appliances/appliance/__ApplianceArn__
+
+Content-Type: application/json
+
+{"ApplianceIamRoleArn":"__ApplianceIamRoleArn__","ApplianceName":"__ApplianceName__","ApplianceOperationMode":"RUNNING","NetworkConfiguration":{"DnsServers":["__Member__","__Member__"],"DomainName":"__DomainName__","NtpServers":["__Member__","__Member__"],"SearchDomains":["__Member__","__Member__"]},"NodeFaultTolerance":1}

@@ -1,0 +1,8 @@
+{
+    "id": "5fad93e8-608a-484e-896d-f3e64204e5c3",
+    "type": "feature",
+    "description": "Add support of Onbehalf of scheduling",
+    "modules": [
+        "service/mwaaserverless"
+    ]
+}

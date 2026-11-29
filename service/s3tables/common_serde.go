@@ -166,6 +166,14 @@ func serializeNamespaceSummaryList(s smithy.ShapeSerializer, schema *smithy.Sche
 	s.CloseList()
 }
 
+func serializeRegionList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeReplicationDestinations(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ReplicationDestination) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -202,6 +210,32 @@ func serializeSchemaV2FieldList(s smithy.ShapeSerializer, schema *smithy.Schema,
 		s.WriteStruct(schema.ListMember())
 		vv.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeStorageLensConfigurationSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.StorageLensConfigurationSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeStorageLensMetricsCategoryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.StorageLensMetricsCategoryType) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeTableBucketARNList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
 	}
 	s.CloseList()
 }
@@ -384,6 +418,27 @@ func deserializeNamespaceSummaryList(d smithy.ShapeDeserializer, s *smithy.Schem
 	})
 }
 
+func deserializeRegionList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeReplicationDestinations(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ReplicationDestination) error {
 	*v = make([]types.ReplicationDestination, 0)
 	var vv types.ReplicationDestination
@@ -464,6 +519,70 @@ func deserializeSchemaV2FieldList(d smithy.ShapeDeserializer, s *smithy.Schema, 
 
 		vv = types.SchemaV2Field{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeStorageLensConfigurationSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.StorageLensConfigurationSummary) error {
+	*v = make([]types.StorageLensConfigurationSummary, 0)
+	var vv types.StorageLensConfigurationSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.StorageLensConfigurationSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.StorageLensConfigurationSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeStorageLensMetricsCategoryList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.StorageLensMetricsCategoryType) error {
+	*v = make([]types.StorageLensMetricsCategoryType, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.StorageLensMetricsCategoryType
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, types.StorageLensMetricsCategoryType(vv))
+		return nil
+	})
+}
+
+func deserializeTableBucketARNList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
 		}
 

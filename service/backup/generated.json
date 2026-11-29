@@ -16,6 +16,7 @@
         "api_op_CreateBackupVault.go",
         "api_op_CreateFramework.go",
         "api_op_CreateLegalHold.go",
+        "api_op_CreateLocalBackupVault.go",
         "api_op_CreateLogicallyAirGappedBackupVault.go",
         "api_op_CreateReportPlan.go",
         "api_op_CreateRestoreAccessBackupVault.go",

@@ -10,6 +10,11 @@ import (
 )
 
 // Deletes a specified policy.
+//
+// To restrict who can delete the Data Catalog resource policy, use a Deny
+// statement for glue:DeleteResourcePolicy in an identity-based policy or a
+// service control policy (SCP), not in the Data Catalog resource policy. This
+// prevents a resource policy from blocking its own removal.
 func (c *Client) DeleteResourcePolicy(ctx context.Context, params *DeleteResourcePolicyInput, optFns ...func(*Options)) (*DeleteResourcePolicyOutput, error) {
 	if params == nil {
 		params = &DeleteResourcePolicyInput{}

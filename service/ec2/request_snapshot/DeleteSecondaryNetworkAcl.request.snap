@@ -1,0 +1,5 @@
+POST /
+
+Content-Type: application/x-www-form-urlencoded
+
+Action=DeleteSecondaryNetworkAcl&ClientToken=__ClientToken__&DryRun=true&SecondaryNetworkAclId=__SecondaryNetworkAclId__&Version=2016-11-15

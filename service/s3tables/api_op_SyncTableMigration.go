@@ -15,14 +15,17 @@ import (
 // asynchronously: this operation returns the migration ID of the sync and its
 // initial state, and you track progress with GetTableMigration .
 //
-// A sync uses the source, destination and data migration settings of the table's
+// A sync uses the source, destination, and data migration settings of the table's
 // migration, and plans the work and writes its reports in the same way as
-// StartTableMigration . You can sync after a start or sync that succeeded, failed
+// StartTableMigration . You can sync after a start or sync that succeeded, failed,
 // or was cancelled, if an earlier start or sync of the table has a valid plan (
 // hasValidPlan ). You can't sync a table while a start or sync is in progress for
-// it, and you can sync a table until you call CompleteTableMigration for it. If a
-// source object that an earlier migration migrated has since been overwritten, the
-// sync fails.
+// it, and you can sync a table until you call CompleteTableMigration for it.
+//
+// If you overwrite a source object after an earlier migration migrated it, the
+// sync fails. If no earlier start or sync of the table has a valid plan, you can't
+// sync the table. To migrate it again, delete the destination table and start a
+// new migration.
 //
 // Permissions
 //
@@ -31,7 +34,8 @@ import (
 //
 //   - You must have the iam:PassRole permission on the role that you specify in
 //     roleARN , with a condition that allows passing it to
-//     migration.s3tables.amazonaws.com . The associated resource is the table.
+//     migration.s3tables.amazonaws.com . Set the iam:AssociatedResourceArn condition
+//     key to the table ARN.
 func (c *Client) SyncTableMigration(ctx context.Context, params *SyncTableMigrationInput, optFns ...func(*Options)) (*SyncTableMigrationOutput, error) {
 	if params == nil {
 		params = &SyncTableMigrationInput{}
@@ -74,10 +78,13 @@ type SyncTableMigrationInput struct {
 	TableARN *string
 
 	// Specifies whether the sync waits in the pendingReview state, so that you can
-	// review the compatibility reports before it migrates any data. If true , the
-	// migration continues when you call UpdateTableMigration with requestedState set
-	// to queued . If you don't continue or cancel the migration within 30 days, the
-	// migration fails. The default is false .
+	// review the compatibility reports before it migrates any data. Valid values:
+	//
+	//   - true - The sync waits in pendingReview until you call UpdateTableMigration
+	//   with requestedState set to queued . If you don't continue or cancel the sync
+	//   within 30 days, the sync fails with internalError .
+	//
+	//   - false - The sync continues without waiting for review. This is the default.
 	ReviewMigrationPlan bool
 
 	noSmithyDocumentSerde

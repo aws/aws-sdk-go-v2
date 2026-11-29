@@ -14,6 +14,8 @@ type AccessDeniedException struct {
 
 	ErrorCodeOverride *string
 
+	ErrorCode_ *string
+
 	noSmithyDocumentSerde
 }
 
@@ -40,6 +42,9 @@ func (v *AccessDeniedException) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *AccessDeniedException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ErrorCode_ != nil {
+		s.WriteString(schemas.AccessDeniedException_errorCode, *v.ErrorCode_)
+	}
 	if v.Message != nil {
 		s.WriteString(schemas.AccessDeniedException_message, *v.Message)
 	}
@@ -47,6 +52,9 @@ func (v *AccessDeniedException) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *AccessDeniedException) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AccessDeniedException, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.AccessDeniedException_errorCode:
+			v.ErrorCode_ = new(string)
+			return d.ReadString(schemas.AccessDeniedException_errorCode, v.ErrorCode_)
 		case schemas.AccessDeniedException_message:
 			v.Message = new(string)
 			return d.ReadString(schemas.AccessDeniedException_message, v.Message)

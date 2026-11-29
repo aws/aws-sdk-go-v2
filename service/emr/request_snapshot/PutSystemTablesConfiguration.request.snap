@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: ElasticMapReduce.PutSystemTablesConfiguration
+
+{"Platforms":[{"EncryptionConfiguration":{"KmsKeyArn":"__KmsKeyArn__"},"Platform":"EMR_EC2","SystemTables":{"Mode":"ALL"}},{"EncryptionConfiguration":{"KmsKeyArn":"__KmsKeyArn__"},"Platform":"EMR_EC2","SystemTables":{"Mode":"ALL"}}]}

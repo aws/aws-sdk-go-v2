@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: AppConfig.GetConfiguration
+
+{"content":"YmxvYg==","contentType":"__ContentType__","revision":"__Revision__","versionLabel":"__VersionLabel__"}

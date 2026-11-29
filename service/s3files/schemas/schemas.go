@@ -22,6 +22,13 @@ var CreateFileSystem = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/file-systems",
 	Code: 201})
 
+var CreateMountSession = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3files",
+	Name:      "CreateMountSession",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/file-systems/{fileSystemId}/mount-sessions",
+	Code: 200})
+
 var CreateMountTarget = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3files",
 	Name:      "CreateMountTarget",
@@ -408,6 +415,28 @@ var ListMountTargetsDescription_subnetId *smithy.Schema
 
 var ListMountTargetsDescription_vpcId *smithy.Schema
 
+var MountSessionEndpoint = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3files",
+	Name:      "MountSessionEndpoint",
+}, smithy.ShapeTypeStructure, 6)
+var MountSessionEndpoint_availabilityZoneId *smithy.Schema
+
+var MountSessionEndpoint_ipv4Address *smithy.Schema
+
+var MountSessionEndpoint_ipv6Address *smithy.Schema
+
+var MountSessionEndpoint_port *smithy.Schema
+
+var MountSessionEndpoint_mountToken *smithy.Schema
+
+var MountSessionEndpoint_issuedAt *smithy.Schema
+
+var _MountSessionEndpoints = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3files",
+	Name:      "MountSessionEndpoints",
+}, smithy.ShapeTypeList, 1)
+var _MountSessionEndpoints_member *smithy.Schema
+
 var _MountTargetId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3files",
 	Name:      "MountTargetId",
@@ -419,10 +448,23 @@ var _MountTargets = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _MountTargets_member *smithy.Schema
 
+var _MountToken = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3files",
+	Name:      "MountToken",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
 var _NetworkInterfaceId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3files",
 	Name:      "NetworkInterfaceId",
 }, smithy.ShapeTypeString, 0)
+
+var NetworkOrigin = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3files",
+	Name:      "NetworkOrigin",
+}, smithy.ShapeTypeEnum, 2)
+var NetworkOrigin_AWS_NETWORK *smithy.Schema
+
+var NetworkOrigin_EXTERNAL_NETWORK *smithy.Schema
 
 var _OwnerGid = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3files",
@@ -660,6 +702,26 @@ var CreateFileSystemResponse_ownerId *smithy.Schema
 var CreateFileSystemResponse_tags *smithy.Schema
 
 var CreateFileSystemResponse_name *smithy.Schema
+
+var CreateMountSessionRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3files",
+	Name:      "CreateMountSessionRequest",
+}, smithy.ShapeTypeStructure, 3)
+var CreateMountSessionRequest_fileSystemId *smithy.Schema
+
+var CreateMountSessionRequest_preferredAvailabilityZoneId *smithy.Schema
+
+var CreateMountSessionRequest_networkOrigin *smithy.Schema
+
+var CreateMountSessionResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.s3files",
+	Name:      "CreateMountSessionResponse",
+}, smithy.ShapeTypeStructure, 3)
+var CreateMountSessionResponse_fileSystemId *smithy.Schema
+
+var CreateMountSessionResponse_preferredAvailabilityZoneId *smithy.Schema
+
+var CreateMountSessionResponse_endpoints *smithy.Schema
 
 var CreateMountTargetRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.s3files",
@@ -1146,7 +1208,25 @@ func init() {
 
 	ListMountTargetsDescription_vpcId = ListMountTargetsDescription.AddMember("vpcId", _VpcId)
 
+	MountSessionEndpoint_availabilityZoneId = MountSessionEndpoint.AddMember("availabilityZoneId", _AvailabilityZoneId)
+
+	MountSessionEndpoint_ipv4Address = MountSessionEndpoint.AddMember("ipv4Address", _Ipv4Address)
+
+	MountSessionEndpoint_ipv6Address = MountSessionEndpoint.AddMember("ipv6Address", _Ipv6Address)
+
+	MountSessionEndpoint_port = MountSessionEndpoint.AddMember("port", smithyprelude.Integer)
+
+	MountSessionEndpoint_mountToken = MountSessionEndpoint.AddMember("mountToken", _MountToken)
+
+	MountSessionEndpoint_issuedAt = MountSessionEndpoint.AddMember("issuedAt", smithyprelude.Timestamp)
+
+	_MountSessionEndpoints_member = _MountSessionEndpoints.AddMember("member", MountSessionEndpoint)
+
 	_MountTargets_member = _MountTargets.AddMember("member", ListMountTargetsDescription)
+
+	NetworkOrigin_AWS_NETWORK = NetworkOrigin.AddMember("AWS_NETWORK", smithyprelude.Unit)
+
+	NetworkOrigin_EXTERNAL_NETWORK = NetworkOrigin.AddMember("EXTERNAL_NETWORK", smithyprelude.Unit)
 
 	ResourceNotFoundException_errorCode = ResourceNotFoundException.AddMember("errorCode", _ErrorCode)
 
@@ -1243,6 +1323,18 @@ func init() {
 	CreateFileSystemResponse_tags = CreateFileSystemResponse.AddMember("tags", _TagList)
 
 	CreateFileSystemResponse_name = CreateFileSystemResponse.AddMember("name", _TagValue)
+
+	CreateMountSessionRequest_fileSystemId = CreateMountSessionRequest.AddMember("fileSystemId", _FileSystemId, &smithytraits.HTTPLabel{})
+
+	CreateMountSessionRequest_preferredAvailabilityZoneId = CreateMountSessionRequest.AddMember("preferredAvailabilityZoneId", _AvailabilityZoneId)
+
+	CreateMountSessionRequest_networkOrigin = CreateMountSessionRequest.AddMember("networkOrigin", NetworkOrigin)
+
+	CreateMountSessionResponse_fileSystemId = CreateMountSessionResponse.AddMember("fileSystemId", _FileSystemId)
+
+	CreateMountSessionResponse_preferredAvailabilityZoneId = CreateMountSessionResponse.AddMember("preferredAvailabilityZoneId", _AvailabilityZoneId)
+
+	CreateMountSessionResponse_endpoints = CreateMountSessionResponse.AddMember("endpoints", _MountSessionEndpoints)
 
 	CreateMountTargetRequest_fileSystemId = CreateMountTargetRequest.AddMember("fileSystemId", _FileSystemId)
 

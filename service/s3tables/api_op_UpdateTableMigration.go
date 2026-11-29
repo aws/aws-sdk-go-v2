@@ -14,12 +14,17 @@ import (
 // migrationId or by the tableARN of its destination table.
 //
 // Set requestedState to queued to continue a migration in the pendingReview
-// state; the migration moves to queued or migrating . Set it to cancelled to
-// cancel a migration in the new , planning , pendingReview , queued or migrating
-// state; the migration moves to cancelling , finishes the work in progress, and
+// state. The migration then moves to queued or migrating . Set it to cancelled to
+// cancel a migration that's new , planning , pendingReview , queued , or migrating
+// . A migration in the new state moves directly to cancelled . From the other
+// states, the migration moves to cancelling and finishes the work in progress. It
 // then ends in the cancelled state, or in the failed state if any objects failed
 // to migrate. Data that the migration already committed stays in the destination
 // table.
+//
+// If you request queued for a migration that's already queued or migrating , the
+// request fails with a ConflictException . From any other state except
+// pendingReview , it fails with a BadRequestException .
 //
 // Permissions
 //   - You must have the s3tables:UpdateTableMigration permission to use this
@@ -43,7 +48,7 @@ type UpdateTableMigrationInput struct {
 
 	// The state to move the migration to: queued to continue a migration in the
 	// pendingReview state, or cancelled to cancel a migration in the new , planning ,
-	// pendingReview , queued or migrating state.
+	// pendingReview , queued , or migrating state.
 	//
 	// This member is required.
 	RequestedState types.MigrationRequestedState

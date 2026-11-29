@@ -2,4 +2,4 @@
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: AWSGlue.GetDataCatalogExportConfiguration
 
-{"Assets":{"S3TablesExport":"ENABLED","S3TablesExportState":{"Status":"ENABLING"}},"CreatedAt":946684800,"S3TablesConfiguration":{"EncryptionConfiguration":{"KmsKeyArn":"__KmsKeyArn__","SseAlgorithm":"__SseAlgorithm__"},"TableBucketArn":"__TableBucketArn__"},"UpdatedAt":946684800}
+{"Assets":{"S3TablesExport":"ENABLED","S3TablesExportState":{"Status":"ENABLING"}},"CreatedAt":946684800,"DataQuality":{"S3TablesExport":"ENABLED","S3TablesExportState":{"Status":"ENABLING"}},"Lineage":{"S3TablesExport":"ENABLED","S3TablesExportState":{"Status":"ENABLING"}},"S3TablesConfiguration":{"EncryptionConfiguration":{"KmsKeyArn":"__KmsKeyArn__","SseAlgorithm":"__SseAlgorithm__"},"TableBucketArn":"__TableBucketArn__"},"UpdatedAt":946684800}

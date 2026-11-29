@@ -981,6 +981,180 @@ func (SiteState) Values() []SiteState {
 	}
 }
 
+type SseConnectPartnerLinkStatus string
+
+// Enum values for SseConnectPartnerLinkStatus
+const (
+	SseConnectPartnerLinkStatusPending   SseConnectPartnerLinkStatus = "PENDING"
+	SseConnectPartnerLinkStatusLinked    SseConnectPartnerLinkStatus = "LINKED"
+	SseConnectPartnerLinkStatusNotLinked SseConnectPartnerLinkStatus = "NOT_LINKED"
+)
+
+// Values returns all known values for SseConnectPartnerLinkStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SseConnectPartnerLinkStatus) Values() []SseConnectPartnerLinkStatus {
+	return []SseConnectPartnerLinkStatus{
+		"PENDING",
+		"LINKED",
+		"NOT_LINKED",
+	}
+}
+
+type SseConnectPeerHealthStatus string
+
+// Enum values for SseConnectPeerHealthStatus
+const (
+	SseConnectPeerHealthStatusHealthy   SseConnectPeerHealthStatus = "HEALTHY"
+	SseConnectPeerHealthStatusUnhealthy SseConnectPeerHealthStatus = "UNHEALTHY"
+)
+
+// Values returns all known values for SseConnectPeerHealthStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SseConnectPeerHealthStatus) Values() []SseConnectPeerHealthStatus {
+	return []SseConnectPeerHealthStatus{
+		"HEALTHY",
+		"UNHEALTHY",
+	}
+}
+
+type SseConnectRouteSource string
+
+// Enum values for SseConnectRouteSource
+const (
+	SseConnectRouteSourceSse             SseConnectRouteSource = "SSE"
+	SseConnectRouteSourceAttachedNetwork SseConnectRouteSource = "ATTACHED_NETWORK"
+)
+
+// Values returns all known values for SseConnectRouteSource. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SseConnectRouteSource) Values() []SseConnectRouteSource {
+	return []SseConnectRouteSource{
+		"SSE",
+		"ATTACHED_NETWORK",
+	}
+}
+
+type SseConnectState string
+
+// Enum values for SseConnectState
+const (
+	SseConnectStateCreating  SseConnectState = "CREATING"
+	SseConnectStateAvailable SseConnectState = "AVAILABLE"
+	SseConnectStateUpdating  SseConnectState = "UPDATING"
+	SseConnectStateFailed    SseConnectState = "FAILED"
+	SseConnectStateDeleting  SseConnectState = "DELETING"
+	SseConnectStateDeleted   SseConnectState = "DELETED"
+)
+
+// Values returns all known values for SseConnectState. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SseConnectState) Values() []SseConnectState {
+	return []SseConnectState{
+		"CREATING",
+		"AVAILABLE",
+		"UPDATING",
+		"FAILED",
+		"DELETING",
+		"DELETED",
+	}
+}
+
+type SseConnectTransitGatewayAttachmentState string
+
+// Enum values for SseConnectTransitGatewayAttachmentState
+const (
+	SseConnectTransitGatewayAttachmentStateCreating                    SseConnectTransitGatewayAttachmentState = "CREATING"
+	SseConnectTransitGatewayAttachmentStatePendingAttachmentAcceptance SseConnectTransitGatewayAttachmentState = "PENDING_ATTACHMENT_ACCEPTANCE"
+	SseConnectTransitGatewayAttachmentStateAvailable                   SseConnectTransitGatewayAttachmentState = "AVAILABLE"
+	SseConnectTransitGatewayAttachmentStateUpdating                    SseConnectTransitGatewayAttachmentState = "UPDATING"
+	SseConnectTransitGatewayAttachmentStateFailed                      SseConnectTransitGatewayAttachmentState = "FAILED"
+	SseConnectTransitGatewayAttachmentStateRejected                    SseConnectTransitGatewayAttachmentState = "REJECTED"
+	SseConnectTransitGatewayAttachmentStateDeleting                    SseConnectTransitGatewayAttachmentState = "DELETING"
+	SseConnectTransitGatewayAttachmentStateDeleted                     SseConnectTransitGatewayAttachmentState = "DELETED"
+)
+
+// Values returns all known values for SseConnectTransitGatewayAttachmentState.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SseConnectTransitGatewayAttachmentState) Values() []SseConnectTransitGatewayAttachmentState {
+	return []SseConnectTransitGatewayAttachmentState{
+		"CREATING",
+		"PENDING_ATTACHMENT_ACCEPTANCE",
+		"AVAILABLE",
+		"UPDATING",
+		"FAILED",
+		"REJECTED",
+		"DELETING",
+		"DELETED",
+	}
+}
+
+type SseConnectTransitGatewayAttachmentStateReasonCode string
+
+// Enum values for SseConnectTransitGatewayAttachmentStateReasonCode
+const (
+	SseConnectTransitGatewayAttachmentStateReasonCodeTransitGatewayOwnerRejected SseConnectTransitGatewayAttachmentStateReasonCode = "TRANSIT_GATEWAY_OWNER_REJECTED"
+)
+
+// Values returns all known values for
+// SseConnectTransitGatewayAttachmentStateReasonCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SseConnectTransitGatewayAttachmentStateReasonCode) Values() []SseConnectTransitGatewayAttachmentStateReasonCode {
+	return []SseConnectTransitGatewayAttachmentStateReasonCode{
+		"TRANSIT_GATEWAY_OWNER_REJECTED",
+	}
+}
+
+type SseLicenseModel string
+
+// Enum values for SseLicenseModel
+const (
+	SseLicenseModelBringYourOwnLicense SseLicenseModel = "BRING_YOUR_OWN_LICENSE"
+	SseLicenseModelAwsMarketplace      SseLicenseModel = "AWS_MARKETPLACE"
+)
+
+// Values returns all known values for SseLicenseModel. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SseLicenseModel) Values() []SseLicenseModel {
+	return []SseLicenseModel{
+		"BRING_YOUR_OWN_LICENSE",
+		"AWS_MARKETPLACE",
+	}
+}
+
+type SseRouteType string
+
+// Enum values for SseRouteType
+const (
+	SseRouteTypeSnat    SseRouteType = "SNAT"
+	SseRouteTypeDefault SseRouteType = "DEFAULT"
+)
+
+// Values returns all known values for SseRouteType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SseRouteType) Values() []SseRouteType {
+	return []SseRouteType{
+		"SNAT",
+		"DEFAULT",
+	}
+}
+
 type TransitGatewayConnectPeerAssociationState string
 
 // Enum values for TransitGatewayConnectPeerAssociationState

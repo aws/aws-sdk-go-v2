@@ -62,6 +62,30 @@ func testSnapshot(stack *middleware.Stack, operation string) error {
 	}
 	return snapshotOK{}
 }
+func TestCheckSnapshot_BatchGetOmniSloReport(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetOmniSloReport(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetOmniSloReport")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CompleteExperimentRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CompleteExperimentRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CompleteExperimentRun")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateAccessGrant(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateAccessGrant(context.Background(), nil, func(o *Options) {
@@ -134,11 +158,35 @@ func TestCheckSnapshot_CreateDomainForOrganization(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateExperiment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateExperiment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateExperiment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateIntegration(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateIntegration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CreateIntegration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateLookup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateLookup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateLookup")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -158,11 +206,35 @@ func TestCheckSnapshot_CreateOmniDashboard(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateOmniSlo(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateOmniSlo(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateOmniSlo")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateOneTimeDeepLinkCode(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateOneTimeDeepLinkCode(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CreateOneTimeDeepLinkCode")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateProvisioningRolesForOrganization(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateProvisioningRolesForOrganization(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateProvisioningRolesForOrganization")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -266,6 +338,30 @@ func TestCheckSnapshot_DeleteDomainForOrganization(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteExperiment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteExperiment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteExperiment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteExperimentRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteExperimentRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteExperimentRun")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteIntegration(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteIntegration(context.Background(), nil, func(o *Options) {
@@ -278,11 +374,35 @@ func TestCheckSnapshot_DeleteIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteLookup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteLookup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteLookup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteOmniDashboard(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteOmniDashboard(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteOmniDashboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteOmniSlo(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteOmniSlo(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteOmniSlo")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -398,6 +518,30 @@ func TestCheckSnapshot_GetDomainForOrganization(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetExperiment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetExperiment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetExperiment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetExperimentRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetExperimentRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetExperimentRun")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetIntegration(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetIntegration(context.Background(), nil, func(o *Options) {
@@ -422,11 +566,47 @@ func TestCheckSnapshot_GetIntelligenceConfiguration(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetLookup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetLookup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetLookup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetLookupData(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetLookupData(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetLookupData")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetOmniDashboard(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetOmniDashboard(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetOmniDashboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetOmniSlo(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetOmniSlo(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetOmniSlo")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -530,6 +710,18 @@ func TestCheckSnapshot_ListAlerts(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListAnomalies(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAnomalies(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListAnomalies")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListDomainAccessGrantsForOrganization(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListDomainAccessGrantsForOrganization(context.Background(), nil, func(o *Options) {
@@ -554,6 +746,30 @@ func TestCheckSnapshot_ListDomains(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListExperimentRuns(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListExperimentRuns(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListExperimentRuns")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListExperiments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListExperiments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListExperiments")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListIntegrations(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListIntegrations(context.Background(), nil, func(o *Options) {
@@ -566,11 +782,47 @@ func TestCheckSnapshot_ListIntegrations(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListLookups(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListLookups(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListLookups")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListObservations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListObservations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListObservations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListOmniDashboards(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListOmniDashboards(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListOmniDashboards")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListOmniSlos(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListOmniSlos(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListOmniSlos")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -638,6 +890,18 @@ func TestCheckSnapshot_ListViews(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_PutExperimentRunResults(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutExperimentRunResults(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutExperimentRunResults")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PutIntelligenceConfiguration(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutIntelligenceConfiguration(context.Background(), nil, func(o *Options) {
@@ -655,6 +919,18 @@ func TestCheckSnapshot_SearchPrincipals(t *testing.T) {
 	_, err := svc.SearchPrincipals(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "SearchPrincipals")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_StartExperimentRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartExperimentRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StartExperimentRun")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -686,6 +962,18 @@ func TestCheckSnapshot_StartTelemetryQuerySession(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_StopExperimentRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StopExperimentRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "StopExperimentRun")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_StopTelemetryQuery(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StopTelemetryQuery(context.Background(), nil, func(o *Options) {
@@ -703,6 +991,18 @@ func TestCheckSnapshot_StopTelemetryQuerySession(t *testing.T) {
 	_, err := svc.StopTelemetryQuerySession(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "StopTelemetryQuerySession")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_SubmitFeedback(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SubmitFeedback(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "SubmitFeedback")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -758,6 +1058,18 @@ func TestCheckSnapshot_UpdateDomainForOrganization(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateExperiment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateExperiment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateExperiment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateIntegration(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateIntegration(context.Background(), nil, func(o *Options) {
@@ -770,11 +1082,35 @@ func TestCheckSnapshot_UpdateIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateLookup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateLookup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateLookup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateOmniDashboard(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateOmniDashboard(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateOmniDashboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateOmniSlo(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateOmniSlo(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateOmniSlo")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -805,6 +1141,30 @@ func TestCheckSnapshot_UpdateView(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+func TestUpdateSnapshot_BatchGetOmniSloReport(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetOmniSloReport(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetOmniSloReport")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CompleteExperimentRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CompleteExperimentRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CompleteExperimentRun")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateAccessGrant(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateAccessGrant(context.Background(), nil, func(o *Options) {
@@ -877,11 +1237,35 @@ func TestUpdateSnapshot_CreateDomainForOrganization(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateExperiment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateExperiment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateExperiment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateIntegration(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateIntegration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateIntegration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateLookup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateLookup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateLookup")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -901,11 +1285,35 @@ func TestUpdateSnapshot_CreateOmniDashboard(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateOmniSlo(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateOmniSlo(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateOmniSlo")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateOneTimeDeepLinkCode(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateOneTimeDeepLinkCode(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateOneTimeDeepLinkCode")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateProvisioningRolesForOrganization(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateProvisioningRolesForOrganization(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateProvisioningRolesForOrganization")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1009,6 +1417,30 @@ func TestUpdateSnapshot_DeleteDomainForOrganization(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteExperiment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteExperiment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteExperiment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteExperimentRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteExperimentRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteExperimentRun")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteIntegration(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteIntegration(context.Background(), nil, func(o *Options) {
@@ -1021,11 +1453,35 @@ func TestUpdateSnapshot_DeleteIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteLookup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteLookup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteLookup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteOmniDashboard(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteOmniDashboard(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteOmniDashboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteOmniSlo(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteOmniSlo(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteOmniSlo")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1141,6 +1597,30 @@ func TestUpdateSnapshot_GetDomainForOrganization(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetExperiment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetExperiment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetExperiment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetExperimentRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetExperimentRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetExperimentRun")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetIntegration(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetIntegration(context.Background(), nil, func(o *Options) {
@@ -1165,11 +1645,47 @@ func TestUpdateSnapshot_GetIntelligenceConfiguration(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetLookup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetLookup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetLookup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetLookupData(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetLookupData(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetLookupData")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetOmniDashboard(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetOmniDashboard(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetOmniDashboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetOmniSlo(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetOmniSlo(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetOmniSlo")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1273,6 +1789,18 @@ func TestUpdateSnapshot_ListAlerts(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListAnomalies(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListAnomalies(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListAnomalies")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListDomainAccessGrantsForOrganization(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListDomainAccessGrantsForOrganization(context.Background(), nil, func(o *Options) {
@@ -1297,6 +1825,30 @@ func TestUpdateSnapshot_ListDomains(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListExperimentRuns(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListExperimentRuns(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListExperimentRuns")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListExperiments(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListExperiments(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListExperiments")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListIntegrations(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListIntegrations(context.Background(), nil, func(o *Options) {
@@ -1309,11 +1861,47 @@ func TestUpdateSnapshot_ListIntegrations(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListLookups(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListLookups(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListLookups")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListObservations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListObservations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListObservations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListOmniDashboards(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListOmniDashboards(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListOmniDashboards")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListOmniSlos(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListOmniSlos(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListOmniSlos")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1381,6 +1969,18 @@ func TestUpdateSnapshot_ListViews(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_PutExperimentRunResults(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutExperimentRunResults(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutExperimentRunResults")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_PutIntelligenceConfiguration(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutIntelligenceConfiguration(context.Background(), nil, func(o *Options) {
@@ -1398,6 +1998,18 @@ func TestUpdateSnapshot_SearchPrincipals(t *testing.T) {
 	_, err := svc.SearchPrincipals(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "SearchPrincipals")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_StartExperimentRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StartExperimentRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StartExperimentRun")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1429,6 +2041,18 @@ func TestUpdateSnapshot_StartTelemetryQuerySession(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_StopExperimentRun(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.StopExperimentRun(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "StopExperimentRun")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_StopTelemetryQuery(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.StopTelemetryQuery(context.Background(), nil, func(o *Options) {
@@ -1446,6 +2070,18 @@ func TestUpdateSnapshot_StopTelemetryQuerySession(t *testing.T) {
 	_, err := svc.StopTelemetryQuerySession(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "StopTelemetryQuerySession")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_SubmitFeedback(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.SubmitFeedback(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "SubmitFeedback")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1501,6 +2137,18 @@ func TestUpdateSnapshot_UpdateDomainForOrganization(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_UpdateExperiment(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateExperiment(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateExperiment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_UpdateIntegration(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateIntegration(context.Background(), nil, func(o *Options) {
@@ -1513,11 +2161,35 @@ func TestUpdateSnapshot_UpdateIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_UpdateLookup(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateLookup(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateLookup")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_UpdateOmniDashboard(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateOmniDashboard(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateOmniDashboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateOmniSlo(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateOmniSlo(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateOmniSlo")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

@@ -1382,6 +1382,18 @@ func TestCheckSnapshot_GetCatalog(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetCatalogDiscovery(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetCatalogDiscovery(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetCatalogDiscovery")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetCatalogImportStatus(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetCatalogImportStatus(context.Background(), nil, func(o *Options) {
@@ -1910,6 +1922,18 @@ func TestCheckSnapshot_GetJobUpgradeAnalysis(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetLineageNode(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetLineageNode(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetLineageNode")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetMapping(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetMapping(context.Background(), nil, func(o *Options) {
@@ -2191,6 +2215,18 @@ func TestCheckSnapshot_GetSystemLogsForSession(t *testing.T) {
 	_, err := svc.GetSystemLogsForSession(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetSystemLogsForSession")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetSystemTable(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSystemTable(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSystemTable")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2858,6 +2894,18 @@ func TestCheckSnapshot_ModifyIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_PostLineageEvent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PostLineageEvent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PostLineageEvent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PublishDataQualityResultV2(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PublishDataQualityResultV2(context.Background(), nil, func(o *Options) {
@@ -2887,6 +2935,18 @@ func TestCheckSnapshot_PutAttachment(t *testing.T) {
 	_, err := svc.PutAttachment(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "PutAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutCatalogDiscovery(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutCatalogDiscovery(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutCatalogDiscovery")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -3727,6 +3787,18 @@ func TestCheckSnapshot_UpdateSourceControlFromJob(t *testing.T) {
 	_, err := svc.UpdateSourceControlFromJob(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateSourceControlFromJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateSystemTable(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateSystemTable(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateSystemTable")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -5125,6 +5197,18 @@ func TestUpdateSnapshot_GetCatalog(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetCatalogDiscovery(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetCatalogDiscovery(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetCatalogDiscovery")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetCatalogImportStatus(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetCatalogImportStatus(context.Background(), nil, func(o *Options) {
@@ -5653,6 +5737,18 @@ func TestUpdateSnapshot_GetJobUpgradeAnalysis(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetLineageNode(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetLineageNode(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetLineageNode")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetMapping(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetMapping(context.Background(), nil, func(o *Options) {
@@ -5934,6 +6030,18 @@ func TestUpdateSnapshot_GetSystemLogsForSession(t *testing.T) {
 	_, err := svc.GetSystemLogsForSession(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetSystemLogsForSession")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetSystemTable(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSystemTable(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSystemTable")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -6601,6 +6709,18 @@ func TestUpdateSnapshot_ModifyIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_PostLineageEvent(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PostLineageEvent(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PostLineageEvent")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_PublishDataQualityResultV2(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PublishDataQualityResultV2(context.Background(), nil, func(o *Options) {
@@ -6630,6 +6750,18 @@ func TestUpdateSnapshot_PutAttachment(t *testing.T) {
 	_, err := svc.PutAttachment(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "PutAttachment")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutCatalogDiscovery(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutCatalogDiscovery(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutCatalogDiscovery")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -7470,6 +7602,18 @@ func TestUpdateSnapshot_UpdateSourceControlFromJob(t *testing.T) {
 	_, err := svc.UpdateSourceControlFromJob(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateSourceControlFromJob")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateSystemTable(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateSystemTable(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateSystemTable")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

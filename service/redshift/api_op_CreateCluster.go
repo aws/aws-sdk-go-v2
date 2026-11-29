@@ -297,6 +297,9 @@ type CreateClusterInput struct {
 	// [Quotas and limits]: https://docs.aws.amazon.com/redshift/latest/mgmt/amazon-redshift-limits.html
 	IamRoles []string
 
+	// The identity configuration for the cluster.
+	IdentityConfiguration *types.IdentityConfiguration
+
 	// The IP address types that the cluster supports. Possible values are ipv4 and
 	// dualstack .
 	IpAddressType *string
@@ -499,6 +502,11 @@ func (v *CreateClusterInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.IamRoles != nil {
 		serializeIamRoleArnList(s, schemas.CreateClusterMessage_IamRoles, v.IamRoles)
+	}
+	if v.IdentityConfiguration != nil {
+		s.WriteStruct(schemas.CreateClusterMessage_IdentityConfiguration)
+		v.IdentityConfiguration.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.IpAddressType != nil {
 		s.WriteString(schemas.CreateClusterMessage_IpAddressType, *v.IpAddressType)

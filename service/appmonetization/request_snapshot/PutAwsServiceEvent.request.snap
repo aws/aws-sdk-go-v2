@@ -1,0 +1,5 @@
+POST /apps/__AppId__/service-events?scope=sandbox
+
+Content-Type: application/json
+
+{"awsRegion":"__AwsRegion__","clientToken":"__ClientToken__","operation":"__Operation__","properties":{"key0":"__Value__"},"quantity":"__Quantity__","service":"__Service__","timestamp":946684800,"userId":"__UserId__"}
