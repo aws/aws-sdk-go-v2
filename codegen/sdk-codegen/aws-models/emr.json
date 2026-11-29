@@ -29,6 +29,26 @@
         ]
     },
     "shapes": {
+        "com.amazonaws.emr#AccessDeniedException": {
+            "type": "structure",
+            "members": {
+                "Message": {
+                    "target": "com.amazonaws.emr#ErrorMessage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The message associated with the exception.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "AccessDeniedException",
+                    "httpResponseCode": 403
+                },
+                "smithy.api#documentation": "<p>You do not have sufficient permissions to perform this operation.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 403
+            }
+        },
         "com.amazonaws.emr#ActionOnFailure": {
             "type": "enum",
             "members": {
@@ -1561,6 +1581,26 @@
                 "target": "com.amazonaws.emr#Configuration"
             }
         },
+        "com.amazonaws.emr#ConflictException": {
+            "type": "structure",
+            "members": {
+                "Message": {
+                    "target": "com.amazonaws.emr#ErrorMessage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The message associated with the exception.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "ConflictException",
+                    "httpResponseCode": 409
+                },
+                "smithy.api#documentation": "<p>The request conflicts with the current state of the resource.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 409
+            }
+        },
         "com.amazonaws.emr#CreatePersistentAppUI": {
             "type": "operation",
             "input": {
@@ -2985,6 +3025,9 @@
                     "target": "com.amazonaws.emr#GetStudioSessionMapping"
                 },
                 {
+                    "target": "com.amazonaws.emr#GetSystemTablesConfiguration"
+                },
+                {
                     "target": "com.amazonaws.emr#ListBootstrapActions"
                 },
                 {
@@ -3043,6 +3086,9 @@
                 },
                 {
                     "target": "com.amazonaws.emr#PutManagedScalingPolicy"
+                },
+                {
+                    "target": "com.amazonaws.emr#PutSystemTablesConfiguration"
                 },
                 {
                     "target": "com.amazonaws.emr#RemoveAutoScalingPolicy"
@@ -5010,6 +5056,64 @@
                 }
             },
             "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.emr#GetSystemTablesConfiguration": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.emr#GetSystemTablesConfigurationInput"
+            },
+            "output": {
+                "target": "com.amazonaws.emr#GetSystemTablesConfigurationOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.emr#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.emr#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.emr#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.emr#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the system tables configuration of your account in the current Region. For each Amazon EMR platform, the response shows which system tables are enabled, how they are encrypted, and the status of each table. You can request a single platform.</p>"
+            }
+        },
+        "com.amazonaws.emr#GetSystemTablesConfigurationInput": {
+            "type": "structure",
+            "members": {
+                "Platform": {
+                    "target": "com.amazonaws.emr#SystemTablesPlatform",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The platform to return. If you omit it, the response includes every platform.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Input to the <code>GetSystemTablesConfiguration</code> operation.</p>",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.emr#GetSystemTablesConfigurationOutput": {
+            "type": "structure",
+            "members": {
+                "Configurations": {
+                    "target": "com.amazonaws.emr#SystemTablesConfigurationSummaryList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The system tables configuration of every platform, or of the platform that you requested. A platform that has never been configured has a <code>Mode</code> of <code>NONE</code>, and each of its tables is <code>DISABLED</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Output of the <code>GetSystemTablesConfiguration</code> operation.</p>",
                 "smithy.api#output": {}
             }
         },
@@ -7132,6 +7236,15 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.emr#KeyValue"
+            }
+        },
+        "com.amazonaws.emr#KmsKeyArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                }
             }
         },
         "com.amazonaws.emr#ListBootstrapActions": {
@@ -9375,6 +9488,69 @@
             "type": "structure",
             "members": {},
             "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.emr#PutSystemTablesConfiguration": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.emr#PutSystemTablesConfigurationInput"
+            },
+            "output": {
+                "target": "com.amazonaws.emr#PutSystemTablesConfigurationOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.emr#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.emr#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.emr#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.emr#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.emr#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Enables or disables system tables for one or more Amazon EMR platforms in your account in the current Region. System tables store Amazon EMR operational data as Apache Iceberg tables in Amazon S3 Tables in your account. For each platform in the request, the operation replaces that platform's system tables configuration; platforms that you don't specify are unchanged. The operation isn't atomic across platforms: if it returns an error, some of the platforms in the request might already be updated. Call <code>GetSystemTablesConfiguration</code> to see the current configuration of each platform before you retry. Tables are set up asynchronously: a table that you enable reports <code>PROVISIONING</code> until it is ready. Use <code>GetSystemTablesConfiguration</code> to check its status. If the storage for your system tables is still transitioning after a recent deletion, the operation returns a <code>ConflictException</code>. Wait a few minutes and retry.</p>"
+            }
+        },
+        "com.amazonaws.emr#PutSystemTablesConfigurationInput": {
+            "type": "structure",
+            "members": {
+                "Platforms": {
+                    "target": "com.amazonaws.emr#SystemTablesConfigurationList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The system tables configuration to apply to each platform. Specify each platform at most once.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Input to the <code>PutSystemTablesConfiguration</code> operation.</p>",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.emr#PutSystemTablesConfigurationOutput": {
+            "type": "structure",
+            "members": {
+                "Configurations": {
+                    "target": "com.amazonaws.emr#SystemTablesConfigurationSummaryList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The resulting system tables configuration of every platform, including platforms that the request didn't change.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Output of the <code>PutSystemTablesConfiguration</code> operation.</p>",
                 "smithy.api#output": {}
             }
         },
@@ -11983,6 +12159,289 @@
                 "target": "com.amazonaws.emr#XmlStringMaxLen256"
             }
         },
+        "com.amazonaws.emr#SystemTable": {
+            "type": "structure",
+            "members": {
+                "TableType": {
+                    "target": "com.amazonaws.emr#SystemTableType",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The type of the system table.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.emr#SystemTableStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the system table for the platform.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "StatusReason": {
+                    "target": "com.amazonaws.emr#SystemTableStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Why the table is <code>FAILED</code>. Present only when <code>Status</code> is <code>FAILED</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A system table and its status for a platform.</p>"
+            }
+        },
+        "com.amazonaws.emr#SystemTableList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.emr#SystemTable"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.emr#SystemTableStatus": {
+            "type": "enum",
+            "members": {
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                },
+                "PROVISIONING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PROVISIONING"
+                    }
+                },
+                "ACTIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ACTIVE"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The status of a system table for a platform: <code>DISABLED</code> (the platform doesn't have the table enabled), <code>PROVISIONING</code> (the table is being set up), <code>ACTIVE</code> (the table is ready), or <code>FAILED</code> (the table couldn't be set up; see <code>StatusReason</code>).</p>"
+            }
+        },
+        "com.amazonaws.emr#SystemTableStatusReason": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1024
+                }
+            }
+        },
+        "com.amazonaws.emr#SystemTableType": {
+            "type": "enum",
+            "members": {
+                "JOB_RUNS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "JOB_RUNS"
+                    }
+                },
+                "JOB_LIFECYCLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "JOB_LIFECYCLE"
+                    }
+                },
+                "SESSIONS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SESSIONS"
+                    }
+                },
+                "SESSION_LIFECYCLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SESSION_LIFECYCLE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The type of a system table: <code>JOB_RUNS</code> (job run history), <code>JOB_LIFECYCLE</code> (job run state changes), <code>SESSIONS</code> (session history), or <code>SESSION_LIFECYCLE</code> (session state changes).</p>"
+            }
+        },
+        "com.amazonaws.emr#SystemTablesConfiguration": {
+            "type": "structure",
+            "members": {
+                "Platform": {
+                    "target": "com.amazonaws.emr#SystemTablesPlatform",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The platform that the configuration applies to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "SystemTables": {
+                    "target": "com.amazonaws.emr#SystemTablesSelection",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The system tables to enable for the platform.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "EncryptionConfiguration": {
+                    "target": "com.amazonaws.emr#SystemTablesEncryptionConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The encryption of the system tables. Valid only when <code>Mode</code> is <code>ALL</code>. System tables are shared across platforms, so a <code>KmsKeyArn</code> that you specify for any platform applies to every platform that the request enables, and all platforms that specify a key must use the same <code>KmsKeyArn</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The system tables configuration to apply to one Amazon EMR platform.</p>"
+            }
+        },
+        "com.amazonaws.emr#SystemTablesConfigurationList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.emr#SystemTablesConfiguration"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 4
+                }
+            }
+        },
+        "com.amazonaws.emr#SystemTablesConfigurationSummary": {
+            "type": "structure",
+            "members": {
+                "Platform": {
+                    "target": "com.amazonaws.emr#SystemTablesPlatform",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The platform that the configuration applies to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "SystemTables": {
+                    "target": "com.amazonaws.emr#SystemTablesSelection",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The system tables that are enabled for the platform. <code>Mode</code> is <code>ALL</code> when the platform's tables are enabled and <code>NONE</code> otherwise.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "EncryptionConfiguration": {
+                    "target": "com.amazonaws.emr#SystemTablesEncryptionConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The encryption of the system tables. Present only when the tables are encrypted with a customer managed KMS key.</p>"
+                    }
+                },
+                "Tables": {
+                    "target": "com.amazonaws.emr#SystemTableList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of each system table type for the platform, including table types that the platform doesn't enable.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The current system tables configuration of one Amazon EMR platform, with the status of each system table.</p>"
+            }
+        },
+        "com.amazonaws.emr#SystemTablesConfigurationSummaryList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.emr#SystemTablesConfigurationSummary"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 4
+                }
+            }
+        },
+        "com.amazonaws.emr#SystemTablesEncryptionConfiguration": {
+            "type": "structure",
+            "members": {
+                "KmsKeyArn": {
+                    "target": "com.amazonaws.emr#KmsKeyArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the customer managed KMS key that encrypts the system tables. Specify the full key ARN; key aliases and key IDs are not accepted.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The encryption configuration of the system tables. If you specify a <code>KmsKeyArn</code>, the tables are encrypted with that customer managed KMS key. Otherwise, service-managed encryption is used. You can't change the encryption of tables that already exist.</p>"
+            }
+        },
+        "com.amazonaws.emr#SystemTablesMode": {
+            "type": "enum",
+            "members": {
+                "ALL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ALL"
+                    }
+                },
+                "NONE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NONE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Which system tables are enabled for a platform: <code>ALL</code> (every table type) or <code>NONE</code> (no table types).</p>"
+            }
+        },
+        "com.amazonaws.emr#SystemTablesPlatform": {
+            "type": "enum",
+            "members": {
+                "EMR_EC2": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EMR_EC2"
+                    }
+                },
+                "EMR_SERVERLESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EMR_SERVERLESS"
+                    }
+                },
+                "EMR_EKS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EMR_EKS"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An Amazon EMR platform that system tables can be enabled for: <code>EMR_EC2</code> (Amazon EMR on EC2), <code>EMR_SERVERLESS</code> (Amazon EMR Serverless), or <code>EMR_EKS</code> (Amazon EMR on EKS).</p>"
+            }
+        },
+        "com.amazonaws.emr#SystemTablesSelection": {
+            "type": "structure",
+            "members": {
+                "Mode": {
+                    "target": "com.amazonaws.emr#SystemTablesMode",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>\n            <code>ALL</code> enables every system table type and <code>NONE</code> disables every system table type.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies which system tables are enabled for a platform.</p>"
+            }
+        },
         "com.amazonaws.emr#Tag": {
             "type": "structure",
             "members": {
@@ -12119,6 +12578,26 @@
             "traits": {
                 "smithy.api#documentation": "<p>Output of the <code>TerminateSession</code> operation.</p>",
                 "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.emr#ThrottlingException": {
+            "type": "structure",
+            "members": {
+                "Message": {
+                    "target": "com.amazonaws.emr#ErrorMessage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The message associated with the exception.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "ThrottlingException",
+                    "httpResponseCode": 429
+                },
+                "smithy.api#documentation": "<p>The request was denied because of request throttling. Retry the request after a delay.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 429
             }
         },
         "com.amazonaws.emr#ThroughputVal": {
@@ -12464,6 +12943,26 @@
                     "min": 1,
                     "max": 100
                 }
+            }
+        },
+        "com.amazonaws.emr#ValidationException": {
+            "type": "structure",
+            "members": {
+                "Message": {
+                    "target": "com.amazonaws.emr#ErrorMessage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The message associated with the exception.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "aws.protocols#awsQueryError": {
+                    "code": "ValidationException",
+                    "httpResponseCode": 400
+                },
+                "smithy.api#documentation": "<p>The request failed because an input parameter is not valid.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 400
             }
         },
         "com.amazonaws.emr#VolumeSpecification": {

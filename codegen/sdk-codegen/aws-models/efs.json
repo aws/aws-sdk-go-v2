@@ -210,7 +210,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Returned if the Availability Zone that was specified for a mount target is \n            different from the Availability Zone that was specified for One Zone storage.\n            For more information, see <a href=\"https://docs.aws.amazon.com/efs/latest/ug/availability-durability.html\">Regional and One Zone storage redundancy</a>.</p>",
+                "smithy.api#documentation": "<p>Returned if the Availability Zone that was specified for the mount target is \n            different from the file system's Availability Zone.\n            For more information, see <a href=\"https://docs.aws.amazon.com/efs/latest/ug/accessing-fs\">Regional and One Zone storage redundancy</a>.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 400
             }
@@ -411,6 +411,9 @@
                     "target": "com.amazonaws.efs#InternalServerError"
                 },
                 {
+                    "target": "com.amazonaws.efs#ThrottlingException"
+                },
+                {
                     "target": "com.amazonaws.efs#ThroughputLimitExceeded"
                 },
                 {
@@ -446,13 +449,13 @@
                 "Encrypted": {
                     "target": "com.amazonaws.efs#Encrypted",
                     "traits": {
-                        "smithy.api#documentation": "<p>A Boolean value that, if true, creates an encrypted file system. When creating an\n      encrypted file system, you have the option of specifying an existing Key Management Service key (KMS key).\n      If you don't specify a KMS key, then the default KMS key for\n      Amazon EFS, <code>/aws/elasticfilesystem</code>, is used to protect the encrypted file system.\n    </p>"
+                        "smithy.api#documentation": "<p>Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS encrypts all new\n      file systems. The file system is encrypted even if you set this value to <code>false</code>. When creating a file system, you can specify an existing Key Management Service key (KMS key).\n      If you don't specify a KMS key, then the default KMS key for\n      Amazon EFS, <code>/aws/elasticfilesystem</code>, protects the file system.\n    </p>"
                     }
                 },
                 "KmsKeyId": {
                     "target": "com.amazonaws.efs#KmsKeyId",
                     "traits": {
-                        "smithy.api#documentation": "<p>The ID of the KMS key that you want to use to protect the encrypted file\n      system. This parameter is required only if you want to use a non-default KMS key. If this parameter is not specified, the default KMS key for Amazon EFS is used. You can specify a KMS key ID using the following\n      formats:</p>\n         <ul>\n            <li>\n               <p>Key ID - A unique identifier of the key, for example\n            <code>1234abcd-12ab-34cd-56ef-1234567890ab</code>.</p>\n            </li>\n            <li>\n               <p>ARN - An Amazon Resource Name (ARN) for the key, for example\n            <code>arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code>.</p>\n            </li>\n            <li>\n               <p>Key alias - A previously created display name for a key, for example\n            <code>alias/projectKey1</code>.</p>\n            </li>\n            <li>\n               <p>Key alias ARN - An ARN for a key alias, for example\n            <code>arn:aws:kms:us-west-2:444455556666:alias/projectKey1</code>.</p>\n            </li>\n         </ul>\n         <p>If you use <code>KmsKeyId</code>, you must set the <a>CreateFileSystemRequest$Encrypted</a> \n      parameter to true.</p>\n         <important>\n            <p>EFS accepts only symmetric KMS keys. You cannot use asymmetric \n      KMS keys with Amazon EFS file systems.</p>\n         </important>"
+                        "smithy.api#documentation": "<p>The ID of the KMS key that you want to use to protect the encrypted file\n      system. This parameter is required only if you want to use a non-default KMS key. If this parameter is not specified, the default KMS key for Amazon EFS is used. You can specify a KMS key ID using the following\n      formats:</p>\n         <ul>\n            <li>\n               <p>Key ID - A unique identifier of the key, for example\n            <code>1234abcd-12ab-34cd-56ef-1234567890ab</code>.</p>\n            </li>\n            <li>\n               <p>ARN - An Amazon Resource Name (ARN) for the key, for example\n            <code>arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab</code>.</p>\n            </li>\n            <li>\n               <p>Key alias - A previously created display name for a key, for example\n            <code>alias/projectKey1</code>.</p>\n            </li>\n            <li>\n               <p>Key alias ARN - An ARN for a key alias, for example\n            <code>arn:aws:kms:us-west-2:444455556666:alias/projectKey1</code>.</p>\n            </li>\n         </ul>\n         <important>\n            <p>EFS accepts only symmetric KMS keys. You cannot use asymmetric \n      KMS keys with Amazon EFS file systems.</p>\n         </important>"
                     }
                 },
                 "ThroughputMode": {
@@ -488,6 +491,96 @@
             },
             "traits": {
                 "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.efs#CreateMountSession": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.efs#CreateMountSessionRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.efs#CreateMountSessionResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.efs#BadRequest"
+                },
+                {
+                    "target": "com.amazonaws.efs#FileSystemNotFound"
+                },
+                {
+                    "target": "com.amazonaws.efs#IncorrectFileSystemLifeCycleState"
+                },
+                {
+                    "target": "com.amazonaws.efs#InternalServerError"
+                },
+                {
+                    "target": "com.amazonaws.efs#ThrottlingException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates a mount session for an Amazon EFS file system and returns a set of\n      endpoints that you can use to mount the file system. Each endpoint includes an IP address, a\n      port, and a mount token that a client presents when it connects to the endpoint.</p>\n         <p>To create a mount session, the file system's lifecycle state must be\n      <code>available</code>. For more information, see <a>DescribeFileSystems</a>.</p>\n         <p>This operation requires permissions for the\n        <code>elasticfilesystem:CreateMountSession</code> action.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/2015-02-01/file-systems/{FileSystemId}/mount-sessions",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.efs#CreateMountSessionRequest": {
+            "type": "structure",
+            "members": {
+                "FileSystemId": {
+                    "target": "com.amazonaws.efs#FileSystemId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the file system for which to create the mount session.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "PreferredAvailabilityZoneId": {
+                    "target": "com.amazonaws.efs#AvailabilityZoneId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the Availability Zone (for example, <code>use1-az1</code>) in which you prefer the\n      returned endpoints to be located. The Availability Zone must be in the same Amazon Web Services Region\n      as the file system. This preference is best effort: if Amazon EFS can't provide an\n      endpoint in the preferred Availability Zone, it returns endpoints in another Availability Zone instead of\n      failing the request. If you don't specify a value, Amazon EFS returns endpoints\n      without an Availability Zone preference.</p>"
+                    }
+                },
+                "NetworkOrigin": {
+                    "target": "com.amazonaws.efs#NetworkOrigin",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Indicates whether the client connects to the file system from within the Amazon Web Services Cloud\n      (<code>AWS_NETWORK</code>). External network (<code>EXTERNAL_NETWORK</code>) connections are\n      not supported.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The parameters for creating a mount session for an Amazon EFS file system.</p>",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.efs#CreateMountSessionResponse": {
+            "type": "structure",
+            "members": {
+                "FileSystemId": {
+                    "target": "com.amazonaws.efs#FileSystemId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the file system that the mount session applies to.</p>"
+                    }
+                },
+                "PreferredAvailabilityZoneId": {
+                    "target": "com.amazonaws.efs#AvailabilityZoneId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the preferred Availability Zone that was specified in the request, if any. The\n      Availability Zone of an individual endpoint can differ from this value.</p>"
+                    }
+                },
+                "Endpoints": {
+                    "target": "com.amazonaws.efs#MountSessionEndpoints",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The endpoints that you can use to mount the file system. Each endpoint includes an IP\n      address, a port, and a mount token.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The endpoints that you can use to mount the file system, and the file system and\n      Availability Zone that they apply to.</p>",
+                "smithy.api#output": {}
             }
         },
         "com.amazonaws.efs#CreateMountTarget": {
@@ -536,11 +629,14 @@
                     "target": "com.amazonaws.efs#SubnetNotFound"
                 },
                 {
+                    "target": "com.amazonaws.efs#ThrottlingException"
+                },
+                {
                     "target": "com.amazonaws.efs#UnsupportedAvailabilityZone"
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Creates a mount target for a file system. You can then mount the file system on EC2\n      instances by using the mount target.</p>\n         <p>You can create one mount target in each Availability Zone in your VPC. All EC2 instances\n      in a VPC within a given Availability Zone share a single mount target for a given file system. If\n      you have multiple subnets in an Availability Zone, you create a mount target in one of the subnets.\n      EC2 instances do not need to be in the same subnet as the mount target in order to\n      access their file system.</p>\n         <p>You can create only one mount target for a One Zone file system. You must\n      create that mount target in the same Availability Zone in which the file system is located. Use the\n        <code>AvailabilityZoneName</code> and <code>AvailabiltyZoneId</code> properties in the <a>DescribeFileSystems</a> response object to get this information. Use the\n        <code>subnetId</code> associated with the file system's Availability Zone when creating the mount\n      target.</p>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html\">Amazon EFS: How it Works</a>. </p>\n         <p>To create a mount target for a file system, the file system's lifecycle state must be\n        <code>available</code>. For more information, see <a>DescribeFileSystems</a>.</p>\n         <p>In the request, provide the following:</p>\n         <ul>\n            <li>\n               <p>The file system ID for which you are creating the mount\n        target.</p>\n            </li>\n            <li>\n               <p>A subnet ID, which determines the following:</p>\n               <ul>\n                  <li>\n                     <p>The VPC in which Amazon EFS creates the mount target</p>\n                  </li>\n                  <li>\n                     <p>The Availability Zone in which Amazon EFS creates the mount target</p>\n                  </li>\n                  <li>\n                     <p>The IP address range from which Amazon EFS selects the IP address of the mount target\n              (if you don't specify an IP address in the request)</p>\n                  </li>\n               </ul>\n            </li>\n         </ul>\n         <p>After creating the mount target, Amazon EFS returns a response that includes, a\n        <code>MountTargetId</code> and an <code>IpAddress</code>. You use this IP address when\n      mounting the file system in an EC2 instance. You can also use the mount target's\n      DNS name when mounting the file system. The EC2 instance on which you mount the file\n      system by using the mount target can resolve the mount target's DNS name to its IP\n      address. For more information, see <a href=\"https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html#how-it-works-implementation\">How it Works:\n        Implementation Overview</a>. </p>\n         <p>Note that you can create mount targets for a file system in only one VPC, and there can be\n      only one mount target per Availability Zone. That is, if the file system already has one or more\n      mount targets created for it, the subnet specified in the request to add another mount target\n      must meet the following requirements:</p>\n         <ul>\n            <li>\n               <p>Must belong to the same VPC as the subnets of the existing mount targets</p>\n            </li>\n            <li>\n               <p>Must not be in the same Availability Zone as any of the subnets of the existing mount\n          targets</p>\n            </li>\n         </ul>\n         <p>If the request satisfies the requirements, Amazon EFS does the following:</p>\n         <ul>\n            <li>\n               <p>Creates a new mount target in the specified subnet.</p>\n            </li>\n            <li>\n               <p>Also creates a new network interface in the subnet as follows:</p>\n               <ul>\n                  <li>\n                     <p>If the request provides an <code>IpAddress</code>, Amazon EFS assigns that\n              IP address to the network interface. Otherwise, Amazon EFS assigns a free\n              address in the subnet (in the same way that the Amazon EC2\n                <code>CreateNetworkInterface</code> call does when a request does not specify a\n              primary private IP address).</p>\n                  </li>\n                  <li>\n                     <p>If the request provides <code>SecurityGroups</code>, this network interface is\n              associated with those security groups. Otherwise, it belongs to the default security\n              group for the subnet's VPC.</p>\n                  </li>\n                  <li>\n                     <p>Assigns the description <code>Mount target <i>fsmt-id</i> for\n                file system <i>fs-id</i>\n                        </code> where <code>\n                           <i>fsmt-id</i>\n                        </code> is the mount target ID, and <code>\n                           <i>fs-id</i>\n                        </code> is the <code>FileSystemId</code>.</p>\n                  </li>\n                  <li>\n                     <p>Sets the <code>requesterManaged</code> property of the network interface to\n                <code>true</code>, and the <code>requesterId</code> value to\n              <code>EFS</code>.</p>\n                  </li>\n               </ul>\n               <p>Each Amazon EFS mount target has one corresponding requester-managed\n          EC2 network interface. After the network interface is created, Amazon EFS\n          sets the <code>NetworkInterfaceId</code> field in the mount target's description to\n          the network interface ID, and the <code>IpAddress</code> field to its address. If network\n          interface creation fails, the entire <code>CreateMountTarget</code> operation\n          fails.</p>\n            </li>\n         </ul>\n         <note>\n            <p>The <code>CreateMountTarget</code> call returns only after creating the network\n        interface, but while the mount target state is still <code>creating</code>, you can check\n        the mount target creation status by calling the <a>DescribeMountTargets</a> operation, which among other things returns the mount\n        target state.</p>\n         </note>\n         <p>We recommend that you create a mount target in each of the Availability Zones. There are cost\n      considerations for using a file system in an Availability Zone through a mount target created in\n      another Availability Zone. For more information, see <a href=\"http://aws.amazon.com/efs/pricing/\">Amazon EFS pricing</a>. In addition, by always using a mount target local to the\n      instance's Availability Zone, you eliminate a partial failure scenario. If the Availability Zone in\n      which your mount target is created goes down, then you can't access your file system\n      through that mount target. </p>\n         <p>This operation requires permissions for the following action on the file\n      system:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>elasticfilesystem:CreateMountTarget</code>\n               </p>\n            </li>\n         </ul>\n         <p>This operation also requires permissions for the following Amazon EC2\n      actions:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>ec2:DescribeSubnets</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>ec2:DescribeNetworkInterfaces</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>ec2:CreateNetworkInterface</code>\n               </p>\n            </li>\n         </ul>",
+                "smithy.api#documentation": "<p>Creates a mount target for a file system. You can then mount the file system on EC2\n      instances by using the mount target. For more information about mount targets, see <a href=\"https://docs.aws.amazon.com/efs/latest/ug/accessing-fs.html\">Managing mount targets</a>. </p>\n         <p>To create a mount target for an EFS file system, the file system's\n      lifecycle state must be <code>available</code>. For more information, see <a>DescribeFileSystems</a>.</p>\n         <p>After creating the mount target, Amazon EFS returns a response that includes a\n        <code>MountTargetId</code> and an IP address (<code>IpAddress</code> or\n        <code>Ipv6Address</code>). You use this IP address when mounting the file system in an\n      EC2 instance. You can also use the mount target's DNS name when mounting the file\n      system. The EC2 instance on which you mount the file system by using the mount target\n      can resolve the mount target's DNS name to its IP address. For more information, see\n        <a href=\"https://docs.aws.amazon.com/efs/latest/ug/how-it-works.html\">How Amazon EFS\n        works</a>. </p>\n         <p>Note that you can create mount targets for a file system in only one VPC, and there can be\n      only one mount target per Availability Zone. For more information, see <a href=\"https://docs.aws.amazon.com/efs/latest/ug/manage-fs-access-create-delete-mount-targets.html\">Creating mount\n        targets</a>.</p>\n         <p>If the request satisfies the requirements, Amazon EFS does the following:</p>\n         <ul>\n            <li>\n               <p>Creates a new mount target in the specified subnet.</p>\n            </li>\n            <li>\n               <p>Creates a new network interface in the subnet with the folowing:</p>\n               <ul>\n                  <li>\n                     <p>The description <code>Mount target <i>fsmt-id</i> for file system\n                  <i>fs-id</i>\n                        </code> where <code>\n                           <i>fsmt-id</i>\n                        </code> is the mount target ID, and <code>\n                           <i>fs-id</i>\n                        </code> is the <code>FileSystemId</code>.</p>\n                  </li>\n                  <li>\n                     <p>The <code>requesterManaged</code> property of the network interface set to\n                <code>true</code>, and the <code>requesterId</code> value set to\n              <code>EFS</code>.</p>\n                  </li>\n               </ul>\n               <p>Each mount target has one corresponding requester-managed EC2 network\n          interface. After the network interface is created, Amazon EFS sets the\n            <code>NetworkInterfaceId</code> field in the mount target's description to the\n          network interface ID, and the IP address to its address. If network interface creation\n          fails, the entire <code>CreateMountTarget</code> operation fails.</p>\n            </li>\n         </ul>\n         <note>\n            <p>The <code>CreateMountTarget</code> call returns only after creating the network\n        interface, but while the mount target state is still <code>creating</code>, you can check\n        the mount target creation status by calling the <a>DescribeMountTargets</a> operation, which among other things returns the mount\n        target state.</p>\n         </note>\n         <p>This operation requires permissions for the following action on the file\n      system:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>elasticfilesystem:CreateMountTarget</code>\n               </p>\n            </li>\n         </ul>\n         <p>Unless you use the <a href=\"https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html\">Amazon EFS service-linked\n      role</a>, which performs these actions on\n      your behalf by default, this operation also requires permissions for the following Amazon\n      EC2 actions:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>ec2:DescribeSubnets</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>ec2:DescribeNetworkInterfaces</code>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <code>ec2:CreateNetworkInterface</code>\n               </p>\n            </li>\n         </ul>",
                 "smithy.api#examples": [
                     {
                         "title": "To create a new mount target",
@@ -580,32 +676,32 @@
                 "SubnetId": {
                     "target": "com.amazonaws.efs#SubnetId",
                     "traits": {
-                        "smithy.api#documentation": "<p>The ID of the subnet to add the mount target in. For One Zone file systems, use the subnet\n      that is associated with the file system's Availability Zone.</p>",
+                        "smithy.api#documentation": "<p>The ID of the subnet to add the mount target in. For One Zone file systems, use the subnet\n      that is associated with the file system's Availability Zone. The subnet type must be the same type\n      as the <code>IpAddressType</code>.</p>",
                         "smithy.api#required": {}
                     }
                 },
                 "IpAddress": {
                     "target": "com.amazonaws.efs#IpAddress",
                     "traits": {
-                        "smithy.api#documentation": "<p>If the IP address type for the mount target is IPv4, then specify the IPv4 address within\n      the address range of the specified subnet.</p>"
+                        "smithy.api#documentation": "<p>If the <code>IpAddressType</code> for the mount target is IPv4 ( <code>IPV4_ONLY</code> or\n        <code>DUAL_STACK</code>), then specify the IPv4 address to use. If you do not specify an\n        <code>IpAddress</code>, then Amazon EFS selects an unused IP address from the subnet\n      specified for <code>SubnetId</code>.</p>"
                     }
                 },
                 "Ipv6Address": {
                     "target": "com.amazonaws.efs#Ipv6Address",
                     "traits": {
-                        "smithy.api#documentation": "<p>If the IP address type for the mount target is IPv6, then specify the IPv6 address within\n      the address range of the specified subnet.</p>"
+                        "smithy.api#documentation": "<p>If the <code>IPAddressType</code> for the mount target is IPv6 (<code>IPV6_ONLY</code> or\n        <code>DUAL_STACK</code>), then specify the IPv6 address to use. If you do not specify an\n        <code>Ipv6Address</code>, then Amazon EFS selects an unused IP address from the\n      subnet specified for <code>SubnetId</code>.</p>"
                     }
                 },
                 "IpAddressType": {
                     "target": "com.amazonaws.efs#IpAddressType",
                     "traits": {
-                        "smithy.api#documentation": "<p>Specify the type of IP address of the mount target you are creating. Options are IPv4,\n      dual stack, or IPv6. If you don’t specify an IpAddressType, then IPv4 is used.</p>\n         <ul>\n            <li>\n               <p>IPV4_ONLY – Create mount target with IPv4 only subnet or dual-stack subnet.</p>\n            </li>\n            <li>\n               <p>DUAL_STACK – Create mount target with dual-stack subnet.</p>\n            </li>\n            <li>\n               <p>IPV6_ONLY – Create mount target with IPv6 only subnet.</p>\n            </li>\n         </ul>\n         <note>\n            <p>Creating IPv6 mount target only ENI in dual-stack subnet is not supported.</p>\n         </note>"
+                        "smithy.api#documentation": "<p>The IP address type for the mount target. The possible values are <code>IPV4_ONLY</code>\n      (only IPv4 addresses), <code>IPV6_ONLY</code> (only IPv6 addresses), and\n        <code>DUAL_STACK</code> (dual-stack, both IPv4 and IPv6 addresses). If you don’t specify an\n        <code>IpAddressType</code>, then <code>IPV4_ONLY</code> is used.</p>\n         <note>\n            <p>The <code>IPAddressType</code> must match the IP type of the subnet. Additionally, the\n          <code>IPAddressType</code> parameter overrides the value set as the default IP address for\n        the subnet in the VPC. For example, if the <code>IPAddressType</code> is\n          <code>IPV4_ONLY</code> and <code>AssignIpv6AddressOnCreation</code> is <code>true</code>,\n        then IPv4 is used for the mount target. For more information, see <a href=\"https://docs.aws.amazon.com/vpc/latest/userguide/subnet-public-ip.html\">Modify the IP\n          addressing attributes of your subnet</a>.</p>\n         </note>"
                     }
                 },
                 "SecurityGroups": {
                     "target": "com.amazonaws.efs#SecurityGroups",
                     "traits": {
-                        "smithy.api#documentation": "<p>VPC security group IDs, of the form <code>sg-xxxxxxxx</code>. These must be for the same\n      VPC as the subnet specified. The maximum number of security groups depends on account quota.\n      For more information, see <a href=\"https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html\">Amazon VPC Quotas</a>\n      in the <i>Amazon VPC User Guide</i> (see the <b>Security Groups</b>\n      table).\n    </p>"
+                        "smithy.api#documentation": "<p>VPC security group IDs, of the form <code>sg-xxxxxxxx</code>. These must be for the same\n      VPC as the subnet specified. The maximum number of security groups depends on account quota.\n      For more information, see <a href=\"https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html\">Amazon VPC Quotas</a> in the\n        <i>Amazon VPC User Guide</i> (see the <b>Security\n        Groups</b> table). If you don't specify a security group, then Amazon EFS\n      uses the default security group for the subnet's VPC.</p>"
                     }
                 }
             },
@@ -966,10 +1062,13 @@
                 },
                 {
                     "target": "com.amazonaws.efs#MountTargetNotFound"
+                },
+                {
+                    "target": "com.amazonaws.efs#ThrottlingException"
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Deletes the specified mount target.</p>\n         <p>This operation forcibly breaks any mounts of the file system by using the mount target\n      that is being deleted, which might disrupt instances or applications using those mounts. To\n      avoid applications getting cut off abruptly, you might consider unmounting any mounts of the\n      mount target, if feasible. The operation also deletes the associated network interface.\n      Uncommitted writes might be lost, but breaking a mount target using this operation does not\n      corrupt the file system itself. The file system you created remains. You can mount an\n      EC2 instance in your VPC by using another mount target.</p>\n         <p>This operation requires permissions for the following action on the file\n      system:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>elasticfilesystem:DeleteMountTarget</code>\n               </p>\n            </li>\n         </ul>\n         <note>\n            <p>The <code>DeleteMountTarget</code> call returns while the mount target state is still\n          <code>deleting</code>. You can check the mount target deletion by calling the <a>DescribeMountTargets</a> operation, which returns a list of mount target\n        descriptions for the given file system. </p>\n         </note>\n         <p>The operation also requires permissions for the following Amazon EC2 action on the\n      mount target's network interface:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>ec2:DeleteNetworkInterface</code>\n               </p>\n            </li>\n         </ul>",
+                "smithy.api#documentation": "<p>Deletes the specified mount target.</p>\n         <p>This operation forcibly breaks any mounts of the file system by using the mount target\n      that is being deleted, which might disrupt instances or applications using those mounts. To\n      avoid applications getting cut off abruptly, you might consider unmounting any mounts of the\n      mount target, if feasible. The operation also deletes the associated network interface.\n      Uncommitted writes might be lost, but breaking a mount target using this operation does not\n      corrupt the file system itself. The file system you created remains. You can mount an\n      EC2 instance in your VPC by using another mount target.</p>\n         <p>This operation requires permissions for the following action on the file\n      system:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>elasticfilesystem:DeleteMountTarget</code>\n               </p>\n            </li>\n         </ul>\n         <note>\n            <p>The <code>DeleteMountTarget</code> call returns while the mount target state is still\n          <code>deleting</code>. You can check the mount target deletion by calling the <a>DescribeMountTargets</a> operation, which returns a list of mount target\n        descriptions for the given file system. </p>\n         </note>\n         <p>Unless you use the <a href=\"https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html\">Amazon EFS service-linked\n      role</a>, which performs this action on\n      your behalf by default, this operation also requires permissions for the following Amazon\n      EC2 action on the mount target's network interface:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>ec2:DeleteNetworkInterface</code>\n               </p>\n            </li>\n         </ul>",
                 "smithy.api#examples": [
                     {
                         "title": "To delete a mount target",
@@ -1023,6 +1122,9 @@
                 },
                 {
                     "target": "com.amazonaws.efs#ReplicationNotFound"
+                },
+                {
+                    "target": "com.amazonaws.efs#ThrottlingException"
                 }
             ],
             "traits": {
@@ -1281,13 +1383,15 @@
                 "NextToken": {
                     "target": "com.amazonaws.efs#Token",
                     "traits": {
-                        "smithy.api#documentation": "<p>(Optional) You can use <code>NextToken</code> in a subsequent request to fetch the next page of \n      Amazon Web Services account preferences if the response payload was paginated.</p>"
+                        "smithy.api#documentation": "<p>(Optional) You can use <code>NextToken</code> in a subsequent request to fetch the next page of \n      Amazon Web Services account preferences if the response payload was paginated.</p>",
+                        "smithy.api#httpQuery": "NextToken"
                     }
                 },
                 "MaxResults": {
                     "target": "com.amazonaws.efs#MaxResults",
                     "traits": {
-                        "smithy.api#documentation": "<p>(Optional) When retrieving account preferences,\n      you can optionally specify the <code>MaxItems</code> parameter to limit the number of objects returned in a response.  \n      The default value is 100. </p>"
+                        "smithy.api#documentation": "<p>(Optional) When retrieving account preferences,\n      you can optionally specify the <code>MaxItems</code> parameter to limit the number of objects returned in a response.  \n      The default value is 100. </p>",
+                        "smithy.api#httpQuery": "MaxResults"
                     }
                 }
             },
@@ -1685,7 +1789,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns the descriptions of all the current mount targets, or a specific mount target,\n      for a file system. When requesting all of the current mount targets, the order of mount\n      targets returned in the response is unspecified.</p>\n         <p>This operation requires permissions for the\n        <code>elasticfilesystem:DescribeMountTargets</code> action, on either the file system ID\n      that you specify in <code>FileSystemId</code>, or on the file system of the mount target that\n      you specify in <code>MountTargetId</code>.</p>",
+                "smithy.api#documentation": "<p>Returns the descriptions of all the current mount targets, or a specific mount target,\n      for a file system. When requesting all of the current mount targets, the order of mount\n      targets returned in the response is unspecified.</p>\n         <p>This operation requires permissions for the\n        <code>elasticfilesystem:DescribeMountTargets</code> action, on either the file system ID\n      that you specify in <code>FileSystemId</code>, or on the file system of the mount target that\n      you specify in <code>MountTargetId</code>.</p>\n         <p>The corresponding CLI command is <code>describe-mount-targets</code>.</p>",
                 "smithy.api#examples": [
                     {
                         "title": "To describe the mount targets for a file system",
@@ -2218,7 +2322,7 @@
                 "Encrypted": {
                     "target": "com.amazonaws.efs#Encrypted",
                     "traits": {
-                        "smithy.api#documentation": "<p>A Boolean value that, if true, indicates that the file system is encrypted.</p>"
+                        "smithy.api#documentation": "<p>Specifies whether the file system is encrypted. As of September 4, 2026, Amazon EFS encrypts all new\n      file systems.</p>"
                     }
                 },
                 "KmsKeyId": {
@@ -2555,7 +2659,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Returned if the request specified an <code>IpAddress</code> that is already in use\n            in the subnet.</p>",
+                "smithy.api#documentation": "<p>Returned if the request specified an IP address (<code>IpAddress</code> or <code>Ipv6Address</code>) that is already in use\n            in the subnet.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 409
             }
@@ -2787,6 +2891,9 @@
                 },
                 {
                     "target": "com.amazonaws.efs#CreateFileSystem"
+                },
+                {
+                    "target": "com.amazonaws.efs#CreateMountSession"
                 },
                 {
                     "target": "com.amazonaws.efs#CreateMountTarget"
@@ -4129,10 +4236,13 @@
                 },
                 {
                     "target": "com.amazonaws.efs#SecurityGroupNotFound"
+                },
+                {
+                    "target": "com.amazonaws.efs#ThrottlingException"
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Modifies the set of security groups in effect for a mount target.</p>\n         <p>When you create a mount target, Amazon EFS also creates a new network interface. For\n      more information, see <a>CreateMountTarget</a>. This operation replaces the security groups in effect for the\n      network interface associated with a mount target, with the <code>SecurityGroups</code>\n      provided in the request. This operation requires that the network interface of the mount\n      target has been created and the lifecycle state of the mount target is not\n        <code>deleted</code>. </p>\n         <p>The operation requires permissions for the following actions:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>elasticfilesystem:ModifyMountTargetSecurityGroups</code> action on the mount\n          target's file system. </p>\n            </li>\n            <li>\n               <p>\n                  <code>ec2:ModifyNetworkInterfaceAttribute</code> action on the mount target's network\n          interface. </p>\n            </li>\n         </ul>",
+                "smithy.api#documentation": "<p>Modifies the set of security groups in effect for a mount target.</p>\n         <p>When you create a mount target, Amazon EFS also creates a new network interface. For\n      more information, see <a>CreateMountTarget</a>. This operation replaces the security groups in effect for the\n      network interface associated with a mount target, with the <code>SecurityGroups</code>\n      provided in the request. This operation requires that the network interface of the mount\n      target has been created and the lifecycle state of the mount target is not\n        <code>deleted</code>. </p>\n         <p>The operation requires permissions for the following actions:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>elasticfilesystem:ModifyMountTargetSecurityGroups</code> action on the mount\n          target's file system. </p>\n            </li>\n            <li>\n               <p>\n                  <code>ec2:ModifyNetworkInterfaceAttribute</code> action on the mount target's network\n          interface. Unless you use the <a href=\"https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html\">Amazon EFS service-linked\n            role</a>, which performs this action on your behalf by default, you must have this\n          permission. </p>\n            </li>\n         </ul>",
                 "smithy.api#examples": [
                     {
                         "title": "To modify the security groups associated with a mount target for a file system",
@@ -4173,6 +4283,67 @@
             "traits": {
                 "smithy.api#documentation": "<p></p>",
                 "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.efs#MountSessionEndpoint": {
+            "type": "structure",
+            "members": {
+                "AvailabilityZoneId": {
+                    "target": "com.amazonaws.efs#AvailabilityZoneId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the Availability Zone in which the endpoint is located.</p>"
+                    }
+                },
+                "Ipv4Address": {
+                    "target": "com.amazonaws.efs#IpAddress",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The IPv4 address to connect to for this endpoint.</p>"
+                    }
+                },
+                "Ipv6Address": {
+                    "target": "com.amazonaws.efs#Ipv6Address",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The IPv6 address to connect to for this endpoint.</p>"
+                    }
+                },
+                "Port": {
+                    "target": "com.amazonaws.efs#MountSessionPort",
+                    "traits": {
+                        "smithy.api#default": 0,
+                        "smithy.api#documentation": "<p>The port to connect to for this endpoint.</p>"
+                    }
+                },
+                "MountToken": {
+                    "target": "com.amazonaws.efs#MountToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An opaque token that the client presents when it connects to this endpoint to mount the\n      file system. Treat the mount token as a credential and keep it secret.</p>"
+                    }
+                },
+                "IssuedAt": {
+                    "target": "com.amazonaws.efs#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The time at which this endpoint was issued.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes a single endpoint that a client can use to mount an Amazon EFS file\n      system. An endpoint includes the network address, port, and mount token for the\n      connection.</p>"
+            }
+        },
+        "com.amazonaws.efs#MountSessionEndpoints": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.efs#MountSessionEndpoint"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of endpoints returned by <a>CreateMountSession</a>.</p>"
+            }
+        },
+        "com.amazonaws.efs#MountSessionPort": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#default": 0,
+                "smithy.api#documentation": "<p>The port to connect to for an endpoint.</p>"
             }
         },
         "com.amazonaws.efs#MountTargetConflict": {
@@ -4243,7 +4414,7 @@
                 "IpAddress": {
                     "target": "com.amazonaws.efs#IpAddress",
                     "traits": {
-                        "smithy.api#documentation": "<p>Address at which the file system can be mounted by using the mount target.</p>"
+                        "smithy.api#documentation": "<p>The IPv4 address for the mount target.</p>"
                     }
                 },
                 "Ipv6Address": {
@@ -4274,6 +4445,12 @@
                     "target": "com.amazonaws.efs#VpcId",
                     "traits": {
                         "smithy.api#documentation": "<p>The virtual private cloud (VPC) ID that the mount target is configured in.</p>"
+                    }
+                },
+                "StatusMessage": {
+                    "target": "com.amazonaws.efs#StatusMessage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Message that provides details about the current lifecycle state of the mount target, such\n      as the reason a mount target is in the <code>error</code> state. This field is returned only\n      when a message is available.</p>"
                     }
                 }
             },
@@ -4316,6 +4493,17 @@
                 "smithy.api#httpError": 404
             }
         },
+        "com.amazonaws.efs#MountToken": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>An opaque token that the client presents when it connects to an endpoint to mount the file\n      system. Treat the mount token as a credential and keep it secret.</p>",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 4096
+                },
+                "smithy.api#sensitive": {}
+            }
+        },
         "com.amazonaws.efs#Name": {
             "type": "string"
         },
@@ -4341,6 +4529,26 @@
                 "smithy.api#httpError": 409
             }
         },
+        "com.amazonaws.efs#NetworkOrigin": {
+            "type": "enum",
+            "members": {
+                "AWS_NETWORK": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AWS_NETWORK"
+                    }
+                },
+                "EXTERNAL_NETWORK": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EXTERNAL_NETWORK"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Indicates whether the client connects to the file system from within the Amazon Web Services Cloud\n      (<code>AWS_NETWORK</code>). External network (<code>EXTERNAL_NETWORK</code>) connections are\n      not supported.</p>"
+            }
+        },
         "com.amazonaws.efs#NoFreeAddressesInSubnet": {
             "type": "structure",
             "members": {
@@ -4355,7 +4563,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Returned if <code>IpAddress</code> was not specified in the request and there are\n            no free IP addresses in the subnet.</p>",
+                "smithy.api#documentation": "<p>Returned no <code>IpAddress</code> or <code>Ipv6Address</code> was provided in the request and there are\n            no free IP addresses in the specified subnet.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 409
             }
@@ -4436,7 +4644,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Returned if <code>no backup</code> is specified for a One Zone EFS file system.</p>",
+                "smithy.api#documentation": "<p>Returned if the specified IAM policy or resource policy cannot be located or accessed. Depending on the action being performed, the error may also be returned if the default file system policy \n            is in effect for the EFS file system or if no backup policy is specified.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 404
             }
@@ -4731,7 +4939,7 @@
                     "min": 1,
                     "max": 64
                 },
-                "smithy.api#pattern": "^[a-z]{2}-((iso[a-z]{0,1}-)|(gov-)){0,1}[a-z]+-{0,1}[0-9]{0,1}$"
+                "smithy.api#pattern": "^[a-z]{2,4}-((iso[a-z]{0,1}-)|(gov-)|(de-)){0,1}[a-z]+-{0,1}[0-9]{0,1}$"
             }
         },
         "com.amazonaws.efs#ReplicationAlreadyExists": {
@@ -5166,7 +5374,7 @@
                     "min": 1,
                     "max": 128
                 },
-                "smithy.api#pattern": "^(?![aA]{1}[wW]{1}[sS]{1}:)([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+)$"
+                "smithy.api#pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]+)$"
             }
         },
         "com.amazonaws.efs#TagKeys": {

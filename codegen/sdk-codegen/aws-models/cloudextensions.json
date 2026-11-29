@@ -1,0 +1,4304 @@
+{
+    "smithy": "2.0",
+    "shapes": {
+        "com.amazonaws.cloudextensions#AccessDeniedException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A human-readable description of why the request was denied.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The caller does not have permission to perform the operation.",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 403
+            }
+        },
+        "com.amazonaws.cloudextensions#AccessModeType": {
+            "type": "enum",
+            "members": {
+                "READ_ONLY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The extension can read but not modify files.",
+                        "smithy.api#enumValue": "READ_ONLY"
+                    }
+                },
+                "READ_WRITE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The extension can both read and write files.",
+                        "smithy.api#enumValue": "READ_WRITE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The level of filesystem access."
+            }
+        },
+        "com.amazonaws.cloudextensions#ApprovedCapabilities": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.cloudextensions#CapabilityPath",
+                "traits": {
+                    "smithy.api#documentation": "The path of an approved capability."
+                }
+            },
+            "value": {
+                "target": "com.amazonaws.cloudextensions#CapabilityDefinition",
+                "traits": {
+                    "smithy.api#documentation": "The approved specification of the capability."
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A map of capability paths to their approved specifications. At most 100 entries.",
+                "smithy.api#length": {
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#ArgList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.cloudextensions#String_1_128",
+                "traits": {
+                    "smithy.api#documentation": "An argument passed to the command."
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A list of command arguments. Between 1 and 50 entries.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 50
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#Arn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The Amazon Resource Name (ARN) that uniquely identifies a Cloud Extensions resource.",
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 1011
+                },
+                "smithy.api#pattern": "^arn:[a-z0-9-]+:cloudextensions:[a-z0-9-]*:([0-9]{0,12}|aws):[a-z]+/[a-zA-Z0-9/_:-]+$"
+            }
+        },
+        "com.amazonaws.cloudextensions#ArraySetting": {
+            "type": "structure",
+            "members": {
+                "minLength": {
+                    "target": "com.amazonaws.cloudextensions#NonNegativeInteger",
+                    "traits": {
+                        "smithy.api#documentation": "The fewest items the array may hold."
+                    }
+                },
+                "maxLength": {
+                    "target": "com.amazonaws.cloudextensions#NonNegativeInteger",
+                    "traits": {
+                        "smithy.api#documentation": "The most items the array may hold, between 1 and 100. Must be at least minLength.",
+                        "smithy.api#range": {
+                            "min": 1,
+                            "max": 100
+                        }
+                    }
+                },
+                "itemDefinition": {
+                    "target": "com.amazonaws.cloudextensions#SettingDefinition",
+                    "traits": {
+                        "smithy.api#documentation": "The definition for each element in the array.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Specification for an array-typed setting. The element type is described in the itemDefinition."
+            }
+        },
+        "com.amazonaws.cloudextensions#Authentication": {
+            "type": "union",
+            "members": {
+                "none": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "Whether clients may interact with the extension interface without authenticating."
+                    }
+                },
+                "runtimeCredentials": {
+                    "target": "com.amazonaws.cloudextensions#RuntimeCredentials",
+                    "traits": {
+                        "smithy.api#documentation": "Clients sign requests with SigV4 using the AWS credentials the Cloud Extensions Runtime gets from its environment."
+                    }
+                },
+                "extensionKey": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionKey",
+                    "traits": {
+                        "smithy.api#documentation": "Clients sign requests with SigV4 using a key the service issues."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Controls how clients identify themselves when interacting with an extension."
+            }
+        },
+        "com.amazonaws.cloudextensions#AwsServiceCapability": {
+            "type": "structure",
+            "members": {
+                "services": {
+                    "target": "com.amazonaws.cloudextensions#MapServiceToOperationList",
+                    "traits": {
+                        "smithy.api#documentation": "A map of AWS service names to the list of API operations the extension is allowed to invoke.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Requests permission to call AWS service APIs."
+            }
+        },
+        "com.amazonaws.cloudextensions#BasePath": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The URL path segment an interface is served under, such as 'secretsmanager', without a leading slash. A segment that starts with '_' is reserved for the runtime's own endpoints.",
+                "smithy.api#length": {
+                    "min": 2,
+                    "max": 256
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9~-][a-zA-Z0-9._~-]*$"
+            }
+        },
+        "com.amazonaws.cloudextensions#BooleanSetting": {
+            "type": "structure",
+            "members": {
+                "default": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "The default value used when the deployer does not provide one."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Specification for a boolean-typed setting."
+            }
+        },
+        "com.amazonaws.cloudextensions#Capability": {
+            "type": "structure",
+            "members": {
+                "id": {
+                    "target": "com.amazonaws.cloudextensions#ConfigurationId",
+                    "traits": {
+                        "smithy.api#documentation": "A unique identifier for this capability within the extension's configuration.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "purpose": {
+                    "target": "com.amazonaws.cloudextensions#Description_256",
+                    "traits": {
+                        "smithy.api#documentation": "A description of why the extension needs this capability and how it will be used.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "required": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "Whether this capability is mandatory for the extension to function. Defaults to false."
+                    }
+                },
+                "definition": {
+                    "target": "com.amazonaws.cloudextensions#CapabilityDefinition",
+                    "traits": {
+                        "smithy.api#documentation": "The type-specific details of the requested capability.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Declares a host capability that an extension requires. Capabilities must be explicitly approved by the deployer before the extension can use them."
+            }
+        },
+        "com.amazonaws.cloudextensions#CapabilityDefinition": {
+            "type": "union",
+            "members": {
+                "filesystem": {
+                    "target": "com.amazonaws.cloudextensions#FileSystemCapability",
+                    "traits": {
+                        "smithy.api#documentation": "Access to the host filesystem."
+                    }
+                },
+                "aws": {
+                    "target": "com.amazonaws.cloudextensions#AwsServiceCapability",
+                    "traits": {
+                        "smithy.api#documentation": "Permission to call AWS service APIs."
+                    }
+                },
+                "exec": {
+                    "target": "com.amazonaws.cloudextensions#ExecCapability",
+                    "traits": {
+                        "smithy.api#documentation": "Permission to execute a host command."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The definition for a requested capability. Exactly one member must be set, indicating the capability type."
+            }
+        },
+        "com.amazonaws.cloudextensions#CapabilityList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.cloudextensions#Capability"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#CapabilityPath": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The path of a capability declared by an extension: a capability id, optionally followed by dot-separated child ids or list indexes.",
+                "smithy.api#length": {
+                    "min": 3,
+                    "max": 128
+                },
+                "smithy.api#pattern": "^[a-z][a-zA-Z0-9]{2,31}(\\.([a-z][a-zA-Z0-9]{2,31}|0|[1-9][0-9]?))*$"
+            }
+        },
+        "com.amazonaws.cloudextensions#CapabilityPathList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.cloudextensions#CapabilityPath",
+                "traits": {
+                    "smithy.api#documentation": "The path of a capability declared by the extension."
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A list of capability paths. At most 100 entries.",
+                "smithy.api#length": {
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#ClearableDescription_256": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A human-readable description, up to 256 characters, or an empty string to remove the description.",
+                "smithy.api#length": {
+                    "max": 256
+                },
+                "smithy.api#pattern": "^$|^[^ \\p{Cc}][^\\p{Cc}]*$"
+            }
+        },
+        "com.amazonaws.cloudextensions#ClearableRoleArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The Amazon Resource Name (ARN) of an IAM role, or an empty string to remove the role.",
+                "smithy.api#length": {
+                    "max": 1011
+                },
+                "smithy.api#pattern": "^$|^arn:[a-z0-9-]+:iam:[a-z0-9-]*:[0-9]{0,12}:role/[a-zA-Z0-9/_+=,.@-]+$"
+            }
+        },
+        "com.amazonaws.cloudextensions#ClientToken": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A unique, case-sensitive identifier that you provide to ensure the request is processed at most once.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[!-~]+$"
+            }
+        },
+        "com.amazonaws.cloudextensions#ConfigurationId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A camelCase identifier for a setting or capability within an extension's configuration.",
+                "smithy.api#pattern": "^[a-z]([a-zA-Z0-9]{2,31})$"
+            }
+        },
+        "com.amazonaws.cloudextensions#Conflict": {
+            "type": "union",
+            "members": {
+                "duplicateValue": {
+                    "target": "com.amazonaws.cloudextensions#DuplicateValueConflict",
+                    "traits": {
+                        "smithy.api#documentation": "Another resource already has the value the request gives a field that must be unique, such as a profile's name."
+                    }
+                },
+                "resourceState": {
+                    "target": "com.amazonaws.cloudextensions#ResourceStateConflict",
+                    "traits": {
+                        "smithy.api#documentation": "The target resource's state doesn't allow the request."
+                    }
+                },
+                "dependencyState": {
+                    "target": "com.amazonaws.cloudextensions#DependencyStateConflict",
+                    "traits": {
+                        "smithy.api#documentation": "A resource the request depends on is in a state that doesn't allow the request, such as a draft revised after the caller read its draftRevision."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "What a request conflicts with. Exactly one member is set."
+            }
+        },
+        "com.amazonaws.cloudextensions#ConflictException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A short summary that is the same for every ConflictException. Read conflict for the details.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "conflict": {
+                    "target": "com.amazonaws.cloudextensions#Conflict",
+                    "traits": {
+                        "smithy.api#documentation": "The details of the conflict."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The request conflicts with the current state of the resource.",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 409
+            }
+        },
+        "com.amazonaws.cloudextensions#ConstraintValueSources": {
+            "type": "list",
+            "member": {
+                "target": "smithy.api#String",
+                "traits": {
+                    "smithy.api#documentation": "Where one operand came from: a field path, a {label}, or an empty string when the constraint states the value itself."
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "One entry per operand of a constraint, in the order the constraint lists them."
+            }
+        },
+        "com.amazonaws.cloudextensions#ControlPlane": {
+            "type": "service",
+            "version": "2026-11-29",
+            "operations": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ListTagsForResource"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#TagResource"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#UntagResource"
+                }
+            ],
+            "resources": [
+                {
+                    "target": "com.amazonaws.cloudextensions#Extension"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#Profile"
+                }
+            ],
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ThrottlingException"
+                }
+            ],
+            "traits": {
+                "aws.api#service": {
+                    "sdkId": "CloudExtensions",
+                    "arnNamespace": "cloudextensions"
+                },
+                "aws.api#tagEnabled": {},
+                "aws.auth#sigv4": {
+                    "name": "cloudextensions"
+                },
+                "aws.endpoints#dualStackOnlyEndpoints": {},
+                "aws.endpoints#standardRegionalEndpoints": {},
+                "aws.protocols#restJson1": {},
+                "smithy.api#cors": {},
+                "smithy.api#documentation": "AWS Cloud Extensions runs extensions on your hosts. An extension is a WebAssembly module that an AWS service publishes, and the Cloud Extensions Runtime runs it on a host and serves it to local clients. Use this API to find released extensions, add them to profiles as profile entries, and configure each entry's version policy, settings, approved capabilities, and authentication. A Cloud Extensions Runtime syncs one profile and runs that profile's entries.",
+                "smithy.api#title": "AWS Cloud Extensions",
+                "smithy.rules#endpointBdd": {
+                    "version": "1.1",
+                    "parameters": {
+                        "UseFIPS": {
+                            "builtIn": "AWS::UseFIPS",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.",
+                            "type": "boolean"
+                        },
+                        "Endpoint": {
+                            "builtIn": "SDK::Endpoint",
+                            "required": false,
+                            "documentation": "Override the endpoint used to send this request",
+                            "type": "string"
+                        },
+                        "Region": {
+                            "builtIn": "AWS::Region",
+                            "required": false,
+                            "documentation": "The AWS region used to dispatch the request.",
+                            "type": "string"
+                        }
+                    },
+                    "conditions": [
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Endpoint"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ]
+                        },
+                        {
+                            "fn": "aws.partition",
+                            "argv": [
+                                {
+                                    "ref": "Region"
+                                }
+                            ],
+                            "assign": "PartitionResult"
+                        },
+                        {
+                            "fn": "booleanEquals",
+                            "argv": [
+                                {
+                                    "ref": "UseFIPS"
+                                },
+                                true
+                            ]
+                        }
+                    ],
+                    "results": [
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: FIPS and custom endpoint are not supported",
+                            "type": "error"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": {
+                                    "ref": "Endpoint"
+                                },
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://cloudextensions-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "https://cloudextensions.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "conditions": [],
+                            "error": "Invalid Configuration: Missing Region",
+                            "type": "error"
+                        }
+                    ],
+                    "root": 2,
+                    "nodeCount": 6,
+                    "nodes": "/////wAAAAH/////AAAAAAAAAAYAAAADAAAAAQAAAAQF9eEFAAAAAgAAAAUF9eEFAAAAAwX14QMF9eEEAAAAAwX14QEF9eEC"
+                },
+                "smithy.rules#endpointRuleSet": {
+                    "version": "1.0",
+                    "parameters": {
+                        "UseFIPS": {
+                            "builtIn": "AWS::UseFIPS",
+                            "required": true,
+                            "default": false,
+                            "documentation": "When true, send this request to the FIPS-compliant regional endpoint. If the configured endpoint does not have a FIPS compliant endpoint, dispatching the request will return an error.",
+                            "type": "boolean"
+                        },
+                        "Endpoint": {
+                            "builtIn": "SDK::Endpoint",
+                            "required": false,
+                            "documentation": "Override the endpoint used to send this request",
+                            "type": "string"
+                        },
+                        "Region": {
+                            "builtIn": "AWS::Region",
+                            "required": false,
+                            "documentation": "The AWS region used to dispatch the request.",
+                            "type": "string"
+                        }
+                    },
+                    "rules": [
+                        {
+                            "conditions": [
+                                {
+                                    "fn": "isSet",
+                                    "argv": [
+                                        {
+                                            "ref": "Endpoint"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "rules": [
+                                {
+                                    "conditions": [
+                                        {
+                                            "fn": "booleanEquals",
+                                            "argv": [
+                                                {
+                                                    "ref": "UseFIPS"
+                                                },
+                                                true
+                                            ]
+                                        }
+                                    ],
+                                    "error": "Invalid Configuration: FIPS and custom endpoint are not supported",
+                                    "type": "error"
+                                },
+                                {
+                                    "conditions": [],
+                                    "endpoint": {
+                                        "url": {
+                                            "ref": "Endpoint"
+                                        },
+                                        "properties": {},
+                                        "headers": {}
+                                    },
+                                    "type": "endpoint"
+                                }
+                            ],
+                            "type": "tree"
+                        },
+                        {
+                            "conditions": [],
+                            "rules": [
+                                {
+                                    "conditions": [
+                                        {
+                                            "fn": "isSet",
+                                            "argv": [
+                                                {
+                                                    "ref": "Region"
+                                                }
+                                            ]
+                                        }
+                                    ],
+                                    "rules": [
+                                        {
+                                            "conditions": [
+                                                {
+                                                    "fn": "aws.partition",
+                                                    "argv": [
+                                                        {
+                                                            "ref": "Region"
+                                                        }
+                                                    ],
+                                                    "assign": "PartitionResult"
+                                                }
+                                            ],
+                                            "rules": [
+                                                {
+                                                    "conditions": [
+                                                        {
+                                                            "fn": "booleanEquals",
+                                                            "argv": [
+                                                                {
+                                                                    "ref": "UseFIPS"
+                                                                },
+                                                                true
+                                                            ]
+                                                        }
+                                                    ],
+                                                    "endpoint": {
+                                                        "url": "https://cloudextensions-fips.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                                        "properties": {},
+                                                        "headers": {}
+                                                    },
+                                                    "type": "endpoint"
+                                                },
+                                                {
+                                                    "conditions": [],
+                                                    "endpoint": {
+                                                        "url": "https://cloudextensions.{Region}.{PartitionResult#dualStackDnsSuffix}",
+                                                        "properties": {},
+                                                        "headers": {}
+                                                    },
+                                                    "type": "endpoint"
+                                                }
+                                            ],
+                                            "type": "tree"
+                                        }
+                                    ],
+                                    "type": "tree"
+                                },
+                                {
+                                    "conditions": [],
+                                    "error": "Invalid Configuration: Missing Region",
+                                    "type": "error"
+                                }
+                            ],
+                            "type": "tree"
+                        }
+                    ]
+                },
+                "smithy.rules#endpointTests": {
+                    "testCases": [
+                        {
+                            "documentation": "For custom endpoint with region not set and fips disabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://example.com"
+                                }
+                            },
+                            "params": {
+                                "Endpoint": "https://example.com",
+                                "UseFIPS": false
+                            }
+                        },
+                        {
+                            "documentation": "For custom endpoint with fips enabled",
+                            "expect": {
+                                "error": "Invalid Configuration: FIPS and custom endpoint are not supported"
+                            },
+                            "params": {
+                                "Endpoint": "https://example.com",
+                                "UseFIPS": true
+                            }
+                        },
+                        {
+                            "documentation": "For region us-east-1 with FIPS enabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://cloudextensions-fips.us-east-1.api.aws"
+                                }
+                            },
+                            "params": {
+                                "Region": "us-east-1",
+                                "UseFIPS": true
+                            }
+                        },
+                        {
+                            "documentation": "For region us-east-1 with FIPS disabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://cloudextensions.us-east-1.api.aws"
+                                }
+                            },
+                            "params": {
+                                "Region": "us-east-1",
+                                "UseFIPS": false
+                            }
+                        },
+                        {
+                            "documentation": "For region cn-northwest-1 with FIPS enabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://cloudextensions-fips.cn-northwest-1.api.amazonwebservices.com.cn"
+                                }
+                            },
+                            "params": {
+                                "Region": "cn-northwest-1",
+                                "UseFIPS": true
+                            }
+                        },
+                        {
+                            "documentation": "For region cn-northwest-1 with FIPS disabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://cloudextensions.cn-northwest-1.api.amazonwebservices.com.cn"
+                                }
+                            },
+                            "params": {
+                                "Region": "cn-northwest-1",
+                                "UseFIPS": false
+                            }
+                        },
+                        {
+                            "documentation": "For region us-gov-west-1 with FIPS enabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://cloudextensions-fips.us-gov-west-1.api.aws"
+                                }
+                            },
+                            "params": {
+                                "Region": "us-gov-west-1",
+                                "UseFIPS": true
+                            }
+                        },
+                        {
+                            "documentation": "For region us-gov-west-1 with FIPS disabled and DualStack enabled",
+                            "expect": {
+                                "endpoint": {
+                                    "url": "https://cloudextensions.us-gov-west-1.api.aws"
+                                }
+                            },
+                            "params": {
+                                "Region": "us-gov-west-1",
+                                "UseFIPS": false
+                            }
+                        },
+                        {
+                            "documentation": "Missing region",
+                            "expect": {
+                                "error": "Invalid Configuration: Missing Region"
+                            }
+                        }
+                    ],
+                    "version": "1.0"
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#CreateModeType": {
+            "type": "enum",
+            "members": {
+                "PRIVATE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "Created files are only visible to the user in effect when the file is created.",
+                        "smithy.api#enumValue": "PRIVATE"
+                    }
+                },
+                "PUBLIC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "Created files are visible to any user on the host system.",
+                        "smithy.api#enumValue": "PUBLIC"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Controls the visibility of files created by an extension."
+            }
+        },
+        "com.amazonaws.cloudextensions#CreateProfile": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudextensions#CreateProfileInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudextensions#CreateProfileOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ServiceQuotaExceededException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "Creates a new profile. The profile name must be unique within the account.",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/profiles",
+                    "code": 201
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#CreateProfileEntry": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudextensions#CreateProfileEntryInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudextensions#CreateProfileEntryOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ServiceQuotaExceededException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "Creates a profile entry that binds an extension to a profile. The extension must exist and the profile must not already have an entry for that extension.",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/profiles/{profileIdentifier}/entries",
+                    "code": 201
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#CreateProfileEntryInput": {
+            "type": "structure",
+            "members": {
+                "profileIdentifier": {
+                    "target": "com.amazonaws.cloudextensions#Identifier",
+                    "traits": {
+                        "smithy.api#documentation": "The identifier (id or name) of the profile to bind the extension to.",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "clientToken": {
+                    "target": "com.amazonaws.cloudextensions#ClientToken",
+                    "traits": {
+                        "smithy.api#idempotencyToken": {}
+                    }
+                },
+                "extensionIdentifier": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionId",
+                    "traits": {
+                        "smithy.api#documentation": "The id of the extension to bind, such as aws:secretsmanager.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "name": {
+                    "target": "com.amazonaws.cloudextensions#Name",
+                    "traits": {
+                        "smithy.api#documentation": "The entry's name, unique within the profile. Defaults to the name in the extension's id."
+                    }
+                },
+                "description": {
+                    "target": "com.amazonaws.cloudextensions#Description_256",
+                    "traits": {
+                        "smithy.api#documentation": "A description of the entry's purpose."
+                    }
+                },
+                "interfaces": {
+                    "target": "com.amazonaws.cloudextensions#InterfaceOptionsMap",
+                    "traits": {
+                        "smithy.api#documentation": "Per-interface options, keyed by the id of an interface the extension declares."
+                    }
+                },
+                "executionRole": {
+                    "target": "com.amazonaws.cloudextensions#RoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "The IAM role an extension assumes when calling AWS services. The role must be assumable by the Cloud Extensions Runtime's principal."
+                    }
+                },
+                "versionPolicy": {
+                    "target": "com.amazonaws.cloudextensions#VersionPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "Controls which extension version this entry tracks and how it adopts new releases."
+                    }
+                },
+                "settings": {
+                    "target": "com.amazonaws.cloudextensions#Settings",
+                    "traits": {
+                        "smithy.api#documentation": "The setting values to use for this extension, as free-form JSON. Keys are the extension's setting ids and the values are validated against the extension's settings definitions. A setting that is omitted or null takes its default, if it has one. A null inside an array is rejected."
+                    }
+                },
+                "approve": {
+                    "target": "com.amazonaws.cloudextensions#CapabilityPathList",
+                    "traits": {
+                        "smithy.api#documentation": "A list of capability paths to approve. Each path must correspond to a capability instance declared by the extension."
+                    }
+                },
+                "tags": {
+                    "target": "com.amazonaws.cloudextensions#TagMap",
+                    "traits": {
+                        "smithy.api#documentation": "Tags to assign to the profile entry."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The profile, extension, and configuration for the new entry.",
+                "smithy.api#input": {},
+                "smithy.api#references": [
+                    {
+                        "resource": "com.amazonaws.cloudextensions#Extension"
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.cloudextensions#CreateProfileEntryOutput": {
+            "type": "structure",
+            "members": {
+                "id": {
+                    "target": "com.amazonaws.cloudextensions#Id",
+                    "traits": {
+                        "smithy.api#documentation": "The service-generated id of the profile entry.",
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileEntryIdentifier"
+                    }
+                },
+                "name": {
+                    "target": "com.amazonaws.cloudextensions#Name",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the profile entry, unique within the profile. Defaults to the name in the extension's id.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "arn": {
+                    "target": "com.amazonaws.cloudextensions#ProfileEntryArn",
+                    "traits": {
+                        "smithy.api#documentation": "The Amazon Resource Name (ARN) of the profile entry.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "profileId": {
+                    "target": "com.amazonaws.cloudextensions#Id",
+                    "traits": {
+                        "smithy.api#documentation": "The id of the profile this entry belongs to.",
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileIdentifier"
+                    }
+                },
+                "profileName": {
+                    "target": "com.amazonaws.cloudextensions#Name",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the profile this entry belongs to.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "extensionId": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionId",
+                    "traits": {
+                        "smithy.api#documentation": "The id of the extension this entry references, such as aws:secretsmanager.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "extensionDisplayName": {
+                    "target": "com.amazonaws.cloudextensions#DisplayName",
+                    "traits": {
+                        "smithy.api#documentation": "The display name of the extension this entry references.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "versionPolicy": {
+                    "target": "com.amazonaws.cloudextensions#VersionPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "Controls which extension version this entry tracks and how it adopts new releases."
+                    }
+                },
+                "resolvedVersion": {
+                    "target": "com.amazonaws.cloudextensions#SemanticVersion",
+                    "traits": {
+                        "smithy.api#documentation": "The extension version the entry's version policy selects, which the Cloud Extensions Runtime runs."
+                    }
+                },
+                "latestVersion": {
+                    "target": "com.amazonaws.cloudextensions#SemanticVersion",
+                    "traits": {
+                        "smithy.api#documentation": "The extension's latest released version, whether or not the entry's version policy selects it."
+                    }
+                },
+                "createdAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the profile entry was created.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "updatedAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the profile entry was last updated. Equal to createdAt until the first update.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "executionRole": {
+                    "target": "com.amazonaws.cloudextensions#RoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "The IAM role an extension assumes when calling AWS services. The role must be assumable by the Cloud Extensions Runtime's principal."
+                    }
+                },
+                "description": {
+                    "target": "com.amazonaws.cloudextensions#Description_256",
+                    "traits": {
+                        "smithy.api#documentation": "A description of the entry's purpose."
+                    }
+                },
+                "effectiveSettings": {
+                    "target": "com.amazonaws.cloudextensions#Settings",
+                    "traits": {
+                        "smithy.api#documentation": "The setting values to use for this extension, including any applied default values. The settings will be validated against the extension's settings' definitions."
+                    }
+                },
+                "approvedCapabilities": {
+                    "target": "com.amazonaws.cloudextensions#ApprovedCapabilities",
+                    "traits": {
+                        "smithy.api#documentation": "A map of capability paths to their approved specifications. Capabilities must be explicitly approved before the extension can use them."
+                    }
+                },
+                "inherited": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionDefaults",
+                    "traits": {
+                        "smithy.api#documentation": "The profile's extension defaults. An option set in an entry's interfaces overrides the same option in the inherited interfaceDefaults."
+                    }
+                },
+                "interfaces": {
+                    "target": "com.amazonaws.cloudextensions#InterfaceOptionsMap",
+                    "traits": {
+                        "smithy.api#documentation": "Per-interface options for this entry, keyed by the id of an interface the extension declares."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A profile entry binds an extension to a profile, defining which version to track and how the extension is configured for that deployment context. Each profile can have one entry per extension.",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#CreateProfileInput": {
+            "type": "structure",
+            "members": {
+                "clientToken": {
+                    "target": "com.amazonaws.cloudextensions#ClientToken",
+                    "traits": {
+                        "smithy.api#idempotencyToken": {}
+                    }
+                },
+                "name": {
+                    "target": "com.amazonaws.cloudextensions#Name",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the profile. Must be unique within the account.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "description": {
+                    "target": "com.amazonaws.cloudextensions#Description_256",
+                    "traits": {
+                        "smithy.api#documentation": "A human-readable description of the profile's purpose or target environment."
+                    }
+                },
+                "extensionDefaults": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionDefaults",
+                    "traits": {
+                        "smithy.api#documentation": "Default values used by the extensions in this profile. These can be overridden at the profile entry level."
+                    }
+                },
+                "tags": {
+                    "target": "com.amazonaws.cloudextensions#TagMap",
+                    "traits": {
+                        "smithy.api#documentation": "Tags to assign to the profile."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The properties for the new profile.",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#CreateProfileOutput": {
+            "type": "structure",
+            "members": {
+                "id": {
+                    "target": "com.amazonaws.cloudextensions#Id",
+                    "traits": {
+                        "smithy.api#documentation": "The service-generated id of the profile.",
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileIdentifier"
+                    }
+                },
+                "name": {
+                    "target": "com.amazonaws.cloudextensions#Name",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the profile.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "arn": {
+                    "target": "com.amazonaws.cloudextensions#ProfileArn",
+                    "traits": {
+                        "smithy.api#documentation": "The Amazon Resource Name (ARN) of the profile.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "entryCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "The number of entries in this profile.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "createdAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the profile was created.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "updatedAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the profile was last updated. Equal to createdAt until the first update.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "description": {
+                    "target": "com.amazonaws.cloudextensions#Description_256",
+                    "traits": {
+                        "smithy.api#documentation": "A human-readable description of this profile's purpose or target environment."
+                    }
+                },
+                "extensionDefaults": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionDefaults",
+                    "traits": {
+                        "smithy.api#documentation": "Default values used by the extensions in this profile. These can be overridden at the profile entry level."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A profile represents a deployment target — the configuration context in which extensions run. Profiles own profile entries that bind specific extensions to the profile's execution environment.",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#DeleteProfile": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudextensions#DeleteProfileInput"
+            },
+            "output": {
+                "target": "smithy.api#Unit"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "Deletes a profile and its profile entries.",
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/profiles/{identifier}",
+                    "code": 204
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#DeleteProfileEntry": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudextensions#DeleteProfileEntryInput"
+            },
+            "output": {
+                "target": "smithy.api#Unit"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "Removes a profile entry, unbinding the extension from the profile.",
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/profiles/{profileIdentifier}/entries/{identifier}",
+                    "code": 204
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#DeleteProfileEntryInput": {
+            "type": "structure",
+            "members": {
+                "identifier": {
+                    "target": "com.amazonaws.cloudextensions#Identifier",
+                    "traits": {
+                        "smithy.api#documentation": "The identifier of the profile entry.",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileEntryIdentifier"
+                    }
+                },
+                "profileIdentifier": {
+                    "target": "com.amazonaws.cloudextensions#Identifier",
+                    "traits": {
+                        "smithy.api#documentation": "The identifier of the owning profile.",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Identifies the profile entry to delete.",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#DeleteProfileInput": {
+            "type": "structure",
+            "members": {
+                "identifier": {
+                    "target": "com.amazonaws.cloudextensions#Identifier",
+                    "traits": {
+                        "smithy.api#documentation": "The identifier (id or name) of the profile to delete.",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileIdentifier"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Identifies the profile to delete.",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#DependencyStateConflict": {
+            "type": "structure",
+            "members": {
+                "dependency": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The dependency causing the conflict."
+                    }
+                },
+                "identifier": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "An identifier for the conflicting dependency."
+                    }
+                },
+                "state": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The state of the dependency that conflicts with the request."
+                    }
+                },
+                "problem": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The problem caused by the dependency's state."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A resource the request depends on is in a state that doesn't allow the request."
+            }
+        },
+        "com.amazonaws.cloudextensions#Description_2048": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A human-readable description, up to 2048 characters. Must not start with a space or contain control characters.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^[^\\s\\p{Cc}]([^\\p{Cc}]|[\\t\\n\\r])*$"
+            }
+        },
+        "com.amazonaws.cloudextensions#Description_256": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A human-readable description, up to 256 characters. Must not start with a space or contain control characters.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                },
+                "smithy.api#pattern": "^[^ \\p{Cc}][^\\p{Cc}]*$"
+            }
+        },
+        "com.amazonaws.cloudextensions#DisplayName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A human-readable name, such as AWS Secrets Manager. Up to 64 characters, without control characters or leading or trailing whitespace.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[^\\s\\p{Cc}]([^\\p{Cc}]*[^\\s\\p{Cc}])?$"
+            }
+        },
+        "com.amazonaws.cloudextensions#DuplicateValueConflict": {
+            "type": "structure",
+            "members": {
+                "field": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the field causing a conflict.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "value": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The value of the conflicting field.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "conflictsWith": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The identifier of the conflicting item."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A field that must be unique has a value another resource already uses."
+            }
+        },
+        "com.amazonaws.cloudextensions#ExecCapability": {
+            "type": "structure",
+            "members": {
+                "command": {
+                    "target": "com.amazonaws.cloudextensions#String_1_512",
+                    "traits": {
+                        "smithy.api#documentation": "The command to execute.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "args": {
+                    "target": "com.amazonaws.cloudextensions#ArgList",
+                    "traits": {
+                        "smithy.api#documentation": "Arguments passed to the command."
+                    }
+                },
+                "timeoutInSeconds": {
+                    "target": "com.amazonaws.cloudextensions#Integer_1_10",
+                    "traits": {
+                        "smithy.api#documentation": "Maximum time in seconds the command is allowed to run before being terminated."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Requests permission to execute a host command."
+            }
+        },
+        "com.amazonaws.cloudextensions#Extension": {
+            "type": "resource",
+            "identifiers": {
+                "extensionIdentifier": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionId"
+                }
+            },
+            "read": {
+                "target": "com.amazonaws.cloudextensions#GetExtension"
+            },
+            "list": {
+                "target": "com.amazonaws.cloudextensions#ListExtensions"
+            },
+            "operations": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ListExtensionVersions"
+                }
+            ],
+            "traits": {
+                "aws.api#arn": {
+                    "template": "extensions/{extensionIdentifier}",
+                    "noRegion": true
+                },
+                "smithy.api#documentation": "A released, immutable extension package. Represents a versioned unit of compute that can be deployed to profiles via profile entries. Each extension version is a published snapshot of an extension draft."
+            }
+        },
+        "com.amazonaws.cloudextensions#ExtensionConfiguration": {
+            "type": "structure",
+            "members": {
+                "settings": {
+                    "target": "com.amazonaws.cloudextensions#SettingList",
+                    "traits": {
+                        "smithy.api#documentation": "The configurable settings exposed by this extension."
+                    }
+                },
+                "capabilities": {
+                    "target": "com.amazonaws.cloudextensions#CapabilityList",
+                    "traits": {
+                        "smithy.api#documentation": "The host capabilities this extension requires to function (filesystem access, AWS service calls, exec permissions)."
+                    }
+                },
+                "interfaces": {
+                    "target": "com.amazonaws.cloudextensions#InterfaceList",
+                    "traits": {
+                        "smithy.api#documentation": "The interfaces this extension serves to clients."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The configuration schema declared by an extension, defining settings the deployer can customize and capabilities the extension requires from the host environment."
+            }
+        },
+        "com.amazonaws.cloudextensions#ExtensionDefaults": {
+            "type": "structure",
+            "members": {
+                "executionRole": {
+                    "target": "com.amazonaws.cloudextensions#ClearableRoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "The IAM role an extension should assume when calling AWS services. This role must be assumable by the Cloud Extensions Runtime's principal. On update, an empty string removes the default role."
+                    }
+                },
+                "interfaceDefaults": {
+                    "target": "com.amazonaws.cloudextensions#InterfaceDefaults",
+                    "traits": {
+                        "smithy.api#documentation": "Default options for the interfaces of the extensions in this profile, by interface type."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Default runtime settings for the profile entries in this profile."
+            }
+        },
+        "com.amazonaws.cloudextensions#ExtensionId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "An extension's id: its namespace and name joined by a colon, for example aws:secretsmanager.",
+                "smithy.api#length": {
+                    "min": 6,
+                    "max": 49
+                },
+                "smithy.api#pattern": "^[a-z0-9]{3,16}:[a-z][a-z0-9]+([_-][a-z0-9]+)*$"
+            }
+        },
+        "com.amazonaws.cloudextensions#ExtensionKey": {
+            "type": "structure",
+            "members": {
+                "accessKeyId": {
+                    "target": "com.amazonaws.cloudextensions#KeyId",
+                    "traits": {
+                        "smithy.api#documentation": "The service-generated SigV4 access key id. Set by the service; a value supplied in a request is ignored."
+                    }
+                },
+                "secretKey": {
+                    "target": "com.amazonaws.cloudextensions#SecretKey",
+                    "traits": {
+                        "smithy.api#documentation": "The SigV4 secret key, supplied inline or by reference to a Secrets Manager secret. If omitted, the service generates a literal; an update that supplies no secret key rotates it."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A SigV4 key clients use to interact with an extension interface."
+            }
+        },
+        "com.amazonaws.cloudextensions#ExtensionSummaries": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.cloudextensions#ExtensionSummary",
+                "traits": {
+                    "smithy.api#documentation": "A summary of one extension version."
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A list of extension summaries."
+            }
+        },
+        "com.amazonaws.cloudextensions#ExtensionSummary": {
+            "type": "structure",
+            "members": {
+                "id": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionId",
+                    "traits": {
+                        "smithy.api#documentation": "The extension's id, in the form namespace:name, such as aws:secretsmanager.",
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "extensionIdentifier"
+                    }
+                },
+                "displayName": {
+                    "target": "com.amazonaws.cloudextensions#DisplayName",
+                    "traits": {
+                        "smithy.api#documentation": "The extension's display name.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "arn": {
+                    "target": "com.amazonaws.cloudextensions#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "The Amazon Resource Name (ARN) of the extension.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "version": {
+                    "target": "com.amazonaws.cloudextensions#SemanticVersion",
+                    "traits": {
+                        "smithy.api#documentation": "The semantic version of this release.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "overview": {
+                    "target": "com.amazonaws.cloudextensions#Description_256",
+                    "traits": {
+                        "smithy.api#documentation": "A short summary of what the extension does, suitable for a catalog listing."
+                    }
+                },
+                "documentationLink": {
+                    "target": "com.amazonaws.cloudextensions#Url",
+                    "traits": {
+                        "smithy.api#documentation": "A link to external documentation for this extension."
+                    }
+                },
+                "releaseNotes": {
+                    "target": "com.amazonaws.cloudextensions#String_12_512",
+                    "traits": {
+                        "smithy.api#documentation": "Author-provided notes describing what changed in this release."
+                    }
+                },
+                "releasedAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "The timestamp when this version was released.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A summary view of a released extension, returned in list operations."
+            }
+        },
+        "com.amazonaws.cloudextensions#FieldConstraint": {
+            "type": "structure",
+            "members": {
+                "field": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The path of the field that failed validation, with nested members joined by dots, such as `versionPolicy.versionSelector`."
+                    }
+                },
+                "value": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The value the constraint evaluated: the field's value, or its length when the constraint is len."
+                    }
+                },
+                "constraint": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The reason why the field's value is invalid."
+                    }
+                },
+                "constraintValuesFrom": {
+                    "target": "com.amazonaws.cloudextensions#ConstraintValueSources",
+                    "traits": {
+                        "smithy.api#documentation": "Where each of the constraint's values came from, when any was read from another field. Each entry is the path of that field, or a {label} such as {account.maxExtensionSize} for a value the caller doesn't set."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A field whose value failed a constraint."
+            }
+        },
+        "com.amazonaws.cloudextensions#FileSystemCapability": {
+            "type": "structure",
+            "members": {
+                "directory": {
+                    "target": "com.amazonaws.cloudextensions#String_0_255",
+                    "traits": {
+                        "smithy.api#documentation": "A base directory path. If provided, grants access to this directory and its contents."
+                    }
+                },
+                "paths": {
+                    "target": "com.amazonaws.cloudextensions#PathList",
+                    "traits": {
+                        "smithy.api#documentation": "Specific file paths to grant access to. Use when access to individual files is needed rather than an entire directory."
+                    }
+                },
+                "accessMode": {
+                    "target": "com.amazonaws.cloudextensions#AccessModeType",
+                    "traits": {
+                        "smithy.api#documentation": "The level of filesystem access requested.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "createMode": {
+                    "target": "com.amazonaws.cloudextensions#CreateModeType",
+                    "traits": {
+                        "smithy.api#documentation": "Controls the visibility of files created by the extension. Required when accessMode is READ_WRITE."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Requests access to the host filesystem. The extension can read from or write to specified paths."
+            }
+        },
+        "com.amazonaws.cloudextensions#FloatSetting": {
+            "type": "structure",
+            "members": {
+                "default": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#documentation": "The default value used when the deployer does not provide one."
+                    }
+                },
+                "min": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#documentation": "The smallest allowed value, inclusive."
+                    }
+                },
+                "max": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#documentation": "The largest allowed value, inclusive. Must be at least min."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Specification for a floating-point-typed setting."
+            }
+        },
+        "com.amazonaws.cloudextensions#FormatType": {
+            "type": "enum",
+            "members": {
+                "ARN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The value must be a valid Amazon Resource Name.",
+                        "smithy.api#enumValue": "arn"
+                    }
+                },
+                "FILEPATH": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The value must be a valid file path.",
+                        "smithy.api#enumValue": "filepath"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Named format constraints for string settings."
+            }
+        },
+        "com.amazonaws.cloudextensions#GetExtension": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudextensions#GetExtensionInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudextensions#GetExtensionOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "Retrieves a released extension by its id. By default returns the latest version; use the version parameter to retrieve a specific release.",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/extensions/{identifier}"
+                },
+                "smithy.api#readonly": {},
+                "smithy.test#smokeTests": [
+                    {
+                        "id": "GetExtensionNotFound",
+                        "params": {
+                            "identifier": "aws:smoke-test-missing"
+                        },
+                        "expect": {
+                            "failure": {
+                                "errorId": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                            }
+                        },
+                        "vendorParamsShape": "aws.test#AwsVendorParams",
+                        "vendorParams": {
+                            "region": "us-west-2"
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.cloudextensions#GetExtensionInput": {
+            "type": "structure",
+            "members": {
+                "identifier": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionId",
+                    "traits": {
+                        "smithy.api#documentation": "The id of the extension, such as aws:secretsmanager.",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "extensionIdentifier"
+                    }
+                },
+                "extensionVersion": {
+                    "target": "com.amazonaws.cloudextensions#SemanticVersion",
+                    "traits": {
+                        "smithy.api#documentation": "The version to retrieve. Omit it to retrieve the latest release.",
+                        "smithy.api#httpQuery": "version"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Identifies the extension and optionally a specific version to retrieve.",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#GetExtensionOutput": {
+            "type": "structure",
+            "members": {
+                "id": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionId",
+                    "traits": {
+                        "smithy.api#documentation": "The extension's id, in the form namespace:name, such as aws:secretsmanager.",
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "extensionIdentifier"
+                    }
+                },
+                "displayName": {
+                    "target": "com.amazonaws.cloudextensions#DisplayName",
+                    "traits": {
+                        "smithy.api#documentation": "The extension's display name.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "arn": {
+                    "target": "com.amazonaws.cloudextensions#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "The Amazon Resource Name (ARN) of the extension.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "version": {
+                    "target": "com.amazonaws.cloudextensions#SemanticVersion",
+                    "traits": {
+                        "smithy.api#documentation": "The semantic version of this release.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "overview": {
+                    "target": "com.amazonaws.cloudextensions#Description_256",
+                    "traits": {
+                        "smithy.api#documentation": "A short summary of what the extension does, suitable for a catalog listing."
+                    }
+                },
+                "documentationLink": {
+                    "target": "com.amazonaws.cloudextensions#Url",
+                    "traits": {
+                        "smithy.api#documentation": "A link to external documentation for this extension."
+                    }
+                },
+                "releaseNotes": {
+                    "target": "com.amazonaws.cloudextensions#String_12_512",
+                    "traits": {
+                        "smithy.api#documentation": "Author-provided notes describing what changed in this release."
+                    }
+                },
+                "releasedAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "The timestamp when this version was released.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "description": {
+                    "target": "com.amazonaws.cloudextensions#Description_2048",
+                    "traits": {
+                        "smithy.api#documentation": "A full description of the extension's purpose and functionality."
+                    }
+                },
+                "configuration": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "The settings, capabilities and interfaces declared by this extension version."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A released, immutable extension package. Represents a versioned unit of compute that can be deployed to profiles via profile entries. Each extension version is a published snapshot of an extension draft.",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#GetProfile": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudextensions#GetProfileInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudextensions#GetProfileOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "Retrieves a profile by its identifier (id or name).",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/profiles/{identifier}"
+                },
+                "smithy.api#readonly": {},
+                "smithy.test#smokeTests": [
+                    {
+                        "id": "GetProfileNotFound",
+                        "params": {
+                            "identifier": "00000000000"
+                        },
+                        "expect": {
+                            "failure": {
+                                "errorId": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                            }
+                        },
+                        "vendorParamsShape": "aws.test#AwsVendorParams",
+                        "vendorParams": {
+                            "region": "us-west-2"
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.cloudextensions#GetProfileEntry": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudextensions#GetProfileEntryInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudextensions#GetProfileEntryOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "Retrieves a profile entry by its profile identifier and entry identifier.",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/profiles/{profileIdentifier}/entries/{identifier}"
+                },
+                "smithy.api#readonly": {},
+                "smithy.test#smokeTests": [
+                    {
+                        "id": "GetProfileEntryProfileNotFound",
+                        "params": {
+                            "profileIdentifier": "00000000000",
+                            "identifier": "00000000000"
+                        },
+                        "expect": {
+                            "failure": {
+                                "errorId": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                            }
+                        },
+                        "vendorParamsShape": "aws.test#AwsVendorParams",
+                        "vendorParams": {
+                            "region": "us-west-2"
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.cloudextensions#GetProfileEntryInput": {
+            "type": "structure",
+            "members": {
+                "identifier": {
+                    "target": "com.amazonaws.cloudextensions#Identifier",
+                    "traits": {
+                        "smithy.api#documentation": "The identifier (id or name) of the profile entry.",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileEntryIdentifier"
+                    }
+                },
+                "profileIdentifier": {
+                    "target": "com.amazonaws.cloudextensions#Identifier",
+                    "traits": {
+                        "smithy.api#documentation": "The identifier of the owning profile.",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Identifies the profile entry to retrieve.",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#GetProfileEntryOutput": {
+            "type": "structure",
+            "members": {
+                "id": {
+                    "target": "com.amazonaws.cloudextensions#Id",
+                    "traits": {
+                        "smithy.api#documentation": "The service-generated id of the profile entry.",
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileEntryIdentifier"
+                    }
+                },
+                "name": {
+                    "target": "com.amazonaws.cloudextensions#Name",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the profile entry, unique within the profile. Defaults to the name in the extension's id.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "arn": {
+                    "target": "com.amazonaws.cloudextensions#ProfileEntryArn",
+                    "traits": {
+                        "smithy.api#documentation": "The Amazon Resource Name (ARN) of the profile entry.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "profileId": {
+                    "target": "com.amazonaws.cloudextensions#Id",
+                    "traits": {
+                        "smithy.api#documentation": "The id of the profile this entry belongs to.",
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileIdentifier"
+                    }
+                },
+                "profileName": {
+                    "target": "com.amazonaws.cloudextensions#Name",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the profile this entry belongs to.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "extensionId": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionId",
+                    "traits": {
+                        "smithy.api#documentation": "The id of the extension this entry references, such as aws:secretsmanager.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "extensionDisplayName": {
+                    "target": "com.amazonaws.cloudextensions#DisplayName",
+                    "traits": {
+                        "smithy.api#documentation": "The display name of the extension this entry references.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "versionPolicy": {
+                    "target": "com.amazonaws.cloudextensions#VersionPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "Controls which extension version this entry tracks and how it adopts new releases."
+                    }
+                },
+                "resolvedVersion": {
+                    "target": "com.amazonaws.cloudextensions#SemanticVersion",
+                    "traits": {
+                        "smithy.api#documentation": "The extension version the entry's version policy selects, which the Cloud Extensions Runtime runs."
+                    }
+                },
+                "latestVersion": {
+                    "target": "com.amazonaws.cloudextensions#SemanticVersion",
+                    "traits": {
+                        "smithy.api#documentation": "The extension's latest released version, whether or not the entry's version policy selects it."
+                    }
+                },
+                "createdAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the profile entry was created.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "updatedAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the profile entry was last updated. Equal to createdAt until the first update.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "executionRole": {
+                    "target": "com.amazonaws.cloudextensions#RoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "The IAM role an extension assumes when calling AWS services. The role must be assumable by the Cloud Extensions Runtime's principal."
+                    }
+                },
+                "description": {
+                    "target": "com.amazonaws.cloudextensions#Description_256",
+                    "traits": {
+                        "smithy.api#documentation": "A description of the entry's purpose."
+                    }
+                },
+                "effectiveSettings": {
+                    "target": "com.amazonaws.cloudextensions#Settings",
+                    "traits": {
+                        "smithy.api#documentation": "The setting values to use for this extension, including any applied default values. The settings will be validated against the extension's settings' definitions."
+                    }
+                },
+                "approvedCapabilities": {
+                    "target": "com.amazonaws.cloudextensions#ApprovedCapabilities",
+                    "traits": {
+                        "smithy.api#documentation": "A map of capability paths to their approved specifications. Capabilities must be explicitly approved before the extension can use them."
+                    }
+                },
+                "inherited": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionDefaults",
+                    "traits": {
+                        "smithy.api#documentation": "The profile's extension defaults. An option set in an entry's interfaces overrides the same option in the inherited interfaceDefaults."
+                    }
+                },
+                "interfaces": {
+                    "target": "com.amazonaws.cloudextensions#InterfaceOptionsMap",
+                    "traits": {
+                        "smithy.api#documentation": "Per-interface options for this entry, keyed by the id of an interface the extension declares."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A profile entry binds an extension to a profile, defining which version to track and how the extension is configured for that deployment context. Each profile can have one entry per extension.",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#GetProfileInput": {
+            "type": "structure",
+            "members": {
+                "identifier": {
+                    "target": "com.amazonaws.cloudextensions#Identifier",
+                    "traits": {
+                        "smithy.api#documentation": "The identifier (id or name) of the profile.",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileIdentifier"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Identifies the profile to retrieve.",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#GetProfileOutput": {
+            "type": "structure",
+            "members": {
+                "id": {
+                    "target": "com.amazonaws.cloudextensions#Id",
+                    "traits": {
+                        "smithy.api#documentation": "The service-generated id of the profile.",
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileIdentifier"
+                    }
+                },
+                "name": {
+                    "target": "com.amazonaws.cloudextensions#Name",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the profile.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "arn": {
+                    "target": "com.amazonaws.cloudextensions#ProfileArn",
+                    "traits": {
+                        "smithy.api#documentation": "The Amazon Resource Name (ARN) of the profile.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "entryCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "The number of entries in this profile.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "createdAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the profile was created.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "updatedAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the profile was last updated. Equal to createdAt until the first update.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "description": {
+                    "target": "com.amazonaws.cloudextensions#Description_256",
+                    "traits": {
+                        "smithy.api#documentation": "A human-readable description of this profile's purpose or target environment."
+                    }
+                },
+                "extensionDefaults": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionDefaults",
+                    "traits": {
+                        "smithy.api#documentation": "Default values used by the extensions in this profile. These can be overridden at the profile entry level."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A profile represents a deployment target — the configuration context in which extensions run. Profiles own profile entries that bind specific extensions to the profile's execution environment.",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#GroupSetting": {
+            "type": "structure",
+            "members": {
+                "settings": {
+                    "target": "com.amazonaws.cloudextensions#SettingList",
+                    "traits": {
+                        "smithy.api#documentation": "The settings within this group.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "capabilities": {
+                    "target": "com.amazonaws.cloudextensions#CapabilityList",
+                    "traits": {
+                        "smithy.api#documentation": "Optional capabilities scoped to this group."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Specification for a group-typed setting. A group is a nested configuration block containing its own settings and optional capabilities, enabling hierarchical configuration."
+            }
+        },
+        "com.amazonaws.cloudextensions#HttpInterfaceDefaults": {
+            "type": "structure",
+            "members": {
+                "authentication": {
+                    "target": "com.amazonaws.cloudextensions#Authentication",
+                    "traits": {
+                        "smithy.api#documentation": "The default authentication for clients calling an HTTP interface. Applies unless the profile entry sets authentication in that interface's options."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Default options for the HTTP interfaces of the extensions in this profile."
+            }
+        },
+        "com.amazonaws.cloudextensions#HttpInterfaceOptions": {
+            "type": "structure",
+            "members": {
+                "authentication": {
+                    "target": "com.amazonaws.cloudextensions#Authentication",
+                    "traits": {
+                        "smithy.api#documentation": "How clients authenticate when calling this interface. Overrides the authentication in the profile's interfaceDefaults."
+                    }
+                },
+                "basePath": {
+                    "target": "com.amazonaws.cloudextensions#BasePath",
+                    "traits": {
+                        "smithy.api#documentation": "The path prefix under which this interface is served. Set by the service; a request that sets it is rejected."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Options for an HTTP interface of an extension."
+            }
+        },
+        "com.amazonaws.cloudextensions#Id": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A service-generated unique identifier. Lowercase alphanumeric, between 10 and 63 characters.",
+                "smithy.api#pattern": "^[a-z0-9]{10,63}$"
+            }
+        },
+        "com.amazonaws.cloudextensions#Identifier": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A value used to look up a resource. Accepts either the resource's id or name.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1011
+                },
+                "smithy.api#pattern": "^([a-z0-9]{10,63}|[a-z][a-z0-9]+([_-][a-z0-9]+)*)$"
+            }
+        },
+        "com.amazonaws.cloudextensions#IntegerSetting": {
+            "type": "structure",
+            "members": {
+                "default": {
+                    "target": "smithy.api#Long",
+                    "traits": {
+                        "smithy.api#documentation": "The default value used when the deployer does not provide one."
+                    }
+                },
+                "min": {
+                    "target": "smithy.api#Long",
+                    "traits": {
+                        "smithy.api#documentation": "The smallest allowed value, inclusive."
+                    }
+                },
+                "max": {
+                    "target": "smithy.api#Long",
+                    "traits": {
+                        "smithy.api#documentation": "The largest allowed value, inclusive. Must be at least min."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Specification for an integer-typed setting."
+            }
+        },
+        "com.amazonaws.cloudextensions#Integer_1_10": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#Interface": {
+            "type": "structure",
+            "members": {
+                "id": {
+                    "target": "com.amazonaws.cloudextensions#InterfaceId",
+                    "traits": {
+                        "smithy.api#documentation": "A unique identifier for this interface within the extension's configuration.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Declares an HTTP interface that an extension serves to clients."
+            }
+        },
+        "com.amazonaws.cloudextensions#InterfaceDefaults": {
+            "type": "structure",
+            "members": {
+                "http": {
+                    "target": "com.amazonaws.cloudextensions#HttpInterfaceDefaults",
+                    "traits": {
+                        "smithy.api#documentation": "Default options for HTTP interfaces."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Default interface options, with one member per interface type. Each member applies to every interface of that type unless the profile entry sets the same option in that interface's options."
+            }
+        },
+        "com.amazonaws.cloudextensions#InterfaceId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A camelCase identifier for an interface within an extension's configuration.",
+                "smithy.api#pattern": "^[a-z]([a-zA-Z0-9]{2,31})$"
+            }
+        },
+        "com.amazonaws.cloudextensions#InterfaceList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.cloudextensions#Interface"
+            },
+            "traits": {
+                "smithy.api#documentation": "The interfaces an extension declares. At most 10 entries.",
+                "smithy.api#length": {
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#InterfaceOptions": {
+            "type": "union",
+            "members": {
+                "http": {
+                    "target": "com.amazonaws.cloudextensions#HttpInterfaceOptions",
+                    "traits": {
+                        "smithy.api#documentation": "Options for an HTTP interface."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Options for one interface of an extension. Exactly one member must be set."
+            }
+        },
+        "com.amazonaws.cloudextensions#InterfaceOptionsMap": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.cloudextensions#InterfaceId",
+                "traits": {
+                    "smithy.api#documentation": "The id of an interface the extension declares."
+                }
+            },
+            "value": {
+                "target": "com.amazonaws.cloudextensions#InterfaceOptions",
+                "traits": {
+                    "smithy.api#documentation": "The options for the interface."
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A map of interface ids to the options for that interface. At most 10 entries.",
+                "smithy.api#length": {
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#InternalServerException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A short summary that is the same for every InternalServerException.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "retryAfterSeconds": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "When present, the number of seconds to wait before retrying, from the Retry-After header.",
+                        "smithy.api#httpHeader": "Retry-After"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The service couldn't process the request because of an internal error. Retry with capped exponential backoff and jitter.",
+                "smithy.api#error": "server",
+                "smithy.api#httpError": 500,
+                "smithy.api#retryable": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#IsoTimestamp": {
+            "type": "timestamp",
+            "traits": {
+                "smithy.api#timestampFormat": "date-time"
+            }
+        },
+        "com.amazonaws.cloudextensions#KeyId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A service-generated extension key access key id: CXEK followed by 16 uppercase letters or digits.",
+                "smithy.api#pattern": "^CXEK[A-Z0-9]{16}$"
+            }
+        },
+        "com.amazonaws.cloudextensions#ListExtensionVersions": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudextensions#ListExtensionVersionsInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudextensions#ListExtensionVersionsOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "Lists the released versions of an extension, newest first, optionally filtered by a version selector.",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/extensions/{identifier}/versions"
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "nextToken",
+                    "outputToken": "nextToken",
+                    "pageSize": "maxResults",
+                    "items": "items"
+                },
+                "smithy.api#readonly": {},
+                "smithy.test#smokeTests": [
+                    {
+                        "id": "ListExtensionVersionsNotFound",
+                        "params": {
+                            "identifier": "aws:smoke-test-missing"
+                        },
+                        "expect": {
+                            "failure": {
+                                "errorId": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                            }
+                        },
+                        "vendorParamsShape": "aws.test#AwsVendorParams",
+                        "vendorParams": {
+                            "region": "us-west-2"
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.cloudextensions#ListExtensionVersionsInput": {
+            "type": "structure",
+            "members": {
+                "identifier": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionId",
+                    "traits": {
+                        "smithy.api#documentation": "The id of the extension whose versions to list.",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "extensionIdentifier"
+                    }
+                },
+                "versionSelector": {
+                    "target": "com.amazonaws.cloudextensions#SemanticVersionSelector",
+                    "traits": {
+                        "smithy.api#documentation": "Optional selector that limits the results to matching versions, such as `1.x.x`.",
+                        "smithy.api#httpQuery": "versionSelector"
+                    }
+                },
+                "maxResults": {
+                    "target": "com.amazonaws.cloudextensions#MaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "The maximum number of versions to return in one page.",
+                        "smithy.api#httpQuery": "maxResults"
+                    }
+                },
+                "nextToken": {
+                    "target": "com.amazonaws.cloudextensions#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "The token returned by a previous call, to retrieve the next page of results.",
+                        "smithy.api#httpQuery": "nextToken"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The extension whose versions to list, with an optional filter and pagination parameters.",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#ListExtensionVersionsOutput": {
+            "type": "structure",
+            "members": {
+                "items": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionSummaries",
+                    "traits": {
+                        "smithy.api#documentation": "The versions in this page of results, newest first.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "nextToken": {
+                    "target": "com.amazonaws.cloudextensions#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "A token to retrieve the next page of results. Absent when there are no more results."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A page of extension versions.",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#ListExtensions": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudextensions#ListExtensionsInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudextensions#ListExtensionsOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "Lists released extensions. Returns the latest version of each extension.",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/extensions"
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "nextToken",
+                    "outputToken": "nextToken",
+                    "pageSize": "maxResults",
+                    "items": "items"
+                },
+                "smithy.api#readonly": {},
+                "smithy.test#smokeTests": [
+                    {
+                        "id": "ListExtensionsSuccess",
+                        "params": {},
+                        "expect": {
+                            "success": {}
+                        },
+                        "vendorParamsShape": "aws.test#AwsVendorParams",
+                        "vendorParams": {
+                            "region": "us-west-2"
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.cloudextensions#ListExtensionsInput": {
+            "type": "structure",
+            "members": {
+                "maxResults": {
+                    "target": "com.amazonaws.cloudextensions#MaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "The maximum number of extensions to return in one page.",
+                        "smithy.api#httpQuery": "maxResults"
+                    }
+                },
+                "nextToken": {
+                    "target": "com.amazonaws.cloudextensions#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "The token returned by a previous call, to retrieve the next page of results.",
+                        "smithy.api#httpQuery": "nextToken"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Pagination parameters.",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#ListExtensionsOutput": {
+            "type": "structure",
+            "members": {
+                "items": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionSummaries",
+                    "traits": {
+                        "smithy.api#documentation": "The latest version of each extension in this page of results.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "nextToken": {
+                    "target": "com.amazonaws.cloudextensions#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "A token to retrieve the next page of results. Absent when there are no more results."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A page of extensions.",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#ListProfileEntries": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudextensions#ListProfileEntriesInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudextensions#ListProfileEntriesOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "Lists profile entries for a given profile.",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/profiles/{profileIdentifier}/entries"
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "nextToken",
+                    "outputToken": "nextToken",
+                    "pageSize": "maxResults",
+                    "items": "items"
+                },
+                "smithy.api#readonly": {},
+                "smithy.test#smokeTests": [
+                    {
+                        "id": "ListProfileEntriesProfileNotFound",
+                        "params": {
+                            "profileIdentifier": "00000000000"
+                        },
+                        "expect": {
+                            "failure": {
+                                "errorId": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                            }
+                        },
+                        "vendorParamsShape": "aws.test#AwsVendorParams",
+                        "vendorParams": {
+                            "region": "us-west-2"
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.cloudextensions#ListProfileEntriesInput": {
+            "type": "structure",
+            "members": {
+                "profileIdentifier": {
+                    "target": "com.amazonaws.cloudextensions#Identifier",
+                    "traits": {
+                        "smithy.api#documentation": "The identifier of the profile whose entries to list.",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "maxResults": {
+                    "target": "com.amazonaws.cloudextensions#MaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "The maximum number of profile entries to return in one page.",
+                        "smithy.api#httpQuery": "maxResults"
+                    }
+                },
+                "nextToken": {
+                    "target": "com.amazonaws.cloudextensions#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "The token returned by a previous call, to retrieve the next page of results.",
+                        "smithy.api#httpQuery": "nextToken"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The profile whose entries to list, with pagination parameters.",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#ListProfileEntriesOutput": {
+            "type": "structure",
+            "members": {
+                "items": {
+                    "target": "com.amazonaws.cloudextensions#ProfileEntrySummaries",
+                    "traits": {
+                        "smithy.api#documentation": "The profile entries in this page of results.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "nextToken": {
+                    "target": "com.amazonaws.cloudextensions#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "A token to retrieve the next page of results. Absent when there are no more results."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A page of profile entries.",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#ListProfiles": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudextensions#ListProfilesInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudextensions#ListProfilesOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "Lists profiles in the account, optionally filtered by name.",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/profiles"
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "nextToken",
+                    "outputToken": "nextToken",
+                    "pageSize": "maxResults",
+                    "items": "items"
+                },
+                "smithy.api#readonly": {},
+                "smithy.test#smokeTests": [
+                    {
+                        "id": "ListProfilesSuccess",
+                        "params": {},
+                        "expect": {
+                            "success": {}
+                        },
+                        "vendorParamsShape": "aws.test#AwsVendorParams",
+                        "vendorParams": {
+                            "region": "us-west-2"
+                        }
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.cloudextensions#ListProfilesInput": {
+            "type": "structure",
+            "members": {
+                "name": {
+                    "target": "com.amazonaws.cloudextensions#String_1_32",
+                    "traits": {
+                        "smithy.api#documentation": "Optional filter to match profiles by name.",
+                        "smithy.api#httpQuery": "name"
+                    }
+                },
+                "maxResults": {
+                    "target": "com.amazonaws.cloudextensions#MaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "The maximum number of profiles to return in one page.",
+                        "smithy.api#httpQuery": "maxResults"
+                    }
+                },
+                "nextToken": {
+                    "target": "com.amazonaws.cloudextensions#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "The token returned by a previous call, to retrieve the next page of results.",
+                        "smithy.api#httpQuery": "nextToken"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Optional filters and pagination parameters.",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#ListProfilesOutput": {
+            "type": "structure",
+            "members": {
+                "items": {
+                    "target": "com.amazonaws.cloudextensions#ProfileSummaries",
+                    "traits": {
+                        "smithy.api#documentation": "The profiles in this page of results.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "nextToken": {
+                    "target": "com.amazonaws.cloudextensions#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "A token to retrieve the next page of results. Absent when there are no more results."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A page of profiles.",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#ListTagsForResource": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudextensions#ListTagsForResourceInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudextensions#ListTagsForResourceOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "Lists the tags on a profile or profile entry.",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/tags/{resourceArn}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#ListTagsForResourceInput": {
+            "type": "structure",
+            "members": {
+                "resourceArn": {
+                    "target": "com.amazonaws.cloudextensions#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "The ARN of the profile or profile entry whose tags to list.",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#ListTagsForResourceOutput": {
+            "type": "structure",
+            "members": {
+                "tags": {
+                    "target": "com.amazonaws.cloudextensions#TagMap",
+                    "traits": {
+                        "smithy.api#documentation": "The resource's tags."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#MapServiceToOperationList": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.cloudextensions#String_1_32",
+                "traits": {
+                    "smithy.api#documentation": "The name of an AWS service."
+                }
+            },
+            "value": {
+                "target": "com.amazonaws.cloudextensions#OperationList",
+                "traits": {
+                    "smithy.api#documentation": "The API operations of the service the extension is allowed to invoke."
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A map of AWS service names to API operation names. Between 1 and 20 entries.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#MaxResults": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#documentation": "The maximum number of results to return in one page, between 1 and 100.",
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#Name": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A name used to identify a resource. Starts with a lowercase letter and contains lowercase letters, digits, and single underscores or hyphens between them; between 2 and 32 characters.",
+                "smithy.api#length": {
+                    "min": 2,
+                    "max": 32
+                },
+                "smithy.api#pattern": "^[a-z][a-z0-9]+([_-][a-z0-9]+)*$"
+            }
+        },
+        "com.amazonaws.cloudextensions#NextToken": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "An opaque token for retrieving the next page of results. Pass the value returned by the previous call.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1024
+                },
+                "smithy.api#pattern": "^[A-Za-z0-9_-]+$"
+            }
+        },
+        "com.amazonaws.cloudextensions#NonNegativeInteger": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 0
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#OperationList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.cloudextensions#String_1_128",
+                "traits": {
+                    "smithy.api#documentation": "The name of an API operation."
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A list of unique API operation names. Between 1 and 100 entries.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 100
+                },
+                "smithy.api#uniqueItems": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#PathList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.cloudextensions#String_1_255",
+                "traits": {
+                    "smithy.api#documentation": "A file path to grant access to."
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A list of file paths. At most 10 entries.",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#Profile": {
+            "type": "resource",
+            "identifiers": {
+                "profileIdentifier": {
+                    "target": "com.amazonaws.cloudextensions#Identifier"
+                }
+            },
+            "create": {
+                "target": "com.amazonaws.cloudextensions#CreateProfile"
+            },
+            "read": {
+                "target": "com.amazonaws.cloudextensions#GetProfile"
+            },
+            "update": {
+                "target": "com.amazonaws.cloudextensions#UpdateProfile"
+            },
+            "delete": {
+                "target": "com.amazonaws.cloudextensions#DeleteProfile"
+            },
+            "list": {
+                "target": "com.amazonaws.cloudextensions#ListProfiles"
+            },
+            "resources": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ProfileEntry"
+                }
+            ],
+            "traits": {
+                "aws.api#arn": {
+                    "template": "profiles/{profileIdentifier}"
+                },
+                "aws.api#taggable": {},
+                "smithy.api#documentation": "A profile represents a deployment target — the configuration context in which extensions run. Profiles own profile entries that bind specific extensions to the profile's execution environment."
+            }
+        },
+        "com.amazonaws.cloudextensions#ProfileArn": {
+            "type": "string",
+            "traits": {
+                "aws.api#arnReference": {
+                    "type": "AWS::CloudExtensions::Profile",
+                    "resource": "com.amazonaws.cloudextensions#Profile"
+                },
+                "smithy.api#documentation": "The Amazon Resource Name (ARN) of a Cloud Extensions profile.",
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 1011
+                },
+                "smithy.api#pattern": "^arn:[a-z0-9-]+:cloudextensions:[a-z0-9-]*:([0-9]{0,12}|aws):[a-z]+/[a-zA-Z0-9/_:-]+$"
+            }
+        },
+        "com.amazonaws.cloudextensions#ProfileEntry": {
+            "type": "resource",
+            "identifiers": {
+                "profileIdentifier": {
+                    "target": "com.amazonaws.cloudextensions#Identifier"
+                },
+                "profileEntryIdentifier": {
+                    "target": "com.amazonaws.cloudextensions#Identifier"
+                }
+            },
+            "create": {
+                "target": "com.amazonaws.cloudextensions#CreateProfileEntry"
+            },
+            "read": {
+                "target": "com.amazonaws.cloudextensions#GetProfileEntry"
+            },
+            "update": {
+                "target": "com.amazonaws.cloudextensions#UpdateProfileEntry"
+            },
+            "delete": {
+                "target": "com.amazonaws.cloudextensions#DeleteProfileEntry"
+            },
+            "list": {
+                "target": "com.amazonaws.cloudextensions#ListProfileEntries"
+            },
+            "traits": {
+                "aws.api#arn": {
+                    "template": "profiles/{profileIdentifier}/entries/{profileEntryIdentifier}"
+                },
+                "aws.api#taggable": {},
+                "smithy.api#documentation": "A profile entry binds an extension to a profile, defining which version to track and how the extension is configured for that deployment context. Each profile can have one entry per extension."
+            }
+        },
+        "com.amazonaws.cloudextensions#ProfileEntryArn": {
+            "type": "string",
+            "traits": {
+                "aws.api#arnReference": {
+                    "type": "AWS::CloudExtensions::ProfileEntry",
+                    "resource": "com.amazonaws.cloudextensions#ProfileEntry"
+                },
+                "smithy.api#documentation": "The Amazon Resource Name (ARN) of a Cloud Extensions profile entry.",
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 1011
+                },
+                "smithy.api#pattern": "^arn:[a-z0-9-]+:cloudextensions:[a-z0-9-]*:([0-9]{0,12}|aws):[a-z]+/[a-zA-Z0-9/_:-]+$"
+            }
+        },
+        "com.amazonaws.cloudextensions#ProfileEntrySummaries": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.cloudextensions#ProfileEntrySummary",
+                "traits": {
+                    "smithy.api#documentation": "A summary of one profile entry."
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A list of profile entry summaries."
+            }
+        },
+        "com.amazonaws.cloudextensions#ProfileEntrySummary": {
+            "type": "structure",
+            "members": {
+                "id": {
+                    "target": "com.amazonaws.cloudextensions#Id",
+                    "traits": {
+                        "smithy.api#documentation": "The service-generated id of the profile entry.",
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileEntryIdentifier"
+                    }
+                },
+                "name": {
+                    "target": "com.amazonaws.cloudextensions#Name",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the profile entry, unique within the profile. Defaults to the name in the extension's id.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "arn": {
+                    "target": "com.amazonaws.cloudextensions#ProfileEntryArn",
+                    "traits": {
+                        "smithy.api#documentation": "The Amazon Resource Name (ARN) of the profile entry.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "profileId": {
+                    "target": "com.amazonaws.cloudextensions#Id",
+                    "traits": {
+                        "smithy.api#documentation": "The id of the profile this entry belongs to.",
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileIdentifier"
+                    }
+                },
+                "profileName": {
+                    "target": "com.amazonaws.cloudextensions#Name",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the profile this entry belongs to.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "extensionId": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionId",
+                    "traits": {
+                        "smithy.api#documentation": "The id of the extension this entry references, such as aws:secretsmanager.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "extensionDisplayName": {
+                    "target": "com.amazonaws.cloudextensions#DisplayName",
+                    "traits": {
+                        "smithy.api#documentation": "The display name of the extension this entry references.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "versionPolicy": {
+                    "target": "com.amazonaws.cloudextensions#VersionPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "Controls which extension version this entry tracks and how it adopts new releases."
+                    }
+                },
+                "resolvedVersion": {
+                    "target": "com.amazonaws.cloudextensions#SemanticVersion",
+                    "traits": {
+                        "smithy.api#documentation": "The extension version the entry's version policy selects, which the Cloud Extensions Runtime runs."
+                    }
+                },
+                "latestVersion": {
+                    "target": "com.amazonaws.cloudextensions#SemanticVersion",
+                    "traits": {
+                        "smithy.api#documentation": "The extension's latest released version, whether or not the entry's version policy selects it."
+                    }
+                },
+                "createdAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the profile entry was created.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "updatedAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the profile entry was last updated. Equal to createdAt until the first update.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A summary view of a profile entry."
+            }
+        },
+        "com.amazonaws.cloudextensions#ProfileSummaries": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.cloudextensions#ProfileSummary",
+                "traits": {
+                    "smithy.api#documentation": "A summary of one profile."
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A list of profile summaries."
+            }
+        },
+        "com.amazonaws.cloudextensions#ProfileSummary": {
+            "type": "structure",
+            "members": {
+                "id": {
+                    "target": "com.amazonaws.cloudextensions#Id",
+                    "traits": {
+                        "smithy.api#documentation": "The service-generated id of the profile.",
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileIdentifier"
+                    }
+                },
+                "name": {
+                    "target": "com.amazonaws.cloudextensions#Name",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the profile.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "arn": {
+                    "target": "com.amazonaws.cloudextensions#ProfileArn",
+                    "traits": {
+                        "smithy.api#documentation": "The Amazon Resource Name (ARN) of the profile.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "entryCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "The number of entries in this profile.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "createdAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the profile was created.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "updatedAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the profile was last updated. Equal to createdAt until the first update.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A summary view of a profile, returned in list operations."
+            }
+        },
+        "com.amazonaws.cloudextensions#ResourceNotFoundException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A short summary that is the same for every ResourceNotFoundException. Read resourceType and identifier for the details.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "resourceType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The type of resource that was not found."
+                    }
+                },
+                "identifier": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The identifier that was used in the lookup."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The specified resource does not exist or the caller does not have permission to access it.",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 404
+            }
+        },
+        "com.amazonaws.cloudextensions#ResourceStateConflict": {
+            "type": "structure",
+            "members": {
+                "state": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The state of the resource that conflicts with the request."
+                    }
+                },
+                "problem": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The problem caused by the resource's state."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The target resource's state doesn't allow the request."
+            }
+        },
+        "com.amazonaws.cloudextensions#RoleArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The Amazon Resource Name (ARN) of an IAM role used for execution or cross-service access.",
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 1011
+                },
+                "smithy.api#pattern": "^arn:[a-z0-9-]+:iam:[a-z0-9-]*:[0-9]{0,12}:role/[a-zA-Z0-9/_+=,.@-]+$"
+            }
+        },
+        "com.amazonaws.cloudextensions#RuntimeCredentials": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#documentation": "Verifies clients against the Cloud Extensions Runtime's own AWS credentials. Works only when the credential source returns the same credentials to every process that reads it, such as an instance profile, an ECS task role, a Lambda function's environment, or static keys in a shared credentials file. Credentials minted separately for each reader, such as from an assumed-role, IAM Identity Center, or web identity profile, can't be verified."
+            }
+        },
+        "com.amazonaws.cloudextensions#SecretKey": {
+            "type": "union",
+            "members": {
+                "literal": {
+                    "target": "com.amazonaws.cloudextensions#SecretLiteral",
+                    "traits": {
+                        "smithy.api#documentation": "The secret key value supplied inline. Returned unmasked only in the create or update response that sets or rotates it; masked everywhere else."
+                    }
+                },
+                "reference": {
+                    "target": "com.amazonaws.cloudextensions#SecretReference",
+                    "traits": {
+                        "smithy.api#documentation": "The ARN of a Secrets Manager secret holding the secret key."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A SigV4 secret key, supplied inline or by reference to a Secrets Manager secret. Exactly one member must be set."
+            }
+        },
+        "com.amazonaws.cloudextensions#SecretLiteral": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A secret key value supplied inline: 16 to 36 letters, digits, or hyphens.",
+                "smithy.api#pattern": "^[a-zA-Z0-9-]{16,36}$",
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#SecretReference": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The Amazon Resource Name (ARN) of a Secrets Manager secret.",
+                "smithy.api#length": {
+                    "min": 54,
+                    "max": 566
+                },
+                "smithy.api#pattern": "^arn:[a-z0-9-]+:secretsmanager:[a-z0-9-]*:[0-9]{0,12}:secret:[a-zA-Z0-9/_+=\\.@-]+$"
+            }
+        },
+        "com.amazonaws.cloudextensions#SemanticError": {
+            "type": "structure",
+            "members": {
+                "problem": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "An uppercase code naming the problem, such as `UNKNOWN_CAPABILITY` or `REQUIRES_EXACTLY_ONE_MEMBER`.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "item": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The field or item the problem applies to, such as `approve` or `nextToken`."
+                    }
+                },
+                "value": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The value that caused the problem, when there is one."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A problem with the request that a single field constraint doesn't describe."
+            }
+        },
+        "com.amazonaws.cloudextensions#SemanticVersion": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A version string following semantic versioning (major.minor.patch).",
+                "smithy.api#pattern": "^(0|[1-9]\\d{0,7})\\.(0|[1-9]\\d{0,7})\\.(0|[1-9]\\d{0,7})$"
+            }
+        },
+        "com.amazonaws.cloudextensions#SemanticVersionSelector": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A version selector that supports wildcards. Use 'x' in the minor or patch position to match any value within that range (e.g. '1.x.x' matches all versions with a major version of 1).",
+                "smithy.api#pattern": "^(0|[1-9]\\d{0,7})(\\.[xX*](\\.[xX*])?|\\.(0|[1-9]\\d{0,7})(\\.([xX*]|0|[1-9]\\d{0,7}))?)?$"
+            }
+        },
+        "com.amazonaws.cloudextensions#ServiceQuotaExceededException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A short summary that is the same for every ServiceQuotaExceededException. Read resourceType and resourceId for the details.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "resourceType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The type of resource whose quota would be exceeded, such as the account that holds a set of profiles."
+                    }
+                },
+                "resourceId": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The identifier of the resource whose quota would be exceeded."
+                    }
+                },
+                "serviceCode": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The service code for quota lookup."
+                    }
+                },
+                "quotaCode": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The quota code that would be exceeded."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The request would exceed a service quota for the account.",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 402
+            }
+        },
+        "com.amazonaws.cloudextensions#Setting": {
+            "type": "structure",
+            "members": {
+                "id": {
+                    "target": "com.amazonaws.cloudextensions#ConfigurationId",
+                    "traits": {
+                        "smithy.api#documentation": "A unique identifier for this setting within the extension's configuration.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "displayName": {
+                    "target": "com.amazonaws.cloudextensions#DisplayName",
+                    "traits": {
+                        "smithy.api#documentation": "A short, human-readable label for this setting, suitable for display in a UI.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "description": {
+                    "target": "com.amazonaws.cloudextensions#Description_256",
+                    "traits": {
+                        "smithy.api#documentation": "A description of what this setting controls and how it affects the extension's behavior.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "required": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "Whether the deployer must provide a value for this setting. Defaults to false."
+                    }
+                },
+                "activeWhen": {
+                    "target": "com.amazonaws.cloudextensions#String_1_256",
+                    "traits": {
+                        "smithy.api#documentation": "A conditional expression referencing another setting's id. When specified, this setting is only active (visible and applicable) when the referenced condition is met."
+                    }
+                },
+                "definition": {
+                    "target": "com.amazonaws.cloudextensions#SettingDefinition",
+                    "traits": {
+                        "smithy.api#documentation": "The type and constraints for this setting's value.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Defines a configurable setting that an extension exposes to deployers. Settings are part of an extension's declared configuration schema."
+            }
+        },
+        "com.amazonaws.cloudextensions#SettingDefinition": {
+            "type": "union",
+            "members": {
+                "string": {
+                    "target": "com.amazonaws.cloudextensions#StringSetting",
+                    "traits": {
+                        "smithy.api#documentation": "The setting's value is a string."
+                    }
+                },
+                "integer": {
+                    "target": "com.amazonaws.cloudextensions#IntegerSetting",
+                    "traits": {
+                        "smithy.api#documentation": "The setting's value is a whole number."
+                    }
+                },
+                "float": {
+                    "target": "com.amazonaws.cloudextensions#FloatSetting",
+                    "traits": {
+                        "smithy.api#documentation": "The setting's value is a number that may have a fractional part."
+                    }
+                },
+                "boolean": {
+                    "target": "com.amazonaws.cloudextensions#BooleanSetting",
+                    "traits": {
+                        "smithy.api#documentation": "The setting's value is true or false."
+                    }
+                },
+                "array": {
+                    "target": "com.amazonaws.cloudextensions#ArraySetting",
+                    "traits": {
+                        "smithy.api#documentation": "The setting's value is a JSON array whose items share one definition."
+                    }
+                },
+                "group": {
+                    "target": "com.amazonaws.cloudextensions#GroupSetting",
+                    "traits": {
+                        "smithy.api#documentation": "The setting's value is a JSON object holding a nested set of settings."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Defines the data type and validation constraints for a setting value. Exactly one member must be set."
+            }
+        },
+        "com.amazonaws.cloudextensions#SettingList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.cloudextensions#Setting"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#Settings": {
+            "type": "document",
+            "traits": {
+                "smithy.api#documentation": "The setting values for an extension, as free-form JSON keyed by the extension's setting ids. Setting values are sensitive, so they are redacted from logs.",
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#StringEnumList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.cloudextensions#String_1_16",
+                "traits": {
+                    "smithy.api#documentation": "An allowed value, between 1 and 16 characters."
+                }
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#StringSetting": {
+            "type": "structure",
+            "members": {
+                "default": {
+                    "target": "com.amazonaws.cloudextensions#String_1_256",
+                    "traits": {
+                        "smithy.api#documentation": "The default value used when the deployer does not provide one."
+                    }
+                },
+                "format": {
+                    "target": "com.amazonaws.cloudextensions#FormatType",
+                    "traits": {
+                        "smithy.api#documentation": "A named format constraint that implies additional validation (e.g. 'arn' or 'filepath')."
+                    }
+                },
+                "pattern": {
+                    "target": "com.amazonaws.cloudextensions#String_1_256",
+                    "traits": {
+                        "smithy.api#documentation": "A regular expression the value must match."
+                    }
+                },
+                "enum": {
+                    "target": "com.amazonaws.cloudextensions#StringEnumList",
+                    "traits": {
+                        "smithy.api#documentation": "An explicit list of allowed values. The deployer must choose from this set."
+                    }
+                },
+                "minLength": {
+                    "target": "com.amazonaws.cloudextensions#NonNegativeInteger",
+                    "traits": {
+                        "smithy.api#documentation": "The shortest length the value may have."
+                    }
+                },
+                "maxLength": {
+                    "target": "com.amazonaws.cloudextensions#NonNegativeInteger",
+                    "traits": {
+                        "smithy.api#documentation": "The longest length the value may have. Must be greater than 0 and at least minLength."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Specification for a string-typed setting."
+            }
+        },
+        "com.amazonaws.cloudextensions#String_0_255": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 255
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#String_12_512": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 12,
+                    "max": 512
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#String_1_128": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#String_1_16": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 16
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#String_1_255": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#String_1_256": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#String_1_32": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 32
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#String_1_512": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 512
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#TagKey": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The key of a tag, between 1 and 128 characters.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#TagKeyList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.cloudextensions#TagKey",
+                "traits": {
+                    "smithy.api#documentation": "The key of a tag."
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A list of tag keys. At most 50 entries.",
+                "smithy.api#length": {
+                    "max": 50
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#TagMap": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.cloudextensions#TagKey",
+                "traits": {
+                    "smithy.api#documentation": "The key of the tag."
+                }
+            },
+            "value": {
+                "target": "com.amazonaws.cloudextensions#TagValue",
+                "traits": {
+                    "smithy.api#documentation": "The value of the tag."
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A map of tag keys to tag values. At most 50 tags.",
+                "smithy.api#length": {
+                    "max": 50
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#TagResource": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudextensions#TagResourceInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudextensions#TagResourceOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "Adds tags to a profile or profile entry. A tag whose key the resource already has replaces that tag's value.",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/tags/{resourceArn}",
+                    "code": 204
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#TagResourceInput": {
+            "type": "structure",
+            "members": {
+                "resourceArn": {
+                    "target": "com.amazonaws.cloudextensions#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "The ARN of the profile or profile entry to tag.",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "tags": {
+                    "target": "com.amazonaws.cloudextensions#TagMap",
+                    "traits": {
+                        "smithy.api#documentation": "The tags to add or replace.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#TagResourceOutput": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#TagValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The value of a tag, up to 256 characters.",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 256
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#ThrottlingException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A human-readable description of the error.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "retryAfterSeconds": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "When present, the number of seconds to wait before retrying, from the Retry-After header.",
+                        "smithy.api#httpHeader": "Retry-After"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The request rate exceeded a limit. Retry with capped exponential backoff and jitter.",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 429,
+                "smithy.api#retryable": {
+                    "throttling": true
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#UntagResource": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudextensions#UntagResourceInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudextensions#UntagResourceOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "Removes tags from a profile or profile entry.",
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/tags/{resourceArn}",
+                    "code": 204
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#UntagResourceInput": {
+            "type": "structure",
+            "members": {
+                "resourceArn": {
+                    "target": "com.amazonaws.cloudextensions#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "The ARN of the profile or profile entry to remove tags from.",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "tagKeys": {
+                    "target": "com.amazonaws.cloudextensions#TagKeyList",
+                    "traits": {
+                        "smithy.api#documentation": "The keys of the tags to remove.",
+                        "smithy.api#httpQuery": "tagKeys",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#UntagResourceOutput": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#UpdateProfile": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudextensions#UpdateProfileInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudextensions#UpdateProfileOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "Updates a profile's mutable properties. Only provided fields are changed; omitted fields remain unchanged.",
+                "smithy.api#http": {
+                    "method": "PATCH",
+                    "uri": "/profiles/{identifier}"
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#UpdateProfileEntry": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.cloudextensions#UpdateProfileEntryInput"
+            },
+            "output": {
+                "target": "com.amazonaws.cloudextensions#UpdateProfileEntryOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.cloudextensions#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.cloudextensions#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "Updates a profile entry's configuration. Only provided fields are changed; omitted fields remain unchanged.",
+                "smithy.api#http": {
+                    "method": "PATCH",
+                    "uri": "/profiles/{profileIdentifier}/entries/{identifier}"
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#UpdateProfileEntryInput": {
+            "type": "structure",
+            "members": {
+                "identifier": {
+                    "target": "com.amazonaws.cloudextensions#Identifier",
+                    "traits": {
+                        "smithy.api#documentation": "The identifier of the profile entry",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileEntryIdentifier"
+                    }
+                },
+                "profileIdentifier": {
+                    "target": "com.amazonaws.cloudextensions#Identifier",
+                    "traits": {
+                        "smithy.api#documentation": "The identifier of the owning profile.",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "name": {
+                    "target": "com.amazonaws.cloudextensions#Name",
+                    "traits": {
+                        "smithy.api#documentation": "A new name for the entry, unique within the profile."
+                    }
+                },
+                "description": {
+                    "target": "com.amazonaws.cloudextensions#ClearableDescription_256",
+                    "traits": {
+                        "smithy.api#documentation": "A new description of the entry's purpose. An empty string removes the description."
+                    }
+                },
+                "interfaces": {
+                    "target": "com.amazonaws.cloudextensions#InterfaceOptionsMap",
+                    "traits": {
+                        "smithy.api#documentation": "Per-interface options, keyed by the id of an interface the extension declares."
+                    }
+                },
+                "executionRole": {
+                    "target": "com.amazonaws.cloudextensions#ClearableRoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "The IAM role an extension assumes when calling AWS services. The role must be assumable by the Cloud Extensions Runtime's principal. An empty string removes the entry's role, so the profile's default applies."
+                    }
+                },
+                "versionPolicy": {
+                    "target": "com.amazonaws.cloudextensions#VersionPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "Controls which extension version this entry tracks and how it adopts new releases."
+                    }
+                },
+                "settings": {
+                    "target": "com.amazonaws.cloudextensions#Settings",
+                    "traits": {
+                        "smithy.api#documentation": "Changes to the entry's setting values, applied as a JSON merge patch (RFC 7396). An omitted setting is unchanged, null removes a setting so it takes its default if it has one, an object merges into a group's stored values, and any other value replaces the stored one. An array replaces the whole stored array, and a null inside an array is rejected. Keys are the extension's setting ids and the merged values are validated against the extension's settings definitions."
+                    }
+                },
+                "approve": {
+                    "target": "com.amazonaws.cloudextensions#CapabilityPathList",
+                    "traits": {
+                        "smithy.api#documentation": "The complete list of capability paths to approve, replacing the entry's current approvals. A capability left out of the list is no longer approved. Omit approve to keep the current approvals."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The identifier of the profile entry to update and the fields to change.",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#UpdateProfileEntryOutput": {
+            "type": "structure",
+            "members": {
+                "id": {
+                    "target": "com.amazonaws.cloudextensions#Id",
+                    "traits": {
+                        "smithy.api#documentation": "The service-generated id of the profile entry.",
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileEntryIdentifier"
+                    }
+                },
+                "name": {
+                    "target": "com.amazonaws.cloudextensions#Name",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the profile entry, unique within the profile. Defaults to the name in the extension's id.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "arn": {
+                    "target": "com.amazonaws.cloudextensions#ProfileEntryArn",
+                    "traits": {
+                        "smithy.api#documentation": "The Amazon Resource Name (ARN) of the profile entry.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "profileId": {
+                    "target": "com.amazonaws.cloudextensions#Id",
+                    "traits": {
+                        "smithy.api#documentation": "The id of the profile this entry belongs to.",
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileIdentifier"
+                    }
+                },
+                "profileName": {
+                    "target": "com.amazonaws.cloudextensions#Name",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the profile this entry belongs to.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "extensionId": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionId",
+                    "traits": {
+                        "smithy.api#documentation": "The id of the extension this entry references, such as aws:secretsmanager.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "extensionDisplayName": {
+                    "target": "com.amazonaws.cloudextensions#DisplayName",
+                    "traits": {
+                        "smithy.api#documentation": "The display name of the extension this entry references.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "versionPolicy": {
+                    "target": "com.amazonaws.cloudextensions#VersionPolicy",
+                    "traits": {
+                        "smithy.api#documentation": "Controls which extension version this entry tracks and how it adopts new releases."
+                    }
+                },
+                "resolvedVersion": {
+                    "target": "com.amazonaws.cloudextensions#SemanticVersion",
+                    "traits": {
+                        "smithy.api#documentation": "The extension version the entry's version policy selects, which the Cloud Extensions Runtime runs."
+                    }
+                },
+                "latestVersion": {
+                    "target": "com.amazonaws.cloudextensions#SemanticVersion",
+                    "traits": {
+                        "smithy.api#documentation": "The extension's latest released version, whether or not the entry's version policy selects it."
+                    }
+                },
+                "createdAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the profile entry was created.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "updatedAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the profile entry was last updated. Equal to createdAt until the first update.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "executionRole": {
+                    "target": "com.amazonaws.cloudextensions#RoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "The IAM role an extension assumes when calling AWS services. The role must be assumable by the Cloud Extensions Runtime's principal."
+                    }
+                },
+                "description": {
+                    "target": "com.amazonaws.cloudextensions#Description_256",
+                    "traits": {
+                        "smithy.api#documentation": "A description of the entry's purpose."
+                    }
+                },
+                "effectiveSettings": {
+                    "target": "com.amazonaws.cloudextensions#Settings",
+                    "traits": {
+                        "smithy.api#documentation": "The setting values to use for this extension, including any applied default values. The settings will be validated against the extension's settings' definitions."
+                    }
+                },
+                "approvedCapabilities": {
+                    "target": "com.amazonaws.cloudextensions#ApprovedCapabilities",
+                    "traits": {
+                        "smithy.api#documentation": "A map of capability paths to their approved specifications. Capabilities must be explicitly approved before the extension can use them."
+                    }
+                },
+                "inherited": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionDefaults",
+                    "traits": {
+                        "smithy.api#documentation": "The profile's extension defaults. An option set in an entry's interfaces overrides the same option in the inherited interfaceDefaults."
+                    }
+                },
+                "interfaces": {
+                    "target": "com.amazonaws.cloudextensions#InterfaceOptionsMap",
+                    "traits": {
+                        "smithy.api#documentation": "Per-interface options for this entry, keyed by the id of an interface the extension declares."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A profile entry binds an extension to a profile, defining which version to track and how the extension is configured for that deployment context. Each profile can have one entry per extension.",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#UpdateProfileInput": {
+            "type": "structure",
+            "members": {
+                "identifier": {
+                    "target": "com.amazonaws.cloudextensions#Identifier",
+                    "traits": {
+                        "smithy.api#documentation": "The identifier (id or name) of the profile to update.",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileIdentifier"
+                    }
+                },
+                "name": {
+                    "target": "com.amazonaws.cloudextensions#Name",
+                    "traits": {
+                        "smithy.api#documentation": "The new name of the profile. Must be unique within the account."
+                    }
+                },
+                "description": {
+                    "target": "com.amazonaws.cloudextensions#ClearableDescription_256",
+                    "traits": {
+                        "smithy.api#documentation": "A human-readable description of the profile's purpose or target environment. An empty string removes the description."
+                    }
+                },
+                "extensionDefaults": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionDefaults",
+                    "traits": {
+                        "smithy.api#documentation": "Default values used by the extensions in this profile. These can be overridden at the profile entry level."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The identifier of the profile to update and the fields to change.",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#UpdateProfileOutput": {
+            "type": "structure",
+            "members": {
+                "id": {
+                    "target": "com.amazonaws.cloudextensions#Id",
+                    "traits": {
+                        "smithy.api#documentation": "The service-generated id of the profile.",
+                        "smithy.api#required": {},
+                        "smithy.api#resourceIdentifier": "profileIdentifier"
+                    }
+                },
+                "name": {
+                    "target": "com.amazonaws.cloudextensions#Name",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the profile.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "arn": {
+                    "target": "com.amazonaws.cloudextensions#ProfileArn",
+                    "traits": {
+                        "smithy.api#documentation": "The Amazon Resource Name (ARN) of the profile.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "entryCount": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "The number of entries in this profile.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "createdAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the profile was created.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "updatedAt": {
+                    "target": "com.amazonaws.cloudextensions#IsoTimestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the profile was last updated. Equal to createdAt until the first update.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "description": {
+                    "target": "com.amazonaws.cloudextensions#Description_256",
+                    "traits": {
+                        "smithy.api#documentation": "A human-readable description of this profile's purpose or target environment."
+                    }
+                },
+                "extensionDefaults": {
+                    "target": "com.amazonaws.cloudextensions#ExtensionDefaults",
+                    "traits": {
+                        "smithy.api#documentation": "Default values used by the extensions in this profile. These can be overridden at the profile entry level."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A profile represents a deployment target — the configuration context in which extensions run. Profiles own profile entries that bind specific extensions to the profile's execution environment.",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.cloudextensions#UpdateStrategy": {
+            "type": "enum",
+            "members": {
+                "AUTOMATIC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "Automatically update to newer versions that match the versionSelector.",
+                        "smithy.api#enumValue": "AUTOMATIC"
+                    }
+                },
+                "MANUAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "Do not apply any automatic updates. The version is explicitly set by the user.",
+                        "smithy.api#enumValue": "MANUAL"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Controls how a profile entry tracks new extension releases."
+            }
+        },
+        "com.amazonaws.cloudextensions#Url": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "An HTTPS URL.",
+                "smithy.api#length": {
+                    "min": 12,
+                    "max": 256
+                },
+                "smithy.api#pattern": "^https://([a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?\\.)+[a-zA-Z]{2,63}(/[a-zA-Z0-9._~-]+)*/?$"
+            }
+        },
+        "com.amazonaws.cloudextensions#ValidationError": {
+            "type": "union",
+            "members": {
+                "fieldConstraint": {
+                    "target": "com.amazonaws.cloudextensions#FieldConstraint",
+                    "traits": {
+                        "smithy.api#documentation": "A field's value failed a constraint, such as a length limit or a pattern."
+                    }
+                },
+                "semanticError": {
+                    "target": "com.amazonaws.cloudextensions#SemanticError",
+                    "traits": {
+                        "smithy.api#documentation": "The request has a problem that a single constraint doesn't describe, such as an approve entry that names no capability, or an expired nextToken."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "One reason a request failed validation. Exactly one member is set."
+            }
+        },
+        "com.amazonaws.cloudextensions#ValidationErrors": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.cloudextensions#ValidationError",
+                "traits": {
+                    "smithy.api#documentation": "One reason the request failed validation."
+                }
+            }
+        },
+        "com.amazonaws.cloudextensions#ValidationException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A short summary that is the same for every ValidationException. Read reason and errors for the details.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "reason": {
+                    "target": "com.amazonaws.cloudextensions#ValidationExceptionReason",
+                    "traits": {
+                        "smithy.api#documentation": "A machine-readable classification of the validation failure.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "errors": {
+                    "target": "com.amazonaws.cloudextensions#ValidationErrors",
+                    "traits": {
+                        "smithy.api#documentation": "A list of specific field-level validation errors, when available."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The request was malformed or contained invalid parameter values.",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 400
+            }
+        },
+        "com.amazonaws.cloudextensions#ValidationExceptionReason": {
+            "type": "enum",
+            "members": {
+                "FIELD_VALIDATION_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "One or more input fields failed validation.",
+                        "smithy.api#enumValue": "FIELD_VALIDATION_FAILED"
+                    }
+                },
+                "UNKNOWN_OPERATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The requested operation does not exist.",
+                        "smithy.api#enumValue": "UNKNOWN_OPERATION"
+                    }
+                },
+                "CANNOT_PARSE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The request body could not be parsed, or doesn't have the shape the operation expects.",
+                        "smithy.api#enumValue": "CANNOT_PARSE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Why a request failed validation."
+            }
+        },
+        "com.amazonaws.cloudextensions#VersionPolicy": {
+            "type": "structure",
+            "members": {
+                "updateStrategy": {
+                    "target": "com.amazonaws.cloudextensions#UpdateStrategy",
+                    "traits": {
+                        "smithy.api#documentation": "The update strategy to use when a new extension version is available."
+                    }
+                },
+                "versionSelector": {
+                    "target": "com.amazonaws.cloudextensions#SemanticVersionSelector",
+                    "traits": {
+                        "smithy.api#documentation": "An optional version selector that constrains which versions are eligible. If the strategy is AUTOMATIC, this allows limiting updates to patches within a minor version. When MANUAL, the value must correspond to a specific Extension version"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Specifies how a profile entry selects which extension version to use."
+            }
+        }
+    }
+}

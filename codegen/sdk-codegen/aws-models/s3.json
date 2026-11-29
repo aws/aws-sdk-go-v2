@@ -384,6 +384,9 @@
                     "target": "com.amazonaws.s3#GetBucketCors"
                 },
                 {
+                    "target": "com.amazonaws.s3#GetBucketDefaultStorageClass"
+                },
+                {
                     "target": "com.amazonaws.s3#GetBucketEncryption"
                 },
                 {
@@ -465,6 +468,9 @@
                     "target": "com.amazonaws.s3#GetObjectTorrent"
                 },
                 {
+                    "target": "com.amazonaws.s3#GetPart"
+                },
+                {
                     "target": "com.amazonaws.s3#GetPublicAccessBlock"
                 },
                 {
@@ -523,6 +529,9 @@
                 },
                 {
                     "target": "com.amazonaws.s3#PutBucketCors"
+                },
+                {
+                    "target": "com.amazonaws.s3#PutBucketDefaultStorageClass"
                 },
                 {
                     "target": "com.amazonaws.s3#PutBucketEncryption"
@@ -27641,6 +27650,23 @@
                 }
             }
         },
+        "com.amazonaws.s3#BucketDefaultStorageClass": {
+            "type": "enum",
+            "members": {
+                "STANDARD": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STANDARD"
+                    }
+                },
+                "INTELLIGENT_TIERING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INTELLIGENT_TIERING"
+                    }
+                }
+            }
+        },
         "com.amazonaws.s3#BucketInfo": {
             "type": "structure",
             "members": {
@@ -29291,7 +29317,7 @@
                 "StorageClass": {
                     "target": "com.amazonaws.s3#StorageClass",
                     "traits": {
-                        "smithy.api#documentation": "<p>If the <code>x-amz-storage-class</code> header is not used, the copied object will be stored in the\n        <code>STANDARD</code> Storage Class by default. The <code>STANDARD</code> storage class provides high\n      durability and high availability. Depending on performance needs, you can specify a different Storage\n      Class. </p>\n         <note>\n            <ul>\n               <li>\n                  <p>\n                     <b>Directory buckets </b> -\n            Directory buckets only support <code>EXPRESS_ONEZONE</code> (the S3 Express One Zone storage class) in Availability Zones and <code>ONEZONE_IA</code> (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones.  \nUnsupported storage class values won't write a destination object and will respond with the HTTP status code <code>400 Bad Request</code>.</p>\n               </li>\n               <li>\n                  <p>\n                     <b>Amazon S3 on Outposts </b> - S3 on Outposts only uses the\n              <code>OUTPOSTS</code> Storage Class.</p>\n               </li>\n            </ul>\n         </note>\n         <p>You can use the <code>CopyObject</code> action to change the storage class of an object that is\n      already stored in Amazon S3 by using the <code>x-amz-storage-class</code> header. For more information, see\n        <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html\">Storage Classes</a>\n      in the <i>Amazon S3 User Guide</i>.</p>\n         <p>Before using an object as a source object for the copy operation, you must restore a copy of it if\n      it meets any of the following conditions:</p>\n         <ul>\n            <li>\n               <p>The storage class of the source object is <code>GLACIER</code> or\n          <code>DEEP_ARCHIVE</code>.</p>\n            </li>\n            <li>\n               <p>The storage class of the source object is <code>INTELLIGENT_TIERING</code> and it's <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html#intel-tiering-tier-definition\">S3\n            Intelligent-Tiering access tier</a> is <code>Archive Access</code> or <code>Deep Archive\n            Access</code>.</p>\n            </li>\n         </ul>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html\">RestoreObject</a> and <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/dev/CopyingObjectsExamples.html\">Copying Objects</a> in the\n        <i>Amazon S3 User Guide</i>.</p>",
+                        "smithy.api#documentation": "<p>If you don't specify a storage class, the copied object is stored in the destination bucket's default\n      storage class, which is <code>STANDARD</code> unless you set a different default. The copy uses the\n      destination bucket's default storage class and does not inherit the storage class of the source object.\n      For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html\">Setting the default storage class for\n        a bucket</a> in the <i>Amazon S3 User Guide</i>. A storage class that you specify on the\n      request takes precedence over the bucket default. The <code>STANDARD</code> storage class provides high\n      durability and high availability. Depending on performance needs, you can specify a different Storage\n      Class. </p>\n         <note>\n            <ul>\n               <li>\n                  <p>\n                     <b>Directory buckets </b> -\n            Directory buckets only support <code>EXPRESS_ONEZONE</code> (the S3 Express One Zone storage class) in Availability Zones and <code>ONEZONE_IA</code> (the S3 One Zone-Infrequent Access storage class) in Dedicated Local Zones.  \nUnsupported storage class values won't write a destination object and will respond with the HTTP status code <code>400 Bad Request</code>.</p>\n               </li>\n               <li>\n                  <p>\n                     <b>Amazon S3 on Outposts </b> - S3 on Outposts only uses the\n              <code>OUTPOSTS</code> Storage Class.</p>\n               </li>\n            </ul>\n         </note>\n         <p>You can use the <code>CopyObject</code> action to change the storage class of an object that is\n      already stored in Amazon S3 by using the <code>x-amz-storage-class</code> header. For more information, see\n        <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html\">Storage Classes</a>\n      in the <i>Amazon S3 User Guide</i>.</p>\n         <p>Before using an object as a source object for the copy operation, you must restore a copy of it if\n      it meets any of the following conditions:</p>\n         <ul>\n            <li>\n               <p>The storage class of the source object is <code>GLACIER</code> or\n          <code>DEEP_ARCHIVE</code>.</p>\n            </li>\n            <li>\n               <p>The storage class of the source object is <code>INTELLIGENT_TIERING</code> and it's <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html#intel-tiering-tier-definition\">S3\n            Intelligent-Tiering access tier</a> is <code>Archive Access</code> or <code>Deep Archive\n            Access</code>.</p>\n            </li>\n         </ul>\n         <p>For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html\">RestoreObject</a> and <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/dev/CopyingObjectsExamples.html\">Copying Objects</a> in the\n        <i>Amazon S3 User Guide</i>.</p>",
                         "smithy.api#httpHeader": "x-amz-storage-class"
                     }
                 },
@@ -30254,7 +30280,7 @@
                 "StorageClass": {
                     "target": "com.amazonaws.s3#StorageClass",
                     "traits": {
-                        "smithy.api#documentation": "<p>By default, Amazon S3 uses the STANDARD Storage Class to store newly created objects. The STANDARD\n      storage class provides high durability and high availability. Depending on performance needs, you can\n      specify a different Storage Class. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html\">Storage Classes</a> in the\n        <i>Amazon S3 User Guide</i>.</p>\n         <note>\n            <ul>\n               <li>\n                  <p>Directory buckets only support <code>EXPRESS_ONEZONE</code> (the S3 Express One Zone storage class) in\n            Availability Zones and <code>ONEZONE_IA</code> (the S3 One Zone-Infrequent Access storage class) in\n            Dedicated Local Zones.</p>\n               </li>\n               <li>\n                  <p>Amazon S3 on Outposts only uses the OUTPOSTS Storage Class.</p>\n               </li>\n            </ul>\n         </note>",
+                        "smithy.api#documentation": "<p>If you don't specify a storage class, Amazon S3 uses the bucket's default storage class, which is\n      <code>STANDARD</code> unless you set a different default. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html\">Setting the\n        default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>. A storage class\n      that you specify on the request takes precedence over the bucket default. The STANDARD\n      storage class provides high durability and high availability. Depending on performance needs, you can\n      specify a different Storage Class. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html\">Storage Classes</a> in the\n        <i>Amazon S3 User Guide</i>.</p>\n         <note>\n            <ul>\n               <li>\n                  <p>Directory buckets only support <code>EXPRESS_ONEZONE</code> (the S3 Express One Zone storage class) in\n            Availability Zones and <code>ONEZONE_IA</code> (the S3 One Zone-Infrequent Access storage class) in\n            Dedicated Local Zones.</p>\n               </li>\n               <li>\n                  <p>Amazon S3 on Outposts only uses the OUTPOSTS Storage Class.</p>\n               </li>\n            </ul>\n         </note>",
                         "smithy.api#httpHeader": "x-amz-storage-class"
                     }
                 },
@@ -30576,6 +30602,22 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>The container element for optionally specifying the default Object Lock retention settings for new\n      objects placed in the specified bucket.</p>\n         <note>\n            <ul>\n               <li>\n                  <p>The <code>DefaultRetention</code> settings require both a mode and a period.</p>\n               </li>\n               <li>\n                  <p>The <code>DefaultRetention</code> period can be either <code>Days</code> or <code>Years</code>\n            but you must select one. You cannot specify <code>Days</code> and <code>Years</code> at the same\n            time.</p>\n               </li>\n            </ul>\n         </note>"
+            }
+        },
+        "com.amazonaws.s3#DefaultStorageClassConfiguration": {
+            "type": "structure",
+            "members": {
+                "DefaultStorageClass": {
+                    "target": "com.amazonaws.s3#BucketDefaultStorageClass",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The default storage class of the general purpose bucket. Valid values are <code>STANDARD</code> and <code>INTELLIGENT_TIERING</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration that specifies the default storage class of the general purpose bucket. Amazon S3 applies the default storage class to new objects that you write to the bucket without the <code>x-amz-storage-class</code> request header. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html\">Setting the default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>.</p>",
+                "smithy.api#xmlName": "DefaultStorageClassConfiguration"
             }
         },
         "com.amazonaws.s3#Delete": {
@@ -32594,6 +32636,30 @@
                     "traits": {
                         "smithy.api#enumValue": "s3:ObjectRetention:Put"
                     }
+                },
+                "s3_MultipartUpload_": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "s3:MultipartUpload:*"
+                    }
+                },
+                "s3_MultipartUpload_PartUploaded": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "s3:MultipartUpload:PartUploaded"
+                    }
+                },
+                "s3_MultipartUpload_PartCopied": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "s3:MultipartUpload:PartCopied"
+                    }
+                },
+                "s3_MultipartUpload_Aborted": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "s3:MultipartUpload:Aborted"
+                    }
                 }
             },
             "traits": {
@@ -33165,6 +33231,69 @@
                     "target": "com.amazonaws.s3#AccountId",
                     "traits": {
                         "smithy.api#documentation": "<p>The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code <code>403 Forbidden</code> (access denied).</p>",
+                        "smithy.api#httpHeader": "x-amz-expected-bucket-owner"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.s3#GetBucketDefaultStorageClass": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.s3#GetBucketDefaultStorageClassRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.s3#GetBucketDefaultStorageClassOutput"
+            },
+            "traits": {
+                "smithy.api#documentation": "<note>\n            <p>This operation is not supported for directory buckets.</p>\n         </note>\n         <p>Returns the default storage class of the general purpose bucket. Amazon S3 uses the default storage class for new objects that you write to the bucket without the <code>x-amz-storage-class</code> request header. If you haven't set a default storage class for the bucket, Amazon S3 returns <code>STANDARD</code>. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html\">Setting the default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>.</p>\n         <p>To use this operation, you must have the <code>s3:GetBucketDefaultStorageClass</code> permission.</p>\n         <p>The following operations are related to <code>GetBucketDefaultStorageClass</code>:</p>\n         <ul>\n            <li>\n               <p>\n                  <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutBucketDefaultStorageClass.html\">PutBucketDefaultStorageClass</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html\">PutObject</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html\">CopyObject</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html\">CreateMultipartUpload</a>\n               </p>\n            </li>\n         </ul>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/{Bucket}?default-storage-class",
+                    "code": 200
+                },
+                "smithy.rules#staticContextParams": {
+                    "UseS3ExpressControlEndpoint": {
+                        "value": true
+                    }
+                }
+            }
+        },
+        "com.amazonaws.s3#GetBucketDefaultStorageClassOutput": {
+            "type": "structure",
+            "members": {
+                "DefaultStorageClassConfiguration": {
+                    "target": "com.amazonaws.s3#DefaultStorageClassConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration that specifies the default storage class of the general purpose bucket.</p>",
+                        "smithy.api#httpPayload": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.s3#GetBucketDefaultStorageClassRequest": {
+            "type": "structure",
+            "members": {
+                "Bucket": {
+                    "target": "com.amazonaws.s3#BucketName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the general purpose bucket.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {},
+                        "smithy.rules#contextParam": {
+                            "name": "Bucket"
+                        }
+                    }
+                },
+                "ExpectedBucketOwner": {
+                    "target": "com.amazonaws.s3#AccountId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services account ID of the general purpose bucket's owner.</p>",
                         "smithy.api#httpHeader": "x-amz-expected-bucket-owner"
                     }
                 }
@@ -36159,6 +36288,287 @@
                 "smithy.api#input": {}
             }
         },
+        "com.amazonaws.s3#GetPart": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.s3#GetPartRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.s3#GetPartOutput"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.s3#InvalidObjectState"
+                },
+                {
+                    "target": "com.amazonaws.s3#NoSuchBucket"
+                },
+                {
+                    "target": "com.amazonaws.s3#NoSuchPart"
+                },
+                {
+                    "target": "com.amazonaws.s3#NoSuchUpload"
+                }
+            ],
+            "traits": {
+                "aws.protocols#httpChecksum": {
+                    "requestValidationModeMember": "ChecksumMode",
+                    "responseAlgorithms": [
+                        "CRC64NVME",
+                        "CRC32",
+                        "CRC32C",
+                        "SHA256",
+                        "SHA1",
+                        "SHA512",
+                        "MD5",
+                        "XXHASH64",
+                        "XXHASH3",
+                        "XXHASH128"
+                    ]
+                },
+                "smithy.api#documentation": "<p>Retrieves a single part of an in-progress or completed multipart upload.</p>\n         <p>Before retrieving any part corresponding to an upload ID, a multipart upload must be\n      initiated (see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html\">CreateMultipartUpload</a>).\n      In response to the initiate request, S3 returns an upload ID, a unique identifier that\n      must be included in the <code>GetPart</code> request.</p>\n         <p>Part numbers can be any number from 1 to 10,000, inclusive. A part number uniquely\n      identifies a part and also defines its position within the object being created.</p>\n         <p>The <code>GetPart</code> request must specify the full key name for the object. To retrieve a\n      specific range of bytes from a part, use the <code>Range</code> header to specify the byte range (for\n      example, <code>bytes=0-9</code>).</p>\n         <p>Both the virtual-hosted-style requests and the path-style requests are supported. For a virtual\n      hosted-style request example, the object <code>photos/2006/February/sample.jpg</code> is\n      specified as <code>/photos/2006/February/sample.jpg</code>. For a path-style request example,\n      the object <code>photos/2006/February/sample.jpg</code> in the bucket named\n        <code>examplebucket</code> is specified as\n        <code>/examplebucket/photos/2006/February/sample.jpg</code>. For more\n      information about request types, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/dev/VirtualHosting.html#VirtualHostingSpecifyBucket\">HTTP Host Header Bucket\n        Specification</a> in the <i>Amazon S3 User Guide</i>.</p>\n         <dl>\n            <dt>Permissions</dt>\n            <dd>\n               <p>\n                  <b>General purpose bucket permissions</b> - The\n              <code>s3:GetObject</code> permission is required to use <code>GetPart</code> for\n            unversioned objects or uploads. For versioned objects or uploads, the\n            <code>s3:GetObjectVersion</code> permission is required instead. For all requests to\n            in-progress multipart uploads, the <code>s3:GetIncompleteUpload</code> permission is\n            also required. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/dev/using-with-s3-actions.html\">Specifying permissions in a\n              policy</a> in the <i>Amazon S3 User Guide</i>.</p>\n            </dd>\n            <dt>Storage classes</dt>\n            <dd>\n               <p>For completed multipart uploads, <code>GetPart</code> does not support retrieving a part from an object that is stored in the\n            S3 Glacier Flexible Retrieval storage class, the S3 Glacier Deep Archive storage class, or the S3 Intelligent-Tiering storage class.\n            Such requests will return an <code>InvalidObjectState</code> error. Restoring is not supported for <code>GetPart</code>. For more information about storage classes, see\n            <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html\">Using Amazon S3 storage classes</a> in the <i>Amazon S3 User Guide</i>.\n          </p>\n            </dd>\n            <dt>Encryption</dt>\n            <dd>\n               <p>Encryption request headers, like <code>x-amz-server-side-encryption</code>, should not be sent\n            for the <code>GetPart</code> requests, if your object uses server-side encryption with Amazon S3\n            managed encryption keys (SSE-S3), server-side encryption with Key Management Service (KMS) keys (SSE-KMS), or\n            dual-layer server-side encryption with Amazon Web Services KMS keys (DSSE-KMS). If you include the header in\n            your <code>GetPart</code> requests for the object that uses these types of keys, you’ll get an\n            HTTP <code>400 Bad Request</code> error.</p>\n               <p>Server-side encryption with customer-provided keys (SSE-C) is not supported for\n            <code>GetPart</code>.</p>\n            </dd>\n         </dl>\n         <note>\n            <p>\n               <code>GetPart</code> is only supported for Amazon S3 general purpose buckets. It is not supported for\n        <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/S3onOutposts.html\">Amazon S3 on Outposts</a>,\n        <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/directory-buckets-overview.html\">S3 directory buckets</a>, and <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html\">S3 Access Points</a>.</p>\n            <p>\n               <code>GetPart</code> is only supported for multipart uploads that were initiated after\n        November 29, 2026, 00:00 UTC. <code>GetPart</code> is also not supported for multipart uploads completed with\n        non-consecutive part numbers. Use <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html\">GetObject</a> instead.</p>\n         </note>\n         <p>The following operations are related to <code>GetPart</code>:</p>\n         <ul>\n            <li>\n               <p>\n                  <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html\">CreateMultipartUpload</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_UploadPart.html\">UploadPart</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_CompleteMultipartUpload.html\">CompleteMultipartUpload</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_AbortMultipartUpload.html\">AbortMultipartUpload</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListParts.html\">ListParts</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListMultipartUploads.html\">ListMultipartUploads</a>\n               </p>\n            </li>\n         </ul>\n         <important>\n            <p>You must URL encode any signed header values that contain spaces. For example, if your header value is <code>my  file.txt</code>, containing two spaces after <code>my</code>, you must URL encode this value to <code>my%20%20file.txt</code>.</p>\n         </important>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/{Bucket}/{Key+}?part",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.s3#GetPartOutput": {
+            "type": "structure",
+            "members": {
+                "Body": {
+                    "target": "com.amazonaws.s3#StreamingBlob",
+                    "traits": {
+                        "smithy.api#default": "",
+                        "smithy.api#documentation": "<p>Part data.</p>",
+                        "smithy.api#httpPayload": {}
+                    }
+                },
+                "AcceptRanges": {
+                    "target": "com.amazonaws.s3#AcceptRanges",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Indicates that a range of bytes was specified in the request.</p>",
+                        "smithy.api#httpHeader": "accept-ranges"
+                    }
+                },
+                "ContentLength": {
+                    "target": "com.amazonaws.s3#ContentLength",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The size of the retrieved part in bytes.</p>",
+                        "smithy.api#httpHeader": "Content-Length"
+                    }
+                },
+                "ETag": {
+                    "target": "com.amazonaws.s3#ETag",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The entity tag of the part.</p>",
+                        "smithy.api#httpHeader": "ETag"
+                    }
+                },
+                "MultipartUploadStatus": {
+                    "target": "com.amazonaws.s3#MultipartUploadStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the multipart upload. Possible values are:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>IN_PROGRESS</code> - <code>CompleteMultipartUpload</code> has not been called.\n          The part data exists, and can be overwritten by a subsequent <code>UploadPart</code> call\n          with the same part number.</p>\n            </li>\n            <li>\n               <p>\n                  <code>COMPLETED</code> - <code>CompleteMultipartUpload</code> has been called. The\n          part data is immutable, and the full object exists.</p>\n            </li>\n         </ul>",
+                        "smithy.api#httpHeader": "x-amz-multipart-upload-status"
+                    }
+                },
+                "ChecksumCRC32": {
+                    "target": "com.amazonaws.s3#ChecksumCRC32",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Base64 encoded, 32-bit <code>CRC32</code> checksum of the part. This checksum is only present\n      if the checksum was uploaded with the object. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html\">Checking object integrity</a>\n      in the <i>Amazon S3 User Guide</i>.</p>",
+                        "smithy.api#httpHeader": "x-amz-checksum-crc32"
+                    }
+                },
+                "ChecksumCRC32C": {
+                    "target": "com.amazonaws.s3#ChecksumCRC32C",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Base64 encoded, 32-bit <code>CRC32C</code> checksum of the part. This checksum is only present\n      if the checksum was uploaded with the object. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html\">Checking object integrity</a>\n      in the <i>Amazon S3 User Guide</i>.</p>",
+                        "smithy.api#httpHeader": "x-amz-checksum-crc32c"
+                    }
+                },
+                "ChecksumCRC64NVME": {
+                    "target": "com.amazonaws.s3#ChecksumCRC64NVME",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Base64 encoded, 64-bit <code>CRC64NVME</code> checksum of the part. For more information, see\n        <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html\">Checking\n        object integrity in the Amazon S3 User Guide</a>.</p>",
+                        "smithy.api#httpHeader": "x-amz-checksum-crc64nvme"
+                    }
+                },
+                "ChecksumSHA1": {
+                    "target": "com.amazonaws.s3#ChecksumSHA1",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Base64 encoded, 160-bit <code>SHA1</code> digest of the part. This checksum is only present\n      if the checksum was uploaded with the object. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html\">Checking object integrity</a>\n      in the <i>Amazon S3 User Guide</i>.</p>",
+                        "smithy.api#httpHeader": "x-amz-checksum-sha1"
+                    }
+                },
+                "ChecksumSHA256": {
+                    "target": "com.amazonaws.s3#ChecksumSHA256",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Base64 encoded, 256-bit <code>SHA256</code> digest of the part. This checksum is only present\n      if the checksum was uploaded with the object. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html\">Checking object integrity</a>\n      in the <i>Amazon S3 User Guide</i>.</p>",
+                        "smithy.api#httpHeader": "x-amz-checksum-sha256"
+                    }
+                },
+                "ChecksumSHA512": {
+                    "target": "com.amazonaws.s3#ChecksumSHA512",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Base64 encoded, 512-bit <code>SHA512</code> digest of the part. For more information, see\n        <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html\">Checking\n        object integrity in the Amazon S3 User Guide</a>.</p>",
+                        "smithy.api#httpHeader": "x-amz-checksum-sha512"
+                    }
+                },
+                "ChecksumMD5": {
+                    "target": "com.amazonaws.s3#ChecksumMD5",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Base64 encoded, 128-bit <code>MD5</code> digest of the part. For more information, see\n        <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html\">Checking\n        object integrity in the Amazon S3 User Guide</a>.</p>",
+                        "smithy.api#httpHeader": "x-amz-checksum-md5"
+                    }
+                },
+                "ChecksumXXHASH64": {
+                    "target": "com.amazonaws.s3#ChecksumXXHASH64",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Base64 encoded, 64-bit <code>XXHASH64</code> checksum of the part. For more information, see\n        <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html\">Checking\n        object integrity in the Amazon S3 User Guide</a>.</p>",
+                        "smithy.api#httpHeader": "x-amz-checksum-xxhash64"
+                    }
+                },
+                "ChecksumXXHASH3": {
+                    "target": "com.amazonaws.s3#ChecksumXXHASH3",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Base64 encoded, 64-bit <code>XXHASH3</code> checksum of the part. For more information, see\n        <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html\">Checking\n        object integrity in the Amazon S3 User Guide</a>.</p>",
+                        "smithy.api#httpHeader": "x-amz-checksum-xxhash3"
+                    }
+                },
+                "ChecksumXXHASH128": {
+                    "target": "com.amazonaws.s3#ChecksumXXHASH128",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Base64 encoded, 128-bit <code>XXHASH128</code> checksum of the part. For more information, see\n        <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html\">Checking\n        object integrity in the Amazon S3 User Guide</a>.</p>",
+                        "smithy.api#httpHeader": "x-amz-checksum-xxhash128"
+                    }
+                },
+                "VersionId": {
+                    "target": "com.amazonaws.s3#ObjectVersionId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Version ID of the object.</p>",
+                        "smithy.api#httpHeader": "x-amz-version-id"
+                    }
+                },
+                "ContentRange": {
+                    "target": "com.amazonaws.s3#ContentRange",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The portion of the part that was returned in the response.</p>",
+                        "smithy.api#httpHeader": "Content-Range"
+                    }
+                },
+                "ServerSideEncryption": {
+                    "target": "com.amazonaws.s3#ServerSideEncryption",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The server-side encryption algorithm used when storing this multipart upload in Amazon S3.</p>",
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption"
+                    }
+                },
+                "SSEKMSKeyId": {
+                    "target": "com.amazonaws.s3#SSEKMSKeyId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If present, indicates the ID of the KMS key that was used for object encryption.</p>",
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-aws-kms-key-id"
+                    }
+                },
+                "BucketKeyEnabled": {
+                    "target": "com.amazonaws.s3#BucketKeyEnabled",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Indicates whether the multipart upload uses an S3 Bucket Key for server-side encryption with\n      Key Management Service (KMS) keys (SSE-KMS).</p>",
+                        "smithy.api#httpHeader": "x-amz-server-side-encryption-bucket-key-enabled"
+                    }
+                },
+                "StorageClass": {
+                    "target": "com.amazonaws.s3#StorageClass",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Provides storage class information about where this part is stored.</p>\n         <p>For in-progress multipart uploads, this header can return any of the valid values listed for\n      this header.</p>\n         <note>\n            <p>For completed multipart uploads, <code>GetPart</code> doesn't support the\n          <code>GLACIER</code>, <code>DEEP_ARCHIVE</code>, or <code>INTELLIGENT_TIERING</code> storage\n        classes.</p>\n         </note>",
+                        "smithy.api#httpHeader": "x-amz-storage-class"
+                    }
+                },
+                "RequestCharged": {
+                    "target": "com.amazonaws.s3#RequestCharged",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-request-charged"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.s3#GetPartRequest": {
+            "type": "structure",
+            "members": {
+                "Bucket": {
+                    "target": "com.amazonaws.s3#BucketName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the bucket containing the part to retrieve.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {},
+                        "smithy.rules#contextParam": {
+                            "name": "Bucket"
+                        }
+                    }
+                },
+                "Key": {
+                    "target": "com.amazonaws.s3#ObjectKey",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Object key for which the multipart upload was initiated.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {},
+                        "smithy.rules#contextParam": {
+                            "name": "Key"
+                        }
+                    }
+                },
+                "Range": {
+                    "target": "com.amazonaws.s3#Range",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Downloads the specified byte range of a part. For more information about the HTTP Range header,\n      see <a href=\"https://www.rfc-editor.org/rfc/rfc9110.html#name-range\">https://www.rfc-editor.org/rfc/rfc9110.html#name-range</a>.</p>\n         <note>\n            <p>Amazon S3 doesn't support retrieving multiple ranges of data per <code>GetPart</code> request.</p>\n         </note>",
+                        "smithy.api#httpHeader": "Range"
+                    }
+                },
+                "RequestPayer": {
+                    "target": "com.amazonaws.s3#RequestPayer",
+                    "traits": {
+                        "smithy.api#httpHeader": "x-amz-request-payer"
+                    }
+                },
+                "UploadId": {
+                    "target": "com.amazonaws.s3#MultipartUploadId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Upload ID identifying the multipart upload to retrieve the specified part from.</p>",
+                        "smithy.api#httpQuery": "uploadId",
+                        "smithy.api#required": {}
+                    }
+                },
+                "PartNumber": {
+                    "target": "com.amazonaws.s3#PartNumber",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Part number of the part to retrieve. This is a positive integer between 1 and 10,000.</p>",
+                        "smithy.api#httpQuery": "partNumber",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ExpectedBucketOwner": {
+                    "target": "com.amazonaws.s3#AccountId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code <code>403 Forbidden</code> (access denied).</p>",
+                        "smithy.api#httpHeader": "x-amz-expected-bucket-owner"
+                    }
+                },
+                "ChecksumMode": {
+                    "target": "com.amazonaws.s3#ChecksumMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>To retrieve the checksum, this mode must be enabled.</p>",
+                        "smithy.api#httpHeader": "x-amz-checksum-mode"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
         "com.amazonaws.s3#GetPublicAccessBlock": {
             "type": "operation",
             "input": {
@@ -37284,7 +37694,7 @@
                 }
             },
             "traits": {
-                "smithy.api#documentation": "<p>Object is archived and inaccessible until restored.</p>\n         <p>If the object you are retrieving is stored in the S3 Glacier Flexible Retrieval storage class, the\n      S3 Glacier Deep Archive storage class, the S3 Intelligent-Tiering Archive Access tier, or the\n      S3 Intelligent-Tiering Deep Archive Access tier, before you can retrieve the object you must first restore a copy\n      using <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html\">RestoreObject</a>. Otherwise, this operation returns an <code>InvalidObjectState</code> error. For\n      information about restoring archived objects, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/dev/restoring-objects.html\">Restoring Archived Objects</a> in the\n        <i>Amazon S3 User Guide</i>.</p>",
+                "smithy.api#documentation": "<p>Object is archived and inaccessible until restored. Use <code>GetObject</code> to retrieve once\n      restored.</p>\n         <p>If the object you are retrieving is stored in the S3 Glacier Flexible Retrieval storage class, the\n      S3 Glacier Deep Archive storage class, the S3 Intelligent-Tiering Archive Access tier, or the\n      S3 Intelligent-Tiering Deep Archive Access tier, before you can retrieve the object you must first restore a copy\n      using <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html\">RestoreObject</a>. Otherwise, this operation returns an <code>InvalidObjectState</code> error. For\n      information about restoring archived objects, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/dev/restoring-objects.html\">Restoring Archived Objects</a> in the\n        <i>Amazon S3 User Guide</i>.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 403
             }
@@ -40610,6 +41020,23 @@
                 "target": "com.amazonaws.s3#MultipartUpload"
             }
         },
+        "com.amazonaws.s3#MultipartUploadStatus": {
+            "type": "enum",
+            "members": {
+                "IN_PROGRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "IN_PROGRESS"
+                    }
+                },
+                "COMPLETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "COMPLETED"
+                    }
+                }
+            }
+        },
         "com.amazonaws.s3#NextKeyMarker": {
             "type": "string"
         },
@@ -40655,11 +41082,20 @@
                 "smithy.api#httpError": 404
             }
         },
+        "com.amazonaws.s3#NoSuchPart": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#documentation": "<p>The specified multipart upload part does not exist. Either the part has not been\n      uploaded, or the part number exceeds the number of parts in the completed object.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 404
+            }
+        },
         "com.amazonaws.s3#NoSuchUpload": {
             "type": "structure",
             "members": {},
             "traits": {
-                "smithy.api#documentation": "<p>The specified multipart upload does not exist.</p>",
+                "smithy.api#documentation": "<p>The specified multipart upload does not exist. The upload ID might be invalid, or the multipart\n      upload might have been aborted or completed.</p>",
                 "smithy.api#error": "client",
                 "smithy.api#httpError": 404
             }
@@ -42401,6 +42837,81 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code <code>403 Forbidden</code> (access denied).</p>",
                         "smithy.api#httpHeader": "x-amz-expected-bucket-owner"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.s3#PutBucketDefaultStorageClass": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.s3#PutBucketDefaultStorageClassRequest"
+            },
+            "output": {
+                "target": "smithy.api#Unit"
+            },
+            "traits": {
+                "aws.protocols#httpChecksum": {
+                    "requestAlgorithmMember": "ChecksumAlgorithm",
+                    "requestChecksumRequired": true
+                },
+                "smithy.api#documentation": "<note>\n            <p>This operation is not supported for directory buckets.</p>\n         </note>\n         <p>Sets the default storage class of the general purpose bucket. Amazon S3 uses the default storage class for new objects that you write to the bucket without the <code>x-amz-storage-class</code> request header. A storage class that you specify on the write request takes precedence over the bucket default. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html\">Setting the default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>.</p>\n         <p>Changing the default storage class applies only to objects that you write after you change it. Amazon S3 doesn't change the storage class of objects that are already in the bucket. There is no operation to delete the default storage class. To revert the bucket to its original default, set the storage class to <code>STANDARD</code>.</p>\n         <p>To use this operation, you must have the <code>s3:PutBucketDefaultStorageClass</code> permission.</p>\n         <p>The following operations are related to <code>PutBucketDefaultStorageClass</code>:</p>\n         <ul>\n            <li>\n               <p>\n                  <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetBucketDefaultStorageClass.html\">GetBucketDefaultStorageClass</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html\">PutObject</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html\">CopyObject</a>\n               </p>\n            </li>\n            <li>\n               <p>\n                  <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/API/API_CreateMultipartUpload.html\">CreateMultipartUpload</a>\n               </p>\n            </li>\n         </ul>",
+                "smithy.api#http": {
+                    "method": "PUT",
+                    "uri": "/{Bucket}?default-storage-class",
+                    "code": 200
+                },
+                "smithy.rules#staticContextParams": {
+                    "UseS3ExpressControlEndpoint": {
+                        "value": true
+                    }
+                }
+            }
+        },
+        "com.amazonaws.s3#PutBucketDefaultStorageClassRequest": {
+            "type": "structure",
+            "members": {
+                "Bucket": {
+                    "target": "com.amazonaws.s3#BucketName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the general purpose bucket.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {},
+                        "smithy.rules#contextParam": {
+                            "name": "Bucket"
+                        }
+                    }
+                },
+                "ContentMD5": {
+                    "target": "com.amazonaws.s3#ContentMD5",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The MD5 hash of the <code>PutBucketDefaultStorageClass</code> request body.</p>\n         <p>For requests made using the Amazon Web Services Command Line Interface (CLI) or Amazon Web Services SDKs, this field is calculated automatically.</p>",
+                        "smithy.api#httpHeader": "Content-MD5"
+                    }
+                },
+                "ChecksumAlgorithm": {
+                    "target": "com.amazonaws.s3#ChecksumAlgorithm",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Indicates the algorithm that you want Amazon S3 to use to create the checksum. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.html\"> Checking object integrity</a> in the <i>Amazon S3 User Guide</i>.</p>",
+                        "smithy.api#httpHeader": "x-amz-sdk-checksum-algorithm"
+                    }
+                },
+                "ExpectedBucketOwner": {
+                    "target": "com.amazonaws.s3#AccountId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Web Services account ID of the general purpose bucket's owner.</p>",
+                        "smithy.api#httpHeader": "x-amz-expected-bucket-owner"
+                    }
+                },
+                "DefaultStorageClassConfiguration": {
+                    "target": "com.amazonaws.s3#DefaultStorageClassConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration that specifies the default storage class of the general purpose bucket.</p>",
+                        "smithy.api#httpPayload": {},
+                        "smithy.api#required": {},
+                        "smithy.api#xmlName": "DefaultStorageClassConfiguration"
                     }
                 }
             },
@@ -44847,7 +45358,7 @@
                 "StorageClass": {
                     "target": "com.amazonaws.s3#StorageClass",
                     "traits": {
-                        "smithy.api#documentation": "<p>By default, Amazon S3 uses the STANDARD Storage Class to store newly created objects. The STANDARD\n      storage class provides high durability and high availability. Depending on performance needs, you can\n      specify a different Storage Class. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html\">Storage Classes</a> in the\n        <i>Amazon S3 User Guide</i>.</p>\n         <note>\n            <ul>\n               <li>\n                  <p>Directory buckets only support <code>EXPRESS_ONEZONE</code> (the S3 Express One Zone storage class) in\n            Availability Zones and <code>ONEZONE_IA</code> (the S3 One Zone-Infrequent Access storage class) in\n            Dedicated Local Zones.</p>\n               </li>\n               <li>\n                  <p>Amazon S3 on Outposts only uses the OUTPOSTS Storage Class.</p>\n               </li>\n            </ul>\n         </note>",
+                        "smithy.api#documentation": "<p>If you don't specify a storage class, Amazon S3 uses the bucket's default storage class, which is\n      <code>STANDARD</code> unless you set a different default. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html\">Setting the\n        default storage class for a bucket</a> in the <i>Amazon S3 User Guide</i>. A storage class\n      that you specify on the request takes precedence over the bucket default. The STANDARD\n      storage class provides high durability and high availability. Depending on performance needs, you can\n      specify a different Storage Class. For more information, see <a href=\"https://docs.aws.amazon.com/AmazonS3/latest/dev/storage-class-intro.html\">Storage Classes</a> in the\n        <i>Amazon S3 User Guide</i>.</p>\n         <note>\n            <ul>\n               <li>\n                  <p>Directory buckets only support <code>EXPRESS_ONEZONE</code> (the S3 Express One Zone storage class) in\n            Availability Zones and <code>ONEZONE_IA</code> (the S3 One Zone-Infrequent Access storage class) in\n            Dedicated Local Zones.</p>\n               </li>\n               <li>\n                  <p>Amazon S3 on Outposts only uses the OUTPOSTS Storage Class.</p>\n               </li>\n            </ul>\n         </note>",
                         "smithy.api#httpHeader": "x-amz-storage-class"
                     }
                 },

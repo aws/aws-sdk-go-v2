@@ -5341,7 +5341,7 @@
                 "state": {
                     "target": "com.amazonaws.emrcontainers#VirtualClusterState",
                     "traits": {
-                        "smithy.api#documentation": "<p>The state of the virtual cluster.</p>"
+                        "smithy.api#documentation": "<p>The state of the virtual cluster. Virtual clusters that are created asynchronously start in\n   <code>SUBMITTED</code> and move through <code>BOOTSTRAPPING</code> to <code>RUNNING</code>.\n   Valid values:</p>\n<ul>\n   <li><p><code>SUBMITTED</code> - The service accepted the request to create the virtual\n      cluster, and creation hasn't started yet.</p></li>\n   <li><p><code>BOOTSTRAPPING</code> - The service is provisioning the virtual\n      cluster.</p></li>\n   <li><p><code>RUNNING</code> - The virtual cluster is ready.</p></li>\n   <li><p><code>TERMINATING</code> - The virtual cluster is being deleted, or is being cleaned\n      up after its creation failed.</p></li>\n   <li><p><code>TERMINATED</code> - The virtual cluster is deleted. This is a terminal\n      state.</p></li>\n   <li><p><code>TERMINATED_WITH_ERRORS</code> - The virtual cluster terminated with errors. This\n      is a terminal state. For the cause, see <code>stateDetails</code> and\n      <code>failureReason</code>.</p></li>\n   <li><p><code>ARRESTED</code> - The virtual cluster can't be used, and action is required\n      before it can return to service.</p></li>\n</ul>"
                     }
                 },
                 "containerProvider": {
@@ -5385,6 +5385,18 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The current in-queue and concurrent job-run counts for the virtual cluster.</p>"
                     }
+                },
+                "stateDetails": {
+                    "target": "com.amazonaws.emrcontainers#String256",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The details about the current state of the virtual cluster.</p>"
+                    }
+                },
+                "failureReason": {
+                    "target": "com.amazonaws.emrcontainers#FailureReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason for the virtual cluster to be in its current state.</p>"
+                    }
                 }
             },
             "traits": {
@@ -5426,6 +5438,24 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "ARRESTED"
+                    }
+                },
+                "SUBMITTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SUBMITTED"
+                    }
+                },
+                "BOOTSTRAPPING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "BOOTSTRAPPING"
+                    }
+                },
+                "TERMINATED_WITH_ERRORS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TERMINATED_WITH_ERRORS"
                     }
                 }
             }

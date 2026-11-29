@@ -1,0 +1,1234 @@
+{
+    "smithy": "2.0",
+    "shapes": {
+        "com.amazonaws.appconfigcloudextension#AccessDeniedException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A description of the error.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "reason": {
+                    "target": "com.amazonaws.appconfigcloudextension#AccessDeniedReason",
+                    "traits": {
+                        "smithy.api#documentation": "Why access was denied.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Access was denied. The reason says whether AWS Cloud Extensions couldn't authenticate the caller, or a\nservice the Extension calls denied it.",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 403
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#AccessDeniedReason": {
+            "type": "enum",
+            "members": {
+                "MISSING_AUTHENTICATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The request isn't signed.",
+                        "smithy.api#enumValue": "MISSING_AUTHENTICATION"
+                    }
+                },
+                "SIGNATURE_EXPIRED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The request's signing time is too far from the clock of AWS Cloud Extensions.",
+                        "smithy.api#enumValue": "SIGNATURE_EXPIRED"
+                    }
+                },
+                "UNKNOWN_ACCESS_KEY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The request is signed with an access key id the Extension doesn't accept.",
+                        "smithy.api#enumValue": "UNKNOWN_ACCESS_KEY"
+                    }
+                },
+                "IAM_CREDENTIAL_USED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The request is signed with an IAM credential rather than the access key id issued for the profile.",
+                        "smithy.api#enumValue": "IAM_CREDENTIAL_USED"
+                    }
+                },
+                "SIGNATURE_MISMATCH": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The request's signature doesn't match the one AWS Cloud Extensions calculated, or the Authorization header\ncan't be read.",
+                        "smithy.api#enumValue": "SIGNATURE_MISMATCH"
+                    }
+                },
+                "ACCESS_DENIED_BY_REMOTE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "A service the Extension calls denied it access, such as an IAM policy that doesn't allow the call, or\ncredentials the service doesn't accept. The message gives the service's error.",
+                        "smithy.api#enumValue": "ACCESS_DENIED_BY_REMOTE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The reasons access is denied."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#AllowedValues": {
+            "type": "list",
+            "member": {
+                "target": "smithy.api#String"
+            },
+            "traits": {
+                "smithy.api#documentation": "The values a member allows."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#AppConfig": {
+            "type": "service",
+            "version": "2024-10-09",
+            "operations": [
+                {
+                    "target": "com.amazonaws.appconfigcloudextension#GetConfiguration"
+                },
+                {
+                    "target": "com.amazonaws.appconfigcloudextension#GetFlag"
+                }
+            ],
+            "errors": [
+                {
+                    "target": "com.amazonaws.appconfigcloudextension#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.appconfigcloudextension#BadGatewayException"
+                },
+                {
+                    "target": "com.amazonaws.appconfigcloudextension#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.appconfigcloudextension#LoopDetectedException"
+                },
+                {
+                    "target": "com.amazonaws.appconfigcloudextension#RequestEntityTooLargeException"
+                },
+                {
+                    "target": "com.amazonaws.appconfigcloudextension#ServiceUnavailableException"
+                },
+                {
+                    "target": "com.amazonaws.appconfigcloudextension#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.appconfigcloudextension#UpgradeRequiredException"
+                },
+                {
+                    "target": "com.amazonaws.appconfigcloudextension#ValidationException"
+                }
+            ],
+            "traits": {
+                "aws.api#service": {
+                    "sdkId": "AppConfigCloudExtension",
+                    "endpointPrefix": "appconfigcloudextension"
+                },
+                "aws.auth#sigv4": {
+                    "name": "appconfig"
+                },
+                "aws.protocols#awsJson1_1": {},
+                "smithy.api#documentation": "Serves AWS AppConfig configurations and feature flags from a local cache through the AWS Cloud Extensions runtime. By default, send requests to http://localhost:5333/appconfig.",
+                "smithy.api#title": "AWS AppConfig Cloud Extension",
+                "smithy.rules#endpointBdd": {
+                    "version": "1.1",
+                    "parameters": {
+                        "Endpoint": {
+                            "builtIn": "SDK::Endpoint",
+                            "required": false,
+                            "documentation": "The extension's endpoint on the Cloud Extensions runtime, including its path, such as http://localhost:5333/appconfig.",
+                            "type": "string"
+                        }
+                    },
+                    "conditions": [
+                        {
+                            "fn": "isSet",
+                            "argv": [
+                                {
+                                    "ref": "Endpoint"
+                                }
+                            ]
+                        }
+                    ],
+                    "results": [
+                        {
+                            "conditions": [],
+                            "endpoint": {
+                                "url": {
+                                    "ref": "Endpoint"
+                                },
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "documentation": "Otherwise call the runtime on this host, on its default port.",
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "http://localhost:5333/appconfig",
+                                "properties": {},
+                                "headers": {}
+                            },
+                            "type": "endpoint"
+                        }
+                    ],
+                    "root": 2,
+                    "nodeCount": 2,
+                    "nodes": "/////wAAAAH/////AAAAAAX14QEF9eEC"
+                },
+                "smithy.rules#endpointRuleSet": {
+                    "version": "1.0",
+                    "parameters": {
+                        "Endpoint": {
+                            "builtIn": "SDK::Endpoint",
+                            "required": false,
+                            "documentation": "The extension's endpoint on the Cloud Extensions runtime, including its path, such as http://localhost:5333/appconfig.",
+                            "type": "String"
+                        }
+                    },
+                    "rules": [
+                        {
+                            "documentation": "Use the endpoint the caller set.",
+                            "conditions": [
+                                {
+                                    "fn": "isSet",
+                                    "argv": [
+                                        {
+                                            "ref": "Endpoint"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "endpoint": {
+                                "url": {
+                                    "ref": "Endpoint"
+                                }
+                            },
+                            "type": "endpoint"
+                        },
+                        {
+                            "documentation": "Otherwise call the runtime on this host, on its default port.",
+                            "conditions": [],
+                            "endpoint": {
+                                "url": "http://localhost:5333/appconfig"
+                            },
+                            "type": "endpoint"
+                        }
+                    ]
+                },
+                "smithy.rules#endpointTests": {
+                    "version": "1.0",
+                    "testCases": [
+                        {
+                            "documentation": "Defaults to the local runtime on its default port",
+                            "params": {},
+                            "expect": {
+                                "endpoint": {
+                                    "url": "http://localhost:5333/appconfig"
+                                }
+                            }
+                        },
+                        {
+                            "documentation": "Uses the endpoint the caller set",
+                            "params": {
+                                "Endpoint": "http://localhost:6000/appconfig-dev"
+                            },
+                            "expect": {
+                                "endpoint": {
+                                    "url": "http://localhost:6000/appconfig-dev"
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#BadGatewayException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A description of the error.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "reason": {
+                    "target": "com.amazonaws.appconfigcloudextension#BadGatewayReason",
+                    "traits": {
+                        "smithy.api#documentation": "Why no usable answer came back, and so what to fix.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "extension": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension the request is for, when the reason concerns one."
+                    }
+                },
+                "version": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension's version, when the reason concerns one."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "No usable answer came back: from the service AWS Cloud Extensions retrieves its profile from, from the\nExtension, or from a service the Extension calls. The reason says what to do, such as fixing the profile or\nrole, checking the Extension's settings, or using an earlier version of the Extension.",
+                "smithy.api#error": "server",
+                "smithy.api#httpError": 502
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#BadGatewayReason": {
+            "type": "enum",
+            "members": {
+                "PROFILE_NOT_FOUND": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The AWS Cloud Extensions profile doesn't exist, or the account has no default profile.",
+                        "smithy.api#enumValue": "PROFILE_NOT_FOUND"
+                    }
+                },
+                "PROFILE_ACCESS_DENIED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The credentials of AWS Cloud Extensions aren't allowed to retrieve its profile.",
+                        "smithy.api#enumValue": "PROFILE_ACCESS_DENIED"
+                    }
+                },
+                "PROFILE_RETRIEVAL_THROTTLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "Retrieving the profile was throttled. If it persists, request a higher limit.",
+                        "smithy.api#enumValue": "PROFILE_RETRIEVAL_THROTTLED"
+                    }
+                },
+                "PROFILE_RETRIEVAL_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "Retrieving the profile failed for another reason, such as the network.",
+                        "smithy.api#enumValue": "PROFILE_RETRIEVAL_FAILED"
+                    }
+                },
+                "PROFILE_UNREADABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The profile that was retrieved can't be read.",
+                        "smithy.api#enumValue": "PROFILE_UNREADABLE"
+                    }
+                },
+                "EXTENSION_INVALID_RESPONSE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension returned an error the operation doesn't declare, or output that doesn't fit the model.",
+                        "smithy.api#enumValue": "EXTENSION_INVALID_RESPONSE"
+                    }
+                },
+                "EXTENSION_CRASHED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension failed while handling the call.",
+                        "smithy.api#enumValue": "EXTENSION_CRASHED"
+                    }
+                },
+                "EXTENSION_INITIALIZE_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension's initialize failed, which is often a setting the Extension can't use.",
+                        "smithy.api#enumValue": "EXTENSION_INITIALIZE_FAILED"
+                    }
+                },
+                "EXTENSION_UNREADABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension's code can't be run: it doesn't compile, or it was built in a mode AWS Cloud Extensions\ndoesn't support.",
+                        "smithy.api#enumValue": "EXTENSION_UNREADABLE"
+                    }
+                },
+                "EXTENSION_LOAD_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension failed to load for another reason. That version isn't retried.",
+                        "smithy.api#enumValue": "EXTENSION_LOAD_FAILED"
+                    }
+                },
+                "REMOTE_UNREACHABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension couldn't reach a service it calls, for example because of DNS, a refused connection, or\nTLS. The Extension doesn't raise it today; such failures are an InternalServerException.",
+                        "smithy.api#enumValue": "REMOTE_UNREACHABLE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The reasons no usable answer came back."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#ConfigurationContent": {
+            "type": "blob",
+            "traits": {
+                "smithy.api#documentation": "The content of a deployed AWS AppConfig configuration."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#ConfigurationIdentifier": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The name or ID of an AWS AppConfig configuration profile.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                }
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#Constraint": {
+            "type": "union",
+            "members": {
+                "required": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "The member is @required and missing. Always true when set."
+                    }
+                },
+                "type": {
+                    "target": "com.amazonaws.appconfigcloudextension#TypeConstraint",
+                    "traits": {
+                        "smithy.api#documentation": "The value is not the member's type."
+                    }
+                },
+                "length": {
+                    "target": "com.amazonaws.appconfigcloudextension#LengthConstraint",
+                    "traits": {
+                        "smithy.api#documentation": "The value's length is outside @length."
+                    }
+                },
+                "range": {
+                    "target": "com.amazonaws.appconfigcloudextension#RangeConstraint",
+                    "traits": {
+                        "smithy.api#documentation": "The value is outside @range."
+                    }
+                },
+                "pattern": {
+                    "target": "com.amazonaws.appconfigcloudextension#PatternConstraint",
+                    "traits": {
+                        "smithy.api#documentation": "The value doesn't match @pattern."
+                    }
+                },
+                "enum": {
+                    "target": "com.amazonaws.appconfigcloudextension#EnumConstraint",
+                    "traits": {
+                        "smithy.api#documentation": "The value is not one of the enum's values."
+                    }
+                },
+                "union": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "The union sets no member or more than one. Always true when set."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The constraint a value failed, named for the Smithy trait or rule that declares it, with what it allows."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#EnumConstraint": {
+            "type": "structure",
+            "members": {
+                "allowed": {
+                    "target": "com.amazonaws.appconfigcloudextension#AllowedValues",
+                    "traits": {
+                        "smithy.api#documentation": "The values allowed.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The value is not one of the allowed values."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#FieldConstraint": {
+            "type": "structure",
+            "members": {
+                "field": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The member's path from the input: a.b for a nested member, a[0] for a list element, a[key] for a map\nvalue.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "value": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The value as sent. It is omitted for a missing member, a length or union failure, and a @sensitive\nmember."
+                    }
+                },
+                "constraint": {
+                    "target": "com.amazonaws.appconfigcloudextension#Constraint",
+                    "traits": {
+                        "smithy.api#documentation": "The constraint the value failed.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A member whose value failed one of its constraints."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#FlagAttributeKey": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The key of a flag attribute.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[a-z][a-zA-Z\\d_-]{0,63}$"
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#FlagAttributeNumberList": {
+            "type": "list",
+            "member": {
+                "target": "smithy.api#Double"
+            },
+            "traits": {
+                "smithy.api#documentation": "A list of number attribute values."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#FlagAttributeStringList": {
+            "type": "list",
+            "member": {
+                "target": "smithy.api#String"
+            },
+            "traits": {
+                "smithy.api#documentation": "A list of string attribute values."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#FlagAttributeValue": {
+            "type": "union",
+            "members": {
+                "string": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A string attribute value."
+                    }
+                },
+                "number": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#documentation": "A number attribute value."
+                    }
+                },
+                "boolean": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "A boolean attribute value."
+                    }
+                },
+                "stringList": {
+                    "target": "com.amazonaws.appconfigcloudextension#FlagAttributeStringList",
+                    "traits": {
+                        "smithy.api#documentation": "A list of strings attribute value."
+                    }
+                },
+                "numberList": {
+                    "target": "com.amazonaws.appconfigcloudextension#FlagAttributeNumberList",
+                    "traits": {
+                        "smithy.api#documentation": "A list of numbers attribute value."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A flag attribute value. Exactly one member is set, according to the attribute's type."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#FlagAttributes": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.appconfigcloudextension#FlagAttributeKey"
+            },
+            "value": {
+                "target": "com.amazonaws.appconfigcloudextension#FlagAttributeValue"
+            },
+            "traits": {
+                "smithy.api#documentation": "A flag's attribute values, by attribute key. Attributes whose keys don't match FlagAttributeKey\nare left out."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#FlagKey": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The key of a flag in a feature flag configuration profile.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[a-z][a-zA-Z\\d_-]{0,63}$"
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#GetConfiguration": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.appconfigcloudextension#GetConfigurationRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.appconfigcloudextension#GetConfigurationResponse"
+            },
+            "traits": {
+                "smithy.api#documentation": "Returns the latest deployed configuration for an application, environment, and configuration\nprofile, served from the Extension's local cache. The Extension keeps the cache current by polling\nAWS AppConfig in the background, so repeated calls don't call AWS AppConfig.",
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#GetConfigurationRequest": {
+            "type": "structure",
+            "members": {
+                "application": {
+                    "target": "com.amazonaws.appconfigcloudextension#Identifier",
+                    "traits": {
+                        "smithy.api#documentation": "The name or ID of the AWS AppConfig application.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "environment": {
+                    "target": "com.amazonaws.appconfigcloudextension#Identifier",
+                    "traits": {
+                        "smithy.api#documentation": "The name or ID of the AWS AppConfig environment the configuration is deployed to.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "configuration": {
+                    "target": "com.amazonaws.appconfigcloudextension#ConfigurationIdentifier",
+                    "traits": {
+                        "smithy.api#documentation": "The name or ID of the AWS AppConfig configuration profile.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The input of GetConfiguration.",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#GetConfigurationResponse": {
+            "type": "structure",
+            "members": {
+                "content": {
+                    "target": "com.amazonaws.appconfigcloudextension#ConfigurationContent",
+                    "traits": {
+                        "smithy.api#documentation": "The deployed configuration's content. For a feature flag profile, the flags rendered as JSON\nwithout request context.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "contentType": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The content type of the deployed configuration, such as application/json.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "revision": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A value that changes whenever the served content changes. Compare it with an earlier value to\ndetect a change.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "versionLabel": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The label of the deployed configuration version, present only when the version has a label."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The output of GetConfiguration.",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#GetFlag": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.appconfigcloudextension#GetFlagRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.appconfigcloudextension#GetFlagResponse"
+            },
+            "traits": {
+                "smithy.api#documentation": "Returns one flag of a feature flag configuration profile from the Extension's local cache. For a\nprofile with variants, the flag's rules are evaluated locally against the request context.",
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#GetFlagRequest": {
+            "type": "structure",
+            "members": {
+                "application": {
+                    "target": "com.amazonaws.appconfigcloudextension#Identifier",
+                    "traits": {
+                        "smithy.api#documentation": "The name or ID of the AWS AppConfig application.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "environment": {
+                    "target": "com.amazonaws.appconfigcloudextension#Identifier",
+                    "traits": {
+                        "smithy.api#documentation": "The name or ID of the AWS AppConfig environment the configuration is deployed to.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "configuration": {
+                    "target": "com.amazonaws.appconfigcloudextension#ConfigurationIdentifier",
+                    "traits": {
+                        "smithy.api#documentation": "The name or ID of the feature flag configuration profile.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "flag": {
+                    "target": "com.amazonaws.appconfigcloudextension#FlagKey",
+                    "traits": {
+                        "smithy.api#documentation": "The key of the flag to return.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "context": {
+                    "target": "com.amazonaws.appconfigcloudextension#RequestContext",
+                    "traits": {
+                        "smithy.api#documentation": "The request context that the flag's variant rules are evaluated against."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The input of GetFlag.",
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#GetFlagResponse": {
+            "type": "structure",
+            "members": {
+                "enabled": {
+                    "target": "smithy.api#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "Whether the flag is enabled.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "variant": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the variant the request context matched, absent when the flag has no variants."
+                    }
+                },
+                "attributes": {
+                    "target": "com.amazonaws.appconfigcloudextension#FlagAttributes",
+                    "traits": {
+                        "smithy.api#documentation": "The flag's attribute values, by attribute key, absent when the flag has none."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The output of GetFlag.",
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#Identifier": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The name or ID of an AWS AppConfig application or environment.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                }
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#InternalServerException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A description of the error.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "An unexpected internal error occurred. Retry the request.",
+                "smithy.api#error": "server",
+                "smithy.api#httpError": 500,
+                "smithy.api#retryable": {}
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#LengthConstraint": {
+            "type": "structure",
+            "members": {
+                "min": {
+                    "target": "smithy.api#Long",
+                    "traits": {
+                        "smithy.api#documentation": "The shortest length allowed."
+                    }
+                },
+                "max": {
+                    "target": "smithy.api#Long",
+                    "traits": {
+                        "smithy.api#documentation": "The longest length allowed."
+                    }
+                },
+                "tested": {
+                    "target": "smithy.api#Long",
+                    "traits": {
+                        "smithy.api#documentation": "The value's length.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The value's length is outside the allowed range."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#LoopDetectedException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A description of the error.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The request is part of a chain of calls that loops back through AWS Cloud Extensions.",
+                "smithy.api#error": "server",
+                "smithy.api#httpError": 508
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#PatternConstraint": {
+            "type": "structure",
+            "members": {
+                "pattern": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The pattern the value must match.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The value doesn't match the required pattern."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#RangeConstraint": {
+            "type": "structure",
+            "members": {
+                "min": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#documentation": "The smallest value allowed."
+                    }
+                },
+                "max": {
+                    "target": "smithy.api#Double",
+                    "traits": {
+                        "smithy.api#documentation": "The largest value allowed."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The value is outside the allowed range."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#RequestContext": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.appconfigcloudextension#RequestContextKey"
+            },
+            "value": {
+                "target": "com.amazonaws.appconfigcloudextension#RequestContextValue"
+            },
+            "traits": {
+                "smithy.api#documentation": "Request context values that variant rules read, by context key.",
+                "smithy.api#length": {
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#RequestContextKey": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A request context key that variant rules can read.",
+                "smithy.api#length": {
+                    "max": 1024
+                }
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#RequestContextValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "A request context value, used as sent. A value that a rule reads as a timestamp is invalid when it\ncontains :: or null.",
+                "smithy.api#length": {
+                    "max": 1024
+                }
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#RequestEntityTooLargeException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A description of the error.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The request body is larger than AWS Cloud Extensions accepts.",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 413
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#SemanticError": {
+            "type": "structure",
+            "members": {
+                "problem": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "An UPPER_SNAKE code for what was wrong.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "item": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The member or item the problem concerns."
+                    }
+                },
+                "value": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The value the problem concerns."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A request the Extension refused for a reason of its own, named by problem."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#ServiceUnavailableException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A description of the error.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "reason": {
+                    "target": "com.amazonaws.appconfigcloudextension#ServiceUnavailableReason",
+                    "traits": {
+                        "smithy.api#documentation": "Why the request can't be served now.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "extension": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension the request is for, when the reason concerns one."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "AWS Cloud Extensions can't serve the request now. Retry it.",
+                "smithy.api#error": "server",
+                "smithy.api#httpError": 503,
+                "smithy.api#retryable": {}
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#ServiceUnavailableReason": {
+            "type": "enum",
+            "members": {
+                "PROFILE_LOADING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The first retrieval of the AWS Cloud Extensions profile hasn't finished.",
+                        "smithy.api#enumValue": "PROFILE_LOADING"
+                    }
+                },
+                "EXTENSION_LOADING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The profile lists the Extension, and it is still loading.",
+                        "smithy.api#enumValue": "EXTENSION_LOADING"
+                    }
+                },
+                "EXTENSION_REMOVED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension was removed from the profile before the call finished.",
+                        "smithy.api#enumValue": "EXTENSION_REMOVED"
+                    }
+                },
+                "EXTENSION_RELOADED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "A new version or new settings of the Extension replaced the ones running the call before it finished.",
+                        "smithy.api#enumValue": "EXTENSION_RELOADED"
+                    }
+                },
+                "EXTENSION_EXITED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension exited before the call finished.",
+                        "smithy.api#enumValue": "EXTENSION_EXITED"
+                    }
+                },
+                "RUNTIME_SHUTTING_DOWN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "AWS Cloud Extensions is shutting down.",
+                        "smithy.api#enumValue": "RUNTIME_SHUTTING_DOWN"
+                    }
+                },
+                "SECRET_KEY_UNAVAILABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "AWS Cloud Extensions can't read the Extension's secret key, so it can't check the caller's signature.",
+                        "smithy.api#enumValue": "SECRET_KEY_UNAVAILABLE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The reasons AWS Cloud Extensions can't serve a request now."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#ThrottlingException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A description of the error.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "reason": {
+                    "target": "com.amazonaws.appconfigcloudextension#ThrottlingReason",
+                    "traits": {
+                        "smithy.api#documentation": "What throttled the call.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "retryAfterSeconds": {
+                    "target": "smithy.api#Integer",
+                    "traits": {
+                        "smithy.api#documentation": "Not set by AWS SDK clients: AWS Cloud Extensions sends the retry delay, in seconds, only in the\nRetry-After response header.",
+                        "smithy.api#httpHeader": "Retry-After"
+                    }
+                },
+                "extension": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension the call is for.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The call was throttled. Retry after the time Retry-After gives, when it is set. The reason says what\nthrottled it.",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 429,
+                "smithy.api#retryable": {
+                    "throttling": true
+                }
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#ThrottlingReason": {
+            "type": "enum",
+            "members": {
+                "THROTTLED_BY_RUNTIME": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension has as many calls in progress as AWS Cloud Extensions admits on this host.",
+                        "smithy.api#enumValue": "THROTTLED_BY_RUNTIME"
+                    }
+                },
+                "THROTTLED_BY_REMOTE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "A service the Extension calls throttled it.",
+                        "smithy.api#enumValue": "THROTTLED_BY_REMOTE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The sources of throttling."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#TypeConstraint": {
+            "type": "structure",
+            "members": {
+                "expected": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The Smithy type the value must have, such as integer or timestamp.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The value is not of the member's type."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#UpgradeRequiredException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A description of the error.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "reason": {
+                    "target": "com.amazonaws.appconfigcloudextension#UpgradeRequiredReason",
+                    "traits": {
+                        "smithy.api#documentation": "What needs the newer version.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "extension": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension the request is for.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "version": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension's version.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The Extension needs a newer version of AWS Cloud Extensions. Upgrade it, or use an earlier version of the\nExtension.",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 426
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#UpgradeRequiredReason": {
+            "type": "enum",
+            "members": {
+                "EXTENSION_REQUIRES_RUNTIME_UPGRADE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension needs a host function or module only a newer version of AWS Cloud Extensions provides.",
+                        "smithy.api#enumValue": "EXTENSION_REQUIRES_RUNTIME_UPGRADE"
+                    }
+                },
+                "AUTHENTICATION_REQUIRES_RUNTIME_UPGRADE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The Extension's profile entry uses an authentication only a newer version of AWS Cloud Extensions can\ncheck.",
+                        "smithy.api#enumValue": "AUTHENTICATION_REQUIRES_RUNTIME_UPGRADE"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The reasons an Extension needs a newer version of AWS Cloud Extensions."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#ValidationError": {
+            "type": "union",
+            "members": {
+                "fieldConstraint": {
+                    "target": "com.amazonaws.appconfigcloudextension#FieldConstraint",
+                    "traits": {
+                        "smithy.api#documentation": "A member's value failed a constraint the model declares."
+                    }
+                },
+                "semanticError": {
+                    "target": "com.amazonaws.appconfigcloudextension#SemanticError",
+                    "traits": {
+                        "smithy.api#documentation": "A request the Extension refused for a reason of its own."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "One validation failure: either a constraint a member failed, or a semantic error."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#ValidationErrors": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.appconfigcloudextension#ValidationError"
+            },
+            "traits": {
+                "smithy.api#documentation": "The validation failures of a request."
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#ValidationException": {
+            "type": "structure",
+            "members": {
+                "message": {
+                    "target": "smithy.api#String",
+                    "traits": {
+                        "smithy.api#documentation": "A description of the error.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "reason": {
+                    "target": "com.amazonaws.appconfigcloudextension#ValidationExceptionReason",
+                    "traits": {
+                        "smithy.api#documentation": "Why the request is invalid.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "errors": {
+                    "target": "com.amazonaws.appconfigcloudextension#ValidationErrors",
+                    "traits": {
+                        "smithy.api#documentation": "The failures, when reason is FIELD_VALIDATION_FAILED. A configuration or flag that doesn't exist\nis a semanticError with problem RESOURCE_NOT_FOUND or FLAG_NOT_FOUND."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The request does not fit the operation's model. The message describes every failure and may change; read\nreason and errors to act on them.",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 400
+            }
+        },
+        "com.amazonaws.appconfigcloudextension#ValidationExceptionReason": {
+            "type": "enum",
+            "members": {
+                "FIELD_VALIDATION_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "One or more members failed validation, or the request was refused for a reason in errors, such\nas a semanticError problem of RESOURCE_NOT_FOUND, FLAG_NOT_FOUND or FLAG_UNREADABLE.",
+                        "smithy.api#enumValue": "FIELD_VALIDATION_FAILED"
+                    }
+                },
+                "CANNOT_PARSE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "The request body is not valid JSON or doesn't have the shape of the operation's input.",
+                        "smithy.api#enumValue": "CANNOT_PARSE"
+                    }
+                },
+                "UNKNOWN_OPERATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "No operation matches the request.",
+                        "smithy.api#enumValue": "UNKNOWN_OPERATION"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "The reasons a request is invalid."
+            }
+        }
+    }
+}

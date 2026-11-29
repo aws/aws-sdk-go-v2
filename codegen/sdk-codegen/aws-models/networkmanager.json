@@ -4381,6 +4381,385 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.networkmanager#CreateSseConnect": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.networkmanager#CreateSseConnectRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.networkmanager#CreateSseConnectResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.networkmanager#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#DryRunOperation"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ServiceQuotaExceededException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates an Amazon VPC SSE connect (SSE connect). An SSE connect sends traffic from your Amazon Web Services Transit Gateway or Amazon Web Services Cloud WAN network through a third-party Security Service Edge (SSE) provider for inspection, policy enforcement, and internet egress.</p>\n         <p>You can create one SSE connect for each SSE provider in your account. The SSE provider must be available in each Amazon Web Services Region that you specify. To find these Regions, use <a>ListSSERegions</a>.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To create an SSE connect",
+                        "documentation": "The following example creates an SSE connect to an SSE provider in aa-example-1 and aa-example-2.",
+                        "input": {
+                            "Description": "Branch internet egress",
+                            "SseRegions": [
+                                "aa-example-1",
+                                "aa-example-2"
+                            ],
+                            "SseVendor": "PALO_ALTO",
+                            "SseLicenseModel": "BRING_YOUR_OWN_LICENSE",
+                            "Tags": [
+                                {
+                                    "Key": "Name",
+                                    "Value": "branch-egress"
+                                }
+                            ]
+                        },
+                        "output": {
+                            "SseConnect": {
+                                "SseConnectId": "sse-connect-1234567890abcdef0",
+                                "SseConnectArn": "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0",
+                                "Description": "Branch internet egress",
+                                "SseRegions": [
+                                    {
+                                        "RegionName": "aa-example-1"
+                                    },
+                                    {
+                                        "RegionName": "aa-example-2"
+                                    }
+                                ],
+                                "SseVendor": "PALO_ALTO",
+                                "State": "CREATING",
+                                "PartnerLinkStatus": "PENDING",
+                                "Tags": [
+                                    {
+                                        "Key": "Name",
+                                        "Value": "branch-egress"
+                                    }
+                                ]
+                            }
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/sse-connects",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#CreateSseConnectAttachment": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.networkmanager#CreateSseConnectAttachmentRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.networkmanager#CreateSseConnectAttachmentResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.networkmanager#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates an attachment between an SSE connect and a Cloud WAN core network. A core network uses a single attachment to an SSE connect for all Regions, so you don't specify an edge location. The SSE connect must be in the <code>AVAILABLE</code> state.</p>\n         <p>The attachment propagates default routes (<code>0.0.0.0/0</code> and <code>::/0</code>) toward your core network. To send traffic to the SSE provider, place the attachment in a network function group and use a <code>send-to</code> segment action in your core network policy.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To attach a core network to an SSE connect",
+                        "documentation": "The following example creates an attachment between an SSE connect and a Cloud WAN core network.",
+                        "input": {
+                            "CoreNetworkId": "core-network-1234567890abcdef0",
+                            "SseConnectArn": "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0"
+                        },
+                        "output": {
+                            "SseConnectAttachment": {
+                                "Attachment": {
+                                    "CoreNetworkId": "core-network-1234567890abcdef0",
+                                    "AttachmentId": "attachment-1234567890abcdef0",
+                                    "OwnerAccountId": "111122223333",
+                                    "State": "CREATING"
+                                },
+                                "SseConnectArn": "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0"
+                            }
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/sse-connect-attachments",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#CreateSseConnectAttachmentRequest": {
+            "type": "structure",
+            "members": {
+                "CoreNetworkId": {
+                    "target": "com.amazonaws.networkmanager#CoreNetworkId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the core network to attach to the SSE connect.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "SseConnectArn": {
+                    "target": "com.amazonaws.networkmanager#SseConnectArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the SSE connect.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.networkmanager#TagList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tags to apply to the attachment.</p>"
+                    }
+                },
+                "ClientToken": {
+                    "target": "com.amazonaws.networkmanager#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.networkmanager#CreateSseConnectAttachmentResponse": {
+            "type": "structure",
+            "members": {
+                "SseConnectAttachment": {
+                    "target": "com.amazonaws.networkmanager#SseConnectAttachment",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Information about the SSE connect core network attachment.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.networkmanager#CreateSseConnectRequest": {
+            "type": "structure",
+            "members": {
+                "Description": {
+                    "target": "com.amazonaws.networkmanager#ConstrainedString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A description of the SSE connect.</p>"
+                    }
+                },
+                "SseRegions": {
+                    "target": "com.amazonaws.networkmanager#SseRegionNameList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Regions where the SSE connect peers with the SSE provider. You must specify at least two Regions, and the SSE provider must be available in each Region.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "SseVendor": {
+                    "target": "com.amazonaws.networkmanager#SseVendor",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SSE provider to connect to. You can't change the SSE provider after you create the SSE connect.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "SseLicenseModel": {
+                    "target": "com.amazonaws.networkmanager#SseLicenseModel",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How you subscribe to the SSE provider. Valid values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>BRING_YOUR_OWN_LICENSE</code> – You have an agreement directly with the SSE provider. This is the default.</p>\n            </li>\n            <li>\n               <p>\n                  <code>AWS_MARKETPLACE</code> – You subscribed to the SSE provider through Amazon Web Services Marketplace.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "DryRun": {
+                    "target": "com.amazonaws.networkmanager#Boolean",
+                    "traits": {
+                        "smithy.api#default": null,
+                        "smithy.api#documentation": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>"
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.networkmanager#TagList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tags to apply to the SSE connect.</p>"
+                    }
+                },
+                "ClientToken": {
+                    "target": "com.amazonaws.networkmanager#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.networkmanager#CreateSseConnectResponse": {
+            "type": "structure",
+            "members": {
+                "SseConnect": {
+                    "target": "com.amazonaws.networkmanager#SseConnect",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Information about the SSE connect.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.networkmanager#CreateSseConnectTransitGatewayAttachment": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.networkmanager#CreateSseConnectTransitGatewayAttachmentRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.networkmanager#CreateSseConnectTransitGatewayAttachmentResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.networkmanager#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#DryRunOperation"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ServiceQuotaExceededException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates an attachment between an SSE connect and a transit gateway. The attachment is in the Region of the transit gateway, which doesn't need to be one of the Regions of the SSE connect. The SSE connect must be in the <code>AVAILABLE</code> state.</p>\n         <p>If another account owns the transit gateway, the attachment is in the <code>PENDING_ATTACHMENT_ACCEPTANCE</code> state until the transit gateway owner accepts it. You can't change the transit gateway of an attachment.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To attach a transit gateway to an SSE connect",
+                        "documentation": "The following example creates an attachment between an SSE connect and a transit gateway in aa-example-1.",
+                        "input": {
+                            "SseConnectId": "sse-connect-1234567890abcdef0",
+                            "TransitGatewayArn": "arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0"
+                        },
+                        "output": {
+                            "SseConnectTransitGatewayAttachment": {
+                                "SseConnectTransitGatewayAttachmentId": "sse-connect-tgw-attach-1234567890abcdef0",
+                                "SseConnectTransitGatewayAttachmentArn": "arn:aws:networkmanager::111122223333:sse-connect-tgw-attachment/sse-connect-tgw-attach-1234567890abcdef0",
+                                "SseConnectId": "sse-connect-1234567890abcdef0",
+                                "OwnerAccountId": "111122223333",
+                                "TransitGatewayArn": "arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0",
+                                "State": "CREATING"
+                            }
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/sse-connect-tgw-attachments",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#CreateSseConnectTransitGatewayAttachmentRequest": {
+            "type": "structure",
+            "members": {
+                "SseConnectId": {
+                    "target": "com.amazonaws.networkmanager#SseConnectId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the SSE connect.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TransitGatewayArn": {
+                    "target": "com.amazonaws.networkmanager#TransitGatewayArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the transit gateway to attach.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DryRun": {
+                    "target": "com.amazonaws.networkmanager#Boolean",
+                    "traits": {
+                        "smithy.api#default": null,
+                        "smithy.api#documentation": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>"
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.networkmanager#TagList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tags to apply to the attachment.</p>"
+                    }
+                },
+                "ClientToken": {
+                    "target": "com.amazonaws.networkmanager#ClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the operation returns the result of the original request instead of creating another resource.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.networkmanager#CreateSseConnectTransitGatewayAttachmentResponse": {
+            "type": "structure",
+            "members": {
+                "SseConnectTransitGatewayAttachment": {
+                    "target": "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachment",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Information about the SSE connect transit gateway attachment.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.networkmanager#CreateTransitGatewayPeering": {
             "type": "operation",
             "input": {
@@ -5686,6 +6065,200 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.networkmanager#DeleteSseConnect": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.networkmanager#DeleteSseConnectRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.networkmanager#DeleteSseConnectResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.networkmanager#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#DryRunOperation"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Deletes an SSE connect. You must delete all attachments of the SSE connect before you delete it. Deleting an SSE connect doesn't cancel your subscription with the SSE provider.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To delete an SSE connect",
+                        "documentation": "The following example deletes an SSE connect that has no attachments.",
+                        "input": {
+                            "SseConnectId": "sse-connect-1234567890abcdef0"
+                        },
+                        "output": {
+                            "SseConnect": {
+                                "SseConnectId": "sse-connect-1234567890abcdef0",
+                                "SseConnectArn": "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0",
+                                "SseVendor": "PALO_ALTO",
+                                "State": "DELETING",
+                                "PartnerLinkStatus": "LINKED"
+                            }
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/sse-connects/{SseConnectId}",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#DeleteSseConnectRequest": {
+            "type": "structure",
+            "members": {
+                "SseConnectId": {
+                    "target": "com.amazonaws.networkmanager#SseConnectId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the SSE connect to delete.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "DryRun": {
+                    "target": "com.amazonaws.networkmanager#Boolean",
+                    "traits": {
+                        "smithy.api#default": null,
+                        "smithy.api#documentation": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>",
+                        "smithy.api#httpQuery": "dryRun"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.networkmanager#DeleteSseConnectResponse": {
+            "type": "structure",
+            "members": {
+                "SseConnect": {
+                    "target": "com.amazonaws.networkmanager#SseConnect",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Information about the SSE connect.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.networkmanager#DeleteSseConnectTransitGatewayAttachment": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.networkmanager#DeleteSseConnectTransitGatewayAttachmentRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.networkmanager#DeleteSseConnectTransitGatewayAttachmentResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.networkmanager#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#DryRunOperation"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Deletes an SSE connect transit gateway attachment. Before you delete the attachment, update the transit gateway route tables that direct traffic to it.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To delete an SSE connect transit gateway attachment",
+                        "documentation": "The following example deletes an SSE connect transit gateway attachment.",
+                        "input": {
+                            "SseConnectTransitGatewayAttachmentId": "sse-connect-tgw-attach-1234567890abcdef0"
+                        },
+                        "output": {
+                            "SseConnectTransitGatewayAttachment": {
+                                "SseConnectTransitGatewayAttachmentId": "sse-connect-tgw-attach-1234567890abcdef0",
+                                "SseConnectTransitGatewayAttachmentArn": "arn:aws:networkmanager::111122223333:sse-connect-tgw-attachment/sse-connect-tgw-attach-1234567890abcdef0",
+                                "SseConnectId": "sse-connect-1234567890abcdef0",
+                                "OwnerAccountId": "111122223333",
+                                "TransitGatewayArn": "arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0",
+                                "TransitGatewayAttachmentId": "tgw-attach-1234567890abcdef0",
+                                "State": "DELETING"
+                            }
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#DeleteSseConnectTransitGatewayAttachmentRequest": {
+            "type": "structure",
+            "members": {
+                "SseConnectTransitGatewayAttachmentId": {
+                    "target": "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachmentId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the SSE connect transit gateway attachment to delete.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "DryRun": {
+                    "target": "com.amazonaws.networkmanager#Boolean",
+                    "traits": {
+                        "smithy.api#default": null,
+                        "smithy.api#documentation": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>",
+                        "smithy.api#httpQuery": "dryRun"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.networkmanager#DeleteSseConnectTransitGatewayAttachmentResponse": {
+            "type": "structure",
+            "members": {
+                "SseConnectTransitGatewayAttachment": {
+                    "target": "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachment",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Information about the SSE connect transit gateway attachment.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.networkmanager#DeregisterTransitGateway": {
             "type": "operation",
             "input": {
@@ -6411,6 +6984,22 @@
             },
             "traits": {
                 "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.networkmanager#DryRunOperation": {
+            "type": "structure",
+            "members": {
+                "Message": {
+                    "target": "com.amazonaws.networkmanager#ServerSideString",
+                    "traits": {
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>You have the required permissions. You specified the <code>DryRun</code> parameter, so the request didn't run.</p>",
+                "smithy.api#error": "client",
+                "smithy.api#httpError": 412
             }
         },
         "com.amazonaws.networkmanager#EdgeOverride": {
@@ -8896,6 +9485,418 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.networkmanager#GetSseConnect": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.networkmanager#GetSseConnectRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.networkmanager#GetSseConnectResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.networkmanager#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns information about an SSE connect, including its state, link status, Regions, and peer health.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To get an SSE connect",
+                        "documentation": "The following example returns an SSE connect that is linked to the SSE provider and has an attachment in aa-example-1.",
+                        "input": {
+                            "SseConnectId": "sse-connect-1234567890abcdef0"
+                        },
+                        "output": {
+                            "SseConnect": {
+                                "SseConnectId": "sse-connect-1234567890abcdef0",
+                                "SseConnectArn": "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0",
+                                "Description": "Branch internet egress",
+                                "SseRegions": [
+                                    {
+                                        "RegionName": "aa-example-1",
+                                        "PeerHealthStatus": "HEALTHY"
+                                    },
+                                    {
+                                        "RegionName": "aa-example-2",
+                                        "PeerHealthStatus": "HEALTHY"
+                                    }
+                                ],
+                                "AttachmentRegions": [
+                                    {
+                                        "RegionName": "aa-example-1"
+                                    }
+                                ],
+                                "SseVendor": "PALO_ALTO",
+                                "State": "AVAILABLE",
+                                "PartnerLinkStatus": "LINKED"
+                            }
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/sse-connects/{SseConnectId}",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#GetSseConnectAttachment": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.networkmanager#GetSseConnectAttachmentRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.networkmanager#GetSseConnectAttachmentResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.networkmanager#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns information about an attachment between an SSE connect and a Cloud WAN core network.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To get an SSE connect core network attachment",
+                        "documentation": "The following example returns an attachment between an SSE connect and a Cloud WAN core network.",
+                        "input": {
+                            "AttachmentId": "attachment-1234567890abcdef0"
+                        },
+                        "output": {
+                            "SseConnectAttachment": {
+                                "Attachment": {
+                                    "CoreNetworkId": "core-network-1234567890abcdef0",
+                                    "AttachmentId": "attachment-1234567890abcdef0",
+                                    "OwnerAccountId": "111122223333",
+                                    "State": "AVAILABLE"
+                                },
+                                "SseConnectArn": "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0"
+                            }
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/sse-connect-attachments/{AttachmentId}",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#GetSseConnectAttachmentRequest": {
+            "type": "structure",
+            "members": {
+                "AttachmentId": {
+                    "target": "com.amazonaws.networkmanager#AttachmentId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the attachment.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.networkmanager#GetSseConnectAttachmentResponse": {
+            "type": "structure",
+            "members": {
+                "SseConnectAttachment": {
+                    "target": "com.amazonaws.networkmanager#SseConnectAttachment",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Information about the SSE connect core network attachment.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.networkmanager#GetSseConnectRequest": {
+            "type": "structure",
+            "members": {
+                "SseConnectId": {
+                    "target": "com.amazonaws.networkmanager#SseConnectId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the SSE connect.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.networkmanager#GetSseConnectResponse": {
+            "type": "structure",
+            "members": {
+                "SseConnect": {
+                    "target": "com.amazonaws.networkmanager#SseConnect",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Information about the SSE connect.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.networkmanager#GetSseConnectRoutes": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.networkmanager#GetSseConnectRoutesRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.networkmanager#GetSseConnectRoutesResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.networkmanager#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Lists the routes of an SSE connect in a Region. You can filter the routes by destination CIDR block or by route destination. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To get the routes of an SSE connect",
+                        "documentation": "The following example returns the routes of an SSE connect in aa-example-1. Traffic from the attached network uses the default route to reach the SSE provider. Traffic from the SSE provider uses the 10.0.0.0/16 route to reach the attached transit gateway.",
+                        "input": {
+                            "SseConnectId": "sse-connect-1234567890abcdef0",
+                            "RegionName": "aa-example-1"
+                        },
+                        "output": {
+                            "Routes": [
+                                {
+                                    "DestinationCidrBlock": "0.0.0.0/0",
+                                    "Destinations": [
+                                        {
+                                            "SseDestination": {
+                                                "SseRegion": "aa-example-1",
+                                                "SseVendor": "PALO_ALTO",
+                                                "SseRouteType": "DEFAULT"
+                                            }
+                                        }
+                                    ],
+                                    "Source": "ATTACHED_NETWORK"
+                                },
+                                {
+                                    "DestinationCidrBlock": "10.0.0.0/16",
+                                    "Destinations": [
+                                        {
+                                            "TransitGatewayDestination": {
+                                                "SseConnectTransitGatewayAttachmentId": "sse-connect-tgw-attach-1234567890abcdef0"
+                                            }
+                                        }
+                                    ],
+                                    "Source": "SSE"
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/sse-connects/{SseConnectId}/routes",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "Routes",
+                    "pageSize": "MaxResults"
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#GetSseConnectRoutesRequest": {
+            "type": "structure",
+            "members": {
+                "SseConnectId": {
+                    "target": "com.amazonaws.networkmanager#SseConnectId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the SSE connect.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "RegionName": {
+                    "target": "com.amazonaws.networkmanager#ExternalRegionCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Region to return routes for. The Region must be one of the Regions of the SSE connect or a Region where the SSE connect has an attachment.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.networkmanager#MaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of results to return.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.networkmanager#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token for the next page of results.</p>"
+                    }
+                },
+                "DestinationFilters": {
+                    "target": "com.amazonaws.networkmanager#SseConnectRouteDestinationFilterMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Filters the routes by route destination. A route matches a filter if any of its destinations has one of the filter values. If you specify more than one filter, a route must match all of them. The following filters are supported:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>sse-connect-transit-gateway-attachment-id</code> – The ID of an SSE connect transit gateway attachment.</p>\n            </li>\n            <li>\n               <p>\n                  <code>sse-connect-core-network-attachment-id</code> – The ID of an SSE connect core network attachment.</p>\n            </li>\n            <li>\n               <p>\n                  <code>sse-region</code> – The Region of the SSE provider destination.</p>\n            </li>\n            <li>\n               <p>\n                  <code>sse-vendor</code> – The SSE provider of the destination.</p>\n            </li>\n            <li>\n               <p>\n                  <code>sse-route-type</code> – The type of SSE provider route, <code>DEFAULT</code> or <code>SNAT</code>.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "ExactCidrMatches": {
+                    "target": "com.amazonaws.networkmanager#SseConnectRouteCidrMatchList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Returns only the routes whose destination CIDR block exactly matches one of these CIDR blocks.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.networkmanager#GetSseConnectRoutesResponse": {
+            "type": "structure",
+            "members": {
+                "Routes": {
+                    "target": "com.amazonaws.networkmanager#SseConnectRouteList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The routes.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.networkmanager#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token for the next page of results.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.networkmanager#GetSseConnectTransitGatewayAttachment": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.networkmanager#GetSseConnectTransitGatewayAttachmentRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.networkmanager#GetSseConnectTransitGatewayAttachmentResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.networkmanager#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns information about an SSE connect transit gateway attachment, including the ID of the underlying transit gateway attachment.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To get an SSE connect transit gateway attachment",
+                        "documentation": "The following example returns an SSE connect transit gateway attachment that is waiting for the transit gateway owner to accept it.",
+                        "input": {
+                            "SseConnectTransitGatewayAttachmentId": "sse-connect-tgw-attach-1234567890abcdef0"
+                        },
+                        "output": {
+                            "SseConnectTransitGatewayAttachment": {
+                                "SseConnectTransitGatewayAttachmentId": "sse-connect-tgw-attach-1234567890abcdef0",
+                                "SseConnectTransitGatewayAttachmentArn": "arn:aws:networkmanager::111122223333:sse-connect-tgw-attachment/sse-connect-tgw-attach-1234567890abcdef0",
+                                "SseConnectId": "sse-connect-1234567890abcdef0",
+                                "OwnerAccountId": "111122223333",
+                                "TransitGatewayArn": "arn:aws:ec2:aa-example-1:444455556666:transit-gateway/tgw-1234567890abcdef0",
+                                "TransitGatewayAttachmentId": "tgw-attach-1234567890abcdef0",
+                                "State": "PENDING_ATTACHMENT_ACCEPTANCE"
+                            }
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#GetSseConnectTransitGatewayAttachmentRequest": {
+            "type": "structure",
+            "members": {
+                "SseConnectTransitGatewayAttachmentId": {
+                    "target": "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachmentId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the SSE connect transit gateway attachment.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.networkmanager#GetSseConnectTransitGatewayAttachmentResponse": {
+            "type": "structure",
+            "members": {
+                "SseConnectTransitGatewayAttachment": {
+                    "target": "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachment",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Information about the SSE connect transit gateway attachment.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.networkmanager#GetTransitGatewayConnectPeerAssociations": {
             "type": "operation",
             "input": {
@@ -10999,6 +12000,320 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.networkmanager#ListSSERegions": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.networkmanager#ListSSERegionsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.networkmanager#ListSSERegionsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.networkmanager#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Lists the Regions where an SSE provider is available. You can specify these Regions when you create or update an SSE connect. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To list the Regions where an SSE provider is available",
+                        "documentation": "The following example lists where an SSE provider is available.",
+                        "input": {
+                            "SseVendor": "PALO_ALTO"
+                        },
+                        "output": {
+                            "Regions": [
+                                "aa-example-3",
+                                "aa-example-1",
+                                "aa-example-2"
+                            ]
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/sse-regions",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "Regions",
+                    "pageSize": "MaxResults"
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#ListSSERegionsRequest": {
+            "type": "structure",
+            "members": {
+                "SseVendor": {
+                    "target": "com.amazonaws.networkmanager#SseVendor",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SSE provider.</p>",
+                        "smithy.api#httpQuery": "sseVendor",
+                        "smithy.api#required": {}
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.networkmanager#MaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of results to return.</p>",
+                        "smithy.api#httpQuery": "maxResults"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.networkmanager#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token for the next page of results.</p>",
+                        "smithy.api#httpQuery": "nextToken"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.networkmanager#ListSSERegionsResponse": {
+            "type": "structure",
+            "members": {
+                "Regions": {
+                    "target": "com.amazonaws.networkmanager#ExternalRegionCodeList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Regions where the SSE provider is available.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.networkmanager#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token for the next page of results.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.networkmanager#ListSseConnectTransitGatewayAttachments": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.networkmanager#ListSseConnectTransitGatewayAttachmentsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.networkmanager#ListSseConnectTransitGatewayAttachmentsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.networkmanager#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Lists the SSE connect transit gateway attachments in your account. You can return only the attachments of a specific SSE connect. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To list the transit gateway attachments of an SSE connect",
+                        "documentation": "The following example lists the transit gateway attachments of an SSE connect.",
+                        "input": {
+                            "SseConnectId": "sse-connect-1234567890abcdef0"
+                        },
+                        "output": {
+                            "SseConnectTransitGatewayAttachments": [
+                                {
+                                    "SseConnectTransitGatewayAttachmentId": "sse-connect-tgw-attach-1234567890abcdef0",
+                                    "SseConnectTransitGatewayAttachmentArn": "arn:aws:networkmanager::111122223333:sse-connect-tgw-attachment/sse-connect-tgw-attach-1234567890abcdef0",
+                                    "SseConnectId": "sse-connect-1234567890abcdef0",
+                                    "OwnerAccountId": "111122223333",
+                                    "TransitGatewayArn": "arn:aws:ec2:aa-example-1:111122223333:transit-gateway/tgw-1234567890abcdef0",
+                                    "TransitGatewayAttachmentId": "tgw-attach-1234567890abcdef0",
+                                    "State": "AVAILABLE"
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/sse-connect-tgw-attachments",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "SseConnectTransitGatewayAttachments",
+                    "pageSize": "MaxResults"
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#ListSseConnectTransitGatewayAttachmentsRequest": {
+            "type": "structure",
+            "members": {
+                "SseConnectId": {
+                    "target": "com.amazonaws.networkmanager#SseConnectId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of an SSE connect. If you specify this parameter, only the attachments of this SSE connect are returned.</p>",
+                        "smithy.api#httpQuery": "sseConnectId"
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.networkmanager#MaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of results to return.</p>",
+                        "smithy.api#httpQuery": "maxResults"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.networkmanager#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token for the next page of results.</p>",
+                        "smithy.api#httpQuery": "nextToken"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.networkmanager#ListSseConnectTransitGatewayAttachmentsResponse": {
+            "type": "structure",
+            "members": {
+                "SseConnectTransitGatewayAttachments": {
+                    "target": "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachmentList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SSE connect transit gateway attachments.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.networkmanager#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token for the next page of results.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.networkmanager#ListSseConnects": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.networkmanager#ListSseConnectsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.networkmanager#ListSseConnectsResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.networkmanager#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Lists the SSE connects in your account. Results are paginated. Use the <code>NextToken</code> parameter to retrieve additional results.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To list SSE connects",
+                        "documentation": "The following example lists the SSE connects in your account.",
+                        "output": {
+                            "SseConnects": [
+                                {
+                                    "SseConnectId": "sse-connect-1234567890abcdef0",
+                                    "SseConnectArn": "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0",
+                                    "Description": "Branch internet egress",
+                                    "SseVendor": "PALO_ALTO",
+                                    "State": "AVAILABLE",
+                                    "PartnerLinkStatus": "LINKED"
+                                }
+                            ]
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/sse-connects",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "SseConnects",
+                    "pageSize": "MaxResults"
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#ListSseConnectsRequest": {
+            "type": "structure",
+            "members": {
+                "MaxResults": {
+                    "target": "com.amazonaws.networkmanager#MaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of results to return.</p>",
+                        "smithy.api#httpQuery": "maxResults"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.networkmanager#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token for the next page of results.</p>",
+                        "smithy.api#httpQuery": "nextToken"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.networkmanager#ListSseConnectsResponse": {
+            "type": "structure",
+            "members": {
+                "SseConnects": {
+                    "target": "com.amazonaws.networkmanager#SseConnectList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SSE connects.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.networkmanager#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token for the next page of results.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.networkmanager#ListTagsForResource": {
             "type": "operation",
             "input": {
@@ -11429,6 +12744,15 @@
                     "target": "com.amazonaws.networkmanager#CreateSiteToSiteVpnAttachment"
                 },
                 {
+                    "target": "com.amazonaws.networkmanager#CreateSseConnect"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#CreateSseConnectAttachment"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#CreateSseConnectTransitGatewayAttachment"
+                },
+                {
                     "target": "com.amazonaws.networkmanager#CreateTransitGatewayPeering"
                 },
                 {
@@ -11475,6 +12799,12 @@
                 },
                 {
                     "target": "com.amazonaws.networkmanager#DeleteSite"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#DeleteSseConnect"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#DeleteSseConnectTransitGatewayAttachment"
                 },
                 {
                     "target": "com.amazonaws.networkmanager#DeregisterTransitGateway"
@@ -11576,6 +12906,18 @@
                     "target": "com.amazonaws.networkmanager#GetSiteToSiteVpnAttachment"
                 },
                 {
+                    "target": "com.amazonaws.networkmanager#GetSseConnect"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#GetSseConnectAttachment"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#GetSseConnectRoutes"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#GetSseConnectTransitGatewayAttachment"
+                },
+                {
                     "target": "com.amazonaws.networkmanager#GetTransitGatewayConnectPeerAssociations"
                 },
                 {
@@ -11631,6 +12973,15 @@
                 },
                 {
                     "target": "com.amazonaws.networkmanager#ListPeerings"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ListSseConnects"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ListSseConnectTransitGatewayAttachments"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ListSSERegions"
                 },
                 {
                     "target": "com.amazonaws.networkmanager#ListTagsForResource"
@@ -11697,6 +13048,9 @@
                 },
                 {
                     "target": "com.amazonaws.networkmanager#UpdateSite"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#UpdateSseConnect"
                 },
                 {
                     "target": "com.amazonaws.networkmanager#UpdateVpcAttachment"
@@ -15440,6 +16794,678 @@
                 "smithy.api#documentation": "<p>Creates a site-to-site VPN attachment.</p>"
             }
         },
+        "com.amazonaws.networkmanager#SseConnect": {
+            "type": "structure",
+            "members": {
+                "SseConnectId": {
+                    "target": "com.amazonaws.networkmanager#SseConnectId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the SSE connect.</p>"
+                    }
+                },
+                "SseConnectArn": {
+                    "target": "com.amazonaws.networkmanager#SseConnectArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the SSE connect.</p>"
+                    }
+                },
+                "Description": {
+                    "target": "com.amazonaws.networkmanager#ConstrainedString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description of the SSE connect.</p>"
+                    }
+                },
+                "SseRegions": {
+                    "target": "com.amazonaws.networkmanager#SseRegionList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Regions where the SSE connect peers with the SSE provider, and the peer health in each Region.</p>"
+                    }
+                },
+                "AttachmentRegions": {
+                    "target": "com.amazonaws.networkmanager#SseConnectAttachmentRegionList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Regions where the SSE connect has attachments.</p>"
+                    }
+                },
+                "SseVendor": {
+                    "target": "com.amazonaws.networkmanager#SseVendor",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SSE provider.</p>"
+                    }
+                },
+                "State": {
+                    "target": "com.amazonaws.networkmanager#SseConnectState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The state of the SSE connect. Valid values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>CREATING</code> – The SSE connect is being created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>AVAILABLE</code> – The SSE connect is available for use.</p>\n            </li>\n            <li>\n               <p>\n                  <code>UPDATING</code> – An update is in progress.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAILED</code> – The operation didn't complete.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DELETING</code> – The SSE connect is being deleted.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DELETED</code> – The SSE connect was deleted.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "PartnerLinkStatus": {
+                    "target": "com.amazonaws.networkmanager#SseConnectPartnerLinkStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the link between the SSE connect and your account with the SSE provider. The link status is separate from the state of the SSE connect. Link the SSE connect before you add attachments.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>PENDING</code> – Account linking is in progress.</p>\n            </li>\n            <li>\n               <p>\n                  <code>LINKED</code> – Account linking is complete.</p>\n            </li>\n            <li>\n               <p>\n                  <code>NOT_LINKED</code> – The SSE connect isn't linked to an account with the SSE provider.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.networkmanager#DateTime",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the SSE connect was created.</p>"
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.networkmanager#DateTime",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the SSE connect was last updated.</p>"
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.networkmanager#TagList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tags associated with the SSE connect.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes an SSE connect, which connects your transit gateways or core network to an SSE provider.</p>"
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 500
+                },
+                "smithy.api#pattern": "^arn:aws[a-z-]*:networkmanager::[0-9]{12}:sse-connect/sse-connect-[0-9a-f]{8,17}$"
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectAttachment": {
+            "type": "structure",
+            "members": {
+                "Attachment": {
+                    "target": "com.amazonaws.networkmanager#Attachment",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The attachment details.</p>"
+                    }
+                },
+                "SseConnectArn": {
+                    "target": "com.amazonaws.networkmanager#SseConnectArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the SSE connect.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes an attachment between an SSE connect and a Cloud WAN core network.</p>"
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectAttachmentRegion": {
+            "type": "structure",
+            "members": {
+                "RegionName": {
+                    "target": "com.amazonaws.networkmanager#ExternalRegionCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the Region.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes a Region where an SSE connect has attachments.</p>"
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectAttachmentRegionList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.networkmanager#SseConnectAttachmentRegion"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 30
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 50
+                },
+                "smithy.api#pattern": "^sse-connect-[0-9a-f]{8,17}$"
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.networkmanager#SseConnect"
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectPartnerLinkStatus": {
+            "type": "enum",
+            "members": {
+                "PENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PENDING"
+                    }
+                },
+                "LINKED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LINKED"
+                    }
+                },
+                "NOT_LINKED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NOT_LINKED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectPeerHealthStatus": {
+            "type": "enum",
+            "members": {
+                "HEALTHY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "HEALTHY"
+                    }
+                },
+                "UNHEALTHY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "UNHEALTHY"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectRoute": {
+            "type": "structure",
+            "members": {
+                "DestinationCidrBlock": {
+                    "target": "com.amazonaws.networkmanager#ConstrainedString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The destination CIDR block of the route.</p>"
+                    }
+                },
+                "Destinations": {
+                    "target": "com.amazonaws.networkmanager#SseConnectRouteDestinationList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The destinations of the route.</p>"
+                    }
+                },
+                "Source": {
+                    "target": "com.amazonaws.networkmanager#SseConnectRouteSource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The source of the traffic that this route applies to. Valid values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>SSE</code> – Traffic that the SSE connect receives from the SSE provider.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ATTACHED_NETWORK</code> – Traffic that the SSE connect receives from an attached transit gateway or core network.</p>\n            </li>\n         </ul>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes a route of an SSE connect.</p>"
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectRouteCidrMatchList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.networkmanager#ConstrainedString"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectRouteDestination": {
+            "type": "structure",
+            "members": {
+                "SseDestination": {
+                    "target": "com.amazonaws.networkmanager#SseRouteSseDestination",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SSE provider destination, if the route points to the SSE provider.</p>"
+                    }
+                },
+                "TransitGatewayDestination": {
+                    "target": "com.amazonaws.networkmanager#SseRouteTransitGatewayDestination",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The transit gateway destination, if the route points to an SSE connect transit gateway attachment.</p>"
+                    }
+                },
+                "CoreNetworkDestination": {
+                    "target": "com.amazonaws.networkmanager#SseRouteCoreNetworkDestination",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The core network destination, if the route points to an SSE connect core network attachment.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes a destination of an SSE connect route. Exactly one of the members is set.</p>"
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectRouteDestinationFilterMap": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.networkmanager#FilterName"
+            },
+            "value": {
+                "target": "com.amazonaws.networkmanager#SseConnectRouteFilterValues"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectRouteDestinationList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.networkmanager#SseConnectRouteDestination"
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectRouteFilterValues": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.networkmanager#FilterValue"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectRouteList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.networkmanager#SseConnectRoute"
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectRouteSource": {
+            "type": "enum",
+            "members": {
+                "SSE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SSE"
+                    }
+                },
+                "ATTACHED_NETWORK": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ATTACHED_NETWORK"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectSseRegion": {
+            "type": "structure",
+            "members": {
+                "RegionName": {
+                    "target": "com.amazonaws.networkmanager#ExternalRegionCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the Region.</p>"
+                    }
+                },
+                "PeerHealthStatus": {
+                    "target": "com.amazonaws.networkmanager#SseConnectPeerHealthStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The health of the connection between the SSE connect and the SSE provider in the Region.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes a Region where an SSE connect peers with the SSE provider.</p>"
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectState": {
+            "type": "enum",
+            "members": {
+                "CREATING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CREATING"
+                    }
+                },
+                "AVAILABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AVAILABLE"
+                    }
+                },
+                "UPDATING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "UPDATING"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED"
+                    }
+                },
+                "DELETING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETING"
+                    }
+                },
+                "DELETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachment": {
+            "type": "structure",
+            "members": {
+                "SseConnectTransitGatewayAttachmentId": {
+                    "target": "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachmentId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the SSE connect transit gateway attachment.</p>"
+                    }
+                },
+                "SseConnectTransitGatewayAttachmentArn": {
+                    "target": "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachmentArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the SSE connect transit gateway attachment.</p>"
+                    }
+                },
+                "SseConnectId": {
+                    "target": "com.amazonaws.networkmanager#SseConnectId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the SSE connect.</p>"
+                    }
+                },
+                "OwnerAccountId": {
+                    "target": "com.amazonaws.networkmanager#AWSAccountId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the account that owns the attachment.</p>"
+                    }
+                },
+                "TransitGatewayArn": {
+                    "target": "com.amazonaws.networkmanager#TransitGatewayArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the transit gateway.</p>"
+                    }
+                },
+                "TransitGatewayAttachmentId": {
+                    "target": "com.amazonaws.networkmanager#TransitGatewayAttachmentId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the underlying transit gateway attachment. Use this ID to accept or reject the attachment and to configure transit gateway route table association and propagation.</p>"
+                    }
+                },
+                "State": {
+                    "target": "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachmentState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The state of the attachment. Valid values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>CREATING</code> – The attachment is being created.</p>\n            </li>\n            <li>\n               <p>\n                  <code>PENDING_ATTACHMENT_ACCEPTANCE</code> – The transit gateway owner must accept the attachment.</p>\n            </li>\n            <li>\n               <p>\n                  <code>AVAILABLE</code> – The attachment is available for routing.</p>\n            </li>\n            <li>\n               <p>\n                  <code>UPDATING</code> – An update is in progress.</p>\n            </li>\n            <li>\n               <p>\n                  <code>FAILED</code> – The attachment couldn't be created or updated.</p>\n            </li>\n            <li>\n               <p>\n                  <code>REJECTED</code> – The transit gateway owner rejected the attachment.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DELETING</code> – The attachment is being deleted.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DELETED</code> – The attachment was deleted.</p>\n            </li>\n         </ul>"
+                    }
+                },
+                "StateReason": {
+                    "target": "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachmentStateReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason for the current state of the attachment, if available.</p>"
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.networkmanager#DateTime",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the attachment was created.</p>"
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.networkmanager#DateTime",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp when the attachment was last updated.</p>"
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.networkmanager#TagList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tags associated with the attachment.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes an attachment between an SSE connect and a transit gateway.</p>"
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachmentArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 500
+                },
+                "smithy.api#pattern": "^arn:aws[a-z-]*:networkmanager::[0-9]{12}:sse-connect-tgw-attachment/sse-connect-tgw-attach-[0-9a-f]{17}$"
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachmentId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 50
+                },
+                "smithy.api#pattern": "^sse-connect-tgw-attach-[0-9a-f]{17}$"
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachmentList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachment"
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachmentState": {
+            "type": "enum",
+            "members": {
+                "CREATING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CREATING"
+                    }
+                },
+                "PENDING_ATTACHMENT_ACCEPTANCE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PENDING_ATTACHMENT_ACCEPTANCE"
+                    }
+                },
+                "AVAILABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AVAILABLE"
+                    }
+                },
+                "UPDATING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "UPDATING"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FAILED"
+                    }
+                },
+                "REJECTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "REJECTED"
+                    }
+                },
+                "DELETING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETING"
+                    }
+                },
+                "DELETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DELETED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachmentStateReason": {
+            "type": "structure",
+            "members": {
+                "Code": {
+                    "target": "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachmentStateReasonCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason code. <code>TRANSIT_GATEWAY_OWNER_REJECTED</code> means that the transit gateway owner rejected the attachment.</p>"
+                    }
+                },
+                "Message": {
+                    "target": "com.amazonaws.networkmanager#ServerSideString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A message that describes the reason for the state.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes the reason for the state of an SSE connect transit gateway attachment.</p>"
+            }
+        },
+        "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachmentStateReasonCode": {
+            "type": "enum",
+            "members": {
+                "TRANSIT_GATEWAY_OWNER_REJECTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TRANSIT_GATEWAY_OWNER_REJECTED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#SseLicenseModel": {
+            "type": "enum",
+            "members": {
+                "BRING_YOUR_OWN_LICENSE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "BRING_YOUR_OWN_LICENSE"
+                    }
+                },
+                "AWS_MARKETPLACE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AWS_MARKETPLACE"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#SseRegionList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.networkmanager#SseConnectSseRegion"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 2,
+                    "max": 30
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#SseRegionNameList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.networkmanager#ExternalRegionCode"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 2,
+                    "max": 30
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#SseRouteCoreNetworkDestination": {
+            "type": "structure",
+            "members": {
+                "SseConnectCoreNetworkAttachmentId": {
+                    "target": "com.amazonaws.networkmanager#AttachmentId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the SSE connect core network attachment.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes a core network route destination.</p>"
+            }
+        },
+        "com.amazonaws.networkmanager#SseRouteSseDestination": {
+            "type": "structure",
+            "members": {
+                "SseRegion": {
+                    "target": "com.amazonaws.networkmanager#ExternalRegionCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Region of the SSE provider destination.</p>"
+                    }
+                },
+                "SseVendor": {
+                    "target": "com.amazonaws.networkmanager#SseVendor",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The SSE provider.</p>"
+                    }
+                },
+                "SseRouteType": {
+                    "target": "com.amazonaws.networkmanager#SseRouteType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of SSE provider route. Valid values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>DEFAULT</code> – A default route that sends traffic from your network to the SSE provider.</p>\n            </li>\n            <li>\n               <p>\n                  <code>SNAT</code> – A route for the source NAT (SNAT) prefixes that the SSE provider assigned to your account.</p>\n            </li>\n         </ul>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes an SSE provider route destination.</p>"
+            }
+        },
+        "com.amazonaws.networkmanager#SseRouteTransitGatewayDestination": {
+            "type": "structure",
+            "members": {
+                "SseConnectTransitGatewayAttachmentId": {
+                    "target": "com.amazonaws.networkmanager#SseConnectTransitGatewayAttachmentId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the SSE connect transit gateway attachment.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Describes a transit gateway route destination.</p>"
+            }
+        },
+        "com.amazonaws.networkmanager#SseRouteType": {
+            "type": "enum",
+            "members": {
+                "SNAT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SNAT"
+                    }
+                },
+                "DEFAULT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DEFAULT"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#SseVendor": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                }
+            }
+        },
         "com.amazonaws.networkmanager#StartOrganizationServiceAccessUpdate": {
             "type": "operation",
             "input": {
@@ -17038,6 +19064,130 @@
                     "target": "com.amazonaws.networkmanager#Site",
                     "traits": {
                         "smithy.api#documentation": "<p>Information about the site.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.networkmanager#UpdateSseConnect": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.networkmanager#UpdateSseConnectRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.networkmanager#UpdateSseConnectResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.networkmanager#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#DryRunOperation"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ThrottlingException"
+                },
+                {
+                    "target": "com.amazonaws.networkmanager#ValidationException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Updates the description or the Regions of an SSE connect. Specify at least one of <code>Description</code> or <code>SseRegions</code>. You can't change the SSE provider. The SSE connect must be in the <code>AVAILABLE</code> state.</p>\n         <p>You can't remove a Region while a core network is attached to the SSE connect in that Region. Update the core network attachment first.</p>",
+                "smithy.api#examples": [
+                    {
+                        "title": "To update the Regions of an SSE connect",
+                        "documentation": "The following example replaces the Regions of an SSE connect with aa-example-1, aa-example-2, and aa-example-3.",
+                        "input": {
+                            "SseConnectId": "sse-connect-1234567890abcdef0",
+                            "SseRegions": [
+                                "aa-example-1",
+                                "aa-example-2",
+                                "aa-example-3"
+                            ]
+                        },
+                        "output": {
+                            "SseConnect": {
+                                "SseConnectId": "sse-connect-1234567890abcdef0",
+                                "SseConnectArn": "arn:aws:networkmanager::111122223333:sse-connect/sse-connect-1234567890abcdef0",
+                                "Description": "Branch internet egress",
+                                "SseRegions": [
+                                    {
+                                        "RegionName": "aa-example-1"
+                                    },
+                                    {
+                                        "RegionName": "aa-example-2"
+                                    },
+                                    {
+                                        "RegionName": "aa-example-3"
+                                    }
+                                ],
+                                "SseVendor": "PALO_ALTO",
+                                "State": "UPDATING",
+                                "PartnerLinkStatus": "LINKED"
+                            }
+                        }
+                    }
+                ],
+                "smithy.api#http": {
+                    "method": "PATCH",
+                    "uri": "/sse-connects/{SseConnectId}",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.networkmanager#UpdateSseConnectRequest": {
+            "type": "structure",
+            "members": {
+                "SseConnectId": {
+                    "target": "com.amazonaws.networkmanager#SseConnectId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the SSE connect to update.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "SseRegions": {
+                    "target": "com.amazonaws.networkmanager#SseRegionNameList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The complete list of Regions where the SSE connect peers with the SSE provider. This list replaces the current Regions. You must specify at least two Regions, and the SSE provider must be available in each Region. If you omit this parameter, the Regions are unchanged.</p>"
+                    }
+                },
+                "Description": {
+                    "target": "com.amazonaws.networkmanager#ConstrainedString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The new description of the SSE connect. If you omit this parameter, the description is unchanged.</p>"
+                    }
+                },
+                "DryRun": {
+                    "target": "com.amazonaws.networkmanager#Boolean",
+                    "traits": {
+                        "smithy.api#default": null,
+                        "smithy.api#documentation": "<p>Checks whether you have the required permissions for the action, without actually making the request, and provides an error response. If you have the required permissions, the error response is <code>DryRunOperation</code>. Otherwise, it is <code>AccessDeniedException</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.networkmanager#UpdateSseConnectResponse": {
+            "type": "structure",
+            "members": {
+                "SseConnect": {
+                    "target": "com.amazonaws.networkmanager#SseConnect",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Information about the SSE connect.</p>"
                     }
                 }
             },
