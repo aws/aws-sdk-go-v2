@@ -102,6 +102,7 @@ public class AwsHttpPresignURLClientGenerator implements GoIntegration {
                     ShapeId.from("com.amazonaws.s3#PutObject"),
 
                     ShapeId.from("com.amazonaws.s3#UploadPart"),
+                    ShapeId.from("com.amazonaws.s3#GetPart"),
 
                     ShapeId.from("com.amazonaws.s3#HeadObject"),
                     ShapeId.from("com.amazonaws.s3#HeadBucket"),
