@@ -4,430 +4,430 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var GetRequestAuthorizationDetails = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "GetRequestAuthorizationDetails",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+var (
+	eGetRequestAuthorizationDetails                      smithy.SchemaExtensions
+	eGetRequestAuthorizationPolicy                       smithy.SchemaExtensions
+	e_AuthRequestService                                 smithy.SchemaExtensions
+	eAccessDeniedException                               smithy.SchemaExtensions
+	eAccessDeniedException_message                       smithy.SchemaExtensions
+	eAttachedTo                                          smithy.SchemaExtensions
+	eAttachedTo_arn                                      smithy.SchemaExtensions
+	e_AttachedToList                                     smithy.SchemaExtensions
+	e_AttachedToList_member                              smithy.SchemaExtensions
+	e_AuthorizationContext                               smithy.SchemaExtensions
+	e_AuthorizationContext_key                           smithy.SchemaExtensions
+	e_AuthorizationContext_value                         smithy.SchemaExtensions
+	e_AuthorizationId                                    smithy.SchemaExtensions
+	eCheck                                               smithy.SchemaExtensions
+	eCheck_checkType                                     smithy.SchemaExtensions
+	eCheck_evaluatedEffect                               smithy.SchemaExtensions
+	eCheck_targetArn                                     smithy.SchemaExtensions
+	eCheck_relevantPolicyTypes                           smithy.SchemaExtensions
+	eCheck_matchedPolicies                               smithy.SchemaExtensions
+	eCheckEffect                                         smithy.SchemaExtensions
+	eCheckEffect_ALLOW                                   smithy.SchemaExtensions
+	eCheckEffect_NO_IMPACT                               smithy.SchemaExtensions
+	eCheckEffect_IMPLICIT_DENY                           smithy.SchemaExtensions
+	eCheckEffect_EXPLICIT_DENY                           smithy.SchemaExtensions
+	e_CheckList                                          smithy.SchemaExtensions
+	e_CheckList_member                                   smithy.SchemaExtensions
+	eCheckType                                           smithy.SchemaExtensions
+	eCheckType_SERVICE_CONTROL_POLICY                    smithy.SchemaExtensions
+	eCheckType_RESOURCE_CONTROL_POLICY                   smithy.SchemaExtensions
+	eCheckType_VPC_ENDPOINT                              smithy.SchemaExtensions
+	eCheckType_RESOURCE                                  smithy.SchemaExtensions
+	eCheckType_PRINCIPAL                                 smithy.SchemaExtensions
+	eCheckType_PERMISSIONS_BOUNDARY                      smithy.SchemaExtensions
+	eCheckType_SESSION                                   smithy.SchemaExtensions
+	eEvaluatedEffect                                     smithy.SchemaExtensions
+	eEvaluatedEffect_ALLOW                               smithy.SchemaExtensions
+	eEvaluatedEffect_EXPLICIT_DENY                       smithy.SchemaExtensions
+	eEvaluatedEffect_IMPLICIT_DENY                       smithy.SchemaExtensions
+	eEvaluation                                          smithy.SchemaExtensions
+	eEvaluation_action                                   smithy.SchemaExtensions
+	eEvaluation_resource                                 smithy.SchemaExtensions
+	eEvaluation_context                                  smithy.SchemaExtensions
+	eEvaluation_evaluatedEffect                          smithy.SchemaExtensions
+	eEvaluation_matchedPolicies                          smithy.SchemaExtensions
+	eEvaluation_checks                                   smithy.SchemaExtensions
+	e_Evaluations                                        smithy.SchemaExtensions
+	e_Evaluations_member                                 smithy.SchemaExtensions
+	eInternalServerException                             smithy.SchemaExtensions
+	eInternalServerException_message                     smithy.SchemaExtensions
+	eMatchedPolicy                                       smithy.SchemaExtensions
+	eMatchedPolicy_uri                                   smithy.SchemaExtensions
+	eMatchedPolicy_matchedStatements                     smithy.SchemaExtensions
+	e_MatchedPolicyList                                  smithy.SchemaExtensions
+	e_MatchedPolicyList_member                           smithy.SchemaExtensions
+	eMatchedStatement                                    smithy.SchemaExtensions
+	eMatchedStatement_sid                                smithy.SchemaExtensions
+	eMatchedStatement_evaluatedEffect                    smithy.SchemaExtensions
+	e_MatchedStatementList                               smithy.SchemaExtensions
+	e_MatchedStatementList_member                        smithy.SchemaExtensions
+	ePolicyInfo                                          smithy.SchemaExtensions
+	ePolicyInfo_type                                     smithy.SchemaExtensions
+	ePolicyInfo_inline                                   smithy.SchemaExtensions
+	ePolicyInfo_uri                                      smithy.SchemaExtensions
+	ePolicyInfo_attachedTo                               smithy.SchemaExtensions
+	ePolicyInfo_policySource                             smithy.SchemaExtensions
+	e_PolicyInfoList                                     smithy.SchemaExtensions
+	e_PolicyInfoList_member                              smithy.SchemaExtensions
+	e_PolicySource                                       smithy.SchemaExtensions
+	e_PolicySource_key                                   smithy.SchemaExtensions
+	e_PolicySource_value                                 smithy.SchemaExtensions
+	ePolicyType                                          smithy.SchemaExtensions
+	ePolicyType_IDENTITY_BASED_POLICY                    smithy.SchemaExtensions
+	ePolicyType_RESOURCE_BASED_POLICY                    smithy.SchemaExtensions
+	ePolicyType_PERMISSIONS_BOUNDARY                     smithy.SchemaExtensions
+	ePolicyType_SESSION_POLICY                           smithy.SchemaExtensions
+	ePolicyType_SERVICE_CONTROL_POLICY                   smithy.SchemaExtensions
+	ePolicyType_RESOURCE_CONTROL_POLICY                  smithy.SchemaExtensions
+	ePolicyType_VPC_ENDPOINT_POLICY                      smithy.SchemaExtensions
+	e_PolicyTypeList                                     smithy.SchemaExtensions
+	e_PolicyTypeList_member                              smithy.SchemaExtensions
+	e_PolicyUri                                          smithy.SchemaExtensions
+	eResourceNotFoundException                           smithy.SchemaExtensions
+	eResourceNotFoundException_message                   smithy.SchemaExtensions
+	eStatementEffect                                     smithy.SchemaExtensions
+	eStatementEffect_ALLOW                               smithy.SchemaExtensions
+	eStatementEffect_DENY                                smithy.SchemaExtensions
+	eValidationException                                 smithy.SchemaExtensions
+	eValidationException_message                         smithy.SchemaExtensions
+	eGetRequestAuthorizationDetailsInput                 smithy.SchemaExtensions
+	eGetRequestAuthorizationDetailsInput_authorizationId smithy.SchemaExtensions
+	eGetRequestAuthorizationDetailsInput_nextToken       smithy.SchemaExtensions
+	eGetRequestAuthorizationDetailsOutput                smithy.SchemaExtensions
+	eGetRequestAuthorizationDetailsOutput_requestContext smithy.SchemaExtensions
+	eGetRequestAuthorizationDetailsOutput_evaluations    smithy.SchemaExtensions
+	eGetRequestAuthorizationDetailsOutput_policies       smithy.SchemaExtensions
+	eGetRequestAuthorizationDetailsOutput_nextToken      smithy.SchemaExtensions
+	eGetRequestAuthorizationPolicyInput                  smithy.SchemaExtensions
+	eGetRequestAuthorizationPolicyInput_authorizationId  smithy.SchemaExtensions
+	eGetRequestAuthorizationPolicyInput_policyUri        smithy.SchemaExtensions
+	eGetRequestAuthorizationPolicyOutput                 smithy.SchemaExtensions
+	eGetRequestAuthorizationPolicyOutput_policyDocument  smithy.SchemaExtensions
+)
+
+var (
+	iGetRequestAuthorizationDetails       = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "GetRequestAuthorizationDetails"}
+	iGetRequestAuthorizationPolicy        = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "GetRequestAuthorizationPolicy"}
+	i_AuthRequestService                  = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "AuthRequestService"}
+	iAccessDeniedException                = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "AccessDeniedException"}
+	iAttachedTo                           = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "AttachedTo"}
+	i_AttachedToList                      = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "AttachedToList"}
+	i_AuthorizationContext                = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "AuthorizationContext"}
+	i_AuthorizationId                     = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "AuthorizationId"}
+	iCheck                                = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "Check"}
+	iCheckEffect                          = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "CheckEffect"}
+	i_CheckList                           = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "CheckList"}
+	iCheckType                            = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "CheckType"}
+	iEvaluatedEffect                      = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "EvaluatedEffect"}
+	iEvaluation                           = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "Evaluation"}
+	i_Evaluations                         = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "Evaluations"}
+	iInternalServerException              = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "InternalServerException"}
+	iMatchedPolicy                        = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "MatchedPolicy"}
+	i_MatchedPolicyList                   = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "MatchedPolicyList"}
+	iMatchedStatement                     = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "MatchedStatement"}
+	i_MatchedStatementList                = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "MatchedStatementList"}
+	iPolicyInfo                           = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "PolicyInfo"}
+	i_PolicyInfoList                      = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "PolicyInfoList"}
+	i_PolicySource                        = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "PolicySource"}
+	iPolicyType                           = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "PolicyType"}
+	i_PolicyTypeList                      = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "PolicyTypeList"}
+	i_PolicyUri                           = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "PolicyUri"}
+	iResourceNotFoundException            = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "ResourceNotFoundException"}
+	iStatementEffect                      = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "StatementEffect"}
+	iValidationException                  = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "ValidationException"}
+	iGetRequestAuthorizationDetailsInput  = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "GetRequestAuthorizationDetailsInput"}
+	iGetRequestAuthorizationDetailsOutput = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "GetRequestAuthorizationDetailsOutput"}
+	iGetRequestAuthorizationPolicyInput   = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "GetRequestAuthorizationPolicyInput"}
+	iGetRequestAuthorizationPolicyOutput  = smithy.ShapeName{Namespace: "com.amazonaws.iamtoolbox", Name: "GetRequestAuthorizationPolicyOutput"}
+	pString                               = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
+	pDocument                             = smithy.ShapeName{Namespace: "smithy.api", Name: "Document"}
+	pUnit                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
+	pBoolean                              = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
+)
+
+var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/authorization-details/{authorizationId}",
-	Code: 200})
-
-var GetRequestAuthorizationPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "GetRequestAuthorizationPolicy",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/authorization-details/{authorizationId}/policy",
-	Code: 200})
-
-var _AuthRequestService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "AuthRequestService",
-}, smithy.ShapeTypeService, 0)
-
-var AuthRequestService = smithy.NewServiceSchema(_AuthRequestService, "2018-05-10")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var AttachedTo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "AttachedTo",
-}, smithy.ShapeTypeStructure, 1)
-var AttachedTo_arn *smithy.Schema
-
-var _AttachedToList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "AttachedToList",
-}, smithy.ShapeTypeList, 1)
-var _AttachedToList_member *smithy.Schema
-
-var _AuthorizationContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "AuthorizationContext",
-}, smithy.ShapeTypeMap, 2)
-var _AuthorizationContext_key *smithy.Schema
-
-var _AuthorizationContext_value *smithy.Schema
-
-var _AuthorizationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "AuthorizationId",
-}, smithy.ShapeTypeString, 0)
-
-var Check = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "Check",
-}, smithy.ShapeTypeStructure, 5)
-var Check_checkType *smithy.Schema
-
-var Check_evaluatedEffect *smithy.Schema
-
-var Check_targetArn *smithy.Schema
-
-var Check_relevantPolicyTypes *smithy.Schema
-
-var Check_matchedPolicies *smithy.Schema
-
-var CheckEffect = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "CheckEffect",
-}, smithy.ShapeTypeEnum, 4)
-var CheckEffect_ALLOW *smithy.Schema
-
-var CheckEffect_NO_IMPACT *smithy.Schema
-
-var CheckEffect_IMPLICIT_DENY *smithy.Schema
-
-var CheckEffect_EXPLICIT_DENY *smithy.Schema
-
-var _CheckList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "CheckList",
-}, smithy.ShapeTypeList, 1)
-var _CheckList_member *smithy.Schema
-
-var CheckType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "CheckType",
-}, smithy.ShapeTypeEnum, 7)
-var CheckType_SERVICE_CONTROL_POLICY *smithy.Schema
-
-var CheckType_RESOURCE_CONTROL_POLICY *smithy.Schema
-
-var CheckType_VPC_ENDPOINT *smithy.Schema
-
-var CheckType_RESOURCE *smithy.Schema
-
-var CheckType_PRINCIPAL *smithy.Schema
-
-var CheckType_PERMISSIONS_BOUNDARY *smithy.Schema
-
-var CheckType_SESSION *smithy.Schema
-
-var EvaluatedEffect = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "EvaluatedEffect",
-}, smithy.ShapeTypeEnum, 3)
-var EvaluatedEffect_ALLOW *smithy.Schema
-
-var EvaluatedEffect_EXPLICIT_DENY *smithy.Schema
-
-var EvaluatedEffect_IMPLICIT_DENY *smithy.Schema
-
-var Evaluation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "Evaluation",
-}, smithy.ShapeTypeStructure, 6)
-var Evaluation_action *smithy.Schema
-
-var Evaluation_resource *smithy.Schema
-
-var Evaluation_context *smithy.Schema
-
-var Evaluation_evaluatedEffect *smithy.Schema
-
-var Evaluation_matchedPolicies *smithy.Schema
-
-var Evaluation_checks *smithy.Schema
-
-var _Evaluations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "Evaluations",
-}, smithy.ShapeTypeList, 1)
-var _Evaluations_member *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var MatchedPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "MatchedPolicy",
-}, smithy.ShapeTypeStructure, 2)
-var MatchedPolicy_uri *smithy.Schema
-
-var MatchedPolicy_matchedStatements *smithy.Schema
-
-var _MatchedPolicyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "MatchedPolicyList",
-}, smithy.ShapeTypeList, 1)
-var _MatchedPolicyList_member *smithy.Schema
-
-var MatchedStatement = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "MatchedStatement",
-}, smithy.ShapeTypeStructure, 2)
-var MatchedStatement_sid *smithy.Schema
-
-var MatchedStatement_evaluatedEffect *smithy.Schema
-
-var _MatchedStatementList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "MatchedStatementList",
-}, smithy.ShapeTypeList, 1)
-var _MatchedStatementList_member *smithy.Schema
-
-var PolicyInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "PolicyInfo",
-}, smithy.ShapeTypeStructure, 5)
-var PolicyInfo_type *smithy.Schema
-
-var PolicyInfo_inline *smithy.Schema
-
-var PolicyInfo_uri *smithy.Schema
-
-var PolicyInfo_attachedTo *smithy.Schema
-
-var PolicyInfo_policySource *smithy.Schema
-
-var _PolicyInfoList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "PolicyInfoList",
-}, smithy.ShapeTypeList, 1)
-var _PolicyInfoList_member *smithy.Schema
-
-var _PolicySource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "PolicySource",
-}, smithy.ShapeTypeMap, 2)
-var _PolicySource_key *smithy.Schema
-
-var _PolicySource_value *smithy.Schema
-
-var PolicyType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "PolicyType",
-}, smithy.ShapeTypeEnum, 7)
-var PolicyType_IDENTITY_BASED_POLICY *smithy.Schema
-
-var PolicyType_RESOURCE_BASED_POLICY *smithy.Schema
-
-var PolicyType_PERMISSIONS_BOUNDARY *smithy.Schema
-
-var PolicyType_SESSION_POLICY *smithy.Schema
-
-var PolicyType_SERVICE_CONTROL_POLICY *smithy.Schema
-
-var PolicyType_RESOURCE_CONTROL_POLICY *smithy.Schema
-
-var PolicyType_VPC_ENDPOINT_POLICY *smithy.Schema
-
-var _PolicyTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "PolicyTypeList",
-}, smithy.ShapeTypeList, 1)
-var _PolicyTypeList_member *smithy.Schema
-
-var _PolicyUri = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "PolicyUri",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var StatementEffect = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "StatementEffect",
-}, smithy.ShapeTypeEnum, 2)
-var StatementEffect_ALLOW *smithy.Schema
-
-var StatementEffect_DENY *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var GetRequestAuthorizationDetailsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "GetRequestAuthorizationDetailsInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetRequestAuthorizationDetailsInput_authorizationId *smithy.Schema
-
-var GetRequestAuthorizationDetailsInput_nextToken *smithy.Schema
-
-var GetRequestAuthorizationDetailsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "GetRequestAuthorizationDetailsOutput",
-}, smithy.ShapeTypeStructure, 4)
-var GetRequestAuthorizationDetailsOutput_requestContext *smithy.Schema
-
-var GetRequestAuthorizationDetailsOutput_evaluations *smithy.Schema
-
-var GetRequestAuthorizationDetailsOutput_policies *smithy.Schema
-
-var GetRequestAuthorizationDetailsOutput_nextToken *smithy.Schema
-
-var GetRequestAuthorizationPolicyInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "GetRequestAuthorizationPolicyInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetRequestAuthorizationPolicyInput_authorizationId *smithy.Schema
-
-var GetRequestAuthorizationPolicyInput_policyUri *smithy.Schema
-
-var GetRequestAuthorizationPolicyOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.iamtoolbox",
-	Name:      "GetRequestAuthorizationPolicyOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetRequestAuthorizationPolicyOutput_policyDocument *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
-
-	AttachedTo_arn = AttachedTo.AddMember("arn", smithyprelude.String)
-
-	_AttachedToList_member = _AttachedToList.AddMember("member", AttachedTo)
-
-	_AuthorizationContext_key = _AuthorizationContext.AddMember("key", smithyprelude.String)
-
-	_AuthorizationContext_value = _AuthorizationContext.AddMember("value", smithyprelude.Document)
-
-	CheckType_SERVICE_CONTROL_POLICY = CheckType.AddMember("SERVICE_CONTROL_POLICY", smithyprelude.Unit)
-
-	CheckType_RESOURCE_CONTROL_POLICY = CheckType.AddMember("RESOURCE_CONTROL_POLICY", smithyprelude.Unit)
-
-	CheckType_VPC_ENDPOINT = CheckType.AddMember("VPC_ENDPOINT", smithyprelude.Unit)
-
-	CheckType_RESOURCE = CheckType.AddMember("RESOURCE", smithyprelude.Unit)
-
-	CheckType_PRINCIPAL = CheckType.AddMember("PRINCIPAL", smithyprelude.Unit)
-
-	CheckType_PERMISSIONS_BOUNDARY = CheckType.AddMember("PERMISSIONS_BOUNDARY", smithyprelude.Unit)
-
-	CheckType_SESSION = CheckType.AddMember("SESSION", smithyprelude.Unit)
-
-	CheckEffect_ALLOW = CheckEffect.AddMember("ALLOW", smithyprelude.Unit)
-
-	CheckEffect_NO_IMPACT = CheckEffect.AddMember("NO_IMPACT", smithyprelude.Unit)
-
-	CheckEffect_IMPLICIT_DENY = CheckEffect.AddMember("IMPLICIT_DENY", smithyprelude.Unit)
-
-	CheckEffect_EXPLICIT_DENY = CheckEffect.AddMember("EXPLICIT_DENY", smithyprelude.Unit)
-
-	PolicyType_IDENTITY_BASED_POLICY = PolicyType.AddMember("IDENTITY_BASED_POLICY", smithyprelude.Unit)
-
-	PolicyType_RESOURCE_BASED_POLICY = PolicyType.AddMember("RESOURCE_BASED_POLICY", smithyprelude.Unit)
-
-	PolicyType_PERMISSIONS_BOUNDARY = PolicyType.AddMember("PERMISSIONS_BOUNDARY", smithyprelude.Unit)
-
-	PolicyType_SESSION_POLICY = PolicyType.AddMember("SESSION_POLICY", smithyprelude.Unit)
-
-	PolicyType_SERVICE_CONTROL_POLICY = PolicyType.AddMember("SERVICE_CONTROL_POLICY", smithyprelude.Unit)
-
-	PolicyType_RESOURCE_CONTROL_POLICY = PolicyType.AddMember("RESOURCE_CONTROL_POLICY", smithyprelude.Unit)
-
-	PolicyType_VPC_ENDPOINT_POLICY = PolicyType.AddMember("VPC_ENDPOINT_POLICY", smithyprelude.Unit)
-
-	_PolicyTypeList_member = _PolicyTypeList.AddMember("member", PolicyType)
-
-	StatementEffect_ALLOW = StatementEffect.AddMember("ALLOW", smithyprelude.Unit)
-
-	StatementEffect_DENY = StatementEffect.AddMember("DENY", smithyprelude.Unit)
-
-	MatchedStatement_sid = MatchedStatement.AddMember("sid", smithyprelude.String)
-
-	MatchedStatement_evaluatedEffect = MatchedStatement.AddMember("evaluatedEffect", StatementEffect)
-
-	_MatchedStatementList_member = _MatchedStatementList.AddMember("member", MatchedStatement)
-
-	MatchedPolicy_uri = MatchedPolicy.AddMember("uri", smithyprelude.String)
-
-	MatchedPolicy_matchedStatements = MatchedPolicy.AddMember("matchedStatements", _MatchedStatementList)
-
-	_MatchedPolicyList_member = _MatchedPolicyList.AddMember("member", MatchedPolicy)
-
-	Check_checkType = Check.AddMember("checkType", CheckType)
-
-	Check_evaluatedEffect = Check.AddMember("evaluatedEffect", CheckEffect)
-
-	Check_targetArn = Check.AddMember("targetArn", smithyprelude.String)
-
-	Check_relevantPolicyTypes = Check.AddMember("relevantPolicyTypes", _PolicyTypeList)
-
-	Check_matchedPolicies = Check.AddMember("matchedPolicies", _MatchedPolicyList)
-
-	_CheckList_member = _CheckList.AddMember("member", Check)
-
-	EvaluatedEffect_ALLOW = EvaluatedEffect.AddMember("ALLOW", smithyprelude.Unit)
-
-	EvaluatedEffect_EXPLICIT_DENY = EvaluatedEffect.AddMember("EXPLICIT_DENY", smithyprelude.Unit)
-
-	EvaluatedEffect_IMPLICIT_DENY = EvaluatedEffect.AddMember("IMPLICIT_DENY", smithyprelude.Unit)
-
-	Evaluation_action = Evaluation.AddMember("action", smithyprelude.String)
-
-	Evaluation_resource = Evaluation.AddMember("resource", smithyprelude.String)
-
-	Evaluation_context = Evaluation.AddMember("context", _AuthorizationContext)
-
-	Evaluation_evaluatedEffect = Evaluation.AddMember("evaluatedEffect", EvaluatedEffect)
-
-	Evaluation_matchedPolicies = Evaluation.AddMember("matchedPolicies", _MatchedPolicyList)
-
-	Evaluation_checks = Evaluation.AddMember("checks", _CheckList)
-
-	_Evaluations_member = _Evaluations.AddMember("member", Evaluation)
-
-	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
-
-	_PolicySource_key = _PolicySource.AddMember("key", smithyprelude.String)
-
-	_PolicySource_value = _PolicySource.AddMember("value", smithyprelude.String)
-
-	PolicyInfo_type = PolicyInfo.AddMember("type", PolicyType)
-
-	PolicyInfo_inline = PolicyInfo.AddMember("inline", smithyprelude.Boolean)
-
-	PolicyInfo_uri = PolicyInfo.AddMember("uri", smithyprelude.String)
-
-	PolicyInfo_attachedTo = PolicyInfo.AddMember("attachedTo", _AttachedToList)
-
-	PolicyInfo_policySource = PolicyInfo.AddMember("policySource", _PolicySource)
-
-	_PolicyInfoList_member = _PolicyInfoList.AddMember("member", PolicyInfo)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
-
-	ValidationException_message = ValidationException.AddMember("message", smithyprelude.String)
-
-	GetRequestAuthorizationDetailsInput_authorizationId = GetRequestAuthorizationDetailsInput.AddMember("authorizationId", _AuthorizationId, &smithytraits.HTTPLabel{})
-
-	GetRequestAuthorizationDetailsInput_nextToken = GetRequestAuthorizationDetailsInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetRequestAuthorizationDetailsOutput_requestContext = GetRequestAuthorizationDetailsOutput.AddMember("requestContext", _AuthorizationContext)
-
-	GetRequestAuthorizationDetailsOutput_evaluations = GetRequestAuthorizationDetailsOutput.AddMember("evaluations", _Evaluations)
-
-	GetRequestAuthorizationDetailsOutput_policies = GetRequestAuthorizationDetailsOutput.AddMember("policies", _PolicyInfoList)
-
-	GetRequestAuthorizationDetailsOutput_nextToken = GetRequestAuthorizationDetailsOutput.AddMember("nextToken", smithyprelude.String)
-
-	GetRequestAuthorizationPolicyInput_authorizationId = GetRequestAuthorizationPolicyInput.AddMember("authorizationId", _AuthorizationId, &smithytraits.HTTPLabel{})
-
-	GetRequestAuthorizationPolicyInput_policyUri = GetRequestAuthorizationPolicyInput.AddMember("policyUri", _PolicyUri, &smithytraits.HTTPQuery{Name: "policyUri"})
-
-	GetRequestAuthorizationPolicyOutput_policyDocument = GetRequestAuthorizationPolicyOutput.AddMember("policyDocument", smithyprelude.Document)
-
-}
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "policyUri"}}, DirectMask: 0x10}
+
+var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
+var mAttachedTo = smithy.SchemaMembers{List: []*smithy.Schema{&sAttachedTo_arn}}
+var m_AttachedToList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AttachedToList_member}}
+var m_AuthorizationContext = smithy.SchemaMembers{List: []*smithy.Schema{&s_AuthorizationContext_key, &s_AuthorizationContext_value}}
+var mCheck = smithy.SchemaMembers{List: []*smithy.Schema{&sCheck_checkType, &sCheck_evaluatedEffect, &sCheck_targetArn, &sCheck_relevantPolicyTypes, &sCheck_matchedPolicies}}
+var mCheckEffect = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckEffect_ALLOW, &sCheckEffect_NO_IMPACT, &sCheckEffect_IMPLICIT_DENY, &sCheckEffect_EXPLICIT_DENY}}
+var m_CheckList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CheckList_member}}
+var mCheckType = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckType_SERVICE_CONTROL_POLICY, &sCheckType_RESOURCE_CONTROL_POLICY, &sCheckType_VPC_ENDPOINT, &sCheckType_RESOURCE, &sCheckType_PRINCIPAL, &sCheckType_PERMISSIONS_BOUNDARY, &sCheckType_SESSION}}
+var mEvaluatedEffect = smithy.SchemaMembers{List: []*smithy.Schema{&sEvaluatedEffect_ALLOW, &sEvaluatedEffect_EXPLICIT_DENY, &sEvaluatedEffect_IMPLICIT_DENY}}
+var mEvaluation = smithy.SchemaMembers{List: []*smithy.Schema{&sEvaluation_action, &sEvaluation_resource, &sEvaluation_context, &sEvaluation_evaluatedEffect, &sEvaluation_matchedPolicies, &sEvaluation_checks}}
+var m_Evaluations = smithy.SchemaMembers{List: []*smithy.Schema{&s_Evaluations_member}}
+var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
+var mMatchedPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sMatchedPolicy_uri, &sMatchedPolicy_matchedStatements}}
+var m_MatchedPolicyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatchedPolicyList_member}}
+var mMatchedStatement = smithy.SchemaMembers{List: []*smithy.Schema{&sMatchedStatement_sid, &sMatchedStatement_evaluatedEffect}}
+var m_MatchedStatementList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MatchedStatementList_member}}
+var mPolicyInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyInfo_type, &sPolicyInfo_inline, &sPolicyInfo_uri, &sPolicyInfo_attachedTo, &sPolicyInfo_policySource}}
+var m_PolicyInfoList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyInfoList_member}}
+var m_PolicySource = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicySource_key, &s_PolicySource_value}}
+var mPolicyType = smithy.SchemaMembers{List: []*smithy.Schema{&sPolicyType_IDENTITY_BASED_POLICY, &sPolicyType_RESOURCE_BASED_POLICY, &sPolicyType_PERMISSIONS_BOUNDARY, &sPolicyType_SESSION_POLICY, &sPolicyType_SERVICE_CONTROL_POLICY, &sPolicyType_RESOURCE_CONTROL_POLICY, &sPolicyType_VPC_ENDPOINT_POLICY}}
+var m_PolicyTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PolicyTypeList_member}}
+var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
+var mStatementEffect = smithy.SchemaMembers{List: []*smithy.Schema{&sStatementEffect_ALLOW, &sStatementEffect_DENY}}
+var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
+var mGetRequestAuthorizationDetailsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRequestAuthorizationDetailsInput_authorizationId, &sGetRequestAuthorizationDetailsInput_nextToken}}
+var mGetRequestAuthorizationDetailsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRequestAuthorizationDetailsOutput_requestContext, &sGetRequestAuthorizationDetailsOutput_evaluations, &sGetRequestAuthorizationDetailsOutput_policies, &sGetRequestAuthorizationDetailsOutput_nextToken}}
+var mGetRequestAuthorizationPolicyInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRequestAuthorizationPolicyInput_authorizationId, &sGetRequestAuthorizationPolicyInput_policyUri}}
+var mGetRequestAuthorizationPolicyOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRequestAuthorizationPolicyOutput_policyDocument}}
+
+var sGetRequestAuthorizationDetails = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRequestAuthorizationDetails, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eGetRequestAuthorizationDetails})
+var sGetRequestAuthorizationPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRequestAuthorizationPolicy, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eGetRequestAuthorizationPolicy})
+var s_AuthRequestService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthRequestService, Type: smithy.ShapeTypeService, Ext: &e_AuthRequestService})
+var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
+var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
+var sAttachedTo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttachedTo, Members: &mAttachedTo, Type: smithy.ShapeTypeStructure, Ext: &eAttachedTo})
+var sAttachedTo_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAttachedTo_arn})
+var s_AttachedToList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AttachedToList, Members: &m_AttachedToList, Type: smithy.ShapeTypeList, Ext: &e_AttachedToList})
+var s_AttachedToList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAttachedTo, Members: &mAttachedTo, Type: smithy.ShapeTypeStructure, Ext: &e_AttachedToList_member})
+var s_AuthorizationContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthorizationContext, Members: &m_AuthorizationContext, Type: smithy.ShapeTypeMap, Ext: &e_AuthorizationContext})
+var s_AuthorizationContext_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_AuthorizationContext_key})
+var s_AuthorizationContext_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &e_AuthorizationContext_value})
+var s_AuthorizationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthorizationId, Type: smithy.ShapeTypeString, Ext: &e_AuthorizationId})
+var sCheck = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheck, Members: &mCheck, Type: smithy.ShapeTypeStructure, Ext: &eCheck})
+var sCheck_checkType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkType", ID: &iCheckType, Members: &mCheckType, Type: smithy.ShapeTypeEnum, Ext: &eCheck_checkType})
+var sCheck_evaluatedEffect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "evaluatedEffect", ID: &iCheckEffect, Members: &mCheckEffect, Type: smithy.ShapeTypeEnum, Ext: &eCheck_evaluatedEffect})
+var sCheck_targetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCheck_targetArn})
+var sCheck_relevantPolicyTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "relevantPolicyTypes", ID: &i_PolicyTypeList, Members: &m_PolicyTypeList, Type: smithy.ShapeTypeList, Ext: &eCheck_relevantPolicyTypes})
+var sCheck_matchedPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchedPolicies", ID: &i_MatchedPolicyList, Members: &m_MatchedPolicyList, Type: smithy.ShapeTypeList, Ext: &eCheck_matchedPolicies})
+var sCheckEffect = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckEffect, Members: &mCheckEffect, Type: smithy.ShapeTypeEnum, Ext: &eCheckEffect})
+var sCheckEffect_ALLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCheckEffect_ALLOW})
+var sCheckEffect_NO_IMPACT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_IMPACT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCheckEffect_NO_IMPACT})
+var sCheckEffect_IMPLICIT_DENY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPLICIT_DENY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCheckEffect_IMPLICIT_DENY})
+var sCheckEffect_EXPLICIT_DENY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPLICIT_DENY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCheckEffect_EXPLICIT_DENY})
+var s_CheckList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CheckList, Members: &m_CheckList, Type: smithy.ShapeTypeList, Ext: &e_CheckList})
+var s_CheckList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCheck, Members: &mCheck, Type: smithy.ShapeTypeStructure, Ext: &e_CheckList_member})
+var sCheckType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckType, Members: &mCheckType, Type: smithy.ShapeTypeEnum, Ext: &eCheckType})
+var sCheckType_SERVICE_CONTROL_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE_CONTROL_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCheckType_SERVICE_CONTROL_POLICY})
+var sCheckType_RESOURCE_CONTROL_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_CONTROL_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCheckType_RESOURCE_CONTROL_POLICY})
+var sCheckType_VPC_ENDPOINT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPC_ENDPOINT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCheckType_VPC_ENDPOINT})
+var sCheckType_RESOURCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCheckType_RESOURCE})
+var sCheckType_PRINCIPAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRINCIPAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCheckType_PRINCIPAL})
+var sCheckType_PERMISSIONS_BOUNDARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PERMISSIONS_BOUNDARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCheckType_PERMISSIONS_BOUNDARY})
+var sCheckType_SESSION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SESSION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCheckType_SESSION})
+var sEvaluatedEffect = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvaluatedEffect, Members: &mEvaluatedEffect, Type: smithy.ShapeTypeEnum, Ext: &eEvaluatedEffect})
+var sEvaluatedEffect_ALLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEvaluatedEffect_ALLOW})
+var sEvaluatedEffect_EXPLICIT_DENY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPLICIT_DENY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEvaluatedEffect_EXPLICIT_DENY})
+var sEvaluatedEffect_IMPLICIT_DENY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMPLICIT_DENY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEvaluatedEffect_IMPLICIT_DENY})
+var sEvaluation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvaluation, Members: &mEvaluation, Type: smithy.ShapeTypeStructure, Ext: &eEvaluation})
+var sEvaluation_action = smithy.NewStaticSchema(smithy.StaticSchema{Member: "action", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEvaluation_action})
+var sEvaluation_resource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resource", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEvaluation_resource})
+var sEvaluation_context = smithy.NewStaticSchema(smithy.StaticSchema{Member: "context", ID: &i_AuthorizationContext, Members: &m_AuthorizationContext, Type: smithy.ShapeTypeMap, Ext: &eEvaluation_context})
+var sEvaluation_evaluatedEffect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "evaluatedEffect", ID: &iEvaluatedEffect, Members: &mEvaluatedEffect, Type: smithy.ShapeTypeEnum, Ext: &eEvaluation_evaluatedEffect})
+var sEvaluation_matchedPolicies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchedPolicies", ID: &i_MatchedPolicyList, Members: &m_MatchedPolicyList, Type: smithy.ShapeTypeList, Ext: &eEvaluation_matchedPolicies})
+var sEvaluation_checks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checks", ID: &i_CheckList, Members: &m_CheckList, Type: smithy.ShapeTypeList, Ext: &eEvaluation_checks})
+var s_Evaluations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Evaluations, Members: &m_Evaluations, Type: smithy.ShapeTypeList, Ext: &e_Evaluations})
+var s_Evaluations_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEvaluation, Members: &mEvaluation, Type: smithy.ShapeTypeStructure, Ext: &e_Evaluations_member})
+var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
+var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
+var sMatchedPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMatchedPolicy, Members: &mMatchedPolicy, Type: smithy.ShapeTypeStructure, Ext: &eMatchedPolicy})
+var sMatchedPolicy_uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uri", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMatchedPolicy_uri})
+var sMatchedPolicy_matchedStatements = smithy.NewStaticSchema(smithy.StaticSchema{Member: "matchedStatements", ID: &i_MatchedStatementList, Members: &m_MatchedStatementList, Type: smithy.ShapeTypeList, Ext: &eMatchedPolicy_matchedStatements})
+var s_MatchedPolicyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatchedPolicyList, Members: &m_MatchedPolicyList, Type: smithy.ShapeTypeList, Ext: &e_MatchedPolicyList})
+var s_MatchedPolicyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMatchedPolicy, Members: &mMatchedPolicy, Type: smithy.ShapeTypeStructure, Ext: &e_MatchedPolicyList_member})
+var sMatchedStatement = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMatchedStatement, Members: &mMatchedStatement, Type: smithy.ShapeTypeStructure, Ext: &eMatchedStatement})
+var sMatchedStatement_sid = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sid", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMatchedStatement_sid})
+var sMatchedStatement_evaluatedEffect = smithy.NewStaticSchema(smithy.StaticSchema{Member: "evaluatedEffect", ID: &iStatementEffect, Members: &mStatementEffect, Type: smithy.ShapeTypeEnum, Ext: &eMatchedStatement_evaluatedEffect})
+var s_MatchedStatementList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MatchedStatementList, Members: &m_MatchedStatementList, Type: smithy.ShapeTypeList, Ext: &e_MatchedStatementList})
+var s_MatchedStatementList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMatchedStatement, Members: &mMatchedStatement, Type: smithy.ShapeTypeStructure, Ext: &e_MatchedStatementList_member})
+var sPolicyInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyInfo, Members: &mPolicyInfo, Type: smithy.ShapeTypeStructure, Ext: &ePolicyInfo})
+var sPolicyInfo_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &ePolicyInfo_type})
+var sPolicyInfo_inline = smithy.NewStaticSchema(smithy.StaticSchema{Member: "inline", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePolicyInfo_inline})
+var sPolicyInfo_uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "uri", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePolicyInfo_uri})
+var sPolicyInfo_attachedTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "attachedTo", ID: &i_AttachedToList, Members: &m_AttachedToList, Type: smithy.ShapeTypeList, Ext: &ePolicyInfo_attachedTo})
+var sPolicyInfo_policySource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policySource", ID: &i_PolicySource, Members: &m_PolicySource, Type: smithy.ShapeTypeMap, Ext: &ePolicyInfo_policySource})
+var s_PolicyInfoList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyInfoList, Members: &m_PolicyInfoList, Type: smithy.ShapeTypeList, Ext: &e_PolicyInfoList})
+var s_PolicyInfoList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyInfo, Members: &mPolicyInfo, Type: smithy.ShapeTypeStructure, Ext: &e_PolicyInfoList_member})
+var s_PolicySource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicySource, Members: &m_PolicySource, Type: smithy.ShapeTypeMap, Ext: &e_PolicySource})
+var s_PolicySource_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_PolicySource_key})
+var s_PolicySource_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_PolicySource_value})
+var sPolicyType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &ePolicyType})
+var sPolicyType_IDENTITY_BASED_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDENTITY_BASED_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_IDENTITY_BASED_POLICY})
+var sPolicyType_RESOURCE_BASED_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_BASED_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_RESOURCE_BASED_POLICY})
+var sPolicyType_PERMISSIONS_BOUNDARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PERMISSIONS_BOUNDARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_PERMISSIONS_BOUNDARY})
+var sPolicyType_SESSION_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SESSION_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_SESSION_POLICY})
+var sPolicyType_SERVICE_CONTROL_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE_CONTROL_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_SERVICE_CONTROL_POLICY})
+var sPolicyType_RESOURCE_CONTROL_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RESOURCE_CONTROL_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_RESOURCE_CONTROL_POLICY})
+var sPolicyType_VPC_ENDPOINT_POLICY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPC_ENDPOINT_POLICY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePolicyType_VPC_ENDPOINT_POLICY})
+var s_PolicyTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyTypeList, Members: &m_PolicyTypeList, Type: smithy.ShapeTypeList, Ext: &e_PolicyTypeList})
+var s_PolicyTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPolicyType, Members: &mPolicyType, Type: smithy.ShapeTypeEnum, Ext: &e_PolicyTypeList_member})
+var s_PolicyUri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PolicyUri, Type: smithy.ShapeTypeString, Ext: &e_PolicyUri})
+var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
+var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
+var sStatementEffect = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStatementEffect, Members: &mStatementEffect, Type: smithy.ShapeTypeEnum, Ext: &eStatementEffect})
+var sStatementEffect_ALLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatementEffect_ALLOW})
+var sStatementEffect_DENY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DENY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStatementEffect_DENY})
+var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
+var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
+var sGetRequestAuthorizationDetailsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRequestAuthorizationDetailsInput, Members: &mGetRequestAuthorizationDetailsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetRequestAuthorizationDetailsInput})
+var sGetRequestAuthorizationDetailsInput_authorizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorizationId", ID: &i_AuthorizationId, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &eGetRequestAuthorizationDetailsInput_authorizationId})
+var sGetRequestAuthorizationDetailsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t7, Type: smithy.ShapeTypeString, Ext: &eGetRequestAuthorizationDetailsInput_nextToken})
+var sGetRequestAuthorizationDetailsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRequestAuthorizationDetailsOutput, Members: &mGetRequestAuthorizationDetailsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetRequestAuthorizationDetailsOutput})
+var sGetRequestAuthorizationDetailsOutput_requestContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "requestContext", ID: &i_AuthorizationContext, Members: &m_AuthorizationContext, Type: smithy.ShapeTypeMap, Ext: &eGetRequestAuthorizationDetailsOutput_requestContext})
+var sGetRequestAuthorizationDetailsOutput_evaluations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "evaluations", ID: &i_Evaluations, Members: &m_Evaluations, Type: smithy.ShapeTypeList, Ext: &eGetRequestAuthorizationDetailsOutput_evaluations})
+var sGetRequestAuthorizationDetailsOutput_policies = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policies", ID: &i_PolicyInfoList, Members: &m_PolicyInfoList, Type: smithy.ShapeTypeList, Ext: &eGetRequestAuthorizationDetailsOutput_policies})
+var sGetRequestAuthorizationDetailsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRequestAuthorizationDetailsOutput_nextToken})
+var sGetRequestAuthorizationPolicyInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRequestAuthorizationPolicyInput, Members: &mGetRequestAuthorizationPolicyInput, Type: smithy.ShapeTypeStructure, Ext: &eGetRequestAuthorizationPolicyInput})
+var sGetRequestAuthorizationPolicyInput_authorizationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "authorizationId", ID: &i_AuthorizationId, Traits: &t6, Type: smithy.ShapeTypeString, Ext: &eGetRequestAuthorizationPolicyInput_authorizationId})
+var sGetRequestAuthorizationPolicyInput_policyUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyUri", ID: &i_PolicyUri, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &eGetRequestAuthorizationPolicyInput_policyUri})
+var sGetRequestAuthorizationPolicyOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRequestAuthorizationPolicyOutput, Members: &mGetRequestAuthorizationPolicyOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetRequestAuthorizationPolicyOutput})
+var sGetRequestAuthorizationPolicyOutput_policyDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "policyDocument", ID: &pDocument, Type: smithy.ShapeTypeDocument, Ext: &eGetRequestAuthorizationPolicyOutput_policyDocument})
+
+var GetRequestAuthorizationDetails = &sGetRequestAuthorizationDetails
+
+var GetRequestAuthorizationPolicy = &sGetRequestAuthorizationPolicy
+
+var _AuthRequestService = &s_AuthRequestService
+
+var AccessDeniedException = &sAccessDeniedException
+var AccessDeniedException_message = &sAccessDeniedException_message
+
+var AttachedTo = &sAttachedTo
+var AttachedTo_arn = &sAttachedTo_arn
+
+var _AttachedToList = &s_AttachedToList
+var _AttachedToList_member = &s_AttachedToList_member
+
+var _AuthorizationContext = &s_AuthorizationContext
+var _AuthorizationContext_key = &s_AuthorizationContext_key
+var _AuthorizationContext_value = &s_AuthorizationContext_value
+
+var _AuthorizationId = &s_AuthorizationId
+
+var Check = &sCheck
+var Check_checkType = &sCheck_checkType
+var Check_evaluatedEffect = &sCheck_evaluatedEffect
+var Check_targetArn = &sCheck_targetArn
+var Check_relevantPolicyTypes = &sCheck_relevantPolicyTypes
+var Check_matchedPolicies = &sCheck_matchedPolicies
+
+var CheckEffect = &sCheckEffect
+var CheckEffect_ALLOW = &sCheckEffect_ALLOW
+var CheckEffect_NO_IMPACT = &sCheckEffect_NO_IMPACT
+var CheckEffect_IMPLICIT_DENY = &sCheckEffect_IMPLICIT_DENY
+var CheckEffect_EXPLICIT_DENY = &sCheckEffect_EXPLICIT_DENY
+
+var _CheckList = &s_CheckList
+var _CheckList_member = &s_CheckList_member
+
+var CheckType = &sCheckType
+var CheckType_SERVICE_CONTROL_POLICY = &sCheckType_SERVICE_CONTROL_POLICY
+var CheckType_RESOURCE_CONTROL_POLICY = &sCheckType_RESOURCE_CONTROL_POLICY
+var CheckType_VPC_ENDPOINT = &sCheckType_VPC_ENDPOINT
+var CheckType_RESOURCE = &sCheckType_RESOURCE
+var CheckType_PRINCIPAL = &sCheckType_PRINCIPAL
+var CheckType_PERMISSIONS_BOUNDARY = &sCheckType_PERMISSIONS_BOUNDARY
+var CheckType_SESSION = &sCheckType_SESSION
+
+var EvaluatedEffect = &sEvaluatedEffect
+var EvaluatedEffect_ALLOW = &sEvaluatedEffect_ALLOW
+var EvaluatedEffect_EXPLICIT_DENY = &sEvaluatedEffect_EXPLICIT_DENY
+var EvaluatedEffect_IMPLICIT_DENY = &sEvaluatedEffect_IMPLICIT_DENY
+
+var Evaluation = &sEvaluation
+var Evaluation_action = &sEvaluation_action
+var Evaluation_resource = &sEvaluation_resource
+var Evaluation_context = &sEvaluation_context
+var Evaluation_evaluatedEffect = &sEvaluation_evaluatedEffect
+var Evaluation_matchedPolicies = &sEvaluation_matchedPolicies
+var Evaluation_checks = &sEvaluation_checks
+
+var _Evaluations = &s_Evaluations
+var _Evaluations_member = &s_Evaluations_member
+
+var InternalServerException = &sInternalServerException
+var InternalServerException_message = &sInternalServerException_message
+
+var MatchedPolicy = &sMatchedPolicy
+var MatchedPolicy_uri = &sMatchedPolicy_uri
+var MatchedPolicy_matchedStatements = &sMatchedPolicy_matchedStatements
+
+var _MatchedPolicyList = &s_MatchedPolicyList
+var _MatchedPolicyList_member = &s_MatchedPolicyList_member
+
+var MatchedStatement = &sMatchedStatement
+var MatchedStatement_sid = &sMatchedStatement_sid
+var MatchedStatement_evaluatedEffect = &sMatchedStatement_evaluatedEffect
+
+var _MatchedStatementList = &s_MatchedStatementList
+var _MatchedStatementList_member = &s_MatchedStatementList_member
+
+var PolicyInfo = &sPolicyInfo
+var PolicyInfo_type = &sPolicyInfo_type
+var PolicyInfo_inline = &sPolicyInfo_inline
+var PolicyInfo_uri = &sPolicyInfo_uri
+var PolicyInfo_attachedTo = &sPolicyInfo_attachedTo
+var PolicyInfo_policySource = &sPolicyInfo_policySource
+
+var _PolicyInfoList = &s_PolicyInfoList
+var _PolicyInfoList_member = &s_PolicyInfoList_member
+
+var _PolicySource = &s_PolicySource
+var _PolicySource_key = &s_PolicySource_key
+var _PolicySource_value = &s_PolicySource_value
+
+var PolicyType = &sPolicyType
+var PolicyType_IDENTITY_BASED_POLICY = &sPolicyType_IDENTITY_BASED_POLICY
+var PolicyType_RESOURCE_BASED_POLICY = &sPolicyType_RESOURCE_BASED_POLICY
+var PolicyType_PERMISSIONS_BOUNDARY = &sPolicyType_PERMISSIONS_BOUNDARY
+var PolicyType_SESSION_POLICY = &sPolicyType_SESSION_POLICY
+var PolicyType_SERVICE_CONTROL_POLICY = &sPolicyType_SERVICE_CONTROL_POLICY
+var PolicyType_RESOURCE_CONTROL_POLICY = &sPolicyType_RESOURCE_CONTROL_POLICY
+var PolicyType_VPC_ENDPOINT_POLICY = &sPolicyType_VPC_ENDPOINT_POLICY
+
+var _PolicyTypeList = &s_PolicyTypeList
+var _PolicyTypeList_member = &s_PolicyTypeList_member
+
+var _PolicyUri = &s_PolicyUri
+
+var ResourceNotFoundException = &sResourceNotFoundException
+var ResourceNotFoundException_message = &sResourceNotFoundException_message
+
+var StatementEffect = &sStatementEffect
+var StatementEffect_ALLOW = &sStatementEffect_ALLOW
+var StatementEffect_DENY = &sStatementEffect_DENY
+
+var ValidationException = &sValidationException
+var ValidationException_message = &sValidationException_message
+
+var GetRequestAuthorizationDetailsInput = &sGetRequestAuthorizationDetailsInput
+var GetRequestAuthorizationDetailsInput_authorizationId = &sGetRequestAuthorizationDetailsInput_authorizationId
+var GetRequestAuthorizationDetailsInput_nextToken = &sGetRequestAuthorizationDetailsInput_nextToken
+
+var GetRequestAuthorizationDetailsOutput = &sGetRequestAuthorizationDetailsOutput
+var GetRequestAuthorizationDetailsOutput_requestContext = &sGetRequestAuthorizationDetailsOutput_requestContext
+var GetRequestAuthorizationDetailsOutput_evaluations = &sGetRequestAuthorizationDetailsOutput_evaluations
+var GetRequestAuthorizationDetailsOutput_policies = &sGetRequestAuthorizationDetailsOutput_policies
+var GetRequestAuthorizationDetailsOutput_nextToken = &sGetRequestAuthorizationDetailsOutput_nextToken
+
+var GetRequestAuthorizationPolicyInput = &sGetRequestAuthorizationPolicyInput
+var GetRequestAuthorizationPolicyInput_authorizationId = &sGetRequestAuthorizationPolicyInput_authorizationId
+var GetRequestAuthorizationPolicyInput_policyUri = &sGetRequestAuthorizationPolicyInput_policyUri
+
+var GetRequestAuthorizationPolicyOutput = &sGetRequestAuthorizationPolicyOutput
+var GetRequestAuthorizationPolicyOutput_policyDocument = &sGetRequestAuthorizationPolicyOutput_policyDocument
+
+var AuthRequestService = &smithy.ServiceSchema{Schema: &s_AuthRequestService, Version: "2018-05-10"}

@@ -4,266 +4,284 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var InvokeGlobalInferenceGateway = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "InvokeGlobalInferenceGateway",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+var (
+	eInvokeGlobalInferenceGateway                                              smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayWithResponseStream                            smithy.SchemaExtensions
+	e_GlobalInferenceGatewayRuntime                                            smithy.SchemaExtensions
+	eAccessDeniedException                                                     smithy.SchemaExtensions
+	eAccessDeniedException_Message                                             smithy.SchemaExtensions
+	eBadGatewayException                                                       smithy.SchemaExtensions
+	eBadGatewayException_Message                                               smithy.SchemaExtensions
+	e_CustomerIdentityToken                                                    smithy.SchemaExtensions
+	e_GatewayId                                                                smithy.SchemaExtensions
+	eGatewayTimeoutException                                                   smithy.SchemaExtensions
+	eGatewayTimeoutException_Message                                           smithy.SchemaExtensions
+	eInternalServerException                                                   smithy.SchemaExtensions
+	eInternalServerException_Message                                           smithy.SchemaExtensions
+	eInternalStreamFailure                                                     smithy.SchemaExtensions
+	eInternalStreamFailure_Message                                             smithy.SchemaExtensions
+	eModelStreamError                                                          smithy.SchemaExtensions
+	eModelStreamError_Message                                                  smithy.SchemaExtensions
+	eModelStreamError_ErrorCode                                                smithy.SchemaExtensions
+	ePayloadPart                                                               smithy.SchemaExtensions
+	ePayloadPart_Bytes                                                         smithy.SchemaExtensions
+	ePayloadTooLargeException                                                  smithy.SchemaExtensions
+	ePayloadTooLargeException_Message                                          smithy.SchemaExtensions
+	e_RequestContentType                                                       smithy.SchemaExtensions
+	e_RequestPayloadBlob                                                       smithy.SchemaExtensions
+	eResourceNotFoundException                                                 smithy.SchemaExtensions
+	eResourceNotFoundException_Message                                         smithy.SchemaExtensions
+	eResourceNotFoundException_ResourceId                                      smithy.SchemaExtensions
+	eResourceNotFoundException_ResourceType                                    smithy.SchemaExtensions
+	e_ResponsePayloadBlob                                                      smithy.SchemaExtensions
+	eResponseStream                                                            smithy.SchemaExtensions
+	eResponseStream_PayloadPart                                                smithy.SchemaExtensions
+	eResponseStream_ModelStreamError                                           smithy.SchemaExtensions
+	eResponseStream_InternalStreamFailure                                      smithy.SchemaExtensions
+	eServiceUnavailableException                                               smithy.SchemaExtensions
+	eServiceUnavailableException_Message                                       smithy.SchemaExtensions
+	e_StreamChunkBlob                                                          smithy.SchemaExtensions
+	eStreamErrorCode                                                           smithy.SchemaExtensions
+	eStreamErrorCode_STREAM_BROKEN                                             smithy.SchemaExtensions
+	eStreamErrorCode_MODEL_INVOCATION_TIME_EXCEEDED                            smithy.SchemaExtensions
+	eThrottlingException                                                       smithy.SchemaExtensions
+	eThrottlingException_Message                                               smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayInput                                         smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayInput_GatewayId                               smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayInput_Accept                                  smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayInput_ContentType                             smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayInput_CustomerIdentityToken                   smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayInput_Body                                    smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayOutput                                        smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayOutput_Body                                   smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayWithResponseStreamInput                       smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayWithResponseStreamInput_GatewayId             smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayWithResponseStreamInput_Accept                smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayWithResponseStreamInput_ContentType           smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayWithResponseStreamInput_CustomerIdentityToken smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayWithResponseStreamInput_Body                  smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayWithResponseStreamOutput                      smithy.SchemaExtensions
+	eInvokeGlobalInferenceGatewayWithResponseStreamOutput_Body                 smithy.SchemaExtensions
+)
+
+var (
+	iInvokeGlobalInferenceGateway                         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "InvokeGlobalInferenceGateway"}
+	iInvokeGlobalInferenceGatewayWithResponseStream       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "InvokeGlobalInferenceGatewayWithResponseStream"}
+	i_GlobalInferenceGatewayRuntime                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "GlobalInferenceGatewayRuntime"}
+	iAccessDeniedException                                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "AccessDeniedException"}
+	iBadGatewayException                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "BadGatewayException"}
+	i_CustomerIdentityToken                               = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "CustomerIdentityToken"}
+	i_GatewayId                                           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "GatewayId"}
+	iGatewayTimeoutException                              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "GatewayTimeoutException"}
+	iInternalServerException                              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "InternalServerException"}
+	iInternalStreamFailure                                = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "InternalStreamFailure"}
+	iModelStreamError                                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "ModelStreamError"}
+	iPayloadPart                                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "PayloadPart"}
+	iPayloadTooLargeException                             = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "PayloadTooLargeException"}
+	i_RequestContentType                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "RequestContentType"}
+	i_RequestPayloadBlob                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "RequestPayloadBlob"}
+	iResourceNotFoundException                            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "ResourceNotFoundException"}
+	i_ResponsePayloadBlob                                 = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "ResponsePayloadBlob"}
+	iResponseStream                                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "ResponseStream"}
+	iServiceUnavailableException                          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "ServiceUnavailableException"}
+	i_StreamChunkBlob                                     = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "StreamChunkBlob"}
+	iStreamErrorCode                                      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "StreamErrorCode"}
+	iThrottlingException                                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "ThrottlingException"}
+	iInvokeGlobalInferenceGatewayInput                    = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "InvokeGlobalInferenceGatewayInput"}
+	iInvokeGlobalInferenceGatewayOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "InvokeGlobalInferenceGatewayOutput"}
+	iInvokeGlobalInferenceGatewayWithResponseStreamInput  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "InvokeGlobalInferenceGatewayWithResponseStreamInput"}
+	iInvokeGlobalInferenceGatewayWithResponseStreamOutput = smithy.ShapeName{Namespace: "com.amazonaws.sagemakergatewayruntime", Name: "InvokeGlobalInferenceGatewayWithResponseStreamOutput"}
+	pString                                               = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
+	pUnit                                                 = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
+)
+
+var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/global-inference-gateway/{GatewayId}/invocations",
-	Code: 200})
-
-var InvokeGlobalInferenceGatewayWithResponseStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "InvokeGlobalInferenceGatewayWithResponseStream",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/global-inference-gateway/{GatewayId}/invocations-response-stream",
-	Code: 200})
-
-var _GlobalInferenceGatewayRuntime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "GlobalInferenceGatewayRuntime",
-}, smithy.ShapeTypeService, 0)
-
-var GlobalInferenceGatewayRuntime = smithy.NewServiceSchema(_GlobalInferenceGatewayRuntime, "2026-10-01")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var BadGatewayException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "BadGatewayException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 502})
-var BadGatewayException_Message *smithy.Schema
-
-var _CustomerIdentityToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "CustomerIdentityToken",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _GatewayId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "GatewayId",
-}, smithy.ShapeTypeString, 0)
-
-var GatewayTimeoutException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "GatewayTimeoutException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 504})
-var GatewayTimeoutException_Message *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var InternalStreamFailure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "InternalStreamFailure",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"})
-var InternalStreamFailure_Message *smithy.Schema
-
-var ModelStreamError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "ModelStreamError",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
-var ModelStreamError_Message *smithy.Schema
-
-var ModelStreamError_ErrorCode *smithy.Schema
-
-var PayloadPart = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "PayloadPart",
-}, smithy.ShapeTypeStructure, 1)
-var PayloadPart_Bytes *smithy.Schema
-
-var PayloadTooLargeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "PayloadTooLargeException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 413})
-var PayloadTooLargeException_Message *smithy.Schema
-
-var _RequestContentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "RequestContentType",
-}, smithy.ShapeTypeString, 0)
-
-var _RequestPayloadBlob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "RequestPayloadBlob",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.MediaType{Type: "application/json"},
-
-	&smithytraits.Sensitive{})
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_ResourceId *smithy.Schema
-
-var ResourceNotFoundException_ResourceType *smithy.Schema
-
-var _ResponsePayloadBlob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "ResponsePayloadBlob",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.MediaType{Type: "application/json"},
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 502}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 504}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t8 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.EventPayload{}}, DirectMask: 0x100000}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 413}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40100}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x20000}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Accept"}}, DirectMask: 0x80}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Customer-Identity-Token"}, &smithytraits.Sensitive{}}, DirectMask: 0x80}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x800}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPPayload{}, nil, nil, nil, nil, nil, &smithytraits.Streaming{}}, DirectMask: 0x800}
+
+var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
+var mBadGatewayException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadGatewayException_Message}}
+var mGatewayTimeoutException = smithy.SchemaMembers{List: []*smithy.Schema{&sGatewayTimeoutException_Message}}
+var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
+var mInternalStreamFailure = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalStreamFailure_Message}}
+var mModelStreamError = smithy.SchemaMembers{List: []*smithy.Schema{&sModelStreamError_Message, &sModelStreamError_ErrorCode}}
+var mPayloadPart = smithy.SchemaMembers{List: []*smithy.Schema{&sPayloadPart_Bytes}}
+var mPayloadTooLargeException = smithy.SchemaMembers{List: []*smithy.Schema{&sPayloadTooLargeException_Message}}
+var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_ResourceId, &sResourceNotFoundException_ResourceType}}
+var mResponseStream = smithy.SchemaMembers{List: []*smithy.Schema{&sResponseStream_PayloadPart, &sResponseStream_ModelStreamError, &sResponseStream_InternalStreamFailure}}
+var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_Message}}
+var mStreamErrorCode = smithy.SchemaMembers{List: []*smithy.Schema{&sStreamErrorCode_STREAM_BROKEN, &sStreamErrorCode_MODEL_INVOCATION_TIME_EXCEEDED}}
+var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
+var mInvokeGlobalInferenceGatewayInput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeGlobalInferenceGatewayInput_GatewayId, &sInvokeGlobalInferenceGatewayInput_Accept, &sInvokeGlobalInferenceGatewayInput_ContentType, &sInvokeGlobalInferenceGatewayInput_CustomerIdentityToken, &sInvokeGlobalInferenceGatewayInput_Body}}
+var mInvokeGlobalInferenceGatewayOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeGlobalInferenceGatewayOutput_Body}}
+var mInvokeGlobalInferenceGatewayWithResponseStreamInput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeGlobalInferenceGatewayWithResponseStreamInput_GatewayId, &sInvokeGlobalInferenceGatewayWithResponseStreamInput_Accept, &sInvokeGlobalInferenceGatewayWithResponseStreamInput_ContentType, &sInvokeGlobalInferenceGatewayWithResponseStreamInput_CustomerIdentityToken, &sInvokeGlobalInferenceGatewayWithResponseStreamInput_Body}}
+var mInvokeGlobalInferenceGatewayWithResponseStreamOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeGlobalInferenceGatewayWithResponseStreamOutput_Body}}
+
+var sInvokeGlobalInferenceGateway = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeGlobalInferenceGateway, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eInvokeGlobalInferenceGateway})
+var sInvokeGlobalInferenceGatewayWithResponseStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeGlobalInferenceGatewayWithResponseStream, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eInvokeGlobalInferenceGatewayWithResponseStream})
+var s_GlobalInferenceGatewayRuntime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GlobalInferenceGatewayRuntime, Type: smithy.ShapeTypeService, Ext: &e_GlobalInferenceGatewayRuntime})
+var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
+var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
+var sBadGatewayException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadGatewayException, Members: &mBadGatewayException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eBadGatewayException})
+var sBadGatewayException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBadGatewayException_Message})
+var s_CustomerIdentityToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerIdentityToken, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &e_CustomerIdentityToken})
+var s_GatewayId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GatewayId, Type: smithy.ShapeTypeString, Ext: &e_GatewayId})
+var sGatewayTimeoutException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGatewayTimeoutException, Members: &mGatewayTimeoutException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eGatewayTimeoutException})
+var sGatewayTimeoutException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGatewayTimeoutException_Message})
+var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
+var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
+var sInternalStreamFailure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalStreamFailure, Members: &mInternalStreamFailure, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eInternalStreamFailure})
+var sInternalStreamFailure_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalStreamFailure_Message})
+var sModelStreamError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelStreamError, Members: &mModelStreamError, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eModelStreamError})
+var sModelStreamError_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eModelStreamError_Message})
+var sModelStreamError_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &iStreamErrorCode, Members: &mStreamErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eModelStreamError_ErrorCode})
+var sPayloadPart = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPayloadPart, Members: &mPayloadPart, Type: smithy.ShapeTypeStructure, Ext: &ePayloadPart})
+var sPayloadPart_Bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bytes", ID: &i_StreamChunkBlob, Traits: &t9, Type: smithy.ShapeTypeBlob, Ext: &ePayloadPart_Bytes})
+var sPayloadTooLargeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPayloadTooLargeException, Members: &mPayloadTooLargeException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &ePayloadTooLargeException})
+var sPayloadTooLargeException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePayloadTooLargeException_Message})
+var s_RequestContentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestContentType, Type: smithy.ShapeTypeString, Ext: &e_RequestContentType})
+var s_RequestPayloadBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RequestPayloadBlob, Traits: &t11, Type: smithy.ShapeTypeBlob, Ext: &e_RequestPayloadBlob})
+var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
+var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
+var sResourceNotFoundException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceId})
+var sResourceNotFoundException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceType})
+var s_ResponsePayloadBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResponsePayloadBlob, Traits: &t11, Type: smithy.ShapeTypeBlob, Ext: &e_ResponsePayloadBlob})
+var sResponseStream = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResponseStream, Members: &mResponseStream, Traits: &t13, Type: smithy.ShapeTypeUnion, Ext: &eResponseStream})
+var sResponseStream_PayloadPart = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PayloadPart", ID: &iPayloadPart, Members: &mPayloadPart, Type: smithy.ShapeTypeStructure, Ext: &eResponseStream_PayloadPart})
+var sResponseStream_ModelStreamError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ModelStreamError", ID: &iModelStreamError, Members: &mModelStreamError, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eResponseStream_ModelStreamError})
+var sResponseStream_InternalStreamFailure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternalStreamFailure", ID: &iInternalStreamFailure, Members: &mInternalStreamFailure, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eResponseStream_InternalStreamFailure})
+var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
+var sServiceUnavailableException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_Message})
+var s_StreamChunkBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StreamChunkBlob, Traits: &t4, Type: smithy.ShapeTypeBlob, Ext: &e_StreamChunkBlob})
+var sStreamErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStreamErrorCode, Members: &mStreamErrorCode, Type: smithy.ShapeTypeEnum, Ext: &eStreamErrorCode})
+var sStreamErrorCode_STREAM_BROKEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STREAM_BROKEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamErrorCode_STREAM_BROKEN})
+var sStreamErrorCode_MODEL_INVOCATION_TIME_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MODEL_INVOCATION_TIME_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eStreamErrorCode_MODEL_INVOCATION_TIME_EXCEEDED})
+var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t15, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
+var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
+var sInvokeGlobalInferenceGatewayInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeGlobalInferenceGatewayInput, Members: &mInvokeGlobalInferenceGatewayInput, Type: smithy.ShapeTypeStructure, Ext: &eInvokeGlobalInferenceGatewayInput})
+var sInvokeGlobalInferenceGatewayInput_GatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayId", ID: &i_GatewayId, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eInvokeGlobalInferenceGatewayInput_GatewayId})
+var sInvokeGlobalInferenceGatewayInput_Accept = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accept", ID: &pString, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eInvokeGlobalInferenceGatewayInput_Accept})
+var sInvokeGlobalInferenceGatewayInput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &i_RequestContentType, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eInvokeGlobalInferenceGatewayInput_ContentType})
+var sInvokeGlobalInferenceGatewayInput_CustomerIdentityToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerIdentityToken", ID: &i_CustomerIdentityToken, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eInvokeGlobalInferenceGatewayInput_CustomerIdentityToken})
+var sInvokeGlobalInferenceGatewayInput_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i_RequestPayloadBlob, Traits: &t20, Type: smithy.ShapeTypeBlob, Ext: &eInvokeGlobalInferenceGatewayInput_Body})
+var sInvokeGlobalInferenceGatewayOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeGlobalInferenceGatewayOutput, Members: &mInvokeGlobalInferenceGatewayOutput, Type: smithy.ShapeTypeStructure, Ext: &eInvokeGlobalInferenceGatewayOutput})
+var sInvokeGlobalInferenceGatewayOutput_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i_ResponsePayloadBlob, Traits: &t20, Type: smithy.ShapeTypeBlob, Ext: &eInvokeGlobalInferenceGatewayOutput_Body})
+var sInvokeGlobalInferenceGatewayWithResponseStreamInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeGlobalInferenceGatewayWithResponseStreamInput, Members: &mInvokeGlobalInferenceGatewayWithResponseStreamInput, Type: smithy.ShapeTypeStructure, Ext: &eInvokeGlobalInferenceGatewayWithResponseStreamInput})
+var sInvokeGlobalInferenceGatewayWithResponseStreamInput_GatewayId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GatewayId", ID: &i_GatewayId, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eInvokeGlobalInferenceGatewayWithResponseStreamInput_GatewayId})
+var sInvokeGlobalInferenceGatewayWithResponseStreamInput_Accept = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accept", ID: &pString, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eInvokeGlobalInferenceGatewayWithResponseStreamInput_Accept})
+var sInvokeGlobalInferenceGatewayWithResponseStreamInput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &i_RequestContentType, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eInvokeGlobalInferenceGatewayWithResponseStreamInput_ContentType})
+var sInvokeGlobalInferenceGatewayWithResponseStreamInput_CustomerIdentityToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerIdentityToken", ID: &i_CustomerIdentityToken, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eInvokeGlobalInferenceGatewayWithResponseStreamInput_CustomerIdentityToken})
+var sInvokeGlobalInferenceGatewayWithResponseStreamInput_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i_RequestPayloadBlob, Traits: &t20, Type: smithy.ShapeTypeBlob, Ext: &eInvokeGlobalInferenceGatewayWithResponseStreamInput_Body})
+var sInvokeGlobalInferenceGatewayWithResponseStreamOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeGlobalInferenceGatewayWithResponseStreamOutput, Members: &mInvokeGlobalInferenceGatewayWithResponseStreamOutput, Type: smithy.ShapeTypeStructure, Ext: &eInvokeGlobalInferenceGatewayWithResponseStreamOutput})
+var sInvokeGlobalInferenceGatewayWithResponseStreamOutput_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &iResponseStream, Members: &mResponseStream, Traits: &t21, Type: smithy.ShapeTypeUnion, Ext: &eInvokeGlobalInferenceGatewayWithResponseStreamOutput_Body})
+
+var InvokeGlobalInferenceGateway = &sInvokeGlobalInferenceGateway
+
+var InvokeGlobalInferenceGatewayWithResponseStream = &sInvokeGlobalInferenceGatewayWithResponseStream
 
-	&smithytraits.Sensitive{})
+var _GlobalInferenceGatewayRuntime = &s_GlobalInferenceGatewayRuntime
 
-var ResponseStream = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "ResponseStream",
-}, smithy.ShapeTypeUnion, 3, &smithytraits.Streaming{})
-var ResponseStream_PayloadPart *smithy.Schema
+var AccessDeniedException = &sAccessDeniedException
+var AccessDeniedException_Message = &sAccessDeniedException_Message
 
-var ResponseStream_ModelStreamError *smithy.Schema
+var BadGatewayException = &sBadGatewayException
+var BadGatewayException_Message = &sBadGatewayException_Message
 
-var ResponseStream_InternalStreamFailure *smithy.Schema
+var _CustomerIdentityToken = &s_CustomerIdentityToken
 
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 503})
-var ServiceUnavailableException_Message *smithy.Schema
+var _GatewayId = &s_GatewayId
 
-var _StreamChunkBlob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "StreamChunkBlob",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.Sensitive{})
+var GatewayTimeoutException = &sGatewayTimeoutException
+var GatewayTimeoutException_Message = &sGatewayTimeoutException_Message
 
-var StreamErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "StreamErrorCode",
-}, smithy.ShapeTypeEnum, 2)
-var StreamErrorCode_STREAM_BROKEN *smithy.Schema
+var InternalServerException = &sInternalServerException
+var InternalServerException_Message = &sInternalServerException_Message
 
-var StreamErrorCode_MODEL_INVOCATION_TIME_EXCEEDED *smithy.Schema
+var InternalStreamFailure = &sInternalStreamFailure
+var InternalStreamFailure_Message = &sInternalStreamFailure_Message
 
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
+var ModelStreamError = &sModelStreamError
+var ModelStreamError_Message = &sModelStreamError_Message
+var ModelStreamError_ErrorCode = &sModelStreamError_ErrorCode
 
-var InvokeGlobalInferenceGatewayInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "InvokeGlobalInferenceGatewayInput",
-}, smithy.ShapeTypeStructure, 5)
-var InvokeGlobalInferenceGatewayInput_GatewayId *smithy.Schema
+var PayloadPart = &sPayloadPart
+var PayloadPart_Bytes = &sPayloadPart_Bytes
 
-var InvokeGlobalInferenceGatewayInput_Accept *smithy.Schema
+var PayloadTooLargeException = &sPayloadTooLargeException
+var PayloadTooLargeException_Message = &sPayloadTooLargeException_Message
 
-var InvokeGlobalInferenceGatewayInput_ContentType *smithy.Schema
+var _RequestContentType = &s_RequestContentType
 
-var InvokeGlobalInferenceGatewayInput_CustomerIdentityToken *smithy.Schema
+var _RequestPayloadBlob = &s_RequestPayloadBlob
 
-var InvokeGlobalInferenceGatewayInput_Body *smithy.Schema
+var ResourceNotFoundException = &sResourceNotFoundException
+var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
+var ResourceNotFoundException_ResourceId = &sResourceNotFoundException_ResourceId
+var ResourceNotFoundException_ResourceType = &sResourceNotFoundException_ResourceType
 
-var InvokeGlobalInferenceGatewayOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "InvokeGlobalInferenceGatewayOutput",
-}, smithy.ShapeTypeStructure, 1)
-var InvokeGlobalInferenceGatewayOutput_Body *smithy.Schema
+var _ResponsePayloadBlob = &s_ResponsePayloadBlob
 
-var InvokeGlobalInferenceGatewayWithResponseStreamInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "InvokeGlobalInferenceGatewayWithResponseStreamInput",
-}, smithy.ShapeTypeStructure, 5)
-var InvokeGlobalInferenceGatewayWithResponseStreamInput_GatewayId *smithy.Schema
+var ResponseStream = &sResponseStream
+var ResponseStream_PayloadPart = &sResponseStream_PayloadPart
+var ResponseStream_ModelStreamError = &sResponseStream_ModelStreamError
+var ResponseStream_InternalStreamFailure = &sResponseStream_InternalStreamFailure
 
-var InvokeGlobalInferenceGatewayWithResponseStreamInput_Accept *smithy.Schema
+var ServiceUnavailableException = &sServiceUnavailableException
+var ServiceUnavailableException_Message = &sServiceUnavailableException_Message
 
-var InvokeGlobalInferenceGatewayWithResponseStreamInput_ContentType *smithy.Schema
+var _StreamChunkBlob = &s_StreamChunkBlob
 
-var InvokeGlobalInferenceGatewayWithResponseStreamInput_CustomerIdentityToken *smithy.Schema
+var StreamErrorCode = &sStreamErrorCode
+var StreamErrorCode_STREAM_BROKEN = &sStreamErrorCode_STREAM_BROKEN
+var StreamErrorCode_MODEL_INVOCATION_TIME_EXCEEDED = &sStreamErrorCode_MODEL_INVOCATION_TIME_EXCEEDED
 
-var InvokeGlobalInferenceGatewayWithResponseStreamInput_Body *smithy.Schema
+var ThrottlingException = &sThrottlingException
+var ThrottlingException_Message = &sThrottlingException_Message
 
-var InvokeGlobalInferenceGatewayWithResponseStreamOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakergatewayruntime",
-	Name:      "InvokeGlobalInferenceGatewayWithResponseStreamOutput",
-}, smithy.ShapeTypeStructure, 1)
-var InvokeGlobalInferenceGatewayWithResponseStreamOutput_Body *smithy.Schema
+var InvokeGlobalInferenceGatewayInput = &sInvokeGlobalInferenceGatewayInput
+var InvokeGlobalInferenceGatewayInput_GatewayId = &sInvokeGlobalInferenceGatewayInput_GatewayId
+var InvokeGlobalInferenceGatewayInput_Accept = &sInvokeGlobalInferenceGatewayInput_Accept
+var InvokeGlobalInferenceGatewayInput_ContentType = &sInvokeGlobalInferenceGatewayInput_ContentType
+var InvokeGlobalInferenceGatewayInput_CustomerIdentityToken = &sInvokeGlobalInferenceGatewayInput_CustomerIdentityToken
+var InvokeGlobalInferenceGatewayInput_Body = &sInvokeGlobalInferenceGatewayInput_Body
 
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", smithyprelude.String)
+var InvokeGlobalInferenceGatewayOutput = &sInvokeGlobalInferenceGatewayOutput
+var InvokeGlobalInferenceGatewayOutput_Body = &sInvokeGlobalInferenceGatewayOutput_Body
 
-	BadGatewayException_Message = BadGatewayException.AddMember("Message", smithyprelude.String)
+var InvokeGlobalInferenceGatewayWithResponseStreamInput = &sInvokeGlobalInferenceGatewayWithResponseStreamInput
+var InvokeGlobalInferenceGatewayWithResponseStreamInput_GatewayId = &sInvokeGlobalInferenceGatewayWithResponseStreamInput_GatewayId
+var InvokeGlobalInferenceGatewayWithResponseStreamInput_Accept = &sInvokeGlobalInferenceGatewayWithResponseStreamInput_Accept
+var InvokeGlobalInferenceGatewayWithResponseStreamInput_ContentType = &sInvokeGlobalInferenceGatewayWithResponseStreamInput_ContentType
+var InvokeGlobalInferenceGatewayWithResponseStreamInput_CustomerIdentityToken = &sInvokeGlobalInferenceGatewayWithResponseStreamInput_CustomerIdentityToken
+var InvokeGlobalInferenceGatewayWithResponseStreamInput_Body = &sInvokeGlobalInferenceGatewayWithResponseStreamInput_Body
 
-	GatewayTimeoutException_Message = GatewayTimeoutException.AddMember("Message", smithyprelude.String)
+var InvokeGlobalInferenceGatewayWithResponseStreamOutput = &sInvokeGlobalInferenceGatewayWithResponseStreamOutput
+var InvokeGlobalInferenceGatewayWithResponseStreamOutput_Body = &sInvokeGlobalInferenceGatewayWithResponseStreamOutput_Body
 
-	InternalServerException_Message = InternalServerException.AddMember("Message", smithyprelude.String)
-
-	InternalStreamFailure_Message = InternalStreamFailure.AddMember("Message", smithyprelude.String)
-
-	StreamErrorCode_STREAM_BROKEN = StreamErrorCode.AddMember("STREAM_BROKEN", smithyprelude.Unit)
-
-	StreamErrorCode_MODEL_INVOCATION_TIME_EXCEEDED = StreamErrorCode.AddMember("MODEL_INVOCATION_TIME_EXCEEDED", smithyprelude.Unit)
-
-	ModelStreamError_Message = ModelStreamError.AddMember("Message", smithyprelude.String)
-
-	ModelStreamError_ErrorCode = ModelStreamError.AddMember("ErrorCode", StreamErrorCode)
-
-	PayloadPart_Bytes = PayloadPart.AddMember("Bytes", _StreamChunkBlob, &smithytraits.EventPayload{})
-
-	PayloadTooLargeException_Message = PayloadTooLargeException.AddMember("Message", smithyprelude.String)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", smithyprelude.String)
-
-	ResourceNotFoundException_ResourceId = ResourceNotFoundException.AddMember("ResourceId", smithyprelude.String)
-
-	ResourceNotFoundException_ResourceType = ResourceNotFoundException.AddMember("ResourceType", smithyprelude.String)
-
-	ResponseStream_PayloadPart = ResponseStream.AddMember("PayloadPart", PayloadPart)
-
-	ResponseStream_ModelStreamError = ResponseStream.AddMember("ModelStreamError", ModelStreamError)
-
-	ResponseStream_InternalStreamFailure = ResponseStream.AddMember("InternalStreamFailure", InternalStreamFailure)
-
-	ServiceUnavailableException_Message = ServiceUnavailableException.AddMember("Message", smithyprelude.String)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", smithyprelude.String)
-
-	InvokeGlobalInferenceGatewayInput_GatewayId = InvokeGlobalInferenceGatewayInput.AddMember("GatewayId", _GatewayId, &smithytraits.HTTPLabel{})
-
-	InvokeGlobalInferenceGatewayInput_Accept = InvokeGlobalInferenceGatewayInput.AddMember("Accept", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Accept"})
-
-	InvokeGlobalInferenceGatewayInput_ContentType = InvokeGlobalInferenceGatewayInput.AddMember("ContentType", _RequestContentType, &smithytraits.HTTPHeader{Name: "Content-Type"})
-
-	InvokeGlobalInferenceGatewayInput_CustomerIdentityToken = InvokeGlobalInferenceGatewayInput.AddMember("CustomerIdentityToken", _CustomerIdentityToken, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Customer-Identity-Token"})
-
-	InvokeGlobalInferenceGatewayInput_Body = InvokeGlobalInferenceGatewayInput.AddMember("Body", _RequestPayloadBlob, &smithytraits.HTTPPayload{})
-
-	InvokeGlobalInferenceGatewayOutput_Body = InvokeGlobalInferenceGatewayOutput.AddMember("Body", _ResponsePayloadBlob, &smithytraits.HTTPPayload{})
-
-	InvokeGlobalInferenceGatewayWithResponseStreamInput_GatewayId = InvokeGlobalInferenceGatewayWithResponseStreamInput.AddMember("GatewayId", _GatewayId, &smithytraits.HTTPLabel{})
-
-	InvokeGlobalInferenceGatewayWithResponseStreamInput_Accept = InvokeGlobalInferenceGatewayWithResponseStreamInput.AddMember("Accept", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Accept"})
-
-	InvokeGlobalInferenceGatewayWithResponseStreamInput_ContentType = InvokeGlobalInferenceGatewayWithResponseStreamInput.AddMember("ContentType", _RequestContentType, &smithytraits.HTTPHeader{Name: "Content-Type"})
-
-	InvokeGlobalInferenceGatewayWithResponseStreamInput_CustomerIdentityToken = InvokeGlobalInferenceGatewayWithResponseStreamInput.AddMember("CustomerIdentityToken", _CustomerIdentityToken, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Customer-Identity-Token"})
-
-	InvokeGlobalInferenceGatewayWithResponseStreamInput_Body = InvokeGlobalInferenceGatewayWithResponseStreamInput.AddMember("Body", _RequestPayloadBlob, &smithytraits.HTTPPayload{})
-
-	InvokeGlobalInferenceGatewayWithResponseStreamOutput_Body = InvokeGlobalInferenceGatewayWithResponseStreamOutput.AddMember("Body", ResponseStream, &smithytraits.HTTPPayload{})
-
-}
+var GlobalInferenceGatewayRuntime = &smithy.ServiceSchema{Schema: &s_GlobalInferenceGatewayRuntime, Version: "2026-10-01"}

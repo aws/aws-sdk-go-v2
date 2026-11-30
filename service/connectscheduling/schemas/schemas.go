@@ -4,634 +4,621 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var ApproveTimeOff = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ApproveTimeOff",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+var (
+	eApproveTimeOff                                                       smithy.SchemaExtensions
+	eCancelTimeOff                                                        smithy.SchemaExtensions
+	eCreateTimeOff                                                        smithy.SchemaExtensions
+	eGetTimeOff                                                           smithy.SchemaExtensions
+	ePutTimeOffBalance                                                    smithy.SchemaExtensions
+	eRejectTimeOff                                                        smithy.SchemaExtensions
+	e_AmazonConnectScheduling                                             smithy.SchemaExtensions
+	eAccessDeniedException                                                smithy.SchemaExtensions
+	eAccessDeniedException_Message                                        smithy.SchemaExtensions
+	eActorInfo                                                            smithy.SchemaExtensions
+	eActorInfo_ConnectUserArn                                             smithy.SchemaExtensions
+	eActorInfo_AWSIdentityArn                                             smithy.SchemaExtensions
+	eApprovalType                                                         smithy.SchemaExtensions
+	eApprovalType_AWAIT_APPROVAL                                          smithy.SchemaExtensions
+	eApprovalType_AUTOMATIC                                               smithy.SchemaExtensions
+	e_ARN                                                                 smithy.SchemaExtensions
+	e_ClientToken                                                         smithy.SchemaExtensions
+	eConflictException                                                    smithy.SchemaExtensions
+	eConflictException_Message                                            smithy.SchemaExtensions
+	eConflictException_ResourceId                                         smithy.SchemaExtensions
+	eConflictException_ResourceType                                       smithy.SchemaExtensions
+	e_Description                                                         smithy.SchemaExtensions
+	eDuration                                                             smithy.SchemaExtensions
+	eDuration_Value                                                       smithy.SchemaExtensions
+	eDuration_Unit                                                        smithy.SchemaExtensions
+	eDurationUnit                                                         smithy.SchemaExtensions
+	eDurationUnit_MINUTES                                                 smithy.SchemaExtensions
+	eDurationUnit_HOURS                                                   smithy.SchemaExtensions
+	eDurationUnit_DAYS                                                    smithy.SchemaExtensions
+	e_DurationValue                                                       smithy.SchemaExtensions
+	e_InstanceIdOrArn                                                     smithy.SchemaExtensions
+	eInternalServerException                                              smithy.SchemaExtensions
+	eInternalServerException_Message                                      smithy.SchemaExtensions
+	eInternalServerException_RetryAfterSeconds                            smithy.SchemaExtensions
+	e_Message                                                             smithy.SchemaExtensions
+	eResourceNotFoundException                                            smithy.SchemaExtensions
+	eResourceNotFoundException_Message                                    smithy.SchemaExtensions
+	eResourceNotFoundException_ResourceId                                 smithy.SchemaExtensions
+	eResourceNotFoundException_ResourceType                               smithy.SchemaExtensions
+	eRuleFailureAction                                                    smithy.SchemaExtensions
+	eRuleFailureAction_REJECT                                             smithy.SchemaExtensions
+	eRuleFailureAction_OVERRIDE                                           smithy.SchemaExtensions
+	eServiceQuotaExceededException                                        smithy.SchemaExtensions
+	eServiceQuotaExceededException_Message                                smithy.SchemaExtensions
+	eServiceQuotaExceededException_QuotaCode                              smithy.SchemaExtensions
+	eServiceQuotaExceededException_ServiceCode                            smithy.SchemaExtensions
+	eServiceQuotaExceededException_ResourceId                             smithy.SchemaExtensions
+	eServiceQuotaExceededException_ResourceType                           smithy.SchemaExtensions
+	e_ShiftActivityId                                                     smithy.SchemaExtensions
+	e_ShiftActivityIdOrArn                                                smithy.SchemaExtensions
+	eThrottlingException                                                  smithy.SchemaExtensions
+	eThrottlingException_Message                                          smithy.SchemaExtensions
+	eThrottlingException_QuotaCode                                        smithy.SchemaExtensions
+	eThrottlingException_ServiceCode                                      smithy.SchemaExtensions
+	eThrottlingException_RetryAfterSeconds                                smithy.SchemaExtensions
+	e_TimeOffId                                                           smithy.SchemaExtensions
+	eTimeOffStatus                                                        smithy.SchemaExtensions
+	eTimeOffStatus_PENDING                                                smithy.SchemaExtensions
+	eTimeOffStatus_APPROVED                                               smithy.SchemaExtensions
+	eTimeOffStatus_REJECTED                                               smithy.SchemaExtensions
+	eTimeOffStatus_CANCELLED                                              smithy.SchemaExtensions
+	eTimeOffStatus_AWAITING_APPROVAL                                      smithy.SchemaExtensions
+	eTimeOffValidationCode                                                smithy.SchemaExtensions
+	eTimeOffValidationCode_INSUFFICIENT_USER_TIME_OFF_BALANCE             smithy.SchemaExtensions
+	eTimeOffValidationCode_INSUFFICIENT_GROUP_TIME_OFF_ALLOWANCE          smithy.SchemaExtensions
+	eTimeOffValidationCode_INSUFFICIENT_STAFFING_GROUP_TIME_OFF_ALLOWANCE smithy.SchemaExtensions
+	eTimeOffValidationCode_CONFLICTING_TIME_OFF_REQUEST                   smithy.SchemaExtensions
+	eTimeOffValidationResult                                              smithy.SchemaExtensions
+	eTimeOffValidationResult_Severity                                     smithy.SchemaExtensions
+	eTimeOffValidationResult_Code                                         smithy.SchemaExtensions
+	e_TimeOffValidationResults                                            smithy.SchemaExtensions
+	e_TimeOffValidationResults_member                                     smithy.SchemaExtensions
+	eTimeOffValidationSeverity                                            smithy.SchemaExtensions
+	eTimeOffValidationSeverity_WARNING                                    smithy.SchemaExtensions
+	eTimeOffValidationSeverity_ERROR                                      smithy.SchemaExtensions
+	e_UserId                                                              smithy.SchemaExtensions
+	e_UserIdOrArn                                                         smithy.SchemaExtensions
+	eValidationException                                                  smithy.SchemaExtensions
+	eValidationException_Message                                          smithy.SchemaExtensions
+	eValidationException_Reason                                           smithy.SchemaExtensions
+	eValidationException_FieldList                                        smithy.SchemaExtensions
+	eValidationExceptionField                                             smithy.SchemaExtensions
+	eValidationExceptionField_Name                                        smithy.SchemaExtensions
+	eValidationExceptionField_Message                                     smithy.SchemaExtensions
+	e_ValidationExceptionFieldList                                        smithy.SchemaExtensions
+	e_ValidationExceptionFieldList_member                                 smithy.SchemaExtensions
+	eValidationExceptionReason                                            smithy.SchemaExtensions
+	eValidationExceptionReason_UNKNOWN_OPERATION                          smithy.SchemaExtensions
+	eValidationExceptionReason_CANNOT_PARSE                               smithy.SchemaExtensions
+	eValidationExceptionReason_FIELD_VALIDATION_FAILED                    smithy.SchemaExtensions
+	eValidationExceptionReason_OTHER                                      smithy.SchemaExtensions
+	eApproveTimeOffRequest                                                smithy.SchemaExtensions
+	eApproveTimeOffRequest_InstanceId                                     smithy.SchemaExtensions
+	eApproveTimeOffRequest_UserId                                         smithy.SchemaExtensions
+	eApproveTimeOffRequest_TimeOffId                                      smithy.SchemaExtensions
+	eApproveTimeOffRequest_Description                                    smithy.SchemaExtensions
+	eApproveTimeOffRequest_RuleFailureAction                              smithy.SchemaExtensions
+	eApproveTimeOffResponse                                               smithy.SchemaExtensions
+	eCancelTimeOffRequest                                                 smithy.SchemaExtensions
+	eCancelTimeOffRequest_InstanceId                                      smithy.SchemaExtensions
+	eCancelTimeOffRequest_UserId                                          smithy.SchemaExtensions
+	eCancelTimeOffRequest_TimeOffId                                       smithy.SchemaExtensions
+	eCancelTimeOffRequest_Description                                     smithy.SchemaExtensions
+	eCancelTimeOffResponse                                                smithy.SchemaExtensions
+	eCreateTimeOffRequest                                                 smithy.SchemaExtensions
+	eCreateTimeOffRequest_InstanceId                                      smithy.SchemaExtensions
+	eCreateTimeOffRequest_UserId                                          smithy.SchemaExtensions
+	eCreateTimeOffRequest_ShiftActivityId                                 smithy.SchemaExtensions
+	eCreateTimeOffRequest_StartAt                                         smithy.SchemaExtensions
+	eCreateTimeOffRequest_EndAt                                           smithy.SchemaExtensions
+	eCreateTimeOffRequest_Description                                     smithy.SchemaExtensions
+	eCreateTimeOffRequest_ApprovalType                                    smithy.SchemaExtensions
+	eCreateTimeOffRequest_RuleFailureAction                               smithy.SchemaExtensions
+	eCreateTimeOffRequest_ClientToken                                     smithy.SchemaExtensions
+	eCreateTimeOffResponse                                                smithy.SchemaExtensions
+	eCreateTimeOffResponse_TimeOffId                                      smithy.SchemaExtensions
+	eGetTimeOffRequest                                                    smithy.SchemaExtensions
+	eGetTimeOffRequest_InstanceId                                         smithy.SchemaExtensions
+	eGetTimeOffRequest_UserId                                             smithy.SchemaExtensions
+	eGetTimeOffRequest_TimeOffId                                          smithy.SchemaExtensions
+	eGetTimeOffResponse                                                   smithy.SchemaExtensions
+	eGetTimeOffResponse_TimeOffId                                         smithy.SchemaExtensions
+	eGetTimeOffResponse_UserId                                            smithy.SchemaExtensions
+	eGetTimeOffResponse_ShiftActivityId                                   smithy.SchemaExtensions
+	eGetTimeOffResponse_StartAt                                           smithy.SchemaExtensions
+	eGetTimeOffResponse_EndAt                                             smithy.SchemaExtensions
+	eGetTimeOffResponse_Status                                            smithy.SchemaExtensions
+	eGetTimeOffResponse_Description                                       smithy.SchemaExtensions
+	eGetTimeOffResponse_ValidationResults                                 smithy.SchemaExtensions
+	eGetTimeOffResponse_CreatedBy                                         smithy.SchemaExtensions
+	eGetTimeOffResponse_CreatedAt                                         smithy.SchemaExtensions
+	eGetTimeOffResponse_UpdatedBy                                         smithy.SchemaExtensions
+	eGetTimeOffResponse_UpdatedAt                                         smithy.SchemaExtensions
+	ePutTimeOffBalanceRequest                                             smithy.SchemaExtensions
+	ePutTimeOffBalanceRequest_InstanceId                                  smithy.SchemaExtensions
+	ePutTimeOffBalanceRequest_UserId                                      smithy.SchemaExtensions
+	ePutTimeOffBalanceRequest_ShiftActivityId                             smithy.SchemaExtensions
+	ePutTimeOffBalanceRequest_Balance                                     smithy.SchemaExtensions
+	ePutTimeOffBalanceResponse                                            smithy.SchemaExtensions
+	eRejectTimeOffRequest                                                 smithy.SchemaExtensions
+	eRejectTimeOffRequest_InstanceId                                      smithy.SchemaExtensions
+	eRejectTimeOffRequest_UserId                                          smithy.SchemaExtensions
+	eRejectTimeOffRequest_TimeOffId                                       smithy.SchemaExtensions
+	eRejectTimeOffRequest_Description                                     smithy.SchemaExtensions
+	eRejectTimeOffResponse                                                smithy.SchemaExtensions
+)
+
+var (
+	iApproveTimeOff                = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ApproveTimeOff"}
+	iCancelTimeOff                 = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "CancelTimeOff"}
+	iCreateTimeOff                 = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "CreateTimeOff"}
+	iGetTimeOff                    = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "GetTimeOff"}
+	iPutTimeOffBalance             = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "PutTimeOffBalance"}
+	iRejectTimeOff                 = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "RejectTimeOff"}
+	i_AmazonConnectScheduling      = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "AmazonConnectScheduling"}
+	iAccessDeniedException         = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "AccessDeniedException"}
+	iActorInfo                     = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ActorInfo"}
+	iApprovalType                  = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ApprovalType"}
+	i_ARN                          = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ARN"}
+	i_ClientToken                  = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ClientToken"}
+	iConflictException             = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ConflictException"}
+	i_Description                  = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "Description"}
+	iDuration                      = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "Duration"}
+	iDurationUnit                  = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "DurationUnit"}
+	i_DurationValue                = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "DurationValue"}
+	i_InstanceIdOrArn              = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "InstanceIdOrArn"}
+	iInternalServerException       = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "InternalServerException"}
+	i_Message                      = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "Message"}
+	iResourceNotFoundException     = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ResourceNotFoundException"}
+	iRuleFailureAction             = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "RuleFailureAction"}
+	iServiceQuotaExceededException = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ServiceQuotaExceededException"}
+	i_ShiftActivityId              = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ShiftActivityId"}
+	i_ShiftActivityIdOrArn         = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ShiftActivityIdOrArn"}
+	iThrottlingException           = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ThrottlingException"}
+	i_TimeOffId                    = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "TimeOffId"}
+	iTimeOffStatus                 = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "TimeOffStatus"}
+	iTimeOffValidationCode         = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "TimeOffValidationCode"}
+	iTimeOffValidationResult       = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "TimeOffValidationResult"}
+	i_TimeOffValidationResults     = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "TimeOffValidationResults"}
+	iTimeOffValidationSeverity     = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "TimeOffValidationSeverity"}
+	i_UserId                       = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "UserId"}
+	i_UserIdOrArn                  = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "UserIdOrArn"}
+	iValidationException           = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ValidationException"}
+	iValidationExceptionField      = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ValidationExceptionField"}
+	i_ValidationExceptionFieldList = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ValidationExceptionFieldList"}
+	iValidationExceptionReason     = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ValidationExceptionReason"}
+	iApproveTimeOffRequest         = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ApproveTimeOffRequest"}
+	iApproveTimeOffResponse        = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "ApproveTimeOffResponse"}
+	iCancelTimeOffRequest          = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "CancelTimeOffRequest"}
+	iCancelTimeOffResponse         = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "CancelTimeOffResponse"}
+	iCreateTimeOffRequest          = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "CreateTimeOffRequest"}
+	iCreateTimeOffResponse         = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "CreateTimeOffResponse"}
+	iGetTimeOffRequest             = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "GetTimeOffRequest"}
+	iGetTimeOffResponse            = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "GetTimeOffResponse"}
+	iPutTimeOffBalanceRequest      = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "PutTimeOffBalanceRequest"}
+	iPutTimeOffBalanceResponse     = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "PutTimeOffBalanceResponse"}
+	iRejectTimeOffRequest          = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "RejectTimeOffRequest"}
+	iRejectTimeOffResponse         = smithy.ShapeName{Namespace: "com.amazonaws.connectscheduling", Name: "RejectTimeOffResponse"}
+	pUnit                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
+	pString                        = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
+	pInteger                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
+	pTimestamp                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
+)
+
+var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/scheduling/instances/{InstanceId}/users/{UserId}/timeoffs/{TimeOffId}/approve",
-	Code: 200})
-
-var CancelTimeOff = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "CancelTimeOff",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/scheduling/instances/{InstanceId}/users/{UserId}/timeoffs/{TimeOffId}/cancel",
-	Code: 200})
-
-var CreateTimeOff = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "CreateTimeOff",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/scheduling/instances/{InstanceId}/users/{UserId}/timeoffs",
-	Code: 200})
-
-var GetTimeOff = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "GetTimeOff",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/scheduling/instances/{InstanceId}/users/{UserId}/timeoffs/{TimeOffId}",
-	Code: 200})
-
-var PutTimeOffBalance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "PutTimeOffBalance",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/scheduling/instances/{InstanceId}/users/{UserId}/timeoff-balances/{ShiftActivityId}",
-	Code: 200})
-
-var RejectTimeOff = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "RejectTimeOff",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/scheduling/instances/{InstanceId}/users/{UserId}/timeoffs/{TimeOffId}/reject",
-	Code: 200})
-
-var _AmazonConnectScheduling = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "AmazonConnectScheduling",
-}, smithy.ShapeTypeService, 0)
-
-var AmazonConnectScheduling = smithy.NewServiceSchema(_AmazonConnectScheduling, "2026-07-16")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var ActorInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ActorInfo",
-}, smithy.ShapeTypeUnion, 2)
-var ActorInfo_ConnectUserArn *smithy.Schema
-
-var ActorInfo_AWSIdentityArn *smithy.Schema
-
-var ApprovalType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ApprovalType",
-}, smithy.ShapeTypeEnum, 2)
-var ApprovalType_AWAIT_APPROVAL *smithy.Schema
-
-var ApprovalType_AUTOMATIC *smithy.Schema
-
-var _ARN = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ARN",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ConflictException_ResourceId *smithy.Schema
-
-var ConflictException_ResourceType *smithy.Schema
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var Duration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "Duration",
-}, smithy.ShapeTypeStructure, 2)
-var Duration_Value *smithy.Schema
-
-var Duration_Unit *smithy.Schema
-
-var DurationUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "DurationUnit",
-}, smithy.ShapeTypeEnum, 3)
-var DurationUnit_MINUTES *smithy.Schema
-
-var DurationUnit_HOURS *smithy.Schema
-
-var DurationUnit_DAYS *smithy.Schema
-
-var _DurationValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "DurationValue",
-}, smithy.ShapeTypeInteger, 0)
-
-var _InstanceIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "InstanceIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var InternalServerException_RetryAfterSeconds *smithy.Schema
-
-var _Message = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "Message",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_ResourceId *smithy.Schema
-
-var ResourceNotFoundException_ResourceType *smithy.Schema
-
-var RuleFailureAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "RuleFailureAction",
-}, smithy.ShapeTypeEnum, 2)
-var RuleFailureAction_REJECT *smithy.Schema
-
-var RuleFailureAction_OVERRIDE *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var ServiceQuotaExceededException_QuotaCode *smithy.Schema
-
-var ServiceQuotaExceededException_ServiceCode *smithy.Schema
-
-var ServiceQuotaExceededException_ResourceId *smithy.Schema
-
-var ServiceQuotaExceededException_ResourceType *smithy.Schema
-
-var _ShiftActivityId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ShiftActivityId",
-}, smithy.ShapeTypeString, 0)
-
-var _ShiftActivityIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ShiftActivityIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var ThrottlingException_QuotaCode *smithy.Schema
-
-var ThrottlingException_ServiceCode *smithy.Schema
-
-var ThrottlingException_RetryAfterSeconds *smithy.Schema
-
-var _TimeOffId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "TimeOffId",
-}, smithy.ShapeTypeString, 0)
-
-var TimeOffStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "TimeOffStatus",
-}, smithy.ShapeTypeEnum, 5)
-var TimeOffStatus_PENDING *smithy.Schema
-
-var TimeOffStatus_APPROVED *smithy.Schema
-
-var TimeOffStatus_REJECTED *smithy.Schema
-
-var TimeOffStatus_CANCELLED *smithy.Schema
-
-var TimeOffStatus_AWAITING_APPROVAL *smithy.Schema
-
-var TimeOffValidationCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "TimeOffValidationCode",
-}, smithy.ShapeTypeEnum, 4)
-var TimeOffValidationCode_INSUFFICIENT_USER_TIME_OFF_BALANCE *smithy.Schema
-
-var TimeOffValidationCode_INSUFFICIENT_GROUP_TIME_OFF_ALLOWANCE *smithy.Schema
-
-var TimeOffValidationCode_INSUFFICIENT_STAFFING_GROUP_TIME_OFF_ALLOWANCE *smithy.Schema
-
-var TimeOffValidationCode_CONFLICTING_TIME_OFF_REQUEST *smithy.Schema
-
-var TimeOffValidationResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "TimeOffValidationResult",
-}, smithy.ShapeTypeStructure, 2)
-var TimeOffValidationResult_Severity *smithy.Schema
-
-var TimeOffValidationResult_Code *smithy.Schema
-
-var _TimeOffValidationResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "TimeOffValidationResults",
-}, smithy.ShapeTypeList, 1)
-var _TimeOffValidationResults_member *smithy.Schema
-
-var TimeOffValidationSeverity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "TimeOffValidationSeverity",
-}, smithy.ShapeTypeEnum, 2)
-var TimeOffValidationSeverity_WARNING *smithy.Schema
-
-var TimeOffValidationSeverity_ERROR *smithy.Schema
-
-var _UserId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "UserId",
-}, smithy.ShapeTypeString, 0)
-
-var _UserIdOrArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "UserIdOrArn",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var ValidationException_Reason *smithy.Schema
-
-var ValidationException_FieldList *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_Name *smithy.Schema
-
-var ValidationExceptionField_Message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeEnum, 4)
-var ValidationExceptionReason_UNKNOWN_OPERATION *smithy.Schema
-
-var ValidationExceptionReason_CANNOT_PARSE *smithy.Schema
-
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED *smithy.Schema
-
-var ValidationExceptionReason_OTHER *smithy.Schema
-
-var ApproveTimeOffRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ApproveTimeOffRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ApproveTimeOffRequest_InstanceId *smithy.Schema
-
-var ApproveTimeOffRequest_UserId *smithy.Schema
-
-var ApproveTimeOffRequest_TimeOffId *smithy.Schema
-
-var ApproveTimeOffRequest_Description *smithy.Schema
-
-var ApproveTimeOffRequest_RuleFailureAction *smithy.Schema
-
-var ApproveTimeOffResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "ApproveTimeOffResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var CancelTimeOffRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "CancelTimeOffRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CancelTimeOffRequest_InstanceId *smithy.Schema
-
-var CancelTimeOffRequest_UserId *smithy.Schema
-
-var CancelTimeOffRequest_TimeOffId *smithy.Schema
-
-var CancelTimeOffRequest_Description *smithy.Schema
-
-var CancelTimeOffResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "CancelTimeOffResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateTimeOffRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "CreateTimeOffRequest",
-}, smithy.ShapeTypeStructure, 9)
-var CreateTimeOffRequest_InstanceId *smithy.Schema
-
-var CreateTimeOffRequest_UserId *smithy.Schema
-
-var CreateTimeOffRequest_ShiftActivityId *smithy.Schema
-
-var CreateTimeOffRequest_StartAt *smithy.Schema
-
-var CreateTimeOffRequest_EndAt *smithy.Schema
-
-var CreateTimeOffRequest_Description *smithy.Schema
-
-var CreateTimeOffRequest_ApprovalType *smithy.Schema
-
-var CreateTimeOffRequest_RuleFailureAction *smithy.Schema
-
-var CreateTimeOffRequest_ClientToken *smithy.Schema
-
-var CreateTimeOffResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "CreateTimeOffResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateTimeOffResponse_TimeOffId *smithy.Schema
-
-var GetTimeOffRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "GetTimeOffRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetTimeOffRequest_InstanceId *smithy.Schema
-
-var GetTimeOffRequest_UserId *smithy.Schema
-
-var GetTimeOffRequest_TimeOffId *smithy.Schema
-
-var GetTimeOffResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "GetTimeOffResponse",
-}, smithy.ShapeTypeStructure, 12)
-var GetTimeOffResponse_TimeOffId *smithy.Schema
-
-var GetTimeOffResponse_UserId *smithy.Schema
-
-var GetTimeOffResponse_ShiftActivityId *smithy.Schema
-
-var GetTimeOffResponse_StartAt *smithy.Schema
-
-var GetTimeOffResponse_EndAt *smithy.Schema
-
-var GetTimeOffResponse_Status *smithy.Schema
-
-var GetTimeOffResponse_Description *smithy.Schema
-
-var GetTimeOffResponse_ValidationResults *smithy.Schema
-
-var GetTimeOffResponse_CreatedBy *smithy.Schema
-
-var GetTimeOffResponse_CreatedAt *smithy.Schema
-
-var GetTimeOffResponse_UpdatedBy *smithy.Schema
-
-var GetTimeOffResponse_UpdatedAt *smithy.Schema
-
-var PutTimeOffBalanceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "PutTimeOffBalanceRequest",
-}, smithy.ShapeTypeStructure, 4)
-var PutTimeOffBalanceRequest_InstanceId *smithy.Schema
-
-var PutTimeOffBalanceRequest_UserId *smithy.Schema
-
-var PutTimeOffBalanceRequest_ShiftActivityId *smithy.Schema
-
-var PutTimeOffBalanceRequest_Balance *smithy.Schema
-
-var PutTimeOffBalanceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "PutTimeOffBalanceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var RejectTimeOffRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "RejectTimeOffRequest",
-}, smithy.ShapeTypeStructure, 4)
-var RejectTimeOffRequest_InstanceId *smithy.Schema
-
-var RejectTimeOffRequest_UserId *smithy.Schema
-
-var RejectTimeOffRequest_TimeOffId *smithy.Schema
-
-var RejectTimeOffRequest_Description *smithy.Schema
-
-var RejectTimeOffResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.connectscheduling",
-	Name:      "RejectTimeOffResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _Message)
-
-	ActorInfo_ConnectUserArn = ActorInfo.AddMember("ConnectUserArn", _ARN)
-
-	ActorInfo_AWSIdentityArn = ActorInfo.AddMember("AWSIdentityArn", _ARN)
-
-	ApprovalType_AWAIT_APPROVAL = ApprovalType.AddMember("AWAIT_APPROVAL", smithyprelude.Unit)
-
-	ApprovalType_AUTOMATIC = ApprovalType.AddMember("AUTOMATIC", smithyprelude.Unit)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _Message)
-
-	ConflictException_ResourceId = ConflictException.AddMember("ResourceId", smithyprelude.String)
-
-	ConflictException_ResourceType = ConflictException.AddMember("ResourceType", smithyprelude.String)
-
-	DurationUnit_MINUTES = DurationUnit.AddMember("MINUTES", smithyprelude.Unit)
-
-	DurationUnit_HOURS = DurationUnit.AddMember("HOURS", smithyprelude.Unit)
-
-	DurationUnit_DAYS = DurationUnit.AddMember("DAYS", smithyprelude.Unit)
-
-	Duration_Value = Duration.AddMember("Value", _DurationValue)
-
-	Duration_Unit = Duration.AddMember("Unit", DurationUnit)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _Message)
-
-	InternalServerException_RetryAfterSeconds = InternalServerException.AddMember("RetryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _Message)
-
-	ResourceNotFoundException_ResourceId = ResourceNotFoundException.AddMember("ResourceId", smithyprelude.String)
-
-	ResourceNotFoundException_ResourceType = ResourceNotFoundException.AddMember("ResourceType", smithyprelude.String)
-
-	RuleFailureAction_REJECT = RuleFailureAction.AddMember("REJECT", smithyprelude.Unit)
-
-	RuleFailureAction_OVERRIDE = RuleFailureAction.AddMember("OVERRIDE", smithyprelude.Unit)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _Message)
-
-	ServiceQuotaExceededException_QuotaCode = ServiceQuotaExceededException.AddMember("QuotaCode", smithyprelude.String)
-
-	ServiceQuotaExceededException_ServiceCode = ServiceQuotaExceededException.AddMember("ServiceCode", smithyprelude.String)
-
-	ServiceQuotaExceededException_ResourceId = ServiceQuotaExceededException.AddMember("ResourceId", smithyprelude.String)
-
-	ServiceQuotaExceededException_ResourceType = ServiceQuotaExceededException.AddMember("ResourceType", smithyprelude.String)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _Message)
-
-	ThrottlingException_QuotaCode = ThrottlingException.AddMember("QuotaCode", smithyprelude.String)
-
-	ThrottlingException_ServiceCode = ThrottlingException.AddMember("ServiceCode", smithyprelude.String)
-
-	ThrottlingException_RetryAfterSeconds = ThrottlingException.AddMember("RetryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	TimeOffStatus_PENDING = TimeOffStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	TimeOffStatus_APPROVED = TimeOffStatus.AddMember("APPROVED", smithyprelude.Unit)
-
-	TimeOffStatus_REJECTED = TimeOffStatus.AddMember("REJECTED", smithyprelude.Unit)
-
-	TimeOffStatus_CANCELLED = TimeOffStatus.AddMember("CANCELLED", smithyprelude.Unit)
-
-	TimeOffStatus_AWAITING_APPROVAL = TimeOffStatus.AddMember("AWAITING_APPROVAL", smithyprelude.Unit)
-
-	TimeOffValidationCode_INSUFFICIENT_USER_TIME_OFF_BALANCE = TimeOffValidationCode.AddMember("INSUFFICIENT_USER_TIME_OFF_BALANCE", smithyprelude.Unit)
-
-	TimeOffValidationCode_INSUFFICIENT_GROUP_TIME_OFF_ALLOWANCE = TimeOffValidationCode.AddMember("INSUFFICIENT_GROUP_TIME_OFF_ALLOWANCE", smithyprelude.Unit)
-
-	TimeOffValidationCode_INSUFFICIENT_STAFFING_GROUP_TIME_OFF_ALLOWANCE = TimeOffValidationCode.AddMember("INSUFFICIENT_STAFFING_GROUP_TIME_OFF_ALLOWANCE", smithyprelude.Unit)
-
-	TimeOffValidationCode_CONFLICTING_TIME_OFF_REQUEST = TimeOffValidationCode.AddMember("CONFLICTING_TIME_OFF_REQUEST", smithyprelude.Unit)
-
-	TimeOffValidationSeverity_WARNING = TimeOffValidationSeverity.AddMember("WARNING", smithyprelude.Unit)
-
-	TimeOffValidationSeverity_ERROR = TimeOffValidationSeverity.AddMember("ERROR", smithyprelude.Unit)
-
-	TimeOffValidationResult_Severity = TimeOffValidationResult.AddMember("Severity", TimeOffValidationSeverity)
-
-	TimeOffValidationResult_Code = TimeOffValidationResult.AddMember("Code", TimeOffValidationCode)
-
-	_TimeOffValidationResults_member = _TimeOffValidationResults.AddMember("member", TimeOffValidationResult)
-
-	ValidationExceptionReason_UNKNOWN_OPERATION = ValidationExceptionReason.AddMember("UNKNOWN_OPERATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_CANNOT_PARSE = ValidationExceptionReason.AddMember("CANNOT_PARSE", smithyprelude.Unit)
-
-	ValidationExceptionReason_FIELD_VALIDATION_FAILED = ValidationExceptionReason.AddMember("FIELD_VALIDATION_FAILED", smithyprelude.Unit)
-
-	ValidationExceptionReason_OTHER = ValidationExceptionReason.AddMember("OTHER", smithyprelude.Unit)
-
-	ValidationExceptionField_Name = ValidationExceptionField.AddMember("Name", smithyprelude.String)
-
-	ValidationExceptionField_Message = ValidationExceptionField.AddMember("Message", smithyprelude.String)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _Message)
-
-	ValidationException_Reason = ValidationException.AddMember("Reason", ValidationExceptionReason)
-
-	ValidationException_FieldList = ValidationException.AddMember("FieldList", _ValidationExceptionFieldList)
-
-	ApproveTimeOffRequest_InstanceId = ApproveTimeOffRequest.AddMember("InstanceId", _InstanceIdOrArn, &smithytraits.HTTPLabel{})
-
-	ApproveTimeOffRequest_UserId = ApproveTimeOffRequest.AddMember("UserId", _UserIdOrArn, &smithytraits.HTTPLabel{})
-
-	ApproveTimeOffRequest_TimeOffId = ApproveTimeOffRequest.AddMember("TimeOffId", _TimeOffId, &smithytraits.HTTPLabel{})
-
-	ApproveTimeOffRequest_Description = ApproveTimeOffRequest.AddMember("Description", _Description)
-
-	ApproveTimeOffRequest_RuleFailureAction = ApproveTimeOffRequest.AddMember("RuleFailureAction", RuleFailureAction)
-
-	CancelTimeOffRequest_InstanceId = CancelTimeOffRequest.AddMember("InstanceId", _InstanceIdOrArn, &smithytraits.HTTPLabel{})
-
-	CancelTimeOffRequest_UserId = CancelTimeOffRequest.AddMember("UserId", _UserIdOrArn, &smithytraits.HTTPLabel{})
-
-	CancelTimeOffRequest_TimeOffId = CancelTimeOffRequest.AddMember("TimeOffId", _TimeOffId, &smithytraits.HTTPLabel{})
-
-	CancelTimeOffRequest_Description = CancelTimeOffRequest.AddMember("Description", _Description)
-
-	CreateTimeOffRequest_InstanceId = CreateTimeOffRequest.AddMember("InstanceId", _InstanceIdOrArn, &smithytraits.HTTPLabel{})
-
-	CreateTimeOffRequest_UserId = CreateTimeOffRequest.AddMember("UserId", _UserIdOrArn, &smithytraits.HTTPLabel{})
-
-	CreateTimeOffRequest_ShiftActivityId = CreateTimeOffRequest.AddMember("ShiftActivityId", _ShiftActivityIdOrArn)
-
-	CreateTimeOffRequest_StartAt = CreateTimeOffRequest.AddMember("StartAt", smithyprelude.Timestamp)
-
-	CreateTimeOffRequest_EndAt = CreateTimeOffRequest.AddMember("EndAt", smithyprelude.Timestamp)
-
-	CreateTimeOffRequest_Description = CreateTimeOffRequest.AddMember("Description", _Description)
-
-	CreateTimeOffRequest_ApprovalType = CreateTimeOffRequest.AddMember("ApprovalType", ApprovalType)
-
-	CreateTimeOffRequest_RuleFailureAction = CreateTimeOffRequest.AddMember("RuleFailureAction", RuleFailureAction)
-
-	CreateTimeOffRequest_ClientToken = CreateTimeOffRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateTimeOffResponse_TimeOffId = CreateTimeOffResponse.AddMember("TimeOffId", _TimeOffId)
-
-	GetTimeOffRequest_InstanceId = GetTimeOffRequest.AddMember("InstanceId", _InstanceIdOrArn, &smithytraits.HTTPLabel{})
-
-	GetTimeOffRequest_UserId = GetTimeOffRequest.AddMember("UserId", _UserIdOrArn, &smithytraits.HTTPLabel{})
-
-	GetTimeOffRequest_TimeOffId = GetTimeOffRequest.AddMember("TimeOffId", _TimeOffId, &smithytraits.HTTPLabel{})
-
-	GetTimeOffResponse_TimeOffId = GetTimeOffResponse.AddMember("TimeOffId", _TimeOffId)
-
-	GetTimeOffResponse_UserId = GetTimeOffResponse.AddMember("UserId", _UserId)
-
-	GetTimeOffResponse_ShiftActivityId = GetTimeOffResponse.AddMember("ShiftActivityId", _ShiftActivityId)
-
-	GetTimeOffResponse_StartAt = GetTimeOffResponse.AddMember("StartAt", smithyprelude.Timestamp)
-
-	GetTimeOffResponse_EndAt = GetTimeOffResponse.AddMember("EndAt", smithyprelude.Timestamp)
-
-	GetTimeOffResponse_Status = GetTimeOffResponse.AddMember("Status", TimeOffStatus)
-
-	GetTimeOffResponse_Description = GetTimeOffResponse.AddMember("Description", _Description)
-
-	GetTimeOffResponse_ValidationResults = GetTimeOffResponse.AddMember("ValidationResults", _TimeOffValidationResults)
-
-	GetTimeOffResponse_CreatedBy = GetTimeOffResponse.AddMember("CreatedBy", ActorInfo)
-
-	GetTimeOffResponse_CreatedAt = GetTimeOffResponse.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	GetTimeOffResponse_UpdatedBy = GetTimeOffResponse.AddMember("UpdatedBy", ActorInfo)
-
-	GetTimeOffResponse_UpdatedAt = GetTimeOffResponse.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	PutTimeOffBalanceRequest_InstanceId = PutTimeOffBalanceRequest.AddMember("InstanceId", _InstanceIdOrArn, &smithytraits.HTTPLabel{})
-
-	PutTimeOffBalanceRequest_UserId = PutTimeOffBalanceRequest.AddMember("UserId", _UserIdOrArn, &smithytraits.HTTPLabel{})
-
-	PutTimeOffBalanceRequest_ShiftActivityId = PutTimeOffBalanceRequest.AddMember("ShiftActivityId", _ShiftActivityIdOrArn, &smithytraits.HTTPLabel{})
-
-	PutTimeOffBalanceRequest_Balance = PutTimeOffBalanceRequest.AddMember("Balance", Duration)
-
-	RejectTimeOffRequest_InstanceId = RejectTimeOffRequest.AddMember("InstanceId", _InstanceIdOrArn, &smithytraits.HTTPLabel{})
-
-	RejectTimeOffRequest_UserId = RejectTimeOffRequest.AddMember("UserId", _UserIdOrArn, &smithytraits.HTTPLabel{})
-
-	RejectTimeOffRequest_TimeOffId = RejectTimeOffRequest.AddMember("TimeOffId", _TimeOffId, &smithytraits.HTTPLabel{})
-
-	RejectTimeOffRequest_Description = RejectTimeOffRequest.AddMember("Description", _Description)
-
-}
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+
+var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
+var mActorInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sActorInfo_ConnectUserArn, &sActorInfo_AWSIdentityArn}}
+var mApprovalType = smithy.SchemaMembers{List: []*smithy.Schema{&sApprovalType_AWAIT_APPROVAL, &sApprovalType_AUTOMATIC}}
+var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message, &sConflictException_ResourceId, &sConflictException_ResourceType}}
+var mDuration = smithy.SchemaMembers{List: []*smithy.Schema{&sDuration_Value, &sDuration_Unit}}
+var mDurationUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sDurationUnit_MINUTES, &sDurationUnit_HOURS, &sDurationUnit_DAYS}}
+var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message, &sInternalServerException_RetryAfterSeconds}}
+var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_ResourceId, &sResourceNotFoundException_ResourceType}}
+var mRuleFailureAction = smithy.SchemaMembers{List: []*smithy.Schema{&sRuleFailureAction_REJECT, &sRuleFailureAction_OVERRIDE}}
+var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message, &sServiceQuotaExceededException_QuotaCode, &sServiceQuotaExceededException_ServiceCode, &sServiceQuotaExceededException_ResourceId, &sServiceQuotaExceededException_ResourceType}}
+var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message, &sThrottlingException_QuotaCode, &sThrottlingException_ServiceCode, &sThrottlingException_RetryAfterSeconds}}
+var mTimeOffStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeOffStatus_PENDING, &sTimeOffStatus_APPROVED, &sTimeOffStatus_REJECTED, &sTimeOffStatus_CANCELLED, &sTimeOffStatus_AWAITING_APPROVAL}}
+var mTimeOffValidationCode = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeOffValidationCode_INSUFFICIENT_USER_TIME_OFF_BALANCE, &sTimeOffValidationCode_INSUFFICIENT_GROUP_TIME_OFF_ALLOWANCE, &sTimeOffValidationCode_INSUFFICIENT_STAFFING_GROUP_TIME_OFF_ALLOWANCE, &sTimeOffValidationCode_CONFLICTING_TIME_OFF_REQUEST}}
+var mTimeOffValidationResult = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeOffValidationResult_Severity, &sTimeOffValidationResult_Code}}
+var m_TimeOffValidationResults = smithy.SchemaMembers{List: []*smithy.Schema{&s_TimeOffValidationResults_member}}
+var mTimeOffValidationSeverity = smithy.SchemaMembers{List: []*smithy.Schema{&sTimeOffValidationSeverity_WARNING, &sTimeOffValidationSeverity_ERROR}}
+var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_Reason, &sValidationException_FieldList}}
+var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_Name, &sValidationExceptionField_Message}}
+var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
+var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_UNKNOWN_OPERATION, &sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER}}
+var mApproveTimeOffRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sApproveTimeOffRequest_InstanceId, &sApproveTimeOffRequest_UserId, &sApproveTimeOffRequest_TimeOffId, &sApproveTimeOffRequest_Description, &sApproveTimeOffRequest_RuleFailureAction}}
+var mCancelTimeOffRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelTimeOffRequest_InstanceId, &sCancelTimeOffRequest_UserId, &sCancelTimeOffRequest_TimeOffId, &sCancelTimeOffRequest_Description}}
+var mCreateTimeOffRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTimeOffRequest_InstanceId, &sCreateTimeOffRequest_UserId, &sCreateTimeOffRequest_ShiftActivityId, &sCreateTimeOffRequest_StartAt, &sCreateTimeOffRequest_EndAt, &sCreateTimeOffRequest_Description, &sCreateTimeOffRequest_ApprovalType, &sCreateTimeOffRequest_RuleFailureAction, &sCreateTimeOffRequest_ClientToken}, Hash: &hCreateTimeOffRequest}
+var mCreateTimeOffResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateTimeOffResponse_TimeOffId}}
+var mGetTimeOffRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTimeOffRequest_InstanceId, &sGetTimeOffRequest_UserId, &sGetTimeOffRequest_TimeOffId}}
+var mGetTimeOffResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetTimeOffResponse_TimeOffId, &sGetTimeOffResponse_UserId, &sGetTimeOffResponse_ShiftActivityId, &sGetTimeOffResponse_StartAt, &sGetTimeOffResponse_EndAt, &sGetTimeOffResponse_Status, &sGetTimeOffResponse_Description, &sGetTimeOffResponse_ValidationResults, &sGetTimeOffResponse_CreatedBy, &sGetTimeOffResponse_CreatedAt, &sGetTimeOffResponse_UpdatedBy, &sGetTimeOffResponse_UpdatedAt}, Hash: &hGetTimeOffResponse}
+var mPutTimeOffBalanceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutTimeOffBalanceRequest_InstanceId, &sPutTimeOffBalanceRequest_UserId, &sPutTimeOffBalanceRequest_ShiftActivityId, &sPutTimeOffBalanceRequest_Balance}}
+var mRejectTimeOffRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRejectTimeOffRequest_InstanceId, &sRejectTimeOffRequest_UserId, &sRejectTimeOffRequest_TimeOffId, &sRejectTimeOffRequest_Description}}
+
+var hCreateTimeOffRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 8, 0, 0, 5, 2, 0, 0, 0, 4, 0, 0, 0, 3, 0, 6, 0, 0, 7,
+	0, 0, 0, 0, 9, 0, 1, 0,
+}}
+var hGetTimeOffResponse = smithy.MemberHash{Seed: 30, Slots: []uint16{
+	3, 10, 0, 2, 0, 0, 4, 0, 0, 8, 7, 0, 0, 0, 0, 0, 0, 0, 0, 9, 0, 0, 0, 0,
+	0, 12, 1, 5, 0, 0, 11, 6,
+}}
+
+var sApproveTimeOff = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApproveTimeOff, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eApproveTimeOff})
+var sCancelTimeOff = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelTimeOff, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCancelTimeOff})
+var sCreateTimeOff = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTimeOff, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateTimeOff})
+var sGetTimeOff = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTimeOff, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eGetTimeOff})
+var sPutTimeOffBalance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutTimeOffBalance, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &ePutTimeOffBalance})
+var sRejectTimeOff = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectTimeOff, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eRejectTimeOff})
+var s_AmazonConnectScheduling = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonConnectScheduling, Type: smithy.ShapeTypeService, Ext: &e_AmazonConnectScheduling})
+var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
+var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
+var sActorInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActorInfo, Members: &mActorInfo, Type: smithy.ShapeTypeUnion, Ext: &eActorInfo})
+var sActorInfo_ConnectUserArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectUserArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eActorInfo_ConnectUserArn})
+var sActorInfo_AWSIdentityArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWSIdentityArn", ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &eActorInfo_AWSIdentityArn})
+var sApprovalType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApprovalType, Members: &mApprovalType, Type: smithy.ShapeTypeEnum, Ext: &eApprovalType})
+var sApprovalType_AWAIT_APPROVAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWAIT_APPROVAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalType_AWAIT_APPROVAL})
+var sApprovalType_AUTOMATIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTOMATIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApprovalType_AUTOMATIC})
+var s_ARN = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ARN, Type: smithy.ShapeTypeString, Ext: &e_ARN})
+var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
+var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
+var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
+var sConflictException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceId})
+var sConflictException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceType})
+var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Traits: &t8, Type: smithy.ShapeTypeString, Ext: &e_Description})
+var sDuration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &eDuration})
+var sDuration_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_DurationValue, Type: smithy.ShapeTypeInteger, Ext: &eDuration_Value})
+var sDuration_Unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Unit", ID: &iDurationUnit, Members: &mDurationUnit, Type: smithy.ShapeTypeEnum, Ext: &eDuration_Unit})
+var sDurationUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDurationUnit, Members: &mDurationUnit, Type: smithy.ShapeTypeEnum, Ext: &eDurationUnit})
+var sDurationUnit_MINUTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MINUTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDurationUnit_MINUTES})
+var sDurationUnit_HOURS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOURS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDurationUnit_HOURS})
+var sDurationUnit_DAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDurationUnit_DAYS})
+var s_DurationValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DurationValue, Type: smithy.ShapeTypeInteger, Ext: &e_DurationValue})
+var s_InstanceIdOrArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceIdOrArn, Type: smithy.ShapeTypeString, Ext: &e_InstanceIdOrArn})
+var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
+var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
+var sInternalServerException_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryAfterSeconds", ID: &pInteger, Traits: &t10, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_RetryAfterSeconds})
+var s_Message = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &e_Message})
+var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t11, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
+var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
+var sResourceNotFoundException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceId})
+var sResourceNotFoundException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceType})
+var sRuleFailureAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuleFailureAction, Members: &mRuleFailureAction, Type: smithy.ShapeTypeEnum, Ext: &eRuleFailureAction})
+var sRuleFailureAction_REJECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleFailureAction_REJECT})
+var sRuleFailureAction_OVERRIDE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OVERRIDE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuleFailureAction_OVERRIDE})
+var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t12, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
+var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
+var sServiceQuotaExceededException_QuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_QuotaCode})
+var sServiceQuotaExceededException_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ServiceCode})
+var sServiceQuotaExceededException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ResourceId})
+var sServiceQuotaExceededException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ResourceType})
+var s_ShiftActivityId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ShiftActivityId, Type: smithy.ShapeTypeString, Ext: &e_ShiftActivityId})
+var s_ShiftActivityIdOrArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ShiftActivityIdOrArn, Type: smithy.ShapeTypeString, Ext: &e_ShiftActivityIdOrArn})
+var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t13, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
+var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
+var sThrottlingException_QuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_QuotaCode})
+var sThrottlingException_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_ServiceCode})
+var sThrottlingException_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryAfterSeconds", ID: &pInteger, Traits: &t10, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_RetryAfterSeconds})
+var s_TimeOffId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeOffId, Type: smithy.ShapeTypeString, Ext: &e_TimeOffId})
+var sTimeOffStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeOffStatus, Members: &mTimeOffStatus, Type: smithy.ShapeTypeEnum, Ext: &eTimeOffStatus})
+var sTimeOffStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeOffStatus_PENDING})
+var sTimeOffStatus_APPROVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPROVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeOffStatus_APPROVED})
+var sTimeOffStatus_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeOffStatus_REJECTED})
+var sTimeOffStatus_CANCELLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeOffStatus_CANCELLED})
+var sTimeOffStatus_AWAITING_APPROVAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWAITING_APPROVAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeOffStatus_AWAITING_APPROVAL})
+var sTimeOffValidationCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeOffValidationCode, Members: &mTimeOffValidationCode, Type: smithy.ShapeTypeEnum, Ext: &eTimeOffValidationCode})
+var sTimeOffValidationCode_INSUFFICIENT_USER_TIME_OFF_BALANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSUFFICIENT_USER_TIME_OFF_BALANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeOffValidationCode_INSUFFICIENT_USER_TIME_OFF_BALANCE})
+var sTimeOffValidationCode_INSUFFICIENT_GROUP_TIME_OFF_ALLOWANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSUFFICIENT_GROUP_TIME_OFF_ALLOWANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeOffValidationCode_INSUFFICIENT_GROUP_TIME_OFF_ALLOWANCE})
+var sTimeOffValidationCode_INSUFFICIENT_STAFFING_GROUP_TIME_OFF_ALLOWANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSUFFICIENT_STAFFING_GROUP_TIME_OFF_ALLOWANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeOffValidationCode_INSUFFICIENT_STAFFING_GROUP_TIME_OFF_ALLOWANCE})
+var sTimeOffValidationCode_CONFLICTING_TIME_OFF_REQUEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONFLICTING_TIME_OFF_REQUEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeOffValidationCode_CONFLICTING_TIME_OFF_REQUEST})
+var sTimeOffValidationResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeOffValidationResult, Members: &mTimeOffValidationResult, Type: smithy.ShapeTypeStructure, Ext: &eTimeOffValidationResult})
+var sTimeOffValidationResult_Severity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Severity", ID: &iTimeOffValidationSeverity, Members: &mTimeOffValidationSeverity, Type: smithy.ShapeTypeEnum, Ext: &eTimeOffValidationResult_Severity})
+var sTimeOffValidationResult_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iTimeOffValidationCode, Members: &mTimeOffValidationCode, Type: smithy.ShapeTypeEnum, Ext: &eTimeOffValidationResult_Code})
+var s_TimeOffValidationResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TimeOffValidationResults, Members: &m_TimeOffValidationResults, Type: smithy.ShapeTypeList, Ext: &e_TimeOffValidationResults})
+var s_TimeOffValidationResults_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTimeOffValidationResult, Members: &mTimeOffValidationResult, Type: smithy.ShapeTypeStructure, Ext: &e_TimeOffValidationResults_member})
+var sTimeOffValidationSeverity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTimeOffValidationSeverity, Members: &mTimeOffValidationSeverity, Type: smithy.ShapeTypeEnum, Ext: &eTimeOffValidationSeverity})
+var sTimeOffValidationSeverity_WARNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WARNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeOffValidationSeverity_WARNING})
+var sTimeOffValidationSeverity_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTimeOffValidationSeverity_ERROR})
+var s_UserId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &e_UserId})
+var s_UserIdOrArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserIdOrArn, Type: smithy.ShapeTypeString, Ext: &e_UserIdOrArn})
+var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t14, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
+var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_Message, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
+var sValidationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_Reason})
+var sValidationException_FieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_FieldList})
+var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
+var sValidationExceptionField_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Name})
+var sValidationExceptionField_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Message})
+var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
+var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
+var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
+var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
+var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
+var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
+var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
+var sApproveTimeOffRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApproveTimeOffRequest, Members: &mApproveTimeOffRequest, Type: smithy.ShapeTypeStructure, Ext: &eApproveTimeOffRequest})
+var sApproveTimeOffRequest_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &i_InstanceIdOrArn, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eApproveTimeOffRequest_InstanceId})
+var sApproveTimeOffRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_UserIdOrArn, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eApproveTimeOffRequest_UserId})
+var sApproveTimeOffRequest_TimeOffId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeOffId", ID: &i_TimeOffId, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eApproveTimeOffRequest_TimeOffId})
+var sApproveTimeOffRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eApproveTimeOffRequest_Description})
+var sApproveTimeOffRequest_RuleFailureAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleFailureAction", ID: &iRuleFailureAction, Members: &mRuleFailureAction, Type: smithy.ShapeTypeEnum, Ext: &eApproveTimeOffRequest_RuleFailureAction})
+var sApproveTimeOffResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApproveTimeOffResponse, Type: smithy.ShapeTypeStructure, Ext: &eApproveTimeOffResponse})
+var sCancelTimeOffRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelTimeOffRequest, Members: &mCancelTimeOffRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelTimeOffRequest})
+var sCancelTimeOffRequest_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &i_InstanceIdOrArn, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eCancelTimeOffRequest_InstanceId})
+var sCancelTimeOffRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_UserIdOrArn, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eCancelTimeOffRequest_UserId})
+var sCancelTimeOffRequest_TimeOffId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeOffId", ID: &i_TimeOffId, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eCancelTimeOffRequest_TimeOffId})
+var sCancelTimeOffRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eCancelTimeOffRequest_Description})
+var sCancelTimeOffResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelTimeOffResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelTimeOffResponse})
+var sCreateTimeOffRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTimeOffRequest, Members: &mCreateTimeOffRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateTimeOffRequest})
+var sCreateTimeOffRequest_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &i_InstanceIdOrArn, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eCreateTimeOffRequest_InstanceId})
+var sCreateTimeOffRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_UserIdOrArn, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eCreateTimeOffRequest_UserId})
+var sCreateTimeOffRequest_ShiftActivityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShiftActivityId", ID: &i_ShiftActivityIdOrArn, Type: smithy.ShapeTypeString, Ext: &eCreateTimeOffRequest_ShiftActivityId})
+var sCreateTimeOffRequest_StartAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateTimeOffRequest_StartAt})
+var sCreateTimeOffRequest_EndAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateTimeOffRequest_EndAt})
+var sCreateTimeOffRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eCreateTimeOffRequest_Description})
+var sCreateTimeOffRequest_ApprovalType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApprovalType", ID: &iApprovalType, Members: &mApprovalType, Type: smithy.ShapeTypeEnum, Ext: &eCreateTimeOffRequest_ApprovalType})
+var sCreateTimeOffRequest_RuleFailureAction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuleFailureAction", ID: &iRuleFailureAction, Members: &mRuleFailureAction, Type: smithy.ShapeTypeEnum, Ext: &eCreateTimeOffRequest_RuleFailureAction})
+var sCreateTimeOffRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateTimeOffRequest_ClientToken})
+var sCreateTimeOffResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateTimeOffResponse, Members: &mCreateTimeOffResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateTimeOffResponse})
+var sCreateTimeOffResponse_TimeOffId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeOffId", ID: &i_TimeOffId, Type: smithy.ShapeTypeString, Ext: &eCreateTimeOffResponse_TimeOffId})
+var sGetTimeOffRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTimeOffRequest, Members: &mGetTimeOffRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetTimeOffRequest})
+var sGetTimeOffRequest_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &i_InstanceIdOrArn, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eGetTimeOffRequest_InstanceId})
+var sGetTimeOffRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_UserIdOrArn, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eGetTimeOffRequest_UserId})
+var sGetTimeOffRequest_TimeOffId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeOffId", ID: &i_TimeOffId, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eGetTimeOffRequest_TimeOffId})
+var sGetTimeOffResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetTimeOffResponse, Members: &mGetTimeOffResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetTimeOffResponse})
+var sGetTimeOffResponse_TimeOffId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeOffId", ID: &i_TimeOffId, Type: smithy.ShapeTypeString, Ext: &eGetTimeOffResponse_TimeOffId})
+var sGetTimeOffResponse_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &eGetTimeOffResponse_UserId})
+var sGetTimeOffResponse_ShiftActivityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShiftActivityId", ID: &i_ShiftActivityId, Type: smithy.ShapeTypeString, Ext: &eGetTimeOffResponse_ShiftActivityId})
+var sGetTimeOffResponse_StartAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTimeOffResponse_StartAt})
+var sGetTimeOffResponse_EndAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTimeOffResponse_EndAt})
+var sGetTimeOffResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iTimeOffStatus, Members: &mTimeOffStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetTimeOffResponse_Status})
+var sGetTimeOffResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eGetTimeOffResponse_Description})
+var sGetTimeOffResponse_ValidationResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidationResults", ID: &i_TimeOffValidationResults, Members: &m_TimeOffValidationResults, Type: smithy.ShapeTypeList, Ext: &eGetTimeOffResponse_ValidationResults})
+var sGetTimeOffResponse_CreatedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedBy", ID: &iActorInfo, Members: &mActorInfo, Type: smithy.ShapeTypeUnion, Ext: &eGetTimeOffResponse_CreatedBy})
+var sGetTimeOffResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTimeOffResponse_CreatedAt})
+var sGetTimeOffResponse_UpdatedBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedBy", ID: &iActorInfo, Members: &mActorInfo, Type: smithy.ShapeTypeUnion, Ext: &eGetTimeOffResponse_UpdatedBy})
+var sGetTimeOffResponse_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetTimeOffResponse_UpdatedAt})
+var sPutTimeOffBalanceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutTimeOffBalanceRequest, Members: &mPutTimeOffBalanceRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutTimeOffBalanceRequest})
+var sPutTimeOffBalanceRequest_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &i_InstanceIdOrArn, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &ePutTimeOffBalanceRequest_InstanceId})
+var sPutTimeOffBalanceRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_UserIdOrArn, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &ePutTimeOffBalanceRequest_UserId})
+var sPutTimeOffBalanceRequest_ShiftActivityId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ShiftActivityId", ID: &i_ShiftActivityIdOrArn, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &ePutTimeOffBalanceRequest_ShiftActivityId})
+var sPutTimeOffBalanceRequest_Balance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Balance", ID: &iDuration, Members: &mDuration, Type: smithy.ShapeTypeStructure, Ext: &ePutTimeOffBalanceRequest_Balance})
+var sPutTimeOffBalanceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutTimeOffBalanceResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutTimeOffBalanceResponse})
+var sRejectTimeOffRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectTimeOffRequest, Members: &mRejectTimeOffRequest, Type: smithy.ShapeTypeStructure, Ext: &eRejectTimeOffRequest})
+var sRejectTimeOffRequest_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceId", ID: &i_InstanceIdOrArn, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eRejectTimeOffRequest_InstanceId})
+var sRejectTimeOffRequest_UserId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UserId", ID: &i_UserIdOrArn, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eRejectTimeOffRequest_UserId})
+var sRejectTimeOffRequest_TimeOffId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeOffId", ID: &i_TimeOffId, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eRejectTimeOffRequest_TimeOffId})
+var sRejectTimeOffRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_Description, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eRejectTimeOffRequest_Description})
+var sRejectTimeOffResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRejectTimeOffResponse, Type: smithy.ShapeTypeStructure, Ext: &eRejectTimeOffResponse})
+
+var ApproveTimeOff = &sApproveTimeOff
+
+var CancelTimeOff = &sCancelTimeOff
+
+var CreateTimeOff = &sCreateTimeOff
+
+var GetTimeOff = &sGetTimeOff
+
+var PutTimeOffBalance = &sPutTimeOffBalance
+
+var RejectTimeOff = &sRejectTimeOff
+
+var _AmazonConnectScheduling = &s_AmazonConnectScheduling
+
+var AccessDeniedException = &sAccessDeniedException
+var AccessDeniedException_Message = &sAccessDeniedException_Message
+
+var ActorInfo = &sActorInfo
+var ActorInfo_ConnectUserArn = &sActorInfo_ConnectUserArn
+var ActorInfo_AWSIdentityArn = &sActorInfo_AWSIdentityArn
+
+var ApprovalType = &sApprovalType
+var ApprovalType_AWAIT_APPROVAL = &sApprovalType_AWAIT_APPROVAL
+var ApprovalType_AUTOMATIC = &sApprovalType_AUTOMATIC
+
+var _ARN = &s_ARN
+
+var _ClientToken = &s_ClientToken
+
+var ConflictException = &sConflictException
+var ConflictException_Message = &sConflictException_Message
+var ConflictException_ResourceId = &sConflictException_ResourceId
+var ConflictException_ResourceType = &sConflictException_ResourceType
+
+var _Description = &s_Description
+
+var Duration = &sDuration
+var Duration_Value = &sDuration_Value
+var Duration_Unit = &sDuration_Unit
+
+var DurationUnit = &sDurationUnit
+var DurationUnit_MINUTES = &sDurationUnit_MINUTES
+var DurationUnit_HOURS = &sDurationUnit_HOURS
+var DurationUnit_DAYS = &sDurationUnit_DAYS
+
+var _DurationValue = &s_DurationValue
+
+var _InstanceIdOrArn = &s_InstanceIdOrArn
+
+var InternalServerException = &sInternalServerException
+var InternalServerException_Message = &sInternalServerException_Message
+var InternalServerException_RetryAfterSeconds = &sInternalServerException_RetryAfterSeconds
+
+var _Message = &s_Message
+
+var ResourceNotFoundException = &sResourceNotFoundException
+var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
+var ResourceNotFoundException_ResourceId = &sResourceNotFoundException_ResourceId
+var ResourceNotFoundException_ResourceType = &sResourceNotFoundException_ResourceType
+
+var RuleFailureAction = &sRuleFailureAction
+var RuleFailureAction_REJECT = &sRuleFailureAction_REJECT
+var RuleFailureAction_OVERRIDE = &sRuleFailureAction_OVERRIDE
+
+var ServiceQuotaExceededException = &sServiceQuotaExceededException
+var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
+var ServiceQuotaExceededException_QuotaCode = &sServiceQuotaExceededException_QuotaCode
+var ServiceQuotaExceededException_ServiceCode = &sServiceQuotaExceededException_ServiceCode
+var ServiceQuotaExceededException_ResourceId = &sServiceQuotaExceededException_ResourceId
+var ServiceQuotaExceededException_ResourceType = &sServiceQuotaExceededException_ResourceType
+
+var _ShiftActivityId = &s_ShiftActivityId
+
+var _ShiftActivityIdOrArn = &s_ShiftActivityIdOrArn
+
+var ThrottlingException = &sThrottlingException
+var ThrottlingException_Message = &sThrottlingException_Message
+var ThrottlingException_QuotaCode = &sThrottlingException_QuotaCode
+var ThrottlingException_ServiceCode = &sThrottlingException_ServiceCode
+var ThrottlingException_RetryAfterSeconds = &sThrottlingException_RetryAfterSeconds
+
+var _TimeOffId = &s_TimeOffId
+
+var TimeOffStatus = &sTimeOffStatus
+var TimeOffStatus_PENDING = &sTimeOffStatus_PENDING
+var TimeOffStatus_APPROVED = &sTimeOffStatus_APPROVED
+var TimeOffStatus_REJECTED = &sTimeOffStatus_REJECTED
+var TimeOffStatus_CANCELLED = &sTimeOffStatus_CANCELLED
+var TimeOffStatus_AWAITING_APPROVAL = &sTimeOffStatus_AWAITING_APPROVAL
+
+var TimeOffValidationCode = &sTimeOffValidationCode
+var TimeOffValidationCode_INSUFFICIENT_USER_TIME_OFF_BALANCE = &sTimeOffValidationCode_INSUFFICIENT_USER_TIME_OFF_BALANCE
+var TimeOffValidationCode_INSUFFICIENT_GROUP_TIME_OFF_ALLOWANCE = &sTimeOffValidationCode_INSUFFICIENT_GROUP_TIME_OFF_ALLOWANCE
+var TimeOffValidationCode_INSUFFICIENT_STAFFING_GROUP_TIME_OFF_ALLOWANCE = &sTimeOffValidationCode_INSUFFICIENT_STAFFING_GROUP_TIME_OFF_ALLOWANCE
+var TimeOffValidationCode_CONFLICTING_TIME_OFF_REQUEST = &sTimeOffValidationCode_CONFLICTING_TIME_OFF_REQUEST
+
+var TimeOffValidationResult = &sTimeOffValidationResult
+var TimeOffValidationResult_Severity = &sTimeOffValidationResult_Severity
+var TimeOffValidationResult_Code = &sTimeOffValidationResult_Code
+
+var _TimeOffValidationResults = &s_TimeOffValidationResults
+var _TimeOffValidationResults_member = &s_TimeOffValidationResults_member
+
+var TimeOffValidationSeverity = &sTimeOffValidationSeverity
+var TimeOffValidationSeverity_WARNING = &sTimeOffValidationSeverity_WARNING
+var TimeOffValidationSeverity_ERROR = &sTimeOffValidationSeverity_ERROR
+
+var _UserId = &s_UserId
+
+var _UserIdOrArn = &s_UserIdOrArn
+
+var ValidationException = &sValidationException
+var ValidationException_Message = &sValidationException_Message
+var ValidationException_Reason = &sValidationException_Reason
+var ValidationException_FieldList = &sValidationException_FieldList
+
+var ValidationExceptionField = &sValidationExceptionField
+var ValidationExceptionField_Name = &sValidationExceptionField_Name
+var ValidationExceptionField_Message = &sValidationExceptionField_Message
+
+var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
+var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
+
+var ValidationExceptionReason = &sValidationExceptionReason
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
+var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
+var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
+
+var ApproveTimeOffRequest = &sApproveTimeOffRequest
+var ApproveTimeOffRequest_InstanceId = &sApproveTimeOffRequest_InstanceId
+var ApproveTimeOffRequest_UserId = &sApproveTimeOffRequest_UserId
+var ApproveTimeOffRequest_TimeOffId = &sApproveTimeOffRequest_TimeOffId
+var ApproveTimeOffRequest_Description = &sApproveTimeOffRequest_Description
+var ApproveTimeOffRequest_RuleFailureAction = &sApproveTimeOffRequest_RuleFailureAction
+
+var ApproveTimeOffResponse = &sApproveTimeOffResponse
+
+var CancelTimeOffRequest = &sCancelTimeOffRequest
+var CancelTimeOffRequest_InstanceId = &sCancelTimeOffRequest_InstanceId
+var CancelTimeOffRequest_UserId = &sCancelTimeOffRequest_UserId
+var CancelTimeOffRequest_TimeOffId = &sCancelTimeOffRequest_TimeOffId
+var CancelTimeOffRequest_Description = &sCancelTimeOffRequest_Description
+
+var CancelTimeOffResponse = &sCancelTimeOffResponse
+
+var CreateTimeOffRequest = &sCreateTimeOffRequest
+var CreateTimeOffRequest_InstanceId = &sCreateTimeOffRequest_InstanceId
+var CreateTimeOffRequest_UserId = &sCreateTimeOffRequest_UserId
+var CreateTimeOffRequest_ShiftActivityId = &sCreateTimeOffRequest_ShiftActivityId
+var CreateTimeOffRequest_StartAt = &sCreateTimeOffRequest_StartAt
+var CreateTimeOffRequest_EndAt = &sCreateTimeOffRequest_EndAt
+var CreateTimeOffRequest_Description = &sCreateTimeOffRequest_Description
+var CreateTimeOffRequest_ApprovalType = &sCreateTimeOffRequest_ApprovalType
+var CreateTimeOffRequest_RuleFailureAction = &sCreateTimeOffRequest_RuleFailureAction
+var CreateTimeOffRequest_ClientToken = &sCreateTimeOffRequest_ClientToken
+
+var CreateTimeOffResponse = &sCreateTimeOffResponse
+var CreateTimeOffResponse_TimeOffId = &sCreateTimeOffResponse_TimeOffId
+
+var GetTimeOffRequest = &sGetTimeOffRequest
+var GetTimeOffRequest_InstanceId = &sGetTimeOffRequest_InstanceId
+var GetTimeOffRequest_UserId = &sGetTimeOffRequest_UserId
+var GetTimeOffRequest_TimeOffId = &sGetTimeOffRequest_TimeOffId
+
+var GetTimeOffResponse = &sGetTimeOffResponse
+var GetTimeOffResponse_TimeOffId = &sGetTimeOffResponse_TimeOffId
+var GetTimeOffResponse_UserId = &sGetTimeOffResponse_UserId
+var GetTimeOffResponse_ShiftActivityId = &sGetTimeOffResponse_ShiftActivityId
+var GetTimeOffResponse_StartAt = &sGetTimeOffResponse_StartAt
+var GetTimeOffResponse_EndAt = &sGetTimeOffResponse_EndAt
+var GetTimeOffResponse_Status = &sGetTimeOffResponse_Status
+var GetTimeOffResponse_Description = &sGetTimeOffResponse_Description
+var GetTimeOffResponse_ValidationResults = &sGetTimeOffResponse_ValidationResults
+var GetTimeOffResponse_CreatedBy = &sGetTimeOffResponse_CreatedBy
+var GetTimeOffResponse_CreatedAt = &sGetTimeOffResponse_CreatedAt
+var GetTimeOffResponse_UpdatedBy = &sGetTimeOffResponse_UpdatedBy
+var GetTimeOffResponse_UpdatedAt = &sGetTimeOffResponse_UpdatedAt
+
+var PutTimeOffBalanceRequest = &sPutTimeOffBalanceRequest
+var PutTimeOffBalanceRequest_InstanceId = &sPutTimeOffBalanceRequest_InstanceId
+var PutTimeOffBalanceRequest_UserId = &sPutTimeOffBalanceRequest_UserId
+var PutTimeOffBalanceRequest_ShiftActivityId = &sPutTimeOffBalanceRequest_ShiftActivityId
+var PutTimeOffBalanceRequest_Balance = &sPutTimeOffBalanceRequest_Balance
+
+var PutTimeOffBalanceResponse = &sPutTimeOffBalanceResponse
+
+var RejectTimeOffRequest = &sRejectTimeOffRequest
+var RejectTimeOffRequest_InstanceId = &sRejectTimeOffRequest_InstanceId
+var RejectTimeOffRequest_UserId = &sRejectTimeOffRequest_UserId
+var RejectTimeOffRequest_TimeOffId = &sRejectTimeOffRequest_TimeOffId
+var RejectTimeOffRequest_Description = &sRejectTimeOffRequest_Description
+
+var RejectTimeOffResponse = &sRejectTimeOffResponse
+
+var AmazonConnectScheduling = &smithy.ServiceSchema{Schema: &s_AmazonConnectScheduling, Version: "2026-07-16"}

@@ -4,2510 +4,2436 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "CreateMonitor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+var (
+	eCreateMonitor                                                          smithy.SchemaExtensions
+	eCreatePerformanceMonitor                                               smithy.SchemaExtensions
+	eCreateScope                                                            smithy.SchemaExtensions
+	eDeleteMonitor                                                          smithy.SchemaExtensions
+	eDeletePerformanceMonitor                                               smithy.SchemaExtensions
+	eDeleteScope                                                            smithy.SchemaExtensions
+	eGetMonitor                                                             smithy.SchemaExtensions
+	eGetMonitorScopeSuggestions                                             smithy.SchemaExtensions
+	eGetPerformanceMonitor                                                  smithy.SchemaExtensions
+	eGetQueryResultsMonitorTopContributors                                  smithy.SchemaExtensions
+	eGetQueryResultsPerformanceMonitor                                      smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributors                         smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsData                     smithy.SchemaExtensions
+	eGetQueryStatusMonitorTopContributors                                   smithy.SchemaExtensions
+	eGetQueryStatusPerformanceMonitor                                       smithy.SchemaExtensions
+	eGetQueryStatusWorkloadInsightsTopContributors                          smithy.SchemaExtensions
+	eGetQueryStatusWorkloadInsightsTopContributorsData                      smithy.SchemaExtensions
+	eGetScope                                                               smithy.SchemaExtensions
+	eListMonitors                                                           smithy.SchemaExtensions
+	eListPerformanceMonitors                                                smithy.SchemaExtensions
+	eListScopes                                                             smithy.SchemaExtensions
+	eListTagsForResource                                                    smithy.SchemaExtensions
+	eStartQueryMonitorTopContributors                                       smithy.SchemaExtensions
+	eStartQueryPerformanceMonitor                                           smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributors                              smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsData                          smithy.SchemaExtensions
+	eStopQueryMonitorTopContributors                                        smithy.SchemaExtensions
+	eStopQueryPerformanceMonitor                                            smithy.SchemaExtensions
+	eStopQueryWorkloadInsightsTopContributors                               smithy.SchemaExtensions
+	eStopQueryWorkloadInsightsTopContributorsData                           smithy.SchemaExtensions
+	eTagResource                                                            smithy.SchemaExtensions
+	eUntagResource                                                          smithy.SchemaExtensions
+	eUpdateMonitor                                                          smithy.SchemaExtensions
+	eUpdatePerformanceMonitor                                               smithy.SchemaExtensions
+	eUpdateScope                                                            smithy.SchemaExtensions
+	e_NetworkFlowMonitor                                                    smithy.SchemaExtensions
+	eAccessDeniedException                                                  smithy.SchemaExtensions
+	eAccessDeniedException_message                                          smithy.SchemaExtensions
+	e_AccountId                                                             smithy.SchemaExtensions
+	eAccountToAdd                                                           smithy.SchemaExtensions
+	eAccountToAdd_accountId                                                 smithy.SchemaExtensions
+	eAccountToAdd_region                                                    smithy.SchemaExtensions
+	eAccountToAdd_membership                                                smithy.SchemaExtensions
+	e_AccountToAddList                                                      smithy.SchemaExtensions
+	e_AccountToAddList_member                                               smithy.SchemaExtensions
+	eAdditionalFlowInfo                                                     smithy.SchemaExtensions
+	eAdditionalFlowInfo_network                                             smithy.SchemaExtensions
+	eAdditionalFlowInfo_clientLocation                                      smithy.SchemaExtensions
+	e_Arn                                                                   smithy.SchemaExtensions
+	e_AvailabilityZone                                                      smithy.SchemaExtensions
+	e_AwsRegion                                                             smithy.SchemaExtensions
+	eClientLocation                                                         smithy.SchemaExtensions
+	eClientLocation_city                                                    smithy.SchemaExtensions
+	eClientLocation_subdivision                                             smithy.SchemaExtensions
+	eClientLocation_country                                                 smithy.SchemaExtensions
+	e_Component                                                             smithy.SchemaExtensions
+	e_ComponentType                                                         smithy.SchemaExtensions
+	eConflictException                                                      smithy.SchemaExtensions
+	eConflictException_message                                              smithy.SchemaExtensions
+	eDestinationCategory                                                    smithy.SchemaExtensions
+	eDestinationCategory_INTRA_AZ                                           smithy.SchemaExtensions
+	eDestinationCategory_INTER_AZ                                           smithy.SchemaExtensions
+	eDestinationCategory_INTER_VPC                                          smithy.SchemaExtensions
+	eDestinationCategory_UNCLASSIFIED                                       smithy.SchemaExtensions
+	eDestinationCategory_AMAZON_S3                                          smithy.SchemaExtensions
+	eDestinationCategory_AMAZON_DYNAMODB                                    smithy.SchemaExtensions
+	eDestinationCategory_INTER_REGION                                       smithy.SchemaExtensions
+	eDestinationCategory_INTERNET                                           smithy.SchemaExtensions
+	eDestinationCategory_AWS_SERVICE                                        smithy.SchemaExtensions
+	eDestinationCategory_LOCAL_ZONE                                         smithy.SchemaExtensions
+	eDestinationCategory_TRANSIT_GATEWAY                                    smithy.SchemaExtensions
+	eFilterOperator                                                         smithy.SchemaExtensions
+	eFilterOperator_EQUALS                                                  smithy.SchemaExtensions
+	eFilterOperator_NOT_EQUALS                                              smithy.SchemaExtensions
+	eFilterOperator_IN                                                      smithy.SchemaExtensions
+	eFilterOperator_CONTAINS                                                smithy.SchemaExtensions
+	eFilterParameter                                                        smithy.SchemaExtensions
+	eFilterParameter_field                                                  smithy.SchemaExtensions
+	eFilterParameter_operator                                               smithy.SchemaExtensions
+	eFilterParameter_values                                                 smithy.SchemaExtensions
+	e_FilterParameters                                                      smithy.SchemaExtensions
+	e_FilterParameters_member                                               smithy.SchemaExtensions
+	e_FilterValues                                                          smithy.SchemaExtensions
+	e_FilterValues_member                                                   smithy.SchemaExtensions
+	e_InstanceArn                                                           smithy.SchemaExtensions
+	e_InstanceId                                                            smithy.SchemaExtensions
+	eInternalServerException                                                smithy.SchemaExtensions
+	eInternalServerException_message                                        smithy.SchemaExtensions
+	e_Iso8601Timestamp                                                      smithy.SchemaExtensions
+	eKubernetesMetadata                                                     smithy.SchemaExtensions
+	eKubernetesMetadata_localServiceName                                    smithy.SchemaExtensions
+	eKubernetesMetadata_localPodName                                        smithy.SchemaExtensions
+	eKubernetesMetadata_localPodNamespace                                   smithy.SchemaExtensions
+	eKubernetesMetadata_remoteServiceName                                   smithy.SchemaExtensions
+	eKubernetesMetadata_remotePodName                                       smithy.SchemaExtensions
+	eKubernetesMetadata_remotePodNamespace                                  smithy.SchemaExtensions
+	e_Limit                                                                 smithy.SchemaExtensions
+	e_MaxResults                                                            smithy.SchemaExtensions
+	eMetricUnit                                                             smithy.SchemaExtensions
+	eMetricUnit_SECONDS                                                     smithy.SchemaExtensions
+	eMetricUnit_MICROSECONDS                                                smithy.SchemaExtensions
+	eMetricUnit_MILLISECONDS                                                smithy.SchemaExtensions
+	eMetricUnit_BYTES                                                       smithy.SchemaExtensions
+	eMetricUnit_KILOBYTES                                                   smithy.SchemaExtensions
+	eMetricUnit_MEGABYTES                                                   smithy.SchemaExtensions
+	eMetricUnit_GIGABYTES                                                   smithy.SchemaExtensions
+	eMetricUnit_TERABYTES                                                   smithy.SchemaExtensions
+	eMetricUnit_BITS                                                        smithy.SchemaExtensions
+	eMetricUnit_KILOBITS                                                    smithy.SchemaExtensions
+	eMetricUnit_MEGABITS                                                    smithy.SchemaExtensions
+	eMetricUnit_GIGABITS                                                    smithy.SchemaExtensions
+	eMetricUnit_TERABITS                                                    smithy.SchemaExtensions
+	eMetricUnit_PERCENT                                                     smithy.SchemaExtensions
+	eMetricUnit_COUNT                                                       smithy.SchemaExtensions
+	eMetricUnit_BYTES_PER_SECOND                                            smithy.SchemaExtensions
+	eMetricUnit_KILOBYTES_PER_SECOND                                        smithy.SchemaExtensions
+	eMetricUnit_MEGABYTES_PER_SECOND                                        smithy.SchemaExtensions
+	eMetricUnit_GIGABYTES_PER_SECOND                                        smithy.SchemaExtensions
+	eMetricUnit_TERABYTES_PER_SECOND                                        smithy.SchemaExtensions
+	eMetricUnit_BITS_PER_SECOND                                             smithy.SchemaExtensions
+	eMetricUnit_KILOBITS_PER_SECOND                                         smithy.SchemaExtensions
+	eMetricUnit_MEGABITS_PER_SECOND                                         smithy.SchemaExtensions
+	eMetricUnit_GIGABITS_PER_SECOND                                         smithy.SchemaExtensions
+	eMetricUnit_TERABITS_PER_SECOND                                         smithy.SchemaExtensions
+	eMetricUnit_COUNT_PER_SECOND                                            smithy.SchemaExtensions
+	eMetricUnit_NONE                                                        smithy.SchemaExtensions
+	e_MonitorArn                                                            smithy.SchemaExtensions
+	e_MonitorList                                                           smithy.SchemaExtensions
+	e_MonitorList_member                                                    smithy.SchemaExtensions
+	eMonitorLocalResource                                                   smithy.SchemaExtensions
+	eMonitorLocalResource_type                                              smithy.SchemaExtensions
+	eMonitorLocalResource_identifier                                        smithy.SchemaExtensions
+	e_MonitorLocalResources                                                 smithy.SchemaExtensions
+	e_MonitorLocalResources_member                                          smithy.SchemaExtensions
+	eMonitorLocalResourceType                                               smithy.SchemaExtensions
+	eMonitorLocalResourceType_AWS_VPC                                       smithy.SchemaExtensions
+	eMonitorLocalResourceType_AWS_AZ                                        smithy.SchemaExtensions
+	eMonitorLocalResourceType_AWS_SUBNET                                    smithy.SchemaExtensions
+	eMonitorLocalResourceType_AWS_REGION                                    smithy.SchemaExtensions
+	eMonitorLocalResourceType_EKS_CLUSTER                                   smithy.SchemaExtensions
+	eMonitorMetric                                                          smithy.SchemaExtensions
+	eMonitorMetric_ROUND_TRIP_TIME                                          smithy.SchemaExtensions
+	eMonitorMetric_TIMEOUTS                                                 smithy.SchemaExtensions
+	eMonitorMetric_RETRANSMISSIONS                                          smithy.SchemaExtensions
+	eMonitorMetric_DATA_TRANSFERRED                                         smithy.SchemaExtensions
+	eMonitorRemoteResource                                                  smithy.SchemaExtensions
+	eMonitorRemoteResource_type                                             smithy.SchemaExtensions
+	eMonitorRemoteResource_identifier                                       smithy.SchemaExtensions
+	e_MonitorRemoteResources                                                smithy.SchemaExtensions
+	e_MonitorRemoteResources_member                                         smithy.SchemaExtensions
+	eMonitorRemoteResourceType                                              smithy.SchemaExtensions
+	eMonitorRemoteResourceType_AWS_VPC                                      smithy.SchemaExtensions
+	eMonitorRemoteResourceType_AWS_AZ                                       smithy.SchemaExtensions
+	eMonitorRemoteResourceType_AWS_SUBNET                                   smithy.SchemaExtensions
+	eMonitorRemoteResourceType_AWS_SERVICE                                  smithy.SchemaExtensions
+	eMonitorRemoteResourceType_AWS_REGION                                   smithy.SchemaExtensions
+	eMonitorStatus                                                          smithy.SchemaExtensions
+	eMonitorStatus_PENDING                                                  smithy.SchemaExtensions
+	eMonitorStatus_ACTIVE                                                   smithy.SchemaExtensions
+	eMonitorStatus_INACTIVE                                                 smithy.SchemaExtensions
+	eMonitorStatus_ERROR                                                    smithy.SchemaExtensions
+	eMonitorStatus_DELETING                                                 smithy.SchemaExtensions
+	eMonitorSummary                                                         smithy.SchemaExtensions
+	eMonitorSummary_monitorArn                                              smithy.SchemaExtensions
+	eMonitorSummary_monitorName                                             smithy.SchemaExtensions
+	eMonitorSummary_monitorStatus                                           smithy.SchemaExtensions
+	eMonitorTopContributorsRow                                              smithy.SchemaExtensions
+	eMonitorTopContributorsRow_localIp                                      smithy.SchemaExtensions
+	eMonitorTopContributorsRow_snatIp                                       smithy.SchemaExtensions
+	eMonitorTopContributorsRow_localInstanceId                              smithy.SchemaExtensions
+	eMonitorTopContributorsRow_localVpcId                                   smithy.SchemaExtensions
+	eMonitorTopContributorsRow_localRegion                                  smithy.SchemaExtensions
+	eMonitorTopContributorsRow_localAz                                      smithy.SchemaExtensions
+	eMonitorTopContributorsRow_localSubnetId                                smithy.SchemaExtensions
+	eMonitorTopContributorsRow_targetPort                                   smithy.SchemaExtensions
+	eMonitorTopContributorsRow_destinationCategory                          smithy.SchemaExtensions
+	eMonitorTopContributorsRow_remoteVpcId                                  smithy.SchemaExtensions
+	eMonitorTopContributorsRow_remoteRegion                                 smithy.SchemaExtensions
+	eMonitorTopContributorsRow_remoteAz                                     smithy.SchemaExtensions
+	eMonitorTopContributorsRow_remoteSubnetId                               smithy.SchemaExtensions
+	eMonitorTopContributorsRow_remoteInstanceId                             smithy.SchemaExtensions
+	eMonitorTopContributorsRow_remoteIp                                     smithy.SchemaExtensions
+	eMonitorTopContributorsRow_dnatIp                                       smithy.SchemaExtensions
+	eMonitorTopContributorsRow_value                                        smithy.SchemaExtensions
+	eMonitorTopContributorsRow_traversedConstructs                          smithy.SchemaExtensions
+	eMonitorTopContributorsRow_kubernetesMetadata                           smithy.SchemaExtensions
+	eMonitorTopContributorsRow_localInstanceArn                             smithy.SchemaExtensions
+	eMonitorTopContributorsRow_localSubnetArn                               smithy.SchemaExtensions
+	eMonitorTopContributorsRow_localVpcArn                                  smithy.SchemaExtensions
+	eMonitorTopContributorsRow_remoteInstanceArn                            smithy.SchemaExtensions
+	eMonitorTopContributorsRow_remoteSubnetArn                              smithy.SchemaExtensions
+	eMonitorTopContributorsRow_remoteVpcArn                                 smithy.SchemaExtensions
+	eMonitorTopContributorsRow_additionalFlowInfo                           smithy.SchemaExtensions
+	e_MonitorTopContributorsRowList                                         smithy.SchemaExtensions
+	e_MonitorTopContributorsRowList_member                                  smithy.SchemaExtensions
+	eNetwork                                                                smithy.SchemaExtensions
+	eNetwork_asName                                                         smithy.SchemaExtensions
+	eNetwork_asNumber                                                       smithy.SchemaExtensions
+	eOrgMembershipStatus                                                    smithy.SchemaExtensions
+	eOrgMembershipStatus_IN_ORG                                             smithy.SchemaExtensions
+	eOrgMembershipStatus_NOT_IN_ORG                                         smithy.SchemaExtensions
+	eOrgMembershipStatus_UNKNOWN                                            smithy.SchemaExtensions
+	ePerformanceMonitorQueryType                                            smithy.SchemaExtensions
+	ePerformanceMonitorQueryType_TOP_PATHS                                  smithy.SchemaExtensions
+	ePerformanceMonitorSummary                                              smithy.SchemaExtensions
+	ePerformanceMonitorSummary_monitorArn                                   smithy.SchemaExtensions
+	ePerformanceMonitorSummary_monitorName                                  smithy.SchemaExtensions
+	ePerformanceMonitorSummary_monitorStatus                                smithy.SchemaExtensions
+	ePerformanceMonitorSummary_monitorType                                  smithy.SchemaExtensions
+	ePerformanceMonitorSummary_targets                                      smithy.SchemaExtensions
+	e_PerformanceMonitorSummaryList                                         smithy.SchemaExtensions
+	e_PerformanceMonitorSummaryList_member                                  smithy.SchemaExtensions
+	ePerformanceMonitorTarget                                               smithy.SchemaExtensions
+	ePerformanceMonitorTarget_type                                          smithy.SchemaExtensions
+	ePerformanceMonitorTarget_identifier                                    smithy.SchemaExtensions
+	e_PerformanceMonitorTargets                                             smithy.SchemaExtensions
+	e_PerformanceMonitorTargets_member                                      smithy.SchemaExtensions
+	ePerformanceMonitorTargetType                                           smithy.SchemaExtensions
+	ePerformanceMonitorTargetType_AWS_VPC                                   smithy.SchemaExtensions
+	ePerformanceMonitorType                                                 smithy.SchemaExtensions
+	ePerformanceMonitorType_VPC                                             smithy.SchemaExtensions
+	e_QueryData                                                             smithy.SchemaExtensions
+	e_QueryData_member                                                      smithy.SchemaExtensions
+	eQueryField                                                             smithy.SchemaExtensions
+	eQueryField_name                                                        smithy.SchemaExtensions
+	eQueryField_type                                                        smithy.SchemaExtensions
+	e_QueryFields                                                           smithy.SchemaExtensions
+	e_QueryFields_member                                                    smithy.SchemaExtensions
+	e_QueryLimit                                                            smithy.SchemaExtensions
+	e_QueryMaxResults                                                       smithy.SchemaExtensions
+	e_QueryRow                                                              smithy.SchemaExtensions
+	e_QueryRow_member                                                       smithy.SchemaExtensions
+	eQueryStatus                                                            smithy.SchemaExtensions
+	eQueryStatus_QUEUED                                                     smithy.SchemaExtensions
+	eQueryStatus_RUNNING                                                    smithy.SchemaExtensions
+	eQueryStatus_SUCCEEDED                                                  smithy.SchemaExtensions
+	eQueryStatus_FAILED                                                     smithy.SchemaExtensions
+	eQueryStatus_CANCELED                                                   smithy.SchemaExtensions
+	e_ResourceName                                                          smithy.SchemaExtensions
+	eResourceNotFoundException                                              smithy.SchemaExtensions
+	eResourceNotFoundException_message                                      smithy.SchemaExtensions
+	eScopeCoverageStatus                                                    smithy.SchemaExtensions
+	eScopeCoverageStatus_COMPLETE                                           smithy.SchemaExtensions
+	eScopeCoverageStatus_INCOMPLETE                                         smithy.SchemaExtensions
+	eScopeCoverageStatus_PENDING                                            smithy.SchemaExtensions
+	eScopeCoverageStatus_STALE                                              smithy.SchemaExtensions
+	e_ScopeId                                                               smithy.SchemaExtensions
+	eScopeStatus                                                            smithy.SchemaExtensions
+	eScopeStatus_SUCCEEDED                                                  smithy.SchemaExtensions
+	eScopeStatus_IN_PROGRESS                                                smithy.SchemaExtensions
+	eScopeStatus_FAILED                                                     smithy.SchemaExtensions
+	eScopeStatus_DEACTIVATING                                               smithy.SchemaExtensions
+	eScopeStatus_DEACTIVATED                                                smithy.SchemaExtensions
+	eScopeSummary                                                           smithy.SchemaExtensions
+	eScopeSummary_scopeId                                                   smithy.SchemaExtensions
+	eScopeSummary_status                                                    smithy.SchemaExtensions
+	eScopeSummary_scopeArn                                                  smithy.SchemaExtensions
+	e_ScopeSummaryList                                                      smithy.SchemaExtensions
+	e_ScopeSummaryList_member                                               smithy.SchemaExtensions
+	eServiceQuotaExceededException                                          smithy.SchemaExtensions
+	eServiceQuotaExceededException_message                                  smithy.SchemaExtensions
+	e_SubnetArn                                                             smithy.SchemaExtensions
+	e_SubnetId                                                              smithy.SchemaExtensions
+	e_TagKey                                                                smithy.SchemaExtensions
+	e_TagKeyList                                                            smithy.SchemaExtensions
+	e_TagKeyList_member                                                     smithy.SchemaExtensions
+	e_TagMap                                                                smithy.SchemaExtensions
+	e_TagMap_key                                                            smithy.SchemaExtensions
+	e_TagMap_value                                                          smithy.SchemaExtensions
+	e_TagValue                                                              smithy.SchemaExtensions
+	eTargetId                                                               smithy.SchemaExtensions
+	eTargetId_accountId                                                     smithy.SchemaExtensions
+	eTargetIdentifier                                                       smithy.SchemaExtensions
+	eTargetIdentifier_targetId                                              smithy.SchemaExtensions
+	eTargetIdentifier_targetType                                            smithy.SchemaExtensions
+	eTargetResource                                                         smithy.SchemaExtensions
+	eTargetResource_targetIdentifier                                        smithy.SchemaExtensions
+	eTargetResource_region                                                  smithy.SchemaExtensions
+	e_TargetResourceList                                                    smithy.SchemaExtensions
+	e_TargetResourceList_member                                             smithy.SchemaExtensions
+	eTargetType                                                             smithy.SchemaExtensions
+	eTargetType_ACCOUNT                                                     smithy.SchemaExtensions
+	eThrottlingException                                                    smithy.SchemaExtensions
+	eThrottlingException_message                                            smithy.SchemaExtensions
+	eTraversedComponent                                                     smithy.SchemaExtensions
+	eTraversedComponent_componentId                                         smithy.SchemaExtensions
+	eTraversedComponent_componentType                                       smithy.SchemaExtensions
+	eTraversedComponent_componentArn                                        smithy.SchemaExtensions
+	eTraversedComponent_serviceName                                         smithy.SchemaExtensions
+	e_TraversedConstructsList                                               smithy.SchemaExtensions
+	e_TraversedConstructsList_member                                        smithy.SchemaExtensions
+	e_UuidString                                                            smithy.SchemaExtensions
+	eValidationException                                                    smithy.SchemaExtensions
+	eValidationException_message                                            smithy.SchemaExtensions
+	e_VpcArn                                                                smithy.SchemaExtensions
+	e_VpcId                                                                 smithy.SchemaExtensions
+	eWorkloadInsightsMetric                                                 smithy.SchemaExtensions
+	eWorkloadInsightsMetric_TIMEOUTS                                        smithy.SchemaExtensions
+	eWorkloadInsightsMetric_RETRANSMISSIONS                                 smithy.SchemaExtensions
+	eWorkloadInsightsMetric_DATA_TRANSFERRED                                smithy.SchemaExtensions
+	eWorkloadInsightsTopContributorsDataPoint                               smithy.SchemaExtensions
+	eWorkloadInsightsTopContributorsDataPoint_timestamps                    smithy.SchemaExtensions
+	eWorkloadInsightsTopContributorsDataPoint_values                        smithy.SchemaExtensions
+	eWorkloadInsightsTopContributorsDataPoint_label                         smithy.SchemaExtensions
+	e_WorkloadInsightsTopContributorsDataPoints                             smithy.SchemaExtensions
+	e_WorkloadInsightsTopContributorsDataPoints_member                      smithy.SchemaExtensions
+	eWorkloadInsightsTopContributorsRow                                     smithy.SchemaExtensions
+	eWorkloadInsightsTopContributorsRow_accountId                           smithy.SchemaExtensions
+	eWorkloadInsightsTopContributorsRow_localSubnetId                       smithy.SchemaExtensions
+	eWorkloadInsightsTopContributorsRow_localAz                             smithy.SchemaExtensions
+	eWorkloadInsightsTopContributorsRow_localVpcId                          smithy.SchemaExtensions
+	eWorkloadInsightsTopContributorsRow_localRegion                         smithy.SchemaExtensions
+	eWorkloadInsightsTopContributorsRow_remoteIdentifier                    smithy.SchemaExtensions
+	eWorkloadInsightsTopContributorsRow_value                               smithy.SchemaExtensions
+	eWorkloadInsightsTopContributorsRow_localSubnetArn                      smithy.SchemaExtensions
+	eWorkloadInsightsTopContributorsRow_localVpcArn                         smithy.SchemaExtensions
+	e_WorkloadInsightsTopContributorsRowList                                smithy.SchemaExtensions
+	e_WorkloadInsightsTopContributorsRowList_member                         smithy.SchemaExtensions
+	e_WorkloadInsightsTopContributorsTimestampsList                         smithy.SchemaExtensions
+	e_WorkloadInsightsTopContributorsTimestampsList_member                  smithy.SchemaExtensions
+	e_WorkloadInsightsTopContributorsValuesList                             smithy.SchemaExtensions
+	e_WorkloadInsightsTopContributorsValuesList_member                      smithy.SchemaExtensions
+	eCreateMonitorInput                                                     smithy.SchemaExtensions
+	eCreateMonitorInput_monitorName                                         smithy.SchemaExtensions
+	eCreateMonitorInput_localResources                                      smithy.SchemaExtensions
+	eCreateMonitorInput_remoteResources                                     smithy.SchemaExtensions
+	eCreateMonitorInput_scopeArn                                            smithy.SchemaExtensions
+	eCreateMonitorInput_clientToken                                         smithy.SchemaExtensions
+	eCreateMonitorInput_tags                                                smithy.SchemaExtensions
+	eCreateMonitorOutput                                                    smithy.SchemaExtensions
+	eCreateMonitorOutput_monitorArn                                         smithy.SchemaExtensions
+	eCreateMonitorOutput_monitorName                                        smithy.SchemaExtensions
+	eCreateMonitorOutput_monitorStatus                                      smithy.SchemaExtensions
+	eCreateMonitorOutput_localResources                                     smithy.SchemaExtensions
+	eCreateMonitorOutput_remoteResources                                    smithy.SchemaExtensions
+	eCreateMonitorOutput_createdAt                                          smithy.SchemaExtensions
+	eCreateMonitorOutput_modifiedAt                                         smithy.SchemaExtensions
+	eCreateMonitorOutput_tags                                               smithy.SchemaExtensions
+	eCreatePerformanceMonitorInput                                          smithy.SchemaExtensions
+	eCreatePerformanceMonitorInput_monitorName                              smithy.SchemaExtensions
+	eCreatePerformanceMonitorInput_scopeArn                                 smithy.SchemaExtensions
+	eCreatePerformanceMonitorInput_targets                                  smithy.SchemaExtensions
+	eCreatePerformanceMonitorInput_clientToken                              smithy.SchemaExtensions
+	eCreatePerformanceMonitorInput_tags                                     smithy.SchemaExtensions
+	eCreatePerformanceMonitorOutput                                         smithy.SchemaExtensions
+	eCreatePerformanceMonitorOutput_monitorArn                              smithy.SchemaExtensions
+	eCreatePerformanceMonitorOutput_monitorName                             smithy.SchemaExtensions
+	eCreatePerformanceMonitorOutput_monitorStatus                           smithy.SchemaExtensions
+	eCreatePerformanceMonitorOutput_monitorType                             smithy.SchemaExtensions
+	eCreatePerformanceMonitorOutput_targets                                 smithy.SchemaExtensions
+	eCreatePerformanceMonitorOutput_createdAt                               smithy.SchemaExtensions
+	eCreatePerformanceMonitorOutput_modifiedAt                              smithy.SchemaExtensions
+	eCreatePerformanceMonitorOutput_tags                                    smithy.SchemaExtensions
+	eCreateScopeInput                                                       smithy.SchemaExtensions
+	eCreateScopeInput_targets                                               smithy.SchemaExtensions
+	eCreateScopeInput_clientToken                                           smithy.SchemaExtensions
+	eCreateScopeInput_tags                                                  smithy.SchemaExtensions
+	eCreateScopeOutput                                                      smithy.SchemaExtensions
+	eCreateScopeOutput_scopeId                                              smithy.SchemaExtensions
+	eCreateScopeOutput_status                                               smithy.SchemaExtensions
+	eCreateScopeOutput_scopeArn                                             smithy.SchemaExtensions
+	eCreateScopeOutput_tags                                                 smithy.SchemaExtensions
+	eDeleteMonitorInput                                                     smithy.SchemaExtensions
+	eDeleteMonitorInput_monitorName                                         smithy.SchemaExtensions
+	eDeleteMonitorOutput                                                    smithy.SchemaExtensions
+	eDeletePerformanceMonitorInput                                          smithy.SchemaExtensions
+	eDeletePerformanceMonitorInput_monitorName                              smithy.SchemaExtensions
+	eDeletePerformanceMonitorOutput                                         smithy.SchemaExtensions
+	eDeleteScopeInput                                                       smithy.SchemaExtensions
+	eDeleteScopeInput_scopeId                                               smithy.SchemaExtensions
+	eDeleteScopeOutput                                                      smithy.SchemaExtensions
+	eGetMonitorInput                                                        smithy.SchemaExtensions
+	eGetMonitorInput_monitorName                                            smithy.SchemaExtensions
+	eGetMonitorOutput                                                       smithy.SchemaExtensions
+	eGetMonitorOutput_monitorArn                                            smithy.SchemaExtensions
+	eGetMonitorOutput_monitorName                                           smithy.SchemaExtensions
+	eGetMonitorOutput_monitorStatus                                         smithy.SchemaExtensions
+	eGetMonitorOutput_localResources                                        smithy.SchemaExtensions
+	eGetMonitorOutput_remoteResources                                       smithy.SchemaExtensions
+	eGetMonitorOutput_createdAt                                             smithy.SchemaExtensions
+	eGetMonitorOutput_modifiedAt                                            smithy.SchemaExtensions
+	eGetMonitorOutput_tags                                                  smithy.SchemaExtensions
+	eGetMonitorScopeSuggestionsInput                                        smithy.SchemaExtensions
+	eGetMonitorScopeSuggestionsInput_monitorArn                             smithy.SchemaExtensions
+	eGetMonitorScopeSuggestionsInput_maxResults                             smithy.SchemaExtensions
+	eGetMonitorScopeSuggestionsInput_nextToken                              smithy.SchemaExtensions
+	eGetMonitorScopeSuggestionsOutput                                       smithy.SchemaExtensions
+	eGetMonitorScopeSuggestionsOutput_status                                smithy.SchemaExtensions
+	eGetMonitorScopeSuggestionsOutput_accountsToAdd                         smithy.SchemaExtensions
+	eGetMonitorScopeSuggestionsOutput_nextToken                             smithy.SchemaExtensions
+	eGetMonitorScopeSuggestionsOutput_updatedAt                             smithy.SchemaExtensions
+	eGetPerformanceMonitorInput                                             smithy.SchemaExtensions
+	eGetPerformanceMonitorInput_monitorName                                 smithy.SchemaExtensions
+	eGetPerformanceMonitorOutput                                            smithy.SchemaExtensions
+	eGetPerformanceMonitorOutput_monitorArn                                 smithy.SchemaExtensions
+	eGetPerformanceMonitorOutput_monitorName                                smithy.SchemaExtensions
+	eGetPerformanceMonitorOutput_monitorStatus                              smithy.SchemaExtensions
+	eGetPerformanceMonitorOutput_monitorType                                smithy.SchemaExtensions
+	eGetPerformanceMonitorOutput_targets                                    smithy.SchemaExtensions
+	eGetPerformanceMonitorOutput_createdAt                                  smithy.SchemaExtensions
+	eGetPerformanceMonitorOutput_modifiedAt                                 smithy.SchemaExtensions
+	eGetPerformanceMonitorOutput_tags                                       smithy.SchemaExtensions
+	eGetQueryResultsMonitorTopContributorsInput                             smithy.SchemaExtensions
+	eGetQueryResultsMonitorTopContributorsInput_monitorName                 smithy.SchemaExtensions
+	eGetQueryResultsMonitorTopContributorsInput_queryId                     smithy.SchemaExtensions
+	eGetQueryResultsMonitorTopContributorsInput_nextToken                   smithy.SchemaExtensions
+	eGetQueryResultsMonitorTopContributorsInput_maxResults                  smithy.SchemaExtensions
+	eGetQueryResultsMonitorTopContributorsOutput                            smithy.SchemaExtensions
+	eGetQueryResultsMonitorTopContributorsOutput_unit                       smithy.SchemaExtensions
+	eGetQueryResultsMonitorTopContributorsOutput_topContributors            smithy.SchemaExtensions
+	eGetQueryResultsMonitorTopContributorsOutput_nextToken                  smithy.SchemaExtensions
+	eGetQueryResultsPerformanceMonitorInput                                 smithy.SchemaExtensions
+	eGetQueryResultsPerformanceMonitorInput_monitorName                     smithy.SchemaExtensions
+	eGetQueryResultsPerformanceMonitorInput_queryId                         smithy.SchemaExtensions
+	eGetQueryResultsPerformanceMonitorInput_nextToken                       smithy.SchemaExtensions
+	eGetQueryResultsPerformanceMonitorInput_maxResults                      smithy.SchemaExtensions
+	eGetQueryResultsPerformanceMonitorOutput                                smithy.SchemaExtensions
+	eGetQueryResultsPerformanceMonitorOutput_fields                         smithy.SchemaExtensions
+	eGetQueryResultsPerformanceMonitorOutput_data                           smithy.SchemaExtensions
+	eGetQueryResultsPerformanceMonitorOutput_nextToken                      smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsDataInput                smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsDataInput_scopeId        smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsDataInput_queryId        smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsDataInput_nextToken      smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsDataInput_maxResults     smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsDataOutput               smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsDataOutput_unit          smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsDataOutput_datapoints    smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsDataOutput_nextToken     smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsInput                    smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsInput_scopeId            smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsInput_queryId            smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsInput_nextToken          smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsInput_maxResults         smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsOutput                   smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsOutput_topContributors   smithy.SchemaExtensions
+	eGetQueryResultsWorkloadInsightsTopContributorsOutput_nextToken         smithy.SchemaExtensions
+	eGetQueryStatusMonitorTopContributorsInput                              smithy.SchemaExtensions
+	eGetQueryStatusMonitorTopContributorsInput_monitorName                  smithy.SchemaExtensions
+	eGetQueryStatusMonitorTopContributorsInput_queryId                      smithy.SchemaExtensions
+	eGetQueryStatusMonitorTopContributorsOutput                             smithy.SchemaExtensions
+	eGetQueryStatusMonitorTopContributorsOutput_status                      smithy.SchemaExtensions
+	eGetQueryStatusPerformanceMonitorInput                                  smithy.SchemaExtensions
+	eGetQueryStatusPerformanceMonitorInput_monitorName                      smithy.SchemaExtensions
+	eGetQueryStatusPerformanceMonitorInput_queryId                          smithy.SchemaExtensions
+	eGetQueryStatusPerformanceMonitorOutput                                 smithy.SchemaExtensions
+	eGetQueryStatusPerformanceMonitorOutput_status                          smithy.SchemaExtensions
+	eGetQueryStatusWorkloadInsightsTopContributorsDataInput                 smithy.SchemaExtensions
+	eGetQueryStatusWorkloadInsightsTopContributorsDataInput_scopeId         smithy.SchemaExtensions
+	eGetQueryStatusWorkloadInsightsTopContributorsDataInput_queryId         smithy.SchemaExtensions
+	eGetQueryStatusWorkloadInsightsTopContributorsDataOutput                smithy.SchemaExtensions
+	eGetQueryStatusWorkloadInsightsTopContributorsDataOutput_status         smithy.SchemaExtensions
+	eGetQueryStatusWorkloadInsightsTopContributorsInput                     smithy.SchemaExtensions
+	eGetQueryStatusWorkloadInsightsTopContributorsInput_scopeId             smithy.SchemaExtensions
+	eGetQueryStatusWorkloadInsightsTopContributorsInput_queryId             smithy.SchemaExtensions
+	eGetQueryStatusWorkloadInsightsTopContributorsOutput                    smithy.SchemaExtensions
+	eGetQueryStatusWorkloadInsightsTopContributorsOutput_status             smithy.SchemaExtensions
+	eGetScopeInput                                                          smithy.SchemaExtensions
+	eGetScopeInput_scopeId                                                  smithy.SchemaExtensions
+	eGetScopeOutput                                                         smithy.SchemaExtensions
+	eGetScopeOutput_scopeId                                                 smithy.SchemaExtensions
+	eGetScopeOutput_status                                                  smithy.SchemaExtensions
+	eGetScopeOutput_scopeArn                                                smithy.SchemaExtensions
+	eGetScopeOutput_targets                                                 smithy.SchemaExtensions
+	eGetScopeOutput_tags                                                    smithy.SchemaExtensions
+	eListMonitorsInput                                                      smithy.SchemaExtensions
+	eListMonitorsInput_nextToken                                            smithy.SchemaExtensions
+	eListMonitorsInput_maxResults                                           smithy.SchemaExtensions
+	eListMonitorsInput_monitorStatus                                        smithy.SchemaExtensions
+	eListMonitorsOutput                                                     smithy.SchemaExtensions
+	eListMonitorsOutput_monitors                                            smithy.SchemaExtensions
+	eListMonitorsOutput_nextToken                                           smithy.SchemaExtensions
+	eListPerformanceMonitorsInput                                           smithy.SchemaExtensions
+	eListPerformanceMonitorsInput_nextToken                                 smithy.SchemaExtensions
+	eListPerformanceMonitorsInput_maxResults                                smithy.SchemaExtensions
+	eListPerformanceMonitorsInput_monitorStatus                             smithy.SchemaExtensions
+	eListPerformanceMonitorsInput_monitorType                               smithy.SchemaExtensions
+	eListPerformanceMonitorsOutput                                          smithy.SchemaExtensions
+	eListPerformanceMonitorsOutput_monitors                                 smithy.SchemaExtensions
+	eListPerformanceMonitorsOutput_nextToken                                smithy.SchemaExtensions
+	eListScopesInput                                                        smithy.SchemaExtensions
+	eListScopesInput_nextToken                                              smithy.SchemaExtensions
+	eListScopesInput_maxResults                                             smithy.SchemaExtensions
+	eListScopesOutput                                                       smithy.SchemaExtensions
+	eListScopesOutput_scopes                                                smithy.SchemaExtensions
+	eListScopesOutput_nextToken                                             smithy.SchemaExtensions
+	eListTagsForResourceInput                                               smithy.SchemaExtensions
+	eListTagsForResourceInput_resourceArn                                   smithy.SchemaExtensions
+	eListTagsForResourceOutput                                              smithy.SchemaExtensions
+	eListTagsForResourceOutput_tags                                         smithy.SchemaExtensions
+	eStartQueryMonitorTopContributorsInput                                  smithy.SchemaExtensions
+	eStartQueryMonitorTopContributorsInput_monitorName                      smithy.SchemaExtensions
+	eStartQueryMonitorTopContributorsInput_startTime                        smithy.SchemaExtensions
+	eStartQueryMonitorTopContributorsInput_endTime                          smithy.SchemaExtensions
+	eStartQueryMonitorTopContributorsInput_metricName                       smithy.SchemaExtensions
+	eStartQueryMonitorTopContributorsInput_destinationCategory              smithy.SchemaExtensions
+	eStartQueryMonitorTopContributorsInput_limit                            smithy.SchemaExtensions
+	eStartQueryMonitorTopContributorsOutput                                 smithy.SchemaExtensions
+	eStartQueryMonitorTopContributorsOutput_queryId                         smithy.SchemaExtensions
+	eStartQueryPerformanceMonitorInput                                      smithy.SchemaExtensions
+	eStartQueryPerformanceMonitorInput_monitorName                          smithy.SchemaExtensions
+	eStartQueryPerformanceMonitorInput_startTime                            smithy.SchemaExtensions
+	eStartQueryPerformanceMonitorInput_endTime                              smithy.SchemaExtensions
+	eStartQueryPerformanceMonitorInput_queryType                            smithy.SchemaExtensions
+	eStartQueryPerformanceMonitorInput_filterParameters                     smithy.SchemaExtensions
+	eStartQueryPerformanceMonitorInput_limit                                smithy.SchemaExtensions
+	eStartQueryPerformanceMonitorOutput                                     smithy.SchemaExtensions
+	eStartQueryPerformanceMonitorOutput_queryId                             smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsDataInput                     smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsDataInput_scopeId             smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsDataInput_startTime           smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsDataInput_endTime             smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsDataInput_metricName          smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsDataInput_destinationCategory smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsDataOutput                    smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsDataOutput_queryId            smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsInput                         smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsInput_scopeId                 smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsInput_startTime               smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsInput_endTime                 smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsInput_metricName              smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsInput_destinationCategory     smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsInput_limit                   smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsOutput                        smithy.SchemaExtensions
+	eStartQueryWorkloadInsightsTopContributorsOutput_queryId                smithy.SchemaExtensions
+	eStopQueryMonitorTopContributorsInput                                   smithy.SchemaExtensions
+	eStopQueryMonitorTopContributorsInput_monitorName                       smithy.SchemaExtensions
+	eStopQueryMonitorTopContributorsInput_queryId                           smithy.SchemaExtensions
+	eStopQueryMonitorTopContributorsOutput                                  smithy.SchemaExtensions
+	eStopQueryPerformanceMonitorInput                                       smithy.SchemaExtensions
+	eStopQueryPerformanceMonitorInput_monitorName                           smithy.SchemaExtensions
+	eStopQueryPerformanceMonitorInput_queryId                               smithy.SchemaExtensions
+	eStopQueryPerformanceMonitorOutput                                      smithy.SchemaExtensions
+	eStopQueryWorkloadInsightsTopContributorsDataInput                      smithy.SchemaExtensions
+	eStopQueryWorkloadInsightsTopContributorsDataInput_scopeId              smithy.SchemaExtensions
+	eStopQueryWorkloadInsightsTopContributorsDataInput_queryId              smithy.SchemaExtensions
+	eStopQueryWorkloadInsightsTopContributorsDataOutput                     smithy.SchemaExtensions
+	eStopQueryWorkloadInsightsTopContributorsInput                          smithy.SchemaExtensions
+	eStopQueryWorkloadInsightsTopContributorsInput_scopeId                  smithy.SchemaExtensions
+	eStopQueryWorkloadInsightsTopContributorsInput_queryId                  smithy.SchemaExtensions
+	eStopQueryWorkloadInsightsTopContributorsOutput                         smithy.SchemaExtensions
+	eTagResourceInput                                                       smithy.SchemaExtensions
+	eTagResourceInput_resourceArn                                           smithy.SchemaExtensions
+	eTagResourceInput_tags                                                  smithy.SchemaExtensions
+	eTagResourceOutput                                                      smithy.SchemaExtensions
+	eUntagResourceInput                                                     smithy.SchemaExtensions
+	eUntagResourceInput_resourceArn                                         smithy.SchemaExtensions
+	eUntagResourceInput_tagKeys                                             smithy.SchemaExtensions
+	eUntagResourceOutput                                                    smithy.SchemaExtensions
+	eUpdateMonitorInput                                                     smithy.SchemaExtensions
+	eUpdateMonitorInput_monitorName                                         smithy.SchemaExtensions
+	eUpdateMonitorInput_localResourcesToAdd                                 smithy.SchemaExtensions
+	eUpdateMonitorInput_localResourcesToRemove                              smithy.SchemaExtensions
+	eUpdateMonitorInput_remoteResourcesToAdd                                smithy.SchemaExtensions
+	eUpdateMonitorInput_remoteResourcesToRemove                             smithy.SchemaExtensions
+	eUpdateMonitorInput_clientToken                                         smithy.SchemaExtensions
+	eUpdateMonitorOutput                                                    smithy.SchemaExtensions
+	eUpdateMonitorOutput_monitorArn                                         smithy.SchemaExtensions
+	eUpdateMonitorOutput_monitorName                                        smithy.SchemaExtensions
+	eUpdateMonitorOutput_monitorStatus                                      smithy.SchemaExtensions
+	eUpdateMonitorOutput_localResources                                     smithy.SchemaExtensions
+	eUpdateMonitorOutput_remoteResources                                    smithy.SchemaExtensions
+	eUpdateMonitorOutput_createdAt                                          smithy.SchemaExtensions
+	eUpdateMonitorOutput_modifiedAt                                         smithy.SchemaExtensions
+	eUpdateMonitorOutput_tags                                               smithy.SchemaExtensions
+	eUpdatePerformanceMonitorInput                                          smithy.SchemaExtensions
+	eUpdatePerformanceMonitorInput_monitorName                              smithy.SchemaExtensions
+	eUpdatePerformanceMonitorInput_targetsToAdd                             smithy.SchemaExtensions
+	eUpdatePerformanceMonitorInput_targetsToRemove                          smithy.SchemaExtensions
+	eUpdatePerformanceMonitorInput_clientToken                              smithy.SchemaExtensions
+	eUpdatePerformanceMonitorOutput                                         smithy.SchemaExtensions
+	eUpdatePerformanceMonitorOutput_monitorArn                              smithy.SchemaExtensions
+	eUpdatePerformanceMonitorOutput_monitorName                             smithy.SchemaExtensions
+	eUpdatePerformanceMonitorOutput_monitorStatus                           smithy.SchemaExtensions
+	eUpdatePerformanceMonitorOutput_monitorType                             smithy.SchemaExtensions
+	eUpdatePerformanceMonitorOutput_targets                                 smithy.SchemaExtensions
+	eUpdatePerformanceMonitorOutput_createdAt                               smithy.SchemaExtensions
+	eUpdatePerformanceMonitorOutput_modifiedAt                              smithy.SchemaExtensions
+	eUpdatePerformanceMonitorOutput_tags                                    smithy.SchemaExtensions
+	eUpdateScopeInput                                                       smithy.SchemaExtensions
+	eUpdateScopeInput_scopeId                                               smithy.SchemaExtensions
+	eUpdateScopeInput_resourcesToAdd                                        smithy.SchemaExtensions
+	eUpdateScopeInput_resourcesToDelete                                     smithy.SchemaExtensions
+	eUpdateScopeOutput                                                      smithy.SchemaExtensions
+	eUpdateScopeOutput_scopeId                                              smithy.SchemaExtensions
+	eUpdateScopeOutput_status                                               smithy.SchemaExtensions
+	eUpdateScopeOutput_scopeArn                                             smithy.SchemaExtensions
+	eUpdateScopeOutput_tags                                                 smithy.SchemaExtensions
+)
+
+var (
+	iCreateMonitor                                            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "CreateMonitor"}
+	iCreatePerformanceMonitor                                 = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "CreatePerformanceMonitor"}
+	iCreateScope                                              = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "CreateScope"}
+	iDeleteMonitor                                            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "DeleteMonitor"}
+	iDeletePerformanceMonitor                                 = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "DeletePerformanceMonitor"}
+	iDeleteScope                                              = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "DeleteScope"}
+	iGetMonitor                                               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetMonitor"}
+	iGetMonitorScopeSuggestions                               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetMonitorScopeSuggestions"}
+	iGetPerformanceMonitor                                    = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetPerformanceMonitor"}
+	iGetQueryResultsMonitorTopContributors                    = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryResultsMonitorTopContributors"}
+	iGetQueryResultsPerformanceMonitor                        = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryResultsPerformanceMonitor"}
+	iGetQueryResultsWorkloadInsightsTopContributors           = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryResultsWorkloadInsightsTopContributors"}
+	iGetQueryResultsWorkloadInsightsTopContributorsData       = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryResultsWorkloadInsightsTopContributorsData"}
+	iGetQueryStatusMonitorTopContributors                     = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryStatusMonitorTopContributors"}
+	iGetQueryStatusPerformanceMonitor                         = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryStatusPerformanceMonitor"}
+	iGetQueryStatusWorkloadInsightsTopContributors            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryStatusWorkloadInsightsTopContributors"}
+	iGetQueryStatusWorkloadInsightsTopContributorsData        = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryStatusWorkloadInsightsTopContributorsData"}
+	iGetScope                                                 = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetScope"}
+	iListMonitors                                             = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ListMonitors"}
+	iListPerformanceMonitors                                  = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ListPerformanceMonitors"}
+	iListScopes                                               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ListScopes"}
+	iListTagsForResource                                      = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ListTagsForResource"}
+	iStartQueryMonitorTopContributors                         = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StartQueryMonitorTopContributors"}
+	iStartQueryPerformanceMonitor                             = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StartQueryPerformanceMonitor"}
+	iStartQueryWorkloadInsightsTopContributors                = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StartQueryWorkloadInsightsTopContributors"}
+	iStartQueryWorkloadInsightsTopContributorsData            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StartQueryWorkloadInsightsTopContributorsData"}
+	iStopQueryMonitorTopContributors                          = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StopQueryMonitorTopContributors"}
+	iStopQueryPerformanceMonitor                              = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StopQueryPerformanceMonitor"}
+	iStopQueryWorkloadInsightsTopContributors                 = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StopQueryWorkloadInsightsTopContributors"}
+	iStopQueryWorkloadInsightsTopContributorsData             = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StopQueryWorkloadInsightsTopContributorsData"}
+	iTagResource                                              = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "TagResource"}
+	iUntagResource                                            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "UntagResource"}
+	iUpdateMonitor                                            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "UpdateMonitor"}
+	iUpdatePerformanceMonitor                                 = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "UpdatePerformanceMonitor"}
+	iUpdateScope                                              = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "UpdateScope"}
+	i_NetworkFlowMonitor                                      = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "NetworkFlowMonitor"}
+	iAccessDeniedException                                    = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "AccessDeniedException"}
+	i_AccountId                                               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "AccountId"}
+	iAccountToAdd                                             = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "AccountToAdd"}
+	i_AccountToAddList                                        = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "AccountToAddList"}
+	iAdditionalFlowInfo                                       = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "AdditionalFlowInfo"}
+	i_Arn                                                     = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "Arn"}
+	i_AvailabilityZone                                        = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "AvailabilityZone"}
+	i_AwsRegion                                               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "AwsRegion"}
+	iClientLocation                                           = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ClientLocation"}
+	i_Component                                               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "Component"}
+	i_ComponentType                                           = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ComponentType"}
+	iConflictException                                        = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ConflictException"}
+	iDestinationCategory                                      = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "DestinationCategory"}
+	iFilterOperator                                           = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "FilterOperator"}
+	iFilterParameter                                          = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "FilterParameter"}
+	i_FilterParameters                                        = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "FilterParameters"}
+	i_FilterValues                                            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "FilterValues"}
+	i_InstanceArn                                             = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "InstanceArn"}
+	i_InstanceId                                              = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "InstanceId"}
+	iInternalServerException                                  = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "InternalServerException"}
+	i_Iso8601Timestamp                                        = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "Iso8601Timestamp"}
+	iKubernetesMetadata                                       = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "KubernetesMetadata"}
+	i_Limit                                                   = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "Limit"}
+	i_MaxResults                                              = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "MaxResults"}
+	iMetricUnit                                               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "MetricUnit"}
+	i_MonitorArn                                              = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "MonitorArn"}
+	i_MonitorList                                             = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "MonitorList"}
+	iMonitorLocalResource                                     = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "MonitorLocalResource"}
+	i_MonitorLocalResources                                   = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "MonitorLocalResources"}
+	iMonitorLocalResourceType                                 = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "MonitorLocalResourceType"}
+	iMonitorMetric                                            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "MonitorMetric"}
+	iMonitorRemoteResource                                    = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "MonitorRemoteResource"}
+	i_MonitorRemoteResources                                  = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "MonitorRemoteResources"}
+	iMonitorRemoteResourceType                                = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "MonitorRemoteResourceType"}
+	iMonitorStatus                                            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "MonitorStatus"}
+	iMonitorSummary                                           = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "MonitorSummary"}
+	iMonitorTopContributorsRow                                = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "MonitorTopContributorsRow"}
+	i_MonitorTopContributorsRowList                           = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "MonitorTopContributorsRowList"}
+	iNetwork                                                  = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "Network"}
+	iOrgMembershipStatus                                      = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "OrgMembershipStatus"}
+	iPerformanceMonitorQueryType                              = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "PerformanceMonitorQueryType"}
+	iPerformanceMonitorSummary                                = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "PerformanceMonitorSummary"}
+	i_PerformanceMonitorSummaryList                           = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "PerformanceMonitorSummaryList"}
+	iPerformanceMonitorTarget                                 = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "PerformanceMonitorTarget"}
+	i_PerformanceMonitorTargets                               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "PerformanceMonitorTargets"}
+	iPerformanceMonitorTargetType                             = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "PerformanceMonitorTargetType"}
+	iPerformanceMonitorType                                   = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "PerformanceMonitorType"}
+	i_QueryData                                               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "QueryData"}
+	iQueryField                                               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "QueryField"}
+	i_QueryFields                                             = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "QueryFields"}
+	i_QueryLimit                                              = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "QueryLimit"}
+	i_QueryMaxResults                                         = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "QueryMaxResults"}
+	i_QueryRow                                                = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "QueryRow"}
+	iQueryStatus                                              = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "QueryStatus"}
+	i_ResourceName                                            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ResourceName"}
+	iResourceNotFoundException                                = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ResourceNotFoundException"}
+	iScopeCoverageStatus                                      = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ScopeCoverageStatus"}
+	i_ScopeId                                                 = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ScopeId"}
+	iScopeStatus                                              = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ScopeStatus"}
+	iScopeSummary                                             = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ScopeSummary"}
+	i_ScopeSummaryList                                        = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ScopeSummaryList"}
+	iServiceQuotaExceededException                            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ServiceQuotaExceededException"}
+	i_SubnetArn                                               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "SubnetArn"}
+	i_SubnetId                                                = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "SubnetId"}
+	i_TagKey                                                  = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "TagKey"}
+	i_TagKeyList                                              = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "TagKeyList"}
+	i_TagMap                                                  = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "TagMap"}
+	i_TagValue                                                = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "TagValue"}
+	iTargetId                                                 = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "TargetId"}
+	iTargetIdentifier                                         = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "TargetIdentifier"}
+	iTargetResource                                           = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "TargetResource"}
+	i_TargetResourceList                                      = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "TargetResourceList"}
+	iTargetType                                               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "TargetType"}
+	iThrottlingException                                      = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ThrottlingException"}
+	iTraversedComponent                                       = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "TraversedComponent"}
+	i_TraversedConstructsList                                 = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "TraversedConstructsList"}
+	i_UuidString                                              = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "UuidString"}
+	iValidationException                                      = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ValidationException"}
+	i_VpcArn                                                  = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "VpcArn"}
+	i_VpcId                                                   = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "VpcId"}
+	iWorkloadInsightsMetric                                   = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "WorkloadInsightsMetric"}
+	iWorkloadInsightsTopContributorsDataPoint                 = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "WorkloadInsightsTopContributorsDataPoint"}
+	i_WorkloadInsightsTopContributorsDataPoints               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "WorkloadInsightsTopContributorsDataPoints"}
+	iWorkloadInsightsTopContributorsRow                       = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "WorkloadInsightsTopContributorsRow"}
+	i_WorkloadInsightsTopContributorsRowList                  = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "WorkloadInsightsTopContributorsRowList"}
+	i_WorkloadInsightsTopContributorsTimestampsList           = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "WorkloadInsightsTopContributorsTimestampsList"}
+	i_WorkloadInsightsTopContributorsValuesList               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "WorkloadInsightsTopContributorsValuesList"}
+	iCreateMonitorInput                                       = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "CreateMonitorInput"}
+	iCreateMonitorOutput                                      = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "CreateMonitorOutput"}
+	iCreatePerformanceMonitorInput                            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "CreatePerformanceMonitorInput"}
+	iCreatePerformanceMonitorOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "CreatePerformanceMonitorOutput"}
+	iCreateScopeInput                                         = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "CreateScopeInput"}
+	iCreateScopeOutput                                        = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "CreateScopeOutput"}
+	iDeleteMonitorInput                                       = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "DeleteMonitorInput"}
+	iDeleteMonitorOutput                                      = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "DeleteMonitorOutput"}
+	iDeletePerformanceMonitorInput                            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "DeletePerformanceMonitorInput"}
+	iDeletePerformanceMonitorOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "DeletePerformanceMonitorOutput"}
+	iDeleteScopeInput                                         = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "DeleteScopeInput"}
+	iDeleteScopeOutput                                        = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "DeleteScopeOutput"}
+	iGetMonitorInput                                          = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetMonitorInput"}
+	iGetMonitorOutput                                         = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetMonitorOutput"}
+	iGetMonitorScopeSuggestionsInput                          = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetMonitorScopeSuggestionsInput"}
+	iGetMonitorScopeSuggestionsOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetMonitorScopeSuggestionsOutput"}
+	iGetPerformanceMonitorInput                               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetPerformanceMonitorInput"}
+	iGetPerformanceMonitorOutput                              = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetPerformanceMonitorOutput"}
+	iGetQueryResultsMonitorTopContributorsInput               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryResultsMonitorTopContributorsInput"}
+	iGetQueryResultsMonitorTopContributorsOutput              = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryResultsMonitorTopContributorsOutput"}
+	iGetQueryResultsPerformanceMonitorInput                   = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryResultsPerformanceMonitorInput"}
+	iGetQueryResultsPerformanceMonitorOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryResultsPerformanceMonitorOutput"}
+	iGetQueryResultsWorkloadInsightsTopContributorsDataInput  = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryResultsWorkloadInsightsTopContributorsDataInput"}
+	iGetQueryResultsWorkloadInsightsTopContributorsDataOutput = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryResultsWorkloadInsightsTopContributorsDataOutput"}
+	iGetQueryResultsWorkloadInsightsTopContributorsInput      = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryResultsWorkloadInsightsTopContributorsInput"}
+	iGetQueryResultsWorkloadInsightsTopContributorsOutput     = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryResultsWorkloadInsightsTopContributorsOutput"}
+	iGetQueryStatusMonitorTopContributorsInput                = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryStatusMonitorTopContributorsInput"}
+	iGetQueryStatusMonitorTopContributorsOutput               = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryStatusMonitorTopContributorsOutput"}
+	iGetQueryStatusPerformanceMonitorInput                    = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryStatusPerformanceMonitorInput"}
+	iGetQueryStatusPerformanceMonitorOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryStatusPerformanceMonitorOutput"}
+	iGetQueryStatusWorkloadInsightsTopContributorsDataInput   = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryStatusWorkloadInsightsTopContributorsDataInput"}
+	iGetQueryStatusWorkloadInsightsTopContributorsDataOutput  = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryStatusWorkloadInsightsTopContributorsDataOutput"}
+	iGetQueryStatusWorkloadInsightsTopContributorsInput       = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryStatusWorkloadInsightsTopContributorsInput"}
+	iGetQueryStatusWorkloadInsightsTopContributorsOutput      = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetQueryStatusWorkloadInsightsTopContributorsOutput"}
+	iGetScopeInput                                            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetScopeInput"}
+	iGetScopeOutput                                           = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "GetScopeOutput"}
+	iListMonitorsInput                                        = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ListMonitorsInput"}
+	iListMonitorsOutput                                       = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ListMonitorsOutput"}
+	iListPerformanceMonitorsInput                             = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ListPerformanceMonitorsInput"}
+	iListPerformanceMonitorsOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ListPerformanceMonitorsOutput"}
+	iListScopesInput                                          = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ListScopesInput"}
+	iListScopesOutput                                         = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ListScopesOutput"}
+	iListTagsForResourceInput                                 = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ListTagsForResourceInput"}
+	iListTagsForResourceOutput                                = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "ListTagsForResourceOutput"}
+	iStartQueryMonitorTopContributorsInput                    = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StartQueryMonitorTopContributorsInput"}
+	iStartQueryMonitorTopContributorsOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StartQueryMonitorTopContributorsOutput"}
+	iStartQueryPerformanceMonitorInput                        = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StartQueryPerformanceMonitorInput"}
+	iStartQueryPerformanceMonitorOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StartQueryPerformanceMonitorOutput"}
+	iStartQueryWorkloadInsightsTopContributorsDataInput       = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StartQueryWorkloadInsightsTopContributorsDataInput"}
+	iStartQueryWorkloadInsightsTopContributorsDataOutput      = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StartQueryWorkloadInsightsTopContributorsDataOutput"}
+	iStartQueryWorkloadInsightsTopContributorsInput           = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StartQueryWorkloadInsightsTopContributorsInput"}
+	iStartQueryWorkloadInsightsTopContributorsOutput          = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StartQueryWorkloadInsightsTopContributorsOutput"}
+	iStopQueryMonitorTopContributorsInput                     = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StopQueryMonitorTopContributorsInput"}
+	iStopQueryMonitorTopContributorsOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StopQueryMonitorTopContributorsOutput"}
+	iStopQueryPerformanceMonitorInput                         = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StopQueryPerformanceMonitorInput"}
+	iStopQueryPerformanceMonitorOutput                        = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StopQueryPerformanceMonitorOutput"}
+	iStopQueryWorkloadInsightsTopContributorsDataInput        = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StopQueryWorkloadInsightsTopContributorsDataInput"}
+	iStopQueryWorkloadInsightsTopContributorsDataOutput       = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StopQueryWorkloadInsightsTopContributorsDataOutput"}
+	iStopQueryWorkloadInsightsTopContributorsInput            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StopQueryWorkloadInsightsTopContributorsInput"}
+	iStopQueryWorkloadInsightsTopContributorsOutput           = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "StopQueryWorkloadInsightsTopContributorsOutput"}
+	iTagResourceInput                                         = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "TagResourceInput"}
+	iTagResourceOutput                                        = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "TagResourceOutput"}
+	iUntagResourceInput                                       = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "UntagResourceInput"}
+	iUntagResourceOutput                                      = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "UntagResourceOutput"}
+	iUpdateMonitorInput                                       = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "UpdateMonitorInput"}
+	iUpdateMonitorOutput                                      = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "UpdateMonitorOutput"}
+	iUpdatePerformanceMonitorInput                            = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "UpdatePerformanceMonitorInput"}
+	iUpdatePerformanceMonitorOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "UpdatePerformanceMonitorOutput"}
+	iUpdateScopeInput                                         = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "UpdateScopeInput"}
+	iUpdateScopeOutput                                        = smithy.ShapeName{Namespace: "com.amazonaws.networkflowmonitor", Name: "UpdateScopeOutput"}
+	pString                                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
+	pUnit                                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
+	pInteger                                                  = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
+	pLong                                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
+	pTimestamp                                                = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
+	pDouble                                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
+)
+
+var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/monitors",
-	Code: 200})
-
-var CreatePerformanceMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "CreatePerformanceMonitor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/performance-monitors",
-	Code: 201})
-
-var CreateScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "CreateScope",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 201}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/scopes",
-	Code: 200})
-
-var DeleteMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "DeleteMonitor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/monitors/{monitorName}",
-	Code: 200})
-
-var DeletePerformanceMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "DeletePerformanceMonitor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/performance-monitors/{monitorName}",
-	Code: 204})
-
-var DeleteScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "DeleteScope",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 204}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/scopes/{scopeId}",
-	Code: 200})
-
-var GetMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetMonitor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/monitors/{monitorName}",
-	Code: 200})
-
-var GetMonitorScopeSuggestions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetMonitorScopeSuggestions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/monitor-scope-suggestions",
-	Code: 200})
-
-var GetPerformanceMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetPerformanceMonitor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/performance-monitors/{monitorName}",
-	Code: 200})
-
-var GetQueryResultsMonitorTopContributors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryResultsMonitorTopContributors",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/monitors/{monitorName}/topContributorsQueries/{queryId}/results",
-	Code: 200})
-
-var GetQueryResultsPerformanceMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryResultsPerformanceMonitor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/performance-monitors/{monitorName}/queries/{queryId}/results",
-	Code: 200})
-
-var GetQueryResultsWorkloadInsightsTopContributors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryResultsWorkloadInsightsTopContributors",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/workloadInsights/{scopeId}/topContributorsQueries/{queryId}/results",
-	Code: 200})
-
-var GetQueryResultsWorkloadInsightsTopContributorsData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryResultsWorkloadInsightsTopContributorsData",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/workloadInsights/{scopeId}/topContributorsDataQueries/{queryId}/results",
-	Code: 200})
-
-var GetQueryStatusMonitorTopContributors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryStatusMonitorTopContributors",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/monitors/{monitorName}/topContributorsQueries/{queryId}/status",
-	Code: 200})
-
-var GetQueryStatusPerformanceMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryStatusPerformanceMonitor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/performance-monitors/{monitorName}/queries/{queryId}/status",
-	Code: 200})
-
-var GetQueryStatusWorkloadInsightsTopContributors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryStatusWorkloadInsightsTopContributors",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/workloadInsights/{scopeId}/topContributorsQueries/{queryId}/status",
-	Code: 200})
-
-var GetQueryStatusWorkloadInsightsTopContributorsData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryStatusWorkloadInsightsTopContributorsData",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/workloadInsights/{scopeId}/topContributorsDataQueries/{queryId}/status",
-	Code: 200})
-
-var GetScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetScope",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/scopes/{scopeId}",
-	Code: 200})
-
-var ListMonitors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ListMonitors",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/monitors",
-	Code: 200})
-
-var ListPerformanceMonitors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ListPerformanceMonitors",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/performance-monitors",
-	Code: 200})
-
-var ListScopes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ListScopes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/scopes",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var StartQueryMonitorTopContributors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StartQueryMonitorTopContributors",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/monitors/{monitorName}/topContributorsQueries",
-	Code: 200})
-
-var StartQueryPerformanceMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StartQueryPerformanceMonitor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/performance-monitors/{monitorName}/queries",
-	Code: 200})
-
-var StartQueryWorkloadInsightsTopContributors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StartQueryWorkloadInsightsTopContributors",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/workloadInsights/{scopeId}/topContributorsQueries",
-	Code: 200})
-
-var StartQueryWorkloadInsightsTopContributorsData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StartQueryWorkloadInsightsTopContributorsData",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/workloadInsights/{scopeId}/topContributorsDataQueries",
-	Code: 200})
-
-var StopQueryMonitorTopContributors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StopQueryMonitorTopContributors",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/monitors/{monitorName}/topContributorsQueries/{queryId}",
-	Code: 200})
-
-var StopQueryPerformanceMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StopQueryPerformanceMonitor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/performance-monitors/{monitorName}/queries/{queryId}",
-	Code: 200})
-
-var StopQueryWorkloadInsightsTopContributors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StopQueryWorkloadInsightsTopContributors",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/workloadInsights/{scopeId}/topContributorsQueries/{queryId}",
-	Code: 200})
-
-var StopQueryWorkloadInsightsTopContributorsData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StopQueryWorkloadInsightsTopContributorsData",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/workloadInsights/{scopeId}/topContributorsDataQueries/{queryId}",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var UpdateMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "UpdateMonitor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/monitors/{monitorName}",
-	Code: 200})
-
-var UpdatePerformanceMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "UpdatePerformanceMonitor",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/performance-monitors/{monitorName}",
-	Code: 200})
-
-var UpdateScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "UpdateScope",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/scopes/{scopeId}",
-	Code: 200})
-
-var _NetworkFlowMonitor = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "NetworkFlowMonitor",
-}, smithy.ShapeTypeService, 0)
-
-var NetworkFlowMonitor = smithy.NewServiceSchema(_NetworkFlowMonitor, "2023-04-19")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var _AccountId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "AccountId",
-}, smithy.ShapeTypeString, 0)
-
-var AccountToAdd = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "AccountToAdd",
-}, smithy.ShapeTypeStructure, 3)
-var AccountToAdd_accountId *smithy.Schema
-
-var AccountToAdd_region *smithy.Schema
-
-var AccountToAdd_membership *smithy.Schema
-
-var _AccountToAddList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "AccountToAddList",
-}, smithy.ShapeTypeList, 1)
-var _AccountToAddList_member *smithy.Schema
-
-var AdditionalFlowInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "AdditionalFlowInfo",
-}, smithy.ShapeTypeStructure, 2)
-var AdditionalFlowInfo_network *smithy.Schema
-
-var AdditionalFlowInfo_clientLocation *smithy.Schema
-
-var _Arn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "Arn",
-}, smithy.ShapeTypeString, 0)
-
-var _AvailabilityZone = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "AvailabilityZone",
-}, smithy.ShapeTypeString, 0)
-
-var _AwsRegion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "AwsRegion",
-}, smithy.ShapeTypeString, 0)
-
-var ClientLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ClientLocation",
-}, smithy.ShapeTypeStructure, 3)
-var ClientLocation_city *smithy.Schema
-
-var ClientLocation_subdivision *smithy.Schema
-
-var ClientLocation_country *smithy.Schema
-
-var _Component = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "Component",
-}, smithy.ShapeTypeString, 0)
-
-var _ComponentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ComponentType",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var DestinationCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "DestinationCategory",
-}, smithy.ShapeTypeEnum, 11)
-var DestinationCategory_INTRA_AZ *smithy.Schema
-
-var DestinationCategory_INTER_AZ *smithy.Schema
-
-var DestinationCategory_INTER_VPC *smithy.Schema
-
-var DestinationCategory_UNCLASSIFIED *smithy.Schema
-
-var DestinationCategory_AMAZON_S3 *smithy.Schema
-
-var DestinationCategory_AMAZON_DYNAMODB *smithy.Schema
-
-var DestinationCategory_INTER_REGION *smithy.Schema
-
-var DestinationCategory_INTERNET *smithy.Schema
-
-var DestinationCategory_AWS_SERVICE *smithy.Schema
-
-var DestinationCategory_LOCAL_ZONE *smithy.Schema
-
-var DestinationCategory_TRANSIT_GATEWAY *smithy.Schema
-
-var FilterOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "FilterOperator",
-}, smithy.ShapeTypeEnum, 4)
-var FilterOperator_EQUALS *smithy.Schema
-
-var FilterOperator_NOT_EQUALS *smithy.Schema
-
-var FilterOperator_IN *smithy.Schema
-
-var FilterOperator_CONTAINS *smithy.Schema
-
-var FilterParameter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "FilterParameter",
-}, smithy.ShapeTypeStructure, 3)
-var FilterParameter_field *smithy.Schema
-
-var FilterParameter_operator *smithy.Schema
-
-var FilterParameter_values *smithy.Schema
-
-var _FilterParameters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "FilterParameters",
-}, smithy.ShapeTypeList, 1)
-var _FilterParameters_member *smithy.Schema
-
-var _FilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "FilterValues",
-}, smithy.ShapeTypeList, 1)
-var _FilterValues_member *smithy.Schema
-
-var _InstanceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "InstanceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _InstanceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "InstanceId",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var _Iso8601Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "Iso8601Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var KubernetesMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "KubernetesMetadata",
-}, smithy.ShapeTypeStructure, 6)
-var KubernetesMetadata_localServiceName *smithy.Schema
-
-var KubernetesMetadata_localPodName *smithy.Schema
-
-var KubernetesMetadata_localPodNamespace *smithy.Schema
-
-var KubernetesMetadata_remoteServiceName *smithy.Schema
-
-var KubernetesMetadata_remotePodName *smithy.Schema
-
-var KubernetesMetadata_remotePodNamespace *smithy.Schema
-
-var _Limit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "Limit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MetricUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "MetricUnit",
-}, smithy.ShapeTypeEnum, 27)
-var MetricUnit_SECONDS *smithy.Schema
-
-var MetricUnit_MICROSECONDS *smithy.Schema
-
-var MetricUnit_MILLISECONDS *smithy.Schema
-
-var MetricUnit_BYTES *smithy.Schema
-
-var MetricUnit_KILOBYTES *smithy.Schema
-
-var MetricUnit_MEGABYTES *smithy.Schema
-
-var MetricUnit_GIGABYTES *smithy.Schema
-
-var MetricUnit_TERABYTES *smithy.Schema
-
-var MetricUnit_BITS *smithy.Schema
-
-var MetricUnit_KILOBITS *smithy.Schema
-
-var MetricUnit_MEGABITS *smithy.Schema
-
-var MetricUnit_GIGABITS *smithy.Schema
-
-var MetricUnit_TERABITS *smithy.Schema
-
-var MetricUnit_PERCENT *smithy.Schema
-
-var MetricUnit_COUNT *smithy.Schema
-
-var MetricUnit_BYTES_PER_SECOND *smithy.Schema
-
-var MetricUnit_KILOBYTES_PER_SECOND *smithy.Schema
-
-var MetricUnit_MEGABYTES_PER_SECOND *smithy.Schema
-
-var MetricUnit_GIGABYTES_PER_SECOND *smithy.Schema
-
-var MetricUnit_TERABYTES_PER_SECOND *smithy.Schema
-
-var MetricUnit_BITS_PER_SECOND *smithy.Schema
-
-var MetricUnit_KILOBITS_PER_SECOND *smithy.Schema
-
-var MetricUnit_MEGABITS_PER_SECOND *smithy.Schema
-
-var MetricUnit_GIGABITS_PER_SECOND *smithy.Schema
-
-var MetricUnit_TERABITS_PER_SECOND *smithy.Schema
-
-var MetricUnit_COUNT_PER_SECOND *smithy.Schema
-
-var MetricUnit_NONE *smithy.Schema
-
-var _MonitorArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "MonitorArn",
-}, smithy.ShapeTypeString, 0)
-
-var _MonitorList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "MonitorList",
-}, smithy.ShapeTypeList, 1)
-var _MonitorList_member *smithy.Schema
-
-var MonitorLocalResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "MonitorLocalResource",
-}, smithy.ShapeTypeStructure, 2)
-var MonitorLocalResource_type *smithy.Schema
-
-var MonitorLocalResource_identifier *smithy.Schema
-
-var _MonitorLocalResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "MonitorLocalResources",
-}, smithy.ShapeTypeList, 1)
-var _MonitorLocalResources_member *smithy.Schema
-
-var MonitorLocalResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "MonitorLocalResourceType",
-}, smithy.ShapeTypeEnum, 5)
-var MonitorLocalResourceType_AWS_VPC *smithy.Schema
-
-var MonitorLocalResourceType_AWS_AZ *smithy.Schema
-
-var MonitorLocalResourceType_AWS_SUBNET *smithy.Schema
-
-var MonitorLocalResourceType_AWS_REGION *smithy.Schema
-
-var MonitorLocalResourceType_EKS_CLUSTER *smithy.Schema
-
-var MonitorMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "MonitorMetric",
-}, smithy.ShapeTypeEnum, 4)
-var MonitorMetric_ROUND_TRIP_TIME *smithy.Schema
-
-var MonitorMetric_TIMEOUTS *smithy.Schema
-
-var MonitorMetric_RETRANSMISSIONS *smithy.Schema
-
-var MonitorMetric_DATA_TRANSFERRED *smithy.Schema
-
-var MonitorRemoteResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "MonitorRemoteResource",
-}, smithy.ShapeTypeStructure, 2)
-var MonitorRemoteResource_type *smithy.Schema
-
-var MonitorRemoteResource_identifier *smithy.Schema
-
-var _MonitorRemoteResources = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "MonitorRemoteResources",
-}, smithy.ShapeTypeList, 1)
-var _MonitorRemoteResources_member *smithy.Schema
-
-var MonitorRemoteResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "MonitorRemoteResourceType",
-}, smithy.ShapeTypeEnum, 5)
-var MonitorRemoteResourceType_AWS_VPC *smithy.Schema
-
-var MonitorRemoteResourceType_AWS_AZ *smithy.Schema
-
-var MonitorRemoteResourceType_AWS_SUBNET *smithy.Schema
-
-var MonitorRemoteResourceType_AWS_SERVICE *smithy.Schema
-
-var MonitorRemoteResourceType_AWS_REGION *smithy.Schema
-
-var MonitorStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "MonitorStatus",
-}, smithy.ShapeTypeEnum, 5)
-var MonitorStatus_PENDING *smithy.Schema
-
-var MonitorStatus_ACTIVE *smithy.Schema
-
-var MonitorStatus_INACTIVE *smithy.Schema
-
-var MonitorStatus_ERROR *smithy.Schema
-
-var MonitorStatus_DELETING *smithy.Schema
-
-var MonitorSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "MonitorSummary",
-}, smithy.ShapeTypeStructure, 3)
-var MonitorSummary_monitorArn *smithy.Schema
-
-var MonitorSummary_monitorName *smithy.Schema
-
-var MonitorSummary_monitorStatus *smithy.Schema
-
-var MonitorTopContributorsRow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "MonitorTopContributorsRow",
-}, smithy.ShapeTypeStructure, 26)
-var MonitorTopContributorsRow_localIp *smithy.Schema
-
-var MonitorTopContributorsRow_snatIp *smithy.Schema
-
-var MonitorTopContributorsRow_localInstanceId *smithy.Schema
-
-var MonitorTopContributorsRow_localVpcId *smithy.Schema
-
-var MonitorTopContributorsRow_localRegion *smithy.Schema
-
-var MonitorTopContributorsRow_localAz *smithy.Schema
-
-var MonitorTopContributorsRow_localSubnetId *smithy.Schema
-
-var MonitorTopContributorsRow_targetPort *smithy.Schema
-
-var MonitorTopContributorsRow_destinationCategory *smithy.Schema
-
-var MonitorTopContributorsRow_remoteVpcId *smithy.Schema
-
-var MonitorTopContributorsRow_remoteRegion *smithy.Schema
-
-var MonitorTopContributorsRow_remoteAz *smithy.Schema
-
-var MonitorTopContributorsRow_remoteSubnetId *smithy.Schema
-
-var MonitorTopContributorsRow_remoteInstanceId *smithy.Schema
-
-var MonitorTopContributorsRow_remoteIp *smithy.Schema
-
-var MonitorTopContributorsRow_dnatIp *smithy.Schema
-
-var MonitorTopContributorsRow_value *smithy.Schema
-
-var MonitorTopContributorsRow_traversedConstructs *smithy.Schema
-
-var MonitorTopContributorsRow_kubernetesMetadata *smithy.Schema
-
-var MonitorTopContributorsRow_localInstanceArn *smithy.Schema
-
-var MonitorTopContributorsRow_localSubnetArn *smithy.Schema
-
-var MonitorTopContributorsRow_localVpcArn *smithy.Schema
-
-var MonitorTopContributorsRow_remoteInstanceArn *smithy.Schema
-
-var MonitorTopContributorsRow_remoteSubnetArn *smithy.Schema
-
-var MonitorTopContributorsRow_remoteVpcArn *smithy.Schema
-
-var MonitorTopContributorsRow_additionalFlowInfo *smithy.Schema
-
-var _MonitorTopContributorsRowList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "MonitorTopContributorsRowList",
-}, smithy.ShapeTypeList, 1)
-var _MonitorTopContributorsRowList_member *smithy.Schema
-
-var Network = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "Network",
-}, smithy.ShapeTypeStructure, 2)
-var Network_asName *smithy.Schema
-
-var Network_asNumber *smithy.Schema
-
-var OrgMembershipStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "OrgMembershipStatus",
-}, smithy.ShapeTypeEnum, 3)
-var OrgMembershipStatus_IN_ORG *smithy.Schema
-
-var OrgMembershipStatus_NOT_IN_ORG *smithy.Schema
-
-var OrgMembershipStatus_UNKNOWN *smithy.Schema
-
-var PerformanceMonitorQueryType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "PerformanceMonitorQueryType",
-}, smithy.ShapeTypeEnum, 1)
-var PerformanceMonitorQueryType_TOP_PATHS *smithy.Schema
-
-var PerformanceMonitorSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "PerformanceMonitorSummary",
-}, smithy.ShapeTypeStructure, 5)
-var PerformanceMonitorSummary_monitorArn *smithy.Schema
-
-var PerformanceMonitorSummary_monitorName *smithy.Schema
-
-var PerformanceMonitorSummary_monitorStatus *smithy.Schema
-
-var PerformanceMonitorSummary_monitorType *smithy.Schema
-
-var PerformanceMonitorSummary_targets *smithy.Schema
-
-var _PerformanceMonitorSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "PerformanceMonitorSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _PerformanceMonitorSummaryList_member *smithy.Schema
-
-var PerformanceMonitorTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "PerformanceMonitorTarget",
-}, smithy.ShapeTypeStructure, 2)
-var PerformanceMonitorTarget_type *smithy.Schema
-
-var PerformanceMonitorTarget_identifier *smithy.Schema
-
-var _PerformanceMonitorTargets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "PerformanceMonitorTargets",
-}, smithy.ShapeTypeList, 1)
-var _PerformanceMonitorTargets_member *smithy.Schema
-
-var PerformanceMonitorTargetType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "PerformanceMonitorTargetType",
-}, smithy.ShapeTypeEnum, 1)
-var PerformanceMonitorTargetType_AWS_VPC *smithy.Schema
-
-var PerformanceMonitorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "PerformanceMonitorType",
-}, smithy.ShapeTypeEnum, 1)
-var PerformanceMonitorType_VPC *smithy.Schema
-
-var _QueryData = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "QueryData",
-}, smithy.ShapeTypeList, 1)
-var _QueryData_member *smithy.Schema
-
-var QueryField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "QueryField",
-}, smithy.ShapeTypeStructure, 2)
-var QueryField_name *smithy.Schema
-
-var QueryField_type *smithy.Schema
-
-var _QueryFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "QueryFields",
-}, smithy.ShapeTypeList, 1)
-var _QueryFields_member *smithy.Schema
-
-var _QueryLimit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "QueryLimit",
-}, smithy.ShapeTypeInteger, 0)
-
-var _QueryMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "QueryMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _QueryRow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "QueryRow",
-}, smithy.ShapeTypeList, 1)
-var _QueryRow_member *smithy.Schema
-
-var QueryStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "QueryStatus",
-}, smithy.ShapeTypeEnum, 5)
-var QueryStatus_QUEUED *smithy.Schema
-
-var QueryStatus_RUNNING *smithy.Schema
-
-var QueryStatus_SUCCEEDED *smithy.Schema
-
-var QueryStatus_FAILED *smithy.Schema
-
-var QueryStatus_CANCELED *smithy.Schema
-
-var _ResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ScopeCoverageStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ScopeCoverageStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ScopeCoverageStatus_COMPLETE *smithy.Schema
-
-var ScopeCoverageStatus_INCOMPLETE *smithy.Schema
-
-var ScopeCoverageStatus_PENDING *smithy.Schema
-
-var ScopeCoverageStatus_STALE *smithy.Schema
-
-var _ScopeId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ScopeId",
-}, smithy.ShapeTypeString, 0)
-
-var ScopeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ScopeStatus",
-}, smithy.ShapeTypeEnum, 5)
-var ScopeStatus_SUCCEEDED *smithy.Schema
-
-var ScopeStatus_IN_PROGRESS *smithy.Schema
-
-var ScopeStatus_FAILED *smithy.Schema
-
-var ScopeStatus_DEACTIVATING *smithy.Schema
-
-var ScopeStatus_DEACTIVATED *smithy.Schema
-
-var ScopeSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ScopeSummary",
-}, smithy.ShapeTypeStructure, 3)
-var ScopeSummary_scopeId *smithy.Schema
-
-var ScopeSummary_status *smithy.Schema
-
-var ScopeSummary_scopeArn *smithy.Schema
-
-var _ScopeSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ScopeSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ScopeSummaryList_member *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var _SubnetArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "SubnetArn",
-}, smithy.ShapeTypeString, 0)
-
-var _SubnetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "SubnetId",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TargetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "TargetId",
-}, smithy.ShapeTypeUnion, 1)
-var TargetId_accountId *smithy.Schema
-
-var TargetIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "TargetIdentifier",
-}, smithy.ShapeTypeStructure, 2)
-var TargetIdentifier_targetId *smithy.Schema
-
-var TargetIdentifier_targetType *smithy.Schema
-
-var TargetResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "TargetResource",
-}, smithy.ShapeTypeStructure, 2)
-var TargetResource_targetIdentifier *smithy.Schema
-
-var TargetResource_region *smithy.Schema
-
-var _TargetResourceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "TargetResourceList",
-}, smithy.ShapeTypeList, 1)
-var _TargetResourceList_member *smithy.Schema
-
-var TargetType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "TargetType",
-}, smithy.ShapeTypeEnum, 1)
-var TargetType_ACCOUNT *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var TraversedComponent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "TraversedComponent",
-}, smithy.ShapeTypeStructure, 4)
-var TraversedComponent_componentId *smithy.Schema
-
-var TraversedComponent_componentType *smithy.Schema
-
-var TraversedComponent_componentArn *smithy.Schema
-
-var TraversedComponent_serviceName *smithy.Schema
-
-var _TraversedConstructsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "TraversedConstructsList",
-}, smithy.ShapeTypeList, 1)
-var _TraversedConstructsList_member *smithy.Schema
-
-var _UuidString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "UuidString",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var _VpcArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "VpcArn",
-}, smithy.ShapeTypeString, 0)
-
-var _VpcId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "VpcId",
-}, smithy.ShapeTypeString, 0)
-
-var WorkloadInsightsMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "WorkloadInsightsMetric",
-}, smithy.ShapeTypeEnum, 3)
-var WorkloadInsightsMetric_TIMEOUTS *smithy.Schema
-
-var WorkloadInsightsMetric_RETRANSMISSIONS *smithy.Schema
-
-var WorkloadInsightsMetric_DATA_TRANSFERRED *smithy.Schema
-
-var WorkloadInsightsTopContributorsDataPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "WorkloadInsightsTopContributorsDataPoint",
-}, smithy.ShapeTypeStructure, 3)
-var WorkloadInsightsTopContributorsDataPoint_timestamps *smithy.Schema
-
-var WorkloadInsightsTopContributorsDataPoint_values *smithy.Schema
-
-var WorkloadInsightsTopContributorsDataPoint_label *smithy.Schema
-
-var _WorkloadInsightsTopContributorsDataPoints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "WorkloadInsightsTopContributorsDataPoints",
-}, smithy.ShapeTypeList, 1)
-var _WorkloadInsightsTopContributorsDataPoints_member *smithy.Schema
-
-var WorkloadInsightsTopContributorsRow = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "WorkloadInsightsTopContributorsRow",
-}, smithy.ShapeTypeStructure, 9)
-var WorkloadInsightsTopContributorsRow_accountId *smithy.Schema
-
-var WorkloadInsightsTopContributorsRow_localSubnetId *smithy.Schema
-
-var WorkloadInsightsTopContributorsRow_localAz *smithy.Schema
-
-var WorkloadInsightsTopContributorsRow_localVpcId *smithy.Schema
-
-var WorkloadInsightsTopContributorsRow_localRegion *smithy.Schema
-
-var WorkloadInsightsTopContributorsRow_remoteIdentifier *smithy.Schema
-
-var WorkloadInsightsTopContributorsRow_value *smithy.Schema
-
-var WorkloadInsightsTopContributorsRow_localSubnetArn *smithy.Schema
-
-var WorkloadInsightsTopContributorsRow_localVpcArn *smithy.Schema
-
-var _WorkloadInsightsTopContributorsRowList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "WorkloadInsightsTopContributorsRowList",
-}, smithy.ShapeTypeList, 1)
-var _WorkloadInsightsTopContributorsRowList_member *smithy.Schema
-
-var _WorkloadInsightsTopContributorsTimestampsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "WorkloadInsightsTopContributorsTimestampsList",
-}, smithy.ShapeTypeList, 1)
-var _WorkloadInsightsTopContributorsTimestampsList_member *smithy.Schema
-
-var _WorkloadInsightsTopContributorsValuesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "WorkloadInsightsTopContributorsValuesList",
-}, smithy.ShapeTypeList, 1)
-var _WorkloadInsightsTopContributorsValuesList_member *smithy.Schema
-
-var CreateMonitorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "CreateMonitorInput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateMonitorInput_monitorName *smithy.Schema
-
-var CreateMonitorInput_localResources *smithy.Schema
-
-var CreateMonitorInput_remoteResources *smithy.Schema
-
-var CreateMonitorInput_scopeArn *smithy.Schema
-
-var CreateMonitorInput_clientToken *smithy.Schema
-
-var CreateMonitorInput_tags *smithy.Schema
-
-var CreateMonitorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "CreateMonitorOutput",
-}, smithy.ShapeTypeStructure, 8)
-var CreateMonitorOutput_monitorArn *smithy.Schema
-
-var CreateMonitorOutput_monitorName *smithy.Schema
-
-var CreateMonitorOutput_monitorStatus *smithy.Schema
-
-var CreateMonitorOutput_localResources *smithy.Schema
-
-var CreateMonitorOutput_remoteResources *smithy.Schema
-
-var CreateMonitorOutput_createdAt *smithy.Schema
-
-var CreateMonitorOutput_modifiedAt *smithy.Schema
-
-var CreateMonitorOutput_tags *smithy.Schema
-
-var CreatePerformanceMonitorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "CreatePerformanceMonitorInput",
-}, smithy.ShapeTypeStructure, 5)
-var CreatePerformanceMonitorInput_monitorName *smithy.Schema
-
-var CreatePerformanceMonitorInput_scopeArn *smithy.Schema
-
-var CreatePerformanceMonitorInput_targets *smithy.Schema
-
-var CreatePerformanceMonitorInput_clientToken *smithy.Schema
-
-var CreatePerformanceMonitorInput_tags *smithy.Schema
-
-var CreatePerformanceMonitorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "CreatePerformanceMonitorOutput",
-}, smithy.ShapeTypeStructure, 8)
-var CreatePerformanceMonitorOutput_monitorArn *smithy.Schema
-
-var CreatePerformanceMonitorOutput_monitorName *smithy.Schema
-
-var CreatePerformanceMonitorOutput_monitorStatus *smithy.Schema
-
-var CreatePerformanceMonitorOutput_monitorType *smithy.Schema
-
-var CreatePerformanceMonitorOutput_targets *smithy.Schema
-
-var CreatePerformanceMonitorOutput_createdAt *smithy.Schema
-
-var CreatePerformanceMonitorOutput_modifiedAt *smithy.Schema
-
-var CreatePerformanceMonitorOutput_tags *smithy.Schema
-
-var CreateScopeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "CreateScopeInput",
-}, smithy.ShapeTypeStructure, 3)
-var CreateScopeInput_targets *smithy.Schema
-
-var CreateScopeInput_clientToken *smithy.Schema
-
-var CreateScopeInput_tags *smithy.Schema
-
-var CreateScopeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "CreateScopeOutput",
-}, smithy.ShapeTypeStructure, 4)
-var CreateScopeOutput_scopeId *smithy.Schema
-
-var CreateScopeOutput_status *smithy.Schema
-
-var CreateScopeOutput_scopeArn *smithy.Schema
-
-var CreateScopeOutput_tags *smithy.Schema
-
-var DeleteMonitorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "DeleteMonitorInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteMonitorInput_monitorName *smithy.Schema
-
-var DeleteMonitorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "DeleteMonitorOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeletePerformanceMonitorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "DeletePerformanceMonitorInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeletePerformanceMonitorInput_monitorName *smithy.Schema
-
-var DeletePerformanceMonitorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "DeletePerformanceMonitorOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteScopeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "DeleteScopeInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteScopeInput_scopeId *smithy.Schema
-
-var DeleteScopeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "DeleteScopeOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetMonitorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetMonitorInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetMonitorInput_monitorName *smithy.Schema
-
-var GetMonitorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetMonitorOutput",
-}, smithy.ShapeTypeStructure, 8)
-var GetMonitorOutput_monitorArn *smithy.Schema
-
-var GetMonitorOutput_monitorName *smithy.Schema
-
-var GetMonitorOutput_monitorStatus *smithy.Schema
-
-var GetMonitorOutput_localResources *smithy.Schema
-
-var GetMonitorOutput_remoteResources *smithy.Schema
-
-var GetMonitorOutput_createdAt *smithy.Schema
-
-var GetMonitorOutput_modifiedAt *smithy.Schema
-
-var GetMonitorOutput_tags *smithy.Schema
-
-var GetMonitorScopeSuggestionsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetMonitorScopeSuggestionsInput",
-}, smithy.ShapeTypeStructure, 3)
-var GetMonitorScopeSuggestionsInput_monitorArn *smithy.Schema
-
-var GetMonitorScopeSuggestionsInput_maxResults *smithy.Schema
-
-var GetMonitorScopeSuggestionsInput_nextToken *smithy.Schema
-
-var GetMonitorScopeSuggestionsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetMonitorScopeSuggestionsOutput",
-}, smithy.ShapeTypeStructure, 4)
-var GetMonitorScopeSuggestionsOutput_status *smithy.Schema
-
-var GetMonitorScopeSuggestionsOutput_accountsToAdd *smithy.Schema
-
-var GetMonitorScopeSuggestionsOutput_nextToken *smithy.Schema
-
-var GetMonitorScopeSuggestionsOutput_updatedAt *smithy.Schema
-
-var GetPerformanceMonitorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetPerformanceMonitorInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetPerformanceMonitorInput_monitorName *smithy.Schema
-
-var GetPerformanceMonitorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetPerformanceMonitorOutput",
-}, smithy.ShapeTypeStructure, 8)
-var GetPerformanceMonitorOutput_monitorArn *smithy.Schema
-
-var GetPerformanceMonitorOutput_monitorName *smithy.Schema
-
-var GetPerformanceMonitorOutput_monitorStatus *smithy.Schema
-
-var GetPerformanceMonitorOutput_monitorType *smithy.Schema
-
-var GetPerformanceMonitorOutput_targets *smithy.Schema
-
-var GetPerformanceMonitorOutput_createdAt *smithy.Schema
-
-var GetPerformanceMonitorOutput_modifiedAt *smithy.Schema
-
-var GetPerformanceMonitorOutput_tags *smithy.Schema
-
-var GetQueryResultsMonitorTopContributorsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryResultsMonitorTopContributorsInput",
-}, smithy.ShapeTypeStructure, 4)
-var GetQueryResultsMonitorTopContributorsInput_monitorName *smithy.Schema
-
-var GetQueryResultsMonitorTopContributorsInput_queryId *smithy.Schema
-
-var GetQueryResultsMonitorTopContributorsInput_nextToken *smithy.Schema
-
-var GetQueryResultsMonitorTopContributorsInput_maxResults *smithy.Schema
-
-var GetQueryResultsMonitorTopContributorsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryResultsMonitorTopContributorsOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetQueryResultsMonitorTopContributorsOutput_unit *smithy.Schema
-
-var GetQueryResultsMonitorTopContributorsOutput_topContributors *smithy.Schema
-
-var GetQueryResultsMonitorTopContributorsOutput_nextToken *smithy.Schema
-
-var GetQueryResultsPerformanceMonitorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryResultsPerformanceMonitorInput",
-}, smithy.ShapeTypeStructure, 4)
-var GetQueryResultsPerformanceMonitorInput_monitorName *smithy.Schema
-
-var GetQueryResultsPerformanceMonitorInput_queryId *smithy.Schema
-
-var GetQueryResultsPerformanceMonitorInput_nextToken *smithy.Schema
-
-var GetQueryResultsPerformanceMonitorInput_maxResults *smithy.Schema
-
-var GetQueryResultsPerformanceMonitorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryResultsPerformanceMonitorOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetQueryResultsPerformanceMonitorOutput_fields *smithy.Schema
-
-var GetQueryResultsPerformanceMonitorOutput_data *smithy.Schema
-
-var GetQueryResultsPerformanceMonitorOutput_nextToken *smithy.Schema
-
-var GetQueryResultsWorkloadInsightsTopContributorsDataInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryResultsWorkloadInsightsTopContributorsDataInput",
-}, smithy.ShapeTypeStructure, 4)
-var GetQueryResultsWorkloadInsightsTopContributorsDataInput_scopeId *smithy.Schema
-
-var GetQueryResultsWorkloadInsightsTopContributorsDataInput_queryId *smithy.Schema
-
-var GetQueryResultsWorkloadInsightsTopContributorsDataInput_nextToken *smithy.Schema
-
-var GetQueryResultsWorkloadInsightsTopContributorsDataInput_maxResults *smithy.Schema
-
-var GetQueryResultsWorkloadInsightsTopContributorsDataOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryResultsWorkloadInsightsTopContributorsDataOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetQueryResultsWorkloadInsightsTopContributorsDataOutput_unit *smithy.Schema
-
-var GetQueryResultsWorkloadInsightsTopContributorsDataOutput_datapoints *smithy.Schema
-
-var GetQueryResultsWorkloadInsightsTopContributorsDataOutput_nextToken *smithy.Schema
-
-var GetQueryResultsWorkloadInsightsTopContributorsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryResultsWorkloadInsightsTopContributorsInput",
-}, smithy.ShapeTypeStructure, 4)
-var GetQueryResultsWorkloadInsightsTopContributorsInput_scopeId *smithy.Schema
-
-var GetQueryResultsWorkloadInsightsTopContributorsInput_queryId *smithy.Schema
-
-var GetQueryResultsWorkloadInsightsTopContributorsInput_nextToken *smithy.Schema
-
-var GetQueryResultsWorkloadInsightsTopContributorsInput_maxResults *smithy.Schema
-
-var GetQueryResultsWorkloadInsightsTopContributorsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryResultsWorkloadInsightsTopContributorsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var GetQueryResultsWorkloadInsightsTopContributorsOutput_topContributors *smithy.Schema
-
-var GetQueryResultsWorkloadInsightsTopContributorsOutput_nextToken *smithy.Schema
-
-var GetQueryStatusMonitorTopContributorsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryStatusMonitorTopContributorsInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetQueryStatusMonitorTopContributorsInput_monitorName *smithy.Schema
-
-var GetQueryStatusMonitorTopContributorsInput_queryId *smithy.Schema
-
-var GetQueryStatusMonitorTopContributorsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryStatusMonitorTopContributorsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetQueryStatusMonitorTopContributorsOutput_status *smithy.Schema
-
-var GetQueryStatusPerformanceMonitorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryStatusPerformanceMonitorInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetQueryStatusPerformanceMonitorInput_monitorName *smithy.Schema
-
-var GetQueryStatusPerformanceMonitorInput_queryId *smithy.Schema
-
-var GetQueryStatusPerformanceMonitorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryStatusPerformanceMonitorOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetQueryStatusPerformanceMonitorOutput_status *smithy.Schema
-
-var GetQueryStatusWorkloadInsightsTopContributorsDataInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryStatusWorkloadInsightsTopContributorsDataInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetQueryStatusWorkloadInsightsTopContributorsDataInput_scopeId *smithy.Schema
-
-var GetQueryStatusWorkloadInsightsTopContributorsDataInput_queryId *smithy.Schema
-
-var GetQueryStatusWorkloadInsightsTopContributorsDataOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryStatusWorkloadInsightsTopContributorsDataOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetQueryStatusWorkloadInsightsTopContributorsDataOutput_status *smithy.Schema
-
-var GetQueryStatusWorkloadInsightsTopContributorsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryStatusWorkloadInsightsTopContributorsInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetQueryStatusWorkloadInsightsTopContributorsInput_scopeId *smithy.Schema
-
-var GetQueryStatusWorkloadInsightsTopContributorsInput_queryId *smithy.Schema
-
-var GetQueryStatusWorkloadInsightsTopContributorsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetQueryStatusWorkloadInsightsTopContributorsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetQueryStatusWorkloadInsightsTopContributorsOutput_status *smithy.Schema
-
-var GetScopeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetScopeInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetScopeInput_scopeId *smithy.Schema
-
-var GetScopeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "GetScopeOutput",
-}, smithy.ShapeTypeStructure, 5)
-var GetScopeOutput_scopeId *smithy.Schema
-
-var GetScopeOutput_status *smithy.Schema
-
-var GetScopeOutput_scopeArn *smithy.Schema
-
-var GetScopeOutput_targets *smithy.Schema
-
-var GetScopeOutput_tags *smithy.Schema
-
-var ListMonitorsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ListMonitorsInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListMonitorsInput_nextToken *smithy.Schema
-
-var ListMonitorsInput_maxResults *smithy.Schema
-
-var ListMonitorsInput_monitorStatus *smithy.Schema
-
-var ListMonitorsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ListMonitorsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListMonitorsOutput_monitors *smithy.Schema
-
-var ListMonitorsOutput_nextToken *smithy.Schema
-
-var ListPerformanceMonitorsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ListPerformanceMonitorsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListPerformanceMonitorsInput_nextToken *smithy.Schema
-
-var ListPerformanceMonitorsInput_maxResults *smithy.Schema
-
-var ListPerformanceMonitorsInput_monitorStatus *smithy.Schema
-
-var ListPerformanceMonitorsInput_monitorType *smithy.Schema
-
-var ListPerformanceMonitorsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ListPerformanceMonitorsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListPerformanceMonitorsOutput_monitors *smithy.Schema
-
-var ListPerformanceMonitorsOutput_nextToken *smithy.Schema
-
-var ListScopesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ListScopesInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListScopesInput_nextToken *smithy.Schema
-
-var ListScopesInput_maxResults *smithy.Schema
-
-var ListScopesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ListScopesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListScopesOutput_scopes *smithy.Schema
-
-var ListScopesOutput_nextToken *smithy.Schema
-
-var ListTagsForResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ListTagsForResourceInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceInput_resourceArn *smithy.Schema
-
-var ListTagsForResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "ListTagsForResourceOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceOutput_tags *smithy.Schema
-
-var StartQueryMonitorTopContributorsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StartQueryMonitorTopContributorsInput",
-}, smithy.ShapeTypeStructure, 6)
-var StartQueryMonitorTopContributorsInput_monitorName *smithy.Schema
-
-var StartQueryMonitorTopContributorsInput_startTime *smithy.Schema
-
-var StartQueryMonitorTopContributorsInput_endTime *smithy.Schema
-
-var StartQueryMonitorTopContributorsInput_metricName *smithy.Schema
-
-var StartQueryMonitorTopContributorsInput_destinationCategory *smithy.Schema
-
-var StartQueryMonitorTopContributorsInput_limit *smithy.Schema
-
-var StartQueryMonitorTopContributorsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StartQueryMonitorTopContributorsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartQueryMonitorTopContributorsOutput_queryId *smithy.Schema
-
-var StartQueryPerformanceMonitorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StartQueryPerformanceMonitorInput",
-}, smithy.ShapeTypeStructure, 6)
-var StartQueryPerformanceMonitorInput_monitorName *smithy.Schema
-
-var StartQueryPerformanceMonitorInput_startTime *smithy.Schema
-
-var StartQueryPerformanceMonitorInput_endTime *smithy.Schema
-
-var StartQueryPerformanceMonitorInput_queryType *smithy.Schema
-
-var StartQueryPerformanceMonitorInput_filterParameters *smithy.Schema
-
-var StartQueryPerformanceMonitorInput_limit *smithy.Schema
-
-var StartQueryPerformanceMonitorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StartQueryPerformanceMonitorOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartQueryPerformanceMonitorOutput_queryId *smithy.Schema
-
-var StartQueryWorkloadInsightsTopContributorsDataInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StartQueryWorkloadInsightsTopContributorsDataInput",
-}, smithy.ShapeTypeStructure, 5)
-var StartQueryWorkloadInsightsTopContributorsDataInput_scopeId *smithy.Schema
-
-var StartQueryWorkloadInsightsTopContributorsDataInput_startTime *smithy.Schema
-
-var StartQueryWorkloadInsightsTopContributorsDataInput_endTime *smithy.Schema
-
-var StartQueryWorkloadInsightsTopContributorsDataInput_metricName *smithy.Schema
-
-var StartQueryWorkloadInsightsTopContributorsDataInput_destinationCategory *smithy.Schema
-
-var StartQueryWorkloadInsightsTopContributorsDataOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StartQueryWorkloadInsightsTopContributorsDataOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartQueryWorkloadInsightsTopContributorsDataOutput_queryId *smithy.Schema
-
-var StartQueryWorkloadInsightsTopContributorsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StartQueryWorkloadInsightsTopContributorsInput",
-}, smithy.ShapeTypeStructure, 6)
-var StartQueryWorkloadInsightsTopContributorsInput_scopeId *smithy.Schema
-
-var StartQueryWorkloadInsightsTopContributorsInput_startTime *smithy.Schema
-
-var StartQueryWorkloadInsightsTopContributorsInput_endTime *smithy.Schema
-
-var StartQueryWorkloadInsightsTopContributorsInput_metricName *smithy.Schema
-
-var StartQueryWorkloadInsightsTopContributorsInput_destinationCategory *smithy.Schema
-
-var StartQueryWorkloadInsightsTopContributorsInput_limit *smithy.Schema
-
-var StartQueryWorkloadInsightsTopContributorsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StartQueryWorkloadInsightsTopContributorsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartQueryWorkloadInsightsTopContributorsOutput_queryId *smithy.Schema
-
-var StopQueryMonitorTopContributorsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StopQueryMonitorTopContributorsInput",
-}, smithy.ShapeTypeStructure, 2)
-var StopQueryMonitorTopContributorsInput_monitorName *smithy.Schema
-
-var StopQueryMonitorTopContributorsInput_queryId *smithy.Schema
-
-var StopQueryMonitorTopContributorsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StopQueryMonitorTopContributorsOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var StopQueryPerformanceMonitorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StopQueryPerformanceMonitorInput",
-}, smithy.ShapeTypeStructure, 2)
-var StopQueryPerformanceMonitorInput_monitorName *smithy.Schema
-
-var StopQueryPerformanceMonitorInput_queryId *smithy.Schema
-
-var StopQueryPerformanceMonitorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StopQueryPerformanceMonitorOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var StopQueryWorkloadInsightsTopContributorsDataInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StopQueryWorkloadInsightsTopContributorsDataInput",
-}, smithy.ShapeTypeStructure, 2)
-var StopQueryWorkloadInsightsTopContributorsDataInput_scopeId *smithy.Schema
-
-var StopQueryWorkloadInsightsTopContributorsDataInput_queryId *smithy.Schema
-
-var StopQueryWorkloadInsightsTopContributorsDataOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StopQueryWorkloadInsightsTopContributorsDataOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var StopQueryWorkloadInsightsTopContributorsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StopQueryWorkloadInsightsTopContributorsInput",
-}, smithy.ShapeTypeStructure, 2)
-var StopQueryWorkloadInsightsTopContributorsInput_scopeId *smithy.Schema
-
-var StopQueryWorkloadInsightsTopContributorsInput_queryId *smithy.Schema
-
-var StopQueryWorkloadInsightsTopContributorsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "StopQueryWorkloadInsightsTopContributorsOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceInput_resourceArn *smithy.Schema
-
-var TagResourceInput_tags *smithy.Schema
-
-var TagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "TagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceInput_resourceArn *smithy.Schema
-
-var UntagResourceInput_tagKeys *smithy.Schema
-
-var UntagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "UntagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateMonitorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "UpdateMonitorInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateMonitorInput_monitorName *smithy.Schema
-
-var UpdateMonitorInput_localResourcesToAdd *smithy.Schema
-
-var UpdateMonitorInput_localResourcesToRemove *smithy.Schema
-
-var UpdateMonitorInput_remoteResourcesToAdd *smithy.Schema
-
-var UpdateMonitorInput_remoteResourcesToRemove *smithy.Schema
-
-var UpdateMonitorInput_clientToken *smithy.Schema
-
-var UpdateMonitorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "UpdateMonitorOutput",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateMonitorOutput_monitorArn *smithy.Schema
-
-var UpdateMonitorOutput_monitorName *smithy.Schema
-
-var UpdateMonitorOutput_monitorStatus *smithy.Schema
-
-var UpdateMonitorOutput_localResources *smithy.Schema
-
-var UpdateMonitorOutput_remoteResources *smithy.Schema
-
-var UpdateMonitorOutput_createdAt *smithy.Schema
-
-var UpdateMonitorOutput_modifiedAt *smithy.Schema
-
-var UpdateMonitorOutput_tags *smithy.Schema
-
-var UpdatePerformanceMonitorInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "UpdatePerformanceMonitorInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdatePerformanceMonitorInput_monitorName *smithy.Schema
-
-var UpdatePerformanceMonitorInput_targetsToAdd *smithy.Schema
-
-var UpdatePerformanceMonitorInput_targetsToRemove *smithy.Schema
-
-var UpdatePerformanceMonitorInput_clientToken *smithy.Schema
-
-var UpdatePerformanceMonitorOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "UpdatePerformanceMonitorOutput",
-}, smithy.ShapeTypeStructure, 8)
-var UpdatePerformanceMonitorOutput_monitorArn *smithy.Schema
-
-var UpdatePerformanceMonitorOutput_monitorName *smithy.Schema
-
-var UpdatePerformanceMonitorOutput_monitorStatus *smithy.Schema
-
-var UpdatePerformanceMonitorOutput_monitorType *smithy.Schema
-
-var UpdatePerformanceMonitorOutput_targets *smithy.Schema
-
-var UpdatePerformanceMonitorOutput_createdAt *smithy.Schema
-
-var UpdatePerformanceMonitorOutput_modifiedAt *smithy.Schema
-
-var UpdatePerformanceMonitorOutput_tags *smithy.Schema
-
-var UpdateScopeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "UpdateScopeInput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateScopeInput_scopeId *smithy.Schema
-
-var UpdateScopeInput_resourcesToAdd *smithy.Schema
-
-var UpdateScopeInput_resourcesToDelete *smithy.Schema
-
-var UpdateScopeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.networkflowmonitor",
-	Name:      "UpdateScopeOutput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateScopeOutput_scopeId *smithy.Schema
-
-var UpdateScopeOutput_status *smithy.Schema
-
-var UpdateScopeOutput_scopeArn *smithy.Schema
-
-var UpdateScopeOutput_tags *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
-
-	OrgMembershipStatus_IN_ORG = OrgMembershipStatus.AddMember("IN_ORG", smithyprelude.Unit)
-
-	OrgMembershipStatus_NOT_IN_ORG = OrgMembershipStatus.AddMember("NOT_IN_ORG", smithyprelude.Unit)
-
-	OrgMembershipStatus_UNKNOWN = OrgMembershipStatus.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	AccountToAdd_accountId = AccountToAdd.AddMember("accountId", _AccountId)
-
-	AccountToAdd_region = AccountToAdd.AddMember("region", _AwsRegion)
-
-	AccountToAdd_membership = AccountToAdd.AddMember("membership", OrgMembershipStatus)
-
-	_AccountToAddList_member = _AccountToAddList.AddMember("member", AccountToAdd)
-
-	Network_asName = Network.AddMember("asName", smithyprelude.String)
-
-	Network_asNumber = Network.AddMember("asNumber", smithyprelude.Long)
-
-	ClientLocation_city = ClientLocation.AddMember("city", smithyprelude.String)
-
-	ClientLocation_subdivision = ClientLocation.AddMember("subdivision", smithyprelude.String)
-
-	ClientLocation_country = ClientLocation.AddMember("country", smithyprelude.String)
-
-	AdditionalFlowInfo_network = AdditionalFlowInfo.AddMember("network", Network)
-
-	AdditionalFlowInfo_clientLocation = AdditionalFlowInfo.AddMember("clientLocation", ClientLocation)
-
-	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
-
-	DestinationCategory_INTRA_AZ = DestinationCategory.AddMember("INTRA_AZ", smithyprelude.Unit)
-
-	DestinationCategory_INTER_AZ = DestinationCategory.AddMember("INTER_AZ", smithyprelude.Unit)
-
-	DestinationCategory_INTER_VPC = DestinationCategory.AddMember("INTER_VPC", smithyprelude.Unit)
-
-	DestinationCategory_UNCLASSIFIED = DestinationCategory.AddMember("UNCLASSIFIED", smithyprelude.Unit)
-
-	DestinationCategory_AMAZON_S3 = DestinationCategory.AddMember("AMAZON_S3", smithyprelude.Unit)
-
-	DestinationCategory_AMAZON_DYNAMODB = DestinationCategory.AddMember("AMAZON_DYNAMODB", smithyprelude.Unit)
-
-	DestinationCategory_INTER_REGION = DestinationCategory.AddMember("INTER_REGION", smithyprelude.Unit)
-
-	DestinationCategory_INTERNET = DestinationCategory.AddMember("INTERNET", smithyprelude.Unit)
-
-	DestinationCategory_AWS_SERVICE = DestinationCategory.AddMember("AWS_SERVICE", smithyprelude.Unit)
-
-	DestinationCategory_LOCAL_ZONE = DestinationCategory.AddMember("LOCAL_ZONE", smithyprelude.Unit)
-
-	DestinationCategory_TRANSIT_GATEWAY = DestinationCategory.AddMember("TRANSIT_GATEWAY", smithyprelude.Unit)
-
-	FilterOperator_EQUALS = FilterOperator.AddMember("EQUALS", smithyprelude.Unit)
-
-	FilterOperator_NOT_EQUALS = FilterOperator.AddMember("NOT_EQUALS", smithyprelude.Unit)
-
-	FilterOperator_IN = FilterOperator.AddMember("IN", smithyprelude.Unit)
-
-	FilterOperator_CONTAINS = FilterOperator.AddMember("CONTAINS", smithyprelude.Unit)
-
-	_FilterValues_member = _FilterValues.AddMember("member", smithyprelude.String)
-
-	FilterParameter_field = FilterParameter.AddMember("field", smithyprelude.String)
-
-	FilterParameter_operator = FilterParameter.AddMember("operator", FilterOperator)
-
-	FilterParameter_values = FilterParameter.AddMember("values", _FilterValues)
-
-	_FilterParameters_member = _FilterParameters.AddMember("member", FilterParameter)
-
-	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
-
-	KubernetesMetadata_localServiceName = KubernetesMetadata.AddMember("localServiceName", smithyprelude.String)
-
-	KubernetesMetadata_localPodName = KubernetesMetadata.AddMember("localPodName", smithyprelude.String)
-
-	KubernetesMetadata_localPodNamespace = KubernetesMetadata.AddMember("localPodNamespace", smithyprelude.String)
-
-	KubernetesMetadata_remoteServiceName = KubernetesMetadata.AddMember("remoteServiceName", smithyprelude.String)
-
-	KubernetesMetadata_remotePodName = KubernetesMetadata.AddMember("remotePodName", smithyprelude.String)
-
-	KubernetesMetadata_remotePodNamespace = KubernetesMetadata.AddMember("remotePodNamespace", smithyprelude.String)
-
-	MetricUnit_SECONDS = MetricUnit.AddMember("SECONDS", smithyprelude.Unit)
-
-	MetricUnit_MICROSECONDS = MetricUnit.AddMember("MICROSECONDS", smithyprelude.Unit)
-
-	MetricUnit_MILLISECONDS = MetricUnit.AddMember("MILLISECONDS", smithyprelude.Unit)
-
-	MetricUnit_BYTES = MetricUnit.AddMember("BYTES", smithyprelude.Unit)
-
-	MetricUnit_KILOBYTES = MetricUnit.AddMember("KILOBYTES", smithyprelude.Unit)
-
-	MetricUnit_MEGABYTES = MetricUnit.AddMember("MEGABYTES", smithyprelude.Unit)
-
-	MetricUnit_GIGABYTES = MetricUnit.AddMember("GIGABYTES", smithyprelude.Unit)
-
-	MetricUnit_TERABYTES = MetricUnit.AddMember("TERABYTES", smithyprelude.Unit)
-
-	MetricUnit_BITS = MetricUnit.AddMember("BITS", smithyprelude.Unit)
-
-	MetricUnit_KILOBITS = MetricUnit.AddMember("KILOBITS", smithyprelude.Unit)
-
-	MetricUnit_MEGABITS = MetricUnit.AddMember("MEGABITS", smithyprelude.Unit)
-
-	MetricUnit_GIGABITS = MetricUnit.AddMember("GIGABITS", smithyprelude.Unit)
-
-	MetricUnit_TERABITS = MetricUnit.AddMember("TERABITS", smithyprelude.Unit)
-
-	MetricUnit_PERCENT = MetricUnit.AddMember("PERCENT", smithyprelude.Unit)
-
-	MetricUnit_COUNT = MetricUnit.AddMember("COUNT", smithyprelude.Unit)
-
-	MetricUnit_BYTES_PER_SECOND = MetricUnit.AddMember("BYTES_PER_SECOND", smithyprelude.Unit)
-
-	MetricUnit_KILOBYTES_PER_SECOND = MetricUnit.AddMember("KILOBYTES_PER_SECOND", smithyprelude.Unit)
-
-	MetricUnit_MEGABYTES_PER_SECOND = MetricUnit.AddMember("MEGABYTES_PER_SECOND", smithyprelude.Unit)
-
-	MetricUnit_GIGABYTES_PER_SECOND = MetricUnit.AddMember("GIGABYTES_PER_SECOND", smithyprelude.Unit)
-
-	MetricUnit_TERABYTES_PER_SECOND = MetricUnit.AddMember("TERABYTES_PER_SECOND", smithyprelude.Unit)
-
-	MetricUnit_BITS_PER_SECOND = MetricUnit.AddMember("BITS_PER_SECOND", smithyprelude.Unit)
-
-	MetricUnit_KILOBITS_PER_SECOND = MetricUnit.AddMember("KILOBITS_PER_SECOND", smithyprelude.Unit)
-
-	MetricUnit_MEGABITS_PER_SECOND = MetricUnit.AddMember("MEGABITS_PER_SECOND", smithyprelude.Unit)
-
-	MetricUnit_GIGABITS_PER_SECOND = MetricUnit.AddMember("GIGABITS_PER_SECOND", smithyprelude.Unit)
-
-	MetricUnit_TERABITS_PER_SECOND = MetricUnit.AddMember("TERABITS_PER_SECOND", smithyprelude.Unit)
-
-	MetricUnit_COUNT_PER_SECOND = MetricUnit.AddMember("COUNT_PER_SECOND", smithyprelude.Unit)
-
-	MetricUnit_NONE = MetricUnit.AddMember("NONE", smithyprelude.Unit)
-
-	MonitorStatus_PENDING = MonitorStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	MonitorStatus_ACTIVE = MonitorStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	MonitorStatus_INACTIVE = MonitorStatus.AddMember("INACTIVE", smithyprelude.Unit)
-
-	MonitorStatus_ERROR = MonitorStatus.AddMember("ERROR", smithyprelude.Unit)
-
-	MonitorStatus_DELETING = MonitorStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	MonitorSummary_monitorArn = MonitorSummary.AddMember("monitorArn", _MonitorArn)
-
-	MonitorSummary_monitorName = MonitorSummary.AddMember("monitorName", _ResourceName)
-
-	MonitorSummary_monitorStatus = MonitorSummary.AddMember("monitorStatus", MonitorStatus)
-
-	_MonitorList_member = _MonitorList.AddMember("member", MonitorSummary)
-
-	MonitorLocalResourceType_AWS_VPC = MonitorLocalResourceType.AddMember("AWS_VPC", smithyprelude.Unit)
-
-	MonitorLocalResourceType_AWS_AZ = MonitorLocalResourceType.AddMember("AWS_AZ", smithyprelude.Unit)
-
-	MonitorLocalResourceType_AWS_SUBNET = MonitorLocalResourceType.AddMember("AWS_SUBNET", smithyprelude.Unit)
-
-	MonitorLocalResourceType_AWS_REGION = MonitorLocalResourceType.AddMember("AWS_REGION", smithyprelude.Unit)
-
-	MonitorLocalResourceType_EKS_CLUSTER = MonitorLocalResourceType.AddMember("EKS_CLUSTER", smithyprelude.Unit)
-
-	MonitorLocalResource_type = MonitorLocalResource.AddMember("type", MonitorLocalResourceType)
-
-	MonitorLocalResource_identifier = MonitorLocalResource.AddMember("identifier", smithyprelude.String)
-
-	_MonitorLocalResources_member = _MonitorLocalResources.AddMember("member", MonitorLocalResource)
-
-	MonitorMetric_ROUND_TRIP_TIME = MonitorMetric.AddMember("ROUND_TRIP_TIME", smithyprelude.Unit)
-
-	MonitorMetric_TIMEOUTS = MonitorMetric.AddMember("TIMEOUTS", smithyprelude.Unit)
-
-	MonitorMetric_RETRANSMISSIONS = MonitorMetric.AddMember("RETRANSMISSIONS", smithyprelude.Unit)
-
-	MonitorMetric_DATA_TRANSFERRED = MonitorMetric.AddMember("DATA_TRANSFERRED", smithyprelude.Unit)
-
-	MonitorRemoteResourceType_AWS_VPC = MonitorRemoteResourceType.AddMember("AWS_VPC", smithyprelude.Unit)
-
-	MonitorRemoteResourceType_AWS_AZ = MonitorRemoteResourceType.AddMember("AWS_AZ", smithyprelude.Unit)
-
-	MonitorRemoteResourceType_AWS_SUBNET = MonitorRemoteResourceType.AddMember("AWS_SUBNET", smithyprelude.Unit)
-
-	MonitorRemoteResourceType_AWS_SERVICE = MonitorRemoteResourceType.AddMember("AWS_SERVICE", smithyprelude.Unit)
-
-	MonitorRemoteResourceType_AWS_REGION = MonitorRemoteResourceType.AddMember("AWS_REGION", smithyprelude.Unit)
-
-	MonitorRemoteResource_type = MonitorRemoteResource.AddMember("type", MonitorRemoteResourceType)
-
-	MonitorRemoteResource_identifier = MonitorRemoteResource.AddMember("identifier", smithyprelude.String)
-
-	_MonitorRemoteResources_member = _MonitorRemoteResources.AddMember("member", MonitorRemoteResource)
-
-	TraversedComponent_componentId = TraversedComponent.AddMember("componentId", _Component)
-
-	TraversedComponent_componentType = TraversedComponent.AddMember("componentType", _ComponentType)
-
-	TraversedComponent_componentArn = TraversedComponent.AddMember("componentArn", _Arn)
-
-	TraversedComponent_serviceName = TraversedComponent.AddMember("serviceName", smithyprelude.String)
-
-	_TraversedConstructsList_member = _TraversedConstructsList.AddMember("member", TraversedComponent)
-
-	MonitorTopContributorsRow_localIp = MonitorTopContributorsRow.AddMember("localIp", smithyprelude.String)
-
-	MonitorTopContributorsRow_snatIp = MonitorTopContributorsRow.AddMember("snatIp", smithyprelude.String)
-
-	MonitorTopContributorsRow_localInstanceId = MonitorTopContributorsRow.AddMember("localInstanceId", _InstanceId)
-
-	MonitorTopContributorsRow_localVpcId = MonitorTopContributorsRow.AddMember("localVpcId", _VpcId)
-
-	MonitorTopContributorsRow_localRegion = MonitorTopContributorsRow.AddMember("localRegion", _AwsRegion)
-
-	MonitorTopContributorsRow_localAz = MonitorTopContributorsRow.AddMember("localAz", _AvailabilityZone)
-
-	MonitorTopContributorsRow_localSubnetId = MonitorTopContributorsRow.AddMember("localSubnetId", _SubnetId)
-
-	MonitorTopContributorsRow_targetPort = MonitorTopContributorsRow.AddMember("targetPort", smithyprelude.Integer)
-
-	MonitorTopContributorsRow_destinationCategory = MonitorTopContributorsRow.AddMember("destinationCategory", DestinationCategory)
-
-	MonitorTopContributorsRow_remoteVpcId = MonitorTopContributorsRow.AddMember("remoteVpcId", _VpcId)
-
-	MonitorTopContributorsRow_remoteRegion = MonitorTopContributorsRow.AddMember("remoteRegion", _AwsRegion)
-
-	MonitorTopContributorsRow_remoteAz = MonitorTopContributorsRow.AddMember("remoteAz", _AvailabilityZone)
-
-	MonitorTopContributorsRow_remoteSubnetId = MonitorTopContributorsRow.AddMember("remoteSubnetId", _SubnetId)
-
-	MonitorTopContributorsRow_remoteInstanceId = MonitorTopContributorsRow.AddMember("remoteInstanceId", _InstanceId)
-
-	MonitorTopContributorsRow_remoteIp = MonitorTopContributorsRow.AddMember("remoteIp", smithyprelude.String)
-
-	MonitorTopContributorsRow_dnatIp = MonitorTopContributorsRow.AddMember("dnatIp", smithyprelude.String)
-
-	MonitorTopContributorsRow_value = MonitorTopContributorsRow.AddMember("value", smithyprelude.Long)
-
-	MonitorTopContributorsRow_traversedConstructs = MonitorTopContributorsRow.AddMember("traversedConstructs", _TraversedConstructsList)
-
-	MonitorTopContributorsRow_kubernetesMetadata = MonitorTopContributorsRow.AddMember("kubernetesMetadata", KubernetesMetadata)
-
-	MonitorTopContributorsRow_localInstanceArn = MonitorTopContributorsRow.AddMember("localInstanceArn", _InstanceArn)
-
-	MonitorTopContributorsRow_localSubnetArn = MonitorTopContributorsRow.AddMember("localSubnetArn", _SubnetArn)
-
-	MonitorTopContributorsRow_localVpcArn = MonitorTopContributorsRow.AddMember("localVpcArn", _VpcArn)
-
-	MonitorTopContributorsRow_remoteInstanceArn = MonitorTopContributorsRow.AddMember("remoteInstanceArn", _InstanceArn)
-
-	MonitorTopContributorsRow_remoteSubnetArn = MonitorTopContributorsRow.AddMember("remoteSubnetArn", _SubnetArn)
-
-	MonitorTopContributorsRow_remoteVpcArn = MonitorTopContributorsRow.AddMember("remoteVpcArn", _VpcArn)
-
-	MonitorTopContributorsRow_additionalFlowInfo = MonitorTopContributorsRow.AddMember("additionalFlowInfo", AdditionalFlowInfo)
-
-	_MonitorTopContributorsRowList_member = _MonitorTopContributorsRowList.AddMember("member", MonitorTopContributorsRow)
-
-	PerformanceMonitorQueryType_TOP_PATHS = PerformanceMonitorQueryType.AddMember("TOP_PATHS", smithyprelude.Unit)
-
-	PerformanceMonitorType_VPC = PerformanceMonitorType.AddMember("VPC", smithyprelude.Unit)
-
-	PerformanceMonitorTargetType_AWS_VPC = PerformanceMonitorTargetType.AddMember("AWS_VPC", smithyprelude.Unit)
-
-	PerformanceMonitorTarget_type = PerformanceMonitorTarget.AddMember("type", PerformanceMonitorTargetType)
-
-	PerformanceMonitorTarget_identifier = PerformanceMonitorTarget.AddMember("identifier", smithyprelude.String)
-
-	_PerformanceMonitorTargets_member = _PerformanceMonitorTargets.AddMember("member", PerformanceMonitorTarget)
-
-	PerformanceMonitorSummary_monitorArn = PerformanceMonitorSummary.AddMember("monitorArn", _MonitorArn)
-
-	PerformanceMonitorSummary_monitorName = PerformanceMonitorSummary.AddMember("monitorName", _ResourceName)
-
-	PerformanceMonitorSummary_monitorStatus = PerformanceMonitorSummary.AddMember("monitorStatus", MonitorStatus)
-
-	PerformanceMonitorSummary_monitorType = PerformanceMonitorSummary.AddMember("monitorType", PerformanceMonitorType)
-
-	PerformanceMonitorSummary_targets = PerformanceMonitorSummary.AddMember("targets", _PerformanceMonitorTargets)
-
-	_PerformanceMonitorSummaryList_member = _PerformanceMonitorSummaryList.AddMember("member", PerformanceMonitorSummary)
-
-	_QueryRow_member = _QueryRow.AddMember("member", smithyprelude.String)
-
-	_QueryData_member = _QueryData.AddMember("member", _QueryRow)
-
-	QueryField_name = QueryField.AddMember("name", smithyprelude.String)
-
-	QueryField_type = QueryField.AddMember("type", smithyprelude.String)
-
-	_QueryFields_member = _QueryFields.AddMember("member", QueryField)
-
-	QueryStatus_QUEUED = QueryStatus.AddMember("QUEUED", smithyprelude.Unit)
-
-	QueryStatus_RUNNING = QueryStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	QueryStatus_SUCCEEDED = QueryStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	QueryStatus_FAILED = QueryStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	QueryStatus_CANCELED = QueryStatus.AddMember("CANCELED", smithyprelude.Unit)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
-
-	ScopeCoverageStatus_COMPLETE = ScopeCoverageStatus.AddMember("COMPLETE", smithyprelude.Unit)
-
-	ScopeCoverageStatus_INCOMPLETE = ScopeCoverageStatus.AddMember("INCOMPLETE", smithyprelude.Unit)
-
-	ScopeCoverageStatus_PENDING = ScopeCoverageStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ScopeCoverageStatus_STALE = ScopeCoverageStatus.AddMember("STALE", smithyprelude.Unit)
-
-	ScopeStatus_SUCCEEDED = ScopeStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	ScopeStatus_IN_PROGRESS = ScopeStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	ScopeStatus_FAILED = ScopeStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ScopeStatus_DEACTIVATING = ScopeStatus.AddMember("DEACTIVATING", smithyprelude.Unit)
-
-	ScopeStatus_DEACTIVATED = ScopeStatus.AddMember("DEACTIVATED", smithyprelude.Unit)
-
-	ScopeSummary_scopeId = ScopeSummary.AddMember("scopeId", _ScopeId)
-
-	ScopeSummary_status = ScopeSummary.AddMember("status", ScopeStatus)
-
-	ScopeSummary_scopeArn = ScopeSummary.AddMember("scopeArn", _Arn)
-
-	_ScopeSummaryList_member = _ScopeSummaryList.AddMember("member", ScopeSummary)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", smithyprelude.String)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	TargetId_accountId = TargetId.AddMember("accountId", _AccountId)
-
-	TargetType_ACCOUNT = TargetType.AddMember("ACCOUNT", smithyprelude.Unit)
-
-	TargetIdentifier_targetId = TargetIdentifier.AddMember("targetId", TargetId)
-
-	TargetIdentifier_targetType = TargetIdentifier.AddMember("targetType", TargetType)
-
-	TargetResource_targetIdentifier = TargetResource.AddMember("targetIdentifier", TargetIdentifier)
-
-	TargetResource_region = TargetResource.AddMember("region", _AwsRegion)
-
-	_TargetResourceList_member = _TargetResourceList.AddMember("member", TargetResource)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", smithyprelude.String)
-
-	ValidationException_message = ValidationException.AddMember("message", smithyprelude.String)
-
-	WorkloadInsightsMetric_TIMEOUTS = WorkloadInsightsMetric.AddMember("TIMEOUTS", smithyprelude.Unit)
-
-	WorkloadInsightsMetric_RETRANSMISSIONS = WorkloadInsightsMetric.AddMember("RETRANSMISSIONS", smithyprelude.Unit)
-
-	WorkloadInsightsMetric_DATA_TRANSFERRED = WorkloadInsightsMetric.AddMember("DATA_TRANSFERRED", smithyprelude.Unit)
-
-	_WorkloadInsightsTopContributorsTimestampsList_member = _WorkloadInsightsTopContributorsTimestampsList.AddMember("member", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	_WorkloadInsightsTopContributorsValuesList_member = _WorkloadInsightsTopContributorsValuesList.AddMember("member", smithyprelude.Double)
-
-	WorkloadInsightsTopContributorsDataPoint_timestamps = WorkloadInsightsTopContributorsDataPoint.AddMember("timestamps", _WorkloadInsightsTopContributorsTimestampsList)
-
-	WorkloadInsightsTopContributorsDataPoint_values = WorkloadInsightsTopContributorsDataPoint.AddMember("values", _WorkloadInsightsTopContributorsValuesList)
-
-	WorkloadInsightsTopContributorsDataPoint_label = WorkloadInsightsTopContributorsDataPoint.AddMember("label", smithyprelude.String)
-
-	_WorkloadInsightsTopContributorsDataPoints_member = _WorkloadInsightsTopContributorsDataPoints.AddMember("member", WorkloadInsightsTopContributorsDataPoint)
-
-	WorkloadInsightsTopContributorsRow_accountId = WorkloadInsightsTopContributorsRow.AddMember("accountId", _AccountId)
-
-	WorkloadInsightsTopContributorsRow_localSubnetId = WorkloadInsightsTopContributorsRow.AddMember("localSubnetId", _SubnetId)
-
-	WorkloadInsightsTopContributorsRow_localAz = WorkloadInsightsTopContributorsRow.AddMember("localAz", _AvailabilityZone)
-
-	WorkloadInsightsTopContributorsRow_localVpcId = WorkloadInsightsTopContributorsRow.AddMember("localVpcId", _VpcId)
-
-	WorkloadInsightsTopContributorsRow_localRegion = WorkloadInsightsTopContributorsRow.AddMember("localRegion", _AwsRegion)
-
-	WorkloadInsightsTopContributorsRow_remoteIdentifier = WorkloadInsightsTopContributorsRow.AddMember("remoteIdentifier", smithyprelude.String)
-
-	WorkloadInsightsTopContributorsRow_value = WorkloadInsightsTopContributorsRow.AddMember("value", smithyprelude.Long)
-
-	WorkloadInsightsTopContributorsRow_localSubnetArn = WorkloadInsightsTopContributorsRow.AddMember("localSubnetArn", _SubnetArn)
-
-	WorkloadInsightsTopContributorsRow_localVpcArn = WorkloadInsightsTopContributorsRow.AddMember("localVpcArn", _VpcArn)
-
-	_WorkloadInsightsTopContributorsRowList_member = _WorkloadInsightsTopContributorsRowList.AddMember("member", WorkloadInsightsTopContributorsRow)
-
-	CreateMonitorInput_monitorName = CreateMonitorInput.AddMember("monitorName", _ResourceName)
-
-	CreateMonitorInput_localResources = CreateMonitorInput.AddMember("localResources", _MonitorLocalResources)
-
-	CreateMonitorInput_remoteResources = CreateMonitorInput.AddMember("remoteResources", _MonitorRemoteResources)
-
-	CreateMonitorInput_scopeArn = CreateMonitorInput.AddMember("scopeArn", _Arn)
-
-	CreateMonitorInput_clientToken = CreateMonitorInput.AddMember("clientToken", _UuidString)
-
-	CreateMonitorInput_tags = CreateMonitorInput.AddMember("tags", _TagMap)
-
-	CreateMonitorOutput_monitorArn = CreateMonitorOutput.AddMember("monitorArn", _MonitorArn)
-
-	CreateMonitorOutput_monitorName = CreateMonitorOutput.AddMember("monitorName", _ResourceName)
-
-	CreateMonitorOutput_monitorStatus = CreateMonitorOutput.AddMember("monitorStatus", MonitorStatus)
-
-	CreateMonitorOutput_localResources = CreateMonitorOutput.AddMember("localResources", _MonitorLocalResources)
-
-	CreateMonitorOutput_remoteResources = CreateMonitorOutput.AddMember("remoteResources", _MonitorRemoteResources)
-
-	CreateMonitorOutput_createdAt = CreateMonitorOutput.AddMember("createdAt", _Iso8601Timestamp)
-
-	CreateMonitorOutput_modifiedAt = CreateMonitorOutput.AddMember("modifiedAt", _Iso8601Timestamp)
-
-	CreateMonitorOutput_tags = CreateMonitorOutput.AddMember("tags", _TagMap)
-
-	CreatePerformanceMonitorInput_monitorName = CreatePerformanceMonitorInput.AddMember("monitorName", _ResourceName)
-
-	CreatePerformanceMonitorInput_scopeArn = CreatePerformanceMonitorInput.AddMember("scopeArn", _Arn)
-
-	CreatePerformanceMonitorInput_targets = CreatePerformanceMonitorInput.AddMember("targets", _PerformanceMonitorTargets)
-
-	CreatePerformanceMonitorInput_clientToken = CreatePerformanceMonitorInput.AddMember("clientToken", _UuidString)
-
-	CreatePerformanceMonitorInput_tags = CreatePerformanceMonitorInput.AddMember("tags", _TagMap)
-
-	CreatePerformanceMonitorOutput_monitorArn = CreatePerformanceMonitorOutput.AddMember("monitorArn", _MonitorArn)
-
-	CreatePerformanceMonitorOutput_monitorName = CreatePerformanceMonitorOutput.AddMember("monitorName", _ResourceName)
-
-	CreatePerformanceMonitorOutput_monitorStatus = CreatePerformanceMonitorOutput.AddMember("monitorStatus", MonitorStatus)
-
-	CreatePerformanceMonitorOutput_monitorType = CreatePerformanceMonitorOutput.AddMember("monitorType", PerformanceMonitorType)
-
-	CreatePerformanceMonitorOutput_targets = CreatePerformanceMonitorOutput.AddMember("targets", _PerformanceMonitorTargets)
-
-	CreatePerformanceMonitorOutput_createdAt = CreatePerformanceMonitorOutput.AddMember("createdAt", _Iso8601Timestamp)
-
-	CreatePerformanceMonitorOutput_modifiedAt = CreatePerformanceMonitorOutput.AddMember("modifiedAt", _Iso8601Timestamp)
-
-	CreatePerformanceMonitorOutput_tags = CreatePerformanceMonitorOutput.AddMember("tags", _TagMap)
-
-	CreateScopeInput_targets = CreateScopeInput.AddMember("targets", _TargetResourceList)
-
-	CreateScopeInput_clientToken = CreateScopeInput.AddMember("clientToken", _UuidString)
-
-	CreateScopeInput_tags = CreateScopeInput.AddMember("tags", _TagMap)
-
-	CreateScopeOutput_scopeId = CreateScopeOutput.AddMember("scopeId", _ScopeId)
-
-	CreateScopeOutput_status = CreateScopeOutput.AddMember("status", ScopeStatus)
-
-	CreateScopeOutput_scopeArn = CreateScopeOutput.AddMember("scopeArn", _Arn)
-
-	CreateScopeOutput_tags = CreateScopeOutput.AddMember("tags", _TagMap)
-
-	DeleteMonitorInput_monitorName = DeleteMonitorInput.AddMember("monitorName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DeletePerformanceMonitorInput_monitorName = DeletePerformanceMonitorInput.AddMember("monitorName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	DeleteScopeInput_scopeId = DeleteScopeInput.AddMember("scopeId", _ScopeId, &smithytraits.HTTPLabel{})
-
-	GetMonitorInput_monitorName = GetMonitorInput.AddMember("monitorName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	GetMonitorOutput_monitorArn = GetMonitorOutput.AddMember("monitorArn", _MonitorArn)
-
-	GetMonitorOutput_monitorName = GetMonitorOutput.AddMember("monitorName", _ResourceName)
-
-	GetMonitorOutput_monitorStatus = GetMonitorOutput.AddMember("monitorStatus", MonitorStatus)
-
-	GetMonitorOutput_localResources = GetMonitorOutput.AddMember("localResources", _MonitorLocalResources)
-
-	GetMonitorOutput_remoteResources = GetMonitorOutput.AddMember("remoteResources", _MonitorRemoteResources)
-
-	GetMonitorOutput_createdAt = GetMonitorOutput.AddMember("createdAt", _Iso8601Timestamp)
-
-	GetMonitorOutput_modifiedAt = GetMonitorOutput.AddMember("modifiedAt", _Iso8601Timestamp)
-
-	GetMonitorOutput_tags = GetMonitorOutput.AddMember("tags", _TagMap)
-
-	GetMonitorScopeSuggestionsInput_monitorArn = GetMonitorScopeSuggestionsInput.AddMember("monitorArn", _MonitorArn, &smithytraits.HTTPQuery{Name: "monitorArn"})
-
-	GetMonitorScopeSuggestionsInput_maxResults = GetMonitorScopeSuggestionsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetMonitorScopeSuggestionsInput_nextToken = GetMonitorScopeSuggestionsInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetMonitorScopeSuggestionsOutput_status = GetMonitorScopeSuggestionsOutput.AddMember("status", ScopeCoverageStatus)
-
-	GetMonitorScopeSuggestionsOutput_accountsToAdd = GetMonitorScopeSuggestionsOutput.AddMember("accountsToAdd", _AccountToAddList)
-
-	GetMonitorScopeSuggestionsOutput_nextToken = GetMonitorScopeSuggestionsOutput.AddMember("nextToken", smithyprelude.String)
-
-	GetMonitorScopeSuggestionsOutput_updatedAt = GetMonitorScopeSuggestionsOutput.AddMember("updatedAt", _Iso8601Timestamp)
-
-	GetPerformanceMonitorInput_monitorName = GetPerformanceMonitorInput.AddMember("monitorName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	GetPerformanceMonitorOutput_monitorArn = GetPerformanceMonitorOutput.AddMember("monitorArn", _MonitorArn)
-
-	GetPerformanceMonitorOutput_monitorName = GetPerformanceMonitorOutput.AddMember("monitorName", _ResourceName)
-
-	GetPerformanceMonitorOutput_monitorStatus = GetPerformanceMonitorOutput.AddMember("monitorStatus", MonitorStatus)
-
-	GetPerformanceMonitorOutput_monitorType = GetPerformanceMonitorOutput.AddMember("monitorType", PerformanceMonitorType)
-
-	GetPerformanceMonitorOutput_targets = GetPerformanceMonitorOutput.AddMember("targets", _PerformanceMonitorTargets)
-
-	GetPerformanceMonitorOutput_createdAt = GetPerformanceMonitorOutput.AddMember("createdAt", _Iso8601Timestamp)
-
-	GetPerformanceMonitorOutput_modifiedAt = GetPerformanceMonitorOutput.AddMember("modifiedAt", _Iso8601Timestamp)
-
-	GetPerformanceMonitorOutput_tags = GetPerformanceMonitorOutput.AddMember("tags", _TagMap)
-
-	GetQueryResultsMonitorTopContributorsInput_monitorName = GetQueryResultsMonitorTopContributorsInput.AddMember("monitorName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	GetQueryResultsMonitorTopContributorsInput_queryId = GetQueryResultsMonitorTopContributorsInput.AddMember("queryId", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetQueryResultsMonitorTopContributorsInput_nextToken = GetQueryResultsMonitorTopContributorsInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetQueryResultsMonitorTopContributorsInput_maxResults = GetQueryResultsMonitorTopContributorsInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetQueryResultsMonitorTopContributorsOutput_unit = GetQueryResultsMonitorTopContributorsOutput.AddMember("unit", MetricUnit)
-
-	GetQueryResultsMonitorTopContributorsOutput_topContributors = GetQueryResultsMonitorTopContributorsOutput.AddMember("topContributors", _MonitorTopContributorsRowList)
-
-	GetQueryResultsMonitorTopContributorsOutput_nextToken = GetQueryResultsMonitorTopContributorsOutput.AddMember("nextToken", smithyprelude.String)
-
-	GetQueryResultsPerformanceMonitorInput_monitorName = GetQueryResultsPerformanceMonitorInput.AddMember("monitorName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	GetQueryResultsPerformanceMonitorInput_queryId = GetQueryResultsPerformanceMonitorInput.AddMember("queryId", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetQueryResultsPerformanceMonitorInput_nextToken = GetQueryResultsPerformanceMonitorInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetQueryResultsPerformanceMonitorInput_maxResults = GetQueryResultsPerformanceMonitorInput.AddMember("maxResults", _QueryMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetQueryResultsPerformanceMonitorOutput_fields = GetQueryResultsPerformanceMonitorOutput.AddMember("fields", _QueryFields)
-
-	GetQueryResultsPerformanceMonitorOutput_data = GetQueryResultsPerformanceMonitorOutput.AddMember("data", _QueryData)
-
-	GetQueryResultsPerformanceMonitorOutput_nextToken = GetQueryResultsPerformanceMonitorOutput.AddMember("nextToken", smithyprelude.String)
-
-	GetQueryResultsWorkloadInsightsTopContributorsDataInput_scopeId = GetQueryResultsWorkloadInsightsTopContributorsDataInput.AddMember("scopeId", _ScopeId, &smithytraits.HTTPLabel{})
-
-	GetQueryResultsWorkloadInsightsTopContributorsDataInput_queryId = GetQueryResultsWorkloadInsightsTopContributorsDataInput.AddMember("queryId", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetQueryResultsWorkloadInsightsTopContributorsDataInput_nextToken = GetQueryResultsWorkloadInsightsTopContributorsDataInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetQueryResultsWorkloadInsightsTopContributorsDataInput_maxResults = GetQueryResultsWorkloadInsightsTopContributorsDataInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetQueryResultsWorkloadInsightsTopContributorsDataOutput_unit = GetQueryResultsWorkloadInsightsTopContributorsDataOutput.AddMember("unit", MetricUnit)
-
-	GetQueryResultsWorkloadInsightsTopContributorsDataOutput_datapoints = GetQueryResultsWorkloadInsightsTopContributorsDataOutput.AddMember("datapoints", _WorkloadInsightsTopContributorsDataPoints)
-
-	GetQueryResultsWorkloadInsightsTopContributorsDataOutput_nextToken = GetQueryResultsWorkloadInsightsTopContributorsDataOutput.AddMember("nextToken", smithyprelude.String)
-
-	GetQueryResultsWorkloadInsightsTopContributorsInput_scopeId = GetQueryResultsWorkloadInsightsTopContributorsInput.AddMember("scopeId", _ScopeId, &smithytraits.HTTPLabel{})
-
-	GetQueryResultsWorkloadInsightsTopContributorsInput_queryId = GetQueryResultsWorkloadInsightsTopContributorsInput.AddMember("queryId", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetQueryResultsWorkloadInsightsTopContributorsInput_nextToken = GetQueryResultsWorkloadInsightsTopContributorsInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetQueryResultsWorkloadInsightsTopContributorsInput_maxResults = GetQueryResultsWorkloadInsightsTopContributorsInput.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetQueryResultsWorkloadInsightsTopContributorsOutput_topContributors = GetQueryResultsWorkloadInsightsTopContributorsOutput.AddMember("topContributors", _WorkloadInsightsTopContributorsRowList)
-
-	GetQueryResultsWorkloadInsightsTopContributorsOutput_nextToken = GetQueryResultsWorkloadInsightsTopContributorsOutput.AddMember("nextToken", smithyprelude.String)
-
-	GetQueryStatusMonitorTopContributorsInput_monitorName = GetQueryStatusMonitorTopContributorsInput.AddMember("monitorName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	GetQueryStatusMonitorTopContributorsInput_queryId = GetQueryStatusMonitorTopContributorsInput.AddMember("queryId", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetQueryStatusMonitorTopContributorsOutput_status = GetQueryStatusMonitorTopContributorsOutput.AddMember("status", QueryStatus)
-
-	GetQueryStatusPerformanceMonitorInput_monitorName = GetQueryStatusPerformanceMonitorInput.AddMember("monitorName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	GetQueryStatusPerformanceMonitorInput_queryId = GetQueryStatusPerformanceMonitorInput.AddMember("queryId", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetQueryStatusPerformanceMonitorOutput_status = GetQueryStatusPerformanceMonitorOutput.AddMember("status", QueryStatus)
-
-	GetQueryStatusWorkloadInsightsTopContributorsDataInput_scopeId = GetQueryStatusWorkloadInsightsTopContributorsDataInput.AddMember("scopeId", _ScopeId, &smithytraits.HTTPLabel{})
-
-	GetQueryStatusWorkloadInsightsTopContributorsDataInput_queryId = GetQueryStatusWorkloadInsightsTopContributorsDataInput.AddMember("queryId", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetQueryStatusWorkloadInsightsTopContributorsDataOutput_status = GetQueryStatusWorkloadInsightsTopContributorsDataOutput.AddMember("status", QueryStatus)
-
-	GetQueryStatusWorkloadInsightsTopContributorsInput_scopeId = GetQueryStatusWorkloadInsightsTopContributorsInput.AddMember("scopeId", _ScopeId, &smithytraits.HTTPLabel{})
-
-	GetQueryStatusWorkloadInsightsTopContributorsInput_queryId = GetQueryStatusWorkloadInsightsTopContributorsInput.AddMember("queryId", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	GetQueryStatusWorkloadInsightsTopContributorsOutput_status = GetQueryStatusWorkloadInsightsTopContributorsOutput.AddMember("status", QueryStatus)
-
-	GetScopeInput_scopeId = GetScopeInput.AddMember("scopeId", _ScopeId, &smithytraits.HTTPLabel{})
-
-	GetScopeOutput_scopeId = GetScopeOutput.AddMember("scopeId", _ScopeId)
-
-	GetScopeOutput_status = GetScopeOutput.AddMember("status", ScopeStatus)
-
-	GetScopeOutput_scopeArn = GetScopeOutput.AddMember("scopeArn", _Arn)
-
-	GetScopeOutput_targets = GetScopeOutput.AddMember("targets", _TargetResourceList)
-
-	GetScopeOutput_tags = GetScopeOutput.AddMember("tags", _TagMap)
-
-	ListMonitorsInput_nextToken = ListMonitorsInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListMonitorsInput_maxResults = ListMonitorsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListMonitorsInput_monitorStatus = ListMonitorsInput.AddMember("monitorStatus", MonitorStatus, &smithytraits.HTTPQuery{Name: "monitorStatus"})
-
-	ListMonitorsOutput_monitors = ListMonitorsOutput.AddMember("monitors", _MonitorList)
-
-	ListMonitorsOutput_nextToken = ListMonitorsOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListPerformanceMonitorsInput_nextToken = ListPerformanceMonitorsInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListPerformanceMonitorsInput_maxResults = ListPerformanceMonitorsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListPerformanceMonitorsInput_monitorStatus = ListPerformanceMonitorsInput.AddMember("monitorStatus", MonitorStatus, &smithytraits.HTTPQuery{Name: "monitorStatus"})
-
-	ListPerformanceMonitorsInput_monitorType = ListPerformanceMonitorsInput.AddMember("monitorType", PerformanceMonitorType, &smithytraits.HTTPQuery{Name: "monitorType"})
-
-	ListPerformanceMonitorsOutput_monitors = ListPerformanceMonitorsOutput.AddMember("monitors", _PerformanceMonitorSummaryList)
-
-	ListPerformanceMonitorsOutput_nextToken = ListPerformanceMonitorsOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListScopesInput_nextToken = ListScopesInput.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListScopesInput_maxResults = ListScopesInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListScopesOutput_scopes = ListScopesOutput.AddMember("scopes", _ScopeSummaryList)
-
-	ListScopesOutput_nextToken = ListScopesOutput.AddMember("nextToken", smithyprelude.String)
-
-	ListTagsForResourceInput_resourceArn = ListTagsForResourceInput.AddMember("resourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceOutput_tags = ListTagsForResourceOutput.AddMember("tags", _TagMap)
-
-	StartQueryMonitorTopContributorsInput_monitorName = StartQueryMonitorTopContributorsInput.AddMember("monitorName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	StartQueryMonitorTopContributorsInput_startTime = StartQueryMonitorTopContributorsInput.AddMember("startTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	StartQueryMonitorTopContributorsInput_endTime = StartQueryMonitorTopContributorsInput.AddMember("endTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	StartQueryMonitorTopContributorsInput_metricName = StartQueryMonitorTopContributorsInput.AddMember("metricName", MonitorMetric)
-
-	StartQueryMonitorTopContributorsInput_destinationCategory = StartQueryMonitorTopContributorsInput.AddMember("destinationCategory", DestinationCategory)
-
-	StartQueryMonitorTopContributorsInput_limit = StartQueryMonitorTopContributorsInput.AddMember("limit", _Limit)
-
-	StartQueryMonitorTopContributorsOutput_queryId = StartQueryMonitorTopContributorsOutput.AddMember("queryId", smithyprelude.String)
-
-	StartQueryPerformanceMonitorInput_monitorName = StartQueryPerformanceMonitorInput.AddMember("monitorName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	StartQueryPerformanceMonitorInput_startTime = StartQueryPerformanceMonitorInput.AddMember("startTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	StartQueryPerformanceMonitorInput_endTime = StartQueryPerformanceMonitorInput.AddMember("endTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	StartQueryPerformanceMonitorInput_queryType = StartQueryPerformanceMonitorInput.AddMember("queryType", PerformanceMonitorQueryType)
-
-	StartQueryPerformanceMonitorInput_filterParameters = StartQueryPerformanceMonitorInput.AddMember("filterParameters", _FilterParameters)
-
-	StartQueryPerformanceMonitorInput_limit = StartQueryPerformanceMonitorInput.AddMember("limit", _QueryLimit)
-
-	StartQueryPerformanceMonitorOutput_queryId = StartQueryPerformanceMonitorOutput.AddMember("queryId", smithyprelude.String)
-
-	StartQueryWorkloadInsightsTopContributorsDataInput_scopeId = StartQueryWorkloadInsightsTopContributorsDataInput.AddMember("scopeId", _ScopeId, &smithytraits.HTTPLabel{})
-
-	StartQueryWorkloadInsightsTopContributorsDataInput_startTime = StartQueryWorkloadInsightsTopContributorsDataInput.AddMember("startTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	StartQueryWorkloadInsightsTopContributorsDataInput_endTime = StartQueryWorkloadInsightsTopContributorsDataInput.AddMember("endTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	StartQueryWorkloadInsightsTopContributorsDataInput_metricName = StartQueryWorkloadInsightsTopContributorsDataInput.AddMember("metricName", WorkloadInsightsMetric)
-
-	StartQueryWorkloadInsightsTopContributorsDataInput_destinationCategory = StartQueryWorkloadInsightsTopContributorsDataInput.AddMember("destinationCategory", DestinationCategory)
-
-	StartQueryWorkloadInsightsTopContributorsDataOutput_queryId = StartQueryWorkloadInsightsTopContributorsDataOutput.AddMember("queryId", smithyprelude.String)
-
-	StartQueryWorkloadInsightsTopContributorsInput_scopeId = StartQueryWorkloadInsightsTopContributorsInput.AddMember("scopeId", _ScopeId, &smithytraits.HTTPLabel{})
-
-	StartQueryWorkloadInsightsTopContributorsInput_startTime = StartQueryWorkloadInsightsTopContributorsInput.AddMember("startTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	StartQueryWorkloadInsightsTopContributorsInput_endTime = StartQueryWorkloadInsightsTopContributorsInput.AddMember("endTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
-
-	StartQueryWorkloadInsightsTopContributorsInput_metricName = StartQueryWorkloadInsightsTopContributorsInput.AddMember("metricName", WorkloadInsightsMetric)
-
-	StartQueryWorkloadInsightsTopContributorsInput_destinationCategory = StartQueryWorkloadInsightsTopContributorsInput.AddMember("destinationCategory", DestinationCategory)
-
-	StartQueryWorkloadInsightsTopContributorsInput_limit = StartQueryWorkloadInsightsTopContributorsInput.AddMember("limit", _Limit)
-
-	StartQueryWorkloadInsightsTopContributorsOutput_queryId = StartQueryWorkloadInsightsTopContributorsOutput.AddMember("queryId", smithyprelude.String)
-
-	StopQueryMonitorTopContributorsInput_monitorName = StopQueryMonitorTopContributorsInput.AddMember("monitorName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	StopQueryMonitorTopContributorsInput_queryId = StopQueryMonitorTopContributorsInput.AddMember("queryId", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	StopQueryPerformanceMonitorInput_monitorName = StopQueryPerformanceMonitorInput.AddMember("monitorName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	StopQueryPerformanceMonitorInput_queryId = StopQueryPerformanceMonitorInput.AddMember("queryId", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	StopQueryWorkloadInsightsTopContributorsDataInput_scopeId = StopQueryWorkloadInsightsTopContributorsDataInput.AddMember("scopeId", _ScopeId, &smithytraits.HTTPLabel{})
-
-	StopQueryWorkloadInsightsTopContributorsDataInput_queryId = StopQueryWorkloadInsightsTopContributorsDataInput.AddMember("queryId", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	StopQueryWorkloadInsightsTopContributorsInput_scopeId = StopQueryWorkloadInsightsTopContributorsInput.AddMember("scopeId", _ScopeId, &smithytraits.HTTPLabel{})
-
-	StopQueryWorkloadInsightsTopContributorsInput_queryId = StopQueryWorkloadInsightsTopContributorsInput.AddMember("queryId", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	TagResourceInput_resourceArn = TagResourceInput.AddMember("resourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	TagResourceInput_tags = TagResourceInput.AddMember("tags", _TagMap)
-
-	UntagResourceInput_resourceArn = UntagResourceInput.AddMember("resourceArn", _Arn, &smithytraits.HTTPLabel{})
-
-	UntagResourceInput_tagKeys = UntagResourceInput.AddMember("tagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateMonitorInput_monitorName = UpdateMonitorInput.AddMember("monitorName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	UpdateMonitorInput_localResourcesToAdd = UpdateMonitorInput.AddMember("localResourcesToAdd", _MonitorLocalResources)
-
-	UpdateMonitorInput_localResourcesToRemove = UpdateMonitorInput.AddMember("localResourcesToRemove", _MonitorLocalResources)
-
-	UpdateMonitorInput_remoteResourcesToAdd = UpdateMonitorInput.AddMember("remoteResourcesToAdd", _MonitorRemoteResources)
-
-	UpdateMonitorInput_remoteResourcesToRemove = UpdateMonitorInput.AddMember("remoteResourcesToRemove", _MonitorRemoteResources)
-
-	UpdateMonitorInput_clientToken = UpdateMonitorInput.AddMember("clientToken", _UuidString)
-
-	UpdateMonitorOutput_monitorArn = UpdateMonitorOutput.AddMember("monitorArn", _MonitorArn)
-
-	UpdateMonitorOutput_monitorName = UpdateMonitorOutput.AddMember("monitorName", _ResourceName)
-
-	UpdateMonitorOutput_monitorStatus = UpdateMonitorOutput.AddMember("monitorStatus", MonitorStatus)
-
-	UpdateMonitorOutput_localResources = UpdateMonitorOutput.AddMember("localResources", _MonitorLocalResources)
-
-	UpdateMonitorOutput_remoteResources = UpdateMonitorOutput.AddMember("remoteResources", _MonitorRemoteResources)
-
-	UpdateMonitorOutput_createdAt = UpdateMonitorOutput.AddMember("createdAt", _Iso8601Timestamp)
-
-	UpdateMonitorOutput_modifiedAt = UpdateMonitorOutput.AddMember("modifiedAt", _Iso8601Timestamp)
-
-	UpdateMonitorOutput_tags = UpdateMonitorOutput.AddMember("tags", _TagMap)
-
-	UpdatePerformanceMonitorInput_monitorName = UpdatePerformanceMonitorInput.AddMember("monitorName", _ResourceName, &smithytraits.HTTPLabel{})
-
-	UpdatePerformanceMonitorInput_targetsToAdd = UpdatePerformanceMonitorInput.AddMember("targetsToAdd", _PerformanceMonitorTargets)
-
-	UpdatePerformanceMonitorInput_targetsToRemove = UpdatePerformanceMonitorInput.AddMember("targetsToRemove", _PerformanceMonitorTargets)
-
-	UpdatePerformanceMonitorInput_clientToken = UpdatePerformanceMonitorInput.AddMember("clientToken", _UuidString)
-
-	UpdatePerformanceMonitorOutput_monitorArn = UpdatePerformanceMonitorOutput.AddMember("monitorArn", _MonitorArn)
-
-	UpdatePerformanceMonitorOutput_monitorName = UpdatePerformanceMonitorOutput.AddMember("monitorName", _ResourceName)
-
-	UpdatePerformanceMonitorOutput_monitorStatus = UpdatePerformanceMonitorOutput.AddMember("monitorStatus", MonitorStatus)
-
-	UpdatePerformanceMonitorOutput_monitorType = UpdatePerformanceMonitorOutput.AddMember("monitorType", PerformanceMonitorType)
-
-	UpdatePerformanceMonitorOutput_targets = UpdatePerformanceMonitorOutput.AddMember("targets", _PerformanceMonitorTargets)
-
-	UpdatePerformanceMonitorOutput_createdAt = UpdatePerformanceMonitorOutput.AddMember("createdAt", _Iso8601Timestamp)
-
-	UpdatePerformanceMonitorOutput_modifiedAt = UpdatePerformanceMonitorOutput.AddMember("modifiedAt", _Iso8601Timestamp)
-
-	UpdatePerformanceMonitorOutput_tags = UpdatePerformanceMonitorOutput.AddMember("tags", _TagMap)
-
-	UpdateScopeInput_scopeId = UpdateScopeInput.AddMember("scopeId", _ScopeId, &smithytraits.HTTPLabel{})
-
-	UpdateScopeInput_resourcesToAdd = UpdateScopeInput.AddMember("resourcesToAdd", _TargetResourceList)
-
-	UpdateScopeInput_resourcesToDelete = UpdateScopeInput.AddMember("resourcesToDelete", _TargetResourceList)
-
-	UpdateScopeOutput_scopeId = UpdateScopeOutput.AddMember("scopeId", _ScopeId)
-
-	UpdateScopeOutput_status = UpdateScopeOutput.AddMember("status", ScopeStatus)
-
-	UpdateScopeOutput_scopeArn = UpdateScopeOutput.AddMember("scopeArn", _Arn)
-
-	UpdateScopeOutput_tags = UpdateScopeOutput.AddMember("tags", _TagMap)
-
-}
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "monitorArn"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "monitorStatus"}}, DirectMask: 0x10}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "monitorType"}}, DirectMask: 0x10}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
+var mAccountToAdd = smithy.SchemaMembers{List: []*smithy.Schema{&sAccountToAdd_accountId, &sAccountToAdd_region, &sAccountToAdd_membership}}
+var m_AccountToAddList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AccountToAddList_member}}
+var mAdditionalFlowInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sAdditionalFlowInfo_network, &sAdditionalFlowInfo_clientLocation}}
+var mClientLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sClientLocation_city, &sClientLocation_subdivision, &sClientLocation_country}}
+var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message}}
+var mDestinationCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sDestinationCategory_INTRA_AZ, &sDestinationCategory_INTER_AZ, &sDestinationCategory_INTER_VPC, &sDestinationCategory_UNCLASSIFIED, &sDestinationCategory_AMAZON_S3, &sDestinationCategory_AMAZON_DYNAMODB, &sDestinationCategory_INTER_REGION, &sDestinationCategory_INTERNET, &sDestinationCategory_AWS_SERVICE, &sDestinationCategory_LOCAL_ZONE, &sDestinationCategory_TRANSIT_GATEWAY}, Hash: &hDestinationCategory}
+var mFilterOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterOperator_EQUALS, &sFilterOperator_NOT_EQUALS, &sFilterOperator_IN, &sFilterOperator_CONTAINS}}
+var mFilterParameter = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterParameter_field, &sFilterParameter_operator, &sFilterParameter_values}}
+var m_FilterParameters = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterParameters_member}}
+var m_FilterValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterValues_member}}
+var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message}}
+var mKubernetesMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sKubernetesMetadata_localServiceName, &sKubernetesMetadata_localPodName, &sKubernetesMetadata_localPodNamespace, &sKubernetesMetadata_remoteServiceName, &sKubernetesMetadata_remotePodName, &sKubernetesMetadata_remotePodNamespace}}
+var mMetricUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricUnit_SECONDS, &sMetricUnit_MICROSECONDS, &sMetricUnit_MILLISECONDS, &sMetricUnit_BYTES, &sMetricUnit_KILOBYTES, &sMetricUnit_MEGABYTES, &sMetricUnit_GIGABYTES, &sMetricUnit_TERABYTES, &sMetricUnit_BITS, &sMetricUnit_KILOBITS, &sMetricUnit_MEGABITS, &sMetricUnit_GIGABITS, &sMetricUnit_TERABITS, &sMetricUnit_PERCENT, &sMetricUnit_COUNT, &sMetricUnit_BYTES_PER_SECOND, &sMetricUnit_KILOBYTES_PER_SECOND, &sMetricUnit_MEGABYTES_PER_SECOND, &sMetricUnit_GIGABYTES_PER_SECOND, &sMetricUnit_TERABYTES_PER_SECOND, &sMetricUnit_BITS_PER_SECOND, &sMetricUnit_KILOBITS_PER_SECOND, &sMetricUnit_MEGABITS_PER_SECOND, &sMetricUnit_GIGABITS_PER_SECOND, &sMetricUnit_TERABITS_PER_SECOND, &sMetricUnit_COUNT_PER_SECOND, &sMetricUnit_NONE}, Hash: &hMetricUnit}
+var m_MonitorList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MonitorList_member}}
+var mMonitorLocalResource = smithy.SchemaMembers{List: []*smithy.Schema{&sMonitorLocalResource_type, &sMonitorLocalResource_identifier}}
+var m_MonitorLocalResources = smithy.SchemaMembers{List: []*smithy.Schema{&s_MonitorLocalResources_member}}
+var mMonitorLocalResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sMonitorLocalResourceType_AWS_VPC, &sMonitorLocalResourceType_AWS_AZ, &sMonitorLocalResourceType_AWS_SUBNET, &sMonitorLocalResourceType_AWS_REGION, &sMonitorLocalResourceType_EKS_CLUSTER}}
+var mMonitorMetric = smithy.SchemaMembers{List: []*smithy.Schema{&sMonitorMetric_ROUND_TRIP_TIME, &sMonitorMetric_TIMEOUTS, &sMonitorMetric_RETRANSMISSIONS, &sMonitorMetric_DATA_TRANSFERRED}}
+var mMonitorRemoteResource = smithy.SchemaMembers{List: []*smithy.Schema{&sMonitorRemoteResource_type, &sMonitorRemoteResource_identifier}}
+var m_MonitorRemoteResources = smithy.SchemaMembers{List: []*smithy.Schema{&s_MonitorRemoteResources_member}}
+var mMonitorRemoteResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sMonitorRemoteResourceType_AWS_VPC, &sMonitorRemoteResourceType_AWS_AZ, &sMonitorRemoteResourceType_AWS_SUBNET, &sMonitorRemoteResourceType_AWS_SERVICE, &sMonitorRemoteResourceType_AWS_REGION}}
+var mMonitorStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sMonitorStatus_PENDING, &sMonitorStatus_ACTIVE, &sMonitorStatus_INACTIVE, &sMonitorStatus_ERROR, &sMonitorStatus_DELETING}}
+var mMonitorSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sMonitorSummary_monitorArn, &sMonitorSummary_monitorName, &sMonitorSummary_monitorStatus}}
+var mMonitorTopContributorsRow = smithy.SchemaMembers{List: []*smithy.Schema{&sMonitorTopContributorsRow_localIp, &sMonitorTopContributorsRow_snatIp, &sMonitorTopContributorsRow_localInstanceId, &sMonitorTopContributorsRow_localVpcId, &sMonitorTopContributorsRow_localRegion, &sMonitorTopContributorsRow_localAz, &sMonitorTopContributorsRow_localSubnetId, &sMonitorTopContributorsRow_targetPort, &sMonitorTopContributorsRow_destinationCategory, &sMonitorTopContributorsRow_remoteVpcId, &sMonitorTopContributorsRow_remoteRegion, &sMonitorTopContributorsRow_remoteAz, &sMonitorTopContributorsRow_remoteSubnetId, &sMonitorTopContributorsRow_remoteInstanceId, &sMonitorTopContributorsRow_remoteIp, &sMonitorTopContributorsRow_dnatIp, &sMonitorTopContributorsRow_value, &sMonitorTopContributorsRow_traversedConstructs, &sMonitorTopContributorsRow_kubernetesMetadata, &sMonitorTopContributorsRow_localInstanceArn, &sMonitorTopContributorsRow_localSubnetArn, &sMonitorTopContributorsRow_localVpcArn, &sMonitorTopContributorsRow_remoteInstanceArn, &sMonitorTopContributorsRow_remoteSubnetArn, &sMonitorTopContributorsRow_remoteVpcArn, &sMonitorTopContributorsRow_additionalFlowInfo}, Hash: &hMonitorTopContributorsRow}
+var m_MonitorTopContributorsRowList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MonitorTopContributorsRowList_member}}
+var mNetwork = smithy.SchemaMembers{List: []*smithy.Schema{&sNetwork_asName, &sNetwork_asNumber}}
+var mOrgMembershipStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sOrgMembershipStatus_IN_ORG, &sOrgMembershipStatus_NOT_IN_ORG, &sOrgMembershipStatus_UNKNOWN}}
+var mPerformanceMonitorQueryType = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceMonitorQueryType_TOP_PATHS}}
+var mPerformanceMonitorSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceMonitorSummary_monitorArn, &sPerformanceMonitorSummary_monitorName, &sPerformanceMonitorSummary_monitorStatus, &sPerformanceMonitorSummary_monitorType, &sPerformanceMonitorSummary_targets}}
+var m_PerformanceMonitorSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PerformanceMonitorSummaryList_member}}
+var mPerformanceMonitorTarget = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceMonitorTarget_type, &sPerformanceMonitorTarget_identifier}}
+var m_PerformanceMonitorTargets = smithy.SchemaMembers{List: []*smithy.Schema{&s_PerformanceMonitorTargets_member}}
+var mPerformanceMonitorTargetType = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceMonitorTargetType_AWS_VPC}}
+var mPerformanceMonitorType = smithy.SchemaMembers{List: []*smithy.Schema{&sPerformanceMonitorType_VPC}}
+var m_QueryData = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryData_member}}
+var mQueryField = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryField_name, &sQueryField_type}}
+var m_QueryFields = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryFields_member}}
+var m_QueryRow = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryRow_member}}
+var mQueryStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sQueryStatus_QUEUED, &sQueryStatus_RUNNING, &sQueryStatus_SUCCEEDED, &sQueryStatus_FAILED, &sQueryStatus_CANCELED}}
+var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message}}
+var mScopeCoverageStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sScopeCoverageStatus_COMPLETE, &sScopeCoverageStatus_INCOMPLETE, &sScopeCoverageStatus_PENDING, &sScopeCoverageStatus_STALE}}
+var mScopeStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sScopeStatus_SUCCEEDED, &sScopeStatus_IN_PROGRESS, &sScopeStatus_FAILED, &sScopeStatus_DEACTIVATING, &sScopeStatus_DEACTIVATED}}
+var mScopeSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sScopeSummary_scopeId, &sScopeSummary_status, &sScopeSummary_scopeArn}}
+var m_ScopeSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ScopeSummaryList_member}}
+var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message}}
+var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
+var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
+var mTargetId = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetId_accountId}}
+var mTargetIdentifier = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetIdentifier_targetId, &sTargetIdentifier_targetType}}
+var mTargetResource = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetResource_targetIdentifier, &sTargetResource_region}}
+var m_TargetResourceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TargetResourceList_member}}
+var mTargetType = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetType_ACCOUNT}}
+var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message}}
+var mTraversedComponent = smithy.SchemaMembers{List: []*smithy.Schema{&sTraversedComponent_componentId, &sTraversedComponent_componentType, &sTraversedComponent_componentArn, &sTraversedComponent_serviceName}}
+var m_TraversedConstructsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TraversedConstructsList_member}}
+var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message}}
+var mWorkloadInsightsMetric = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkloadInsightsMetric_TIMEOUTS, &sWorkloadInsightsMetric_RETRANSMISSIONS, &sWorkloadInsightsMetric_DATA_TRANSFERRED}}
+var mWorkloadInsightsTopContributorsDataPoint = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkloadInsightsTopContributorsDataPoint_timestamps, &sWorkloadInsightsTopContributorsDataPoint_values, &sWorkloadInsightsTopContributorsDataPoint_label}}
+var m_WorkloadInsightsTopContributorsDataPoints = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkloadInsightsTopContributorsDataPoints_member}}
+var mWorkloadInsightsTopContributorsRow = smithy.SchemaMembers{List: []*smithy.Schema{&sWorkloadInsightsTopContributorsRow_accountId, &sWorkloadInsightsTopContributorsRow_localSubnetId, &sWorkloadInsightsTopContributorsRow_localAz, &sWorkloadInsightsTopContributorsRow_localVpcId, &sWorkloadInsightsTopContributorsRow_localRegion, &sWorkloadInsightsTopContributorsRow_remoteIdentifier, &sWorkloadInsightsTopContributorsRow_value, &sWorkloadInsightsTopContributorsRow_localSubnetArn, &sWorkloadInsightsTopContributorsRow_localVpcArn}, Hash: &hWorkloadInsightsTopContributorsRow}
+var m_WorkloadInsightsTopContributorsRowList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkloadInsightsTopContributorsRowList_member}}
+var m_WorkloadInsightsTopContributorsTimestampsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkloadInsightsTopContributorsTimestampsList_member}}
+var m_WorkloadInsightsTopContributorsValuesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_WorkloadInsightsTopContributorsValuesList_member}}
+var mCreateMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMonitorInput_monitorName, &sCreateMonitorInput_localResources, &sCreateMonitorInput_remoteResources, &sCreateMonitorInput_scopeArn, &sCreateMonitorInput_clientToken, &sCreateMonitorInput_tags}}
+var mCreateMonitorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMonitorOutput_monitorArn, &sCreateMonitorOutput_monitorName, &sCreateMonitorOutput_monitorStatus, &sCreateMonitorOutput_localResources, &sCreateMonitorOutput_remoteResources, &sCreateMonitorOutput_createdAt, &sCreateMonitorOutput_modifiedAt, &sCreateMonitorOutput_tags}}
+var mCreatePerformanceMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePerformanceMonitorInput_monitorName, &sCreatePerformanceMonitorInput_scopeArn, &sCreatePerformanceMonitorInput_targets, &sCreatePerformanceMonitorInput_clientToken, &sCreatePerformanceMonitorInput_tags}}
+var mCreatePerformanceMonitorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePerformanceMonitorOutput_monitorArn, &sCreatePerformanceMonitorOutput_monitorName, &sCreatePerformanceMonitorOutput_monitorStatus, &sCreatePerformanceMonitorOutput_monitorType, &sCreatePerformanceMonitorOutput_targets, &sCreatePerformanceMonitorOutput_createdAt, &sCreatePerformanceMonitorOutput_modifiedAt, &sCreatePerformanceMonitorOutput_tags}}
+var mCreateScopeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateScopeInput_targets, &sCreateScopeInput_clientToken, &sCreateScopeInput_tags}}
+var mCreateScopeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateScopeOutput_scopeId, &sCreateScopeOutput_status, &sCreateScopeOutput_scopeArn, &sCreateScopeOutput_tags}}
+var mDeleteMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteMonitorInput_monitorName}}
+var mDeletePerformanceMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeletePerformanceMonitorInput_monitorName}}
+var mDeleteScopeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteScopeInput_scopeId}}
+var mGetMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMonitorInput_monitorName}}
+var mGetMonitorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMonitorOutput_monitorArn, &sGetMonitorOutput_monitorName, &sGetMonitorOutput_monitorStatus, &sGetMonitorOutput_localResources, &sGetMonitorOutput_remoteResources, &sGetMonitorOutput_createdAt, &sGetMonitorOutput_modifiedAt, &sGetMonitorOutput_tags}}
+var mGetMonitorScopeSuggestionsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMonitorScopeSuggestionsInput_monitorArn, &sGetMonitorScopeSuggestionsInput_maxResults, &sGetMonitorScopeSuggestionsInput_nextToken}}
+var mGetMonitorScopeSuggestionsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMonitorScopeSuggestionsOutput_status, &sGetMonitorScopeSuggestionsOutput_accountsToAdd, &sGetMonitorScopeSuggestionsOutput_nextToken, &sGetMonitorScopeSuggestionsOutput_updatedAt}}
+var mGetPerformanceMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPerformanceMonitorInput_monitorName}}
+var mGetPerformanceMonitorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPerformanceMonitorOutput_monitorArn, &sGetPerformanceMonitorOutput_monitorName, &sGetPerformanceMonitorOutput_monitorStatus, &sGetPerformanceMonitorOutput_monitorType, &sGetPerformanceMonitorOutput_targets, &sGetPerformanceMonitorOutput_createdAt, &sGetPerformanceMonitorOutput_modifiedAt, &sGetPerformanceMonitorOutput_tags}}
+var mGetQueryResultsMonitorTopContributorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryResultsMonitorTopContributorsInput_monitorName, &sGetQueryResultsMonitorTopContributorsInput_queryId, &sGetQueryResultsMonitorTopContributorsInput_nextToken, &sGetQueryResultsMonitorTopContributorsInput_maxResults}}
+var mGetQueryResultsMonitorTopContributorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryResultsMonitorTopContributorsOutput_unit, &sGetQueryResultsMonitorTopContributorsOutput_topContributors, &sGetQueryResultsMonitorTopContributorsOutput_nextToken}}
+var mGetQueryResultsPerformanceMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryResultsPerformanceMonitorInput_monitorName, &sGetQueryResultsPerformanceMonitorInput_queryId, &sGetQueryResultsPerformanceMonitorInput_nextToken, &sGetQueryResultsPerformanceMonitorInput_maxResults}}
+var mGetQueryResultsPerformanceMonitorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryResultsPerformanceMonitorOutput_fields, &sGetQueryResultsPerformanceMonitorOutput_data, &sGetQueryResultsPerformanceMonitorOutput_nextToken}}
+var mGetQueryResultsWorkloadInsightsTopContributorsDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryResultsWorkloadInsightsTopContributorsDataInput_scopeId, &sGetQueryResultsWorkloadInsightsTopContributorsDataInput_queryId, &sGetQueryResultsWorkloadInsightsTopContributorsDataInput_nextToken, &sGetQueryResultsWorkloadInsightsTopContributorsDataInput_maxResults}}
+var mGetQueryResultsWorkloadInsightsTopContributorsDataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryResultsWorkloadInsightsTopContributorsDataOutput_unit, &sGetQueryResultsWorkloadInsightsTopContributorsDataOutput_datapoints, &sGetQueryResultsWorkloadInsightsTopContributorsDataOutput_nextToken}}
+var mGetQueryResultsWorkloadInsightsTopContributorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryResultsWorkloadInsightsTopContributorsInput_scopeId, &sGetQueryResultsWorkloadInsightsTopContributorsInput_queryId, &sGetQueryResultsWorkloadInsightsTopContributorsInput_nextToken, &sGetQueryResultsWorkloadInsightsTopContributorsInput_maxResults}}
+var mGetQueryResultsWorkloadInsightsTopContributorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryResultsWorkloadInsightsTopContributorsOutput_topContributors, &sGetQueryResultsWorkloadInsightsTopContributorsOutput_nextToken}}
+var mGetQueryStatusMonitorTopContributorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryStatusMonitorTopContributorsInput_monitorName, &sGetQueryStatusMonitorTopContributorsInput_queryId}}
+var mGetQueryStatusMonitorTopContributorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryStatusMonitorTopContributorsOutput_status}}
+var mGetQueryStatusPerformanceMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryStatusPerformanceMonitorInput_monitorName, &sGetQueryStatusPerformanceMonitorInput_queryId}}
+var mGetQueryStatusPerformanceMonitorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryStatusPerformanceMonitorOutput_status}}
+var mGetQueryStatusWorkloadInsightsTopContributorsDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryStatusWorkloadInsightsTopContributorsDataInput_scopeId, &sGetQueryStatusWorkloadInsightsTopContributorsDataInput_queryId}}
+var mGetQueryStatusWorkloadInsightsTopContributorsDataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryStatusWorkloadInsightsTopContributorsDataOutput_status}}
+var mGetQueryStatusWorkloadInsightsTopContributorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryStatusWorkloadInsightsTopContributorsInput_scopeId, &sGetQueryStatusWorkloadInsightsTopContributorsInput_queryId}}
+var mGetQueryStatusWorkloadInsightsTopContributorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetQueryStatusWorkloadInsightsTopContributorsOutput_status}}
+var mGetScopeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetScopeInput_scopeId}}
+var mGetScopeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetScopeOutput_scopeId, &sGetScopeOutput_status, &sGetScopeOutput_scopeArn, &sGetScopeOutput_targets, &sGetScopeOutput_tags}}
+var mListMonitorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMonitorsInput_nextToken, &sListMonitorsInput_maxResults, &sListMonitorsInput_monitorStatus}}
+var mListMonitorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListMonitorsOutput_monitors, &sListMonitorsOutput_nextToken}}
+var mListPerformanceMonitorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPerformanceMonitorsInput_nextToken, &sListPerformanceMonitorsInput_maxResults, &sListPerformanceMonitorsInput_monitorStatus, &sListPerformanceMonitorsInput_monitorType}}
+var mListPerformanceMonitorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListPerformanceMonitorsOutput_monitors, &sListPerformanceMonitorsOutput_nextToken}}
+var mListScopesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListScopesInput_nextToken, &sListScopesInput_maxResults}}
+var mListScopesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListScopesOutput_scopes, &sListScopesOutput_nextToken}}
+var mListTagsForResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceInput_resourceArn}}
+var mListTagsForResourceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceOutput_tags}}
+var mStartQueryMonitorTopContributorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartQueryMonitorTopContributorsInput_monitorName, &sStartQueryMonitorTopContributorsInput_startTime, &sStartQueryMonitorTopContributorsInput_endTime, &sStartQueryMonitorTopContributorsInput_metricName, &sStartQueryMonitorTopContributorsInput_destinationCategory, &sStartQueryMonitorTopContributorsInput_limit}}
+var mStartQueryMonitorTopContributorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartQueryMonitorTopContributorsOutput_queryId}}
+var mStartQueryPerformanceMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartQueryPerformanceMonitorInput_monitorName, &sStartQueryPerformanceMonitorInput_startTime, &sStartQueryPerformanceMonitorInput_endTime, &sStartQueryPerformanceMonitorInput_queryType, &sStartQueryPerformanceMonitorInput_filterParameters, &sStartQueryPerformanceMonitorInput_limit}}
+var mStartQueryPerformanceMonitorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartQueryPerformanceMonitorOutput_queryId}}
+var mStartQueryWorkloadInsightsTopContributorsDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartQueryWorkloadInsightsTopContributorsDataInput_scopeId, &sStartQueryWorkloadInsightsTopContributorsDataInput_startTime, &sStartQueryWorkloadInsightsTopContributorsDataInput_endTime, &sStartQueryWorkloadInsightsTopContributorsDataInput_metricName, &sStartQueryWorkloadInsightsTopContributorsDataInput_destinationCategory}}
+var mStartQueryWorkloadInsightsTopContributorsDataOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartQueryWorkloadInsightsTopContributorsDataOutput_queryId}}
+var mStartQueryWorkloadInsightsTopContributorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartQueryWorkloadInsightsTopContributorsInput_scopeId, &sStartQueryWorkloadInsightsTopContributorsInput_startTime, &sStartQueryWorkloadInsightsTopContributorsInput_endTime, &sStartQueryWorkloadInsightsTopContributorsInput_metricName, &sStartQueryWorkloadInsightsTopContributorsInput_destinationCategory, &sStartQueryWorkloadInsightsTopContributorsInput_limit}}
+var mStartQueryWorkloadInsightsTopContributorsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartQueryWorkloadInsightsTopContributorsOutput_queryId}}
+var mStopQueryMonitorTopContributorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopQueryMonitorTopContributorsInput_monitorName, &sStopQueryMonitorTopContributorsInput_queryId}}
+var mStopQueryPerformanceMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopQueryPerformanceMonitorInput_monitorName, &sStopQueryPerformanceMonitorInput_queryId}}
+var mStopQueryWorkloadInsightsTopContributorsDataInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopQueryWorkloadInsightsTopContributorsDataInput_scopeId, &sStopQueryWorkloadInsightsTopContributorsDataInput_queryId}}
+var mStopQueryWorkloadInsightsTopContributorsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStopQueryWorkloadInsightsTopContributorsInput_scopeId, &sStopQueryWorkloadInsightsTopContributorsInput_queryId}}
+var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_resourceArn, &sTagResourceInput_tags}}
+var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_resourceArn, &sUntagResourceInput_tagKeys}}
+var mUpdateMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMonitorInput_monitorName, &sUpdateMonitorInput_localResourcesToAdd, &sUpdateMonitorInput_localResourcesToRemove, &sUpdateMonitorInput_remoteResourcesToAdd, &sUpdateMonitorInput_remoteResourcesToRemove, &sUpdateMonitorInput_clientToken}}
+var mUpdateMonitorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMonitorOutput_monitorArn, &sUpdateMonitorOutput_monitorName, &sUpdateMonitorOutput_monitorStatus, &sUpdateMonitorOutput_localResources, &sUpdateMonitorOutput_remoteResources, &sUpdateMonitorOutput_createdAt, &sUpdateMonitorOutput_modifiedAt, &sUpdateMonitorOutput_tags}}
+var mUpdatePerformanceMonitorInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePerformanceMonitorInput_monitorName, &sUpdatePerformanceMonitorInput_targetsToAdd, &sUpdatePerformanceMonitorInput_targetsToRemove, &sUpdatePerformanceMonitorInput_clientToken}}
+var mUpdatePerformanceMonitorOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePerformanceMonitorOutput_monitorArn, &sUpdatePerformanceMonitorOutput_monitorName, &sUpdatePerformanceMonitorOutput_monitorStatus, &sUpdatePerformanceMonitorOutput_monitorType, &sUpdatePerformanceMonitorOutput_targets, &sUpdatePerformanceMonitorOutput_createdAt, &sUpdatePerformanceMonitorOutput_modifiedAt, &sUpdatePerformanceMonitorOutput_tags}}
+var mUpdateScopeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateScopeInput_scopeId, &sUpdateScopeInput_resourcesToAdd, &sUpdateScopeInput_resourcesToDelete}}
+var mUpdateScopeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateScopeOutput_scopeId, &sUpdateScopeOutput_status, &sUpdateScopeOutput_scopeArn, &sUpdateScopeOutput_tags}}
+
+var hDestinationCategory = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 3, 0, 9, 0, 4, 0, 8, 0, 0, 2, 0, 0, 0, 0, 6, 1, 7, 0, 10, 0, 0, 0, 0,
+	0, 0, 11, 0, 0, 0, 0, 5,
+}}
+var hMetricUnit = smithy.MemberHash{Seed: 1526, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 0, 0, 20, 26, 0, 9, 3, 0, 0, 13, 4, 22, 0, 12,
+	2, 0, 24, 8, 0, 0, 0, 23, 17, 0, 0, 7, 0, 0, 1, 0, 0, 0, 14, 11, 0, 0, 25, 0,
+	0, 10, 0, 0, 0, 18, 0, 19, 0, 16, 21, 5, 6, 0, 0, 15,
+}}
+var hMonitorTopContributorsRow = smithy.MemberHash{Seed: 324, Slots: []uint16{
+	0, 23, 10, 0, 4, 0, 0, 5, 7, 21, 0, 0, 0, 9, 0, 0, 0, 0, 0, 11, 0, 20, 16, 13,
+	0, 0, 0, 0, 14, 26, 0, 0, 0, 0, 0, 0, 0, 0, 0, 19, 0, 25, 0, 0, 22, 0, 1, 3,
+	0, 0, 0, 15, 17, 6, 0, 0, 0, 0, 12, 0, 18, 8, 24, 2,
+}}
+var hWorkloadInsightsTopContributorsRow = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	6, 0, 0, 7, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 9, 0, 4, 0, 0, 0, 0, 0,
+	0, 0, 2, 8, 3, 0, 0, 0,
+}}
+
+var sCreateMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMonitor, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateMonitor})
+var sCreatePerformanceMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePerformanceMonitor, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreatePerformanceMonitor})
+var sCreateScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScope, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateScope})
+var sDeleteMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMonitor, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteMonitor})
+var sDeletePerformanceMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePerformanceMonitor, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeletePerformanceMonitor})
+var sDeleteScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScope, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteScope})
+var sGetMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMonitor, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eGetMonitor})
+var sGetMonitorScopeSuggestions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMonitorScopeSuggestions, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetMonitorScopeSuggestions})
+var sGetPerformanceMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPerformanceMonitor, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetPerformanceMonitor})
+var sGetQueryResultsMonitorTopContributors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsMonitorTopContributors, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetQueryResultsMonitorTopContributors})
+var sGetQueryResultsPerformanceMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsPerformanceMonitor, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetQueryResultsPerformanceMonitor})
+var sGetQueryResultsWorkloadInsightsTopContributors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsWorkloadInsightsTopContributors, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetQueryResultsWorkloadInsightsTopContributors})
+var sGetQueryResultsWorkloadInsightsTopContributorsData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsWorkloadInsightsTopContributorsData, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsData})
+var sGetQueryStatusMonitorTopContributors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryStatusMonitorTopContributors, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetQueryStatusMonitorTopContributors})
+var sGetQueryStatusPerformanceMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryStatusPerformanceMonitor, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetQueryStatusPerformanceMonitor})
+var sGetQueryStatusWorkloadInsightsTopContributors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryStatusWorkloadInsightsTopContributors, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetQueryStatusWorkloadInsightsTopContributors})
+var sGetQueryStatusWorkloadInsightsTopContributorsData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryStatusWorkloadInsightsTopContributorsData, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetQueryStatusWorkloadInsightsTopContributorsData})
+var sGetScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScope, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetScope})
+var sListMonitors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMonitors, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListMonitors})
+var sListPerformanceMonitors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPerformanceMonitors, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListPerformanceMonitors})
+var sListScopes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListScopes, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListScopes})
+var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
+var sStartQueryMonitorTopContributors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryMonitorTopContributors, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eStartQueryMonitorTopContributors})
+var sStartQueryPerformanceMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryPerformanceMonitor, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eStartQueryPerformanceMonitor})
+var sStartQueryWorkloadInsightsTopContributors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryWorkloadInsightsTopContributors, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eStartQueryWorkloadInsightsTopContributors})
+var sStartQueryWorkloadInsightsTopContributorsData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryWorkloadInsightsTopContributorsData, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eStartQueryWorkloadInsightsTopContributorsData})
+var sStopQueryMonitorTopContributors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryMonitorTopContributors, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eStopQueryMonitorTopContributors})
+var sStopQueryPerformanceMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryPerformanceMonitor, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eStopQueryPerformanceMonitor})
+var sStopQueryWorkloadInsightsTopContributors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryWorkloadInsightsTopContributors, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eStopQueryWorkloadInsightsTopContributors})
+var sStopQueryWorkloadInsightsTopContributorsData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryWorkloadInsightsTopContributorsData, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eStopQueryWorkloadInsightsTopContributorsData})
+var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
+var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
+var sUpdateMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMonitor, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMonitor})
+var sUpdatePerformanceMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePerformanceMonitor, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePerformanceMonitor})
+var sUpdateScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScope, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eUpdateScope})
+var s_NetworkFlowMonitor = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkFlowMonitor, Type: smithy.ShapeTypeService, Ext: &e_NetworkFlowMonitor})
+var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
+var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
+var s_AccountId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &e_AccountId})
+var sAccountToAdd = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccountToAdd, Members: &mAccountToAdd, Type: smithy.ShapeTypeStructure, Ext: &eAccountToAdd})
+var sAccountToAdd_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eAccountToAdd_accountId})
+var sAccountToAdd_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_AwsRegion, Type: smithy.ShapeTypeString, Ext: &eAccountToAdd_region})
+var sAccountToAdd_membership = smithy.NewStaticSchema(smithy.StaticSchema{Member: "membership", ID: &iOrgMembershipStatus, Members: &mOrgMembershipStatus, Type: smithy.ShapeTypeEnum, Ext: &eAccountToAdd_membership})
+var s_AccountToAddList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AccountToAddList, Members: &m_AccountToAddList, Type: smithy.ShapeTypeList, Ext: &e_AccountToAddList})
+var s_AccountToAddList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAccountToAdd, Members: &mAccountToAdd, Type: smithy.ShapeTypeStructure, Ext: &e_AccountToAddList_member})
+var sAdditionalFlowInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdditionalFlowInfo, Members: &mAdditionalFlowInfo, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalFlowInfo})
+var sAdditionalFlowInfo_network = smithy.NewStaticSchema(smithy.StaticSchema{Member: "network", ID: &iNetwork, Members: &mNetwork, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalFlowInfo_network})
+var sAdditionalFlowInfo_clientLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientLocation", ID: &iClientLocation, Members: &mClientLocation, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalFlowInfo_clientLocation})
+var s_Arn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &e_Arn})
+var s_AvailabilityZone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &e_AvailabilityZone})
+var s_AwsRegion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsRegion, Type: smithy.ShapeTypeString, Ext: &e_AwsRegion})
+var sClientLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iClientLocation, Members: &mClientLocation, Type: smithy.ShapeTypeStructure, Ext: &eClientLocation})
+var sClientLocation_city = smithy.NewStaticSchema(smithy.StaticSchema{Member: "city", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClientLocation_city})
+var sClientLocation_subdivision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subdivision", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClientLocation_subdivision})
+var sClientLocation_country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "country", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eClientLocation_country})
+var s_Component = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Component, Type: smithy.ShapeTypeString, Ext: &e_Component})
+var s_ComponentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComponentType, Type: smithy.ShapeTypeString, Ext: &e_ComponentType})
+var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
+var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
+var sDestinationCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDestinationCategory, Members: &mDestinationCategory, Type: smithy.ShapeTypeEnum, Ext: &eDestinationCategory})
+var sDestinationCategory_INTRA_AZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTRA_AZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDestinationCategory_INTRA_AZ})
+var sDestinationCategory_INTER_AZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTER_AZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDestinationCategory_INTER_AZ})
+var sDestinationCategory_INTER_VPC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTER_VPC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDestinationCategory_INTER_VPC})
+var sDestinationCategory_UNCLASSIFIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNCLASSIFIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDestinationCategory_UNCLASSIFIED})
+var sDestinationCategory_AMAZON_S3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AMAZON_S3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDestinationCategory_AMAZON_S3})
+var sDestinationCategory_AMAZON_DYNAMODB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AMAZON_DYNAMODB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDestinationCategory_AMAZON_DYNAMODB})
+var sDestinationCategory_INTER_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTER_REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDestinationCategory_INTER_REGION})
+var sDestinationCategory_INTERNET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDestinationCategory_INTERNET})
+var sDestinationCategory_AWS_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDestinationCategory_AWS_SERVICE})
+var sDestinationCategory_LOCAL_ZONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOCAL_ZONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDestinationCategory_LOCAL_ZONE})
+var sDestinationCategory_TRANSIT_GATEWAY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRANSIT_GATEWAY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDestinationCategory_TRANSIT_GATEWAY})
+var sFilterOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterOperator, Members: &mFilterOperator, Type: smithy.ShapeTypeEnum, Ext: &eFilterOperator})
+var sFilterOperator_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterOperator_EQUALS})
+var sFilterOperator_NOT_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterOperator_NOT_EQUALS})
+var sFilterOperator_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterOperator_IN})
+var sFilterOperator_CONTAINS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTAINS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterOperator_CONTAINS})
+var sFilterParameter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterParameter, Members: &mFilterParameter, Type: smithy.ShapeTypeStructure, Ext: &eFilterParameter})
+var sFilterParameter_field = smithy.NewStaticSchema(smithy.StaticSchema{Member: "field", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eFilterParameter_field})
+var sFilterParameter_operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operator", ID: &iFilterOperator, Members: &mFilterOperator, Type: smithy.ShapeTypeEnum, Ext: &eFilterParameter_operator})
+var sFilterParameter_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &eFilterParameter_values})
+var s_FilterParameters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterParameters, Members: &m_FilterParameters, Type: smithy.ShapeTypeList, Ext: &e_FilterParameters})
+var s_FilterParameters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFilterParameter, Members: &mFilterParameter, Type: smithy.ShapeTypeStructure, Ext: &e_FilterParameters_member})
+var s_FilterValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &e_FilterValues})
+var s_FilterValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_FilterValues_member})
+var s_InstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &e_InstanceArn})
+var s_InstanceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &e_InstanceId})
+var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
+var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
+var s_Iso8601Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Iso8601Timestamp})
+var sKubernetesMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iKubernetesMetadata, Members: &mKubernetesMetadata, Type: smithy.ShapeTypeStructure, Ext: &eKubernetesMetadata})
+var sKubernetesMetadata_localServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localServiceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eKubernetesMetadata_localServiceName})
+var sKubernetesMetadata_localPodName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localPodName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eKubernetesMetadata_localPodName})
+var sKubernetesMetadata_localPodNamespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localPodNamespace", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eKubernetesMetadata_localPodNamespace})
+var sKubernetesMetadata_remoteServiceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteServiceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eKubernetesMetadata_remoteServiceName})
+var sKubernetesMetadata_remotePodName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remotePodName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eKubernetesMetadata_remotePodName})
+var sKubernetesMetadata_remotePodNamespace = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remotePodNamespace", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eKubernetesMetadata_remotePodNamespace})
+var s_Limit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &e_Limit})
+var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
+var sMetricUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricUnit, Members: &mMetricUnit, Type: smithy.ShapeTypeEnum, Ext: &eMetricUnit})
+var sMetricUnit_SECONDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECONDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_SECONDS})
+var sMetricUnit_MICROSECONDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MICROSECONDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_MICROSECONDS})
+var sMetricUnit_MILLISECONDS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MILLISECONDS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_MILLISECONDS})
+var sMetricUnit_BYTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BYTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_BYTES})
+var sMetricUnit_KILOBYTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KILOBYTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_KILOBYTES})
+var sMetricUnit_MEGABYTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEGABYTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_MEGABYTES})
+var sMetricUnit_GIGABYTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GIGABYTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_GIGABYTES})
+var sMetricUnit_TERABYTES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERABYTES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_TERABYTES})
+var sMetricUnit_BITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_BITS})
+var sMetricUnit_KILOBITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KILOBITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_KILOBITS})
+var sMetricUnit_MEGABITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEGABITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_MEGABITS})
+var sMetricUnit_GIGABITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GIGABITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_GIGABITS})
+var sMetricUnit_TERABITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERABITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_TERABITS})
+var sMetricUnit_PERCENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PERCENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_PERCENT})
+var sMetricUnit_COUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_COUNT})
+var sMetricUnit_BYTES_PER_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BYTES_PER_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_BYTES_PER_SECOND})
+var sMetricUnit_KILOBYTES_PER_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KILOBYTES_PER_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_KILOBYTES_PER_SECOND})
+var sMetricUnit_MEGABYTES_PER_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEGABYTES_PER_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_MEGABYTES_PER_SECOND})
+var sMetricUnit_GIGABYTES_PER_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GIGABYTES_PER_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_GIGABYTES_PER_SECOND})
+var sMetricUnit_TERABYTES_PER_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERABYTES_PER_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_TERABYTES_PER_SECOND})
+var sMetricUnit_BITS_PER_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BITS_PER_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_BITS_PER_SECOND})
+var sMetricUnit_KILOBITS_PER_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KILOBITS_PER_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_KILOBITS_PER_SECOND})
+var sMetricUnit_MEGABITS_PER_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEGABITS_PER_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_MEGABITS_PER_SECOND})
+var sMetricUnit_GIGABITS_PER_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GIGABITS_PER_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_GIGABITS_PER_SECOND})
+var sMetricUnit_TERABITS_PER_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TERABITS_PER_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_TERABITS_PER_SECOND})
+var sMetricUnit_COUNT_PER_SECOND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COUNT_PER_SECOND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_COUNT_PER_SECOND})
+var sMetricUnit_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMetricUnit_NONE})
+var s_MonitorArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &e_MonitorArn})
+var s_MonitorList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MonitorList, Members: &m_MonitorList, Type: smithy.ShapeTypeList, Ext: &e_MonitorList})
+var s_MonitorList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMonitorSummary, Members: &mMonitorSummary, Type: smithy.ShapeTypeStructure, Ext: &e_MonitorList_member})
+var sMonitorLocalResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonitorLocalResource, Members: &mMonitorLocalResource, Type: smithy.ShapeTypeStructure, Ext: &eMonitorLocalResource})
+var sMonitorLocalResource_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iMonitorLocalResourceType, Members: &mMonitorLocalResourceType, Type: smithy.ShapeTypeEnum, Ext: &eMonitorLocalResource_type})
+var sMonitorLocalResource_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMonitorLocalResource_identifier})
+var s_MonitorLocalResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MonitorLocalResources, Members: &m_MonitorLocalResources, Type: smithy.ShapeTypeList, Ext: &e_MonitorLocalResources})
+var s_MonitorLocalResources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMonitorLocalResource, Members: &mMonitorLocalResource, Type: smithy.ShapeTypeStructure, Ext: &e_MonitorLocalResources_member})
+var sMonitorLocalResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonitorLocalResourceType, Members: &mMonitorLocalResourceType, Type: smithy.ShapeTypeEnum, Ext: &eMonitorLocalResourceType})
+var sMonitorLocalResourceType_AWS_VPC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_VPC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorLocalResourceType_AWS_VPC})
+var sMonitorLocalResourceType_AWS_AZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_AZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorLocalResourceType_AWS_AZ})
+var sMonitorLocalResourceType_AWS_SUBNET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_SUBNET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorLocalResourceType_AWS_SUBNET})
+var sMonitorLocalResourceType_AWS_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorLocalResourceType_AWS_REGION})
+var sMonitorLocalResourceType_EKS_CLUSTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EKS_CLUSTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorLocalResourceType_EKS_CLUSTER})
+var sMonitorMetric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonitorMetric, Members: &mMonitorMetric, Type: smithy.ShapeTypeEnum, Ext: &eMonitorMetric})
+var sMonitorMetric_ROUND_TRIP_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ROUND_TRIP_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorMetric_ROUND_TRIP_TIME})
+var sMonitorMetric_TIMEOUTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMEOUTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorMetric_TIMEOUTS})
+var sMonitorMetric_RETRANSMISSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETRANSMISSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorMetric_RETRANSMISSIONS})
+var sMonitorMetric_DATA_TRANSFERRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_TRANSFERRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorMetric_DATA_TRANSFERRED})
+var sMonitorRemoteResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonitorRemoteResource, Members: &mMonitorRemoteResource, Type: smithy.ShapeTypeStructure, Ext: &eMonitorRemoteResource})
+var sMonitorRemoteResource_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iMonitorRemoteResourceType, Members: &mMonitorRemoteResourceType, Type: smithy.ShapeTypeEnum, Ext: &eMonitorRemoteResource_type})
+var sMonitorRemoteResource_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMonitorRemoteResource_identifier})
+var s_MonitorRemoteResources = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MonitorRemoteResources, Members: &m_MonitorRemoteResources, Type: smithy.ShapeTypeList, Ext: &e_MonitorRemoteResources})
+var s_MonitorRemoteResources_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMonitorRemoteResource, Members: &mMonitorRemoteResource, Type: smithy.ShapeTypeStructure, Ext: &e_MonitorRemoteResources_member})
+var sMonitorRemoteResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonitorRemoteResourceType, Members: &mMonitorRemoteResourceType, Type: smithy.ShapeTypeEnum, Ext: &eMonitorRemoteResourceType})
+var sMonitorRemoteResourceType_AWS_VPC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_VPC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorRemoteResourceType_AWS_VPC})
+var sMonitorRemoteResourceType_AWS_AZ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_AZ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorRemoteResourceType_AWS_AZ})
+var sMonitorRemoteResourceType_AWS_SUBNET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_SUBNET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorRemoteResourceType_AWS_SUBNET})
+var sMonitorRemoteResourceType_AWS_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorRemoteResourceType_AWS_SERVICE})
+var sMonitorRemoteResourceType_AWS_REGION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_REGION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorRemoteResourceType_AWS_REGION})
+var sMonitorStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonitorStatus, Members: &mMonitorStatus, Type: smithy.ShapeTypeEnum, Ext: &eMonitorStatus})
+var sMonitorStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorStatus_PENDING})
+var sMonitorStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorStatus_ACTIVE})
+var sMonitorStatus_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorStatus_INACTIVE})
+var sMonitorStatus_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorStatus_ERROR})
+var sMonitorStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMonitorStatus_DELETING})
+var sMonitorSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonitorSummary, Members: &mMonitorSummary, Type: smithy.ShapeTypeStructure, Ext: &eMonitorSummary})
+var sMonitorSummary_monitorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorArn", ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &eMonitorSummary_monitorArn})
+var sMonitorSummary_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eMonitorSummary_monitorName})
+var sMonitorSummary_monitorStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorStatus", ID: &iMonitorStatus, Members: &mMonitorStatus, Type: smithy.ShapeTypeEnum, Ext: &eMonitorSummary_monitorStatus})
+var sMonitorTopContributorsRow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonitorTopContributorsRow, Members: &mMonitorTopContributorsRow, Type: smithy.ShapeTypeStructure, Ext: &eMonitorTopContributorsRow})
+var sMonitorTopContributorsRow_localIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localIp", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_localIp})
+var sMonitorTopContributorsRow_snatIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "snatIp", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_snatIp})
+var sMonitorTopContributorsRow_localInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localInstanceId", ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_localInstanceId})
+var sMonitorTopContributorsRow_localVpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localVpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_localVpcId})
+var sMonitorTopContributorsRow_localRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localRegion", ID: &i_AwsRegion, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_localRegion})
+var sMonitorTopContributorsRow_localAz = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localAz", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_localAz})
+var sMonitorTopContributorsRow_localSubnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localSubnetId", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_localSubnetId})
+var sMonitorTopContributorsRow_targetPort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetPort", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eMonitorTopContributorsRow_targetPort})
+var sMonitorTopContributorsRow_destinationCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationCategory", ID: &iDestinationCategory, Members: &mDestinationCategory, Type: smithy.ShapeTypeEnum, Ext: &eMonitorTopContributorsRow_destinationCategory})
+var sMonitorTopContributorsRow_remoteVpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteVpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_remoteVpcId})
+var sMonitorTopContributorsRow_remoteRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteRegion", ID: &i_AwsRegion, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_remoteRegion})
+var sMonitorTopContributorsRow_remoteAz = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteAz", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_remoteAz})
+var sMonitorTopContributorsRow_remoteSubnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteSubnetId", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_remoteSubnetId})
+var sMonitorTopContributorsRow_remoteInstanceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteInstanceId", ID: &i_InstanceId, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_remoteInstanceId})
+var sMonitorTopContributorsRow_remoteIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteIp", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_remoteIp})
+var sMonitorTopContributorsRow_dnatIp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "dnatIp", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_dnatIp})
+var sMonitorTopContributorsRow_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eMonitorTopContributorsRow_value})
+var sMonitorTopContributorsRow_traversedConstructs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "traversedConstructs", ID: &i_TraversedConstructsList, Members: &m_TraversedConstructsList, Type: smithy.ShapeTypeList, Ext: &eMonitorTopContributorsRow_traversedConstructs})
+var sMonitorTopContributorsRow_kubernetesMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "kubernetesMetadata", ID: &iKubernetesMetadata, Members: &mKubernetesMetadata, Type: smithy.ShapeTypeStructure, Ext: &eMonitorTopContributorsRow_kubernetesMetadata})
+var sMonitorTopContributorsRow_localInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localInstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_localInstanceArn})
+var sMonitorTopContributorsRow_localSubnetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localSubnetArn", ID: &i_SubnetArn, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_localSubnetArn})
+var sMonitorTopContributorsRow_localVpcArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localVpcArn", ID: &i_VpcArn, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_localVpcArn})
+var sMonitorTopContributorsRow_remoteInstanceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteInstanceArn", ID: &i_InstanceArn, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_remoteInstanceArn})
+var sMonitorTopContributorsRow_remoteSubnetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteSubnetArn", ID: &i_SubnetArn, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_remoteSubnetArn})
+var sMonitorTopContributorsRow_remoteVpcArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteVpcArn", ID: &i_VpcArn, Type: smithy.ShapeTypeString, Ext: &eMonitorTopContributorsRow_remoteVpcArn})
+var sMonitorTopContributorsRow_additionalFlowInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalFlowInfo", ID: &iAdditionalFlowInfo, Members: &mAdditionalFlowInfo, Type: smithy.ShapeTypeStructure, Ext: &eMonitorTopContributorsRow_additionalFlowInfo})
+var s_MonitorTopContributorsRowList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MonitorTopContributorsRowList, Members: &m_MonitorTopContributorsRowList, Type: smithy.ShapeTypeList, Ext: &e_MonitorTopContributorsRowList})
+var s_MonitorTopContributorsRowList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMonitorTopContributorsRow, Members: &mMonitorTopContributorsRow, Type: smithy.ShapeTypeStructure, Ext: &e_MonitorTopContributorsRowList_member})
+var sNetwork = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetwork, Members: &mNetwork, Type: smithy.ShapeTypeStructure, Ext: &eNetwork})
+var sNetwork_asName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "asName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eNetwork_asName})
+var sNetwork_asNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "asNumber", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eNetwork_asNumber})
+var sOrgMembershipStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOrgMembershipStatus, Members: &mOrgMembershipStatus, Type: smithy.ShapeTypeEnum, Ext: &eOrgMembershipStatus})
+var sOrgMembershipStatus_IN_ORG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_ORG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrgMembershipStatus_IN_ORG})
+var sOrgMembershipStatus_NOT_IN_ORG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_IN_ORG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrgMembershipStatus_NOT_IN_ORG})
+var sOrgMembershipStatus_UNKNOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOrgMembershipStatus_UNKNOWN})
+var sPerformanceMonitorQueryType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceMonitorQueryType, Members: &mPerformanceMonitorQueryType, Type: smithy.ShapeTypeEnum, Ext: &ePerformanceMonitorQueryType})
+var sPerformanceMonitorQueryType_TOP_PATHS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TOP_PATHS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceMonitorQueryType_TOP_PATHS})
+var sPerformanceMonitorSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceMonitorSummary, Members: &mPerformanceMonitorSummary, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceMonitorSummary})
+var sPerformanceMonitorSummary_monitorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorArn", ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &ePerformanceMonitorSummary_monitorArn})
+var sPerformanceMonitorSummary_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &ePerformanceMonitorSummary_monitorName})
+var sPerformanceMonitorSummary_monitorStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorStatus", ID: &iMonitorStatus, Members: &mMonitorStatus, Type: smithy.ShapeTypeEnum, Ext: &ePerformanceMonitorSummary_monitorStatus})
+var sPerformanceMonitorSummary_monitorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorType", ID: &iPerformanceMonitorType, Members: &mPerformanceMonitorType, Type: smithy.ShapeTypeEnum, Ext: &ePerformanceMonitorSummary_monitorType})
+var sPerformanceMonitorSummary_targets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targets", ID: &i_PerformanceMonitorTargets, Members: &m_PerformanceMonitorTargets, Type: smithy.ShapeTypeList, Ext: &ePerformanceMonitorSummary_targets})
+var s_PerformanceMonitorSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceMonitorSummaryList, Members: &m_PerformanceMonitorSummaryList, Type: smithy.ShapeTypeList, Ext: &e_PerformanceMonitorSummaryList})
+var s_PerformanceMonitorSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPerformanceMonitorSummary, Members: &mPerformanceMonitorSummary, Type: smithy.ShapeTypeStructure, Ext: &e_PerformanceMonitorSummaryList_member})
+var sPerformanceMonitorTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceMonitorTarget, Members: &mPerformanceMonitorTarget, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceMonitorTarget})
+var sPerformanceMonitorTarget_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &iPerformanceMonitorTargetType, Members: &mPerformanceMonitorTargetType, Type: smithy.ShapeTypeEnum, Ext: &ePerformanceMonitorTarget_type})
+var sPerformanceMonitorTarget_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePerformanceMonitorTarget_identifier})
+var s_PerformanceMonitorTargets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PerformanceMonitorTargets, Members: &m_PerformanceMonitorTargets, Type: smithy.ShapeTypeList, Ext: &e_PerformanceMonitorTargets})
+var s_PerformanceMonitorTargets_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPerformanceMonitorTarget, Members: &mPerformanceMonitorTarget, Type: smithy.ShapeTypeStructure, Ext: &e_PerformanceMonitorTargets_member})
+var sPerformanceMonitorTargetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceMonitorTargetType, Members: &mPerformanceMonitorTargetType, Type: smithy.ShapeTypeEnum, Ext: &ePerformanceMonitorTargetType})
+var sPerformanceMonitorTargetType_AWS_VPC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_VPC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceMonitorTargetType_AWS_VPC})
+var sPerformanceMonitorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPerformanceMonitorType, Members: &mPerformanceMonitorType, Type: smithy.ShapeTypeEnum, Ext: &ePerformanceMonitorType})
+var sPerformanceMonitorType_VPC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePerformanceMonitorType_VPC})
+var s_QueryData = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryData, Members: &m_QueryData, Type: smithy.ShapeTypeList, Ext: &e_QueryData})
+var s_QueryData_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_QueryRow, Members: &m_QueryRow, Type: smithy.ShapeTypeList, Ext: &e_QueryData_member})
+var sQueryField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryField, Members: &mQueryField, Type: smithy.ShapeTypeStructure, Ext: &eQueryField})
+var sQueryField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQueryField_name})
+var sQueryField_type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "type", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eQueryField_type})
+var s_QueryFields = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryFields, Members: &m_QueryFields, Type: smithy.ShapeTypeList, Ext: &e_QueryFields})
+var s_QueryFields_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQueryField, Members: &mQueryField, Type: smithy.ShapeTypeStructure, Ext: &e_QueryFields_member})
+var s_QueryLimit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryLimit, Type: smithy.ShapeTypeInteger, Ext: &e_QueryLimit})
+var s_QueryMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_QueryMaxResults})
+var s_QueryRow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryRow, Members: &m_QueryRow, Type: smithy.ShapeTypeList, Ext: &e_QueryRow})
+var s_QueryRow_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_QueryRow_member})
+var sQueryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueryStatus, Members: &mQueryStatus, Type: smithy.ShapeTypeEnum, Ext: &eQueryStatus})
+var sQueryStatus_QUEUED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUEUED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryStatus_QUEUED})
+var sQueryStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryStatus_RUNNING})
+var sQueryStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryStatus_SUCCEEDED})
+var sQueryStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryStatus_FAILED})
+var sQueryStatus_CANCELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANCELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eQueryStatus_CANCELED})
+var s_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceName})
+var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
+var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
+var sScopeCoverageStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScopeCoverageStatus, Members: &mScopeCoverageStatus, Type: smithy.ShapeTypeEnum, Ext: &eScopeCoverageStatus})
+var sScopeCoverageStatus_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScopeCoverageStatus_COMPLETE})
+var sScopeCoverageStatus_INCOMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCOMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScopeCoverageStatus_INCOMPLETE})
+var sScopeCoverageStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScopeCoverageStatus_PENDING})
+var sScopeCoverageStatus_STALE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STALE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScopeCoverageStatus_STALE})
+var s_ScopeId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScopeId, Type: smithy.ShapeTypeString, Ext: &e_ScopeId})
+var sScopeStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScopeStatus, Members: &mScopeStatus, Type: smithy.ShapeTypeEnum, Ext: &eScopeStatus})
+var sScopeStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScopeStatus_SUCCEEDED})
+var sScopeStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScopeStatus_IN_PROGRESS})
+var sScopeStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScopeStatus_FAILED})
+var sScopeStatus_DEACTIVATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEACTIVATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScopeStatus_DEACTIVATING})
+var sScopeStatus_DEACTIVATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEACTIVATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScopeStatus_DEACTIVATED})
+var sScopeSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScopeSummary, Members: &mScopeSummary, Type: smithy.ShapeTypeStructure, Ext: &eScopeSummary})
+var sScopeSummary_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Type: smithy.ShapeTypeString, Ext: &eScopeSummary_scopeId})
+var sScopeSummary_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iScopeStatus, Members: &mScopeStatus, Type: smithy.ShapeTypeEnum, Ext: &eScopeSummary_status})
+var sScopeSummary_scopeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eScopeSummary_scopeArn})
+var s_ScopeSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ScopeSummaryList, Members: &m_ScopeSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ScopeSummaryList})
+var s_ScopeSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iScopeSummary, Members: &mScopeSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ScopeSummaryList_member})
+var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t39, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
+var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
+var s_SubnetArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetArn, Type: smithy.ShapeTypeString, Ext: &e_SubnetArn})
+var s_SubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &e_SubnetId})
+var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
+var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
+var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
+var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
+var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
+var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
+var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
+var sTargetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetId, Members: &mTargetId, Type: smithy.ShapeTypeUnion, Ext: &eTargetId})
+var sTargetId_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eTargetId_accountId})
+var sTargetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetIdentifier, Members: &mTargetIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eTargetIdentifier})
+var sTargetIdentifier_targetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetId", ID: &iTargetId, Members: &mTargetId, Type: smithy.ShapeTypeUnion, Ext: &eTargetIdentifier_targetId})
+var sTargetIdentifier_targetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetType", ID: &iTargetType, Members: &mTargetType, Type: smithy.ShapeTypeEnum, Ext: &eTargetIdentifier_targetType})
+var sTargetResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetResource, Members: &mTargetResource, Type: smithy.ShapeTypeStructure, Ext: &eTargetResource})
+var sTargetResource_targetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetIdentifier", ID: &iTargetIdentifier, Members: &mTargetIdentifier, Type: smithy.ShapeTypeStructure, Ext: &eTargetResource_targetIdentifier})
+var sTargetResource_region = smithy.NewStaticSchema(smithy.StaticSchema{Member: "region", ID: &i_AwsRegion, Type: smithy.ShapeTypeString, Ext: &eTargetResource_region})
+var s_TargetResourceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TargetResourceList, Members: &m_TargetResourceList, Type: smithy.ShapeTypeList, Ext: &e_TargetResourceList})
+var s_TargetResourceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTargetResource, Members: &mTargetResource, Type: smithy.ShapeTypeStructure, Ext: &e_TargetResourceList_member})
+var sTargetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetType, Members: &mTargetType, Type: smithy.ShapeTypeEnum, Ext: &eTargetType})
+var sTargetType_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTargetType_ACCOUNT})
+var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t40, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
+var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
+var sTraversedComponent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTraversedComponent, Members: &mTraversedComponent, Type: smithy.ShapeTypeStructure, Ext: &eTraversedComponent})
+var sTraversedComponent_componentId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentId", ID: &i_Component, Type: smithy.ShapeTypeString, Ext: &eTraversedComponent_componentId})
+var sTraversedComponent_componentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentType", ID: &i_ComponentType, Type: smithy.ShapeTypeString, Ext: &eTraversedComponent_componentType})
+var sTraversedComponent_componentArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "componentArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eTraversedComponent_componentArn})
+var sTraversedComponent_serviceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eTraversedComponent_serviceName})
+var s_TraversedConstructsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TraversedConstructsList, Members: &m_TraversedConstructsList, Type: smithy.ShapeTypeList, Ext: &e_TraversedConstructsList})
+var s_TraversedConstructsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTraversedComponent, Members: &mTraversedComponent, Type: smithy.ShapeTypeStructure, Ext: &e_TraversedConstructsList_member})
+var s_UuidString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &e_UuidString})
+var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t41, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
+var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
+var s_VpcArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcArn, Type: smithy.ShapeTypeString, Ext: &e_VpcArn})
+var s_VpcId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &e_VpcId})
+var sWorkloadInsightsMetric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkloadInsightsMetric, Members: &mWorkloadInsightsMetric, Type: smithy.ShapeTypeEnum, Ext: &eWorkloadInsightsMetric})
+var sWorkloadInsightsMetric_TIMEOUTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIMEOUTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkloadInsightsMetric_TIMEOUTS})
+var sWorkloadInsightsMetric_RETRANSMISSIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETRANSMISSIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkloadInsightsMetric_RETRANSMISSIONS})
+var sWorkloadInsightsMetric_DATA_TRANSFERRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_TRANSFERRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eWorkloadInsightsMetric_DATA_TRANSFERRED})
+var sWorkloadInsightsTopContributorsDataPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkloadInsightsTopContributorsDataPoint, Members: &mWorkloadInsightsTopContributorsDataPoint, Type: smithy.ShapeTypeStructure, Ext: &eWorkloadInsightsTopContributorsDataPoint})
+var sWorkloadInsightsTopContributorsDataPoint_timestamps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestamps", ID: &i_WorkloadInsightsTopContributorsTimestampsList, Members: &m_WorkloadInsightsTopContributorsTimestampsList, Type: smithy.ShapeTypeList, Ext: &eWorkloadInsightsTopContributorsDataPoint_timestamps})
+var sWorkloadInsightsTopContributorsDataPoint_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_WorkloadInsightsTopContributorsValuesList, Members: &m_WorkloadInsightsTopContributorsValuesList, Type: smithy.ShapeTypeList, Ext: &eWorkloadInsightsTopContributorsDataPoint_values})
+var sWorkloadInsightsTopContributorsDataPoint_label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "label", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eWorkloadInsightsTopContributorsDataPoint_label})
+var s_WorkloadInsightsTopContributorsDataPoints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkloadInsightsTopContributorsDataPoints, Members: &m_WorkloadInsightsTopContributorsDataPoints, Type: smithy.ShapeTypeList, Ext: &e_WorkloadInsightsTopContributorsDataPoints})
+var s_WorkloadInsightsTopContributorsDataPoints_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWorkloadInsightsTopContributorsDataPoint, Members: &mWorkloadInsightsTopContributorsDataPoint, Type: smithy.ShapeTypeStructure, Ext: &e_WorkloadInsightsTopContributorsDataPoints_member})
+var sWorkloadInsightsTopContributorsRow = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWorkloadInsightsTopContributorsRow, Members: &mWorkloadInsightsTopContributorsRow, Type: smithy.ShapeTypeStructure, Ext: &eWorkloadInsightsTopContributorsRow})
+var sWorkloadInsightsTopContributorsRow_accountId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountId", ID: &i_AccountId, Type: smithy.ShapeTypeString, Ext: &eWorkloadInsightsTopContributorsRow_accountId})
+var sWorkloadInsightsTopContributorsRow_localSubnetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localSubnetId", ID: &i_SubnetId, Type: smithy.ShapeTypeString, Ext: &eWorkloadInsightsTopContributorsRow_localSubnetId})
+var sWorkloadInsightsTopContributorsRow_localAz = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localAz", ID: &i_AvailabilityZone, Type: smithy.ShapeTypeString, Ext: &eWorkloadInsightsTopContributorsRow_localAz})
+var sWorkloadInsightsTopContributorsRow_localVpcId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localVpcId", ID: &i_VpcId, Type: smithy.ShapeTypeString, Ext: &eWorkloadInsightsTopContributorsRow_localVpcId})
+var sWorkloadInsightsTopContributorsRow_localRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localRegion", ID: &i_AwsRegion, Type: smithy.ShapeTypeString, Ext: &eWorkloadInsightsTopContributorsRow_localRegion})
+var sWorkloadInsightsTopContributorsRow_remoteIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eWorkloadInsightsTopContributorsRow_remoteIdentifier})
+var sWorkloadInsightsTopContributorsRow_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eWorkloadInsightsTopContributorsRow_value})
+var sWorkloadInsightsTopContributorsRow_localSubnetArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localSubnetArn", ID: &i_SubnetArn, Type: smithy.ShapeTypeString, Ext: &eWorkloadInsightsTopContributorsRow_localSubnetArn})
+var sWorkloadInsightsTopContributorsRow_localVpcArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localVpcArn", ID: &i_VpcArn, Type: smithy.ShapeTypeString, Ext: &eWorkloadInsightsTopContributorsRow_localVpcArn})
+var s_WorkloadInsightsTopContributorsRowList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkloadInsightsTopContributorsRowList, Members: &m_WorkloadInsightsTopContributorsRowList, Type: smithy.ShapeTypeList, Ext: &e_WorkloadInsightsTopContributorsRowList})
+var s_WorkloadInsightsTopContributorsRowList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWorkloadInsightsTopContributorsRow, Members: &mWorkloadInsightsTopContributorsRow, Type: smithy.ShapeTypeStructure, Ext: &e_WorkloadInsightsTopContributorsRowList_member})
+var s_WorkloadInsightsTopContributorsTimestampsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkloadInsightsTopContributorsTimestampsList, Members: &m_WorkloadInsightsTopContributorsTimestampsList, Type: smithy.ShapeTypeList, Ext: &e_WorkloadInsightsTopContributorsTimestampsList})
+var s_WorkloadInsightsTopContributorsTimestampsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pTimestamp, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &e_WorkloadInsightsTopContributorsTimestampsList_member})
+var s_WorkloadInsightsTopContributorsValuesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_WorkloadInsightsTopContributorsValuesList, Members: &m_WorkloadInsightsTopContributorsValuesList, Type: smithy.ShapeTypeList, Ext: &e_WorkloadInsightsTopContributorsValuesList})
+var s_WorkloadInsightsTopContributorsValuesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &e_WorkloadInsightsTopContributorsValuesList_member})
+var sCreateMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMonitorInput, Members: &mCreateMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMonitorInput})
+var sCreateMonitorInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateMonitorInput_monitorName})
+var sCreateMonitorInput_localResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localResources", ID: &i_MonitorLocalResources, Members: &m_MonitorLocalResources, Type: smithy.ShapeTypeList, Ext: &eCreateMonitorInput_localResources})
+var sCreateMonitorInput_remoteResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteResources", ID: &i_MonitorRemoteResources, Members: &m_MonitorRemoteResources, Type: smithy.ShapeTypeList, Ext: &eCreateMonitorInput_remoteResources})
+var sCreateMonitorInput_scopeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateMonitorInput_scopeArn})
+var sCreateMonitorInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &eCreateMonitorInput_clientToken})
+var sCreateMonitorInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateMonitorInput_tags})
+var sCreateMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMonitorOutput, Members: &mCreateMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateMonitorOutput})
+var sCreateMonitorOutput_monitorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorArn", ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &eCreateMonitorOutput_monitorArn})
+var sCreateMonitorOutput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateMonitorOutput_monitorName})
+var sCreateMonitorOutput_monitorStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorStatus", ID: &iMonitorStatus, Members: &mMonitorStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateMonitorOutput_monitorStatus})
+var sCreateMonitorOutput_localResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localResources", ID: &i_MonitorLocalResources, Members: &m_MonitorLocalResources, Type: smithy.ShapeTypeList, Ext: &eCreateMonitorOutput_localResources})
+var sCreateMonitorOutput_remoteResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteResources", ID: &i_MonitorRemoteResources, Members: &m_MonitorRemoteResources, Type: smithy.ShapeTypeList, Ext: &eCreateMonitorOutput_remoteResources})
+var sCreateMonitorOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateMonitorOutput_createdAt})
+var sCreateMonitorOutput_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateMonitorOutput_modifiedAt})
+var sCreateMonitorOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateMonitorOutput_tags})
+var sCreatePerformanceMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePerformanceMonitorInput, Members: &mCreatePerformanceMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eCreatePerformanceMonitorInput})
+var sCreatePerformanceMonitorInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreatePerformanceMonitorInput_monitorName})
+var sCreatePerformanceMonitorInput_scopeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreatePerformanceMonitorInput_scopeArn})
+var sCreatePerformanceMonitorInput_targets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targets", ID: &i_PerformanceMonitorTargets, Members: &m_PerformanceMonitorTargets, Type: smithy.ShapeTypeList, Ext: &eCreatePerformanceMonitorInput_targets})
+var sCreatePerformanceMonitorInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &eCreatePerformanceMonitorInput_clientToken})
+var sCreatePerformanceMonitorInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreatePerformanceMonitorInput_tags})
+var sCreatePerformanceMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePerformanceMonitorOutput, Members: &mCreatePerformanceMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreatePerformanceMonitorOutput})
+var sCreatePerformanceMonitorOutput_monitorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorArn", ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &eCreatePerformanceMonitorOutput_monitorArn})
+var sCreatePerformanceMonitorOutput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreatePerformanceMonitorOutput_monitorName})
+var sCreatePerformanceMonitorOutput_monitorStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorStatus", ID: &iMonitorStatus, Members: &mMonitorStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreatePerformanceMonitorOutput_monitorStatus})
+var sCreatePerformanceMonitorOutput_monitorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorType", ID: &iPerformanceMonitorType, Members: &mPerformanceMonitorType, Type: smithy.ShapeTypeEnum, Ext: &eCreatePerformanceMonitorOutput_monitorType})
+var sCreatePerformanceMonitorOutput_targets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targets", ID: &i_PerformanceMonitorTargets, Members: &m_PerformanceMonitorTargets, Type: smithy.ShapeTypeList, Ext: &eCreatePerformanceMonitorOutput_targets})
+var sCreatePerformanceMonitorOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreatePerformanceMonitorOutput_createdAt})
+var sCreatePerformanceMonitorOutput_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreatePerformanceMonitorOutput_modifiedAt})
+var sCreatePerformanceMonitorOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreatePerformanceMonitorOutput_tags})
+var sCreateScopeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScopeInput, Members: &mCreateScopeInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateScopeInput})
+var sCreateScopeInput_targets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targets", ID: &i_TargetResourceList, Members: &m_TargetResourceList, Type: smithy.ShapeTypeList, Ext: &eCreateScopeInput_targets})
+var sCreateScopeInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &eCreateScopeInput_clientToken})
+var sCreateScopeInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateScopeInput_tags})
+var sCreateScopeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateScopeOutput, Members: &mCreateScopeOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateScopeOutput})
+var sCreateScopeOutput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Type: smithy.ShapeTypeString, Ext: &eCreateScopeOutput_scopeId})
+var sCreateScopeOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iScopeStatus, Members: &mScopeStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateScopeOutput_status})
+var sCreateScopeOutput_scopeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eCreateScopeOutput_scopeArn})
+var sCreateScopeOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateScopeOutput_tags})
+var sDeleteMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMonitorInput, Members: &mDeleteMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMonitorInput})
+var sDeleteMonitorInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eDeleteMonitorInput_monitorName})
+var sDeleteMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteMonitorOutput})
+var sDeletePerformanceMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePerformanceMonitorInput, Members: &mDeletePerformanceMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eDeletePerformanceMonitorInput})
+var sDeletePerformanceMonitorInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eDeletePerformanceMonitorInput_monitorName})
+var sDeletePerformanceMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeletePerformanceMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeletePerformanceMonitorOutput})
+var sDeleteScopeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScopeInput, Members: &mDeleteScopeInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteScopeInput})
+var sDeleteScopeInput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eDeleteScopeInput_scopeId})
+var sDeleteScopeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteScopeOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteScopeOutput})
+var sGetMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMonitorInput, Members: &mGetMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMonitorInput})
+var sGetMonitorInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetMonitorInput_monitorName})
+var sGetMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMonitorOutput, Members: &mGetMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMonitorOutput})
+var sGetMonitorOutput_monitorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorArn", ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &eGetMonitorOutput_monitorArn})
+var sGetMonitorOutput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetMonitorOutput_monitorName})
+var sGetMonitorOutput_monitorStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorStatus", ID: &iMonitorStatus, Members: &mMonitorStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetMonitorOutput_monitorStatus})
+var sGetMonitorOutput_localResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localResources", ID: &i_MonitorLocalResources, Members: &m_MonitorLocalResources, Type: smithy.ShapeTypeList, Ext: &eGetMonitorOutput_localResources})
+var sGetMonitorOutput_remoteResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteResources", ID: &i_MonitorRemoteResources, Members: &m_MonitorRemoteResources, Type: smithy.ShapeTypeList, Ext: &eGetMonitorOutput_remoteResources})
+var sGetMonitorOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMonitorOutput_createdAt})
+var sGetMonitorOutput_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMonitorOutput_modifiedAt})
+var sGetMonitorOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetMonitorOutput_tags})
+var sGetMonitorScopeSuggestionsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMonitorScopeSuggestionsInput, Members: &mGetMonitorScopeSuggestionsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetMonitorScopeSuggestionsInput})
+var sGetMonitorScopeSuggestionsInput_monitorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorArn", ID: &i_MonitorArn, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eGetMonitorScopeSuggestionsInput_monitorArn})
+var sGetMonitorScopeSuggestionsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t45, Type: smithy.ShapeTypeInteger, Ext: &eGetMonitorScopeSuggestionsInput_maxResults})
+var sGetMonitorScopeSuggestionsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetMonitorScopeSuggestionsInput_nextToken})
+var sGetMonitorScopeSuggestionsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMonitorScopeSuggestionsOutput, Members: &mGetMonitorScopeSuggestionsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetMonitorScopeSuggestionsOutput})
+var sGetMonitorScopeSuggestionsOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iScopeCoverageStatus, Members: &mScopeCoverageStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetMonitorScopeSuggestionsOutput_status})
+var sGetMonitorScopeSuggestionsOutput_accountsToAdd = smithy.NewStaticSchema(smithy.StaticSchema{Member: "accountsToAdd", ID: &i_AccountToAddList, Members: &m_AccountToAddList, Type: smithy.ShapeTypeList, Ext: &eGetMonitorScopeSuggestionsOutput_accountsToAdd})
+var sGetMonitorScopeSuggestionsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetMonitorScopeSuggestionsOutput_nextToken})
+var sGetMonitorScopeSuggestionsOutput_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMonitorScopeSuggestionsOutput_updatedAt})
+var sGetPerformanceMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPerformanceMonitorInput, Members: &mGetPerformanceMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eGetPerformanceMonitorInput})
+var sGetPerformanceMonitorInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetPerformanceMonitorInput_monitorName})
+var sGetPerformanceMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPerformanceMonitorOutput, Members: &mGetPerformanceMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetPerformanceMonitorOutput})
+var sGetPerformanceMonitorOutput_monitorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorArn", ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &eGetPerformanceMonitorOutput_monitorArn})
+var sGetPerformanceMonitorOutput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetPerformanceMonitorOutput_monitorName})
+var sGetPerformanceMonitorOutput_monitorStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorStatus", ID: &iMonitorStatus, Members: &mMonitorStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetPerformanceMonitorOutput_monitorStatus})
+var sGetPerformanceMonitorOutput_monitorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorType", ID: &iPerformanceMonitorType, Members: &mPerformanceMonitorType, Type: smithy.ShapeTypeEnum, Ext: &eGetPerformanceMonitorOutput_monitorType})
+var sGetPerformanceMonitorOutput_targets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targets", ID: &i_PerformanceMonitorTargets, Members: &m_PerformanceMonitorTargets, Type: smithy.ShapeTypeList, Ext: &eGetPerformanceMonitorOutput_targets})
+var sGetPerformanceMonitorOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetPerformanceMonitorOutput_createdAt})
+var sGetPerformanceMonitorOutput_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetPerformanceMonitorOutput_modifiedAt})
+var sGetPerformanceMonitorOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetPerformanceMonitorOutput_tags})
+var sGetQueryResultsMonitorTopContributorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsMonitorTopContributorsInput, Members: &mGetQueryResultsMonitorTopContributorsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultsMonitorTopContributorsInput})
+var sGetQueryResultsMonitorTopContributorsInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsMonitorTopContributorsInput_monitorName})
+var sGetQueryResultsMonitorTopContributorsInput_queryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryId", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsMonitorTopContributorsInput_queryId})
+var sGetQueryResultsMonitorTopContributorsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsMonitorTopContributorsInput_nextToken})
+var sGetQueryResultsMonitorTopContributorsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t45, Type: smithy.ShapeTypeInteger, Ext: &eGetQueryResultsMonitorTopContributorsInput_maxResults})
+var sGetQueryResultsMonitorTopContributorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsMonitorTopContributorsOutput, Members: &mGetQueryResultsMonitorTopContributorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultsMonitorTopContributorsOutput})
+var sGetQueryResultsMonitorTopContributorsOutput_unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unit", ID: &iMetricUnit, Members: &mMetricUnit, Type: smithy.ShapeTypeEnum, Ext: &eGetQueryResultsMonitorTopContributorsOutput_unit})
+var sGetQueryResultsMonitorTopContributorsOutput_topContributors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topContributors", ID: &i_MonitorTopContributorsRowList, Members: &m_MonitorTopContributorsRowList, Type: smithy.ShapeTypeList, Ext: &eGetQueryResultsMonitorTopContributorsOutput_topContributors})
+var sGetQueryResultsMonitorTopContributorsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsMonitorTopContributorsOutput_nextToken})
+var sGetQueryResultsPerformanceMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsPerformanceMonitorInput, Members: &mGetQueryResultsPerformanceMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultsPerformanceMonitorInput})
+var sGetQueryResultsPerformanceMonitorInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsPerformanceMonitorInput_monitorName})
+var sGetQueryResultsPerformanceMonitorInput_queryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryId", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsPerformanceMonitorInput_queryId})
+var sGetQueryResultsPerformanceMonitorInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsPerformanceMonitorInput_nextToken})
+var sGetQueryResultsPerformanceMonitorInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_QueryMaxResults, Traits: &t45, Type: smithy.ShapeTypeInteger, Ext: &eGetQueryResultsPerformanceMonitorInput_maxResults})
+var sGetQueryResultsPerformanceMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsPerformanceMonitorOutput, Members: &mGetQueryResultsPerformanceMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultsPerformanceMonitorOutput})
+var sGetQueryResultsPerformanceMonitorOutput_fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fields", ID: &i_QueryFields, Members: &m_QueryFields, Type: smithy.ShapeTypeList, Ext: &eGetQueryResultsPerformanceMonitorOutput_fields})
+var sGetQueryResultsPerformanceMonitorOutput_data = smithy.NewStaticSchema(smithy.StaticSchema{Member: "data", ID: &i_QueryData, Members: &m_QueryData, Type: smithy.ShapeTypeList, Ext: &eGetQueryResultsPerformanceMonitorOutput_data})
+var sGetQueryResultsPerformanceMonitorOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsPerformanceMonitorOutput_nextToken})
+var sGetQueryResultsWorkloadInsightsTopContributorsDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsWorkloadInsightsTopContributorsDataInput, Members: &mGetQueryResultsWorkloadInsightsTopContributorsDataInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsDataInput})
+var sGetQueryResultsWorkloadInsightsTopContributorsDataInput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsDataInput_scopeId})
+var sGetQueryResultsWorkloadInsightsTopContributorsDataInput_queryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryId", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsDataInput_queryId})
+var sGetQueryResultsWorkloadInsightsTopContributorsDataInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsDataInput_nextToken})
+var sGetQueryResultsWorkloadInsightsTopContributorsDataInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t45, Type: smithy.ShapeTypeInteger, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsDataInput_maxResults})
+var sGetQueryResultsWorkloadInsightsTopContributorsDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsWorkloadInsightsTopContributorsDataOutput, Members: &mGetQueryResultsWorkloadInsightsTopContributorsDataOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsDataOutput})
+var sGetQueryResultsWorkloadInsightsTopContributorsDataOutput_unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unit", ID: &iMetricUnit, Members: &mMetricUnit, Type: smithy.ShapeTypeEnum, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsDataOutput_unit})
+var sGetQueryResultsWorkloadInsightsTopContributorsDataOutput_datapoints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "datapoints", ID: &i_WorkloadInsightsTopContributorsDataPoints, Members: &m_WorkloadInsightsTopContributorsDataPoints, Type: smithy.ShapeTypeList, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsDataOutput_datapoints})
+var sGetQueryResultsWorkloadInsightsTopContributorsDataOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsDataOutput_nextToken})
+var sGetQueryResultsWorkloadInsightsTopContributorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsWorkloadInsightsTopContributorsInput, Members: &mGetQueryResultsWorkloadInsightsTopContributorsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsInput})
+var sGetQueryResultsWorkloadInsightsTopContributorsInput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsInput_scopeId})
+var sGetQueryResultsWorkloadInsightsTopContributorsInput_queryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryId", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsInput_queryId})
+var sGetQueryResultsWorkloadInsightsTopContributorsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsInput_nextToken})
+var sGetQueryResultsWorkloadInsightsTopContributorsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t45, Type: smithy.ShapeTypeInteger, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsInput_maxResults})
+var sGetQueryResultsWorkloadInsightsTopContributorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryResultsWorkloadInsightsTopContributorsOutput, Members: &mGetQueryResultsWorkloadInsightsTopContributorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsOutput})
+var sGetQueryResultsWorkloadInsightsTopContributorsOutput_topContributors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "topContributors", ID: &i_WorkloadInsightsTopContributorsRowList, Members: &m_WorkloadInsightsTopContributorsRowList, Type: smithy.ShapeTypeList, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsOutput_topContributors})
+var sGetQueryResultsWorkloadInsightsTopContributorsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetQueryResultsWorkloadInsightsTopContributorsOutput_nextToken})
+var sGetQueryStatusMonitorTopContributorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryStatusMonitorTopContributorsInput, Members: &mGetQueryStatusMonitorTopContributorsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryStatusMonitorTopContributorsInput})
+var sGetQueryStatusMonitorTopContributorsInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetQueryStatusMonitorTopContributorsInput_monitorName})
+var sGetQueryStatusMonitorTopContributorsInput_queryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryId", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetQueryStatusMonitorTopContributorsInput_queryId})
+var sGetQueryStatusMonitorTopContributorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryStatusMonitorTopContributorsOutput, Members: &mGetQueryStatusMonitorTopContributorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryStatusMonitorTopContributorsOutput})
+var sGetQueryStatusMonitorTopContributorsOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iQueryStatus, Members: &mQueryStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetQueryStatusMonitorTopContributorsOutput_status})
+var sGetQueryStatusPerformanceMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryStatusPerformanceMonitorInput, Members: &mGetQueryStatusPerformanceMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryStatusPerformanceMonitorInput})
+var sGetQueryStatusPerformanceMonitorInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetQueryStatusPerformanceMonitorInput_monitorName})
+var sGetQueryStatusPerformanceMonitorInput_queryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryId", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetQueryStatusPerformanceMonitorInput_queryId})
+var sGetQueryStatusPerformanceMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryStatusPerformanceMonitorOutput, Members: &mGetQueryStatusPerformanceMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryStatusPerformanceMonitorOutput})
+var sGetQueryStatusPerformanceMonitorOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iQueryStatus, Members: &mQueryStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetQueryStatusPerformanceMonitorOutput_status})
+var sGetQueryStatusWorkloadInsightsTopContributorsDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryStatusWorkloadInsightsTopContributorsDataInput, Members: &mGetQueryStatusWorkloadInsightsTopContributorsDataInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryStatusWorkloadInsightsTopContributorsDataInput})
+var sGetQueryStatusWorkloadInsightsTopContributorsDataInput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetQueryStatusWorkloadInsightsTopContributorsDataInput_scopeId})
+var sGetQueryStatusWorkloadInsightsTopContributorsDataInput_queryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryId", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetQueryStatusWorkloadInsightsTopContributorsDataInput_queryId})
+var sGetQueryStatusWorkloadInsightsTopContributorsDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryStatusWorkloadInsightsTopContributorsDataOutput, Members: &mGetQueryStatusWorkloadInsightsTopContributorsDataOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryStatusWorkloadInsightsTopContributorsDataOutput})
+var sGetQueryStatusWorkloadInsightsTopContributorsDataOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iQueryStatus, Members: &mQueryStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetQueryStatusWorkloadInsightsTopContributorsDataOutput_status})
+var sGetQueryStatusWorkloadInsightsTopContributorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryStatusWorkloadInsightsTopContributorsInput, Members: &mGetQueryStatusWorkloadInsightsTopContributorsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryStatusWorkloadInsightsTopContributorsInput})
+var sGetQueryStatusWorkloadInsightsTopContributorsInput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetQueryStatusWorkloadInsightsTopContributorsInput_scopeId})
+var sGetQueryStatusWorkloadInsightsTopContributorsInput_queryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryId", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetQueryStatusWorkloadInsightsTopContributorsInput_queryId})
+var sGetQueryStatusWorkloadInsightsTopContributorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetQueryStatusWorkloadInsightsTopContributorsOutput, Members: &mGetQueryStatusWorkloadInsightsTopContributorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetQueryStatusWorkloadInsightsTopContributorsOutput})
+var sGetQueryStatusWorkloadInsightsTopContributorsOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iQueryStatus, Members: &mQueryStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetQueryStatusWorkloadInsightsTopContributorsOutput_status})
+var sGetScopeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScopeInput, Members: &mGetScopeInput, Type: smithy.ShapeTypeStructure, Ext: &eGetScopeInput})
+var sGetScopeInput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eGetScopeInput_scopeId})
+var sGetScopeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetScopeOutput, Members: &mGetScopeOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetScopeOutput})
+var sGetScopeOutput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Type: smithy.ShapeTypeString, Ext: &eGetScopeOutput_scopeId})
+var sGetScopeOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iScopeStatus, Members: &mScopeStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetScopeOutput_status})
+var sGetScopeOutput_scopeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eGetScopeOutput_scopeArn})
+var sGetScopeOutput_targets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targets", ID: &i_TargetResourceList, Members: &m_TargetResourceList, Type: smithy.ShapeTypeList, Ext: &eGetScopeOutput_targets})
+var sGetScopeOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetScopeOutput_tags})
+var sListMonitorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMonitorsInput, Members: &mListMonitorsInput, Type: smithy.ShapeTypeStructure, Ext: &eListMonitorsInput})
+var sListMonitorsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListMonitorsInput_nextToken})
+var sListMonitorsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t45, Type: smithy.ShapeTypeInteger, Ext: &eListMonitorsInput_maxResults})
+var sListMonitorsInput_monitorStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorStatus", ID: &iMonitorStatus, Members: &mMonitorStatus, Traits: &t47, Type: smithy.ShapeTypeEnum, Ext: &eListMonitorsInput_monitorStatus})
+var sListMonitorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMonitorsOutput, Members: &mListMonitorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListMonitorsOutput})
+var sListMonitorsOutput_monitors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitors", ID: &i_MonitorList, Members: &m_MonitorList, Type: smithy.ShapeTypeList, Ext: &eListMonitorsOutput_monitors})
+var sListMonitorsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListMonitorsOutput_nextToken})
+var sListPerformanceMonitorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPerformanceMonitorsInput, Members: &mListPerformanceMonitorsInput, Type: smithy.ShapeTypeStructure, Ext: &eListPerformanceMonitorsInput})
+var sListPerformanceMonitorsInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListPerformanceMonitorsInput_nextToken})
+var sListPerformanceMonitorsInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t45, Type: smithy.ShapeTypeInteger, Ext: &eListPerformanceMonitorsInput_maxResults})
+var sListPerformanceMonitorsInput_monitorStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorStatus", ID: &iMonitorStatus, Members: &mMonitorStatus, Traits: &t47, Type: smithy.ShapeTypeEnum, Ext: &eListPerformanceMonitorsInput_monitorStatus})
+var sListPerformanceMonitorsInput_monitorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorType", ID: &iPerformanceMonitorType, Members: &mPerformanceMonitorType, Traits: &t48, Type: smithy.ShapeTypeEnum, Ext: &eListPerformanceMonitorsInput_monitorType})
+var sListPerformanceMonitorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPerformanceMonitorsOutput, Members: &mListPerformanceMonitorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListPerformanceMonitorsOutput})
+var sListPerformanceMonitorsOutput_monitors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitors", ID: &i_PerformanceMonitorSummaryList, Members: &m_PerformanceMonitorSummaryList, Type: smithy.ShapeTypeList, Ext: &eListPerformanceMonitorsOutput_monitors})
+var sListPerformanceMonitorsOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListPerformanceMonitorsOutput_nextToken})
+var sListScopesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListScopesInput, Members: &mListScopesInput, Type: smithy.ShapeTypeStructure, Ext: &eListScopesInput})
+var sListScopesInput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t46, Type: smithy.ShapeTypeString, Ext: &eListScopesInput_nextToken})
+var sListScopesInput_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t45, Type: smithy.ShapeTypeInteger, Ext: &eListScopesInput_maxResults})
+var sListScopesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListScopesOutput, Members: &mListScopesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListScopesOutput})
+var sListScopesOutput_scopes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopes", ID: &i_ScopeSummaryList, Members: &m_ScopeSummaryList, Type: smithy.ShapeTypeList, Ext: &eListScopesOutput_scopes})
+var sListScopesOutput_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListScopesOutput_nextToken})
+var sListTagsForResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceInput, Members: &mListTagsForResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceInput})
+var sListTagsForResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceInput_resourceArn})
+var sListTagsForResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceOutput, Members: &mListTagsForResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceOutput})
+var sListTagsForResourceOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceOutput_tags})
+var sStartQueryMonitorTopContributorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryMonitorTopContributorsInput, Members: &mStartQueryMonitorTopContributorsInput, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryMonitorTopContributorsInput})
+var sStartQueryMonitorTopContributorsInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eStartQueryMonitorTopContributorsInput_monitorName})
+var sStartQueryMonitorTopContributorsInput_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &eStartQueryMonitorTopContributorsInput_startTime})
+var sStartQueryMonitorTopContributorsInput_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &eStartQueryMonitorTopContributorsInput_endTime})
+var sStartQueryMonitorTopContributorsInput_metricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricName", ID: &iMonitorMetric, Members: &mMonitorMetric, Type: smithy.ShapeTypeEnum, Ext: &eStartQueryMonitorTopContributorsInput_metricName})
+var sStartQueryMonitorTopContributorsInput_destinationCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationCategory", ID: &iDestinationCategory, Members: &mDestinationCategory, Type: smithy.ShapeTypeEnum, Ext: &eStartQueryMonitorTopContributorsInput_destinationCategory})
+var sStartQueryMonitorTopContributorsInput_limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eStartQueryMonitorTopContributorsInput_limit})
+var sStartQueryMonitorTopContributorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryMonitorTopContributorsOutput, Members: &mStartQueryMonitorTopContributorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryMonitorTopContributorsOutput})
+var sStartQueryMonitorTopContributorsOutput_queryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartQueryMonitorTopContributorsOutput_queryId})
+var sStartQueryPerformanceMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryPerformanceMonitorInput, Members: &mStartQueryPerformanceMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryPerformanceMonitorInput})
+var sStartQueryPerformanceMonitorInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eStartQueryPerformanceMonitorInput_monitorName})
+var sStartQueryPerformanceMonitorInput_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &eStartQueryPerformanceMonitorInput_startTime})
+var sStartQueryPerformanceMonitorInput_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &eStartQueryPerformanceMonitorInput_endTime})
+var sStartQueryPerformanceMonitorInput_queryType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryType", ID: &iPerformanceMonitorQueryType, Members: &mPerformanceMonitorQueryType, Type: smithy.ShapeTypeEnum, Ext: &eStartQueryPerformanceMonitorInput_queryType})
+var sStartQueryPerformanceMonitorInput_filterParameters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterParameters", ID: &i_FilterParameters, Members: &m_FilterParameters, Type: smithy.ShapeTypeList, Ext: &eStartQueryPerformanceMonitorInput_filterParameters})
+var sStartQueryPerformanceMonitorInput_limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limit", ID: &i_QueryLimit, Type: smithy.ShapeTypeInteger, Ext: &eStartQueryPerformanceMonitorInput_limit})
+var sStartQueryPerformanceMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryPerformanceMonitorOutput, Members: &mStartQueryPerformanceMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryPerformanceMonitorOutput})
+var sStartQueryPerformanceMonitorOutput_queryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartQueryPerformanceMonitorOutput_queryId})
+var sStartQueryWorkloadInsightsTopContributorsDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryWorkloadInsightsTopContributorsDataInput, Members: &mStartQueryWorkloadInsightsTopContributorsDataInput, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryWorkloadInsightsTopContributorsDataInput})
+var sStartQueryWorkloadInsightsTopContributorsDataInput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eStartQueryWorkloadInsightsTopContributorsDataInput_scopeId})
+var sStartQueryWorkloadInsightsTopContributorsDataInput_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &eStartQueryWorkloadInsightsTopContributorsDataInput_startTime})
+var sStartQueryWorkloadInsightsTopContributorsDataInput_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &eStartQueryWorkloadInsightsTopContributorsDataInput_endTime})
+var sStartQueryWorkloadInsightsTopContributorsDataInput_metricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricName", ID: &iWorkloadInsightsMetric, Members: &mWorkloadInsightsMetric, Type: smithy.ShapeTypeEnum, Ext: &eStartQueryWorkloadInsightsTopContributorsDataInput_metricName})
+var sStartQueryWorkloadInsightsTopContributorsDataInput_destinationCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationCategory", ID: &iDestinationCategory, Members: &mDestinationCategory, Type: smithy.ShapeTypeEnum, Ext: &eStartQueryWorkloadInsightsTopContributorsDataInput_destinationCategory})
+var sStartQueryWorkloadInsightsTopContributorsDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryWorkloadInsightsTopContributorsDataOutput, Members: &mStartQueryWorkloadInsightsTopContributorsDataOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryWorkloadInsightsTopContributorsDataOutput})
+var sStartQueryWorkloadInsightsTopContributorsDataOutput_queryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartQueryWorkloadInsightsTopContributorsDataOutput_queryId})
+var sStartQueryWorkloadInsightsTopContributorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryWorkloadInsightsTopContributorsInput, Members: &mStartQueryWorkloadInsightsTopContributorsInput, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryWorkloadInsightsTopContributorsInput})
+var sStartQueryWorkloadInsightsTopContributorsInput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eStartQueryWorkloadInsightsTopContributorsInput_scopeId})
+var sStartQueryWorkloadInsightsTopContributorsInput_startTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startTime", ID: &pTimestamp, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &eStartQueryWorkloadInsightsTopContributorsInput_startTime})
+var sStartQueryWorkloadInsightsTopContributorsInput_endTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endTime", ID: &pTimestamp, Traits: &t42, Type: smithy.ShapeTypeTimestamp, Ext: &eStartQueryWorkloadInsightsTopContributorsInput_endTime})
+var sStartQueryWorkloadInsightsTopContributorsInput_metricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricName", ID: &iWorkloadInsightsMetric, Members: &mWorkloadInsightsMetric, Type: smithy.ShapeTypeEnum, Ext: &eStartQueryWorkloadInsightsTopContributorsInput_metricName})
+var sStartQueryWorkloadInsightsTopContributorsInput_destinationCategory = smithy.NewStaticSchema(smithy.StaticSchema{Member: "destinationCategory", ID: &iDestinationCategory, Members: &mDestinationCategory, Type: smithy.ShapeTypeEnum, Ext: &eStartQueryWorkloadInsightsTopContributorsInput_destinationCategory})
+var sStartQueryWorkloadInsightsTopContributorsInput_limit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "limit", ID: &i_Limit, Type: smithy.ShapeTypeInteger, Ext: &eStartQueryWorkloadInsightsTopContributorsInput_limit})
+var sStartQueryWorkloadInsightsTopContributorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartQueryWorkloadInsightsTopContributorsOutput, Members: &mStartQueryWorkloadInsightsTopContributorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartQueryWorkloadInsightsTopContributorsOutput})
+var sStartQueryWorkloadInsightsTopContributorsOutput_queryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eStartQueryWorkloadInsightsTopContributorsOutput_queryId})
+var sStopQueryMonitorTopContributorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryMonitorTopContributorsInput, Members: &mStopQueryMonitorTopContributorsInput, Type: smithy.ShapeTypeStructure, Ext: &eStopQueryMonitorTopContributorsInput})
+var sStopQueryMonitorTopContributorsInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eStopQueryMonitorTopContributorsInput_monitorName})
+var sStopQueryMonitorTopContributorsInput_queryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryId", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eStopQueryMonitorTopContributorsInput_queryId})
+var sStopQueryMonitorTopContributorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryMonitorTopContributorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopQueryMonitorTopContributorsOutput})
+var sStopQueryPerformanceMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryPerformanceMonitorInput, Members: &mStopQueryPerformanceMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eStopQueryPerformanceMonitorInput})
+var sStopQueryPerformanceMonitorInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eStopQueryPerformanceMonitorInput_monitorName})
+var sStopQueryPerformanceMonitorInput_queryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryId", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eStopQueryPerformanceMonitorInput_queryId})
+var sStopQueryPerformanceMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryPerformanceMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopQueryPerformanceMonitorOutput})
+var sStopQueryWorkloadInsightsTopContributorsDataInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryWorkloadInsightsTopContributorsDataInput, Members: &mStopQueryWorkloadInsightsTopContributorsDataInput, Type: smithy.ShapeTypeStructure, Ext: &eStopQueryWorkloadInsightsTopContributorsDataInput})
+var sStopQueryWorkloadInsightsTopContributorsDataInput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eStopQueryWorkloadInsightsTopContributorsDataInput_scopeId})
+var sStopQueryWorkloadInsightsTopContributorsDataInput_queryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryId", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eStopQueryWorkloadInsightsTopContributorsDataInput_queryId})
+var sStopQueryWorkloadInsightsTopContributorsDataOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryWorkloadInsightsTopContributorsDataOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopQueryWorkloadInsightsTopContributorsDataOutput})
+var sStopQueryWorkloadInsightsTopContributorsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryWorkloadInsightsTopContributorsInput, Members: &mStopQueryWorkloadInsightsTopContributorsInput, Type: smithy.ShapeTypeStructure, Ext: &eStopQueryWorkloadInsightsTopContributorsInput})
+var sStopQueryWorkloadInsightsTopContributorsInput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eStopQueryWorkloadInsightsTopContributorsInput_scopeId})
+var sStopQueryWorkloadInsightsTopContributorsInput_queryId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "queryId", ID: &pString, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eStopQueryWorkloadInsightsTopContributorsInput_queryId})
+var sStopQueryWorkloadInsightsTopContributorsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStopQueryWorkloadInsightsTopContributorsOutput, Type: smithy.ShapeTypeStructure, Ext: &eStopQueryWorkloadInsightsTopContributorsOutput})
+var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
+var sTagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_resourceArn})
+var sTagResourceInput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceInput_tags})
+var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
+var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
+var sUntagResourceInput_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_Arn, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_resourceArn})
+var sUntagResourceInput_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t49, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_tagKeys})
+var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
+var sUpdateMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMonitorInput, Members: &mUpdateMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMonitorInput})
+var sUpdateMonitorInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eUpdateMonitorInput_monitorName})
+var sUpdateMonitorInput_localResourcesToAdd = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localResourcesToAdd", ID: &i_MonitorLocalResources, Members: &m_MonitorLocalResources, Type: smithy.ShapeTypeList, Ext: &eUpdateMonitorInput_localResourcesToAdd})
+var sUpdateMonitorInput_localResourcesToRemove = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localResourcesToRemove", ID: &i_MonitorLocalResources, Members: &m_MonitorLocalResources, Type: smithy.ShapeTypeList, Ext: &eUpdateMonitorInput_localResourcesToRemove})
+var sUpdateMonitorInput_remoteResourcesToAdd = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteResourcesToAdd", ID: &i_MonitorRemoteResources, Members: &m_MonitorRemoteResources, Type: smithy.ShapeTypeList, Ext: &eUpdateMonitorInput_remoteResourcesToAdd})
+var sUpdateMonitorInput_remoteResourcesToRemove = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteResourcesToRemove", ID: &i_MonitorRemoteResources, Members: &m_MonitorRemoteResources, Type: smithy.ShapeTypeList, Ext: &eUpdateMonitorInput_remoteResourcesToRemove})
+var sUpdateMonitorInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &eUpdateMonitorInput_clientToken})
+var sUpdateMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMonitorOutput, Members: &mUpdateMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMonitorOutput})
+var sUpdateMonitorOutput_monitorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorArn", ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &eUpdateMonitorOutput_monitorArn})
+var sUpdateMonitorOutput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateMonitorOutput_monitorName})
+var sUpdateMonitorOutput_monitorStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorStatus", ID: &iMonitorStatus, Members: &mMonitorStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateMonitorOutput_monitorStatus})
+var sUpdateMonitorOutput_localResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "localResources", ID: &i_MonitorLocalResources, Members: &m_MonitorLocalResources, Type: smithy.ShapeTypeList, Ext: &eUpdateMonitorOutput_localResources})
+var sUpdateMonitorOutput_remoteResources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remoteResources", ID: &i_MonitorRemoteResources, Members: &m_MonitorRemoteResources, Type: smithy.ShapeTypeList, Ext: &eUpdateMonitorOutput_remoteResources})
+var sUpdateMonitorOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateMonitorOutput_createdAt})
+var sUpdateMonitorOutput_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateMonitorOutput_modifiedAt})
+var sUpdateMonitorOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateMonitorOutput_tags})
+var sUpdatePerformanceMonitorInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePerformanceMonitorInput, Members: &mUpdatePerformanceMonitorInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePerformanceMonitorInput})
+var sUpdatePerformanceMonitorInput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eUpdatePerformanceMonitorInput_monitorName})
+var sUpdatePerformanceMonitorInput_targetsToAdd = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetsToAdd", ID: &i_PerformanceMonitorTargets, Members: &m_PerformanceMonitorTargets, Type: smithy.ShapeTypeList, Ext: &eUpdatePerformanceMonitorInput_targetsToAdd})
+var sUpdatePerformanceMonitorInput_targetsToRemove = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targetsToRemove", ID: &i_PerformanceMonitorTargets, Members: &m_PerformanceMonitorTargets, Type: smithy.ShapeTypeList, Ext: &eUpdatePerformanceMonitorInput_targetsToRemove})
+var sUpdatePerformanceMonitorInput_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_UuidString, Type: smithy.ShapeTypeString, Ext: &eUpdatePerformanceMonitorInput_clientToken})
+var sUpdatePerformanceMonitorOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePerformanceMonitorOutput, Members: &mUpdatePerformanceMonitorOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePerformanceMonitorOutput})
+var sUpdatePerformanceMonitorOutput_monitorArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorArn", ID: &i_MonitorArn, Type: smithy.ShapeTypeString, Ext: &eUpdatePerformanceMonitorOutput_monitorArn})
+var sUpdatePerformanceMonitorOutput_monitorName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorName", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdatePerformanceMonitorOutput_monitorName})
+var sUpdatePerformanceMonitorOutput_monitorStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorStatus", ID: &iMonitorStatus, Members: &mMonitorStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePerformanceMonitorOutput_monitorStatus})
+var sUpdatePerformanceMonitorOutput_monitorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monitorType", ID: &iPerformanceMonitorType, Members: &mPerformanceMonitorType, Type: smithy.ShapeTypeEnum, Ext: &eUpdatePerformanceMonitorOutput_monitorType})
+var sUpdatePerformanceMonitorOutput_targets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "targets", ID: &i_PerformanceMonitorTargets, Members: &m_PerformanceMonitorTargets, Type: smithy.ShapeTypeList, Ext: &eUpdatePerformanceMonitorOutput_targets})
+var sUpdatePerformanceMonitorOutput_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdatePerformanceMonitorOutput_createdAt})
+var sUpdatePerformanceMonitorOutput_modifiedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modifiedAt", ID: &i_Iso8601Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdatePerformanceMonitorOutput_modifiedAt})
+var sUpdatePerformanceMonitorOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eUpdatePerformanceMonitorOutput_tags})
+var sUpdateScopeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScopeInput, Members: &mUpdateScopeInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScopeInput})
+var sUpdateScopeInput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Traits: &t43, Type: smithy.ShapeTypeString, Ext: &eUpdateScopeInput_scopeId})
+var sUpdateScopeInput_resourcesToAdd = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcesToAdd", ID: &i_TargetResourceList, Members: &m_TargetResourceList, Type: smithy.ShapeTypeList, Ext: &eUpdateScopeInput_resourcesToAdd})
+var sUpdateScopeInput_resourcesToDelete = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourcesToDelete", ID: &i_TargetResourceList, Members: &m_TargetResourceList, Type: smithy.ShapeTypeList, Ext: &eUpdateScopeInput_resourcesToDelete})
+var sUpdateScopeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateScopeOutput, Members: &mUpdateScopeOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateScopeOutput})
+var sUpdateScopeOutput_scopeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeId", ID: &i_ScopeId, Type: smithy.ShapeTypeString, Ext: &eUpdateScopeOutput_scopeId})
+var sUpdateScopeOutput_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iScopeStatus, Members: &mScopeStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateScopeOutput_status})
+var sUpdateScopeOutput_scopeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scopeArn", ID: &i_Arn, Type: smithy.ShapeTypeString, Ext: &eUpdateScopeOutput_scopeArn})
+var sUpdateScopeOutput_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eUpdateScopeOutput_tags})
+
+var CreateMonitor = &sCreateMonitor
+
+var CreatePerformanceMonitor = &sCreatePerformanceMonitor
+
+var CreateScope = &sCreateScope
+
+var DeleteMonitor = &sDeleteMonitor
+
+var DeletePerformanceMonitor = &sDeletePerformanceMonitor
+
+var DeleteScope = &sDeleteScope
+
+var GetMonitor = &sGetMonitor
+
+var GetMonitorScopeSuggestions = &sGetMonitorScopeSuggestions
+
+var GetPerformanceMonitor = &sGetPerformanceMonitor
+
+var GetQueryResultsMonitorTopContributors = &sGetQueryResultsMonitorTopContributors
+
+var GetQueryResultsPerformanceMonitor = &sGetQueryResultsPerformanceMonitor
+
+var GetQueryResultsWorkloadInsightsTopContributors = &sGetQueryResultsWorkloadInsightsTopContributors
+
+var GetQueryResultsWorkloadInsightsTopContributorsData = &sGetQueryResultsWorkloadInsightsTopContributorsData
+
+var GetQueryStatusMonitorTopContributors = &sGetQueryStatusMonitorTopContributors
+
+var GetQueryStatusPerformanceMonitor = &sGetQueryStatusPerformanceMonitor
+
+var GetQueryStatusWorkloadInsightsTopContributors = &sGetQueryStatusWorkloadInsightsTopContributors
+
+var GetQueryStatusWorkloadInsightsTopContributorsData = &sGetQueryStatusWorkloadInsightsTopContributorsData
+
+var GetScope = &sGetScope
+
+var ListMonitors = &sListMonitors
+
+var ListPerformanceMonitors = &sListPerformanceMonitors
+
+var ListScopes = &sListScopes
+
+var ListTagsForResource = &sListTagsForResource
+
+var StartQueryMonitorTopContributors = &sStartQueryMonitorTopContributors
+
+var StartQueryPerformanceMonitor = &sStartQueryPerformanceMonitor
+
+var StartQueryWorkloadInsightsTopContributors = &sStartQueryWorkloadInsightsTopContributors
+
+var StartQueryWorkloadInsightsTopContributorsData = &sStartQueryWorkloadInsightsTopContributorsData
+
+var StopQueryMonitorTopContributors = &sStopQueryMonitorTopContributors
+
+var StopQueryPerformanceMonitor = &sStopQueryPerformanceMonitor
+
+var StopQueryWorkloadInsightsTopContributors = &sStopQueryWorkloadInsightsTopContributors
+
+var StopQueryWorkloadInsightsTopContributorsData = &sStopQueryWorkloadInsightsTopContributorsData
+
+var TagResource = &sTagResource
+
+var UntagResource = &sUntagResource
+
+var UpdateMonitor = &sUpdateMonitor
+
+var UpdatePerformanceMonitor = &sUpdatePerformanceMonitor
+
+var UpdateScope = &sUpdateScope
+
+var _NetworkFlowMonitor = &s_NetworkFlowMonitor
+
+var AccessDeniedException = &sAccessDeniedException
+var AccessDeniedException_message = &sAccessDeniedException_message
+
+var _AccountId = &s_AccountId
+
+var AccountToAdd = &sAccountToAdd
+var AccountToAdd_accountId = &sAccountToAdd_accountId
+var AccountToAdd_region = &sAccountToAdd_region
+var AccountToAdd_membership = &sAccountToAdd_membership
+
+var _AccountToAddList = &s_AccountToAddList
+var _AccountToAddList_member = &s_AccountToAddList_member
+
+var AdditionalFlowInfo = &sAdditionalFlowInfo
+var AdditionalFlowInfo_network = &sAdditionalFlowInfo_network
+var AdditionalFlowInfo_clientLocation = &sAdditionalFlowInfo_clientLocation
+
+var _Arn = &s_Arn
+
+var _AvailabilityZone = &s_AvailabilityZone
+
+var _AwsRegion = &s_AwsRegion
+
+var ClientLocation = &sClientLocation
+var ClientLocation_city = &sClientLocation_city
+var ClientLocation_subdivision = &sClientLocation_subdivision
+var ClientLocation_country = &sClientLocation_country
+
+var _Component = &s_Component
+
+var _ComponentType = &s_ComponentType
+
+var ConflictException = &sConflictException
+var ConflictException_message = &sConflictException_message
+
+var DestinationCategory = &sDestinationCategory
+var DestinationCategory_INTRA_AZ = &sDestinationCategory_INTRA_AZ
+var DestinationCategory_INTER_AZ = &sDestinationCategory_INTER_AZ
+var DestinationCategory_INTER_VPC = &sDestinationCategory_INTER_VPC
+var DestinationCategory_UNCLASSIFIED = &sDestinationCategory_UNCLASSIFIED
+var DestinationCategory_AMAZON_S3 = &sDestinationCategory_AMAZON_S3
+var DestinationCategory_AMAZON_DYNAMODB = &sDestinationCategory_AMAZON_DYNAMODB
+var DestinationCategory_INTER_REGION = &sDestinationCategory_INTER_REGION
+var DestinationCategory_INTERNET = &sDestinationCategory_INTERNET
+var DestinationCategory_AWS_SERVICE = &sDestinationCategory_AWS_SERVICE
+var DestinationCategory_LOCAL_ZONE = &sDestinationCategory_LOCAL_ZONE
+var DestinationCategory_TRANSIT_GATEWAY = &sDestinationCategory_TRANSIT_GATEWAY
+
+var FilterOperator = &sFilterOperator
+var FilterOperator_EQUALS = &sFilterOperator_EQUALS
+var FilterOperator_NOT_EQUALS = &sFilterOperator_NOT_EQUALS
+var FilterOperator_IN = &sFilterOperator_IN
+var FilterOperator_CONTAINS = &sFilterOperator_CONTAINS
+
+var FilterParameter = &sFilterParameter
+var FilterParameter_field = &sFilterParameter_field
+var FilterParameter_operator = &sFilterParameter_operator
+var FilterParameter_values = &sFilterParameter_values
+
+var _FilterParameters = &s_FilterParameters
+var _FilterParameters_member = &s_FilterParameters_member
+
+var _FilterValues = &s_FilterValues
+var _FilterValues_member = &s_FilterValues_member
+
+var _InstanceArn = &s_InstanceArn
+
+var _InstanceId = &s_InstanceId
+
+var InternalServerException = &sInternalServerException
+var InternalServerException_message = &sInternalServerException_message
+
+var _Iso8601Timestamp = &s_Iso8601Timestamp
+
+var KubernetesMetadata = &sKubernetesMetadata
+var KubernetesMetadata_localServiceName = &sKubernetesMetadata_localServiceName
+var KubernetesMetadata_localPodName = &sKubernetesMetadata_localPodName
+var KubernetesMetadata_localPodNamespace = &sKubernetesMetadata_localPodNamespace
+var KubernetesMetadata_remoteServiceName = &sKubernetesMetadata_remoteServiceName
+var KubernetesMetadata_remotePodName = &sKubernetesMetadata_remotePodName
+var KubernetesMetadata_remotePodNamespace = &sKubernetesMetadata_remotePodNamespace
+
+var _Limit = &s_Limit
+
+var _MaxResults = &s_MaxResults
+
+var MetricUnit = &sMetricUnit
+var MetricUnit_SECONDS = &sMetricUnit_SECONDS
+var MetricUnit_MICROSECONDS = &sMetricUnit_MICROSECONDS
+var MetricUnit_MILLISECONDS = &sMetricUnit_MILLISECONDS
+var MetricUnit_BYTES = &sMetricUnit_BYTES
+var MetricUnit_KILOBYTES = &sMetricUnit_KILOBYTES
+var MetricUnit_MEGABYTES = &sMetricUnit_MEGABYTES
+var MetricUnit_GIGABYTES = &sMetricUnit_GIGABYTES
+var MetricUnit_TERABYTES = &sMetricUnit_TERABYTES
+var MetricUnit_BITS = &sMetricUnit_BITS
+var MetricUnit_KILOBITS = &sMetricUnit_KILOBITS
+var MetricUnit_MEGABITS = &sMetricUnit_MEGABITS
+var MetricUnit_GIGABITS = &sMetricUnit_GIGABITS
+var MetricUnit_TERABITS = &sMetricUnit_TERABITS
+var MetricUnit_PERCENT = &sMetricUnit_PERCENT
+var MetricUnit_COUNT = &sMetricUnit_COUNT
+var MetricUnit_BYTES_PER_SECOND = &sMetricUnit_BYTES_PER_SECOND
+var MetricUnit_KILOBYTES_PER_SECOND = &sMetricUnit_KILOBYTES_PER_SECOND
+var MetricUnit_MEGABYTES_PER_SECOND = &sMetricUnit_MEGABYTES_PER_SECOND
+var MetricUnit_GIGABYTES_PER_SECOND = &sMetricUnit_GIGABYTES_PER_SECOND
+var MetricUnit_TERABYTES_PER_SECOND = &sMetricUnit_TERABYTES_PER_SECOND
+var MetricUnit_BITS_PER_SECOND = &sMetricUnit_BITS_PER_SECOND
+var MetricUnit_KILOBITS_PER_SECOND = &sMetricUnit_KILOBITS_PER_SECOND
+var MetricUnit_MEGABITS_PER_SECOND = &sMetricUnit_MEGABITS_PER_SECOND
+var MetricUnit_GIGABITS_PER_SECOND = &sMetricUnit_GIGABITS_PER_SECOND
+var MetricUnit_TERABITS_PER_SECOND = &sMetricUnit_TERABITS_PER_SECOND
+var MetricUnit_COUNT_PER_SECOND = &sMetricUnit_COUNT_PER_SECOND
+var MetricUnit_NONE = &sMetricUnit_NONE
+
+var _MonitorArn = &s_MonitorArn
+
+var _MonitorList = &s_MonitorList
+var _MonitorList_member = &s_MonitorList_member
+
+var MonitorLocalResource = &sMonitorLocalResource
+var MonitorLocalResource_type = &sMonitorLocalResource_type
+var MonitorLocalResource_identifier = &sMonitorLocalResource_identifier
+
+var _MonitorLocalResources = &s_MonitorLocalResources
+var _MonitorLocalResources_member = &s_MonitorLocalResources_member
+
+var MonitorLocalResourceType = &sMonitorLocalResourceType
+var MonitorLocalResourceType_AWS_VPC = &sMonitorLocalResourceType_AWS_VPC
+var MonitorLocalResourceType_AWS_AZ = &sMonitorLocalResourceType_AWS_AZ
+var MonitorLocalResourceType_AWS_SUBNET = &sMonitorLocalResourceType_AWS_SUBNET
+var MonitorLocalResourceType_AWS_REGION = &sMonitorLocalResourceType_AWS_REGION
+var MonitorLocalResourceType_EKS_CLUSTER = &sMonitorLocalResourceType_EKS_CLUSTER
+
+var MonitorMetric = &sMonitorMetric
+var MonitorMetric_ROUND_TRIP_TIME = &sMonitorMetric_ROUND_TRIP_TIME
+var MonitorMetric_TIMEOUTS = &sMonitorMetric_TIMEOUTS
+var MonitorMetric_RETRANSMISSIONS = &sMonitorMetric_RETRANSMISSIONS
+var MonitorMetric_DATA_TRANSFERRED = &sMonitorMetric_DATA_TRANSFERRED
+
+var MonitorRemoteResource = &sMonitorRemoteResource
+var MonitorRemoteResource_type = &sMonitorRemoteResource_type
+var MonitorRemoteResource_identifier = &sMonitorRemoteResource_identifier
+
+var _MonitorRemoteResources = &s_MonitorRemoteResources
+var _MonitorRemoteResources_member = &s_MonitorRemoteResources_member
+
+var MonitorRemoteResourceType = &sMonitorRemoteResourceType
+var MonitorRemoteResourceType_AWS_VPC = &sMonitorRemoteResourceType_AWS_VPC
+var MonitorRemoteResourceType_AWS_AZ = &sMonitorRemoteResourceType_AWS_AZ
+var MonitorRemoteResourceType_AWS_SUBNET = &sMonitorRemoteResourceType_AWS_SUBNET
+var MonitorRemoteResourceType_AWS_SERVICE = &sMonitorRemoteResourceType_AWS_SERVICE
+var MonitorRemoteResourceType_AWS_REGION = &sMonitorRemoteResourceType_AWS_REGION
+
+var MonitorStatus = &sMonitorStatus
+var MonitorStatus_PENDING = &sMonitorStatus_PENDING
+var MonitorStatus_ACTIVE = &sMonitorStatus_ACTIVE
+var MonitorStatus_INACTIVE = &sMonitorStatus_INACTIVE
+var MonitorStatus_ERROR = &sMonitorStatus_ERROR
+var MonitorStatus_DELETING = &sMonitorStatus_DELETING
+
+var MonitorSummary = &sMonitorSummary
+var MonitorSummary_monitorArn = &sMonitorSummary_monitorArn
+var MonitorSummary_monitorName = &sMonitorSummary_monitorName
+var MonitorSummary_monitorStatus = &sMonitorSummary_monitorStatus
+
+var MonitorTopContributorsRow = &sMonitorTopContributorsRow
+var MonitorTopContributorsRow_localIp = &sMonitorTopContributorsRow_localIp
+var MonitorTopContributorsRow_snatIp = &sMonitorTopContributorsRow_snatIp
+var MonitorTopContributorsRow_localInstanceId = &sMonitorTopContributorsRow_localInstanceId
+var MonitorTopContributorsRow_localVpcId = &sMonitorTopContributorsRow_localVpcId
+var MonitorTopContributorsRow_localRegion = &sMonitorTopContributorsRow_localRegion
+var MonitorTopContributorsRow_localAz = &sMonitorTopContributorsRow_localAz
+var MonitorTopContributorsRow_localSubnetId = &sMonitorTopContributorsRow_localSubnetId
+var MonitorTopContributorsRow_targetPort = &sMonitorTopContributorsRow_targetPort
+var MonitorTopContributorsRow_destinationCategory = &sMonitorTopContributorsRow_destinationCategory
+var MonitorTopContributorsRow_remoteVpcId = &sMonitorTopContributorsRow_remoteVpcId
+var MonitorTopContributorsRow_remoteRegion = &sMonitorTopContributorsRow_remoteRegion
+var MonitorTopContributorsRow_remoteAz = &sMonitorTopContributorsRow_remoteAz
+var MonitorTopContributorsRow_remoteSubnetId = &sMonitorTopContributorsRow_remoteSubnetId
+var MonitorTopContributorsRow_remoteInstanceId = &sMonitorTopContributorsRow_remoteInstanceId
+var MonitorTopContributorsRow_remoteIp = &sMonitorTopContributorsRow_remoteIp
+var MonitorTopContributorsRow_dnatIp = &sMonitorTopContributorsRow_dnatIp
+var MonitorTopContributorsRow_value = &sMonitorTopContributorsRow_value
+var MonitorTopContributorsRow_traversedConstructs = &sMonitorTopContributorsRow_traversedConstructs
+var MonitorTopContributorsRow_kubernetesMetadata = &sMonitorTopContributorsRow_kubernetesMetadata
+var MonitorTopContributorsRow_localInstanceArn = &sMonitorTopContributorsRow_localInstanceArn
+var MonitorTopContributorsRow_localSubnetArn = &sMonitorTopContributorsRow_localSubnetArn
+var MonitorTopContributorsRow_localVpcArn = &sMonitorTopContributorsRow_localVpcArn
+var MonitorTopContributorsRow_remoteInstanceArn = &sMonitorTopContributorsRow_remoteInstanceArn
+var MonitorTopContributorsRow_remoteSubnetArn = &sMonitorTopContributorsRow_remoteSubnetArn
+var MonitorTopContributorsRow_remoteVpcArn = &sMonitorTopContributorsRow_remoteVpcArn
+var MonitorTopContributorsRow_additionalFlowInfo = &sMonitorTopContributorsRow_additionalFlowInfo
+
+var _MonitorTopContributorsRowList = &s_MonitorTopContributorsRowList
+var _MonitorTopContributorsRowList_member = &s_MonitorTopContributorsRowList_member
+
+var Network = &sNetwork
+var Network_asName = &sNetwork_asName
+var Network_asNumber = &sNetwork_asNumber
+
+var OrgMembershipStatus = &sOrgMembershipStatus
+var OrgMembershipStatus_IN_ORG = &sOrgMembershipStatus_IN_ORG
+var OrgMembershipStatus_NOT_IN_ORG = &sOrgMembershipStatus_NOT_IN_ORG
+var OrgMembershipStatus_UNKNOWN = &sOrgMembershipStatus_UNKNOWN
+
+var PerformanceMonitorQueryType = &sPerformanceMonitorQueryType
+var PerformanceMonitorQueryType_TOP_PATHS = &sPerformanceMonitorQueryType_TOP_PATHS
+
+var PerformanceMonitorSummary = &sPerformanceMonitorSummary
+var PerformanceMonitorSummary_monitorArn = &sPerformanceMonitorSummary_monitorArn
+var PerformanceMonitorSummary_monitorName = &sPerformanceMonitorSummary_monitorName
+var PerformanceMonitorSummary_monitorStatus = &sPerformanceMonitorSummary_monitorStatus
+var PerformanceMonitorSummary_monitorType = &sPerformanceMonitorSummary_monitorType
+var PerformanceMonitorSummary_targets = &sPerformanceMonitorSummary_targets
+
+var _PerformanceMonitorSummaryList = &s_PerformanceMonitorSummaryList
+var _PerformanceMonitorSummaryList_member = &s_PerformanceMonitorSummaryList_member
+
+var PerformanceMonitorTarget = &sPerformanceMonitorTarget
+var PerformanceMonitorTarget_type = &sPerformanceMonitorTarget_type
+var PerformanceMonitorTarget_identifier = &sPerformanceMonitorTarget_identifier
+
+var _PerformanceMonitorTargets = &s_PerformanceMonitorTargets
+var _PerformanceMonitorTargets_member = &s_PerformanceMonitorTargets_member
+
+var PerformanceMonitorTargetType = &sPerformanceMonitorTargetType
+var PerformanceMonitorTargetType_AWS_VPC = &sPerformanceMonitorTargetType_AWS_VPC
+
+var PerformanceMonitorType = &sPerformanceMonitorType
+var PerformanceMonitorType_VPC = &sPerformanceMonitorType_VPC
+
+var _QueryData = &s_QueryData
+var _QueryData_member = &s_QueryData_member
+
+var QueryField = &sQueryField
+var QueryField_name = &sQueryField_name
+var QueryField_type = &sQueryField_type
+
+var _QueryFields = &s_QueryFields
+var _QueryFields_member = &s_QueryFields_member
+
+var _QueryLimit = &s_QueryLimit
+
+var _QueryMaxResults = &s_QueryMaxResults
+
+var _QueryRow = &s_QueryRow
+var _QueryRow_member = &s_QueryRow_member
+
+var QueryStatus = &sQueryStatus
+var QueryStatus_QUEUED = &sQueryStatus_QUEUED
+var QueryStatus_RUNNING = &sQueryStatus_RUNNING
+var QueryStatus_SUCCEEDED = &sQueryStatus_SUCCEEDED
+var QueryStatus_FAILED = &sQueryStatus_FAILED
+var QueryStatus_CANCELED = &sQueryStatus_CANCELED
+
+var _ResourceName = &s_ResourceName
+
+var ResourceNotFoundException = &sResourceNotFoundException
+var ResourceNotFoundException_message = &sResourceNotFoundException_message
+
+var ScopeCoverageStatus = &sScopeCoverageStatus
+var ScopeCoverageStatus_COMPLETE = &sScopeCoverageStatus_COMPLETE
+var ScopeCoverageStatus_INCOMPLETE = &sScopeCoverageStatus_INCOMPLETE
+var ScopeCoverageStatus_PENDING = &sScopeCoverageStatus_PENDING
+var ScopeCoverageStatus_STALE = &sScopeCoverageStatus_STALE
+
+var _ScopeId = &s_ScopeId
+
+var ScopeStatus = &sScopeStatus
+var ScopeStatus_SUCCEEDED = &sScopeStatus_SUCCEEDED
+var ScopeStatus_IN_PROGRESS = &sScopeStatus_IN_PROGRESS
+var ScopeStatus_FAILED = &sScopeStatus_FAILED
+var ScopeStatus_DEACTIVATING = &sScopeStatus_DEACTIVATING
+var ScopeStatus_DEACTIVATED = &sScopeStatus_DEACTIVATED
+
+var ScopeSummary = &sScopeSummary
+var ScopeSummary_scopeId = &sScopeSummary_scopeId
+var ScopeSummary_status = &sScopeSummary_status
+var ScopeSummary_scopeArn = &sScopeSummary_scopeArn
+
+var _ScopeSummaryList = &s_ScopeSummaryList
+var _ScopeSummaryList_member = &s_ScopeSummaryList_member
+
+var ServiceQuotaExceededException = &sServiceQuotaExceededException
+var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
+
+var _SubnetArn = &s_SubnetArn
+
+var _SubnetId = &s_SubnetId
+
+var _TagKey = &s_TagKey
+
+var _TagKeyList = &s_TagKeyList
+var _TagKeyList_member = &s_TagKeyList_member
+
+var _TagMap = &s_TagMap
+var _TagMap_key = &s_TagMap_key
+var _TagMap_value = &s_TagMap_value
+
+var _TagValue = &s_TagValue
+
+var TargetId = &sTargetId
+var TargetId_accountId = &sTargetId_accountId
+
+var TargetIdentifier = &sTargetIdentifier
+var TargetIdentifier_targetId = &sTargetIdentifier_targetId
+var TargetIdentifier_targetType = &sTargetIdentifier_targetType
+
+var TargetResource = &sTargetResource
+var TargetResource_targetIdentifier = &sTargetResource_targetIdentifier
+var TargetResource_region = &sTargetResource_region
+
+var _TargetResourceList = &s_TargetResourceList
+var _TargetResourceList_member = &s_TargetResourceList_member
+
+var TargetType = &sTargetType
+var TargetType_ACCOUNT = &sTargetType_ACCOUNT
+
+var ThrottlingException = &sThrottlingException
+var ThrottlingException_message = &sThrottlingException_message
+
+var TraversedComponent = &sTraversedComponent
+var TraversedComponent_componentId = &sTraversedComponent_componentId
+var TraversedComponent_componentType = &sTraversedComponent_componentType
+var TraversedComponent_componentArn = &sTraversedComponent_componentArn
+var TraversedComponent_serviceName = &sTraversedComponent_serviceName
+
+var _TraversedConstructsList = &s_TraversedConstructsList
+var _TraversedConstructsList_member = &s_TraversedConstructsList_member
+
+var _UuidString = &s_UuidString
+
+var ValidationException = &sValidationException
+var ValidationException_message = &sValidationException_message
+
+var _VpcArn = &s_VpcArn
+
+var _VpcId = &s_VpcId
+
+var WorkloadInsightsMetric = &sWorkloadInsightsMetric
+var WorkloadInsightsMetric_TIMEOUTS = &sWorkloadInsightsMetric_TIMEOUTS
+var WorkloadInsightsMetric_RETRANSMISSIONS = &sWorkloadInsightsMetric_RETRANSMISSIONS
+var WorkloadInsightsMetric_DATA_TRANSFERRED = &sWorkloadInsightsMetric_DATA_TRANSFERRED
+
+var WorkloadInsightsTopContributorsDataPoint = &sWorkloadInsightsTopContributorsDataPoint
+var WorkloadInsightsTopContributorsDataPoint_timestamps = &sWorkloadInsightsTopContributorsDataPoint_timestamps
+var WorkloadInsightsTopContributorsDataPoint_values = &sWorkloadInsightsTopContributorsDataPoint_values
+var WorkloadInsightsTopContributorsDataPoint_label = &sWorkloadInsightsTopContributorsDataPoint_label
+
+var _WorkloadInsightsTopContributorsDataPoints = &s_WorkloadInsightsTopContributorsDataPoints
+var _WorkloadInsightsTopContributorsDataPoints_member = &s_WorkloadInsightsTopContributorsDataPoints_member
+
+var WorkloadInsightsTopContributorsRow = &sWorkloadInsightsTopContributorsRow
+var WorkloadInsightsTopContributorsRow_accountId = &sWorkloadInsightsTopContributorsRow_accountId
+var WorkloadInsightsTopContributorsRow_localSubnetId = &sWorkloadInsightsTopContributorsRow_localSubnetId
+var WorkloadInsightsTopContributorsRow_localAz = &sWorkloadInsightsTopContributorsRow_localAz
+var WorkloadInsightsTopContributorsRow_localVpcId = &sWorkloadInsightsTopContributorsRow_localVpcId
+var WorkloadInsightsTopContributorsRow_localRegion = &sWorkloadInsightsTopContributorsRow_localRegion
+var WorkloadInsightsTopContributorsRow_remoteIdentifier = &sWorkloadInsightsTopContributorsRow_remoteIdentifier
+var WorkloadInsightsTopContributorsRow_value = &sWorkloadInsightsTopContributorsRow_value
+var WorkloadInsightsTopContributorsRow_localSubnetArn = &sWorkloadInsightsTopContributorsRow_localSubnetArn
+var WorkloadInsightsTopContributorsRow_localVpcArn = &sWorkloadInsightsTopContributorsRow_localVpcArn
+
+var _WorkloadInsightsTopContributorsRowList = &s_WorkloadInsightsTopContributorsRowList
+var _WorkloadInsightsTopContributorsRowList_member = &s_WorkloadInsightsTopContributorsRowList_member
+
+var _WorkloadInsightsTopContributorsTimestampsList = &s_WorkloadInsightsTopContributorsTimestampsList
+var _WorkloadInsightsTopContributorsTimestampsList_member = &s_WorkloadInsightsTopContributorsTimestampsList_member
+
+var _WorkloadInsightsTopContributorsValuesList = &s_WorkloadInsightsTopContributorsValuesList
+var _WorkloadInsightsTopContributorsValuesList_member = &s_WorkloadInsightsTopContributorsValuesList_member
+
+var CreateMonitorInput = &sCreateMonitorInput
+var CreateMonitorInput_monitorName = &sCreateMonitorInput_monitorName
+var CreateMonitorInput_localResources = &sCreateMonitorInput_localResources
+var CreateMonitorInput_remoteResources = &sCreateMonitorInput_remoteResources
+var CreateMonitorInput_scopeArn = &sCreateMonitorInput_scopeArn
+var CreateMonitorInput_clientToken = &sCreateMonitorInput_clientToken
+var CreateMonitorInput_tags = &sCreateMonitorInput_tags
+
+var CreateMonitorOutput = &sCreateMonitorOutput
+var CreateMonitorOutput_monitorArn = &sCreateMonitorOutput_monitorArn
+var CreateMonitorOutput_monitorName = &sCreateMonitorOutput_monitorName
+var CreateMonitorOutput_monitorStatus = &sCreateMonitorOutput_monitorStatus
+var CreateMonitorOutput_localResources = &sCreateMonitorOutput_localResources
+var CreateMonitorOutput_remoteResources = &sCreateMonitorOutput_remoteResources
+var CreateMonitorOutput_createdAt = &sCreateMonitorOutput_createdAt
+var CreateMonitorOutput_modifiedAt = &sCreateMonitorOutput_modifiedAt
+var CreateMonitorOutput_tags = &sCreateMonitorOutput_tags
+
+var CreatePerformanceMonitorInput = &sCreatePerformanceMonitorInput
+var CreatePerformanceMonitorInput_monitorName = &sCreatePerformanceMonitorInput_monitorName
+var CreatePerformanceMonitorInput_scopeArn = &sCreatePerformanceMonitorInput_scopeArn
+var CreatePerformanceMonitorInput_targets = &sCreatePerformanceMonitorInput_targets
+var CreatePerformanceMonitorInput_clientToken = &sCreatePerformanceMonitorInput_clientToken
+var CreatePerformanceMonitorInput_tags = &sCreatePerformanceMonitorInput_tags
+
+var CreatePerformanceMonitorOutput = &sCreatePerformanceMonitorOutput
+var CreatePerformanceMonitorOutput_monitorArn = &sCreatePerformanceMonitorOutput_monitorArn
+var CreatePerformanceMonitorOutput_monitorName = &sCreatePerformanceMonitorOutput_monitorName
+var CreatePerformanceMonitorOutput_monitorStatus = &sCreatePerformanceMonitorOutput_monitorStatus
+var CreatePerformanceMonitorOutput_monitorType = &sCreatePerformanceMonitorOutput_monitorType
+var CreatePerformanceMonitorOutput_targets = &sCreatePerformanceMonitorOutput_targets
+var CreatePerformanceMonitorOutput_createdAt = &sCreatePerformanceMonitorOutput_createdAt
+var CreatePerformanceMonitorOutput_modifiedAt = &sCreatePerformanceMonitorOutput_modifiedAt
+var CreatePerformanceMonitorOutput_tags = &sCreatePerformanceMonitorOutput_tags
+
+var CreateScopeInput = &sCreateScopeInput
+var CreateScopeInput_targets = &sCreateScopeInput_targets
+var CreateScopeInput_clientToken = &sCreateScopeInput_clientToken
+var CreateScopeInput_tags = &sCreateScopeInput_tags
+
+var CreateScopeOutput = &sCreateScopeOutput
+var CreateScopeOutput_scopeId = &sCreateScopeOutput_scopeId
+var CreateScopeOutput_status = &sCreateScopeOutput_status
+var CreateScopeOutput_scopeArn = &sCreateScopeOutput_scopeArn
+var CreateScopeOutput_tags = &sCreateScopeOutput_tags
+
+var DeleteMonitorInput = &sDeleteMonitorInput
+var DeleteMonitorInput_monitorName = &sDeleteMonitorInput_monitorName
+
+var DeleteMonitorOutput = &sDeleteMonitorOutput
+
+var DeletePerformanceMonitorInput = &sDeletePerformanceMonitorInput
+var DeletePerformanceMonitorInput_monitorName = &sDeletePerformanceMonitorInput_monitorName
+
+var DeletePerformanceMonitorOutput = &sDeletePerformanceMonitorOutput
+
+var DeleteScopeInput = &sDeleteScopeInput
+var DeleteScopeInput_scopeId = &sDeleteScopeInput_scopeId
+
+var DeleteScopeOutput = &sDeleteScopeOutput
+
+var GetMonitorInput = &sGetMonitorInput
+var GetMonitorInput_monitorName = &sGetMonitorInput_monitorName
+
+var GetMonitorOutput = &sGetMonitorOutput
+var GetMonitorOutput_monitorArn = &sGetMonitorOutput_monitorArn
+var GetMonitorOutput_monitorName = &sGetMonitorOutput_monitorName
+var GetMonitorOutput_monitorStatus = &sGetMonitorOutput_monitorStatus
+var GetMonitorOutput_localResources = &sGetMonitorOutput_localResources
+var GetMonitorOutput_remoteResources = &sGetMonitorOutput_remoteResources
+var GetMonitorOutput_createdAt = &sGetMonitorOutput_createdAt
+var GetMonitorOutput_modifiedAt = &sGetMonitorOutput_modifiedAt
+var GetMonitorOutput_tags = &sGetMonitorOutput_tags
+
+var GetMonitorScopeSuggestionsInput = &sGetMonitorScopeSuggestionsInput
+var GetMonitorScopeSuggestionsInput_monitorArn = &sGetMonitorScopeSuggestionsInput_monitorArn
+var GetMonitorScopeSuggestionsInput_maxResults = &sGetMonitorScopeSuggestionsInput_maxResults
+var GetMonitorScopeSuggestionsInput_nextToken = &sGetMonitorScopeSuggestionsInput_nextToken
+
+var GetMonitorScopeSuggestionsOutput = &sGetMonitorScopeSuggestionsOutput
+var GetMonitorScopeSuggestionsOutput_status = &sGetMonitorScopeSuggestionsOutput_status
+var GetMonitorScopeSuggestionsOutput_accountsToAdd = &sGetMonitorScopeSuggestionsOutput_accountsToAdd
+var GetMonitorScopeSuggestionsOutput_nextToken = &sGetMonitorScopeSuggestionsOutput_nextToken
+var GetMonitorScopeSuggestionsOutput_updatedAt = &sGetMonitorScopeSuggestionsOutput_updatedAt
+
+var GetPerformanceMonitorInput = &sGetPerformanceMonitorInput
+var GetPerformanceMonitorInput_monitorName = &sGetPerformanceMonitorInput_monitorName
+
+var GetPerformanceMonitorOutput = &sGetPerformanceMonitorOutput
+var GetPerformanceMonitorOutput_monitorArn = &sGetPerformanceMonitorOutput_monitorArn
+var GetPerformanceMonitorOutput_monitorName = &sGetPerformanceMonitorOutput_monitorName
+var GetPerformanceMonitorOutput_monitorStatus = &sGetPerformanceMonitorOutput_monitorStatus
+var GetPerformanceMonitorOutput_monitorType = &sGetPerformanceMonitorOutput_monitorType
+var GetPerformanceMonitorOutput_targets = &sGetPerformanceMonitorOutput_targets
+var GetPerformanceMonitorOutput_createdAt = &sGetPerformanceMonitorOutput_createdAt
+var GetPerformanceMonitorOutput_modifiedAt = &sGetPerformanceMonitorOutput_modifiedAt
+var GetPerformanceMonitorOutput_tags = &sGetPerformanceMonitorOutput_tags
+
+var GetQueryResultsMonitorTopContributorsInput = &sGetQueryResultsMonitorTopContributorsInput
+var GetQueryResultsMonitorTopContributorsInput_monitorName = &sGetQueryResultsMonitorTopContributorsInput_monitorName
+var GetQueryResultsMonitorTopContributorsInput_queryId = &sGetQueryResultsMonitorTopContributorsInput_queryId
+var GetQueryResultsMonitorTopContributorsInput_nextToken = &sGetQueryResultsMonitorTopContributorsInput_nextToken
+var GetQueryResultsMonitorTopContributorsInput_maxResults = &sGetQueryResultsMonitorTopContributorsInput_maxResults
+
+var GetQueryResultsMonitorTopContributorsOutput = &sGetQueryResultsMonitorTopContributorsOutput
+var GetQueryResultsMonitorTopContributorsOutput_unit = &sGetQueryResultsMonitorTopContributorsOutput_unit
+var GetQueryResultsMonitorTopContributorsOutput_topContributors = &sGetQueryResultsMonitorTopContributorsOutput_topContributors
+var GetQueryResultsMonitorTopContributorsOutput_nextToken = &sGetQueryResultsMonitorTopContributorsOutput_nextToken
+
+var GetQueryResultsPerformanceMonitorInput = &sGetQueryResultsPerformanceMonitorInput
+var GetQueryResultsPerformanceMonitorInput_monitorName = &sGetQueryResultsPerformanceMonitorInput_monitorName
+var GetQueryResultsPerformanceMonitorInput_queryId = &sGetQueryResultsPerformanceMonitorInput_queryId
+var GetQueryResultsPerformanceMonitorInput_nextToken = &sGetQueryResultsPerformanceMonitorInput_nextToken
+var GetQueryResultsPerformanceMonitorInput_maxResults = &sGetQueryResultsPerformanceMonitorInput_maxResults
+
+var GetQueryResultsPerformanceMonitorOutput = &sGetQueryResultsPerformanceMonitorOutput
+var GetQueryResultsPerformanceMonitorOutput_fields = &sGetQueryResultsPerformanceMonitorOutput_fields
+var GetQueryResultsPerformanceMonitorOutput_data = &sGetQueryResultsPerformanceMonitorOutput_data
+var GetQueryResultsPerformanceMonitorOutput_nextToken = &sGetQueryResultsPerformanceMonitorOutput_nextToken
+
+var GetQueryResultsWorkloadInsightsTopContributorsDataInput = &sGetQueryResultsWorkloadInsightsTopContributorsDataInput
+var GetQueryResultsWorkloadInsightsTopContributorsDataInput_scopeId = &sGetQueryResultsWorkloadInsightsTopContributorsDataInput_scopeId
+var GetQueryResultsWorkloadInsightsTopContributorsDataInput_queryId = &sGetQueryResultsWorkloadInsightsTopContributorsDataInput_queryId
+var GetQueryResultsWorkloadInsightsTopContributorsDataInput_nextToken = &sGetQueryResultsWorkloadInsightsTopContributorsDataInput_nextToken
+var GetQueryResultsWorkloadInsightsTopContributorsDataInput_maxResults = &sGetQueryResultsWorkloadInsightsTopContributorsDataInput_maxResults
+
+var GetQueryResultsWorkloadInsightsTopContributorsDataOutput = &sGetQueryResultsWorkloadInsightsTopContributorsDataOutput
+var GetQueryResultsWorkloadInsightsTopContributorsDataOutput_unit = &sGetQueryResultsWorkloadInsightsTopContributorsDataOutput_unit
+var GetQueryResultsWorkloadInsightsTopContributorsDataOutput_datapoints = &sGetQueryResultsWorkloadInsightsTopContributorsDataOutput_datapoints
+var GetQueryResultsWorkloadInsightsTopContributorsDataOutput_nextToken = &sGetQueryResultsWorkloadInsightsTopContributorsDataOutput_nextToken
+
+var GetQueryResultsWorkloadInsightsTopContributorsInput = &sGetQueryResultsWorkloadInsightsTopContributorsInput
+var GetQueryResultsWorkloadInsightsTopContributorsInput_scopeId = &sGetQueryResultsWorkloadInsightsTopContributorsInput_scopeId
+var GetQueryResultsWorkloadInsightsTopContributorsInput_queryId = &sGetQueryResultsWorkloadInsightsTopContributorsInput_queryId
+var GetQueryResultsWorkloadInsightsTopContributorsInput_nextToken = &sGetQueryResultsWorkloadInsightsTopContributorsInput_nextToken
+var GetQueryResultsWorkloadInsightsTopContributorsInput_maxResults = &sGetQueryResultsWorkloadInsightsTopContributorsInput_maxResults
+
+var GetQueryResultsWorkloadInsightsTopContributorsOutput = &sGetQueryResultsWorkloadInsightsTopContributorsOutput
+var GetQueryResultsWorkloadInsightsTopContributorsOutput_topContributors = &sGetQueryResultsWorkloadInsightsTopContributorsOutput_topContributors
+var GetQueryResultsWorkloadInsightsTopContributorsOutput_nextToken = &sGetQueryResultsWorkloadInsightsTopContributorsOutput_nextToken
+
+var GetQueryStatusMonitorTopContributorsInput = &sGetQueryStatusMonitorTopContributorsInput
+var GetQueryStatusMonitorTopContributorsInput_monitorName = &sGetQueryStatusMonitorTopContributorsInput_monitorName
+var GetQueryStatusMonitorTopContributorsInput_queryId = &sGetQueryStatusMonitorTopContributorsInput_queryId
+
+var GetQueryStatusMonitorTopContributorsOutput = &sGetQueryStatusMonitorTopContributorsOutput
+var GetQueryStatusMonitorTopContributorsOutput_status = &sGetQueryStatusMonitorTopContributorsOutput_status
+
+var GetQueryStatusPerformanceMonitorInput = &sGetQueryStatusPerformanceMonitorInput
+var GetQueryStatusPerformanceMonitorInput_monitorName = &sGetQueryStatusPerformanceMonitorInput_monitorName
+var GetQueryStatusPerformanceMonitorInput_queryId = &sGetQueryStatusPerformanceMonitorInput_queryId
+
+var GetQueryStatusPerformanceMonitorOutput = &sGetQueryStatusPerformanceMonitorOutput
+var GetQueryStatusPerformanceMonitorOutput_status = &sGetQueryStatusPerformanceMonitorOutput_status
+
+var GetQueryStatusWorkloadInsightsTopContributorsDataInput = &sGetQueryStatusWorkloadInsightsTopContributorsDataInput
+var GetQueryStatusWorkloadInsightsTopContributorsDataInput_scopeId = &sGetQueryStatusWorkloadInsightsTopContributorsDataInput_scopeId
+var GetQueryStatusWorkloadInsightsTopContributorsDataInput_queryId = &sGetQueryStatusWorkloadInsightsTopContributorsDataInput_queryId
+
+var GetQueryStatusWorkloadInsightsTopContributorsDataOutput = &sGetQueryStatusWorkloadInsightsTopContributorsDataOutput
+var GetQueryStatusWorkloadInsightsTopContributorsDataOutput_status = &sGetQueryStatusWorkloadInsightsTopContributorsDataOutput_status
+
+var GetQueryStatusWorkloadInsightsTopContributorsInput = &sGetQueryStatusWorkloadInsightsTopContributorsInput
+var GetQueryStatusWorkloadInsightsTopContributorsInput_scopeId = &sGetQueryStatusWorkloadInsightsTopContributorsInput_scopeId
+var GetQueryStatusWorkloadInsightsTopContributorsInput_queryId = &sGetQueryStatusWorkloadInsightsTopContributorsInput_queryId
+
+var GetQueryStatusWorkloadInsightsTopContributorsOutput = &sGetQueryStatusWorkloadInsightsTopContributorsOutput
+var GetQueryStatusWorkloadInsightsTopContributorsOutput_status = &sGetQueryStatusWorkloadInsightsTopContributorsOutput_status
+
+var GetScopeInput = &sGetScopeInput
+var GetScopeInput_scopeId = &sGetScopeInput_scopeId
+
+var GetScopeOutput = &sGetScopeOutput
+var GetScopeOutput_scopeId = &sGetScopeOutput_scopeId
+var GetScopeOutput_status = &sGetScopeOutput_status
+var GetScopeOutput_scopeArn = &sGetScopeOutput_scopeArn
+var GetScopeOutput_targets = &sGetScopeOutput_targets
+var GetScopeOutput_tags = &sGetScopeOutput_tags
+
+var ListMonitorsInput = &sListMonitorsInput
+var ListMonitorsInput_nextToken = &sListMonitorsInput_nextToken
+var ListMonitorsInput_maxResults = &sListMonitorsInput_maxResults
+var ListMonitorsInput_monitorStatus = &sListMonitorsInput_monitorStatus
+
+var ListMonitorsOutput = &sListMonitorsOutput
+var ListMonitorsOutput_monitors = &sListMonitorsOutput_monitors
+var ListMonitorsOutput_nextToken = &sListMonitorsOutput_nextToken
+
+var ListPerformanceMonitorsInput = &sListPerformanceMonitorsInput
+var ListPerformanceMonitorsInput_nextToken = &sListPerformanceMonitorsInput_nextToken
+var ListPerformanceMonitorsInput_maxResults = &sListPerformanceMonitorsInput_maxResults
+var ListPerformanceMonitorsInput_monitorStatus = &sListPerformanceMonitorsInput_monitorStatus
+var ListPerformanceMonitorsInput_monitorType = &sListPerformanceMonitorsInput_monitorType
+
+var ListPerformanceMonitorsOutput = &sListPerformanceMonitorsOutput
+var ListPerformanceMonitorsOutput_monitors = &sListPerformanceMonitorsOutput_monitors
+var ListPerformanceMonitorsOutput_nextToken = &sListPerformanceMonitorsOutput_nextToken
+
+var ListScopesInput = &sListScopesInput
+var ListScopesInput_nextToken = &sListScopesInput_nextToken
+var ListScopesInput_maxResults = &sListScopesInput_maxResults
+
+var ListScopesOutput = &sListScopesOutput
+var ListScopesOutput_scopes = &sListScopesOutput_scopes
+var ListScopesOutput_nextToken = &sListScopesOutput_nextToken
+
+var ListTagsForResourceInput = &sListTagsForResourceInput
+var ListTagsForResourceInput_resourceArn = &sListTagsForResourceInput_resourceArn
+
+var ListTagsForResourceOutput = &sListTagsForResourceOutput
+var ListTagsForResourceOutput_tags = &sListTagsForResourceOutput_tags
+
+var StartQueryMonitorTopContributorsInput = &sStartQueryMonitorTopContributorsInput
+var StartQueryMonitorTopContributorsInput_monitorName = &sStartQueryMonitorTopContributorsInput_monitorName
+var StartQueryMonitorTopContributorsInput_startTime = &sStartQueryMonitorTopContributorsInput_startTime
+var StartQueryMonitorTopContributorsInput_endTime = &sStartQueryMonitorTopContributorsInput_endTime
+var StartQueryMonitorTopContributorsInput_metricName = &sStartQueryMonitorTopContributorsInput_metricName
+var StartQueryMonitorTopContributorsInput_destinationCategory = &sStartQueryMonitorTopContributorsInput_destinationCategory
+var StartQueryMonitorTopContributorsInput_limit = &sStartQueryMonitorTopContributorsInput_limit
+
+var StartQueryMonitorTopContributorsOutput = &sStartQueryMonitorTopContributorsOutput
+var StartQueryMonitorTopContributorsOutput_queryId = &sStartQueryMonitorTopContributorsOutput_queryId
+
+var StartQueryPerformanceMonitorInput = &sStartQueryPerformanceMonitorInput
+var StartQueryPerformanceMonitorInput_monitorName = &sStartQueryPerformanceMonitorInput_monitorName
+var StartQueryPerformanceMonitorInput_startTime = &sStartQueryPerformanceMonitorInput_startTime
+var StartQueryPerformanceMonitorInput_endTime = &sStartQueryPerformanceMonitorInput_endTime
+var StartQueryPerformanceMonitorInput_queryType = &sStartQueryPerformanceMonitorInput_queryType
+var StartQueryPerformanceMonitorInput_filterParameters = &sStartQueryPerformanceMonitorInput_filterParameters
+var StartQueryPerformanceMonitorInput_limit = &sStartQueryPerformanceMonitorInput_limit
+
+var StartQueryPerformanceMonitorOutput = &sStartQueryPerformanceMonitorOutput
+var StartQueryPerformanceMonitorOutput_queryId = &sStartQueryPerformanceMonitorOutput_queryId
+
+var StartQueryWorkloadInsightsTopContributorsDataInput = &sStartQueryWorkloadInsightsTopContributorsDataInput
+var StartQueryWorkloadInsightsTopContributorsDataInput_scopeId = &sStartQueryWorkloadInsightsTopContributorsDataInput_scopeId
+var StartQueryWorkloadInsightsTopContributorsDataInput_startTime = &sStartQueryWorkloadInsightsTopContributorsDataInput_startTime
+var StartQueryWorkloadInsightsTopContributorsDataInput_endTime = &sStartQueryWorkloadInsightsTopContributorsDataInput_endTime
+var StartQueryWorkloadInsightsTopContributorsDataInput_metricName = &sStartQueryWorkloadInsightsTopContributorsDataInput_metricName
+var StartQueryWorkloadInsightsTopContributorsDataInput_destinationCategory = &sStartQueryWorkloadInsightsTopContributorsDataInput_destinationCategory
+
+var StartQueryWorkloadInsightsTopContributorsDataOutput = &sStartQueryWorkloadInsightsTopContributorsDataOutput
+var StartQueryWorkloadInsightsTopContributorsDataOutput_queryId = &sStartQueryWorkloadInsightsTopContributorsDataOutput_queryId
+
+var StartQueryWorkloadInsightsTopContributorsInput = &sStartQueryWorkloadInsightsTopContributorsInput
+var StartQueryWorkloadInsightsTopContributorsInput_scopeId = &sStartQueryWorkloadInsightsTopContributorsInput_scopeId
+var StartQueryWorkloadInsightsTopContributorsInput_startTime = &sStartQueryWorkloadInsightsTopContributorsInput_startTime
+var StartQueryWorkloadInsightsTopContributorsInput_endTime = &sStartQueryWorkloadInsightsTopContributorsInput_endTime
+var StartQueryWorkloadInsightsTopContributorsInput_metricName = &sStartQueryWorkloadInsightsTopContributorsInput_metricName
+var StartQueryWorkloadInsightsTopContributorsInput_destinationCategory = &sStartQueryWorkloadInsightsTopContributorsInput_destinationCategory
+var StartQueryWorkloadInsightsTopContributorsInput_limit = &sStartQueryWorkloadInsightsTopContributorsInput_limit
+
+var StartQueryWorkloadInsightsTopContributorsOutput = &sStartQueryWorkloadInsightsTopContributorsOutput
+var StartQueryWorkloadInsightsTopContributorsOutput_queryId = &sStartQueryWorkloadInsightsTopContributorsOutput_queryId
+
+var StopQueryMonitorTopContributorsInput = &sStopQueryMonitorTopContributorsInput
+var StopQueryMonitorTopContributorsInput_monitorName = &sStopQueryMonitorTopContributorsInput_monitorName
+var StopQueryMonitorTopContributorsInput_queryId = &sStopQueryMonitorTopContributorsInput_queryId
+
+var StopQueryMonitorTopContributorsOutput = &sStopQueryMonitorTopContributorsOutput
+
+var StopQueryPerformanceMonitorInput = &sStopQueryPerformanceMonitorInput
+var StopQueryPerformanceMonitorInput_monitorName = &sStopQueryPerformanceMonitorInput_monitorName
+var StopQueryPerformanceMonitorInput_queryId = &sStopQueryPerformanceMonitorInput_queryId
+
+var StopQueryPerformanceMonitorOutput = &sStopQueryPerformanceMonitorOutput
+
+var StopQueryWorkloadInsightsTopContributorsDataInput = &sStopQueryWorkloadInsightsTopContributorsDataInput
+var StopQueryWorkloadInsightsTopContributorsDataInput_scopeId = &sStopQueryWorkloadInsightsTopContributorsDataInput_scopeId
+var StopQueryWorkloadInsightsTopContributorsDataInput_queryId = &sStopQueryWorkloadInsightsTopContributorsDataInput_queryId
+
+var StopQueryWorkloadInsightsTopContributorsDataOutput = &sStopQueryWorkloadInsightsTopContributorsDataOutput
+
+var StopQueryWorkloadInsightsTopContributorsInput = &sStopQueryWorkloadInsightsTopContributorsInput
+var StopQueryWorkloadInsightsTopContributorsInput_scopeId = &sStopQueryWorkloadInsightsTopContributorsInput_scopeId
+var StopQueryWorkloadInsightsTopContributorsInput_queryId = &sStopQueryWorkloadInsightsTopContributorsInput_queryId
+
+var StopQueryWorkloadInsightsTopContributorsOutput = &sStopQueryWorkloadInsightsTopContributorsOutput
+
+var TagResourceInput = &sTagResourceInput
+var TagResourceInput_resourceArn = &sTagResourceInput_resourceArn
+var TagResourceInput_tags = &sTagResourceInput_tags
+
+var TagResourceOutput = &sTagResourceOutput
+
+var UntagResourceInput = &sUntagResourceInput
+var UntagResourceInput_resourceArn = &sUntagResourceInput_resourceArn
+var UntagResourceInput_tagKeys = &sUntagResourceInput_tagKeys
+
+var UntagResourceOutput = &sUntagResourceOutput
+
+var UpdateMonitorInput = &sUpdateMonitorInput
+var UpdateMonitorInput_monitorName = &sUpdateMonitorInput_monitorName
+var UpdateMonitorInput_localResourcesToAdd = &sUpdateMonitorInput_localResourcesToAdd
+var UpdateMonitorInput_localResourcesToRemove = &sUpdateMonitorInput_localResourcesToRemove
+var UpdateMonitorInput_remoteResourcesToAdd = &sUpdateMonitorInput_remoteResourcesToAdd
+var UpdateMonitorInput_remoteResourcesToRemove = &sUpdateMonitorInput_remoteResourcesToRemove
+var UpdateMonitorInput_clientToken = &sUpdateMonitorInput_clientToken
+
+var UpdateMonitorOutput = &sUpdateMonitorOutput
+var UpdateMonitorOutput_monitorArn = &sUpdateMonitorOutput_monitorArn
+var UpdateMonitorOutput_monitorName = &sUpdateMonitorOutput_monitorName
+var UpdateMonitorOutput_monitorStatus = &sUpdateMonitorOutput_monitorStatus
+var UpdateMonitorOutput_localResources = &sUpdateMonitorOutput_localResources
+var UpdateMonitorOutput_remoteResources = &sUpdateMonitorOutput_remoteResources
+var UpdateMonitorOutput_createdAt = &sUpdateMonitorOutput_createdAt
+var UpdateMonitorOutput_modifiedAt = &sUpdateMonitorOutput_modifiedAt
+var UpdateMonitorOutput_tags = &sUpdateMonitorOutput_tags
+
+var UpdatePerformanceMonitorInput = &sUpdatePerformanceMonitorInput
+var UpdatePerformanceMonitorInput_monitorName = &sUpdatePerformanceMonitorInput_monitorName
+var UpdatePerformanceMonitorInput_targetsToAdd = &sUpdatePerformanceMonitorInput_targetsToAdd
+var UpdatePerformanceMonitorInput_targetsToRemove = &sUpdatePerformanceMonitorInput_targetsToRemove
+var UpdatePerformanceMonitorInput_clientToken = &sUpdatePerformanceMonitorInput_clientToken
+
+var UpdatePerformanceMonitorOutput = &sUpdatePerformanceMonitorOutput
+var UpdatePerformanceMonitorOutput_monitorArn = &sUpdatePerformanceMonitorOutput_monitorArn
+var UpdatePerformanceMonitorOutput_monitorName = &sUpdatePerformanceMonitorOutput_monitorName
+var UpdatePerformanceMonitorOutput_monitorStatus = &sUpdatePerformanceMonitorOutput_monitorStatus
+var UpdatePerformanceMonitorOutput_monitorType = &sUpdatePerformanceMonitorOutput_monitorType
+var UpdatePerformanceMonitorOutput_targets = &sUpdatePerformanceMonitorOutput_targets
+var UpdatePerformanceMonitorOutput_createdAt = &sUpdatePerformanceMonitorOutput_createdAt
+var UpdatePerformanceMonitorOutput_modifiedAt = &sUpdatePerformanceMonitorOutput_modifiedAt
+var UpdatePerformanceMonitorOutput_tags = &sUpdatePerformanceMonitorOutput_tags
+
+var UpdateScopeInput = &sUpdateScopeInput
+var UpdateScopeInput_scopeId = &sUpdateScopeInput_scopeId
+var UpdateScopeInput_resourcesToAdd = &sUpdateScopeInput_resourcesToAdd
+var UpdateScopeInput_resourcesToDelete = &sUpdateScopeInput_resourcesToDelete
+
+var UpdateScopeOutput = &sUpdateScopeOutput
+var UpdateScopeOutput_scopeId = &sUpdateScopeOutput_scopeId
+var UpdateScopeOutput_status = &sUpdateScopeOutput_status
+var UpdateScopeOutput_scopeArn = &sUpdateScopeOutput_scopeArn
+var UpdateScopeOutput_tags = &sUpdateScopeOutput_tags
+
+var NetworkFlowMonitor = &smithy.ServiceSchema{Schema: &s_NetworkFlowMonitor, Version: "2023-04-19"}

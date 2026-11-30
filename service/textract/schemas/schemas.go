@@ -4,3943 +4,3810 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AnalyzeDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AnalyzeDocument",
-}, smithy.ShapeTypeOperation, 0)
-
-var AnalyzeExpense = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AnalyzeExpense",
-}, smithy.ShapeTypeOperation, 0)
-
-var AnalyzeID = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AnalyzeID",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAdapter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "CreateAdapter",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateAdapterVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "CreateAdapterVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateBlueprint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "CreateBlueprint",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateBlueprintVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "CreateBlueprintVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateProject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "CreateProject",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAdapter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DeleteAdapter",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteAdapterVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DeleteAdapterVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteBlueprint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DeleteBlueprint",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteProject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DeleteProject",
-}, smithy.ShapeTypeOperation, 0)
-
-var DetectDocumentText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DetectDocumentText",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAdapter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetAdapter",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetAdapterVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetAdapterVersion",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetBlueprint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetBlueprint",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDocumentAnalysis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetDocumentAnalysis",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDocumentInsights = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetDocumentInsights",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetDocumentTextDetection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetDocumentTextDetection",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetExpenseAnalysis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetExpenseAnalysis",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetLendingAnalysis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetLendingAnalysis",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetLendingAnalysisSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetLendingAnalysisSummary",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetProject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetProject",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAdapters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ListAdapters",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListAdapterVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ListAdapterVersions",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListBlueprints = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ListBlueprints",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListProjects = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ListProjects",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartDocumentAnalysis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StartDocumentAnalysis",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartDocumentInsights = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StartDocumentInsights",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartDocumentTextDetection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StartDocumentTextDetection",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartExpenseAnalysis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StartExpenseAnalysis",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartLendingAnalysis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StartLendingAnalysis",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateAdapter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UpdateAdapter",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateBlueprint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UpdateBlueprint",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateProject = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UpdateProject",
-}, smithy.ShapeTypeOperation, 0)
-
-var _Textract = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Textract",
-}, smithy.ShapeTypeService, 0)
-
-var Textract = smithy.NewServiceSchema(_Textract, "2018-06-27")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
-var AccessDeniedException_Message *smithy.Schema
-
-var AccessDeniedException_Code *smithy.Schema
-
-var Adapter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Adapter",
-}, smithy.ShapeTypeStructure, 3)
-var Adapter_AdapterId *smithy.Schema
-
-var Adapter_Pages *smithy.Schema
-
-var Adapter_Version *smithy.Schema
-
-var _AdapterDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AdapterDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _AdapterId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AdapterId",
-}, smithy.ShapeTypeString, 0)
-
-var _AdapterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AdapterList",
-}, smithy.ShapeTypeList, 1)
-var _AdapterList_member *smithy.Schema
-
-var _AdapterName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AdapterName",
-}, smithy.ShapeTypeString, 0)
-
-var AdapterOverview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AdapterOverview",
-}, smithy.ShapeTypeStructure, 4)
-var AdapterOverview_AdapterId *smithy.Schema
-
-var AdapterOverview_AdapterName *smithy.Schema
-
-var AdapterOverview_CreationTime *smithy.Schema
-
-var AdapterOverview_FeatureTypes *smithy.Schema
-
-var _AdapterPage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AdapterPage",
-}, smithy.ShapeTypeString, 0)
-
-var _AdapterPages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AdapterPages",
-}, smithy.ShapeTypeList, 1)
-var _AdapterPages_member *smithy.Schema
-
-var _Adapters = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Adapters",
-}, smithy.ShapeTypeList, 1)
-var _Adapters_member *smithy.Schema
-
-var AdaptersConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AdaptersConfig",
-}, smithy.ShapeTypeStructure, 1)
-var AdaptersConfig_Adapters *smithy.Schema
-
-var _AdapterVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AdapterVersion",
-}, smithy.ShapeTypeString, 0)
-
-var AdapterVersionDatasetConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AdapterVersionDatasetConfig",
-}, smithy.ShapeTypeStructure, 1)
-var AdapterVersionDatasetConfig_ManifestS3Object *smithy.Schema
-
-var AdapterVersionEvaluationMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AdapterVersionEvaluationMetric",
-}, smithy.ShapeTypeStructure, 3)
-var AdapterVersionEvaluationMetric_Baseline *smithy.Schema
-
-var AdapterVersionEvaluationMetric_AdapterVersion *smithy.Schema
-
-var AdapterVersionEvaluationMetric_FeatureType *smithy.Schema
-
-var _AdapterVersionEvaluationMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AdapterVersionEvaluationMetrics",
-}, smithy.ShapeTypeList, 1)
-var _AdapterVersionEvaluationMetrics_member *smithy.Schema
-
-var _AdapterVersionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AdapterVersionList",
-}, smithy.ShapeTypeList, 1)
-var _AdapterVersionList_member *smithy.Schema
-
-var AdapterVersionOverview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AdapterVersionOverview",
-}, smithy.ShapeTypeStructure, 6)
-var AdapterVersionOverview_AdapterId *smithy.Schema
-
-var AdapterVersionOverview_AdapterVersion *smithy.Schema
-
-var AdapterVersionOverview_CreationTime *smithy.Schema
-
-var AdapterVersionOverview_FeatureTypes *smithy.Schema
-
-var AdapterVersionOverview_Status *smithy.Schema
-
-var AdapterVersionOverview_StatusMessage *smithy.Schema
-
-var AdapterVersionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AdapterVersionStatus",
-}, smithy.ShapeTypeEnum, 5)
-var AdapterVersionStatus_ACTIVE *smithy.Schema
-
-var AdapterVersionStatus_AT_RISK *smithy.Schema
-
-var AdapterVersionStatus_DEPRECATED *smithy.Schema
-
-var AdapterVersionStatus_CREATION_ERROR *smithy.Schema
-
-var AdapterVersionStatus_CREATION_IN_PROGRESS *smithy.Schema
-
-var _AdapterVersionStatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AdapterVersionStatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _AmazonResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AmazonResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var AnalyzeIDDetections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AnalyzeIDDetections",
-}, smithy.ShapeTypeStructure, 3)
-var AnalyzeIDDetections_Text *smithy.Schema
-
-var AnalyzeIDDetections_NormalizedValue *smithy.Schema
-
-var AnalyzeIDDetections_Confidence *smithy.Schema
-
-var _Angle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Angle",
-}, smithy.ShapeTypeFloat, 0)
-
-var AutoUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AutoUpdate",
-}, smithy.ShapeTypeEnum, 2)
-var AutoUpdate_ENABLED *smithy.Schema
-
-var AutoUpdate_DISABLED *smithy.Schema
-
-var BadDocumentException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "BadDocumentException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
-var BadDocumentException_Message *smithy.Schema
-
-var BadDocumentException_Code *smithy.Schema
-
-var Block = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Block",
-}, smithy.ShapeTypeStructure, 15)
-var Block_BlockType *smithy.Schema
-
-var Block_Confidence *smithy.Schema
-
-var Block_Text *smithy.Schema
-
-var Block_TextType *smithy.Schema
-
-var Block_RowIndex *smithy.Schema
-
-var Block_ColumnIndex *smithy.Schema
-
-var Block_RowSpan *smithy.Schema
-
-var Block_ColumnSpan *smithy.Schema
-
-var Block_Geometry *smithy.Schema
-
-var Block_Id *smithy.Schema
-
-var Block_Relationships *smithy.Schema
-
-var Block_EntityTypes *smithy.Schema
-
-var Block_SelectionStatus *smithy.Schema
-
-var Block_Page *smithy.Schema
-
-var Block_Query *smithy.Schema
-
-var _BlockList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "BlockList",
-}, smithy.ShapeTypeList, 1)
-var _BlockList_member *smithy.Schema
-
-var BlockType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "BlockType",
-}, smithy.ShapeTypeEnum, 24)
-var BlockType_KEY_VALUE_SET *smithy.Schema
-
-var BlockType_PAGE *smithy.Schema
-
-var BlockType_LINE *smithy.Schema
-
-var BlockType_WORD *smithy.Schema
-
-var BlockType_TABLE *smithy.Schema
-
-var BlockType_CELL *smithy.Schema
-
-var BlockType_SELECTION_ELEMENT *smithy.Schema
-
-var BlockType_MERGED_CELL *smithy.Schema
-
-var BlockType_TITLE *smithy.Schema
-
-var BlockType_QUERY *smithy.Schema
-
-var BlockType_QUERY_RESULT *smithy.Schema
-
-var BlockType_SIGNATURE *smithy.Schema
-
-var BlockType_TABLE_TITLE *smithy.Schema
-
-var BlockType_TABLE_FOOTER *smithy.Schema
-
-var BlockType_LAYOUT_TEXT *smithy.Schema
-
-var BlockType_LAYOUT_TITLE *smithy.Schema
-
-var BlockType_LAYOUT_HEADER *smithy.Schema
-
-var BlockType_LAYOUT_FOOTER *smithy.Schema
-
-var BlockType_LAYOUT_SECTION_HEADER *smithy.Schema
-
-var BlockType_LAYOUT_PAGE_NUMBER *smithy.Schema
-
-var BlockType_LAYOUT_LIST *smithy.Schema
-
-var BlockType_LAYOUT_FIGURE *smithy.Schema
-
-var BlockType_LAYOUT_TABLE *smithy.Schema
-
-var BlockType_LAYOUT_KEY_VALUE *smithy.Schema
-
-var _BlueprintArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "BlueprintArn",
-}, smithy.ShapeTypeString, 0)
-
-var BlueprintFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "BlueprintFilter",
-}, smithy.ShapeTypeStructure, 2)
-var BlueprintFilter_BlueprintArn *smithy.Schema
-
-var BlueprintFilter_BlueprintVersion *smithy.Schema
-
-var BlueprintItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "BlueprintItem",
-}, smithy.ShapeTypeStructure, 2)
-var BlueprintItem_BlueprintArn *smithy.Schema
-
-var BlueprintItem_BlueprintVersion *smithy.Schema
-
-var _BlueprintItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "BlueprintItems",
-}, smithy.ShapeTypeList, 1)
-var _BlueprintItems_member *smithy.Schema
-
-var _BlueprintName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "BlueprintName",
-}, smithy.ShapeTypeString, 0)
-
-var _BlueprintSchema = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "BlueprintSchema",
-}, smithy.ShapeTypeString, 0)
-
-var BlueprintSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "BlueprintSummary",
-}, smithy.ShapeTypeStructure, 6)
-var BlueprintSummary_BlueprintArn *smithy.Schema
-
-var BlueprintSummary_BlueprintName *smithy.Schema
-
-var BlueprintSummary_BlueprintVersion *smithy.Schema
-
-var BlueprintSummary_ResourceOwner *smithy.Schema
-
-var BlueprintSummary_CreationTime *smithy.Schema
-
-var BlueprintSummary_LastModifiedTime *smithy.Schema
-
-var _BlueprintSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "BlueprintSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _BlueprintSummaryList_member *smithy.Schema
-
-var _BlueprintVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "BlueprintVersion",
-}, smithy.ShapeTypeString, 0)
-
-var BoundingBox = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "BoundingBox",
-}, smithy.ShapeTypeStructure, 4)
-var BoundingBox_Width *smithy.Schema
-
-var BoundingBox_Height *smithy.Schema
-
-var BoundingBox_Left *smithy.Schema
-
-var BoundingBox_Top *smithy.Schema
-
-var BoundingBoxConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "BoundingBoxConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var BoundingBoxConfiguration_State *smithy.Schema
-
-var _ClientRequestToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ClientRequestToken",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
-var ConflictException_Message *smithy.Schema
-
-var ConflictException_Code *smithy.Schema
-
-var ContentClassifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ContentClassifier",
-}, smithy.ShapeTypeEnum, 2)
-var ContentClassifier_FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION *smithy.Schema
-
-var ContentClassifier_FREE_OF_ADULT_CONTENT *smithy.Schema
-
-var _ContentClassifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ContentClassifiers",
-}, smithy.ShapeTypeList, 1)
-var _ContentClassifiers_member *smithy.Schema
-
-var CustomConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "CustomConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var CustomConfiguration_Blueprints *smithy.Schema
-
-var CustomConfiguration_FallbackBlueprints *smithy.Schema
-
-var _DateTime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DateTime",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var DetectedSignature = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DetectedSignature",
-}, smithy.ShapeTypeStructure, 1)
-var DetectedSignature_Page *smithy.Schema
-
-var _DetectedSignatureList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DetectedSignatureList",
-}, smithy.ShapeTypeList, 1)
-var _DetectedSignatureList_member *smithy.Schema
-
-var Document = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Document",
-}, smithy.ShapeTypeStructure, 2)
-var Document_Bytes *smithy.Schema
-
-var Document_S3Object *smithy.Schema
-
-var DocumentGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DocumentGroup",
-}, smithy.ShapeTypeStructure, 4)
-var DocumentGroup_Type *smithy.Schema
-
-var DocumentGroup_SplitDocuments *smithy.Schema
-
-var DocumentGroup_DetectedSignatures *smithy.Schema
-
-var DocumentGroup_UndetectedSignatures *smithy.Schema
-
-var _DocumentGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DocumentGroupList",
-}, smithy.ShapeTypeList, 1)
-var _DocumentGroupList_member *smithy.Schema
-
-var DocumentLocation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DocumentLocation",
-}, smithy.ShapeTypeStructure, 1)
-var DocumentLocation_S3Object *smithy.Schema
-
-var DocumentMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DocumentMetadata",
-}, smithy.ShapeTypeStructure, 1)
-var DocumentMetadata_Pages *smithy.Schema
-
-var _DocumentPages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DocumentPages",
-}, smithy.ShapeTypeList, 1)
-var _DocumentPages_member *smithy.Schema
-
-var DocumentTooLargeException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DocumentTooLargeException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
-var DocumentTooLargeException_Message *smithy.Schema
-
-var DocumentTooLargeException_Code *smithy.Schema
-
-var EncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "EncryptionConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var EncryptionConfiguration_KmsKeyId *smithy.Schema
-
-var EncryptionConfiguration_KmsEncryptionContext *smithy.Schema
-
-var _EncryptionContextKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "EncryptionContextKey",
-}, smithy.ShapeTypeString, 0)
-
-var _EncryptionContextValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "EncryptionContextValue",
-}, smithy.ShapeTypeString, 0)
-
-var _EncryptionKmsKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "EncryptionKmsKeyId",
-}, smithy.ShapeTypeString, 0)
-
-var EntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "EntityType",
-}, smithy.ShapeTypeEnum, 9)
-var EntityType_KEY *smithy.Schema
-
-var EntityType_VALUE *smithy.Schema
-
-var EntityType_COLUMN_HEADER *smithy.Schema
-
-var EntityType_TABLE_TITLE *smithy.Schema
-
-var EntityType_TABLE_FOOTER *smithy.Schema
-
-var EntityType_TABLE_SECTION_TITLE *smithy.Schema
-
-var EntityType_TABLE_SUMMARY *smithy.Schema
-
-var EntityType_STRUCTURED_TABLE *smithy.Schema
-
-var EntityType_SEMI_STRUCTURED_TABLE *smithy.Schema
-
-var _EntityTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "EntityTypes",
-}, smithy.ShapeTypeList, 1)
-var _EntityTypes_member *smithy.Schema
-
-var _ErrorCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ErrorCode",
-}, smithy.ShapeTypeString, 0)
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _ErrorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ErrorType",
-}, smithy.ShapeTypeString, 0)
-
-var EvaluationMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "EvaluationMetric",
-}, smithy.ShapeTypeStructure, 3)
-var EvaluationMetric_F1Score *smithy.Schema
-
-var EvaluationMetric_Precision *smithy.Schema
-
-var EvaluationMetric_Recall *smithy.Schema
-
-var EventBridgeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "EventBridgeConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var EventBridgeConfiguration_State *smithy.Schema
-
-var ExpenseCurrency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ExpenseCurrency",
-}, smithy.ShapeTypeStructure, 2)
-var ExpenseCurrency_Code *smithy.Schema
-
-var ExpenseCurrency_Confidence *smithy.Schema
-
-var ExpenseDetection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ExpenseDetection",
-}, smithy.ShapeTypeStructure, 3)
-var ExpenseDetection_Text *smithy.Schema
-
-var ExpenseDetection_Geometry *smithy.Schema
-
-var ExpenseDetection_Confidence *smithy.Schema
-
-var ExpenseDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ExpenseDocument",
-}, smithy.ShapeTypeStructure, 4)
-var ExpenseDocument_ExpenseIndex *smithy.Schema
-
-var ExpenseDocument_SummaryFields *smithy.Schema
-
-var ExpenseDocument_LineItemGroups *smithy.Schema
-
-var ExpenseDocument_Blocks *smithy.Schema
-
-var _ExpenseDocumentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ExpenseDocumentList",
-}, smithy.ShapeTypeList, 1)
-var _ExpenseDocumentList_member *smithy.Schema
-
-var ExpenseField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ExpenseField",
-}, smithy.ShapeTypeStructure, 6)
-var ExpenseField_Type *smithy.Schema
-
-var ExpenseField_LabelDetection *smithy.Schema
-
-var ExpenseField_ValueDetection *smithy.Schema
-
-var ExpenseField_PageNumber *smithy.Schema
-
-var ExpenseField_Currency *smithy.Schema
-
-var ExpenseField_GroupProperties *smithy.Schema
-
-var _ExpenseFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ExpenseFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ExpenseFieldList_member *smithy.Schema
-
-var ExpenseGroupProperty = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ExpenseGroupProperty",
-}, smithy.ShapeTypeStructure, 2)
-var ExpenseGroupProperty_Types *smithy.Schema
-
-var ExpenseGroupProperty_Id *smithy.Schema
-
-var _ExpenseGroupPropertyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ExpenseGroupPropertyList",
-}, smithy.ShapeTypeList, 1)
-var _ExpenseGroupPropertyList_member *smithy.Schema
-
-var ExpenseType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ExpenseType",
-}, smithy.ShapeTypeStructure, 2)
-var ExpenseType_Text *smithy.Schema
-
-var ExpenseType_Confidence *smithy.Schema
-
-var Extraction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Extraction",
-}, smithy.ShapeTypeStructure, 3)
-var Extraction_LendingDocument *smithy.Schema
-
-var Extraction_ExpenseDocument *smithy.Schema
-
-var Extraction_IdentityDocument *smithy.Schema
-
-var ExtractionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ExtractionConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var ExtractionConfiguration_BoundingBox *smithy.Schema
-
-var ExtractionConfiguration_Granularity *smithy.Schema
-
-var ExtractionConfiguration_OutputFormat *smithy.Schema
-
-var ExtractionGranularity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ExtractionGranularity",
-}, smithy.ShapeTypeStructure, 1)
-var ExtractionGranularity_Types *smithy.Schema
-
-var ExtractionGranularityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ExtractionGranularityType",
-}, smithy.ShapeTypeEnum, 5)
-var ExtractionGranularityType_DOCUMENT *smithy.Schema
-
-var ExtractionGranularityType_PAGE *smithy.Schema
-
-var ExtractionGranularityType_ELEMENT *smithy.Schema
-
-var ExtractionGranularityType_WORD *smithy.Schema
-
-var ExtractionGranularityType_LINE *smithy.Schema
-
-var _ExtractionGranularityTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ExtractionGranularityTypes",
-}, smithy.ShapeTypeList, 1)
-var _ExtractionGranularityTypes_member *smithy.Schema
-
-var _ExtractionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ExtractionList",
-}, smithy.ShapeTypeList, 1)
-var _ExtractionList_member *smithy.Schema
-
-var _FallbackBlueprintItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "FallbackBlueprintItems",
-}, smithy.ShapeTypeList, 1)
-var _FallbackBlueprintItems_member *smithy.Schema
-
-var FeatureType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "FeatureType",
-}, smithy.ShapeTypeEnum, 5)
-var FeatureType_TABLES *smithy.Schema
-
-var FeatureType_FORMS *smithy.Schema
-
-var FeatureType_QUERIES *smithy.Schema
-
-var FeatureType_SIGNATURES *smithy.Schema
-
-var FeatureType_LAYOUT *smithy.Schema
-
-var _FeatureTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "FeatureTypes",
-}, smithy.ShapeTypeList, 1)
-var _FeatureTypes_member *smithy.Schema
-
-var FigureCaptionConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "FigureCaptionConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var FigureCaptionConfiguration_State *smithy.Schema
-
-var _Float = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Float",
-}, smithy.ShapeTypeFloat, 0)
-
-var _FlowDefinitionArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "FlowDefinitionArn",
-}, smithy.ShapeTypeString, 0)
-
-var GenerativeConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GenerativeConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var GenerativeConfiguration_Summarization *smithy.Schema
-
-var GenerativeConfiguration_FigureCaption *smithy.Schema
-
-var Geometry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Geometry",
-}, smithy.ShapeTypeStructure, 3)
-var Geometry_BoundingBox *smithy.Schema
-
-var Geometry_Polygon *smithy.Schema
-
-var Geometry_RotationAngle *smithy.Schema
-
-var HumanLoopActivationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "HumanLoopActivationOutput",
-}, smithy.ShapeTypeStructure, 3)
-var HumanLoopActivationOutput_HumanLoopArn *smithy.Schema
-
-var HumanLoopActivationOutput_HumanLoopActivationReasons *smithy.Schema
-
-var HumanLoopActivationOutput_HumanLoopActivationConditionsEvaluationResults *smithy.Schema
-
-var _HumanLoopActivationReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "HumanLoopActivationReason",
-}, smithy.ShapeTypeString, 0)
-
-var _HumanLoopActivationReasons = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "HumanLoopActivationReasons",
-}, smithy.ShapeTypeList, 1)
-var _HumanLoopActivationReasons_member *smithy.Schema
-
-var _HumanLoopArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "HumanLoopArn",
-}, smithy.ShapeTypeString, 0)
-
-var HumanLoopConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "HumanLoopConfig",
-}, smithy.ShapeTypeStructure, 3)
-var HumanLoopConfig_HumanLoopName *smithy.Schema
-
-var HumanLoopConfig_FlowDefinitionArn *smithy.Schema
-
-var HumanLoopConfig_DataAttributes *smithy.Schema
-
-var HumanLoopDataAttributes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "HumanLoopDataAttributes",
-}, smithy.ShapeTypeStructure, 1)
-var HumanLoopDataAttributes_ContentClassifiers *smithy.Schema
-
-var _HumanLoopName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "HumanLoopName",
-}, smithy.ShapeTypeString, 0)
-
-var HumanLoopQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "HumanLoopQuotaExceededException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 402})
-var HumanLoopQuotaExceededException_ResourceType *smithy.Schema
-
-var HumanLoopQuotaExceededException_QuotaCode *smithy.Schema
-
-var HumanLoopQuotaExceededException_ServiceCode *smithy.Schema
-
-var HumanLoopQuotaExceededException_Message *smithy.Schema
-
-var HumanLoopQuotaExceededException_Code *smithy.Schema
-
-var IdempotentParameterMismatchException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "IdempotentParameterMismatchException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
-var IdempotentParameterMismatchException_Message *smithy.Schema
-
-var IdempotentParameterMismatchException_Code *smithy.Schema
-
-var IdentityDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "IdentityDocument",
-}, smithy.ShapeTypeStructure, 3)
-var IdentityDocument_DocumentIndex *smithy.Schema
-
-var IdentityDocument_IdentityDocumentFields *smithy.Schema
-
-var IdentityDocument_Blocks *smithy.Schema
-
-var IdentityDocumentField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "IdentityDocumentField",
-}, smithy.ShapeTypeStructure, 2)
-var IdentityDocumentField_Type *smithy.Schema
-
-var IdentityDocumentField_ValueDetection *smithy.Schema
-
-var _IdentityDocumentFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "IdentityDocumentFieldList",
-}, smithy.ShapeTypeList, 1)
-var _IdentityDocumentFieldList_member *smithy.Schema
-
-var _IdentityDocumentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "IdentityDocumentList",
-}, smithy.ShapeTypeList, 1)
-var _IdentityDocumentList_member *smithy.Schema
-
-var _IdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "IdList",
-}, smithy.ShapeTypeList, 1)
-var _IdList_member *smithy.Schema
-
-var _ImageBlob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ImageBlob",
-}, smithy.ShapeTypeBlob, 0)
-
-var InputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "InputConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var InputConfiguration_S3Uri *smithy.Schema
-
-var _IntelligencePaginationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "IntelligencePaginationToken",
-}, smithy.ShapeTypeString, 0)
-
-var InternalServerError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "InternalServerError",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "server"})
-var InternalServerError_Message *smithy.Schema
-
-var InternalServerError_Code *smithy.Schema
-
-var InvalidJobIdException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "InvalidJobIdException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
-var InvalidJobIdException_Message *smithy.Schema
-
-var InvalidJobIdException_Code *smithy.Schema
-
-var InvalidKMSKeyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "InvalidKMSKeyException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
-var InvalidKMSKeyException_Message *smithy.Schema
-
-var InvalidKMSKeyException_Code *smithy.Schema
-
-var InvalidParameterException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "InvalidParameterException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
-var InvalidParameterException_Message *smithy.Schema
-
-var InvalidParameterException_Code *smithy.Schema
-
-var InvalidS3ObjectException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "InvalidS3ObjectException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
-var InvalidS3ObjectException_Message *smithy.Schema
-
-var InvalidS3ObjectException_Code *smithy.Schema
-
-var _JobArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "JobArn",
-}, smithy.ShapeTypeString, 0)
-
-var _JobId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "JobId",
-}, smithy.ShapeTypeString, 0)
-
-var JobStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "JobStatus",
-}, smithy.ShapeTypeEnum, 4)
-var JobStatus_IN_PROGRESS *smithy.Schema
-
-var JobStatus_SUCCEEDED *smithy.Schema
-
-var JobStatus_FAILED *smithy.Schema
-
-var JobStatus_PARTIAL_SUCCESS *smithy.Schema
-
-var _JobTag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "JobTag",
-}, smithy.ShapeTypeString, 0)
-
-var _KmsEncryptionContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "KmsEncryptionContext",
-}, smithy.ShapeTypeMap, 2)
-var _KmsEncryptionContext_key *smithy.Schema
-
-var _KmsEncryptionContext_value *smithy.Schema
-
-var _KMSKeyId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "KMSKeyId",
-}, smithy.ShapeTypeString, 0)
-
-var LendingDetection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "LendingDetection",
-}, smithy.ShapeTypeStructure, 4)
-var LendingDetection_Text *smithy.Schema
-
-var LendingDetection_SelectionStatus *smithy.Schema
-
-var LendingDetection_Geometry *smithy.Schema
-
-var LendingDetection_Confidence *smithy.Schema
-
-var _LendingDetectionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "LendingDetectionList",
-}, smithy.ShapeTypeList, 1)
-var _LendingDetectionList_member *smithy.Schema
-
-var LendingDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "LendingDocument",
-}, smithy.ShapeTypeStructure, 2)
-var LendingDocument_LendingFields *smithy.Schema
-
-var LendingDocument_SignatureDetections *smithy.Schema
-
-var LendingField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "LendingField",
-}, smithy.ShapeTypeStructure, 3)
-var LendingField_Type *smithy.Schema
-
-var LendingField_KeyDetection *smithy.Schema
-
-var LendingField_ValueDetections *smithy.Schema
-
-var _LendingFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "LendingFieldList",
-}, smithy.ShapeTypeList, 1)
-var _LendingFieldList_member *smithy.Schema
-
-var LendingResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "LendingResult",
-}, smithy.ShapeTypeStructure, 3)
-var LendingResult_Page *smithy.Schema
-
-var LendingResult_PageClassification *smithy.Schema
-
-var LendingResult_Extractions *smithy.Schema
-
-var _LendingResultList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "LendingResultList",
-}, smithy.ShapeTypeList, 1)
-var _LendingResultList_member *smithy.Schema
-
-var LendingSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "LendingSummary",
-}, smithy.ShapeTypeStructure, 2)
-var LendingSummary_DocumentGroups *smithy.Schema
-
-var LendingSummary_UndetectedDocumentTypes *smithy.Schema
-
-var LimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "LimitExceededException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
-var LimitExceededException_Message *smithy.Schema
-
-var LimitExceededException_Code *smithy.Schema
-
-var LineItemFields = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "LineItemFields",
-}, smithy.ShapeTypeStructure, 1)
-var LineItemFields_LineItemExpenseFields *smithy.Schema
-
-var LineItemGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "LineItemGroup",
-}, smithy.ShapeTypeStructure, 2)
-var LineItemGroup_LineItemGroupIndex *smithy.Schema
-
-var LineItemGroup_LineItems *smithy.Schema
-
-var _LineItemGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "LineItemGroupList",
-}, smithy.ShapeTypeList, 1)
-var _LineItemGroupList_member *smithy.Schema
-
-var _LineItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "LineItemList",
-}, smithy.ShapeTypeList, 1)
-var _LineItemList_member *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NonEmptyString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "NonEmptyString",
-}, smithy.ShapeTypeString, 0)
-
-var NormalizedValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "NormalizedValue",
-}, smithy.ShapeTypeStructure, 2)
-var NormalizedValue_Value *smithy.Schema
-
-var NormalizedValue_ValueType *smithy.Schema
-
-var NotificationChannel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "NotificationChannel",
-}, smithy.ShapeTypeStructure, 2)
-var NotificationChannel_SNSTopicArn *smithy.Schema
-
-var NotificationChannel_RoleArn *smithy.Schema
-
-var NotificationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "NotificationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var NotificationConfiguration_EventBridgeConfiguration *smithy.Schema
-
-var OutputAdditionalFileFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "OutputAdditionalFileFormat",
-}, smithy.ShapeTypeStructure, 1)
-var OutputAdditionalFileFormat_State *smithy.Schema
-
-var OutputConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "OutputConfig",
-}, smithy.ShapeTypeStructure, 2)
-var OutputConfig_S3Bucket *smithy.Schema
-
-var OutputConfig_S3Prefix *smithy.Schema
-
-var OutputConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "OutputConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var OutputConfiguration_S3Uri *smithy.Schema
-
-var OutputFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "OutputFormat",
-}, smithy.ShapeTypeStructure, 2)
-var OutputFormat_AdditionalFileFormat *smithy.Schema
-
-var OutputFormat_TextFormat *smithy.Schema
-
-var OutputTextFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "OutputTextFormat",
-}, smithy.ShapeTypeStructure, 1)
-var OutputTextFormat_Types *smithy.Schema
-
-var OutputTextFormatType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "OutputTextFormatType",
-}, smithy.ShapeTypeEnum, 4)
-var OutputTextFormatType_PLAIN_TEXT *smithy.Schema
-
-var OutputTextFormatType_MARKDOWN *smithy.Schema
-
-var OutputTextFormatType_HTML *smithy.Schema
-
-var OutputTextFormatType_CSV *smithy.Schema
-
-var _OutputTextFormatTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "OutputTextFormatTypes",
-}, smithy.ShapeTypeList, 1)
-var _OutputTextFormatTypes_member *smithy.Schema
-
-var PageClassification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "PageClassification",
-}, smithy.ShapeTypeStructure, 2)
-var PageClassification_PageType *smithy.Schema
-
-var PageClassification_PageNumber *smithy.Schema
-
-var _PageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "PageList",
-}, smithy.ShapeTypeList, 1)
-var _PageList_member *smithy.Schema
-
-var _Pages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Pages",
-}, smithy.ShapeTypeList, 1)
-var _Pages_member *smithy.Schema
-
-var _PaginationToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "PaginationToken",
-}, smithy.ShapeTypeString, 0)
-
-var _Percent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Percent",
-}, smithy.ShapeTypeFloat, 0)
-
-var PIIEntitiesConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "PIIEntitiesConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var PIIEntitiesConfiguration_PiiEntityTypes *smithy.Schema
-
-var PIIEntitiesConfiguration_RedactionMaskMode *smithy.Schema
-
-var PIIEntityType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "PIIEntityType",
-}, smithy.ShapeTypeEnum, 32)
-var PIIEntityType_ALL *smithy.Schema
-
-var PIIEntityType_ADDRESS *smithy.Schema
-
-var PIIEntityType_AGE *smithy.Schema
-
-var PIIEntityType_NAME *smithy.Schema
-
-var PIIEntityType_EMAIL *smithy.Schema
-
-var PIIEntityType_PHONE *smithy.Schema
-
-var PIIEntityType_USERNAME *smithy.Schema
-
-var PIIEntityType_PASSWORD *smithy.Schema
-
-var PIIEntityType_DRIVER_ID *smithy.Schema
-
-var PIIEntityType_LICENSE_PLATE *smithy.Schema
-
-var PIIEntityType_VEHICLE_IDENTIFICATION_NUMBER *smithy.Schema
-
-var PIIEntityType_CREDIT_DEBIT_CARD_CVV *smithy.Schema
-
-var PIIEntityType_CREDIT_DEBIT_CARD_EXPIRY *smithy.Schema
-
-var PIIEntityType_CREDIT_DEBIT_CARD_NUMBER *smithy.Schema
-
-var PIIEntityType_PIN *smithy.Schema
-
-var PIIEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER *smithy.Schema
-
-var PIIEntityType_SWIFT_CODE *smithy.Schema
-
-var PIIEntityType_IP_ADDRESS *smithy.Schema
-
-var PIIEntityType_MAC_ADDRESS *smithy.Schema
-
-var PIIEntityType_URL *smithy.Schema
-
-var PIIEntityType_AWS_ACCESS_KEY *smithy.Schema
-
-var PIIEntityType_AWS_SECRET_KEY *smithy.Schema
-
-var PIIEntityType_US_BANK_ACCOUNT_NUMBER *smithy.Schema
-
-var PIIEntityType_US_BANK_ROUTING_NUMBER *smithy.Schema
-
-var PIIEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER *smithy.Schema
-
-var PIIEntityType_US_PASSPORT_NUMBER *smithy.Schema
-
-var PIIEntityType_US_SOCIAL_SECURITY_NUMBER *smithy.Schema
-
-var PIIEntityType_CA_HEALTH_NUMBER *smithy.Schema
-
-var PIIEntityType_CA_SOCIAL_INSURANCE_NUMBER *smithy.Schema
-
-var PIIEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER *smithy.Schema
-
-var PIIEntityType_UK_NATIONAL_INSURANCE_NUMBER *smithy.Schema
-
-var PIIEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER *smithy.Schema
-
-var _PIIEntityTypes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "PIIEntityTypes",
-}, smithy.ShapeTypeList, 1)
-var _PIIEntityTypes_member *smithy.Schema
-
-var PIIRedactionMaskMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "PIIRedactionMaskMode",
-}, smithy.ShapeTypeEnum, 2)
-var PIIRedactionMaskMode_PII *smithy.Schema
-
-var PIIRedactionMaskMode_ENTITY_TYPE *smithy.Schema
-
-var Point = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Point",
-}, smithy.ShapeTypeStructure, 2)
-var Point_X *smithy.Schema
-
-var Point_Y *smithy.Schema
-
-var _Polygon = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Polygon",
-}, smithy.ShapeTypeList, 1)
-var _Polygon_member *smithy.Schema
-
-var Prediction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Prediction",
-}, smithy.ShapeTypeStructure, 2)
-var Prediction_Value *smithy.Schema
-
-var Prediction_Confidence *smithy.Schema
-
-var _PredictionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "PredictionList",
-}, smithy.ShapeTypeList, 1)
-var _PredictionList_member *smithy.Schema
-
-var _ProjectArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ProjectArn",
-}, smithy.ShapeTypeString, 0)
-
-var _ProjectDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ProjectDescription",
-}, smithy.ShapeTypeString, 0)
-
-var ProjectFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ProjectFilter",
-}, smithy.ShapeTypeStructure, 1)
-var ProjectFilter_ProjectArn *smithy.Schema
-
-var _ProjectName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ProjectName",
-}, smithy.ShapeTypeString, 0)
-
-var ProjectStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ProjectStatus",
-}, smithy.ShapeTypeEnum, 2)
-var ProjectStatus_COMPLETED *smithy.Schema
-
-var ProjectStatus_FAILED *smithy.Schema
-
-var ProjectSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ProjectSummary",
-}, smithy.ShapeTypeStructure, 4)
-var ProjectSummary_ProjectArn *smithy.Schema
-
-var ProjectSummary_ProjectName *smithy.Schema
-
-var ProjectSummary_CreationTime *smithy.Schema
-
-var ProjectSummary_LastModifiedTime *smithy.Schema
-
-var _ProjectSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ProjectSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _ProjectSummaryList_member *smithy.Schema
-
-var ProvisionedThroughputExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ProvisionedThroughputExceededException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
-var ProvisionedThroughputExceededException_Message *smithy.Schema
-
-var ProvisionedThroughputExceededException_Code *smithy.Schema
-
-var _Queries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Queries",
-}, smithy.ShapeTypeList, 1)
-var _Queries_member *smithy.Schema
-
-var QueriesConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "QueriesConfig",
-}, smithy.ShapeTypeStructure, 1)
-var QueriesConfig_Queries *smithy.Schema
-
-var Query = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Query",
-}, smithy.ShapeTypeStructure, 3)
-var Query_Text *smithy.Schema
-
-var Query_Alias *smithy.Schema
-
-var Query_Pages *smithy.Schema
-
-var _QueryInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "QueryInput",
-}, smithy.ShapeTypeString, 0)
-
-var _QueryPage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "QueryPage",
-}, smithy.ShapeTypeString, 0)
-
-var _QueryPages = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "QueryPages",
-}, smithy.ShapeTypeList, 1)
-var _QueryPages_member *smithy.Schema
-
-var Relationship = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Relationship",
-}, smithy.ShapeTypeStructure, 2)
-var Relationship_Type *smithy.Schema
-
-var Relationship_Ids *smithy.Schema
-
-var _RelationshipList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "RelationshipList",
-}, smithy.ShapeTypeList, 1)
-var _RelationshipList_member *smithy.Schema
-
-var RelationshipType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "RelationshipType",
-}, smithy.ShapeTypeEnum, 9)
-var RelationshipType_VALUE *smithy.Schema
-
-var RelationshipType_CHILD *smithy.Schema
-
-var RelationshipType_COMPLEX_FEATURES *smithy.Schema
-
-var RelationshipType_MERGED_CELL *smithy.Schema
-
-var RelationshipType_TITLE *smithy.Schema
-
-var RelationshipType_ANSWER *smithy.Schema
-
-var RelationshipType_TABLE *smithy.Schema
-
-var RelationshipType_TABLE_TITLE *smithy.Schema
-
-var RelationshipType_TABLE_FOOTER *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_Code *smithy.Schema
-
-var ResourceOwner = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ResourceOwner",
-}, smithy.ShapeTypeEnum, 2)
-var ResourceOwner_ACCOUNT *smithy.Schema
-
-var ResourceOwner_SERVICE *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _S3Bucket = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "S3Bucket",
-}, smithy.ShapeTypeString, 0)
-
-var S3Object = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "S3Object",
-}, smithy.ShapeTypeStructure, 3)
-var S3Object_Bucket *smithy.Schema
-
-var S3Object_Name *smithy.Schema
-
-var S3Object_Version *smithy.Schema
-
-var _S3ObjectName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "S3ObjectName",
-}, smithy.ShapeTypeString, 0)
-
-var _S3ObjectVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "S3ObjectVersion",
-}, smithy.ShapeTypeString, 0)
-
-var _S3Uri = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "S3Uri",
-}, smithy.ShapeTypeString, 0)
-
-var SelectionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "SelectionStatus",
-}, smithy.ShapeTypeEnum, 2)
-var SelectionStatus_SELECTED *smithy.Schema
-
-var SelectionStatus_NOT_SELECTED *smithy.Schema
-
-var SensitiveDataConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "SensitiveDataConfiguration",
-}, smithy.ShapeTypeStructure, 2)
-var SensitiveDataConfiguration_DetectionMode *smithy.Schema
-
-var SensitiveDataConfiguration_PiiEntitiesConfiguration *smithy.Schema
-
-var SensitiveDataDetectionMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "SensitiveDataDetectionMode",
-}, smithy.ShapeTypeEnum, 3)
-var SensitiveDataDetectionMode_DETECTION *smithy.Schema
-
-var SensitiveDataDetectionMode_DETECTION_AND_REDACTION *smithy.Schema
-
-var SensitiveDataDetectionMode_DISABLED *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var ServiceQuotaExceededException_Code *smithy.Schema
-
-var SignatureDetection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "SignatureDetection",
-}, smithy.ShapeTypeStructure, 2)
-var SignatureDetection_Confidence *smithy.Schema
-
-var SignatureDetection_Geometry *smithy.Schema
-
-var _SignatureDetectionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "SignatureDetectionList",
-}, smithy.ShapeTypeList, 1)
-var _SignatureDetectionList_member *smithy.Schema
-
-var _SNSTopicArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "SNSTopicArn",
-}, smithy.ShapeTypeString, 0)
-
-var SplitDocument = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "SplitDocument",
-}, smithy.ShapeTypeStructure, 2)
-var SplitDocument_Index *smithy.Schema
-
-var SplitDocument_Pages *smithy.Schema
-
-var _SplitDocumentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "SplitDocumentList",
-}, smithy.ShapeTypeList, 1)
-var _SplitDocumentList_member *smithy.Schema
-
-var SplitterConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "SplitterConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var SplitterConfiguration_State *smithy.Schema
-
-var State = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "State",
-}, smithy.ShapeTypeEnum, 2)
-var State_ENABLED *smithy.Schema
-
-var State_DISABLED *smithy.Schema
-
-var _StatusMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StatusMessage",
-}, smithy.ShapeTypeString, 0)
-
-var _String = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "String",
-}, smithy.ShapeTypeString, 0)
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var SummarizationConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "SummarizationConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var SummarizationConfiguration_State *smithy.Schema
-
-var _SynthesizedJsonHumanLoopActivationConditionsEvaluationResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "SynthesizedJsonHumanLoopActivationConditionsEvaluationResults",
-}, smithy.ShapeTypeString, 0, &smithytraits.MediaType{Type: "application/json"})
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TextType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "TextType",
-}, smithy.ShapeTypeEnum, 2)
-var TextType_HANDWRITING *smithy.Schema
-
-var TextType_PRINTED *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "server"})
-var ThrottlingException_Message *smithy.Schema
-
-var ThrottlingException_Code *smithy.Schema
-
-var _UInteger = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UInteger",
-}, smithy.ShapeTypeInteger, 0)
-
-var _UndetectedDocumentTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UndetectedDocumentTypeList",
-}, smithy.ShapeTypeList, 1)
-var _UndetectedDocumentTypeList_member *smithy.Schema
-
-var UndetectedSignature = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UndetectedSignature",
-}, smithy.ShapeTypeStructure, 1)
-var UndetectedSignature_Page *smithy.Schema
-
-var _UndetectedSignatureList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UndetectedSignatureList",
-}, smithy.ShapeTypeList, 1)
-var _UndetectedSignatureList_member *smithy.Schema
-
-var UnsupportedDocumentException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UnsupportedDocumentException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
-var UnsupportedDocumentException_Message *smithy.Schema
-
-var UnsupportedDocumentException_Code *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
-var ValidationException_Message *smithy.Schema
-
-var ValidationException_Code *smithy.Schema
-
-var ValueType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ValueType",
-}, smithy.ShapeTypeEnum, 1)
-var ValueType_DATE *smithy.Schema
-
-var Warning = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Warning",
-}, smithy.ShapeTypeStructure, 2)
-var Warning_ErrorCode *smithy.Schema
-
-var Warning_Pages *smithy.Schema
-
-var _Warnings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "Warnings",
-}, smithy.ShapeTypeList, 1)
-var _Warnings_member *smithy.Schema
-
-var AnalyzeDocumentRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AnalyzeDocumentRequest",
-}, smithy.ShapeTypeStructure, 5)
-var AnalyzeDocumentRequest_Document *smithy.Schema
-
-var AnalyzeDocumentRequest_FeatureTypes *smithy.Schema
-
-var AnalyzeDocumentRequest_HumanLoopConfig *smithy.Schema
-
-var AnalyzeDocumentRequest_QueriesConfig *smithy.Schema
-
-var AnalyzeDocumentRequest_AdaptersConfig *smithy.Schema
-
-var AnalyzeDocumentResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AnalyzeDocumentResponse",
-}, smithy.ShapeTypeStructure, 4)
-var AnalyzeDocumentResponse_DocumentMetadata *smithy.Schema
-
-var AnalyzeDocumentResponse_Blocks *smithy.Schema
-
-var AnalyzeDocumentResponse_HumanLoopActivationOutput *smithy.Schema
-
-var AnalyzeDocumentResponse_AnalyzeDocumentModelVersion *smithy.Schema
-
-var AnalyzeExpenseRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AnalyzeExpenseRequest",
-}, smithy.ShapeTypeStructure, 1)
-var AnalyzeExpenseRequest_Document *smithy.Schema
-
-var AnalyzeExpenseResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AnalyzeExpenseResponse",
-}, smithy.ShapeTypeStructure, 2)
-var AnalyzeExpenseResponse_DocumentMetadata *smithy.Schema
-
-var AnalyzeExpenseResponse_ExpenseDocuments *smithy.Schema
-
-var AnalyzeIDRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AnalyzeIDRequest",
-}, smithy.ShapeTypeStructure, 1)
-var AnalyzeIDRequest_DocumentPages *smithy.Schema
-
-var AnalyzeIDResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "AnalyzeIDResponse",
-}, smithy.ShapeTypeStructure, 3)
-var AnalyzeIDResponse_IdentityDocuments *smithy.Schema
-
-var AnalyzeIDResponse_DocumentMetadata *smithy.Schema
-
-var AnalyzeIDResponse_AnalyzeIDModelVersion *smithy.Schema
-
-var CreateAdapterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "CreateAdapterRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateAdapterRequest_AdapterName *smithy.Schema
-
-var CreateAdapterRequest_ClientRequestToken *smithy.Schema
-
-var CreateAdapterRequest_Description *smithy.Schema
-
-var CreateAdapterRequest_FeatureTypes *smithy.Schema
-
-var CreateAdapterRequest_AutoUpdate *smithy.Schema
-
-var CreateAdapterRequest_Tags *smithy.Schema
-
-var CreateAdapterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "CreateAdapterResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAdapterResponse_AdapterId *smithy.Schema
-
-var CreateAdapterVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "CreateAdapterVersionRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateAdapterVersionRequest_AdapterId *smithy.Schema
-
-var CreateAdapterVersionRequest_ClientRequestToken *smithy.Schema
-
-var CreateAdapterVersionRequest_DatasetConfig *smithy.Schema
-
-var CreateAdapterVersionRequest_KMSKeyId *smithy.Schema
-
-var CreateAdapterVersionRequest_OutputConfig *smithy.Schema
-
-var CreateAdapterVersionRequest_Tags *smithy.Schema
-
-var CreateAdapterVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "CreateAdapterVersionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAdapterVersionResponse_AdapterId *smithy.Schema
-
-var CreateAdapterVersionResponse_AdapterVersion *smithy.Schema
-
-var CreateBlueprintRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "CreateBlueprintRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateBlueprintRequest_ClientRequestToken *smithy.Schema
-
-var CreateBlueprintRequest_BlueprintName *smithy.Schema
-
-var CreateBlueprintRequest_Schema *smithy.Schema
-
-var CreateBlueprintRequest_EncryptionConfiguration *smithy.Schema
-
-var CreateBlueprintRequest_Tags *smithy.Schema
-
-var CreateBlueprintResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "CreateBlueprintResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateBlueprintResponse_BlueprintArn *smithy.Schema
-
-var CreateBlueprintVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "CreateBlueprintVersionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateBlueprintVersionRequest_BlueprintArn *smithy.Schema
-
-var CreateBlueprintVersionRequest_ClientRequestToken *smithy.Schema
-
-var CreateBlueprintVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "CreateBlueprintVersionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateBlueprintVersionResponse_BlueprintArn *smithy.Schema
-
-var CreateBlueprintVersionResponse_BlueprintVersion *smithy.Schema
-
-var CreateProjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "CreateProjectRequest",
-}, smithy.ShapeTypeStructure, 10)
-var CreateProjectRequest_ClientRequestToken *smithy.Schema
-
-var CreateProjectRequest_ProjectName *smithy.Schema
-
-var CreateProjectRequest_ProjectDescription *smithy.Schema
-
-var CreateProjectRequest_ExtractionConfiguration *smithy.Schema
-
-var CreateProjectRequest_GenerativeConfiguration *smithy.Schema
-
-var CreateProjectRequest_CustomConfiguration *smithy.Schema
-
-var CreateProjectRequest_SplitterConfiguration *smithy.Schema
-
-var CreateProjectRequest_SensitiveDataConfiguration *smithy.Schema
-
-var CreateProjectRequest_EncryptionConfiguration *smithy.Schema
-
-var CreateProjectRequest_Tags *smithy.Schema
-
-var CreateProjectResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "CreateProjectResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateProjectResponse_ProjectArn *smithy.Schema
-
-var CreateProjectResponse_Status *smithy.Schema
-
-var DeleteAdapterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DeleteAdapterRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteAdapterRequest_AdapterId *smithy.Schema
-
-var DeleteAdapterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DeleteAdapterResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteAdapterVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DeleteAdapterVersionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteAdapterVersionRequest_AdapterId *smithy.Schema
-
-var DeleteAdapterVersionRequest_AdapterVersion *smithy.Schema
-
-var DeleteAdapterVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DeleteAdapterVersionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteBlueprintRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DeleteBlueprintRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteBlueprintRequest_BlueprintArn *smithy.Schema
-
-var DeleteBlueprintRequest_BlueprintVersion *smithy.Schema
-
-var DeleteBlueprintResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DeleteBlueprintResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteProjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DeleteProjectRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteProjectRequest_ProjectArn *smithy.Schema
-
-var DeleteProjectResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DeleteProjectResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DetectDocumentTextRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DetectDocumentTextRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DetectDocumentTextRequest_Document *smithy.Schema
-
-var DetectDocumentTextResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "DetectDocumentTextResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DetectDocumentTextResponse_DocumentMetadata *smithy.Schema
-
-var DetectDocumentTextResponse_Blocks *smithy.Schema
-
-var DetectDocumentTextResponse_DetectDocumentTextModelVersion *smithy.Schema
-
-var GetAdapterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetAdapterRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetAdapterRequest_AdapterId *smithy.Schema
-
-var GetAdapterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetAdapterResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetAdapterResponse_AdapterId *smithy.Schema
-
-var GetAdapterResponse_AdapterName *smithy.Schema
-
-var GetAdapterResponse_CreationTime *smithy.Schema
-
-var GetAdapterResponse_Description *smithy.Schema
-
-var GetAdapterResponse_FeatureTypes *smithy.Schema
-
-var GetAdapterResponse_AutoUpdate *smithy.Schema
-
-var GetAdapterResponse_Tags *smithy.Schema
-
-var GetAdapterVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetAdapterVersionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetAdapterVersionRequest_AdapterId *smithy.Schema
-
-var GetAdapterVersionRequest_AdapterVersion *smithy.Schema
-
-var GetAdapterVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetAdapterVersionResponse",
-}, smithy.ShapeTypeStructure, 11)
-var GetAdapterVersionResponse_AdapterId *smithy.Schema
-
-var GetAdapterVersionResponse_AdapterVersion *smithy.Schema
-
-var GetAdapterVersionResponse_CreationTime *smithy.Schema
-
-var GetAdapterVersionResponse_FeatureTypes *smithy.Schema
-
-var GetAdapterVersionResponse_Status *smithy.Schema
-
-var GetAdapterVersionResponse_StatusMessage *smithy.Schema
-
-var GetAdapterVersionResponse_DatasetConfig *smithy.Schema
-
-var GetAdapterVersionResponse_KMSKeyId *smithy.Schema
-
-var GetAdapterVersionResponse_OutputConfig *smithy.Schema
-
-var GetAdapterVersionResponse_EvaluationMetrics *smithy.Schema
-
-var GetAdapterVersionResponse_Tags *smithy.Schema
-
-var GetBlueprintRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetBlueprintRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetBlueprintRequest_BlueprintArn *smithy.Schema
-
-var GetBlueprintRequest_BlueprintVersion *smithy.Schema
-
-var GetBlueprintResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetBlueprintResponse",
-}, smithy.ShapeTypeStructure, 8)
-var GetBlueprintResponse_BlueprintArn *smithy.Schema
-
-var GetBlueprintResponse_BlueprintName *smithy.Schema
-
-var GetBlueprintResponse_BlueprintVersion *smithy.Schema
-
-var GetBlueprintResponse_Schema *smithy.Schema
-
-var GetBlueprintResponse_KmsKeyId *smithy.Schema
-
-var GetBlueprintResponse_KmsEncryptionContext *smithy.Schema
-
-var GetBlueprintResponse_CreationTime *smithy.Schema
-
-var GetBlueprintResponse_LastModifiedTime *smithy.Schema
-
-var GetDocumentAnalysisRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetDocumentAnalysisRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetDocumentAnalysisRequest_JobId *smithy.Schema
-
-var GetDocumentAnalysisRequest_MaxResults *smithy.Schema
-
-var GetDocumentAnalysisRequest_NextToken *smithy.Schema
-
-var GetDocumentAnalysisResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetDocumentAnalysisResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetDocumentAnalysisResponse_DocumentMetadata *smithy.Schema
-
-var GetDocumentAnalysisResponse_JobStatus *smithy.Schema
-
-var GetDocumentAnalysisResponse_NextToken *smithy.Schema
-
-var GetDocumentAnalysisResponse_Blocks *smithy.Schema
-
-var GetDocumentAnalysisResponse_Warnings *smithy.Schema
-
-var GetDocumentAnalysisResponse_StatusMessage *smithy.Schema
-
-var GetDocumentAnalysisResponse_AnalyzeDocumentModelVersion *smithy.Schema
-
-var GetDocumentInsightsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetDocumentInsightsRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetDocumentInsightsRequest_JobArn *smithy.Schema
-
-var GetDocumentInsightsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetDocumentInsightsResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetDocumentInsightsResponse_Status *smithy.Schema
-
-var GetDocumentInsightsResponse_OutputConfiguration *smithy.Schema
-
-var GetDocumentInsightsResponse_ErrorType *smithy.Schema
-
-var GetDocumentInsightsResponse_ErrorMessage *smithy.Schema
-
-var GetDocumentTextDetectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetDocumentTextDetectionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetDocumentTextDetectionRequest_JobId *smithy.Schema
-
-var GetDocumentTextDetectionRequest_MaxResults *smithy.Schema
-
-var GetDocumentTextDetectionRequest_NextToken *smithy.Schema
-
-var GetDocumentTextDetectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetDocumentTextDetectionResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetDocumentTextDetectionResponse_DocumentMetadata *smithy.Schema
-
-var GetDocumentTextDetectionResponse_JobStatus *smithy.Schema
-
-var GetDocumentTextDetectionResponse_NextToken *smithy.Schema
-
-var GetDocumentTextDetectionResponse_Blocks *smithy.Schema
-
-var GetDocumentTextDetectionResponse_Warnings *smithy.Schema
-
-var GetDocumentTextDetectionResponse_StatusMessage *smithy.Schema
-
-var GetDocumentTextDetectionResponse_DetectDocumentTextModelVersion *smithy.Schema
-
-var GetExpenseAnalysisRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetExpenseAnalysisRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetExpenseAnalysisRequest_JobId *smithy.Schema
-
-var GetExpenseAnalysisRequest_MaxResults *smithy.Schema
-
-var GetExpenseAnalysisRequest_NextToken *smithy.Schema
-
-var GetExpenseAnalysisResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetExpenseAnalysisResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetExpenseAnalysisResponse_DocumentMetadata *smithy.Schema
-
-var GetExpenseAnalysisResponse_JobStatus *smithy.Schema
-
-var GetExpenseAnalysisResponse_NextToken *smithy.Schema
-
-var GetExpenseAnalysisResponse_ExpenseDocuments *smithy.Schema
-
-var GetExpenseAnalysisResponse_Warnings *smithy.Schema
-
-var GetExpenseAnalysisResponse_StatusMessage *smithy.Schema
-
-var GetExpenseAnalysisResponse_AnalyzeExpenseModelVersion *smithy.Schema
-
-var GetLendingAnalysisRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetLendingAnalysisRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetLendingAnalysisRequest_JobId *smithy.Schema
-
-var GetLendingAnalysisRequest_MaxResults *smithy.Schema
-
-var GetLendingAnalysisRequest_NextToken *smithy.Schema
-
-var GetLendingAnalysisResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetLendingAnalysisResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetLendingAnalysisResponse_DocumentMetadata *smithy.Schema
-
-var GetLendingAnalysisResponse_JobStatus *smithy.Schema
-
-var GetLendingAnalysisResponse_NextToken *smithy.Schema
-
-var GetLendingAnalysisResponse_Results *smithy.Schema
-
-var GetLendingAnalysisResponse_Warnings *smithy.Schema
-
-var GetLendingAnalysisResponse_StatusMessage *smithy.Schema
-
-var GetLendingAnalysisResponse_AnalyzeLendingModelVersion *smithy.Schema
-
-var GetLendingAnalysisSummaryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetLendingAnalysisSummaryRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetLendingAnalysisSummaryRequest_JobId *smithy.Schema
-
-var GetLendingAnalysisSummaryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetLendingAnalysisSummaryResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetLendingAnalysisSummaryResponse_DocumentMetadata *smithy.Schema
-
-var GetLendingAnalysisSummaryResponse_JobStatus *smithy.Schema
-
-var GetLendingAnalysisSummaryResponse_Summary *smithy.Schema
-
-var GetLendingAnalysisSummaryResponse_Warnings *smithy.Schema
-
-var GetLendingAnalysisSummaryResponse_StatusMessage *smithy.Schema
-
-var GetLendingAnalysisSummaryResponse_AnalyzeLendingModelVersion *smithy.Schema
-
-var GetProjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetProjectRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetProjectRequest_ProjectArn *smithy.Schema
-
-var GetProjectResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "GetProjectResponse",
-}, smithy.ShapeTypeStructure, 12)
-var GetProjectResponse_ProjectArn *smithy.Schema
-
-var GetProjectResponse_ProjectName *smithy.Schema
-
-var GetProjectResponse_ProjectDescription *smithy.Schema
-
-var GetProjectResponse_Status *smithy.Schema
-
-var GetProjectResponse_ExtractionConfiguration *smithy.Schema
-
-var GetProjectResponse_GenerativeConfiguration *smithy.Schema
-
-var GetProjectResponse_CustomConfiguration *smithy.Schema
-
-var GetProjectResponse_SplitterConfiguration *smithy.Schema
-
-var GetProjectResponse_SensitiveDataConfiguration *smithy.Schema
-
-var GetProjectResponse_EncryptionConfiguration *smithy.Schema
-
-var GetProjectResponse_CreationTime *smithy.Schema
-
-var GetProjectResponse_LastModifiedTime *smithy.Schema
-
-var ListAdaptersRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ListAdaptersRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListAdaptersRequest_AfterCreationTime *smithy.Schema
-
-var ListAdaptersRequest_BeforeCreationTime *smithy.Schema
-
-var ListAdaptersRequest_MaxResults *smithy.Schema
-
-var ListAdaptersRequest_NextToken *smithy.Schema
-
-var ListAdaptersResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ListAdaptersResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAdaptersResponse_Adapters *smithy.Schema
-
-var ListAdaptersResponse_NextToken *smithy.Schema
-
-var ListAdapterVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ListAdapterVersionsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListAdapterVersionsRequest_AdapterId *smithy.Schema
-
-var ListAdapterVersionsRequest_AfterCreationTime *smithy.Schema
-
-var ListAdapterVersionsRequest_BeforeCreationTime *smithy.Schema
-
-var ListAdapterVersionsRequest_MaxResults *smithy.Schema
-
-var ListAdapterVersionsRequest_NextToken *smithy.Schema
-
-var ListAdapterVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ListAdapterVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAdapterVersionsResponse_AdapterVersions *smithy.Schema
-
-var ListAdapterVersionsResponse_NextToken *smithy.Schema
-
-var ListBlueprintsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ListBlueprintsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListBlueprintsRequest_MaxResults *smithy.Schema
-
-var ListBlueprintsRequest_NextToken *smithy.Schema
-
-var ListBlueprintsRequest_BlueprintArn *smithy.Schema
-
-var ListBlueprintsRequest_ProjectFilter *smithy.Schema
-
-var ListBlueprintsRequest_ResourceOwner *smithy.Schema
-
-var ListBlueprintsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ListBlueprintsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListBlueprintsResponse_Blueprints *smithy.Schema
-
-var ListBlueprintsResponse_NextToken *smithy.Schema
-
-var ListProjectsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ListProjectsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListProjectsRequest_MaxResults *smithy.Schema
-
-var ListProjectsRequest_NextToken *smithy.Schema
-
-var ListProjectsRequest_BlueprintFilter *smithy.Schema
-
-var ListProjectsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ListProjectsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListProjectsResponse_Projects *smithy.Schema
-
-var ListProjectsResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceARN *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var StartDocumentAnalysisRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StartDocumentAnalysisRequest",
-}, smithy.ShapeTypeStructure, 9)
-var StartDocumentAnalysisRequest_DocumentLocation *smithy.Schema
-
-var StartDocumentAnalysisRequest_FeatureTypes *smithy.Schema
-
-var StartDocumentAnalysisRequest_ClientRequestToken *smithy.Schema
-
-var StartDocumentAnalysisRequest_JobTag *smithy.Schema
-
-var StartDocumentAnalysisRequest_NotificationChannel *smithy.Schema
-
-var StartDocumentAnalysisRequest_OutputConfig *smithy.Schema
-
-var StartDocumentAnalysisRequest_KMSKeyId *smithy.Schema
-
-var StartDocumentAnalysisRequest_QueriesConfig *smithy.Schema
-
-var StartDocumentAnalysisRequest_AdaptersConfig *smithy.Schema
-
-var StartDocumentAnalysisResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StartDocumentAnalysisResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartDocumentAnalysisResponse_JobId *smithy.Schema
-
-var StartDocumentInsightsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StartDocumentInsightsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var StartDocumentInsightsRequest_InputConfiguration *smithy.Schema
-
-var StartDocumentInsightsRequest_OutputConfiguration *smithy.Schema
-
-var StartDocumentInsightsRequest_ProjectArn *smithy.Schema
-
-var StartDocumentInsightsRequest_Blueprints *smithy.Schema
-
-var StartDocumentInsightsRequest_EncryptionConfiguration *smithy.Schema
-
-var StartDocumentInsightsRequest_NotificationConfiguration *smithy.Schema
-
-var StartDocumentInsightsRequest_Tags *smithy.Schema
-
-var StartDocumentInsightsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StartDocumentInsightsResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartDocumentInsightsResponse_JobArn *smithy.Schema
-
-var StartDocumentTextDetectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StartDocumentTextDetectionRequest",
-}, smithy.ShapeTypeStructure, 6)
-var StartDocumentTextDetectionRequest_DocumentLocation *smithy.Schema
-
-var StartDocumentTextDetectionRequest_ClientRequestToken *smithy.Schema
-
-var StartDocumentTextDetectionRequest_JobTag *smithy.Schema
-
-var StartDocumentTextDetectionRequest_NotificationChannel *smithy.Schema
-
-var StartDocumentTextDetectionRequest_OutputConfig *smithy.Schema
-
-var StartDocumentTextDetectionRequest_KMSKeyId *smithy.Schema
-
-var StartDocumentTextDetectionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StartDocumentTextDetectionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartDocumentTextDetectionResponse_JobId *smithy.Schema
-
-var StartExpenseAnalysisRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StartExpenseAnalysisRequest",
-}, smithy.ShapeTypeStructure, 6)
-var StartExpenseAnalysisRequest_DocumentLocation *smithy.Schema
-
-var StartExpenseAnalysisRequest_ClientRequestToken *smithy.Schema
-
-var StartExpenseAnalysisRequest_JobTag *smithy.Schema
-
-var StartExpenseAnalysisRequest_NotificationChannel *smithy.Schema
-
-var StartExpenseAnalysisRequest_OutputConfig *smithy.Schema
-
-var StartExpenseAnalysisRequest_KMSKeyId *smithy.Schema
-
-var StartExpenseAnalysisResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StartExpenseAnalysisResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartExpenseAnalysisResponse_JobId *smithy.Schema
-
-var StartLendingAnalysisRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StartLendingAnalysisRequest",
-}, smithy.ShapeTypeStructure, 6)
-var StartLendingAnalysisRequest_DocumentLocation *smithy.Schema
-
-var StartLendingAnalysisRequest_ClientRequestToken *smithy.Schema
-
-var StartLendingAnalysisRequest_JobTag *smithy.Schema
-
-var StartLendingAnalysisRequest_NotificationChannel *smithy.Schema
-
-var StartLendingAnalysisRequest_OutputConfig *smithy.Schema
-
-var StartLendingAnalysisRequest_KMSKeyId *smithy.Schema
-
-var StartLendingAnalysisResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "StartLendingAnalysisResponse",
-}, smithy.ShapeTypeStructure, 1)
-var StartLendingAnalysisResponse_JobId *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceARN *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceARN *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAdapterRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UpdateAdapterRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateAdapterRequest_AdapterId *smithy.Schema
-
-var UpdateAdapterRequest_Description *smithy.Schema
-
-var UpdateAdapterRequest_AdapterName *smithy.Schema
-
-var UpdateAdapterRequest_AutoUpdate *smithy.Schema
-
-var UpdateAdapterResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UpdateAdapterResponse",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateAdapterResponse_AdapterId *smithy.Schema
-
-var UpdateAdapterResponse_AdapterName *smithy.Schema
-
-var UpdateAdapterResponse_CreationTime *smithy.Schema
-
-var UpdateAdapterResponse_Description *smithy.Schema
-
-var UpdateAdapterResponse_FeatureTypes *smithy.Schema
-
-var UpdateAdapterResponse_AutoUpdate *smithy.Schema
-
-var UpdateBlueprintRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UpdateBlueprintRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateBlueprintRequest_BlueprintArn *smithy.Schema
-
-var UpdateBlueprintRequest_Schema *smithy.Schema
-
-var UpdateBlueprintRequest_EncryptionConfiguration *smithy.Schema
-
-var UpdateBlueprintResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UpdateBlueprintResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateBlueprintResponse_BlueprintArn *smithy.Schema
-
-var UpdateProjectRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UpdateProjectRequest",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateProjectRequest_ProjectArn *smithy.Schema
-
-var UpdateProjectRequest_ProjectDescription *smithy.Schema
-
-var UpdateProjectRequest_ExtractionConfiguration *smithy.Schema
-
-var UpdateProjectRequest_GenerativeConfiguration *smithy.Schema
-
-var UpdateProjectRequest_CustomConfiguration *smithy.Schema
-
-var UpdateProjectRequest_SplitterConfiguration *smithy.Schema
-
-var UpdateProjectRequest_SensitiveDataConfiguration *smithy.Schema
-
-var UpdateProjectRequest_EncryptionConfiguration *smithy.Schema
-
-var UpdateProjectResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.textract",
-	Name:      "UpdateProjectResponse",
-}, smithy.ShapeTypeStructure, 2)
-var UpdateProjectResponse_ProjectArn *smithy.Schema
-
-var UpdateProjectResponse_Status *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _String)
-
-	AccessDeniedException_Code = AccessDeniedException.AddMember("Code", _String)
-
-	_AdapterPages_member = _AdapterPages.AddMember("member", _AdapterPage)
-
-	Adapter_AdapterId = Adapter.AddMember("AdapterId", _AdapterId)
-
-	Adapter_Pages = Adapter.AddMember("Pages", _AdapterPages)
-
-	Adapter_Version = Adapter.AddMember("Version", _AdapterVersion)
-
-	FeatureType_TABLES = FeatureType.AddMember("TABLES", smithyprelude.Unit)
-
-	FeatureType_FORMS = FeatureType.AddMember("FORMS", smithyprelude.Unit)
-
-	FeatureType_QUERIES = FeatureType.AddMember("QUERIES", smithyprelude.Unit)
-
-	FeatureType_SIGNATURES = FeatureType.AddMember("SIGNATURES", smithyprelude.Unit)
-
-	FeatureType_LAYOUT = FeatureType.AddMember("LAYOUT", smithyprelude.Unit)
-
-	_FeatureTypes_member = _FeatureTypes.AddMember("member", FeatureType)
-
-	AdapterOverview_AdapterId = AdapterOverview.AddMember("AdapterId", _AdapterId)
-
-	AdapterOverview_AdapterName = AdapterOverview.AddMember("AdapterName", _AdapterName)
-
-	AdapterOverview_CreationTime = AdapterOverview.AddMember("CreationTime", _DateTime)
-
-	AdapterOverview_FeatureTypes = AdapterOverview.AddMember("FeatureTypes", _FeatureTypes)
-
-	_AdapterList_member = _AdapterList.AddMember("member", AdapterOverview)
-
-	_Adapters_member = _Adapters.AddMember("member", Adapter)
-
-	AdaptersConfig_Adapters = AdaptersConfig.AddMember("Adapters", _Adapters)
-
-	S3Object_Bucket = S3Object.AddMember("Bucket", _S3Bucket)
-
-	S3Object_Name = S3Object.AddMember("Name", _S3ObjectName)
-
-	S3Object_Version = S3Object.AddMember("Version", _S3ObjectVersion)
-
-	AdapterVersionDatasetConfig_ManifestS3Object = AdapterVersionDatasetConfig.AddMember("ManifestS3Object", S3Object)
-
-	EvaluationMetric_F1Score = EvaluationMetric.AddMember("F1Score", _Float)
-
-	EvaluationMetric_Precision = EvaluationMetric.AddMember("Precision", _Float)
-
-	EvaluationMetric_Recall = EvaluationMetric.AddMember("Recall", _Float)
-
-	AdapterVersionEvaluationMetric_Baseline = AdapterVersionEvaluationMetric.AddMember("Baseline", EvaluationMetric)
-
-	AdapterVersionEvaluationMetric_AdapterVersion = AdapterVersionEvaluationMetric.AddMember("AdapterVersion", EvaluationMetric)
-
-	AdapterVersionEvaluationMetric_FeatureType = AdapterVersionEvaluationMetric.AddMember("FeatureType", FeatureType)
-
-	_AdapterVersionEvaluationMetrics_member = _AdapterVersionEvaluationMetrics.AddMember("member", AdapterVersionEvaluationMetric)
-
-	AdapterVersionStatus_ACTIVE = AdapterVersionStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	AdapterVersionStatus_AT_RISK = AdapterVersionStatus.AddMember("AT_RISK", smithyprelude.Unit)
-
-	AdapterVersionStatus_DEPRECATED = AdapterVersionStatus.AddMember("DEPRECATED", smithyprelude.Unit)
-
-	AdapterVersionStatus_CREATION_ERROR = AdapterVersionStatus.AddMember("CREATION_ERROR", smithyprelude.Unit)
-
-	AdapterVersionStatus_CREATION_IN_PROGRESS = AdapterVersionStatus.AddMember("CREATION_IN_PROGRESS", smithyprelude.Unit)
-
-	AdapterVersionOverview_AdapterId = AdapterVersionOverview.AddMember("AdapterId", _AdapterId)
-
-	AdapterVersionOverview_AdapterVersion = AdapterVersionOverview.AddMember("AdapterVersion", _AdapterVersion)
-
-	AdapterVersionOverview_CreationTime = AdapterVersionOverview.AddMember("CreationTime", _DateTime)
-
-	AdapterVersionOverview_FeatureTypes = AdapterVersionOverview.AddMember("FeatureTypes", _FeatureTypes)
-
-	AdapterVersionOverview_Status = AdapterVersionOverview.AddMember("Status", AdapterVersionStatus)
-
-	AdapterVersionOverview_StatusMessage = AdapterVersionOverview.AddMember("StatusMessage", _AdapterVersionStatusMessage)
-
-	_AdapterVersionList_member = _AdapterVersionList.AddMember("member", AdapterVersionOverview)
-
-	ValueType_DATE = ValueType.AddMember("DATE", smithyprelude.Unit)
-
-	NormalizedValue_Value = NormalizedValue.AddMember("Value", _String)
-
-	NormalizedValue_ValueType = NormalizedValue.AddMember("ValueType", ValueType)
-
-	AnalyzeIDDetections_Text = AnalyzeIDDetections.AddMember("Text", _String)
-
-	AnalyzeIDDetections_NormalizedValue = AnalyzeIDDetections.AddMember("NormalizedValue", NormalizedValue)
-
-	AnalyzeIDDetections_Confidence = AnalyzeIDDetections.AddMember("Confidence", _Percent)
-
-	AutoUpdate_ENABLED = AutoUpdate.AddMember("ENABLED", smithyprelude.Unit)
-
-	AutoUpdate_DISABLED = AutoUpdate.AddMember("DISABLED", smithyprelude.Unit)
-
-	BadDocumentException_Message = BadDocumentException.AddMember("Message", _String)
-
-	BadDocumentException_Code = BadDocumentException.AddMember("Code", _String)
-
-	BlockType_KEY_VALUE_SET = BlockType.AddMember("KEY_VALUE_SET", smithyprelude.Unit)
-
-	BlockType_PAGE = BlockType.AddMember("PAGE", smithyprelude.Unit)
-
-	BlockType_LINE = BlockType.AddMember("LINE", smithyprelude.Unit)
-
-	BlockType_WORD = BlockType.AddMember("WORD", smithyprelude.Unit)
-
-	BlockType_TABLE = BlockType.AddMember("TABLE", smithyprelude.Unit)
-
-	BlockType_CELL = BlockType.AddMember("CELL", smithyprelude.Unit)
-
-	BlockType_SELECTION_ELEMENT = BlockType.AddMember("SELECTION_ELEMENT", smithyprelude.Unit)
-
-	BlockType_MERGED_CELL = BlockType.AddMember("MERGED_CELL", smithyprelude.Unit)
-
-	BlockType_TITLE = BlockType.AddMember("TITLE", smithyprelude.Unit)
-
-	BlockType_QUERY = BlockType.AddMember("QUERY", smithyprelude.Unit)
-
-	BlockType_QUERY_RESULT = BlockType.AddMember("QUERY_RESULT", smithyprelude.Unit)
-
-	BlockType_SIGNATURE = BlockType.AddMember("SIGNATURE", smithyprelude.Unit)
-
-	BlockType_TABLE_TITLE = BlockType.AddMember("TABLE_TITLE", smithyprelude.Unit)
-
-	BlockType_TABLE_FOOTER = BlockType.AddMember("TABLE_FOOTER", smithyprelude.Unit)
-
-	BlockType_LAYOUT_TEXT = BlockType.AddMember("LAYOUT_TEXT", smithyprelude.Unit)
-
-	BlockType_LAYOUT_TITLE = BlockType.AddMember("LAYOUT_TITLE", smithyprelude.Unit)
-
-	BlockType_LAYOUT_HEADER = BlockType.AddMember("LAYOUT_HEADER", smithyprelude.Unit)
-
-	BlockType_LAYOUT_FOOTER = BlockType.AddMember("LAYOUT_FOOTER", smithyprelude.Unit)
-
-	BlockType_LAYOUT_SECTION_HEADER = BlockType.AddMember("LAYOUT_SECTION_HEADER", smithyprelude.Unit)
-
-	BlockType_LAYOUT_PAGE_NUMBER = BlockType.AddMember("LAYOUT_PAGE_NUMBER", smithyprelude.Unit)
-
-	BlockType_LAYOUT_LIST = BlockType.AddMember("LAYOUT_LIST", smithyprelude.Unit)
-
-	BlockType_LAYOUT_FIGURE = BlockType.AddMember("LAYOUT_FIGURE", smithyprelude.Unit)
-
-	BlockType_LAYOUT_TABLE = BlockType.AddMember("LAYOUT_TABLE", smithyprelude.Unit)
-
-	BlockType_LAYOUT_KEY_VALUE = BlockType.AddMember("LAYOUT_KEY_VALUE", smithyprelude.Unit)
-
-	TextType_HANDWRITING = TextType.AddMember("HANDWRITING", smithyprelude.Unit)
-
-	TextType_PRINTED = TextType.AddMember("PRINTED", smithyprelude.Unit)
-
-	BoundingBox_Width = BoundingBox.AddMember("Width", _Float)
-
-	BoundingBox_Height = BoundingBox.AddMember("Height", _Float)
-
-	BoundingBox_Left = BoundingBox.AddMember("Left", _Float)
-
-	BoundingBox_Top = BoundingBox.AddMember("Top", _Float)
-
-	Point_X = Point.AddMember("X", _Float)
-
-	Point_Y = Point.AddMember("Y", _Float)
-
-	_Polygon_member = _Polygon.AddMember("member", Point)
-
-	Geometry_BoundingBox = Geometry.AddMember("BoundingBox", BoundingBox)
-
-	Geometry_Polygon = Geometry.AddMember("Polygon", _Polygon)
-
-	Geometry_RotationAngle = Geometry.AddMember("RotationAngle", _Angle)
-
-	RelationshipType_VALUE = RelationshipType.AddMember("VALUE", smithyprelude.Unit)
-
-	RelationshipType_CHILD = RelationshipType.AddMember("CHILD", smithyprelude.Unit)
-
-	RelationshipType_COMPLEX_FEATURES = RelationshipType.AddMember("COMPLEX_FEATURES", smithyprelude.Unit)
-
-	RelationshipType_MERGED_CELL = RelationshipType.AddMember("MERGED_CELL", smithyprelude.Unit)
-
-	RelationshipType_TITLE = RelationshipType.AddMember("TITLE", smithyprelude.Unit)
-
-	RelationshipType_ANSWER = RelationshipType.AddMember("ANSWER", smithyprelude.Unit)
-
-	RelationshipType_TABLE = RelationshipType.AddMember("TABLE", smithyprelude.Unit)
-
-	RelationshipType_TABLE_TITLE = RelationshipType.AddMember("TABLE_TITLE", smithyprelude.Unit)
-
-	RelationshipType_TABLE_FOOTER = RelationshipType.AddMember("TABLE_FOOTER", smithyprelude.Unit)
-
-	_IdList_member = _IdList.AddMember("member", _NonEmptyString)
-
-	Relationship_Type = Relationship.AddMember("Type", RelationshipType)
-
-	Relationship_Ids = Relationship.AddMember("Ids", _IdList)
-
-	_RelationshipList_member = _RelationshipList.AddMember("member", Relationship)
-
-	EntityType_KEY = EntityType.AddMember("KEY", smithyprelude.Unit)
-
-	EntityType_VALUE = EntityType.AddMember("VALUE", smithyprelude.Unit)
-
-	EntityType_COLUMN_HEADER = EntityType.AddMember("COLUMN_HEADER", smithyprelude.Unit)
-
-	EntityType_TABLE_TITLE = EntityType.AddMember("TABLE_TITLE", smithyprelude.Unit)
-
-	EntityType_TABLE_FOOTER = EntityType.AddMember("TABLE_FOOTER", smithyprelude.Unit)
-
-	EntityType_TABLE_SECTION_TITLE = EntityType.AddMember("TABLE_SECTION_TITLE", smithyprelude.Unit)
-
-	EntityType_TABLE_SUMMARY = EntityType.AddMember("TABLE_SUMMARY", smithyprelude.Unit)
-
-	EntityType_STRUCTURED_TABLE = EntityType.AddMember("STRUCTURED_TABLE", smithyprelude.Unit)
-
-	EntityType_SEMI_STRUCTURED_TABLE = EntityType.AddMember("SEMI_STRUCTURED_TABLE", smithyprelude.Unit)
-
-	_EntityTypes_member = _EntityTypes.AddMember("member", EntityType)
-
-	SelectionStatus_SELECTED = SelectionStatus.AddMember("SELECTED", smithyprelude.Unit)
-
-	SelectionStatus_NOT_SELECTED = SelectionStatus.AddMember("NOT_SELECTED", smithyprelude.Unit)
-
-	_QueryPages_member = _QueryPages.AddMember("member", _QueryPage)
-
-	Query_Text = Query.AddMember("Text", _QueryInput)
-
-	Query_Alias = Query.AddMember("Alias", _QueryInput)
-
-	Query_Pages = Query.AddMember("Pages", _QueryPages)
-
-	Block_BlockType = Block.AddMember("BlockType", BlockType)
-
-	Block_Confidence = Block.AddMember("Confidence", _Percent)
-
-	Block_Text = Block.AddMember("Text", _String)
-
-	Block_TextType = Block.AddMember("TextType", TextType)
-
-	Block_RowIndex = Block.AddMember("RowIndex", _UInteger)
-
-	Block_ColumnIndex = Block.AddMember("ColumnIndex", _UInteger)
-
-	Block_RowSpan = Block.AddMember("RowSpan", _UInteger)
-
-	Block_ColumnSpan = Block.AddMember("ColumnSpan", _UInteger)
-
-	Block_Geometry = Block.AddMember("Geometry", Geometry)
-
-	Block_Id = Block.AddMember("Id", _NonEmptyString)
-
-	Block_Relationships = Block.AddMember("Relationships", _RelationshipList)
-
-	Block_EntityTypes = Block.AddMember("EntityTypes", _EntityTypes)
-
-	Block_SelectionStatus = Block.AddMember("SelectionStatus", SelectionStatus)
-
-	Block_Page = Block.AddMember("Page", _UInteger)
-
-	Block_Query = Block.AddMember("Query", Query)
-
-	_BlockList_member = _BlockList.AddMember("member", Block)
-
-	BlueprintFilter_BlueprintArn = BlueprintFilter.AddMember("BlueprintArn", _BlueprintArn)
-
-	BlueprintFilter_BlueprintVersion = BlueprintFilter.AddMember("BlueprintVersion", _BlueprintVersion)
-
-	BlueprintItem_BlueprintArn = BlueprintItem.AddMember("BlueprintArn", _BlueprintArn)
-
-	BlueprintItem_BlueprintVersion = BlueprintItem.AddMember("BlueprintVersion", _BlueprintVersion)
-
-	_BlueprintItems_member = _BlueprintItems.AddMember("member", BlueprintItem)
-
-	ResourceOwner_ACCOUNT = ResourceOwner.AddMember("ACCOUNT", smithyprelude.Unit)
-
-	ResourceOwner_SERVICE = ResourceOwner.AddMember("SERVICE", smithyprelude.Unit)
-
-	BlueprintSummary_BlueprintArn = BlueprintSummary.AddMember("BlueprintArn", _BlueprintArn)
-
-	BlueprintSummary_BlueprintName = BlueprintSummary.AddMember("BlueprintName", _BlueprintName)
-
-	BlueprintSummary_BlueprintVersion = BlueprintSummary.AddMember("BlueprintVersion", _BlueprintVersion)
-
-	BlueprintSummary_ResourceOwner = BlueprintSummary.AddMember("ResourceOwner", ResourceOwner)
-
-	BlueprintSummary_CreationTime = BlueprintSummary.AddMember("CreationTime", _DateTime)
-
-	BlueprintSummary_LastModifiedTime = BlueprintSummary.AddMember("LastModifiedTime", _DateTime)
-
-	_BlueprintSummaryList_member = _BlueprintSummaryList.AddMember("member", BlueprintSummary)
-
-	State_ENABLED = State.AddMember("ENABLED", smithyprelude.Unit)
-
-	State_DISABLED = State.AddMember("DISABLED", smithyprelude.Unit)
-
-	BoundingBoxConfiguration_State = BoundingBoxConfiguration.AddMember("State", State)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _String)
-
-	ConflictException_Code = ConflictException.AddMember("Code", _String)
-
-	ContentClassifier_FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION = ContentClassifier.AddMember("FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION", smithyprelude.Unit)
-
-	ContentClassifier_FREE_OF_ADULT_CONTENT = ContentClassifier.AddMember("FREE_OF_ADULT_CONTENT", smithyprelude.Unit)
-
-	_ContentClassifiers_member = _ContentClassifiers.AddMember("member", ContentClassifier)
-
-	_FallbackBlueprintItems_member = _FallbackBlueprintItems.AddMember("member", BlueprintItem)
-
-	CustomConfiguration_Blueprints = CustomConfiguration.AddMember("Blueprints", _BlueprintItems)
-
-	CustomConfiguration_FallbackBlueprints = CustomConfiguration.AddMember("FallbackBlueprints", _FallbackBlueprintItems)
-
-	DetectedSignature_Page = DetectedSignature.AddMember("Page", _UInteger)
-
-	_DetectedSignatureList_member = _DetectedSignatureList.AddMember("member", DetectedSignature)
-
-	Document_Bytes = Document.AddMember("Bytes", _ImageBlob)
-
-	Document_S3Object = Document.AddMember("S3Object", S3Object)
-
-	_PageList_member = _PageList.AddMember("member", _UInteger)
-
-	SplitDocument_Index = SplitDocument.AddMember("Index", _UInteger)
-
-	SplitDocument_Pages = SplitDocument.AddMember("Pages", _PageList)
-
-	_SplitDocumentList_member = _SplitDocumentList.AddMember("member", SplitDocument)
-
-	UndetectedSignature_Page = UndetectedSignature.AddMember("Page", _UInteger)
-
-	_UndetectedSignatureList_member = _UndetectedSignatureList.AddMember("member", UndetectedSignature)
-
-	DocumentGroup_Type = DocumentGroup.AddMember("Type", _NonEmptyString)
-
-	DocumentGroup_SplitDocuments = DocumentGroup.AddMember("SplitDocuments", _SplitDocumentList)
-
-	DocumentGroup_DetectedSignatures = DocumentGroup.AddMember("DetectedSignatures", _DetectedSignatureList)
-
-	DocumentGroup_UndetectedSignatures = DocumentGroup.AddMember("UndetectedSignatures", _UndetectedSignatureList)
-
-	_DocumentGroupList_member = _DocumentGroupList.AddMember("member", DocumentGroup)
-
-	DocumentLocation_S3Object = DocumentLocation.AddMember("S3Object", S3Object)
-
-	DocumentMetadata_Pages = DocumentMetadata.AddMember("Pages", _UInteger)
-
-	_DocumentPages_member = _DocumentPages.AddMember("member", Document)
-
-	DocumentTooLargeException_Message = DocumentTooLargeException.AddMember("Message", _String)
-
-	DocumentTooLargeException_Code = DocumentTooLargeException.AddMember("Code", _String)
-
-	_KmsEncryptionContext_key = _KmsEncryptionContext.AddMember("key", _EncryptionContextKey)
-
-	_KmsEncryptionContext_value = _KmsEncryptionContext.AddMember("value", _EncryptionContextValue)
-
-	EncryptionConfiguration_KmsKeyId = EncryptionConfiguration.AddMember("KmsKeyId", _EncryptionKmsKeyId)
-
-	EncryptionConfiguration_KmsEncryptionContext = EncryptionConfiguration.AddMember("KmsEncryptionContext", _KmsEncryptionContext)
-
-	EventBridgeConfiguration_State = EventBridgeConfiguration.AddMember("State", State)
-
-	ExpenseCurrency_Code = ExpenseCurrency.AddMember("Code", _String)
-
-	ExpenseCurrency_Confidence = ExpenseCurrency.AddMember("Confidence", _Percent)
-
-	ExpenseDetection_Text = ExpenseDetection.AddMember("Text", _String)
-
-	ExpenseDetection_Geometry = ExpenseDetection.AddMember("Geometry", Geometry)
-
-	ExpenseDetection_Confidence = ExpenseDetection.AddMember("Confidence", _Percent)
-
-	ExpenseType_Text = ExpenseType.AddMember("Text", _String)
-
-	ExpenseType_Confidence = ExpenseType.AddMember("Confidence", _Percent)
-
-	_StringList_member = _StringList.AddMember("member", _String)
-
-	ExpenseGroupProperty_Types = ExpenseGroupProperty.AddMember("Types", _StringList)
-
-	ExpenseGroupProperty_Id = ExpenseGroupProperty.AddMember("Id", _String)
-
-	_ExpenseGroupPropertyList_member = _ExpenseGroupPropertyList.AddMember("member", ExpenseGroupProperty)
-
-	ExpenseField_Type = ExpenseField.AddMember("Type", ExpenseType)
-
-	ExpenseField_LabelDetection = ExpenseField.AddMember("LabelDetection", ExpenseDetection)
-
-	ExpenseField_ValueDetection = ExpenseField.AddMember("ValueDetection", ExpenseDetection)
-
-	ExpenseField_PageNumber = ExpenseField.AddMember("PageNumber", _UInteger)
-
-	ExpenseField_Currency = ExpenseField.AddMember("Currency", ExpenseCurrency)
-
-	ExpenseField_GroupProperties = ExpenseField.AddMember("GroupProperties", _ExpenseGroupPropertyList)
-
-	_ExpenseFieldList_member = _ExpenseFieldList.AddMember("member", ExpenseField)
-
-	LineItemFields_LineItemExpenseFields = LineItemFields.AddMember("LineItemExpenseFields", _ExpenseFieldList)
-
-	_LineItemList_member = _LineItemList.AddMember("member", LineItemFields)
-
-	LineItemGroup_LineItemGroupIndex = LineItemGroup.AddMember("LineItemGroupIndex", _UInteger)
-
-	LineItemGroup_LineItems = LineItemGroup.AddMember("LineItems", _LineItemList)
-
-	_LineItemGroupList_member = _LineItemGroupList.AddMember("member", LineItemGroup)
-
-	ExpenseDocument_ExpenseIndex = ExpenseDocument.AddMember("ExpenseIndex", _UInteger)
-
-	ExpenseDocument_SummaryFields = ExpenseDocument.AddMember("SummaryFields", _ExpenseFieldList)
-
-	ExpenseDocument_LineItemGroups = ExpenseDocument.AddMember("LineItemGroups", _LineItemGroupList)
-
-	ExpenseDocument_Blocks = ExpenseDocument.AddMember("Blocks", _BlockList)
-
-	_ExpenseDocumentList_member = _ExpenseDocumentList.AddMember("member", ExpenseDocument)
-
-	LendingDetection_Text = LendingDetection.AddMember("Text", _String)
-
-	LendingDetection_SelectionStatus = LendingDetection.AddMember("SelectionStatus", SelectionStatus)
-
-	LendingDetection_Geometry = LendingDetection.AddMember("Geometry", Geometry)
-
-	LendingDetection_Confidence = LendingDetection.AddMember("Confidence", _Percent)
-
-	_LendingDetectionList_member = _LendingDetectionList.AddMember("member", LendingDetection)
-
-	LendingField_Type = LendingField.AddMember("Type", _String)
-
-	LendingField_KeyDetection = LendingField.AddMember("KeyDetection", LendingDetection)
-
-	LendingField_ValueDetections = LendingField.AddMember("ValueDetections", _LendingDetectionList)
-
-	_LendingFieldList_member = _LendingFieldList.AddMember("member", LendingField)
-
-	SignatureDetection_Confidence = SignatureDetection.AddMember("Confidence", _Percent)
-
-	SignatureDetection_Geometry = SignatureDetection.AddMember("Geometry", Geometry)
-
-	_SignatureDetectionList_member = _SignatureDetectionList.AddMember("member", SignatureDetection)
-
-	LendingDocument_LendingFields = LendingDocument.AddMember("LendingFields", _LendingFieldList)
-
-	LendingDocument_SignatureDetections = LendingDocument.AddMember("SignatureDetections", _SignatureDetectionList)
-
-	IdentityDocumentField_Type = IdentityDocumentField.AddMember("Type", AnalyzeIDDetections)
-
-	IdentityDocumentField_ValueDetection = IdentityDocumentField.AddMember("ValueDetection", AnalyzeIDDetections)
-
-	_IdentityDocumentFieldList_member = _IdentityDocumentFieldList.AddMember("member", IdentityDocumentField)
-
-	IdentityDocument_DocumentIndex = IdentityDocument.AddMember("DocumentIndex", _UInteger)
-
-	IdentityDocument_IdentityDocumentFields = IdentityDocument.AddMember("IdentityDocumentFields", _IdentityDocumentFieldList)
-
-	IdentityDocument_Blocks = IdentityDocument.AddMember("Blocks", _BlockList)
-
-	Extraction_LendingDocument = Extraction.AddMember("LendingDocument", LendingDocument)
-
-	Extraction_ExpenseDocument = Extraction.AddMember("ExpenseDocument", ExpenseDocument)
-
-	Extraction_IdentityDocument = Extraction.AddMember("IdentityDocument", IdentityDocument)
-
-	ExtractionGranularityType_DOCUMENT = ExtractionGranularityType.AddMember("DOCUMENT", smithyprelude.Unit)
-
-	ExtractionGranularityType_PAGE = ExtractionGranularityType.AddMember("PAGE", smithyprelude.Unit)
-
-	ExtractionGranularityType_ELEMENT = ExtractionGranularityType.AddMember("ELEMENT", smithyprelude.Unit)
-
-	ExtractionGranularityType_WORD = ExtractionGranularityType.AddMember("WORD", smithyprelude.Unit)
-
-	ExtractionGranularityType_LINE = ExtractionGranularityType.AddMember("LINE", smithyprelude.Unit)
-
-	_ExtractionGranularityTypes_member = _ExtractionGranularityTypes.AddMember("member", ExtractionGranularityType)
-
-	ExtractionGranularity_Types = ExtractionGranularity.AddMember("Types", _ExtractionGranularityTypes)
-
-	OutputAdditionalFileFormat_State = OutputAdditionalFileFormat.AddMember("State", State)
-
-	OutputTextFormatType_PLAIN_TEXT = OutputTextFormatType.AddMember("PLAIN_TEXT", smithyprelude.Unit)
-
-	OutputTextFormatType_MARKDOWN = OutputTextFormatType.AddMember("MARKDOWN", smithyprelude.Unit)
-
-	OutputTextFormatType_HTML = OutputTextFormatType.AddMember("HTML", smithyprelude.Unit)
-
-	OutputTextFormatType_CSV = OutputTextFormatType.AddMember("CSV", smithyprelude.Unit)
-
-	_OutputTextFormatTypes_member = _OutputTextFormatTypes.AddMember("member", OutputTextFormatType)
-
-	OutputTextFormat_Types = OutputTextFormat.AddMember("Types", _OutputTextFormatTypes)
-
-	OutputFormat_AdditionalFileFormat = OutputFormat.AddMember("AdditionalFileFormat", OutputAdditionalFileFormat)
-
-	OutputFormat_TextFormat = OutputFormat.AddMember("TextFormat", OutputTextFormat)
-
-	ExtractionConfiguration_BoundingBox = ExtractionConfiguration.AddMember("BoundingBox", BoundingBoxConfiguration)
-
-	ExtractionConfiguration_Granularity = ExtractionConfiguration.AddMember("Granularity", ExtractionGranularity)
-
-	ExtractionConfiguration_OutputFormat = ExtractionConfiguration.AddMember("OutputFormat", OutputFormat)
-
-	_ExtractionList_member = _ExtractionList.AddMember("member", Extraction)
-
-	FigureCaptionConfiguration_State = FigureCaptionConfiguration.AddMember("State", State)
-
-	SummarizationConfiguration_State = SummarizationConfiguration.AddMember("State", State)
-
-	GenerativeConfiguration_Summarization = GenerativeConfiguration.AddMember("Summarization", SummarizationConfiguration)
-
-	GenerativeConfiguration_FigureCaption = GenerativeConfiguration.AddMember("FigureCaption", FigureCaptionConfiguration)
-
-	_HumanLoopActivationReasons_member = _HumanLoopActivationReasons.AddMember("member", _HumanLoopActivationReason)
-
-	HumanLoopActivationOutput_HumanLoopArn = HumanLoopActivationOutput.AddMember("HumanLoopArn", _HumanLoopArn)
-
-	HumanLoopActivationOutput_HumanLoopActivationReasons = HumanLoopActivationOutput.AddMember("HumanLoopActivationReasons", _HumanLoopActivationReasons)
-
-	HumanLoopActivationOutput_HumanLoopActivationConditionsEvaluationResults = HumanLoopActivationOutput.AddMember("HumanLoopActivationConditionsEvaluationResults", _SynthesizedJsonHumanLoopActivationConditionsEvaluationResults)
-
-	HumanLoopDataAttributes_ContentClassifiers = HumanLoopDataAttributes.AddMember("ContentClassifiers", _ContentClassifiers)
-
-	HumanLoopConfig_HumanLoopName = HumanLoopConfig.AddMember("HumanLoopName", _HumanLoopName)
-
-	HumanLoopConfig_FlowDefinitionArn = HumanLoopConfig.AddMember("FlowDefinitionArn", _FlowDefinitionArn)
-
-	HumanLoopConfig_DataAttributes = HumanLoopConfig.AddMember("DataAttributes", HumanLoopDataAttributes)
-
-	HumanLoopQuotaExceededException_ResourceType = HumanLoopQuotaExceededException.AddMember("ResourceType", _String)
-
-	HumanLoopQuotaExceededException_QuotaCode = HumanLoopQuotaExceededException.AddMember("QuotaCode", _String)
-
-	HumanLoopQuotaExceededException_ServiceCode = HumanLoopQuotaExceededException.AddMember("ServiceCode", _String)
-
-	HumanLoopQuotaExceededException_Message = HumanLoopQuotaExceededException.AddMember("Message", _String)
-
-	HumanLoopQuotaExceededException_Code = HumanLoopQuotaExceededException.AddMember("Code", _String)
-
-	IdempotentParameterMismatchException_Message = IdempotentParameterMismatchException.AddMember("Message", _String)
-
-	IdempotentParameterMismatchException_Code = IdempotentParameterMismatchException.AddMember("Code", _String)
-
-	_IdentityDocumentList_member = _IdentityDocumentList.AddMember("member", IdentityDocument)
-
-	InputConfiguration_S3Uri = InputConfiguration.AddMember("S3Uri", _S3Uri)
-
-	InternalServerError_Message = InternalServerError.AddMember("Message", _String)
-
-	InternalServerError_Code = InternalServerError.AddMember("Code", _String)
-
-	InvalidJobIdException_Message = InvalidJobIdException.AddMember("Message", _String)
-
-	InvalidJobIdException_Code = InvalidJobIdException.AddMember("Code", _String)
-
-	InvalidKMSKeyException_Message = InvalidKMSKeyException.AddMember("Message", _String)
-
-	InvalidKMSKeyException_Code = InvalidKMSKeyException.AddMember("Code", _String)
-
-	InvalidParameterException_Message = InvalidParameterException.AddMember("Message", _String)
-
-	InvalidParameterException_Code = InvalidParameterException.AddMember("Code", _String)
-
-	InvalidS3ObjectException_Message = InvalidS3ObjectException.AddMember("Message", _String)
-
-	InvalidS3ObjectException_Code = InvalidS3ObjectException.AddMember("Code", _String)
-
-	JobStatus_IN_PROGRESS = JobStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	JobStatus_SUCCEEDED = JobStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	JobStatus_FAILED = JobStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	JobStatus_PARTIAL_SUCCESS = JobStatus.AddMember("PARTIAL_SUCCESS", smithyprelude.Unit)
-
-	Prediction_Value = Prediction.AddMember("Value", _NonEmptyString)
-
-	Prediction_Confidence = Prediction.AddMember("Confidence", _Percent)
-
-	_PredictionList_member = _PredictionList.AddMember("member", Prediction)
-
-	PageClassification_PageType = PageClassification.AddMember("PageType", _PredictionList)
-
-	PageClassification_PageNumber = PageClassification.AddMember("PageNumber", _PredictionList)
-
-	LendingResult_Page = LendingResult.AddMember("Page", _UInteger)
-
-	LendingResult_PageClassification = LendingResult.AddMember("PageClassification", PageClassification)
-
-	LendingResult_Extractions = LendingResult.AddMember("Extractions", _ExtractionList)
-
-	_LendingResultList_member = _LendingResultList.AddMember("member", LendingResult)
-
-	_UndetectedDocumentTypeList_member = _UndetectedDocumentTypeList.AddMember("member", _NonEmptyString)
-
-	LendingSummary_DocumentGroups = LendingSummary.AddMember("DocumentGroups", _DocumentGroupList)
-
-	LendingSummary_UndetectedDocumentTypes = LendingSummary.AddMember("UndetectedDocumentTypes", _UndetectedDocumentTypeList)
-
-	LimitExceededException_Message = LimitExceededException.AddMember("Message", _String)
-
-	LimitExceededException_Code = LimitExceededException.AddMember("Code", _String)
-
-	NotificationChannel_SNSTopicArn = NotificationChannel.AddMember("SNSTopicArn", _SNSTopicArn)
-
-	NotificationChannel_RoleArn = NotificationChannel.AddMember("RoleArn", _RoleArn)
-
-	NotificationConfiguration_EventBridgeConfiguration = NotificationConfiguration.AddMember("EventBridgeConfiguration", EventBridgeConfiguration)
-
-	OutputConfig_S3Bucket = OutputConfig.AddMember("S3Bucket", _S3Bucket)
-
-	OutputConfig_S3Prefix = OutputConfig.AddMember("S3Prefix", _S3ObjectName)
-
-	OutputConfiguration_S3Uri = OutputConfiguration.AddMember("S3Uri", _S3Uri)
-
-	_Pages_member = _Pages.AddMember("member", _UInteger)
-
-	PIIEntityType_ALL = PIIEntityType.AddMember("ALL", smithyprelude.Unit)
-
-	PIIEntityType_ADDRESS = PIIEntityType.AddMember("ADDRESS", smithyprelude.Unit)
-
-	PIIEntityType_AGE = PIIEntityType.AddMember("AGE", smithyprelude.Unit)
-
-	PIIEntityType_NAME = PIIEntityType.AddMember("NAME", smithyprelude.Unit)
-
-	PIIEntityType_EMAIL = PIIEntityType.AddMember("EMAIL", smithyprelude.Unit)
-
-	PIIEntityType_PHONE = PIIEntityType.AddMember("PHONE", smithyprelude.Unit)
-
-	PIIEntityType_USERNAME = PIIEntityType.AddMember("USERNAME", smithyprelude.Unit)
-
-	PIIEntityType_PASSWORD = PIIEntityType.AddMember("PASSWORD", smithyprelude.Unit)
-
-	PIIEntityType_DRIVER_ID = PIIEntityType.AddMember("DRIVER_ID", smithyprelude.Unit)
-
-	PIIEntityType_LICENSE_PLATE = PIIEntityType.AddMember("LICENSE_PLATE", smithyprelude.Unit)
-
-	PIIEntityType_VEHICLE_IDENTIFICATION_NUMBER = PIIEntityType.AddMember("VEHICLE_IDENTIFICATION_NUMBER", smithyprelude.Unit)
-
-	PIIEntityType_CREDIT_DEBIT_CARD_CVV = PIIEntityType.AddMember("CREDIT_DEBIT_CARD_CVV", smithyprelude.Unit)
-
-	PIIEntityType_CREDIT_DEBIT_CARD_EXPIRY = PIIEntityType.AddMember("CREDIT_DEBIT_CARD_EXPIRY", smithyprelude.Unit)
-
-	PIIEntityType_CREDIT_DEBIT_CARD_NUMBER = PIIEntityType.AddMember("CREDIT_DEBIT_CARD_NUMBER", smithyprelude.Unit)
-
-	PIIEntityType_PIN = PIIEntityType.AddMember("PIN", smithyprelude.Unit)
-
-	PIIEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER = PIIEntityType.AddMember("INTERNATIONAL_BANK_ACCOUNT_NUMBER", smithyprelude.Unit)
-
-	PIIEntityType_SWIFT_CODE = PIIEntityType.AddMember("SWIFT_CODE", smithyprelude.Unit)
-
-	PIIEntityType_IP_ADDRESS = PIIEntityType.AddMember("IP_ADDRESS", smithyprelude.Unit)
-
-	PIIEntityType_MAC_ADDRESS = PIIEntityType.AddMember("MAC_ADDRESS", smithyprelude.Unit)
-
-	PIIEntityType_URL = PIIEntityType.AddMember("URL", smithyprelude.Unit)
-
-	PIIEntityType_AWS_ACCESS_KEY = PIIEntityType.AddMember("AWS_ACCESS_KEY", smithyprelude.Unit)
-
-	PIIEntityType_AWS_SECRET_KEY = PIIEntityType.AddMember("AWS_SECRET_KEY", smithyprelude.Unit)
-
-	PIIEntityType_US_BANK_ACCOUNT_NUMBER = PIIEntityType.AddMember("US_BANK_ACCOUNT_NUMBER", smithyprelude.Unit)
-
-	PIIEntityType_US_BANK_ROUTING_NUMBER = PIIEntityType.AddMember("US_BANK_ROUTING_NUMBER", smithyprelude.Unit)
-
-	PIIEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER = PIIEntityType.AddMember("US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER", smithyprelude.Unit)
-
-	PIIEntityType_US_PASSPORT_NUMBER = PIIEntityType.AddMember("US_PASSPORT_NUMBER", smithyprelude.Unit)
-
-	PIIEntityType_US_SOCIAL_SECURITY_NUMBER = PIIEntityType.AddMember("US_SOCIAL_SECURITY_NUMBER", smithyprelude.Unit)
-
-	PIIEntityType_CA_HEALTH_NUMBER = PIIEntityType.AddMember("CA_HEALTH_NUMBER", smithyprelude.Unit)
-
-	PIIEntityType_CA_SOCIAL_INSURANCE_NUMBER = PIIEntityType.AddMember("CA_SOCIAL_INSURANCE_NUMBER", smithyprelude.Unit)
-
-	PIIEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER = PIIEntityType.AddMember("UK_NATIONAL_HEALTH_SERVICE_NUMBER", smithyprelude.Unit)
-
-	PIIEntityType_UK_NATIONAL_INSURANCE_NUMBER = PIIEntityType.AddMember("UK_NATIONAL_INSURANCE_NUMBER", smithyprelude.Unit)
-
-	PIIEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER = PIIEntityType.AddMember("UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER", smithyprelude.Unit)
-
-	_PIIEntityTypes_member = _PIIEntityTypes.AddMember("member", PIIEntityType)
-
-	PIIRedactionMaskMode_PII = PIIRedactionMaskMode.AddMember("PII", smithyprelude.Unit)
-
-	PIIRedactionMaskMode_ENTITY_TYPE = PIIRedactionMaskMode.AddMember("ENTITY_TYPE", smithyprelude.Unit)
-
-	PIIEntitiesConfiguration_PiiEntityTypes = PIIEntitiesConfiguration.AddMember("PiiEntityTypes", _PIIEntityTypes)
-
-	PIIEntitiesConfiguration_RedactionMaskMode = PIIEntitiesConfiguration.AddMember("RedactionMaskMode", PIIRedactionMaskMode)
-
-	ProjectFilter_ProjectArn = ProjectFilter.AddMember("ProjectArn", _ProjectArn)
-
-	ProjectStatus_COMPLETED = ProjectStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ProjectStatus_FAILED = ProjectStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ProjectSummary_ProjectArn = ProjectSummary.AddMember("ProjectArn", _ProjectArn)
-
-	ProjectSummary_ProjectName = ProjectSummary.AddMember("ProjectName", _ProjectName)
-
-	ProjectSummary_CreationTime = ProjectSummary.AddMember("CreationTime", _DateTime)
-
-	ProjectSummary_LastModifiedTime = ProjectSummary.AddMember("LastModifiedTime", _DateTime)
-
-	_ProjectSummaryList_member = _ProjectSummaryList.AddMember("member", ProjectSummary)
-
-	ProvisionedThroughputExceededException_Message = ProvisionedThroughputExceededException.AddMember("Message", _String)
-
-	ProvisionedThroughputExceededException_Code = ProvisionedThroughputExceededException.AddMember("Code", _String)
-
-	_Queries_member = _Queries.AddMember("member", Query)
-
-	QueriesConfig_Queries = QueriesConfig.AddMember("Queries", _Queries)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _String)
-
-	ResourceNotFoundException_Code = ResourceNotFoundException.AddMember("Code", _String)
-
-	SensitiveDataDetectionMode_DETECTION = SensitiveDataDetectionMode.AddMember("DETECTION", smithyprelude.Unit)
-
-	SensitiveDataDetectionMode_DETECTION_AND_REDACTION = SensitiveDataDetectionMode.AddMember("DETECTION_AND_REDACTION", smithyprelude.Unit)
-
-	SensitiveDataDetectionMode_DISABLED = SensitiveDataDetectionMode.AddMember("DISABLED", smithyprelude.Unit)
-
-	SensitiveDataConfiguration_DetectionMode = SensitiveDataConfiguration.AddMember("DetectionMode", SensitiveDataDetectionMode)
-
-	SensitiveDataConfiguration_PiiEntitiesConfiguration = SensitiveDataConfiguration.AddMember("PiiEntitiesConfiguration", PIIEntitiesConfiguration)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _String)
-
-	ServiceQuotaExceededException_Code = ServiceQuotaExceededException.AddMember("Code", _String)
-
-	SplitterConfiguration_State = SplitterConfiguration.AddMember("State", State)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _String)
-
-	ThrottlingException_Code = ThrottlingException.AddMember("Code", _String)
-
-	UnsupportedDocumentException_Message = UnsupportedDocumentException.AddMember("Message", _String)
-
-	UnsupportedDocumentException_Code = UnsupportedDocumentException.AddMember("Code", _String)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _String)
-
-	ValidationException_Code = ValidationException.AddMember("Code", _String)
-
-	Warning_ErrorCode = Warning.AddMember("ErrorCode", _ErrorCode)
-
-	Warning_Pages = Warning.AddMember("Pages", _Pages)
-
-	_Warnings_member = _Warnings.AddMember("member", Warning)
-
-	AnalyzeDocumentRequest_Document = AnalyzeDocumentRequest.AddMember("Document", Document)
-
-	AnalyzeDocumentRequest_FeatureTypes = AnalyzeDocumentRequest.AddMember("FeatureTypes", _FeatureTypes)
-
-	AnalyzeDocumentRequest_HumanLoopConfig = AnalyzeDocumentRequest.AddMember("HumanLoopConfig", HumanLoopConfig)
-
-	AnalyzeDocumentRequest_QueriesConfig = AnalyzeDocumentRequest.AddMember("QueriesConfig", QueriesConfig)
-
-	AnalyzeDocumentRequest_AdaptersConfig = AnalyzeDocumentRequest.AddMember("AdaptersConfig", AdaptersConfig)
-
-	AnalyzeDocumentResponse_DocumentMetadata = AnalyzeDocumentResponse.AddMember("DocumentMetadata", DocumentMetadata)
-
-	AnalyzeDocumentResponse_Blocks = AnalyzeDocumentResponse.AddMember("Blocks", _BlockList)
-
-	AnalyzeDocumentResponse_HumanLoopActivationOutput = AnalyzeDocumentResponse.AddMember("HumanLoopActivationOutput", HumanLoopActivationOutput)
-
-	AnalyzeDocumentResponse_AnalyzeDocumentModelVersion = AnalyzeDocumentResponse.AddMember("AnalyzeDocumentModelVersion", _String)
-
-	AnalyzeExpenseRequest_Document = AnalyzeExpenseRequest.AddMember("Document", Document)
-
-	AnalyzeExpenseResponse_DocumentMetadata = AnalyzeExpenseResponse.AddMember("DocumentMetadata", DocumentMetadata)
-
-	AnalyzeExpenseResponse_ExpenseDocuments = AnalyzeExpenseResponse.AddMember("ExpenseDocuments", _ExpenseDocumentList)
-
-	AnalyzeIDRequest_DocumentPages = AnalyzeIDRequest.AddMember("DocumentPages", _DocumentPages)
-
-	AnalyzeIDResponse_IdentityDocuments = AnalyzeIDResponse.AddMember("IdentityDocuments", _IdentityDocumentList)
-
-	AnalyzeIDResponse_DocumentMetadata = AnalyzeIDResponse.AddMember("DocumentMetadata", DocumentMetadata)
-
-	AnalyzeIDResponse_AnalyzeIDModelVersion = AnalyzeIDResponse.AddMember("AnalyzeIDModelVersion", _String)
-
-	CreateAdapterRequest_AdapterName = CreateAdapterRequest.AddMember("AdapterName", _AdapterName)
-
-	CreateAdapterRequest_ClientRequestToken = CreateAdapterRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateAdapterRequest_Description = CreateAdapterRequest.AddMember("Description", _AdapterDescription)
-
-	CreateAdapterRequest_FeatureTypes = CreateAdapterRequest.AddMember("FeatureTypes", _FeatureTypes)
-
-	CreateAdapterRequest_AutoUpdate = CreateAdapterRequest.AddMember("AutoUpdate", AutoUpdate)
-
-	CreateAdapterRequest_Tags = CreateAdapterRequest.AddMember("Tags", _TagMap)
-
-	CreateAdapterResponse_AdapterId = CreateAdapterResponse.AddMember("AdapterId", _AdapterId)
-
-	CreateAdapterVersionRequest_AdapterId = CreateAdapterVersionRequest.AddMember("AdapterId", _AdapterId)
-
-	CreateAdapterVersionRequest_ClientRequestToken = CreateAdapterVersionRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateAdapterVersionRequest_DatasetConfig = CreateAdapterVersionRequest.AddMember("DatasetConfig", AdapterVersionDatasetConfig)
-
-	CreateAdapterVersionRequest_KMSKeyId = CreateAdapterVersionRequest.AddMember("KMSKeyId", _KMSKeyId)
-
-	CreateAdapterVersionRequest_OutputConfig = CreateAdapterVersionRequest.AddMember("OutputConfig", OutputConfig)
-
-	CreateAdapterVersionRequest_Tags = CreateAdapterVersionRequest.AddMember("Tags", _TagMap)
-
-	CreateAdapterVersionResponse_AdapterId = CreateAdapterVersionResponse.AddMember("AdapterId", _AdapterId)
-
-	CreateAdapterVersionResponse_AdapterVersion = CreateAdapterVersionResponse.AddMember("AdapterVersion", _AdapterVersion)
-
-	CreateBlueprintRequest_ClientRequestToken = CreateBlueprintRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateBlueprintRequest_BlueprintName = CreateBlueprintRequest.AddMember("BlueprintName", _BlueprintName)
-
-	CreateBlueprintRequest_Schema = CreateBlueprintRequest.AddMember("Schema", _BlueprintSchema)
-
-	CreateBlueprintRequest_EncryptionConfiguration = CreateBlueprintRequest.AddMember("EncryptionConfiguration", EncryptionConfiguration)
-
-	CreateBlueprintRequest_Tags = CreateBlueprintRequest.AddMember("Tags", _TagMap)
-
-	CreateBlueprintResponse_BlueprintArn = CreateBlueprintResponse.AddMember("BlueprintArn", _BlueprintArn)
-
-	CreateBlueprintVersionRequest_BlueprintArn = CreateBlueprintVersionRequest.AddMember("BlueprintArn", _BlueprintArn)
-
-	CreateBlueprintVersionRequest_ClientRequestToken = CreateBlueprintVersionRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateBlueprintVersionResponse_BlueprintArn = CreateBlueprintVersionResponse.AddMember("BlueprintArn", _BlueprintArn)
-
-	CreateBlueprintVersionResponse_BlueprintVersion = CreateBlueprintVersionResponse.AddMember("BlueprintVersion", _BlueprintVersion)
-
-	CreateProjectRequest_ClientRequestToken = CreateProjectRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	CreateProjectRequest_ProjectName = CreateProjectRequest.AddMember("ProjectName", _ProjectName)
-
-	CreateProjectRequest_ProjectDescription = CreateProjectRequest.AddMember("ProjectDescription", _ProjectDescription)
-
-	CreateProjectRequest_ExtractionConfiguration = CreateProjectRequest.AddMember("ExtractionConfiguration", ExtractionConfiguration)
-
-	CreateProjectRequest_GenerativeConfiguration = CreateProjectRequest.AddMember("GenerativeConfiguration", GenerativeConfiguration)
-
-	CreateProjectRequest_CustomConfiguration = CreateProjectRequest.AddMember("CustomConfiguration", CustomConfiguration)
-
-	CreateProjectRequest_SplitterConfiguration = CreateProjectRequest.AddMember("SplitterConfiguration", SplitterConfiguration)
-
-	CreateProjectRequest_SensitiveDataConfiguration = CreateProjectRequest.AddMember("SensitiveDataConfiguration", SensitiveDataConfiguration)
-
-	CreateProjectRequest_EncryptionConfiguration = CreateProjectRequest.AddMember("EncryptionConfiguration", EncryptionConfiguration)
-
-	CreateProjectRequest_Tags = CreateProjectRequest.AddMember("Tags", _TagMap)
-
-	CreateProjectResponse_ProjectArn = CreateProjectResponse.AddMember("ProjectArn", _ProjectArn)
-
-	CreateProjectResponse_Status = CreateProjectResponse.AddMember("Status", ProjectStatus)
-
-	DeleteAdapterRequest_AdapterId = DeleteAdapterRequest.AddMember("AdapterId", _AdapterId)
-
-	DeleteAdapterVersionRequest_AdapterId = DeleteAdapterVersionRequest.AddMember("AdapterId", _AdapterId)
-
-	DeleteAdapterVersionRequest_AdapterVersion = DeleteAdapterVersionRequest.AddMember("AdapterVersion", _AdapterVersion)
-
-	DeleteBlueprintRequest_BlueprintArn = DeleteBlueprintRequest.AddMember("BlueprintArn", _BlueprintArn)
-
-	DeleteBlueprintRequest_BlueprintVersion = DeleteBlueprintRequest.AddMember("BlueprintVersion", _BlueprintVersion)
-
-	DeleteProjectRequest_ProjectArn = DeleteProjectRequest.AddMember("ProjectArn", _ProjectArn)
-
-	DetectDocumentTextRequest_Document = DetectDocumentTextRequest.AddMember("Document", Document)
-
-	DetectDocumentTextResponse_DocumentMetadata = DetectDocumentTextResponse.AddMember("DocumentMetadata", DocumentMetadata)
-
-	DetectDocumentTextResponse_Blocks = DetectDocumentTextResponse.AddMember("Blocks", _BlockList)
-
-	DetectDocumentTextResponse_DetectDocumentTextModelVersion = DetectDocumentTextResponse.AddMember("DetectDocumentTextModelVersion", _String)
-
-	GetAdapterRequest_AdapterId = GetAdapterRequest.AddMember("AdapterId", _AdapterId)
-
-	GetAdapterResponse_AdapterId = GetAdapterResponse.AddMember("AdapterId", _AdapterId)
-
-	GetAdapterResponse_AdapterName = GetAdapterResponse.AddMember("AdapterName", _AdapterName)
-
-	GetAdapterResponse_CreationTime = GetAdapterResponse.AddMember("CreationTime", _DateTime)
-
-	GetAdapterResponse_Description = GetAdapterResponse.AddMember("Description", _AdapterDescription)
-
-	GetAdapterResponse_FeatureTypes = GetAdapterResponse.AddMember("FeatureTypes", _FeatureTypes)
-
-	GetAdapterResponse_AutoUpdate = GetAdapterResponse.AddMember("AutoUpdate", AutoUpdate)
-
-	GetAdapterResponse_Tags = GetAdapterResponse.AddMember("Tags", _TagMap)
-
-	GetAdapterVersionRequest_AdapterId = GetAdapterVersionRequest.AddMember("AdapterId", _AdapterId)
-
-	GetAdapterVersionRequest_AdapterVersion = GetAdapterVersionRequest.AddMember("AdapterVersion", _AdapterVersion)
-
-	GetAdapterVersionResponse_AdapterId = GetAdapterVersionResponse.AddMember("AdapterId", _AdapterId)
-
-	GetAdapterVersionResponse_AdapterVersion = GetAdapterVersionResponse.AddMember("AdapterVersion", _AdapterVersion)
-
-	GetAdapterVersionResponse_CreationTime = GetAdapterVersionResponse.AddMember("CreationTime", _DateTime)
-
-	GetAdapterVersionResponse_FeatureTypes = GetAdapterVersionResponse.AddMember("FeatureTypes", _FeatureTypes)
-
-	GetAdapterVersionResponse_Status = GetAdapterVersionResponse.AddMember("Status", AdapterVersionStatus)
-
-	GetAdapterVersionResponse_StatusMessage = GetAdapterVersionResponse.AddMember("StatusMessage", _AdapterVersionStatusMessage)
-
-	GetAdapterVersionResponse_DatasetConfig = GetAdapterVersionResponse.AddMember("DatasetConfig", AdapterVersionDatasetConfig)
-
-	GetAdapterVersionResponse_KMSKeyId = GetAdapterVersionResponse.AddMember("KMSKeyId", _KMSKeyId)
-
-	GetAdapterVersionResponse_OutputConfig = GetAdapterVersionResponse.AddMember("OutputConfig", OutputConfig)
-
-	GetAdapterVersionResponse_EvaluationMetrics = GetAdapterVersionResponse.AddMember("EvaluationMetrics", _AdapterVersionEvaluationMetrics)
-
-	GetAdapterVersionResponse_Tags = GetAdapterVersionResponse.AddMember("Tags", _TagMap)
-
-	GetBlueprintRequest_BlueprintArn = GetBlueprintRequest.AddMember("BlueprintArn", _BlueprintArn)
-
-	GetBlueprintRequest_BlueprintVersion = GetBlueprintRequest.AddMember("BlueprintVersion", _BlueprintVersion)
-
-	GetBlueprintResponse_BlueprintArn = GetBlueprintResponse.AddMember("BlueprintArn", _BlueprintArn)
-
-	GetBlueprintResponse_BlueprintName = GetBlueprintResponse.AddMember("BlueprintName", _BlueprintName)
-
-	GetBlueprintResponse_BlueprintVersion = GetBlueprintResponse.AddMember("BlueprintVersion", _BlueprintVersion)
-
-	GetBlueprintResponse_Schema = GetBlueprintResponse.AddMember("Schema", _BlueprintSchema)
-
-	GetBlueprintResponse_KmsKeyId = GetBlueprintResponse.AddMember("KmsKeyId", _KMSKeyId)
-
-	GetBlueprintResponse_KmsEncryptionContext = GetBlueprintResponse.AddMember("KmsEncryptionContext", _KmsEncryptionContext)
-
-	GetBlueprintResponse_CreationTime = GetBlueprintResponse.AddMember("CreationTime", _DateTime)
-
-	GetBlueprintResponse_LastModifiedTime = GetBlueprintResponse.AddMember("LastModifiedTime", _DateTime)
-
-	GetDocumentAnalysisRequest_JobId = GetDocumentAnalysisRequest.AddMember("JobId", _JobId)
-
-	GetDocumentAnalysisRequest_MaxResults = GetDocumentAnalysisRequest.AddMember("MaxResults", _MaxResults)
-
-	GetDocumentAnalysisRequest_NextToken = GetDocumentAnalysisRequest.AddMember("NextToken", _PaginationToken)
-
-	GetDocumentAnalysisResponse_DocumentMetadata = GetDocumentAnalysisResponse.AddMember("DocumentMetadata", DocumentMetadata)
-
-	GetDocumentAnalysisResponse_JobStatus = GetDocumentAnalysisResponse.AddMember("JobStatus", JobStatus)
-
-	GetDocumentAnalysisResponse_NextToken = GetDocumentAnalysisResponse.AddMember("NextToken", _PaginationToken)
-
-	GetDocumentAnalysisResponse_Blocks = GetDocumentAnalysisResponse.AddMember("Blocks", _BlockList)
-
-	GetDocumentAnalysisResponse_Warnings = GetDocumentAnalysisResponse.AddMember("Warnings", _Warnings)
-
-	GetDocumentAnalysisResponse_StatusMessage = GetDocumentAnalysisResponse.AddMember("StatusMessage", _StatusMessage)
-
-	GetDocumentAnalysisResponse_AnalyzeDocumentModelVersion = GetDocumentAnalysisResponse.AddMember("AnalyzeDocumentModelVersion", _String)
-
-	GetDocumentInsightsRequest_JobArn = GetDocumentInsightsRequest.AddMember("JobArn", _JobArn)
-
-	GetDocumentInsightsResponse_Status = GetDocumentInsightsResponse.AddMember("Status", JobStatus)
-
-	GetDocumentInsightsResponse_OutputConfiguration = GetDocumentInsightsResponse.AddMember("OutputConfiguration", OutputConfiguration)
-
-	GetDocumentInsightsResponse_ErrorType = GetDocumentInsightsResponse.AddMember("ErrorType", _ErrorType)
-
-	GetDocumentInsightsResponse_ErrorMessage = GetDocumentInsightsResponse.AddMember("ErrorMessage", _ErrorMessage)
-
-	GetDocumentTextDetectionRequest_JobId = GetDocumentTextDetectionRequest.AddMember("JobId", _JobId)
-
-	GetDocumentTextDetectionRequest_MaxResults = GetDocumentTextDetectionRequest.AddMember("MaxResults", _MaxResults)
-
-	GetDocumentTextDetectionRequest_NextToken = GetDocumentTextDetectionRequest.AddMember("NextToken", _PaginationToken)
-
-	GetDocumentTextDetectionResponse_DocumentMetadata = GetDocumentTextDetectionResponse.AddMember("DocumentMetadata", DocumentMetadata)
-
-	GetDocumentTextDetectionResponse_JobStatus = GetDocumentTextDetectionResponse.AddMember("JobStatus", JobStatus)
-
-	GetDocumentTextDetectionResponse_NextToken = GetDocumentTextDetectionResponse.AddMember("NextToken", _PaginationToken)
-
-	GetDocumentTextDetectionResponse_Blocks = GetDocumentTextDetectionResponse.AddMember("Blocks", _BlockList)
-
-	GetDocumentTextDetectionResponse_Warnings = GetDocumentTextDetectionResponse.AddMember("Warnings", _Warnings)
-
-	GetDocumentTextDetectionResponse_StatusMessage = GetDocumentTextDetectionResponse.AddMember("StatusMessage", _StatusMessage)
-
-	GetDocumentTextDetectionResponse_DetectDocumentTextModelVersion = GetDocumentTextDetectionResponse.AddMember("DetectDocumentTextModelVersion", _String)
-
-	GetExpenseAnalysisRequest_JobId = GetExpenseAnalysisRequest.AddMember("JobId", _JobId)
-
-	GetExpenseAnalysisRequest_MaxResults = GetExpenseAnalysisRequest.AddMember("MaxResults", _MaxResults)
-
-	GetExpenseAnalysisRequest_NextToken = GetExpenseAnalysisRequest.AddMember("NextToken", _PaginationToken)
-
-	GetExpenseAnalysisResponse_DocumentMetadata = GetExpenseAnalysisResponse.AddMember("DocumentMetadata", DocumentMetadata)
-
-	GetExpenseAnalysisResponse_JobStatus = GetExpenseAnalysisResponse.AddMember("JobStatus", JobStatus)
-
-	GetExpenseAnalysisResponse_NextToken = GetExpenseAnalysisResponse.AddMember("NextToken", _PaginationToken)
-
-	GetExpenseAnalysisResponse_ExpenseDocuments = GetExpenseAnalysisResponse.AddMember("ExpenseDocuments", _ExpenseDocumentList)
-
-	GetExpenseAnalysisResponse_Warnings = GetExpenseAnalysisResponse.AddMember("Warnings", _Warnings)
-
-	GetExpenseAnalysisResponse_StatusMessage = GetExpenseAnalysisResponse.AddMember("StatusMessage", _StatusMessage)
-
-	GetExpenseAnalysisResponse_AnalyzeExpenseModelVersion = GetExpenseAnalysisResponse.AddMember("AnalyzeExpenseModelVersion", _String)
-
-	GetLendingAnalysisRequest_JobId = GetLendingAnalysisRequest.AddMember("JobId", _JobId)
-
-	GetLendingAnalysisRequest_MaxResults = GetLendingAnalysisRequest.AddMember("MaxResults", _MaxResults)
-
-	GetLendingAnalysisRequest_NextToken = GetLendingAnalysisRequest.AddMember("NextToken", _PaginationToken)
-
-	GetLendingAnalysisResponse_DocumentMetadata = GetLendingAnalysisResponse.AddMember("DocumentMetadata", DocumentMetadata)
-
-	GetLendingAnalysisResponse_JobStatus = GetLendingAnalysisResponse.AddMember("JobStatus", JobStatus)
-
-	GetLendingAnalysisResponse_NextToken = GetLendingAnalysisResponse.AddMember("NextToken", _PaginationToken)
-
-	GetLendingAnalysisResponse_Results = GetLendingAnalysisResponse.AddMember("Results", _LendingResultList)
-
-	GetLendingAnalysisResponse_Warnings = GetLendingAnalysisResponse.AddMember("Warnings", _Warnings)
-
-	GetLendingAnalysisResponse_StatusMessage = GetLendingAnalysisResponse.AddMember("StatusMessage", _StatusMessage)
-
-	GetLendingAnalysisResponse_AnalyzeLendingModelVersion = GetLendingAnalysisResponse.AddMember("AnalyzeLendingModelVersion", _String)
-
-	GetLendingAnalysisSummaryRequest_JobId = GetLendingAnalysisSummaryRequest.AddMember("JobId", _JobId)
-
-	GetLendingAnalysisSummaryResponse_DocumentMetadata = GetLendingAnalysisSummaryResponse.AddMember("DocumentMetadata", DocumentMetadata)
-
-	GetLendingAnalysisSummaryResponse_JobStatus = GetLendingAnalysisSummaryResponse.AddMember("JobStatus", JobStatus)
-
-	GetLendingAnalysisSummaryResponse_Summary = GetLendingAnalysisSummaryResponse.AddMember("Summary", LendingSummary)
-
-	GetLendingAnalysisSummaryResponse_Warnings = GetLendingAnalysisSummaryResponse.AddMember("Warnings", _Warnings)
-
-	GetLendingAnalysisSummaryResponse_StatusMessage = GetLendingAnalysisSummaryResponse.AddMember("StatusMessage", _StatusMessage)
-
-	GetLendingAnalysisSummaryResponse_AnalyzeLendingModelVersion = GetLendingAnalysisSummaryResponse.AddMember("AnalyzeLendingModelVersion", _String)
-
-	GetProjectRequest_ProjectArn = GetProjectRequest.AddMember("ProjectArn", _ProjectArn)
-
-	GetProjectResponse_ProjectArn = GetProjectResponse.AddMember("ProjectArn", _ProjectArn)
-
-	GetProjectResponse_ProjectName = GetProjectResponse.AddMember("ProjectName", _ProjectName)
-
-	GetProjectResponse_ProjectDescription = GetProjectResponse.AddMember("ProjectDescription", _ProjectDescription)
-
-	GetProjectResponse_Status = GetProjectResponse.AddMember("Status", ProjectStatus)
-
-	GetProjectResponse_ExtractionConfiguration = GetProjectResponse.AddMember("ExtractionConfiguration", ExtractionConfiguration)
-
-	GetProjectResponse_GenerativeConfiguration = GetProjectResponse.AddMember("GenerativeConfiguration", GenerativeConfiguration)
-
-	GetProjectResponse_CustomConfiguration = GetProjectResponse.AddMember("CustomConfiguration", CustomConfiguration)
-
-	GetProjectResponse_SplitterConfiguration = GetProjectResponse.AddMember("SplitterConfiguration", SplitterConfiguration)
-
-	GetProjectResponse_SensitiveDataConfiguration = GetProjectResponse.AddMember("SensitiveDataConfiguration", SensitiveDataConfiguration)
-
-	GetProjectResponse_EncryptionConfiguration = GetProjectResponse.AddMember("EncryptionConfiguration", EncryptionConfiguration)
-
-	GetProjectResponse_CreationTime = GetProjectResponse.AddMember("CreationTime", _DateTime)
-
-	GetProjectResponse_LastModifiedTime = GetProjectResponse.AddMember("LastModifiedTime", _DateTime)
-
-	ListAdaptersRequest_AfterCreationTime = ListAdaptersRequest.AddMember("AfterCreationTime", _DateTime)
-
-	ListAdaptersRequest_BeforeCreationTime = ListAdaptersRequest.AddMember("BeforeCreationTime", _DateTime)
-
-	ListAdaptersRequest_MaxResults = ListAdaptersRequest.AddMember("MaxResults", _MaxResults)
-
-	ListAdaptersRequest_NextToken = ListAdaptersRequest.AddMember("NextToken", _PaginationToken)
-
-	ListAdaptersResponse_Adapters = ListAdaptersResponse.AddMember("Adapters", _AdapterList)
-
-	ListAdaptersResponse_NextToken = ListAdaptersResponse.AddMember("NextToken", _PaginationToken)
-
-	ListAdapterVersionsRequest_AdapterId = ListAdapterVersionsRequest.AddMember("AdapterId", _AdapterId)
-
-	ListAdapterVersionsRequest_AfterCreationTime = ListAdapterVersionsRequest.AddMember("AfterCreationTime", _DateTime)
-
-	ListAdapterVersionsRequest_BeforeCreationTime = ListAdapterVersionsRequest.AddMember("BeforeCreationTime", _DateTime)
-
-	ListAdapterVersionsRequest_MaxResults = ListAdapterVersionsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListAdapterVersionsRequest_NextToken = ListAdapterVersionsRequest.AddMember("NextToken", _PaginationToken)
-
-	ListAdapterVersionsResponse_AdapterVersions = ListAdapterVersionsResponse.AddMember("AdapterVersions", _AdapterVersionList)
-
-	ListAdapterVersionsResponse_NextToken = ListAdapterVersionsResponse.AddMember("NextToken", _PaginationToken)
-
-	ListBlueprintsRequest_MaxResults = ListBlueprintsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListBlueprintsRequest_NextToken = ListBlueprintsRequest.AddMember("NextToken", _IntelligencePaginationToken)
-
-	ListBlueprintsRequest_BlueprintArn = ListBlueprintsRequest.AddMember("BlueprintArn", _BlueprintArn)
-
-	ListBlueprintsRequest_ProjectFilter = ListBlueprintsRequest.AddMember("ProjectFilter", ProjectFilter)
-
-	ListBlueprintsRequest_ResourceOwner = ListBlueprintsRequest.AddMember("ResourceOwner", ResourceOwner)
-
-	ListBlueprintsResponse_Blueprints = ListBlueprintsResponse.AddMember("Blueprints", _BlueprintSummaryList)
-
-	ListBlueprintsResponse_NextToken = ListBlueprintsResponse.AddMember("NextToken", _IntelligencePaginationToken)
-
-	ListProjectsRequest_MaxResults = ListProjectsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListProjectsRequest_NextToken = ListProjectsRequest.AddMember("NextToken", _IntelligencePaginationToken)
-
-	ListProjectsRequest_BlueprintFilter = ListProjectsRequest.AddMember("BlueprintFilter", BlueprintFilter)
-
-	ListProjectsResponse_Projects = ListProjectsResponse.AddMember("Projects", _ProjectSummaryList)
-
-	ListProjectsResponse_NextToken = ListProjectsResponse.AddMember("NextToken", _IntelligencePaginationToken)
-
-	ListTagsForResourceRequest_ResourceARN = ListTagsForResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagMap)
-
-	StartDocumentAnalysisRequest_DocumentLocation = StartDocumentAnalysisRequest.AddMember("DocumentLocation", DocumentLocation)
-
-	StartDocumentAnalysisRequest_FeatureTypes = StartDocumentAnalysisRequest.AddMember("FeatureTypes", _FeatureTypes)
-
-	StartDocumentAnalysisRequest_ClientRequestToken = StartDocumentAnalysisRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	StartDocumentAnalysisRequest_JobTag = StartDocumentAnalysisRequest.AddMember("JobTag", _JobTag)
-
-	StartDocumentAnalysisRequest_NotificationChannel = StartDocumentAnalysisRequest.AddMember("NotificationChannel", NotificationChannel)
-
-	StartDocumentAnalysisRequest_OutputConfig = StartDocumentAnalysisRequest.AddMember("OutputConfig", OutputConfig)
-
-	StartDocumentAnalysisRequest_KMSKeyId = StartDocumentAnalysisRequest.AddMember("KMSKeyId", _KMSKeyId)
-
-	StartDocumentAnalysisRequest_QueriesConfig = StartDocumentAnalysisRequest.AddMember("QueriesConfig", QueriesConfig)
-
-	StartDocumentAnalysisRequest_AdaptersConfig = StartDocumentAnalysisRequest.AddMember("AdaptersConfig", AdaptersConfig)
-
-	StartDocumentAnalysisResponse_JobId = StartDocumentAnalysisResponse.AddMember("JobId", _JobId)
-
-	StartDocumentInsightsRequest_InputConfiguration = StartDocumentInsightsRequest.AddMember("InputConfiguration", InputConfiguration)
-
-	StartDocumentInsightsRequest_OutputConfiguration = StartDocumentInsightsRequest.AddMember("OutputConfiguration", OutputConfiguration)
-
-	StartDocumentInsightsRequest_ProjectArn = StartDocumentInsightsRequest.AddMember("ProjectArn", _ProjectArn)
-
-	StartDocumentInsightsRequest_Blueprints = StartDocumentInsightsRequest.AddMember("Blueprints", _BlueprintItems)
-
-	StartDocumentInsightsRequest_EncryptionConfiguration = StartDocumentInsightsRequest.AddMember("EncryptionConfiguration", EncryptionConfiguration)
-
-	StartDocumentInsightsRequest_NotificationConfiguration = StartDocumentInsightsRequest.AddMember("NotificationConfiguration", NotificationConfiguration)
-
-	StartDocumentInsightsRequest_Tags = StartDocumentInsightsRequest.AddMember("Tags", _TagMap)
-
-	StartDocumentInsightsResponse_JobArn = StartDocumentInsightsResponse.AddMember("JobArn", _JobArn)
-
-	StartDocumentTextDetectionRequest_DocumentLocation = StartDocumentTextDetectionRequest.AddMember("DocumentLocation", DocumentLocation)
-
-	StartDocumentTextDetectionRequest_ClientRequestToken = StartDocumentTextDetectionRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	StartDocumentTextDetectionRequest_JobTag = StartDocumentTextDetectionRequest.AddMember("JobTag", _JobTag)
-
-	StartDocumentTextDetectionRequest_NotificationChannel = StartDocumentTextDetectionRequest.AddMember("NotificationChannel", NotificationChannel)
-
-	StartDocumentTextDetectionRequest_OutputConfig = StartDocumentTextDetectionRequest.AddMember("OutputConfig", OutputConfig)
-
-	StartDocumentTextDetectionRequest_KMSKeyId = StartDocumentTextDetectionRequest.AddMember("KMSKeyId", _KMSKeyId)
-
-	StartDocumentTextDetectionResponse_JobId = StartDocumentTextDetectionResponse.AddMember("JobId", _JobId)
-
-	StartExpenseAnalysisRequest_DocumentLocation = StartExpenseAnalysisRequest.AddMember("DocumentLocation", DocumentLocation)
-
-	StartExpenseAnalysisRequest_ClientRequestToken = StartExpenseAnalysisRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	StartExpenseAnalysisRequest_JobTag = StartExpenseAnalysisRequest.AddMember("JobTag", _JobTag)
-
-	StartExpenseAnalysisRequest_NotificationChannel = StartExpenseAnalysisRequest.AddMember("NotificationChannel", NotificationChannel)
-
-	StartExpenseAnalysisRequest_OutputConfig = StartExpenseAnalysisRequest.AddMember("OutputConfig", OutputConfig)
-
-	StartExpenseAnalysisRequest_KMSKeyId = StartExpenseAnalysisRequest.AddMember("KMSKeyId", _KMSKeyId)
-
-	StartExpenseAnalysisResponse_JobId = StartExpenseAnalysisResponse.AddMember("JobId", _JobId)
-
-	StartLendingAnalysisRequest_DocumentLocation = StartLendingAnalysisRequest.AddMember("DocumentLocation", DocumentLocation)
-
-	StartLendingAnalysisRequest_ClientRequestToken = StartLendingAnalysisRequest.AddMember("ClientRequestToken", _ClientRequestToken)
-
-	StartLendingAnalysisRequest_JobTag = StartLendingAnalysisRequest.AddMember("JobTag", _JobTag)
-
-	StartLendingAnalysisRequest_NotificationChannel = StartLendingAnalysisRequest.AddMember("NotificationChannel", NotificationChannel)
-
-	StartLendingAnalysisRequest_OutputConfig = StartLendingAnalysisRequest.AddMember("OutputConfig", OutputConfig)
-
-	StartLendingAnalysisRequest_KMSKeyId = StartLendingAnalysisRequest.AddMember("KMSKeyId", _KMSKeyId)
-
-	StartLendingAnalysisResponse_JobId = StartLendingAnalysisResponse.AddMember("JobId", _JobId)
-
-	TagResourceRequest_ResourceARN = TagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagMap)
-
-	UntagResourceRequest_ResourceARN = UntagResourceRequest.AddMember("ResourceARN", _AmazonResourceName)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateAdapterRequest_AdapterId = UpdateAdapterRequest.AddMember("AdapterId", _AdapterId)
-
-	UpdateAdapterRequest_Description = UpdateAdapterRequest.AddMember("Description", _AdapterDescription)
-
-	UpdateAdapterRequest_AdapterName = UpdateAdapterRequest.AddMember("AdapterName", _AdapterName)
-
-	UpdateAdapterRequest_AutoUpdate = UpdateAdapterRequest.AddMember("AutoUpdate", AutoUpdate)
-
-	UpdateAdapterResponse_AdapterId = UpdateAdapterResponse.AddMember("AdapterId", _AdapterId)
-
-	UpdateAdapterResponse_AdapterName = UpdateAdapterResponse.AddMember("AdapterName", _AdapterName)
-
-	UpdateAdapterResponse_CreationTime = UpdateAdapterResponse.AddMember("CreationTime", _DateTime)
-
-	UpdateAdapterResponse_Description = UpdateAdapterResponse.AddMember("Description", _AdapterDescription)
-
-	UpdateAdapterResponse_FeatureTypes = UpdateAdapterResponse.AddMember("FeatureTypes", _FeatureTypes)
-
-	UpdateAdapterResponse_AutoUpdate = UpdateAdapterResponse.AddMember("AutoUpdate", AutoUpdate)
-
-	UpdateBlueprintRequest_BlueprintArn = UpdateBlueprintRequest.AddMember("BlueprintArn", _BlueprintArn)
-
-	UpdateBlueprintRequest_Schema = UpdateBlueprintRequest.AddMember("Schema", _BlueprintSchema)
-
-	UpdateBlueprintRequest_EncryptionConfiguration = UpdateBlueprintRequest.AddMember("EncryptionConfiguration", EncryptionConfiguration)
-
-	UpdateBlueprintResponse_BlueprintArn = UpdateBlueprintResponse.AddMember("BlueprintArn", _BlueprintArn)
-
-	UpdateProjectRequest_ProjectArn = UpdateProjectRequest.AddMember("ProjectArn", _ProjectArn)
-
-	UpdateProjectRequest_ProjectDescription = UpdateProjectRequest.AddMember("ProjectDescription", _ProjectDescription)
-
-	UpdateProjectRequest_ExtractionConfiguration = UpdateProjectRequest.AddMember("ExtractionConfiguration", ExtractionConfiguration)
-
-	UpdateProjectRequest_GenerativeConfiguration = UpdateProjectRequest.AddMember("GenerativeConfiguration", GenerativeConfiguration)
-
-	UpdateProjectRequest_CustomConfiguration = UpdateProjectRequest.AddMember("CustomConfiguration", CustomConfiguration)
-
-	UpdateProjectRequest_SplitterConfiguration = UpdateProjectRequest.AddMember("SplitterConfiguration", SplitterConfiguration)
-
-	UpdateProjectRequest_SensitiveDataConfiguration = UpdateProjectRequest.AddMember("SensitiveDataConfiguration", SensitiveDataConfiguration)
-
-	UpdateProjectRequest_EncryptionConfiguration = UpdateProjectRequest.AddMember("EncryptionConfiguration", EncryptionConfiguration)
-
-	UpdateProjectResponse_ProjectArn = UpdateProjectResponse.AddMember("ProjectArn", _ProjectArn)
-
-	UpdateProjectResponse_Status = UpdateProjectResponse.AddMember("Status", ProjectStatus)
-
-}
+var (
+	eAnalyzeDocument                                                          smithy.SchemaExtensions
+	eAnalyzeExpense                                                           smithy.SchemaExtensions
+	eAnalyzeID                                                                smithy.SchemaExtensions
+	eCreateAdapter                                                            smithy.SchemaExtensions
+	eCreateAdapterVersion                                                     smithy.SchemaExtensions
+	eCreateBlueprint                                                          smithy.SchemaExtensions
+	eCreateBlueprintVersion                                                   smithy.SchemaExtensions
+	eCreateProject                                                            smithy.SchemaExtensions
+	eDeleteAdapter                                                            smithy.SchemaExtensions
+	eDeleteAdapterVersion                                                     smithy.SchemaExtensions
+	eDeleteBlueprint                                                          smithy.SchemaExtensions
+	eDeleteProject                                                            smithy.SchemaExtensions
+	eDetectDocumentText                                                       smithy.SchemaExtensions
+	eGetAdapter                                                               smithy.SchemaExtensions
+	eGetAdapterVersion                                                        smithy.SchemaExtensions
+	eGetBlueprint                                                             smithy.SchemaExtensions
+	eGetDocumentAnalysis                                                      smithy.SchemaExtensions
+	eGetDocumentInsights                                                      smithy.SchemaExtensions
+	eGetDocumentTextDetection                                                 smithy.SchemaExtensions
+	eGetExpenseAnalysis                                                       smithy.SchemaExtensions
+	eGetLendingAnalysis                                                       smithy.SchemaExtensions
+	eGetLendingAnalysisSummary                                                smithy.SchemaExtensions
+	eGetProject                                                               smithy.SchemaExtensions
+	eListAdapters                                                             smithy.SchemaExtensions
+	eListAdapterVersions                                                      smithy.SchemaExtensions
+	eListBlueprints                                                           smithy.SchemaExtensions
+	eListProjects                                                             smithy.SchemaExtensions
+	eListTagsForResource                                                      smithy.SchemaExtensions
+	eStartDocumentAnalysis                                                    smithy.SchemaExtensions
+	eStartDocumentInsights                                                    smithy.SchemaExtensions
+	eStartDocumentTextDetection                                               smithy.SchemaExtensions
+	eStartExpenseAnalysis                                                     smithy.SchemaExtensions
+	eStartLendingAnalysis                                                     smithy.SchemaExtensions
+	eTagResource                                                              smithy.SchemaExtensions
+	eUntagResource                                                            smithy.SchemaExtensions
+	eUpdateAdapter                                                            smithy.SchemaExtensions
+	eUpdateBlueprint                                                          smithy.SchemaExtensions
+	eUpdateProject                                                            smithy.SchemaExtensions
+	e_Textract                                                                smithy.SchemaExtensions
+	eAccessDeniedException                                                    smithy.SchemaExtensions
+	eAccessDeniedException_Message                                            smithy.SchemaExtensions
+	eAccessDeniedException_Code                                               smithy.SchemaExtensions
+	eAdapter                                                                  smithy.SchemaExtensions
+	eAdapter_AdapterId                                                        smithy.SchemaExtensions
+	eAdapter_Pages                                                            smithy.SchemaExtensions
+	eAdapter_Version                                                          smithy.SchemaExtensions
+	e_AdapterDescription                                                      smithy.SchemaExtensions
+	e_AdapterId                                                               smithy.SchemaExtensions
+	e_AdapterList                                                             smithy.SchemaExtensions
+	e_AdapterList_member                                                      smithy.SchemaExtensions
+	e_AdapterName                                                             smithy.SchemaExtensions
+	eAdapterOverview                                                          smithy.SchemaExtensions
+	eAdapterOverview_AdapterId                                                smithy.SchemaExtensions
+	eAdapterOverview_AdapterName                                              smithy.SchemaExtensions
+	eAdapterOverview_CreationTime                                             smithy.SchemaExtensions
+	eAdapterOverview_FeatureTypes                                             smithy.SchemaExtensions
+	e_AdapterPage                                                             smithy.SchemaExtensions
+	e_AdapterPages                                                            smithy.SchemaExtensions
+	e_AdapterPages_member                                                     smithy.SchemaExtensions
+	e_Adapters                                                                smithy.SchemaExtensions
+	e_Adapters_member                                                         smithy.SchemaExtensions
+	eAdaptersConfig                                                           smithy.SchemaExtensions
+	eAdaptersConfig_Adapters                                                  smithy.SchemaExtensions
+	e_AdapterVersion                                                          smithy.SchemaExtensions
+	eAdapterVersionDatasetConfig                                              smithy.SchemaExtensions
+	eAdapterVersionDatasetConfig_ManifestS3Object                             smithy.SchemaExtensions
+	eAdapterVersionEvaluationMetric                                           smithy.SchemaExtensions
+	eAdapterVersionEvaluationMetric_Baseline                                  smithy.SchemaExtensions
+	eAdapterVersionEvaluationMetric_AdapterVersion                            smithy.SchemaExtensions
+	eAdapterVersionEvaluationMetric_FeatureType                               smithy.SchemaExtensions
+	e_AdapterVersionEvaluationMetrics                                         smithy.SchemaExtensions
+	e_AdapterVersionEvaluationMetrics_member                                  smithy.SchemaExtensions
+	e_AdapterVersionList                                                      smithy.SchemaExtensions
+	e_AdapterVersionList_member                                               smithy.SchemaExtensions
+	eAdapterVersionOverview                                                   smithy.SchemaExtensions
+	eAdapterVersionOverview_AdapterId                                         smithy.SchemaExtensions
+	eAdapterVersionOverview_AdapterVersion                                    smithy.SchemaExtensions
+	eAdapterVersionOverview_CreationTime                                      smithy.SchemaExtensions
+	eAdapterVersionOverview_FeatureTypes                                      smithy.SchemaExtensions
+	eAdapterVersionOverview_Status                                            smithy.SchemaExtensions
+	eAdapterVersionOverview_StatusMessage                                     smithy.SchemaExtensions
+	eAdapterVersionStatus                                                     smithy.SchemaExtensions
+	eAdapterVersionStatus_ACTIVE                                              smithy.SchemaExtensions
+	eAdapterVersionStatus_AT_RISK                                             smithy.SchemaExtensions
+	eAdapterVersionStatus_DEPRECATED                                          smithy.SchemaExtensions
+	eAdapterVersionStatus_CREATION_ERROR                                      smithy.SchemaExtensions
+	eAdapterVersionStatus_CREATION_IN_PROGRESS                                smithy.SchemaExtensions
+	e_AdapterVersionStatusMessage                                             smithy.SchemaExtensions
+	e_AmazonResourceName                                                      smithy.SchemaExtensions
+	eAnalyzeIDDetections                                                      smithy.SchemaExtensions
+	eAnalyzeIDDetections_Text                                                 smithy.SchemaExtensions
+	eAnalyzeIDDetections_NormalizedValue                                      smithy.SchemaExtensions
+	eAnalyzeIDDetections_Confidence                                           smithy.SchemaExtensions
+	e_Angle                                                                   smithy.SchemaExtensions
+	eAutoUpdate                                                               smithy.SchemaExtensions
+	eAutoUpdate_ENABLED                                                       smithy.SchemaExtensions
+	eAutoUpdate_DISABLED                                                      smithy.SchemaExtensions
+	eBadDocumentException                                                     smithy.SchemaExtensions
+	eBadDocumentException_Message                                             smithy.SchemaExtensions
+	eBadDocumentException_Code                                                smithy.SchemaExtensions
+	eBlock                                                                    smithy.SchemaExtensions
+	eBlock_BlockType                                                          smithy.SchemaExtensions
+	eBlock_Confidence                                                         smithy.SchemaExtensions
+	eBlock_Text                                                               smithy.SchemaExtensions
+	eBlock_TextType                                                           smithy.SchemaExtensions
+	eBlock_RowIndex                                                           smithy.SchemaExtensions
+	eBlock_ColumnIndex                                                        smithy.SchemaExtensions
+	eBlock_RowSpan                                                            smithy.SchemaExtensions
+	eBlock_ColumnSpan                                                         smithy.SchemaExtensions
+	eBlock_Geometry                                                           smithy.SchemaExtensions
+	eBlock_Id                                                                 smithy.SchemaExtensions
+	eBlock_Relationships                                                      smithy.SchemaExtensions
+	eBlock_EntityTypes                                                        smithy.SchemaExtensions
+	eBlock_SelectionStatus                                                    smithy.SchemaExtensions
+	eBlock_Page                                                               smithy.SchemaExtensions
+	eBlock_Query                                                              smithy.SchemaExtensions
+	e_BlockList                                                               smithy.SchemaExtensions
+	e_BlockList_member                                                        smithy.SchemaExtensions
+	eBlockType                                                                smithy.SchemaExtensions
+	eBlockType_KEY_VALUE_SET                                                  smithy.SchemaExtensions
+	eBlockType_PAGE                                                           smithy.SchemaExtensions
+	eBlockType_LINE                                                           smithy.SchemaExtensions
+	eBlockType_WORD                                                           smithy.SchemaExtensions
+	eBlockType_TABLE                                                          smithy.SchemaExtensions
+	eBlockType_CELL                                                           smithy.SchemaExtensions
+	eBlockType_SELECTION_ELEMENT                                              smithy.SchemaExtensions
+	eBlockType_MERGED_CELL                                                    smithy.SchemaExtensions
+	eBlockType_TITLE                                                          smithy.SchemaExtensions
+	eBlockType_QUERY                                                          smithy.SchemaExtensions
+	eBlockType_QUERY_RESULT                                                   smithy.SchemaExtensions
+	eBlockType_SIGNATURE                                                      smithy.SchemaExtensions
+	eBlockType_TABLE_TITLE                                                    smithy.SchemaExtensions
+	eBlockType_TABLE_FOOTER                                                   smithy.SchemaExtensions
+	eBlockType_LAYOUT_TEXT                                                    smithy.SchemaExtensions
+	eBlockType_LAYOUT_TITLE                                                   smithy.SchemaExtensions
+	eBlockType_LAYOUT_HEADER                                                  smithy.SchemaExtensions
+	eBlockType_LAYOUT_FOOTER                                                  smithy.SchemaExtensions
+	eBlockType_LAYOUT_SECTION_HEADER                                          smithy.SchemaExtensions
+	eBlockType_LAYOUT_PAGE_NUMBER                                             smithy.SchemaExtensions
+	eBlockType_LAYOUT_LIST                                                    smithy.SchemaExtensions
+	eBlockType_LAYOUT_FIGURE                                                  smithy.SchemaExtensions
+	eBlockType_LAYOUT_TABLE                                                   smithy.SchemaExtensions
+	eBlockType_LAYOUT_KEY_VALUE                                               smithy.SchemaExtensions
+	e_BlueprintArn                                                            smithy.SchemaExtensions
+	eBlueprintFilter                                                          smithy.SchemaExtensions
+	eBlueprintFilter_BlueprintArn                                             smithy.SchemaExtensions
+	eBlueprintFilter_BlueprintVersion                                         smithy.SchemaExtensions
+	eBlueprintItem                                                            smithy.SchemaExtensions
+	eBlueprintItem_BlueprintArn                                               smithy.SchemaExtensions
+	eBlueprintItem_BlueprintVersion                                           smithy.SchemaExtensions
+	e_BlueprintItems                                                          smithy.SchemaExtensions
+	e_BlueprintItems_member                                                   smithy.SchemaExtensions
+	e_BlueprintName                                                           smithy.SchemaExtensions
+	e_BlueprintSchema                                                         smithy.SchemaExtensions
+	eBlueprintSummary                                                         smithy.SchemaExtensions
+	eBlueprintSummary_BlueprintArn                                            smithy.SchemaExtensions
+	eBlueprintSummary_BlueprintName                                           smithy.SchemaExtensions
+	eBlueprintSummary_BlueprintVersion                                        smithy.SchemaExtensions
+	eBlueprintSummary_ResourceOwner                                           smithy.SchemaExtensions
+	eBlueprintSummary_CreationTime                                            smithy.SchemaExtensions
+	eBlueprintSummary_LastModifiedTime                                        smithy.SchemaExtensions
+	e_BlueprintSummaryList                                                    smithy.SchemaExtensions
+	e_BlueprintSummaryList_member                                             smithy.SchemaExtensions
+	e_BlueprintVersion                                                        smithy.SchemaExtensions
+	eBoundingBox                                                              smithy.SchemaExtensions
+	eBoundingBox_Width                                                        smithy.SchemaExtensions
+	eBoundingBox_Height                                                       smithy.SchemaExtensions
+	eBoundingBox_Left                                                         smithy.SchemaExtensions
+	eBoundingBox_Top                                                          smithy.SchemaExtensions
+	eBoundingBoxConfiguration                                                 smithy.SchemaExtensions
+	eBoundingBoxConfiguration_State                                           smithy.SchemaExtensions
+	e_ClientRequestToken                                                      smithy.SchemaExtensions
+	eConflictException                                                        smithy.SchemaExtensions
+	eConflictException_Message                                                smithy.SchemaExtensions
+	eConflictException_Code                                                   smithy.SchemaExtensions
+	eContentClassifier                                                        smithy.SchemaExtensions
+	eContentClassifier_FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION            smithy.SchemaExtensions
+	eContentClassifier_FREE_OF_ADULT_CONTENT                                  smithy.SchemaExtensions
+	e_ContentClassifiers                                                      smithy.SchemaExtensions
+	e_ContentClassifiers_member                                               smithy.SchemaExtensions
+	eCustomConfiguration                                                      smithy.SchemaExtensions
+	eCustomConfiguration_Blueprints                                           smithy.SchemaExtensions
+	eCustomConfiguration_FallbackBlueprints                                   smithy.SchemaExtensions
+	e_DateTime                                                                smithy.SchemaExtensions
+	eDetectedSignature                                                        smithy.SchemaExtensions
+	eDetectedSignature_Page                                                   smithy.SchemaExtensions
+	e_DetectedSignatureList                                                   smithy.SchemaExtensions
+	e_DetectedSignatureList_member                                            smithy.SchemaExtensions
+	eDocument                                                                 smithy.SchemaExtensions
+	eDocument_Bytes                                                           smithy.SchemaExtensions
+	eDocument_S3Object                                                        smithy.SchemaExtensions
+	eDocumentGroup                                                            smithy.SchemaExtensions
+	eDocumentGroup_Type                                                       smithy.SchemaExtensions
+	eDocumentGroup_SplitDocuments                                             smithy.SchemaExtensions
+	eDocumentGroup_DetectedSignatures                                         smithy.SchemaExtensions
+	eDocumentGroup_UndetectedSignatures                                       smithy.SchemaExtensions
+	e_DocumentGroupList                                                       smithy.SchemaExtensions
+	e_DocumentGroupList_member                                                smithy.SchemaExtensions
+	eDocumentLocation                                                         smithy.SchemaExtensions
+	eDocumentLocation_S3Object                                                smithy.SchemaExtensions
+	eDocumentMetadata                                                         smithy.SchemaExtensions
+	eDocumentMetadata_Pages                                                   smithy.SchemaExtensions
+	e_DocumentPages                                                           smithy.SchemaExtensions
+	e_DocumentPages_member                                                    smithy.SchemaExtensions
+	eDocumentTooLargeException                                                smithy.SchemaExtensions
+	eDocumentTooLargeException_Message                                        smithy.SchemaExtensions
+	eDocumentTooLargeException_Code                                           smithy.SchemaExtensions
+	eEncryptionConfiguration                                                  smithy.SchemaExtensions
+	eEncryptionConfiguration_KmsKeyId                                         smithy.SchemaExtensions
+	eEncryptionConfiguration_KmsEncryptionContext                             smithy.SchemaExtensions
+	e_EncryptionContextKey                                                    smithy.SchemaExtensions
+	e_EncryptionContextValue                                                  smithy.SchemaExtensions
+	e_EncryptionKmsKeyId                                                      smithy.SchemaExtensions
+	eEntityType                                                               smithy.SchemaExtensions
+	eEntityType_KEY                                                           smithy.SchemaExtensions
+	eEntityType_VALUE                                                         smithy.SchemaExtensions
+	eEntityType_COLUMN_HEADER                                                 smithy.SchemaExtensions
+	eEntityType_TABLE_TITLE                                                   smithy.SchemaExtensions
+	eEntityType_TABLE_FOOTER                                                  smithy.SchemaExtensions
+	eEntityType_TABLE_SECTION_TITLE                                           smithy.SchemaExtensions
+	eEntityType_TABLE_SUMMARY                                                 smithy.SchemaExtensions
+	eEntityType_STRUCTURED_TABLE                                              smithy.SchemaExtensions
+	eEntityType_SEMI_STRUCTURED_TABLE                                         smithy.SchemaExtensions
+	e_EntityTypes                                                             smithy.SchemaExtensions
+	e_EntityTypes_member                                                      smithy.SchemaExtensions
+	e_ErrorCode                                                               smithy.SchemaExtensions
+	e_ErrorMessage                                                            smithy.SchemaExtensions
+	e_ErrorType                                                               smithy.SchemaExtensions
+	eEvaluationMetric                                                         smithy.SchemaExtensions
+	eEvaluationMetric_F1Score                                                 smithy.SchemaExtensions
+	eEvaluationMetric_Precision                                               smithy.SchemaExtensions
+	eEvaluationMetric_Recall                                                  smithy.SchemaExtensions
+	eEventBridgeConfiguration                                                 smithy.SchemaExtensions
+	eEventBridgeConfiguration_State                                           smithy.SchemaExtensions
+	eExpenseCurrency                                                          smithy.SchemaExtensions
+	eExpenseCurrency_Code                                                     smithy.SchemaExtensions
+	eExpenseCurrency_Confidence                                               smithy.SchemaExtensions
+	eExpenseDetection                                                         smithy.SchemaExtensions
+	eExpenseDetection_Text                                                    smithy.SchemaExtensions
+	eExpenseDetection_Geometry                                                smithy.SchemaExtensions
+	eExpenseDetection_Confidence                                              smithy.SchemaExtensions
+	eExpenseDocument                                                          smithy.SchemaExtensions
+	eExpenseDocument_ExpenseIndex                                             smithy.SchemaExtensions
+	eExpenseDocument_SummaryFields                                            smithy.SchemaExtensions
+	eExpenseDocument_LineItemGroups                                           smithy.SchemaExtensions
+	eExpenseDocument_Blocks                                                   smithy.SchemaExtensions
+	e_ExpenseDocumentList                                                     smithy.SchemaExtensions
+	e_ExpenseDocumentList_member                                              smithy.SchemaExtensions
+	eExpenseField                                                             smithy.SchemaExtensions
+	eExpenseField_Type                                                        smithy.SchemaExtensions
+	eExpenseField_LabelDetection                                              smithy.SchemaExtensions
+	eExpenseField_ValueDetection                                              smithy.SchemaExtensions
+	eExpenseField_PageNumber                                                  smithy.SchemaExtensions
+	eExpenseField_Currency                                                    smithy.SchemaExtensions
+	eExpenseField_GroupProperties                                             smithy.SchemaExtensions
+	e_ExpenseFieldList                                                        smithy.SchemaExtensions
+	e_ExpenseFieldList_member                                                 smithy.SchemaExtensions
+	eExpenseGroupProperty                                                     smithy.SchemaExtensions
+	eExpenseGroupProperty_Types                                               smithy.SchemaExtensions
+	eExpenseGroupProperty_Id                                                  smithy.SchemaExtensions
+	e_ExpenseGroupPropertyList                                                smithy.SchemaExtensions
+	e_ExpenseGroupPropertyList_member                                         smithy.SchemaExtensions
+	eExpenseType                                                              smithy.SchemaExtensions
+	eExpenseType_Text                                                         smithy.SchemaExtensions
+	eExpenseType_Confidence                                                   smithy.SchemaExtensions
+	eExtraction                                                               smithy.SchemaExtensions
+	eExtraction_LendingDocument                                               smithy.SchemaExtensions
+	eExtraction_ExpenseDocument                                               smithy.SchemaExtensions
+	eExtraction_IdentityDocument                                              smithy.SchemaExtensions
+	eExtractionConfiguration                                                  smithy.SchemaExtensions
+	eExtractionConfiguration_BoundingBox                                      smithy.SchemaExtensions
+	eExtractionConfiguration_Granularity                                      smithy.SchemaExtensions
+	eExtractionConfiguration_OutputFormat                                     smithy.SchemaExtensions
+	eExtractionGranularity                                                    smithy.SchemaExtensions
+	eExtractionGranularity_Types                                              smithy.SchemaExtensions
+	eExtractionGranularityType                                                smithy.SchemaExtensions
+	eExtractionGranularityType_DOCUMENT                                       smithy.SchemaExtensions
+	eExtractionGranularityType_PAGE                                           smithy.SchemaExtensions
+	eExtractionGranularityType_ELEMENT                                        smithy.SchemaExtensions
+	eExtractionGranularityType_WORD                                           smithy.SchemaExtensions
+	eExtractionGranularityType_LINE                                           smithy.SchemaExtensions
+	e_ExtractionGranularityTypes                                              smithy.SchemaExtensions
+	e_ExtractionGranularityTypes_member                                       smithy.SchemaExtensions
+	e_ExtractionList                                                          smithy.SchemaExtensions
+	e_ExtractionList_member                                                   smithy.SchemaExtensions
+	e_FallbackBlueprintItems                                                  smithy.SchemaExtensions
+	e_FallbackBlueprintItems_member                                           smithy.SchemaExtensions
+	eFeatureType                                                              smithy.SchemaExtensions
+	eFeatureType_TABLES                                                       smithy.SchemaExtensions
+	eFeatureType_FORMS                                                        smithy.SchemaExtensions
+	eFeatureType_QUERIES                                                      smithy.SchemaExtensions
+	eFeatureType_SIGNATURES                                                   smithy.SchemaExtensions
+	eFeatureType_LAYOUT                                                       smithy.SchemaExtensions
+	e_FeatureTypes                                                            smithy.SchemaExtensions
+	e_FeatureTypes_member                                                     smithy.SchemaExtensions
+	eFigureCaptionConfiguration                                               smithy.SchemaExtensions
+	eFigureCaptionConfiguration_State                                         smithy.SchemaExtensions
+	e_Float                                                                   smithy.SchemaExtensions
+	e_FlowDefinitionArn                                                       smithy.SchemaExtensions
+	eGenerativeConfiguration                                                  smithy.SchemaExtensions
+	eGenerativeConfiguration_Summarization                                    smithy.SchemaExtensions
+	eGenerativeConfiguration_FigureCaption                                    smithy.SchemaExtensions
+	eGeometry                                                                 smithy.SchemaExtensions
+	eGeometry_BoundingBox                                                     smithy.SchemaExtensions
+	eGeometry_Polygon                                                         smithy.SchemaExtensions
+	eGeometry_RotationAngle                                                   smithy.SchemaExtensions
+	eHumanLoopActivationOutput                                                smithy.SchemaExtensions
+	eHumanLoopActivationOutput_HumanLoopArn                                   smithy.SchemaExtensions
+	eHumanLoopActivationOutput_HumanLoopActivationReasons                     smithy.SchemaExtensions
+	eHumanLoopActivationOutput_HumanLoopActivationConditionsEvaluationResults smithy.SchemaExtensions
+	e_HumanLoopActivationReason                                               smithy.SchemaExtensions
+	e_HumanLoopActivationReasons                                              smithy.SchemaExtensions
+	e_HumanLoopActivationReasons_member                                       smithy.SchemaExtensions
+	e_HumanLoopArn                                                            smithy.SchemaExtensions
+	eHumanLoopConfig                                                          smithy.SchemaExtensions
+	eHumanLoopConfig_HumanLoopName                                            smithy.SchemaExtensions
+	eHumanLoopConfig_FlowDefinitionArn                                        smithy.SchemaExtensions
+	eHumanLoopConfig_DataAttributes                                           smithy.SchemaExtensions
+	eHumanLoopDataAttributes                                                  smithy.SchemaExtensions
+	eHumanLoopDataAttributes_ContentClassifiers                               smithy.SchemaExtensions
+	e_HumanLoopName                                                           smithy.SchemaExtensions
+	eHumanLoopQuotaExceededException                                          smithy.SchemaExtensions
+	eHumanLoopQuotaExceededException_ResourceType                             smithy.SchemaExtensions
+	eHumanLoopQuotaExceededException_QuotaCode                                smithy.SchemaExtensions
+	eHumanLoopQuotaExceededException_ServiceCode                              smithy.SchemaExtensions
+	eHumanLoopQuotaExceededException_Message                                  smithy.SchemaExtensions
+	eHumanLoopQuotaExceededException_Code                                     smithy.SchemaExtensions
+	eIdempotentParameterMismatchException                                     smithy.SchemaExtensions
+	eIdempotentParameterMismatchException_Message                             smithy.SchemaExtensions
+	eIdempotentParameterMismatchException_Code                                smithy.SchemaExtensions
+	eIdentityDocument                                                         smithy.SchemaExtensions
+	eIdentityDocument_DocumentIndex                                           smithy.SchemaExtensions
+	eIdentityDocument_IdentityDocumentFields                                  smithy.SchemaExtensions
+	eIdentityDocument_Blocks                                                  smithy.SchemaExtensions
+	eIdentityDocumentField                                                    smithy.SchemaExtensions
+	eIdentityDocumentField_Type                                               smithy.SchemaExtensions
+	eIdentityDocumentField_ValueDetection                                     smithy.SchemaExtensions
+	e_IdentityDocumentFieldList                                               smithy.SchemaExtensions
+	e_IdentityDocumentFieldList_member                                        smithy.SchemaExtensions
+	e_IdentityDocumentList                                                    smithy.SchemaExtensions
+	e_IdentityDocumentList_member                                             smithy.SchemaExtensions
+	e_IdList                                                                  smithy.SchemaExtensions
+	e_IdList_member                                                           smithy.SchemaExtensions
+	e_ImageBlob                                                               smithy.SchemaExtensions
+	eInputConfiguration                                                       smithy.SchemaExtensions
+	eInputConfiguration_S3Uri                                                 smithy.SchemaExtensions
+	e_IntelligencePaginationToken                                             smithy.SchemaExtensions
+	eInternalServerError                                                      smithy.SchemaExtensions
+	eInternalServerError_Message                                              smithy.SchemaExtensions
+	eInternalServerError_Code                                                 smithy.SchemaExtensions
+	eInvalidJobIdException                                                    smithy.SchemaExtensions
+	eInvalidJobIdException_Message                                            smithy.SchemaExtensions
+	eInvalidJobIdException_Code                                               smithy.SchemaExtensions
+	eInvalidKMSKeyException                                                   smithy.SchemaExtensions
+	eInvalidKMSKeyException_Message                                           smithy.SchemaExtensions
+	eInvalidKMSKeyException_Code                                              smithy.SchemaExtensions
+	eInvalidParameterException                                                smithy.SchemaExtensions
+	eInvalidParameterException_Message                                        smithy.SchemaExtensions
+	eInvalidParameterException_Code                                           smithy.SchemaExtensions
+	eInvalidS3ObjectException                                                 smithy.SchemaExtensions
+	eInvalidS3ObjectException_Message                                         smithy.SchemaExtensions
+	eInvalidS3ObjectException_Code                                            smithy.SchemaExtensions
+	e_JobArn                                                                  smithy.SchemaExtensions
+	e_JobId                                                                   smithy.SchemaExtensions
+	eJobStatus                                                                smithy.SchemaExtensions
+	eJobStatus_IN_PROGRESS                                                    smithy.SchemaExtensions
+	eJobStatus_SUCCEEDED                                                      smithy.SchemaExtensions
+	eJobStatus_FAILED                                                         smithy.SchemaExtensions
+	eJobStatus_PARTIAL_SUCCESS                                                smithy.SchemaExtensions
+	e_JobTag                                                                  smithy.SchemaExtensions
+	e_KmsEncryptionContext                                                    smithy.SchemaExtensions
+	e_KmsEncryptionContext_key                                                smithy.SchemaExtensions
+	e_KmsEncryptionContext_value                                              smithy.SchemaExtensions
+	e_KMSKeyId                                                                smithy.SchemaExtensions
+	eLendingDetection                                                         smithy.SchemaExtensions
+	eLendingDetection_Text                                                    smithy.SchemaExtensions
+	eLendingDetection_SelectionStatus                                         smithy.SchemaExtensions
+	eLendingDetection_Geometry                                                smithy.SchemaExtensions
+	eLendingDetection_Confidence                                              smithy.SchemaExtensions
+	e_LendingDetectionList                                                    smithy.SchemaExtensions
+	e_LendingDetectionList_member                                             smithy.SchemaExtensions
+	eLendingDocument                                                          smithy.SchemaExtensions
+	eLendingDocument_LendingFields                                            smithy.SchemaExtensions
+	eLendingDocument_SignatureDetections                                      smithy.SchemaExtensions
+	eLendingField                                                             smithy.SchemaExtensions
+	eLendingField_Type                                                        smithy.SchemaExtensions
+	eLendingField_KeyDetection                                                smithy.SchemaExtensions
+	eLendingField_ValueDetections                                             smithy.SchemaExtensions
+	e_LendingFieldList                                                        smithy.SchemaExtensions
+	e_LendingFieldList_member                                                 smithy.SchemaExtensions
+	eLendingResult                                                            smithy.SchemaExtensions
+	eLendingResult_Page                                                       smithy.SchemaExtensions
+	eLendingResult_PageClassification                                         smithy.SchemaExtensions
+	eLendingResult_Extractions                                                smithy.SchemaExtensions
+	e_LendingResultList                                                       smithy.SchemaExtensions
+	e_LendingResultList_member                                                smithy.SchemaExtensions
+	eLendingSummary                                                           smithy.SchemaExtensions
+	eLendingSummary_DocumentGroups                                            smithy.SchemaExtensions
+	eLendingSummary_UndetectedDocumentTypes                                   smithy.SchemaExtensions
+	eLimitExceededException                                                   smithy.SchemaExtensions
+	eLimitExceededException_Message                                           smithy.SchemaExtensions
+	eLimitExceededException_Code                                              smithy.SchemaExtensions
+	eLineItemFields                                                           smithy.SchemaExtensions
+	eLineItemFields_LineItemExpenseFields                                     smithy.SchemaExtensions
+	eLineItemGroup                                                            smithy.SchemaExtensions
+	eLineItemGroup_LineItemGroupIndex                                         smithy.SchemaExtensions
+	eLineItemGroup_LineItems                                                  smithy.SchemaExtensions
+	e_LineItemGroupList                                                       smithy.SchemaExtensions
+	e_LineItemGroupList_member                                                smithy.SchemaExtensions
+	e_LineItemList                                                            smithy.SchemaExtensions
+	e_LineItemList_member                                                     smithy.SchemaExtensions
+	e_MaxResults                                                              smithy.SchemaExtensions
+	e_NonEmptyString                                                          smithy.SchemaExtensions
+	eNormalizedValue                                                          smithy.SchemaExtensions
+	eNormalizedValue_Value                                                    smithy.SchemaExtensions
+	eNormalizedValue_ValueType                                                smithy.SchemaExtensions
+	eNotificationChannel                                                      smithy.SchemaExtensions
+	eNotificationChannel_SNSTopicArn                                          smithy.SchemaExtensions
+	eNotificationChannel_RoleArn                                              smithy.SchemaExtensions
+	eNotificationConfiguration                                                smithy.SchemaExtensions
+	eNotificationConfiguration_EventBridgeConfiguration                       smithy.SchemaExtensions
+	eOutputAdditionalFileFormat                                               smithy.SchemaExtensions
+	eOutputAdditionalFileFormat_State                                         smithy.SchemaExtensions
+	eOutputConfig                                                             smithy.SchemaExtensions
+	eOutputConfig_S3Bucket                                                    smithy.SchemaExtensions
+	eOutputConfig_S3Prefix                                                    smithy.SchemaExtensions
+	eOutputConfiguration                                                      smithy.SchemaExtensions
+	eOutputConfiguration_S3Uri                                                smithy.SchemaExtensions
+	eOutputFormat                                                             smithy.SchemaExtensions
+	eOutputFormat_AdditionalFileFormat                                        smithy.SchemaExtensions
+	eOutputFormat_TextFormat                                                  smithy.SchemaExtensions
+	eOutputTextFormat                                                         smithy.SchemaExtensions
+	eOutputTextFormat_Types                                                   smithy.SchemaExtensions
+	eOutputTextFormatType                                                     smithy.SchemaExtensions
+	eOutputTextFormatType_PLAIN_TEXT                                          smithy.SchemaExtensions
+	eOutputTextFormatType_MARKDOWN                                            smithy.SchemaExtensions
+	eOutputTextFormatType_HTML                                                smithy.SchemaExtensions
+	eOutputTextFormatType_CSV                                                 smithy.SchemaExtensions
+	e_OutputTextFormatTypes                                                   smithy.SchemaExtensions
+	e_OutputTextFormatTypes_member                                            smithy.SchemaExtensions
+	ePageClassification                                                       smithy.SchemaExtensions
+	ePageClassification_PageType                                              smithy.SchemaExtensions
+	ePageClassification_PageNumber                                            smithy.SchemaExtensions
+	e_PageList                                                                smithy.SchemaExtensions
+	e_PageList_member                                                         smithy.SchemaExtensions
+	e_Pages                                                                   smithy.SchemaExtensions
+	e_Pages_member                                                            smithy.SchemaExtensions
+	e_PaginationToken                                                         smithy.SchemaExtensions
+	e_Percent                                                                 smithy.SchemaExtensions
+	ePIIEntitiesConfiguration                                                 smithy.SchemaExtensions
+	ePIIEntitiesConfiguration_PiiEntityTypes                                  smithy.SchemaExtensions
+	ePIIEntitiesConfiguration_RedactionMaskMode                               smithy.SchemaExtensions
+	ePIIEntityType                                                            smithy.SchemaExtensions
+	ePIIEntityType_ALL                                                        smithy.SchemaExtensions
+	ePIIEntityType_ADDRESS                                                    smithy.SchemaExtensions
+	ePIIEntityType_AGE                                                        smithy.SchemaExtensions
+	ePIIEntityType_NAME                                                       smithy.SchemaExtensions
+	ePIIEntityType_EMAIL                                                      smithy.SchemaExtensions
+	ePIIEntityType_PHONE                                                      smithy.SchemaExtensions
+	ePIIEntityType_USERNAME                                                   smithy.SchemaExtensions
+	ePIIEntityType_PASSWORD                                                   smithy.SchemaExtensions
+	ePIIEntityType_DRIVER_ID                                                  smithy.SchemaExtensions
+	ePIIEntityType_LICENSE_PLATE                                              smithy.SchemaExtensions
+	ePIIEntityType_VEHICLE_IDENTIFICATION_NUMBER                              smithy.SchemaExtensions
+	ePIIEntityType_CREDIT_DEBIT_CARD_CVV                                      smithy.SchemaExtensions
+	ePIIEntityType_CREDIT_DEBIT_CARD_EXPIRY                                   smithy.SchemaExtensions
+	ePIIEntityType_CREDIT_DEBIT_CARD_NUMBER                                   smithy.SchemaExtensions
+	ePIIEntityType_PIN                                                        smithy.SchemaExtensions
+	ePIIEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER                          smithy.SchemaExtensions
+	ePIIEntityType_SWIFT_CODE                                                 smithy.SchemaExtensions
+	ePIIEntityType_IP_ADDRESS                                                 smithy.SchemaExtensions
+	ePIIEntityType_MAC_ADDRESS                                                smithy.SchemaExtensions
+	ePIIEntityType_URL                                                        smithy.SchemaExtensions
+	ePIIEntityType_AWS_ACCESS_KEY                                             smithy.SchemaExtensions
+	ePIIEntityType_AWS_SECRET_KEY                                             smithy.SchemaExtensions
+	ePIIEntityType_US_BANK_ACCOUNT_NUMBER                                     smithy.SchemaExtensions
+	ePIIEntityType_US_BANK_ROUTING_NUMBER                                     smithy.SchemaExtensions
+	ePIIEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER                    smithy.SchemaExtensions
+	ePIIEntityType_US_PASSPORT_NUMBER                                         smithy.SchemaExtensions
+	ePIIEntityType_US_SOCIAL_SECURITY_NUMBER                                  smithy.SchemaExtensions
+	ePIIEntityType_CA_HEALTH_NUMBER                                           smithy.SchemaExtensions
+	ePIIEntityType_CA_SOCIAL_INSURANCE_NUMBER                                 smithy.SchemaExtensions
+	ePIIEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER                          smithy.SchemaExtensions
+	ePIIEntityType_UK_NATIONAL_INSURANCE_NUMBER                               smithy.SchemaExtensions
+	ePIIEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER                        smithy.SchemaExtensions
+	e_PIIEntityTypes                                                          smithy.SchemaExtensions
+	e_PIIEntityTypes_member                                                   smithy.SchemaExtensions
+	ePIIRedactionMaskMode                                                     smithy.SchemaExtensions
+	ePIIRedactionMaskMode_PII                                                 smithy.SchemaExtensions
+	ePIIRedactionMaskMode_ENTITY_TYPE                                         smithy.SchemaExtensions
+	ePoint                                                                    smithy.SchemaExtensions
+	ePoint_X                                                                  smithy.SchemaExtensions
+	ePoint_Y                                                                  smithy.SchemaExtensions
+	e_Polygon                                                                 smithy.SchemaExtensions
+	e_Polygon_member                                                          smithy.SchemaExtensions
+	ePrediction                                                               smithy.SchemaExtensions
+	ePrediction_Value                                                         smithy.SchemaExtensions
+	ePrediction_Confidence                                                    smithy.SchemaExtensions
+	e_PredictionList                                                          smithy.SchemaExtensions
+	e_PredictionList_member                                                   smithy.SchemaExtensions
+	e_ProjectArn                                                              smithy.SchemaExtensions
+	e_ProjectDescription                                                      smithy.SchemaExtensions
+	eProjectFilter                                                            smithy.SchemaExtensions
+	eProjectFilter_ProjectArn                                                 smithy.SchemaExtensions
+	e_ProjectName                                                             smithy.SchemaExtensions
+	eProjectStatus                                                            smithy.SchemaExtensions
+	eProjectStatus_COMPLETED                                                  smithy.SchemaExtensions
+	eProjectStatus_FAILED                                                     smithy.SchemaExtensions
+	eProjectSummary                                                           smithy.SchemaExtensions
+	eProjectSummary_ProjectArn                                                smithy.SchemaExtensions
+	eProjectSummary_ProjectName                                               smithy.SchemaExtensions
+	eProjectSummary_CreationTime                                              smithy.SchemaExtensions
+	eProjectSummary_LastModifiedTime                                          smithy.SchemaExtensions
+	e_ProjectSummaryList                                                      smithy.SchemaExtensions
+	e_ProjectSummaryList_member                                               smithy.SchemaExtensions
+	eProvisionedThroughputExceededException                                   smithy.SchemaExtensions
+	eProvisionedThroughputExceededException_Message                           smithy.SchemaExtensions
+	eProvisionedThroughputExceededException_Code                              smithy.SchemaExtensions
+	e_Queries                                                                 smithy.SchemaExtensions
+	e_Queries_member                                                          smithy.SchemaExtensions
+	eQueriesConfig                                                            smithy.SchemaExtensions
+	eQueriesConfig_Queries                                                    smithy.SchemaExtensions
+	eQuery                                                                    smithy.SchemaExtensions
+	eQuery_Text                                                               smithy.SchemaExtensions
+	eQuery_Alias                                                              smithy.SchemaExtensions
+	eQuery_Pages                                                              smithy.SchemaExtensions
+	e_QueryInput                                                              smithy.SchemaExtensions
+	e_QueryPage                                                               smithy.SchemaExtensions
+	e_QueryPages                                                              smithy.SchemaExtensions
+	e_QueryPages_member                                                       smithy.SchemaExtensions
+	eRelationship                                                             smithy.SchemaExtensions
+	eRelationship_Type                                                        smithy.SchemaExtensions
+	eRelationship_Ids                                                         smithy.SchemaExtensions
+	e_RelationshipList                                                        smithy.SchemaExtensions
+	e_RelationshipList_member                                                 smithy.SchemaExtensions
+	eRelationshipType                                                         smithy.SchemaExtensions
+	eRelationshipType_VALUE                                                   smithy.SchemaExtensions
+	eRelationshipType_CHILD                                                   smithy.SchemaExtensions
+	eRelationshipType_COMPLEX_FEATURES                                        smithy.SchemaExtensions
+	eRelationshipType_MERGED_CELL                                             smithy.SchemaExtensions
+	eRelationshipType_TITLE                                                   smithy.SchemaExtensions
+	eRelationshipType_ANSWER                                                  smithy.SchemaExtensions
+	eRelationshipType_TABLE                                                   smithy.SchemaExtensions
+	eRelationshipType_TABLE_TITLE                                             smithy.SchemaExtensions
+	eRelationshipType_TABLE_FOOTER                                            smithy.SchemaExtensions
+	eResourceNotFoundException                                                smithy.SchemaExtensions
+	eResourceNotFoundException_Message                                        smithy.SchemaExtensions
+	eResourceNotFoundException_Code                                           smithy.SchemaExtensions
+	eResourceOwner                                                            smithy.SchemaExtensions
+	eResourceOwner_ACCOUNT                                                    smithy.SchemaExtensions
+	eResourceOwner_SERVICE                                                    smithy.SchemaExtensions
+	e_RoleArn                                                                 smithy.SchemaExtensions
+	e_S3Bucket                                                                smithy.SchemaExtensions
+	eS3Object                                                                 smithy.SchemaExtensions
+	eS3Object_Bucket                                                          smithy.SchemaExtensions
+	eS3Object_Name                                                            smithy.SchemaExtensions
+	eS3Object_Version                                                         smithy.SchemaExtensions
+	e_S3ObjectName                                                            smithy.SchemaExtensions
+	e_S3ObjectVersion                                                         smithy.SchemaExtensions
+	e_S3Uri                                                                   smithy.SchemaExtensions
+	eSelectionStatus                                                          smithy.SchemaExtensions
+	eSelectionStatus_SELECTED                                                 smithy.SchemaExtensions
+	eSelectionStatus_NOT_SELECTED                                             smithy.SchemaExtensions
+	eSensitiveDataConfiguration                                               smithy.SchemaExtensions
+	eSensitiveDataConfiguration_DetectionMode                                 smithy.SchemaExtensions
+	eSensitiveDataConfiguration_PiiEntitiesConfiguration                      smithy.SchemaExtensions
+	eSensitiveDataDetectionMode                                               smithy.SchemaExtensions
+	eSensitiveDataDetectionMode_DETECTION                                     smithy.SchemaExtensions
+	eSensitiveDataDetectionMode_DETECTION_AND_REDACTION                       smithy.SchemaExtensions
+	eSensitiveDataDetectionMode_DISABLED                                      smithy.SchemaExtensions
+	eServiceQuotaExceededException                                            smithy.SchemaExtensions
+	eServiceQuotaExceededException_Message                                    smithy.SchemaExtensions
+	eServiceQuotaExceededException_Code                                       smithy.SchemaExtensions
+	eSignatureDetection                                                       smithy.SchemaExtensions
+	eSignatureDetection_Confidence                                            smithy.SchemaExtensions
+	eSignatureDetection_Geometry                                              smithy.SchemaExtensions
+	e_SignatureDetectionList                                                  smithy.SchemaExtensions
+	e_SignatureDetectionList_member                                           smithy.SchemaExtensions
+	e_SNSTopicArn                                                             smithy.SchemaExtensions
+	eSplitDocument                                                            smithy.SchemaExtensions
+	eSplitDocument_Index                                                      smithy.SchemaExtensions
+	eSplitDocument_Pages                                                      smithy.SchemaExtensions
+	e_SplitDocumentList                                                       smithy.SchemaExtensions
+	e_SplitDocumentList_member                                                smithy.SchemaExtensions
+	eSplitterConfiguration                                                    smithy.SchemaExtensions
+	eSplitterConfiguration_State                                              smithy.SchemaExtensions
+	eState                                                                    smithy.SchemaExtensions
+	eState_ENABLED                                                            smithy.SchemaExtensions
+	eState_DISABLED                                                           smithy.SchemaExtensions
+	e_StatusMessage                                                           smithy.SchemaExtensions
+	e_String                                                                  smithy.SchemaExtensions
+	e_StringList                                                              smithy.SchemaExtensions
+	e_StringList_member                                                       smithy.SchemaExtensions
+	eSummarizationConfiguration                                               smithy.SchemaExtensions
+	eSummarizationConfiguration_State                                         smithy.SchemaExtensions
+	e_SynthesizedJsonHumanLoopActivationConditionsEvaluationResults           smithy.SchemaExtensions
+	e_TagKey                                                                  smithy.SchemaExtensions
+	e_TagKeyList                                                              smithy.SchemaExtensions
+	e_TagKeyList_member                                                       smithy.SchemaExtensions
+	e_TagMap                                                                  smithy.SchemaExtensions
+	e_TagMap_key                                                              smithy.SchemaExtensions
+	e_TagMap_value                                                            smithy.SchemaExtensions
+	e_TagValue                                                                smithy.SchemaExtensions
+	eTextType                                                                 smithy.SchemaExtensions
+	eTextType_HANDWRITING                                                     smithy.SchemaExtensions
+	eTextType_PRINTED                                                         smithy.SchemaExtensions
+	eThrottlingException                                                      smithy.SchemaExtensions
+	eThrottlingException_Message                                              smithy.SchemaExtensions
+	eThrottlingException_Code                                                 smithy.SchemaExtensions
+	e_UInteger                                                                smithy.SchemaExtensions
+	e_UndetectedDocumentTypeList                                              smithy.SchemaExtensions
+	e_UndetectedDocumentTypeList_member                                       smithy.SchemaExtensions
+	eUndetectedSignature                                                      smithy.SchemaExtensions
+	eUndetectedSignature_Page                                                 smithy.SchemaExtensions
+	e_UndetectedSignatureList                                                 smithy.SchemaExtensions
+	e_UndetectedSignatureList_member                                          smithy.SchemaExtensions
+	eUnsupportedDocumentException                                             smithy.SchemaExtensions
+	eUnsupportedDocumentException_Message                                     smithy.SchemaExtensions
+	eUnsupportedDocumentException_Code                                        smithy.SchemaExtensions
+	eValidationException                                                      smithy.SchemaExtensions
+	eValidationException_Message                                              smithy.SchemaExtensions
+	eValidationException_Code                                                 smithy.SchemaExtensions
+	eValueType                                                                smithy.SchemaExtensions
+	eValueType_DATE                                                           smithy.SchemaExtensions
+	eWarning                                                                  smithy.SchemaExtensions
+	eWarning_ErrorCode                                                        smithy.SchemaExtensions
+	eWarning_Pages                                                            smithy.SchemaExtensions
+	e_Warnings                                                                smithy.SchemaExtensions
+	e_Warnings_member                                                         smithy.SchemaExtensions
+	eAnalyzeDocumentRequest                                                   smithy.SchemaExtensions
+	eAnalyzeDocumentRequest_Document                                          smithy.SchemaExtensions
+	eAnalyzeDocumentRequest_FeatureTypes                                      smithy.SchemaExtensions
+	eAnalyzeDocumentRequest_HumanLoopConfig                                   smithy.SchemaExtensions
+	eAnalyzeDocumentRequest_QueriesConfig                                     smithy.SchemaExtensions
+	eAnalyzeDocumentRequest_AdaptersConfig                                    smithy.SchemaExtensions
+	eAnalyzeDocumentResponse                                                  smithy.SchemaExtensions
+	eAnalyzeDocumentResponse_DocumentMetadata                                 smithy.SchemaExtensions
+	eAnalyzeDocumentResponse_Blocks                                           smithy.SchemaExtensions
+	eAnalyzeDocumentResponse_HumanLoopActivationOutput                        smithy.SchemaExtensions
+	eAnalyzeDocumentResponse_AnalyzeDocumentModelVersion                      smithy.SchemaExtensions
+	eAnalyzeExpenseRequest                                                    smithy.SchemaExtensions
+	eAnalyzeExpenseRequest_Document                                           smithy.SchemaExtensions
+	eAnalyzeExpenseResponse                                                   smithy.SchemaExtensions
+	eAnalyzeExpenseResponse_DocumentMetadata                                  smithy.SchemaExtensions
+	eAnalyzeExpenseResponse_ExpenseDocuments                                  smithy.SchemaExtensions
+	eAnalyzeIDRequest                                                         smithy.SchemaExtensions
+	eAnalyzeIDRequest_DocumentPages                                           smithy.SchemaExtensions
+	eAnalyzeIDResponse                                                        smithy.SchemaExtensions
+	eAnalyzeIDResponse_IdentityDocuments                                      smithy.SchemaExtensions
+	eAnalyzeIDResponse_DocumentMetadata                                       smithy.SchemaExtensions
+	eAnalyzeIDResponse_AnalyzeIDModelVersion                                  smithy.SchemaExtensions
+	eCreateAdapterRequest                                                     smithy.SchemaExtensions
+	eCreateAdapterRequest_AdapterName                                         smithy.SchemaExtensions
+	eCreateAdapterRequest_ClientRequestToken                                  smithy.SchemaExtensions
+	eCreateAdapterRequest_Description                                         smithy.SchemaExtensions
+	eCreateAdapterRequest_FeatureTypes                                        smithy.SchemaExtensions
+	eCreateAdapterRequest_AutoUpdate                                          smithy.SchemaExtensions
+	eCreateAdapterRequest_Tags                                                smithy.SchemaExtensions
+	eCreateAdapterResponse                                                    smithy.SchemaExtensions
+	eCreateAdapterResponse_AdapterId                                          smithy.SchemaExtensions
+	eCreateAdapterVersionRequest                                              smithy.SchemaExtensions
+	eCreateAdapterVersionRequest_AdapterId                                    smithy.SchemaExtensions
+	eCreateAdapterVersionRequest_ClientRequestToken                           smithy.SchemaExtensions
+	eCreateAdapterVersionRequest_DatasetConfig                                smithy.SchemaExtensions
+	eCreateAdapterVersionRequest_KMSKeyId                                     smithy.SchemaExtensions
+	eCreateAdapterVersionRequest_OutputConfig                                 smithy.SchemaExtensions
+	eCreateAdapterVersionRequest_Tags                                         smithy.SchemaExtensions
+	eCreateAdapterVersionResponse                                             smithy.SchemaExtensions
+	eCreateAdapterVersionResponse_AdapterId                                   smithy.SchemaExtensions
+	eCreateAdapterVersionResponse_AdapterVersion                              smithy.SchemaExtensions
+	eCreateBlueprintRequest                                                   smithy.SchemaExtensions
+	eCreateBlueprintRequest_ClientRequestToken                                smithy.SchemaExtensions
+	eCreateBlueprintRequest_BlueprintName                                     smithy.SchemaExtensions
+	eCreateBlueprintRequest_Schema                                            smithy.SchemaExtensions
+	eCreateBlueprintRequest_EncryptionConfiguration                           smithy.SchemaExtensions
+	eCreateBlueprintRequest_Tags                                              smithy.SchemaExtensions
+	eCreateBlueprintResponse                                                  smithy.SchemaExtensions
+	eCreateBlueprintResponse_BlueprintArn                                     smithy.SchemaExtensions
+	eCreateBlueprintVersionRequest                                            smithy.SchemaExtensions
+	eCreateBlueprintVersionRequest_BlueprintArn                               smithy.SchemaExtensions
+	eCreateBlueprintVersionRequest_ClientRequestToken                         smithy.SchemaExtensions
+	eCreateBlueprintVersionResponse                                           smithy.SchemaExtensions
+	eCreateBlueprintVersionResponse_BlueprintArn                              smithy.SchemaExtensions
+	eCreateBlueprintVersionResponse_BlueprintVersion                          smithy.SchemaExtensions
+	eCreateProjectRequest                                                     smithy.SchemaExtensions
+	eCreateProjectRequest_ClientRequestToken                                  smithy.SchemaExtensions
+	eCreateProjectRequest_ProjectName                                         smithy.SchemaExtensions
+	eCreateProjectRequest_ProjectDescription                                  smithy.SchemaExtensions
+	eCreateProjectRequest_ExtractionConfiguration                             smithy.SchemaExtensions
+	eCreateProjectRequest_GenerativeConfiguration                             smithy.SchemaExtensions
+	eCreateProjectRequest_CustomConfiguration                                 smithy.SchemaExtensions
+	eCreateProjectRequest_SplitterConfiguration                               smithy.SchemaExtensions
+	eCreateProjectRequest_SensitiveDataConfiguration                          smithy.SchemaExtensions
+	eCreateProjectRequest_EncryptionConfiguration                             smithy.SchemaExtensions
+	eCreateProjectRequest_Tags                                                smithy.SchemaExtensions
+	eCreateProjectResponse                                                    smithy.SchemaExtensions
+	eCreateProjectResponse_ProjectArn                                         smithy.SchemaExtensions
+	eCreateProjectResponse_Status                                             smithy.SchemaExtensions
+	eDeleteAdapterRequest                                                     smithy.SchemaExtensions
+	eDeleteAdapterRequest_AdapterId                                           smithy.SchemaExtensions
+	eDeleteAdapterResponse                                                    smithy.SchemaExtensions
+	eDeleteAdapterVersionRequest                                              smithy.SchemaExtensions
+	eDeleteAdapterVersionRequest_AdapterId                                    smithy.SchemaExtensions
+	eDeleteAdapterVersionRequest_AdapterVersion                               smithy.SchemaExtensions
+	eDeleteAdapterVersionResponse                                             smithy.SchemaExtensions
+	eDeleteBlueprintRequest                                                   smithy.SchemaExtensions
+	eDeleteBlueprintRequest_BlueprintArn                                      smithy.SchemaExtensions
+	eDeleteBlueprintRequest_BlueprintVersion                                  smithy.SchemaExtensions
+	eDeleteBlueprintResponse                                                  smithy.SchemaExtensions
+	eDeleteProjectRequest                                                     smithy.SchemaExtensions
+	eDeleteProjectRequest_ProjectArn                                          smithy.SchemaExtensions
+	eDeleteProjectResponse                                                    smithy.SchemaExtensions
+	eDetectDocumentTextRequest                                                smithy.SchemaExtensions
+	eDetectDocumentTextRequest_Document                                       smithy.SchemaExtensions
+	eDetectDocumentTextResponse                                               smithy.SchemaExtensions
+	eDetectDocumentTextResponse_DocumentMetadata                              smithy.SchemaExtensions
+	eDetectDocumentTextResponse_Blocks                                        smithy.SchemaExtensions
+	eDetectDocumentTextResponse_DetectDocumentTextModelVersion                smithy.SchemaExtensions
+	eGetAdapterRequest                                                        smithy.SchemaExtensions
+	eGetAdapterRequest_AdapterId                                              smithy.SchemaExtensions
+	eGetAdapterResponse                                                       smithy.SchemaExtensions
+	eGetAdapterResponse_AdapterId                                             smithy.SchemaExtensions
+	eGetAdapterResponse_AdapterName                                           smithy.SchemaExtensions
+	eGetAdapterResponse_CreationTime                                          smithy.SchemaExtensions
+	eGetAdapterResponse_Description                                           smithy.SchemaExtensions
+	eGetAdapterResponse_FeatureTypes                                          smithy.SchemaExtensions
+	eGetAdapterResponse_AutoUpdate                                            smithy.SchemaExtensions
+	eGetAdapterResponse_Tags                                                  smithy.SchemaExtensions
+	eGetAdapterVersionRequest                                                 smithy.SchemaExtensions
+	eGetAdapterVersionRequest_AdapterId                                       smithy.SchemaExtensions
+	eGetAdapterVersionRequest_AdapterVersion                                  smithy.SchemaExtensions
+	eGetAdapterVersionResponse                                                smithy.SchemaExtensions
+	eGetAdapterVersionResponse_AdapterId                                      smithy.SchemaExtensions
+	eGetAdapterVersionResponse_AdapterVersion                                 smithy.SchemaExtensions
+	eGetAdapterVersionResponse_CreationTime                                   smithy.SchemaExtensions
+	eGetAdapterVersionResponse_FeatureTypes                                   smithy.SchemaExtensions
+	eGetAdapterVersionResponse_Status                                         smithy.SchemaExtensions
+	eGetAdapterVersionResponse_StatusMessage                                  smithy.SchemaExtensions
+	eGetAdapterVersionResponse_DatasetConfig                                  smithy.SchemaExtensions
+	eGetAdapterVersionResponse_KMSKeyId                                       smithy.SchemaExtensions
+	eGetAdapterVersionResponse_OutputConfig                                   smithy.SchemaExtensions
+	eGetAdapterVersionResponse_EvaluationMetrics                              smithy.SchemaExtensions
+	eGetAdapterVersionResponse_Tags                                           smithy.SchemaExtensions
+	eGetBlueprintRequest                                                      smithy.SchemaExtensions
+	eGetBlueprintRequest_BlueprintArn                                         smithy.SchemaExtensions
+	eGetBlueprintRequest_BlueprintVersion                                     smithy.SchemaExtensions
+	eGetBlueprintResponse                                                     smithy.SchemaExtensions
+	eGetBlueprintResponse_BlueprintArn                                        smithy.SchemaExtensions
+	eGetBlueprintResponse_BlueprintName                                       smithy.SchemaExtensions
+	eGetBlueprintResponse_BlueprintVersion                                    smithy.SchemaExtensions
+	eGetBlueprintResponse_Schema                                              smithy.SchemaExtensions
+	eGetBlueprintResponse_KmsKeyId                                            smithy.SchemaExtensions
+	eGetBlueprintResponse_KmsEncryptionContext                                smithy.SchemaExtensions
+	eGetBlueprintResponse_CreationTime                                        smithy.SchemaExtensions
+	eGetBlueprintResponse_LastModifiedTime                                    smithy.SchemaExtensions
+	eGetDocumentAnalysisRequest                                               smithy.SchemaExtensions
+	eGetDocumentAnalysisRequest_JobId                                         smithy.SchemaExtensions
+	eGetDocumentAnalysisRequest_MaxResults                                    smithy.SchemaExtensions
+	eGetDocumentAnalysisRequest_NextToken                                     smithy.SchemaExtensions
+	eGetDocumentAnalysisResponse                                              smithy.SchemaExtensions
+	eGetDocumentAnalysisResponse_DocumentMetadata                             smithy.SchemaExtensions
+	eGetDocumentAnalysisResponse_JobStatus                                    smithy.SchemaExtensions
+	eGetDocumentAnalysisResponse_NextToken                                    smithy.SchemaExtensions
+	eGetDocumentAnalysisResponse_Blocks                                       smithy.SchemaExtensions
+	eGetDocumentAnalysisResponse_Warnings                                     smithy.SchemaExtensions
+	eGetDocumentAnalysisResponse_StatusMessage                                smithy.SchemaExtensions
+	eGetDocumentAnalysisResponse_AnalyzeDocumentModelVersion                  smithy.SchemaExtensions
+	eGetDocumentInsightsRequest                                               smithy.SchemaExtensions
+	eGetDocumentInsightsRequest_JobArn                                        smithy.SchemaExtensions
+	eGetDocumentInsightsResponse                                              smithy.SchemaExtensions
+	eGetDocumentInsightsResponse_Status                                       smithy.SchemaExtensions
+	eGetDocumentInsightsResponse_OutputConfiguration                          smithy.SchemaExtensions
+	eGetDocumentInsightsResponse_ErrorType                                    smithy.SchemaExtensions
+	eGetDocumentInsightsResponse_ErrorMessage                                 smithy.SchemaExtensions
+	eGetDocumentTextDetectionRequest                                          smithy.SchemaExtensions
+	eGetDocumentTextDetectionRequest_JobId                                    smithy.SchemaExtensions
+	eGetDocumentTextDetectionRequest_MaxResults                               smithy.SchemaExtensions
+	eGetDocumentTextDetectionRequest_NextToken                                smithy.SchemaExtensions
+	eGetDocumentTextDetectionResponse                                         smithy.SchemaExtensions
+	eGetDocumentTextDetectionResponse_DocumentMetadata                        smithy.SchemaExtensions
+	eGetDocumentTextDetectionResponse_JobStatus                               smithy.SchemaExtensions
+	eGetDocumentTextDetectionResponse_NextToken                               smithy.SchemaExtensions
+	eGetDocumentTextDetectionResponse_Blocks                                  smithy.SchemaExtensions
+	eGetDocumentTextDetectionResponse_Warnings                                smithy.SchemaExtensions
+	eGetDocumentTextDetectionResponse_StatusMessage                           smithy.SchemaExtensions
+	eGetDocumentTextDetectionResponse_DetectDocumentTextModelVersion          smithy.SchemaExtensions
+	eGetExpenseAnalysisRequest                                                smithy.SchemaExtensions
+	eGetExpenseAnalysisRequest_JobId                                          smithy.SchemaExtensions
+	eGetExpenseAnalysisRequest_MaxResults                                     smithy.SchemaExtensions
+	eGetExpenseAnalysisRequest_NextToken                                      smithy.SchemaExtensions
+	eGetExpenseAnalysisResponse                                               smithy.SchemaExtensions
+	eGetExpenseAnalysisResponse_DocumentMetadata                              smithy.SchemaExtensions
+	eGetExpenseAnalysisResponse_JobStatus                                     smithy.SchemaExtensions
+	eGetExpenseAnalysisResponse_NextToken                                     smithy.SchemaExtensions
+	eGetExpenseAnalysisResponse_ExpenseDocuments                              smithy.SchemaExtensions
+	eGetExpenseAnalysisResponse_Warnings                                      smithy.SchemaExtensions
+	eGetExpenseAnalysisResponse_StatusMessage                                 smithy.SchemaExtensions
+	eGetExpenseAnalysisResponse_AnalyzeExpenseModelVersion                    smithy.SchemaExtensions
+	eGetLendingAnalysisRequest                                                smithy.SchemaExtensions
+	eGetLendingAnalysisRequest_JobId                                          smithy.SchemaExtensions
+	eGetLendingAnalysisRequest_MaxResults                                     smithy.SchemaExtensions
+	eGetLendingAnalysisRequest_NextToken                                      smithy.SchemaExtensions
+	eGetLendingAnalysisResponse                                               smithy.SchemaExtensions
+	eGetLendingAnalysisResponse_DocumentMetadata                              smithy.SchemaExtensions
+	eGetLendingAnalysisResponse_JobStatus                                     smithy.SchemaExtensions
+	eGetLendingAnalysisResponse_NextToken                                     smithy.SchemaExtensions
+	eGetLendingAnalysisResponse_Results                                       smithy.SchemaExtensions
+	eGetLendingAnalysisResponse_Warnings                                      smithy.SchemaExtensions
+	eGetLendingAnalysisResponse_StatusMessage                                 smithy.SchemaExtensions
+	eGetLendingAnalysisResponse_AnalyzeLendingModelVersion                    smithy.SchemaExtensions
+	eGetLendingAnalysisSummaryRequest                                         smithy.SchemaExtensions
+	eGetLendingAnalysisSummaryRequest_JobId                                   smithy.SchemaExtensions
+	eGetLendingAnalysisSummaryResponse                                        smithy.SchemaExtensions
+	eGetLendingAnalysisSummaryResponse_DocumentMetadata                       smithy.SchemaExtensions
+	eGetLendingAnalysisSummaryResponse_JobStatus                              smithy.SchemaExtensions
+	eGetLendingAnalysisSummaryResponse_Summary                                smithy.SchemaExtensions
+	eGetLendingAnalysisSummaryResponse_Warnings                               smithy.SchemaExtensions
+	eGetLendingAnalysisSummaryResponse_StatusMessage                          smithy.SchemaExtensions
+	eGetLendingAnalysisSummaryResponse_AnalyzeLendingModelVersion             smithy.SchemaExtensions
+	eGetProjectRequest                                                        smithy.SchemaExtensions
+	eGetProjectRequest_ProjectArn                                             smithy.SchemaExtensions
+	eGetProjectResponse                                                       smithy.SchemaExtensions
+	eGetProjectResponse_ProjectArn                                            smithy.SchemaExtensions
+	eGetProjectResponse_ProjectName                                           smithy.SchemaExtensions
+	eGetProjectResponse_ProjectDescription                                    smithy.SchemaExtensions
+	eGetProjectResponse_Status                                                smithy.SchemaExtensions
+	eGetProjectResponse_ExtractionConfiguration                               smithy.SchemaExtensions
+	eGetProjectResponse_GenerativeConfiguration                               smithy.SchemaExtensions
+	eGetProjectResponse_CustomConfiguration                                   smithy.SchemaExtensions
+	eGetProjectResponse_SplitterConfiguration                                 smithy.SchemaExtensions
+	eGetProjectResponse_SensitiveDataConfiguration                            smithy.SchemaExtensions
+	eGetProjectResponse_EncryptionConfiguration                               smithy.SchemaExtensions
+	eGetProjectResponse_CreationTime                                          smithy.SchemaExtensions
+	eGetProjectResponse_LastModifiedTime                                      smithy.SchemaExtensions
+	eListAdaptersRequest                                                      smithy.SchemaExtensions
+	eListAdaptersRequest_AfterCreationTime                                    smithy.SchemaExtensions
+	eListAdaptersRequest_BeforeCreationTime                                   smithy.SchemaExtensions
+	eListAdaptersRequest_MaxResults                                           smithy.SchemaExtensions
+	eListAdaptersRequest_NextToken                                            smithy.SchemaExtensions
+	eListAdaptersResponse                                                     smithy.SchemaExtensions
+	eListAdaptersResponse_Adapters                                            smithy.SchemaExtensions
+	eListAdaptersResponse_NextToken                                           smithy.SchemaExtensions
+	eListAdapterVersionsRequest                                               smithy.SchemaExtensions
+	eListAdapterVersionsRequest_AdapterId                                     smithy.SchemaExtensions
+	eListAdapterVersionsRequest_AfterCreationTime                             smithy.SchemaExtensions
+	eListAdapterVersionsRequest_BeforeCreationTime                            smithy.SchemaExtensions
+	eListAdapterVersionsRequest_MaxResults                                    smithy.SchemaExtensions
+	eListAdapterVersionsRequest_NextToken                                     smithy.SchemaExtensions
+	eListAdapterVersionsResponse                                              smithy.SchemaExtensions
+	eListAdapterVersionsResponse_AdapterVersions                              smithy.SchemaExtensions
+	eListAdapterVersionsResponse_NextToken                                    smithy.SchemaExtensions
+	eListBlueprintsRequest                                                    smithy.SchemaExtensions
+	eListBlueprintsRequest_MaxResults                                         smithy.SchemaExtensions
+	eListBlueprintsRequest_NextToken                                          smithy.SchemaExtensions
+	eListBlueprintsRequest_BlueprintArn                                       smithy.SchemaExtensions
+	eListBlueprintsRequest_ProjectFilter                                      smithy.SchemaExtensions
+	eListBlueprintsRequest_ResourceOwner                                      smithy.SchemaExtensions
+	eListBlueprintsResponse                                                   smithy.SchemaExtensions
+	eListBlueprintsResponse_Blueprints                                        smithy.SchemaExtensions
+	eListBlueprintsResponse_NextToken                                         smithy.SchemaExtensions
+	eListProjectsRequest                                                      smithy.SchemaExtensions
+	eListProjectsRequest_MaxResults                                           smithy.SchemaExtensions
+	eListProjectsRequest_NextToken                                            smithy.SchemaExtensions
+	eListProjectsRequest_BlueprintFilter                                      smithy.SchemaExtensions
+	eListProjectsResponse                                                     smithy.SchemaExtensions
+	eListProjectsResponse_Projects                                            smithy.SchemaExtensions
+	eListProjectsResponse_NextToken                                           smithy.SchemaExtensions
+	eListTagsForResourceRequest                                               smithy.SchemaExtensions
+	eListTagsForResourceRequest_ResourceARN                                   smithy.SchemaExtensions
+	eListTagsForResourceResponse                                              smithy.SchemaExtensions
+	eListTagsForResourceResponse_Tags                                         smithy.SchemaExtensions
+	eStartDocumentAnalysisRequest                                             smithy.SchemaExtensions
+	eStartDocumentAnalysisRequest_DocumentLocation                            smithy.SchemaExtensions
+	eStartDocumentAnalysisRequest_FeatureTypes                                smithy.SchemaExtensions
+	eStartDocumentAnalysisRequest_ClientRequestToken                          smithy.SchemaExtensions
+	eStartDocumentAnalysisRequest_JobTag                                      smithy.SchemaExtensions
+	eStartDocumentAnalysisRequest_NotificationChannel                         smithy.SchemaExtensions
+	eStartDocumentAnalysisRequest_OutputConfig                                smithy.SchemaExtensions
+	eStartDocumentAnalysisRequest_KMSKeyId                                    smithy.SchemaExtensions
+	eStartDocumentAnalysisRequest_QueriesConfig                               smithy.SchemaExtensions
+	eStartDocumentAnalysisRequest_AdaptersConfig                              smithy.SchemaExtensions
+	eStartDocumentAnalysisResponse                                            smithy.SchemaExtensions
+	eStartDocumentAnalysisResponse_JobId                                      smithy.SchemaExtensions
+	eStartDocumentInsightsRequest                                             smithy.SchemaExtensions
+	eStartDocumentInsightsRequest_InputConfiguration                          smithy.SchemaExtensions
+	eStartDocumentInsightsRequest_OutputConfiguration                         smithy.SchemaExtensions
+	eStartDocumentInsightsRequest_ProjectArn                                  smithy.SchemaExtensions
+	eStartDocumentInsightsRequest_Blueprints                                  smithy.SchemaExtensions
+	eStartDocumentInsightsRequest_EncryptionConfiguration                     smithy.SchemaExtensions
+	eStartDocumentInsightsRequest_NotificationConfiguration                   smithy.SchemaExtensions
+	eStartDocumentInsightsRequest_Tags                                        smithy.SchemaExtensions
+	eStartDocumentInsightsResponse                                            smithy.SchemaExtensions
+	eStartDocumentInsightsResponse_JobArn                                     smithy.SchemaExtensions
+	eStartDocumentTextDetectionRequest                                        smithy.SchemaExtensions
+	eStartDocumentTextDetectionRequest_DocumentLocation                       smithy.SchemaExtensions
+	eStartDocumentTextDetectionRequest_ClientRequestToken                     smithy.SchemaExtensions
+	eStartDocumentTextDetectionRequest_JobTag                                 smithy.SchemaExtensions
+	eStartDocumentTextDetectionRequest_NotificationChannel                    smithy.SchemaExtensions
+	eStartDocumentTextDetectionRequest_OutputConfig                           smithy.SchemaExtensions
+	eStartDocumentTextDetectionRequest_KMSKeyId                               smithy.SchemaExtensions
+	eStartDocumentTextDetectionResponse                                       smithy.SchemaExtensions
+	eStartDocumentTextDetectionResponse_JobId                                 smithy.SchemaExtensions
+	eStartExpenseAnalysisRequest                                              smithy.SchemaExtensions
+	eStartExpenseAnalysisRequest_DocumentLocation                             smithy.SchemaExtensions
+	eStartExpenseAnalysisRequest_ClientRequestToken                           smithy.SchemaExtensions
+	eStartExpenseAnalysisRequest_JobTag                                       smithy.SchemaExtensions
+	eStartExpenseAnalysisRequest_NotificationChannel                          smithy.SchemaExtensions
+	eStartExpenseAnalysisRequest_OutputConfig                                 smithy.SchemaExtensions
+	eStartExpenseAnalysisRequest_KMSKeyId                                     smithy.SchemaExtensions
+	eStartExpenseAnalysisResponse                                             smithy.SchemaExtensions
+	eStartExpenseAnalysisResponse_JobId                                       smithy.SchemaExtensions
+	eStartLendingAnalysisRequest                                              smithy.SchemaExtensions
+	eStartLendingAnalysisRequest_DocumentLocation                             smithy.SchemaExtensions
+	eStartLendingAnalysisRequest_ClientRequestToken                           smithy.SchemaExtensions
+	eStartLendingAnalysisRequest_JobTag                                       smithy.SchemaExtensions
+	eStartLendingAnalysisRequest_NotificationChannel                          smithy.SchemaExtensions
+	eStartLendingAnalysisRequest_OutputConfig                                 smithy.SchemaExtensions
+	eStartLendingAnalysisRequest_KMSKeyId                                     smithy.SchemaExtensions
+	eStartLendingAnalysisResponse                                             smithy.SchemaExtensions
+	eStartLendingAnalysisResponse_JobId                                       smithy.SchemaExtensions
+	eTagResourceRequest                                                       smithy.SchemaExtensions
+	eTagResourceRequest_ResourceARN                                           smithy.SchemaExtensions
+	eTagResourceRequest_Tags                                                  smithy.SchemaExtensions
+	eTagResourceResponse                                                      smithy.SchemaExtensions
+	eUntagResourceRequest                                                     smithy.SchemaExtensions
+	eUntagResourceRequest_ResourceARN                                         smithy.SchemaExtensions
+	eUntagResourceRequest_TagKeys                                             smithy.SchemaExtensions
+	eUntagResourceResponse                                                    smithy.SchemaExtensions
+	eUpdateAdapterRequest                                                     smithy.SchemaExtensions
+	eUpdateAdapterRequest_AdapterId                                           smithy.SchemaExtensions
+	eUpdateAdapterRequest_Description                                         smithy.SchemaExtensions
+	eUpdateAdapterRequest_AdapterName                                         smithy.SchemaExtensions
+	eUpdateAdapterRequest_AutoUpdate                                          smithy.SchemaExtensions
+	eUpdateAdapterResponse                                                    smithy.SchemaExtensions
+	eUpdateAdapterResponse_AdapterId                                          smithy.SchemaExtensions
+	eUpdateAdapterResponse_AdapterName                                        smithy.SchemaExtensions
+	eUpdateAdapterResponse_CreationTime                                       smithy.SchemaExtensions
+	eUpdateAdapterResponse_Description                                        smithy.SchemaExtensions
+	eUpdateAdapterResponse_FeatureTypes                                       smithy.SchemaExtensions
+	eUpdateAdapterResponse_AutoUpdate                                         smithy.SchemaExtensions
+	eUpdateBlueprintRequest                                                   smithy.SchemaExtensions
+	eUpdateBlueprintRequest_BlueprintArn                                      smithy.SchemaExtensions
+	eUpdateBlueprintRequest_Schema                                            smithy.SchemaExtensions
+	eUpdateBlueprintRequest_EncryptionConfiguration                           smithy.SchemaExtensions
+	eUpdateBlueprintResponse                                                  smithy.SchemaExtensions
+	eUpdateBlueprintResponse_BlueprintArn                                     smithy.SchemaExtensions
+	eUpdateProjectRequest                                                     smithy.SchemaExtensions
+	eUpdateProjectRequest_ProjectArn                                          smithy.SchemaExtensions
+	eUpdateProjectRequest_ProjectDescription                                  smithy.SchemaExtensions
+	eUpdateProjectRequest_ExtractionConfiguration                             smithy.SchemaExtensions
+	eUpdateProjectRequest_GenerativeConfiguration                             smithy.SchemaExtensions
+	eUpdateProjectRequest_CustomConfiguration                                 smithy.SchemaExtensions
+	eUpdateProjectRequest_SplitterConfiguration                               smithy.SchemaExtensions
+	eUpdateProjectRequest_SensitiveDataConfiguration                          smithy.SchemaExtensions
+	eUpdateProjectRequest_EncryptionConfiguration                             smithy.SchemaExtensions
+	eUpdateProjectResponse                                                    smithy.SchemaExtensions
+	eUpdateProjectResponse_ProjectArn                                         smithy.SchemaExtensions
+	eUpdateProjectResponse_Status                                             smithy.SchemaExtensions
+)
+
+var (
+	iAnalyzeDocument                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AnalyzeDocument"}
+	iAnalyzeExpense                                                 = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AnalyzeExpense"}
+	iAnalyzeID                                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AnalyzeID"}
+	iCreateAdapter                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "CreateAdapter"}
+	iCreateAdapterVersion                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "CreateAdapterVersion"}
+	iCreateBlueprint                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "CreateBlueprint"}
+	iCreateBlueprintVersion                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "CreateBlueprintVersion"}
+	iCreateProject                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "CreateProject"}
+	iDeleteAdapter                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DeleteAdapter"}
+	iDeleteAdapterVersion                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DeleteAdapterVersion"}
+	iDeleteBlueprint                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DeleteBlueprint"}
+	iDeleteProject                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DeleteProject"}
+	iDetectDocumentText                                             = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DetectDocumentText"}
+	iGetAdapter                                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetAdapter"}
+	iGetAdapterVersion                                              = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetAdapterVersion"}
+	iGetBlueprint                                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetBlueprint"}
+	iGetDocumentAnalysis                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetDocumentAnalysis"}
+	iGetDocumentInsights                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetDocumentInsights"}
+	iGetDocumentTextDetection                                       = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetDocumentTextDetection"}
+	iGetExpenseAnalysis                                             = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetExpenseAnalysis"}
+	iGetLendingAnalysis                                             = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetLendingAnalysis"}
+	iGetLendingAnalysisSummary                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetLendingAnalysisSummary"}
+	iGetProject                                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetProject"}
+	iListAdapters                                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ListAdapters"}
+	iListAdapterVersions                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ListAdapterVersions"}
+	iListBlueprints                                                 = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ListBlueprints"}
+	iListProjects                                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ListProjects"}
+	iListTagsForResource                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ListTagsForResource"}
+	iStartDocumentAnalysis                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StartDocumentAnalysis"}
+	iStartDocumentInsights                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StartDocumentInsights"}
+	iStartDocumentTextDetection                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StartDocumentTextDetection"}
+	iStartExpenseAnalysis                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StartExpenseAnalysis"}
+	iStartLendingAnalysis                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StartLendingAnalysis"}
+	iTagResource                                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "TagResource"}
+	iUntagResource                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UntagResource"}
+	iUpdateAdapter                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UpdateAdapter"}
+	iUpdateBlueprint                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UpdateBlueprint"}
+	iUpdateProject                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UpdateProject"}
+	i_Textract                                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Textract"}
+	iAccessDeniedException                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AccessDeniedException"}
+	iAdapter                                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Adapter"}
+	i_AdapterDescription                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AdapterDescription"}
+	i_AdapterId                                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AdapterId"}
+	i_AdapterList                                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AdapterList"}
+	i_AdapterName                                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AdapterName"}
+	iAdapterOverview                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AdapterOverview"}
+	i_AdapterPage                                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AdapterPage"}
+	i_AdapterPages                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AdapterPages"}
+	i_Adapters                                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Adapters"}
+	iAdaptersConfig                                                 = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AdaptersConfig"}
+	i_AdapterVersion                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AdapterVersion"}
+	iAdapterVersionDatasetConfig                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AdapterVersionDatasetConfig"}
+	iAdapterVersionEvaluationMetric                                 = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AdapterVersionEvaluationMetric"}
+	i_AdapterVersionEvaluationMetrics                               = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AdapterVersionEvaluationMetrics"}
+	i_AdapterVersionList                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AdapterVersionList"}
+	iAdapterVersionOverview                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AdapterVersionOverview"}
+	iAdapterVersionStatus                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AdapterVersionStatus"}
+	i_AdapterVersionStatusMessage                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AdapterVersionStatusMessage"}
+	i_AmazonResourceName                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AmazonResourceName"}
+	iAnalyzeIDDetections                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AnalyzeIDDetections"}
+	i_Angle                                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Angle"}
+	iAutoUpdate                                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AutoUpdate"}
+	iBadDocumentException                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "BadDocumentException"}
+	iBlock                                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Block"}
+	i_BlockList                                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "BlockList"}
+	iBlockType                                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "BlockType"}
+	i_BlueprintArn                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "BlueprintArn"}
+	iBlueprintFilter                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "BlueprintFilter"}
+	iBlueprintItem                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "BlueprintItem"}
+	i_BlueprintItems                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "BlueprintItems"}
+	i_BlueprintName                                                 = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "BlueprintName"}
+	i_BlueprintSchema                                               = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "BlueprintSchema"}
+	iBlueprintSummary                                               = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "BlueprintSummary"}
+	i_BlueprintSummaryList                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "BlueprintSummaryList"}
+	i_BlueprintVersion                                              = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "BlueprintVersion"}
+	iBoundingBox                                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "BoundingBox"}
+	iBoundingBoxConfiguration                                       = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "BoundingBoxConfiguration"}
+	i_ClientRequestToken                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ClientRequestToken"}
+	iConflictException                                              = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ConflictException"}
+	iContentClassifier                                              = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ContentClassifier"}
+	i_ContentClassifiers                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ContentClassifiers"}
+	iCustomConfiguration                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "CustomConfiguration"}
+	i_DateTime                                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DateTime"}
+	iDetectedSignature                                              = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DetectedSignature"}
+	i_DetectedSignatureList                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DetectedSignatureList"}
+	iDocument                                                       = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Document"}
+	iDocumentGroup                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DocumentGroup"}
+	i_DocumentGroupList                                             = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DocumentGroupList"}
+	iDocumentLocation                                               = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DocumentLocation"}
+	iDocumentMetadata                                               = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DocumentMetadata"}
+	i_DocumentPages                                                 = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DocumentPages"}
+	iDocumentTooLargeException                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DocumentTooLargeException"}
+	iEncryptionConfiguration                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "EncryptionConfiguration"}
+	i_EncryptionContextKey                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "EncryptionContextKey"}
+	i_EncryptionContextValue                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "EncryptionContextValue"}
+	i_EncryptionKmsKeyId                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "EncryptionKmsKeyId"}
+	iEntityType                                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "EntityType"}
+	i_EntityTypes                                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "EntityTypes"}
+	i_ErrorCode                                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ErrorCode"}
+	i_ErrorMessage                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ErrorMessage"}
+	i_ErrorType                                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ErrorType"}
+	iEvaluationMetric                                               = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "EvaluationMetric"}
+	iEventBridgeConfiguration                                       = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "EventBridgeConfiguration"}
+	iExpenseCurrency                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ExpenseCurrency"}
+	iExpenseDetection                                               = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ExpenseDetection"}
+	iExpenseDocument                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ExpenseDocument"}
+	i_ExpenseDocumentList                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ExpenseDocumentList"}
+	iExpenseField                                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ExpenseField"}
+	i_ExpenseFieldList                                              = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ExpenseFieldList"}
+	iExpenseGroupProperty                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ExpenseGroupProperty"}
+	i_ExpenseGroupPropertyList                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ExpenseGroupPropertyList"}
+	iExpenseType                                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ExpenseType"}
+	iExtraction                                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Extraction"}
+	iExtractionConfiguration                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ExtractionConfiguration"}
+	iExtractionGranularity                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ExtractionGranularity"}
+	iExtractionGranularityType                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ExtractionGranularityType"}
+	i_ExtractionGranularityTypes                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ExtractionGranularityTypes"}
+	i_ExtractionList                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ExtractionList"}
+	i_FallbackBlueprintItems                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "FallbackBlueprintItems"}
+	iFeatureType                                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "FeatureType"}
+	i_FeatureTypes                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "FeatureTypes"}
+	iFigureCaptionConfiguration                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "FigureCaptionConfiguration"}
+	i_Float                                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Float"}
+	i_FlowDefinitionArn                                             = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "FlowDefinitionArn"}
+	iGenerativeConfiguration                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GenerativeConfiguration"}
+	iGeometry                                                       = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Geometry"}
+	iHumanLoopActivationOutput                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "HumanLoopActivationOutput"}
+	i_HumanLoopActivationReason                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "HumanLoopActivationReason"}
+	i_HumanLoopActivationReasons                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "HumanLoopActivationReasons"}
+	i_HumanLoopArn                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "HumanLoopArn"}
+	iHumanLoopConfig                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "HumanLoopConfig"}
+	iHumanLoopDataAttributes                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "HumanLoopDataAttributes"}
+	i_HumanLoopName                                                 = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "HumanLoopName"}
+	iHumanLoopQuotaExceededException                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "HumanLoopQuotaExceededException"}
+	iIdempotentParameterMismatchException                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "IdempotentParameterMismatchException"}
+	iIdentityDocument                                               = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "IdentityDocument"}
+	iIdentityDocumentField                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "IdentityDocumentField"}
+	i_IdentityDocumentFieldList                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "IdentityDocumentFieldList"}
+	i_IdentityDocumentList                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "IdentityDocumentList"}
+	i_IdList                                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "IdList"}
+	i_ImageBlob                                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ImageBlob"}
+	iInputConfiguration                                             = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "InputConfiguration"}
+	i_IntelligencePaginationToken                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "IntelligencePaginationToken"}
+	iInternalServerError                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "InternalServerError"}
+	iInvalidJobIdException                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "InvalidJobIdException"}
+	iInvalidKMSKeyException                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "InvalidKMSKeyException"}
+	iInvalidParameterException                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "InvalidParameterException"}
+	iInvalidS3ObjectException                                       = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "InvalidS3ObjectException"}
+	i_JobArn                                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "JobArn"}
+	i_JobId                                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "JobId"}
+	iJobStatus                                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "JobStatus"}
+	i_JobTag                                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "JobTag"}
+	i_KmsEncryptionContext                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "KmsEncryptionContext"}
+	i_KMSKeyId                                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "KMSKeyId"}
+	iLendingDetection                                               = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "LendingDetection"}
+	i_LendingDetectionList                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "LendingDetectionList"}
+	iLendingDocument                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "LendingDocument"}
+	iLendingField                                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "LendingField"}
+	i_LendingFieldList                                              = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "LendingFieldList"}
+	iLendingResult                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "LendingResult"}
+	i_LendingResultList                                             = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "LendingResultList"}
+	iLendingSummary                                                 = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "LendingSummary"}
+	iLimitExceededException                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "LimitExceededException"}
+	iLineItemFields                                                 = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "LineItemFields"}
+	iLineItemGroup                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "LineItemGroup"}
+	i_LineItemGroupList                                             = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "LineItemGroupList"}
+	i_LineItemList                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "LineItemList"}
+	i_MaxResults                                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "MaxResults"}
+	i_NonEmptyString                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "NonEmptyString"}
+	iNormalizedValue                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "NormalizedValue"}
+	iNotificationChannel                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "NotificationChannel"}
+	iNotificationConfiguration                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "NotificationConfiguration"}
+	iOutputAdditionalFileFormat                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "OutputAdditionalFileFormat"}
+	iOutputConfig                                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "OutputConfig"}
+	iOutputConfiguration                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "OutputConfiguration"}
+	iOutputFormat                                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "OutputFormat"}
+	iOutputTextFormat                                               = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "OutputTextFormat"}
+	iOutputTextFormatType                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "OutputTextFormatType"}
+	i_OutputTextFormatTypes                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "OutputTextFormatTypes"}
+	iPageClassification                                             = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "PageClassification"}
+	i_PageList                                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "PageList"}
+	i_Pages                                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Pages"}
+	i_PaginationToken                                               = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "PaginationToken"}
+	i_Percent                                                       = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Percent"}
+	iPIIEntitiesConfiguration                                       = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "PIIEntitiesConfiguration"}
+	iPIIEntityType                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "PIIEntityType"}
+	i_PIIEntityTypes                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "PIIEntityTypes"}
+	iPIIRedactionMaskMode                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "PIIRedactionMaskMode"}
+	iPoint                                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Point"}
+	i_Polygon                                                       = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Polygon"}
+	iPrediction                                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Prediction"}
+	i_PredictionList                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "PredictionList"}
+	i_ProjectArn                                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ProjectArn"}
+	i_ProjectDescription                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ProjectDescription"}
+	iProjectFilter                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ProjectFilter"}
+	i_ProjectName                                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ProjectName"}
+	iProjectStatus                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ProjectStatus"}
+	iProjectSummary                                                 = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ProjectSummary"}
+	i_ProjectSummaryList                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ProjectSummaryList"}
+	iProvisionedThroughputExceededException                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ProvisionedThroughputExceededException"}
+	i_Queries                                                       = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Queries"}
+	iQueriesConfig                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "QueriesConfig"}
+	iQuery                                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Query"}
+	i_QueryInput                                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "QueryInput"}
+	i_QueryPage                                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "QueryPage"}
+	i_QueryPages                                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "QueryPages"}
+	iRelationship                                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Relationship"}
+	i_RelationshipList                                              = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "RelationshipList"}
+	iRelationshipType                                               = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "RelationshipType"}
+	iResourceNotFoundException                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ResourceNotFoundException"}
+	iResourceOwner                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ResourceOwner"}
+	i_RoleArn                                                       = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "RoleArn"}
+	i_S3Bucket                                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "S3Bucket"}
+	iS3Object                                                       = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "S3Object"}
+	i_S3ObjectName                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "S3ObjectName"}
+	i_S3ObjectVersion                                               = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "S3ObjectVersion"}
+	i_S3Uri                                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "S3Uri"}
+	iSelectionStatus                                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "SelectionStatus"}
+	iSensitiveDataConfiguration                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "SensitiveDataConfiguration"}
+	iSensitiveDataDetectionMode                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "SensitiveDataDetectionMode"}
+	iServiceQuotaExceededException                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ServiceQuotaExceededException"}
+	iSignatureDetection                                             = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "SignatureDetection"}
+	i_SignatureDetectionList                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "SignatureDetectionList"}
+	i_SNSTopicArn                                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "SNSTopicArn"}
+	iSplitDocument                                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "SplitDocument"}
+	i_SplitDocumentList                                             = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "SplitDocumentList"}
+	iSplitterConfiguration                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "SplitterConfiguration"}
+	iState                                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "State"}
+	i_StatusMessage                                                 = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StatusMessage"}
+	i_String                                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "String"}
+	i_StringList                                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StringList"}
+	iSummarizationConfiguration                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "SummarizationConfiguration"}
+	i_SynthesizedJsonHumanLoopActivationConditionsEvaluationResults = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "SynthesizedJsonHumanLoopActivationConditionsEvaluationResults"}
+	i_TagKey                                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "TagKey"}
+	i_TagKeyList                                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "TagKeyList"}
+	i_TagMap                                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "TagMap"}
+	i_TagValue                                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "TagValue"}
+	iTextType                                                       = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "TextType"}
+	iThrottlingException                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ThrottlingException"}
+	i_UInteger                                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UInteger"}
+	i_UndetectedDocumentTypeList                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UndetectedDocumentTypeList"}
+	iUndetectedSignature                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UndetectedSignature"}
+	i_UndetectedSignatureList                                       = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UndetectedSignatureList"}
+	iUnsupportedDocumentException                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UnsupportedDocumentException"}
+	iValidationException                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ValidationException"}
+	iValueType                                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ValueType"}
+	iWarning                                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Warning"}
+	i_Warnings                                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "Warnings"}
+	iAnalyzeDocumentRequest                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AnalyzeDocumentRequest"}
+	iAnalyzeDocumentResponse                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AnalyzeDocumentResponse"}
+	iAnalyzeExpenseRequest                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AnalyzeExpenseRequest"}
+	iAnalyzeExpenseResponse                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AnalyzeExpenseResponse"}
+	iAnalyzeIDRequest                                               = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AnalyzeIDRequest"}
+	iAnalyzeIDResponse                                              = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "AnalyzeIDResponse"}
+	iCreateAdapterRequest                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "CreateAdapterRequest"}
+	iCreateAdapterResponse                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "CreateAdapterResponse"}
+	iCreateAdapterVersionRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "CreateAdapterVersionRequest"}
+	iCreateAdapterVersionResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "CreateAdapterVersionResponse"}
+	iCreateBlueprintRequest                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "CreateBlueprintRequest"}
+	iCreateBlueprintResponse                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "CreateBlueprintResponse"}
+	iCreateBlueprintVersionRequest                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "CreateBlueprintVersionRequest"}
+	iCreateBlueprintVersionResponse                                 = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "CreateBlueprintVersionResponse"}
+	iCreateProjectRequest                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "CreateProjectRequest"}
+	iCreateProjectResponse                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "CreateProjectResponse"}
+	iDeleteAdapterRequest                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DeleteAdapterRequest"}
+	iDeleteAdapterResponse                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DeleteAdapterResponse"}
+	iDeleteAdapterVersionRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DeleteAdapterVersionRequest"}
+	iDeleteAdapterVersionResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DeleteAdapterVersionResponse"}
+	iDeleteBlueprintRequest                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DeleteBlueprintRequest"}
+	iDeleteBlueprintResponse                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DeleteBlueprintResponse"}
+	iDeleteProjectRequest                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DeleteProjectRequest"}
+	iDeleteProjectResponse                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DeleteProjectResponse"}
+	iDetectDocumentTextRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DetectDocumentTextRequest"}
+	iDetectDocumentTextResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "DetectDocumentTextResponse"}
+	iGetAdapterRequest                                              = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetAdapterRequest"}
+	iGetAdapterResponse                                             = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetAdapterResponse"}
+	iGetAdapterVersionRequest                                       = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetAdapterVersionRequest"}
+	iGetAdapterVersionResponse                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetAdapterVersionResponse"}
+	iGetBlueprintRequest                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetBlueprintRequest"}
+	iGetBlueprintResponse                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetBlueprintResponse"}
+	iGetDocumentAnalysisRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetDocumentAnalysisRequest"}
+	iGetDocumentAnalysisResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetDocumentAnalysisResponse"}
+	iGetDocumentInsightsRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetDocumentInsightsRequest"}
+	iGetDocumentInsightsResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetDocumentInsightsResponse"}
+	iGetDocumentTextDetectionRequest                                = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetDocumentTextDetectionRequest"}
+	iGetDocumentTextDetectionResponse                               = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetDocumentTextDetectionResponse"}
+	iGetExpenseAnalysisRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetExpenseAnalysisRequest"}
+	iGetExpenseAnalysisResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetExpenseAnalysisResponse"}
+	iGetLendingAnalysisRequest                                      = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetLendingAnalysisRequest"}
+	iGetLendingAnalysisResponse                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetLendingAnalysisResponse"}
+	iGetLendingAnalysisSummaryRequest                               = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetLendingAnalysisSummaryRequest"}
+	iGetLendingAnalysisSummaryResponse                              = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetLendingAnalysisSummaryResponse"}
+	iGetProjectRequest                                              = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetProjectRequest"}
+	iGetProjectResponse                                             = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "GetProjectResponse"}
+	iListAdaptersRequest                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ListAdaptersRequest"}
+	iListAdaptersResponse                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ListAdaptersResponse"}
+	iListAdapterVersionsRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ListAdapterVersionsRequest"}
+	iListAdapterVersionsResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ListAdapterVersionsResponse"}
+	iListBlueprintsRequest                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ListBlueprintsRequest"}
+	iListBlueprintsResponse                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ListBlueprintsResponse"}
+	iListProjectsRequest                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ListProjectsRequest"}
+	iListProjectsResponse                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ListProjectsResponse"}
+	iListTagsForResourceRequest                                     = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ListTagsForResourceRequest"}
+	iListTagsForResourceResponse                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "ListTagsForResourceResponse"}
+	iStartDocumentAnalysisRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StartDocumentAnalysisRequest"}
+	iStartDocumentAnalysisResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StartDocumentAnalysisResponse"}
+	iStartDocumentInsightsRequest                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StartDocumentInsightsRequest"}
+	iStartDocumentInsightsResponse                                  = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StartDocumentInsightsResponse"}
+	iStartDocumentTextDetectionRequest                              = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StartDocumentTextDetectionRequest"}
+	iStartDocumentTextDetectionResponse                             = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StartDocumentTextDetectionResponse"}
+	iStartExpenseAnalysisRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StartExpenseAnalysisRequest"}
+	iStartExpenseAnalysisResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StartExpenseAnalysisResponse"}
+	iStartLendingAnalysisRequest                                    = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StartLendingAnalysisRequest"}
+	iStartLendingAnalysisResponse                                   = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "StartLendingAnalysisResponse"}
+	iTagResourceRequest                                             = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "TagResourceRequest"}
+	iTagResourceResponse                                            = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "TagResourceResponse"}
+	iUntagResourceRequest                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UntagResourceRequest"}
+	iUntagResourceResponse                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UntagResourceResponse"}
+	iUpdateAdapterRequest                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UpdateAdapterRequest"}
+	iUpdateAdapterResponse                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UpdateAdapterResponse"}
+	iUpdateBlueprintRequest                                         = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UpdateBlueprintRequest"}
+	iUpdateBlueprintResponse                                        = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UpdateBlueprintResponse"}
+	iUpdateProjectRequest                                           = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UpdateProjectRequest"}
+	iUpdateProjectResponse                                          = smithy.ShapeName{Namespace: "com.amazonaws.textract", Name: "UpdateProjectResponse"}
+	pUnit                                                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
+)
+
+var t0 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.MediaType{Type: "application/json"}}, DirectMask: 0x40000}
+
+var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message, &sAccessDeniedException_Code}}
+var mAdapter = smithy.SchemaMembers{List: []*smithy.Schema{&sAdapter_AdapterId, &sAdapter_Pages, &sAdapter_Version}}
+var m_AdapterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AdapterList_member}}
+var mAdapterOverview = smithy.SchemaMembers{List: []*smithy.Schema{&sAdapterOverview_AdapterId, &sAdapterOverview_AdapterName, &sAdapterOverview_CreationTime, &sAdapterOverview_FeatureTypes}}
+var m_AdapterPages = smithy.SchemaMembers{List: []*smithy.Schema{&s_AdapterPages_member}}
+var m_Adapters = smithy.SchemaMembers{List: []*smithy.Schema{&s_Adapters_member}}
+var mAdaptersConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAdaptersConfig_Adapters}}
+var mAdapterVersionDatasetConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAdapterVersionDatasetConfig_ManifestS3Object}}
+var mAdapterVersionEvaluationMetric = smithy.SchemaMembers{List: []*smithy.Schema{&sAdapterVersionEvaluationMetric_Baseline, &sAdapterVersionEvaluationMetric_AdapterVersion, &sAdapterVersionEvaluationMetric_FeatureType}}
+var m_AdapterVersionEvaluationMetrics = smithy.SchemaMembers{List: []*smithy.Schema{&s_AdapterVersionEvaluationMetrics_member}}
+var m_AdapterVersionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AdapterVersionList_member}}
+var mAdapterVersionOverview = smithy.SchemaMembers{List: []*smithy.Schema{&sAdapterVersionOverview_AdapterId, &sAdapterVersionOverview_AdapterVersion, &sAdapterVersionOverview_CreationTime, &sAdapterVersionOverview_FeatureTypes, &sAdapterVersionOverview_Status, &sAdapterVersionOverview_StatusMessage}}
+var mAdapterVersionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAdapterVersionStatus_ACTIVE, &sAdapterVersionStatus_AT_RISK, &sAdapterVersionStatus_DEPRECATED, &sAdapterVersionStatus_CREATION_ERROR, &sAdapterVersionStatus_CREATION_IN_PROGRESS}}
+var mAnalyzeIDDetections = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalyzeIDDetections_Text, &sAnalyzeIDDetections_NormalizedValue, &sAnalyzeIDDetections_Confidence}}
+var mAutoUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sAutoUpdate_ENABLED, &sAutoUpdate_DISABLED}}
+var mBadDocumentException = smithy.SchemaMembers{List: []*smithy.Schema{&sBadDocumentException_Message, &sBadDocumentException_Code}}
+var mBlock = smithy.SchemaMembers{List: []*smithy.Schema{&sBlock_BlockType, &sBlock_Confidence, &sBlock_Text, &sBlock_TextType, &sBlock_RowIndex, &sBlock_ColumnIndex, &sBlock_RowSpan, &sBlock_ColumnSpan, &sBlock_Geometry, &sBlock_Id, &sBlock_Relationships, &sBlock_EntityTypes, &sBlock_SelectionStatus, &sBlock_Page, &sBlock_Query}, Hash: &hBlock}
+var m_BlockList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BlockList_member}}
+var mBlockType = smithy.SchemaMembers{List: []*smithy.Schema{&sBlockType_KEY_VALUE_SET, &sBlockType_PAGE, &sBlockType_LINE, &sBlockType_WORD, &sBlockType_TABLE, &sBlockType_CELL, &sBlockType_SELECTION_ELEMENT, &sBlockType_MERGED_CELL, &sBlockType_TITLE, &sBlockType_QUERY, &sBlockType_QUERY_RESULT, &sBlockType_SIGNATURE, &sBlockType_TABLE_TITLE, &sBlockType_TABLE_FOOTER, &sBlockType_LAYOUT_TEXT, &sBlockType_LAYOUT_TITLE, &sBlockType_LAYOUT_HEADER, &sBlockType_LAYOUT_FOOTER, &sBlockType_LAYOUT_SECTION_HEADER, &sBlockType_LAYOUT_PAGE_NUMBER, &sBlockType_LAYOUT_LIST, &sBlockType_LAYOUT_FIGURE, &sBlockType_LAYOUT_TABLE, &sBlockType_LAYOUT_KEY_VALUE}, Hash: &hBlockType}
+var mBlueprintFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sBlueprintFilter_BlueprintArn, &sBlueprintFilter_BlueprintVersion}}
+var mBlueprintItem = smithy.SchemaMembers{List: []*smithy.Schema{&sBlueprintItem_BlueprintArn, &sBlueprintItem_BlueprintVersion}}
+var m_BlueprintItems = smithy.SchemaMembers{List: []*smithy.Schema{&s_BlueprintItems_member}}
+var mBlueprintSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sBlueprintSummary_BlueprintArn, &sBlueprintSummary_BlueprintName, &sBlueprintSummary_BlueprintVersion, &sBlueprintSummary_ResourceOwner, &sBlueprintSummary_CreationTime, &sBlueprintSummary_LastModifiedTime}}
+var m_BlueprintSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BlueprintSummaryList_member}}
+var mBoundingBox = smithy.SchemaMembers{List: []*smithy.Schema{&sBoundingBox_Width, &sBoundingBox_Height, &sBoundingBox_Left, &sBoundingBox_Top}}
+var mBoundingBoxConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sBoundingBoxConfiguration_State}}
+var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message, &sConflictException_Code}}
+var mContentClassifier = smithy.SchemaMembers{List: []*smithy.Schema{&sContentClassifier_FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION, &sContentClassifier_FREE_OF_ADULT_CONTENT}}
+var m_ContentClassifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_ContentClassifiers_member}}
+var mCustomConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomConfiguration_Blueprints, &sCustomConfiguration_FallbackBlueprints}}
+var mDetectedSignature = smithy.SchemaMembers{List: []*smithy.Schema{&sDetectedSignature_Page}}
+var m_DetectedSignatureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DetectedSignatureList_member}}
+var mDocument = smithy.SchemaMembers{List: []*smithy.Schema{&sDocument_Bytes, &sDocument_S3Object}}
+var mDocumentGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentGroup_Type, &sDocumentGroup_SplitDocuments, &sDocumentGroup_DetectedSignatures, &sDocumentGroup_UndetectedSignatures}}
+var m_DocumentGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DocumentGroupList_member}}
+var mDocumentLocation = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentLocation_S3Object}}
+var mDocumentMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentMetadata_Pages}}
+var m_DocumentPages = smithy.SchemaMembers{List: []*smithy.Schema{&s_DocumentPages_member}}
+var mDocumentTooLargeException = smithy.SchemaMembers{List: []*smithy.Schema{&sDocumentTooLargeException_Message, &sDocumentTooLargeException_Code}}
+var mEncryptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEncryptionConfiguration_KmsKeyId, &sEncryptionConfiguration_KmsEncryptionContext}}
+var mEntityType = smithy.SchemaMembers{List: []*smithy.Schema{&sEntityType_KEY, &sEntityType_VALUE, &sEntityType_COLUMN_HEADER, &sEntityType_TABLE_TITLE, &sEntityType_TABLE_FOOTER, &sEntityType_TABLE_SECTION_TITLE, &sEntityType_TABLE_SUMMARY, &sEntityType_STRUCTURED_TABLE, &sEntityType_SEMI_STRUCTURED_TABLE}, Hash: &hEntityType}
+var m_EntityTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntityTypes_member}}
+var mEvaluationMetric = smithy.SchemaMembers{List: []*smithy.Schema{&sEvaluationMetric_F1Score, &sEvaluationMetric_Precision, &sEvaluationMetric_Recall}}
+var mEventBridgeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sEventBridgeConfiguration_State}}
+var mExpenseCurrency = smithy.SchemaMembers{List: []*smithy.Schema{&sExpenseCurrency_Code, &sExpenseCurrency_Confidence}}
+var mExpenseDetection = smithy.SchemaMembers{List: []*smithy.Schema{&sExpenseDetection_Text, &sExpenseDetection_Geometry, &sExpenseDetection_Confidence}}
+var mExpenseDocument = smithy.SchemaMembers{List: []*smithy.Schema{&sExpenseDocument_ExpenseIndex, &sExpenseDocument_SummaryFields, &sExpenseDocument_LineItemGroups, &sExpenseDocument_Blocks}}
+var m_ExpenseDocumentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExpenseDocumentList_member}}
+var mExpenseField = smithy.SchemaMembers{List: []*smithy.Schema{&sExpenseField_Type, &sExpenseField_LabelDetection, &sExpenseField_ValueDetection, &sExpenseField_PageNumber, &sExpenseField_Currency, &sExpenseField_GroupProperties}}
+var m_ExpenseFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExpenseFieldList_member}}
+var mExpenseGroupProperty = smithy.SchemaMembers{List: []*smithy.Schema{&sExpenseGroupProperty_Types, &sExpenseGroupProperty_Id}}
+var m_ExpenseGroupPropertyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExpenseGroupPropertyList_member}}
+var mExpenseType = smithy.SchemaMembers{List: []*smithy.Schema{&sExpenseType_Text, &sExpenseType_Confidence}}
+var mExtraction = smithy.SchemaMembers{List: []*smithy.Schema{&sExtraction_LendingDocument, &sExtraction_ExpenseDocument, &sExtraction_IdentityDocument}}
+var mExtractionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sExtractionConfiguration_BoundingBox, &sExtractionConfiguration_Granularity, &sExtractionConfiguration_OutputFormat}}
+var mExtractionGranularity = smithy.SchemaMembers{List: []*smithy.Schema{&sExtractionGranularity_Types}}
+var mExtractionGranularityType = smithy.SchemaMembers{List: []*smithy.Schema{&sExtractionGranularityType_DOCUMENT, &sExtractionGranularityType_PAGE, &sExtractionGranularityType_ELEMENT, &sExtractionGranularityType_WORD, &sExtractionGranularityType_LINE}}
+var m_ExtractionGranularityTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExtractionGranularityTypes_member}}
+var m_ExtractionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ExtractionList_member}}
+var m_FallbackBlueprintItems = smithy.SchemaMembers{List: []*smithy.Schema{&s_FallbackBlueprintItems_member}}
+var mFeatureType = smithy.SchemaMembers{List: []*smithy.Schema{&sFeatureType_TABLES, &sFeatureType_FORMS, &sFeatureType_QUERIES, &sFeatureType_SIGNATURES, &sFeatureType_LAYOUT}}
+var m_FeatureTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_FeatureTypes_member}}
+var mFigureCaptionConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sFigureCaptionConfiguration_State}}
+var mGenerativeConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sGenerativeConfiguration_Summarization, &sGenerativeConfiguration_FigureCaption}}
+var mGeometry = smithy.SchemaMembers{List: []*smithy.Schema{&sGeometry_BoundingBox, &sGeometry_Polygon, &sGeometry_RotationAngle}}
+var mHumanLoopActivationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sHumanLoopActivationOutput_HumanLoopArn, &sHumanLoopActivationOutput_HumanLoopActivationReasons, &sHumanLoopActivationOutput_HumanLoopActivationConditionsEvaluationResults}}
+var m_HumanLoopActivationReasons = smithy.SchemaMembers{List: []*smithy.Schema{&s_HumanLoopActivationReasons_member}}
+var mHumanLoopConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sHumanLoopConfig_HumanLoopName, &sHumanLoopConfig_FlowDefinitionArn, &sHumanLoopConfig_DataAttributes}}
+var mHumanLoopDataAttributes = smithy.SchemaMembers{List: []*smithy.Schema{&sHumanLoopDataAttributes_ContentClassifiers}}
+var mHumanLoopQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sHumanLoopQuotaExceededException_ResourceType, &sHumanLoopQuotaExceededException_QuotaCode, &sHumanLoopQuotaExceededException_ServiceCode, &sHumanLoopQuotaExceededException_Message, &sHumanLoopQuotaExceededException_Code}}
+var mIdempotentParameterMismatchException = smithy.SchemaMembers{List: []*smithy.Schema{&sIdempotentParameterMismatchException_Message, &sIdempotentParameterMismatchException_Code}}
+var mIdentityDocument = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityDocument_DocumentIndex, &sIdentityDocument_IdentityDocumentFields, &sIdentityDocument_Blocks}}
+var mIdentityDocumentField = smithy.SchemaMembers{List: []*smithy.Schema{&sIdentityDocumentField_Type, &sIdentityDocumentField_ValueDetection}}
+var m_IdentityDocumentFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdentityDocumentFieldList_member}}
+var m_IdentityDocumentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdentityDocumentList_member}}
+var m_IdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IdList_member}}
+var mInputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sInputConfiguration_S3Uri}}
+var mInternalServerError = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerError_Message, &sInternalServerError_Code}}
+var mInvalidJobIdException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidJobIdException_Message, &sInvalidJobIdException_Code}}
+var mInvalidKMSKeyException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidKMSKeyException_Message, &sInvalidKMSKeyException_Code}}
+var mInvalidParameterException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterException_Message, &sInvalidParameterException_Code}}
+var mInvalidS3ObjectException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidS3ObjectException_Message, &sInvalidS3ObjectException_Code}}
+var mJobStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sJobStatus_IN_PROGRESS, &sJobStatus_SUCCEEDED, &sJobStatus_FAILED, &sJobStatus_PARTIAL_SUCCESS}}
+var m_KmsEncryptionContext = smithy.SchemaMembers{List: []*smithy.Schema{&s_KmsEncryptionContext_key, &s_KmsEncryptionContext_value}}
+var mLendingDetection = smithy.SchemaMembers{List: []*smithy.Schema{&sLendingDetection_Text, &sLendingDetection_SelectionStatus, &sLendingDetection_Geometry, &sLendingDetection_Confidence}}
+var m_LendingDetectionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LendingDetectionList_member}}
+var mLendingDocument = smithy.SchemaMembers{List: []*smithy.Schema{&sLendingDocument_LendingFields, &sLendingDocument_SignatureDetections}}
+var mLendingField = smithy.SchemaMembers{List: []*smithy.Schema{&sLendingField_Type, &sLendingField_KeyDetection, &sLendingField_ValueDetections}}
+var m_LendingFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LendingFieldList_member}}
+var mLendingResult = smithy.SchemaMembers{List: []*smithy.Schema{&sLendingResult_Page, &sLendingResult_PageClassification, &sLendingResult_Extractions}}
+var m_LendingResultList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LendingResultList_member}}
+var mLendingSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sLendingSummary_DocumentGroups, &sLendingSummary_UndetectedDocumentTypes}}
+var mLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sLimitExceededException_Message, &sLimitExceededException_Code}}
+var mLineItemFields = smithy.SchemaMembers{List: []*smithy.Schema{&sLineItemFields_LineItemExpenseFields}}
+var mLineItemGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sLineItemGroup_LineItemGroupIndex, &sLineItemGroup_LineItems}}
+var m_LineItemGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LineItemGroupList_member}}
+var m_LineItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LineItemList_member}}
+var mNormalizedValue = smithy.SchemaMembers{List: []*smithy.Schema{&sNormalizedValue_Value, &sNormalizedValue_ValueType}}
+var mNotificationChannel = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationChannel_SNSTopicArn, &sNotificationChannel_RoleArn}}
+var mNotificationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNotificationConfiguration_EventBridgeConfiguration}}
+var mOutputAdditionalFileFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputAdditionalFileFormat_State}}
+var mOutputConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputConfig_S3Bucket, &sOutputConfig_S3Prefix}}
+var mOutputConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputConfiguration_S3Uri}}
+var mOutputFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputFormat_AdditionalFileFormat, &sOutputFormat_TextFormat}}
+var mOutputTextFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputTextFormat_Types}}
+var mOutputTextFormatType = smithy.SchemaMembers{List: []*smithy.Schema{&sOutputTextFormatType_PLAIN_TEXT, &sOutputTextFormatType_MARKDOWN, &sOutputTextFormatType_HTML, &sOutputTextFormatType_CSV}}
+var m_OutputTextFormatTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_OutputTextFormatTypes_member}}
+var mPageClassification = smithy.SchemaMembers{List: []*smithy.Schema{&sPageClassification_PageType, &sPageClassification_PageNumber}}
+var m_PageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PageList_member}}
+var m_Pages = smithy.SchemaMembers{List: []*smithy.Schema{&s_Pages_member}}
+var mPIIEntitiesConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sPIIEntitiesConfiguration_PiiEntityTypes, &sPIIEntitiesConfiguration_RedactionMaskMode}}
+var mPIIEntityType = smithy.SchemaMembers{List: []*smithy.Schema{&sPIIEntityType_ALL, &sPIIEntityType_ADDRESS, &sPIIEntityType_AGE, &sPIIEntityType_NAME, &sPIIEntityType_EMAIL, &sPIIEntityType_PHONE, &sPIIEntityType_USERNAME, &sPIIEntityType_PASSWORD, &sPIIEntityType_DRIVER_ID, &sPIIEntityType_LICENSE_PLATE, &sPIIEntityType_VEHICLE_IDENTIFICATION_NUMBER, &sPIIEntityType_CREDIT_DEBIT_CARD_CVV, &sPIIEntityType_CREDIT_DEBIT_CARD_EXPIRY, &sPIIEntityType_CREDIT_DEBIT_CARD_NUMBER, &sPIIEntityType_PIN, &sPIIEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER, &sPIIEntityType_SWIFT_CODE, &sPIIEntityType_IP_ADDRESS, &sPIIEntityType_MAC_ADDRESS, &sPIIEntityType_URL, &sPIIEntityType_AWS_ACCESS_KEY, &sPIIEntityType_AWS_SECRET_KEY, &sPIIEntityType_US_BANK_ACCOUNT_NUMBER, &sPIIEntityType_US_BANK_ROUTING_NUMBER, &sPIIEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER, &sPIIEntityType_US_PASSPORT_NUMBER, &sPIIEntityType_US_SOCIAL_SECURITY_NUMBER, &sPIIEntityType_CA_HEALTH_NUMBER, &sPIIEntityType_CA_SOCIAL_INSURANCE_NUMBER, &sPIIEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER, &sPIIEntityType_UK_NATIONAL_INSURANCE_NUMBER, &sPIIEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER}, Hash: &hPIIEntityType}
+var m_PIIEntityTypes = smithy.SchemaMembers{List: []*smithy.Schema{&s_PIIEntityTypes_member}}
+var mPIIRedactionMaskMode = smithy.SchemaMembers{List: []*smithy.Schema{&sPIIRedactionMaskMode_PII, &sPIIRedactionMaskMode_ENTITY_TYPE}}
+var mPoint = smithy.SchemaMembers{List: []*smithy.Schema{&sPoint_X, &sPoint_Y}}
+var m_Polygon = smithy.SchemaMembers{List: []*smithy.Schema{&s_Polygon_member}}
+var mPrediction = smithy.SchemaMembers{List: []*smithy.Schema{&sPrediction_Value, &sPrediction_Confidence}}
+var m_PredictionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PredictionList_member}}
+var mProjectFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sProjectFilter_ProjectArn}}
+var mProjectStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sProjectStatus_COMPLETED, &sProjectStatus_FAILED}}
+var mProjectSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sProjectSummary_ProjectArn, &sProjectSummary_ProjectName, &sProjectSummary_CreationTime, &sProjectSummary_LastModifiedTime}}
+var m_ProjectSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ProjectSummaryList_member}}
+var mProvisionedThroughputExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sProvisionedThroughputExceededException_Message, &sProvisionedThroughputExceededException_Code}}
+var m_Queries = smithy.SchemaMembers{List: []*smithy.Schema{&s_Queries_member}}
+var mQueriesConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sQueriesConfig_Queries}}
+var mQuery = smithy.SchemaMembers{List: []*smithy.Schema{&sQuery_Text, &sQuery_Alias, &sQuery_Pages}}
+var m_QueryPages = smithy.SchemaMembers{List: []*smithy.Schema{&s_QueryPages_member}}
+var mRelationship = smithy.SchemaMembers{List: []*smithy.Schema{&sRelationship_Type, &sRelationship_Ids}}
+var m_RelationshipList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RelationshipList_member}}
+var mRelationshipType = smithy.SchemaMembers{List: []*smithy.Schema{&sRelationshipType_VALUE, &sRelationshipType_CHILD, &sRelationshipType_COMPLEX_FEATURES, &sRelationshipType_MERGED_CELL, &sRelationshipType_TITLE, &sRelationshipType_ANSWER, &sRelationshipType_TABLE, &sRelationshipType_TABLE_TITLE, &sRelationshipType_TABLE_FOOTER}, Hash: &hRelationshipType}
+var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_Code}}
+var mResourceOwner = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceOwner_ACCOUNT, &sResourceOwner_SERVICE}}
+var mS3Object = smithy.SchemaMembers{List: []*smithy.Schema{&sS3Object_Bucket, &sS3Object_Name, &sS3Object_Version}}
+var mSelectionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSelectionStatus_SELECTED, &sSelectionStatus_NOT_SELECTED}}
+var mSensitiveDataConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSensitiveDataConfiguration_DetectionMode, &sSensitiveDataConfiguration_PiiEntitiesConfiguration}}
+var mSensitiveDataDetectionMode = smithy.SchemaMembers{List: []*smithy.Schema{&sSensitiveDataDetectionMode_DETECTION, &sSensitiveDataDetectionMode_DETECTION_AND_REDACTION, &sSensitiveDataDetectionMode_DISABLED}}
+var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message, &sServiceQuotaExceededException_Code}}
+var mSignatureDetection = smithy.SchemaMembers{List: []*smithy.Schema{&sSignatureDetection_Confidence, &sSignatureDetection_Geometry}}
+var m_SignatureDetectionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SignatureDetectionList_member}}
+var mSplitDocument = smithy.SchemaMembers{List: []*smithy.Schema{&sSplitDocument_Index, &sSplitDocument_Pages}}
+var m_SplitDocumentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SplitDocumentList_member}}
+var mSplitterConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSplitterConfiguration_State}}
+var mState = smithy.SchemaMembers{List: []*smithy.Schema{&sState_ENABLED, &sState_DISABLED}}
+var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
+var mSummarizationConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSummarizationConfiguration_State}}
+var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
+var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
+var mTextType = smithy.SchemaMembers{List: []*smithy.Schema{&sTextType_HANDWRITING, &sTextType_PRINTED}}
+var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message, &sThrottlingException_Code}}
+var m_UndetectedDocumentTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UndetectedDocumentTypeList_member}}
+var mUndetectedSignature = smithy.SchemaMembers{List: []*smithy.Schema{&sUndetectedSignature_Page}}
+var m_UndetectedSignatureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UndetectedSignatureList_member}}
+var mUnsupportedDocumentException = smithy.SchemaMembers{List: []*smithy.Schema{&sUnsupportedDocumentException_Message, &sUnsupportedDocumentException_Code}}
+var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_Code}}
+var mValueType = smithy.SchemaMembers{List: []*smithy.Schema{&sValueType_DATE}}
+var mWarning = smithy.SchemaMembers{List: []*smithy.Schema{&sWarning_ErrorCode, &sWarning_Pages}}
+var m_Warnings = smithy.SchemaMembers{List: []*smithy.Schema{&s_Warnings_member}}
+var mAnalyzeDocumentRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalyzeDocumentRequest_Document, &sAnalyzeDocumentRequest_FeatureTypes, &sAnalyzeDocumentRequest_HumanLoopConfig, &sAnalyzeDocumentRequest_QueriesConfig, &sAnalyzeDocumentRequest_AdaptersConfig}}
+var mAnalyzeDocumentResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalyzeDocumentResponse_DocumentMetadata, &sAnalyzeDocumentResponse_Blocks, &sAnalyzeDocumentResponse_HumanLoopActivationOutput, &sAnalyzeDocumentResponse_AnalyzeDocumentModelVersion}}
+var mAnalyzeExpenseRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalyzeExpenseRequest_Document}}
+var mAnalyzeExpenseResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalyzeExpenseResponse_DocumentMetadata, &sAnalyzeExpenseResponse_ExpenseDocuments}}
+var mAnalyzeIDRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalyzeIDRequest_DocumentPages}}
+var mAnalyzeIDResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sAnalyzeIDResponse_IdentityDocuments, &sAnalyzeIDResponse_DocumentMetadata, &sAnalyzeIDResponse_AnalyzeIDModelVersion}}
+var mCreateAdapterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAdapterRequest_AdapterName, &sCreateAdapterRequest_ClientRequestToken, &sCreateAdapterRequest_Description, &sCreateAdapterRequest_FeatureTypes, &sCreateAdapterRequest_AutoUpdate, &sCreateAdapterRequest_Tags}}
+var mCreateAdapterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAdapterResponse_AdapterId}}
+var mCreateAdapterVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAdapterVersionRequest_AdapterId, &sCreateAdapterVersionRequest_ClientRequestToken, &sCreateAdapterVersionRequest_DatasetConfig, &sCreateAdapterVersionRequest_KMSKeyId, &sCreateAdapterVersionRequest_OutputConfig, &sCreateAdapterVersionRequest_Tags}}
+var mCreateAdapterVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAdapterVersionResponse_AdapterId, &sCreateAdapterVersionResponse_AdapterVersion}}
+var mCreateBlueprintRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBlueprintRequest_ClientRequestToken, &sCreateBlueprintRequest_BlueprintName, &sCreateBlueprintRequest_Schema, &sCreateBlueprintRequest_EncryptionConfiguration, &sCreateBlueprintRequest_Tags}}
+var mCreateBlueprintResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBlueprintResponse_BlueprintArn}}
+var mCreateBlueprintVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBlueprintVersionRequest_BlueprintArn, &sCreateBlueprintVersionRequest_ClientRequestToken}}
+var mCreateBlueprintVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBlueprintVersionResponse_BlueprintArn, &sCreateBlueprintVersionResponse_BlueprintVersion}}
+var mCreateProjectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProjectRequest_ClientRequestToken, &sCreateProjectRequest_ProjectName, &sCreateProjectRequest_ProjectDescription, &sCreateProjectRequest_ExtractionConfiguration, &sCreateProjectRequest_GenerativeConfiguration, &sCreateProjectRequest_CustomConfiguration, &sCreateProjectRequest_SplitterConfiguration, &sCreateProjectRequest_SensitiveDataConfiguration, &sCreateProjectRequest_EncryptionConfiguration, &sCreateProjectRequest_Tags}, Hash: &hCreateProjectRequest}
+var mCreateProjectResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateProjectResponse_ProjectArn, &sCreateProjectResponse_Status}}
+var mDeleteAdapterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAdapterRequest_AdapterId}}
+var mDeleteAdapterVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAdapterVersionRequest_AdapterId, &sDeleteAdapterVersionRequest_AdapterVersion}}
+var mDeleteBlueprintRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteBlueprintRequest_BlueprintArn, &sDeleteBlueprintRequest_BlueprintVersion}}
+var mDeleteProjectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteProjectRequest_ProjectArn}}
+var mDetectDocumentTextRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDetectDocumentTextRequest_Document}}
+var mDetectDocumentTextResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDetectDocumentTextResponse_DocumentMetadata, &sDetectDocumentTextResponse_Blocks, &sDetectDocumentTextResponse_DetectDocumentTextModelVersion}}
+var mGetAdapterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAdapterRequest_AdapterId}}
+var mGetAdapterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAdapterResponse_AdapterId, &sGetAdapterResponse_AdapterName, &sGetAdapterResponse_CreationTime, &sGetAdapterResponse_Description, &sGetAdapterResponse_FeatureTypes, &sGetAdapterResponse_AutoUpdate, &sGetAdapterResponse_Tags}}
+var mGetAdapterVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAdapterVersionRequest_AdapterId, &sGetAdapterVersionRequest_AdapterVersion}}
+var mGetAdapterVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAdapterVersionResponse_AdapterId, &sGetAdapterVersionResponse_AdapterVersion, &sGetAdapterVersionResponse_CreationTime, &sGetAdapterVersionResponse_FeatureTypes, &sGetAdapterVersionResponse_Status, &sGetAdapterVersionResponse_StatusMessage, &sGetAdapterVersionResponse_DatasetConfig, &sGetAdapterVersionResponse_KMSKeyId, &sGetAdapterVersionResponse_OutputConfig, &sGetAdapterVersionResponse_EvaluationMetrics, &sGetAdapterVersionResponse_Tags}, Hash: &hGetAdapterVersionResponse}
+var mGetBlueprintRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBlueprintRequest_BlueprintArn, &sGetBlueprintRequest_BlueprintVersion}}
+var mGetBlueprintResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetBlueprintResponse_BlueprintArn, &sGetBlueprintResponse_BlueprintName, &sGetBlueprintResponse_BlueprintVersion, &sGetBlueprintResponse_Schema, &sGetBlueprintResponse_KmsKeyId, &sGetBlueprintResponse_KmsEncryptionContext, &sGetBlueprintResponse_CreationTime, &sGetBlueprintResponse_LastModifiedTime}}
+var mGetDocumentAnalysisRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDocumentAnalysisRequest_JobId, &sGetDocumentAnalysisRequest_MaxResults, &sGetDocumentAnalysisRequest_NextToken}}
+var mGetDocumentAnalysisResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDocumentAnalysisResponse_DocumentMetadata, &sGetDocumentAnalysisResponse_JobStatus, &sGetDocumentAnalysisResponse_NextToken, &sGetDocumentAnalysisResponse_Blocks, &sGetDocumentAnalysisResponse_Warnings, &sGetDocumentAnalysisResponse_StatusMessage, &sGetDocumentAnalysisResponse_AnalyzeDocumentModelVersion}}
+var mGetDocumentInsightsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDocumentInsightsRequest_JobArn}}
+var mGetDocumentInsightsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDocumentInsightsResponse_Status, &sGetDocumentInsightsResponse_OutputConfiguration, &sGetDocumentInsightsResponse_ErrorType, &sGetDocumentInsightsResponse_ErrorMessage}}
+var mGetDocumentTextDetectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDocumentTextDetectionRequest_JobId, &sGetDocumentTextDetectionRequest_MaxResults, &sGetDocumentTextDetectionRequest_NextToken}}
+var mGetDocumentTextDetectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetDocumentTextDetectionResponse_DocumentMetadata, &sGetDocumentTextDetectionResponse_JobStatus, &sGetDocumentTextDetectionResponse_NextToken, &sGetDocumentTextDetectionResponse_Blocks, &sGetDocumentTextDetectionResponse_Warnings, &sGetDocumentTextDetectionResponse_StatusMessage, &sGetDocumentTextDetectionResponse_DetectDocumentTextModelVersion}}
+var mGetExpenseAnalysisRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetExpenseAnalysisRequest_JobId, &sGetExpenseAnalysisRequest_MaxResults, &sGetExpenseAnalysisRequest_NextToken}}
+var mGetExpenseAnalysisResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetExpenseAnalysisResponse_DocumentMetadata, &sGetExpenseAnalysisResponse_JobStatus, &sGetExpenseAnalysisResponse_NextToken, &sGetExpenseAnalysisResponse_ExpenseDocuments, &sGetExpenseAnalysisResponse_Warnings, &sGetExpenseAnalysisResponse_StatusMessage, &sGetExpenseAnalysisResponse_AnalyzeExpenseModelVersion}}
+var mGetLendingAnalysisRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLendingAnalysisRequest_JobId, &sGetLendingAnalysisRequest_MaxResults, &sGetLendingAnalysisRequest_NextToken}}
+var mGetLendingAnalysisResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLendingAnalysisResponse_DocumentMetadata, &sGetLendingAnalysisResponse_JobStatus, &sGetLendingAnalysisResponse_NextToken, &sGetLendingAnalysisResponse_Results, &sGetLendingAnalysisResponse_Warnings, &sGetLendingAnalysisResponse_StatusMessage, &sGetLendingAnalysisResponse_AnalyzeLendingModelVersion}}
+var mGetLendingAnalysisSummaryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLendingAnalysisSummaryRequest_JobId}}
+var mGetLendingAnalysisSummaryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetLendingAnalysisSummaryResponse_DocumentMetadata, &sGetLendingAnalysisSummaryResponse_JobStatus, &sGetLendingAnalysisSummaryResponse_Summary, &sGetLendingAnalysisSummaryResponse_Warnings, &sGetLendingAnalysisSummaryResponse_StatusMessage, &sGetLendingAnalysisSummaryResponse_AnalyzeLendingModelVersion}}
+var mGetProjectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProjectRequest_ProjectArn}}
+var mGetProjectResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetProjectResponse_ProjectArn, &sGetProjectResponse_ProjectName, &sGetProjectResponse_ProjectDescription, &sGetProjectResponse_Status, &sGetProjectResponse_ExtractionConfiguration, &sGetProjectResponse_GenerativeConfiguration, &sGetProjectResponse_CustomConfiguration, &sGetProjectResponse_SplitterConfiguration, &sGetProjectResponse_SensitiveDataConfiguration, &sGetProjectResponse_EncryptionConfiguration, &sGetProjectResponse_CreationTime, &sGetProjectResponse_LastModifiedTime}, Hash: &hGetProjectResponse}
+var mListAdaptersRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAdaptersRequest_AfterCreationTime, &sListAdaptersRequest_BeforeCreationTime, &sListAdaptersRequest_MaxResults, &sListAdaptersRequest_NextToken}}
+var mListAdaptersResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAdaptersResponse_Adapters, &sListAdaptersResponse_NextToken}}
+var mListAdapterVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAdapterVersionsRequest_AdapterId, &sListAdapterVersionsRequest_AfterCreationTime, &sListAdapterVersionsRequest_BeforeCreationTime, &sListAdapterVersionsRequest_MaxResults, &sListAdapterVersionsRequest_NextToken}}
+var mListAdapterVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAdapterVersionsResponse_AdapterVersions, &sListAdapterVersionsResponse_NextToken}}
+var mListBlueprintsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListBlueprintsRequest_MaxResults, &sListBlueprintsRequest_NextToken, &sListBlueprintsRequest_BlueprintArn, &sListBlueprintsRequest_ProjectFilter, &sListBlueprintsRequest_ResourceOwner}}
+var mListBlueprintsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListBlueprintsResponse_Blueprints, &sListBlueprintsResponse_NextToken}}
+var mListProjectsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListProjectsRequest_MaxResults, &sListProjectsRequest_NextToken, &sListProjectsRequest_BlueprintFilter}}
+var mListProjectsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListProjectsResponse_Projects, &sListProjectsResponse_NextToken}}
+var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceARN}}
+var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_Tags}}
+var mStartDocumentAnalysisRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDocumentAnalysisRequest_DocumentLocation, &sStartDocumentAnalysisRequest_FeatureTypes, &sStartDocumentAnalysisRequest_ClientRequestToken, &sStartDocumentAnalysisRequest_JobTag, &sStartDocumentAnalysisRequest_NotificationChannel, &sStartDocumentAnalysisRequest_OutputConfig, &sStartDocumentAnalysisRequest_KMSKeyId, &sStartDocumentAnalysisRequest_QueriesConfig, &sStartDocumentAnalysisRequest_AdaptersConfig}, Hash: &hStartDocumentAnalysisRequest}
+var mStartDocumentAnalysisResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDocumentAnalysisResponse_JobId}}
+var mStartDocumentInsightsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDocumentInsightsRequest_InputConfiguration, &sStartDocumentInsightsRequest_OutputConfiguration, &sStartDocumentInsightsRequest_ProjectArn, &sStartDocumentInsightsRequest_Blueprints, &sStartDocumentInsightsRequest_EncryptionConfiguration, &sStartDocumentInsightsRequest_NotificationConfiguration, &sStartDocumentInsightsRequest_Tags}}
+var mStartDocumentInsightsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDocumentInsightsResponse_JobArn}}
+var mStartDocumentTextDetectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDocumentTextDetectionRequest_DocumentLocation, &sStartDocumentTextDetectionRequest_ClientRequestToken, &sStartDocumentTextDetectionRequest_JobTag, &sStartDocumentTextDetectionRequest_NotificationChannel, &sStartDocumentTextDetectionRequest_OutputConfig, &sStartDocumentTextDetectionRequest_KMSKeyId}}
+var mStartDocumentTextDetectionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartDocumentTextDetectionResponse_JobId}}
+var mStartExpenseAnalysisRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartExpenseAnalysisRequest_DocumentLocation, &sStartExpenseAnalysisRequest_ClientRequestToken, &sStartExpenseAnalysisRequest_JobTag, &sStartExpenseAnalysisRequest_NotificationChannel, &sStartExpenseAnalysisRequest_OutputConfig, &sStartExpenseAnalysisRequest_KMSKeyId}}
+var mStartExpenseAnalysisResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartExpenseAnalysisResponse_JobId}}
+var mStartLendingAnalysisRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartLendingAnalysisRequest_DocumentLocation, &sStartLendingAnalysisRequest_ClientRequestToken, &sStartLendingAnalysisRequest_JobTag, &sStartLendingAnalysisRequest_NotificationChannel, &sStartLendingAnalysisRequest_OutputConfig, &sStartLendingAnalysisRequest_KMSKeyId}}
+var mStartLendingAnalysisResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartLendingAnalysisResponse_JobId}}
+var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceARN, &sTagResourceRequest_Tags}}
+var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceARN, &sUntagResourceRequest_TagKeys}}
+var mUpdateAdapterRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAdapterRequest_AdapterId, &sUpdateAdapterRequest_Description, &sUpdateAdapterRequest_AdapterName, &sUpdateAdapterRequest_AutoUpdate}}
+var mUpdateAdapterResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAdapterResponse_AdapterId, &sUpdateAdapterResponse_AdapterName, &sUpdateAdapterResponse_CreationTime, &sUpdateAdapterResponse_Description, &sUpdateAdapterResponse_FeatureTypes, &sUpdateAdapterResponse_AutoUpdate}}
+var mUpdateBlueprintRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBlueprintRequest_BlueprintArn, &sUpdateBlueprintRequest_Schema, &sUpdateBlueprintRequest_EncryptionConfiguration}}
+var mUpdateBlueprintResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateBlueprintResponse_BlueprintArn}}
+var mUpdateProjectRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProjectRequest_ProjectArn, &sUpdateProjectRequest_ProjectDescription, &sUpdateProjectRequest_ExtractionConfiguration, &sUpdateProjectRequest_GenerativeConfiguration, &sUpdateProjectRequest_CustomConfiguration, &sUpdateProjectRequest_SplitterConfiguration, &sUpdateProjectRequest_SensitiveDataConfiguration, &sUpdateProjectRequest_EncryptionConfiguration}}
+var mUpdateProjectResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateProjectResponse_ProjectArn, &sUpdateProjectResponse_Status}}
+
+var hBlock = smithy.MemberHash{Seed: 96, Slots: []uint16{
+	14, 15, 11, 7, 10, 0, 0, 0, 0, 0, 2, 4, 9, 0, 0, 0, 13, 0, 5, 8, 0, 0, 0, 3,
+	6, 0, 0, 0, 1, 0, 0, 12,
+}}
+var hBlockType = smithy.MemberHash{Seed: 183, Slots: []uint16{
+	0, 0, 18, 24, 16, 0, 0, 0, 4, 0, 0, 0, 6, 0, 7, 0, 0, 0, 0, 0, 0, 0, 22, 0,
+	0, 0, 12, 11, 0, 21, 10, 0, 0, 20, 0, 14, 19, 0, 5, 0, 9, 0, 0, 0, 0, 0, 8, 2,
+	0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 23, 3, 13, 15, 17,
+}}
+var hEntityType = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 5, 0, 6, 3, 0, 0, 1, 7, 0, 0, 9, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 4, 0, 0, 2, 0, 0,
+}}
+var hPIIEntityType = smithy.MemberHash{Seed: 23623, Slots: []uint16{
+	0, 0, 0, 0, 6, 23, 14, 0, 24, 7, 32, 10, 29, 0, 0, 4, 0, 13, 0, 0, 0, 0, 20, 0,
+	0, 0, 0, 17, 0, 16, 27, 21, 0, 1, 0, 0, 0, 5, 18, 8, 11, 0, 0, 0, 22, 25, 12, 28,
+	19, 30, 0, 0, 0, 15, 0, 0, 0, 0, 3, 9, 2, 26, 31, 0,
+}}
+var hRelationshipType = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 0, 0, 6, 0, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 4, 0, 0, 3, 1,
+	0, 0, 0, 9, 5, 0, 0, 2,
+}}
+var hCreateProjectRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 10, 0, 0, 3, 0, 6, 1, 7, 2, 0, 0, 0, 9, 0, 0, 4, 0, 5, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 8, 0, 0, 0,
+}}
+var hGetAdapterVersionResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 11, 10, 0, 0, 0, 0, 0, 8, 7, 0, 9, 0, 0, 3, 0, 0, 6, 0, 2, 0, 1, 0, 4,
+	0, 0, 0, 0, 0, 5, 0, 0,
+}}
+var hGetProjectResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 0, 3, 0, 7, 0, 8, 2, 0, 12, 0, 10, 11, 0, 5, 0, 6, 0, 0, 0, 1, 0,
+	0, 0, 0, 0, 9, 4, 0, 0,
+}}
+var hStartDocumentAnalysisRequest = smithy.MemberHash{Seed: 8, Slots: []uint16{
+	0, 0, 8, 0, 0, 6, 0, 5, 0, 0, 7, 0, 1, 0, 0, 0, 0, 2, 9, 0, 0, 0, 0, 0,
+	0, 0, 0, 3, 0, 0, 0, 4,
+}}
+
+var sAnalyzeDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyzeDocument, Type: smithy.ShapeTypeOperation, Ext: &eAnalyzeDocument})
+var sAnalyzeExpense = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyzeExpense, Type: smithy.ShapeTypeOperation, Ext: &eAnalyzeExpense})
+var sAnalyzeID = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyzeID, Type: smithy.ShapeTypeOperation, Ext: &eAnalyzeID})
+var sCreateAdapter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAdapter, Type: smithy.ShapeTypeOperation, Ext: &eCreateAdapter})
+var sCreateAdapterVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAdapterVersion, Type: smithy.ShapeTypeOperation, Ext: &eCreateAdapterVersion})
+var sCreateBlueprint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBlueprint, Type: smithy.ShapeTypeOperation, Ext: &eCreateBlueprint})
+var sCreateBlueprintVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBlueprintVersion, Type: smithy.ShapeTypeOperation, Ext: &eCreateBlueprintVersion})
+var sCreateProject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProject, Type: smithy.ShapeTypeOperation, Ext: &eCreateProject})
+var sDeleteAdapter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAdapter, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAdapter})
+var sDeleteAdapterVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAdapterVersion, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAdapterVersion})
+var sDeleteBlueprint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBlueprint, Type: smithy.ShapeTypeOperation, Ext: &eDeleteBlueprint})
+var sDeleteProject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProject, Type: smithy.ShapeTypeOperation, Ext: &eDeleteProject})
+var sDetectDocumentText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetectDocumentText, Type: smithy.ShapeTypeOperation, Ext: &eDetectDocumentText})
+var sGetAdapter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAdapter, Type: smithy.ShapeTypeOperation, Ext: &eGetAdapter})
+var sGetAdapterVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAdapterVersion, Type: smithy.ShapeTypeOperation, Ext: &eGetAdapterVersion})
+var sGetBlueprint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBlueprint, Type: smithy.ShapeTypeOperation, Ext: &eGetBlueprint})
+var sGetDocumentAnalysis = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentAnalysis, Type: smithy.ShapeTypeOperation, Ext: &eGetDocumentAnalysis})
+var sGetDocumentInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentInsights, Type: smithy.ShapeTypeOperation, Ext: &eGetDocumentInsights})
+var sGetDocumentTextDetection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentTextDetection, Type: smithy.ShapeTypeOperation, Ext: &eGetDocumentTextDetection})
+var sGetExpenseAnalysis = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetExpenseAnalysis, Type: smithy.ShapeTypeOperation, Ext: &eGetExpenseAnalysis})
+var sGetLendingAnalysis = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLendingAnalysis, Type: smithy.ShapeTypeOperation, Ext: &eGetLendingAnalysis})
+var sGetLendingAnalysisSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLendingAnalysisSummary, Type: smithy.ShapeTypeOperation, Ext: &eGetLendingAnalysisSummary})
+var sGetProject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProject, Type: smithy.ShapeTypeOperation, Ext: &eGetProject})
+var sListAdapters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAdapters, Type: smithy.ShapeTypeOperation, Ext: &eListAdapters})
+var sListAdapterVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAdapterVersions, Type: smithy.ShapeTypeOperation, Ext: &eListAdapterVersions})
+var sListBlueprints = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBlueprints, Type: smithy.ShapeTypeOperation, Ext: &eListBlueprints})
+var sListProjects = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProjects, Type: smithy.ShapeTypeOperation, Ext: &eListProjects})
+var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
+var sStartDocumentAnalysis = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDocumentAnalysis, Type: smithy.ShapeTypeOperation, Ext: &eStartDocumentAnalysis})
+var sStartDocumentInsights = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDocumentInsights, Type: smithy.ShapeTypeOperation, Ext: &eStartDocumentInsights})
+var sStartDocumentTextDetection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDocumentTextDetection, Type: smithy.ShapeTypeOperation, Ext: &eStartDocumentTextDetection})
+var sStartExpenseAnalysis = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartExpenseAnalysis, Type: smithy.ShapeTypeOperation, Ext: &eStartExpenseAnalysis})
+var sStartLendingAnalysis = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartLendingAnalysis, Type: smithy.ShapeTypeOperation, Ext: &eStartLendingAnalysis})
+var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
+var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
+var sUpdateAdapter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAdapter, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAdapter})
+var sUpdateBlueprint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBlueprint, Type: smithy.ShapeTypeOperation, Ext: &eUpdateBlueprint})
+var sUpdateProject = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProject, Type: smithy.ShapeTypeOperation, Ext: &eUpdateProject})
+var s_Textract = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Textract, Type: smithy.ShapeTypeService, Ext: &e_Textract})
+var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
+var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
+var sAccessDeniedException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Code})
+var sAdapter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdapter, Members: &mAdapter, Type: smithy.ShapeTypeStructure, Ext: &eAdapter})
+var sAdapter_AdapterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterId", ID: &i_AdapterId, Type: smithy.ShapeTypeString, Ext: &eAdapter_AdapterId})
+var sAdapter_Pages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pages", ID: &i_AdapterPages, Members: &m_AdapterPages, Type: smithy.ShapeTypeList, Ext: &eAdapter_Pages})
+var sAdapter_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_AdapterVersion, Type: smithy.ShapeTypeString, Ext: &eAdapter_Version})
+var s_AdapterDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdapterDescription, Type: smithy.ShapeTypeString, Ext: &e_AdapterDescription})
+var s_AdapterId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdapterId, Type: smithy.ShapeTypeString, Ext: &e_AdapterId})
+var s_AdapterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdapterList, Members: &m_AdapterList, Type: smithy.ShapeTypeList, Ext: &e_AdapterList})
+var s_AdapterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAdapterOverview, Members: &mAdapterOverview, Type: smithy.ShapeTypeStructure, Ext: &e_AdapterList_member})
+var s_AdapterName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdapterName, Type: smithy.ShapeTypeString, Ext: &e_AdapterName})
+var sAdapterOverview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdapterOverview, Members: &mAdapterOverview, Type: smithy.ShapeTypeStructure, Ext: &eAdapterOverview})
+var sAdapterOverview_AdapterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterId", ID: &i_AdapterId, Type: smithy.ShapeTypeString, Ext: &eAdapterOverview_AdapterId})
+var sAdapterOverview_AdapterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterName", ID: &i_AdapterName, Type: smithy.ShapeTypeString, Ext: &eAdapterOverview_AdapterName})
+var sAdapterOverview_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eAdapterOverview_CreationTime})
+var sAdapterOverview_FeatureTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FeatureTypes", ID: &i_FeatureTypes, Members: &m_FeatureTypes, Type: smithy.ShapeTypeList, Ext: &eAdapterOverview_FeatureTypes})
+var s_AdapterPage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdapterPage, Type: smithy.ShapeTypeString, Ext: &e_AdapterPage})
+var s_AdapterPages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdapterPages, Members: &m_AdapterPages, Type: smithy.ShapeTypeList, Ext: &e_AdapterPages})
+var s_AdapterPages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_AdapterPage, Type: smithy.ShapeTypeString, Ext: &e_AdapterPages_member})
+var s_Adapters = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Adapters, Members: &m_Adapters, Type: smithy.ShapeTypeList, Ext: &e_Adapters})
+var s_Adapters_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAdapter, Members: &mAdapter, Type: smithy.ShapeTypeStructure, Ext: &e_Adapters_member})
+var sAdaptersConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdaptersConfig, Members: &mAdaptersConfig, Type: smithy.ShapeTypeStructure, Ext: &eAdaptersConfig})
+var sAdaptersConfig_Adapters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Adapters", ID: &i_Adapters, Members: &m_Adapters, Type: smithy.ShapeTypeList, Ext: &eAdaptersConfig_Adapters})
+var s_AdapterVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdapterVersion, Type: smithy.ShapeTypeString, Ext: &e_AdapterVersion})
+var sAdapterVersionDatasetConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdapterVersionDatasetConfig, Members: &mAdapterVersionDatasetConfig, Type: smithy.ShapeTypeStructure, Ext: &eAdapterVersionDatasetConfig})
+var sAdapterVersionDatasetConfig_ManifestS3Object = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManifestS3Object", ID: &iS3Object, Members: &mS3Object, Type: smithy.ShapeTypeStructure, Ext: &eAdapterVersionDatasetConfig_ManifestS3Object})
+var sAdapterVersionEvaluationMetric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdapterVersionEvaluationMetric, Members: &mAdapterVersionEvaluationMetric, Type: smithy.ShapeTypeStructure, Ext: &eAdapterVersionEvaluationMetric})
+var sAdapterVersionEvaluationMetric_Baseline = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Baseline", ID: &iEvaluationMetric, Members: &mEvaluationMetric, Type: smithy.ShapeTypeStructure, Ext: &eAdapterVersionEvaluationMetric_Baseline})
+var sAdapterVersionEvaluationMetric_AdapterVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterVersion", ID: &iEvaluationMetric, Members: &mEvaluationMetric, Type: smithy.ShapeTypeStructure, Ext: &eAdapterVersionEvaluationMetric_AdapterVersion})
+var sAdapterVersionEvaluationMetric_FeatureType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FeatureType", ID: &iFeatureType, Members: &mFeatureType, Type: smithy.ShapeTypeEnum, Ext: &eAdapterVersionEvaluationMetric_FeatureType})
+var s_AdapterVersionEvaluationMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdapterVersionEvaluationMetrics, Members: &m_AdapterVersionEvaluationMetrics, Type: smithy.ShapeTypeList, Ext: &e_AdapterVersionEvaluationMetrics})
+var s_AdapterVersionEvaluationMetrics_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAdapterVersionEvaluationMetric, Members: &mAdapterVersionEvaluationMetric, Type: smithy.ShapeTypeStructure, Ext: &e_AdapterVersionEvaluationMetrics_member})
+var s_AdapterVersionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdapterVersionList, Members: &m_AdapterVersionList, Type: smithy.ShapeTypeList, Ext: &e_AdapterVersionList})
+var s_AdapterVersionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAdapterVersionOverview, Members: &mAdapterVersionOverview, Type: smithy.ShapeTypeStructure, Ext: &e_AdapterVersionList_member})
+var sAdapterVersionOverview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdapterVersionOverview, Members: &mAdapterVersionOverview, Type: smithy.ShapeTypeStructure, Ext: &eAdapterVersionOverview})
+var sAdapterVersionOverview_AdapterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterId", ID: &i_AdapterId, Type: smithy.ShapeTypeString, Ext: &eAdapterVersionOverview_AdapterId})
+var sAdapterVersionOverview_AdapterVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterVersion", ID: &i_AdapterVersion, Type: smithy.ShapeTypeString, Ext: &eAdapterVersionOverview_AdapterVersion})
+var sAdapterVersionOverview_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eAdapterVersionOverview_CreationTime})
+var sAdapterVersionOverview_FeatureTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FeatureTypes", ID: &i_FeatureTypes, Members: &m_FeatureTypes, Type: smithy.ShapeTypeList, Ext: &eAdapterVersionOverview_FeatureTypes})
+var sAdapterVersionOverview_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAdapterVersionStatus, Members: &mAdapterVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eAdapterVersionOverview_Status})
+var sAdapterVersionOverview_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_AdapterVersionStatusMessage, Type: smithy.ShapeTypeString, Ext: &eAdapterVersionOverview_StatusMessage})
+var sAdapterVersionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdapterVersionStatus, Members: &mAdapterVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eAdapterVersionStatus})
+var sAdapterVersionStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdapterVersionStatus_ACTIVE})
+var sAdapterVersionStatus_AT_RISK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AT_RISK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdapterVersionStatus_AT_RISK})
+var sAdapterVersionStatus_DEPRECATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPRECATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdapterVersionStatus_DEPRECATED})
+var sAdapterVersionStatus_CREATION_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATION_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdapterVersionStatus_CREATION_ERROR})
+var sAdapterVersionStatus_CREATION_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATION_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdapterVersionStatus_CREATION_IN_PROGRESS})
+var s_AdapterVersionStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AdapterVersionStatusMessage, Type: smithy.ShapeTypeString, Ext: &e_AdapterVersionStatusMessage})
+var s_AmazonResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &e_AmazonResourceName})
+var sAnalyzeIDDetections = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyzeIDDetections, Members: &mAnalyzeIDDetections, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeIDDetections})
+var sAnalyzeIDDetections_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAnalyzeIDDetections_Text})
+var sAnalyzeIDDetections_NormalizedValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NormalizedValue", ID: &iNormalizedValue, Members: &mNormalizedValue, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeIDDetections_NormalizedValue})
+var sAnalyzeIDDetections_Confidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Confidence", ID: &i_Percent, Type: smithy.ShapeTypeFloat, Ext: &eAnalyzeIDDetections_Confidence})
+var s_Angle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Angle, Type: smithy.ShapeTypeFloat, Ext: &e_Angle})
+var sAutoUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAutoUpdate, Members: &mAutoUpdate, Type: smithy.ShapeTypeEnum, Ext: &eAutoUpdate})
+var sAutoUpdate_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoUpdate_ENABLED})
+var sAutoUpdate_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAutoUpdate_DISABLED})
+var sBadDocumentException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBadDocumentException, Members: &mBadDocumentException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eBadDocumentException})
+var sBadDocumentException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBadDocumentException_Message})
+var sBadDocumentException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBadDocumentException_Code})
+var sBlock = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBlock, Members: &mBlock, Type: smithy.ShapeTypeStructure, Ext: &eBlock})
+var sBlock_BlockType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlockType", ID: &iBlockType, Members: &mBlockType, Type: smithy.ShapeTypeEnum, Ext: &eBlock_BlockType})
+var sBlock_Confidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Confidence", ID: &i_Percent, Type: smithy.ShapeTypeFloat, Ext: &eBlock_Confidence})
+var sBlock_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eBlock_Text})
+var sBlock_TextType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextType", ID: &iTextType, Members: &mTextType, Type: smithy.ShapeTypeEnum, Ext: &eBlock_TextType})
+var sBlock_RowIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RowIndex", ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &eBlock_RowIndex})
+var sBlock_ColumnIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ColumnIndex", ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &eBlock_ColumnIndex})
+var sBlock_RowSpan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RowSpan", ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &eBlock_RowSpan})
+var sBlock_ColumnSpan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ColumnSpan", ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &eBlock_ColumnSpan})
+var sBlock_Geometry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Geometry", ID: &iGeometry, Members: &mGeometry, Type: smithy.ShapeTypeStructure, Ext: &eBlock_Geometry})
+var sBlock_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eBlock_Id})
+var sBlock_Relationships = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Relationships", ID: &i_RelationshipList, Members: &m_RelationshipList, Type: smithy.ShapeTypeList, Ext: &eBlock_Relationships})
+var sBlock_EntityTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EntityTypes", ID: &i_EntityTypes, Members: &m_EntityTypes, Type: smithy.ShapeTypeList, Ext: &eBlock_EntityTypes})
+var sBlock_SelectionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelectionStatus", ID: &iSelectionStatus, Members: &mSelectionStatus, Type: smithy.ShapeTypeEnum, Ext: &eBlock_SelectionStatus})
+var sBlock_Page = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Page", ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &eBlock_Page})
+var sBlock_Query = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Query", ID: &iQuery, Members: &mQuery, Type: smithy.ShapeTypeStructure, Ext: &eBlock_Query})
+var s_BlockList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlockList, Members: &m_BlockList, Type: smithy.ShapeTypeList, Ext: &e_BlockList})
+var s_BlockList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBlock, Members: &mBlock, Type: smithy.ShapeTypeStructure, Ext: &e_BlockList_member})
+var sBlockType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBlockType, Members: &mBlockType, Type: smithy.ShapeTypeEnum, Ext: &eBlockType})
+var sBlockType_KEY_VALUE_SET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEY_VALUE_SET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_KEY_VALUE_SET})
+var sBlockType_PAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_PAGE})
+var sBlockType_LINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_LINE})
+var sBlockType_WORD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WORD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_WORD})
+var sBlockType_TABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_TABLE})
+var sBlockType_CELL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CELL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_CELL})
+var sBlockType_SELECTION_ELEMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SELECTION_ELEMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_SELECTION_ELEMENT})
+var sBlockType_MERGED_CELL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MERGED_CELL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_MERGED_CELL})
+var sBlockType_TITLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TITLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_TITLE})
+var sBlockType_QUERY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUERY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_QUERY})
+var sBlockType_QUERY_RESULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUERY_RESULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_QUERY_RESULT})
+var sBlockType_SIGNATURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIGNATURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_SIGNATURE})
+var sBlockType_TABLE_TITLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TABLE_TITLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_TABLE_TITLE})
+var sBlockType_TABLE_FOOTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TABLE_FOOTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_TABLE_FOOTER})
+var sBlockType_LAYOUT_TEXT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT_TEXT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_LAYOUT_TEXT})
+var sBlockType_LAYOUT_TITLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT_TITLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_LAYOUT_TITLE})
+var sBlockType_LAYOUT_HEADER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT_HEADER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_LAYOUT_HEADER})
+var sBlockType_LAYOUT_FOOTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT_FOOTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_LAYOUT_FOOTER})
+var sBlockType_LAYOUT_SECTION_HEADER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT_SECTION_HEADER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_LAYOUT_SECTION_HEADER})
+var sBlockType_LAYOUT_PAGE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT_PAGE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_LAYOUT_PAGE_NUMBER})
+var sBlockType_LAYOUT_LIST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT_LIST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_LAYOUT_LIST})
+var sBlockType_LAYOUT_FIGURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT_FIGURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_LAYOUT_FIGURE})
+var sBlockType_LAYOUT_TABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT_TABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_LAYOUT_TABLE})
+var sBlockType_LAYOUT_KEY_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT_KEY_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBlockType_LAYOUT_KEY_VALUE})
+var s_BlueprintArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlueprintArn, Type: smithy.ShapeTypeString, Ext: &e_BlueprintArn})
+var sBlueprintFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBlueprintFilter, Members: &mBlueprintFilter, Type: smithy.ShapeTypeStructure, Ext: &eBlueprintFilter})
+var sBlueprintFilter_BlueprintArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintArn", ID: &i_BlueprintArn, Type: smithy.ShapeTypeString, Ext: &eBlueprintFilter_BlueprintArn})
+var sBlueprintFilter_BlueprintVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintVersion", ID: &i_BlueprintVersion, Type: smithy.ShapeTypeString, Ext: &eBlueprintFilter_BlueprintVersion})
+var sBlueprintItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBlueprintItem, Members: &mBlueprintItem, Type: smithy.ShapeTypeStructure, Ext: &eBlueprintItem})
+var sBlueprintItem_BlueprintArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintArn", ID: &i_BlueprintArn, Type: smithy.ShapeTypeString, Ext: &eBlueprintItem_BlueprintArn})
+var sBlueprintItem_BlueprintVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintVersion", ID: &i_BlueprintVersion, Type: smithy.ShapeTypeString, Ext: &eBlueprintItem_BlueprintVersion})
+var s_BlueprintItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlueprintItems, Members: &m_BlueprintItems, Type: smithy.ShapeTypeList, Ext: &e_BlueprintItems})
+var s_BlueprintItems_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBlueprintItem, Members: &mBlueprintItem, Type: smithy.ShapeTypeStructure, Ext: &e_BlueprintItems_member})
+var s_BlueprintName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlueprintName, Type: smithy.ShapeTypeString, Ext: &e_BlueprintName})
+var s_BlueprintSchema = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlueprintSchema, Type: smithy.ShapeTypeString, Ext: &e_BlueprintSchema})
+var sBlueprintSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBlueprintSummary, Members: &mBlueprintSummary, Type: smithy.ShapeTypeStructure, Ext: &eBlueprintSummary})
+var sBlueprintSummary_BlueprintArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintArn", ID: &i_BlueprintArn, Type: smithy.ShapeTypeString, Ext: &eBlueprintSummary_BlueprintArn})
+var sBlueprintSummary_BlueprintName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintName", ID: &i_BlueprintName, Type: smithy.ShapeTypeString, Ext: &eBlueprintSummary_BlueprintName})
+var sBlueprintSummary_BlueprintVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintVersion", ID: &i_BlueprintVersion, Type: smithy.ShapeTypeString, Ext: &eBlueprintSummary_BlueprintVersion})
+var sBlueprintSummary_ResourceOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceOwner", ID: &iResourceOwner, Members: &mResourceOwner, Type: smithy.ShapeTypeEnum, Ext: &eBlueprintSummary_ResourceOwner})
+var sBlueprintSummary_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eBlueprintSummary_CreationTime})
+var sBlueprintSummary_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eBlueprintSummary_LastModifiedTime})
+var s_BlueprintSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlueprintSummaryList, Members: &m_BlueprintSummaryList, Type: smithy.ShapeTypeList, Ext: &e_BlueprintSummaryList})
+var s_BlueprintSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBlueprintSummary, Members: &mBlueprintSummary, Type: smithy.ShapeTypeStructure, Ext: &e_BlueprintSummaryList_member})
+var s_BlueprintVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BlueprintVersion, Type: smithy.ShapeTypeString, Ext: &e_BlueprintVersion})
+var sBoundingBox = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBoundingBox, Members: &mBoundingBox, Type: smithy.ShapeTypeStructure, Ext: &eBoundingBox})
+var sBoundingBox_Width = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Width", ID: &i_Float, Type: smithy.ShapeTypeFloat, Ext: &eBoundingBox_Width})
+var sBoundingBox_Height = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Height", ID: &i_Float, Type: smithy.ShapeTypeFloat, Ext: &eBoundingBox_Height})
+var sBoundingBox_Left = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Left", ID: &i_Float, Type: smithy.ShapeTypeFloat, Ext: &eBoundingBox_Left})
+var sBoundingBox_Top = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Top", ID: &i_Float, Type: smithy.ShapeTypeFloat, Ext: &eBoundingBox_Top})
+var sBoundingBoxConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBoundingBoxConfiguration, Members: &mBoundingBoxConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eBoundingBoxConfiguration})
+var sBoundingBoxConfiguration_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iState, Members: &mState, Type: smithy.ShapeTypeEnum, Ext: &eBoundingBoxConfiguration_State})
+var s_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &e_ClientRequestToken})
+var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
+var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
+var sConflictException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eConflictException_Code})
+var sContentClassifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iContentClassifier, Members: &mContentClassifier, Type: smithy.ShapeTypeEnum, Ext: &eContentClassifier})
+var sContentClassifier_FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentClassifier_FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION})
+var sContentClassifier_FREE_OF_ADULT_CONTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FREE_OF_ADULT_CONTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eContentClassifier_FREE_OF_ADULT_CONTENT})
+var s_ContentClassifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ContentClassifiers, Members: &m_ContentClassifiers, Type: smithy.ShapeTypeList, Ext: &e_ContentClassifiers})
+var s_ContentClassifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iContentClassifier, Members: &mContentClassifier, Type: smithy.ShapeTypeEnum, Ext: &e_ContentClassifiers_member})
+var sCustomConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomConfiguration, Members: &mCustomConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCustomConfiguration})
+var sCustomConfiguration_Blueprints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blueprints", ID: &i_BlueprintItems, Members: &m_BlueprintItems, Type: smithy.ShapeTypeList, Ext: &eCustomConfiguration_Blueprints})
+var sCustomConfiguration_FallbackBlueprints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FallbackBlueprints", ID: &i_FallbackBlueprintItems, Members: &m_FallbackBlueprintItems, Type: smithy.ShapeTypeList, Ext: &eCustomConfiguration_FallbackBlueprints})
+var s_DateTime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &e_DateTime})
+var sDetectedSignature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetectedSignature, Members: &mDetectedSignature, Type: smithy.ShapeTypeStructure, Ext: &eDetectedSignature})
+var sDetectedSignature_Page = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Page", ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &eDetectedSignature_Page})
+var s_DetectedSignatureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DetectedSignatureList, Members: &m_DetectedSignatureList, Type: smithy.ShapeTypeList, Ext: &e_DetectedSignatureList})
+var s_DetectedSignatureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDetectedSignature, Members: &mDetectedSignature, Type: smithy.ShapeTypeStructure, Ext: &e_DetectedSignatureList_member})
+var sDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocument, Members: &mDocument, Type: smithy.ShapeTypeStructure, Ext: &eDocument})
+var sDocument_Bytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bytes", ID: &i_ImageBlob, Type: smithy.ShapeTypeBlob, Ext: &eDocument_Bytes})
+var sDocument_S3Object = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Object", ID: &iS3Object, Members: &mS3Object, Type: smithy.ShapeTypeStructure, Ext: &eDocument_S3Object})
+var sDocumentGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentGroup, Members: &mDocumentGroup, Type: smithy.ShapeTypeStructure, Ext: &eDocumentGroup})
+var sDocumentGroup_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &eDocumentGroup_Type})
+var sDocumentGroup_SplitDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SplitDocuments", ID: &i_SplitDocumentList, Members: &m_SplitDocumentList, Type: smithy.ShapeTypeList, Ext: &eDocumentGroup_SplitDocuments})
+var sDocumentGroup_DetectedSignatures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetectedSignatures", ID: &i_DetectedSignatureList, Members: &m_DetectedSignatureList, Type: smithy.ShapeTypeList, Ext: &eDocumentGroup_DetectedSignatures})
+var sDocumentGroup_UndetectedSignatures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UndetectedSignatures", ID: &i_UndetectedSignatureList, Members: &m_UndetectedSignatureList, Type: smithy.ShapeTypeList, Ext: &eDocumentGroup_UndetectedSignatures})
+var s_DocumentGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DocumentGroupList, Members: &m_DocumentGroupList, Type: smithy.ShapeTypeList, Ext: &e_DocumentGroupList})
+var s_DocumentGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDocumentGroup, Members: &mDocumentGroup, Type: smithy.ShapeTypeStructure, Ext: &e_DocumentGroupList_member})
+var sDocumentLocation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentLocation, Members: &mDocumentLocation, Type: smithy.ShapeTypeStructure, Ext: &eDocumentLocation})
+var sDocumentLocation_S3Object = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Object", ID: &iS3Object, Members: &mS3Object, Type: smithy.ShapeTypeStructure, Ext: &eDocumentLocation_S3Object})
+var sDocumentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentMetadata, Members: &mDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eDocumentMetadata})
+var sDocumentMetadata_Pages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pages", ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &eDocumentMetadata_Pages})
+var s_DocumentPages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DocumentPages, Members: &m_DocumentPages, Type: smithy.ShapeTypeList, Ext: &e_DocumentPages})
+var s_DocumentPages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDocument, Members: &mDocument, Type: smithy.ShapeTypeStructure, Ext: &e_DocumentPages_member})
+var sDocumentTooLargeException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDocumentTooLargeException, Members: &mDocumentTooLargeException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eDocumentTooLargeException})
+var sDocumentTooLargeException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDocumentTooLargeException_Message})
+var sDocumentTooLargeException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDocumentTooLargeException_Code})
+var sEncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEncryptionConfiguration})
+var sEncryptionConfiguration_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_EncryptionKmsKeyId, Type: smithy.ShapeTypeString, Ext: &eEncryptionConfiguration_KmsKeyId})
+var sEncryptionConfiguration_KmsEncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsEncryptionContext", ID: &i_KmsEncryptionContext, Members: &m_KmsEncryptionContext, Type: smithy.ShapeTypeMap, Ext: &eEncryptionConfiguration_KmsEncryptionContext})
+var s_EncryptionContextKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionContextKey, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContextKey})
+var s_EncryptionContextValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionContextValue, Type: smithy.ShapeTypeString, Ext: &e_EncryptionContextValue})
+var s_EncryptionKmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EncryptionKmsKeyId, Type: smithy.ShapeTypeString, Ext: &e_EncryptionKmsKeyId})
+var sEntityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntityType, Members: &mEntityType, Type: smithy.ShapeTypeEnum, Ext: &eEntityType})
+var sEntityType_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_KEY})
+var sEntityType_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_VALUE})
+var sEntityType_COLUMN_HEADER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COLUMN_HEADER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_COLUMN_HEADER})
+var sEntityType_TABLE_TITLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TABLE_TITLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_TABLE_TITLE})
+var sEntityType_TABLE_FOOTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TABLE_FOOTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_TABLE_FOOTER})
+var sEntityType_TABLE_SECTION_TITLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TABLE_SECTION_TITLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_TABLE_SECTION_TITLE})
+var sEntityType_TABLE_SUMMARY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TABLE_SUMMARY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_TABLE_SUMMARY})
+var sEntityType_STRUCTURED_TABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STRUCTURED_TABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_STRUCTURED_TABLE})
+var sEntityType_SEMI_STRUCTURED_TABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEMI_STRUCTURED_TABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntityType_SEMI_STRUCTURED_TABLE})
+var s_EntityTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntityTypes, Members: &m_EntityTypes, Type: smithy.ShapeTypeList, Ext: &e_EntityTypes})
+var s_EntityTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEntityType, Members: &mEntityType, Type: smithy.ShapeTypeEnum, Ext: &e_EntityTypes_member})
+var s_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &e_ErrorCode})
+var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
+var s_ErrorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorType, Type: smithy.ShapeTypeString, Ext: &e_ErrorType})
+var sEvaluationMetric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvaluationMetric, Members: &mEvaluationMetric, Type: smithy.ShapeTypeStructure, Ext: &eEvaluationMetric})
+var sEvaluationMetric_F1Score = smithy.NewStaticSchema(smithy.StaticSchema{Member: "F1Score", ID: &i_Float, Type: smithy.ShapeTypeFloat, Ext: &eEvaluationMetric_F1Score})
+var sEvaluationMetric_Precision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Precision", ID: &i_Float, Type: smithy.ShapeTypeFloat, Ext: &eEvaluationMetric_Precision})
+var sEvaluationMetric_Recall = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Recall", ID: &i_Float, Type: smithy.ShapeTypeFloat, Ext: &eEvaluationMetric_Recall})
+var sEventBridgeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEventBridgeConfiguration, Members: &mEventBridgeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eEventBridgeConfiguration})
+var sEventBridgeConfiguration_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iState, Members: &mState, Type: smithy.ShapeTypeEnum, Ext: &eEventBridgeConfiguration_State})
+var sExpenseCurrency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpenseCurrency, Members: &mExpenseCurrency, Type: smithy.ShapeTypeStructure, Ext: &eExpenseCurrency})
+var sExpenseCurrency_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eExpenseCurrency_Code})
+var sExpenseCurrency_Confidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Confidence", ID: &i_Percent, Type: smithy.ShapeTypeFloat, Ext: &eExpenseCurrency_Confidence})
+var sExpenseDetection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpenseDetection, Members: &mExpenseDetection, Type: smithy.ShapeTypeStructure, Ext: &eExpenseDetection})
+var sExpenseDetection_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eExpenseDetection_Text})
+var sExpenseDetection_Geometry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Geometry", ID: &iGeometry, Members: &mGeometry, Type: smithy.ShapeTypeStructure, Ext: &eExpenseDetection_Geometry})
+var sExpenseDetection_Confidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Confidence", ID: &i_Percent, Type: smithy.ShapeTypeFloat, Ext: &eExpenseDetection_Confidence})
+var sExpenseDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpenseDocument, Members: &mExpenseDocument, Type: smithy.ShapeTypeStructure, Ext: &eExpenseDocument})
+var sExpenseDocument_ExpenseIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpenseIndex", ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &eExpenseDocument_ExpenseIndex})
+var sExpenseDocument_SummaryFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SummaryFields", ID: &i_ExpenseFieldList, Members: &m_ExpenseFieldList, Type: smithy.ShapeTypeList, Ext: &eExpenseDocument_SummaryFields})
+var sExpenseDocument_LineItemGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LineItemGroups", ID: &i_LineItemGroupList, Members: &m_LineItemGroupList, Type: smithy.ShapeTypeList, Ext: &eExpenseDocument_LineItemGroups})
+var sExpenseDocument_Blocks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blocks", ID: &i_BlockList, Members: &m_BlockList, Type: smithy.ShapeTypeList, Ext: &eExpenseDocument_Blocks})
+var s_ExpenseDocumentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExpenseDocumentList, Members: &m_ExpenseDocumentList, Type: smithy.ShapeTypeList, Ext: &e_ExpenseDocumentList})
+var s_ExpenseDocumentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExpenseDocument, Members: &mExpenseDocument, Type: smithy.ShapeTypeStructure, Ext: &e_ExpenseDocumentList_member})
+var sExpenseField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpenseField, Members: &mExpenseField, Type: smithy.ShapeTypeStructure, Ext: &eExpenseField})
+var sExpenseField_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iExpenseType, Members: &mExpenseType, Type: smithy.ShapeTypeStructure, Ext: &eExpenseField_Type})
+var sExpenseField_LabelDetection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelDetection", ID: &iExpenseDetection, Members: &mExpenseDetection, Type: smithy.ShapeTypeStructure, Ext: &eExpenseField_LabelDetection})
+var sExpenseField_ValueDetection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValueDetection", ID: &iExpenseDetection, Members: &mExpenseDetection, Type: smithy.ShapeTypeStructure, Ext: &eExpenseField_ValueDetection})
+var sExpenseField_PageNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageNumber", ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &eExpenseField_PageNumber})
+var sExpenseField_Currency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Currency", ID: &iExpenseCurrency, Members: &mExpenseCurrency, Type: smithy.ShapeTypeStructure, Ext: &eExpenseField_Currency})
+var sExpenseField_GroupProperties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GroupProperties", ID: &i_ExpenseGroupPropertyList, Members: &m_ExpenseGroupPropertyList, Type: smithy.ShapeTypeList, Ext: &eExpenseField_GroupProperties})
+var s_ExpenseFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExpenseFieldList, Members: &m_ExpenseFieldList, Type: smithy.ShapeTypeList, Ext: &e_ExpenseFieldList})
+var s_ExpenseFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExpenseField, Members: &mExpenseField, Type: smithy.ShapeTypeStructure, Ext: &e_ExpenseFieldList_member})
+var sExpenseGroupProperty = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpenseGroupProperty, Members: &mExpenseGroupProperty, Type: smithy.ShapeTypeStructure, Ext: &eExpenseGroupProperty})
+var sExpenseGroupProperty_Types = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Types", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eExpenseGroupProperty_Types})
+var sExpenseGroupProperty_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eExpenseGroupProperty_Id})
+var s_ExpenseGroupPropertyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExpenseGroupPropertyList, Members: &m_ExpenseGroupPropertyList, Type: smithy.ShapeTypeList, Ext: &e_ExpenseGroupPropertyList})
+var s_ExpenseGroupPropertyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExpenseGroupProperty, Members: &mExpenseGroupProperty, Type: smithy.ShapeTypeStructure, Ext: &e_ExpenseGroupPropertyList_member})
+var sExpenseType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExpenseType, Members: &mExpenseType, Type: smithy.ShapeTypeStructure, Ext: &eExpenseType})
+var sExpenseType_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eExpenseType_Text})
+var sExpenseType_Confidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Confidence", ID: &i_Percent, Type: smithy.ShapeTypeFloat, Ext: &eExpenseType_Confidence})
+var sExtraction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExtraction, Members: &mExtraction, Type: smithy.ShapeTypeStructure, Ext: &eExtraction})
+var sExtraction_LendingDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LendingDocument", ID: &iLendingDocument, Members: &mLendingDocument, Type: smithy.ShapeTypeStructure, Ext: &eExtraction_LendingDocument})
+var sExtraction_ExpenseDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpenseDocument", ID: &iExpenseDocument, Members: &mExpenseDocument, Type: smithy.ShapeTypeStructure, Ext: &eExtraction_ExpenseDocument})
+var sExtraction_IdentityDocument = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityDocument", ID: &iIdentityDocument, Members: &mIdentityDocument, Type: smithy.ShapeTypeStructure, Ext: &eExtraction_IdentityDocument})
+var sExtractionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExtractionConfiguration, Members: &mExtractionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExtractionConfiguration})
+var sExtractionConfiguration_BoundingBox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BoundingBox", ID: &iBoundingBoxConfiguration, Members: &mBoundingBoxConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eExtractionConfiguration_BoundingBox})
+var sExtractionConfiguration_Granularity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Granularity", ID: &iExtractionGranularity, Members: &mExtractionGranularity, Type: smithy.ShapeTypeStructure, Ext: &eExtractionConfiguration_Granularity})
+var sExtractionConfiguration_OutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputFormat", ID: &iOutputFormat, Members: &mOutputFormat, Type: smithy.ShapeTypeStructure, Ext: &eExtractionConfiguration_OutputFormat})
+var sExtractionGranularity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExtractionGranularity, Members: &mExtractionGranularity, Type: smithy.ShapeTypeStructure, Ext: &eExtractionGranularity})
+var sExtractionGranularity_Types = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Types", ID: &i_ExtractionGranularityTypes, Members: &m_ExtractionGranularityTypes, Type: smithy.ShapeTypeList, Ext: &eExtractionGranularity_Types})
+var sExtractionGranularityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iExtractionGranularityType, Members: &mExtractionGranularityType, Type: smithy.ShapeTypeEnum, Ext: &eExtractionGranularityType})
+var sExtractionGranularityType_DOCUMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtractionGranularityType_DOCUMENT})
+var sExtractionGranularityType_PAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtractionGranularityType_PAGE})
+var sExtractionGranularityType_ELEMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELEMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtractionGranularityType_ELEMENT})
+var sExtractionGranularityType_WORD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WORD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtractionGranularityType_WORD})
+var sExtractionGranularityType_LINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eExtractionGranularityType_LINE})
+var s_ExtractionGranularityTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtractionGranularityTypes, Members: &m_ExtractionGranularityTypes, Type: smithy.ShapeTypeList, Ext: &e_ExtractionGranularityTypes})
+var s_ExtractionGranularityTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExtractionGranularityType, Members: &mExtractionGranularityType, Type: smithy.ShapeTypeEnum, Ext: &e_ExtractionGranularityTypes_member})
+var s_ExtractionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExtractionList, Members: &m_ExtractionList, Type: smithy.ShapeTypeList, Ext: &e_ExtractionList})
+var s_ExtractionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iExtraction, Members: &mExtraction, Type: smithy.ShapeTypeStructure, Ext: &e_ExtractionList_member})
+var s_FallbackBlueprintItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FallbackBlueprintItems, Members: &m_FallbackBlueprintItems, Type: smithy.ShapeTypeList, Ext: &e_FallbackBlueprintItems})
+var s_FallbackBlueprintItems_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBlueprintItem, Members: &mBlueprintItem, Type: smithy.ShapeTypeStructure, Ext: &e_FallbackBlueprintItems_member})
+var sFeatureType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFeatureType, Members: &mFeatureType, Type: smithy.ShapeTypeEnum, Ext: &eFeatureType})
+var sFeatureType_TABLES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TABLES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeatureType_TABLES})
+var sFeatureType_FORMS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FORMS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeatureType_FORMS})
+var sFeatureType_QUERIES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUERIES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeatureType_QUERIES})
+var sFeatureType_SIGNATURES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIGNATURES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeatureType_SIGNATURES})
+var sFeatureType_LAYOUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LAYOUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFeatureType_LAYOUT})
+var s_FeatureTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FeatureTypes, Members: &m_FeatureTypes, Type: smithy.ShapeTypeList, Ext: &e_FeatureTypes})
+var s_FeatureTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFeatureType, Members: &mFeatureType, Type: smithy.ShapeTypeEnum, Ext: &e_FeatureTypes_member})
+var sFigureCaptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFigureCaptionConfiguration, Members: &mFigureCaptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eFigureCaptionConfiguration})
+var sFigureCaptionConfiguration_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iState, Members: &mState, Type: smithy.ShapeTypeEnum, Ext: &eFigureCaptionConfiguration_State})
+var s_Float = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Float, Type: smithy.ShapeTypeFloat, Ext: &e_Float})
+var s_FlowDefinitionArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FlowDefinitionArn, Type: smithy.ShapeTypeString, Ext: &e_FlowDefinitionArn})
+var sGenerativeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGenerativeConfiguration, Members: &mGenerativeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGenerativeConfiguration})
+var sGenerativeConfiguration_Summarization = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Summarization", ID: &iSummarizationConfiguration, Members: &mSummarizationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGenerativeConfiguration_Summarization})
+var sGenerativeConfiguration_FigureCaption = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FigureCaption", ID: &iFigureCaptionConfiguration, Members: &mFigureCaptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGenerativeConfiguration_FigureCaption})
+var sGeometry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGeometry, Members: &mGeometry, Type: smithy.ShapeTypeStructure, Ext: &eGeometry})
+var sGeometry_BoundingBox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BoundingBox", ID: &iBoundingBox, Members: &mBoundingBox, Type: smithy.ShapeTypeStructure, Ext: &eGeometry_BoundingBox})
+var sGeometry_Polygon = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Polygon", ID: &i_Polygon, Members: &m_Polygon, Type: smithy.ShapeTypeList, Ext: &eGeometry_Polygon})
+var sGeometry_RotationAngle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RotationAngle", ID: &i_Angle, Type: smithy.ShapeTypeFloat, Ext: &eGeometry_RotationAngle})
+var sHumanLoopActivationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHumanLoopActivationOutput, Members: &mHumanLoopActivationOutput, Type: smithy.ShapeTypeStructure, Ext: &eHumanLoopActivationOutput})
+var sHumanLoopActivationOutput_HumanLoopArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopArn", ID: &i_HumanLoopArn, Type: smithy.ShapeTypeString, Ext: &eHumanLoopActivationOutput_HumanLoopArn})
+var sHumanLoopActivationOutput_HumanLoopActivationReasons = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopActivationReasons", ID: &i_HumanLoopActivationReasons, Members: &m_HumanLoopActivationReasons, Type: smithy.ShapeTypeList, Ext: &eHumanLoopActivationOutput_HumanLoopActivationReasons})
+var sHumanLoopActivationOutput_HumanLoopActivationConditionsEvaluationResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopActivationConditionsEvaluationResults", ID: &i_SynthesizedJsonHumanLoopActivationConditionsEvaluationResults, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &eHumanLoopActivationOutput_HumanLoopActivationConditionsEvaluationResults})
+var s_HumanLoopActivationReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HumanLoopActivationReason, Type: smithy.ShapeTypeString, Ext: &e_HumanLoopActivationReason})
+var s_HumanLoopActivationReasons = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HumanLoopActivationReasons, Members: &m_HumanLoopActivationReasons, Type: smithy.ShapeTypeList, Ext: &e_HumanLoopActivationReasons})
+var s_HumanLoopActivationReasons_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_HumanLoopActivationReason, Type: smithy.ShapeTypeString, Ext: &e_HumanLoopActivationReasons_member})
+var s_HumanLoopArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HumanLoopArn, Type: smithy.ShapeTypeString, Ext: &e_HumanLoopArn})
+var sHumanLoopConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHumanLoopConfig, Members: &mHumanLoopConfig, Type: smithy.ShapeTypeStructure, Ext: &eHumanLoopConfig})
+var sHumanLoopConfig_HumanLoopName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopName", ID: &i_HumanLoopName, Type: smithy.ShapeTypeString, Ext: &eHumanLoopConfig_HumanLoopName})
+var sHumanLoopConfig_FlowDefinitionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FlowDefinitionArn", ID: &i_FlowDefinitionArn, Type: smithy.ShapeTypeString, Ext: &eHumanLoopConfig_FlowDefinitionArn})
+var sHumanLoopConfig_DataAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataAttributes", ID: &iHumanLoopDataAttributes, Members: &mHumanLoopDataAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHumanLoopConfig_DataAttributes})
+var sHumanLoopDataAttributes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHumanLoopDataAttributes, Members: &mHumanLoopDataAttributes, Type: smithy.ShapeTypeStructure, Ext: &eHumanLoopDataAttributes})
+var sHumanLoopDataAttributes_ContentClassifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentClassifiers", ID: &i_ContentClassifiers, Members: &m_ContentClassifiers, Type: smithy.ShapeTypeList, Ext: &eHumanLoopDataAttributes_ContentClassifiers})
+var s_HumanLoopName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HumanLoopName, Type: smithy.ShapeTypeString, Ext: &e_HumanLoopName})
+var sHumanLoopQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iHumanLoopQuotaExceededException, Members: &mHumanLoopQuotaExceededException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eHumanLoopQuotaExceededException})
+var sHumanLoopQuotaExceededException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eHumanLoopQuotaExceededException_ResourceType})
+var sHumanLoopQuotaExceededException_QuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuotaCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eHumanLoopQuotaExceededException_QuotaCode})
+var sHumanLoopQuotaExceededException_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eHumanLoopQuotaExceededException_ServiceCode})
+var sHumanLoopQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eHumanLoopQuotaExceededException_Message})
+var sHumanLoopQuotaExceededException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eHumanLoopQuotaExceededException_Code})
+var sIdempotentParameterMismatchException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdempotentParameterMismatchException, Members: &mIdempotentParameterMismatchException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eIdempotentParameterMismatchException})
+var sIdempotentParameterMismatchException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eIdempotentParameterMismatchException_Message})
+var sIdempotentParameterMismatchException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eIdempotentParameterMismatchException_Code})
+var sIdentityDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityDocument, Members: &mIdentityDocument, Type: smithy.ShapeTypeStructure, Ext: &eIdentityDocument})
+var sIdentityDocument_DocumentIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentIndex", ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &eIdentityDocument_DocumentIndex})
+var sIdentityDocument_IdentityDocumentFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityDocumentFields", ID: &i_IdentityDocumentFieldList, Members: &m_IdentityDocumentFieldList, Type: smithy.ShapeTypeList, Ext: &eIdentityDocument_IdentityDocumentFields})
+var sIdentityDocument_Blocks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blocks", ID: &i_BlockList, Members: &m_BlockList, Type: smithy.ShapeTypeList, Ext: &eIdentityDocument_Blocks})
+var sIdentityDocumentField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdentityDocumentField, Members: &mIdentityDocumentField, Type: smithy.ShapeTypeStructure, Ext: &eIdentityDocumentField})
+var sIdentityDocumentField_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iAnalyzeIDDetections, Members: &mAnalyzeIDDetections, Type: smithy.ShapeTypeStructure, Ext: &eIdentityDocumentField_Type})
+var sIdentityDocumentField_ValueDetection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValueDetection", ID: &iAnalyzeIDDetections, Members: &mAnalyzeIDDetections, Type: smithy.ShapeTypeStructure, Ext: &eIdentityDocumentField_ValueDetection})
+var s_IdentityDocumentFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityDocumentFieldList, Members: &m_IdentityDocumentFieldList, Type: smithy.ShapeTypeList, Ext: &e_IdentityDocumentFieldList})
+var s_IdentityDocumentFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIdentityDocumentField, Members: &mIdentityDocumentField, Type: smithy.ShapeTypeStructure, Ext: &e_IdentityDocumentFieldList_member})
+var s_IdentityDocumentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentityDocumentList, Members: &m_IdentityDocumentList, Type: smithy.ShapeTypeList, Ext: &e_IdentityDocumentList})
+var s_IdentityDocumentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIdentityDocument, Members: &mIdentityDocument, Type: smithy.ShapeTypeStructure, Ext: &e_IdentityDocumentList_member})
+var s_IdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdList, Members: &m_IdList, Type: smithy.ShapeTypeList, Ext: &e_IdList})
+var s_IdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_IdList_member})
+var s_ImageBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageBlob, Type: smithy.ShapeTypeBlob, Ext: &e_ImageBlob})
+var sInputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInputConfiguration, Members: &mInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eInputConfiguration})
+var sInputConfiguration_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eInputConfiguration_S3Uri})
+var s_IntelligencePaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntelligencePaginationToken, Type: smithy.ShapeTypeString, Ext: &e_IntelligencePaginationToken})
+var sInternalServerError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerError, Members: &mInternalServerError, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerError})
+var sInternalServerError_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInternalServerError_Message})
+var sInternalServerError_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInternalServerError_Code})
+var sInvalidJobIdException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidJobIdException, Members: &mInvalidJobIdException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidJobIdException})
+var sInvalidJobIdException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidJobIdException_Message})
+var sInvalidJobIdException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidJobIdException_Code})
+var sInvalidKMSKeyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidKMSKeyException, Members: &mInvalidKMSKeyException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidKMSKeyException})
+var sInvalidKMSKeyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidKMSKeyException_Message})
+var sInvalidKMSKeyException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidKMSKeyException_Code})
+var sInvalidParameterException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterException, Members: &mInvalidParameterException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterException})
+var sInvalidParameterException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_Message})
+var sInvalidParameterException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterException_Code})
+var sInvalidS3ObjectException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidS3ObjectException, Members: &mInvalidS3ObjectException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eInvalidS3ObjectException})
+var sInvalidS3ObjectException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidS3ObjectException_Message})
+var sInvalidS3ObjectException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eInvalidS3ObjectException_Code})
+var s_JobArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &e_JobArn})
+var s_JobId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &e_JobId})
+var sJobStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eJobStatus})
+var sJobStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_IN_PROGRESS})
+var sJobStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_SUCCEEDED})
+var sJobStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_FAILED})
+var sJobStatus_PARTIAL_SUCCESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTIAL_SUCCESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eJobStatus_PARTIAL_SUCCESS})
+var s_JobTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_JobTag, Type: smithy.ShapeTypeString, Ext: &e_JobTag})
+var s_KmsEncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KmsEncryptionContext, Members: &m_KmsEncryptionContext, Type: smithy.ShapeTypeMap, Ext: &e_KmsEncryptionContext})
+var s_KmsEncryptionContext_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_EncryptionContextKey, Type: smithy.ShapeTypeString, Ext: &e_KmsEncryptionContext_key})
+var s_KmsEncryptionContext_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_EncryptionContextValue, Type: smithy.ShapeTypeString, Ext: &e_KmsEncryptionContext_value})
+var s_KMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &e_KMSKeyId})
+var sLendingDetection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLendingDetection, Members: &mLendingDetection, Type: smithy.ShapeTypeStructure, Ext: &eLendingDetection})
+var sLendingDetection_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLendingDetection_Text})
+var sLendingDetection_SelectionStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SelectionStatus", ID: &iSelectionStatus, Members: &mSelectionStatus, Type: smithy.ShapeTypeEnum, Ext: &eLendingDetection_SelectionStatus})
+var sLendingDetection_Geometry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Geometry", ID: &iGeometry, Members: &mGeometry, Type: smithy.ShapeTypeStructure, Ext: &eLendingDetection_Geometry})
+var sLendingDetection_Confidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Confidence", ID: &i_Percent, Type: smithy.ShapeTypeFloat, Ext: &eLendingDetection_Confidence})
+var s_LendingDetectionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LendingDetectionList, Members: &m_LendingDetectionList, Type: smithy.ShapeTypeList, Ext: &e_LendingDetectionList})
+var s_LendingDetectionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLendingDetection, Members: &mLendingDetection, Type: smithy.ShapeTypeStructure, Ext: &e_LendingDetectionList_member})
+var sLendingDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLendingDocument, Members: &mLendingDocument, Type: smithy.ShapeTypeStructure, Ext: &eLendingDocument})
+var sLendingDocument_LendingFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LendingFields", ID: &i_LendingFieldList, Members: &m_LendingFieldList, Type: smithy.ShapeTypeList, Ext: &eLendingDocument_LendingFields})
+var sLendingDocument_SignatureDetections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SignatureDetections", ID: &i_SignatureDetectionList, Members: &m_SignatureDetectionList, Type: smithy.ShapeTypeList, Ext: &eLendingDocument_SignatureDetections})
+var sLendingField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLendingField, Members: &mLendingField, Type: smithy.ShapeTypeStructure, Ext: &eLendingField})
+var sLendingField_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLendingField_Type})
+var sLendingField_KeyDetection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KeyDetection", ID: &iLendingDetection, Members: &mLendingDetection, Type: smithy.ShapeTypeStructure, Ext: &eLendingField_KeyDetection})
+var sLendingField_ValueDetections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValueDetections", ID: &i_LendingDetectionList, Members: &m_LendingDetectionList, Type: smithy.ShapeTypeList, Ext: &eLendingField_ValueDetections})
+var s_LendingFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LendingFieldList, Members: &m_LendingFieldList, Type: smithy.ShapeTypeList, Ext: &e_LendingFieldList})
+var s_LendingFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLendingField, Members: &mLendingField, Type: smithy.ShapeTypeStructure, Ext: &e_LendingFieldList_member})
+var sLendingResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLendingResult, Members: &mLendingResult, Type: smithy.ShapeTypeStructure, Ext: &eLendingResult})
+var sLendingResult_Page = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Page", ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &eLendingResult_Page})
+var sLendingResult_PageClassification = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageClassification", ID: &iPageClassification, Members: &mPageClassification, Type: smithy.ShapeTypeStructure, Ext: &eLendingResult_PageClassification})
+var sLendingResult_Extractions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Extractions", ID: &i_ExtractionList, Members: &m_ExtractionList, Type: smithy.ShapeTypeList, Ext: &eLendingResult_Extractions})
+var s_LendingResultList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LendingResultList, Members: &m_LendingResultList, Type: smithy.ShapeTypeList, Ext: &e_LendingResultList})
+var s_LendingResultList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLendingResult, Members: &mLendingResult, Type: smithy.ShapeTypeStructure, Ext: &e_LendingResultList_member})
+var sLendingSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLendingSummary, Members: &mLendingSummary, Type: smithy.ShapeTypeStructure, Ext: &eLendingSummary})
+var sLendingSummary_DocumentGroups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentGroups", ID: &i_DocumentGroupList, Members: &m_DocumentGroupList, Type: smithy.ShapeTypeList, Ext: &eLendingSummary_DocumentGroups})
+var sLendingSummary_UndetectedDocumentTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UndetectedDocumentTypes", ID: &i_UndetectedDocumentTypeList, Members: &m_UndetectedDocumentTypeList, Type: smithy.ShapeTypeList, Ext: &eLendingSummary_UndetectedDocumentTypes})
+var sLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLimitExceededException, Members: &mLimitExceededException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eLimitExceededException})
+var sLimitExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Message})
+var sLimitExceededException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eLimitExceededException_Code})
+var sLineItemFields = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLineItemFields, Members: &mLineItemFields, Type: smithy.ShapeTypeStructure, Ext: &eLineItemFields})
+var sLineItemFields_LineItemExpenseFields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LineItemExpenseFields", ID: &i_ExpenseFieldList, Members: &m_ExpenseFieldList, Type: smithy.ShapeTypeList, Ext: &eLineItemFields_LineItemExpenseFields})
+var sLineItemGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLineItemGroup, Members: &mLineItemGroup, Type: smithy.ShapeTypeStructure, Ext: &eLineItemGroup})
+var sLineItemGroup_LineItemGroupIndex = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LineItemGroupIndex", ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &eLineItemGroup_LineItemGroupIndex})
+var sLineItemGroup_LineItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LineItems", ID: &i_LineItemList, Members: &m_LineItemList, Type: smithy.ShapeTypeList, Ext: &eLineItemGroup_LineItems})
+var s_LineItemGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LineItemGroupList, Members: &m_LineItemGroupList, Type: smithy.ShapeTypeList, Ext: &e_LineItemGroupList})
+var s_LineItemGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLineItemGroup, Members: &mLineItemGroup, Type: smithy.ShapeTypeStructure, Ext: &e_LineItemGroupList_member})
+var s_LineItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LineItemList, Members: &m_LineItemList, Type: smithy.ShapeTypeList, Ext: &e_LineItemList})
+var s_LineItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLineItemFields, Members: &mLineItemFields, Type: smithy.ShapeTypeStructure, Ext: &e_LineItemList_member})
+var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
+var s_NonEmptyString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_NonEmptyString})
+var sNormalizedValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNormalizedValue, Members: &mNormalizedValue, Type: smithy.ShapeTypeStructure, Ext: &eNormalizedValue})
+var sNormalizedValue_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eNormalizedValue_Value})
+var sNormalizedValue_ValueType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValueType", ID: &iValueType, Members: &mValueType, Type: smithy.ShapeTypeEnum, Ext: &eNormalizedValue_ValueType})
+var sNotificationChannel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationChannel, Members: &mNotificationChannel, Type: smithy.ShapeTypeStructure, Ext: &eNotificationChannel})
+var sNotificationChannel_SNSTopicArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SNSTopicArn", ID: &i_SNSTopicArn, Type: smithy.ShapeTypeString, Ext: &eNotificationChannel_SNSTopicArn})
+var sNotificationChannel_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eNotificationChannel_RoleArn})
+var sNotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotificationConfiguration, Members: &mNotificationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNotificationConfiguration})
+var sNotificationConfiguration_EventBridgeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EventBridgeConfiguration", ID: &iEventBridgeConfiguration, Members: &mEventBridgeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNotificationConfiguration_EventBridgeConfiguration})
+var sOutputAdditionalFileFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputAdditionalFileFormat, Members: &mOutputAdditionalFileFormat, Type: smithy.ShapeTypeStructure, Ext: &eOutputAdditionalFileFormat})
+var sOutputAdditionalFileFormat_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iState, Members: &mState, Type: smithy.ShapeTypeEnum, Ext: &eOutputAdditionalFileFormat_State})
+var sOutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputConfig, Members: &mOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &eOutputConfig})
+var sOutputConfig_S3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Bucket", ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &eOutputConfig_S3Bucket})
+var sOutputConfig_S3Prefix = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Prefix", ID: &i_S3ObjectName, Type: smithy.ShapeTypeString, Ext: &eOutputConfig_S3Prefix})
+var sOutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputConfiguration, Members: &mOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eOutputConfiguration})
+var sOutputConfiguration_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eOutputConfiguration_S3Uri})
+var sOutputFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputFormat, Members: &mOutputFormat, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormat})
+var sOutputFormat_AdditionalFileFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdditionalFileFormat", ID: &iOutputAdditionalFileFormat, Members: &mOutputAdditionalFileFormat, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormat_AdditionalFileFormat})
+var sOutputFormat_TextFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TextFormat", ID: &iOutputTextFormat, Members: &mOutputTextFormat, Type: smithy.ShapeTypeStructure, Ext: &eOutputFormat_TextFormat})
+var sOutputTextFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputTextFormat, Members: &mOutputTextFormat, Type: smithy.ShapeTypeStructure, Ext: &eOutputTextFormat})
+var sOutputTextFormat_Types = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Types", ID: &i_OutputTextFormatTypes, Members: &m_OutputTextFormatTypes, Type: smithy.ShapeTypeList, Ext: &eOutputTextFormat_Types})
+var sOutputTextFormatType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutputTextFormatType, Members: &mOutputTextFormatType, Type: smithy.ShapeTypeEnum, Ext: &eOutputTextFormatType})
+var sOutputTextFormatType_PLAIN_TEXT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PLAIN_TEXT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputTextFormatType_PLAIN_TEXT})
+var sOutputTextFormatType_MARKDOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MARKDOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputTextFormatType_MARKDOWN})
+var sOutputTextFormatType_HTML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTML", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputTextFormatType_HTML})
+var sOutputTextFormatType_CSV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CSV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOutputTextFormatType_CSV})
+var s_OutputTextFormatTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutputTextFormatTypes, Members: &m_OutputTextFormatTypes, Type: smithy.ShapeTypeList, Ext: &e_OutputTextFormatTypes})
+var s_OutputTextFormatTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOutputTextFormatType, Members: &mOutputTextFormatType, Type: smithy.ShapeTypeEnum, Ext: &e_OutputTextFormatTypes_member})
+var sPageClassification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPageClassification, Members: &mPageClassification, Type: smithy.ShapeTypeStructure, Ext: &ePageClassification})
+var sPageClassification_PageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageType", ID: &i_PredictionList, Members: &m_PredictionList, Type: smithy.ShapeTypeList, Ext: &ePageClassification_PageType})
+var sPageClassification_PageNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageNumber", ID: &i_PredictionList, Members: &m_PredictionList, Type: smithy.ShapeTypeList, Ext: &ePageClassification_PageNumber})
+var s_PageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PageList, Members: &m_PageList, Type: smithy.ShapeTypeList, Ext: &e_PageList})
+var s_PageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &e_PageList_member})
+var s_Pages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Pages, Members: &m_Pages, Type: smithy.ShapeTypeList, Ext: &e_Pages})
+var s_Pages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &e_Pages_member})
+var s_PaginationToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &e_PaginationToken})
+var s_Percent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Percent, Type: smithy.ShapeTypeFloat, Ext: &e_Percent})
+var sPIIEntitiesConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPIIEntitiesConfiguration, Members: &mPIIEntitiesConfiguration, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntitiesConfiguration})
+var sPIIEntitiesConfiguration_PiiEntityTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PiiEntityTypes", ID: &i_PIIEntityTypes, Members: &m_PIIEntityTypes, Type: smithy.ShapeTypeList, Ext: &ePIIEntitiesConfiguration_PiiEntityTypes})
+var sPIIEntitiesConfiguration_RedactionMaskMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RedactionMaskMode", ID: &iPIIRedactionMaskMode, Members: &mPIIRedactionMaskMode, Type: smithy.ShapeTypeEnum, Ext: &ePIIEntitiesConfiguration_RedactionMaskMode})
+var sPIIEntityType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPIIEntityType, Members: &mPIIEntityType, Type: smithy.ShapeTypeEnum, Ext: &ePIIEntityType})
+var sPIIEntityType_ALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_ALL})
+var sPIIEntityType_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_ADDRESS})
+var sPIIEntityType_AGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_AGE})
+var sPIIEntityType_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_NAME})
+var sPIIEntityType_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_EMAIL})
+var sPIIEntityType_PHONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PHONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_PHONE})
+var sPIIEntityType_USERNAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USERNAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_USERNAME})
+var sPIIEntityType_PASSWORD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PASSWORD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_PASSWORD})
+var sPIIEntityType_DRIVER_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRIVER_ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_DRIVER_ID})
+var sPIIEntityType_LICENSE_PLATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LICENSE_PLATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_LICENSE_PLATE})
+var sPIIEntityType_VEHICLE_IDENTIFICATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VEHICLE_IDENTIFICATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_VEHICLE_IDENTIFICATION_NUMBER})
+var sPIIEntityType_CREDIT_DEBIT_CARD_CVV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREDIT_DEBIT_CARD_CVV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_CREDIT_DEBIT_CARD_CVV})
+var sPIIEntityType_CREDIT_DEBIT_CARD_EXPIRY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREDIT_DEBIT_CARD_EXPIRY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_CREDIT_DEBIT_CARD_EXPIRY})
+var sPIIEntityType_CREDIT_DEBIT_CARD_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREDIT_DEBIT_CARD_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_CREDIT_DEBIT_CARD_NUMBER})
+var sPIIEntityType_PIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_PIN})
+var sPIIEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNATIONAL_BANK_ACCOUNT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER})
+var sPIIEntityType_SWIFT_CODE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SWIFT_CODE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_SWIFT_CODE})
+var sPIIEntityType_IP_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IP_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_IP_ADDRESS})
+var sPIIEntityType_MAC_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAC_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_MAC_ADDRESS})
+var sPIIEntityType_URL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_URL})
+var sPIIEntityType_AWS_ACCESS_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_ACCESS_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_AWS_ACCESS_KEY})
+var sPIIEntityType_AWS_SECRET_KEY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_SECRET_KEY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_AWS_SECRET_KEY})
+var sPIIEntityType_US_BANK_ACCOUNT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_BANK_ACCOUNT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_US_BANK_ACCOUNT_NUMBER})
+var sPIIEntityType_US_BANK_ROUTING_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_BANK_ROUTING_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_US_BANK_ROUTING_NUMBER})
+var sPIIEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER})
+var sPIIEntityType_US_PASSPORT_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_PASSPORT_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_US_PASSPORT_NUMBER})
+var sPIIEntityType_US_SOCIAL_SECURITY_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "US_SOCIAL_SECURITY_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_US_SOCIAL_SECURITY_NUMBER})
+var sPIIEntityType_CA_HEALTH_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_HEALTH_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_CA_HEALTH_NUMBER})
+var sPIIEntityType_CA_SOCIAL_INSURANCE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CA_SOCIAL_INSURANCE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_CA_SOCIAL_INSURANCE_NUMBER})
+var sPIIEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UK_NATIONAL_HEALTH_SERVICE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER})
+var sPIIEntityType_UK_NATIONAL_INSURANCE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UK_NATIONAL_INSURANCE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_UK_NATIONAL_INSURANCE_NUMBER})
+var sPIIEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER})
+var s_PIIEntityTypes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PIIEntityTypes, Members: &m_PIIEntityTypes, Type: smithy.ShapeTypeList, Ext: &e_PIIEntityTypes})
+var s_PIIEntityTypes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPIIEntityType, Members: &mPIIEntityType, Type: smithy.ShapeTypeEnum, Ext: &e_PIIEntityTypes_member})
+var sPIIRedactionMaskMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPIIRedactionMaskMode, Members: &mPIIRedactionMaskMode, Type: smithy.ShapeTypeEnum, Ext: &ePIIRedactionMaskMode})
+var sPIIRedactionMaskMode_PII = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PII", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIRedactionMaskMode_PII})
+var sPIIRedactionMaskMode_ENTITY_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENTITY_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePIIRedactionMaskMode_ENTITY_TYPE})
+var sPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPoint, Members: &mPoint, Type: smithy.ShapeTypeStructure, Ext: &ePoint})
+var sPoint_X = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X", ID: &i_Float, Type: smithy.ShapeTypeFloat, Ext: &ePoint_X})
+var sPoint_Y = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Y", ID: &i_Float, Type: smithy.ShapeTypeFloat, Ext: &ePoint_Y})
+var s_Polygon = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Polygon, Members: &m_Polygon, Type: smithy.ShapeTypeList, Ext: &e_Polygon})
+var s_Polygon_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPoint, Members: &mPoint, Type: smithy.ShapeTypeStructure, Ext: &e_Polygon_member})
+var sPrediction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrediction, Members: &mPrediction, Type: smithy.ShapeTypeStructure, Ext: &ePrediction})
+var sPrediction_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &ePrediction_Value})
+var sPrediction_Confidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Confidence", ID: &i_Percent, Type: smithy.ShapeTypeFloat, Ext: &ePrediction_Confidence})
+var s_PredictionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PredictionList, Members: &m_PredictionList, Type: smithy.ShapeTypeList, Ext: &e_PredictionList})
+var s_PredictionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPrediction, Members: &mPrediction, Type: smithy.ShapeTypeStructure, Ext: &e_PredictionList_member})
+var s_ProjectArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProjectArn, Type: smithy.ShapeTypeString, Ext: &e_ProjectArn})
+var s_ProjectDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProjectDescription, Type: smithy.ShapeTypeString, Ext: &e_ProjectDescription})
+var sProjectFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProjectFilter, Members: &mProjectFilter, Type: smithy.ShapeTypeStructure, Ext: &eProjectFilter})
+var sProjectFilter_ProjectArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectArn", ID: &i_ProjectArn, Type: smithy.ShapeTypeString, Ext: &eProjectFilter_ProjectArn})
+var s_ProjectName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProjectName, Type: smithy.ShapeTypeString, Ext: &e_ProjectName})
+var sProjectStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProjectStatus, Members: &mProjectStatus, Type: smithy.ShapeTypeEnum, Ext: &eProjectStatus})
+var sProjectStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProjectStatus_COMPLETED})
+var sProjectStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eProjectStatus_FAILED})
+var sProjectSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProjectSummary, Members: &mProjectSummary, Type: smithy.ShapeTypeStructure, Ext: &eProjectSummary})
+var sProjectSummary_ProjectArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectArn", ID: &i_ProjectArn, Type: smithy.ShapeTypeString, Ext: &eProjectSummary_ProjectArn})
+var sProjectSummary_ProjectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectName", ID: &i_ProjectName, Type: smithy.ShapeTypeString, Ext: &eProjectSummary_ProjectName})
+var sProjectSummary_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eProjectSummary_CreationTime})
+var sProjectSummary_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eProjectSummary_LastModifiedTime})
+var s_ProjectSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProjectSummaryList, Members: &m_ProjectSummaryList, Type: smithy.ShapeTypeList, Ext: &e_ProjectSummaryList})
+var s_ProjectSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iProjectSummary, Members: &mProjectSummary, Type: smithy.ShapeTypeStructure, Ext: &e_ProjectSummaryList_member})
+var sProvisionedThroughputExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iProvisionedThroughputExceededException, Members: &mProvisionedThroughputExceededException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eProvisionedThroughputExceededException})
+var sProvisionedThroughputExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProvisionedThroughputExceededException_Message})
+var sProvisionedThroughputExceededException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eProvisionedThroughputExceededException_Code})
+var s_Queries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Queries, Members: &m_Queries, Type: smithy.ShapeTypeList, Ext: &e_Queries})
+var s_Queries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iQuery, Members: &mQuery, Type: smithy.ShapeTypeStructure, Ext: &e_Queries_member})
+var sQueriesConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQueriesConfig, Members: &mQueriesConfig, Type: smithy.ShapeTypeStructure, Ext: &eQueriesConfig})
+var sQueriesConfig_Queries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Queries", ID: &i_Queries, Members: &m_Queries, Type: smithy.ShapeTypeList, Ext: &eQueriesConfig_Queries})
+var sQuery = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iQuery, Members: &mQuery, Type: smithy.ShapeTypeStructure, Ext: &eQuery})
+var sQuery_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_QueryInput, Type: smithy.ShapeTypeString, Ext: &eQuery_Text})
+var sQuery_Alias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Alias", ID: &i_QueryInput, Type: smithy.ShapeTypeString, Ext: &eQuery_Alias})
+var sQuery_Pages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pages", ID: &i_QueryPages, Members: &m_QueryPages, Type: smithy.ShapeTypeList, Ext: &eQuery_Pages})
+var s_QueryInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryInput, Type: smithy.ShapeTypeString, Ext: &e_QueryInput})
+var s_QueryPage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryPage, Type: smithy.ShapeTypeString, Ext: &e_QueryPage})
+var s_QueryPages = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QueryPages, Members: &m_QueryPages, Type: smithy.ShapeTypeList, Ext: &e_QueryPages})
+var s_QueryPages_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_QueryPage, Type: smithy.ShapeTypeString, Ext: &e_QueryPages_member})
+var sRelationship = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRelationship, Members: &mRelationship, Type: smithy.ShapeTypeStructure, Ext: &eRelationship})
+var sRelationship_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iRelationshipType, Members: &mRelationshipType, Type: smithy.ShapeTypeEnum, Ext: &eRelationship_Type})
+var sRelationship_Ids = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ids", ID: &i_IdList, Members: &m_IdList, Type: smithy.ShapeTypeList, Ext: &eRelationship_Ids})
+var s_RelationshipList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RelationshipList, Members: &m_RelationshipList, Type: smithy.ShapeTypeList, Ext: &e_RelationshipList})
+var s_RelationshipList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRelationship, Members: &mRelationship, Type: smithy.ShapeTypeStructure, Ext: &e_RelationshipList_member})
+var sRelationshipType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRelationshipType, Members: &mRelationshipType, Type: smithy.ShapeTypeEnum, Ext: &eRelationshipType})
+var sRelationshipType_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRelationshipType_VALUE})
+var sRelationshipType_CHILD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHILD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRelationshipType_CHILD})
+var sRelationshipType_COMPLEX_FEATURES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLEX_FEATURES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRelationshipType_COMPLEX_FEATURES})
+var sRelationshipType_MERGED_CELL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MERGED_CELL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRelationshipType_MERGED_CELL})
+var sRelationshipType_TITLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TITLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRelationshipType_TITLE})
+var sRelationshipType_ANSWER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANSWER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRelationshipType_ANSWER})
+var sRelationshipType_TABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRelationshipType_TABLE})
+var sRelationshipType_TABLE_TITLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TABLE_TITLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRelationshipType_TABLE_TITLE})
+var sRelationshipType_TABLE_FOOTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TABLE_FOOTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRelationshipType_TABLE_FOOTER})
+var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
+var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
+var sResourceNotFoundException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Code})
+var sResourceOwner = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceOwner, Members: &mResourceOwner, Type: smithy.ShapeTypeEnum, Ext: &eResourceOwner})
+var sResourceOwner_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceOwner_ACCOUNT})
+var sResourceOwner_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceOwner_SERVICE})
+var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
+var s_S3Bucket = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &e_S3Bucket})
+var sS3Object = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iS3Object, Members: &mS3Object, Type: smithy.ShapeTypeStructure, Ext: &eS3Object})
+var sS3Object_Bucket = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Bucket", ID: &i_S3Bucket, Type: smithy.ShapeTypeString, Ext: &eS3Object_Bucket})
+var sS3Object_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_S3ObjectName, Type: smithy.ShapeTypeString, Ext: &eS3Object_Name})
+var sS3Object_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_S3ObjectVersion, Type: smithy.ShapeTypeString, Ext: &eS3Object_Version})
+var s_S3ObjectName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3ObjectName, Type: smithy.ShapeTypeString, Ext: &e_S3ObjectName})
+var s_S3ObjectVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3ObjectVersion, Type: smithy.ShapeTypeString, Ext: &e_S3ObjectVersion})
+var s_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &e_S3Uri})
+var sSelectionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSelectionStatus, Members: &mSelectionStatus, Type: smithy.ShapeTypeEnum, Ext: &eSelectionStatus})
+var sSelectionStatus_SELECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SELECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSelectionStatus_SELECTED})
+var sSelectionStatus_NOT_SELECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_SELECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSelectionStatus_NOT_SELECTED})
+var sSensitiveDataConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSensitiveDataConfiguration, Members: &mSensitiveDataConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSensitiveDataConfiguration})
+var sSensitiveDataConfiguration_DetectionMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetectionMode", ID: &iSensitiveDataDetectionMode, Members: &mSensitiveDataDetectionMode, Type: smithy.ShapeTypeEnum, Ext: &eSensitiveDataConfiguration_DetectionMode})
+var sSensitiveDataConfiguration_PiiEntitiesConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PiiEntitiesConfiguration", ID: &iPIIEntitiesConfiguration, Members: &mPIIEntitiesConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSensitiveDataConfiguration_PiiEntitiesConfiguration})
+var sSensitiveDataDetectionMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSensitiveDataDetectionMode, Members: &mSensitiveDataDetectionMode, Type: smithy.ShapeTypeEnum, Ext: &eSensitiveDataDetectionMode})
+var sSensitiveDataDetectionMode_DETECTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DETECTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSensitiveDataDetectionMode_DETECTION})
+var sSensitiveDataDetectionMode_DETECTION_AND_REDACTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DETECTION_AND_REDACTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSensitiveDataDetectionMode_DETECTION_AND_REDACTION})
+var sSensitiveDataDetectionMode_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSensitiveDataDetectionMode_DISABLED})
+var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
+var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
+var sServiceQuotaExceededException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Code})
+var sSignatureDetection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSignatureDetection, Members: &mSignatureDetection, Type: smithy.ShapeTypeStructure, Ext: &eSignatureDetection})
+var sSignatureDetection_Confidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Confidence", ID: &i_Percent, Type: smithy.ShapeTypeFloat, Ext: &eSignatureDetection_Confidence})
+var sSignatureDetection_Geometry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Geometry", ID: &iGeometry, Members: &mGeometry, Type: smithy.ShapeTypeStructure, Ext: &eSignatureDetection_Geometry})
+var s_SignatureDetectionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SignatureDetectionList, Members: &m_SignatureDetectionList, Type: smithy.ShapeTypeList, Ext: &e_SignatureDetectionList})
+var s_SignatureDetectionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSignatureDetection, Members: &mSignatureDetection, Type: smithy.ShapeTypeStructure, Ext: &e_SignatureDetectionList_member})
+var s_SNSTopicArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SNSTopicArn, Type: smithy.ShapeTypeString, Ext: &e_SNSTopicArn})
+var sSplitDocument = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSplitDocument, Members: &mSplitDocument, Type: smithy.ShapeTypeStructure, Ext: &eSplitDocument})
+var sSplitDocument_Index = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Index", ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &eSplitDocument_Index})
+var sSplitDocument_Pages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pages", ID: &i_PageList, Members: &m_PageList, Type: smithy.ShapeTypeList, Ext: &eSplitDocument_Pages})
+var s_SplitDocumentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SplitDocumentList, Members: &m_SplitDocumentList, Type: smithy.ShapeTypeList, Ext: &e_SplitDocumentList})
+var s_SplitDocumentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSplitDocument, Members: &mSplitDocument, Type: smithy.ShapeTypeStructure, Ext: &e_SplitDocumentList_member})
+var sSplitterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSplitterConfiguration, Members: &mSplitterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSplitterConfiguration})
+var sSplitterConfiguration_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iState, Members: &mState, Type: smithy.ShapeTypeEnum, Ext: &eSplitterConfiguration_State})
+var sState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iState, Members: &mState, Type: smithy.ShapeTypeEnum, Ext: &eState})
+var sState_ENABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eState_ENABLED})
+var sState_DISABLED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISABLED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eState_DISABLED})
+var s_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StatusMessage, Type: smithy.ShapeTypeString, Ext: &e_StatusMessage})
+var s_String = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_String})
+var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
+var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
+var sSummarizationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSummarizationConfiguration, Members: &mSummarizationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSummarizationConfiguration})
+var sSummarizationConfiguration_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iState, Members: &mState, Type: smithy.ShapeTypeEnum, Ext: &eSummarizationConfiguration_State})
+var s_SynthesizedJsonHumanLoopActivationConditionsEvaluationResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SynthesizedJsonHumanLoopActivationConditionsEvaluationResults, Traits: &t4, Type: smithy.ShapeTypeString, Ext: &e_SynthesizedJsonHumanLoopActivationConditionsEvaluationResults})
+var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
+var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
+var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
+var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
+var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
+var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
+var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
+var sTextType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextType, Members: &mTextType, Type: smithy.ShapeTypeEnum, Ext: &eTextType})
+var sTextType_HANDWRITING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HANDWRITING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTextType_HANDWRITING})
+var sTextType_PRINTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRINTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTextType_PRINTED})
+var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
+var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
+var sThrottlingException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Code})
+var s_UInteger = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &e_UInteger})
+var s_UndetectedDocumentTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UndetectedDocumentTypeList, Members: &m_UndetectedDocumentTypeList, Type: smithy.ShapeTypeList, Ext: &e_UndetectedDocumentTypeList})
+var s_UndetectedDocumentTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NonEmptyString, Type: smithy.ShapeTypeString, Ext: &e_UndetectedDocumentTypeList_member})
+var sUndetectedSignature = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUndetectedSignature, Members: &mUndetectedSignature, Type: smithy.ShapeTypeStructure, Ext: &eUndetectedSignature})
+var sUndetectedSignature_Page = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Page", ID: &i_UInteger, Type: smithy.ShapeTypeInteger, Ext: &eUndetectedSignature_Page})
+var s_UndetectedSignatureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UndetectedSignatureList, Members: &m_UndetectedSignatureList, Type: smithy.ShapeTypeList, Ext: &e_UndetectedSignatureList})
+var s_UndetectedSignatureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUndetectedSignature, Members: &mUndetectedSignature, Type: smithy.ShapeTypeStructure, Ext: &e_UndetectedSignatureList_member})
+var sUnsupportedDocumentException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnsupportedDocumentException, Members: &mUnsupportedDocumentException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eUnsupportedDocumentException})
+var sUnsupportedDocumentException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUnsupportedDocumentException_Message})
+var sUnsupportedDocumentException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eUnsupportedDocumentException_Code})
+var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
+var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
+var sValidationException_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eValidationException_Code})
+var sValueType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValueType, Members: &mValueType, Type: smithy.ShapeTypeEnum, Ext: &eValueType})
+var sValueType_DATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValueType_DATE})
+var sWarning = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iWarning, Members: &mWarning, Type: smithy.ShapeTypeStructure, Ext: &eWarning})
+var sWarning_ErrorCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorCode", ID: &i_ErrorCode, Type: smithy.ShapeTypeString, Ext: &eWarning_ErrorCode})
+var sWarning_Pages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pages", ID: &i_Pages, Members: &m_Pages, Type: smithy.ShapeTypeList, Ext: &eWarning_Pages})
+var s_Warnings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Warnings, Members: &m_Warnings, Type: smithy.ShapeTypeList, Ext: &e_Warnings})
+var s_Warnings_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iWarning, Members: &mWarning, Type: smithy.ShapeTypeStructure, Ext: &e_Warnings_member})
+var sAnalyzeDocumentRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyzeDocumentRequest, Members: &mAnalyzeDocumentRequest, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeDocumentRequest})
+var sAnalyzeDocumentRequest_Document = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Document", ID: &iDocument, Members: &mDocument, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeDocumentRequest_Document})
+var sAnalyzeDocumentRequest_FeatureTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FeatureTypes", ID: &i_FeatureTypes, Members: &m_FeatureTypes, Type: smithy.ShapeTypeList, Ext: &eAnalyzeDocumentRequest_FeatureTypes})
+var sAnalyzeDocumentRequest_HumanLoopConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopConfig", ID: &iHumanLoopConfig, Members: &mHumanLoopConfig, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeDocumentRequest_HumanLoopConfig})
+var sAnalyzeDocumentRequest_QueriesConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueriesConfig", ID: &iQueriesConfig, Members: &mQueriesConfig, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeDocumentRequest_QueriesConfig})
+var sAnalyzeDocumentRequest_AdaptersConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdaptersConfig", ID: &iAdaptersConfig, Members: &mAdaptersConfig, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeDocumentRequest_AdaptersConfig})
+var sAnalyzeDocumentResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyzeDocumentResponse, Members: &mAnalyzeDocumentResponse, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeDocumentResponse})
+var sAnalyzeDocumentResponse_DocumentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentMetadata", ID: &iDocumentMetadata, Members: &mDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeDocumentResponse_DocumentMetadata})
+var sAnalyzeDocumentResponse_Blocks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blocks", ID: &i_BlockList, Members: &m_BlockList, Type: smithy.ShapeTypeList, Ext: &eAnalyzeDocumentResponse_Blocks})
+var sAnalyzeDocumentResponse_HumanLoopActivationOutput = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HumanLoopActivationOutput", ID: &iHumanLoopActivationOutput, Members: &mHumanLoopActivationOutput, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeDocumentResponse_HumanLoopActivationOutput})
+var sAnalyzeDocumentResponse_AnalyzeDocumentModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalyzeDocumentModelVersion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAnalyzeDocumentResponse_AnalyzeDocumentModelVersion})
+var sAnalyzeExpenseRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyzeExpenseRequest, Members: &mAnalyzeExpenseRequest, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeExpenseRequest})
+var sAnalyzeExpenseRequest_Document = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Document", ID: &iDocument, Members: &mDocument, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeExpenseRequest_Document})
+var sAnalyzeExpenseResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyzeExpenseResponse, Members: &mAnalyzeExpenseResponse, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeExpenseResponse})
+var sAnalyzeExpenseResponse_DocumentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentMetadata", ID: &iDocumentMetadata, Members: &mDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeExpenseResponse_DocumentMetadata})
+var sAnalyzeExpenseResponse_ExpenseDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpenseDocuments", ID: &i_ExpenseDocumentList, Members: &m_ExpenseDocumentList, Type: smithy.ShapeTypeList, Ext: &eAnalyzeExpenseResponse_ExpenseDocuments})
+var sAnalyzeIDRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyzeIDRequest, Members: &mAnalyzeIDRequest, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeIDRequest})
+var sAnalyzeIDRequest_DocumentPages = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentPages", ID: &i_DocumentPages, Members: &m_DocumentPages, Type: smithy.ShapeTypeList, Ext: &eAnalyzeIDRequest_DocumentPages})
+var sAnalyzeIDResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAnalyzeIDResponse, Members: &mAnalyzeIDResponse, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeIDResponse})
+var sAnalyzeIDResponse_IdentityDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IdentityDocuments", ID: &i_IdentityDocumentList, Members: &m_IdentityDocumentList, Type: smithy.ShapeTypeList, Ext: &eAnalyzeIDResponse_IdentityDocuments})
+var sAnalyzeIDResponse_DocumentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentMetadata", ID: &iDocumentMetadata, Members: &mDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eAnalyzeIDResponse_DocumentMetadata})
+var sAnalyzeIDResponse_AnalyzeIDModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalyzeIDModelVersion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eAnalyzeIDResponse_AnalyzeIDModelVersion})
+var sCreateAdapterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAdapterRequest, Members: &mCreateAdapterRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAdapterRequest})
+var sCreateAdapterRequest_AdapterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterName", ID: &i_AdapterName, Type: smithy.ShapeTypeString, Ext: &eCreateAdapterRequest_AdapterName})
+var sCreateAdapterRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eCreateAdapterRequest_ClientRequestToken})
+var sCreateAdapterRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_AdapterDescription, Type: smithy.ShapeTypeString, Ext: &eCreateAdapterRequest_Description})
+var sCreateAdapterRequest_FeatureTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FeatureTypes", ID: &i_FeatureTypes, Members: &m_FeatureTypes, Type: smithy.ShapeTypeList, Ext: &eCreateAdapterRequest_FeatureTypes})
+var sCreateAdapterRequest_AutoUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoUpdate", ID: &iAutoUpdate, Members: &mAutoUpdate, Type: smithy.ShapeTypeEnum, Ext: &eCreateAdapterRequest_AutoUpdate})
+var sCreateAdapterRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateAdapterRequest_Tags})
+var sCreateAdapterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAdapterResponse, Members: &mCreateAdapterResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAdapterResponse})
+var sCreateAdapterResponse_AdapterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterId", ID: &i_AdapterId, Type: smithy.ShapeTypeString, Ext: &eCreateAdapterResponse_AdapterId})
+var sCreateAdapterVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAdapterVersionRequest, Members: &mCreateAdapterVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAdapterVersionRequest})
+var sCreateAdapterVersionRequest_AdapterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterId", ID: &i_AdapterId, Type: smithy.ShapeTypeString, Ext: &eCreateAdapterVersionRequest_AdapterId})
+var sCreateAdapterVersionRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eCreateAdapterVersionRequest_ClientRequestToken})
+var sCreateAdapterVersionRequest_DatasetConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetConfig", ID: &iAdapterVersionDatasetConfig, Members: &mAdapterVersionDatasetConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateAdapterVersionRequest_DatasetConfig})
+var sCreateAdapterVersionRequest_KMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKeyId", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eCreateAdapterVersionRequest_KMSKeyId})
+var sCreateAdapterVersionRequest_OutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputConfig", ID: &iOutputConfig, Members: &mOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &eCreateAdapterVersionRequest_OutputConfig})
+var sCreateAdapterVersionRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateAdapterVersionRequest_Tags})
+var sCreateAdapterVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAdapterVersionResponse, Members: &mCreateAdapterVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAdapterVersionResponse})
+var sCreateAdapterVersionResponse_AdapterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterId", ID: &i_AdapterId, Type: smithy.ShapeTypeString, Ext: &eCreateAdapterVersionResponse_AdapterId})
+var sCreateAdapterVersionResponse_AdapterVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterVersion", ID: &i_AdapterVersion, Type: smithy.ShapeTypeString, Ext: &eCreateAdapterVersionResponse_AdapterVersion})
+var sCreateBlueprintRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBlueprintRequest, Members: &mCreateBlueprintRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateBlueprintRequest})
+var sCreateBlueprintRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eCreateBlueprintRequest_ClientRequestToken})
+var sCreateBlueprintRequest_BlueprintName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintName", ID: &i_BlueprintName, Type: smithy.ShapeTypeString, Ext: &eCreateBlueprintRequest_BlueprintName})
+var sCreateBlueprintRequest_Schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schema", ID: &i_BlueprintSchema, Type: smithy.ShapeTypeString, Ext: &eCreateBlueprintRequest_Schema})
+var sCreateBlueprintRequest_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateBlueprintRequest_EncryptionConfiguration})
+var sCreateBlueprintRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateBlueprintRequest_Tags})
+var sCreateBlueprintResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBlueprintResponse, Members: &mCreateBlueprintResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateBlueprintResponse})
+var sCreateBlueprintResponse_BlueprintArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintArn", ID: &i_BlueprintArn, Type: smithy.ShapeTypeString, Ext: &eCreateBlueprintResponse_BlueprintArn})
+var sCreateBlueprintVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBlueprintVersionRequest, Members: &mCreateBlueprintVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateBlueprintVersionRequest})
+var sCreateBlueprintVersionRequest_BlueprintArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintArn", ID: &i_BlueprintArn, Type: smithy.ShapeTypeString, Ext: &eCreateBlueprintVersionRequest_BlueprintArn})
+var sCreateBlueprintVersionRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eCreateBlueprintVersionRequest_ClientRequestToken})
+var sCreateBlueprintVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBlueprintVersionResponse, Members: &mCreateBlueprintVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateBlueprintVersionResponse})
+var sCreateBlueprintVersionResponse_BlueprintArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintArn", ID: &i_BlueprintArn, Type: smithy.ShapeTypeString, Ext: &eCreateBlueprintVersionResponse_BlueprintArn})
+var sCreateBlueprintVersionResponse_BlueprintVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintVersion", ID: &i_BlueprintVersion, Type: smithy.ShapeTypeString, Ext: &eCreateBlueprintVersionResponse_BlueprintVersion})
+var sCreateProjectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProjectRequest, Members: &mCreateProjectRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectRequest})
+var sCreateProjectRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eCreateProjectRequest_ClientRequestToken})
+var sCreateProjectRequest_ProjectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectName", ID: &i_ProjectName, Type: smithy.ShapeTypeString, Ext: &eCreateProjectRequest_ProjectName})
+var sCreateProjectRequest_ProjectDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectDescription", ID: &i_ProjectDescription, Type: smithy.ShapeTypeString, Ext: &eCreateProjectRequest_ProjectDescription})
+var sCreateProjectRequest_ExtractionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtractionConfiguration", ID: &iExtractionConfiguration, Members: &mExtractionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectRequest_ExtractionConfiguration})
+var sCreateProjectRequest_GenerativeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerativeConfiguration", ID: &iGenerativeConfiguration, Members: &mGenerativeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectRequest_GenerativeConfiguration})
+var sCreateProjectRequest_CustomConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomConfiguration", ID: &iCustomConfiguration, Members: &mCustomConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectRequest_CustomConfiguration})
+var sCreateProjectRequest_SplitterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SplitterConfiguration", ID: &iSplitterConfiguration, Members: &mSplitterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectRequest_SplitterConfiguration})
+var sCreateProjectRequest_SensitiveDataConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SensitiveDataConfiguration", ID: &iSensitiveDataConfiguration, Members: &mSensitiveDataConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectRequest_SensitiveDataConfiguration})
+var sCreateProjectRequest_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectRequest_EncryptionConfiguration})
+var sCreateProjectRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateProjectRequest_Tags})
+var sCreateProjectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateProjectResponse, Members: &mCreateProjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateProjectResponse})
+var sCreateProjectResponse_ProjectArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectArn", ID: &i_ProjectArn, Type: smithy.ShapeTypeString, Ext: &eCreateProjectResponse_ProjectArn})
+var sCreateProjectResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iProjectStatus, Members: &mProjectStatus, Type: smithy.ShapeTypeEnum, Ext: &eCreateProjectResponse_Status})
+var sDeleteAdapterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAdapterRequest, Members: &mDeleteAdapterRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAdapterRequest})
+var sDeleteAdapterRequest_AdapterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterId", ID: &i_AdapterId, Type: smithy.ShapeTypeString, Ext: &eDeleteAdapterRequest_AdapterId})
+var sDeleteAdapterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAdapterResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAdapterResponse})
+var sDeleteAdapterVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAdapterVersionRequest, Members: &mDeleteAdapterVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAdapterVersionRequest})
+var sDeleteAdapterVersionRequest_AdapterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterId", ID: &i_AdapterId, Type: smithy.ShapeTypeString, Ext: &eDeleteAdapterVersionRequest_AdapterId})
+var sDeleteAdapterVersionRequest_AdapterVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterVersion", ID: &i_AdapterVersion, Type: smithy.ShapeTypeString, Ext: &eDeleteAdapterVersionRequest_AdapterVersion})
+var sDeleteAdapterVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAdapterVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAdapterVersionResponse})
+var sDeleteBlueprintRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBlueprintRequest, Members: &mDeleteBlueprintRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBlueprintRequest})
+var sDeleteBlueprintRequest_BlueprintArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintArn", ID: &i_BlueprintArn, Type: smithy.ShapeTypeString, Ext: &eDeleteBlueprintRequest_BlueprintArn})
+var sDeleteBlueprintRequest_BlueprintVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintVersion", ID: &i_BlueprintVersion, Type: smithy.ShapeTypeString, Ext: &eDeleteBlueprintRequest_BlueprintVersion})
+var sDeleteBlueprintResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteBlueprintResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteBlueprintResponse})
+var sDeleteProjectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProjectRequest, Members: &mDeleteProjectRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProjectRequest})
+var sDeleteProjectRequest_ProjectArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectArn", ID: &i_ProjectArn, Type: smithy.ShapeTypeString, Ext: &eDeleteProjectRequest_ProjectArn})
+var sDeleteProjectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteProjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteProjectResponse})
+var sDetectDocumentTextRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetectDocumentTextRequest, Members: &mDetectDocumentTextRequest, Type: smithy.ShapeTypeStructure, Ext: &eDetectDocumentTextRequest})
+var sDetectDocumentTextRequest_Document = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Document", ID: &iDocument, Members: &mDocument, Type: smithy.ShapeTypeStructure, Ext: &eDetectDocumentTextRequest_Document})
+var sDetectDocumentTextResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDetectDocumentTextResponse, Members: &mDetectDocumentTextResponse, Type: smithy.ShapeTypeStructure, Ext: &eDetectDocumentTextResponse})
+var sDetectDocumentTextResponse_DocumentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentMetadata", ID: &iDocumentMetadata, Members: &mDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eDetectDocumentTextResponse_DocumentMetadata})
+var sDetectDocumentTextResponse_Blocks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blocks", ID: &i_BlockList, Members: &m_BlockList, Type: smithy.ShapeTypeList, Ext: &eDetectDocumentTextResponse_Blocks})
+var sDetectDocumentTextResponse_DetectDocumentTextModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetectDocumentTextModelVersion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eDetectDocumentTextResponse_DetectDocumentTextModelVersion})
+var sGetAdapterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAdapterRequest, Members: &mGetAdapterRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAdapterRequest})
+var sGetAdapterRequest_AdapterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterId", ID: &i_AdapterId, Type: smithy.ShapeTypeString, Ext: &eGetAdapterRequest_AdapterId})
+var sGetAdapterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAdapterResponse, Members: &mGetAdapterResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAdapterResponse})
+var sGetAdapterResponse_AdapterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterId", ID: &i_AdapterId, Type: smithy.ShapeTypeString, Ext: &eGetAdapterResponse_AdapterId})
+var sGetAdapterResponse_AdapterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterName", ID: &i_AdapterName, Type: smithy.ShapeTypeString, Ext: &eGetAdapterResponse_AdapterName})
+var sGetAdapterResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAdapterResponse_CreationTime})
+var sGetAdapterResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_AdapterDescription, Type: smithy.ShapeTypeString, Ext: &eGetAdapterResponse_Description})
+var sGetAdapterResponse_FeatureTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FeatureTypes", ID: &i_FeatureTypes, Members: &m_FeatureTypes, Type: smithy.ShapeTypeList, Ext: &eGetAdapterResponse_FeatureTypes})
+var sGetAdapterResponse_AutoUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoUpdate", ID: &iAutoUpdate, Members: &mAutoUpdate, Type: smithy.ShapeTypeEnum, Ext: &eGetAdapterResponse_AutoUpdate})
+var sGetAdapterResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetAdapterResponse_Tags})
+var sGetAdapterVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAdapterVersionRequest, Members: &mGetAdapterVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAdapterVersionRequest})
+var sGetAdapterVersionRequest_AdapterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterId", ID: &i_AdapterId, Type: smithy.ShapeTypeString, Ext: &eGetAdapterVersionRequest_AdapterId})
+var sGetAdapterVersionRequest_AdapterVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterVersion", ID: &i_AdapterVersion, Type: smithy.ShapeTypeString, Ext: &eGetAdapterVersionRequest_AdapterVersion})
+var sGetAdapterVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAdapterVersionResponse, Members: &mGetAdapterVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAdapterVersionResponse})
+var sGetAdapterVersionResponse_AdapterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterId", ID: &i_AdapterId, Type: smithy.ShapeTypeString, Ext: &eGetAdapterVersionResponse_AdapterId})
+var sGetAdapterVersionResponse_AdapterVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterVersion", ID: &i_AdapterVersion, Type: smithy.ShapeTypeString, Ext: &eGetAdapterVersionResponse_AdapterVersion})
+var sGetAdapterVersionResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAdapterVersionResponse_CreationTime})
+var sGetAdapterVersionResponse_FeatureTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FeatureTypes", ID: &i_FeatureTypes, Members: &m_FeatureTypes, Type: smithy.ShapeTypeList, Ext: &eGetAdapterVersionResponse_FeatureTypes})
+var sGetAdapterVersionResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iAdapterVersionStatus, Members: &mAdapterVersionStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetAdapterVersionResponse_Status})
+var sGetAdapterVersionResponse_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_AdapterVersionStatusMessage, Type: smithy.ShapeTypeString, Ext: &eGetAdapterVersionResponse_StatusMessage})
+var sGetAdapterVersionResponse_DatasetConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatasetConfig", ID: &iAdapterVersionDatasetConfig, Members: &mAdapterVersionDatasetConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetAdapterVersionResponse_DatasetConfig})
+var sGetAdapterVersionResponse_KMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKeyId", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eGetAdapterVersionResponse_KMSKeyId})
+var sGetAdapterVersionResponse_OutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputConfig", ID: &iOutputConfig, Members: &mOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &eGetAdapterVersionResponse_OutputConfig})
+var sGetAdapterVersionResponse_EvaluationMetrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EvaluationMetrics", ID: &i_AdapterVersionEvaluationMetrics, Members: &m_AdapterVersionEvaluationMetrics, Type: smithy.ShapeTypeList, Ext: &eGetAdapterVersionResponse_EvaluationMetrics})
+var sGetAdapterVersionResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eGetAdapterVersionResponse_Tags})
+var sGetBlueprintRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBlueprintRequest, Members: &mGetBlueprintRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetBlueprintRequest})
+var sGetBlueprintRequest_BlueprintArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintArn", ID: &i_BlueprintArn, Type: smithy.ShapeTypeString, Ext: &eGetBlueprintRequest_BlueprintArn})
+var sGetBlueprintRequest_BlueprintVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintVersion", ID: &i_BlueprintVersion, Type: smithy.ShapeTypeString, Ext: &eGetBlueprintRequest_BlueprintVersion})
+var sGetBlueprintResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetBlueprintResponse, Members: &mGetBlueprintResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetBlueprintResponse})
+var sGetBlueprintResponse_BlueprintArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintArn", ID: &i_BlueprintArn, Type: smithy.ShapeTypeString, Ext: &eGetBlueprintResponse_BlueprintArn})
+var sGetBlueprintResponse_BlueprintName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintName", ID: &i_BlueprintName, Type: smithy.ShapeTypeString, Ext: &eGetBlueprintResponse_BlueprintName})
+var sGetBlueprintResponse_BlueprintVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintVersion", ID: &i_BlueprintVersion, Type: smithy.ShapeTypeString, Ext: &eGetBlueprintResponse_BlueprintVersion})
+var sGetBlueprintResponse_Schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schema", ID: &i_BlueprintSchema, Type: smithy.ShapeTypeString, Ext: &eGetBlueprintResponse_Schema})
+var sGetBlueprintResponse_KmsKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsKeyId", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eGetBlueprintResponse_KmsKeyId})
+var sGetBlueprintResponse_KmsEncryptionContext = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KmsEncryptionContext", ID: &i_KmsEncryptionContext, Members: &m_KmsEncryptionContext, Type: smithy.ShapeTypeMap, Ext: &eGetBlueprintResponse_KmsEncryptionContext})
+var sGetBlueprintResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBlueprintResponse_CreationTime})
+var sGetBlueprintResponse_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetBlueprintResponse_LastModifiedTime})
+var sGetDocumentAnalysisRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentAnalysisRequest, Members: &mGetDocumentAnalysisRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentAnalysisRequest})
+var sGetDocumentAnalysisRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eGetDocumentAnalysisRequest_JobId})
+var sGetDocumentAnalysisRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetDocumentAnalysisRequest_MaxResults})
+var sGetDocumentAnalysisRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetDocumentAnalysisRequest_NextToken})
+var sGetDocumentAnalysisResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentAnalysisResponse, Members: &mGetDocumentAnalysisResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentAnalysisResponse})
+var sGetDocumentAnalysisResponse_DocumentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentMetadata", ID: &iDocumentMetadata, Members: &mDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentAnalysisResponse_DocumentMetadata})
+var sGetDocumentAnalysisResponse_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetDocumentAnalysisResponse_JobStatus})
+var sGetDocumentAnalysisResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetDocumentAnalysisResponse_NextToken})
+var sGetDocumentAnalysisResponse_Blocks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blocks", ID: &i_BlockList, Members: &m_BlockList, Type: smithy.ShapeTypeList, Ext: &eGetDocumentAnalysisResponse_Blocks})
+var sGetDocumentAnalysisResponse_Warnings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Warnings", ID: &i_Warnings, Members: &m_Warnings, Type: smithy.ShapeTypeList, Ext: &eGetDocumentAnalysisResponse_Warnings})
+var sGetDocumentAnalysisResponse_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_StatusMessage, Type: smithy.ShapeTypeString, Ext: &eGetDocumentAnalysisResponse_StatusMessage})
+var sGetDocumentAnalysisResponse_AnalyzeDocumentModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalyzeDocumentModelVersion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetDocumentAnalysisResponse_AnalyzeDocumentModelVersion})
+var sGetDocumentInsightsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentInsightsRequest, Members: &mGetDocumentInsightsRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentInsightsRequest})
+var sGetDocumentInsightsRequest_JobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobArn", ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &eGetDocumentInsightsRequest_JobArn})
+var sGetDocumentInsightsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentInsightsResponse, Members: &mGetDocumentInsightsResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentInsightsResponse})
+var sGetDocumentInsightsResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetDocumentInsightsResponse_Status})
+var sGetDocumentInsightsResponse_OutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputConfiguration", ID: &iOutputConfiguration, Members: &mOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentInsightsResponse_OutputConfiguration})
+var sGetDocumentInsightsResponse_ErrorType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorType", ID: &i_ErrorType, Type: smithy.ShapeTypeString, Ext: &eGetDocumentInsightsResponse_ErrorType})
+var sGetDocumentInsightsResponse_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ErrorMessage", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eGetDocumentInsightsResponse_ErrorMessage})
+var sGetDocumentTextDetectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentTextDetectionRequest, Members: &mGetDocumentTextDetectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentTextDetectionRequest})
+var sGetDocumentTextDetectionRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eGetDocumentTextDetectionRequest_JobId})
+var sGetDocumentTextDetectionRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetDocumentTextDetectionRequest_MaxResults})
+var sGetDocumentTextDetectionRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetDocumentTextDetectionRequest_NextToken})
+var sGetDocumentTextDetectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetDocumentTextDetectionResponse, Members: &mGetDocumentTextDetectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentTextDetectionResponse})
+var sGetDocumentTextDetectionResponse_DocumentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentMetadata", ID: &iDocumentMetadata, Members: &mDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetDocumentTextDetectionResponse_DocumentMetadata})
+var sGetDocumentTextDetectionResponse_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetDocumentTextDetectionResponse_JobStatus})
+var sGetDocumentTextDetectionResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetDocumentTextDetectionResponse_NextToken})
+var sGetDocumentTextDetectionResponse_Blocks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blocks", ID: &i_BlockList, Members: &m_BlockList, Type: smithy.ShapeTypeList, Ext: &eGetDocumentTextDetectionResponse_Blocks})
+var sGetDocumentTextDetectionResponse_Warnings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Warnings", ID: &i_Warnings, Members: &m_Warnings, Type: smithy.ShapeTypeList, Ext: &eGetDocumentTextDetectionResponse_Warnings})
+var sGetDocumentTextDetectionResponse_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_StatusMessage, Type: smithy.ShapeTypeString, Ext: &eGetDocumentTextDetectionResponse_StatusMessage})
+var sGetDocumentTextDetectionResponse_DetectDocumentTextModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DetectDocumentTextModelVersion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetDocumentTextDetectionResponse_DetectDocumentTextModelVersion})
+var sGetExpenseAnalysisRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetExpenseAnalysisRequest, Members: &mGetExpenseAnalysisRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetExpenseAnalysisRequest})
+var sGetExpenseAnalysisRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eGetExpenseAnalysisRequest_JobId})
+var sGetExpenseAnalysisRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetExpenseAnalysisRequest_MaxResults})
+var sGetExpenseAnalysisRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetExpenseAnalysisRequest_NextToken})
+var sGetExpenseAnalysisResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetExpenseAnalysisResponse, Members: &mGetExpenseAnalysisResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetExpenseAnalysisResponse})
+var sGetExpenseAnalysisResponse_DocumentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentMetadata", ID: &iDocumentMetadata, Members: &mDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetExpenseAnalysisResponse_DocumentMetadata})
+var sGetExpenseAnalysisResponse_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetExpenseAnalysisResponse_JobStatus})
+var sGetExpenseAnalysisResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetExpenseAnalysisResponse_NextToken})
+var sGetExpenseAnalysisResponse_ExpenseDocuments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpenseDocuments", ID: &i_ExpenseDocumentList, Members: &m_ExpenseDocumentList, Type: smithy.ShapeTypeList, Ext: &eGetExpenseAnalysisResponse_ExpenseDocuments})
+var sGetExpenseAnalysisResponse_Warnings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Warnings", ID: &i_Warnings, Members: &m_Warnings, Type: smithy.ShapeTypeList, Ext: &eGetExpenseAnalysisResponse_Warnings})
+var sGetExpenseAnalysisResponse_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_StatusMessage, Type: smithy.ShapeTypeString, Ext: &eGetExpenseAnalysisResponse_StatusMessage})
+var sGetExpenseAnalysisResponse_AnalyzeExpenseModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalyzeExpenseModelVersion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetExpenseAnalysisResponse_AnalyzeExpenseModelVersion})
+var sGetLendingAnalysisRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLendingAnalysisRequest, Members: &mGetLendingAnalysisRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetLendingAnalysisRequest})
+var sGetLendingAnalysisRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eGetLendingAnalysisRequest_JobId})
+var sGetLendingAnalysisRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eGetLendingAnalysisRequest_MaxResults})
+var sGetLendingAnalysisRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetLendingAnalysisRequest_NextToken})
+var sGetLendingAnalysisResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLendingAnalysisResponse, Members: &mGetLendingAnalysisResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetLendingAnalysisResponse})
+var sGetLendingAnalysisResponse_DocumentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentMetadata", ID: &iDocumentMetadata, Members: &mDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetLendingAnalysisResponse_DocumentMetadata})
+var sGetLendingAnalysisResponse_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetLendingAnalysisResponse_JobStatus})
+var sGetLendingAnalysisResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eGetLendingAnalysisResponse_NextToken})
+var sGetLendingAnalysisResponse_Results = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Results", ID: &i_LendingResultList, Members: &m_LendingResultList, Type: smithy.ShapeTypeList, Ext: &eGetLendingAnalysisResponse_Results})
+var sGetLendingAnalysisResponse_Warnings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Warnings", ID: &i_Warnings, Members: &m_Warnings, Type: smithy.ShapeTypeList, Ext: &eGetLendingAnalysisResponse_Warnings})
+var sGetLendingAnalysisResponse_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_StatusMessage, Type: smithy.ShapeTypeString, Ext: &eGetLendingAnalysisResponse_StatusMessage})
+var sGetLendingAnalysisResponse_AnalyzeLendingModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalyzeLendingModelVersion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetLendingAnalysisResponse_AnalyzeLendingModelVersion})
+var sGetLendingAnalysisSummaryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLendingAnalysisSummaryRequest, Members: &mGetLendingAnalysisSummaryRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetLendingAnalysisSummaryRequest})
+var sGetLendingAnalysisSummaryRequest_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eGetLendingAnalysisSummaryRequest_JobId})
+var sGetLendingAnalysisSummaryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetLendingAnalysisSummaryResponse, Members: &mGetLendingAnalysisSummaryResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetLendingAnalysisSummaryResponse})
+var sGetLendingAnalysisSummaryResponse_DocumentMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentMetadata", ID: &iDocumentMetadata, Members: &mDocumentMetadata, Type: smithy.ShapeTypeStructure, Ext: &eGetLendingAnalysisSummaryResponse_DocumentMetadata})
+var sGetLendingAnalysisSummaryResponse_JobStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobStatus", ID: &iJobStatus, Members: &mJobStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetLendingAnalysisSummaryResponse_JobStatus})
+var sGetLendingAnalysisSummaryResponse_Summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Summary", ID: &iLendingSummary, Members: &mLendingSummary, Type: smithy.ShapeTypeStructure, Ext: &eGetLendingAnalysisSummaryResponse_Summary})
+var sGetLendingAnalysisSummaryResponse_Warnings = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Warnings", ID: &i_Warnings, Members: &m_Warnings, Type: smithy.ShapeTypeList, Ext: &eGetLendingAnalysisSummaryResponse_Warnings})
+var sGetLendingAnalysisSummaryResponse_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &i_StatusMessage, Type: smithy.ShapeTypeString, Ext: &eGetLendingAnalysisSummaryResponse_StatusMessage})
+var sGetLendingAnalysisSummaryResponse_AnalyzeLendingModelVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnalyzeLendingModelVersion", ID: &i_String, Type: smithy.ShapeTypeString, Ext: &eGetLendingAnalysisSummaryResponse_AnalyzeLendingModelVersion})
+var sGetProjectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProjectRequest, Members: &mGetProjectRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetProjectRequest})
+var sGetProjectRequest_ProjectArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectArn", ID: &i_ProjectArn, Type: smithy.ShapeTypeString, Ext: &eGetProjectRequest_ProjectArn})
+var sGetProjectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetProjectResponse, Members: &mGetProjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetProjectResponse})
+var sGetProjectResponse_ProjectArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectArn", ID: &i_ProjectArn, Type: smithy.ShapeTypeString, Ext: &eGetProjectResponse_ProjectArn})
+var sGetProjectResponse_ProjectName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectName", ID: &i_ProjectName, Type: smithy.ShapeTypeString, Ext: &eGetProjectResponse_ProjectName})
+var sGetProjectResponse_ProjectDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectDescription", ID: &i_ProjectDescription, Type: smithy.ShapeTypeString, Ext: &eGetProjectResponse_ProjectDescription})
+var sGetProjectResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iProjectStatus, Members: &mProjectStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetProjectResponse_Status})
+var sGetProjectResponse_ExtractionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtractionConfiguration", ID: &iExtractionConfiguration, Members: &mExtractionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetProjectResponse_ExtractionConfiguration})
+var sGetProjectResponse_GenerativeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerativeConfiguration", ID: &iGenerativeConfiguration, Members: &mGenerativeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetProjectResponse_GenerativeConfiguration})
+var sGetProjectResponse_CustomConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomConfiguration", ID: &iCustomConfiguration, Members: &mCustomConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetProjectResponse_CustomConfiguration})
+var sGetProjectResponse_SplitterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SplitterConfiguration", ID: &iSplitterConfiguration, Members: &mSplitterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetProjectResponse_SplitterConfiguration})
+var sGetProjectResponse_SensitiveDataConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SensitiveDataConfiguration", ID: &iSensitiveDataConfiguration, Members: &mSensitiveDataConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetProjectResponse_SensitiveDataConfiguration})
+var sGetProjectResponse_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eGetProjectResponse_EncryptionConfiguration})
+var sGetProjectResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetProjectResponse_CreationTime})
+var sGetProjectResponse_LastModifiedTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModifiedTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eGetProjectResponse_LastModifiedTime})
+var sListAdaptersRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAdaptersRequest, Members: &mListAdaptersRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAdaptersRequest})
+var sListAdaptersRequest_AfterCreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AfterCreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eListAdaptersRequest_AfterCreationTime})
+var sListAdaptersRequest_BeforeCreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BeforeCreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eListAdaptersRequest_BeforeCreationTime})
+var sListAdaptersRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAdaptersRequest_MaxResults})
+var sListAdaptersRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAdaptersRequest_NextToken})
+var sListAdaptersResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAdaptersResponse, Members: &mListAdaptersResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAdaptersResponse})
+var sListAdaptersResponse_Adapters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Adapters", ID: &i_AdapterList, Members: &m_AdapterList, Type: smithy.ShapeTypeList, Ext: &eListAdaptersResponse_Adapters})
+var sListAdaptersResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAdaptersResponse_NextToken})
+var sListAdapterVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAdapterVersionsRequest, Members: &mListAdapterVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAdapterVersionsRequest})
+var sListAdapterVersionsRequest_AdapterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterId", ID: &i_AdapterId, Type: smithy.ShapeTypeString, Ext: &eListAdapterVersionsRequest_AdapterId})
+var sListAdapterVersionsRequest_AfterCreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AfterCreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eListAdapterVersionsRequest_AfterCreationTime})
+var sListAdapterVersionsRequest_BeforeCreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BeforeCreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eListAdapterVersionsRequest_BeforeCreationTime})
+var sListAdapterVersionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListAdapterVersionsRequest_MaxResults})
+var sListAdapterVersionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAdapterVersionsRequest_NextToken})
+var sListAdapterVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAdapterVersionsResponse, Members: &mListAdapterVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAdapterVersionsResponse})
+var sListAdapterVersionsResponse_AdapterVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterVersions", ID: &i_AdapterVersionList, Members: &m_AdapterVersionList, Type: smithy.ShapeTypeList, Ext: &eListAdapterVersionsResponse_AdapterVersions})
+var sListAdapterVersionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_PaginationToken, Type: smithy.ShapeTypeString, Ext: &eListAdapterVersionsResponse_NextToken})
+var sListBlueprintsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBlueprintsRequest, Members: &mListBlueprintsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListBlueprintsRequest})
+var sListBlueprintsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListBlueprintsRequest_MaxResults})
+var sListBlueprintsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_IntelligencePaginationToken, Type: smithy.ShapeTypeString, Ext: &eListBlueprintsRequest_NextToken})
+var sListBlueprintsRequest_BlueprintArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintArn", ID: &i_BlueprintArn, Type: smithy.ShapeTypeString, Ext: &eListBlueprintsRequest_BlueprintArn})
+var sListBlueprintsRequest_ProjectFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectFilter", ID: &iProjectFilter, Members: &mProjectFilter, Type: smithy.ShapeTypeStructure, Ext: &eListBlueprintsRequest_ProjectFilter})
+var sListBlueprintsRequest_ResourceOwner = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceOwner", ID: &iResourceOwner, Members: &mResourceOwner, Type: smithy.ShapeTypeEnum, Ext: &eListBlueprintsRequest_ResourceOwner})
+var sListBlueprintsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListBlueprintsResponse, Members: &mListBlueprintsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListBlueprintsResponse})
+var sListBlueprintsResponse_Blueprints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blueprints", ID: &i_BlueprintSummaryList, Members: &m_BlueprintSummaryList, Type: smithy.ShapeTypeList, Ext: &eListBlueprintsResponse_Blueprints})
+var sListBlueprintsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_IntelligencePaginationToken, Type: smithy.ShapeTypeString, Ext: &eListBlueprintsResponse_NextToken})
+var sListProjectsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProjectsRequest, Members: &mListProjectsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListProjectsRequest})
+var sListProjectsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListProjectsRequest_MaxResults})
+var sListProjectsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_IntelligencePaginationToken, Type: smithy.ShapeTypeString, Ext: &eListProjectsRequest_NextToken})
+var sListProjectsRequest_BlueprintFilter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintFilter", ID: &iBlueprintFilter, Members: &mBlueprintFilter, Type: smithy.ShapeTypeStructure, Ext: &eListProjectsRequest_BlueprintFilter})
+var sListProjectsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListProjectsResponse, Members: &mListProjectsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListProjectsResponse})
+var sListProjectsResponse_Projects = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Projects", ID: &i_ProjectSummaryList, Members: &m_ProjectSummaryList, Type: smithy.ShapeTypeList, Ext: &eListProjectsResponse_Projects})
+var sListProjectsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_IntelligencePaginationToken, Type: smithy.ShapeTypeString, Ext: &eListProjectsResponse_NextToken})
+var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
+var sListTagsForResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceARN})
+var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
+var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_Tags})
+var sStartDocumentAnalysisRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDocumentAnalysisRequest, Members: &mStartDocumentAnalysisRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentAnalysisRequest})
+var sStartDocumentAnalysisRequest_DocumentLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentLocation", ID: &iDocumentLocation, Members: &mDocumentLocation, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentAnalysisRequest_DocumentLocation})
+var sStartDocumentAnalysisRequest_FeatureTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FeatureTypes", ID: &i_FeatureTypes, Members: &m_FeatureTypes, Type: smithy.ShapeTypeList, Ext: &eStartDocumentAnalysisRequest_FeatureTypes})
+var sStartDocumentAnalysisRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eStartDocumentAnalysisRequest_ClientRequestToken})
+var sStartDocumentAnalysisRequest_JobTag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobTag", ID: &i_JobTag, Type: smithy.ShapeTypeString, Ext: &eStartDocumentAnalysisRequest_JobTag})
+var sStartDocumentAnalysisRequest_NotificationChannel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationChannel", ID: &iNotificationChannel, Members: &mNotificationChannel, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentAnalysisRequest_NotificationChannel})
+var sStartDocumentAnalysisRequest_OutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputConfig", ID: &iOutputConfig, Members: &mOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentAnalysisRequest_OutputConfig})
+var sStartDocumentAnalysisRequest_KMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKeyId", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eStartDocumentAnalysisRequest_KMSKeyId})
+var sStartDocumentAnalysisRequest_QueriesConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QueriesConfig", ID: &iQueriesConfig, Members: &mQueriesConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentAnalysisRequest_QueriesConfig})
+var sStartDocumentAnalysisRequest_AdaptersConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdaptersConfig", ID: &iAdaptersConfig, Members: &mAdaptersConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentAnalysisRequest_AdaptersConfig})
+var sStartDocumentAnalysisResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDocumentAnalysisResponse, Members: &mStartDocumentAnalysisResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentAnalysisResponse})
+var sStartDocumentAnalysisResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartDocumentAnalysisResponse_JobId})
+var sStartDocumentInsightsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDocumentInsightsRequest, Members: &mStartDocumentInsightsRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentInsightsRequest})
+var sStartDocumentInsightsRequest_InputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputConfiguration", ID: &iInputConfiguration, Members: &mInputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentInsightsRequest_InputConfiguration})
+var sStartDocumentInsightsRequest_OutputConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputConfiguration", ID: &iOutputConfiguration, Members: &mOutputConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentInsightsRequest_OutputConfiguration})
+var sStartDocumentInsightsRequest_ProjectArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectArn", ID: &i_ProjectArn, Type: smithy.ShapeTypeString, Ext: &eStartDocumentInsightsRequest_ProjectArn})
+var sStartDocumentInsightsRequest_Blueprints = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Blueprints", ID: &i_BlueprintItems, Members: &m_BlueprintItems, Type: smithy.ShapeTypeList, Ext: &eStartDocumentInsightsRequest_Blueprints})
+var sStartDocumentInsightsRequest_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentInsightsRequest_EncryptionConfiguration})
+var sStartDocumentInsightsRequest_NotificationConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationConfiguration", ID: &iNotificationConfiguration, Members: &mNotificationConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentInsightsRequest_NotificationConfiguration})
+var sStartDocumentInsightsRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eStartDocumentInsightsRequest_Tags})
+var sStartDocumentInsightsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDocumentInsightsResponse, Members: &mStartDocumentInsightsResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentInsightsResponse})
+var sStartDocumentInsightsResponse_JobArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobArn", ID: &i_JobArn, Type: smithy.ShapeTypeString, Ext: &eStartDocumentInsightsResponse_JobArn})
+var sStartDocumentTextDetectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDocumentTextDetectionRequest, Members: &mStartDocumentTextDetectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentTextDetectionRequest})
+var sStartDocumentTextDetectionRequest_DocumentLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentLocation", ID: &iDocumentLocation, Members: &mDocumentLocation, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentTextDetectionRequest_DocumentLocation})
+var sStartDocumentTextDetectionRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eStartDocumentTextDetectionRequest_ClientRequestToken})
+var sStartDocumentTextDetectionRequest_JobTag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobTag", ID: &i_JobTag, Type: smithy.ShapeTypeString, Ext: &eStartDocumentTextDetectionRequest_JobTag})
+var sStartDocumentTextDetectionRequest_NotificationChannel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationChannel", ID: &iNotificationChannel, Members: &mNotificationChannel, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentTextDetectionRequest_NotificationChannel})
+var sStartDocumentTextDetectionRequest_OutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputConfig", ID: &iOutputConfig, Members: &mOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentTextDetectionRequest_OutputConfig})
+var sStartDocumentTextDetectionRequest_KMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKeyId", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eStartDocumentTextDetectionRequest_KMSKeyId})
+var sStartDocumentTextDetectionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartDocumentTextDetectionResponse, Members: &mStartDocumentTextDetectionResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartDocumentTextDetectionResponse})
+var sStartDocumentTextDetectionResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartDocumentTextDetectionResponse_JobId})
+var sStartExpenseAnalysisRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartExpenseAnalysisRequest, Members: &mStartExpenseAnalysisRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartExpenseAnalysisRequest})
+var sStartExpenseAnalysisRequest_DocumentLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentLocation", ID: &iDocumentLocation, Members: &mDocumentLocation, Type: smithy.ShapeTypeStructure, Ext: &eStartExpenseAnalysisRequest_DocumentLocation})
+var sStartExpenseAnalysisRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eStartExpenseAnalysisRequest_ClientRequestToken})
+var sStartExpenseAnalysisRequest_JobTag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobTag", ID: &i_JobTag, Type: smithy.ShapeTypeString, Ext: &eStartExpenseAnalysisRequest_JobTag})
+var sStartExpenseAnalysisRequest_NotificationChannel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationChannel", ID: &iNotificationChannel, Members: &mNotificationChannel, Type: smithy.ShapeTypeStructure, Ext: &eStartExpenseAnalysisRequest_NotificationChannel})
+var sStartExpenseAnalysisRequest_OutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputConfig", ID: &iOutputConfig, Members: &mOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartExpenseAnalysisRequest_OutputConfig})
+var sStartExpenseAnalysisRequest_KMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKeyId", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eStartExpenseAnalysisRequest_KMSKeyId})
+var sStartExpenseAnalysisResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartExpenseAnalysisResponse, Members: &mStartExpenseAnalysisResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartExpenseAnalysisResponse})
+var sStartExpenseAnalysisResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartExpenseAnalysisResponse_JobId})
+var sStartLendingAnalysisRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartLendingAnalysisRequest, Members: &mStartLendingAnalysisRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartLendingAnalysisRequest})
+var sStartLendingAnalysisRequest_DocumentLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DocumentLocation", ID: &iDocumentLocation, Members: &mDocumentLocation, Type: smithy.ShapeTypeStructure, Ext: &eStartLendingAnalysisRequest_DocumentLocation})
+var sStartLendingAnalysisRequest_ClientRequestToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientRequestToken", ID: &i_ClientRequestToken, Type: smithy.ShapeTypeString, Ext: &eStartLendingAnalysisRequest_ClientRequestToken})
+var sStartLendingAnalysisRequest_JobTag = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobTag", ID: &i_JobTag, Type: smithy.ShapeTypeString, Ext: &eStartLendingAnalysisRequest_JobTag})
+var sStartLendingAnalysisRequest_NotificationChannel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NotificationChannel", ID: &iNotificationChannel, Members: &mNotificationChannel, Type: smithy.ShapeTypeStructure, Ext: &eStartLendingAnalysisRequest_NotificationChannel})
+var sStartLendingAnalysisRequest_OutputConfig = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputConfig", ID: &iOutputConfig, Members: &mOutputConfig, Type: smithy.ShapeTypeStructure, Ext: &eStartLendingAnalysisRequest_OutputConfig})
+var sStartLendingAnalysisRequest_KMSKeyId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KMSKeyId", ID: &i_KMSKeyId, Type: smithy.ShapeTypeString, Ext: &eStartLendingAnalysisRequest_KMSKeyId})
+var sStartLendingAnalysisResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartLendingAnalysisResponse, Members: &mStartLendingAnalysisResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartLendingAnalysisResponse})
+var sStartLendingAnalysisResponse_JobId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JobId", ID: &i_JobId, Type: smithy.ShapeTypeString, Ext: &eStartLendingAnalysisResponse_JobId})
+var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
+var sTagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceARN})
+var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_Tags})
+var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
+var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
+var sUntagResourceRequest_ResourceARN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceARN", ID: &i_AmazonResourceName, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceARN})
+var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
+var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
+var sUpdateAdapterRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAdapterRequest, Members: &mUpdateAdapterRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAdapterRequest})
+var sUpdateAdapterRequest_AdapterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterId", ID: &i_AdapterId, Type: smithy.ShapeTypeString, Ext: &eUpdateAdapterRequest_AdapterId})
+var sUpdateAdapterRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_AdapterDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateAdapterRequest_Description})
+var sUpdateAdapterRequest_AdapterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterName", ID: &i_AdapterName, Type: smithy.ShapeTypeString, Ext: &eUpdateAdapterRequest_AdapterName})
+var sUpdateAdapterRequest_AutoUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoUpdate", ID: &iAutoUpdate, Members: &mAutoUpdate, Type: smithy.ShapeTypeEnum, Ext: &eUpdateAdapterRequest_AutoUpdate})
+var sUpdateAdapterResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAdapterResponse, Members: &mUpdateAdapterResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAdapterResponse})
+var sUpdateAdapterResponse_AdapterId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterId", ID: &i_AdapterId, Type: smithy.ShapeTypeString, Ext: &eUpdateAdapterResponse_AdapterId})
+var sUpdateAdapterResponse_AdapterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AdapterName", ID: &i_AdapterName, Type: smithy.ShapeTypeString, Ext: &eUpdateAdapterResponse_AdapterName})
+var sUpdateAdapterResponse_CreationTime = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreationTime", ID: &i_DateTime, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateAdapterResponse_CreationTime})
+var sUpdateAdapterResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_AdapterDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateAdapterResponse_Description})
+var sUpdateAdapterResponse_FeatureTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FeatureTypes", ID: &i_FeatureTypes, Members: &m_FeatureTypes, Type: smithy.ShapeTypeList, Ext: &eUpdateAdapterResponse_FeatureTypes})
+var sUpdateAdapterResponse_AutoUpdate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoUpdate", ID: &iAutoUpdate, Members: &mAutoUpdate, Type: smithy.ShapeTypeEnum, Ext: &eUpdateAdapterResponse_AutoUpdate})
+var sUpdateBlueprintRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBlueprintRequest, Members: &mUpdateBlueprintRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBlueprintRequest})
+var sUpdateBlueprintRequest_BlueprintArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintArn", ID: &i_BlueprintArn, Type: smithy.ShapeTypeString, Ext: &eUpdateBlueprintRequest_BlueprintArn})
+var sUpdateBlueprintRequest_Schema = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Schema", ID: &i_BlueprintSchema, Type: smithy.ShapeTypeString, Ext: &eUpdateBlueprintRequest_Schema})
+var sUpdateBlueprintRequest_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBlueprintRequest_EncryptionConfiguration})
+var sUpdateBlueprintResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateBlueprintResponse, Members: &mUpdateBlueprintResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateBlueprintResponse})
+var sUpdateBlueprintResponse_BlueprintArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BlueprintArn", ID: &i_BlueprintArn, Type: smithy.ShapeTypeString, Ext: &eUpdateBlueprintResponse_BlueprintArn})
+var sUpdateProjectRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProjectRequest, Members: &mUpdateProjectRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectRequest})
+var sUpdateProjectRequest_ProjectArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectArn", ID: &i_ProjectArn, Type: smithy.ShapeTypeString, Ext: &eUpdateProjectRequest_ProjectArn})
+var sUpdateProjectRequest_ProjectDescription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectDescription", ID: &i_ProjectDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateProjectRequest_ProjectDescription})
+var sUpdateProjectRequest_ExtractionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExtractionConfiguration", ID: &iExtractionConfiguration, Members: &mExtractionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectRequest_ExtractionConfiguration})
+var sUpdateProjectRequest_GenerativeConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GenerativeConfiguration", ID: &iGenerativeConfiguration, Members: &mGenerativeConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectRequest_GenerativeConfiguration})
+var sUpdateProjectRequest_CustomConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomConfiguration", ID: &iCustomConfiguration, Members: &mCustomConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectRequest_CustomConfiguration})
+var sUpdateProjectRequest_SplitterConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SplitterConfiguration", ID: &iSplitterConfiguration, Members: &mSplitterConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectRequest_SplitterConfiguration})
+var sUpdateProjectRequest_SensitiveDataConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SensitiveDataConfiguration", ID: &iSensitiveDataConfiguration, Members: &mSensitiveDataConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectRequest_SensitiveDataConfiguration})
+var sUpdateProjectRequest_EncryptionConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EncryptionConfiguration", ID: &iEncryptionConfiguration, Members: &mEncryptionConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectRequest_EncryptionConfiguration})
+var sUpdateProjectResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateProjectResponse, Members: &mUpdateProjectResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateProjectResponse})
+var sUpdateProjectResponse_ProjectArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectArn", ID: &i_ProjectArn, Type: smithy.ShapeTypeString, Ext: &eUpdateProjectResponse_ProjectArn})
+var sUpdateProjectResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iProjectStatus, Members: &mProjectStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateProjectResponse_Status})
+
+var AnalyzeDocument = &sAnalyzeDocument
+
+var AnalyzeExpense = &sAnalyzeExpense
+
+var AnalyzeID = &sAnalyzeID
+
+var CreateAdapter = &sCreateAdapter
+
+var CreateAdapterVersion = &sCreateAdapterVersion
+
+var CreateBlueprint = &sCreateBlueprint
+
+var CreateBlueprintVersion = &sCreateBlueprintVersion
+
+var CreateProject = &sCreateProject
+
+var DeleteAdapter = &sDeleteAdapter
+
+var DeleteAdapterVersion = &sDeleteAdapterVersion
+
+var DeleteBlueprint = &sDeleteBlueprint
+
+var DeleteProject = &sDeleteProject
+
+var DetectDocumentText = &sDetectDocumentText
+
+var GetAdapter = &sGetAdapter
+
+var GetAdapterVersion = &sGetAdapterVersion
+
+var GetBlueprint = &sGetBlueprint
+
+var GetDocumentAnalysis = &sGetDocumentAnalysis
+
+var GetDocumentInsights = &sGetDocumentInsights
+
+var GetDocumentTextDetection = &sGetDocumentTextDetection
+
+var GetExpenseAnalysis = &sGetExpenseAnalysis
+
+var GetLendingAnalysis = &sGetLendingAnalysis
+
+var GetLendingAnalysisSummary = &sGetLendingAnalysisSummary
+
+var GetProject = &sGetProject
+
+var ListAdapters = &sListAdapters
+
+var ListAdapterVersions = &sListAdapterVersions
+
+var ListBlueprints = &sListBlueprints
+
+var ListProjects = &sListProjects
+
+var ListTagsForResource = &sListTagsForResource
+
+var StartDocumentAnalysis = &sStartDocumentAnalysis
+
+var StartDocumentInsights = &sStartDocumentInsights
+
+var StartDocumentTextDetection = &sStartDocumentTextDetection
+
+var StartExpenseAnalysis = &sStartExpenseAnalysis
+
+var StartLendingAnalysis = &sStartLendingAnalysis
+
+var TagResource = &sTagResource
+
+var UntagResource = &sUntagResource
+
+var UpdateAdapter = &sUpdateAdapter
+
+var UpdateBlueprint = &sUpdateBlueprint
+
+var UpdateProject = &sUpdateProject
+
+var _Textract = &s_Textract
+
+var AccessDeniedException = &sAccessDeniedException
+var AccessDeniedException_Message = &sAccessDeniedException_Message
+var AccessDeniedException_Code = &sAccessDeniedException_Code
+
+var Adapter = &sAdapter
+var Adapter_AdapterId = &sAdapter_AdapterId
+var Adapter_Pages = &sAdapter_Pages
+var Adapter_Version = &sAdapter_Version
+
+var _AdapterDescription = &s_AdapterDescription
+
+var _AdapterId = &s_AdapterId
+
+var _AdapterList = &s_AdapterList
+var _AdapterList_member = &s_AdapterList_member
+
+var _AdapterName = &s_AdapterName
+
+var AdapterOverview = &sAdapterOverview
+var AdapterOverview_AdapterId = &sAdapterOverview_AdapterId
+var AdapterOverview_AdapterName = &sAdapterOverview_AdapterName
+var AdapterOverview_CreationTime = &sAdapterOverview_CreationTime
+var AdapterOverview_FeatureTypes = &sAdapterOverview_FeatureTypes
+
+var _AdapterPage = &s_AdapterPage
+
+var _AdapterPages = &s_AdapterPages
+var _AdapterPages_member = &s_AdapterPages_member
+
+var _Adapters = &s_Adapters
+var _Adapters_member = &s_Adapters_member
+
+var AdaptersConfig = &sAdaptersConfig
+var AdaptersConfig_Adapters = &sAdaptersConfig_Adapters
+
+var _AdapterVersion = &s_AdapterVersion
+
+var AdapterVersionDatasetConfig = &sAdapterVersionDatasetConfig
+var AdapterVersionDatasetConfig_ManifestS3Object = &sAdapterVersionDatasetConfig_ManifestS3Object
+
+var AdapterVersionEvaluationMetric = &sAdapterVersionEvaluationMetric
+var AdapterVersionEvaluationMetric_Baseline = &sAdapterVersionEvaluationMetric_Baseline
+var AdapterVersionEvaluationMetric_AdapterVersion = &sAdapterVersionEvaluationMetric_AdapterVersion
+var AdapterVersionEvaluationMetric_FeatureType = &sAdapterVersionEvaluationMetric_FeatureType
+
+var _AdapterVersionEvaluationMetrics = &s_AdapterVersionEvaluationMetrics
+var _AdapterVersionEvaluationMetrics_member = &s_AdapterVersionEvaluationMetrics_member
+
+var _AdapterVersionList = &s_AdapterVersionList
+var _AdapterVersionList_member = &s_AdapterVersionList_member
+
+var AdapterVersionOverview = &sAdapterVersionOverview
+var AdapterVersionOverview_AdapterId = &sAdapterVersionOverview_AdapterId
+var AdapterVersionOverview_AdapterVersion = &sAdapterVersionOverview_AdapterVersion
+var AdapterVersionOverview_CreationTime = &sAdapterVersionOverview_CreationTime
+var AdapterVersionOverview_FeatureTypes = &sAdapterVersionOverview_FeatureTypes
+var AdapterVersionOverview_Status = &sAdapterVersionOverview_Status
+var AdapterVersionOverview_StatusMessage = &sAdapterVersionOverview_StatusMessage
+
+var AdapterVersionStatus = &sAdapterVersionStatus
+var AdapterVersionStatus_ACTIVE = &sAdapterVersionStatus_ACTIVE
+var AdapterVersionStatus_AT_RISK = &sAdapterVersionStatus_AT_RISK
+var AdapterVersionStatus_DEPRECATED = &sAdapterVersionStatus_DEPRECATED
+var AdapterVersionStatus_CREATION_ERROR = &sAdapterVersionStatus_CREATION_ERROR
+var AdapterVersionStatus_CREATION_IN_PROGRESS = &sAdapterVersionStatus_CREATION_IN_PROGRESS
+
+var _AdapterVersionStatusMessage = &s_AdapterVersionStatusMessage
+
+var _AmazonResourceName = &s_AmazonResourceName
+
+var AnalyzeIDDetections = &sAnalyzeIDDetections
+var AnalyzeIDDetections_Text = &sAnalyzeIDDetections_Text
+var AnalyzeIDDetections_NormalizedValue = &sAnalyzeIDDetections_NormalizedValue
+var AnalyzeIDDetections_Confidence = &sAnalyzeIDDetections_Confidence
+
+var _Angle = &s_Angle
+
+var AutoUpdate = &sAutoUpdate
+var AutoUpdate_ENABLED = &sAutoUpdate_ENABLED
+var AutoUpdate_DISABLED = &sAutoUpdate_DISABLED
+
+var BadDocumentException = &sBadDocumentException
+var BadDocumentException_Message = &sBadDocumentException_Message
+var BadDocumentException_Code = &sBadDocumentException_Code
+
+var Block = &sBlock
+var Block_BlockType = &sBlock_BlockType
+var Block_Confidence = &sBlock_Confidence
+var Block_Text = &sBlock_Text
+var Block_TextType = &sBlock_TextType
+var Block_RowIndex = &sBlock_RowIndex
+var Block_ColumnIndex = &sBlock_ColumnIndex
+var Block_RowSpan = &sBlock_RowSpan
+var Block_ColumnSpan = &sBlock_ColumnSpan
+var Block_Geometry = &sBlock_Geometry
+var Block_Id = &sBlock_Id
+var Block_Relationships = &sBlock_Relationships
+var Block_EntityTypes = &sBlock_EntityTypes
+var Block_SelectionStatus = &sBlock_SelectionStatus
+var Block_Page = &sBlock_Page
+var Block_Query = &sBlock_Query
+
+var _BlockList = &s_BlockList
+var _BlockList_member = &s_BlockList_member
+
+var BlockType = &sBlockType
+var BlockType_KEY_VALUE_SET = &sBlockType_KEY_VALUE_SET
+var BlockType_PAGE = &sBlockType_PAGE
+var BlockType_LINE = &sBlockType_LINE
+var BlockType_WORD = &sBlockType_WORD
+var BlockType_TABLE = &sBlockType_TABLE
+var BlockType_CELL = &sBlockType_CELL
+var BlockType_SELECTION_ELEMENT = &sBlockType_SELECTION_ELEMENT
+var BlockType_MERGED_CELL = &sBlockType_MERGED_CELL
+var BlockType_TITLE = &sBlockType_TITLE
+var BlockType_QUERY = &sBlockType_QUERY
+var BlockType_QUERY_RESULT = &sBlockType_QUERY_RESULT
+var BlockType_SIGNATURE = &sBlockType_SIGNATURE
+var BlockType_TABLE_TITLE = &sBlockType_TABLE_TITLE
+var BlockType_TABLE_FOOTER = &sBlockType_TABLE_FOOTER
+var BlockType_LAYOUT_TEXT = &sBlockType_LAYOUT_TEXT
+var BlockType_LAYOUT_TITLE = &sBlockType_LAYOUT_TITLE
+var BlockType_LAYOUT_HEADER = &sBlockType_LAYOUT_HEADER
+var BlockType_LAYOUT_FOOTER = &sBlockType_LAYOUT_FOOTER
+var BlockType_LAYOUT_SECTION_HEADER = &sBlockType_LAYOUT_SECTION_HEADER
+var BlockType_LAYOUT_PAGE_NUMBER = &sBlockType_LAYOUT_PAGE_NUMBER
+var BlockType_LAYOUT_LIST = &sBlockType_LAYOUT_LIST
+var BlockType_LAYOUT_FIGURE = &sBlockType_LAYOUT_FIGURE
+var BlockType_LAYOUT_TABLE = &sBlockType_LAYOUT_TABLE
+var BlockType_LAYOUT_KEY_VALUE = &sBlockType_LAYOUT_KEY_VALUE
+
+var _BlueprintArn = &s_BlueprintArn
+
+var BlueprintFilter = &sBlueprintFilter
+var BlueprintFilter_BlueprintArn = &sBlueprintFilter_BlueprintArn
+var BlueprintFilter_BlueprintVersion = &sBlueprintFilter_BlueprintVersion
+
+var BlueprintItem = &sBlueprintItem
+var BlueprintItem_BlueprintArn = &sBlueprintItem_BlueprintArn
+var BlueprintItem_BlueprintVersion = &sBlueprintItem_BlueprintVersion
+
+var _BlueprintItems = &s_BlueprintItems
+var _BlueprintItems_member = &s_BlueprintItems_member
+
+var _BlueprintName = &s_BlueprintName
+
+var _BlueprintSchema = &s_BlueprintSchema
+
+var BlueprintSummary = &sBlueprintSummary
+var BlueprintSummary_BlueprintArn = &sBlueprintSummary_BlueprintArn
+var BlueprintSummary_BlueprintName = &sBlueprintSummary_BlueprintName
+var BlueprintSummary_BlueprintVersion = &sBlueprintSummary_BlueprintVersion
+var BlueprintSummary_ResourceOwner = &sBlueprintSummary_ResourceOwner
+var BlueprintSummary_CreationTime = &sBlueprintSummary_CreationTime
+var BlueprintSummary_LastModifiedTime = &sBlueprintSummary_LastModifiedTime
+
+var _BlueprintSummaryList = &s_BlueprintSummaryList
+var _BlueprintSummaryList_member = &s_BlueprintSummaryList_member
+
+var _BlueprintVersion = &s_BlueprintVersion
+
+var BoundingBox = &sBoundingBox
+var BoundingBox_Width = &sBoundingBox_Width
+var BoundingBox_Height = &sBoundingBox_Height
+var BoundingBox_Left = &sBoundingBox_Left
+var BoundingBox_Top = &sBoundingBox_Top
+
+var BoundingBoxConfiguration = &sBoundingBoxConfiguration
+var BoundingBoxConfiguration_State = &sBoundingBoxConfiguration_State
+
+var _ClientRequestToken = &s_ClientRequestToken
+
+var ConflictException = &sConflictException
+var ConflictException_Message = &sConflictException_Message
+var ConflictException_Code = &sConflictException_Code
+
+var ContentClassifier = &sContentClassifier
+var ContentClassifier_FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION = &sContentClassifier_FREE_OF_PERSONALLY_IDENTIFIABLE_INFORMATION
+var ContentClassifier_FREE_OF_ADULT_CONTENT = &sContentClassifier_FREE_OF_ADULT_CONTENT
+
+var _ContentClassifiers = &s_ContentClassifiers
+var _ContentClassifiers_member = &s_ContentClassifiers_member
+
+var CustomConfiguration = &sCustomConfiguration
+var CustomConfiguration_Blueprints = &sCustomConfiguration_Blueprints
+var CustomConfiguration_FallbackBlueprints = &sCustomConfiguration_FallbackBlueprints
+
+var _DateTime = &s_DateTime
+
+var DetectedSignature = &sDetectedSignature
+var DetectedSignature_Page = &sDetectedSignature_Page
+
+var _DetectedSignatureList = &s_DetectedSignatureList
+var _DetectedSignatureList_member = &s_DetectedSignatureList_member
+
+var Document = &sDocument
+var Document_Bytes = &sDocument_Bytes
+var Document_S3Object = &sDocument_S3Object
+
+var DocumentGroup = &sDocumentGroup
+var DocumentGroup_Type = &sDocumentGroup_Type
+var DocumentGroup_SplitDocuments = &sDocumentGroup_SplitDocuments
+var DocumentGroup_DetectedSignatures = &sDocumentGroup_DetectedSignatures
+var DocumentGroup_UndetectedSignatures = &sDocumentGroup_UndetectedSignatures
+
+var _DocumentGroupList = &s_DocumentGroupList
+var _DocumentGroupList_member = &s_DocumentGroupList_member
+
+var DocumentLocation = &sDocumentLocation
+var DocumentLocation_S3Object = &sDocumentLocation_S3Object
+
+var DocumentMetadata = &sDocumentMetadata
+var DocumentMetadata_Pages = &sDocumentMetadata_Pages
+
+var _DocumentPages = &s_DocumentPages
+var _DocumentPages_member = &s_DocumentPages_member
+
+var DocumentTooLargeException = &sDocumentTooLargeException
+var DocumentTooLargeException_Message = &sDocumentTooLargeException_Message
+var DocumentTooLargeException_Code = &sDocumentTooLargeException_Code
+
+var EncryptionConfiguration = &sEncryptionConfiguration
+var EncryptionConfiguration_KmsKeyId = &sEncryptionConfiguration_KmsKeyId
+var EncryptionConfiguration_KmsEncryptionContext = &sEncryptionConfiguration_KmsEncryptionContext
+
+var _EncryptionContextKey = &s_EncryptionContextKey
+
+var _EncryptionContextValue = &s_EncryptionContextValue
+
+var _EncryptionKmsKeyId = &s_EncryptionKmsKeyId
+
+var EntityType = &sEntityType
+var EntityType_KEY = &sEntityType_KEY
+var EntityType_VALUE = &sEntityType_VALUE
+var EntityType_COLUMN_HEADER = &sEntityType_COLUMN_HEADER
+var EntityType_TABLE_TITLE = &sEntityType_TABLE_TITLE
+var EntityType_TABLE_FOOTER = &sEntityType_TABLE_FOOTER
+var EntityType_TABLE_SECTION_TITLE = &sEntityType_TABLE_SECTION_TITLE
+var EntityType_TABLE_SUMMARY = &sEntityType_TABLE_SUMMARY
+var EntityType_STRUCTURED_TABLE = &sEntityType_STRUCTURED_TABLE
+var EntityType_SEMI_STRUCTURED_TABLE = &sEntityType_SEMI_STRUCTURED_TABLE
+
+var _EntityTypes = &s_EntityTypes
+var _EntityTypes_member = &s_EntityTypes_member
+
+var _ErrorCode = &s_ErrorCode
+
+var _ErrorMessage = &s_ErrorMessage
+
+var _ErrorType = &s_ErrorType
+
+var EvaluationMetric = &sEvaluationMetric
+var EvaluationMetric_F1Score = &sEvaluationMetric_F1Score
+var EvaluationMetric_Precision = &sEvaluationMetric_Precision
+var EvaluationMetric_Recall = &sEvaluationMetric_Recall
+
+var EventBridgeConfiguration = &sEventBridgeConfiguration
+var EventBridgeConfiguration_State = &sEventBridgeConfiguration_State
+
+var ExpenseCurrency = &sExpenseCurrency
+var ExpenseCurrency_Code = &sExpenseCurrency_Code
+var ExpenseCurrency_Confidence = &sExpenseCurrency_Confidence
+
+var ExpenseDetection = &sExpenseDetection
+var ExpenseDetection_Text = &sExpenseDetection_Text
+var ExpenseDetection_Geometry = &sExpenseDetection_Geometry
+var ExpenseDetection_Confidence = &sExpenseDetection_Confidence
+
+var ExpenseDocument = &sExpenseDocument
+var ExpenseDocument_ExpenseIndex = &sExpenseDocument_ExpenseIndex
+var ExpenseDocument_SummaryFields = &sExpenseDocument_SummaryFields
+var ExpenseDocument_LineItemGroups = &sExpenseDocument_LineItemGroups
+var ExpenseDocument_Blocks = &sExpenseDocument_Blocks
+
+var _ExpenseDocumentList = &s_ExpenseDocumentList
+var _ExpenseDocumentList_member = &s_ExpenseDocumentList_member
+
+var ExpenseField = &sExpenseField
+var ExpenseField_Type = &sExpenseField_Type
+var ExpenseField_LabelDetection = &sExpenseField_LabelDetection
+var ExpenseField_ValueDetection = &sExpenseField_ValueDetection
+var ExpenseField_PageNumber = &sExpenseField_PageNumber
+var ExpenseField_Currency = &sExpenseField_Currency
+var ExpenseField_GroupProperties = &sExpenseField_GroupProperties
+
+var _ExpenseFieldList = &s_ExpenseFieldList
+var _ExpenseFieldList_member = &s_ExpenseFieldList_member
+
+var ExpenseGroupProperty = &sExpenseGroupProperty
+var ExpenseGroupProperty_Types = &sExpenseGroupProperty_Types
+var ExpenseGroupProperty_Id = &sExpenseGroupProperty_Id
+
+var _ExpenseGroupPropertyList = &s_ExpenseGroupPropertyList
+var _ExpenseGroupPropertyList_member = &s_ExpenseGroupPropertyList_member
+
+var ExpenseType = &sExpenseType
+var ExpenseType_Text = &sExpenseType_Text
+var ExpenseType_Confidence = &sExpenseType_Confidence
+
+var Extraction = &sExtraction
+var Extraction_LendingDocument = &sExtraction_LendingDocument
+var Extraction_ExpenseDocument = &sExtraction_ExpenseDocument
+var Extraction_IdentityDocument = &sExtraction_IdentityDocument
+
+var ExtractionConfiguration = &sExtractionConfiguration
+var ExtractionConfiguration_BoundingBox = &sExtractionConfiguration_BoundingBox
+var ExtractionConfiguration_Granularity = &sExtractionConfiguration_Granularity
+var ExtractionConfiguration_OutputFormat = &sExtractionConfiguration_OutputFormat
+
+var ExtractionGranularity = &sExtractionGranularity
+var ExtractionGranularity_Types = &sExtractionGranularity_Types
+
+var ExtractionGranularityType = &sExtractionGranularityType
+var ExtractionGranularityType_DOCUMENT = &sExtractionGranularityType_DOCUMENT
+var ExtractionGranularityType_PAGE = &sExtractionGranularityType_PAGE
+var ExtractionGranularityType_ELEMENT = &sExtractionGranularityType_ELEMENT
+var ExtractionGranularityType_WORD = &sExtractionGranularityType_WORD
+var ExtractionGranularityType_LINE = &sExtractionGranularityType_LINE
+
+var _ExtractionGranularityTypes = &s_ExtractionGranularityTypes
+var _ExtractionGranularityTypes_member = &s_ExtractionGranularityTypes_member
+
+var _ExtractionList = &s_ExtractionList
+var _ExtractionList_member = &s_ExtractionList_member
+
+var _FallbackBlueprintItems = &s_FallbackBlueprintItems
+var _FallbackBlueprintItems_member = &s_FallbackBlueprintItems_member
+
+var FeatureType = &sFeatureType
+var FeatureType_TABLES = &sFeatureType_TABLES
+var FeatureType_FORMS = &sFeatureType_FORMS
+var FeatureType_QUERIES = &sFeatureType_QUERIES
+var FeatureType_SIGNATURES = &sFeatureType_SIGNATURES
+var FeatureType_LAYOUT = &sFeatureType_LAYOUT
+
+var _FeatureTypes = &s_FeatureTypes
+var _FeatureTypes_member = &s_FeatureTypes_member
+
+var FigureCaptionConfiguration = &sFigureCaptionConfiguration
+var FigureCaptionConfiguration_State = &sFigureCaptionConfiguration_State
+
+var _Float = &s_Float
+
+var _FlowDefinitionArn = &s_FlowDefinitionArn
+
+var GenerativeConfiguration = &sGenerativeConfiguration
+var GenerativeConfiguration_Summarization = &sGenerativeConfiguration_Summarization
+var GenerativeConfiguration_FigureCaption = &sGenerativeConfiguration_FigureCaption
+
+var Geometry = &sGeometry
+var Geometry_BoundingBox = &sGeometry_BoundingBox
+var Geometry_Polygon = &sGeometry_Polygon
+var Geometry_RotationAngle = &sGeometry_RotationAngle
+
+var HumanLoopActivationOutput = &sHumanLoopActivationOutput
+var HumanLoopActivationOutput_HumanLoopArn = &sHumanLoopActivationOutput_HumanLoopArn
+var HumanLoopActivationOutput_HumanLoopActivationReasons = &sHumanLoopActivationOutput_HumanLoopActivationReasons
+var HumanLoopActivationOutput_HumanLoopActivationConditionsEvaluationResults = &sHumanLoopActivationOutput_HumanLoopActivationConditionsEvaluationResults
+
+var _HumanLoopActivationReason = &s_HumanLoopActivationReason
+
+var _HumanLoopActivationReasons = &s_HumanLoopActivationReasons
+var _HumanLoopActivationReasons_member = &s_HumanLoopActivationReasons_member
+
+var _HumanLoopArn = &s_HumanLoopArn
+
+var HumanLoopConfig = &sHumanLoopConfig
+var HumanLoopConfig_HumanLoopName = &sHumanLoopConfig_HumanLoopName
+var HumanLoopConfig_FlowDefinitionArn = &sHumanLoopConfig_FlowDefinitionArn
+var HumanLoopConfig_DataAttributes = &sHumanLoopConfig_DataAttributes
+
+var HumanLoopDataAttributes = &sHumanLoopDataAttributes
+var HumanLoopDataAttributes_ContentClassifiers = &sHumanLoopDataAttributes_ContentClassifiers
+
+var _HumanLoopName = &s_HumanLoopName
+
+var HumanLoopQuotaExceededException = &sHumanLoopQuotaExceededException
+var HumanLoopQuotaExceededException_ResourceType = &sHumanLoopQuotaExceededException_ResourceType
+var HumanLoopQuotaExceededException_QuotaCode = &sHumanLoopQuotaExceededException_QuotaCode
+var HumanLoopQuotaExceededException_ServiceCode = &sHumanLoopQuotaExceededException_ServiceCode
+var HumanLoopQuotaExceededException_Message = &sHumanLoopQuotaExceededException_Message
+var HumanLoopQuotaExceededException_Code = &sHumanLoopQuotaExceededException_Code
+
+var IdempotentParameterMismatchException = &sIdempotentParameterMismatchException
+var IdempotentParameterMismatchException_Message = &sIdempotentParameterMismatchException_Message
+var IdempotentParameterMismatchException_Code = &sIdempotentParameterMismatchException_Code
+
+var IdentityDocument = &sIdentityDocument
+var IdentityDocument_DocumentIndex = &sIdentityDocument_DocumentIndex
+var IdentityDocument_IdentityDocumentFields = &sIdentityDocument_IdentityDocumentFields
+var IdentityDocument_Blocks = &sIdentityDocument_Blocks
+
+var IdentityDocumentField = &sIdentityDocumentField
+var IdentityDocumentField_Type = &sIdentityDocumentField_Type
+var IdentityDocumentField_ValueDetection = &sIdentityDocumentField_ValueDetection
+
+var _IdentityDocumentFieldList = &s_IdentityDocumentFieldList
+var _IdentityDocumentFieldList_member = &s_IdentityDocumentFieldList_member
+
+var _IdentityDocumentList = &s_IdentityDocumentList
+var _IdentityDocumentList_member = &s_IdentityDocumentList_member
+
+var _IdList = &s_IdList
+var _IdList_member = &s_IdList_member
+
+var _ImageBlob = &s_ImageBlob
+
+var InputConfiguration = &sInputConfiguration
+var InputConfiguration_S3Uri = &sInputConfiguration_S3Uri
+
+var _IntelligencePaginationToken = &s_IntelligencePaginationToken
+
+var InternalServerError = &sInternalServerError
+var InternalServerError_Message = &sInternalServerError_Message
+var InternalServerError_Code = &sInternalServerError_Code
+
+var InvalidJobIdException = &sInvalidJobIdException
+var InvalidJobIdException_Message = &sInvalidJobIdException_Message
+var InvalidJobIdException_Code = &sInvalidJobIdException_Code
+
+var InvalidKMSKeyException = &sInvalidKMSKeyException
+var InvalidKMSKeyException_Message = &sInvalidKMSKeyException_Message
+var InvalidKMSKeyException_Code = &sInvalidKMSKeyException_Code
+
+var InvalidParameterException = &sInvalidParameterException
+var InvalidParameterException_Message = &sInvalidParameterException_Message
+var InvalidParameterException_Code = &sInvalidParameterException_Code
+
+var InvalidS3ObjectException = &sInvalidS3ObjectException
+var InvalidS3ObjectException_Message = &sInvalidS3ObjectException_Message
+var InvalidS3ObjectException_Code = &sInvalidS3ObjectException_Code
+
+var _JobArn = &s_JobArn
+
+var _JobId = &s_JobId
+
+var JobStatus = &sJobStatus
+var JobStatus_IN_PROGRESS = &sJobStatus_IN_PROGRESS
+var JobStatus_SUCCEEDED = &sJobStatus_SUCCEEDED
+var JobStatus_FAILED = &sJobStatus_FAILED
+var JobStatus_PARTIAL_SUCCESS = &sJobStatus_PARTIAL_SUCCESS
+
+var _JobTag = &s_JobTag
+
+var _KmsEncryptionContext = &s_KmsEncryptionContext
+var _KmsEncryptionContext_key = &s_KmsEncryptionContext_key
+var _KmsEncryptionContext_value = &s_KmsEncryptionContext_value
+
+var _KMSKeyId = &s_KMSKeyId
+
+var LendingDetection = &sLendingDetection
+var LendingDetection_Text = &sLendingDetection_Text
+var LendingDetection_SelectionStatus = &sLendingDetection_SelectionStatus
+var LendingDetection_Geometry = &sLendingDetection_Geometry
+var LendingDetection_Confidence = &sLendingDetection_Confidence
+
+var _LendingDetectionList = &s_LendingDetectionList
+var _LendingDetectionList_member = &s_LendingDetectionList_member
+
+var LendingDocument = &sLendingDocument
+var LendingDocument_LendingFields = &sLendingDocument_LendingFields
+var LendingDocument_SignatureDetections = &sLendingDocument_SignatureDetections
+
+var LendingField = &sLendingField
+var LendingField_Type = &sLendingField_Type
+var LendingField_KeyDetection = &sLendingField_KeyDetection
+var LendingField_ValueDetections = &sLendingField_ValueDetections
+
+var _LendingFieldList = &s_LendingFieldList
+var _LendingFieldList_member = &s_LendingFieldList_member
+
+var LendingResult = &sLendingResult
+var LendingResult_Page = &sLendingResult_Page
+var LendingResult_PageClassification = &sLendingResult_PageClassification
+var LendingResult_Extractions = &sLendingResult_Extractions
+
+var _LendingResultList = &s_LendingResultList
+var _LendingResultList_member = &s_LendingResultList_member
+
+var LendingSummary = &sLendingSummary
+var LendingSummary_DocumentGroups = &sLendingSummary_DocumentGroups
+var LendingSummary_UndetectedDocumentTypes = &sLendingSummary_UndetectedDocumentTypes
+
+var LimitExceededException = &sLimitExceededException
+var LimitExceededException_Message = &sLimitExceededException_Message
+var LimitExceededException_Code = &sLimitExceededException_Code
+
+var LineItemFields = &sLineItemFields
+var LineItemFields_LineItemExpenseFields = &sLineItemFields_LineItemExpenseFields
+
+var LineItemGroup = &sLineItemGroup
+var LineItemGroup_LineItemGroupIndex = &sLineItemGroup_LineItemGroupIndex
+var LineItemGroup_LineItems = &sLineItemGroup_LineItems
+
+var _LineItemGroupList = &s_LineItemGroupList
+var _LineItemGroupList_member = &s_LineItemGroupList_member
+
+var _LineItemList = &s_LineItemList
+var _LineItemList_member = &s_LineItemList_member
+
+var _MaxResults = &s_MaxResults
+
+var _NonEmptyString = &s_NonEmptyString
+
+var NormalizedValue = &sNormalizedValue
+var NormalizedValue_Value = &sNormalizedValue_Value
+var NormalizedValue_ValueType = &sNormalizedValue_ValueType
+
+var NotificationChannel = &sNotificationChannel
+var NotificationChannel_SNSTopicArn = &sNotificationChannel_SNSTopicArn
+var NotificationChannel_RoleArn = &sNotificationChannel_RoleArn
+
+var NotificationConfiguration = &sNotificationConfiguration
+var NotificationConfiguration_EventBridgeConfiguration = &sNotificationConfiguration_EventBridgeConfiguration
+
+var OutputAdditionalFileFormat = &sOutputAdditionalFileFormat
+var OutputAdditionalFileFormat_State = &sOutputAdditionalFileFormat_State
+
+var OutputConfig = &sOutputConfig
+var OutputConfig_S3Bucket = &sOutputConfig_S3Bucket
+var OutputConfig_S3Prefix = &sOutputConfig_S3Prefix
+
+var OutputConfiguration = &sOutputConfiguration
+var OutputConfiguration_S3Uri = &sOutputConfiguration_S3Uri
+
+var OutputFormat = &sOutputFormat
+var OutputFormat_AdditionalFileFormat = &sOutputFormat_AdditionalFileFormat
+var OutputFormat_TextFormat = &sOutputFormat_TextFormat
+
+var OutputTextFormat = &sOutputTextFormat
+var OutputTextFormat_Types = &sOutputTextFormat_Types
+
+var OutputTextFormatType = &sOutputTextFormatType
+var OutputTextFormatType_PLAIN_TEXT = &sOutputTextFormatType_PLAIN_TEXT
+var OutputTextFormatType_MARKDOWN = &sOutputTextFormatType_MARKDOWN
+var OutputTextFormatType_HTML = &sOutputTextFormatType_HTML
+var OutputTextFormatType_CSV = &sOutputTextFormatType_CSV
+
+var _OutputTextFormatTypes = &s_OutputTextFormatTypes
+var _OutputTextFormatTypes_member = &s_OutputTextFormatTypes_member
+
+var PageClassification = &sPageClassification
+var PageClassification_PageType = &sPageClassification_PageType
+var PageClassification_PageNumber = &sPageClassification_PageNumber
+
+var _PageList = &s_PageList
+var _PageList_member = &s_PageList_member
+
+var _Pages = &s_Pages
+var _Pages_member = &s_Pages_member
+
+var _PaginationToken = &s_PaginationToken
+
+var _Percent = &s_Percent
+
+var PIIEntitiesConfiguration = &sPIIEntitiesConfiguration
+var PIIEntitiesConfiguration_PiiEntityTypes = &sPIIEntitiesConfiguration_PiiEntityTypes
+var PIIEntitiesConfiguration_RedactionMaskMode = &sPIIEntitiesConfiguration_RedactionMaskMode
+
+var PIIEntityType = &sPIIEntityType
+var PIIEntityType_ALL = &sPIIEntityType_ALL
+var PIIEntityType_ADDRESS = &sPIIEntityType_ADDRESS
+var PIIEntityType_AGE = &sPIIEntityType_AGE
+var PIIEntityType_NAME = &sPIIEntityType_NAME
+var PIIEntityType_EMAIL = &sPIIEntityType_EMAIL
+var PIIEntityType_PHONE = &sPIIEntityType_PHONE
+var PIIEntityType_USERNAME = &sPIIEntityType_USERNAME
+var PIIEntityType_PASSWORD = &sPIIEntityType_PASSWORD
+var PIIEntityType_DRIVER_ID = &sPIIEntityType_DRIVER_ID
+var PIIEntityType_LICENSE_PLATE = &sPIIEntityType_LICENSE_PLATE
+var PIIEntityType_VEHICLE_IDENTIFICATION_NUMBER = &sPIIEntityType_VEHICLE_IDENTIFICATION_NUMBER
+var PIIEntityType_CREDIT_DEBIT_CARD_CVV = &sPIIEntityType_CREDIT_DEBIT_CARD_CVV
+var PIIEntityType_CREDIT_DEBIT_CARD_EXPIRY = &sPIIEntityType_CREDIT_DEBIT_CARD_EXPIRY
+var PIIEntityType_CREDIT_DEBIT_CARD_NUMBER = &sPIIEntityType_CREDIT_DEBIT_CARD_NUMBER
+var PIIEntityType_PIN = &sPIIEntityType_PIN
+var PIIEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER = &sPIIEntityType_INTERNATIONAL_BANK_ACCOUNT_NUMBER
+var PIIEntityType_SWIFT_CODE = &sPIIEntityType_SWIFT_CODE
+var PIIEntityType_IP_ADDRESS = &sPIIEntityType_IP_ADDRESS
+var PIIEntityType_MAC_ADDRESS = &sPIIEntityType_MAC_ADDRESS
+var PIIEntityType_URL = &sPIIEntityType_URL
+var PIIEntityType_AWS_ACCESS_KEY = &sPIIEntityType_AWS_ACCESS_KEY
+var PIIEntityType_AWS_SECRET_KEY = &sPIIEntityType_AWS_SECRET_KEY
+var PIIEntityType_US_BANK_ACCOUNT_NUMBER = &sPIIEntityType_US_BANK_ACCOUNT_NUMBER
+var PIIEntityType_US_BANK_ROUTING_NUMBER = &sPIIEntityType_US_BANK_ROUTING_NUMBER
+var PIIEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER = &sPIIEntityType_US_INDIVIDUAL_TAX_IDENTIFICATION_NUMBER
+var PIIEntityType_US_PASSPORT_NUMBER = &sPIIEntityType_US_PASSPORT_NUMBER
+var PIIEntityType_US_SOCIAL_SECURITY_NUMBER = &sPIIEntityType_US_SOCIAL_SECURITY_NUMBER
+var PIIEntityType_CA_HEALTH_NUMBER = &sPIIEntityType_CA_HEALTH_NUMBER
+var PIIEntityType_CA_SOCIAL_INSURANCE_NUMBER = &sPIIEntityType_CA_SOCIAL_INSURANCE_NUMBER
+var PIIEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER = &sPIIEntityType_UK_NATIONAL_HEALTH_SERVICE_NUMBER
+var PIIEntityType_UK_NATIONAL_INSURANCE_NUMBER = &sPIIEntityType_UK_NATIONAL_INSURANCE_NUMBER
+var PIIEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER = &sPIIEntityType_UK_UNIQUE_TAXPAYER_REFERENCE_NUMBER
+
+var _PIIEntityTypes = &s_PIIEntityTypes
+var _PIIEntityTypes_member = &s_PIIEntityTypes_member
+
+var PIIRedactionMaskMode = &sPIIRedactionMaskMode
+var PIIRedactionMaskMode_PII = &sPIIRedactionMaskMode_PII
+var PIIRedactionMaskMode_ENTITY_TYPE = &sPIIRedactionMaskMode_ENTITY_TYPE
+
+var Point = &sPoint
+var Point_X = &sPoint_X
+var Point_Y = &sPoint_Y
+
+var _Polygon = &s_Polygon
+var _Polygon_member = &s_Polygon_member
+
+var Prediction = &sPrediction
+var Prediction_Value = &sPrediction_Value
+var Prediction_Confidence = &sPrediction_Confidence
+
+var _PredictionList = &s_PredictionList
+var _PredictionList_member = &s_PredictionList_member
+
+var _ProjectArn = &s_ProjectArn
+
+var _ProjectDescription = &s_ProjectDescription
+
+var ProjectFilter = &sProjectFilter
+var ProjectFilter_ProjectArn = &sProjectFilter_ProjectArn
+
+var _ProjectName = &s_ProjectName
+
+var ProjectStatus = &sProjectStatus
+var ProjectStatus_COMPLETED = &sProjectStatus_COMPLETED
+var ProjectStatus_FAILED = &sProjectStatus_FAILED
+
+var ProjectSummary = &sProjectSummary
+var ProjectSummary_ProjectArn = &sProjectSummary_ProjectArn
+var ProjectSummary_ProjectName = &sProjectSummary_ProjectName
+var ProjectSummary_CreationTime = &sProjectSummary_CreationTime
+var ProjectSummary_LastModifiedTime = &sProjectSummary_LastModifiedTime
+
+var _ProjectSummaryList = &s_ProjectSummaryList
+var _ProjectSummaryList_member = &s_ProjectSummaryList_member
+
+var ProvisionedThroughputExceededException = &sProvisionedThroughputExceededException
+var ProvisionedThroughputExceededException_Message = &sProvisionedThroughputExceededException_Message
+var ProvisionedThroughputExceededException_Code = &sProvisionedThroughputExceededException_Code
+
+var _Queries = &s_Queries
+var _Queries_member = &s_Queries_member
+
+var QueriesConfig = &sQueriesConfig
+var QueriesConfig_Queries = &sQueriesConfig_Queries
+
+var Query = &sQuery
+var Query_Text = &sQuery_Text
+var Query_Alias = &sQuery_Alias
+var Query_Pages = &sQuery_Pages
+
+var _QueryInput = &s_QueryInput
+
+var _QueryPage = &s_QueryPage
+
+var _QueryPages = &s_QueryPages
+var _QueryPages_member = &s_QueryPages_member
+
+var Relationship = &sRelationship
+var Relationship_Type = &sRelationship_Type
+var Relationship_Ids = &sRelationship_Ids
+
+var _RelationshipList = &s_RelationshipList
+var _RelationshipList_member = &s_RelationshipList_member
+
+var RelationshipType = &sRelationshipType
+var RelationshipType_VALUE = &sRelationshipType_VALUE
+var RelationshipType_CHILD = &sRelationshipType_CHILD
+var RelationshipType_COMPLEX_FEATURES = &sRelationshipType_COMPLEX_FEATURES
+var RelationshipType_MERGED_CELL = &sRelationshipType_MERGED_CELL
+var RelationshipType_TITLE = &sRelationshipType_TITLE
+var RelationshipType_ANSWER = &sRelationshipType_ANSWER
+var RelationshipType_TABLE = &sRelationshipType_TABLE
+var RelationshipType_TABLE_TITLE = &sRelationshipType_TABLE_TITLE
+var RelationshipType_TABLE_FOOTER = &sRelationshipType_TABLE_FOOTER
+
+var ResourceNotFoundException = &sResourceNotFoundException
+var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
+var ResourceNotFoundException_Code = &sResourceNotFoundException_Code
+
+var ResourceOwner = &sResourceOwner
+var ResourceOwner_ACCOUNT = &sResourceOwner_ACCOUNT
+var ResourceOwner_SERVICE = &sResourceOwner_SERVICE
+
+var _RoleArn = &s_RoleArn
+
+var _S3Bucket = &s_S3Bucket
+
+var S3Object = &sS3Object
+var S3Object_Bucket = &sS3Object_Bucket
+var S3Object_Name = &sS3Object_Name
+var S3Object_Version = &sS3Object_Version
+
+var _S3ObjectName = &s_S3ObjectName
+
+var _S3ObjectVersion = &s_S3ObjectVersion
+
+var _S3Uri = &s_S3Uri
+
+var SelectionStatus = &sSelectionStatus
+var SelectionStatus_SELECTED = &sSelectionStatus_SELECTED
+var SelectionStatus_NOT_SELECTED = &sSelectionStatus_NOT_SELECTED
+
+var SensitiveDataConfiguration = &sSensitiveDataConfiguration
+var SensitiveDataConfiguration_DetectionMode = &sSensitiveDataConfiguration_DetectionMode
+var SensitiveDataConfiguration_PiiEntitiesConfiguration = &sSensitiveDataConfiguration_PiiEntitiesConfiguration
+
+var SensitiveDataDetectionMode = &sSensitiveDataDetectionMode
+var SensitiveDataDetectionMode_DETECTION = &sSensitiveDataDetectionMode_DETECTION
+var SensitiveDataDetectionMode_DETECTION_AND_REDACTION = &sSensitiveDataDetectionMode_DETECTION_AND_REDACTION
+var SensitiveDataDetectionMode_DISABLED = &sSensitiveDataDetectionMode_DISABLED
+
+var ServiceQuotaExceededException = &sServiceQuotaExceededException
+var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
+var ServiceQuotaExceededException_Code = &sServiceQuotaExceededException_Code
+
+var SignatureDetection = &sSignatureDetection
+var SignatureDetection_Confidence = &sSignatureDetection_Confidence
+var SignatureDetection_Geometry = &sSignatureDetection_Geometry
+
+var _SignatureDetectionList = &s_SignatureDetectionList
+var _SignatureDetectionList_member = &s_SignatureDetectionList_member
+
+var _SNSTopicArn = &s_SNSTopicArn
+
+var SplitDocument = &sSplitDocument
+var SplitDocument_Index = &sSplitDocument_Index
+var SplitDocument_Pages = &sSplitDocument_Pages
+
+var _SplitDocumentList = &s_SplitDocumentList
+var _SplitDocumentList_member = &s_SplitDocumentList_member
+
+var SplitterConfiguration = &sSplitterConfiguration
+var SplitterConfiguration_State = &sSplitterConfiguration_State
+
+var State = &sState
+var State_ENABLED = &sState_ENABLED
+var State_DISABLED = &sState_DISABLED
+
+var _StatusMessage = &s_StatusMessage
+
+var _String = &s_String
+
+var _StringList = &s_StringList
+var _StringList_member = &s_StringList_member
+
+var SummarizationConfiguration = &sSummarizationConfiguration
+var SummarizationConfiguration_State = &sSummarizationConfiguration_State
+
+var _SynthesizedJsonHumanLoopActivationConditionsEvaluationResults = &s_SynthesizedJsonHumanLoopActivationConditionsEvaluationResults
+
+var _TagKey = &s_TagKey
+
+var _TagKeyList = &s_TagKeyList
+var _TagKeyList_member = &s_TagKeyList_member
+
+var _TagMap = &s_TagMap
+var _TagMap_key = &s_TagMap_key
+var _TagMap_value = &s_TagMap_value
+
+var _TagValue = &s_TagValue
+
+var TextType = &sTextType
+var TextType_HANDWRITING = &sTextType_HANDWRITING
+var TextType_PRINTED = &sTextType_PRINTED
+
+var ThrottlingException = &sThrottlingException
+var ThrottlingException_Message = &sThrottlingException_Message
+var ThrottlingException_Code = &sThrottlingException_Code
+
+var _UInteger = &s_UInteger
+
+var _UndetectedDocumentTypeList = &s_UndetectedDocumentTypeList
+var _UndetectedDocumentTypeList_member = &s_UndetectedDocumentTypeList_member
+
+var UndetectedSignature = &sUndetectedSignature
+var UndetectedSignature_Page = &sUndetectedSignature_Page
+
+var _UndetectedSignatureList = &s_UndetectedSignatureList
+var _UndetectedSignatureList_member = &s_UndetectedSignatureList_member
+
+var UnsupportedDocumentException = &sUnsupportedDocumentException
+var UnsupportedDocumentException_Message = &sUnsupportedDocumentException_Message
+var UnsupportedDocumentException_Code = &sUnsupportedDocumentException_Code
+
+var ValidationException = &sValidationException
+var ValidationException_Message = &sValidationException_Message
+var ValidationException_Code = &sValidationException_Code
+
+var ValueType = &sValueType
+var ValueType_DATE = &sValueType_DATE
+
+var Warning = &sWarning
+var Warning_ErrorCode = &sWarning_ErrorCode
+var Warning_Pages = &sWarning_Pages
+
+var _Warnings = &s_Warnings
+var _Warnings_member = &s_Warnings_member
+
+var AnalyzeDocumentRequest = &sAnalyzeDocumentRequest
+var AnalyzeDocumentRequest_Document = &sAnalyzeDocumentRequest_Document
+var AnalyzeDocumentRequest_FeatureTypes = &sAnalyzeDocumentRequest_FeatureTypes
+var AnalyzeDocumentRequest_HumanLoopConfig = &sAnalyzeDocumentRequest_HumanLoopConfig
+var AnalyzeDocumentRequest_QueriesConfig = &sAnalyzeDocumentRequest_QueriesConfig
+var AnalyzeDocumentRequest_AdaptersConfig = &sAnalyzeDocumentRequest_AdaptersConfig
+
+var AnalyzeDocumentResponse = &sAnalyzeDocumentResponse
+var AnalyzeDocumentResponse_DocumentMetadata = &sAnalyzeDocumentResponse_DocumentMetadata
+var AnalyzeDocumentResponse_Blocks = &sAnalyzeDocumentResponse_Blocks
+var AnalyzeDocumentResponse_HumanLoopActivationOutput = &sAnalyzeDocumentResponse_HumanLoopActivationOutput
+var AnalyzeDocumentResponse_AnalyzeDocumentModelVersion = &sAnalyzeDocumentResponse_AnalyzeDocumentModelVersion
+
+var AnalyzeExpenseRequest = &sAnalyzeExpenseRequest
+var AnalyzeExpenseRequest_Document = &sAnalyzeExpenseRequest_Document
+
+var AnalyzeExpenseResponse = &sAnalyzeExpenseResponse
+var AnalyzeExpenseResponse_DocumentMetadata = &sAnalyzeExpenseResponse_DocumentMetadata
+var AnalyzeExpenseResponse_ExpenseDocuments = &sAnalyzeExpenseResponse_ExpenseDocuments
+
+var AnalyzeIDRequest = &sAnalyzeIDRequest
+var AnalyzeIDRequest_DocumentPages = &sAnalyzeIDRequest_DocumentPages
+
+var AnalyzeIDResponse = &sAnalyzeIDResponse
+var AnalyzeIDResponse_IdentityDocuments = &sAnalyzeIDResponse_IdentityDocuments
+var AnalyzeIDResponse_DocumentMetadata = &sAnalyzeIDResponse_DocumentMetadata
+var AnalyzeIDResponse_AnalyzeIDModelVersion = &sAnalyzeIDResponse_AnalyzeIDModelVersion
+
+var CreateAdapterRequest = &sCreateAdapterRequest
+var CreateAdapterRequest_AdapterName = &sCreateAdapterRequest_AdapterName
+var CreateAdapterRequest_ClientRequestToken = &sCreateAdapterRequest_ClientRequestToken
+var CreateAdapterRequest_Description = &sCreateAdapterRequest_Description
+var CreateAdapterRequest_FeatureTypes = &sCreateAdapterRequest_FeatureTypes
+var CreateAdapterRequest_AutoUpdate = &sCreateAdapterRequest_AutoUpdate
+var CreateAdapterRequest_Tags = &sCreateAdapterRequest_Tags
+
+var CreateAdapterResponse = &sCreateAdapterResponse
+var CreateAdapterResponse_AdapterId = &sCreateAdapterResponse_AdapterId
+
+var CreateAdapterVersionRequest = &sCreateAdapterVersionRequest
+var CreateAdapterVersionRequest_AdapterId = &sCreateAdapterVersionRequest_AdapterId
+var CreateAdapterVersionRequest_ClientRequestToken = &sCreateAdapterVersionRequest_ClientRequestToken
+var CreateAdapterVersionRequest_DatasetConfig = &sCreateAdapterVersionRequest_DatasetConfig
+var CreateAdapterVersionRequest_KMSKeyId = &sCreateAdapterVersionRequest_KMSKeyId
+var CreateAdapterVersionRequest_OutputConfig = &sCreateAdapterVersionRequest_OutputConfig
+var CreateAdapterVersionRequest_Tags = &sCreateAdapterVersionRequest_Tags
+
+var CreateAdapterVersionResponse = &sCreateAdapterVersionResponse
+var CreateAdapterVersionResponse_AdapterId = &sCreateAdapterVersionResponse_AdapterId
+var CreateAdapterVersionResponse_AdapterVersion = &sCreateAdapterVersionResponse_AdapterVersion
+
+var CreateBlueprintRequest = &sCreateBlueprintRequest
+var CreateBlueprintRequest_ClientRequestToken = &sCreateBlueprintRequest_ClientRequestToken
+var CreateBlueprintRequest_BlueprintName = &sCreateBlueprintRequest_BlueprintName
+var CreateBlueprintRequest_Schema = &sCreateBlueprintRequest_Schema
+var CreateBlueprintRequest_EncryptionConfiguration = &sCreateBlueprintRequest_EncryptionConfiguration
+var CreateBlueprintRequest_Tags = &sCreateBlueprintRequest_Tags
+
+var CreateBlueprintResponse = &sCreateBlueprintResponse
+var CreateBlueprintResponse_BlueprintArn = &sCreateBlueprintResponse_BlueprintArn
+
+var CreateBlueprintVersionRequest = &sCreateBlueprintVersionRequest
+var CreateBlueprintVersionRequest_BlueprintArn = &sCreateBlueprintVersionRequest_BlueprintArn
+var CreateBlueprintVersionRequest_ClientRequestToken = &sCreateBlueprintVersionRequest_ClientRequestToken
+
+var CreateBlueprintVersionResponse = &sCreateBlueprintVersionResponse
+var CreateBlueprintVersionResponse_BlueprintArn = &sCreateBlueprintVersionResponse_BlueprintArn
+var CreateBlueprintVersionResponse_BlueprintVersion = &sCreateBlueprintVersionResponse_BlueprintVersion
+
+var CreateProjectRequest = &sCreateProjectRequest
+var CreateProjectRequest_ClientRequestToken = &sCreateProjectRequest_ClientRequestToken
+var CreateProjectRequest_ProjectName = &sCreateProjectRequest_ProjectName
+var CreateProjectRequest_ProjectDescription = &sCreateProjectRequest_ProjectDescription
+var CreateProjectRequest_ExtractionConfiguration = &sCreateProjectRequest_ExtractionConfiguration
+var CreateProjectRequest_GenerativeConfiguration = &sCreateProjectRequest_GenerativeConfiguration
+var CreateProjectRequest_CustomConfiguration = &sCreateProjectRequest_CustomConfiguration
+var CreateProjectRequest_SplitterConfiguration = &sCreateProjectRequest_SplitterConfiguration
+var CreateProjectRequest_SensitiveDataConfiguration = &sCreateProjectRequest_SensitiveDataConfiguration
+var CreateProjectRequest_EncryptionConfiguration = &sCreateProjectRequest_EncryptionConfiguration
+var CreateProjectRequest_Tags = &sCreateProjectRequest_Tags
+
+var CreateProjectResponse = &sCreateProjectResponse
+var CreateProjectResponse_ProjectArn = &sCreateProjectResponse_ProjectArn
+var CreateProjectResponse_Status = &sCreateProjectResponse_Status
+
+var DeleteAdapterRequest = &sDeleteAdapterRequest
+var DeleteAdapterRequest_AdapterId = &sDeleteAdapterRequest_AdapterId
+
+var DeleteAdapterResponse = &sDeleteAdapterResponse
+
+var DeleteAdapterVersionRequest = &sDeleteAdapterVersionRequest
+var DeleteAdapterVersionRequest_AdapterId = &sDeleteAdapterVersionRequest_AdapterId
+var DeleteAdapterVersionRequest_AdapterVersion = &sDeleteAdapterVersionRequest_AdapterVersion
+
+var DeleteAdapterVersionResponse = &sDeleteAdapterVersionResponse
+
+var DeleteBlueprintRequest = &sDeleteBlueprintRequest
+var DeleteBlueprintRequest_BlueprintArn = &sDeleteBlueprintRequest_BlueprintArn
+var DeleteBlueprintRequest_BlueprintVersion = &sDeleteBlueprintRequest_BlueprintVersion
+
+var DeleteBlueprintResponse = &sDeleteBlueprintResponse
+
+var DeleteProjectRequest = &sDeleteProjectRequest
+var DeleteProjectRequest_ProjectArn = &sDeleteProjectRequest_ProjectArn
+
+var DeleteProjectResponse = &sDeleteProjectResponse
+
+var DetectDocumentTextRequest = &sDetectDocumentTextRequest
+var DetectDocumentTextRequest_Document = &sDetectDocumentTextRequest_Document
+
+var DetectDocumentTextResponse = &sDetectDocumentTextResponse
+var DetectDocumentTextResponse_DocumentMetadata = &sDetectDocumentTextResponse_DocumentMetadata
+var DetectDocumentTextResponse_Blocks = &sDetectDocumentTextResponse_Blocks
+var DetectDocumentTextResponse_DetectDocumentTextModelVersion = &sDetectDocumentTextResponse_DetectDocumentTextModelVersion
+
+var GetAdapterRequest = &sGetAdapterRequest
+var GetAdapterRequest_AdapterId = &sGetAdapterRequest_AdapterId
+
+var GetAdapterResponse = &sGetAdapterResponse
+var GetAdapterResponse_AdapterId = &sGetAdapterResponse_AdapterId
+var GetAdapterResponse_AdapterName = &sGetAdapterResponse_AdapterName
+var GetAdapterResponse_CreationTime = &sGetAdapterResponse_CreationTime
+var GetAdapterResponse_Description = &sGetAdapterResponse_Description
+var GetAdapterResponse_FeatureTypes = &sGetAdapterResponse_FeatureTypes
+var GetAdapterResponse_AutoUpdate = &sGetAdapterResponse_AutoUpdate
+var GetAdapterResponse_Tags = &sGetAdapterResponse_Tags
+
+var GetAdapterVersionRequest = &sGetAdapterVersionRequest
+var GetAdapterVersionRequest_AdapterId = &sGetAdapterVersionRequest_AdapterId
+var GetAdapterVersionRequest_AdapterVersion = &sGetAdapterVersionRequest_AdapterVersion
+
+var GetAdapterVersionResponse = &sGetAdapterVersionResponse
+var GetAdapterVersionResponse_AdapterId = &sGetAdapterVersionResponse_AdapterId
+var GetAdapterVersionResponse_AdapterVersion = &sGetAdapterVersionResponse_AdapterVersion
+var GetAdapterVersionResponse_CreationTime = &sGetAdapterVersionResponse_CreationTime
+var GetAdapterVersionResponse_FeatureTypes = &sGetAdapterVersionResponse_FeatureTypes
+var GetAdapterVersionResponse_Status = &sGetAdapterVersionResponse_Status
+var GetAdapterVersionResponse_StatusMessage = &sGetAdapterVersionResponse_StatusMessage
+var GetAdapterVersionResponse_DatasetConfig = &sGetAdapterVersionResponse_DatasetConfig
+var GetAdapterVersionResponse_KMSKeyId = &sGetAdapterVersionResponse_KMSKeyId
+var GetAdapterVersionResponse_OutputConfig = &sGetAdapterVersionResponse_OutputConfig
+var GetAdapterVersionResponse_EvaluationMetrics = &sGetAdapterVersionResponse_EvaluationMetrics
+var GetAdapterVersionResponse_Tags = &sGetAdapterVersionResponse_Tags
+
+var GetBlueprintRequest = &sGetBlueprintRequest
+var GetBlueprintRequest_BlueprintArn = &sGetBlueprintRequest_BlueprintArn
+var GetBlueprintRequest_BlueprintVersion = &sGetBlueprintRequest_BlueprintVersion
+
+var GetBlueprintResponse = &sGetBlueprintResponse
+var GetBlueprintResponse_BlueprintArn = &sGetBlueprintResponse_BlueprintArn
+var GetBlueprintResponse_BlueprintName = &sGetBlueprintResponse_BlueprintName
+var GetBlueprintResponse_BlueprintVersion = &sGetBlueprintResponse_BlueprintVersion
+var GetBlueprintResponse_Schema = &sGetBlueprintResponse_Schema
+var GetBlueprintResponse_KmsKeyId = &sGetBlueprintResponse_KmsKeyId
+var GetBlueprintResponse_KmsEncryptionContext = &sGetBlueprintResponse_KmsEncryptionContext
+var GetBlueprintResponse_CreationTime = &sGetBlueprintResponse_CreationTime
+var GetBlueprintResponse_LastModifiedTime = &sGetBlueprintResponse_LastModifiedTime
+
+var GetDocumentAnalysisRequest = &sGetDocumentAnalysisRequest
+var GetDocumentAnalysisRequest_JobId = &sGetDocumentAnalysisRequest_JobId
+var GetDocumentAnalysisRequest_MaxResults = &sGetDocumentAnalysisRequest_MaxResults
+var GetDocumentAnalysisRequest_NextToken = &sGetDocumentAnalysisRequest_NextToken
+
+var GetDocumentAnalysisResponse = &sGetDocumentAnalysisResponse
+var GetDocumentAnalysisResponse_DocumentMetadata = &sGetDocumentAnalysisResponse_DocumentMetadata
+var GetDocumentAnalysisResponse_JobStatus = &sGetDocumentAnalysisResponse_JobStatus
+var GetDocumentAnalysisResponse_NextToken = &sGetDocumentAnalysisResponse_NextToken
+var GetDocumentAnalysisResponse_Blocks = &sGetDocumentAnalysisResponse_Blocks
+var GetDocumentAnalysisResponse_Warnings = &sGetDocumentAnalysisResponse_Warnings
+var GetDocumentAnalysisResponse_StatusMessage = &sGetDocumentAnalysisResponse_StatusMessage
+var GetDocumentAnalysisResponse_AnalyzeDocumentModelVersion = &sGetDocumentAnalysisResponse_AnalyzeDocumentModelVersion
+
+var GetDocumentInsightsRequest = &sGetDocumentInsightsRequest
+var GetDocumentInsightsRequest_JobArn = &sGetDocumentInsightsRequest_JobArn
+
+var GetDocumentInsightsResponse = &sGetDocumentInsightsResponse
+var GetDocumentInsightsResponse_Status = &sGetDocumentInsightsResponse_Status
+var GetDocumentInsightsResponse_OutputConfiguration = &sGetDocumentInsightsResponse_OutputConfiguration
+var GetDocumentInsightsResponse_ErrorType = &sGetDocumentInsightsResponse_ErrorType
+var GetDocumentInsightsResponse_ErrorMessage = &sGetDocumentInsightsResponse_ErrorMessage
+
+var GetDocumentTextDetectionRequest = &sGetDocumentTextDetectionRequest
+var GetDocumentTextDetectionRequest_JobId = &sGetDocumentTextDetectionRequest_JobId
+var GetDocumentTextDetectionRequest_MaxResults = &sGetDocumentTextDetectionRequest_MaxResults
+var GetDocumentTextDetectionRequest_NextToken = &sGetDocumentTextDetectionRequest_NextToken
+
+var GetDocumentTextDetectionResponse = &sGetDocumentTextDetectionResponse
+var GetDocumentTextDetectionResponse_DocumentMetadata = &sGetDocumentTextDetectionResponse_DocumentMetadata
+var GetDocumentTextDetectionResponse_JobStatus = &sGetDocumentTextDetectionResponse_JobStatus
+var GetDocumentTextDetectionResponse_NextToken = &sGetDocumentTextDetectionResponse_NextToken
+var GetDocumentTextDetectionResponse_Blocks = &sGetDocumentTextDetectionResponse_Blocks
+var GetDocumentTextDetectionResponse_Warnings = &sGetDocumentTextDetectionResponse_Warnings
+var GetDocumentTextDetectionResponse_StatusMessage = &sGetDocumentTextDetectionResponse_StatusMessage
+var GetDocumentTextDetectionResponse_DetectDocumentTextModelVersion = &sGetDocumentTextDetectionResponse_DetectDocumentTextModelVersion
+
+var GetExpenseAnalysisRequest = &sGetExpenseAnalysisRequest
+var GetExpenseAnalysisRequest_JobId = &sGetExpenseAnalysisRequest_JobId
+var GetExpenseAnalysisRequest_MaxResults = &sGetExpenseAnalysisRequest_MaxResults
+var GetExpenseAnalysisRequest_NextToken = &sGetExpenseAnalysisRequest_NextToken
+
+var GetExpenseAnalysisResponse = &sGetExpenseAnalysisResponse
+var GetExpenseAnalysisResponse_DocumentMetadata = &sGetExpenseAnalysisResponse_DocumentMetadata
+var GetExpenseAnalysisResponse_JobStatus = &sGetExpenseAnalysisResponse_JobStatus
+var GetExpenseAnalysisResponse_NextToken = &sGetExpenseAnalysisResponse_NextToken
+var GetExpenseAnalysisResponse_ExpenseDocuments = &sGetExpenseAnalysisResponse_ExpenseDocuments
+var GetExpenseAnalysisResponse_Warnings = &sGetExpenseAnalysisResponse_Warnings
+var GetExpenseAnalysisResponse_StatusMessage = &sGetExpenseAnalysisResponse_StatusMessage
+var GetExpenseAnalysisResponse_AnalyzeExpenseModelVersion = &sGetExpenseAnalysisResponse_AnalyzeExpenseModelVersion
+
+var GetLendingAnalysisRequest = &sGetLendingAnalysisRequest
+var GetLendingAnalysisRequest_JobId = &sGetLendingAnalysisRequest_JobId
+var GetLendingAnalysisRequest_MaxResults = &sGetLendingAnalysisRequest_MaxResults
+var GetLendingAnalysisRequest_NextToken = &sGetLendingAnalysisRequest_NextToken
+
+var GetLendingAnalysisResponse = &sGetLendingAnalysisResponse
+var GetLendingAnalysisResponse_DocumentMetadata = &sGetLendingAnalysisResponse_DocumentMetadata
+var GetLendingAnalysisResponse_JobStatus = &sGetLendingAnalysisResponse_JobStatus
+var GetLendingAnalysisResponse_NextToken = &sGetLendingAnalysisResponse_NextToken
+var GetLendingAnalysisResponse_Results = &sGetLendingAnalysisResponse_Results
+var GetLendingAnalysisResponse_Warnings = &sGetLendingAnalysisResponse_Warnings
+var GetLendingAnalysisResponse_StatusMessage = &sGetLendingAnalysisResponse_StatusMessage
+var GetLendingAnalysisResponse_AnalyzeLendingModelVersion = &sGetLendingAnalysisResponse_AnalyzeLendingModelVersion
+
+var GetLendingAnalysisSummaryRequest = &sGetLendingAnalysisSummaryRequest
+var GetLendingAnalysisSummaryRequest_JobId = &sGetLendingAnalysisSummaryRequest_JobId
+
+var GetLendingAnalysisSummaryResponse = &sGetLendingAnalysisSummaryResponse
+var GetLendingAnalysisSummaryResponse_DocumentMetadata = &sGetLendingAnalysisSummaryResponse_DocumentMetadata
+var GetLendingAnalysisSummaryResponse_JobStatus = &sGetLendingAnalysisSummaryResponse_JobStatus
+var GetLendingAnalysisSummaryResponse_Summary = &sGetLendingAnalysisSummaryResponse_Summary
+var GetLendingAnalysisSummaryResponse_Warnings = &sGetLendingAnalysisSummaryResponse_Warnings
+var GetLendingAnalysisSummaryResponse_StatusMessage = &sGetLendingAnalysisSummaryResponse_StatusMessage
+var GetLendingAnalysisSummaryResponse_AnalyzeLendingModelVersion = &sGetLendingAnalysisSummaryResponse_AnalyzeLendingModelVersion
+
+var GetProjectRequest = &sGetProjectRequest
+var GetProjectRequest_ProjectArn = &sGetProjectRequest_ProjectArn
+
+var GetProjectResponse = &sGetProjectResponse
+var GetProjectResponse_ProjectArn = &sGetProjectResponse_ProjectArn
+var GetProjectResponse_ProjectName = &sGetProjectResponse_ProjectName
+var GetProjectResponse_ProjectDescription = &sGetProjectResponse_ProjectDescription
+var GetProjectResponse_Status = &sGetProjectResponse_Status
+var GetProjectResponse_ExtractionConfiguration = &sGetProjectResponse_ExtractionConfiguration
+var GetProjectResponse_GenerativeConfiguration = &sGetProjectResponse_GenerativeConfiguration
+var GetProjectResponse_CustomConfiguration = &sGetProjectResponse_CustomConfiguration
+var GetProjectResponse_SplitterConfiguration = &sGetProjectResponse_SplitterConfiguration
+var GetProjectResponse_SensitiveDataConfiguration = &sGetProjectResponse_SensitiveDataConfiguration
+var GetProjectResponse_EncryptionConfiguration = &sGetProjectResponse_EncryptionConfiguration
+var GetProjectResponse_CreationTime = &sGetProjectResponse_CreationTime
+var GetProjectResponse_LastModifiedTime = &sGetProjectResponse_LastModifiedTime
+
+var ListAdaptersRequest = &sListAdaptersRequest
+var ListAdaptersRequest_AfterCreationTime = &sListAdaptersRequest_AfterCreationTime
+var ListAdaptersRequest_BeforeCreationTime = &sListAdaptersRequest_BeforeCreationTime
+var ListAdaptersRequest_MaxResults = &sListAdaptersRequest_MaxResults
+var ListAdaptersRequest_NextToken = &sListAdaptersRequest_NextToken
+
+var ListAdaptersResponse = &sListAdaptersResponse
+var ListAdaptersResponse_Adapters = &sListAdaptersResponse_Adapters
+var ListAdaptersResponse_NextToken = &sListAdaptersResponse_NextToken
+
+var ListAdapterVersionsRequest = &sListAdapterVersionsRequest
+var ListAdapterVersionsRequest_AdapterId = &sListAdapterVersionsRequest_AdapterId
+var ListAdapterVersionsRequest_AfterCreationTime = &sListAdapterVersionsRequest_AfterCreationTime
+var ListAdapterVersionsRequest_BeforeCreationTime = &sListAdapterVersionsRequest_BeforeCreationTime
+var ListAdapterVersionsRequest_MaxResults = &sListAdapterVersionsRequest_MaxResults
+var ListAdapterVersionsRequest_NextToken = &sListAdapterVersionsRequest_NextToken
+
+var ListAdapterVersionsResponse = &sListAdapterVersionsResponse
+var ListAdapterVersionsResponse_AdapterVersions = &sListAdapterVersionsResponse_AdapterVersions
+var ListAdapterVersionsResponse_NextToken = &sListAdapterVersionsResponse_NextToken
+
+var ListBlueprintsRequest = &sListBlueprintsRequest
+var ListBlueprintsRequest_MaxResults = &sListBlueprintsRequest_MaxResults
+var ListBlueprintsRequest_NextToken = &sListBlueprintsRequest_NextToken
+var ListBlueprintsRequest_BlueprintArn = &sListBlueprintsRequest_BlueprintArn
+var ListBlueprintsRequest_ProjectFilter = &sListBlueprintsRequest_ProjectFilter
+var ListBlueprintsRequest_ResourceOwner = &sListBlueprintsRequest_ResourceOwner
+
+var ListBlueprintsResponse = &sListBlueprintsResponse
+var ListBlueprintsResponse_Blueprints = &sListBlueprintsResponse_Blueprints
+var ListBlueprintsResponse_NextToken = &sListBlueprintsResponse_NextToken
+
+var ListProjectsRequest = &sListProjectsRequest
+var ListProjectsRequest_MaxResults = &sListProjectsRequest_MaxResults
+var ListProjectsRequest_NextToken = &sListProjectsRequest_NextToken
+var ListProjectsRequest_BlueprintFilter = &sListProjectsRequest_BlueprintFilter
+
+var ListProjectsResponse = &sListProjectsResponse
+var ListProjectsResponse_Projects = &sListProjectsResponse_Projects
+var ListProjectsResponse_NextToken = &sListProjectsResponse_NextToken
+
+var ListTagsForResourceRequest = &sListTagsForResourceRequest
+var ListTagsForResourceRequest_ResourceARN = &sListTagsForResourceRequest_ResourceARN
+
+var ListTagsForResourceResponse = &sListTagsForResourceResponse
+var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
+
+var StartDocumentAnalysisRequest = &sStartDocumentAnalysisRequest
+var StartDocumentAnalysisRequest_DocumentLocation = &sStartDocumentAnalysisRequest_DocumentLocation
+var StartDocumentAnalysisRequest_FeatureTypes = &sStartDocumentAnalysisRequest_FeatureTypes
+var StartDocumentAnalysisRequest_ClientRequestToken = &sStartDocumentAnalysisRequest_ClientRequestToken
+var StartDocumentAnalysisRequest_JobTag = &sStartDocumentAnalysisRequest_JobTag
+var StartDocumentAnalysisRequest_NotificationChannel = &sStartDocumentAnalysisRequest_NotificationChannel
+var StartDocumentAnalysisRequest_OutputConfig = &sStartDocumentAnalysisRequest_OutputConfig
+var StartDocumentAnalysisRequest_KMSKeyId = &sStartDocumentAnalysisRequest_KMSKeyId
+var StartDocumentAnalysisRequest_QueriesConfig = &sStartDocumentAnalysisRequest_QueriesConfig
+var StartDocumentAnalysisRequest_AdaptersConfig = &sStartDocumentAnalysisRequest_AdaptersConfig
+
+var StartDocumentAnalysisResponse = &sStartDocumentAnalysisResponse
+var StartDocumentAnalysisResponse_JobId = &sStartDocumentAnalysisResponse_JobId
+
+var StartDocumentInsightsRequest = &sStartDocumentInsightsRequest
+var StartDocumentInsightsRequest_InputConfiguration = &sStartDocumentInsightsRequest_InputConfiguration
+var StartDocumentInsightsRequest_OutputConfiguration = &sStartDocumentInsightsRequest_OutputConfiguration
+var StartDocumentInsightsRequest_ProjectArn = &sStartDocumentInsightsRequest_ProjectArn
+var StartDocumentInsightsRequest_Blueprints = &sStartDocumentInsightsRequest_Blueprints
+var StartDocumentInsightsRequest_EncryptionConfiguration = &sStartDocumentInsightsRequest_EncryptionConfiguration
+var StartDocumentInsightsRequest_NotificationConfiguration = &sStartDocumentInsightsRequest_NotificationConfiguration
+var StartDocumentInsightsRequest_Tags = &sStartDocumentInsightsRequest_Tags
+
+var StartDocumentInsightsResponse = &sStartDocumentInsightsResponse
+var StartDocumentInsightsResponse_JobArn = &sStartDocumentInsightsResponse_JobArn
+
+var StartDocumentTextDetectionRequest = &sStartDocumentTextDetectionRequest
+var StartDocumentTextDetectionRequest_DocumentLocation = &sStartDocumentTextDetectionRequest_DocumentLocation
+var StartDocumentTextDetectionRequest_ClientRequestToken = &sStartDocumentTextDetectionRequest_ClientRequestToken
+var StartDocumentTextDetectionRequest_JobTag = &sStartDocumentTextDetectionRequest_JobTag
+var StartDocumentTextDetectionRequest_NotificationChannel = &sStartDocumentTextDetectionRequest_NotificationChannel
+var StartDocumentTextDetectionRequest_OutputConfig = &sStartDocumentTextDetectionRequest_OutputConfig
+var StartDocumentTextDetectionRequest_KMSKeyId = &sStartDocumentTextDetectionRequest_KMSKeyId
+
+var StartDocumentTextDetectionResponse = &sStartDocumentTextDetectionResponse
+var StartDocumentTextDetectionResponse_JobId = &sStartDocumentTextDetectionResponse_JobId
+
+var StartExpenseAnalysisRequest = &sStartExpenseAnalysisRequest
+var StartExpenseAnalysisRequest_DocumentLocation = &sStartExpenseAnalysisRequest_DocumentLocation
+var StartExpenseAnalysisRequest_ClientRequestToken = &sStartExpenseAnalysisRequest_ClientRequestToken
+var StartExpenseAnalysisRequest_JobTag = &sStartExpenseAnalysisRequest_JobTag
+var StartExpenseAnalysisRequest_NotificationChannel = &sStartExpenseAnalysisRequest_NotificationChannel
+var StartExpenseAnalysisRequest_OutputConfig = &sStartExpenseAnalysisRequest_OutputConfig
+var StartExpenseAnalysisRequest_KMSKeyId = &sStartExpenseAnalysisRequest_KMSKeyId
+
+var StartExpenseAnalysisResponse = &sStartExpenseAnalysisResponse
+var StartExpenseAnalysisResponse_JobId = &sStartExpenseAnalysisResponse_JobId
+
+var StartLendingAnalysisRequest = &sStartLendingAnalysisRequest
+var StartLendingAnalysisRequest_DocumentLocation = &sStartLendingAnalysisRequest_DocumentLocation
+var StartLendingAnalysisRequest_ClientRequestToken = &sStartLendingAnalysisRequest_ClientRequestToken
+var StartLendingAnalysisRequest_JobTag = &sStartLendingAnalysisRequest_JobTag
+var StartLendingAnalysisRequest_NotificationChannel = &sStartLendingAnalysisRequest_NotificationChannel
+var StartLendingAnalysisRequest_OutputConfig = &sStartLendingAnalysisRequest_OutputConfig
+var StartLendingAnalysisRequest_KMSKeyId = &sStartLendingAnalysisRequest_KMSKeyId
+
+var StartLendingAnalysisResponse = &sStartLendingAnalysisResponse
+var StartLendingAnalysisResponse_JobId = &sStartLendingAnalysisResponse_JobId
+
+var TagResourceRequest = &sTagResourceRequest
+var TagResourceRequest_ResourceARN = &sTagResourceRequest_ResourceARN
+var TagResourceRequest_Tags = &sTagResourceRequest_Tags
+
+var TagResourceResponse = &sTagResourceResponse
+
+var UntagResourceRequest = &sUntagResourceRequest
+var UntagResourceRequest_ResourceARN = &sUntagResourceRequest_ResourceARN
+var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
+
+var UntagResourceResponse = &sUntagResourceResponse
+
+var UpdateAdapterRequest = &sUpdateAdapterRequest
+var UpdateAdapterRequest_AdapterId = &sUpdateAdapterRequest_AdapterId
+var UpdateAdapterRequest_Description = &sUpdateAdapterRequest_Description
+var UpdateAdapterRequest_AdapterName = &sUpdateAdapterRequest_AdapterName
+var UpdateAdapterRequest_AutoUpdate = &sUpdateAdapterRequest_AutoUpdate
+
+var UpdateAdapterResponse = &sUpdateAdapterResponse
+var UpdateAdapterResponse_AdapterId = &sUpdateAdapterResponse_AdapterId
+var UpdateAdapterResponse_AdapterName = &sUpdateAdapterResponse_AdapterName
+var UpdateAdapterResponse_CreationTime = &sUpdateAdapterResponse_CreationTime
+var UpdateAdapterResponse_Description = &sUpdateAdapterResponse_Description
+var UpdateAdapterResponse_FeatureTypes = &sUpdateAdapterResponse_FeatureTypes
+var UpdateAdapterResponse_AutoUpdate = &sUpdateAdapterResponse_AutoUpdate
+
+var UpdateBlueprintRequest = &sUpdateBlueprintRequest
+var UpdateBlueprintRequest_BlueprintArn = &sUpdateBlueprintRequest_BlueprintArn
+var UpdateBlueprintRequest_Schema = &sUpdateBlueprintRequest_Schema
+var UpdateBlueprintRequest_EncryptionConfiguration = &sUpdateBlueprintRequest_EncryptionConfiguration
+
+var UpdateBlueprintResponse = &sUpdateBlueprintResponse
+var UpdateBlueprintResponse_BlueprintArn = &sUpdateBlueprintResponse_BlueprintArn
+
+var UpdateProjectRequest = &sUpdateProjectRequest
+var UpdateProjectRequest_ProjectArn = &sUpdateProjectRequest_ProjectArn
+var UpdateProjectRequest_ProjectDescription = &sUpdateProjectRequest_ProjectDescription
+var UpdateProjectRequest_ExtractionConfiguration = &sUpdateProjectRequest_ExtractionConfiguration
+var UpdateProjectRequest_GenerativeConfiguration = &sUpdateProjectRequest_GenerativeConfiguration
+var UpdateProjectRequest_CustomConfiguration = &sUpdateProjectRequest_CustomConfiguration
+var UpdateProjectRequest_SplitterConfiguration = &sUpdateProjectRequest_SplitterConfiguration
+var UpdateProjectRequest_SensitiveDataConfiguration = &sUpdateProjectRequest_SensitiveDataConfiguration
+var UpdateProjectRequest_EncryptionConfiguration = &sUpdateProjectRequest_EncryptionConfiguration
+
+var UpdateProjectResponse = &sUpdateProjectResponse
+var UpdateProjectResponse_ProjectArn = &sUpdateProjectResponse_ProjectArn
+var UpdateProjectResponse_Status = &sUpdateProjectResponse_Status
+
+var Textract = &smithy.ServiceSchema{Schema: &s_Textract, Version: "2018-06-27"}

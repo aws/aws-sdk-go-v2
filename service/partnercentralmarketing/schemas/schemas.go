@@ -4,3528 +4,3309 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var BatchCreateCampaignAsset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "BatchCreateCampaignAsset",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateCampaign = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CreateCampaign",
-}, smithy.ShapeTypeOperation, 0)
-
-var CreateSocialConnectionAuthorizationUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CreateSocialConnectionAuthorizationUrl",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeactivateCampaignAsset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "DeactivateCampaignAsset",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteCampaign = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "DeleteCampaign",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteCampaignAsset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "DeleteCampaignAsset",
-}, smithy.ShapeTypeOperation, 0)
-
-var DeleteSocialConnection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "DeleteSocialConnection",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCampaign = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "GetCampaign",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCampaignAsset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "GetCampaignAsset",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCampaignAssetActivationTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "GetCampaignAssetActivationTask",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCampaignAssetExportTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "GetCampaignAssetExportTask",
-}, smithy.ShapeTypeOperation, 0)
-
-var GetCampaignTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "GetCampaignTemplate",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCampaignAssets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ListCampaignAssets",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListCampaigns = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ListCampaigns",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListSocialConnections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ListSocialConnections",
-}, smithy.ShapeTypeOperation, 0)
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var SearchCampaignTemplates = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "SearchCampaignTemplates",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartCampaignAssetActivationTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "StartCampaignAssetActivationTask",
-}, smithy.ShapeTypeOperation, 0)
-
-var StartCampaignAssetExportTask = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "StartCampaignAssetExportTask",
-}, smithy.ShapeTypeOperation, 0)
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateCampaign = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "UpdateCampaign",
-}, smithy.ShapeTypeOperation, 0)
-
-var UpdateCampaignAsset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "UpdateCampaignAsset",
-}, smithy.ShapeTypeOperation, 0)
-
-var _AWSPartnerDemandGenerator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "AWSPartnerDemandGenerator",
-}, smithy.ShapeTypeService, 0)
-
-var AWSPartnerDemandGenerator = smithy.NewServiceSchema(_AWSPartnerDemandGenerator, "2026-05-31")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var AccessDeniedException_Reason *smithy.Schema
-
-var AccessDeniedExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "AccessDeniedExceptionReason",
-}, smithy.ShapeTypeEnum, 1)
-var AccessDeniedExceptionReason_INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE *smithy.Schema
-
-var ActivationIssue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ActivationIssue",
-}, smithy.ShapeTypeStructure, 6)
-var ActivationIssue_Code *smithy.Schema
-
-var ActivationIssue_FieldId *smithy.Schema
-
-var ActivationIssue_CampaignSetting *smithy.Schema
-
-var ActivationIssue_PartnerProfileField *smithy.Schema
-
-var ActivationIssue_AffectedAssetIds *smithy.Schema
-
-var ActivationIssue_Message *smithy.Schema
-
-var _ActivationIssueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ActivationIssueList",
-}, smithy.ShapeTypeList, 1)
-var _ActivationIssueList_member *smithy.Schema
-
-var _AllowedTagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "AllowedTagList",
-}, smithy.ShapeTypeList, 1)
-var _AllowedTagList_member *smithy.Schema
-
-var _Amount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "Amount",
-}, smithy.ShapeTypeString, 0)
-
-var _AssetBodyContent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "AssetBodyContent",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var AssetLanguage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "AssetLanguage",
-}, smithy.ShapeTypeEnum, 14)
-var AssetLanguage_EN *smithy.Schema
-
-var AssetLanguage_ES *smithy.Schema
-
-var AssetLanguage_ES_419 *smithy.Schema
-
-var AssetLanguage_FR *smithy.Schema
-
-var AssetLanguage_DE *smithy.Schema
-
-var AssetLanguage_IT *smithy.Schema
-
-var AssetLanguage_PT_BR *smithy.Schema
-
-var AssetLanguage_ID *smithy.Schema
-
-var AssetLanguage_TR *smithy.Schema
-
-var AssetLanguage_JA *smithy.Schema
-
-var AssetLanguage_KO *smithy.Schema
-
-var AssetLanguage_ZH_HANS *smithy.Schema
-
-var AssetLanguage_ZH_HANT *smithy.Schema
-
-var AssetLanguage_AR *smithy.Schema
-
-var AssetLinkFieldType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "AssetLinkFieldType",
-}, smithy.ShapeTypeStructure, 2)
-var AssetLinkFieldType_Category *smithy.Schema
-
-var AssetLinkFieldType_LabelFieldId *smithy.Schema
-
-var _AssetName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "AssetName",
-}, smithy.ShapeTypeString, 0)
-
-var AttemptStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "AttemptStatus",
-}, smithy.ShapeTypeEnum, 3)
-var AttemptStatus_IN_PROGRESS *smithy.Schema
-
-var AttemptStatus_SUCCEEDED *smithy.Schema
-
-var AttemptStatus_FAILED *smithy.Schema
-
-var _AuthorizationUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "AuthorizationUrl",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _AwsServiceFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "AwsServiceFilterList",
-}, smithy.ShapeTypeList, 1)
-var _AwsServiceFilterList_member *smithy.Schema
-
-var _AwsServicesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "AwsServicesList",
-}, smithy.ShapeTypeList, 1)
-var _AwsServicesList_member *smithy.Schema
-
-var _BatchCreateCampaignAssetEntries = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "BatchCreateCampaignAssetEntries",
-}, smithy.ShapeTypeList, 1)
-var _BatchCreateCampaignAssetEntries_member *smithy.Schema
-
-var BatchCreateCampaignAssetEntry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "BatchCreateCampaignAssetEntry",
-}, smithy.ShapeTypeStructure, 1)
-var BatchCreateCampaignAssetEntry_SourceAssetTemplateIdentifier *smithy.Schema
-
-var BatchCreateCampaignAssetError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "BatchCreateCampaignAssetError",
-}, smithy.ShapeTypeStructure, 3)
-var BatchCreateCampaignAssetError_SourceAssetTemplateId *smithy.Schema
-
-var BatchCreateCampaignAssetError_Code *smithy.Schema
-
-var BatchCreateCampaignAssetError_Message *smithy.Schema
-
-var _BatchCreateCampaignAssetErrors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "BatchCreateCampaignAssetErrors",
-}, smithy.ShapeTypeList, 1)
-var _BatchCreateCampaignAssetErrors_member *smithy.Schema
-
-var BatchCreateCampaignAssetResult = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "BatchCreateCampaignAssetResult",
-}, smithy.ShapeTypeStructure, 3)
-var BatchCreateCampaignAssetResult_SourceAssetTemplateId *smithy.Schema
-
-var BatchCreateCampaignAssetResult_Id *smithy.Schema
-
-var BatchCreateCampaignAssetResult_Layout *smithy.Schema
-
-var _BatchCreateCampaignAssetResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "BatchCreateCampaignAssetResults",
-}, smithy.ShapeTypeList, 1)
-var _BatchCreateCampaignAssetResults_member *smithy.Schema
-
-var Campaign = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "Campaign",
-}, smithy.ShapeTypeStructure, 22)
-var Campaign_CampaignId *smithy.Schema
-
-var Campaign_Arn *smithy.Schema
-
-var Campaign_Name *smithy.Schema
-
-var Campaign_State *smithy.Schema
-
-var Campaign_CampaignTemplateId *smithy.Schema
-
-var Campaign_Language *smithy.Schema
-
-var Campaign_PartnerProfile *smithy.Schema
-
-var Campaign_SenderEmail *smithy.Schema
-
-var Campaign_PrivacyPolicyUrl *smithy.Schema
-
-var Campaign_PartnerAddress *smithy.Schema
-
-var Campaign_PartnerBadge *smithy.Schema
-
-var Campaign_EmailTarget *smithy.Schema
-
-var Campaign_EmailTargetEngagementGroupIds *smithy.Schema
-
-var Campaign_SocialConnections *smithy.Schema
-
-var Campaign_EstimatedBudget *smithy.Schema
-
-var Campaign_TotalBudget *smithy.Schema
-
-var Campaign_TargetAudience *smithy.Schema
-
-var Campaign_StartOn *smithy.Schema
-
-var Campaign_EndOn *smithy.Schema
-
-var Campaign_CreatedAt *smithy.Schema
-
-var Campaign_UpdatedAt *smithy.Schema
-
-var Campaign_ActivationIssues *smithy.Schema
-
-var CampaignAsset = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAsset",
-}, smithy.ShapeTypeStructure, 21)
-var CampaignAsset_Id *smithy.Schema
-
-var CampaignAsset_CampaignId *smithy.Schema
-
-var CampaignAsset_Category *smithy.Schema
-
-var CampaignAsset_Name *smithy.Schema
-
-var CampaignAsset_LinkLabel *smithy.Schema
-
-var CampaignAsset_State *smithy.Schema
-
-var CampaignAsset_LastActivationStatus *smithy.Schema
-
-var CampaignAsset_DeliveryStatus *smithy.Schema
-
-var CampaignAsset_DeliveryStatusReason *smithy.Schema
-
-var CampaignAsset_SourceAssetTemplateId *smithy.Schema
-
-var CampaignAsset_SocialPlatform *smithy.Schema
-
-var CampaignAsset_FileFormat *smithy.Schema
-
-var CampaignAsset_SendMode *smithy.Schema
-
-var CampaignAsset_ScheduledSendAt *smithy.Schema
-
-var CampaignAsset_FieldValues *smithy.Schema
-
-var CampaignAsset_LayoutPreviews *smithy.Schema
-
-var CampaignAsset_Layout *smithy.Schema
-
-var CampaignAsset_ActivationIssues *smithy.Schema
-
-var CampaignAsset_PublicUrl *smithy.Schema
-
-var CampaignAsset_CreatedAt *smithy.Schema
-
-var CampaignAsset_UpdatedAt *smithy.Schema
-
-var CampaignAssetActivationOutcome = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetActivationOutcome",
-}, smithy.ShapeTypeStructure, 4)
-var CampaignAssetActivationOutcome_CampaignAssetId *smithy.Schema
-
-var CampaignAssetActivationOutcome_Status *smithy.Schema
-
-var CampaignAssetActivationOutcome_Reason *smithy.Schema
-
-var CampaignAssetActivationOutcome_Message *smithy.Schema
-
-var _CampaignAssetActivationOutcomes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetActivationOutcomes",
-}, smithy.ShapeTypeList, 1)
-var _CampaignAssetActivationOutcomes_member *smithy.Schema
-
-var CampaignAssetActivationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetActivationStatus",
-}, smithy.ShapeTypeEnum, 3)
-var CampaignAssetActivationStatus_IN_PROGRESS *smithy.Schema
-
-var CampaignAssetActivationStatus_SUCCEEDED *smithy.Schema
-
-var CampaignAssetActivationStatus_FAILED *smithy.Schema
-
-var _CampaignAssetActivationTaskId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetActivationTaskId",
-}, smithy.ShapeTypeString, 0)
-
-var CampaignAssetActivationTaskStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetActivationTaskStatus",
-}, smithy.ShapeTypeEnum, 4)
-var CampaignAssetActivationTaskStatus_IN_PROGRESS *smithy.Schema
-
-var CampaignAssetActivationTaskStatus_SUCCEEDED *smithy.Schema
-
-var CampaignAssetActivationTaskStatus_PARTIAL_FAILURE *smithy.Schema
-
-var CampaignAssetActivationTaskStatus_FAILED *smithy.Schema
-
-var CampaignAssetCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetCategory",
-}, smithy.ShapeTypeEnum, 5)
-var CampaignAssetCategory_EMAIL *smithy.Schema
-
-var CampaignAssetCategory_LANDING_PAGE *smithy.Schema
-
-var CampaignAssetCategory_SOCIAL_POST *smithy.Schema
-
-var CampaignAssetCategory_BANNER_AD *smithy.Schema
-
-var CampaignAssetCategory_DOCUMENT *smithy.Schema
-
-var CampaignAssetExportFailureCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetExportFailureCode",
-}, smithy.ShapeTypeEnum, 5)
-var CampaignAssetExportFailureCode_EXPORT_TIMEOUT *smithy.Schema
-
-var CampaignAssetExportFailureCode_EXPORT_TOO_LARGE *smithy.Schema
-
-var CampaignAssetExportFailureCode_PACKAGING_ERROR *smithy.Schema
-
-var CampaignAssetExportFailureCode_SOURCE_OBJECT_MISSING *smithy.Schema
-
-var CampaignAssetExportFailureCode_INTERNAL_ERROR *smithy.Schema
-
-var CampaignAssetExportFailureReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetExportFailureReason",
-}, smithy.ShapeTypeStructure, 2)
-var CampaignAssetExportFailureReason_Code *smithy.Schema
-
-var CampaignAssetExportFailureReason_Message *smithy.Schema
-
-var _CampaignAssetExportTaskId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetExportTaskId",
-}, smithy.ShapeTypeString, 0)
-
-var CampaignAssetExportTaskStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetExportTaskStatus",
-}, smithy.ShapeTypeEnum, 3)
-var CampaignAssetExportTaskStatus_IN_PROGRESS *smithy.Schema
-
-var CampaignAssetExportTaskStatus_COMPLETED *smithy.Schema
-
-var CampaignAssetExportTaskStatus_FAILED *smithy.Schema
-
-var CampaignAssetFieldValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetFieldValue",
-}, smithy.ShapeTypeStructure, 2)
-var CampaignAssetFieldValue_Field *smithy.Schema
-
-var CampaignAssetFieldValue_Value *smithy.Schema
-
-var _CampaignAssetFieldValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetFieldValueList",
-}, smithy.ShapeTypeList, 1)
-var _CampaignAssetFieldValueList_member *smithy.Schema
-
-var _CampaignAssetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetId",
-}, smithy.ShapeTypeString, 0)
-
-var _CampaignAssetIdentifiers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetIdentifiers",
-}, smithy.ShapeTypeList, 1)
-var _CampaignAssetIdentifiers_member *smithy.Schema
-
-var _CampaignAssetIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetIdList",
-}, smithy.ShapeTypeList, 1)
-var _CampaignAssetIdList_member *smithy.Schema
-
-var CampaignAssetImageSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetImageSource",
-}, smithy.ShapeTypeStructure, 3)
-var CampaignAssetImageSource_CampaignIdentifier *smithy.Schema
-
-var CampaignAssetImageSource_CampaignAssetIdentifier *smithy.Schema
-
-var CampaignAssetImageSource_FieldId *smithy.Schema
-
-var CampaignAssetLayout = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetLayout",
-}, smithy.ShapeTypeStructure, 2)
-var CampaignAssetLayout_Selected *smithy.Schema
-
-var CampaignAssetLayout_Options *smithy.Schema
-
-var CampaignAssetLayoutOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetLayoutOption",
-}, smithy.ShapeTypeStructure, 4)
-var CampaignAssetLayoutOption_Value *smithy.Schema
-
-var CampaignAssetLayoutOption_Label *smithy.Schema
-
-var CampaignAssetLayoutOption_FieldIds *smithy.Schema
-
-var CampaignAssetLayoutOption_LayoutPreviews *smithy.Schema
-
-var _CampaignAssetLayoutOptionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetLayoutOptionList",
-}, smithy.ShapeTypeList, 1)
-var _CampaignAssetLayoutOptionList_member *smithy.Schema
-
-var CampaignAssetState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetState",
-}, smithy.ShapeTypeEnum, 2)
-var CampaignAssetState_INACTIVE *smithy.Schema
-
-var CampaignAssetState_ACTIVE *smithy.Schema
-
-var CampaignAssetStateReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetStateReason",
-}, smithy.ShapeTypeEnum, 36)
-var CampaignAssetStateReason_ASSET_NOT_FOUND *smithy.Schema
-
-var CampaignAssetStateReason_ASSET_NOT_STARTABLE *smithy.Schema
-
-var CampaignAssetStateReason_ASSET_START_IN_PROGRESS *smithy.Schema
-
-var CampaignAssetStateReason_ASSET_ALREADY_ACTIVE *smithy.Schema
-
-var CampaignAssetStateReason_SEND_WINDOW_TOO_SOON *smithy.Schema
-
-var CampaignAssetStateReason_REQUIRED_FIELD_MISSING *smithy.Schema
-
-var CampaignAssetStateReason_RECIPIENT_LIST_MISSING *smithy.Schema
-
-var CampaignAssetStateReason_ENGAGEMENT_GROUPS_UNAVAILABLE *smithy.Schema
-
-var CampaignAssetStateReason_SENDER_EMAIL_MISSING *smithy.Schema
-
-var CampaignAssetStateReason_END_ON_MISSING *smithy.Schema
-
-var CampaignAssetStateReason_ASSET_CONTENT_MISSING *smithy.Schema
-
-var CampaignAssetStateReason_ASSET_NOT_ACTIVATABLE *smithy.Schema
-
-var CampaignAssetStateReason_TEMPLATE_CHANGED *smithy.Schema
-
-var CampaignAssetStateReason_PARTNER_IMAGE_REJECTED *smithy.Schema
-
-var CampaignAssetStateReason_PREREQUISITE_ASSET_NOT_ACTIVE *smithy.Schema
-
-var CampaignAssetStateReason_PARTNER_NOT_PROVISIONED *smithy.Schema
-
-var CampaignAssetStateReason_RECIPIENT_LIST_EMPTY *smithy.Schema
-
-var CampaignAssetStateReason_RECIPIENT_LIMIT_EXCEEDED *smithy.Schema
-
-var CampaignAssetStateReason_CONTACT_OPT_IN_REQUIRED *smithy.Schema
-
-var CampaignAssetStateReason_MAILING_CREDITS_EXHAUSTED *smithy.Schema
-
-var CampaignAssetStateReason_SENDER_EMAIL_INVALID *smithy.Schema
-
-var CampaignAssetStateReason_SOCIAL_CONNECTION_MISSING *smithy.Schema
-
-var CampaignAssetStateReason_SOCIAL_CONNECTION_EXPIRED *smithy.Schema
-
-var CampaignAssetStateReason_SOCIAL_CONNECTION_PAGE_REQUIRED *smithy.Schema
-
-var CampaignAssetStateReason_DELIVERY_FAILED *smithy.Schema
-
-var CampaignAssetStateReason_INTERNAL_ERROR *smithy.Schema
-
-var CampaignAssetStateReason_MAILING_CREDITS_INSUFFICIENT *smithy.Schema
-
-var CampaignAssetStateReason_PARTNER_PROFILE_FIELD_MISSING *smithy.Schema
-
-var CampaignAssetStateReason_PARTNER_PROFILE_FIELD_DOES_NOT_FIT *smithy.Schema
-
-var CampaignAssetStateReason_SOCIAL_CONNECTION_NOT_CHOSEN *smithy.Schema
-
-var CampaignAssetStateReason_PRIVACY_POLICY_URL_MISSING *smithy.Schema
-
-var CampaignAssetStateReason_PARTNER_ADDRESS_MISSING *smithy.Schema
-
-var CampaignAssetStateReason_SEND_MODE_MISSING *smithy.Schema
-
-var CampaignAssetStateReason_CONTENT_REJECTED *smithy.Schema
-
-var CampaignAssetStateReason_URL_NOT_ALLOWED *smithy.Schema
-
-var CampaignAssetStateReason_SENDER_NOT_APPROVED *smithy.Schema
-
-var CampaignAssetSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetSummary",
-}, smithy.ShapeTypeStructure, 14)
-var CampaignAssetSummary_Id *smithy.Schema
-
-var CampaignAssetSummary_Category *smithy.Schema
-
-var CampaignAssetSummary_Name *smithy.Schema
-
-var CampaignAssetSummary_LinkLabel *smithy.Schema
-
-var CampaignAssetSummary_State *smithy.Schema
-
-var CampaignAssetSummary_LastActivationStatus *smithy.Schema
-
-var CampaignAssetSummary_DeliveryStatus *smithy.Schema
-
-var CampaignAssetSummary_DeliveryStatusReason *smithy.Schema
-
-var CampaignAssetSummary_SourceAssetTemplateId *smithy.Schema
-
-var CampaignAssetSummary_SocialPlatform *smithy.Schema
-
-var CampaignAssetSummary_StartedAt *smithy.Schema
-
-var CampaignAssetSummary_FileFormat *smithy.Schema
-
-var CampaignAssetSummary_SendMode *smithy.Schema
-
-var CampaignAssetSummary_ScheduledSendAt *smithy.Schema
-
-var _CampaignAssetSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _CampaignAssetSummaryList_member *smithy.Schema
-
-var CampaignAssetTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetTemplate",
-}, smithy.ShapeTypeStructure, 8)
-var CampaignAssetTemplate_Id *smithy.Schema
-
-var CampaignAssetTemplate_Type *smithy.Schema
-
-var CampaignAssetTemplate_Label *smithy.Schema
-
-var CampaignAssetTemplate_DisplayOrder *smithy.Schema
-
-var CampaignAssetTemplate_Fields *smithy.Schema
-
-var CampaignAssetTemplate_LayoutPreviews *smithy.Schema
-
-var CampaignAssetTemplate_PrerequisiteAssetTemplateIds *smithy.Schema
-
-var CampaignAssetTemplate_SocialPlatform *smithy.Schema
-
-var CampaignAssetTemplateField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetTemplateField",
-}, smithy.ShapeTypeStructure, 9)
-var CampaignAssetTemplateField_FieldId *smithy.Schema
-
-var CampaignAssetTemplateField_Label *smithy.Schema
-
-var CampaignAssetTemplateField_Description *smithy.Schema
-
-var CampaignAssetTemplateField_Section *smithy.Schema
-
-var CampaignAssetTemplateField_Page *smithy.Schema
-
-var CampaignAssetTemplateField_Required *smithy.Schema
-
-var CampaignAssetTemplateField_Type *smithy.Schema
-
-var CampaignAssetTemplateField_CampaignSetting *smithy.Schema
-
-var CampaignAssetTemplateField_PartnerProfileField *smithy.Schema
-
-var _CampaignAssetTemplateFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetTemplateFieldList",
-}, smithy.ShapeTypeList, 1)
-var _CampaignAssetTemplateFieldList_member *smithy.Schema
-
-var _CampaignAssetTemplateIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetTemplateIdList",
-}, smithy.ShapeTypeList, 1)
-var _CampaignAssetTemplateIdList_member *smithy.Schema
-
-var _CampaignAssetTemplateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetTemplateList",
-}, smithy.ShapeTypeList, 1)
-var _CampaignAssetTemplateList_member *smithy.Schema
-
-var CampaignAssetTemplateType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignAssetTemplateType",
-}, smithy.ShapeTypeEnum, 5)
-var CampaignAssetTemplateType_EMAIL *smithy.Schema
-
-var CampaignAssetTemplateType_SOCIAL_POST *smithy.Schema
-
-var CampaignAssetTemplateType_LANDING_PAGE *smithy.Schema
-
-var CampaignAssetTemplateType_BANNER_AD *smithy.Schema
-
-var CampaignAssetTemplateType_DOCUMENT *smithy.Schema
-
-var _CampaignId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignId",
-}, smithy.ShapeTypeString, 0)
-
-var _CampaignIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var _CampaignIdentifierList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignIdentifierList",
-}, smithy.ShapeTypeList, 1)
-var _CampaignIdentifierList_member *smithy.Schema
-
-var _CampaignName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignName",
-}, smithy.ShapeTypeString, 0)
-
-var CampaignSetting = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignSetting",
-}, smithy.ShapeTypeEnum, 6)
-var CampaignSetting_SENDER_EMAIL *smithy.Schema
-
-var CampaignSetting_END_ON *smithy.Schema
-
-var CampaignSetting_EMAIL_TARGET *smithy.Schema
-
-var CampaignSetting_PRIVACY_POLICY_URL *smithy.Schema
-
-var CampaignSetting_PARTNER_ADDRESS *smithy.Schema
-
-var CampaignSetting_PARTNER_BADGE *smithy.Schema
-
-var _CampaignSocialConnectionIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignSocialConnectionIds",
-}, smithy.ShapeTypeList, 1)
-var _CampaignSocialConnectionIds_member *smithy.Schema
-
-var _CampaignSocialConnections = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignSocialConnections",
-}, smithy.ShapeTypeMap, 2)
-var _CampaignSocialConnections_key *smithy.Schema
-
-var _CampaignSocialConnections_value *smithy.Schema
-
-var CampaignSort = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignSort",
-}, smithy.ShapeTypeStructure, 2)
-var CampaignSort_SortBy *smithy.Schema
-
-var CampaignSort_SortOrder *smithy.Schema
-
-var CampaignSortName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignSortName",
-}, smithy.ShapeTypeEnum, 4)
-var CampaignSortName_NAME *smithy.Schema
-
-var CampaignSortName_STATE *smithy.Schema
-
-var CampaignSortName_START_ON *smithy.Schema
-
-var CampaignSortName_CREATED_AT *smithy.Schema
-
-var CampaignState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignState",
-}, smithy.ShapeTypeEnum, 3)
-var CampaignState_DRAFT *smithy.Schema
-
-var CampaignState_ACTIVE *smithy.Schema
-
-var CampaignState_COMPLETED *smithy.Schema
-
-var _CampaignStateList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignStateList",
-}, smithy.ShapeTypeList, 1)
-var _CampaignStateList_member *smithy.Schema
-
-var CampaignSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignSummary",
-}, smithy.ShapeTypeStructure, 9)
-var CampaignSummary_CampaignId *smithy.Schema
-
-var CampaignSummary_Arn *smithy.Schema
-
-var CampaignSummary_Name *smithy.Schema
-
-var CampaignSummary_State *smithy.Schema
-
-var CampaignSummary_Language *smithy.Schema
-
-var CampaignSummary_StartOn *smithy.Schema
-
-var CampaignSummary_EndOn *smithy.Schema
-
-var CampaignSummary_CreatedAt *smithy.Schema
-
-var CampaignSummary_UpdatedAt *smithy.Schema
-
-var _CampaignSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _CampaignSummaryList_member *smithy.Schema
-
-var CampaignTemplate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignTemplate",
-}, smithy.ShapeTypeStructure, 17)
-var CampaignTemplate_Id *smithy.Schema
-
-var CampaignTemplate_Name *smithy.Schema
-
-var CampaignTemplate_Industry *smithy.Schema
-
-var CampaignTemplate_UseCase *smithy.Schema
-
-var CampaignTemplate_Description *smithy.Schema
-
-var CampaignTemplate_LanguageCode *smithy.Schema
-
-var CampaignTemplate_Collection *smithy.Schema
-
-var CampaignTemplate_AwsServices *smithy.Schema
-
-var CampaignTemplate_CustomerSegments *smithy.Schema
-
-var CampaignTemplate_Themes *smithy.Schema
-
-var CampaignTemplate_SetupDuration *smithy.Schema
-
-var CampaignTemplate_ThumbnailUrl *smithy.Schema
-
-var CampaignTemplate_EffectiveDateBegin *smithy.Schema
-
-var CampaignTemplate_AssetTemplates *smithy.Schema
-
-var CampaignTemplate_ReferenceMaterials *smithy.Schema
-
-var CampaignTemplate_CreatedAt *smithy.Schema
-
-var CampaignTemplate_UpdatedAt *smithy.Schema
-
-var CampaignTemplateCollection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignTemplateCollection",
-}, smithy.ShapeTypeEnum, 2)
-var CampaignTemplateCollection_GENERAL *smithy.Schema
-
-var CampaignTemplateCollection_BUILD_WITH_AI *smithy.Schema
-
-var _CampaignTemplateCollectionFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignTemplateCollectionFilterList",
-}, smithy.ShapeTypeList, 1)
-var _CampaignTemplateCollectionFilterList_member *smithy.Schema
-
-var _CampaignTemplateDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignTemplateDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _CampaignTemplateId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignTemplateId",
-}, smithy.ShapeTypeString, 0)
-
-var CampaignTemplateSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignTemplateSummary",
-}, smithy.ShapeTypeStructure, 11)
-var CampaignTemplateSummary_Id *smithy.Schema
-
-var CampaignTemplateSummary_Name *smithy.Schema
-
-var CampaignTemplateSummary_Industry *smithy.Schema
-
-var CampaignTemplateSummary_UseCase *smithy.Schema
-
-var CampaignTemplateSummary_Description *smithy.Schema
-
-var CampaignTemplateSummary_LanguageCode *smithy.Schema
-
-var CampaignTemplateSummary_Collection *smithy.Schema
-
-var CampaignTemplateSummary_AwsServices *smithy.Schema
-
-var CampaignTemplateSummary_CustomerSegments *smithy.Schema
-
-var CampaignTemplateSummary_Themes *smithy.Schema
-
-var CampaignTemplateSummary_ThumbnailUrl *smithy.Schema
-
-var _CampaignTemplateSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CampaignTemplateSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _CampaignTemplateSummaryList_member *smithy.Schema
-
-var Catalog = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "Catalog",
-}, smithy.ShapeTypeEnum, 2)
-var Catalog_AWS *smithy.Schema
-
-var Catalog_Sandbox *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var CompanySize = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CompanySize",
-}, smithy.ShapeTypeEnum, 5)
-var CompanySize_STARTUP *smithy.Schema
-
-var CompanySize_SMALL_BUSINESS *smithy.Schema
-
-var CompanySize_MID_MARKET *smithy.Schema
-
-var CompanySize_ENTERPRISE *smithy.Schema
-
-var CompanySize_GLOBAL_ENTERPRISE *smithy.Schema
-
-var _CompanySizeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CompanySizeList",
-}, smithy.ShapeTypeList, 1)
-var _CompanySizeList_member *smithy.Schema
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var ConflictException_ResourceId *smithy.Schema
-
-var ConflictException_ResourceType *smithy.Schema
-
-var ConflictException_Reason *smithy.Schema
-
-var _ConflictReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ConflictReason",
-}, smithy.ShapeTypeString, 0)
-
-var _CountryCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CountryCode",
-}, smithy.ShapeTypeString, 0)
-
-var _CountryCodeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CountryCodeList",
-}, smithy.ShapeTypeList, 1)
-var _CountryCodeList_member *smithy.Schema
-
-var _CurrencyCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CurrencyCode",
-}, smithy.ShapeTypeString, 0)
-
-var CustomerSegment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CustomerSegment",
-}, smithy.ShapeTypeEnum, 4)
-var CustomerSegment_ENTERPRISE *smithy.Schema
-
-var CustomerSegment_SMB *smithy.Schema
-
-var CustomerSegment_PUBLIC_SECTOR *smithy.Schema
-
-var CustomerSegment_ISV *smithy.Schema
-
-var _CustomerSegmentFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CustomerSegmentFilterList",
-}, smithy.ShapeTypeList, 1)
-var _CustomerSegmentFilterList_member *smithy.Schema
-
-var _CustomerSegmentList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CustomerSegmentList",
-}, smithy.ShapeTypeList, 1)
-var _CustomerSegmentList_member *smithy.Schema
-
-var DeliveryStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "DeliveryStatus",
-}, smithy.ShapeTypeEnum, 3)
-var DeliveryStatus_PENDING *smithy.Schema
-
-var DeliveryStatus_DELIVERED *smithy.Schema
-
-var DeliveryStatus_FAILED *smithy.Schema
-
-var EmailTargetDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "EmailTargetDetail",
-}, smithy.ShapeTypeStructure, 6)
-var EmailTargetDetail_ScanStatus *smithy.Schema
-
-var EmailTargetDetail_AttachedAt *smithy.Schema
-
-var EmailTargetDetail_ValidCount *smithy.Schema
-
-var EmailTargetDetail_RejectedCount *smithy.Schema
-
-var EmailTargetDetail_DuplicateCount *smithy.Schema
-
-var EmailTargetDetail_FileName *smithy.Schema
-
-var _EngagementGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "EngagementGroupId",
-}, smithy.ShapeTypeString, 0)
-
-var _EngagementGroupIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "EngagementGroupIdList",
-}, smithy.ShapeTypeList, 1)
-var _EngagementGroupIdList_member *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var FieldType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "FieldType",
-}, smithy.ShapeTypeUnion, 4)
-var FieldType_Text *smithy.Schema
-
-var FieldType_RichText *smithy.Schema
-
-var FieldType_Image *smithy.Schema
-
-var FieldType_AssetLink *smithy.Schema
-
-var FieldValueInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "FieldValueInput",
-}, smithy.ShapeTypeStructure, 2)
-var FieldValueInput_FieldId *smithy.Schema
-
-var FieldValueInput_Value *smithy.Schema
-
-var _FieldValueInputList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "FieldValueInputList",
-}, smithy.ShapeTypeList, 1)
-var _FieldValueInputList_member *smithy.Schema
-
-var FileFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "FileFormat",
-}, smithy.ShapeTypeEnum, 5)
-var FileFormat_PDF *smithy.Schema
-
-var FileFormat_DOCX *smithy.Schema
-
-var FileFormat_PPTX *smithy.Schema
-
-var FileFormat_HTML *smithy.Schema
-
-var FileFormat_IMAGE *smithy.Schema
-
-var FileRef = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "FileRef",
-}, smithy.ShapeTypeStructure, 2)
-var FileRef_S3Uri *smithy.Schema
-
-var FileRef_VersionId *smithy.Schema
-
-var _FileReference = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "FileReference",
-}, smithy.ShapeTypeString, 0)
-
-var _HtmlTagName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "HtmlTagName",
-}, smithy.ShapeTypeString, 0)
-
-var _Id = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "Id",
-}, smithy.ShapeTypeString, 0)
-
-var _Identifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "Identifier",
-}, smithy.ShapeTypeString, 0)
-
-var ImageFieldType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ImageFieldType",
-}, smithy.ShapeTypeStructure, 5)
-var ImageFieldType_MaxSizeBytes *smithy.Schema
-
-var ImageFieldType_AllowedFormats *smithy.Schema
-
-var ImageFieldType_DefaultValue *smithy.Schema
-
-var ImageFieldType_RecommendedWidthPixels *smithy.Schema
-
-var ImageFieldType_RecommendedHeightPixels *smithy.Schema
-
-var ImageFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ImageFormat",
-}, smithy.ShapeTypeEnum, 2)
-var ImageFormat_PNG *smithy.Schema
-
-var ImageFormat_JPEG *smithy.Schema
-
-var _ImageFormatList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ImageFormatList",
-}, smithy.ShapeTypeList, 1)
-var _ImageFormatList_member *smithy.Schema
-
-var Industry = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "Industry",
-}, smithy.ShapeTypeEnum, 12)
-var Industry_FINANCIAL_SERVICES *smithy.Schema
-
-var Industry_HEALTHCARE *smithy.Schema
-
-var Industry_MANUFACTURING *smithy.Schema
-
-var Industry_RETAIL *smithy.Schema
-
-var Industry_MEDIA_ENTERTAINMENT *smithy.Schema
-
-var Industry_ENERGY *smithy.Schema
-
-var Industry_EDUCATION *smithy.Schema
-
-var Industry_GOVERNMENT *smithy.Schema
-
-var Industry_TELECOMMUNICATIONS *smithy.Schema
-
-var Industry_AUTOMOTIVE *smithy.Schema
-
-var Industry_INSURANCE *smithy.Schema
-
-var Industry_OTHER *smithy.Schema
-
-var _IndustryFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "IndustryFilterList",
-}, smithy.ShapeTypeList, 1)
-var _IndustryFilterList_member *smithy.Schema
-
-var _IndustryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "IndustryList",
-}, smithy.ShapeTypeList, 1)
-var _IndustryList_member *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var InternalServerException_RetryAfterSeconds *smithy.Schema
-
-var _LanguageFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "LanguageFilterList",
-}, smithy.ShapeTypeList, 1)
-var _LanguageFilterList_member *smithy.Schema
-
-var LayoutFormat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "LayoutFormat",
-}, smithy.ShapeTypeEnum, 3)
-var LayoutFormat_HTML *smithy.Schema
-
-var LayoutFormat_PDF *smithy.Schema
-
-var LayoutFormat_IMAGE *smithy.Schema
-
-var _LayoutOptionValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "LayoutOptionValue",
-}, smithy.ShapeTypeString, 0)
-
-var LayoutPageType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "LayoutPageType",
-}, smithy.ShapeTypeEnum, 2)
-var LayoutPageType_FORM *smithy.Schema
-
-var LayoutPageType_CONFIRMATION *smithy.Schema
-
-var LayoutPreview = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "LayoutPreview",
-}, smithy.ShapeTypeStructure, 3)
-var LayoutPreview_Format *smithy.Schema
-
-var LayoutPreview_Url *smithy.Schema
-
-var LayoutPreview_PageType *smithy.Schema
-
-var _LayoutPreviewList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "LayoutPreviewList",
-}, smithy.ShapeTypeList, 1)
-var _LayoutPreviewList_member *smithy.Schema
-
-var _LayoutUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "LayoutUrl",
-}, smithy.ShapeTypeString, 0)
-
-var _LinkLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "LinkLabel",
-}, smithy.ShapeTypeString, 0)
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MonetaryValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "MonetaryValue",
-}, smithy.ShapeTypeStructure, 2)
-var MonetaryValue_Amount *smithy.Schema
-
-var MonetaryValue_CurrencyCode *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _PartnerAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "PartnerAddress",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var PartnerBadgeDetail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "PartnerBadgeDetail",
-}, smithy.ShapeTypeStructure, 2)
-var PartnerBadgeDetail_Url *smithy.Schema
-
-var PartnerBadgeDetail_AttachedAt *smithy.Schema
-
-var _PartnerLogoUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "PartnerLogoUrl",
-}, smithy.ShapeTypeString, 0)
-
-var PartnerProfileBranding = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "PartnerProfileBranding",
-}, smithy.ShapeTypeStructure, 4)
-var PartnerProfileBranding_DisplayName *smithy.Schema
-
-var PartnerProfileBranding_WebsiteUrl *smithy.Schema
-
-var PartnerProfileBranding_LogoUrl *smithy.Schema
-
-var PartnerProfileBranding_RefreshedAt *smithy.Schema
-
-var PartnerProfileField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "PartnerProfileField",
-}, smithy.ShapeTypeEnum, 8)
-var PartnerProfileField_DISPLAY_NAME *smithy.Schema
-
-var PartnerProfileField_WEBSITE_URL *smithy.Schema
-
-var PartnerProfileField_LOGO *smithy.Schema
-
-var PartnerProfileField_WEBSITE_DOMAIN *smithy.Schema
-
-var PartnerProfileField_COPYRIGHT_LINE *smithy.Schema
-
-var PartnerProfileField_PARTNER_DETAILS *smithy.Schema
-
-var PartnerProfileField_COPYRIGHT_AND_DETAILS *smithy.Schema
-
-var PartnerProfileField_COPYRIGHT_YEAR_LINE *smithy.Schema
-
-var Platform = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "Platform",
-}, smithy.ShapeTypeEnum, 3)
-var Platform_FACEBOOK *smithy.Schema
-
-var Platform_LINKEDIN *smithy.Schema
-
-var Platform_X *smithy.Schema
-
-var _PresignedUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "PresignedUrl",
-}, smithy.ShapeTypeString, 0)
-
-var _PrivacyPolicyUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "PrivacyPolicyUrl",
-}, smithy.ShapeTypeString, 0)
-
-var _PublicUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "PublicUrl",
-}, smithy.ShapeTypeString, 0)
-
-var ReferenceMaterial = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ReferenceMaterial",
-}, smithy.ShapeTypeStructure, 2)
-var ReferenceMaterial_Name *smithy.Schema
-
-var ReferenceMaterial_Url *smithy.Schema
-
-var _ReferenceMaterialList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ReferenceMaterialList",
-}, smithy.ShapeTypeList, 1)
-var _ReferenceMaterialList_member *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceNotFoundException_ResourceId *smithy.Schema
-
-var ResourceNotFoundException_ResourceType *smithy.Schema
-
-var RichTextFieldType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "RichTextFieldType",
-}, smithy.ShapeTypeStructure, 3)
-var RichTextFieldType_MaxLength *smithy.Schema
-
-var RichTextFieldType_AllowedTags *smithy.Schema
-
-var RichTextFieldType_Placeholder *smithy.Schema
-
-var _S3Uri = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "S3Uri",
-}, smithy.ShapeTypeString, 0)
-
-var _S3VersionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "S3VersionId",
-}, smithy.ShapeTypeString, 0)
-
-var ScanStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ScanStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ScanStatus_PENDING *smithy.Schema
-
-var ScanStatus_CLEAN *smithy.Schema
-
-var ScanStatus_REJECTED *smithy.Schema
-
-var _SenderEmail = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "SenderEmail",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var SendMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "SendMode",
-}, smithy.ShapeTypeEnum, 2)
-var SendMode_ON_ACTIVATION *smithy.Schema
-
-var SendMode_SCHEDULED *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var ServiceQuotaExceededException_ResourceType *smithy.Schema
-
-var ServiceQuotaExceededException_QuotaCode *smithy.Schema
-
-var ServiceQuotaExceededException_ServiceCode *smithy.Schema
-
-var _SocialAccountName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "SocialAccountName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SocialConnectionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "SocialConnectionId",
-}, smithy.ShapeTypeString, 0)
-
-var _SocialConnectionIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "SocialConnectionIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var SocialConnectionStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "SocialConnectionStatus",
-}, smithy.ShapeTypeEnum, 3)
-var SocialConnectionStatus_AUTHORIZED *smithy.Schema
-
-var SocialConnectionStatus_EXPIRED *smithy.Schema
-
-var SocialConnectionStatus_PAGE_REQUIRED *smithy.Schema
-
-var SocialConnectionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "SocialConnectionSummary",
-}, smithy.ShapeTypeStructure, 7)
-var SocialConnectionSummary_Id *smithy.Schema
-
-var SocialConnectionSummary_Platform *smithy.Schema
-
-var SocialConnectionSummary_Status *smithy.Schema
-
-var SocialConnectionSummary_PageName *smithy.Schema
-
-var SocialConnectionSummary_AccountName *smithy.Schema
-
-var SocialConnectionSummary_ConnectedAt *smithy.Schema
-
-var SocialConnectionSummary_ExpiresAt *smithy.Schema
-
-var _SocialConnectionSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "SocialConnectionSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _SocialConnectionSummaryList_member *smithy.Schema
-
-var _SocialPageName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "SocialPageName",
-}, smithy.ShapeTypeString, 0)
-
-var SortOrder = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "SortOrder",
-}, smithy.ShapeTypeEnum, 2)
-var SortOrder_ASCENDING *smithy.Schema
-
-var SortOrder_DESCENDING *smithy.Schema
-
-var Tag = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "Tag",
-}, smithy.ShapeTypeStructure, 2)
-var Tag_Key *smithy.Schema
-
-var Tag_Value *smithy.Schema
-
-var _TaggableResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TaggableResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TagList",
-}, smithy.ShapeTypeList, 1)
-var _TagList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var TargetAudience = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TargetAudience",
-}, smithy.ShapeTypeStructure, 3)
-var TargetAudience_Industries *smithy.Schema
-
-var TargetAudience_CompanySizes *smithy.Schema
-
-var TargetAudience_Countries *smithy.Schema
-
-var _TemplateFieldDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TemplateFieldDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateFieldId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TemplateFieldId",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateFieldIdList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TemplateFieldIdList",
-}, smithy.ShapeTypeList, 1)
-var _TemplateFieldIdList_member *smithy.Schema
-
-var _TemplateFieldLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TemplateFieldLabel",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateFieldPattern = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TemplateFieldPattern",
-}, smithy.ShapeTypeString, 0)
-
-var TemplateFieldSection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TemplateFieldSection",
-}, smithy.ShapeTypeEnum, 3)
-var TemplateFieldSection_HEADER *smithy.Schema
-
-var TemplateFieldSection_BODY *smithy.Schema
-
-var TemplateFieldSection_FOOTER *smithy.Schema
-
-var TemplateFieldValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TemplateFieldValue",
-}, smithy.ShapeTypeUnion, 4)
-var TemplateFieldValue_Text *smithy.Schema
-
-var TemplateFieldValue_ImageReference *smithy.Schema
-
-var TemplateFieldValue_LinkedAssetId *smithy.Schema
-
-var TemplateFieldValue_CampaignAssetImage *smithy.Schema
-
-var _TemplateName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TemplateName",
-}, smithy.ShapeTypeString, 0)
-
-var _TemplateSearchText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TemplateSearchText",
-}, smithy.ShapeTypeString, 0)
-
-var TextFieldType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TextFieldType",
-}, smithy.ShapeTypeStructure, 4)
-var TextFieldType_MinLength *smithy.Schema
-
-var TextFieldType_MaxLength *smithy.Schema
-
-var TextFieldType_Pattern *smithy.Schema
-
-var TextFieldType_Placeholder *smithy.Schema
-
-var Theme = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "Theme",
-}, smithy.ShapeTypeEnum, 8)
-var Theme_AI *smithy.Schema
-
-var Theme_MIGRATION_MODERNIZATION *smithy.Schema
-
-var Theme_SECURITY *smithy.Schema
-
-var Theme_DATA_ANALYTICS *smithy.Schema
-
-var Theme_AWS_TRAINING_CERTIFICATION *smithy.Schema
-
-var Theme_AWS_MARKETPLACE *smithy.Schema
-
-var Theme_CONNECT *smithy.Schema
-
-var Theme_EVENTS *smithy.Schema
-
-var _ThemeFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ThemeFilterList",
-}, smithy.ShapeTypeList, 1)
-var _ThemeFilterList_member *smithy.Schema
-
-var _ThemeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ThemeList",
-}, smithy.ShapeTypeList, 1)
-var _ThemeList_member *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var ThrottlingException_RetryAfterSeconds *smithy.Schema
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _UseCaseFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "UseCaseFilter",
-}, smithy.ShapeTypeString, 0)
-
-var _UseCaseFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "UseCaseFilterList",
-}, smithy.ShapeTypeList, 1)
-var _UseCaseFilterList_member *smithy.Schema
-
-var _UtcDate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "UtcDate",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"})
-var ValidationException_Message *smithy.Schema
-
-var ValidationException_Reason *smithy.Schema
-
-var ValidationException_FieldList *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 4)
-var ValidationExceptionField_Name *smithy.Schema
-
-var ValidationExceptionField_FieldId *smithy.Schema
-
-var ValidationExceptionField_Message *smithy.Schema
-
-var ValidationExceptionField_Code *smithy.Schema
-
-var ValidationExceptionFieldCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ValidationExceptionFieldCode",
-}, smithy.ShapeTypeEnum, 27)
-var ValidationExceptionFieldCode_VALUE_TOO_SHORT *smithy.Schema
-
-var ValidationExceptionFieldCode_VALUE_TOO_LONG *smithy.Schema
-
-var ValidationExceptionFieldCode_PATTERN_MISMATCH *smithy.Schema
-
-var ValidationExceptionFieldCode_DISALLOWED_HTML_TAG *smithy.Schema
-
-var ValidationExceptionFieldCode_WRONG_VALUE_TYPE *smithy.Schema
-
-var ValidationExceptionFieldCode_FILE_REFERENCE_INVALID *smithy.Schema
-
-var ValidationExceptionFieldCode_FILE_REFERENCE_NOT_OWNED *smithy.Schema
-
-var ValidationExceptionFieldCode_IMAGE_FORMAT_NOT_SUPPORTED *smithy.Schema
-
-var ValidationExceptionFieldCode_IMAGE_FORMAT_NOT_ALLOWED *smithy.Schema
-
-var ValidationExceptionFieldCode_IMAGE_TOO_LARGE *smithy.Schema
-
-var ValidationExceptionFieldCode_FILE_TOO_LARGE *smithy.Schema
-
-var ValidationExceptionFieldCode_SCAN_REJECTED *smithy.Schema
-
-var ValidationExceptionFieldCode_UNKNOWN_FIELD *smithy.Schema
-
-var ValidationExceptionFieldCode_IMAGE_ASPECT_RATIO_MISMATCH *smithy.Schema
-
-var ValidationExceptionFieldCode_FIELD_SET_ON_CAMPAIGN *smithy.Schema
-
-var ValidationExceptionFieldCode_EMAIL_COLUMN_MISSING *smithy.Schema
-
-var ValidationExceptionFieldCode_RECIPIENT_LIST_TOO_LARGE *smithy.Schema
-
-var ValidationExceptionFieldCode_RECIPIENT_LIST_EMPTY *smithy.Schema
-
-var ValidationExceptionFieldCode_INVALID_VALUE *smithy.Schema
-
-var ValidationExceptionFieldCode_NOT_SUPPORTED_FOR_CATEGORY *smithy.Schema
-
-var ValidationExceptionFieldCode_RECIPIENT_LIST_NOT_UTF8 *smithy.Schema
-
-var ValidationExceptionFieldCode_FIELD_FROM_PARTNER_PROFILE *smithy.Schema
-
-var ValidationExceptionFieldCode_COPY_SOURCE_INVALID *smithy.Schema
-
-var ValidationExceptionFieldCode_SENDER_DOMAIN_NOT_ALLIANCE_LEAD *smithy.Schema
-
-var ValidationExceptionFieldCode_SENDER_DOMAIN_DKIM_MISSING *smithy.Schema
-
-var ValidationExceptionFieldCode_SENDER_DOMAIN_DMARC_MISSING *smithy.Schema
-
-var ValidationExceptionFieldCode_PARTNER_BADGE_NOT_ELIGIBLE *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeEnum, 4)
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED *smithy.Schema
-
-var ValidationExceptionReason_CANNOT_PARSE *smithy.Schema
-
-var ValidationExceptionReason_OTHER *smithy.Schema
-
-var ValidationExceptionReason_CAMPAIGN_INCOMPLETE *smithy.Schema
-
-var BatchCreateCampaignAssetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "BatchCreateCampaignAssetRequest",
-}, smithy.ShapeTypeStructure, 3)
-var BatchCreateCampaignAssetRequest_Catalog *smithy.Schema
-
-var BatchCreateCampaignAssetRequest_CampaignIdentifier *smithy.Schema
-
-var BatchCreateCampaignAssetRequest_Entries *smithy.Schema
-
-var BatchCreateCampaignAssetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "BatchCreateCampaignAssetResponse",
-}, smithy.ShapeTypeStructure, 2)
-var BatchCreateCampaignAssetResponse_Errors *smithy.Schema
-
-var BatchCreateCampaignAssetResponse_Successful *smithy.Schema
-
-var CreateCampaignRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CreateCampaignRequest",
-}, smithy.ShapeTypeStructure, 16)
-var CreateCampaignRequest_Catalog *smithy.Schema
-
-var CreateCampaignRequest_Name *smithy.Schema
-
-var CreateCampaignRequest_CampaignTemplateId *smithy.Schema
-
-var CreateCampaignRequest_SenderEmail *smithy.Schema
-
-var CreateCampaignRequest_PrivacyPolicyUrl *smithy.Schema
-
-var CreateCampaignRequest_PartnerAddress *smithy.Schema
-
-var CreateCampaignRequest_PartnerBadge *smithy.Schema
-
-var CreateCampaignRequest_EmailTarget *smithy.Schema
-
-var CreateCampaignRequest_EmailTargetEngagementGroupIds *smithy.Schema
-
-var CreateCampaignRequest_TargetAudience *smithy.Schema
-
-var CreateCampaignRequest_EstimatedBudget *smithy.Schema
-
-var CreateCampaignRequest_TotalBudget *smithy.Schema
-
-var CreateCampaignRequest_StartOn *smithy.Schema
-
-var CreateCampaignRequest_EndOn *smithy.Schema
-
-var CreateCampaignRequest_ClientToken *smithy.Schema
-
-var CreateCampaignRequest_Tags *smithy.Schema
-
-var CreateCampaignResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CreateCampaignResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateCampaignResponse_Id *smithy.Schema
-
-var CreateCampaignResponse_Arn *smithy.Schema
-
-var CreateSocialConnectionAuthorizationUrlRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CreateSocialConnectionAuthorizationUrlRequest",
-}, smithy.ShapeTypeStructure, 2)
-var CreateSocialConnectionAuthorizationUrlRequest_Catalog *smithy.Schema
-
-var CreateSocialConnectionAuthorizationUrlRequest_Platform *smithy.Schema
-
-var CreateSocialConnectionAuthorizationUrlResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "CreateSocialConnectionAuthorizationUrlResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateSocialConnectionAuthorizationUrlResponse_Platform *smithy.Schema
-
-var CreateSocialConnectionAuthorizationUrlResponse_AuthorizationUrl *smithy.Schema
-
-var DeactivateCampaignAssetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "DeactivateCampaignAssetRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeactivateCampaignAssetRequest_Catalog *smithy.Schema
-
-var DeactivateCampaignAssetRequest_CampaignIdentifier *smithy.Schema
-
-var DeactivateCampaignAssetRequest_CampaignAssetIdentifier *smithy.Schema
-
-var DeactivateCampaignAssetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "DeactivateCampaignAssetResponse",
-}, smithy.ShapeTypeStructure, 4)
-var DeactivateCampaignAssetResponse_Id *smithy.Schema
-
-var DeactivateCampaignAssetResponse_State *smithy.Schema
-
-var DeactivateCampaignAssetResponse_LastActivationStatus *smithy.Schema
-
-var DeactivateCampaignAssetResponse_StateReason *smithy.Schema
-
-var DeleteCampaignAssetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "DeleteCampaignAssetRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteCampaignAssetRequest_Catalog *smithy.Schema
-
-var DeleteCampaignAssetRequest_CampaignIdentifier *smithy.Schema
-
-var DeleteCampaignAssetRequest_CampaignAssetIdentifier *smithy.Schema
-
-var DeleteCampaignRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "DeleteCampaignRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteCampaignRequest_Catalog *smithy.Schema
-
-var DeleteCampaignRequest_CampaignIdentifier *smithy.Schema
-
-var DeleteSocialConnectionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "DeleteSocialConnectionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteSocialConnectionRequest_Catalog *smithy.Schema
-
-var DeleteSocialConnectionRequest_Identifier *smithy.Schema
-
-var DeleteSocialConnectionRequest_ClientToken *smithy.Schema
-
-var GetCampaignAssetActivationTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "GetCampaignAssetActivationTaskRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetCampaignAssetActivationTaskRequest_Catalog *smithy.Schema
-
-var GetCampaignAssetActivationTaskRequest_CampaignIdentifier *smithy.Schema
-
-var GetCampaignAssetActivationTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "GetCampaignAssetActivationTaskResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetCampaignAssetActivationTaskResponse_CampaignId *smithy.Schema
-
-var GetCampaignAssetActivationTaskResponse_TaskId *smithy.Schema
-
-var GetCampaignAssetActivationTaskResponse_TaskStatus *smithy.Schema
-
-var GetCampaignAssetActivationTaskResponse_StartedAt *smithy.Schema
-
-var GetCampaignAssetActivationTaskResponse_EndedAt *smithy.Schema
-
-var GetCampaignAssetActivationTaskResponse_Assets *smithy.Schema
-
-var GetCampaignAssetExportTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "GetCampaignAssetExportTaskRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetCampaignAssetExportTaskRequest_Catalog *smithy.Schema
-
-var GetCampaignAssetExportTaskRequest_CampaignIdentifier *smithy.Schema
-
-var GetCampaignAssetExportTaskRequest_CampaignAssetExportTaskIdentifier *smithy.Schema
-
-var GetCampaignAssetExportTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "GetCampaignAssetExportTaskResponse",
-}, smithy.ShapeTypeStructure, 6)
-var GetCampaignAssetExportTaskResponse_Id *smithy.Schema
-
-var GetCampaignAssetExportTaskResponse_Status *smithy.Schema
-
-var GetCampaignAssetExportTaskResponse_CreatedAt *smithy.Schema
-
-var GetCampaignAssetExportTaskResponse_DownloadUrl *smithy.Schema
-
-var GetCampaignAssetExportTaskResponse_ExpiresAt *smithy.Schema
-
-var GetCampaignAssetExportTaskResponse_FailureReason *smithy.Schema
-
-var GetCampaignAssetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "GetCampaignAssetRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetCampaignAssetRequest_Catalog *smithy.Schema
-
-var GetCampaignAssetRequest_CampaignIdentifier *smithy.Schema
-
-var GetCampaignAssetRequest_CampaignAssetIdentifier *smithy.Schema
-
-var GetCampaignAssetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "GetCampaignAssetResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetCampaignAssetResponse_Asset *smithy.Schema
-
-var GetCampaignRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "GetCampaignRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetCampaignRequest_Catalog *smithy.Schema
-
-var GetCampaignRequest_CampaignIdentifier *smithy.Schema
-
-var GetCampaignResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "GetCampaignResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetCampaignResponse_Campaign *smithy.Schema
-
-var GetCampaignTemplateRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "GetCampaignTemplateRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetCampaignTemplateRequest_Catalog *smithy.Schema
-
-var GetCampaignTemplateRequest_Identifier *smithy.Schema
-
-var GetCampaignTemplateResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "GetCampaignTemplateResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetCampaignTemplateResponse_CampaignTemplate *smithy.Schema
-
-var ListCampaignAssetsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ListCampaignAssetsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListCampaignAssetsRequest_Catalog *smithy.Schema
-
-var ListCampaignAssetsRequest_CampaignIdentifier *smithy.Schema
-
-var ListCampaignAssetsRequest_MaxResults *smithy.Schema
-
-var ListCampaignAssetsRequest_NextToken *smithy.Schema
-
-var ListCampaignAssetsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ListCampaignAssetsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCampaignAssetsResponse_Items *smithy.Schema
-
-var ListCampaignAssetsResponse_NextToken *smithy.Schema
-
-var ListCampaignsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ListCampaignsRequest",
-}, smithy.ShapeTypeStructure, 7)
-var ListCampaignsRequest_Catalog *smithy.Schema
-
-var ListCampaignsRequest_CampaignIdentifiers *smithy.Schema
-
-var ListCampaignsRequest_Name *smithy.Schema
-
-var ListCampaignsRequest_States *smithy.Schema
-
-var ListCampaignsRequest_Sort *smithy.Schema
-
-var ListCampaignsRequest_MaxResults *smithy.Schema
-
-var ListCampaignsRequest_NextToken *smithy.Schema
-
-var ListCampaignsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ListCampaignsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListCampaignsResponse_Items *smithy.Schema
-
-var ListCampaignsResponse_NextToken *smithy.Schema
-
-var ListSocialConnectionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ListSocialConnectionsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListSocialConnectionsRequest_Catalog *smithy.Schema
-
-var ListSocialConnectionsRequest_Platform *smithy.Schema
-
-var ListSocialConnectionsRequest_MaxResults *smithy.Schema
-
-var ListSocialConnectionsRequest_NextToken *smithy.Schema
-
-var ListSocialConnectionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ListSocialConnectionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSocialConnectionsResponse_Items *smithy.Schema
-
-var ListSocialConnectionsResponse_NextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListTagsForResourceResponse_ResourceArn *smithy.Schema
-
-var ListTagsForResourceResponse_Tags *smithy.Schema
-
-var SearchCampaignTemplatesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "SearchCampaignTemplatesRequest",
-}, smithy.ShapeTypeStructure, 11)
-var SearchCampaignTemplatesRequest_Catalog *smithy.Schema
-
-var SearchCampaignTemplatesRequest_SearchText *smithy.Schema
-
-var SearchCampaignTemplatesRequest_Industry *smithy.Schema
-
-var SearchCampaignTemplatesRequest_UseCase *smithy.Schema
-
-var SearchCampaignTemplatesRequest_Language *smithy.Schema
-
-var SearchCampaignTemplatesRequest_AwsServices *smithy.Schema
-
-var SearchCampaignTemplatesRequest_CustomerSegments *smithy.Schema
-
-var SearchCampaignTemplatesRequest_Themes *smithy.Schema
-
-var SearchCampaignTemplatesRequest_Collection *smithy.Schema
-
-var SearchCampaignTemplatesRequest_MaxResults *smithy.Schema
-
-var SearchCampaignTemplatesRequest_NextToken *smithy.Schema
-
-var SearchCampaignTemplatesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "SearchCampaignTemplatesResponse",
-}, smithy.ShapeTypeStructure, 3)
-var SearchCampaignTemplatesResponse_TotalResults *smithy.Schema
-
-var SearchCampaignTemplatesResponse_CampaignTemplates *smithy.Schema
-
-var SearchCampaignTemplatesResponse_NextToken *smithy.Schema
-
-var StartCampaignAssetActivationTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "StartCampaignAssetActivationTaskRequest",
-}, smithy.ShapeTypeStructure, 4)
-var StartCampaignAssetActivationTaskRequest_Catalog *smithy.Schema
-
-var StartCampaignAssetActivationTaskRequest_CampaignIdentifier *smithy.Schema
-
-var StartCampaignAssetActivationTaskRequest_CampaignAssetIdentifiers *smithy.Schema
-
-var StartCampaignAssetActivationTaskRequest_ClientToken *smithy.Schema
-
-var StartCampaignAssetActivationTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "StartCampaignAssetActivationTaskResponse",
-}, smithy.ShapeTypeStructure, 6)
-var StartCampaignAssetActivationTaskResponse_CampaignId *smithy.Schema
-
-var StartCampaignAssetActivationTaskResponse_TaskId *smithy.Schema
-
-var StartCampaignAssetActivationTaskResponse_TaskStatus *smithy.Schema
-
-var StartCampaignAssetActivationTaskResponse_StartedAt *smithy.Schema
-
-var StartCampaignAssetActivationTaskResponse_EndedAt *smithy.Schema
-
-var StartCampaignAssetActivationTaskResponse_Assets *smithy.Schema
-
-var StartCampaignAssetExportTaskRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "StartCampaignAssetExportTaskRequest",
-}, smithy.ShapeTypeStructure, 3)
-var StartCampaignAssetExportTaskRequest_Catalog *smithy.Schema
-
-var StartCampaignAssetExportTaskRequest_CampaignIdentifier *smithy.Schema
-
-var StartCampaignAssetExportTaskRequest_ClientToken *smithy.Schema
-
-var StartCampaignAssetExportTaskResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "StartCampaignAssetExportTaskResponse",
-}, smithy.ShapeTypeStructure, 2)
-var StartCampaignAssetExportTaskResponse_Id *smithy.Schema
-
-var StartCampaignAssetExportTaskResponse_Status *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_ResourceArn *smithy.Schema
-
-var TagResourceRequest_Tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_ResourceArn *smithy.Schema
-
-var UntagResourceRequest_TagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateCampaignAssetRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "UpdateCampaignAssetRequest",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateCampaignAssetRequest_Catalog *smithy.Schema
-
-var UpdateCampaignAssetRequest_CampaignIdentifier *smithy.Schema
-
-var UpdateCampaignAssetRequest_CampaignAssetIdentifier *smithy.Schema
-
-var UpdateCampaignAssetRequest_FieldValues *smithy.Schema
-
-var UpdateCampaignAssetRequest_Layout *smithy.Schema
-
-var UpdateCampaignAssetRequest_SendMode *smithy.Schema
-
-var UpdateCampaignAssetRequest_ScheduledSendAt *smithy.Schema
-
-var UpdateCampaignAssetRequest_ClientToken *smithy.Schema
-
-var UpdateCampaignAssetResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "UpdateCampaignAssetResponse",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateCampaignAssetResponse_Id *smithy.Schema
-
-var UpdateCampaignAssetResponse_State *smithy.Schema
-
-var UpdateCampaignAssetResponse_ActivationIssues *smithy.Schema
-
-var UpdateCampaignRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "UpdateCampaignRequest",
-}, smithy.ShapeTypeStructure, 16)
-var UpdateCampaignRequest_Catalog *smithy.Schema
-
-var UpdateCampaignRequest_CampaignIdentifier *smithy.Schema
-
-var UpdateCampaignRequest_Name *smithy.Schema
-
-var UpdateCampaignRequest_SenderEmail *smithy.Schema
-
-var UpdateCampaignRequest_PrivacyPolicyUrl *smithy.Schema
-
-var UpdateCampaignRequest_PartnerAddress *smithy.Schema
-
-var UpdateCampaignRequest_PartnerBadge *smithy.Schema
-
-var UpdateCampaignRequest_EmailTarget *smithy.Schema
-
-var UpdateCampaignRequest_EmailTargetEngagementGroupIds *smithy.Schema
-
-var UpdateCampaignRequest_SocialConnections *smithy.Schema
-
-var UpdateCampaignRequest_EstimatedBudget *smithy.Schema
-
-var UpdateCampaignRequest_TotalBudget *smithy.Schema
-
-var UpdateCampaignRequest_TargetAudience *smithy.Schema
-
-var UpdateCampaignRequest_ClientToken *smithy.Schema
-
-var UpdateCampaignRequest_StartOn *smithy.Schema
-
-var UpdateCampaignRequest_EndOn *smithy.Schema
-
-var UpdateCampaignResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.partnercentralmarketing",
-	Name:      "UpdateCampaignResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateCampaignResponse_Id *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedExceptionReason_INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE = AccessDeniedExceptionReason.AddMember("INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE", smithyprelude.Unit)
-
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", _ErrorMessage)
-
-	AccessDeniedException_Reason = AccessDeniedException.AddMember("Reason", AccessDeniedExceptionReason)
-
-	CampaignAssetStateReason_ASSET_NOT_FOUND = CampaignAssetStateReason.AddMember("ASSET_NOT_FOUND", smithyprelude.Unit)
-
-	CampaignAssetStateReason_ASSET_NOT_STARTABLE = CampaignAssetStateReason.AddMember("ASSET_NOT_STARTABLE", smithyprelude.Unit)
-
-	CampaignAssetStateReason_ASSET_START_IN_PROGRESS = CampaignAssetStateReason.AddMember("ASSET_START_IN_PROGRESS", smithyprelude.Unit)
-
-	CampaignAssetStateReason_ASSET_ALREADY_ACTIVE = CampaignAssetStateReason.AddMember("ASSET_ALREADY_ACTIVE", smithyprelude.Unit)
-
-	CampaignAssetStateReason_SEND_WINDOW_TOO_SOON = CampaignAssetStateReason.AddMember("SEND_WINDOW_TOO_SOON", smithyprelude.Unit)
-
-	CampaignAssetStateReason_REQUIRED_FIELD_MISSING = CampaignAssetStateReason.AddMember("REQUIRED_FIELD_MISSING", smithyprelude.Unit)
-
-	CampaignAssetStateReason_RECIPIENT_LIST_MISSING = CampaignAssetStateReason.AddMember("RECIPIENT_LIST_MISSING", smithyprelude.Unit)
-
-	CampaignAssetStateReason_ENGAGEMENT_GROUPS_UNAVAILABLE = CampaignAssetStateReason.AddMember("ENGAGEMENT_GROUPS_UNAVAILABLE", smithyprelude.Unit)
-
-	CampaignAssetStateReason_SENDER_EMAIL_MISSING = CampaignAssetStateReason.AddMember("SENDER_EMAIL_MISSING", smithyprelude.Unit)
-
-	CampaignAssetStateReason_END_ON_MISSING = CampaignAssetStateReason.AddMember("END_ON_MISSING", smithyprelude.Unit)
-
-	CampaignAssetStateReason_ASSET_CONTENT_MISSING = CampaignAssetStateReason.AddMember("ASSET_CONTENT_MISSING", smithyprelude.Unit)
-
-	CampaignAssetStateReason_ASSET_NOT_ACTIVATABLE = CampaignAssetStateReason.AddMember("ASSET_NOT_ACTIVATABLE", smithyprelude.Unit)
-
-	CampaignAssetStateReason_TEMPLATE_CHANGED = CampaignAssetStateReason.AddMember("TEMPLATE_CHANGED", smithyprelude.Unit)
-
-	CampaignAssetStateReason_PARTNER_IMAGE_REJECTED = CampaignAssetStateReason.AddMember("PARTNER_IMAGE_REJECTED", smithyprelude.Unit)
-
-	CampaignAssetStateReason_PREREQUISITE_ASSET_NOT_ACTIVE = CampaignAssetStateReason.AddMember("PREREQUISITE_ASSET_NOT_ACTIVE", smithyprelude.Unit)
-
-	CampaignAssetStateReason_PARTNER_NOT_PROVISIONED = CampaignAssetStateReason.AddMember("PARTNER_NOT_PROVISIONED", smithyprelude.Unit)
-
-	CampaignAssetStateReason_RECIPIENT_LIST_EMPTY = CampaignAssetStateReason.AddMember("RECIPIENT_LIST_EMPTY", smithyprelude.Unit)
-
-	CampaignAssetStateReason_RECIPIENT_LIMIT_EXCEEDED = CampaignAssetStateReason.AddMember("RECIPIENT_LIMIT_EXCEEDED", smithyprelude.Unit)
-
-	CampaignAssetStateReason_CONTACT_OPT_IN_REQUIRED = CampaignAssetStateReason.AddMember("CONTACT_OPT_IN_REQUIRED", smithyprelude.Unit)
-
-	CampaignAssetStateReason_MAILING_CREDITS_EXHAUSTED = CampaignAssetStateReason.AddMember("MAILING_CREDITS_EXHAUSTED", smithyprelude.Unit)
-
-	CampaignAssetStateReason_SENDER_EMAIL_INVALID = CampaignAssetStateReason.AddMember("SENDER_EMAIL_INVALID", smithyprelude.Unit)
-
-	CampaignAssetStateReason_SOCIAL_CONNECTION_MISSING = CampaignAssetStateReason.AddMember("SOCIAL_CONNECTION_MISSING", smithyprelude.Unit)
-
-	CampaignAssetStateReason_SOCIAL_CONNECTION_EXPIRED = CampaignAssetStateReason.AddMember("SOCIAL_CONNECTION_EXPIRED", smithyprelude.Unit)
-
-	CampaignAssetStateReason_SOCIAL_CONNECTION_PAGE_REQUIRED = CampaignAssetStateReason.AddMember("SOCIAL_CONNECTION_PAGE_REQUIRED", smithyprelude.Unit)
-
-	CampaignAssetStateReason_DELIVERY_FAILED = CampaignAssetStateReason.AddMember("DELIVERY_FAILED", smithyprelude.Unit)
-
-	CampaignAssetStateReason_INTERNAL_ERROR = CampaignAssetStateReason.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	CampaignAssetStateReason_MAILING_CREDITS_INSUFFICIENT = CampaignAssetStateReason.AddMember("MAILING_CREDITS_INSUFFICIENT", smithyprelude.Unit)
-
-	CampaignAssetStateReason_PARTNER_PROFILE_FIELD_MISSING = CampaignAssetStateReason.AddMember("PARTNER_PROFILE_FIELD_MISSING", smithyprelude.Unit)
-
-	CampaignAssetStateReason_PARTNER_PROFILE_FIELD_DOES_NOT_FIT = CampaignAssetStateReason.AddMember("PARTNER_PROFILE_FIELD_DOES_NOT_FIT", smithyprelude.Unit)
-
-	CampaignAssetStateReason_SOCIAL_CONNECTION_NOT_CHOSEN = CampaignAssetStateReason.AddMember("SOCIAL_CONNECTION_NOT_CHOSEN", smithyprelude.Unit)
-
-	CampaignAssetStateReason_PRIVACY_POLICY_URL_MISSING = CampaignAssetStateReason.AddMember("PRIVACY_POLICY_URL_MISSING", smithyprelude.Unit)
-
-	CampaignAssetStateReason_PARTNER_ADDRESS_MISSING = CampaignAssetStateReason.AddMember("PARTNER_ADDRESS_MISSING", smithyprelude.Unit)
-
-	CampaignAssetStateReason_SEND_MODE_MISSING = CampaignAssetStateReason.AddMember("SEND_MODE_MISSING", smithyprelude.Unit)
-
-	CampaignAssetStateReason_CONTENT_REJECTED = CampaignAssetStateReason.AddMember("CONTENT_REJECTED", smithyprelude.Unit)
-
-	CampaignAssetStateReason_URL_NOT_ALLOWED = CampaignAssetStateReason.AddMember("URL_NOT_ALLOWED", smithyprelude.Unit)
-
-	CampaignAssetStateReason_SENDER_NOT_APPROVED = CampaignAssetStateReason.AddMember("SENDER_NOT_APPROVED", smithyprelude.Unit)
-
-	CampaignSetting_SENDER_EMAIL = CampaignSetting.AddMember("SENDER_EMAIL", smithyprelude.Unit)
-
-	CampaignSetting_END_ON = CampaignSetting.AddMember("END_ON", smithyprelude.Unit)
-
-	CampaignSetting_EMAIL_TARGET = CampaignSetting.AddMember("EMAIL_TARGET", smithyprelude.Unit)
-
-	CampaignSetting_PRIVACY_POLICY_URL = CampaignSetting.AddMember("PRIVACY_POLICY_URL", smithyprelude.Unit)
-
-	CampaignSetting_PARTNER_ADDRESS = CampaignSetting.AddMember("PARTNER_ADDRESS", smithyprelude.Unit)
-
-	CampaignSetting_PARTNER_BADGE = CampaignSetting.AddMember("PARTNER_BADGE", smithyprelude.Unit)
-
-	PartnerProfileField_DISPLAY_NAME = PartnerProfileField.AddMember("DISPLAY_NAME", smithyprelude.Unit)
-
-	PartnerProfileField_WEBSITE_URL = PartnerProfileField.AddMember("WEBSITE_URL", smithyprelude.Unit)
-
-	PartnerProfileField_LOGO = PartnerProfileField.AddMember("LOGO", smithyprelude.Unit)
-
-	PartnerProfileField_WEBSITE_DOMAIN = PartnerProfileField.AddMember("WEBSITE_DOMAIN", smithyprelude.Unit)
-
-	PartnerProfileField_COPYRIGHT_LINE = PartnerProfileField.AddMember("COPYRIGHT_LINE", smithyprelude.Unit)
-
-	PartnerProfileField_PARTNER_DETAILS = PartnerProfileField.AddMember("PARTNER_DETAILS", smithyprelude.Unit)
-
-	PartnerProfileField_COPYRIGHT_AND_DETAILS = PartnerProfileField.AddMember("COPYRIGHT_AND_DETAILS", smithyprelude.Unit)
-
-	PartnerProfileField_COPYRIGHT_YEAR_LINE = PartnerProfileField.AddMember("COPYRIGHT_YEAR_LINE", smithyprelude.Unit)
-
-	_CampaignAssetIdList_member = _CampaignAssetIdList.AddMember("member", _CampaignAssetId)
-
-	ActivationIssue_Code = ActivationIssue.AddMember("Code", CampaignAssetStateReason)
-
-	ActivationIssue_FieldId = ActivationIssue.AddMember("FieldId", _TemplateFieldId)
-
-	ActivationIssue_CampaignSetting = ActivationIssue.AddMember("CampaignSetting", CampaignSetting)
-
-	ActivationIssue_PartnerProfileField = ActivationIssue.AddMember("PartnerProfileField", PartnerProfileField)
-
-	ActivationIssue_AffectedAssetIds = ActivationIssue.AddMember("AffectedAssetIds", _CampaignAssetIdList)
-
-	ActivationIssue_Message = ActivationIssue.AddMember("Message", smithyprelude.String)
-
-	_ActivationIssueList_member = _ActivationIssueList.AddMember("member", ActivationIssue)
-
-	_AllowedTagList_member = _AllowedTagList.AddMember("member", _HtmlTagName)
-
-	AssetLanguage_EN = AssetLanguage.AddMember("EN", smithyprelude.Unit)
-
-	AssetLanguage_ES = AssetLanguage.AddMember("ES", smithyprelude.Unit)
-
-	AssetLanguage_ES_419 = AssetLanguage.AddMember("ES_419", smithyprelude.Unit)
-
-	AssetLanguage_FR = AssetLanguage.AddMember("FR", smithyprelude.Unit)
-
-	AssetLanguage_DE = AssetLanguage.AddMember("DE", smithyprelude.Unit)
-
-	AssetLanguage_IT = AssetLanguage.AddMember("IT", smithyprelude.Unit)
-
-	AssetLanguage_PT_BR = AssetLanguage.AddMember("PT_BR", smithyprelude.Unit)
-
-	AssetLanguage_ID = AssetLanguage.AddMember("ID", smithyprelude.Unit)
-
-	AssetLanguage_TR = AssetLanguage.AddMember("TR", smithyprelude.Unit)
-
-	AssetLanguage_JA = AssetLanguage.AddMember("JA", smithyprelude.Unit)
-
-	AssetLanguage_KO = AssetLanguage.AddMember("KO", smithyprelude.Unit)
-
-	AssetLanguage_ZH_HANS = AssetLanguage.AddMember("ZH_HANS", smithyprelude.Unit)
-
-	AssetLanguage_ZH_HANT = AssetLanguage.AddMember("ZH_HANT", smithyprelude.Unit)
-
-	AssetLanguage_AR = AssetLanguage.AddMember("AR", smithyprelude.Unit)
-
-	CampaignAssetCategory_EMAIL = CampaignAssetCategory.AddMember("EMAIL", smithyprelude.Unit)
-
-	CampaignAssetCategory_LANDING_PAGE = CampaignAssetCategory.AddMember("LANDING_PAGE", smithyprelude.Unit)
-
-	CampaignAssetCategory_SOCIAL_POST = CampaignAssetCategory.AddMember("SOCIAL_POST", smithyprelude.Unit)
-
-	CampaignAssetCategory_BANNER_AD = CampaignAssetCategory.AddMember("BANNER_AD", smithyprelude.Unit)
-
-	CampaignAssetCategory_DOCUMENT = CampaignAssetCategory.AddMember("DOCUMENT", smithyprelude.Unit)
-
-	AssetLinkFieldType_Category = AssetLinkFieldType.AddMember("Category", CampaignAssetCategory)
-
-	AssetLinkFieldType_LabelFieldId = AssetLinkFieldType.AddMember("LabelFieldId", _TemplateFieldId)
-
-	AttemptStatus_IN_PROGRESS = AttemptStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	AttemptStatus_SUCCEEDED = AttemptStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	AttemptStatus_FAILED = AttemptStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	_AwsServiceFilterList_member = _AwsServiceFilterList.AddMember("member", smithyprelude.String)
-
-	_AwsServicesList_member = _AwsServicesList.AddMember("member", smithyprelude.String)
-
-	BatchCreateCampaignAssetEntry_SourceAssetTemplateIdentifier = BatchCreateCampaignAssetEntry.AddMember("SourceAssetTemplateIdentifier", _Identifier)
-
-	_BatchCreateCampaignAssetEntries_member = _BatchCreateCampaignAssetEntries.AddMember("member", BatchCreateCampaignAssetEntry)
-
-	BatchCreateCampaignAssetError_SourceAssetTemplateId = BatchCreateCampaignAssetError.AddMember("SourceAssetTemplateId", _Identifier)
-
-	BatchCreateCampaignAssetError_Code = BatchCreateCampaignAssetError.AddMember("Code", smithyprelude.String)
-
-	BatchCreateCampaignAssetError_Message = BatchCreateCampaignAssetError.AddMember("Message", smithyprelude.String)
-
-	_BatchCreateCampaignAssetErrors_member = _BatchCreateCampaignAssetErrors.AddMember("member", BatchCreateCampaignAssetError)
-
-	_TemplateFieldIdList_member = _TemplateFieldIdList.AddMember("member", _TemplateFieldId)
-
-	LayoutFormat_HTML = LayoutFormat.AddMember("HTML", smithyprelude.Unit)
-
-	LayoutFormat_PDF = LayoutFormat.AddMember("PDF", smithyprelude.Unit)
-
-	LayoutFormat_IMAGE = LayoutFormat.AddMember("IMAGE", smithyprelude.Unit)
-
-	LayoutPageType_FORM = LayoutPageType.AddMember("FORM", smithyprelude.Unit)
-
-	LayoutPageType_CONFIRMATION = LayoutPageType.AddMember("CONFIRMATION", smithyprelude.Unit)
-
-	LayoutPreview_Format = LayoutPreview.AddMember("Format", LayoutFormat)
-
-	LayoutPreview_Url = LayoutPreview.AddMember("Url", _LayoutUrl)
-
-	LayoutPreview_PageType = LayoutPreview.AddMember("PageType", LayoutPageType)
-
-	_LayoutPreviewList_member = _LayoutPreviewList.AddMember("member", LayoutPreview)
-
-	CampaignAssetLayoutOption_Value = CampaignAssetLayoutOption.AddMember("Value", _LayoutOptionValue)
-
-	CampaignAssetLayoutOption_Label = CampaignAssetLayoutOption.AddMember("Label", _AssetName)
-
-	CampaignAssetLayoutOption_FieldIds = CampaignAssetLayoutOption.AddMember("FieldIds", _TemplateFieldIdList)
-
-	CampaignAssetLayoutOption_LayoutPreviews = CampaignAssetLayoutOption.AddMember("LayoutPreviews", _LayoutPreviewList)
-
-	_CampaignAssetLayoutOptionList_member = _CampaignAssetLayoutOptionList.AddMember("member", CampaignAssetLayoutOption)
-
-	CampaignAssetLayout_Selected = CampaignAssetLayout.AddMember("Selected", _LayoutOptionValue)
-
-	CampaignAssetLayout_Options = CampaignAssetLayout.AddMember("Options", _CampaignAssetLayoutOptionList)
-
-	BatchCreateCampaignAssetResult_SourceAssetTemplateId = BatchCreateCampaignAssetResult.AddMember("SourceAssetTemplateId", _Identifier)
-
-	BatchCreateCampaignAssetResult_Id = BatchCreateCampaignAssetResult.AddMember("Id", _CampaignAssetId)
-
-	BatchCreateCampaignAssetResult_Layout = BatchCreateCampaignAssetResult.AddMember("Layout", CampaignAssetLayout)
-
-	_BatchCreateCampaignAssetResults_member = _BatchCreateCampaignAssetResults.AddMember("member", BatchCreateCampaignAssetResult)
-
-	CampaignState_DRAFT = CampaignState.AddMember("DRAFT", smithyprelude.Unit)
-
-	CampaignState_ACTIVE = CampaignState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	CampaignState_COMPLETED = CampaignState.AddMember("COMPLETED", smithyprelude.Unit)
-
-	PartnerProfileBranding_DisplayName = PartnerProfileBranding.AddMember("DisplayName", smithyprelude.String)
-
-	PartnerProfileBranding_WebsiteUrl = PartnerProfileBranding.AddMember("WebsiteUrl", smithyprelude.String)
-
-	PartnerProfileBranding_LogoUrl = PartnerProfileBranding.AddMember("LogoUrl", _PartnerLogoUrl)
-
-	PartnerProfileBranding_RefreshedAt = PartnerProfileBranding.AddMember("RefreshedAt", _Timestamp)
-
-	PartnerBadgeDetail_Url = PartnerBadgeDetail.AddMember("Url", smithyprelude.String)
-
-	PartnerBadgeDetail_AttachedAt = PartnerBadgeDetail.AddMember("AttachedAt", _Timestamp)
-
-	ScanStatus_PENDING = ScanStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ScanStatus_CLEAN = ScanStatus.AddMember("CLEAN", smithyprelude.Unit)
-
-	ScanStatus_REJECTED = ScanStatus.AddMember("REJECTED", smithyprelude.Unit)
-
-	EmailTargetDetail_ScanStatus = EmailTargetDetail.AddMember("ScanStatus", ScanStatus)
-
-	EmailTargetDetail_AttachedAt = EmailTargetDetail.AddMember("AttachedAt", _Timestamp)
-
-	EmailTargetDetail_ValidCount = EmailTargetDetail.AddMember("ValidCount", smithyprelude.Integer)
-
-	EmailTargetDetail_RejectedCount = EmailTargetDetail.AddMember("RejectedCount", smithyprelude.Integer)
-
-	EmailTargetDetail_DuplicateCount = EmailTargetDetail.AddMember("DuplicateCount", smithyprelude.Integer)
-
-	EmailTargetDetail_FileName = EmailTargetDetail.AddMember("FileName", smithyprelude.String)
-
-	_EngagementGroupIdList_member = _EngagementGroupIdList.AddMember("member", _EngagementGroupId)
-
-	Platform_FACEBOOK = Platform.AddMember("FACEBOOK", smithyprelude.Unit)
-
-	Platform_LINKEDIN = Platform.AddMember("LINKEDIN", smithyprelude.Unit)
-
-	Platform_X = Platform.AddMember("X", smithyprelude.Unit)
-
-	_CampaignSocialConnectionIds_member = _CampaignSocialConnectionIds.AddMember("member", _SocialConnectionId)
-
-	_CampaignSocialConnections_key = _CampaignSocialConnections.AddMember("key", Platform)
-
-	_CampaignSocialConnections_value = _CampaignSocialConnections.AddMember("value", _CampaignSocialConnectionIds)
-
-	MonetaryValue_Amount = MonetaryValue.AddMember("Amount", _Amount)
-
-	MonetaryValue_CurrencyCode = MonetaryValue.AddMember("CurrencyCode", _CurrencyCode)
-
-	Industry_FINANCIAL_SERVICES = Industry.AddMember("FINANCIAL_SERVICES", smithyprelude.Unit)
-
-	Industry_HEALTHCARE = Industry.AddMember("HEALTHCARE", smithyprelude.Unit)
-
-	Industry_MANUFACTURING = Industry.AddMember("MANUFACTURING", smithyprelude.Unit)
-
-	Industry_RETAIL = Industry.AddMember("RETAIL", smithyprelude.Unit)
-
-	Industry_MEDIA_ENTERTAINMENT = Industry.AddMember("MEDIA_ENTERTAINMENT", smithyprelude.Unit)
-
-	Industry_ENERGY = Industry.AddMember("ENERGY", smithyprelude.Unit)
-
-	Industry_EDUCATION = Industry.AddMember("EDUCATION", smithyprelude.Unit)
-
-	Industry_GOVERNMENT = Industry.AddMember("GOVERNMENT", smithyprelude.Unit)
-
-	Industry_TELECOMMUNICATIONS = Industry.AddMember("TELECOMMUNICATIONS", smithyprelude.Unit)
-
-	Industry_AUTOMOTIVE = Industry.AddMember("AUTOMOTIVE", smithyprelude.Unit)
-
-	Industry_INSURANCE = Industry.AddMember("INSURANCE", smithyprelude.Unit)
-
-	Industry_OTHER = Industry.AddMember("OTHER", smithyprelude.Unit)
-
-	_IndustryList_member = _IndustryList.AddMember("member", Industry)
-
-	CompanySize_STARTUP = CompanySize.AddMember("STARTUP", smithyprelude.Unit)
-
-	CompanySize_SMALL_BUSINESS = CompanySize.AddMember("SMALL_BUSINESS", smithyprelude.Unit)
-
-	CompanySize_MID_MARKET = CompanySize.AddMember("MID_MARKET", smithyprelude.Unit)
-
-	CompanySize_ENTERPRISE = CompanySize.AddMember("ENTERPRISE", smithyprelude.Unit)
-
-	CompanySize_GLOBAL_ENTERPRISE = CompanySize.AddMember("GLOBAL_ENTERPRISE", smithyprelude.Unit)
-
-	_CompanySizeList_member = _CompanySizeList.AddMember("member", CompanySize)
-
-	_CountryCodeList_member = _CountryCodeList.AddMember("member", _CountryCode)
-
-	TargetAudience_Industries = TargetAudience.AddMember("Industries", _IndustryList)
-
-	TargetAudience_CompanySizes = TargetAudience.AddMember("CompanySizes", _CompanySizeList)
-
-	TargetAudience_Countries = TargetAudience.AddMember("Countries", _CountryCodeList)
-
-	Campaign_CampaignId = Campaign.AddMember("CampaignId", _CampaignId)
-
-	Campaign_Arn = Campaign.AddMember("Arn", _TaggableResourceArn)
-
-	Campaign_Name = Campaign.AddMember("Name", _CampaignName)
-
-	Campaign_State = Campaign.AddMember("State", CampaignState)
-
-	Campaign_CampaignTemplateId = Campaign.AddMember("CampaignTemplateId", _CampaignTemplateId)
-
-	Campaign_Language = Campaign.AddMember("Language", AssetLanguage)
-
-	Campaign_PartnerProfile = Campaign.AddMember("PartnerProfile", PartnerProfileBranding)
-
-	Campaign_SenderEmail = Campaign.AddMember("SenderEmail", _SenderEmail)
-
-	Campaign_PrivacyPolicyUrl = Campaign.AddMember("PrivacyPolicyUrl", _PrivacyPolicyUrl)
-
-	Campaign_PartnerAddress = Campaign.AddMember("PartnerAddress", _PartnerAddress)
-
-	Campaign_PartnerBadge = Campaign.AddMember("PartnerBadge", PartnerBadgeDetail)
-
-	Campaign_EmailTarget = Campaign.AddMember("EmailTarget", EmailTargetDetail)
-
-	Campaign_EmailTargetEngagementGroupIds = Campaign.AddMember("EmailTargetEngagementGroupIds", _EngagementGroupIdList)
-
-	Campaign_SocialConnections = Campaign.AddMember("SocialConnections", _CampaignSocialConnections)
-
-	Campaign_EstimatedBudget = Campaign.AddMember("EstimatedBudget", MonetaryValue)
-
-	Campaign_TotalBudget = Campaign.AddMember("TotalBudget", MonetaryValue)
-
-	Campaign_TargetAudience = Campaign.AddMember("TargetAudience", TargetAudience)
-
-	Campaign_StartOn = Campaign.AddMember("StartOn", _UtcDate)
-
-	Campaign_EndOn = Campaign.AddMember("EndOn", _UtcDate)
-
-	Campaign_CreatedAt = Campaign.AddMember("CreatedAt", _Timestamp)
-
-	Campaign_UpdatedAt = Campaign.AddMember("UpdatedAt", _Timestamp)
-
-	Campaign_ActivationIssues = Campaign.AddMember("ActivationIssues", _ActivationIssueList)
-
-	CampaignAssetState_INACTIVE = CampaignAssetState.AddMember("INACTIVE", smithyprelude.Unit)
-
-	CampaignAssetState_ACTIVE = CampaignAssetState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	DeliveryStatus_PENDING = DeliveryStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	DeliveryStatus_DELIVERED = DeliveryStatus.AddMember("DELIVERED", smithyprelude.Unit)
-
-	DeliveryStatus_FAILED = DeliveryStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	FileFormat_PDF = FileFormat.AddMember("PDF", smithyprelude.Unit)
-
-	FileFormat_DOCX = FileFormat.AddMember("DOCX", smithyprelude.Unit)
-
-	FileFormat_PPTX = FileFormat.AddMember("PPTX", smithyprelude.Unit)
-
-	FileFormat_HTML = FileFormat.AddMember("HTML", smithyprelude.Unit)
-
-	FileFormat_IMAGE = FileFormat.AddMember("IMAGE", smithyprelude.Unit)
-
-	SendMode_ON_ACTIVATION = SendMode.AddMember("ON_ACTIVATION", smithyprelude.Unit)
-
-	SendMode_SCHEDULED = SendMode.AddMember("SCHEDULED", smithyprelude.Unit)
-
-	TemplateFieldSection_HEADER = TemplateFieldSection.AddMember("HEADER", smithyprelude.Unit)
-
-	TemplateFieldSection_BODY = TemplateFieldSection.AddMember("BODY", smithyprelude.Unit)
-
-	TemplateFieldSection_FOOTER = TemplateFieldSection.AddMember("FOOTER", smithyprelude.Unit)
-
-	TextFieldType_MinLength = TextFieldType.AddMember("MinLength", smithyprelude.Integer)
-
-	TextFieldType_MaxLength = TextFieldType.AddMember("MaxLength", smithyprelude.Integer)
-
-	TextFieldType_Pattern = TextFieldType.AddMember("Pattern", _TemplateFieldPattern)
-
-	TextFieldType_Placeholder = TextFieldType.AddMember("Placeholder", _AssetBodyContent)
-
-	RichTextFieldType_MaxLength = RichTextFieldType.AddMember("MaxLength", smithyprelude.Integer)
-
-	RichTextFieldType_AllowedTags = RichTextFieldType.AddMember("AllowedTags", _AllowedTagList)
-
-	RichTextFieldType_Placeholder = RichTextFieldType.AddMember("Placeholder", _AssetBodyContent)
-
-	ImageFormat_PNG = ImageFormat.AddMember("PNG", smithyprelude.Unit)
-
-	ImageFormat_JPEG = ImageFormat.AddMember("JPEG", smithyprelude.Unit)
-
-	_ImageFormatList_member = _ImageFormatList.AddMember("member", ImageFormat)
-
-	ImageFieldType_MaxSizeBytes = ImageFieldType.AddMember("MaxSizeBytes", smithyprelude.Long)
-
-	ImageFieldType_AllowedFormats = ImageFieldType.AddMember("AllowedFormats", _ImageFormatList)
-
-	ImageFieldType_DefaultValue = ImageFieldType.AddMember("DefaultValue", LayoutPreview)
-
-	ImageFieldType_RecommendedWidthPixels = ImageFieldType.AddMember("RecommendedWidthPixels", smithyprelude.Integer)
-
-	ImageFieldType_RecommendedHeightPixels = ImageFieldType.AddMember("RecommendedHeightPixels", smithyprelude.Integer)
-
-	FieldType_Text = FieldType.AddMember("Text", TextFieldType)
-
-	FieldType_RichText = FieldType.AddMember("RichText", RichTextFieldType)
-
-	FieldType_Image = FieldType.AddMember("Image", ImageFieldType)
-
-	FieldType_AssetLink = FieldType.AddMember("AssetLink", AssetLinkFieldType)
-
-	CampaignAssetTemplateField_FieldId = CampaignAssetTemplateField.AddMember("FieldId", _TemplateFieldId)
-
-	CampaignAssetTemplateField_Label = CampaignAssetTemplateField.AddMember("Label", _TemplateFieldLabel)
-
-	CampaignAssetTemplateField_Description = CampaignAssetTemplateField.AddMember("Description", _TemplateFieldDescription)
-
-	CampaignAssetTemplateField_Section = CampaignAssetTemplateField.AddMember("Section", TemplateFieldSection)
-
-	CampaignAssetTemplateField_Page = CampaignAssetTemplateField.AddMember("Page", smithyprelude.Integer)
-
-	CampaignAssetTemplateField_Required = CampaignAssetTemplateField.AddMember("Required", smithyprelude.Boolean)
-
-	CampaignAssetTemplateField_Type = CampaignAssetTemplateField.AddMember("Type", FieldType)
-
-	CampaignAssetTemplateField_CampaignSetting = CampaignAssetTemplateField.AddMember("CampaignSetting", CampaignSetting)
-
-	CampaignAssetTemplateField_PartnerProfileField = CampaignAssetTemplateField.AddMember("PartnerProfileField", PartnerProfileField)
-
-	CampaignAssetImageSource_CampaignIdentifier = CampaignAssetImageSource.AddMember("CampaignIdentifier", _CampaignIdentifier)
-
-	CampaignAssetImageSource_CampaignAssetIdentifier = CampaignAssetImageSource.AddMember("CampaignAssetIdentifier", _CampaignAssetId)
-
-	CampaignAssetImageSource_FieldId = CampaignAssetImageSource.AddMember("FieldId", _TemplateFieldId)
-
-	TemplateFieldValue_Text = TemplateFieldValue.AddMember("Text", _AssetBodyContent)
-
-	TemplateFieldValue_ImageReference = TemplateFieldValue.AddMember("ImageReference", _FileReference)
-
-	TemplateFieldValue_LinkedAssetId = TemplateFieldValue.AddMember("LinkedAssetId", _CampaignAssetId)
-
-	TemplateFieldValue_CampaignAssetImage = TemplateFieldValue.AddMember("CampaignAssetImage", CampaignAssetImageSource)
-
-	CampaignAssetFieldValue_Field = CampaignAssetFieldValue.AddMember("Field", CampaignAssetTemplateField)
-
-	CampaignAssetFieldValue_Value = CampaignAssetFieldValue.AddMember("Value", TemplateFieldValue)
-
-	_CampaignAssetFieldValueList_member = _CampaignAssetFieldValueList.AddMember("member", CampaignAssetFieldValue)
-
-	CampaignAsset_Id = CampaignAsset.AddMember("Id", _CampaignAssetId)
-
-	CampaignAsset_CampaignId = CampaignAsset.AddMember("CampaignId", _CampaignId)
-
-	CampaignAsset_Category = CampaignAsset.AddMember("Category", CampaignAssetCategory)
-
-	CampaignAsset_Name = CampaignAsset.AddMember("Name", _AssetName)
-
-	CampaignAsset_LinkLabel = CampaignAsset.AddMember("LinkLabel", _LinkLabel)
-
-	CampaignAsset_State = CampaignAsset.AddMember("State", CampaignAssetState)
-
-	CampaignAsset_LastActivationStatus = CampaignAsset.AddMember("LastActivationStatus", AttemptStatus)
-
-	CampaignAsset_DeliveryStatus = CampaignAsset.AddMember("DeliveryStatus", DeliveryStatus)
-
-	CampaignAsset_DeliveryStatusReason = CampaignAsset.AddMember("DeliveryStatusReason", CampaignAssetStateReason)
-
-	CampaignAsset_SourceAssetTemplateId = CampaignAsset.AddMember("SourceAssetTemplateId", _Id)
-
-	CampaignAsset_SocialPlatform = CampaignAsset.AddMember("SocialPlatform", Platform)
-
-	CampaignAsset_FileFormat = CampaignAsset.AddMember("FileFormat", FileFormat)
-
-	CampaignAsset_SendMode = CampaignAsset.AddMember("SendMode", SendMode)
-
-	CampaignAsset_ScheduledSendAt = CampaignAsset.AddMember("ScheduledSendAt", _Timestamp)
-
-	CampaignAsset_FieldValues = CampaignAsset.AddMember("FieldValues", _CampaignAssetFieldValueList)
-
-	CampaignAsset_LayoutPreviews = CampaignAsset.AddMember("LayoutPreviews", _LayoutPreviewList)
-
-	CampaignAsset_Layout = CampaignAsset.AddMember("Layout", CampaignAssetLayout)
-
-	CampaignAsset_ActivationIssues = CampaignAsset.AddMember("ActivationIssues", _ActivationIssueList)
-
-	CampaignAsset_PublicUrl = CampaignAsset.AddMember("PublicUrl", _PublicUrl)
-
-	CampaignAsset_CreatedAt = CampaignAsset.AddMember("CreatedAt", _Timestamp)
-
-	CampaignAsset_UpdatedAt = CampaignAsset.AddMember("UpdatedAt", _Timestamp)
-
-	CampaignAssetActivationStatus_IN_PROGRESS = CampaignAssetActivationStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	CampaignAssetActivationStatus_SUCCEEDED = CampaignAssetActivationStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	CampaignAssetActivationStatus_FAILED = CampaignAssetActivationStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	CampaignAssetActivationOutcome_CampaignAssetId = CampaignAssetActivationOutcome.AddMember("CampaignAssetId", _CampaignAssetId)
-
-	CampaignAssetActivationOutcome_Status = CampaignAssetActivationOutcome.AddMember("Status", CampaignAssetActivationStatus)
-
-	CampaignAssetActivationOutcome_Reason = CampaignAssetActivationOutcome.AddMember("Reason", CampaignAssetStateReason)
-
-	CampaignAssetActivationOutcome_Message = CampaignAssetActivationOutcome.AddMember("Message", _ErrorMessage)
-
-	_CampaignAssetActivationOutcomes_member = _CampaignAssetActivationOutcomes.AddMember("member", CampaignAssetActivationOutcome)
-
-	CampaignAssetActivationTaskStatus_IN_PROGRESS = CampaignAssetActivationTaskStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	CampaignAssetActivationTaskStatus_SUCCEEDED = CampaignAssetActivationTaskStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
-
-	CampaignAssetActivationTaskStatus_PARTIAL_FAILURE = CampaignAssetActivationTaskStatus.AddMember("PARTIAL_FAILURE", smithyprelude.Unit)
-
-	CampaignAssetActivationTaskStatus_FAILED = CampaignAssetActivationTaskStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	CampaignAssetExportFailureCode_EXPORT_TIMEOUT = CampaignAssetExportFailureCode.AddMember("EXPORT_TIMEOUT", smithyprelude.Unit)
-
-	CampaignAssetExportFailureCode_EXPORT_TOO_LARGE = CampaignAssetExportFailureCode.AddMember("EXPORT_TOO_LARGE", smithyprelude.Unit)
-
-	CampaignAssetExportFailureCode_PACKAGING_ERROR = CampaignAssetExportFailureCode.AddMember("PACKAGING_ERROR", smithyprelude.Unit)
-
-	CampaignAssetExportFailureCode_SOURCE_OBJECT_MISSING = CampaignAssetExportFailureCode.AddMember("SOURCE_OBJECT_MISSING", smithyprelude.Unit)
-
-	CampaignAssetExportFailureCode_INTERNAL_ERROR = CampaignAssetExportFailureCode.AddMember("INTERNAL_ERROR", smithyprelude.Unit)
-
-	CampaignAssetExportFailureReason_Code = CampaignAssetExportFailureReason.AddMember("Code", CampaignAssetExportFailureCode)
-
-	CampaignAssetExportFailureReason_Message = CampaignAssetExportFailureReason.AddMember("Message", _ErrorMessage)
-
-	CampaignAssetExportTaskStatus_IN_PROGRESS = CampaignAssetExportTaskStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
-
-	CampaignAssetExportTaskStatus_COMPLETED = CampaignAssetExportTaskStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	CampaignAssetExportTaskStatus_FAILED = CampaignAssetExportTaskStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	_CampaignAssetIdentifiers_member = _CampaignAssetIdentifiers.AddMember("member", _CampaignAssetId)
-
-	CampaignAssetSummary_Id = CampaignAssetSummary.AddMember("Id", _CampaignAssetId)
-
-	CampaignAssetSummary_Category = CampaignAssetSummary.AddMember("Category", CampaignAssetCategory)
-
-	CampaignAssetSummary_Name = CampaignAssetSummary.AddMember("Name", _AssetName)
-
-	CampaignAssetSummary_LinkLabel = CampaignAssetSummary.AddMember("LinkLabel", _LinkLabel)
-
-	CampaignAssetSummary_State = CampaignAssetSummary.AddMember("State", CampaignAssetState)
-
-	CampaignAssetSummary_LastActivationStatus = CampaignAssetSummary.AddMember("LastActivationStatus", AttemptStatus)
-
-	CampaignAssetSummary_DeliveryStatus = CampaignAssetSummary.AddMember("DeliveryStatus", DeliveryStatus)
-
-	CampaignAssetSummary_DeliveryStatusReason = CampaignAssetSummary.AddMember("DeliveryStatusReason", CampaignAssetStateReason)
-
-	CampaignAssetSummary_SourceAssetTemplateId = CampaignAssetSummary.AddMember("SourceAssetTemplateId", _Id)
-
-	CampaignAssetSummary_SocialPlatform = CampaignAssetSummary.AddMember("SocialPlatform", Platform)
-
-	CampaignAssetSummary_StartedAt = CampaignAssetSummary.AddMember("StartedAt", _Timestamp)
-
-	CampaignAssetSummary_FileFormat = CampaignAssetSummary.AddMember("FileFormat", FileFormat)
-
-	CampaignAssetSummary_SendMode = CampaignAssetSummary.AddMember("SendMode", SendMode)
-
-	CampaignAssetSummary_ScheduledSendAt = CampaignAssetSummary.AddMember("ScheduledSendAt", _Timestamp)
-
-	_CampaignAssetSummaryList_member = _CampaignAssetSummaryList.AddMember("member", CampaignAssetSummary)
-
-	CampaignAssetTemplateType_EMAIL = CampaignAssetTemplateType.AddMember("EMAIL", smithyprelude.Unit)
-
-	CampaignAssetTemplateType_SOCIAL_POST = CampaignAssetTemplateType.AddMember("SOCIAL_POST", smithyprelude.Unit)
-
-	CampaignAssetTemplateType_LANDING_PAGE = CampaignAssetTemplateType.AddMember("LANDING_PAGE", smithyprelude.Unit)
-
-	CampaignAssetTemplateType_BANNER_AD = CampaignAssetTemplateType.AddMember("BANNER_AD", smithyprelude.Unit)
-
-	CampaignAssetTemplateType_DOCUMENT = CampaignAssetTemplateType.AddMember("DOCUMENT", smithyprelude.Unit)
-
-	_CampaignAssetTemplateFieldList_member = _CampaignAssetTemplateFieldList.AddMember("member", CampaignAssetTemplateField)
-
-	_CampaignAssetTemplateIdList_member = _CampaignAssetTemplateIdList.AddMember("member", _Id)
-
-	CampaignAssetTemplate_Id = CampaignAssetTemplate.AddMember("Id", _Id)
-
-	CampaignAssetTemplate_Type = CampaignAssetTemplate.AddMember("Type", CampaignAssetTemplateType)
-
-	CampaignAssetTemplate_Label = CampaignAssetTemplate.AddMember("Label", _AssetName)
-
-	CampaignAssetTemplate_DisplayOrder = CampaignAssetTemplate.AddMember("DisplayOrder", smithyprelude.Integer)
-
-	CampaignAssetTemplate_Fields = CampaignAssetTemplate.AddMember("Fields", _CampaignAssetTemplateFieldList)
-
-	CampaignAssetTemplate_LayoutPreviews = CampaignAssetTemplate.AddMember("LayoutPreviews", _LayoutPreviewList)
-
-	CampaignAssetTemplate_PrerequisiteAssetTemplateIds = CampaignAssetTemplate.AddMember("PrerequisiteAssetTemplateIds", _CampaignAssetTemplateIdList)
-
-	CampaignAssetTemplate_SocialPlatform = CampaignAssetTemplate.AddMember("SocialPlatform", Platform)
-
-	_CampaignAssetTemplateList_member = _CampaignAssetTemplateList.AddMember("member", CampaignAssetTemplate)
-
-	_CampaignIdentifierList_member = _CampaignIdentifierList.AddMember("member", _CampaignIdentifier)
-
-	CampaignSortName_NAME = CampaignSortName.AddMember("NAME", smithyprelude.Unit)
-
-	CampaignSortName_STATE = CampaignSortName.AddMember("STATE", smithyprelude.Unit)
-
-	CampaignSortName_START_ON = CampaignSortName.AddMember("START_ON", smithyprelude.Unit)
-
-	CampaignSortName_CREATED_AT = CampaignSortName.AddMember("CREATED_AT", smithyprelude.Unit)
-
-	SortOrder_ASCENDING = SortOrder.AddMember("ASCENDING", smithyprelude.Unit)
-
-	SortOrder_DESCENDING = SortOrder.AddMember("DESCENDING", smithyprelude.Unit)
-
-	CampaignSort_SortBy = CampaignSort.AddMember("SortBy", CampaignSortName)
-
-	CampaignSort_SortOrder = CampaignSort.AddMember("SortOrder", SortOrder)
-
-	_CampaignStateList_member = _CampaignStateList.AddMember("member", CampaignState)
-
-	CampaignSummary_CampaignId = CampaignSummary.AddMember("CampaignId", _CampaignId)
-
-	CampaignSummary_Arn = CampaignSummary.AddMember("Arn", _TaggableResourceArn)
-
-	CampaignSummary_Name = CampaignSummary.AddMember("Name", _CampaignName)
-
-	CampaignSummary_State = CampaignSummary.AddMember("State", CampaignState)
-
-	CampaignSummary_Language = CampaignSummary.AddMember("Language", AssetLanguage)
-
-	CampaignSummary_StartOn = CampaignSummary.AddMember("StartOn", _UtcDate)
-
-	CampaignSummary_EndOn = CampaignSummary.AddMember("EndOn", _UtcDate)
-
-	CampaignSummary_CreatedAt = CampaignSummary.AddMember("CreatedAt", _Timestamp)
-
-	CampaignSummary_UpdatedAt = CampaignSummary.AddMember("UpdatedAt", _Timestamp)
-
-	_CampaignSummaryList_member = _CampaignSummaryList.AddMember("member", CampaignSummary)
-
-	CampaignTemplateCollection_GENERAL = CampaignTemplateCollection.AddMember("GENERAL", smithyprelude.Unit)
-
-	CampaignTemplateCollection_BUILD_WITH_AI = CampaignTemplateCollection.AddMember("BUILD_WITH_AI", smithyprelude.Unit)
-
-	CustomerSegment_ENTERPRISE = CustomerSegment.AddMember("ENTERPRISE", smithyprelude.Unit)
-
-	CustomerSegment_SMB = CustomerSegment.AddMember("SMB", smithyprelude.Unit)
-
-	CustomerSegment_PUBLIC_SECTOR = CustomerSegment.AddMember("PUBLIC_SECTOR", smithyprelude.Unit)
-
-	CustomerSegment_ISV = CustomerSegment.AddMember("ISV", smithyprelude.Unit)
-
-	_CustomerSegmentList_member = _CustomerSegmentList.AddMember("member", CustomerSegment)
-
-	Theme_AI = Theme.AddMember("AI", smithyprelude.Unit)
-
-	Theme_MIGRATION_MODERNIZATION = Theme.AddMember("MIGRATION_MODERNIZATION", smithyprelude.Unit)
-
-	Theme_SECURITY = Theme.AddMember("SECURITY", smithyprelude.Unit)
-
-	Theme_DATA_ANALYTICS = Theme.AddMember("DATA_ANALYTICS", smithyprelude.Unit)
-
-	Theme_AWS_TRAINING_CERTIFICATION = Theme.AddMember("AWS_TRAINING_CERTIFICATION", smithyprelude.Unit)
-
-	Theme_AWS_MARKETPLACE = Theme.AddMember("AWS_MARKETPLACE", smithyprelude.Unit)
-
-	Theme_CONNECT = Theme.AddMember("CONNECT", smithyprelude.Unit)
-
-	Theme_EVENTS = Theme.AddMember("EVENTS", smithyprelude.Unit)
-
-	_ThemeList_member = _ThemeList.AddMember("member", Theme)
-
-	ReferenceMaterial_Name = ReferenceMaterial.AddMember("Name", _AssetName)
-
-	ReferenceMaterial_Url = ReferenceMaterial.AddMember("Url", smithyprelude.String)
-
-	_ReferenceMaterialList_member = _ReferenceMaterialList.AddMember("member", ReferenceMaterial)
-
-	CampaignTemplate_Id = CampaignTemplate.AddMember("Id", _CampaignTemplateId)
-
-	CampaignTemplate_Name = CampaignTemplate.AddMember("Name", _TemplateName)
-
-	CampaignTemplate_Industry = CampaignTemplate.AddMember("Industry", Industry)
-
-	CampaignTemplate_UseCase = CampaignTemplate.AddMember("UseCase", smithyprelude.String)
-
-	CampaignTemplate_Description = CampaignTemplate.AddMember("Description", _CampaignTemplateDescription)
-
-	CampaignTemplate_LanguageCode = CampaignTemplate.AddMember("LanguageCode", AssetLanguage)
-
-	CampaignTemplate_Collection = CampaignTemplate.AddMember("Collection", CampaignTemplateCollection)
-
-	CampaignTemplate_AwsServices = CampaignTemplate.AddMember("AwsServices", _AwsServicesList)
-
-	CampaignTemplate_CustomerSegments = CampaignTemplate.AddMember("CustomerSegments", _CustomerSegmentList)
-
-	CampaignTemplate_Themes = CampaignTemplate.AddMember("Themes", _ThemeList)
-
-	CampaignTemplate_SetupDuration = CampaignTemplate.AddMember("SetupDuration", smithyprelude.String)
-
-	CampaignTemplate_ThumbnailUrl = CampaignTemplate.AddMember("ThumbnailUrl", smithyprelude.String)
-
-	CampaignTemplate_EffectiveDateBegin = CampaignTemplate.AddMember("EffectiveDateBegin", _Timestamp)
-
-	CampaignTemplate_AssetTemplates = CampaignTemplate.AddMember("AssetTemplates", _CampaignAssetTemplateList)
-
-	CampaignTemplate_ReferenceMaterials = CampaignTemplate.AddMember("ReferenceMaterials", _ReferenceMaterialList)
-
-	CampaignTemplate_CreatedAt = CampaignTemplate.AddMember("CreatedAt", _Timestamp)
-
-	CampaignTemplate_UpdatedAt = CampaignTemplate.AddMember("UpdatedAt", _Timestamp)
-
-	_CampaignTemplateCollectionFilterList_member = _CampaignTemplateCollectionFilterList.AddMember("member", CampaignTemplateCollection)
-
-	CampaignTemplateSummary_Id = CampaignTemplateSummary.AddMember("Id", _CampaignTemplateId)
-
-	CampaignTemplateSummary_Name = CampaignTemplateSummary.AddMember("Name", _TemplateName)
-
-	CampaignTemplateSummary_Industry = CampaignTemplateSummary.AddMember("Industry", Industry)
-
-	CampaignTemplateSummary_UseCase = CampaignTemplateSummary.AddMember("UseCase", smithyprelude.String)
-
-	CampaignTemplateSummary_Description = CampaignTemplateSummary.AddMember("Description", _CampaignTemplateDescription)
-
-	CampaignTemplateSummary_LanguageCode = CampaignTemplateSummary.AddMember("LanguageCode", AssetLanguage)
-
-	CampaignTemplateSummary_Collection = CampaignTemplateSummary.AddMember("Collection", CampaignTemplateCollection)
-
-	CampaignTemplateSummary_AwsServices = CampaignTemplateSummary.AddMember("AwsServices", _AwsServicesList)
-
-	CampaignTemplateSummary_CustomerSegments = CampaignTemplateSummary.AddMember("CustomerSegments", _CustomerSegmentList)
-
-	CampaignTemplateSummary_Themes = CampaignTemplateSummary.AddMember("Themes", _ThemeList)
-
-	CampaignTemplateSummary_ThumbnailUrl = CampaignTemplateSummary.AddMember("ThumbnailUrl", smithyprelude.String)
-
-	_CampaignTemplateSummaryList_member = _CampaignTemplateSummaryList.AddMember("member", CampaignTemplateSummary)
-
-	Catalog_AWS = Catalog.AddMember("AWS", smithyprelude.Unit)
-
-	Catalog_Sandbox = Catalog.AddMember("Sandbox", smithyprelude.Unit)
-
-	ConflictException_Message = ConflictException.AddMember("Message", _ErrorMessage)
-
-	ConflictException_ResourceId = ConflictException.AddMember("ResourceId", smithyprelude.String)
-
-	ConflictException_ResourceType = ConflictException.AddMember("ResourceType", smithyprelude.String)
-
-	ConflictException_Reason = ConflictException.AddMember("Reason", _ConflictReason)
-
-	_CustomerSegmentFilterList_member = _CustomerSegmentFilterList.AddMember("member", CustomerSegment)
-
-	FieldValueInput_FieldId = FieldValueInput.AddMember("FieldId", _TemplateFieldId)
-
-	FieldValueInput_Value = FieldValueInput.AddMember("Value", TemplateFieldValue)
-
-	_FieldValueInputList_member = _FieldValueInputList.AddMember("member", FieldValueInput)
-
-	FileRef_S3Uri = FileRef.AddMember("S3Uri", _S3Uri)
-
-	FileRef_VersionId = FileRef.AddMember("VersionId", _S3VersionId)
-
-	_IndustryFilterList_member = _IndustryFilterList.AddMember("member", Industry)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", _ErrorMessage)
-
-	InternalServerException_RetryAfterSeconds = InternalServerException.AddMember("RetryAfterSeconds", smithyprelude.Integer)
-
-	_LanguageFilterList_member = _LanguageFilterList.AddMember("member", AssetLanguage)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ErrorMessage)
-
-	ResourceNotFoundException_ResourceId = ResourceNotFoundException.AddMember("ResourceId", smithyprelude.String)
-
-	ResourceNotFoundException_ResourceType = ResourceNotFoundException.AddMember("ResourceType", smithyprelude.String)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _ErrorMessage)
-
-	ServiceQuotaExceededException_ResourceType = ServiceQuotaExceededException.AddMember("ResourceType", smithyprelude.String)
-
-	ServiceQuotaExceededException_QuotaCode = ServiceQuotaExceededException.AddMember("QuotaCode", smithyprelude.String)
-
-	ServiceQuotaExceededException_ServiceCode = ServiceQuotaExceededException.AddMember("ServiceCode", smithyprelude.String)
-
-	SocialConnectionStatus_AUTHORIZED = SocialConnectionStatus.AddMember("AUTHORIZED", smithyprelude.Unit)
-
-	SocialConnectionStatus_EXPIRED = SocialConnectionStatus.AddMember("EXPIRED", smithyprelude.Unit)
-
-	SocialConnectionStatus_PAGE_REQUIRED = SocialConnectionStatus.AddMember("PAGE_REQUIRED", smithyprelude.Unit)
-
-	SocialConnectionSummary_Id = SocialConnectionSummary.AddMember("Id", _SocialConnectionId)
-
-	SocialConnectionSummary_Platform = SocialConnectionSummary.AddMember("Platform", Platform)
-
-	SocialConnectionSummary_Status = SocialConnectionSummary.AddMember("Status", SocialConnectionStatus)
-
-	SocialConnectionSummary_PageName = SocialConnectionSummary.AddMember("PageName", _SocialPageName)
-
-	SocialConnectionSummary_AccountName = SocialConnectionSummary.AddMember("AccountName", _SocialAccountName)
-
-	SocialConnectionSummary_ConnectedAt = SocialConnectionSummary.AddMember("ConnectedAt", _Timestamp)
-
-	SocialConnectionSummary_ExpiresAt = SocialConnectionSummary.AddMember("ExpiresAt", _Timestamp)
-
-	_SocialConnectionSummaryList_member = _SocialConnectionSummaryList.AddMember("member", SocialConnectionSummary)
-
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
-	_ThemeFilterList_member = _ThemeFilterList.AddMember("member", Theme)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", _ErrorMessage)
-
-	ThrottlingException_RetryAfterSeconds = ThrottlingException.AddMember("RetryAfterSeconds", smithyprelude.Integer)
-
-	_UseCaseFilterList_member = _UseCaseFilterList.AddMember("member", _UseCaseFilter)
-
-	ValidationExceptionReason_FIELD_VALIDATION_FAILED = ValidationExceptionReason.AddMember("FIELD_VALIDATION_FAILED", smithyprelude.Unit)
-
-	ValidationExceptionReason_CANNOT_PARSE = ValidationExceptionReason.AddMember("CANNOT_PARSE", smithyprelude.Unit)
-
-	ValidationExceptionReason_OTHER = ValidationExceptionReason.AddMember("OTHER", smithyprelude.Unit)
-
-	ValidationExceptionReason_CAMPAIGN_INCOMPLETE = ValidationExceptionReason.AddMember("CAMPAIGN_INCOMPLETE", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_VALUE_TOO_SHORT = ValidationExceptionFieldCode.AddMember("VALUE_TOO_SHORT", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_VALUE_TOO_LONG = ValidationExceptionFieldCode.AddMember("VALUE_TOO_LONG", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_PATTERN_MISMATCH = ValidationExceptionFieldCode.AddMember("PATTERN_MISMATCH", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_DISALLOWED_HTML_TAG = ValidationExceptionFieldCode.AddMember("DISALLOWED_HTML_TAG", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_WRONG_VALUE_TYPE = ValidationExceptionFieldCode.AddMember("WRONG_VALUE_TYPE", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_FILE_REFERENCE_INVALID = ValidationExceptionFieldCode.AddMember("FILE_REFERENCE_INVALID", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_FILE_REFERENCE_NOT_OWNED = ValidationExceptionFieldCode.AddMember("FILE_REFERENCE_NOT_OWNED", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_IMAGE_FORMAT_NOT_SUPPORTED = ValidationExceptionFieldCode.AddMember("IMAGE_FORMAT_NOT_SUPPORTED", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_IMAGE_FORMAT_NOT_ALLOWED = ValidationExceptionFieldCode.AddMember("IMAGE_FORMAT_NOT_ALLOWED", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_IMAGE_TOO_LARGE = ValidationExceptionFieldCode.AddMember("IMAGE_TOO_LARGE", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_FILE_TOO_LARGE = ValidationExceptionFieldCode.AddMember("FILE_TOO_LARGE", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_SCAN_REJECTED = ValidationExceptionFieldCode.AddMember("SCAN_REJECTED", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_UNKNOWN_FIELD = ValidationExceptionFieldCode.AddMember("UNKNOWN_FIELD", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_IMAGE_ASPECT_RATIO_MISMATCH = ValidationExceptionFieldCode.AddMember("IMAGE_ASPECT_RATIO_MISMATCH", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_FIELD_SET_ON_CAMPAIGN = ValidationExceptionFieldCode.AddMember("FIELD_SET_ON_CAMPAIGN", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_EMAIL_COLUMN_MISSING = ValidationExceptionFieldCode.AddMember("EMAIL_COLUMN_MISSING", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_RECIPIENT_LIST_TOO_LARGE = ValidationExceptionFieldCode.AddMember("RECIPIENT_LIST_TOO_LARGE", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_RECIPIENT_LIST_EMPTY = ValidationExceptionFieldCode.AddMember("RECIPIENT_LIST_EMPTY", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_INVALID_VALUE = ValidationExceptionFieldCode.AddMember("INVALID_VALUE", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_NOT_SUPPORTED_FOR_CATEGORY = ValidationExceptionFieldCode.AddMember("NOT_SUPPORTED_FOR_CATEGORY", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_RECIPIENT_LIST_NOT_UTF8 = ValidationExceptionFieldCode.AddMember("RECIPIENT_LIST_NOT_UTF8", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_FIELD_FROM_PARTNER_PROFILE = ValidationExceptionFieldCode.AddMember("FIELD_FROM_PARTNER_PROFILE", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_COPY_SOURCE_INVALID = ValidationExceptionFieldCode.AddMember("COPY_SOURCE_INVALID", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_SENDER_DOMAIN_NOT_ALLIANCE_LEAD = ValidationExceptionFieldCode.AddMember("SENDER_DOMAIN_NOT_ALLIANCE_LEAD", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_SENDER_DOMAIN_DKIM_MISSING = ValidationExceptionFieldCode.AddMember("SENDER_DOMAIN_DKIM_MISSING", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_SENDER_DOMAIN_DMARC_MISSING = ValidationExceptionFieldCode.AddMember("SENDER_DOMAIN_DMARC_MISSING", smithyprelude.Unit)
-
-	ValidationExceptionFieldCode_PARTNER_BADGE_NOT_ELIGIBLE = ValidationExceptionFieldCode.AddMember("PARTNER_BADGE_NOT_ELIGIBLE", smithyprelude.Unit)
-
-	ValidationExceptionField_Name = ValidationExceptionField.AddMember("Name", smithyprelude.String)
-
-	ValidationExceptionField_FieldId = ValidationExceptionField.AddMember("FieldId", _TemplateFieldId)
-
-	ValidationExceptionField_Message = ValidationExceptionField.AddMember("Message", smithyprelude.String)
-
-	ValidationExceptionField_Code = ValidationExceptionField.AddMember("Code", ValidationExceptionFieldCode)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_Message = ValidationException.AddMember("Message", _ErrorMessage)
-
-	ValidationException_Reason = ValidationException.AddMember("Reason", ValidationExceptionReason)
-
-	ValidationException_FieldList = ValidationException.AddMember("FieldList", _ValidationExceptionFieldList)
-
-	BatchCreateCampaignAssetRequest_Catalog = BatchCreateCampaignAssetRequest.AddMember("Catalog", Catalog)
-
-	BatchCreateCampaignAssetRequest_CampaignIdentifier = BatchCreateCampaignAssetRequest.AddMember("CampaignIdentifier", _CampaignIdentifier)
-
-	BatchCreateCampaignAssetRequest_Entries = BatchCreateCampaignAssetRequest.AddMember("Entries", _BatchCreateCampaignAssetEntries)
-
-	BatchCreateCampaignAssetResponse_Errors = BatchCreateCampaignAssetResponse.AddMember("Errors", _BatchCreateCampaignAssetErrors)
-
-	BatchCreateCampaignAssetResponse_Successful = BatchCreateCampaignAssetResponse.AddMember("Successful", _BatchCreateCampaignAssetResults)
-
-	CreateCampaignRequest_Catalog = CreateCampaignRequest.AddMember("Catalog", Catalog)
-
-	CreateCampaignRequest_Name = CreateCampaignRequest.AddMember("Name", _CampaignName)
-
-	CreateCampaignRequest_CampaignTemplateId = CreateCampaignRequest.AddMember("CampaignTemplateId", _CampaignTemplateId)
-
-	CreateCampaignRequest_SenderEmail = CreateCampaignRequest.AddMember("SenderEmail", _SenderEmail)
-
-	CreateCampaignRequest_PrivacyPolicyUrl = CreateCampaignRequest.AddMember("PrivacyPolicyUrl", _PrivacyPolicyUrl)
-
-	CreateCampaignRequest_PartnerAddress = CreateCampaignRequest.AddMember("PartnerAddress", _PartnerAddress)
-
-	CreateCampaignRequest_PartnerBadge = CreateCampaignRequest.AddMember("PartnerBadge", FileRef)
-
-	CreateCampaignRequest_EmailTarget = CreateCampaignRequest.AddMember("EmailTarget", FileRef)
-
-	CreateCampaignRequest_EmailTargetEngagementGroupIds = CreateCampaignRequest.AddMember("EmailTargetEngagementGroupIds", _EngagementGroupIdList)
-
-	CreateCampaignRequest_TargetAudience = CreateCampaignRequest.AddMember("TargetAudience", TargetAudience)
-
-	CreateCampaignRequest_EstimatedBudget = CreateCampaignRequest.AddMember("EstimatedBudget", MonetaryValue)
-
-	CreateCampaignRequest_TotalBudget = CreateCampaignRequest.AddMember("TotalBudget", MonetaryValue)
-
-	CreateCampaignRequest_StartOn = CreateCampaignRequest.AddMember("StartOn", _UtcDate)
-
-	CreateCampaignRequest_EndOn = CreateCampaignRequest.AddMember("EndOn", _UtcDate)
-
-	CreateCampaignRequest_ClientToken = CreateCampaignRequest.AddMember("ClientToken", _ClientToken)
-
-	CreateCampaignRequest_Tags = CreateCampaignRequest.AddMember("Tags", _TagList)
-
-	CreateCampaignResponse_Id = CreateCampaignResponse.AddMember("Id", _CampaignId)
-
-	CreateCampaignResponse_Arn = CreateCampaignResponse.AddMember("Arn", _TaggableResourceArn)
-
-	CreateSocialConnectionAuthorizationUrlRequest_Catalog = CreateSocialConnectionAuthorizationUrlRequest.AddMember("Catalog", Catalog)
-
-	CreateSocialConnectionAuthorizationUrlRequest_Platform = CreateSocialConnectionAuthorizationUrlRequest.AddMember("Platform", Platform)
-
-	CreateSocialConnectionAuthorizationUrlResponse_Platform = CreateSocialConnectionAuthorizationUrlResponse.AddMember("Platform", Platform)
-
-	CreateSocialConnectionAuthorizationUrlResponse_AuthorizationUrl = CreateSocialConnectionAuthorizationUrlResponse.AddMember("AuthorizationUrl", _AuthorizationUrl)
-
-	DeactivateCampaignAssetRequest_Catalog = DeactivateCampaignAssetRequest.AddMember("Catalog", Catalog)
-
-	DeactivateCampaignAssetRequest_CampaignIdentifier = DeactivateCampaignAssetRequest.AddMember("CampaignIdentifier", _CampaignIdentifier)
-
-	DeactivateCampaignAssetRequest_CampaignAssetIdentifier = DeactivateCampaignAssetRequest.AddMember("CampaignAssetIdentifier", _CampaignAssetId)
-
-	DeactivateCampaignAssetResponse_Id = DeactivateCampaignAssetResponse.AddMember("Id", _CampaignAssetId)
-
-	DeactivateCampaignAssetResponse_State = DeactivateCampaignAssetResponse.AddMember("State", CampaignAssetState)
-
-	DeactivateCampaignAssetResponse_LastActivationStatus = DeactivateCampaignAssetResponse.AddMember("LastActivationStatus", AttemptStatus)
-
-	DeactivateCampaignAssetResponse_StateReason = DeactivateCampaignAssetResponse.AddMember("StateReason", CampaignAssetStateReason)
-
-	DeleteCampaignAssetRequest_Catalog = DeleteCampaignAssetRequest.AddMember("Catalog", Catalog)
-
-	DeleteCampaignAssetRequest_CampaignIdentifier = DeleteCampaignAssetRequest.AddMember("CampaignIdentifier", _CampaignIdentifier)
-
-	DeleteCampaignAssetRequest_CampaignAssetIdentifier = DeleteCampaignAssetRequest.AddMember("CampaignAssetIdentifier", _CampaignAssetId)
-
-	DeleteCampaignRequest_Catalog = DeleteCampaignRequest.AddMember("Catalog", Catalog)
-
-	DeleteCampaignRequest_CampaignIdentifier = DeleteCampaignRequest.AddMember("CampaignIdentifier", _CampaignIdentifier)
-
-	DeleteSocialConnectionRequest_Catalog = DeleteSocialConnectionRequest.AddMember("Catalog", Catalog)
-
-	DeleteSocialConnectionRequest_Identifier = DeleteSocialConnectionRequest.AddMember("Identifier", _SocialConnectionIdentifier)
-
-	DeleteSocialConnectionRequest_ClientToken = DeleteSocialConnectionRequest.AddMember("ClientToken", _ClientToken)
-
-	GetCampaignAssetActivationTaskRequest_Catalog = GetCampaignAssetActivationTaskRequest.AddMember("Catalog", Catalog)
-
-	GetCampaignAssetActivationTaskRequest_CampaignIdentifier = GetCampaignAssetActivationTaskRequest.AddMember("CampaignIdentifier", _CampaignIdentifier)
-
-	GetCampaignAssetActivationTaskResponse_CampaignId = GetCampaignAssetActivationTaskResponse.AddMember("CampaignId", _CampaignId)
-
-	GetCampaignAssetActivationTaskResponse_TaskId = GetCampaignAssetActivationTaskResponse.AddMember("TaskId", _CampaignAssetActivationTaskId)
-
-	GetCampaignAssetActivationTaskResponse_TaskStatus = GetCampaignAssetActivationTaskResponse.AddMember("TaskStatus", CampaignAssetActivationTaskStatus)
-
-	GetCampaignAssetActivationTaskResponse_StartedAt = GetCampaignAssetActivationTaskResponse.AddMember("StartedAt", _Timestamp)
-
-	GetCampaignAssetActivationTaskResponse_EndedAt = GetCampaignAssetActivationTaskResponse.AddMember("EndedAt", _Timestamp)
-
-	GetCampaignAssetActivationTaskResponse_Assets = GetCampaignAssetActivationTaskResponse.AddMember("Assets", _CampaignAssetActivationOutcomes)
-
-	GetCampaignAssetExportTaskRequest_Catalog = GetCampaignAssetExportTaskRequest.AddMember("Catalog", Catalog)
-
-	GetCampaignAssetExportTaskRequest_CampaignIdentifier = GetCampaignAssetExportTaskRequest.AddMember("CampaignIdentifier", _CampaignIdentifier)
-
-	GetCampaignAssetExportTaskRequest_CampaignAssetExportTaskIdentifier = GetCampaignAssetExportTaskRequest.AddMember("CampaignAssetExportTaskIdentifier", _CampaignAssetExportTaskId)
-
-	GetCampaignAssetExportTaskResponse_Id = GetCampaignAssetExportTaskResponse.AddMember("Id", _CampaignAssetExportTaskId)
-
-	GetCampaignAssetExportTaskResponse_Status = GetCampaignAssetExportTaskResponse.AddMember("Status", CampaignAssetExportTaskStatus)
-
-	GetCampaignAssetExportTaskResponse_CreatedAt = GetCampaignAssetExportTaskResponse.AddMember("CreatedAt", _Timestamp)
-
-	GetCampaignAssetExportTaskResponse_DownloadUrl = GetCampaignAssetExportTaskResponse.AddMember("DownloadUrl", _PresignedUrl)
-
-	GetCampaignAssetExportTaskResponse_ExpiresAt = GetCampaignAssetExportTaskResponse.AddMember("ExpiresAt", _Timestamp)
-
-	GetCampaignAssetExportTaskResponse_FailureReason = GetCampaignAssetExportTaskResponse.AddMember("FailureReason", CampaignAssetExportFailureReason)
-
-	GetCampaignAssetRequest_Catalog = GetCampaignAssetRequest.AddMember("Catalog", Catalog)
-
-	GetCampaignAssetRequest_CampaignIdentifier = GetCampaignAssetRequest.AddMember("CampaignIdentifier", _CampaignIdentifier)
-
-	GetCampaignAssetRequest_CampaignAssetIdentifier = GetCampaignAssetRequest.AddMember("CampaignAssetIdentifier", _CampaignAssetId)
-
-	GetCampaignAssetResponse_Asset = GetCampaignAssetResponse.AddMember("Asset", CampaignAsset)
-
-	GetCampaignRequest_Catalog = GetCampaignRequest.AddMember("Catalog", Catalog)
-
-	GetCampaignRequest_CampaignIdentifier = GetCampaignRequest.AddMember("CampaignIdentifier", _CampaignIdentifier)
-
-	GetCampaignResponse_Campaign = GetCampaignResponse.AddMember("Campaign", Campaign)
-
-	GetCampaignTemplateRequest_Catalog = GetCampaignTemplateRequest.AddMember("Catalog", Catalog)
-
-	GetCampaignTemplateRequest_Identifier = GetCampaignTemplateRequest.AddMember("Identifier", _CampaignTemplateId)
-
-	GetCampaignTemplateResponse_CampaignTemplate = GetCampaignTemplateResponse.AddMember("CampaignTemplate", CampaignTemplate)
-
-	ListCampaignAssetsRequest_Catalog = ListCampaignAssetsRequest.AddMember("Catalog", Catalog)
-
-	ListCampaignAssetsRequest_CampaignIdentifier = ListCampaignAssetsRequest.AddMember("CampaignIdentifier", _CampaignIdentifier)
-
-	ListCampaignAssetsRequest_MaxResults = ListCampaignAssetsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListCampaignAssetsRequest_NextToken = ListCampaignAssetsRequest.AddMember("NextToken", _NextToken)
-
-	ListCampaignAssetsResponse_Items = ListCampaignAssetsResponse.AddMember("Items", _CampaignAssetSummaryList)
-
-	ListCampaignAssetsResponse_NextToken = ListCampaignAssetsResponse.AddMember("NextToken", _NextToken)
-
-	ListCampaignsRequest_Catalog = ListCampaignsRequest.AddMember("Catalog", Catalog)
-
-	ListCampaignsRequest_CampaignIdentifiers = ListCampaignsRequest.AddMember("CampaignIdentifiers", _CampaignIdentifierList)
-
-	ListCampaignsRequest_Name = ListCampaignsRequest.AddMember("Name", _CampaignName)
-
-	ListCampaignsRequest_States = ListCampaignsRequest.AddMember("States", _CampaignStateList)
-
-	ListCampaignsRequest_Sort = ListCampaignsRequest.AddMember("Sort", CampaignSort)
-
-	ListCampaignsRequest_MaxResults = ListCampaignsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListCampaignsRequest_NextToken = ListCampaignsRequest.AddMember("NextToken", _NextToken)
-
-	ListCampaignsResponse_Items = ListCampaignsResponse.AddMember("Items", _CampaignSummaryList)
-
-	ListCampaignsResponse_NextToken = ListCampaignsResponse.AddMember("NextToken", _NextToken)
-
-	ListSocialConnectionsRequest_Catalog = ListSocialConnectionsRequest.AddMember("Catalog", Catalog)
-
-	ListSocialConnectionsRequest_Platform = ListSocialConnectionsRequest.AddMember("Platform", Platform)
-
-	ListSocialConnectionsRequest_MaxResults = ListSocialConnectionsRequest.AddMember("MaxResults", _MaxResults)
-
-	ListSocialConnectionsRequest_NextToken = ListSocialConnectionsRequest.AddMember("NextToken", _NextToken)
-
-	ListSocialConnectionsResponse_Items = ListSocialConnectionsResponse.AddMember("Items", _SocialConnectionSummaryList)
-
-	ListSocialConnectionsResponse_NextToken = ListSocialConnectionsResponse.AddMember("NextToken", _NextToken)
-
-	ListTagsForResourceRequest_ResourceArn = ListTagsForResourceRequest.AddMember("ResourceArn", _TaggableResourceArn)
-
-	ListTagsForResourceResponse_ResourceArn = ListTagsForResourceResponse.AddMember("ResourceArn", _TaggableResourceArn)
-
-	ListTagsForResourceResponse_Tags = ListTagsForResourceResponse.AddMember("Tags", _TagList)
-
-	SearchCampaignTemplatesRequest_Catalog = SearchCampaignTemplatesRequest.AddMember("Catalog", Catalog)
-
-	SearchCampaignTemplatesRequest_SearchText = SearchCampaignTemplatesRequest.AddMember("SearchText", _TemplateSearchText)
-
-	SearchCampaignTemplatesRequest_Industry = SearchCampaignTemplatesRequest.AddMember("Industry", _IndustryFilterList)
-
-	SearchCampaignTemplatesRequest_UseCase = SearchCampaignTemplatesRequest.AddMember("UseCase", _UseCaseFilterList)
-
-	SearchCampaignTemplatesRequest_Language = SearchCampaignTemplatesRequest.AddMember("Language", _LanguageFilterList)
-
-	SearchCampaignTemplatesRequest_AwsServices = SearchCampaignTemplatesRequest.AddMember("AwsServices", _AwsServiceFilterList)
-
-	SearchCampaignTemplatesRequest_CustomerSegments = SearchCampaignTemplatesRequest.AddMember("CustomerSegments", _CustomerSegmentFilterList)
-
-	SearchCampaignTemplatesRequest_Themes = SearchCampaignTemplatesRequest.AddMember("Themes", _ThemeFilterList)
-
-	SearchCampaignTemplatesRequest_Collection = SearchCampaignTemplatesRequest.AddMember("Collection", _CampaignTemplateCollectionFilterList)
-
-	SearchCampaignTemplatesRequest_MaxResults = SearchCampaignTemplatesRequest.AddMember("MaxResults", _MaxResults)
-
-	SearchCampaignTemplatesRequest_NextToken = SearchCampaignTemplatesRequest.AddMember("NextToken", _NextToken)
-
-	SearchCampaignTemplatesResponse_TotalResults = SearchCampaignTemplatesResponse.AddMember("TotalResults", smithyprelude.Integer)
-
-	SearchCampaignTemplatesResponse_CampaignTemplates = SearchCampaignTemplatesResponse.AddMember("CampaignTemplates", _CampaignTemplateSummaryList)
-
-	SearchCampaignTemplatesResponse_NextToken = SearchCampaignTemplatesResponse.AddMember("NextToken", _NextToken)
-
-	StartCampaignAssetActivationTaskRequest_Catalog = StartCampaignAssetActivationTaskRequest.AddMember("Catalog", Catalog)
-
-	StartCampaignAssetActivationTaskRequest_CampaignIdentifier = StartCampaignAssetActivationTaskRequest.AddMember("CampaignIdentifier", _CampaignIdentifier)
-
-	StartCampaignAssetActivationTaskRequest_CampaignAssetIdentifiers = StartCampaignAssetActivationTaskRequest.AddMember("CampaignAssetIdentifiers", _CampaignAssetIdentifiers)
-
-	StartCampaignAssetActivationTaskRequest_ClientToken = StartCampaignAssetActivationTaskRequest.AddMember("ClientToken", _ClientToken)
-
-	StartCampaignAssetActivationTaskResponse_CampaignId = StartCampaignAssetActivationTaskResponse.AddMember("CampaignId", _CampaignId)
-
-	StartCampaignAssetActivationTaskResponse_TaskId = StartCampaignAssetActivationTaskResponse.AddMember("TaskId", _CampaignAssetActivationTaskId)
-
-	StartCampaignAssetActivationTaskResponse_TaskStatus = StartCampaignAssetActivationTaskResponse.AddMember("TaskStatus", CampaignAssetActivationTaskStatus)
-
-	StartCampaignAssetActivationTaskResponse_StartedAt = StartCampaignAssetActivationTaskResponse.AddMember("StartedAt", _Timestamp)
-
-	StartCampaignAssetActivationTaskResponse_EndedAt = StartCampaignAssetActivationTaskResponse.AddMember("EndedAt", _Timestamp)
-
-	StartCampaignAssetActivationTaskResponse_Assets = StartCampaignAssetActivationTaskResponse.AddMember("Assets", _CampaignAssetActivationOutcomes)
-
-	StartCampaignAssetExportTaskRequest_Catalog = StartCampaignAssetExportTaskRequest.AddMember("Catalog", Catalog)
-
-	StartCampaignAssetExportTaskRequest_CampaignIdentifier = StartCampaignAssetExportTaskRequest.AddMember("CampaignIdentifier", _CampaignIdentifier)
-
-	StartCampaignAssetExportTaskRequest_ClientToken = StartCampaignAssetExportTaskRequest.AddMember("ClientToken", _ClientToken)
-
-	StartCampaignAssetExportTaskResponse_Id = StartCampaignAssetExportTaskResponse.AddMember("Id", _CampaignAssetExportTaskId)
-
-	StartCampaignAssetExportTaskResponse_Status = StartCampaignAssetExportTaskResponse.AddMember("Status", CampaignAssetExportTaskStatus)
-
-	TagResourceRequest_ResourceArn = TagResourceRequest.AddMember("ResourceArn", _TaggableResourceArn)
-
-	TagResourceRequest_Tags = TagResourceRequest.AddMember("Tags", _TagList)
-
-	UntagResourceRequest_ResourceArn = UntagResourceRequest.AddMember("ResourceArn", _TaggableResourceArn)
-
-	UntagResourceRequest_TagKeys = UntagResourceRequest.AddMember("TagKeys", _TagKeyList)
-
-	UpdateCampaignAssetRequest_Catalog = UpdateCampaignAssetRequest.AddMember("Catalog", Catalog)
-
-	UpdateCampaignAssetRequest_CampaignIdentifier = UpdateCampaignAssetRequest.AddMember("CampaignIdentifier", _CampaignIdentifier)
-
-	UpdateCampaignAssetRequest_CampaignAssetIdentifier = UpdateCampaignAssetRequest.AddMember("CampaignAssetIdentifier", _CampaignAssetId)
-
-	UpdateCampaignAssetRequest_FieldValues = UpdateCampaignAssetRequest.AddMember("FieldValues", _FieldValueInputList)
-
-	UpdateCampaignAssetRequest_Layout = UpdateCampaignAssetRequest.AddMember("Layout", _LayoutOptionValue)
-
-	UpdateCampaignAssetRequest_SendMode = UpdateCampaignAssetRequest.AddMember("SendMode", SendMode)
-
-	UpdateCampaignAssetRequest_ScheduledSendAt = UpdateCampaignAssetRequest.AddMember("ScheduledSendAt", _Timestamp)
-
-	UpdateCampaignAssetRequest_ClientToken = UpdateCampaignAssetRequest.AddMember("ClientToken", _ClientToken)
-
-	UpdateCampaignAssetResponse_Id = UpdateCampaignAssetResponse.AddMember("Id", _CampaignAssetId)
-
-	UpdateCampaignAssetResponse_State = UpdateCampaignAssetResponse.AddMember("State", CampaignAssetState)
-
-	UpdateCampaignAssetResponse_ActivationIssues = UpdateCampaignAssetResponse.AddMember("ActivationIssues", _ActivationIssueList)
-
-	UpdateCampaignRequest_Catalog = UpdateCampaignRequest.AddMember("Catalog", Catalog)
-
-	UpdateCampaignRequest_CampaignIdentifier = UpdateCampaignRequest.AddMember("CampaignIdentifier", _CampaignIdentifier)
-
-	UpdateCampaignRequest_Name = UpdateCampaignRequest.AddMember("Name", _CampaignName)
-
-	UpdateCampaignRequest_SenderEmail = UpdateCampaignRequest.AddMember("SenderEmail", _SenderEmail)
-
-	UpdateCampaignRequest_PrivacyPolicyUrl = UpdateCampaignRequest.AddMember("PrivacyPolicyUrl", _PrivacyPolicyUrl)
-
-	UpdateCampaignRequest_PartnerAddress = UpdateCampaignRequest.AddMember("PartnerAddress", _PartnerAddress)
-
-	UpdateCampaignRequest_PartnerBadge = UpdateCampaignRequest.AddMember("PartnerBadge", FileRef)
-
-	UpdateCampaignRequest_EmailTarget = UpdateCampaignRequest.AddMember("EmailTarget", FileRef)
-
-	UpdateCampaignRequest_EmailTargetEngagementGroupIds = UpdateCampaignRequest.AddMember("EmailTargetEngagementGroupIds", _EngagementGroupIdList)
-
-	UpdateCampaignRequest_SocialConnections = UpdateCampaignRequest.AddMember("SocialConnections", _CampaignSocialConnections)
-
-	UpdateCampaignRequest_EstimatedBudget = UpdateCampaignRequest.AddMember("EstimatedBudget", MonetaryValue)
-
-	UpdateCampaignRequest_TotalBudget = UpdateCampaignRequest.AddMember("TotalBudget", MonetaryValue)
-
-	UpdateCampaignRequest_TargetAudience = UpdateCampaignRequest.AddMember("TargetAudience", TargetAudience)
-
-	UpdateCampaignRequest_ClientToken = UpdateCampaignRequest.AddMember("ClientToken", _ClientToken)
-
-	UpdateCampaignRequest_StartOn = UpdateCampaignRequest.AddMember("StartOn", _UtcDate)
-
-	UpdateCampaignRequest_EndOn = UpdateCampaignRequest.AddMember("EndOn", _UtcDate)
-
-	UpdateCampaignResponse_Id = UpdateCampaignResponse.AddMember("Id", _CampaignId)
-
-}
+var (
+	eBatchCreateCampaignAsset                                            smithy.SchemaExtensions
+	eCreateCampaign                                                      smithy.SchemaExtensions
+	eCreateSocialConnectionAuthorizationUrl                              smithy.SchemaExtensions
+	eDeactivateCampaignAsset                                             smithy.SchemaExtensions
+	eDeleteCampaign                                                      smithy.SchemaExtensions
+	eDeleteCampaignAsset                                                 smithy.SchemaExtensions
+	eDeleteSocialConnection                                              smithy.SchemaExtensions
+	eGetCampaign                                                         smithy.SchemaExtensions
+	eGetCampaignAsset                                                    smithy.SchemaExtensions
+	eGetCampaignAssetActivationTask                                      smithy.SchemaExtensions
+	eGetCampaignAssetExportTask                                          smithy.SchemaExtensions
+	eGetCampaignTemplate                                                 smithy.SchemaExtensions
+	eListCampaignAssets                                                  smithy.SchemaExtensions
+	eListCampaigns                                                       smithy.SchemaExtensions
+	eListSocialConnections                                               smithy.SchemaExtensions
+	eListTagsForResource                                                 smithy.SchemaExtensions
+	eSearchCampaignTemplates                                             smithy.SchemaExtensions
+	eStartCampaignAssetActivationTask                                    smithy.SchemaExtensions
+	eStartCampaignAssetExportTask                                        smithy.SchemaExtensions
+	eTagResource                                                         smithy.SchemaExtensions
+	eUntagResource                                                       smithy.SchemaExtensions
+	eUpdateCampaign                                                      smithy.SchemaExtensions
+	eUpdateCampaignAsset                                                 smithy.SchemaExtensions
+	e_AWSPartnerDemandGenerator                                          smithy.SchemaExtensions
+	eAccessDeniedException                                               smithy.SchemaExtensions
+	eAccessDeniedException_Message                                       smithy.SchemaExtensions
+	eAccessDeniedException_Reason                                        smithy.SchemaExtensions
+	eAccessDeniedExceptionReason                                         smithy.SchemaExtensions
+	eAccessDeniedExceptionReason_INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE  smithy.SchemaExtensions
+	eActivationIssue                                                     smithy.SchemaExtensions
+	eActivationIssue_Code                                                smithy.SchemaExtensions
+	eActivationIssue_FieldId                                             smithy.SchemaExtensions
+	eActivationIssue_CampaignSetting                                     smithy.SchemaExtensions
+	eActivationIssue_PartnerProfileField                                 smithy.SchemaExtensions
+	eActivationIssue_AffectedAssetIds                                    smithy.SchemaExtensions
+	eActivationIssue_Message                                             smithy.SchemaExtensions
+	e_ActivationIssueList                                                smithy.SchemaExtensions
+	e_ActivationIssueList_member                                         smithy.SchemaExtensions
+	e_AllowedTagList                                                     smithy.SchemaExtensions
+	e_AllowedTagList_member                                              smithy.SchemaExtensions
+	e_Amount                                                             smithy.SchemaExtensions
+	e_AssetBodyContent                                                   smithy.SchemaExtensions
+	eAssetLanguage                                                       smithy.SchemaExtensions
+	eAssetLanguage_EN                                                    smithy.SchemaExtensions
+	eAssetLanguage_ES                                                    smithy.SchemaExtensions
+	eAssetLanguage_ES_419                                                smithy.SchemaExtensions
+	eAssetLanguage_FR                                                    smithy.SchemaExtensions
+	eAssetLanguage_DE                                                    smithy.SchemaExtensions
+	eAssetLanguage_IT                                                    smithy.SchemaExtensions
+	eAssetLanguage_PT_BR                                                 smithy.SchemaExtensions
+	eAssetLanguage_ID                                                    smithy.SchemaExtensions
+	eAssetLanguage_TR                                                    smithy.SchemaExtensions
+	eAssetLanguage_JA                                                    smithy.SchemaExtensions
+	eAssetLanguage_KO                                                    smithy.SchemaExtensions
+	eAssetLanguage_ZH_HANS                                               smithy.SchemaExtensions
+	eAssetLanguage_ZH_HANT                                               smithy.SchemaExtensions
+	eAssetLanguage_AR                                                    smithy.SchemaExtensions
+	eAssetLinkFieldType                                                  smithy.SchemaExtensions
+	eAssetLinkFieldType_Category                                         smithy.SchemaExtensions
+	eAssetLinkFieldType_LabelFieldId                                     smithy.SchemaExtensions
+	e_AssetName                                                          smithy.SchemaExtensions
+	eAttemptStatus                                                       smithy.SchemaExtensions
+	eAttemptStatus_IN_PROGRESS                                           smithy.SchemaExtensions
+	eAttemptStatus_SUCCEEDED                                             smithy.SchemaExtensions
+	eAttemptStatus_FAILED                                                smithy.SchemaExtensions
+	e_AuthorizationUrl                                                   smithy.SchemaExtensions
+	e_AwsServiceFilterList                                               smithy.SchemaExtensions
+	e_AwsServiceFilterList_member                                        smithy.SchemaExtensions
+	e_AwsServicesList                                                    smithy.SchemaExtensions
+	e_AwsServicesList_member                                             smithy.SchemaExtensions
+	e_BatchCreateCampaignAssetEntries                                    smithy.SchemaExtensions
+	e_BatchCreateCampaignAssetEntries_member                             smithy.SchemaExtensions
+	eBatchCreateCampaignAssetEntry                                       smithy.SchemaExtensions
+	eBatchCreateCampaignAssetEntry_SourceAssetTemplateIdentifier         smithy.SchemaExtensions
+	eBatchCreateCampaignAssetError                                       smithy.SchemaExtensions
+	eBatchCreateCampaignAssetError_SourceAssetTemplateId                 smithy.SchemaExtensions
+	eBatchCreateCampaignAssetError_Code                                  smithy.SchemaExtensions
+	eBatchCreateCampaignAssetError_Message                               smithy.SchemaExtensions
+	e_BatchCreateCampaignAssetErrors                                     smithy.SchemaExtensions
+	e_BatchCreateCampaignAssetErrors_member                              smithy.SchemaExtensions
+	eBatchCreateCampaignAssetResult                                      smithy.SchemaExtensions
+	eBatchCreateCampaignAssetResult_SourceAssetTemplateId                smithy.SchemaExtensions
+	eBatchCreateCampaignAssetResult_Id                                   smithy.SchemaExtensions
+	eBatchCreateCampaignAssetResult_Layout                               smithy.SchemaExtensions
+	e_BatchCreateCampaignAssetResults                                    smithy.SchemaExtensions
+	e_BatchCreateCampaignAssetResults_member                             smithy.SchemaExtensions
+	eCampaign                                                            smithy.SchemaExtensions
+	eCampaign_CampaignId                                                 smithy.SchemaExtensions
+	eCampaign_Arn                                                        smithy.SchemaExtensions
+	eCampaign_Name                                                       smithy.SchemaExtensions
+	eCampaign_State                                                      smithy.SchemaExtensions
+	eCampaign_CampaignTemplateId                                         smithy.SchemaExtensions
+	eCampaign_Language                                                   smithy.SchemaExtensions
+	eCampaign_PartnerProfile                                             smithy.SchemaExtensions
+	eCampaign_SenderEmail                                                smithy.SchemaExtensions
+	eCampaign_PrivacyPolicyUrl                                           smithy.SchemaExtensions
+	eCampaign_PartnerAddress                                             smithy.SchemaExtensions
+	eCampaign_PartnerBadge                                               smithy.SchemaExtensions
+	eCampaign_EmailTarget                                                smithy.SchemaExtensions
+	eCampaign_EmailTargetEngagementGroupIds                              smithy.SchemaExtensions
+	eCampaign_SocialConnections                                          smithy.SchemaExtensions
+	eCampaign_EstimatedBudget                                            smithy.SchemaExtensions
+	eCampaign_TotalBudget                                                smithy.SchemaExtensions
+	eCampaign_TargetAudience                                             smithy.SchemaExtensions
+	eCampaign_StartOn                                                    smithy.SchemaExtensions
+	eCampaign_EndOn                                                      smithy.SchemaExtensions
+	eCampaign_CreatedAt                                                  smithy.SchemaExtensions
+	eCampaign_UpdatedAt                                                  smithy.SchemaExtensions
+	eCampaign_ActivationIssues                                           smithy.SchemaExtensions
+	eCampaignAsset                                                       smithy.SchemaExtensions
+	eCampaignAsset_Id                                                    smithy.SchemaExtensions
+	eCampaignAsset_CampaignId                                            smithy.SchemaExtensions
+	eCampaignAsset_Category                                              smithy.SchemaExtensions
+	eCampaignAsset_Name                                                  smithy.SchemaExtensions
+	eCampaignAsset_LinkLabel                                             smithy.SchemaExtensions
+	eCampaignAsset_State                                                 smithy.SchemaExtensions
+	eCampaignAsset_LastActivationStatus                                  smithy.SchemaExtensions
+	eCampaignAsset_DeliveryStatus                                        smithy.SchemaExtensions
+	eCampaignAsset_DeliveryStatusReason                                  smithy.SchemaExtensions
+	eCampaignAsset_SourceAssetTemplateId                                 smithy.SchemaExtensions
+	eCampaignAsset_SocialPlatform                                        smithy.SchemaExtensions
+	eCampaignAsset_FileFormat                                            smithy.SchemaExtensions
+	eCampaignAsset_SendMode                                              smithy.SchemaExtensions
+	eCampaignAsset_ScheduledSendAt                                       smithy.SchemaExtensions
+	eCampaignAsset_FieldValues                                           smithy.SchemaExtensions
+	eCampaignAsset_LayoutPreviews                                        smithy.SchemaExtensions
+	eCampaignAsset_Layout                                                smithy.SchemaExtensions
+	eCampaignAsset_ActivationIssues                                      smithy.SchemaExtensions
+	eCampaignAsset_PublicUrl                                             smithy.SchemaExtensions
+	eCampaignAsset_CreatedAt                                             smithy.SchemaExtensions
+	eCampaignAsset_UpdatedAt                                             smithy.SchemaExtensions
+	eCampaignAssetActivationOutcome                                      smithy.SchemaExtensions
+	eCampaignAssetActivationOutcome_CampaignAssetId                      smithy.SchemaExtensions
+	eCampaignAssetActivationOutcome_Status                               smithy.SchemaExtensions
+	eCampaignAssetActivationOutcome_Reason                               smithy.SchemaExtensions
+	eCampaignAssetActivationOutcome_Message                              smithy.SchemaExtensions
+	e_CampaignAssetActivationOutcomes                                    smithy.SchemaExtensions
+	e_CampaignAssetActivationOutcomes_member                             smithy.SchemaExtensions
+	eCampaignAssetActivationStatus                                       smithy.SchemaExtensions
+	eCampaignAssetActivationStatus_IN_PROGRESS                           smithy.SchemaExtensions
+	eCampaignAssetActivationStatus_SUCCEEDED                             smithy.SchemaExtensions
+	eCampaignAssetActivationStatus_FAILED                                smithy.SchemaExtensions
+	e_CampaignAssetActivationTaskId                                      smithy.SchemaExtensions
+	eCampaignAssetActivationTaskStatus                                   smithy.SchemaExtensions
+	eCampaignAssetActivationTaskStatus_IN_PROGRESS                       smithy.SchemaExtensions
+	eCampaignAssetActivationTaskStatus_SUCCEEDED                         smithy.SchemaExtensions
+	eCampaignAssetActivationTaskStatus_PARTIAL_FAILURE                   smithy.SchemaExtensions
+	eCampaignAssetActivationTaskStatus_FAILED                            smithy.SchemaExtensions
+	eCampaignAssetCategory                                               smithy.SchemaExtensions
+	eCampaignAssetCategory_EMAIL                                         smithy.SchemaExtensions
+	eCampaignAssetCategory_LANDING_PAGE                                  smithy.SchemaExtensions
+	eCampaignAssetCategory_SOCIAL_POST                                   smithy.SchemaExtensions
+	eCampaignAssetCategory_BANNER_AD                                     smithy.SchemaExtensions
+	eCampaignAssetCategory_DOCUMENT                                      smithy.SchemaExtensions
+	eCampaignAssetExportFailureCode                                      smithy.SchemaExtensions
+	eCampaignAssetExportFailureCode_EXPORT_TIMEOUT                       smithy.SchemaExtensions
+	eCampaignAssetExportFailureCode_EXPORT_TOO_LARGE                     smithy.SchemaExtensions
+	eCampaignAssetExportFailureCode_PACKAGING_ERROR                      smithy.SchemaExtensions
+	eCampaignAssetExportFailureCode_SOURCE_OBJECT_MISSING                smithy.SchemaExtensions
+	eCampaignAssetExportFailureCode_INTERNAL_ERROR                       smithy.SchemaExtensions
+	eCampaignAssetExportFailureReason                                    smithy.SchemaExtensions
+	eCampaignAssetExportFailureReason_Code                               smithy.SchemaExtensions
+	eCampaignAssetExportFailureReason_Message                            smithy.SchemaExtensions
+	e_CampaignAssetExportTaskId                                          smithy.SchemaExtensions
+	eCampaignAssetExportTaskStatus                                       smithy.SchemaExtensions
+	eCampaignAssetExportTaskStatus_IN_PROGRESS                           smithy.SchemaExtensions
+	eCampaignAssetExportTaskStatus_COMPLETED                             smithy.SchemaExtensions
+	eCampaignAssetExportTaskStatus_FAILED                                smithy.SchemaExtensions
+	eCampaignAssetFieldValue                                             smithy.SchemaExtensions
+	eCampaignAssetFieldValue_Field                                       smithy.SchemaExtensions
+	eCampaignAssetFieldValue_Value                                       smithy.SchemaExtensions
+	e_CampaignAssetFieldValueList                                        smithy.SchemaExtensions
+	e_CampaignAssetFieldValueList_member                                 smithy.SchemaExtensions
+	e_CampaignAssetId                                                    smithy.SchemaExtensions
+	e_CampaignAssetIdentifiers                                           smithy.SchemaExtensions
+	e_CampaignAssetIdentifiers_member                                    smithy.SchemaExtensions
+	e_CampaignAssetIdList                                                smithy.SchemaExtensions
+	e_CampaignAssetIdList_member                                         smithy.SchemaExtensions
+	eCampaignAssetImageSource                                            smithy.SchemaExtensions
+	eCampaignAssetImageSource_CampaignIdentifier                         smithy.SchemaExtensions
+	eCampaignAssetImageSource_CampaignAssetIdentifier                    smithy.SchemaExtensions
+	eCampaignAssetImageSource_FieldId                                    smithy.SchemaExtensions
+	eCampaignAssetLayout                                                 smithy.SchemaExtensions
+	eCampaignAssetLayout_Selected                                        smithy.SchemaExtensions
+	eCampaignAssetLayout_Options                                         smithy.SchemaExtensions
+	eCampaignAssetLayoutOption                                           smithy.SchemaExtensions
+	eCampaignAssetLayoutOption_Value                                     smithy.SchemaExtensions
+	eCampaignAssetLayoutOption_Label                                     smithy.SchemaExtensions
+	eCampaignAssetLayoutOption_FieldIds                                  smithy.SchemaExtensions
+	eCampaignAssetLayoutOption_LayoutPreviews                            smithy.SchemaExtensions
+	e_CampaignAssetLayoutOptionList                                      smithy.SchemaExtensions
+	e_CampaignAssetLayoutOptionList_member                               smithy.SchemaExtensions
+	eCampaignAssetState                                                  smithy.SchemaExtensions
+	eCampaignAssetState_INACTIVE                                         smithy.SchemaExtensions
+	eCampaignAssetState_ACTIVE                                           smithy.SchemaExtensions
+	eCampaignAssetStateReason                                            smithy.SchemaExtensions
+	eCampaignAssetStateReason_ASSET_NOT_FOUND                            smithy.SchemaExtensions
+	eCampaignAssetStateReason_ASSET_NOT_STARTABLE                        smithy.SchemaExtensions
+	eCampaignAssetStateReason_ASSET_START_IN_PROGRESS                    smithy.SchemaExtensions
+	eCampaignAssetStateReason_ASSET_ALREADY_ACTIVE                       smithy.SchemaExtensions
+	eCampaignAssetStateReason_SEND_WINDOW_TOO_SOON                       smithy.SchemaExtensions
+	eCampaignAssetStateReason_REQUIRED_FIELD_MISSING                     smithy.SchemaExtensions
+	eCampaignAssetStateReason_RECIPIENT_LIST_MISSING                     smithy.SchemaExtensions
+	eCampaignAssetStateReason_ENGAGEMENT_GROUPS_UNAVAILABLE              smithy.SchemaExtensions
+	eCampaignAssetStateReason_SENDER_EMAIL_MISSING                       smithy.SchemaExtensions
+	eCampaignAssetStateReason_END_ON_MISSING                             smithy.SchemaExtensions
+	eCampaignAssetStateReason_ASSET_CONTENT_MISSING                      smithy.SchemaExtensions
+	eCampaignAssetStateReason_ASSET_NOT_ACTIVATABLE                      smithy.SchemaExtensions
+	eCampaignAssetStateReason_TEMPLATE_CHANGED                           smithy.SchemaExtensions
+	eCampaignAssetStateReason_PARTNER_IMAGE_REJECTED                     smithy.SchemaExtensions
+	eCampaignAssetStateReason_PREREQUISITE_ASSET_NOT_ACTIVE              smithy.SchemaExtensions
+	eCampaignAssetStateReason_PARTNER_NOT_PROVISIONED                    smithy.SchemaExtensions
+	eCampaignAssetStateReason_RECIPIENT_LIST_EMPTY                       smithy.SchemaExtensions
+	eCampaignAssetStateReason_RECIPIENT_LIMIT_EXCEEDED                   smithy.SchemaExtensions
+	eCampaignAssetStateReason_CONTACT_OPT_IN_REQUIRED                    smithy.SchemaExtensions
+	eCampaignAssetStateReason_MAILING_CREDITS_EXHAUSTED                  smithy.SchemaExtensions
+	eCampaignAssetStateReason_SENDER_EMAIL_INVALID                       smithy.SchemaExtensions
+	eCampaignAssetStateReason_SOCIAL_CONNECTION_MISSING                  smithy.SchemaExtensions
+	eCampaignAssetStateReason_SOCIAL_CONNECTION_EXPIRED                  smithy.SchemaExtensions
+	eCampaignAssetStateReason_SOCIAL_CONNECTION_PAGE_REQUIRED            smithy.SchemaExtensions
+	eCampaignAssetStateReason_DELIVERY_FAILED                            smithy.SchemaExtensions
+	eCampaignAssetStateReason_INTERNAL_ERROR                             smithy.SchemaExtensions
+	eCampaignAssetStateReason_MAILING_CREDITS_INSUFFICIENT               smithy.SchemaExtensions
+	eCampaignAssetStateReason_PARTNER_PROFILE_FIELD_MISSING              smithy.SchemaExtensions
+	eCampaignAssetStateReason_PARTNER_PROFILE_FIELD_DOES_NOT_FIT         smithy.SchemaExtensions
+	eCampaignAssetStateReason_SOCIAL_CONNECTION_NOT_CHOSEN               smithy.SchemaExtensions
+	eCampaignAssetStateReason_PRIVACY_POLICY_URL_MISSING                 smithy.SchemaExtensions
+	eCampaignAssetStateReason_PARTNER_ADDRESS_MISSING                    smithy.SchemaExtensions
+	eCampaignAssetStateReason_SEND_MODE_MISSING                          smithy.SchemaExtensions
+	eCampaignAssetStateReason_CONTENT_REJECTED                           smithy.SchemaExtensions
+	eCampaignAssetStateReason_URL_NOT_ALLOWED                            smithy.SchemaExtensions
+	eCampaignAssetStateReason_SENDER_NOT_APPROVED                        smithy.SchemaExtensions
+	eCampaignAssetSummary                                                smithy.SchemaExtensions
+	eCampaignAssetSummary_Id                                             smithy.SchemaExtensions
+	eCampaignAssetSummary_Category                                       smithy.SchemaExtensions
+	eCampaignAssetSummary_Name                                           smithy.SchemaExtensions
+	eCampaignAssetSummary_LinkLabel                                      smithy.SchemaExtensions
+	eCampaignAssetSummary_State                                          smithy.SchemaExtensions
+	eCampaignAssetSummary_LastActivationStatus                           smithy.SchemaExtensions
+	eCampaignAssetSummary_DeliveryStatus                                 smithy.SchemaExtensions
+	eCampaignAssetSummary_DeliveryStatusReason                           smithy.SchemaExtensions
+	eCampaignAssetSummary_SourceAssetTemplateId                          smithy.SchemaExtensions
+	eCampaignAssetSummary_SocialPlatform                                 smithy.SchemaExtensions
+	eCampaignAssetSummary_StartedAt                                      smithy.SchemaExtensions
+	eCampaignAssetSummary_FileFormat                                     smithy.SchemaExtensions
+	eCampaignAssetSummary_SendMode                                       smithy.SchemaExtensions
+	eCampaignAssetSummary_ScheduledSendAt                                smithy.SchemaExtensions
+	e_CampaignAssetSummaryList                                           smithy.SchemaExtensions
+	e_CampaignAssetSummaryList_member                                    smithy.SchemaExtensions
+	eCampaignAssetTemplate                                               smithy.SchemaExtensions
+	eCampaignAssetTemplate_Id                                            smithy.SchemaExtensions
+	eCampaignAssetTemplate_Type                                          smithy.SchemaExtensions
+	eCampaignAssetTemplate_Label                                         smithy.SchemaExtensions
+	eCampaignAssetTemplate_DisplayOrder                                  smithy.SchemaExtensions
+	eCampaignAssetTemplate_Fields                                        smithy.SchemaExtensions
+	eCampaignAssetTemplate_LayoutPreviews                                smithy.SchemaExtensions
+	eCampaignAssetTemplate_PrerequisiteAssetTemplateIds                  smithy.SchemaExtensions
+	eCampaignAssetTemplate_SocialPlatform                                smithy.SchemaExtensions
+	eCampaignAssetTemplateField                                          smithy.SchemaExtensions
+	eCampaignAssetTemplateField_FieldId                                  smithy.SchemaExtensions
+	eCampaignAssetTemplateField_Label                                    smithy.SchemaExtensions
+	eCampaignAssetTemplateField_Description                              smithy.SchemaExtensions
+	eCampaignAssetTemplateField_Section                                  smithy.SchemaExtensions
+	eCampaignAssetTemplateField_Page                                     smithy.SchemaExtensions
+	eCampaignAssetTemplateField_Required                                 smithy.SchemaExtensions
+	eCampaignAssetTemplateField_Type                                     smithy.SchemaExtensions
+	eCampaignAssetTemplateField_CampaignSetting                          smithy.SchemaExtensions
+	eCampaignAssetTemplateField_PartnerProfileField                      smithy.SchemaExtensions
+	e_CampaignAssetTemplateFieldList                                     smithy.SchemaExtensions
+	e_CampaignAssetTemplateFieldList_member                              smithy.SchemaExtensions
+	e_CampaignAssetTemplateIdList                                        smithy.SchemaExtensions
+	e_CampaignAssetTemplateIdList_member                                 smithy.SchemaExtensions
+	e_CampaignAssetTemplateList                                          smithy.SchemaExtensions
+	e_CampaignAssetTemplateList_member                                   smithy.SchemaExtensions
+	eCampaignAssetTemplateType                                           smithy.SchemaExtensions
+	eCampaignAssetTemplateType_EMAIL                                     smithy.SchemaExtensions
+	eCampaignAssetTemplateType_SOCIAL_POST                               smithy.SchemaExtensions
+	eCampaignAssetTemplateType_LANDING_PAGE                              smithy.SchemaExtensions
+	eCampaignAssetTemplateType_BANNER_AD                                 smithy.SchemaExtensions
+	eCampaignAssetTemplateType_DOCUMENT                                  smithy.SchemaExtensions
+	e_CampaignId                                                         smithy.SchemaExtensions
+	e_CampaignIdentifier                                                 smithy.SchemaExtensions
+	e_CampaignIdentifierList                                             smithy.SchemaExtensions
+	e_CampaignIdentifierList_member                                      smithy.SchemaExtensions
+	e_CampaignName                                                       smithy.SchemaExtensions
+	eCampaignSetting                                                     smithy.SchemaExtensions
+	eCampaignSetting_SENDER_EMAIL                                        smithy.SchemaExtensions
+	eCampaignSetting_END_ON                                              smithy.SchemaExtensions
+	eCampaignSetting_EMAIL_TARGET                                        smithy.SchemaExtensions
+	eCampaignSetting_PRIVACY_POLICY_URL                                  smithy.SchemaExtensions
+	eCampaignSetting_PARTNER_ADDRESS                                     smithy.SchemaExtensions
+	eCampaignSetting_PARTNER_BADGE                                       smithy.SchemaExtensions
+	e_CampaignSocialConnectionIds                                        smithy.SchemaExtensions
+	e_CampaignSocialConnectionIds_member                                 smithy.SchemaExtensions
+	e_CampaignSocialConnections                                          smithy.SchemaExtensions
+	e_CampaignSocialConnections_key                                      smithy.SchemaExtensions
+	e_CampaignSocialConnections_value                                    smithy.SchemaExtensions
+	eCampaignSort                                                        smithy.SchemaExtensions
+	eCampaignSort_SortBy                                                 smithy.SchemaExtensions
+	eCampaignSort_SortOrder                                              smithy.SchemaExtensions
+	eCampaignSortName                                                    smithy.SchemaExtensions
+	eCampaignSortName_NAME                                               smithy.SchemaExtensions
+	eCampaignSortName_STATE                                              smithy.SchemaExtensions
+	eCampaignSortName_START_ON                                           smithy.SchemaExtensions
+	eCampaignSortName_CREATED_AT                                         smithy.SchemaExtensions
+	eCampaignState                                                       smithy.SchemaExtensions
+	eCampaignState_DRAFT                                                 smithy.SchemaExtensions
+	eCampaignState_ACTIVE                                                smithy.SchemaExtensions
+	eCampaignState_COMPLETED                                             smithy.SchemaExtensions
+	e_CampaignStateList                                                  smithy.SchemaExtensions
+	e_CampaignStateList_member                                           smithy.SchemaExtensions
+	eCampaignSummary                                                     smithy.SchemaExtensions
+	eCampaignSummary_CampaignId                                          smithy.SchemaExtensions
+	eCampaignSummary_Arn                                                 smithy.SchemaExtensions
+	eCampaignSummary_Name                                                smithy.SchemaExtensions
+	eCampaignSummary_State                                               smithy.SchemaExtensions
+	eCampaignSummary_Language                                            smithy.SchemaExtensions
+	eCampaignSummary_StartOn                                             smithy.SchemaExtensions
+	eCampaignSummary_EndOn                                               smithy.SchemaExtensions
+	eCampaignSummary_CreatedAt                                           smithy.SchemaExtensions
+	eCampaignSummary_UpdatedAt                                           smithy.SchemaExtensions
+	e_CampaignSummaryList                                                smithy.SchemaExtensions
+	e_CampaignSummaryList_member                                         smithy.SchemaExtensions
+	eCampaignTemplate                                                    smithy.SchemaExtensions
+	eCampaignTemplate_Id                                                 smithy.SchemaExtensions
+	eCampaignTemplate_Name                                               smithy.SchemaExtensions
+	eCampaignTemplate_Industry                                           smithy.SchemaExtensions
+	eCampaignTemplate_UseCase                                            smithy.SchemaExtensions
+	eCampaignTemplate_Description                                        smithy.SchemaExtensions
+	eCampaignTemplate_LanguageCode                                       smithy.SchemaExtensions
+	eCampaignTemplate_Collection                                         smithy.SchemaExtensions
+	eCampaignTemplate_AwsServices                                        smithy.SchemaExtensions
+	eCampaignTemplate_CustomerSegments                                   smithy.SchemaExtensions
+	eCampaignTemplate_Themes                                             smithy.SchemaExtensions
+	eCampaignTemplate_SetupDuration                                      smithy.SchemaExtensions
+	eCampaignTemplate_ThumbnailUrl                                       smithy.SchemaExtensions
+	eCampaignTemplate_EffectiveDateBegin                                 smithy.SchemaExtensions
+	eCampaignTemplate_AssetTemplates                                     smithy.SchemaExtensions
+	eCampaignTemplate_ReferenceMaterials                                 smithy.SchemaExtensions
+	eCampaignTemplate_CreatedAt                                          smithy.SchemaExtensions
+	eCampaignTemplate_UpdatedAt                                          smithy.SchemaExtensions
+	eCampaignTemplateCollection                                          smithy.SchemaExtensions
+	eCampaignTemplateCollection_GENERAL                                  smithy.SchemaExtensions
+	eCampaignTemplateCollection_BUILD_WITH_AI                            smithy.SchemaExtensions
+	e_CampaignTemplateCollectionFilterList                               smithy.SchemaExtensions
+	e_CampaignTemplateCollectionFilterList_member                        smithy.SchemaExtensions
+	e_CampaignTemplateDescription                                        smithy.SchemaExtensions
+	e_CampaignTemplateId                                                 smithy.SchemaExtensions
+	eCampaignTemplateSummary                                             smithy.SchemaExtensions
+	eCampaignTemplateSummary_Id                                          smithy.SchemaExtensions
+	eCampaignTemplateSummary_Name                                        smithy.SchemaExtensions
+	eCampaignTemplateSummary_Industry                                    smithy.SchemaExtensions
+	eCampaignTemplateSummary_UseCase                                     smithy.SchemaExtensions
+	eCampaignTemplateSummary_Description                                 smithy.SchemaExtensions
+	eCampaignTemplateSummary_LanguageCode                                smithy.SchemaExtensions
+	eCampaignTemplateSummary_Collection                                  smithy.SchemaExtensions
+	eCampaignTemplateSummary_AwsServices                                 smithy.SchemaExtensions
+	eCampaignTemplateSummary_CustomerSegments                            smithy.SchemaExtensions
+	eCampaignTemplateSummary_Themes                                      smithy.SchemaExtensions
+	eCampaignTemplateSummary_ThumbnailUrl                                smithy.SchemaExtensions
+	e_CampaignTemplateSummaryList                                        smithy.SchemaExtensions
+	e_CampaignTemplateSummaryList_member                                 smithy.SchemaExtensions
+	eCatalog                                                             smithy.SchemaExtensions
+	eCatalog_AWS                                                         smithy.SchemaExtensions
+	eCatalog_Sandbox                                                     smithy.SchemaExtensions
+	e_ClientToken                                                        smithy.SchemaExtensions
+	eCompanySize                                                         smithy.SchemaExtensions
+	eCompanySize_STARTUP                                                 smithy.SchemaExtensions
+	eCompanySize_SMALL_BUSINESS                                          smithy.SchemaExtensions
+	eCompanySize_MID_MARKET                                              smithy.SchemaExtensions
+	eCompanySize_ENTERPRISE                                              smithy.SchemaExtensions
+	eCompanySize_GLOBAL_ENTERPRISE                                       smithy.SchemaExtensions
+	e_CompanySizeList                                                    smithy.SchemaExtensions
+	e_CompanySizeList_member                                             smithy.SchemaExtensions
+	eConflictException                                                   smithy.SchemaExtensions
+	eConflictException_Message                                           smithy.SchemaExtensions
+	eConflictException_ResourceId                                        smithy.SchemaExtensions
+	eConflictException_ResourceType                                      smithy.SchemaExtensions
+	eConflictException_Reason                                            smithy.SchemaExtensions
+	e_ConflictReason                                                     smithy.SchemaExtensions
+	e_CountryCode                                                        smithy.SchemaExtensions
+	e_CountryCodeList                                                    smithy.SchemaExtensions
+	e_CountryCodeList_member                                             smithy.SchemaExtensions
+	e_CurrencyCode                                                       smithy.SchemaExtensions
+	eCustomerSegment                                                     smithy.SchemaExtensions
+	eCustomerSegment_ENTERPRISE                                          smithy.SchemaExtensions
+	eCustomerSegment_SMB                                                 smithy.SchemaExtensions
+	eCustomerSegment_PUBLIC_SECTOR                                       smithy.SchemaExtensions
+	eCustomerSegment_ISV                                                 smithy.SchemaExtensions
+	e_CustomerSegmentFilterList                                          smithy.SchemaExtensions
+	e_CustomerSegmentFilterList_member                                   smithy.SchemaExtensions
+	e_CustomerSegmentList                                                smithy.SchemaExtensions
+	e_CustomerSegmentList_member                                         smithy.SchemaExtensions
+	eDeliveryStatus                                                      smithy.SchemaExtensions
+	eDeliveryStatus_PENDING                                              smithy.SchemaExtensions
+	eDeliveryStatus_DELIVERED                                            smithy.SchemaExtensions
+	eDeliveryStatus_FAILED                                               smithy.SchemaExtensions
+	eEmailTargetDetail                                                   smithy.SchemaExtensions
+	eEmailTargetDetail_ScanStatus                                        smithy.SchemaExtensions
+	eEmailTargetDetail_AttachedAt                                        smithy.SchemaExtensions
+	eEmailTargetDetail_ValidCount                                        smithy.SchemaExtensions
+	eEmailTargetDetail_RejectedCount                                     smithy.SchemaExtensions
+	eEmailTargetDetail_DuplicateCount                                    smithy.SchemaExtensions
+	eEmailTargetDetail_FileName                                          smithy.SchemaExtensions
+	e_EngagementGroupId                                                  smithy.SchemaExtensions
+	e_EngagementGroupIdList                                              smithy.SchemaExtensions
+	e_EngagementGroupIdList_member                                       smithy.SchemaExtensions
+	e_ErrorMessage                                                       smithy.SchemaExtensions
+	eFieldType                                                           smithy.SchemaExtensions
+	eFieldType_Text                                                      smithy.SchemaExtensions
+	eFieldType_RichText                                                  smithy.SchemaExtensions
+	eFieldType_Image                                                     smithy.SchemaExtensions
+	eFieldType_AssetLink                                                 smithy.SchemaExtensions
+	eFieldValueInput                                                     smithy.SchemaExtensions
+	eFieldValueInput_FieldId                                             smithy.SchemaExtensions
+	eFieldValueInput_Value                                               smithy.SchemaExtensions
+	e_FieldValueInputList                                                smithy.SchemaExtensions
+	e_FieldValueInputList_member                                         smithy.SchemaExtensions
+	eFileFormat                                                          smithy.SchemaExtensions
+	eFileFormat_PDF                                                      smithy.SchemaExtensions
+	eFileFormat_DOCX                                                     smithy.SchemaExtensions
+	eFileFormat_PPTX                                                     smithy.SchemaExtensions
+	eFileFormat_HTML                                                     smithy.SchemaExtensions
+	eFileFormat_IMAGE                                                    smithy.SchemaExtensions
+	eFileRef                                                             smithy.SchemaExtensions
+	eFileRef_S3Uri                                                       smithy.SchemaExtensions
+	eFileRef_VersionId                                                   smithy.SchemaExtensions
+	e_FileReference                                                      smithy.SchemaExtensions
+	e_HtmlTagName                                                        smithy.SchemaExtensions
+	e_Id                                                                 smithy.SchemaExtensions
+	e_Identifier                                                         smithy.SchemaExtensions
+	eImageFieldType                                                      smithy.SchemaExtensions
+	eImageFieldType_MaxSizeBytes                                         smithy.SchemaExtensions
+	eImageFieldType_AllowedFormats                                       smithy.SchemaExtensions
+	eImageFieldType_DefaultValue                                         smithy.SchemaExtensions
+	eImageFieldType_RecommendedWidthPixels                               smithy.SchemaExtensions
+	eImageFieldType_RecommendedHeightPixels                              smithy.SchemaExtensions
+	eImageFormat                                                         smithy.SchemaExtensions
+	eImageFormat_PNG                                                     smithy.SchemaExtensions
+	eImageFormat_JPEG                                                    smithy.SchemaExtensions
+	e_ImageFormatList                                                    smithy.SchemaExtensions
+	e_ImageFormatList_member                                             smithy.SchemaExtensions
+	eIndustry                                                            smithy.SchemaExtensions
+	eIndustry_FINANCIAL_SERVICES                                         smithy.SchemaExtensions
+	eIndustry_HEALTHCARE                                                 smithy.SchemaExtensions
+	eIndustry_MANUFACTURING                                              smithy.SchemaExtensions
+	eIndustry_RETAIL                                                     smithy.SchemaExtensions
+	eIndustry_MEDIA_ENTERTAINMENT                                        smithy.SchemaExtensions
+	eIndustry_ENERGY                                                     smithy.SchemaExtensions
+	eIndustry_EDUCATION                                                  smithy.SchemaExtensions
+	eIndustry_GOVERNMENT                                                 smithy.SchemaExtensions
+	eIndustry_TELECOMMUNICATIONS                                         smithy.SchemaExtensions
+	eIndustry_AUTOMOTIVE                                                 smithy.SchemaExtensions
+	eIndustry_INSURANCE                                                  smithy.SchemaExtensions
+	eIndustry_OTHER                                                      smithy.SchemaExtensions
+	e_IndustryFilterList                                                 smithy.SchemaExtensions
+	e_IndustryFilterList_member                                          smithy.SchemaExtensions
+	e_IndustryList                                                       smithy.SchemaExtensions
+	e_IndustryList_member                                                smithy.SchemaExtensions
+	eInternalServerException                                             smithy.SchemaExtensions
+	eInternalServerException_Message                                     smithy.SchemaExtensions
+	eInternalServerException_RetryAfterSeconds                           smithy.SchemaExtensions
+	e_LanguageFilterList                                                 smithy.SchemaExtensions
+	e_LanguageFilterList_member                                          smithy.SchemaExtensions
+	eLayoutFormat                                                        smithy.SchemaExtensions
+	eLayoutFormat_HTML                                                   smithy.SchemaExtensions
+	eLayoutFormat_PDF                                                    smithy.SchemaExtensions
+	eLayoutFormat_IMAGE                                                  smithy.SchemaExtensions
+	e_LayoutOptionValue                                                  smithy.SchemaExtensions
+	eLayoutPageType                                                      smithy.SchemaExtensions
+	eLayoutPageType_FORM                                                 smithy.SchemaExtensions
+	eLayoutPageType_CONFIRMATION                                         smithy.SchemaExtensions
+	eLayoutPreview                                                       smithy.SchemaExtensions
+	eLayoutPreview_Format                                                smithy.SchemaExtensions
+	eLayoutPreview_Url                                                   smithy.SchemaExtensions
+	eLayoutPreview_PageType                                              smithy.SchemaExtensions
+	e_LayoutPreviewList                                                  smithy.SchemaExtensions
+	e_LayoutPreviewList_member                                           smithy.SchemaExtensions
+	e_LayoutUrl                                                          smithy.SchemaExtensions
+	e_LinkLabel                                                          smithy.SchemaExtensions
+	e_MaxResults                                                         smithy.SchemaExtensions
+	eMonetaryValue                                                       smithy.SchemaExtensions
+	eMonetaryValue_Amount                                                smithy.SchemaExtensions
+	eMonetaryValue_CurrencyCode                                          smithy.SchemaExtensions
+	e_NextToken                                                          smithy.SchemaExtensions
+	e_PartnerAddress                                                     smithy.SchemaExtensions
+	ePartnerBadgeDetail                                                  smithy.SchemaExtensions
+	ePartnerBadgeDetail_Url                                              smithy.SchemaExtensions
+	ePartnerBadgeDetail_AttachedAt                                       smithy.SchemaExtensions
+	e_PartnerLogoUrl                                                     smithy.SchemaExtensions
+	ePartnerProfileBranding                                              smithy.SchemaExtensions
+	ePartnerProfileBranding_DisplayName                                  smithy.SchemaExtensions
+	ePartnerProfileBranding_WebsiteUrl                                   smithy.SchemaExtensions
+	ePartnerProfileBranding_LogoUrl                                      smithy.SchemaExtensions
+	ePartnerProfileBranding_RefreshedAt                                  smithy.SchemaExtensions
+	ePartnerProfileField                                                 smithy.SchemaExtensions
+	ePartnerProfileField_DISPLAY_NAME                                    smithy.SchemaExtensions
+	ePartnerProfileField_WEBSITE_URL                                     smithy.SchemaExtensions
+	ePartnerProfileField_LOGO                                            smithy.SchemaExtensions
+	ePartnerProfileField_WEBSITE_DOMAIN                                  smithy.SchemaExtensions
+	ePartnerProfileField_COPYRIGHT_LINE                                  smithy.SchemaExtensions
+	ePartnerProfileField_PARTNER_DETAILS                                 smithy.SchemaExtensions
+	ePartnerProfileField_COPYRIGHT_AND_DETAILS                           smithy.SchemaExtensions
+	ePartnerProfileField_COPYRIGHT_YEAR_LINE                             smithy.SchemaExtensions
+	ePlatform                                                            smithy.SchemaExtensions
+	ePlatform_FACEBOOK                                                   smithy.SchemaExtensions
+	ePlatform_LINKEDIN                                                   smithy.SchemaExtensions
+	ePlatform_X                                                          smithy.SchemaExtensions
+	e_PresignedUrl                                                       smithy.SchemaExtensions
+	e_PrivacyPolicyUrl                                                   smithy.SchemaExtensions
+	e_PublicUrl                                                          smithy.SchemaExtensions
+	eReferenceMaterial                                                   smithy.SchemaExtensions
+	eReferenceMaterial_Name                                              smithy.SchemaExtensions
+	eReferenceMaterial_Url                                               smithy.SchemaExtensions
+	e_ReferenceMaterialList                                              smithy.SchemaExtensions
+	e_ReferenceMaterialList_member                                       smithy.SchemaExtensions
+	eResourceNotFoundException                                           smithy.SchemaExtensions
+	eResourceNotFoundException_Message                                   smithy.SchemaExtensions
+	eResourceNotFoundException_ResourceId                                smithy.SchemaExtensions
+	eResourceNotFoundException_ResourceType                              smithy.SchemaExtensions
+	eRichTextFieldType                                                   smithy.SchemaExtensions
+	eRichTextFieldType_MaxLength                                         smithy.SchemaExtensions
+	eRichTextFieldType_AllowedTags                                       smithy.SchemaExtensions
+	eRichTextFieldType_Placeholder                                       smithy.SchemaExtensions
+	e_S3Uri                                                              smithy.SchemaExtensions
+	e_S3VersionId                                                        smithy.SchemaExtensions
+	eScanStatus                                                          smithy.SchemaExtensions
+	eScanStatus_PENDING                                                  smithy.SchemaExtensions
+	eScanStatus_CLEAN                                                    smithy.SchemaExtensions
+	eScanStatus_REJECTED                                                 smithy.SchemaExtensions
+	e_SenderEmail                                                        smithy.SchemaExtensions
+	eSendMode                                                            smithy.SchemaExtensions
+	eSendMode_ON_ACTIVATION                                              smithy.SchemaExtensions
+	eSendMode_SCHEDULED                                                  smithy.SchemaExtensions
+	eServiceQuotaExceededException                                       smithy.SchemaExtensions
+	eServiceQuotaExceededException_Message                               smithy.SchemaExtensions
+	eServiceQuotaExceededException_ResourceType                          smithy.SchemaExtensions
+	eServiceQuotaExceededException_QuotaCode                             smithy.SchemaExtensions
+	eServiceQuotaExceededException_ServiceCode                           smithy.SchemaExtensions
+	e_SocialAccountName                                                  smithy.SchemaExtensions
+	e_SocialConnectionId                                                 smithy.SchemaExtensions
+	e_SocialConnectionIdentifier                                         smithy.SchemaExtensions
+	eSocialConnectionStatus                                              smithy.SchemaExtensions
+	eSocialConnectionStatus_AUTHORIZED                                   smithy.SchemaExtensions
+	eSocialConnectionStatus_EXPIRED                                      smithy.SchemaExtensions
+	eSocialConnectionStatus_PAGE_REQUIRED                                smithy.SchemaExtensions
+	eSocialConnectionSummary                                             smithy.SchemaExtensions
+	eSocialConnectionSummary_Id                                          smithy.SchemaExtensions
+	eSocialConnectionSummary_Platform                                    smithy.SchemaExtensions
+	eSocialConnectionSummary_Status                                      smithy.SchemaExtensions
+	eSocialConnectionSummary_PageName                                    smithy.SchemaExtensions
+	eSocialConnectionSummary_AccountName                                 smithy.SchemaExtensions
+	eSocialConnectionSummary_ConnectedAt                                 smithy.SchemaExtensions
+	eSocialConnectionSummary_ExpiresAt                                   smithy.SchemaExtensions
+	e_SocialConnectionSummaryList                                        smithy.SchemaExtensions
+	e_SocialConnectionSummaryList_member                                 smithy.SchemaExtensions
+	e_SocialPageName                                                     smithy.SchemaExtensions
+	eSortOrder                                                           smithy.SchemaExtensions
+	eSortOrder_ASCENDING                                                 smithy.SchemaExtensions
+	eSortOrder_DESCENDING                                                smithy.SchemaExtensions
+	eTag                                                                 smithy.SchemaExtensions
+	eTag_Key                                                             smithy.SchemaExtensions
+	eTag_Value                                                           smithy.SchemaExtensions
+	e_TaggableResourceArn                                                smithy.SchemaExtensions
+	e_TagKey                                                             smithy.SchemaExtensions
+	e_TagKeyList                                                         smithy.SchemaExtensions
+	e_TagKeyList_member                                                  smithy.SchemaExtensions
+	e_TagList                                                            smithy.SchemaExtensions
+	e_TagList_member                                                     smithy.SchemaExtensions
+	e_TagValue                                                           smithy.SchemaExtensions
+	eTargetAudience                                                      smithy.SchemaExtensions
+	eTargetAudience_Industries                                           smithy.SchemaExtensions
+	eTargetAudience_CompanySizes                                         smithy.SchemaExtensions
+	eTargetAudience_Countries                                            smithy.SchemaExtensions
+	e_TemplateFieldDescription                                           smithy.SchemaExtensions
+	e_TemplateFieldId                                                    smithy.SchemaExtensions
+	e_TemplateFieldIdList                                                smithy.SchemaExtensions
+	e_TemplateFieldIdList_member                                         smithy.SchemaExtensions
+	e_TemplateFieldLabel                                                 smithy.SchemaExtensions
+	e_TemplateFieldPattern                                               smithy.SchemaExtensions
+	eTemplateFieldSection                                                smithy.SchemaExtensions
+	eTemplateFieldSection_HEADER                                         smithy.SchemaExtensions
+	eTemplateFieldSection_BODY                                           smithy.SchemaExtensions
+	eTemplateFieldSection_FOOTER                                         smithy.SchemaExtensions
+	eTemplateFieldValue                                                  smithy.SchemaExtensions
+	eTemplateFieldValue_Text                                             smithy.SchemaExtensions
+	eTemplateFieldValue_ImageReference                                   smithy.SchemaExtensions
+	eTemplateFieldValue_LinkedAssetId                                    smithy.SchemaExtensions
+	eTemplateFieldValue_CampaignAssetImage                               smithy.SchemaExtensions
+	e_TemplateName                                                       smithy.SchemaExtensions
+	e_TemplateSearchText                                                 smithy.SchemaExtensions
+	eTextFieldType                                                       smithy.SchemaExtensions
+	eTextFieldType_MinLength                                             smithy.SchemaExtensions
+	eTextFieldType_MaxLength                                             smithy.SchemaExtensions
+	eTextFieldType_Pattern                                               smithy.SchemaExtensions
+	eTextFieldType_Placeholder                                           smithy.SchemaExtensions
+	eTheme                                                               smithy.SchemaExtensions
+	eTheme_AI                                                            smithy.SchemaExtensions
+	eTheme_MIGRATION_MODERNIZATION                                       smithy.SchemaExtensions
+	eTheme_SECURITY                                                      smithy.SchemaExtensions
+	eTheme_DATA_ANALYTICS                                                smithy.SchemaExtensions
+	eTheme_AWS_TRAINING_CERTIFICATION                                    smithy.SchemaExtensions
+	eTheme_AWS_MARKETPLACE                                               smithy.SchemaExtensions
+	eTheme_CONNECT                                                       smithy.SchemaExtensions
+	eTheme_EVENTS                                                        smithy.SchemaExtensions
+	e_ThemeFilterList                                                    smithy.SchemaExtensions
+	e_ThemeFilterList_member                                             smithy.SchemaExtensions
+	e_ThemeList                                                          smithy.SchemaExtensions
+	e_ThemeList_member                                                   smithy.SchemaExtensions
+	eThrottlingException                                                 smithy.SchemaExtensions
+	eThrottlingException_Message                                         smithy.SchemaExtensions
+	eThrottlingException_RetryAfterSeconds                               smithy.SchemaExtensions
+	e_Timestamp                                                          smithy.SchemaExtensions
+	e_UseCaseFilter                                                      smithy.SchemaExtensions
+	e_UseCaseFilterList                                                  smithy.SchemaExtensions
+	e_UseCaseFilterList_member                                           smithy.SchemaExtensions
+	e_UtcDate                                                            smithy.SchemaExtensions
+	eValidationException                                                 smithy.SchemaExtensions
+	eValidationException_Message                                         smithy.SchemaExtensions
+	eValidationException_Reason                                          smithy.SchemaExtensions
+	eValidationException_FieldList                                       smithy.SchemaExtensions
+	eValidationExceptionField                                            smithy.SchemaExtensions
+	eValidationExceptionField_Name                                       smithy.SchemaExtensions
+	eValidationExceptionField_FieldId                                    smithy.SchemaExtensions
+	eValidationExceptionField_Message                                    smithy.SchemaExtensions
+	eValidationExceptionField_Code                                       smithy.SchemaExtensions
+	eValidationExceptionFieldCode                                        smithy.SchemaExtensions
+	eValidationExceptionFieldCode_VALUE_TOO_SHORT                        smithy.SchemaExtensions
+	eValidationExceptionFieldCode_VALUE_TOO_LONG                         smithy.SchemaExtensions
+	eValidationExceptionFieldCode_PATTERN_MISMATCH                       smithy.SchemaExtensions
+	eValidationExceptionFieldCode_DISALLOWED_HTML_TAG                    smithy.SchemaExtensions
+	eValidationExceptionFieldCode_WRONG_VALUE_TYPE                       smithy.SchemaExtensions
+	eValidationExceptionFieldCode_FILE_REFERENCE_INVALID                 smithy.SchemaExtensions
+	eValidationExceptionFieldCode_FILE_REFERENCE_NOT_OWNED               smithy.SchemaExtensions
+	eValidationExceptionFieldCode_IMAGE_FORMAT_NOT_SUPPORTED             smithy.SchemaExtensions
+	eValidationExceptionFieldCode_IMAGE_FORMAT_NOT_ALLOWED               smithy.SchemaExtensions
+	eValidationExceptionFieldCode_IMAGE_TOO_LARGE                        smithy.SchemaExtensions
+	eValidationExceptionFieldCode_FILE_TOO_LARGE                         smithy.SchemaExtensions
+	eValidationExceptionFieldCode_SCAN_REJECTED                          smithy.SchemaExtensions
+	eValidationExceptionFieldCode_UNKNOWN_FIELD                          smithy.SchemaExtensions
+	eValidationExceptionFieldCode_IMAGE_ASPECT_RATIO_MISMATCH            smithy.SchemaExtensions
+	eValidationExceptionFieldCode_FIELD_SET_ON_CAMPAIGN                  smithy.SchemaExtensions
+	eValidationExceptionFieldCode_EMAIL_COLUMN_MISSING                   smithy.SchemaExtensions
+	eValidationExceptionFieldCode_RECIPIENT_LIST_TOO_LARGE               smithy.SchemaExtensions
+	eValidationExceptionFieldCode_RECIPIENT_LIST_EMPTY                   smithy.SchemaExtensions
+	eValidationExceptionFieldCode_INVALID_VALUE                          smithy.SchemaExtensions
+	eValidationExceptionFieldCode_NOT_SUPPORTED_FOR_CATEGORY             smithy.SchemaExtensions
+	eValidationExceptionFieldCode_RECIPIENT_LIST_NOT_UTF8                smithy.SchemaExtensions
+	eValidationExceptionFieldCode_FIELD_FROM_PARTNER_PROFILE             smithy.SchemaExtensions
+	eValidationExceptionFieldCode_COPY_SOURCE_INVALID                    smithy.SchemaExtensions
+	eValidationExceptionFieldCode_SENDER_DOMAIN_NOT_ALLIANCE_LEAD        smithy.SchemaExtensions
+	eValidationExceptionFieldCode_SENDER_DOMAIN_DKIM_MISSING             smithy.SchemaExtensions
+	eValidationExceptionFieldCode_SENDER_DOMAIN_DMARC_MISSING            smithy.SchemaExtensions
+	eValidationExceptionFieldCode_PARTNER_BADGE_NOT_ELIGIBLE             smithy.SchemaExtensions
+	e_ValidationExceptionFieldList                                       smithy.SchemaExtensions
+	e_ValidationExceptionFieldList_member                                smithy.SchemaExtensions
+	eValidationExceptionReason                                           smithy.SchemaExtensions
+	eValidationExceptionReason_FIELD_VALIDATION_FAILED                   smithy.SchemaExtensions
+	eValidationExceptionReason_CANNOT_PARSE                              smithy.SchemaExtensions
+	eValidationExceptionReason_OTHER                                     smithy.SchemaExtensions
+	eValidationExceptionReason_CAMPAIGN_INCOMPLETE                       smithy.SchemaExtensions
+	eBatchCreateCampaignAssetRequest                                     smithy.SchemaExtensions
+	eBatchCreateCampaignAssetRequest_Catalog                             smithy.SchemaExtensions
+	eBatchCreateCampaignAssetRequest_CampaignIdentifier                  smithy.SchemaExtensions
+	eBatchCreateCampaignAssetRequest_Entries                             smithy.SchemaExtensions
+	eBatchCreateCampaignAssetResponse                                    smithy.SchemaExtensions
+	eBatchCreateCampaignAssetResponse_Errors                             smithy.SchemaExtensions
+	eBatchCreateCampaignAssetResponse_Successful                         smithy.SchemaExtensions
+	eCreateCampaignRequest                                               smithy.SchemaExtensions
+	eCreateCampaignRequest_Catalog                                       smithy.SchemaExtensions
+	eCreateCampaignRequest_Name                                          smithy.SchemaExtensions
+	eCreateCampaignRequest_CampaignTemplateId                            smithy.SchemaExtensions
+	eCreateCampaignRequest_SenderEmail                                   smithy.SchemaExtensions
+	eCreateCampaignRequest_PrivacyPolicyUrl                              smithy.SchemaExtensions
+	eCreateCampaignRequest_PartnerAddress                                smithy.SchemaExtensions
+	eCreateCampaignRequest_PartnerBadge                                  smithy.SchemaExtensions
+	eCreateCampaignRequest_EmailTarget                                   smithy.SchemaExtensions
+	eCreateCampaignRequest_EmailTargetEngagementGroupIds                 smithy.SchemaExtensions
+	eCreateCampaignRequest_TargetAudience                                smithy.SchemaExtensions
+	eCreateCampaignRequest_EstimatedBudget                               smithy.SchemaExtensions
+	eCreateCampaignRequest_TotalBudget                                   smithy.SchemaExtensions
+	eCreateCampaignRequest_StartOn                                       smithy.SchemaExtensions
+	eCreateCampaignRequest_EndOn                                         smithy.SchemaExtensions
+	eCreateCampaignRequest_ClientToken                                   smithy.SchemaExtensions
+	eCreateCampaignRequest_Tags                                          smithy.SchemaExtensions
+	eCreateCampaignResponse                                              smithy.SchemaExtensions
+	eCreateCampaignResponse_Id                                           smithy.SchemaExtensions
+	eCreateCampaignResponse_Arn                                          smithy.SchemaExtensions
+	eCreateSocialConnectionAuthorizationUrlRequest                       smithy.SchemaExtensions
+	eCreateSocialConnectionAuthorizationUrlRequest_Catalog               smithy.SchemaExtensions
+	eCreateSocialConnectionAuthorizationUrlRequest_Platform              smithy.SchemaExtensions
+	eCreateSocialConnectionAuthorizationUrlResponse                      smithy.SchemaExtensions
+	eCreateSocialConnectionAuthorizationUrlResponse_Platform             smithy.SchemaExtensions
+	eCreateSocialConnectionAuthorizationUrlResponse_AuthorizationUrl     smithy.SchemaExtensions
+	eDeactivateCampaignAssetRequest                                      smithy.SchemaExtensions
+	eDeactivateCampaignAssetRequest_Catalog                              smithy.SchemaExtensions
+	eDeactivateCampaignAssetRequest_CampaignIdentifier                   smithy.SchemaExtensions
+	eDeactivateCampaignAssetRequest_CampaignAssetIdentifier              smithy.SchemaExtensions
+	eDeactivateCampaignAssetResponse                                     smithy.SchemaExtensions
+	eDeactivateCampaignAssetResponse_Id                                  smithy.SchemaExtensions
+	eDeactivateCampaignAssetResponse_State                               smithy.SchemaExtensions
+	eDeactivateCampaignAssetResponse_LastActivationStatus                smithy.SchemaExtensions
+	eDeactivateCampaignAssetResponse_StateReason                         smithy.SchemaExtensions
+	eDeleteCampaignAssetRequest                                          smithy.SchemaExtensions
+	eDeleteCampaignAssetRequest_Catalog                                  smithy.SchemaExtensions
+	eDeleteCampaignAssetRequest_CampaignIdentifier                       smithy.SchemaExtensions
+	eDeleteCampaignAssetRequest_CampaignAssetIdentifier                  smithy.SchemaExtensions
+	eDeleteCampaignRequest                                               smithy.SchemaExtensions
+	eDeleteCampaignRequest_Catalog                                       smithy.SchemaExtensions
+	eDeleteCampaignRequest_CampaignIdentifier                            smithy.SchemaExtensions
+	eDeleteSocialConnectionRequest                                       smithy.SchemaExtensions
+	eDeleteSocialConnectionRequest_Catalog                               smithy.SchemaExtensions
+	eDeleteSocialConnectionRequest_Identifier                            smithy.SchemaExtensions
+	eDeleteSocialConnectionRequest_ClientToken                           smithy.SchemaExtensions
+	eGetCampaignAssetActivationTaskRequest                               smithy.SchemaExtensions
+	eGetCampaignAssetActivationTaskRequest_Catalog                       smithy.SchemaExtensions
+	eGetCampaignAssetActivationTaskRequest_CampaignIdentifier            smithy.SchemaExtensions
+	eGetCampaignAssetActivationTaskResponse                              smithy.SchemaExtensions
+	eGetCampaignAssetActivationTaskResponse_CampaignId                   smithy.SchemaExtensions
+	eGetCampaignAssetActivationTaskResponse_TaskId                       smithy.SchemaExtensions
+	eGetCampaignAssetActivationTaskResponse_TaskStatus                   smithy.SchemaExtensions
+	eGetCampaignAssetActivationTaskResponse_StartedAt                    smithy.SchemaExtensions
+	eGetCampaignAssetActivationTaskResponse_EndedAt                      smithy.SchemaExtensions
+	eGetCampaignAssetActivationTaskResponse_Assets                       smithy.SchemaExtensions
+	eGetCampaignAssetExportTaskRequest                                   smithy.SchemaExtensions
+	eGetCampaignAssetExportTaskRequest_Catalog                           smithy.SchemaExtensions
+	eGetCampaignAssetExportTaskRequest_CampaignIdentifier                smithy.SchemaExtensions
+	eGetCampaignAssetExportTaskRequest_CampaignAssetExportTaskIdentifier smithy.SchemaExtensions
+	eGetCampaignAssetExportTaskResponse                                  smithy.SchemaExtensions
+	eGetCampaignAssetExportTaskResponse_Id                               smithy.SchemaExtensions
+	eGetCampaignAssetExportTaskResponse_Status                           smithy.SchemaExtensions
+	eGetCampaignAssetExportTaskResponse_CreatedAt                        smithy.SchemaExtensions
+	eGetCampaignAssetExportTaskResponse_DownloadUrl                      smithy.SchemaExtensions
+	eGetCampaignAssetExportTaskResponse_ExpiresAt                        smithy.SchemaExtensions
+	eGetCampaignAssetExportTaskResponse_FailureReason                    smithy.SchemaExtensions
+	eGetCampaignAssetRequest                                             smithy.SchemaExtensions
+	eGetCampaignAssetRequest_Catalog                                     smithy.SchemaExtensions
+	eGetCampaignAssetRequest_CampaignIdentifier                          smithy.SchemaExtensions
+	eGetCampaignAssetRequest_CampaignAssetIdentifier                     smithy.SchemaExtensions
+	eGetCampaignAssetResponse                                            smithy.SchemaExtensions
+	eGetCampaignAssetResponse_Asset                                      smithy.SchemaExtensions
+	eGetCampaignRequest                                                  smithy.SchemaExtensions
+	eGetCampaignRequest_Catalog                                          smithy.SchemaExtensions
+	eGetCampaignRequest_CampaignIdentifier                               smithy.SchemaExtensions
+	eGetCampaignResponse                                                 smithy.SchemaExtensions
+	eGetCampaignResponse_Campaign                                        smithy.SchemaExtensions
+	eGetCampaignTemplateRequest                                          smithy.SchemaExtensions
+	eGetCampaignTemplateRequest_Catalog                                  smithy.SchemaExtensions
+	eGetCampaignTemplateRequest_Identifier                               smithy.SchemaExtensions
+	eGetCampaignTemplateResponse                                         smithy.SchemaExtensions
+	eGetCampaignTemplateResponse_CampaignTemplate                        smithy.SchemaExtensions
+	eListCampaignAssetsRequest                                           smithy.SchemaExtensions
+	eListCampaignAssetsRequest_Catalog                                   smithy.SchemaExtensions
+	eListCampaignAssetsRequest_CampaignIdentifier                        smithy.SchemaExtensions
+	eListCampaignAssetsRequest_MaxResults                                smithy.SchemaExtensions
+	eListCampaignAssetsRequest_NextToken                                 smithy.SchemaExtensions
+	eListCampaignAssetsResponse                                          smithy.SchemaExtensions
+	eListCampaignAssetsResponse_Items                                    smithy.SchemaExtensions
+	eListCampaignAssetsResponse_NextToken                                smithy.SchemaExtensions
+	eListCampaignsRequest                                                smithy.SchemaExtensions
+	eListCampaignsRequest_Catalog                                        smithy.SchemaExtensions
+	eListCampaignsRequest_CampaignIdentifiers                            smithy.SchemaExtensions
+	eListCampaignsRequest_Name                                           smithy.SchemaExtensions
+	eListCampaignsRequest_States                                         smithy.SchemaExtensions
+	eListCampaignsRequest_Sort                                           smithy.SchemaExtensions
+	eListCampaignsRequest_MaxResults                                     smithy.SchemaExtensions
+	eListCampaignsRequest_NextToken                                      smithy.SchemaExtensions
+	eListCampaignsResponse                                               smithy.SchemaExtensions
+	eListCampaignsResponse_Items                                         smithy.SchemaExtensions
+	eListCampaignsResponse_NextToken                                     smithy.SchemaExtensions
+	eListSocialConnectionsRequest                                        smithy.SchemaExtensions
+	eListSocialConnectionsRequest_Catalog                                smithy.SchemaExtensions
+	eListSocialConnectionsRequest_Platform                               smithy.SchemaExtensions
+	eListSocialConnectionsRequest_MaxResults                             smithy.SchemaExtensions
+	eListSocialConnectionsRequest_NextToken                              smithy.SchemaExtensions
+	eListSocialConnectionsResponse                                       smithy.SchemaExtensions
+	eListSocialConnectionsResponse_Items                                 smithy.SchemaExtensions
+	eListSocialConnectionsResponse_NextToken                             smithy.SchemaExtensions
+	eListTagsForResourceRequest                                          smithy.SchemaExtensions
+	eListTagsForResourceRequest_ResourceArn                              smithy.SchemaExtensions
+	eListTagsForResourceResponse                                         smithy.SchemaExtensions
+	eListTagsForResourceResponse_ResourceArn                             smithy.SchemaExtensions
+	eListTagsForResourceResponse_Tags                                    smithy.SchemaExtensions
+	eSearchCampaignTemplatesRequest                                      smithy.SchemaExtensions
+	eSearchCampaignTemplatesRequest_Catalog                              smithy.SchemaExtensions
+	eSearchCampaignTemplatesRequest_SearchText                           smithy.SchemaExtensions
+	eSearchCampaignTemplatesRequest_Industry                             smithy.SchemaExtensions
+	eSearchCampaignTemplatesRequest_UseCase                              smithy.SchemaExtensions
+	eSearchCampaignTemplatesRequest_Language                             smithy.SchemaExtensions
+	eSearchCampaignTemplatesRequest_AwsServices                          smithy.SchemaExtensions
+	eSearchCampaignTemplatesRequest_CustomerSegments                     smithy.SchemaExtensions
+	eSearchCampaignTemplatesRequest_Themes                               smithy.SchemaExtensions
+	eSearchCampaignTemplatesRequest_Collection                           smithy.SchemaExtensions
+	eSearchCampaignTemplatesRequest_MaxResults                           smithy.SchemaExtensions
+	eSearchCampaignTemplatesRequest_NextToken                            smithy.SchemaExtensions
+	eSearchCampaignTemplatesResponse                                     smithy.SchemaExtensions
+	eSearchCampaignTemplatesResponse_TotalResults                        smithy.SchemaExtensions
+	eSearchCampaignTemplatesResponse_CampaignTemplates                   smithy.SchemaExtensions
+	eSearchCampaignTemplatesResponse_NextToken                           smithy.SchemaExtensions
+	eStartCampaignAssetActivationTaskRequest                             smithy.SchemaExtensions
+	eStartCampaignAssetActivationTaskRequest_Catalog                     smithy.SchemaExtensions
+	eStartCampaignAssetActivationTaskRequest_CampaignIdentifier          smithy.SchemaExtensions
+	eStartCampaignAssetActivationTaskRequest_CampaignAssetIdentifiers    smithy.SchemaExtensions
+	eStartCampaignAssetActivationTaskRequest_ClientToken                 smithy.SchemaExtensions
+	eStartCampaignAssetActivationTaskResponse                            smithy.SchemaExtensions
+	eStartCampaignAssetActivationTaskResponse_CampaignId                 smithy.SchemaExtensions
+	eStartCampaignAssetActivationTaskResponse_TaskId                     smithy.SchemaExtensions
+	eStartCampaignAssetActivationTaskResponse_TaskStatus                 smithy.SchemaExtensions
+	eStartCampaignAssetActivationTaskResponse_StartedAt                  smithy.SchemaExtensions
+	eStartCampaignAssetActivationTaskResponse_EndedAt                    smithy.SchemaExtensions
+	eStartCampaignAssetActivationTaskResponse_Assets                     smithy.SchemaExtensions
+	eStartCampaignAssetExportTaskRequest                                 smithy.SchemaExtensions
+	eStartCampaignAssetExportTaskRequest_Catalog                         smithy.SchemaExtensions
+	eStartCampaignAssetExportTaskRequest_CampaignIdentifier              smithy.SchemaExtensions
+	eStartCampaignAssetExportTaskRequest_ClientToken                     smithy.SchemaExtensions
+	eStartCampaignAssetExportTaskResponse                                smithy.SchemaExtensions
+	eStartCampaignAssetExportTaskResponse_Id                             smithy.SchemaExtensions
+	eStartCampaignAssetExportTaskResponse_Status                         smithy.SchemaExtensions
+	eTagResourceRequest                                                  smithy.SchemaExtensions
+	eTagResourceRequest_ResourceArn                                      smithy.SchemaExtensions
+	eTagResourceRequest_Tags                                             smithy.SchemaExtensions
+	eTagResourceResponse                                                 smithy.SchemaExtensions
+	eUntagResourceRequest                                                smithy.SchemaExtensions
+	eUntagResourceRequest_ResourceArn                                    smithy.SchemaExtensions
+	eUntagResourceRequest_TagKeys                                        smithy.SchemaExtensions
+	eUntagResourceResponse                                               smithy.SchemaExtensions
+	eUpdateCampaignAssetRequest                                          smithy.SchemaExtensions
+	eUpdateCampaignAssetRequest_Catalog                                  smithy.SchemaExtensions
+	eUpdateCampaignAssetRequest_CampaignIdentifier                       smithy.SchemaExtensions
+	eUpdateCampaignAssetRequest_CampaignAssetIdentifier                  smithy.SchemaExtensions
+	eUpdateCampaignAssetRequest_FieldValues                              smithy.SchemaExtensions
+	eUpdateCampaignAssetRequest_Layout                                   smithy.SchemaExtensions
+	eUpdateCampaignAssetRequest_SendMode                                 smithy.SchemaExtensions
+	eUpdateCampaignAssetRequest_ScheduledSendAt                          smithy.SchemaExtensions
+	eUpdateCampaignAssetRequest_ClientToken                              smithy.SchemaExtensions
+	eUpdateCampaignAssetResponse                                         smithy.SchemaExtensions
+	eUpdateCampaignAssetResponse_Id                                      smithy.SchemaExtensions
+	eUpdateCampaignAssetResponse_State                                   smithy.SchemaExtensions
+	eUpdateCampaignAssetResponse_ActivationIssues                        smithy.SchemaExtensions
+	eUpdateCampaignRequest                                               smithy.SchemaExtensions
+	eUpdateCampaignRequest_Catalog                                       smithy.SchemaExtensions
+	eUpdateCampaignRequest_CampaignIdentifier                            smithy.SchemaExtensions
+	eUpdateCampaignRequest_Name                                          smithy.SchemaExtensions
+	eUpdateCampaignRequest_SenderEmail                                   smithy.SchemaExtensions
+	eUpdateCampaignRequest_PrivacyPolicyUrl                              smithy.SchemaExtensions
+	eUpdateCampaignRequest_PartnerAddress                                smithy.SchemaExtensions
+	eUpdateCampaignRequest_PartnerBadge                                  smithy.SchemaExtensions
+	eUpdateCampaignRequest_EmailTarget                                   smithy.SchemaExtensions
+	eUpdateCampaignRequest_EmailTargetEngagementGroupIds                 smithy.SchemaExtensions
+	eUpdateCampaignRequest_SocialConnections                             smithy.SchemaExtensions
+	eUpdateCampaignRequest_EstimatedBudget                               smithy.SchemaExtensions
+	eUpdateCampaignRequest_TotalBudget                                   smithy.SchemaExtensions
+	eUpdateCampaignRequest_TargetAudience                                smithy.SchemaExtensions
+	eUpdateCampaignRequest_ClientToken                                   smithy.SchemaExtensions
+	eUpdateCampaignRequest_StartOn                                       smithy.SchemaExtensions
+	eUpdateCampaignRequest_EndOn                                         smithy.SchemaExtensions
+	eUpdateCampaignResponse                                              smithy.SchemaExtensions
+	eUpdateCampaignResponse_Id                                           smithy.SchemaExtensions
+)
+
+var (
+	iBatchCreateCampaignAsset                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "BatchCreateCampaignAsset"}
+	iCreateCampaign                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CreateCampaign"}
+	iCreateSocialConnectionAuthorizationUrl         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CreateSocialConnectionAuthorizationUrl"}
+	iDeactivateCampaignAsset                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "DeactivateCampaignAsset"}
+	iDeleteCampaign                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "DeleteCampaign"}
+	iDeleteCampaignAsset                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "DeleteCampaignAsset"}
+	iDeleteSocialConnection                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "DeleteSocialConnection"}
+	iGetCampaign                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "GetCampaign"}
+	iGetCampaignAsset                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "GetCampaignAsset"}
+	iGetCampaignAssetActivationTask                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "GetCampaignAssetActivationTask"}
+	iGetCampaignAssetExportTask                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "GetCampaignAssetExportTask"}
+	iGetCampaignTemplate                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "GetCampaignTemplate"}
+	iListCampaignAssets                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ListCampaignAssets"}
+	iListCampaigns                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ListCampaigns"}
+	iListSocialConnections                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ListSocialConnections"}
+	iListTagsForResource                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ListTagsForResource"}
+	iSearchCampaignTemplates                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "SearchCampaignTemplates"}
+	iStartCampaignAssetActivationTask               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "StartCampaignAssetActivationTask"}
+	iStartCampaignAssetExportTask                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "StartCampaignAssetExportTask"}
+	iTagResource                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TagResource"}
+	iUntagResource                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "UntagResource"}
+	iUpdateCampaign                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "UpdateCampaign"}
+	iUpdateCampaignAsset                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "UpdateCampaignAsset"}
+	i_AWSPartnerDemandGenerator                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "AWSPartnerDemandGenerator"}
+	iAccessDeniedException                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "AccessDeniedException"}
+	iAccessDeniedExceptionReason                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "AccessDeniedExceptionReason"}
+	iActivationIssue                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ActivationIssue"}
+	i_ActivationIssueList                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ActivationIssueList"}
+	i_AllowedTagList                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "AllowedTagList"}
+	i_Amount                                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "Amount"}
+	i_AssetBodyContent                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "AssetBodyContent"}
+	iAssetLanguage                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "AssetLanguage"}
+	iAssetLinkFieldType                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "AssetLinkFieldType"}
+	i_AssetName                                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "AssetName"}
+	iAttemptStatus                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "AttemptStatus"}
+	i_AuthorizationUrl                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "AuthorizationUrl"}
+	i_AwsServiceFilterList                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "AwsServiceFilterList"}
+	i_AwsServicesList                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "AwsServicesList"}
+	i_BatchCreateCampaignAssetEntries               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "BatchCreateCampaignAssetEntries"}
+	iBatchCreateCampaignAssetEntry                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "BatchCreateCampaignAssetEntry"}
+	iBatchCreateCampaignAssetError                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "BatchCreateCampaignAssetError"}
+	i_BatchCreateCampaignAssetErrors                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "BatchCreateCampaignAssetErrors"}
+	iBatchCreateCampaignAssetResult                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "BatchCreateCampaignAssetResult"}
+	i_BatchCreateCampaignAssetResults               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "BatchCreateCampaignAssetResults"}
+	iCampaign                                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "Campaign"}
+	iCampaignAsset                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAsset"}
+	iCampaignAssetActivationOutcome                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetActivationOutcome"}
+	i_CampaignAssetActivationOutcomes               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetActivationOutcomes"}
+	iCampaignAssetActivationStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetActivationStatus"}
+	i_CampaignAssetActivationTaskId                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetActivationTaskId"}
+	iCampaignAssetActivationTaskStatus              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetActivationTaskStatus"}
+	iCampaignAssetCategory                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetCategory"}
+	iCampaignAssetExportFailureCode                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetExportFailureCode"}
+	iCampaignAssetExportFailureReason               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetExportFailureReason"}
+	i_CampaignAssetExportTaskId                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetExportTaskId"}
+	iCampaignAssetExportTaskStatus                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetExportTaskStatus"}
+	iCampaignAssetFieldValue                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetFieldValue"}
+	i_CampaignAssetFieldValueList                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetFieldValueList"}
+	i_CampaignAssetId                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetId"}
+	i_CampaignAssetIdentifiers                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetIdentifiers"}
+	i_CampaignAssetIdList                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetIdList"}
+	iCampaignAssetImageSource                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetImageSource"}
+	iCampaignAssetLayout                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetLayout"}
+	iCampaignAssetLayoutOption                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetLayoutOption"}
+	i_CampaignAssetLayoutOptionList                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetLayoutOptionList"}
+	iCampaignAssetState                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetState"}
+	iCampaignAssetStateReason                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetStateReason"}
+	iCampaignAssetSummary                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetSummary"}
+	i_CampaignAssetSummaryList                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetSummaryList"}
+	iCampaignAssetTemplate                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetTemplate"}
+	iCampaignAssetTemplateField                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetTemplateField"}
+	i_CampaignAssetTemplateFieldList                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetTemplateFieldList"}
+	i_CampaignAssetTemplateIdList                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetTemplateIdList"}
+	i_CampaignAssetTemplateList                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetTemplateList"}
+	iCampaignAssetTemplateType                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignAssetTemplateType"}
+	i_CampaignId                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignId"}
+	i_CampaignIdentifier                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignIdentifier"}
+	i_CampaignIdentifierList                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignIdentifierList"}
+	i_CampaignName                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignName"}
+	iCampaignSetting                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignSetting"}
+	i_CampaignSocialConnectionIds                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignSocialConnectionIds"}
+	i_CampaignSocialConnections                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignSocialConnections"}
+	iCampaignSort                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignSort"}
+	iCampaignSortName                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignSortName"}
+	iCampaignState                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignState"}
+	i_CampaignStateList                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignStateList"}
+	iCampaignSummary                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignSummary"}
+	i_CampaignSummaryList                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignSummaryList"}
+	iCampaignTemplate                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignTemplate"}
+	iCampaignTemplateCollection                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignTemplateCollection"}
+	i_CampaignTemplateCollectionFilterList          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignTemplateCollectionFilterList"}
+	i_CampaignTemplateDescription                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignTemplateDescription"}
+	i_CampaignTemplateId                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignTemplateId"}
+	iCampaignTemplateSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignTemplateSummary"}
+	i_CampaignTemplateSummaryList                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CampaignTemplateSummaryList"}
+	iCatalog                                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "Catalog"}
+	i_ClientToken                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ClientToken"}
+	iCompanySize                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CompanySize"}
+	i_CompanySizeList                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CompanySizeList"}
+	iConflictException                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ConflictException"}
+	i_ConflictReason                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ConflictReason"}
+	i_CountryCode                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CountryCode"}
+	i_CountryCodeList                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CountryCodeList"}
+	i_CurrencyCode                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CurrencyCode"}
+	iCustomerSegment                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CustomerSegment"}
+	i_CustomerSegmentFilterList                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CustomerSegmentFilterList"}
+	i_CustomerSegmentList                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CustomerSegmentList"}
+	iDeliveryStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "DeliveryStatus"}
+	iEmailTargetDetail                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "EmailTargetDetail"}
+	i_EngagementGroupId                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "EngagementGroupId"}
+	i_EngagementGroupIdList                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "EngagementGroupIdList"}
+	i_ErrorMessage                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ErrorMessage"}
+	iFieldType                                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "FieldType"}
+	iFieldValueInput                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "FieldValueInput"}
+	i_FieldValueInputList                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "FieldValueInputList"}
+	iFileFormat                                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "FileFormat"}
+	iFileRef                                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "FileRef"}
+	i_FileReference                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "FileReference"}
+	i_HtmlTagName                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "HtmlTagName"}
+	i_Id                                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "Id"}
+	i_Identifier                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "Identifier"}
+	iImageFieldType                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ImageFieldType"}
+	iImageFormat                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ImageFormat"}
+	i_ImageFormatList                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ImageFormatList"}
+	iIndustry                                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "Industry"}
+	i_IndustryFilterList                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "IndustryFilterList"}
+	i_IndustryList                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "IndustryList"}
+	iInternalServerException                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "InternalServerException"}
+	i_LanguageFilterList                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "LanguageFilterList"}
+	iLayoutFormat                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "LayoutFormat"}
+	i_LayoutOptionValue                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "LayoutOptionValue"}
+	iLayoutPageType                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "LayoutPageType"}
+	iLayoutPreview                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "LayoutPreview"}
+	i_LayoutPreviewList                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "LayoutPreviewList"}
+	i_LayoutUrl                                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "LayoutUrl"}
+	i_LinkLabel                                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "LinkLabel"}
+	i_MaxResults                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "MaxResults"}
+	iMonetaryValue                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "MonetaryValue"}
+	i_NextToken                                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "NextToken"}
+	i_PartnerAddress                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "PartnerAddress"}
+	iPartnerBadgeDetail                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "PartnerBadgeDetail"}
+	i_PartnerLogoUrl                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "PartnerLogoUrl"}
+	iPartnerProfileBranding                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "PartnerProfileBranding"}
+	iPartnerProfileField                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "PartnerProfileField"}
+	iPlatform                                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "Platform"}
+	i_PresignedUrl                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "PresignedUrl"}
+	i_PrivacyPolicyUrl                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "PrivacyPolicyUrl"}
+	i_PublicUrl                                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "PublicUrl"}
+	iReferenceMaterial                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ReferenceMaterial"}
+	i_ReferenceMaterialList                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ReferenceMaterialList"}
+	iResourceNotFoundException                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ResourceNotFoundException"}
+	iRichTextFieldType                              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "RichTextFieldType"}
+	i_S3Uri                                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "S3Uri"}
+	i_S3VersionId                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "S3VersionId"}
+	iScanStatus                                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ScanStatus"}
+	i_SenderEmail                                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "SenderEmail"}
+	iSendMode                                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "SendMode"}
+	iServiceQuotaExceededException                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ServiceQuotaExceededException"}
+	i_SocialAccountName                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "SocialAccountName"}
+	i_SocialConnectionId                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "SocialConnectionId"}
+	i_SocialConnectionIdentifier                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "SocialConnectionIdentifier"}
+	iSocialConnectionStatus                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "SocialConnectionStatus"}
+	iSocialConnectionSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "SocialConnectionSummary"}
+	i_SocialConnectionSummaryList                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "SocialConnectionSummaryList"}
+	i_SocialPageName                                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "SocialPageName"}
+	iSortOrder                                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "SortOrder"}
+	iTag                                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "Tag"}
+	i_TaggableResourceArn                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TaggableResourceArn"}
+	i_TagKey                                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TagKey"}
+	i_TagKeyList                                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TagKeyList"}
+	i_TagList                                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TagList"}
+	i_TagValue                                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TagValue"}
+	iTargetAudience                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TargetAudience"}
+	i_TemplateFieldDescription                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TemplateFieldDescription"}
+	i_TemplateFieldId                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TemplateFieldId"}
+	i_TemplateFieldIdList                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TemplateFieldIdList"}
+	i_TemplateFieldLabel                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TemplateFieldLabel"}
+	i_TemplateFieldPattern                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TemplateFieldPattern"}
+	iTemplateFieldSection                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TemplateFieldSection"}
+	iTemplateFieldValue                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TemplateFieldValue"}
+	i_TemplateName                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TemplateName"}
+	i_TemplateSearchText                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TemplateSearchText"}
+	iTextFieldType                                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TextFieldType"}
+	iTheme                                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "Theme"}
+	i_ThemeFilterList                               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ThemeFilterList"}
+	i_ThemeList                                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ThemeList"}
+	iThrottlingException                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ThrottlingException"}
+	i_Timestamp                                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "Timestamp"}
+	i_UseCaseFilter                                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "UseCaseFilter"}
+	i_UseCaseFilterList                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "UseCaseFilterList"}
+	i_UtcDate                                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "UtcDate"}
+	iValidationException                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ValidationException"}
+	iValidationExceptionField                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ValidationExceptionField"}
+	iValidationExceptionFieldCode                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ValidationExceptionFieldCode"}
+	i_ValidationExceptionFieldList                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ValidationExceptionFieldList"}
+	iValidationExceptionReason                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ValidationExceptionReason"}
+	iBatchCreateCampaignAssetRequest                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "BatchCreateCampaignAssetRequest"}
+	iBatchCreateCampaignAssetResponse               = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "BatchCreateCampaignAssetResponse"}
+	iCreateCampaignRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CreateCampaignRequest"}
+	iCreateCampaignResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CreateCampaignResponse"}
+	iCreateSocialConnectionAuthorizationUrlRequest  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CreateSocialConnectionAuthorizationUrlRequest"}
+	iCreateSocialConnectionAuthorizationUrlResponse = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "CreateSocialConnectionAuthorizationUrlResponse"}
+	iDeactivateCampaignAssetRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "DeactivateCampaignAssetRequest"}
+	iDeactivateCampaignAssetResponse                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "DeactivateCampaignAssetResponse"}
+	iDeleteCampaignAssetRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "DeleteCampaignAssetRequest"}
+	iDeleteCampaignRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "DeleteCampaignRequest"}
+	iDeleteSocialConnectionRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "DeleteSocialConnectionRequest"}
+	iGetCampaignAssetActivationTaskRequest          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "GetCampaignAssetActivationTaskRequest"}
+	iGetCampaignAssetActivationTaskResponse         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "GetCampaignAssetActivationTaskResponse"}
+	iGetCampaignAssetExportTaskRequest              = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "GetCampaignAssetExportTaskRequest"}
+	iGetCampaignAssetExportTaskResponse             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "GetCampaignAssetExportTaskResponse"}
+	iGetCampaignAssetRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "GetCampaignAssetRequest"}
+	iGetCampaignAssetResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "GetCampaignAssetResponse"}
+	iGetCampaignRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "GetCampaignRequest"}
+	iGetCampaignResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "GetCampaignResponse"}
+	iGetCampaignTemplateRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "GetCampaignTemplateRequest"}
+	iGetCampaignTemplateResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "GetCampaignTemplateResponse"}
+	iListCampaignAssetsRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ListCampaignAssetsRequest"}
+	iListCampaignAssetsResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ListCampaignAssetsResponse"}
+	iListCampaignsRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ListCampaignsRequest"}
+	iListCampaignsResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ListCampaignsResponse"}
+	iListSocialConnectionsRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ListSocialConnectionsRequest"}
+	iListSocialConnectionsResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ListSocialConnectionsResponse"}
+	iListTagsForResourceRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ListTagsForResourceRequest"}
+	iListTagsForResourceResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "ListTagsForResourceResponse"}
+	iSearchCampaignTemplatesRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "SearchCampaignTemplatesRequest"}
+	iSearchCampaignTemplatesResponse                = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "SearchCampaignTemplatesResponse"}
+	iStartCampaignAssetActivationTaskRequest        = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "StartCampaignAssetActivationTaskRequest"}
+	iStartCampaignAssetActivationTaskResponse       = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "StartCampaignAssetActivationTaskResponse"}
+	iStartCampaignAssetExportTaskRequest            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "StartCampaignAssetExportTaskRequest"}
+	iStartCampaignAssetExportTaskResponse           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "StartCampaignAssetExportTaskResponse"}
+	iTagResourceRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TagResourceRequest"}
+	iTagResourceResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "TagResourceResponse"}
+	iUntagResourceRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "UntagResourceRequest"}
+	iUntagResourceResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "UntagResourceResponse"}
+	iUpdateCampaignAssetRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "UpdateCampaignAssetRequest"}
+	iUpdateCampaignAssetResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "UpdateCampaignAssetResponse"}
+	iUpdateCampaignRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "UpdateCampaignRequest"}
+	iUpdateCampaignResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.partnercentralmarketing", Name: "UpdateCampaignResponse"}
+	pUnit                                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
+	pString                                         = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
+	pInteger                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
+	pBoolean                                        = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
+	pLong                                           = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
+)
+
+var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}}
+
+var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message, &sAccessDeniedException_Reason}}
+var mAccessDeniedExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedExceptionReason_INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE}}
+var mActivationIssue = smithy.SchemaMembers{List: []*smithy.Schema{&sActivationIssue_Code, &sActivationIssue_FieldId, &sActivationIssue_CampaignSetting, &sActivationIssue_PartnerProfileField, &sActivationIssue_AffectedAssetIds, &sActivationIssue_Message}}
+var m_ActivationIssueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ActivationIssueList_member}}
+var m_AllowedTagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AllowedTagList_member}}
+var mAssetLanguage = smithy.SchemaMembers{List: []*smithy.Schema{&sAssetLanguage_EN, &sAssetLanguage_ES, &sAssetLanguage_ES_419, &sAssetLanguage_FR, &sAssetLanguage_DE, &sAssetLanguage_IT, &sAssetLanguage_PT_BR, &sAssetLanguage_ID, &sAssetLanguage_TR, &sAssetLanguage_JA, &sAssetLanguage_KO, &sAssetLanguage_ZH_HANS, &sAssetLanguage_ZH_HANT, &sAssetLanguage_AR}, Hash: &hAssetLanguage}
+var mAssetLinkFieldType = smithy.SchemaMembers{List: []*smithy.Schema{&sAssetLinkFieldType_Category, &sAssetLinkFieldType_LabelFieldId}}
+var mAttemptStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAttemptStatus_IN_PROGRESS, &sAttemptStatus_SUCCEEDED, &sAttemptStatus_FAILED}}
+var m_AwsServiceFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AwsServiceFilterList_member}}
+var m_AwsServicesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AwsServicesList_member}}
+var m_BatchCreateCampaignAssetEntries = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchCreateCampaignAssetEntries_member}}
+var mBatchCreateCampaignAssetEntry = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCreateCampaignAssetEntry_SourceAssetTemplateIdentifier}}
+var mBatchCreateCampaignAssetError = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCreateCampaignAssetError_SourceAssetTemplateId, &sBatchCreateCampaignAssetError_Code, &sBatchCreateCampaignAssetError_Message}}
+var m_BatchCreateCampaignAssetErrors = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchCreateCampaignAssetErrors_member}}
+var mBatchCreateCampaignAssetResult = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCreateCampaignAssetResult_SourceAssetTemplateId, &sBatchCreateCampaignAssetResult_Id, &sBatchCreateCampaignAssetResult_Layout}}
+var m_BatchCreateCampaignAssetResults = smithy.SchemaMembers{List: []*smithy.Schema{&s_BatchCreateCampaignAssetResults_member}}
+var mCampaign = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaign_CampaignId, &sCampaign_Arn, &sCampaign_Name, &sCampaign_State, &sCampaign_CampaignTemplateId, &sCampaign_Language, &sCampaign_PartnerProfile, &sCampaign_SenderEmail, &sCampaign_PrivacyPolicyUrl, &sCampaign_PartnerAddress, &sCampaign_PartnerBadge, &sCampaign_EmailTarget, &sCampaign_EmailTargetEngagementGroupIds, &sCampaign_SocialConnections, &sCampaign_EstimatedBudget, &sCampaign_TotalBudget, &sCampaign_TargetAudience, &sCampaign_StartOn, &sCampaign_EndOn, &sCampaign_CreatedAt, &sCampaign_UpdatedAt, &sCampaign_ActivationIssues}, Hash: &hCampaign}
+var mCampaignAsset = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAsset_Id, &sCampaignAsset_CampaignId, &sCampaignAsset_Category, &sCampaignAsset_Name, &sCampaignAsset_LinkLabel, &sCampaignAsset_State, &sCampaignAsset_LastActivationStatus, &sCampaignAsset_DeliveryStatus, &sCampaignAsset_DeliveryStatusReason, &sCampaignAsset_SourceAssetTemplateId, &sCampaignAsset_SocialPlatform, &sCampaignAsset_FileFormat, &sCampaignAsset_SendMode, &sCampaignAsset_ScheduledSendAt, &sCampaignAsset_FieldValues, &sCampaignAsset_LayoutPreviews, &sCampaignAsset_Layout, &sCampaignAsset_ActivationIssues, &sCampaignAsset_PublicUrl, &sCampaignAsset_CreatedAt, &sCampaignAsset_UpdatedAt}, Hash: &hCampaignAsset}
+var mCampaignAssetActivationOutcome = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetActivationOutcome_CampaignAssetId, &sCampaignAssetActivationOutcome_Status, &sCampaignAssetActivationOutcome_Reason, &sCampaignAssetActivationOutcome_Message}}
+var m_CampaignAssetActivationOutcomes = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignAssetActivationOutcomes_member}}
+var mCampaignAssetActivationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetActivationStatus_IN_PROGRESS, &sCampaignAssetActivationStatus_SUCCEEDED, &sCampaignAssetActivationStatus_FAILED}}
+var mCampaignAssetActivationTaskStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetActivationTaskStatus_IN_PROGRESS, &sCampaignAssetActivationTaskStatus_SUCCEEDED, &sCampaignAssetActivationTaskStatus_PARTIAL_FAILURE, &sCampaignAssetActivationTaskStatus_FAILED}}
+var mCampaignAssetCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetCategory_EMAIL, &sCampaignAssetCategory_LANDING_PAGE, &sCampaignAssetCategory_SOCIAL_POST, &sCampaignAssetCategory_BANNER_AD, &sCampaignAssetCategory_DOCUMENT}}
+var mCampaignAssetExportFailureCode = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetExportFailureCode_EXPORT_TIMEOUT, &sCampaignAssetExportFailureCode_EXPORT_TOO_LARGE, &sCampaignAssetExportFailureCode_PACKAGING_ERROR, &sCampaignAssetExportFailureCode_SOURCE_OBJECT_MISSING, &sCampaignAssetExportFailureCode_INTERNAL_ERROR}}
+var mCampaignAssetExportFailureReason = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetExportFailureReason_Code, &sCampaignAssetExportFailureReason_Message}}
+var mCampaignAssetExportTaskStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetExportTaskStatus_IN_PROGRESS, &sCampaignAssetExportTaskStatus_COMPLETED, &sCampaignAssetExportTaskStatus_FAILED}}
+var mCampaignAssetFieldValue = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetFieldValue_Field, &sCampaignAssetFieldValue_Value}}
+var m_CampaignAssetFieldValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignAssetFieldValueList_member}}
+var m_CampaignAssetIdentifiers = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignAssetIdentifiers_member}}
+var m_CampaignAssetIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignAssetIdList_member}}
+var mCampaignAssetImageSource = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetImageSource_CampaignIdentifier, &sCampaignAssetImageSource_CampaignAssetIdentifier, &sCampaignAssetImageSource_FieldId}}
+var mCampaignAssetLayout = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetLayout_Selected, &sCampaignAssetLayout_Options}}
+var mCampaignAssetLayoutOption = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetLayoutOption_Value, &sCampaignAssetLayoutOption_Label, &sCampaignAssetLayoutOption_FieldIds, &sCampaignAssetLayoutOption_LayoutPreviews}}
+var m_CampaignAssetLayoutOptionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignAssetLayoutOptionList_member}}
+var mCampaignAssetState = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetState_INACTIVE, &sCampaignAssetState_ACTIVE}}
+var mCampaignAssetStateReason = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetStateReason_ASSET_NOT_FOUND, &sCampaignAssetStateReason_ASSET_NOT_STARTABLE, &sCampaignAssetStateReason_ASSET_START_IN_PROGRESS, &sCampaignAssetStateReason_ASSET_ALREADY_ACTIVE, &sCampaignAssetStateReason_SEND_WINDOW_TOO_SOON, &sCampaignAssetStateReason_REQUIRED_FIELD_MISSING, &sCampaignAssetStateReason_RECIPIENT_LIST_MISSING, &sCampaignAssetStateReason_ENGAGEMENT_GROUPS_UNAVAILABLE, &sCampaignAssetStateReason_SENDER_EMAIL_MISSING, &sCampaignAssetStateReason_END_ON_MISSING, &sCampaignAssetStateReason_ASSET_CONTENT_MISSING, &sCampaignAssetStateReason_ASSET_NOT_ACTIVATABLE, &sCampaignAssetStateReason_TEMPLATE_CHANGED, &sCampaignAssetStateReason_PARTNER_IMAGE_REJECTED, &sCampaignAssetStateReason_PREREQUISITE_ASSET_NOT_ACTIVE, &sCampaignAssetStateReason_PARTNER_NOT_PROVISIONED, &sCampaignAssetStateReason_RECIPIENT_LIST_EMPTY, &sCampaignAssetStateReason_RECIPIENT_LIMIT_EXCEEDED, &sCampaignAssetStateReason_CONTACT_OPT_IN_REQUIRED, &sCampaignAssetStateReason_MAILING_CREDITS_EXHAUSTED, &sCampaignAssetStateReason_SENDER_EMAIL_INVALID, &sCampaignAssetStateReason_SOCIAL_CONNECTION_MISSING, &sCampaignAssetStateReason_SOCIAL_CONNECTION_EXPIRED, &sCampaignAssetStateReason_SOCIAL_CONNECTION_PAGE_REQUIRED, &sCampaignAssetStateReason_DELIVERY_FAILED, &sCampaignAssetStateReason_INTERNAL_ERROR, &sCampaignAssetStateReason_MAILING_CREDITS_INSUFFICIENT, &sCampaignAssetStateReason_PARTNER_PROFILE_FIELD_MISSING, &sCampaignAssetStateReason_PARTNER_PROFILE_FIELD_DOES_NOT_FIT, &sCampaignAssetStateReason_SOCIAL_CONNECTION_NOT_CHOSEN, &sCampaignAssetStateReason_PRIVACY_POLICY_URL_MISSING, &sCampaignAssetStateReason_PARTNER_ADDRESS_MISSING, &sCampaignAssetStateReason_SEND_MODE_MISSING, &sCampaignAssetStateReason_CONTENT_REJECTED, &sCampaignAssetStateReason_URL_NOT_ALLOWED, &sCampaignAssetStateReason_SENDER_NOT_APPROVED}, Hash: &hCampaignAssetStateReason}
+var mCampaignAssetSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetSummary_Id, &sCampaignAssetSummary_Category, &sCampaignAssetSummary_Name, &sCampaignAssetSummary_LinkLabel, &sCampaignAssetSummary_State, &sCampaignAssetSummary_LastActivationStatus, &sCampaignAssetSummary_DeliveryStatus, &sCampaignAssetSummary_DeliveryStatusReason, &sCampaignAssetSummary_SourceAssetTemplateId, &sCampaignAssetSummary_SocialPlatform, &sCampaignAssetSummary_StartedAt, &sCampaignAssetSummary_FileFormat, &sCampaignAssetSummary_SendMode, &sCampaignAssetSummary_ScheduledSendAt}, Hash: &hCampaignAssetSummary}
+var m_CampaignAssetSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignAssetSummaryList_member}}
+var mCampaignAssetTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetTemplate_Id, &sCampaignAssetTemplate_Type, &sCampaignAssetTemplate_Label, &sCampaignAssetTemplate_DisplayOrder, &sCampaignAssetTemplate_Fields, &sCampaignAssetTemplate_LayoutPreviews, &sCampaignAssetTemplate_PrerequisiteAssetTemplateIds, &sCampaignAssetTemplate_SocialPlatform}}
+var mCampaignAssetTemplateField = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetTemplateField_FieldId, &sCampaignAssetTemplateField_Label, &sCampaignAssetTemplateField_Description, &sCampaignAssetTemplateField_Section, &sCampaignAssetTemplateField_Page, &sCampaignAssetTemplateField_Required, &sCampaignAssetTemplateField_Type, &sCampaignAssetTemplateField_CampaignSetting, &sCampaignAssetTemplateField_PartnerProfileField}, Hash: &hCampaignAssetTemplateField}
+var m_CampaignAssetTemplateFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignAssetTemplateFieldList_member}}
+var m_CampaignAssetTemplateIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignAssetTemplateIdList_member}}
+var m_CampaignAssetTemplateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignAssetTemplateList_member}}
+var mCampaignAssetTemplateType = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignAssetTemplateType_EMAIL, &sCampaignAssetTemplateType_SOCIAL_POST, &sCampaignAssetTemplateType_LANDING_PAGE, &sCampaignAssetTemplateType_BANNER_AD, &sCampaignAssetTemplateType_DOCUMENT}}
+var m_CampaignIdentifierList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignIdentifierList_member}}
+var mCampaignSetting = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignSetting_SENDER_EMAIL, &sCampaignSetting_END_ON, &sCampaignSetting_EMAIL_TARGET, &sCampaignSetting_PRIVACY_POLICY_URL, &sCampaignSetting_PARTNER_ADDRESS, &sCampaignSetting_PARTNER_BADGE}}
+var m_CampaignSocialConnectionIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignSocialConnectionIds_member}}
+var m_CampaignSocialConnections = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignSocialConnections_key, &s_CampaignSocialConnections_value}}
+var mCampaignSort = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignSort_SortBy, &sCampaignSort_SortOrder}}
+var mCampaignSortName = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignSortName_NAME, &sCampaignSortName_STATE, &sCampaignSortName_START_ON, &sCampaignSortName_CREATED_AT}}
+var mCampaignState = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignState_DRAFT, &sCampaignState_ACTIVE, &sCampaignState_COMPLETED}}
+var m_CampaignStateList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignStateList_member}}
+var mCampaignSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignSummary_CampaignId, &sCampaignSummary_Arn, &sCampaignSummary_Name, &sCampaignSummary_State, &sCampaignSummary_Language, &sCampaignSummary_StartOn, &sCampaignSummary_EndOn, &sCampaignSummary_CreatedAt, &sCampaignSummary_UpdatedAt}, Hash: &hCampaignSummary}
+var m_CampaignSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignSummaryList_member}}
+var mCampaignTemplate = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignTemplate_Id, &sCampaignTemplate_Name, &sCampaignTemplate_Industry, &sCampaignTemplate_UseCase, &sCampaignTemplate_Description, &sCampaignTemplate_LanguageCode, &sCampaignTemplate_Collection, &sCampaignTemplate_AwsServices, &sCampaignTemplate_CustomerSegments, &sCampaignTemplate_Themes, &sCampaignTemplate_SetupDuration, &sCampaignTemplate_ThumbnailUrl, &sCampaignTemplate_EffectiveDateBegin, &sCampaignTemplate_AssetTemplates, &sCampaignTemplate_ReferenceMaterials, &sCampaignTemplate_CreatedAt, &sCampaignTemplate_UpdatedAt}, Hash: &hCampaignTemplate}
+var mCampaignTemplateCollection = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignTemplateCollection_GENERAL, &sCampaignTemplateCollection_BUILD_WITH_AI}}
+var m_CampaignTemplateCollectionFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignTemplateCollectionFilterList_member}}
+var mCampaignTemplateSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sCampaignTemplateSummary_Id, &sCampaignTemplateSummary_Name, &sCampaignTemplateSummary_Industry, &sCampaignTemplateSummary_UseCase, &sCampaignTemplateSummary_Description, &sCampaignTemplateSummary_LanguageCode, &sCampaignTemplateSummary_Collection, &sCampaignTemplateSummary_AwsServices, &sCampaignTemplateSummary_CustomerSegments, &sCampaignTemplateSummary_Themes, &sCampaignTemplateSummary_ThumbnailUrl}, Hash: &hCampaignTemplateSummary}
+var m_CampaignTemplateSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CampaignTemplateSummaryList_member}}
+var mCatalog = smithy.SchemaMembers{List: []*smithy.Schema{&sCatalog_AWS, &sCatalog_Sandbox}}
+var mCompanySize = smithy.SchemaMembers{List: []*smithy.Schema{&sCompanySize_STARTUP, &sCompanySize_SMALL_BUSINESS, &sCompanySize_MID_MARKET, &sCompanySize_ENTERPRISE, &sCompanySize_GLOBAL_ENTERPRISE}}
+var m_CompanySizeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CompanySizeList_member}}
+var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message, &sConflictException_ResourceId, &sConflictException_ResourceType, &sConflictException_Reason}}
+var m_CountryCodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CountryCodeList_member}}
+var mCustomerSegment = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomerSegment_ENTERPRISE, &sCustomerSegment_SMB, &sCustomerSegment_PUBLIC_SECTOR, &sCustomerSegment_ISV}}
+var m_CustomerSegmentFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomerSegmentFilterList_member}}
+var m_CustomerSegmentList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomerSegmentList_member}}
+var mDeliveryStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDeliveryStatus_PENDING, &sDeliveryStatus_DELIVERED, &sDeliveryStatus_FAILED}}
+var mEmailTargetDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sEmailTargetDetail_ScanStatus, &sEmailTargetDetail_AttachedAt, &sEmailTargetDetail_ValidCount, &sEmailTargetDetail_RejectedCount, &sEmailTargetDetail_DuplicateCount, &sEmailTargetDetail_FileName}}
+var m_EngagementGroupIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EngagementGroupIdList_member}}
+var mFieldType = smithy.SchemaMembers{List: []*smithy.Schema{&sFieldType_Text, &sFieldType_RichText, &sFieldType_Image, &sFieldType_AssetLink}}
+var mFieldValueInput = smithy.SchemaMembers{List: []*smithy.Schema{&sFieldValueInput_FieldId, &sFieldValueInput_Value}}
+var m_FieldValueInputList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FieldValueInputList_member}}
+var mFileFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sFileFormat_PDF, &sFileFormat_DOCX, &sFileFormat_PPTX, &sFileFormat_HTML, &sFileFormat_IMAGE}}
+var mFileRef = smithy.SchemaMembers{List: []*smithy.Schema{&sFileRef_S3Uri, &sFileRef_VersionId}}
+var mImageFieldType = smithy.SchemaMembers{List: []*smithy.Schema{&sImageFieldType_MaxSizeBytes, &sImageFieldType_AllowedFormats, &sImageFieldType_DefaultValue, &sImageFieldType_RecommendedWidthPixels, &sImageFieldType_RecommendedHeightPixels}}
+var mImageFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sImageFormat_PNG, &sImageFormat_JPEG}}
+var m_ImageFormatList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ImageFormatList_member}}
+var mIndustry = smithy.SchemaMembers{List: []*smithy.Schema{&sIndustry_FINANCIAL_SERVICES, &sIndustry_HEALTHCARE, &sIndustry_MANUFACTURING, &sIndustry_RETAIL, &sIndustry_MEDIA_ENTERTAINMENT, &sIndustry_ENERGY, &sIndustry_EDUCATION, &sIndustry_GOVERNMENT, &sIndustry_TELECOMMUNICATIONS, &sIndustry_AUTOMOTIVE, &sIndustry_INSURANCE, &sIndustry_OTHER}, Hash: &hIndustry}
+var m_IndustryFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IndustryFilterList_member}}
+var m_IndustryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IndustryList_member}}
+var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message, &sInternalServerException_RetryAfterSeconds}}
+var m_LanguageFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LanguageFilterList_member}}
+var mLayoutFormat = smithy.SchemaMembers{List: []*smithy.Schema{&sLayoutFormat_HTML, &sLayoutFormat_PDF, &sLayoutFormat_IMAGE}}
+var mLayoutPageType = smithy.SchemaMembers{List: []*smithy.Schema{&sLayoutPageType_FORM, &sLayoutPageType_CONFIRMATION}}
+var mLayoutPreview = smithy.SchemaMembers{List: []*smithy.Schema{&sLayoutPreview_Format, &sLayoutPreview_Url, &sLayoutPreview_PageType}}
+var m_LayoutPreviewList = smithy.SchemaMembers{List: []*smithy.Schema{&s_LayoutPreviewList_member}}
+var mMonetaryValue = smithy.SchemaMembers{List: []*smithy.Schema{&sMonetaryValue_Amount, &sMonetaryValue_CurrencyCode}}
+var mPartnerBadgeDetail = smithy.SchemaMembers{List: []*smithy.Schema{&sPartnerBadgeDetail_Url, &sPartnerBadgeDetail_AttachedAt}}
+var mPartnerProfileBranding = smithy.SchemaMembers{List: []*smithy.Schema{&sPartnerProfileBranding_DisplayName, &sPartnerProfileBranding_WebsiteUrl, &sPartnerProfileBranding_LogoUrl, &sPartnerProfileBranding_RefreshedAt}}
+var mPartnerProfileField = smithy.SchemaMembers{List: []*smithy.Schema{&sPartnerProfileField_DISPLAY_NAME, &sPartnerProfileField_WEBSITE_URL, &sPartnerProfileField_LOGO, &sPartnerProfileField_WEBSITE_DOMAIN, &sPartnerProfileField_COPYRIGHT_LINE, &sPartnerProfileField_PARTNER_DETAILS, &sPartnerProfileField_COPYRIGHT_AND_DETAILS, &sPartnerProfileField_COPYRIGHT_YEAR_LINE}}
+var mPlatform = smithy.SchemaMembers{List: []*smithy.Schema{&sPlatform_FACEBOOK, &sPlatform_LINKEDIN, &sPlatform_X}}
+var mReferenceMaterial = smithy.SchemaMembers{List: []*smithy.Schema{&sReferenceMaterial_Name, &sReferenceMaterial_Url}}
+var m_ReferenceMaterialList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ReferenceMaterialList_member}}
+var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message, &sResourceNotFoundException_ResourceId, &sResourceNotFoundException_ResourceType}}
+var mRichTextFieldType = smithy.SchemaMembers{List: []*smithy.Schema{&sRichTextFieldType_MaxLength, &sRichTextFieldType_AllowedTags, &sRichTextFieldType_Placeholder}}
+var mScanStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sScanStatus_PENDING, &sScanStatus_CLEAN, &sScanStatus_REJECTED}}
+var mSendMode = smithy.SchemaMembers{List: []*smithy.Schema{&sSendMode_ON_ACTIVATION, &sSendMode_SCHEDULED}}
+var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message, &sServiceQuotaExceededException_ResourceType, &sServiceQuotaExceededException_QuotaCode, &sServiceQuotaExceededException_ServiceCode}}
+var mSocialConnectionStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sSocialConnectionStatus_AUTHORIZED, &sSocialConnectionStatus_EXPIRED, &sSocialConnectionStatus_PAGE_REQUIRED}}
+var mSocialConnectionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSocialConnectionSummary_Id, &sSocialConnectionSummary_Platform, &sSocialConnectionSummary_Status, &sSocialConnectionSummary_PageName, &sSocialConnectionSummary_AccountName, &sSocialConnectionSummary_ConnectedAt, &sSocialConnectionSummary_ExpiresAt}}
+var m_SocialConnectionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SocialConnectionSummaryList_member}}
+var mSortOrder = smithy.SchemaMembers{List: []*smithy.Schema{&sSortOrder_ASCENDING, &sSortOrder_DESCENDING}}
+var mTag = smithy.SchemaMembers{List: []*smithy.Schema{&sTag_Key, &sTag_Value}}
+var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
+var m_TagList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagList_member}}
+var mTargetAudience = smithy.SchemaMembers{List: []*smithy.Schema{&sTargetAudience_Industries, &sTargetAudience_CompanySizes, &sTargetAudience_Countries}}
+var m_TemplateFieldIdList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TemplateFieldIdList_member}}
+var mTemplateFieldSection = smithy.SchemaMembers{List: []*smithy.Schema{&sTemplateFieldSection_HEADER, &sTemplateFieldSection_BODY, &sTemplateFieldSection_FOOTER}}
+var mTemplateFieldValue = smithy.SchemaMembers{List: []*smithy.Schema{&sTemplateFieldValue_Text, &sTemplateFieldValue_ImageReference, &sTemplateFieldValue_LinkedAssetId, &sTemplateFieldValue_CampaignAssetImage}}
+var mTextFieldType = smithy.SchemaMembers{List: []*smithy.Schema{&sTextFieldType_MinLength, &sTextFieldType_MaxLength, &sTextFieldType_Pattern, &sTextFieldType_Placeholder}}
+var mTheme = smithy.SchemaMembers{List: []*smithy.Schema{&sTheme_AI, &sTheme_MIGRATION_MODERNIZATION, &sTheme_SECURITY, &sTheme_DATA_ANALYTICS, &sTheme_AWS_TRAINING_CERTIFICATION, &sTheme_AWS_MARKETPLACE, &sTheme_CONNECT, &sTheme_EVENTS}}
+var m_ThemeFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ThemeFilterList_member}}
+var m_ThemeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ThemeList_member}}
+var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message, &sThrottlingException_RetryAfterSeconds}}
+var m_UseCaseFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UseCaseFilterList_member}}
+var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message, &sValidationException_Reason, &sValidationException_FieldList}}
+var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_Name, &sValidationExceptionField_FieldId, &sValidationExceptionField_Message, &sValidationExceptionField_Code}}
+var mValidationExceptionFieldCode = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionFieldCode_VALUE_TOO_SHORT, &sValidationExceptionFieldCode_VALUE_TOO_LONG, &sValidationExceptionFieldCode_PATTERN_MISMATCH, &sValidationExceptionFieldCode_DISALLOWED_HTML_TAG, &sValidationExceptionFieldCode_WRONG_VALUE_TYPE, &sValidationExceptionFieldCode_FILE_REFERENCE_INVALID, &sValidationExceptionFieldCode_FILE_REFERENCE_NOT_OWNED, &sValidationExceptionFieldCode_IMAGE_FORMAT_NOT_SUPPORTED, &sValidationExceptionFieldCode_IMAGE_FORMAT_NOT_ALLOWED, &sValidationExceptionFieldCode_IMAGE_TOO_LARGE, &sValidationExceptionFieldCode_FILE_TOO_LARGE, &sValidationExceptionFieldCode_SCAN_REJECTED, &sValidationExceptionFieldCode_UNKNOWN_FIELD, &sValidationExceptionFieldCode_IMAGE_ASPECT_RATIO_MISMATCH, &sValidationExceptionFieldCode_FIELD_SET_ON_CAMPAIGN, &sValidationExceptionFieldCode_EMAIL_COLUMN_MISSING, &sValidationExceptionFieldCode_RECIPIENT_LIST_TOO_LARGE, &sValidationExceptionFieldCode_RECIPIENT_LIST_EMPTY, &sValidationExceptionFieldCode_INVALID_VALUE, &sValidationExceptionFieldCode_NOT_SUPPORTED_FOR_CATEGORY, &sValidationExceptionFieldCode_RECIPIENT_LIST_NOT_UTF8, &sValidationExceptionFieldCode_FIELD_FROM_PARTNER_PROFILE, &sValidationExceptionFieldCode_COPY_SOURCE_INVALID, &sValidationExceptionFieldCode_SENDER_DOMAIN_NOT_ALLIANCE_LEAD, &sValidationExceptionFieldCode_SENDER_DOMAIN_DKIM_MISSING, &sValidationExceptionFieldCode_SENDER_DOMAIN_DMARC_MISSING, &sValidationExceptionFieldCode_PARTNER_BADGE_NOT_ELIGIBLE}, Hash: &hValidationExceptionFieldCode}
+var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
+var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_OTHER, &sValidationExceptionReason_CAMPAIGN_INCOMPLETE}}
+var mBatchCreateCampaignAssetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCreateCampaignAssetRequest_Catalog, &sBatchCreateCampaignAssetRequest_CampaignIdentifier, &sBatchCreateCampaignAssetRequest_Entries}}
+var mBatchCreateCampaignAssetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sBatchCreateCampaignAssetResponse_Errors, &sBatchCreateCampaignAssetResponse_Successful}}
+var mCreateCampaignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCampaignRequest_Catalog, &sCreateCampaignRequest_Name, &sCreateCampaignRequest_CampaignTemplateId, &sCreateCampaignRequest_SenderEmail, &sCreateCampaignRequest_PrivacyPolicyUrl, &sCreateCampaignRequest_PartnerAddress, &sCreateCampaignRequest_PartnerBadge, &sCreateCampaignRequest_EmailTarget, &sCreateCampaignRequest_EmailTargetEngagementGroupIds, &sCreateCampaignRequest_TargetAudience, &sCreateCampaignRequest_EstimatedBudget, &sCreateCampaignRequest_TotalBudget, &sCreateCampaignRequest_StartOn, &sCreateCampaignRequest_EndOn, &sCreateCampaignRequest_ClientToken, &sCreateCampaignRequest_Tags}, Hash: &hCreateCampaignRequest}
+var mCreateCampaignResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateCampaignResponse_Id, &sCreateCampaignResponse_Arn}}
+var mCreateSocialConnectionAuthorizationUrlRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSocialConnectionAuthorizationUrlRequest_Catalog, &sCreateSocialConnectionAuthorizationUrlRequest_Platform}}
+var mCreateSocialConnectionAuthorizationUrlResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSocialConnectionAuthorizationUrlResponse_Platform, &sCreateSocialConnectionAuthorizationUrlResponse_AuthorizationUrl}}
+var mDeactivateCampaignAssetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeactivateCampaignAssetRequest_Catalog, &sDeactivateCampaignAssetRequest_CampaignIdentifier, &sDeactivateCampaignAssetRequest_CampaignAssetIdentifier}}
+var mDeactivateCampaignAssetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeactivateCampaignAssetResponse_Id, &sDeactivateCampaignAssetResponse_State, &sDeactivateCampaignAssetResponse_LastActivationStatus, &sDeactivateCampaignAssetResponse_StateReason}}
+var mDeleteCampaignAssetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCampaignAssetRequest_Catalog, &sDeleteCampaignAssetRequest_CampaignIdentifier, &sDeleteCampaignAssetRequest_CampaignAssetIdentifier}}
+var mDeleteCampaignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteCampaignRequest_Catalog, &sDeleteCampaignRequest_CampaignIdentifier}}
+var mDeleteSocialConnectionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteSocialConnectionRequest_Catalog, &sDeleteSocialConnectionRequest_Identifier, &sDeleteSocialConnectionRequest_ClientToken}}
+var mGetCampaignAssetActivationTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCampaignAssetActivationTaskRequest_Catalog, &sGetCampaignAssetActivationTaskRequest_CampaignIdentifier}}
+var mGetCampaignAssetActivationTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCampaignAssetActivationTaskResponse_CampaignId, &sGetCampaignAssetActivationTaskResponse_TaskId, &sGetCampaignAssetActivationTaskResponse_TaskStatus, &sGetCampaignAssetActivationTaskResponse_StartedAt, &sGetCampaignAssetActivationTaskResponse_EndedAt, &sGetCampaignAssetActivationTaskResponse_Assets}}
+var mGetCampaignAssetExportTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCampaignAssetExportTaskRequest_Catalog, &sGetCampaignAssetExportTaskRequest_CampaignIdentifier, &sGetCampaignAssetExportTaskRequest_CampaignAssetExportTaskIdentifier}}
+var mGetCampaignAssetExportTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCampaignAssetExportTaskResponse_Id, &sGetCampaignAssetExportTaskResponse_Status, &sGetCampaignAssetExportTaskResponse_CreatedAt, &sGetCampaignAssetExportTaskResponse_DownloadUrl, &sGetCampaignAssetExportTaskResponse_ExpiresAt, &sGetCampaignAssetExportTaskResponse_FailureReason}}
+var mGetCampaignAssetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCampaignAssetRequest_Catalog, &sGetCampaignAssetRequest_CampaignIdentifier, &sGetCampaignAssetRequest_CampaignAssetIdentifier}}
+var mGetCampaignAssetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCampaignAssetResponse_Asset}}
+var mGetCampaignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCampaignRequest_Catalog, &sGetCampaignRequest_CampaignIdentifier}}
+var mGetCampaignResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCampaignResponse_Campaign}}
+var mGetCampaignTemplateRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCampaignTemplateRequest_Catalog, &sGetCampaignTemplateRequest_Identifier}}
+var mGetCampaignTemplateResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetCampaignTemplateResponse_CampaignTemplate}}
+var mListCampaignAssetsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCampaignAssetsRequest_Catalog, &sListCampaignAssetsRequest_CampaignIdentifier, &sListCampaignAssetsRequest_MaxResults, &sListCampaignAssetsRequest_NextToken}}
+var mListCampaignAssetsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCampaignAssetsResponse_Items, &sListCampaignAssetsResponse_NextToken}}
+var mListCampaignsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListCampaignsRequest_Catalog, &sListCampaignsRequest_CampaignIdentifiers, &sListCampaignsRequest_Name, &sListCampaignsRequest_States, &sListCampaignsRequest_Sort, &sListCampaignsRequest_MaxResults, &sListCampaignsRequest_NextToken}}
+var mListCampaignsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListCampaignsResponse_Items, &sListCampaignsResponse_NextToken}}
+var mListSocialConnectionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSocialConnectionsRequest_Catalog, &sListSocialConnectionsRequest_Platform, &sListSocialConnectionsRequest_MaxResults, &sListSocialConnectionsRequest_NextToken}}
+var mListSocialConnectionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSocialConnectionsResponse_Items, &sListSocialConnectionsResponse_NextToken}}
+var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_ResourceArn}}
+var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_ResourceArn, &sListTagsForResourceResponse_Tags}}
+var mSearchCampaignTemplatesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchCampaignTemplatesRequest_Catalog, &sSearchCampaignTemplatesRequest_SearchText, &sSearchCampaignTemplatesRequest_Industry, &sSearchCampaignTemplatesRequest_UseCase, &sSearchCampaignTemplatesRequest_Language, &sSearchCampaignTemplatesRequest_AwsServices, &sSearchCampaignTemplatesRequest_CustomerSegments, &sSearchCampaignTemplatesRequest_Themes, &sSearchCampaignTemplatesRequest_Collection, &sSearchCampaignTemplatesRequest_MaxResults, &sSearchCampaignTemplatesRequest_NextToken}, Hash: &hSearchCampaignTemplatesRequest}
+var mSearchCampaignTemplatesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sSearchCampaignTemplatesResponse_TotalResults, &sSearchCampaignTemplatesResponse_CampaignTemplates, &sSearchCampaignTemplatesResponse_NextToken}}
+var mStartCampaignAssetActivationTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCampaignAssetActivationTaskRequest_Catalog, &sStartCampaignAssetActivationTaskRequest_CampaignIdentifier, &sStartCampaignAssetActivationTaskRequest_CampaignAssetIdentifiers, &sStartCampaignAssetActivationTaskRequest_ClientToken}}
+var mStartCampaignAssetActivationTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCampaignAssetActivationTaskResponse_CampaignId, &sStartCampaignAssetActivationTaskResponse_TaskId, &sStartCampaignAssetActivationTaskResponse_TaskStatus, &sStartCampaignAssetActivationTaskResponse_StartedAt, &sStartCampaignAssetActivationTaskResponse_EndedAt, &sStartCampaignAssetActivationTaskResponse_Assets}}
+var mStartCampaignAssetExportTaskRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCampaignAssetExportTaskRequest_Catalog, &sStartCampaignAssetExportTaskRequest_CampaignIdentifier, &sStartCampaignAssetExportTaskRequest_ClientToken}}
+var mStartCampaignAssetExportTaskResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sStartCampaignAssetExportTaskResponse_Id, &sStartCampaignAssetExportTaskResponse_Status}}
+var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_ResourceArn, &sTagResourceRequest_Tags}}
+var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_ResourceArn, &sUntagResourceRequest_TagKeys}}
+var mUpdateCampaignAssetRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCampaignAssetRequest_Catalog, &sUpdateCampaignAssetRequest_CampaignIdentifier, &sUpdateCampaignAssetRequest_CampaignAssetIdentifier, &sUpdateCampaignAssetRequest_FieldValues, &sUpdateCampaignAssetRequest_Layout, &sUpdateCampaignAssetRequest_SendMode, &sUpdateCampaignAssetRequest_ScheduledSendAt, &sUpdateCampaignAssetRequest_ClientToken}}
+var mUpdateCampaignAssetResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCampaignAssetResponse_Id, &sUpdateCampaignAssetResponse_State, &sUpdateCampaignAssetResponse_ActivationIssues}}
+var mUpdateCampaignRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCampaignRequest_Catalog, &sUpdateCampaignRequest_CampaignIdentifier, &sUpdateCampaignRequest_Name, &sUpdateCampaignRequest_SenderEmail, &sUpdateCampaignRequest_PrivacyPolicyUrl, &sUpdateCampaignRequest_PartnerAddress, &sUpdateCampaignRequest_PartnerBadge, &sUpdateCampaignRequest_EmailTarget, &sUpdateCampaignRequest_EmailTargetEngagementGroupIds, &sUpdateCampaignRequest_SocialConnections, &sUpdateCampaignRequest_EstimatedBudget, &sUpdateCampaignRequest_TotalBudget, &sUpdateCampaignRequest_TargetAudience, &sUpdateCampaignRequest_ClientToken, &sUpdateCampaignRequest_StartOn, &sUpdateCampaignRequest_EndOn}, Hash: &hUpdateCampaignRequest}
+var mUpdateCampaignResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateCampaignResponse_Id}}
+
+var hAssetLanguage = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	13, 2, 14, 6, 0, 7, 8, 0, 0, 10, 0, 0, 0, 0, 0, 9, 5, 4, 0, 0, 0, 0, 0, 12,
+	3, 0, 0, 11, 0, 0, 1, 0,
+}}
+var hCampaign = smithy.MemberHash{Seed: 122, Slots: []uint16{
+	0, 0, 7, 3, 0, 0, 0, 0, 21, 20, 0, 19, 10, 0, 0, 6, 11, 0, 13, 18, 12, 2, 0, 0,
+	0, 0, 14, 0, 0, 0, 0, 0, 4, 0, 0, 0, 9, 15, 0, 0, 8, 0, 22, 16, 0, 1, 0, 17,
+	0, 0, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hCampaignAsset = smithy.MemberHash{Seed: 60, Slots: []uint16{
+	0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 20, 0, 9, 0, 18, 11, 0, 0, 0,
+	1, 4, 0, 0, 16, 0, 0, 0, 0, 0, 0, 0, 6, 0, 13, 0, 0, 12, 0, 21, 17, 0, 10, 5,
+	14, 15, 19, 0, 0, 0, 7, 8, 2, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hCampaignAssetStateReason = smithy.MemberHash{Seed: 372, Slots: []uint16{
+	0, 0, 0, 0, 24, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 0, 0, 5, 0, 0, 0, 14, 21, 0,
+	0, 0, 28, 23, 0, 0, 0, 10, 0, 11, 0, 0, 0, 0, 0, 0, 7, 0, 0, 0, 0, 31, 0, 34,
+	4, 0, 0, 0, 0, 1, 0, 27, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 15, 2,
+	0, 0, 0, 0, 0, 0, 29, 32, 0, 0, 0, 30, 0, 0, 8, 17, 0, 0, 0, 0, 0, 0, 12, 0,
+	0, 0, 0, 25, 0, 0, 0, 0, 0, 0, 9, 0, 19, 3, 18, 0, 22, 0, 0, 0, 35, 0, 0, 26,
+	13, 0, 0, 0, 36, 33, 16, 0,
+}}
+var hCampaignAssetSummary = smithy.MemberHash{Seed: 63, Slots: []uint16{
+	0, 5, 9, 11, 2, 0, 0, 0, 0, 0, 0, 7, 0, 0, 1, 0, 13, 0, 0, 12, 0, 0, 0, 10,
+	4, 8, 3, 14, 0, 6, 0, 0,
+}}
+var hCampaignAssetTemplateField = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 3, 0, 4, 0, 0, 7, 0, 0, 9, 0, 1, 0, 0, 0, 0, 0, 6, 0,
+	8, 0, 2, 5, 0, 0, 0, 0,
+}}
+var hCampaignSummary = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	0, 0, 0, 0, 3, 6, 0, 0, 7, 0, 5, 0, 0, 0, 0, 0, 1, 0, 4, 2, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 9, 0, 8,
+}}
+var hCampaignTemplate = smithy.MemberHash{Seed: 25, Slots: []uint16{
+	13, 0, 0, 0, 0, 0, 0, 0, 5, 10, 2, 0, 3, 1, 15, 6, 0, 0, 0, 0, 0, 0, 12, 0,
+	0, 4, 0, 7, 0, 0, 0, 17, 0, 0, 0, 8, 0, 0, 9, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 11, 14, 0, 0, 0, 16, 0, 0, 0, 0, 0,
+}}
+var hCampaignTemplateSummary = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	6, 0, 4, 2, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 1, 0, 10, 0, 0, 9, 5, 0, 7, 0,
+	0, 0, 0, 11, 0, 8, 0, 0,
+}}
+var hIndustry = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	2, 1, 8, 0, 0, 5, 3, 0, 0, 11, 10, 12, 0, 9, 7, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 4, 6, 0,
+}}
+var hValidationExceptionFieldCode = smithy.MemberHash{Seed: 677, Slots: []uint16{
+	0, 23, 10, 0, 11, 4, 2, 0, 21, 0, 24, 15, 9, 0, 20, 0, 0, 3, 0, 0, 0, 0, 6, 0,
+	0, 18, 5, 0, 0, 8, 0, 0, 0, 22, 0, 0, 7, 0, 0, 0, 0, 13, 0, 12, 0, 17, 0, 0,
+	26, 0, 0, 16, 0, 0, 0, 0, 1, 27, 0, 0, 25, 14, 19, 0,
+}}
+var hCreateCampaignRequest = smithy.MemberHash{Seed: 775, Slots: []uint16{
+	8, 11, 16, 9, 0, 0, 0, 2, 0, 0, 7, 5, 0, 3, 0, 6, 0, 1, 0, 4, 0, 0, 12, 15,
+	10, 0, 0, 0, 14, 0, 0, 13,
+}}
+var hSearchCampaignTemplatesRequest = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	0, 0, 0, 0, 2, 11, 7, 0, 6, 1, 0, 0, 0, 4, 8, 9, 0, 0, 0, 0, 0, 0, 0, 0,
+	3, 10, 0, 0, 0, 0, 0, 5,
+}}
+var hUpdateCampaignRequest = smithy.MemberHash{Seed: 103, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 0, 11, 13, 8, 0, 3, 1, 0, 6, 10, 0, 12, 15, 4, 14, 0, 2, 16,
+	0, 5, 0, 0, 0, 0, 9, 7,
+}}
+
+var sBatchCreateCampaignAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateCampaignAsset, Type: smithy.ShapeTypeOperation, Ext: &eBatchCreateCampaignAsset})
+var sCreateCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCampaign, Type: smithy.ShapeTypeOperation, Ext: &eCreateCampaign})
+var sCreateSocialConnectionAuthorizationUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSocialConnectionAuthorizationUrl, Type: smithy.ShapeTypeOperation, Ext: &eCreateSocialConnectionAuthorizationUrl})
+var sDeactivateCampaignAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeactivateCampaignAsset, Type: smithy.ShapeTypeOperation, Ext: &eDeactivateCampaignAsset})
+var sDeleteCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCampaign, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCampaign})
+var sDeleteCampaignAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCampaignAsset, Type: smithy.ShapeTypeOperation, Ext: &eDeleteCampaignAsset})
+var sDeleteSocialConnection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSocialConnection, Type: smithy.ShapeTypeOperation, Ext: &eDeleteSocialConnection})
+var sGetCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaign, Type: smithy.ShapeTypeOperation, Ext: &eGetCampaign})
+var sGetCampaignAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignAsset, Type: smithy.ShapeTypeOperation, Ext: &eGetCampaignAsset})
+var sGetCampaignAssetActivationTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignAssetActivationTask, Type: smithy.ShapeTypeOperation, Ext: &eGetCampaignAssetActivationTask})
+var sGetCampaignAssetExportTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignAssetExportTask, Type: smithy.ShapeTypeOperation, Ext: &eGetCampaignAssetExportTask})
+var sGetCampaignTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignTemplate, Type: smithy.ShapeTypeOperation, Ext: &eGetCampaignTemplate})
+var sListCampaignAssets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCampaignAssets, Type: smithy.ShapeTypeOperation, Ext: &eListCampaignAssets})
+var sListCampaigns = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCampaigns, Type: smithy.ShapeTypeOperation, Ext: &eListCampaigns})
+var sListSocialConnections = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSocialConnections, Type: smithy.ShapeTypeOperation, Ext: &eListSocialConnections})
+var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
+var sSearchCampaignTemplates = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchCampaignTemplates, Type: smithy.ShapeTypeOperation, Ext: &eSearchCampaignTemplates})
+var sStartCampaignAssetActivationTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCampaignAssetActivationTask, Type: smithy.ShapeTypeOperation, Ext: &eStartCampaignAssetActivationTask})
+var sStartCampaignAssetExportTask = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCampaignAssetExportTask, Type: smithy.ShapeTypeOperation, Ext: &eStartCampaignAssetExportTask})
+var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
+var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
+var sUpdateCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCampaign, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCampaign})
+var sUpdateCampaignAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCampaignAsset, Type: smithy.ShapeTypeOperation, Ext: &eUpdateCampaignAsset})
+var s_AWSPartnerDemandGenerator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSPartnerDemandGenerator, Type: smithy.ShapeTypeService, Ext: &e_AWSPartnerDemandGenerator})
+var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t0, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
+var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
+var sAccessDeniedException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iAccessDeniedExceptionReason, Members: &mAccessDeniedExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedException_Reason})
+var sAccessDeniedExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedExceptionReason, Members: &mAccessDeniedExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eAccessDeniedExceptionReason})
+var sAccessDeniedExceptionReason_INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedExceptionReason_INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE})
+var sActivationIssue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iActivationIssue, Members: &mActivationIssue, Type: smithy.ShapeTypeStructure, Ext: &eActivationIssue})
+var sActivationIssue_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iCampaignAssetStateReason, Members: &mCampaignAssetStateReason, Type: smithy.ShapeTypeEnum, Ext: &eActivationIssue_Code})
+var sActivationIssue_FieldId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldId", ID: &i_TemplateFieldId, Type: smithy.ShapeTypeString, Ext: &eActivationIssue_FieldId})
+var sActivationIssue_CampaignSetting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignSetting", ID: &iCampaignSetting, Members: &mCampaignSetting, Type: smithy.ShapeTypeEnum, Ext: &eActivationIssue_CampaignSetting})
+var sActivationIssue_PartnerProfileField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartnerProfileField", ID: &iPartnerProfileField, Members: &mPartnerProfileField, Type: smithy.ShapeTypeEnum, Ext: &eActivationIssue_PartnerProfileField})
+var sActivationIssue_AffectedAssetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AffectedAssetIds", ID: &i_CampaignAssetIdList, Members: &m_CampaignAssetIdList, Type: smithy.ShapeTypeList, Ext: &eActivationIssue_AffectedAssetIds})
+var sActivationIssue_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eActivationIssue_Message})
+var s_ActivationIssueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActivationIssueList, Members: &m_ActivationIssueList, Type: smithy.ShapeTypeList, Ext: &e_ActivationIssueList})
+var s_ActivationIssueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iActivationIssue, Members: &mActivationIssue, Type: smithy.ShapeTypeStructure, Ext: &e_ActivationIssueList_member})
+var s_AllowedTagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AllowedTagList, Members: &m_AllowedTagList, Type: smithy.ShapeTypeList, Ext: &e_AllowedTagList})
+var s_AllowedTagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_HtmlTagName, Type: smithy.ShapeTypeString, Ext: &e_AllowedTagList_member})
+var s_Amount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Amount, Type: smithy.ShapeTypeString, Ext: &e_Amount})
+var s_AssetBodyContent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssetBodyContent, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_AssetBodyContent})
+var sAssetLanguage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssetLanguage, Members: &mAssetLanguage, Type: smithy.ShapeTypeEnum, Ext: &eAssetLanguage})
+var sAssetLanguage_EN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssetLanguage_EN})
+var sAssetLanguage_ES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssetLanguage_ES})
+var sAssetLanguage_ES_419 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ES_419", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssetLanguage_ES_419})
+var sAssetLanguage_FR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssetLanguage_FR})
+var sAssetLanguage_DE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssetLanguage_DE})
+var sAssetLanguage_IT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssetLanguage_IT})
+var sAssetLanguage_PT_BR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PT_BR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssetLanguage_PT_BR})
+var sAssetLanguage_ID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssetLanguage_ID})
+var sAssetLanguage_TR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssetLanguage_TR})
+var sAssetLanguage_JA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssetLanguage_JA})
+var sAssetLanguage_KO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "KO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssetLanguage_KO})
+var sAssetLanguage_ZH_HANS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH_HANS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssetLanguage_ZH_HANS})
+var sAssetLanguage_ZH_HANT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ZH_HANT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssetLanguage_ZH_HANT})
+var sAssetLanguage_AR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAssetLanguage_AR})
+var sAssetLinkFieldType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssetLinkFieldType, Members: &mAssetLinkFieldType, Type: smithy.ShapeTypeStructure, Ext: &eAssetLinkFieldType})
+var sAssetLinkFieldType_Category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Category", ID: &iCampaignAssetCategory, Members: &mCampaignAssetCategory, Type: smithy.ShapeTypeEnum, Ext: &eAssetLinkFieldType_Category})
+var sAssetLinkFieldType_LabelFieldId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LabelFieldId", ID: &i_TemplateFieldId, Type: smithy.ShapeTypeString, Ext: &eAssetLinkFieldType_LabelFieldId})
+var s_AssetName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssetName, Type: smithy.ShapeTypeString, Ext: &e_AssetName})
+var sAttemptStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAttemptStatus, Members: &mAttemptStatus, Type: smithy.ShapeTypeEnum, Ext: &eAttemptStatus})
+var sAttemptStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttemptStatus_IN_PROGRESS})
+var sAttemptStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttemptStatus_SUCCEEDED})
+var sAttemptStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAttemptStatus_FAILED})
+var s_AuthorizationUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AuthorizationUrl, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_AuthorizationUrl})
+var s_AwsServiceFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsServiceFilterList, Members: &m_AwsServiceFilterList, Type: smithy.ShapeTypeList, Ext: &e_AwsServiceFilterList})
+var s_AwsServiceFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_AwsServiceFilterList_member})
+var s_AwsServicesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsServicesList, Members: &m_AwsServicesList, Type: smithy.ShapeTypeList, Ext: &e_AwsServicesList})
+var s_AwsServicesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_AwsServicesList_member})
+var s_BatchCreateCampaignAssetEntries = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchCreateCampaignAssetEntries, Members: &m_BatchCreateCampaignAssetEntries, Type: smithy.ShapeTypeList, Ext: &e_BatchCreateCampaignAssetEntries})
+var s_BatchCreateCampaignAssetEntries_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchCreateCampaignAssetEntry, Members: &mBatchCreateCampaignAssetEntry, Type: smithy.ShapeTypeStructure, Ext: &e_BatchCreateCampaignAssetEntries_member})
+var sBatchCreateCampaignAssetEntry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateCampaignAssetEntry, Members: &mBatchCreateCampaignAssetEntry, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateCampaignAssetEntry})
+var sBatchCreateCampaignAssetEntry_SourceAssetTemplateIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceAssetTemplateIdentifier", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eBatchCreateCampaignAssetEntry_SourceAssetTemplateIdentifier})
+var sBatchCreateCampaignAssetError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateCampaignAssetError, Members: &mBatchCreateCampaignAssetError, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateCampaignAssetError})
+var sBatchCreateCampaignAssetError_SourceAssetTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceAssetTemplateId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eBatchCreateCampaignAssetError_SourceAssetTemplateId})
+var sBatchCreateCampaignAssetError_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBatchCreateCampaignAssetError_Code})
+var sBatchCreateCampaignAssetError_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eBatchCreateCampaignAssetError_Message})
+var s_BatchCreateCampaignAssetErrors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchCreateCampaignAssetErrors, Members: &m_BatchCreateCampaignAssetErrors, Type: smithy.ShapeTypeList, Ext: &e_BatchCreateCampaignAssetErrors})
+var s_BatchCreateCampaignAssetErrors_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchCreateCampaignAssetError, Members: &mBatchCreateCampaignAssetError, Type: smithy.ShapeTypeStructure, Ext: &e_BatchCreateCampaignAssetErrors_member})
+var sBatchCreateCampaignAssetResult = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateCampaignAssetResult, Members: &mBatchCreateCampaignAssetResult, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateCampaignAssetResult})
+var sBatchCreateCampaignAssetResult_SourceAssetTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceAssetTemplateId", ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &eBatchCreateCampaignAssetResult_SourceAssetTemplateId})
+var sBatchCreateCampaignAssetResult_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CampaignAssetId, Type: smithy.ShapeTypeString, Ext: &eBatchCreateCampaignAssetResult_Id})
+var sBatchCreateCampaignAssetResult_Layout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Layout", ID: &iCampaignAssetLayout, Members: &mCampaignAssetLayout, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateCampaignAssetResult_Layout})
+var s_BatchCreateCampaignAssetResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BatchCreateCampaignAssetResults, Members: &m_BatchCreateCampaignAssetResults, Type: smithy.ShapeTypeList, Ext: &e_BatchCreateCampaignAssetResults})
+var s_BatchCreateCampaignAssetResults_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBatchCreateCampaignAssetResult, Members: &mBatchCreateCampaignAssetResult, Type: smithy.ShapeTypeStructure, Ext: &e_BatchCreateCampaignAssetResults_member})
+var sCampaign = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaign, Members: &mCampaign, Type: smithy.ShapeTypeStructure, Ext: &eCampaign})
+var sCampaign_CampaignId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignId", ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &eCampaign_CampaignId})
+var sCampaign_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eCampaign_Arn})
+var sCampaign_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CampaignName, Type: smithy.ShapeTypeString, Ext: &eCampaign_Name})
+var sCampaign_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iCampaignState, Members: &mCampaignState, Type: smithy.ShapeTypeEnum, Ext: &eCampaign_State})
+var sCampaign_CampaignTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignTemplateId", ID: &i_CampaignTemplateId, Type: smithy.ShapeTypeString, Ext: &eCampaign_CampaignTemplateId})
+var sCampaign_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &iAssetLanguage, Members: &mAssetLanguage, Type: smithy.ShapeTypeEnum, Ext: &eCampaign_Language})
+var sCampaign_PartnerProfile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartnerProfile", ID: &iPartnerProfileBranding, Members: &mPartnerProfileBranding, Type: smithy.ShapeTypeStructure, Ext: &eCampaign_PartnerProfile})
+var sCampaign_SenderEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SenderEmail", ID: &i_SenderEmail, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCampaign_SenderEmail})
+var sCampaign_PrivacyPolicyUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivacyPolicyUrl", ID: &i_PrivacyPolicyUrl, Type: smithy.ShapeTypeString, Ext: &eCampaign_PrivacyPolicyUrl})
+var sCampaign_PartnerAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartnerAddress", ID: &i_PartnerAddress, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCampaign_PartnerAddress})
+var sCampaign_PartnerBadge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartnerBadge", ID: &iPartnerBadgeDetail, Members: &mPartnerBadgeDetail, Type: smithy.ShapeTypeStructure, Ext: &eCampaign_PartnerBadge})
+var sCampaign_EmailTarget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailTarget", ID: &iEmailTargetDetail, Members: &mEmailTargetDetail, Type: smithy.ShapeTypeStructure, Ext: &eCampaign_EmailTarget})
+var sCampaign_EmailTargetEngagementGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailTargetEngagementGroupIds", ID: &i_EngagementGroupIdList, Members: &m_EngagementGroupIdList, Type: smithy.ShapeTypeList, Ext: &eCampaign_EmailTargetEngagementGroupIds})
+var sCampaign_SocialConnections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SocialConnections", ID: &i_CampaignSocialConnections, Members: &m_CampaignSocialConnections, Type: smithy.ShapeTypeMap, Ext: &eCampaign_SocialConnections})
+var sCampaign_EstimatedBudget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EstimatedBudget", ID: &iMonetaryValue, Members: &mMonetaryValue, Type: smithy.ShapeTypeStructure, Ext: &eCampaign_EstimatedBudget})
+var sCampaign_TotalBudget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalBudget", ID: &iMonetaryValue, Members: &mMonetaryValue, Type: smithy.ShapeTypeStructure, Ext: &eCampaign_TotalBudget})
+var sCampaign_TargetAudience = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetAudience", ID: &iTargetAudience, Members: &mTargetAudience, Type: smithy.ShapeTypeStructure, Ext: &eCampaign_TargetAudience})
+var sCampaign_StartOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartOn", ID: &i_UtcDate, Type: smithy.ShapeTypeString, Ext: &eCampaign_StartOn})
+var sCampaign_EndOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndOn", ID: &i_UtcDate, Type: smithy.ShapeTypeString, Ext: &eCampaign_EndOn})
+var sCampaign_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaign_CreatedAt})
+var sCampaign_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaign_UpdatedAt})
+var sCampaign_ActivationIssues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationIssues", ID: &i_ActivationIssueList, Members: &m_ActivationIssueList, Type: smithy.ShapeTypeList, Ext: &eCampaign_ActivationIssues})
+var sCampaignAsset = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAsset, Members: &mCampaignAsset, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAsset})
+var sCampaignAsset_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CampaignAssetId, Type: smithy.ShapeTypeString, Ext: &eCampaignAsset_Id})
+var sCampaignAsset_CampaignId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignId", ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &eCampaignAsset_CampaignId})
+var sCampaignAsset_Category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Category", ID: &iCampaignAssetCategory, Members: &mCampaignAssetCategory, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAsset_Category})
+var sCampaignAsset_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AssetName, Type: smithy.ShapeTypeString, Ext: &eCampaignAsset_Name})
+var sCampaignAsset_LinkLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkLabel", ID: &i_LinkLabel, Type: smithy.ShapeTypeString, Ext: &eCampaignAsset_LinkLabel})
+var sCampaignAsset_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iCampaignAssetState, Members: &mCampaignAssetState, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAsset_State})
+var sCampaignAsset_LastActivationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastActivationStatus", ID: &iAttemptStatus, Members: &mAttemptStatus, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAsset_LastActivationStatus})
+var sCampaignAsset_DeliveryStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStatus", ID: &iDeliveryStatus, Members: &mDeliveryStatus, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAsset_DeliveryStatus})
+var sCampaignAsset_DeliveryStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStatusReason", ID: &iCampaignAssetStateReason, Members: &mCampaignAssetStateReason, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAsset_DeliveryStatusReason})
+var sCampaignAsset_SourceAssetTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceAssetTemplateId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCampaignAsset_SourceAssetTemplateId})
+var sCampaignAsset_SocialPlatform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SocialPlatform", ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAsset_SocialPlatform})
+var sCampaignAsset_FileFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileFormat", ID: &iFileFormat, Members: &mFileFormat, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAsset_FileFormat})
+var sCampaignAsset_SendMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendMode", ID: &iSendMode, Members: &mSendMode, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAsset_SendMode})
+var sCampaignAsset_ScheduledSendAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduledSendAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaignAsset_ScheduledSendAt})
+var sCampaignAsset_FieldValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldValues", ID: &i_CampaignAssetFieldValueList, Members: &m_CampaignAssetFieldValueList, Type: smithy.ShapeTypeList, Ext: &eCampaignAsset_FieldValues})
+var sCampaignAsset_LayoutPreviews = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LayoutPreviews", ID: &i_LayoutPreviewList, Members: &m_LayoutPreviewList, Type: smithy.ShapeTypeList, Ext: &eCampaignAsset_LayoutPreviews})
+var sCampaignAsset_Layout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Layout", ID: &iCampaignAssetLayout, Members: &mCampaignAssetLayout, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAsset_Layout})
+var sCampaignAsset_ActivationIssues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationIssues", ID: &i_ActivationIssueList, Members: &m_ActivationIssueList, Type: smithy.ShapeTypeList, Ext: &eCampaignAsset_ActivationIssues})
+var sCampaignAsset_PublicUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PublicUrl", ID: &i_PublicUrl, Type: smithy.ShapeTypeString, Ext: &eCampaignAsset_PublicUrl})
+var sCampaignAsset_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaignAsset_CreatedAt})
+var sCampaignAsset_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaignAsset_UpdatedAt})
+var sCampaignAssetActivationOutcome = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetActivationOutcome, Members: &mCampaignAssetActivationOutcome, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetActivationOutcome})
+var sCampaignAssetActivationOutcome_CampaignAssetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignAssetId", ID: &i_CampaignAssetId, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetActivationOutcome_CampaignAssetId})
+var sCampaignAssetActivationOutcome_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCampaignAssetActivationStatus, Members: &mCampaignAssetActivationStatus, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetActivationOutcome_Status})
+var sCampaignAssetActivationOutcome_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iCampaignAssetStateReason, Members: &mCampaignAssetStateReason, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetActivationOutcome_Reason})
+var sCampaignAssetActivationOutcome_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetActivationOutcome_Message})
+var s_CampaignAssetActivationOutcomes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignAssetActivationOutcomes, Members: &m_CampaignAssetActivationOutcomes, Type: smithy.ShapeTypeList, Ext: &e_CampaignAssetActivationOutcomes})
+var s_CampaignAssetActivationOutcomes_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCampaignAssetActivationOutcome, Members: &mCampaignAssetActivationOutcome, Type: smithy.ShapeTypeStructure, Ext: &e_CampaignAssetActivationOutcomes_member})
+var sCampaignAssetActivationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetActivationStatus, Members: &mCampaignAssetActivationStatus, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetActivationStatus})
+var sCampaignAssetActivationStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetActivationStatus_IN_PROGRESS})
+var sCampaignAssetActivationStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetActivationStatus_SUCCEEDED})
+var sCampaignAssetActivationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetActivationStatus_FAILED})
+var s_CampaignAssetActivationTaskId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignAssetActivationTaskId, Type: smithy.ShapeTypeString, Ext: &e_CampaignAssetActivationTaskId})
+var sCampaignAssetActivationTaskStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetActivationTaskStatus, Members: &mCampaignAssetActivationTaskStatus, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetActivationTaskStatus})
+var sCampaignAssetActivationTaskStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetActivationTaskStatus_IN_PROGRESS})
+var sCampaignAssetActivationTaskStatus_SUCCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUCCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetActivationTaskStatus_SUCCEEDED})
+var sCampaignAssetActivationTaskStatus_PARTIAL_FAILURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTIAL_FAILURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetActivationTaskStatus_PARTIAL_FAILURE})
+var sCampaignAssetActivationTaskStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetActivationTaskStatus_FAILED})
+var sCampaignAssetCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetCategory, Members: &mCampaignAssetCategory, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetCategory})
+var sCampaignAssetCategory_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetCategory_EMAIL})
+var sCampaignAssetCategory_LANDING_PAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LANDING_PAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetCategory_LANDING_PAGE})
+var sCampaignAssetCategory_SOCIAL_POST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOCIAL_POST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetCategory_SOCIAL_POST})
+var sCampaignAssetCategory_BANNER_AD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BANNER_AD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetCategory_BANNER_AD})
+var sCampaignAssetCategory_DOCUMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetCategory_DOCUMENT})
+var sCampaignAssetExportFailureCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetExportFailureCode, Members: &mCampaignAssetExportFailureCode, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetExportFailureCode})
+var sCampaignAssetExportFailureCode_EXPORT_TIMEOUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPORT_TIMEOUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetExportFailureCode_EXPORT_TIMEOUT})
+var sCampaignAssetExportFailureCode_EXPORT_TOO_LARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPORT_TOO_LARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetExportFailureCode_EXPORT_TOO_LARGE})
+var sCampaignAssetExportFailureCode_PACKAGING_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PACKAGING_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetExportFailureCode_PACKAGING_ERROR})
+var sCampaignAssetExportFailureCode_SOURCE_OBJECT_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOURCE_OBJECT_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetExportFailureCode_SOURCE_OBJECT_MISSING})
+var sCampaignAssetExportFailureCode_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetExportFailureCode_INTERNAL_ERROR})
+var sCampaignAssetExportFailureReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetExportFailureReason, Members: &mCampaignAssetExportFailureReason, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetExportFailureReason})
+var sCampaignAssetExportFailureReason_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iCampaignAssetExportFailureCode, Members: &mCampaignAssetExportFailureCode, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetExportFailureReason_Code})
+var sCampaignAssetExportFailureReason_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetExportFailureReason_Message})
+var s_CampaignAssetExportTaskId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignAssetExportTaskId, Type: smithy.ShapeTypeString, Ext: &e_CampaignAssetExportTaskId})
+var sCampaignAssetExportTaskStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetExportTaskStatus, Members: &mCampaignAssetExportTaskStatus, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetExportTaskStatus})
+var sCampaignAssetExportTaskStatus_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetExportTaskStatus_IN_PROGRESS})
+var sCampaignAssetExportTaskStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetExportTaskStatus_COMPLETED})
+var sCampaignAssetExportTaskStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetExportTaskStatus_FAILED})
+var sCampaignAssetFieldValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetFieldValue, Members: &mCampaignAssetFieldValue, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetFieldValue})
+var sCampaignAssetFieldValue_Field = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Field", ID: &iCampaignAssetTemplateField, Members: &mCampaignAssetTemplateField, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetFieldValue_Field})
+var sCampaignAssetFieldValue_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &iTemplateFieldValue, Members: &mTemplateFieldValue, Type: smithy.ShapeTypeUnion, Ext: &eCampaignAssetFieldValue_Value})
+var s_CampaignAssetFieldValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignAssetFieldValueList, Members: &m_CampaignAssetFieldValueList, Type: smithy.ShapeTypeList, Ext: &e_CampaignAssetFieldValueList})
+var s_CampaignAssetFieldValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCampaignAssetFieldValue, Members: &mCampaignAssetFieldValue, Type: smithy.ShapeTypeStructure, Ext: &e_CampaignAssetFieldValueList_member})
+var s_CampaignAssetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignAssetId, Type: smithy.ShapeTypeString, Ext: &e_CampaignAssetId})
+var s_CampaignAssetIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignAssetIdentifiers, Members: &m_CampaignAssetIdentifiers, Type: smithy.ShapeTypeList, Ext: &e_CampaignAssetIdentifiers})
+var s_CampaignAssetIdentifiers_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CampaignAssetId, Type: smithy.ShapeTypeString, Ext: &e_CampaignAssetIdentifiers_member})
+var s_CampaignAssetIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignAssetIdList, Members: &m_CampaignAssetIdList, Type: smithy.ShapeTypeList, Ext: &e_CampaignAssetIdList})
+var s_CampaignAssetIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CampaignAssetId, Type: smithy.ShapeTypeString, Ext: &e_CampaignAssetIdList_member})
+var sCampaignAssetImageSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetImageSource, Members: &mCampaignAssetImageSource, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetImageSource})
+var sCampaignAssetImageSource_CampaignIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignIdentifier", ID: &i_CampaignIdentifier, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetImageSource_CampaignIdentifier})
+var sCampaignAssetImageSource_CampaignAssetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignAssetIdentifier", ID: &i_CampaignAssetId, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetImageSource_CampaignAssetIdentifier})
+var sCampaignAssetImageSource_FieldId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldId", ID: &i_TemplateFieldId, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetImageSource_FieldId})
+var sCampaignAssetLayout = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetLayout, Members: &mCampaignAssetLayout, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetLayout})
+var sCampaignAssetLayout_Selected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Selected", ID: &i_LayoutOptionValue, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetLayout_Selected})
+var sCampaignAssetLayout_Options = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Options", ID: &i_CampaignAssetLayoutOptionList, Members: &m_CampaignAssetLayoutOptionList, Type: smithy.ShapeTypeList, Ext: &eCampaignAssetLayout_Options})
+var sCampaignAssetLayoutOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetLayoutOption, Members: &mCampaignAssetLayoutOption, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetLayoutOption})
+var sCampaignAssetLayoutOption_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_LayoutOptionValue, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetLayoutOption_Value})
+var sCampaignAssetLayoutOption_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &i_AssetName, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetLayoutOption_Label})
+var sCampaignAssetLayoutOption_FieldIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldIds", ID: &i_TemplateFieldIdList, Members: &m_TemplateFieldIdList, Type: smithy.ShapeTypeList, Ext: &eCampaignAssetLayoutOption_FieldIds})
+var sCampaignAssetLayoutOption_LayoutPreviews = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LayoutPreviews", ID: &i_LayoutPreviewList, Members: &m_LayoutPreviewList, Type: smithy.ShapeTypeList, Ext: &eCampaignAssetLayoutOption_LayoutPreviews})
+var s_CampaignAssetLayoutOptionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignAssetLayoutOptionList, Members: &m_CampaignAssetLayoutOptionList, Type: smithy.ShapeTypeList, Ext: &e_CampaignAssetLayoutOptionList})
+var s_CampaignAssetLayoutOptionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCampaignAssetLayoutOption, Members: &mCampaignAssetLayoutOption, Type: smithy.ShapeTypeStructure, Ext: &e_CampaignAssetLayoutOptionList_member})
+var sCampaignAssetState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetState, Members: &mCampaignAssetState, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetState})
+var sCampaignAssetState_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetState_INACTIVE})
+var sCampaignAssetState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetState_ACTIVE})
+var sCampaignAssetStateReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetStateReason, Members: &mCampaignAssetStateReason, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetStateReason})
+var sCampaignAssetStateReason_ASSET_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSET_NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_ASSET_NOT_FOUND})
+var sCampaignAssetStateReason_ASSET_NOT_STARTABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSET_NOT_STARTABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_ASSET_NOT_STARTABLE})
+var sCampaignAssetStateReason_ASSET_START_IN_PROGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSET_START_IN_PROGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_ASSET_START_IN_PROGRESS})
+var sCampaignAssetStateReason_ASSET_ALREADY_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSET_ALREADY_ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_ASSET_ALREADY_ACTIVE})
+var sCampaignAssetStateReason_SEND_WINDOW_TOO_SOON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEND_WINDOW_TOO_SOON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_SEND_WINDOW_TOO_SOON})
+var sCampaignAssetStateReason_REQUIRED_FIELD_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUIRED_FIELD_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_REQUIRED_FIELD_MISSING})
+var sCampaignAssetStateReason_RECIPIENT_LIST_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECIPIENT_LIST_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_RECIPIENT_LIST_MISSING})
+var sCampaignAssetStateReason_ENGAGEMENT_GROUPS_UNAVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENGAGEMENT_GROUPS_UNAVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_ENGAGEMENT_GROUPS_UNAVAILABLE})
+var sCampaignAssetStateReason_SENDER_EMAIL_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SENDER_EMAIL_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_SENDER_EMAIL_MISSING})
+var sCampaignAssetStateReason_END_ON_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "END_ON_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_END_ON_MISSING})
+var sCampaignAssetStateReason_ASSET_CONTENT_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSET_CONTENT_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_ASSET_CONTENT_MISSING})
+var sCampaignAssetStateReason_ASSET_NOT_ACTIVATABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSET_NOT_ACTIVATABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_ASSET_NOT_ACTIVATABLE})
+var sCampaignAssetStateReason_TEMPLATE_CHANGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TEMPLATE_CHANGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_TEMPLATE_CHANGED})
+var sCampaignAssetStateReason_PARTNER_IMAGE_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTNER_IMAGE_REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_PARTNER_IMAGE_REJECTED})
+var sCampaignAssetStateReason_PREREQUISITE_ASSET_NOT_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PREREQUISITE_ASSET_NOT_ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_PREREQUISITE_ASSET_NOT_ACTIVE})
+var sCampaignAssetStateReason_PARTNER_NOT_PROVISIONED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTNER_NOT_PROVISIONED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_PARTNER_NOT_PROVISIONED})
+var sCampaignAssetStateReason_RECIPIENT_LIST_EMPTY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECIPIENT_LIST_EMPTY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_RECIPIENT_LIST_EMPTY})
+var sCampaignAssetStateReason_RECIPIENT_LIMIT_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECIPIENT_LIMIT_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_RECIPIENT_LIMIT_EXCEEDED})
+var sCampaignAssetStateReason_CONTACT_OPT_IN_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTACT_OPT_IN_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_CONTACT_OPT_IN_REQUIRED})
+var sCampaignAssetStateReason_MAILING_CREDITS_EXHAUSTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAILING_CREDITS_EXHAUSTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_MAILING_CREDITS_EXHAUSTED})
+var sCampaignAssetStateReason_SENDER_EMAIL_INVALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SENDER_EMAIL_INVALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_SENDER_EMAIL_INVALID})
+var sCampaignAssetStateReason_SOCIAL_CONNECTION_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOCIAL_CONNECTION_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_SOCIAL_CONNECTION_MISSING})
+var sCampaignAssetStateReason_SOCIAL_CONNECTION_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOCIAL_CONNECTION_EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_SOCIAL_CONNECTION_EXPIRED})
+var sCampaignAssetStateReason_SOCIAL_CONNECTION_PAGE_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOCIAL_CONNECTION_PAGE_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_SOCIAL_CONNECTION_PAGE_REQUIRED})
+var sCampaignAssetStateReason_DELIVERY_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELIVERY_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_DELIVERY_FAILED})
+var sCampaignAssetStateReason_INTERNAL_ERROR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INTERNAL_ERROR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_INTERNAL_ERROR})
+var sCampaignAssetStateReason_MAILING_CREDITS_INSUFFICIENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAILING_CREDITS_INSUFFICIENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_MAILING_CREDITS_INSUFFICIENT})
+var sCampaignAssetStateReason_PARTNER_PROFILE_FIELD_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTNER_PROFILE_FIELD_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_PARTNER_PROFILE_FIELD_MISSING})
+var sCampaignAssetStateReason_PARTNER_PROFILE_FIELD_DOES_NOT_FIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTNER_PROFILE_FIELD_DOES_NOT_FIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_PARTNER_PROFILE_FIELD_DOES_NOT_FIT})
+var sCampaignAssetStateReason_SOCIAL_CONNECTION_NOT_CHOSEN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOCIAL_CONNECTION_NOT_CHOSEN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_SOCIAL_CONNECTION_NOT_CHOSEN})
+var sCampaignAssetStateReason_PRIVACY_POLICY_URL_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVACY_POLICY_URL_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_PRIVACY_POLICY_URL_MISSING})
+var sCampaignAssetStateReason_PARTNER_ADDRESS_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTNER_ADDRESS_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_PARTNER_ADDRESS_MISSING})
+var sCampaignAssetStateReason_SEND_MODE_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEND_MODE_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_SEND_MODE_MISSING})
+var sCampaignAssetStateReason_CONTENT_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONTENT_REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_CONTENT_REJECTED})
+var sCampaignAssetStateReason_URL_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "URL_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_URL_NOT_ALLOWED})
+var sCampaignAssetStateReason_SENDER_NOT_APPROVED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SENDER_NOT_APPROVED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetStateReason_SENDER_NOT_APPROVED})
+var sCampaignAssetSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetSummary, Members: &mCampaignAssetSummary, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetSummary})
+var sCampaignAssetSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CampaignAssetId, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetSummary_Id})
+var sCampaignAssetSummary_Category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Category", ID: &iCampaignAssetCategory, Members: &mCampaignAssetCategory, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetSummary_Category})
+var sCampaignAssetSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AssetName, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetSummary_Name})
+var sCampaignAssetSummary_LinkLabel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkLabel", ID: &i_LinkLabel, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetSummary_LinkLabel})
+var sCampaignAssetSummary_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iCampaignAssetState, Members: &mCampaignAssetState, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetSummary_State})
+var sCampaignAssetSummary_LastActivationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastActivationStatus", ID: &iAttemptStatus, Members: &mAttemptStatus, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetSummary_LastActivationStatus})
+var sCampaignAssetSummary_DeliveryStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStatus", ID: &iDeliveryStatus, Members: &mDeliveryStatus, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetSummary_DeliveryStatus})
+var sCampaignAssetSummary_DeliveryStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeliveryStatusReason", ID: &iCampaignAssetStateReason, Members: &mCampaignAssetStateReason, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetSummary_DeliveryStatusReason})
+var sCampaignAssetSummary_SourceAssetTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SourceAssetTemplateId", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetSummary_SourceAssetTemplateId})
+var sCampaignAssetSummary_SocialPlatform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SocialPlatform", ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetSummary_SocialPlatform})
+var sCampaignAssetSummary_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaignAssetSummary_StartedAt})
+var sCampaignAssetSummary_FileFormat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileFormat", ID: &iFileFormat, Members: &mFileFormat, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetSummary_FileFormat})
+var sCampaignAssetSummary_SendMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendMode", ID: &iSendMode, Members: &mSendMode, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetSummary_SendMode})
+var sCampaignAssetSummary_ScheduledSendAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduledSendAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaignAssetSummary_ScheduledSendAt})
+var s_CampaignAssetSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignAssetSummaryList, Members: &m_CampaignAssetSummaryList, Type: smithy.ShapeTypeList, Ext: &e_CampaignAssetSummaryList})
+var s_CampaignAssetSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCampaignAssetSummary, Members: &mCampaignAssetSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CampaignAssetSummaryList_member})
+var sCampaignAssetTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetTemplate, Members: &mCampaignAssetTemplate, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetTemplate})
+var sCampaignAssetTemplate_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetTemplate_Id})
+var sCampaignAssetTemplate_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iCampaignAssetTemplateType, Members: &mCampaignAssetTemplateType, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetTemplate_Type})
+var sCampaignAssetTemplate_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &i_AssetName, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetTemplate_Label})
+var sCampaignAssetTemplate_DisplayOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayOrder", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCampaignAssetTemplate_DisplayOrder})
+var sCampaignAssetTemplate_Fields = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Fields", ID: &i_CampaignAssetTemplateFieldList, Members: &m_CampaignAssetTemplateFieldList, Type: smithy.ShapeTypeList, Ext: &eCampaignAssetTemplate_Fields})
+var sCampaignAssetTemplate_LayoutPreviews = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LayoutPreviews", ID: &i_LayoutPreviewList, Members: &m_LayoutPreviewList, Type: smithy.ShapeTypeList, Ext: &eCampaignAssetTemplate_LayoutPreviews})
+var sCampaignAssetTemplate_PrerequisiteAssetTemplateIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrerequisiteAssetTemplateIds", ID: &i_CampaignAssetTemplateIdList, Members: &m_CampaignAssetTemplateIdList, Type: smithy.ShapeTypeList, Ext: &eCampaignAssetTemplate_PrerequisiteAssetTemplateIds})
+var sCampaignAssetTemplate_SocialPlatform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SocialPlatform", ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetTemplate_SocialPlatform})
+var sCampaignAssetTemplateField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetTemplateField, Members: &mCampaignAssetTemplateField, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetTemplateField})
+var sCampaignAssetTemplateField_FieldId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldId", ID: &i_TemplateFieldId, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetTemplateField_FieldId})
+var sCampaignAssetTemplateField_Label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Label", ID: &i_TemplateFieldLabel, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetTemplateField_Label})
+var sCampaignAssetTemplateField_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_TemplateFieldDescription, Type: smithy.ShapeTypeString, Ext: &eCampaignAssetTemplateField_Description})
+var sCampaignAssetTemplateField_Section = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Section", ID: &iTemplateFieldSection, Members: &mTemplateFieldSection, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetTemplateField_Section})
+var sCampaignAssetTemplateField_Page = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Page", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCampaignAssetTemplateField_Page})
+var sCampaignAssetTemplateField_Required = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Required", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCampaignAssetTemplateField_Required})
+var sCampaignAssetTemplateField_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iFieldType, Members: &mFieldType, Type: smithy.ShapeTypeUnion, Ext: &eCampaignAssetTemplateField_Type})
+var sCampaignAssetTemplateField_CampaignSetting = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignSetting", ID: &iCampaignSetting, Members: &mCampaignSetting, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetTemplateField_CampaignSetting})
+var sCampaignAssetTemplateField_PartnerProfileField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartnerProfileField", ID: &iPartnerProfileField, Members: &mPartnerProfileField, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetTemplateField_PartnerProfileField})
+var s_CampaignAssetTemplateFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignAssetTemplateFieldList, Members: &m_CampaignAssetTemplateFieldList, Type: smithy.ShapeTypeList, Ext: &e_CampaignAssetTemplateFieldList})
+var s_CampaignAssetTemplateFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCampaignAssetTemplateField, Members: &mCampaignAssetTemplateField, Type: smithy.ShapeTypeStructure, Ext: &e_CampaignAssetTemplateFieldList_member})
+var s_CampaignAssetTemplateIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignAssetTemplateIdList, Members: &m_CampaignAssetTemplateIdList, Type: smithy.ShapeTypeList, Ext: &e_CampaignAssetTemplateIdList})
+var s_CampaignAssetTemplateIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &e_CampaignAssetTemplateIdList_member})
+var s_CampaignAssetTemplateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignAssetTemplateList, Members: &m_CampaignAssetTemplateList, Type: smithy.ShapeTypeList, Ext: &e_CampaignAssetTemplateList})
+var s_CampaignAssetTemplateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCampaignAssetTemplate, Members: &mCampaignAssetTemplate, Type: smithy.ShapeTypeStructure, Ext: &e_CampaignAssetTemplateList_member})
+var sCampaignAssetTemplateType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignAssetTemplateType, Members: &mCampaignAssetTemplateType, Type: smithy.ShapeTypeEnum, Ext: &eCampaignAssetTemplateType})
+var sCampaignAssetTemplateType_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetTemplateType_EMAIL})
+var sCampaignAssetTemplateType_SOCIAL_POST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SOCIAL_POST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetTemplateType_SOCIAL_POST})
+var sCampaignAssetTemplateType_LANDING_PAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LANDING_PAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetTemplateType_LANDING_PAGE})
+var sCampaignAssetTemplateType_BANNER_AD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BANNER_AD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetTemplateType_BANNER_AD})
+var sCampaignAssetTemplateType_DOCUMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCUMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignAssetTemplateType_DOCUMENT})
+var s_CampaignId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &e_CampaignId})
+var s_CampaignIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignIdentifier, Type: smithy.ShapeTypeString, Ext: &e_CampaignIdentifier})
+var s_CampaignIdentifierList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignIdentifierList, Members: &m_CampaignIdentifierList, Type: smithy.ShapeTypeList, Ext: &e_CampaignIdentifierList})
+var s_CampaignIdentifierList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CampaignIdentifier, Type: smithy.ShapeTypeString, Ext: &e_CampaignIdentifierList_member})
+var s_CampaignName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignName, Type: smithy.ShapeTypeString, Ext: &e_CampaignName})
+var sCampaignSetting = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignSetting, Members: &mCampaignSetting, Type: smithy.ShapeTypeEnum, Ext: &eCampaignSetting})
+var sCampaignSetting_SENDER_EMAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SENDER_EMAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignSetting_SENDER_EMAIL})
+var sCampaignSetting_END_ON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "END_ON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignSetting_END_ON})
+var sCampaignSetting_EMAIL_TARGET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL_TARGET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignSetting_EMAIL_TARGET})
+var sCampaignSetting_PRIVACY_POLICY_URL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRIVACY_POLICY_URL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignSetting_PRIVACY_POLICY_URL})
+var sCampaignSetting_PARTNER_ADDRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTNER_ADDRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignSetting_PARTNER_ADDRESS})
+var sCampaignSetting_PARTNER_BADGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTNER_BADGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignSetting_PARTNER_BADGE})
+var s_CampaignSocialConnectionIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignSocialConnectionIds, Members: &m_CampaignSocialConnectionIds, Type: smithy.ShapeTypeList, Ext: &e_CampaignSocialConnectionIds})
+var s_CampaignSocialConnectionIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_SocialConnectionId, Type: smithy.ShapeTypeString, Ext: &e_CampaignSocialConnectionIds_member})
+var s_CampaignSocialConnections = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignSocialConnections, Members: &m_CampaignSocialConnections, Type: smithy.ShapeTypeMap, Ext: &e_CampaignSocialConnections})
+var s_CampaignSocialConnections_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeEnum, Ext: &e_CampaignSocialConnections_key})
+var s_CampaignSocialConnections_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_CampaignSocialConnectionIds, Members: &m_CampaignSocialConnectionIds, Type: smithy.ShapeTypeList, Ext: &e_CampaignSocialConnections_value})
+var sCampaignSort = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignSort, Members: &mCampaignSort, Type: smithy.ShapeTypeStructure, Ext: &eCampaignSort})
+var sCampaignSort_SortBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortBy", ID: &iCampaignSortName, Members: &mCampaignSortName, Type: smithy.ShapeTypeEnum, Ext: &eCampaignSort_SortBy})
+var sCampaignSort_SortOrder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SortOrder", ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eCampaignSort_SortOrder})
+var sCampaignSortName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignSortName, Members: &mCampaignSortName, Type: smithy.ShapeTypeEnum, Ext: &eCampaignSortName})
+var sCampaignSortName_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignSortName_NAME})
+var sCampaignSortName_STATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignSortName_STATE})
+var sCampaignSortName_START_ON = smithy.NewStaticSchema(smithy.StaticSchema{Member: "START_ON", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignSortName_START_ON})
+var sCampaignSortName_CREATED_AT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATED_AT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignSortName_CREATED_AT})
+var sCampaignState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignState, Members: &mCampaignState, Type: smithy.ShapeTypeEnum, Ext: &eCampaignState})
+var sCampaignState_DRAFT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRAFT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignState_DRAFT})
+var sCampaignState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignState_ACTIVE})
+var sCampaignState_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignState_COMPLETED})
+var s_CampaignStateList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignStateList, Members: &m_CampaignStateList, Type: smithy.ShapeTypeList, Ext: &e_CampaignStateList})
+var s_CampaignStateList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCampaignState, Members: &mCampaignState, Type: smithy.ShapeTypeEnum, Ext: &e_CampaignStateList_member})
+var sCampaignSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignSummary, Members: &mCampaignSummary, Type: smithy.ShapeTypeStructure, Ext: &eCampaignSummary})
+var sCampaignSummary_CampaignId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignId", ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &eCampaignSummary_CampaignId})
+var sCampaignSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eCampaignSummary_Arn})
+var sCampaignSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CampaignName, Type: smithy.ShapeTypeString, Ext: &eCampaignSummary_Name})
+var sCampaignSummary_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iCampaignState, Members: &mCampaignState, Type: smithy.ShapeTypeEnum, Ext: &eCampaignSummary_State})
+var sCampaignSummary_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &iAssetLanguage, Members: &mAssetLanguage, Type: smithy.ShapeTypeEnum, Ext: &eCampaignSummary_Language})
+var sCampaignSummary_StartOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartOn", ID: &i_UtcDate, Type: smithy.ShapeTypeString, Ext: &eCampaignSummary_StartOn})
+var sCampaignSummary_EndOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndOn", ID: &i_UtcDate, Type: smithy.ShapeTypeString, Ext: &eCampaignSummary_EndOn})
+var sCampaignSummary_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaignSummary_CreatedAt})
+var sCampaignSummary_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaignSummary_UpdatedAt})
+var s_CampaignSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignSummaryList, Members: &m_CampaignSummaryList, Type: smithy.ShapeTypeList, Ext: &e_CampaignSummaryList})
+var s_CampaignSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCampaignSummary, Members: &mCampaignSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CampaignSummaryList_member})
+var sCampaignTemplate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignTemplate, Members: &mCampaignTemplate, Type: smithy.ShapeTypeStructure, Ext: &eCampaignTemplate})
+var sCampaignTemplate_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CampaignTemplateId, Type: smithy.ShapeTypeString, Ext: &eCampaignTemplate_Id})
+var sCampaignTemplate_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TemplateName, Type: smithy.ShapeTypeString, Ext: &eCampaignTemplate_Name})
+var sCampaignTemplate_Industry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Industry", ID: &iIndustry, Members: &mIndustry, Type: smithy.ShapeTypeEnum, Ext: &eCampaignTemplate_Industry})
+var sCampaignTemplate_UseCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UseCase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCampaignTemplate_UseCase})
+var sCampaignTemplate_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_CampaignTemplateDescription, Type: smithy.ShapeTypeString, Ext: &eCampaignTemplate_Description})
+var sCampaignTemplate_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iAssetLanguage, Members: &mAssetLanguage, Type: smithy.ShapeTypeEnum, Ext: &eCampaignTemplate_LanguageCode})
+var sCampaignTemplate_Collection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Collection", ID: &iCampaignTemplateCollection, Members: &mCampaignTemplateCollection, Type: smithy.ShapeTypeEnum, Ext: &eCampaignTemplate_Collection})
+var sCampaignTemplate_AwsServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsServices", ID: &i_AwsServicesList, Members: &m_AwsServicesList, Type: smithy.ShapeTypeList, Ext: &eCampaignTemplate_AwsServices})
+var sCampaignTemplate_CustomerSegments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerSegments", ID: &i_CustomerSegmentList, Members: &m_CustomerSegmentList, Type: smithy.ShapeTypeList, Ext: &eCampaignTemplate_CustomerSegments})
+var sCampaignTemplate_Themes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Themes", ID: &i_ThemeList, Members: &m_ThemeList, Type: smithy.ShapeTypeList, Ext: &eCampaignTemplate_Themes})
+var sCampaignTemplate_SetupDuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SetupDuration", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCampaignTemplate_SetupDuration})
+var sCampaignTemplate_ThumbnailUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ThumbnailUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCampaignTemplate_ThumbnailUrl})
+var sCampaignTemplate_EffectiveDateBegin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EffectiveDateBegin", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaignTemplate_EffectiveDateBegin})
+var sCampaignTemplate_AssetTemplates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetTemplates", ID: &i_CampaignAssetTemplateList, Members: &m_CampaignAssetTemplateList, Type: smithy.ShapeTypeList, Ext: &eCampaignTemplate_AssetTemplates})
+var sCampaignTemplate_ReferenceMaterials = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReferenceMaterials", ID: &i_ReferenceMaterialList, Members: &m_ReferenceMaterialList, Type: smithy.ShapeTypeList, Ext: &eCampaignTemplate_ReferenceMaterials})
+var sCampaignTemplate_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaignTemplate_CreatedAt})
+var sCampaignTemplate_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCampaignTemplate_UpdatedAt})
+var sCampaignTemplateCollection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignTemplateCollection, Members: &mCampaignTemplateCollection, Type: smithy.ShapeTypeEnum, Ext: &eCampaignTemplateCollection})
+var sCampaignTemplateCollection_GENERAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GENERAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignTemplateCollection_GENERAL})
+var sCampaignTemplateCollection_BUILD_WITH_AI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BUILD_WITH_AI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCampaignTemplateCollection_BUILD_WITH_AI})
+var s_CampaignTemplateCollectionFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignTemplateCollectionFilterList, Members: &m_CampaignTemplateCollectionFilterList, Type: smithy.ShapeTypeList, Ext: &e_CampaignTemplateCollectionFilterList})
+var s_CampaignTemplateCollectionFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCampaignTemplateCollection, Members: &mCampaignTemplateCollection, Type: smithy.ShapeTypeEnum, Ext: &e_CampaignTemplateCollectionFilterList_member})
+var s_CampaignTemplateDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignTemplateDescription, Type: smithy.ShapeTypeString, Ext: &e_CampaignTemplateDescription})
+var s_CampaignTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignTemplateId, Type: smithy.ShapeTypeString, Ext: &e_CampaignTemplateId})
+var sCampaignTemplateSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCampaignTemplateSummary, Members: &mCampaignTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &eCampaignTemplateSummary})
+var sCampaignTemplateSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CampaignTemplateId, Type: smithy.ShapeTypeString, Ext: &eCampaignTemplateSummary_Id})
+var sCampaignTemplateSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_TemplateName, Type: smithy.ShapeTypeString, Ext: &eCampaignTemplateSummary_Name})
+var sCampaignTemplateSummary_Industry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Industry", ID: &iIndustry, Members: &mIndustry, Type: smithy.ShapeTypeEnum, Ext: &eCampaignTemplateSummary_Industry})
+var sCampaignTemplateSummary_UseCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UseCase", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCampaignTemplateSummary_UseCase})
+var sCampaignTemplateSummary_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_CampaignTemplateDescription, Type: smithy.ShapeTypeString, Ext: &eCampaignTemplateSummary_Description})
+var sCampaignTemplateSummary_LanguageCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LanguageCode", ID: &iAssetLanguage, Members: &mAssetLanguage, Type: smithy.ShapeTypeEnum, Ext: &eCampaignTemplateSummary_LanguageCode})
+var sCampaignTemplateSummary_Collection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Collection", ID: &iCampaignTemplateCollection, Members: &mCampaignTemplateCollection, Type: smithy.ShapeTypeEnum, Ext: &eCampaignTemplateSummary_Collection})
+var sCampaignTemplateSummary_AwsServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsServices", ID: &i_AwsServicesList, Members: &m_AwsServicesList, Type: smithy.ShapeTypeList, Ext: &eCampaignTemplateSummary_AwsServices})
+var sCampaignTemplateSummary_CustomerSegments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerSegments", ID: &i_CustomerSegmentList, Members: &m_CustomerSegmentList, Type: smithy.ShapeTypeList, Ext: &eCampaignTemplateSummary_CustomerSegments})
+var sCampaignTemplateSummary_Themes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Themes", ID: &i_ThemeList, Members: &m_ThemeList, Type: smithy.ShapeTypeList, Ext: &eCampaignTemplateSummary_Themes})
+var sCampaignTemplateSummary_ThumbnailUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ThumbnailUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCampaignTemplateSummary_ThumbnailUrl})
+var s_CampaignTemplateSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CampaignTemplateSummaryList, Members: &m_CampaignTemplateSummaryList, Type: smithy.ShapeTypeList, Ext: &e_CampaignTemplateSummaryList})
+var s_CampaignTemplateSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCampaignTemplateSummary, Members: &mCampaignTemplateSummary, Type: smithy.ShapeTypeStructure, Ext: &e_CampaignTemplateSummaryList_member})
+var sCatalog = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eCatalog})
+var sCatalog_AWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCatalog_AWS})
+var sCatalog_Sandbox = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sandbox", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCatalog_Sandbox})
+var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
+var sCompanySize = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompanySize, Members: &mCompanySize, Type: smithy.ShapeTypeEnum, Ext: &eCompanySize})
+var sCompanySize_STARTUP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STARTUP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompanySize_STARTUP})
+var sCompanySize_SMALL_BUSINESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMALL_BUSINESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompanySize_SMALL_BUSINESS})
+var sCompanySize_MID_MARKET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MID_MARKET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompanySize_MID_MARKET})
+var sCompanySize_ENTERPRISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENTERPRISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompanySize_ENTERPRISE})
+var sCompanySize_GLOBAL_ENTERPRISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GLOBAL_ENTERPRISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompanySize_GLOBAL_ENTERPRISE})
+var s_CompanySizeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CompanySizeList, Members: &m_CompanySizeList, Type: smithy.ShapeTypeList, Ext: &e_CompanySizeList})
+var s_CompanySizeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCompanySize, Members: &mCompanySize, Type: smithy.ShapeTypeEnum, Ext: &e_CompanySizeList_member})
+var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t3, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
+var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
+var sConflictException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceId})
+var sConflictException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_ResourceType})
+var sConflictException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &i_ConflictReason, Type: smithy.ShapeTypeString, Ext: &eConflictException_Reason})
+var s_ConflictReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ConflictReason, Type: smithy.ShapeTypeString, Ext: &e_ConflictReason})
+var s_CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryCode, Type: smithy.ShapeTypeString, Ext: &e_CountryCode})
+var s_CountryCodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryCodeList, Members: &m_CountryCodeList, Type: smithy.ShapeTypeList, Ext: &e_CountryCodeList})
+var s_CountryCodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_CountryCode, Type: smithy.ShapeTypeString, Ext: &e_CountryCodeList_member})
+var s_CurrencyCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &e_CurrencyCode})
+var sCustomerSegment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomerSegment, Members: &mCustomerSegment, Type: smithy.ShapeTypeEnum, Ext: &eCustomerSegment})
+var sCustomerSegment_ENTERPRISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENTERPRISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerSegment_ENTERPRISE})
+var sCustomerSegment_SMB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerSegment_SMB})
+var sCustomerSegment_PUBLIC_SECTOR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLIC_SECTOR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerSegment_PUBLIC_SECTOR})
+var sCustomerSegment_ISV = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ISV", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerSegment_ISV})
+var s_CustomerSegmentFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerSegmentFilterList, Members: &m_CustomerSegmentFilterList, Type: smithy.ShapeTypeList, Ext: &e_CustomerSegmentFilterList})
+var s_CustomerSegmentFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCustomerSegment, Members: &mCustomerSegment, Type: smithy.ShapeTypeEnum, Ext: &e_CustomerSegmentFilterList_member})
+var s_CustomerSegmentList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerSegmentList, Members: &m_CustomerSegmentList, Type: smithy.ShapeTypeList, Ext: &e_CustomerSegmentList})
+var s_CustomerSegmentList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCustomerSegment, Members: &mCustomerSegment, Type: smithy.ShapeTypeEnum, Ext: &e_CustomerSegmentList_member})
+var sDeliveryStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeliveryStatus, Members: &mDeliveryStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeliveryStatus})
+var sDeliveryStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_PENDING})
+var sDeliveryStatus_DELIVERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELIVERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_DELIVERED})
+var sDeliveryStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDeliveryStatus_FAILED})
+var sEmailTargetDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEmailTargetDetail, Members: &mEmailTargetDetail, Type: smithy.ShapeTypeStructure, Ext: &eEmailTargetDetail})
+var sEmailTargetDetail_ScanStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScanStatus", ID: &iScanStatus, Members: &mScanStatus, Type: smithy.ShapeTypeEnum, Ext: &eEmailTargetDetail_ScanStatus})
+var sEmailTargetDetail_AttachedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eEmailTargetDetail_AttachedAt})
+var sEmailTargetDetail_ValidCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ValidCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eEmailTargetDetail_ValidCount})
+var sEmailTargetDetail_RejectedCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RejectedCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eEmailTargetDetail_RejectedCount})
+var sEmailTargetDetail_DuplicateCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DuplicateCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eEmailTargetDetail_DuplicateCount})
+var sEmailTargetDetail_FileName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FileName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eEmailTargetDetail_FileName})
+var s_EngagementGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EngagementGroupId, Type: smithy.ShapeTypeString, Ext: &e_EngagementGroupId})
+var s_EngagementGroupIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EngagementGroupIdList, Members: &m_EngagementGroupIdList, Type: smithy.ShapeTypeList, Ext: &e_EngagementGroupIdList})
+var s_EngagementGroupIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_EngagementGroupId, Type: smithy.ShapeTypeString, Ext: &e_EngagementGroupIdList_member})
+var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
+var sFieldType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFieldType, Members: &mFieldType, Type: smithy.ShapeTypeUnion, Ext: &eFieldType})
+var sFieldType_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &iTextFieldType, Members: &mTextFieldType, Type: smithy.ShapeTypeStructure, Ext: &eFieldType_Text})
+var sFieldType_RichText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RichText", ID: &iRichTextFieldType, Members: &mRichTextFieldType, Type: smithy.ShapeTypeStructure, Ext: &eFieldType_RichText})
+var sFieldType_Image = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Image", ID: &iImageFieldType, Members: &mImageFieldType, Type: smithy.ShapeTypeStructure, Ext: &eFieldType_Image})
+var sFieldType_AssetLink = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssetLink", ID: &iAssetLinkFieldType, Members: &mAssetLinkFieldType, Type: smithy.ShapeTypeStructure, Ext: &eFieldType_AssetLink})
+var sFieldValueInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFieldValueInput, Members: &mFieldValueInput, Type: smithy.ShapeTypeStructure, Ext: &eFieldValueInput})
+var sFieldValueInput_FieldId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldId", ID: &i_TemplateFieldId, Type: smithy.ShapeTypeString, Ext: &eFieldValueInput_FieldId})
+var sFieldValueInput_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &iTemplateFieldValue, Members: &mTemplateFieldValue, Type: smithy.ShapeTypeUnion, Ext: &eFieldValueInput_Value})
+var s_FieldValueInputList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FieldValueInputList, Members: &m_FieldValueInputList, Type: smithy.ShapeTypeList, Ext: &e_FieldValueInputList})
+var s_FieldValueInputList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iFieldValueInput, Members: &mFieldValueInput, Type: smithy.ShapeTypeStructure, Ext: &e_FieldValueInputList_member})
+var sFileFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileFormat, Members: &mFileFormat, Type: smithy.ShapeTypeEnum, Ext: &eFileFormat})
+var sFileFormat_PDF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PDF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileFormat_PDF})
+var sFileFormat_DOCX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DOCX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileFormat_DOCX})
+var sFileFormat_PPTX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PPTX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileFormat_PPTX})
+var sFileFormat_HTML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTML", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileFormat_HTML})
+var sFileFormat_IMAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFileFormat_IMAGE})
+var sFileRef = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFileRef, Members: &mFileRef, Type: smithy.ShapeTypeStructure, Ext: &eFileRef})
+var sFileRef_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3Uri", ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &eFileRef_S3Uri})
+var sFileRef_VersionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionId", ID: &i_S3VersionId, Type: smithy.ShapeTypeString, Ext: &eFileRef_VersionId})
+var s_FileReference = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FileReference, Type: smithy.ShapeTypeString, Ext: &e_FileReference})
+var s_HtmlTagName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HtmlTagName, Type: smithy.ShapeTypeString, Ext: &e_HtmlTagName})
+var s_Id = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Id, Type: smithy.ShapeTypeString, Ext: &e_Id})
+var s_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Identifier, Type: smithy.ShapeTypeString, Ext: &e_Identifier})
+var sImageFieldType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageFieldType, Members: &mImageFieldType, Type: smithy.ShapeTypeStructure, Ext: &eImageFieldType})
+var sImageFieldType_MaxSizeBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxSizeBytes", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eImageFieldType_MaxSizeBytes})
+var sImageFieldType_AllowedFormats = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowedFormats", ID: &i_ImageFormatList, Members: &m_ImageFormatList, Type: smithy.ShapeTypeList, Ext: &eImageFieldType_AllowedFormats})
+var sImageFieldType_DefaultValue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DefaultValue", ID: &iLayoutPreview, Members: &mLayoutPreview, Type: smithy.ShapeTypeStructure, Ext: &eImageFieldType_DefaultValue})
+var sImageFieldType_RecommendedWidthPixels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecommendedWidthPixels", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eImageFieldType_RecommendedWidthPixels})
+var sImageFieldType_RecommendedHeightPixels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecommendedHeightPixels", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eImageFieldType_RecommendedHeightPixels})
+var sImageFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iImageFormat, Members: &mImageFormat, Type: smithy.ShapeTypeEnum, Ext: &eImageFormat})
+var sImageFormat_PNG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PNG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFormat_PNG})
+var sImageFormat_JPEG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "JPEG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eImageFormat_JPEG})
+var s_ImageFormatList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ImageFormatList, Members: &m_ImageFormatList, Type: smithy.ShapeTypeList, Ext: &e_ImageFormatList})
+var s_ImageFormatList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iImageFormat, Members: &mImageFormat, Type: smithy.ShapeTypeEnum, Ext: &e_ImageFormatList_member})
+var sIndustry = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIndustry, Members: &mIndustry, Type: smithy.ShapeTypeEnum, Ext: &eIndustry})
+var sIndustry_FINANCIAL_SERVICES = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FINANCIAL_SERVICES", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustry_FINANCIAL_SERVICES})
+var sIndustry_HEALTHCARE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HEALTHCARE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustry_HEALTHCARE})
+var sIndustry_MANUFACTURING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MANUFACTURING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustry_MANUFACTURING})
+var sIndustry_RETAIL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETAIL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustry_RETAIL})
+var sIndustry_MEDIA_ENTERTAINMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIA_ENTERTAINMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustry_MEDIA_ENTERTAINMENT})
+var sIndustry_ENERGY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENERGY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustry_ENERGY})
+var sIndustry_EDUCATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EDUCATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustry_EDUCATION})
+var sIndustry_GOVERNMENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GOVERNMENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustry_GOVERNMENT})
+var sIndustry_TELECOMMUNICATIONS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TELECOMMUNICATIONS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustry_TELECOMMUNICATIONS})
+var sIndustry_AUTOMOTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTOMOTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustry_AUTOMOTIVE})
+var sIndustry_INSURANCE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INSURANCE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustry_INSURANCE})
+var sIndustry_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIndustry_OTHER})
+var s_IndustryFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IndustryFilterList, Members: &m_IndustryFilterList, Type: smithy.ShapeTypeList, Ext: &e_IndustryFilterList})
+var s_IndustryFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIndustry, Members: &mIndustry, Type: smithy.ShapeTypeEnum, Ext: &e_IndustryFilterList_member})
+var s_IndustryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IndustryList, Members: &m_IndustryList, Type: smithy.ShapeTypeList, Ext: &e_IndustryList})
+var s_IndustryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIndustry, Members: &mIndustry, Type: smithy.ShapeTypeEnum, Ext: &e_IndustryList_member})
+var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
+var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
+var sInternalServerException_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryAfterSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_RetryAfterSeconds})
+var s_LanguageFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LanguageFilterList, Members: &m_LanguageFilterList, Type: smithy.ShapeTypeList, Ext: &e_LanguageFilterList})
+var s_LanguageFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iAssetLanguage, Members: &mAssetLanguage, Type: smithy.ShapeTypeEnum, Ext: &e_LanguageFilterList_member})
+var sLayoutFormat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLayoutFormat, Members: &mLayoutFormat, Type: smithy.ShapeTypeEnum, Ext: &eLayoutFormat})
+var sLayoutFormat_HTML = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HTML", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLayoutFormat_HTML})
+var sLayoutFormat_PDF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PDF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLayoutFormat_PDF})
+var sLayoutFormat_IMAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLayoutFormat_IMAGE})
+var s_LayoutOptionValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LayoutOptionValue, Type: smithy.ShapeTypeString, Ext: &e_LayoutOptionValue})
+var sLayoutPageType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLayoutPageType, Members: &mLayoutPageType, Type: smithy.ShapeTypeEnum, Ext: &eLayoutPageType})
+var sLayoutPageType_FORM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FORM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLayoutPageType_FORM})
+var sLayoutPageType_CONFIRMATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONFIRMATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eLayoutPageType_CONFIRMATION})
+var sLayoutPreview = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iLayoutPreview, Members: &mLayoutPreview, Type: smithy.ShapeTypeStructure, Ext: &eLayoutPreview})
+var sLayoutPreview_Format = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Format", ID: &iLayoutFormat, Members: &mLayoutFormat, Type: smithy.ShapeTypeEnum, Ext: &eLayoutPreview_Format})
+var sLayoutPreview_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &i_LayoutUrl, Type: smithy.ShapeTypeString, Ext: &eLayoutPreview_Url})
+var sLayoutPreview_PageType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageType", ID: &iLayoutPageType, Members: &mLayoutPageType, Type: smithy.ShapeTypeEnum, Ext: &eLayoutPreview_PageType})
+var s_LayoutPreviewList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LayoutPreviewList, Members: &m_LayoutPreviewList, Type: smithy.ShapeTypeList, Ext: &e_LayoutPreviewList})
+var s_LayoutPreviewList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iLayoutPreview, Members: &mLayoutPreview, Type: smithy.ShapeTypeStructure, Ext: &e_LayoutPreviewList_member})
+var s_LayoutUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LayoutUrl, Type: smithy.ShapeTypeString, Ext: &e_LayoutUrl})
+var s_LinkLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LinkLabel, Type: smithy.ShapeTypeString, Ext: &e_LinkLabel})
+var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
+var sMonetaryValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMonetaryValue, Members: &mMonetaryValue, Type: smithy.ShapeTypeStructure, Ext: &eMonetaryValue})
+var sMonetaryValue_Amount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Amount", ID: &i_Amount, Type: smithy.ShapeTypeString, Ext: &eMonetaryValue_Amount})
+var sMonetaryValue_CurrencyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CurrencyCode", ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &eMonetaryValue_CurrencyCode})
+var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
+var s_PartnerAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartnerAddress, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_PartnerAddress})
+var sPartnerBadgeDetail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPartnerBadgeDetail, Members: &mPartnerBadgeDetail, Type: smithy.ShapeTypeStructure, Ext: &ePartnerBadgeDetail})
+var sPartnerBadgeDetail_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePartnerBadgeDetail_Url})
+var sPartnerBadgeDetail_AttachedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AttachedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePartnerBadgeDetail_AttachedAt})
+var s_PartnerLogoUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PartnerLogoUrl, Type: smithy.ShapeTypeString, Ext: &e_PartnerLogoUrl})
+var sPartnerProfileBranding = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPartnerProfileBranding, Members: &mPartnerProfileBranding, Type: smithy.ShapeTypeStructure, Ext: &ePartnerProfileBranding})
+var sPartnerProfileBranding_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisplayName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePartnerProfileBranding_DisplayName})
+var sPartnerProfileBranding_WebsiteUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebsiteUrl", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePartnerProfileBranding_WebsiteUrl})
+var sPartnerProfileBranding_LogoUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogoUrl", ID: &i_PartnerLogoUrl, Type: smithy.ShapeTypeString, Ext: &ePartnerProfileBranding_LogoUrl})
+var sPartnerProfileBranding_RefreshedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RefreshedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePartnerProfileBranding_RefreshedAt})
+var sPartnerProfileField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPartnerProfileField, Members: &mPartnerProfileField, Type: smithy.ShapeTypeEnum, Ext: &ePartnerProfileField})
+var sPartnerProfileField_DISPLAY_NAME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISPLAY_NAME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartnerProfileField_DISPLAY_NAME})
+var sPartnerProfileField_WEBSITE_URL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEBSITE_URL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartnerProfileField_WEBSITE_URL})
+var sPartnerProfileField_LOGO = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOGO", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartnerProfileField_LOGO})
+var sPartnerProfileField_WEBSITE_DOMAIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEBSITE_DOMAIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartnerProfileField_WEBSITE_DOMAIN})
+var sPartnerProfileField_COPYRIGHT_LINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COPYRIGHT_LINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartnerProfileField_COPYRIGHT_LINE})
+var sPartnerProfileField_PARTNER_DETAILS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTNER_DETAILS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartnerProfileField_PARTNER_DETAILS})
+var sPartnerProfileField_COPYRIGHT_AND_DETAILS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COPYRIGHT_AND_DETAILS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartnerProfileField_COPYRIGHT_AND_DETAILS})
+var sPartnerProfileField_COPYRIGHT_YEAR_LINE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COPYRIGHT_YEAR_LINE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePartnerProfileField_COPYRIGHT_YEAR_LINE})
+var sPlatform = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeEnum, Ext: &ePlatform})
+var sPlatform_FACEBOOK = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FACEBOOK", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatform_FACEBOOK})
+var sPlatform_LINKEDIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINKEDIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatform_LINKEDIN})
+var sPlatform_X = smithy.NewStaticSchema(smithy.StaticSchema{Member: "X", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlatform_X})
+var s_PresignedUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PresignedUrl, Type: smithy.ShapeTypeString, Ext: &e_PresignedUrl})
+var s_PrivacyPolicyUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PrivacyPolicyUrl, Type: smithy.ShapeTypeString, Ext: &e_PrivacyPolicyUrl})
+var s_PublicUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PublicUrl, Type: smithy.ShapeTypeString, Ext: &e_PublicUrl})
+var sReferenceMaterial = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iReferenceMaterial, Members: &mReferenceMaterial, Type: smithy.ShapeTypeStructure, Ext: &eReferenceMaterial})
+var sReferenceMaterial_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_AssetName, Type: smithy.ShapeTypeString, Ext: &eReferenceMaterial_Name})
+var sReferenceMaterial_Url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Url", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eReferenceMaterial_Url})
+var s_ReferenceMaterialList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ReferenceMaterialList, Members: &m_ReferenceMaterialList, Type: smithy.ShapeTypeList, Ext: &e_ReferenceMaterialList})
+var s_ReferenceMaterialList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iReferenceMaterial, Members: &mReferenceMaterial, Type: smithy.ShapeTypeStructure, Ext: &e_ReferenceMaterialList_member})
+var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
+var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
+var sResourceNotFoundException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceId})
+var sResourceNotFoundException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_ResourceType})
+var sRichTextFieldType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRichTextFieldType, Members: &mRichTextFieldType, Type: smithy.ShapeTypeStructure, Ext: &eRichTextFieldType})
+var sRichTextFieldType_MaxLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxLength", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eRichTextFieldType_MaxLength})
+var sRichTextFieldType_AllowedTags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowedTags", ID: &i_AllowedTagList, Members: &m_AllowedTagList, Type: smithy.ShapeTypeList, Ext: &eRichTextFieldType_AllowedTags})
+var sRichTextFieldType_Placeholder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Placeholder", ID: &i_AssetBodyContent, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eRichTextFieldType_Placeholder})
+var s_S3Uri = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3Uri, Type: smithy.ShapeTypeString, Ext: &e_S3Uri})
+var s_S3VersionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_S3VersionId, Type: smithy.ShapeTypeString, Ext: &e_S3VersionId})
+var sScanStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iScanStatus, Members: &mScanStatus, Type: smithy.ShapeTypeEnum, Ext: &eScanStatus})
+var sScanStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanStatus_PENDING})
+var sScanStatus_CLEAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLEAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanStatus_CLEAN})
+var sScanStatus_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eScanStatus_REJECTED})
+var s_SenderEmail = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SenderEmail, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_SenderEmail})
+var sSendMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSendMode, Members: &mSendMode, Type: smithy.ShapeTypeEnum, Ext: &eSendMode})
+var sSendMode_ON_ACTIVATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ON_ACTIVATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSendMode_ON_ACTIVATION})
+var sSendMode_SCHEDULED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCHEDULED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSendMode_SCHEDULED})
+var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
+var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
+var sServiceQuotaExceededException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ResourceType})
+var sServiceQuotaExceededException_QuotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QuotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_QuotaCode})
+var sServiceQuotaExceededException_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ServiceCode})
+var s_SocialAccountName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SocialAccountName, Traits: &t1, Type: smithy.ShapeTypeString, Ext: &e_SocialAccountName})
+var s_SocialConnectionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SocialConnectionId, Type: smithy.ShapeTypeString, Ext: &e_SocialConnectionId})
+var s_SocialConnectionIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SocialConnectionIdentifier, Type: smithy.ShapeTypeString, Ext: &e_SocialConnectionIdentifier})
+var sSocialConnectionStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSocialConnectionStatus, Members: &mSocialConnectionStatus, Type: smithy.ShapeTypeEnum, Ext: &eSocialConnectionStatus})
+var sSocialConnectionStatus_AUTHORIZED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AUTHORIZED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSocialConnectionStatus_AUTHORIZED})
+var sSocialConnectionStatus_EXPIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSocialConnectionStatus_EXPIRED})
+var sSocialConnectionStatus_PAGE_REQUIRED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAGE_REQUIRED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSocialConnectionStatus_PAGE_REQUIRED})
+var sSocialConnectionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSocialConnectionSummary, Members: &mSocialConnectionSummary, Type: smithy.ShapeTypeStructure, Ext: &eSocialConnectionSummary})
+var sSocialConnectionSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_SocialConnectionId, Type: smithy.ShapeTypeString, Ext: &eSocialConnectionSummary_Id})
+var sSocialConnectionSummary_Platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platform", ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeEnum, Ext: &eSocialConnectionSummary_Platform})
+var sSocialConnectionSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iSocialConnectionStatus, Members: &mSocialConnectionStatus, Type: smithy.ShapeTypeEnum, Ext: &eSocialConnectionSummary_Status})
+var sSocialConnectionSummary_PageName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PageName", ID: &i_SocialPageName, Type: smithy.ShapeTypeString, Ext: &eSocialConnectionSummary_PageName})
+var sSocialConnectionSummary_AccountName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AccountName", ID: &i_SocialAccountName, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eSocialConnectionSummary_AccountName})
+var sSocialConnectionSummary_ConnectedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConnectedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSocialConnectionSummary_ConnectedAt})
+var sSocialConnectionSummary_ExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSocialConnectionSummary_ExpiresAt})
+var s_SocialConnectionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SocialConnectionSummaryList, Members: &m_SocialConnectionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_SocialConnectionSummaryList})
+var s_SocialConnectionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSocialConnectionSummary, Members: &mSocialConnectionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SocialConnectionSummaryList_member})
+var s_SocialPageName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SocialPageName, Type: smithy.ShapeTypeString, Ext: &e_SocialPageName})
+var sSortOrder = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSortOrder, Members: &mSortOrder, Type: smithy.ShapeTypeEnum, Ext: &eSortOrder})
+var sSortOrder_ASCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_ASCENDING})
+var sSortOrder_DESCENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DESCENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSortOrder_DESCENDING})
+var sTag = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &eTag})
+var sTag_Key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &eTag_Key})
+var sTag_Value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &eTag_Value})
+var s_TaggableResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &e_TaggableResourceArn})
+var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
+var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
+var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
+var s_TagList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &e_TagList})
+var s_TagList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTag, Members: &mTag, Type: smithy.ShapeTypeStructure, Ext: &e_TagList_member})
+var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
+var sTargetAudience = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTargetAudience, Members: &mTargetAudience, Type: smithy.ShapeTypeStructure, Ext: &eTargetAudience})
+var sTargetAudience_Industries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Industries", ID: &i_IndustryList, Members: &m_IndustryList, Type: smithy.ShapeTypeList, Ext: &eTargetAudience_Industries})
+var sTargetAudience_CompanySizes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompanySizes", ID: &i_CompanySizeList, Members: &m_CompanySizeList, Type: smithy.ShapeTypeList, Ext: &eTargetAudience_CompanySizes})
+var sTargetAudience_Countries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Countries", ID: &i_CountryCodeList, Members: &m_CountryCodeList, Type: smithy.ShapeTypeList, Ext: &eTargetAudience_Countries})
+var s_TemplateFieldDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateFieldDescription, Type: smithy.ShapeTypeString, Ext: &e_TemplateFieldDescription})
+var s_TemplateFieldId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateFieldId, Type: smithy.ShapeTypeString, Ext: &e_TemplateFieldId})
+var s_TemplateFieldIdList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateFieldIdList, Members: &m_TemplateFieldIdList, Type: smithy.ShapeTypeList, Ext: &e_TemplateFieldIdList})
+var s_TemplateFieldIdList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TemplateFieldId, Type: smithy.ShapeTypeString, Ext: &e_TemplateFieldIdList_member})
+var s_TemplateFieldLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateFieldLabel, Type: smithy.ShapeTypeString, Ext: &e_TemplateFieldLabel})
+var s_TemplateFieldPattern = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateFieldPattern, Type: smithy.ShapeTypeString, Ext: &e_TemplateFieldPattern})
+var sTemplateFieldSection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTemplateFieldSection, Members: &mTemplateFieldSection, Type: smithy.ShapeTypeEnum, Ext: &eTemplateFieldSection})
+var sTemplateFieldSection_HEADER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HEADER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTemplateFieldSection_HEADER})
+var sTemplateFieldSection_BODY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BODY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTemplateFieldSection_BODY})
+var sTemplateFieldSection_FOOTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FOOTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTemplateFieldSection_FOOTER})
+var sTemplateFieldValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTemplateFieldValue, Members: &mTemplateFieldValue, Type: smithy.ShapeTypeUnion, Ext: &eTemplateFieldValue})
+var sTemplateFieldValue_Text = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Text", ID: &i_AssetBodyContent, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eTemplateFieldValue_Text})
+var sTemplateFieldValue_ImageReference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageReference", ID: &i_FileReference, Type: smithy.ShapeTypeString, Ext: &eTemplateFieldValue_ImageReference})
+var sTemplateFieldValue_LinkedAssetId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LinkedAssetId", ID: &i_CampaignAssetId, Type: smithy.ShapeTypeString, Ext: &eTemplateFieldValue_LinkedAssetId})
+var sTemplateFieldValue_CampaignAssetImage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignAssetImage", ID: &iCampaignAssetImageSource, Members: &mCampaignAssetImageSource, Type: smithy.ShapeTypeStructure, Ext: &eTemplateFieldValue_CampaignAssetImage})
+var s_TemplateName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateName, Type: smithy.ShapeTypeString, Ext: &e_TemplateName})
+var s_TemplateSearchText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TemplateSearchText, Type: smithy.ShapeTypeString, Ext: &e_TemplateSearchText})
+var sTextFieldType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTextFieldType, Members: &mTextFieldType, Type: smithy.ShapeTypeStructure, Ext: &eTextFieldType})
+var sTextFieldType_MinLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinLength", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTextFieldType_MinLength})
+var sTextFieldType_MaxLength = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxLength", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eTextFieldType_MaxLength})
+var sTextFieldType_Pattern = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Pattern", ID: &i_TemplateFieldPattern, Type: smithy.ShapeTypeString, Ext: &eTextFieldType_Pattern})
+var sTextFieldType_Placeholder = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Placeholder", ID: &i_AssetBodyContent, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eTextFieldType_Placeholder})
+var sTheme = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTheme, Members: &mTheme, Type: smithy.ShapeTypeEnum, Ext: &eTheme})
+var sTheme_AI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTheme_AI})
+var sTheme_MIGRATION_MODERNIZATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MIGRATION_MODERNIZATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTheme_MIGRATION_MODERNIZATION})
+var sTheme_SECURITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SECURITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTheme_SECURITY})
+var sTheme_DATA_ANALYTICS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA_ANALYTICS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTheme_DATA_ANALYTICS})
+var sTheme_AWS_TRAINING_CERTIFICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_TRAINING_CERTIFICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTheme_AWS_TRAINING_CERTIFICATION})
+var sTheme_AWS_MARKETPLACE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AWS_MARKETPLACE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTheme_AWS_MARKETPLACE})
+var sTheme_CONNECT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONNECT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTheme_CONNECT})
+var sTheme_EVENTS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EVENTS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTheme_EVENTS})
+var s_ThemeFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThemeFilterList, Members: &m_ThemeFilterList, Type: smithy.ShapeTypeList, Ext: &e_ThemeFilterList})
+var s_ThemeFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTheme, Members: &mTheme, Type: smithy.ShapeTypeEnum, Ext: &e_ThemeFilterList_member})
+var s_ThemeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThemeList, Members: &m_ThemeList, Type: smithy.ShapeTypeList, Ext: &e_ThemeList})
+var s_ThemeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTheme, Members: &mTheme, Type: smithy.ShapeTypeEnum, Ext: &e_ThemeList_member})
+var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
+var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
+var sThrottlingException_RetryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RetryAfterSeconds", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_RetryAfterSeconds})
+var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
+var s_UseCaseFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UseCaseFilter, Type: smithy.ShapeTypeString, Ext: &e_UseCaseFilter})
+var s_UseCaseFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UseCaseFilterList, Members: &m_UseCaseFilterList, Type: smithy.ShapeTypeList, Ext: &e_UseCaseFilterList})
+var s_UseCaseFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_UseCaseFilter, Type: smithy.ShapeTypeString, Ext: &e_UseCaseFilterList_member})
+var s_UtcDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UtcDate, Type: smithy.ShapeTypeString, Ext: &e_UtcDate})
+var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
+var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
+var sValidationException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_Reason})
+var sValidationException_FieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_FieldList})
+var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
+var sValidationExceptionField_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Name})
+var sValidationExceptionField_FieldId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldId", ID: &i_TemplateFieldId, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_FieldId})
+var sValidationExceptionField_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_Message})
+var sValidationExceptionField_Code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Code", ID: &iValidationExceptionFieldCode, Members: &mValidationExceptionFieldCode, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionField_Code})
+var sValidationExceptionFieldCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionFieldCode, Members: &mValidationExceptionFieldCode, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionFieldCode})
+var sValidationExceptionFieldCode_VALUE_TOO_SHORT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALUE_TOO_SHORT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_VALUE_TOO_SHORT})
+var sValidationExceptionFieldCode_VALUE_TOO_LONG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VALUE_TOO_LONG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_VALUE_TOO_LONG})
+var sValidationExceptionFieldCode_PATTERN_MISMATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PATTERN_MISMATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_PATTERN_MISMATCH})
+var sValidationExceptionFieldCode_DISALLOWED_HTML_TAG = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISALLOWED_HTML_TAG", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_DISALLOWED_HTML_TAG})
+var sValidationExceptionFieldCode_WRONG_VALUE_TYPE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WRONG_VALUE_TYPE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_WRONG_VALUE_TYPE})
+var sValidationExceptionFieldCode_FILE_REFERENCE_INVALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FILE_REFERENCE_INVALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_FILE_REFERENCE_INVALID})
+var sValidationExceptionFieldCode_FILE_REFERENCE_NOT_OWNED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FILE_REFERENCE_NOT_OWNED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_FILE_REFERENCE_NOT_OWNED})
+var sValidationExceptionFieldCode_IMAGE_FORMAT_NOT_SUPPORTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMAGE_FORMAT_NOT_SUPPORTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_IMAGE_FORMAT_NOT_SUPPORTED})
+var sValidationExceptionFieldCode_IMAGE_FORMAT_NOT_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMAGE_FORMAT_NOT_ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_IMAGE_FORMAT_NOT_ALLOWED})
+var sValidationExceptionFieldCode_IMAGE_TOO_LARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMAGE_TOO_LARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_IMAGE_TOO_LARGE})
+var sValidationExceptionFieldCode_FILE_TOO_LARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FILE_TOO_LARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_FILE_TOO_LARGE})
+var sValidationExceptionFieldCode_SCAN_REJECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SCAN_REJECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_SCAN_REJECTED})
+var sValidationExceptionFieldCode_UNKNOWN_FIELD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_FIELD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_UNKNOWN_FIELD})
+var sValidationExceptionFieldCode_IMAGE_ASPECT_RATIO_MISMATCH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IMAGE_ASPECT_RATIO_MISMATCH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_IMAGE_ASPECT_RATIO_MISMATCH})
+var sValidationExceptionFieldCode_FIELD_SET_ON_CAMPAIGN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_SET_ON_CAMPAIGN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_FIELD_SET_ON_CAMPAIGN})
+var sValidationExceptionFieldCode_EMAIL_COLUMN_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EMAIL_COLUMN_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_EMAIL_COLUMN_MISSING})
+var sValidationExceptionFieldCode_RECIPIENT_LIST_TOO_LARGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECIPIENT_LIST_TOO_LARGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_RECIPIENT_LIST_TOO_LARGE})
+var sValidationExceptionFieldCode_RECIPIENT_LIST_EMPTY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECIPIENT_LIST_EMPTY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_RECIPIENT_LIST_EMPTY})
+var sValidationExceptionFieldCode_INVALID_VALUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INVALID_VALUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_INVALID_VALUE})
+var sValidationExceptionFieldCode_NOT_SUPPORTED_FOR_CATEGORY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_SUPPORTED_FOR_CATEGORY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_NOT_SUPPORTED_FOR_CATEGORY})
+var sValidationExceptionFieldCode_RECIPIENT_LIST_NOT_UTF8 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RECIPIENT_LIST_NOT_UTF8", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_RECIPIENT_LIST_NOT_UTF8})
+var sValidationExceptionFieldCode_FIELD_FROM_PARTNER_PROFILE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_FROM_PARTNER_PROFILE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_FIELD_FROM_PARTNER_PROFILE})
+var sValidationExceptionFieldCode_COPY_SOURCE_INVALID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COPY_SOURCE_INVALID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_COPY_SOURCE_INVALID})
+var sValidationExceptionFieldCode_SENDER_DOMAIN_NOT_ALLIANCE_LEAD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SENDER_DOMAIN_NOT_ALLIANCE_LEAD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_SENDER_DOMAIN_NOT_ALLIANCE_LEAD})
+var sValidationExceptionFieldCode_SENDER_DOMAIN_DKIM_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SENDER_DOMAIN_DKIM_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_SENDER_DOMAIN_DKIM_MISSING})
+var sValidationExceptionFieldCode_SENDER_DOMAIN_DMARC_MISSING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SENDER_DOMAIN_DMARC_MISSING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_SENDER_DOMAIN_DMARC_MISSING})
+var sValidationExceptionFieldCode_PARTNER_BADGE_NOT_ELIGIBLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PARTNER_BADGE_NOT_ELIGIBLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionFieldCode_PARTNER_BADGE_NOT_ELIGIBLE})
+var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
+var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
+var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
+var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
+var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
+var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
+var sValidationExceptionReason_CAMPAIGN_INCOMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAMPAIGN_INCOMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CAMPAIGN_INCOMPLETE})
+var sBatchCreateCampaignAssetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateCampaignAssetRequest, Members: &mBatchCreateCampaignAssetRequest, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateCampaignAssetRequest})
+var sBatchCreateCampaignAssetRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eBatchCreateCampaignAssetRequest_Catalog})
+var sBatchCreateCampaignAssetRequest_CampaignIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignIdentifier", ID: &i_CampaignIdentifier, Type: smithy.ShapeTypeString, Ext: &eBatchCreateCampaignAssetRequest_CampaignIdentifier})
+var sBatchCreateCampaignAssetRequest_Entries = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Entries", ID: &i_BatchCreateCampaignAssetEntries, Members: &m_BatchCreateCampaignAssetEntries, Type: smithy.ShapeTypeList, Ext: &eBatchCreateCampaignAssetRequest_Entries})
+var sBatchCreateCampaignAssetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBatchCreateCampaignAssetResponse, Members: &mBatchCreateCampaignAssetResponse, Type: smithy.ShapeTypeStructure, Ext: &eBatchCreateCampaignAssetResponse})
+var sBatchCreateCampaignAssetResponse_Errors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Errors", ID: &i_BatchCreateCampaignAssetErrors, Members: &m_BatchCreateCampaignAssetErrors, Type: smithy.ShapeTypeList, Ext: &eBatchCreateCampaignAssetResponse_Errors})
+var sBatchCreateCampaignAssetResponse_Successful = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Successful", ID: &i_BatchCreateCampaignAssetResults, Members: &m_BatchCreateCampaignAssetResults, Type: smithy.ShapeTypeList, Ext: &eBatchCreateCampaignAssetResponse_Successful})
+var sCreateCampaignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCampaignRequest, Members: &mCreateCampaignRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateCampaignRequest})
+var sCreateCampaignRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eCreateCampaignRequest_Catalog})
+var sCreateCampaignRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CampaignName, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignRequest_Name})
+var sCreateCampaignRequest_CampaignTemplateId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignTemplateId", ID: &i_CampaignTemplateId, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignRequest_CampaignTemplateId})
+var sCreateCampaignRequest_SenderEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SenderEmail", ID: &i_SenderEmail, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignRequest_SenderEmail})
+var sCreateCampaignRequest_PrivacyPolicyUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivacyPolicyUrl", ID: &i_PrivacyPolicyUrl, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignRequest_PrivacyPolicyUrl})
+var sCreateCampaignRequest_PartnerAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartnerAddress", ID: &i_PartnerAddress, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignRequest_PartnerAddress})
+var sCreateCampaignRequest_PartnerBadge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartnerBadge", ID: &iFileRef, Members: &mFileRef, Type: smithy.ShapeTypeStructure, Ext: &eCreateCampaignRequest_PartnerBadge})
+var sCreateCampaignRequest_EmailTarget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailTarget", ID: &iFileRef, Members: &mFileRef, Type: smithy.ShapeTypeStructure, Ext: &eCreateCampaignRequest_EmailTarget})
+var sCreateCampaignRequest_EmailTargetEngagementGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailTargetEngagementGroupIds", ID: &i_EngagementGroupIdList, Members: &m_EngagementGroupIdList, Type: smithy.ShapeTypeList, Ext: &eCreateCampaignRequest_EmailTargetEngagementGroupIds})
+var sCreateCampaignRequest_TargetAudience = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetAudience", ID: &iTargetAudience, Members: &mTargetAudience, Type: smithy.ShapeTypeStructure, Ext: &eCreateCampaignRequest_TargetAudience})
+var sCreateCampaignRequest_EstimatedBudget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EstimatedBudget", ID: &iMonetaryValue, Members: &mMonetaryValue, Type: smithy.ShapeTypeStructure, Ext: &eCreateCampaignRequest_EstimatedBudget})
+var sCreateCampaignRequest_TotalBudget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalBudget", ID: &iMonetaryValue, Members: &mMonetaryValue, Type: smithy.ShapeTypeStructure, Ext: &eCreateCampaignRequest_TotalBudget})
+var sCreateCampaignRequest_StartOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartOn", ID: &i_UtcDate, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignRequest_StartOn})
+var sCreateCampaignRequest_EndOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndOn", ID: &i_UtcDate, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignRequest_EndOn})
+var sCreateCampaignRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignRequest_ClientToken})
+var sCreateCampaignRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eCreateCampaignRequest_Tags})
+var sCreateCampaignResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateCampaignResponse, Members: &mCreateCampaignResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateCampaignResponse})
+var sCreateCampaignResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignResponse_Id})
+var sCreateCampaignResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eCreateCampaignResponse_Arn})
+var sCreateSocialConnectionAuthorizationUrlRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSocialConnectionAuthorizationUrlRequest, Members: &mCreateSocialConnectionAuthorizationUrlRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSocialConnectionAuthorizationUrlRequest})
+var sCreateSocialConnectionAuthorizationUrlRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eCreateSocialConnectionAuthorizationUrlRequest_Catalog})
+var sCreateSocialConnectionAuthorizationUrlRequest_Platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platform", ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeEnum, Ext: &eCreateSocialConnectionAuthorizationUrlRequest_Platform})
+var sCreateSocialConnectionAuthorizationUrlResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSocialConnectionAuthorizationUrlResponse, Members: &mCreateSocialConnectionAuthorizationUrlResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSocialConnectionAuthorizationUrlResponse})
+var sCreateSocialConnectionAuthorizationUrlResponse_Platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platform", ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeEnum, Ext: &eCreateSocialConnectionAuthorizationUrlResponse_Platform})
+var sCreateSocialConnectionAuthorizationUrlResponse_AuthorizationUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AuthorizationUrl", ID: &i_AuthorizationUrl, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eCreateSocialConnectionAuthorizationUrlResponse_AuthorizationUrl})
+var sDeactivateCampaignAssetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeactivateCampaignAssetRequest, Members: &mDeactivateCampaignAssetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeactivateCampaignAssetRequest})
+var sDeactivateCampaignAssetRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eDeactivateCampaignAssetRequest_Catalog})
+var sDeactivateCampaignAssetRequest_CampaignIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignIdentifier", ID: &i_CampaignIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeactivateCampaignAssetRequest_CampaignIdentifier})
+var sDeactivateCampaignAssetRequest_CampaignAssetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignAssetIdentifier", ID: &i_CampaignAssetId, Type: smithy.ShapeTypeString, Ext: &eDeactivateCampaignAssetRequest_CampaignAssetIdentifier})
+var sDeactivateCampaignAssetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeactivateCampaignAssetResponse, Members: &mDeactivateCampaignAssetResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeactivateCampaignAssetResponse})
+var sDeactivateCampaignAssetResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CampaignAssetId, Type: smithy.ShapeTypeString, Ext: &eDeactivateCampaignAssetResponse_Id})
+var sDeactivateCampaignAssetResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iCampaignAssetState, Members: &mCampaignAssetState, Type: smithy.ShapeTypeEnum, Ext: &eDeactivateCampaignAssetResponse_State})
+var sDeactivateCampaignAssetResponse_LastActivationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastActivationStatus", ID: &iAttemptStatus, Members: &mAttemptStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeactivateCampaignAssetResponse_LastActivationStatus})
+var sDeactivateCampaignAssetResponse_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReason", ID: &iCampaignAssetStateReason, Members: &mCampaignAssetStateReason, Type: smithy.ShapeTypeEnum, Ext: &eDeactivateCampaignAssetResponse_StateReason})
+var sDeleteCampaignAssetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCampaignAssetRequest, Members: &mDeleteCampaignAssetRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCampaignAssetRequest})
+var sDeleteCampaignAssetRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eDeleteCampaignAssetRequest_Catalog})
+var sDeleteCampaignAssetRequest_CampaignIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignIdentifier", ID: &i_CampaignIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteCampaignAssetRequest_CampaignIdentifier})
+var sDeleteCampaignAssetRequest_CampaignAssetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignAssetIdentifier", ID: &i_CampaignAssetId, Type: smithy.ShapeTypeString, Ext: &eDeleteCampaignAssetRequest_CampaignAssetIdentifier})
+var sDeleteCampaignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteCampaignRequest, Members: &mDeleteCampaignRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteCampaignRequest})
+var sDeleteCampaignRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eDeleteCampaignRequest_Catalog})
+var sDeleteCampaignRequest_CampaignIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignIdentifier", ID: &i_CampaignIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteCampaignRequest_CampaignIdentifier})
+var sDeleteSocialConnectionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteSocialConnectionRequest, Members: &mDeleteSocialConnectionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteSocialConnectionRequest})
+var sDeleteSocialConnectionRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eDeleteSocialConnectionRequest_Catalog})
+var sDeleteSocialConnectionRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_SocialConnectionIdentifier, Type: smithy.ShapeTypeString, Ext: &eDeleteSocialConnectionRequest_Identifier})
+var sDeleteSocialConnectionRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eDeleteSocialConnectionRequest_ClientToken})
+var sGetCampaignAssetActivationTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignAssetActivationTaskRequest, Members: &mGetCampaignAssetActivationTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignAssetActivationTaskRequest})
+var sGetCampaignAssetActivationTaskRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eGetCampaignAssetActivationTaskRequest_Catalog})
+var sGetCampaignAssetActivationTaskRequest_CampaignIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignIdentifier", ID: &i_CampaignIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetCampaignAssetActivationTaskRequest_CampaignIdentifier})
+var sGetCampaignAssetActivationTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignAssetActivationTaskResponse, Members: &mGetCampaignAssetActivationTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignAssetActivationTaskResponse})
+var sGetCampaignAssetActivationTaskResponse_CampaignId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignId", ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &eGetCampaignAssetActivationTaskResponse_CampaignId})
+var sGetCampaignAssetActivationTaskResponse_TaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskId", ID: &i_CampaignAssetActivationTaskId, Type: smithy.ShapeTypeString, Ext: &eGetCampaignAssetActivationTaskResponse_TaskId})
+var sGetCampaignAssetActivationTaskResponse_TaskStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskStatus", ID: &iCampaignAssetActivationTaskStatus, Members: &mCampaignAssetActivationTaskStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetCampaignAssetActivationTaskResponse_TaskStatus})
+var sGetCampaignAssetActivationTaskResponse_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetCampaignAssetActivationTaskResponse_StartedAt})
+var sGetCampaignAssetActivationTaskResponse_EndedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetCampaignAssetActivationTaskResponse_EndedAt})
+var sGetCampaignAssetActivationTaskResponse_Assets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Assets", ID: &i_CampaignAssetActivationOutcomes, Members: &m_CampaignAssetActivationOutcomes, Type: smithy.ShapeTypeList, Ext: &eGetCampaignAssetActivationTaskResponse_Assets})
+var sGetCampaignAssetExportTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignAssetExportTaskRequest, Members: &mGetCampaignAssetExportTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignAssetExportTaskRequest})
+var sGetCampaignAssetExportTaskRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eGetCampaignAssetExportTaskRequest_Catalog})
+var sGetCampaignAssetExportTaskRequest_CampaignIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignIdentifier", ID: &i_CampaignIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetCampaignAssetExportTaskRequest_CampaignIdentifier})
+var sGetCampaignAssetExportTaskRequest_CampaignAssetExportTaskIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignAssetExportTaskIdentifier", ID: &i_CampaignAssetExportTaskId, Type: smithy.ShapeTypeString, Ext: &eGetCampaignAssetExportTaskRequest_CampaignAssetExportTaskIdentifier})
+var sGetCampaignAssetExportTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignAssetExportTaskResponse, Members: &mGetCampaignAssetExportTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignAssetExportTaskResponse})
+var sGetCampaignAssetExportTaskResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CampaignAssetExportTaskId, Type: smithy.ShapeTypeString, Ext: &eGetCampaignAssetExportTaskResponse_Id})
+var sGetCampaignAssetExportTaskResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCampaignAssetExportTaskStatus, Members: &mCampaignAssetExportTaskStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetCampaignAssetExportTaskResponse_Status})
+var sGetCampaignAssetExportTaskResponse_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetCampaignAssetExportTaskResponse_CreatedAt})
+var sGetCampaignAssetExportTaskResponse_DownloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DownloadUrl", ID: &i_PresignedUrl, Type: smithy.ShapeTypeString, Ext: &eGetCampaignAssetExportTaskResponse_DownloadUrl})
+var sGetCampaignAssetExportTaskResponse_ExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExpiresAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetCampaignAssetExportTaskResponse_ExpiresAt})
+var sGetCampaignAssetExportTaskResponse_FailureReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureReason", ID: &iCampaignAssetExportFailureReason, Members: &mCampaignAssetExportFailureReason, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignAssetExportTaskResponse_FailureReason})
+var sGetCampaignAssetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignAssetRequest, Members: &mGetCampaignAssetRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignAssetRequest})
+var sGetCampaignAssetRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eGetCampaignAssetRequest_Catalog})
+var sGetCampaignAssetRequest_CampaignIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignIdentifier", ID: &i_CampaignIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetCampaignAssetRequest_CampaignIdentifier})
+var sGetCampaignAssetRequest_CampaignAssetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignAssetIdentifier", ID: &i_CampaignAssetId, Type: smithy.ShapeTypeString, Ext: &eGetCampaignAssetRequest_CampaignAssetIdentifier})
+var sGetCampaignAssetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignAssetResponse, Members: &mGetCampaignAssetResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignAssetResponse})
+var sGetCampaignAssetResponse_Asset = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Asset", ID: &iCampaignAsset, Members: &mCampaignAsset, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignAssetResponse_Asset})
+var sGetCampaignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignRequest, Members: &mGetCampaignRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignRequest})
+var sGetCampaignRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eGetCampaignRequest_Catalog})
+var sGetCampaignRequest_CampaignIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignIdentifier", ID: &i_CampaignIdentifier, Type: smithy.ShapeTypeString, Ext: &eGetCampaignRequest_CampaignIdentifier})
+var sGetCampaignResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignResponse, Members: &mGetCampaignResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignResponse})
+var sGetCampaignResponse_Campaign = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Campaign", ID: &iCampaign, Members: &mCampaign, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignResponse_Campaign})
+var sGetCampaignTemplateRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignTemplateRequest, Members: &mGetCampaignTemplateRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignTemplateRequest})
+var sGetCampaignTemplateRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eGetCampaignTemplateRequest_Catalog})
+var sGetCampaignTemplateRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_CampaignTemplateId, Type: smithy.ShapeTypeString, Ext: &eGetCampaignTemplateRequest_Identifier})
+var sGetCampaignTemplateResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetCampaignTemplateResponse, Members: &mGetCampaignTemplateResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignTemplateResponse})
+var sGetCampaignTemplateResponse_CampaignTemplate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignTemplate", ID: &iCampaignTemplate, Members: &mCampaignTemplate, Type: smithy.ShapeTypeStructure, Ext: &eGetCampaignTemplateResponse_CampaignTemplate})
+var sListCampaignAssetsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCampaignAssetsRequest, Members: &mListCampaignAssetsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCampaignAssetsRequest})
+var sListCampaignAssetsRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eListCampaignAssetsRequest_Catalog})
+var sListCampaignAssetsRequest_CampaignIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignIdentifier", ID: &i_CampaignIdentifier, Type: smithy.ShapeTypeString, Ext: &eListCampaignAssetsRequest_CampaignIdentifier})
+var sListCampaignAssetsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListCampaignAssetsRequest_MaxResults})
+var sListCampaignAssetsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCampaignAssetsRequest_NextToken})
+var sListCampaignAssetsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCampaignAssetsResponse, Members: &mListCampaignAssetsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCampaignAssetsResponse})
+var sListCampaignAssetsResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_CampaignAssetSummaryList, Members: &m_CampaignAssetSummaryList, Type: smithy.ShapeTypeList, Ext: &eListCampaignAssetsResponse_Items})
+var sListCampaignAssetsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCampaignAssetsResponse_NextToken})
+var sListCampaignsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCampaignsRequest, Members: &mListCampaignsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListCampaignsRequest})
+var sListCampaignsRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eListCampaignsRequest_Catalog})
+var sListCampaignsRequest_CampaignIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignIdentifiers", ID: &i_CampaignIdentifierList, Members: &m_CampaignIdentifierList, Type: smithy.ShapeTypeList, Ext: &eListCampaignsRequest_CampaignIdentifiers})
+var sListCampaignsRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CampaignName, Type: smithy.ShapeTypeString, Ext: &eListCampaignsRequest_Name})
+var sListCampaignsRequest_States = smithy.NewStaticSchema(smithy.StaticSchema{Member: "States", ID: &i_CampaignStateList, Members: &m_CampaignStateList, Type: smithy.ShapeTypeList, Ext: &eListCampaignsRequest_States})
+var sListCampaignsRequest_Sort = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Sort", ID: &iCampaignSort, Members: &mCampaignSort, Type: smithy.ShapeTypeStructure, Ext: &eListCampaignsRequest_Sort})
+var sListCampaignsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListCampaignsRequest_MaxResults})
+var sListCampaignsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCampaignsRequest_NextToken})
+var sListCampaignsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListCampaignsResponse, Members: &mListCampaignsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListCampaignsResponse})
+var sListCampaignsResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_CampaignSummaryList, Members: &m_CampaignSummaryList, Type: smithy.ShapeTypeList, Ext: &eListCampaignsResponse_Items})
+var sListCampaignsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListCampaignsResponse_NextToken})
+var sListSocialConnectionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSocialConnectionsRequest, Members: &mListSocialConnectionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSocialConnectionsRequest})
+var sListSocialConnectionsRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eListSocialConnectionsRequest_Catalog})
+var sListSocialConnectionsRequest_Platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platform", ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeEnum, Ext: &eListSocialConnectionsRequest_Platform})
+var sListSocialConnectionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eListSocialConnectionsRequest_MaxResults})
+var sListSocialConnectionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSocialConnectionsRequest_NextToken})
+var sListSocialConnectionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSocialConnectionsResponse, Members: &mListSocialConnectionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSocialConnectionsResponse})
+var sListSocialConnectionsResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_SocialConnectionSummaryList, Members: &m_SocialConnectionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListSocialConnectionsResponse_Items})
+var sListSocialConnectionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSocialConnectionsResponse_NextToken})
+var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
+var sListTagsForResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_ResourceArn})
+var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
+var sListTagsForResourceResponse_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceResponse_ResourceArn})
+var sListTagsForResourceResponse_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eListTagsForResourceResponse_Tags})
+var sSearchCampaignTemplatesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchCampaignTemplatesRequest, Members: &mSearchCampaignTemplatesRequest, Type: smithy.ShapeTypeStructure, Ext: &eSearchCampaignTemplatesRequest})
+var sSearchCampaignTemplatesRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eSearchCampaignTemplatesRequest_Catalog})
+var sSearchCampaignTemplatesRequest_SearchText = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchText", ID: &i_TemplateSearchText, Type: smithy.ShapeTypeString, Ext: &eSearchCampaignTemplatesRequest_SearchText})
+var sSearchCampaignTemplatesRequest_Industry = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Industry", ID: &i_IndustryFilterList, Members: &m_IndustryFilterList, Type: smithy.ShapeTypeList, Ext: &eSearchCampaignTemplatesRequest_Industry})
+var sSearchCampaignTemplatesRequest_UseCase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UseCase", ID: &i_UseCaseFilterList, Members: &m_UseCaseFilterList, Type: smithy.ShapeTypeList, Ext: &eSearchCampaignTemplatesRequest_UseCase})
+var sSearchCampaignTemplatesRequest_Language = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Language", ID: &i_LanguageFilterList, Members: &m_LanguageFilterList, Type: smithy.ShapeTypeList, Ext: &eSearchCampaignTemplatesRequest_Language})
+var sSearchCampaignTemplatesRequest_AwsServices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsServices", ID: &i_AwsServiceFilterList, Members: &m_AwsServiceFilterList, Type: smithy.ShapeTypeList, Ext: &eSearchCampaignTemplatesRequest_AwsServices})
+var sSearchCampaignTemplatesRequest_CustomerSegments = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomerSegments", ID: &i_CustomerSegmentFilterList, Members: &m_CustomerSegmentFilterList, Type: smithy.ShapeTypeList, Ext: &eSearchCampaignTemplatesRequest_CustomerSegments})
+var sSearchCampaignTemplatesRequest_Themes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Themes", ID: &i_ThemeFilterList, Members: &m_ThemeFilterList, Type: smithy.ShapeTypeList, Ext: &eSearchCampaignTemplatesRequest_Themes})
+var sSearchCampaignTemplatesRequest_Collection = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Collection", ID: &i_CampaignTemplateCollectionFilterList, Members: &m_CampaignTemplateCollectionFilterList, Type: smithy.ShapeTypeList, Ext: &eSearchCampaignTemplatesRequest_Collection})
+var sSearchCampaignTemplatesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &eSearchCampaignTemplatesRequest_MaxResults})
+var sSearchCampaignTemplatesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchCampaignTemplatesRequest_NextToken})
+var sSearchCampaignTemplatesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSearchCampaignTemplatesResponse, Members: &mSearchCampaignTemplatesResponse, Type: smithy.ShapeTypeStructure, Ext: &eSearchCampaignTemplatesResponse})
+var sSearchCampaignTemplatesResponse_TotalResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalResults", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSearchCampaignTemplatesResponse_TotalResults})
+var sSearchCampaignTemplatesResponse_CampaignTemplates = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignTemplates", ID: &i_CampaignTemplateSummaryList, Members: &m_CampaignTemplateSummaryList, Type: smithy.ShapeTypeList, Ext: &eSearchCampaignTemplatesResponse_CampaignTemplates})
+var sSearchCampaignTemplatesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eSearchCampaignTemplatesResponse_NextToken})
+var sStartCampaignAssetActivationTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCampaignAssetActivationTaskRequest, Members: &mStartCampaignAssetActivationTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartCampaignAssetActivationTaskRequest})
+var sStartCampaignAssetActivationTaskRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eStartCampaignAssetActivationTaskRequest_Catalog})
+var sStartCampaignAssetActivationTaskRequest_CampaignIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignIdentifier", ID: &i_CampaignIdentifier, Type: smithy.ShapeTypeString, Ext: &eStartCampaignAssetActivationTaskRequest_CampaignIdentifier})
+var sStartCampaignAssetActivationTaskRequest_CampaignAssetIdentifiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignAssetIdentifiers", ID: &i_CampaignAssetIdentifiers, Members: &m_CampaignAssetIdentifiers, Type: smithy.ShapeTypeList, Ext: &eStartCampaignAssetActivationTaskRequest_CampaignAssetIdentifiers})
+var sStartCampaignAssetActivationTaskRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eStartCampaignAssetActivationTaskRequest_ClientToken})
+var sStartCampaignAssetActivationTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCampaignAssetActivationTaskResponse, Members: &mStartCampaignAssetActivationTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartCampaignAssetActivationTaskResponse})
+var sStartCampaignAssetActivationTaskResponse_CampaignId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignId", ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &eStartCampaignAssetActivationTaskResponse_CampaignId})
+var sStartCampaignAssetActivationTaskResponse_TaskId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskId", ID: &i_CampaignAssetActivationTaskId, Type: smithy.ShapeTypeString, Ext: &eStartCampaignAssetActivationTaskResponse_TaskId})
+var sStartCampaignAssetActivationTaskResponse_TaskStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TaskStatus", ID: &iCampaignAssetActivationTaskStatus, Members: &mCampaignAssetActivationTaskStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartCampaignAssetActivationTaskResponse_TaskStatus})
+var sStartCampaignAssetActivationTaskResponse_StartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartCampaignAssetActivationTaskResponse_StartedAt})
+var sStartCampaignAssetActivationTaskResponse_EndedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartCampaignAssetActivationTaskResponse_EndedAt})
+var sStartCampaignAssetActivationTaskResponse_Assets = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Assets", ID: &i_CampaignAssetActivationOutcomes, Members: &m_CampaignAssetActivationOutcomes, Type: smithy.ShapeTypeList, Ext: &eStartCampaignAssetActivationTaskResponse_Assets})
+var sStartCampaignAssetExportTaskRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCampaignAssetExportTaskRequest, Members: &mStartCampaignAssetExportTaskRequest, Type: smithy.ShapeTypeStructure, Ext: &eStartCampaignAssetExportTaskRequest})
+var sStartCampaignAssetExportTaskRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eStartCampaignAssetExportTaskRequest_Catalog})
+var sStartCampaignAssetExportTaskRequest_CampaignIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignIdentifier", ID: &i_CampaignIdentifier, Type: smithy.ShapeTypeString, Ext: &eStartCampaignAssetExportTaskRequest_CampaignIdentifier})
+var sStartCampaignAssetExportTaskRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eStartCampaignAssetExportTaskRequest_ClientToken})
+var sStartCampaignAssetExportTaskResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartCampaignAssetExportTaskResponse, Members: &mStartCampaignAssetExportTaskResponse, Type: smithy.ShapeTypeStructure, Ext: &eStartCampaignAssetExportTaskResponse})
+var sStartCampaignAssetExportTaskResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CampaignAssetExportTaskId, Type: smithy.ShapeTypeString, Ext: &eStartCampaignAssetExportTaskResponse_Id})
+var sStartCampaignAssetExportTaskResponse_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iCampaignAssetExportTaskStatus, Members: &mCampaignAssetExportTaskStatus, Type: smithy.ShapeTypeEnum, Ext: &eStartCampaignAssetExportTaskResponse_Status})
+var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
+var sTagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_ResourceArn})
+var sTagResourceRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagList, Members: &m_TagList, Type: smithy.ShapeTypeList, Ext: &eTagResourceRequest_Tags})
+var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
+var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
+var sUntagResourceRequest_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_ResourceArn})
+var sUntagResourceRequest_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_TagKeys})
+var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
+var sUpdateCampaignAssetRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCampaignAssetRequest, Members: &mUpdateCampaignAssetRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCampaignAssetRequest})
+var sUpdateCampaignAssetRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eUpdateCampaignAssetRequest_Catalog})
+var sUpdateCampaignAssetRequest_CampaignIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignIdentifier", ID: &i_CampaignIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignAssetRequest_CampaignIdentifier})
+var sUpdateCampaignAssetRequest_CampaignAssetIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignAssetIdentifier", ID: &i_CampaignAssetId, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignAssetRequest_CampaignAssetIdentifier})
+var sUpdateCampaignAssetRequest_FieldValues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FieldValues", ID: &i_FieldValueInputList, Members: &m_FieldValueInputList, Type: smithy.ShapeTypeList, Ext: &eUpdateCampaignAssetRequest_FieldValues})
+var sUpdateCampaignAssetRequest_Layout = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Layout", ID: &i_LayoutOptionValue, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignAssetRequest_Layout})
+var sUpdateCampaignAssetRequest_SendMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SendMode", ID: &iSendMode, Members: &mSendMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateCampaignAssetRequest_SendMode})
+var sUpdateCampaignAssetRequest_ScheduledSendAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScheduledSendAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateCampaignAssetRequest_ScheduledSendAt})
+var sUpdateCampaignAssetRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignAssetRequest_ClientToken})
+var sUpdateCampaignAssetResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCampaignAssetResponse, Members: &mUpdateCampaignAssetResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCampaignAssetResponse})
+var sUpdateCampaignAssetResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CampaignAssetId, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignAssetResponse_Id})
+var sUpdateCampaignAssetResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iCampaignAssetState, Members: &mCampaignAssetState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateCampaignAssetResponse_State})
+var sUpdateCampaignAssetResponse_ActivationIssues = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationIssues", ID: &i_ActivationIssueList, Members: &m_ActivationIssueList, Type: smithy.ShapeTypeList, Ext: &eUpdateCampaignAssetResponse_ActivationIssues})
+var sUpdateCampaignRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCampaignRequest, Members: &mUpdateCampaignRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCampaignRequest})
+var sUpdateCampaignRequest_Catalog = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Catalog", ID: &iCatalog, Members: &mCatalog, Type: smithy.ShapeTypeEnum, Ext: &eUpdateCampaignRequest_Catalog})
+var sUpdateCampaignRequest_CampaignIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CampaignIdentifier", ID: &i_CampaignIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignRequest_CampaignIdentifier})
+var sUpdateCampaignRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_CampaignName, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignRequest_Name})
+var sUpdateCampaignRequest_SenderEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SenderEmail", ID: &i_SenderEmail, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignRequest_SenderEmail})
+var sUpdateCampaignRequest_PrivacyPolicyUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrivacyPolicyUrl", ID: &i_PrivacyPolicyUrl, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignRequest_PrivacyPolicyUrl})
+var sUpdateCampaignRequest_PartnerAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartnerAddress", ID: &i_PartnerAddress, Traits: &t2, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignRequest_PartnerAddress})
+var sUpdateCampaignRequest_PartnerBadge = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PartnerBadge", ID: &iFileRef, Members: &mFileRef, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCampaignRequest_PartnerBadge})
+var sUpdateCampaignRequest_EmailTarget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailTarget", ID: &iFileRef, Members: &mFileRef, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCampaignRequest_EmailTarget})
+var sUpdateCampaignRequest_EmailTargetEngagementGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EmailTargetEngagementGroupIds", ID: &i_EngagementGroupIdList, Members: &m_EngagementGroupIdList, Type: smithy.ShapeTypeList, Ext: &eUpdateCampaignRequest_EmailTargetEngagementGroupIds})
+var sUpdateCampaignRequest_SocialConnections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SocialConnections", ID: &i_CampaignSocialConnections, Members: &m_CampaignSocialConnections, Type: smithy.ShapeTypeMap, Ext: &eUpdateCampaignRequest_SocialConnections})
+var sUpdateCampaignRequest_EstimatedBudget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EstimatedBudget", ID: &iMonetaryValue, Members: &mMonetaryValue, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCampaignRequest_EstimatedBudget})
+var sUpdateCampaignRequest_TotalBudget = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TotalBudget", ID: &iMonetaryValue, Members: &mMonetaryValue, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCampaignRequest_TotalBudget})
+var sUpdateCampaignRequest_TargetAudience = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetAudience", ID: &iTargetAudience, Members: &mTargetAudience, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCampaignRequest_TargetAudience})
+var sUpdateCampaignRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignRequest_ClientToken})
+var sUpdateCampaignRequest_StartOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartOn", ID: &i_UtcDate, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignRequest_StartOn})
+var sUpdateCampaignRequest_EndOn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndOn", ID: &i_UtcDate, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignRequest_EndOn})
+var sUpdateCampaignResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateCampaignResponse, Members: &mUpdateCampaignResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateCampaignResponse})
+var sUpdateCampaignResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_CampaignId, Type: smithy.ShapeTypeString, Ext: &eUpdateCampaignResponse_Id})
+
+var BatchCreateCampaignAsset = &sBatchCreateCampaignAsset
+
+var CreateCampaign = &sCreateCampaign
+
+var CreateSocialConnectionAuthorizationUrl = &sCreateSocialConnectionAuthorizationUrl
+
+var DeactivateCampaignAsset = &sDeactivateCampaignAsset
+
+var DeleteCampaign = &sDeleteCampaign
+
+var DeleteCampaignAsset = &sDeleteCampaignAsset
+
+var DeleteSocialConnection = &sDeleteSocialConnection
+
+var GetCampaign = &sGetCampaign
+
+var GetCampaignAsset = &sGetCampaignAsset
+
+var GetCampaignAssetActivationTask = &sGetCampaignAssetActivationTask
+
+var GetCampaignAssetExportTask = &sGetCampaignAssetExportTask
+
+var GetCampaignTemplate = &sGetCampaignTemplate
+
+var ListCampaignAssets = &sListCampaignAssets
+
+var ListCampaigns = &sListCampaigns
+
+var ListSocialConnections = &sListSocialConnections
+
+var ListTagsForResource = &sListTagsForResource
+
+var SearchCampaignTemplates = &sSearchCampaignTemplates
+
+var StartCampaignAssetActivationTask = &sStartCampaignAssetActivationTask
+
+var StartCampaignAssetExportTask = &sStartCampaignAssetExportTask
+
+var TagResource = &sTagResource
+
+var UntagResource = &sUntagResource
+
+var UpdateCampaign = &sUpdateCampaign
+
+var UpdateCampaignAsset = &sUpdateCampaignAsset
+
+var _AWSPartnerDemandGenerator = &s_AWSPartnerDemandGenerator
+
+var AccessDeniedException = &sAccessDeniedException
+var AccessDeniedException_Message = &sAccessDeniedException_Message
+var AccessDeniedException_Reason = &sAccessDeniedException_Reason
+
+var AccessDeniedExceptionReason = &sAccessDeniedExceptionReason
+var AccessDeniedExceptionReason_INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE = &sAccessDeniedExceptionReason_INCOMPATIBLE_BENEFIT_AWS_PARTNER_STATE
+
+var ActivationIssue = &sActivationIssue
+var ActivationIssue_Code = &sActivationIssue_Code
+var ActivationIssue_FieldId = &sActivationIssue_FieldId
+var ActivationIssue_CampaignSetting = &sActivationIssue_CampaignSetting
+var ActivationIssue_PartnerProfileField = &sActivationIssue_PartnerProfileField
+var ActivationIssue_AffectedAssetIds = &sActivationIssue_AffectedAssetIds
+var ActivationIssue_Message = &sActivationIssue_Message
+
+var _ActivationIssueList = &s_ActivationIssueList
+var _ActivationIssueList_member = &s_ActivationIssueList_member
+
+var _AllowedTagList = &s_AllowedTagList
+var _AllowedTagList_member = &s_AllowedTagList_member
+
+var _Amount = &s_Amount
+
+var _AssetBodyContent = &s_AssetBodyContent
+
+var AssetLanguage = &sAssetLanguage
+var AssetLanguage_EN = &sAssetLanguage_EN
+var AssetLanguage_ES = &sAssetLanguage_ES
+var AssetLanguage_ES_419 = &sAssetLanguage_ES_419
+var AssetLanguage_FR = &sAssetLanguage_FR
+var AssetLanguage_DE = &sAssetLanguage_DE
+var AssetLanguage_IT = &sAssetLanguage_IT
+var AssetLanguage_PT_BR = &sAssetLanguage_PT_BR
+var AssetLanguage_ID = &sAssetLanguage_ID
+var AssetLanguage_TR = &sAssetLanguage_TR
+var AssetLanguage_JA = &sAssetLanguage_JA
+var AssetLanguage_KO = &sAssetLanguage_KO
+var AssetLanguage_ZH_HANS = &sAssetLanguage_ZH_HANS
+var AssetLanguage_ZH_HANT = &sAssetLanguage_ZH_HANT
+var AssetLanguage_AR = &sAssetLanguage_AR
+
+var AssetLinkFieldType = &sAssetLinkFieldType
+var AssetLinkFieldType_Category = &sAssetLinkFieldType_Category
+var AssetLinkFieldType_LabelFieldId = &sAssetLinkFieldType_LabelFieldId
+
+var _AssetName = &s_AssetName
+
+var AttemptStatus = &sAttemptStatus
+var AttemptStatus_IN_PROGRESS = &sAttemptStatus_IN_PROGRESS
+var AttemptStatus_SUCCEEDED = &sAttemptStatus_SUCCEEDED
+var AttemptStatus_FAILED = &sAttemptStatus_FAILED
+
+var _AuthorizationUrl = &s_AuthorizationUrl
+
+var _AwsServiceFilterList = &s_AwsServiceFilterList
+var _AwsServiceFilterList_member = &s_AwsServiceFilterList_member
+
+var _AwsServicesList = &s_AwsServicesList
+var _AwsServicesList_member = &s_AwsServicesList_member
+
+var _BatchCreateCampaignAssetEntries = &s_BatchCreateCampaignAssetEntries
+var _BatchCreateCampaignAssetEntries_member = &s_BatchCreateCampaignAssetEntries_member
+
+var BatchCreateCampaignAssetEntry = &sBatchCreateCampaignAssetEntry
+var BatchCreateCampaignAssetEntry_SourceAssetTemplateIdentifier = &sBatchCreateCampaignAssetEntry_SourceAssetTemplateIdentifier
+
+var BatchCreateCampaignAssetError = &sBatchCreateCampaignAssetError
+var BatchCreateCampaignAssetError_SourceAssetTemplateId = &sBatchCreateCampaignAssetError_SourceAssetTemplateId
+var BatchCreateCampaignAssetError_Code = &sBatchCreateCampaignAssetError_Code
+var BatchCreateCampaignAssetError_Message = &sBatchCreateCampaignAssetError_Message
+
+var _BatchCreateCampaignAssetErrors = &s_BatchCreateCampaignAssetErrors
+var _BatchCreateCampaignAssetErrors_member = &s_BatchCreateCampaignAssetErrors_member
+
+var BatchCreateCampaignAssetResult = &sBatchCreateCampaignAssetResult
+var BatchCreateCampaignAssetResult_SourceAssetTemplateId = &sBatchCreateCampaignAssetResult_SourceAssetTemplateId
+var BatchCreateCampaignAssetResult_Id = &sBatchCreateCampaignAssetResult_Id
+var BatchCreateCampaignAssetResult_Layout = &sBatchCreateCampaignAssetResult_Layout
+
+var _BatchCreateCampaignAssetResults = &s_BatchCreateCampaignAssetResults
+var _BatchCreateCampaignAssetResults_member = &s_BatchCreateCampaignAssetResults_member
+
+var Campaign = &sCampaign
+var Campaign_CampaignId = &sCampaign_CampaignId
+var Campaign_Arn = &sCampaign_Arn
+var Campaign_Name = &sCampaign_Name
+var Campaign_State = &sCampaign_State
+var Campaign_CampaignTemplateId = &sCampaign_CampaignTemplateId
+var Campaign_Language = &sCampaign_Language
+var Campaign_PartnerProfile = &sCampaign_PartnerProfile
+var Campaign_SenderEmail = &sCampaign_SenderEmail
+var Campaign_PrivacyPolicyUrl = &sCampaign_PrivacyPolicyUrl
+var Campaign_PartnerAddress = &sCampaign_PartnerAddress
+var Campaign_PartnerBadge = &sCampaign_PartnerBadge
+var Campaign_EmailTarget = &sCampaign_EmailTarget
+var Campaign_EmailTargetEngagementGroupIds = &sCampaign_EmailTargetEngagementGroupIds
+var Campaign_SocialConnections = &sCampaign_SocialConnections
+var Campaign_EstimatedBudget = &sCampaign_EstimatedBudget
+var Campaign_TotalBudget = &sCampaign_TotalBudget
+var Campaign_TargetAudience = &sCampaign_TargetAudience
+var Campaign_StartOn = &sCampaign_StartOn
+var Campaign_EndOn = &sCampaign_EndOn
+var Campaign_CreatedAt = &sCampaign_CreatedAt
+var Campaign_UpdatedAt = &sCampaign_UpdatedAt
+var Campaign_ActivationIssues = &sCampaign_ActivationIssues
+
+var CampaignAsset = &sCampaignAsset
+var CampaignAsset_Id = &sCampaignAsset_Id
+var CampaignAsset_CampaignId = &sCampaignAsset_CampaignId
+var CampaignAsset_Category = &sCampaignAsset_Category
+var CampaignAsset_Name = &sCampaignAsset_Name
+var CampaignAsset_LinkLabel = &sCampaignAsset_LinkLabel
+var CampaignAsset_State = &sCampaignAsset_State
+var CampaignAsset_LastActivationStatus = &sCampaignAsset_LastActivationStatus
+var CampaignAsset_DeliveryStatus = &sCampaignAsset_DeliveryStatus
+var CampaignAsset_DeliveryStatusReason = &sCampaignAsset_DeliveryStatusReason
+var CampaignAsset_SourceAssetTemplateId = &sCampaignAsset_SourceAssetTemplateId
+var CampaignAsset_SocialPlatform = &sCampaignAsset_SocialPlatform
+var CampaignAsset_FileFormat = &sCampaignAsset_FileFormat
+var CampaignAsset_SendMode = &sCampaignAsset_SendMode
+var CampaignAsset_ScheduledSendAt = &sCampaignAsset_ScheduledSendAt
+var CampaignAsset_FieldValues = &sCampaignAsset_FieldValues
+var CampaignAsset_LayoutPreviews = &sCampaignAsset_LayoutPreviews
+var CampaignAsset_Layout = &sCampaignAsset_Layout
+var CampaignAsset_ActivationIssues = &sCampaignAsset_ActivationIssues
+var CampaignAsset_PublicUrl = &sCampaignAsset_PublicUrl
+var CampaignAsset_CreatedAt = &sCampaignAsset_CreatedAt
+var CampaignAsset_UpdatedAt = &sCampaignAsset_UpdatedAt
+
+var CampaignAssetActivationOutcome = &sCampaignAssetActivationOutcome
+var CampaignAssetActivationOutcome_CampaignAssetId = &sCampaignAssetActivationOutcome_CampaignAssetId
+var CampaignAssetActivationOutcome_Status = &sCampaignAssetActivationOutcome_Status
+var CampaignAssetActivationOutcome_Reason = &sCampaignAssetActivationOutcome_Reason
+var CampaignAssetActivationOutcome_Message = &sCampaignAssetActivationOutcome_Message
+
+var _CampaignAssetActivationOutcomes = &s_CampaignAssetActivationOutcomes
+var _CampaignAssetActivationOutcomes_member = &s_CampaignAssetActivationOutcomes_member
+
+var CampaignAssetActivationStatus = &sCampaignAssetActivationStatus
+var CampaignAssetActivationStatus_IN_PROGRESS = &sCampaignAssetActivationStatus_IN_PROGRESS
+var CampaignAssetActivationStatus_SUCCEEDED = &sCampaignAssetActivationStatus_SUCCEEDED
+var CampaignAssetActivationStatus_FAILED = &sCampaignAssetActivationStatus_FAILED
+
+var _CampaignAssetActivationTaskId = &s_CampaignAssetActivationTaskId
+
+var CampaignAssetActivationTaskStatus = &sCampaignAssetActivationTaskStatus
+var CampaignAssetActivationTaskStatus_IN_PROGRESS = &sCampaignAssetActivationTaskStatus_IN_PROGRESS
+var CampaignAssetActivationTaskStatus_SUCCEEDED = &sCampaignAssetActivationTaskStatus_SUCCEEDED
+var CampaignAssetActivationTaskStatus_PARTIAL_FAILURE = &sCampaignAssetActivationTaskStatus_PARTIAL_FAILURE
+var CampaignAssetActivationTaskStatus_FAILED = &sCampaignAssetActivationTaskStatus_FAILED
+
+var CampaignAssetCategory = &sCampaignAssetCategory
+var CampaignAssetCategory_EMAIL = &sCampaignAssetCategory_EMAIL
+var CampaignAssetCategory_LANDING_PAGE = &sCampaignAssetCategory_LANDING_PAGE
+var CampaignAssetCategory_SOCIAL_POST = &sCampaignAssetCategory_SOCIAL_POST
+var CampaignAssetCategory_BANNER_AD = &sCampaignAssetCategory_BANNER_AD
+var CampaignAssetCategory_DOCUMENT = &sCampaignAssetCategory_DOCUMENT
+
+var CampaignAssetExportFailureCode = &sCampaignAssetExportFailureCode
+var CampaignAssetExportFailureCode_EXPORT_TIMEOUT = &sCampaignAssetExportFailureCode_EXPORT_TIMEOUT
+var CampaignAssetExportFailureCode_EXPORT_TOO_LARGE = &sCampaignAssetExportFailureCode_EXPORT_TOO_LARGE
+var CampaignAssetExportFailureCode_PACKAGING_ERROR = &sCampaignAssetExportFailureCode_PACKAGING_ERROR
+var CampaignAssetExportFailureCode_SOURCE_OBJECT_MISSING = &sCampaignAssetExportFailureCode_SOURCE_OBJECT_MISSING
+var CampaignAssetExportFailureCode_INTERNAL_ERROR = &sCampaignAssetExportFailureCode_INTERNAL_ERROR
+
+var CampaignAssetExportFailureReason = &sCampaignAssetExportFailureReason
+var CampaignAssetExportFailureReason_Code = &sCampaignAssetExportFailureReason_Code
+var CampaignAssetExportFailureReason_Message = &sCampaignAssetExportFailureReason_Message
+
+var _CampaignAssetExportTaskId = &s_CampaignAssetExportTaskId
+
+var CampaignAssetExportTaskStatus = &sCampaignAssetExportTaskStatus
+var CampaignAssetExportTaskStatus_IN_PROGRESS = &sCampaignAssetExportTaskStatus_IN_PROGRESS
+var CampaignAssetExportTaskStatus_COMPLETED = &sCampaignAssetExportTaskStatus_COMPLETED
+var CampaignAssetExportTaskStatus_FAILED = &sCampaignAssetExportTaskStatus_FAILED
+
+var CampaignAssetFieldValue = &sCampaignAssetFieldValue
+var CampaignAssetFieldValue_Field = &sCampaignAssetFieldValue_Field
+var CampaignAssetFieldValue_Value = &sCampaignAssetFieldValue_Value
+
+var _CampaignAssetFieldValueList = &s_CampaignAssetFieldValueList
+var _CampaignAssetFieldValueList_member = &s_CampaignAssetFieldValueList_member
+
+var _CampaignAssetId = &s_CampaignAssetId
+
+var _CampaignAssetIdentifiers = &s_CampaignAssetIdentifiers
+var _CampaignAssetIdentifiers_member = &s_CampaignAssetIdentifiers_member
+
+var _CampaignAssetIdList = &s_CampaignAssetIdList
+var _CampaignAssetIdList_member = &s_CampaignAssetIdList_member
+
+var CampaignAssetImageSource = &sCampaignAssetImageSource
+var CampaignAssetImageSource_CampaignIdentifier = &sCampaignAssetImageSource_CampaignIdentifier
+var CampaignAssetImageSource_CampaignAssetIdentifier = &sCampaignAssetImageSource_CampaignAssetIdentifier
+var CampaignAssetImageSource_FieldId = &sCampaignAssetImageSource_FieldId
+
+var CampaignAssetLayout = &sCampaignAssetLayout
+var CampaignAssetLayout_Selected = &sCampaignAssetLayout_Selected
+var CampaignAssetLayout_Options = &sCampaignAssetLayout_Options
+
+var CampaignAssetLayoutOption = &sCampaignAssetLayoutOption
+var CampaignAssetLayoutOption_Value = &sCampaignAssetLayoutOption_Value
+var CampaignAssetLayoutOption_Label = &sCampaignAssetLayoutOption_Label
+var CampaignAssetLayoutOption_FieldIds = &sCampaignAssetLayoutOption_FieldIds
+var CampaignAssetLayoutOption_LayoutPreviews = &sCampaignAssetLayoutOption_LayoutPreviews
+
+var _CampaignAssetLayoutOptionList = &s_CampaignAssetLayoutOptionList
+var _CampaignAssetLayoutOptionList_member = &s_CampaignAssetLayoutOptionList_member
+
+var CampaignAssetState = &sCampaignAssetState
+var CampaignAssetState_INACTIVE = &sCampaignAssetState_INACTIVE
+var CampaignAssetState_ACTIVE = &sCampaignAssetState_ACTIVE
+
+var CampaignAssetStateReason = &sCampaignAssetStateReason
+var CampaignAssetStateReason_ASSET_NOT_FOUND = &sCampaignAssetStateReason_ASSET_NOT_FOUND
+var CampaignAssetStateReason_ASSET_NOT_STARTABLE = &sCampaignAssetStateReason_ASSET_NOT_STARTABLE
+var CampaignAssetStateReason_ASSET_START_IN_PROGRESS = &sCampaignAssetStateReason_ASSET_START_IN_PROGRESS
+var CampaignAssetStateReason_ASSET_ALREADY_ACTIVE = &sCampaignAssetStateReason_ASSET_ALREADY_ACTIVE
+var CampaignAssetStateReason_SEND_WINDOW_TOO_SOON = &sCampaignAssetStateReason_SEND_WINDOW_TOO_SOON
+var CampaignAssetStateReason_REQUIRED_FIELD_MISSING = &sCampaignAssetStateReason_REQUIRED_FIELD_MISSING
+var CampaignAssetStateReason_RECIPIENT_LIST_MISSING = &sCampaignAssetStateReason_RECIPIENT_LIST_MISSING
+var CampaignAssetStateReason_ENGAGEMENT_GROUPS_UNAVAILABLE = &sCampaignAssetStateReason_ENGAGEMENT_GROUPS_UNAVAILABLE
+var CampaignAssetStateReason_SENDER_EMAIL_MISSING = &sCampaignAssetStateReason_SENDER_EMAIL_MISSING
+var CampaignAssetStateReason_END_ON_MISSING = &sCampaignAssetStateReason_END_ON_MISSING
+var CampaignAssetStateReason_ASSET_CONTENT_MISSING = &sCampaignAssetStateReason_ASSET_CONTENT_MISSING
+var CampaignAssetStateReason_ASSET_NOT_ACTIVATABLE = &sCampaignAssetStateReason_ASSET_NOT_ACTIVATABLE
+var CampaignAssetStateReason_TEMPLATE_CHANGED = &sCampaignAssetStateReason_TEMPLATE_CHANGED
+var CampaignAssetStateReason_PARTNER_IMAGE_REJECTED = &sCampaignAssetStateReason_PARTNER_IMAGE_REJECTED
+var CampaignAssetStateReason_PREREQUISITE_ASSET_NOT_ACTIVE = &sCampaignAssetStateReason_PREREQUISITE_ASSET_NOT_ACTIVE
+var CampaignAssetStateReason_PARTNER_NOT_PROVISIONED = &sCampaignAssetStateReason_PARTNER_NOT_PROVISIONED
+var CampaignAssetStateReason_RECIPIENT_LIST_EMPTY = &sCampaignAssetStateReason_RECIPIENT_LIST_EMPTY
+var CampaignAssetStateReason_RECIPIENT_LIMIT_EXCEEDED = &sCampaignAssetStateReason_RECIPIENT_LIMIT_EXCEEDED
+var CampaignAssetStateReason_CONTACT_OPT_IN_REQUIRED = &sCampaignAssetStateReason_CONTACT_OPT_IN_REQUIRED
+var CampaignAssetStateReason_MAILING_CREDITS_EXHAUSTED = &sCampaignAssetStateReason_MAILING_CREDITS_EXHAUSTED
+var CampaignAssetStateReason_SENDER_EMAIL_INVALID = &sCampaignAssetStateReason_SENDER_EMAIL_INVALID
+var CampaignAssetStateReason_SOCIAL_CONNECTION_MISSING = &sCampaignAssetStateReason_SOCIAL_CONNECTION_MISSING
+var CampaignAssetStateReason_SOCIAL_CONNECTION_EXPIRED = &sCampaignAssetStateReason_SOCIAL_CONNECTION_EXPIRED
+var CampaignAssetStateReason_SOCIAL_CONNECTION_PAGE_REQUIRED = &sCampaignAssetStateReason_SOCIAL_CONNECTION_PAGE_REQUIRED
+var CampaignAssetStateReason_DELIVERY_FAILED = &sCampaignAssetStateReason_DELIVERY_FAILED
+var CampaignAssetStateReason_INTERNAL_ERROR = &sCampaignAssetStateReason_INTERNAL_ERROR
+var CampaignAssetStateReason_MAILING_CREDITS_INSUFFICIENT = &sCampaignAssetStateReason_MAILING_CREDITS_INSUFFICIENT
+var CampaignAssetStateReason_PARTNER_PROFILE_FIELD_MISSING = &sCampaignAssetStateReason_PARTNER_PROFILE_FIELD_MISSING
+var CampaignAssetStateReason_PARTNER_PROFILE_FIELD_DOES_NOT_FIT = &sCampaignAssetStateReason_PARTNER_PROFILE_FIELD_DOES_NOT_FIT
+var CampaignAssetStateReason_SOCIAL_CONNECTION_NOT_CHOSEN = &sCampaignAssetStateReason_SOCIAL_CONNECTION_NOT_CHOSEN
+var CampaignAssetStateReason_PRIVACY_POLICY_URL_MISSING = &sCampaignAssetStateReason_PRIVACY_POLICY_URL_MISSING
+var CampaignAssetStateReason_PARTNER_ADDRESS_MISSING = &sCampaignAssetStateReason_PARTNER_ADDRESS_MISSING
+var CampaignAssetStateReason_SEND_MODE_MISSING = &sCampaignAssetStateReason_SEND_MODE_MISSING
+var CampaignAssetStateReason_CONTENT_REJECTED = &sCampaignAssetStateReason_CONTENT_REJECTED
+var CampaignAssetStateReason_URL_NOT_ALLOWED = &sCampaignAssetStateReason_URL_NOT_ALLOWED
+var CampaignAssetStateReason_SENDER_NOT_APPROVED = &sCampaignAssetStateReason_SENDER_NOT_APPROVED
+
+var CampaignAssetSummary = &sCampaignAssetSummary
+var CampaignAssetSummary_Id = &sCampaignAssetSummary_Id
+var CampaignAssetSummary_Category = &sCampaignAssetSummary_Category
+var CampaignAssetSummary_Name = &sCampaignAssetSummary_Name
+var CampaignAssetSummary_LinkLabel = &sCampaignAssetSummary_LinkLabel
+var CampaignAssetSummary_State = &sCampaignAssetSummary_State
+var CampaignAssetSummary_LastActivationStatus = &sCampaignAssetSummary_LastActivationStatus
+var CampaignAssetSummary_DeliveryStatus = &sCampaignAssetSummary_DeliveryStatus
+var CampaignAssetSummary_DeliveryStatusReason = &sCampaignAssetSummary_DeliveryStatusReason
+var CampaignAssetSummary_SourceAssetTemplateId = &sCampaignAssetSummary_SourceAssetTemplateId
+var CampaignAssetSummary_SocialPlatform = &sCampaignAssetSummary_SocialPlatform
+var CampaignAssetSummary_StartedAt = &sCampaignAssetSummary_StartedAt
+var CampaignAssetSummary_FileFormat = &sCampaignAssetSummary_FileFormat
+var CampaignAssetSummary_SendMode = &sCampaignAssetSummary_SendMode
+var CampaignAssetSummary_ScheduledSendAt = &sCampaignAssetSummary_ScheduledSendAt
+
+var _CampaignAssetSummaryList = &s_CampaignAssetSummaryList
+var _CampaignAssetSummaryList_member = &s_CampaignAssetSummaryList_member
+
+var CampaignAssetTemplate = &sCampaignAssetTemplate
+var CampaignAssetTemplate_Id = &sCampaignAssetTemplate_Id
+var CampaignAssetTemplate_Type = &sCampaignAssetTemplate_Type
+var CampaignAssetTemplate_Label = &sCampaignAssetTemplate_Label
+var CampaignAssetTemplate_DisplayOrder = &sCampaignAssetTemplate_DisplayOrder
+var CampaignAssetTemplate_Fields = &sCampaignAssetTemplate_Fields
+var CampaignAssetTemplate_LayoutPreviews = &sCampaignAssetTemplate_LayoutPreviews
+var CampaignAssetTemplate_PrerequisiteAssetTemplateIds = &sCampaignAssetTemplate_PrerequisiteAssetTemplateIds
+var CampaignAssetTemplate_SocialPlatform = &sCampaignAssetTemplate_SocialPlatform
+
+var CampaignAssetTemplateField = &sCampaignAssetTemplateField
+var CampaignAssetTemplateField_FieldId = &sCampaignAssetTemplateField_FieldId
+var CampaignAssetTemplateField_Label = &sCampaignAssetTemplateField_Label
+var CampaignAssetTemplateField_Description = &sCampaignAssetTemplateField_Description
+var CampaignAssetTemplateField_Section = &sCampaignAssetTemplateField_Section
+var CampaignAssetTemplateField_Page = &sCampaignAssetTemplateField_Page
+var CampaignAssetTemplateField_Required = &sCampaignAssetTemplateField_Required
+var CampaignAssetTemplateField_Type = &sCampaignAssetTemplateField_Type
+var CampaignAssetTemplateField_CampaignSetting = &sCampaignAssetTemplateField_CampaignSetting
+var CampaignAssetTemplateField_PartnerProfileField = &sCampaignAssetTemplateField_PartnerProfileField
+
+var _CampaignAssetTemplateFieldList = &s_CampaignAssetTemplateFieldList
+var _CampaignAssetTemplateFieldList_member = &s_CampaignAssetTemplateFieldList_member
+
+var _CampaignAssetTemplateIdList = &s_CampaignAssetTemplateIdList
+var _CampaignAssetTemplateIdList_member = &s_CampaignAssetTemplateIdList_member
+
+var _CampaignAssetTemplateList = &s_CampaignAssetTemplateList
+var _CampaignAssetTemplateList_member = &s_CampaignAssetTemplateList_member
+
+var CampaignAssetTemplateType = &sCampaignAssetTemplateType
+var CampaignAssetTemplateType_EMAIL = &sCampaignAssetTemplateType_EMAIL
+var CampaignAssetTemplateType_SOCIAL_POST = &sCampaignAssetTemplateType_SOCIAL_POST
+var CampaignAssetTemplateType_LANDING_PAGE = &sCampaignAssetTemplateType_LANDING_PAGE
+var CampaignAssetTemplateType_BANNER_AD = &sCampaignAssetTemplateType_BANNER_AD
+var CampaignAssetTemplateType_DOCUMENT = &sCampaignAssetTemplateType_DOCUMENT
+
+var _CampaignId = &s_CampaignId
+
+var _CampaignIdentifier = &s_CampaignIdentifier
+
+var _CampaignIdentifierList = &s_CampaignIdentifierList
+var _CampaignIdentifierList_member = &s_CampaignIdentifierList_member
+
+var _CampaignName = &s_CampaignName
+
+var CampaignSetting = &sCampaignSetting
+var CampaignSetting_SENDER_EMAIL = &sCampaignSetting_SENDER_EMAIL
+var CampaignSetting_END_ON = &sCampaignSetting_END_ON
+var CampaignSetting_EMAIL_TARGET = &sCampaignSetting_EMAIL_TARGET
+var CampaignSetting_PRIVACY_POLICY_URL = &sCampaignSetting_PRIVACY_POLICY_URL
+var CampaignSetting_PARTNER_ADDRESS = &sCampaignSetting_PARTNER_ADDRESS
+var CampaignSetting_PARTNER_BADGE = &sCampaignSetting_PARTNER_BADGE
+
+var _CampaignSocialConnectionIds = &s_CampaignSocialConnectionIds
+var _CampaignSocialConnectionIds_member = &s_CampaignSocialConnectionIds_member
+
+var _CampaignSocialConnections = &s_CampaignSocialConnections
+var _CampaignSocialConnections_key = &s_CampaignSocialConnections_key
+var _CampaignSocialConnections_value = &s_CampaignSocialConnections_value
+
+var CampaignSort = &sCampaignSort
+var CampaignSort_SortBy = &sCampaignSort_SortBy
+var CampaignSort_SortOrder = &sCampaignSort_SortOrder
+
+var CampaignSortName = &sCampaignSortName
+var CampaignSortName_NAME = &sCampaignSortName_NAME
+var CampaignSortName_STATE = &sCampaignSortName_STATE
+var CampaignSortName_START_ON = &sCampaignSortName_START_ON
+var CampaignSortName_CREATED_AT = &sCampaignSortName_CREATED_AT
+
+var CampaignState = &sCampaignState
+var CampaignState_DRAFT = &sCampaignState_DRAFT
+var CampaignState_ACTIVE = &sCampaignState_ACTIVE
+var CampaignState_COMPLETED = &sCampaignState_COMPLETED
+
+var _CampaignStateList = &s_CampaignStateList
+var _CampaignStateList_member = &s_CampaignStateList_member
+
+var CampaignSummary = &sCampaignSummary
+var CampaignSummary_CampaignId = &sCampaignSummary_CampaignId
+var CampaignSummary_Arn = &sCampaignSummary_Arn
+var CampaignSummary_Name = &sCampaignSummary_Name
+var CampaignSummary_State = &sCampaignSummary_State
+var CampaignSummary_Language = &sCampaignSummary_Language
+var CampaignSummary_StartOn = &sCampaignSummary_StartOn
+var CampaignSummary_EndOn = &sCampaignSummary_EndOn
+var CampaignSummary_CreatedAt = &sCampaignSummary_CreatedAt
+var CampaignSummary_UpdatedAt = &sCampaignSummary_UpdatedAt
+
+var _CampaignSummaryList = &s_CampaignSummaryList
+var _CampaignSummaryList_member = &s_CampaignSummaryList_member
+
+var CampaignTemplate = &sCampaignTemplate
+var CampaignTemplate_Id = &sCampaignTemplate_Id
+var CampaignTemplate_Name = &sCampaignTemplate_Name
+var CampaignTemplate_Industry = &sCampaignTemplate_Industry
+var CampaignTemplate_UseCase = &sCampaignTemplate_UseCase
+var CampaignTemplate_Description = &sCampaignTemplate_Description
+var CampaignTemplate_LanguageCode = &sCampaignTemplate_LanguageCode
+var CampaignTemplate_Collection = &sCampaignTemplate_Collection
+var CampaignTemplate_AwsServices = &sCampaignTemplate_AwsServices
+var CampaignTemplate_CustomerSegments = &sCampaignTemplate_CustomerSegments
+var CampaignTemplate_Themes = &sCampaignTemplate_Themes
+var CampaignTemplate_SetupDuration = &sCampaignTemplate_SetupDuration
+var CampaignTemplate_ThumbnailUrl = &sCampaignTemplate_ThumbnailUrl
+var CampaignTemplate_EffectiveDateBegin = &sCampaignTemplate_EffectiveDateBegin
+var CampaignTemplate_AssetTemplates = &sCampaignTemplate_AssetTemplates
+var CampaignTemplate_ReferenceMaterials = &sCampaignTemplate_ReferenceMaterials
+var CampaignTemplate_CreatedAt = &sCampaignTemplate_CreatedAt
+var CampaignTemplate_UpdatedAt = &sCampaignTemplate_UpdatedAt
+
+var CampaignTemplateCollection = &sCampaignTemplateCollection
+var CampaignTemplateCollection_GENERAL = &sCampaignTemplateCollection_GENERAL
+var CampaignTemplateCollection_BUILD_WITH_AI = &sCampaignTemplateCollection_BUILD_WITH_AI
+
+var _CampaignTemplateCollectionFilterList = &s_CampaignTemplateCollectionFilterList
+var _CampaignTemplateCollectionFilterList_member = &s_CampaignTemplateCollectionFilterList_member
+
+var _CampaignTemplateDescription = &s_CampaignTemplateDescription
+
+var _CampaignTemplateId = &s_CampaignTemplateId
+
+var CampaignTemplateSummary = &sCampaignTemplateSummary
+var CampaignTemplateSummary_Id = &sCampaignTemplateSummary_Id
+var CampaignTemplateSummary_Name = &sCampaignTemplateSummary_Name
+var CampaignTemplateSummary_Industry = &sCampaignTemplateSummary_Industry
+var CampaignTemplateSummary_UseCase = &sCampaignTemplateSummary_UseCase
+var CampaignTemplateSummary_Description = &sCampaignTemplateSummary_Description
+var CampaignTemplateSummary_LanguageCode = &sCampaignTemplateSummary_LanguageCode
+var CampaignTemplateSummary_Collection = &sCampaignTemplateSummary_Collection
+var CampaignTemplateSummary_AwsServices = &sCampaignTemplateSummary_AwsServices
+var CampaignTemplateSummary_CustomerSegments = &sCampaignTemplateSummary_CustomerSegments
+var CampaignTemplateSummary_Themes = &sCampaignTemplateSummary_Themes
+var CampaignTemplateSummary_ThumbnailUrl = &sCampaignTemplateSummary_ThumbnailUrl
+
+var _CampaignTemplateSummaryList = &s_CampaignTemplateSummaryList
+var _CampaignTemplateSummaryList_member = &s_CampaignTemplateSummaryList_member
+
+var Catalog = &sCatalog
+var Catalog_AWS = &sCatalog_AWS
+var Catalog_Sandbox = &sCatalog_Sandbox
+
+var _ClientToken = &s_ClientToken
+
+var CompanySize = &sCompanySize
+var CompanySize_STARTUP = &sCompanySize_STARTUP
+var CompanySize_SMALL_BUSINESS = &sCompanySize_SMALL_BUSINESS
+var CompanySize_MID_MARKET = &sCompanySize_MID_MARKET
+var CompanySize_ENTERPRISE = &sCompanySize_ENTERPRISE
+var CompanySize_GLOBAL_ENTERPRISE = &sCompanySize_GLOBAL_ENTERPRISE
+
+var _CompanySizeList = &s_CompanySizeList
+var _CompanySizeList_member = &s_CompanySizeList_member
+
+var ConflictException = &sConflictException
+var ConflictException_Message = &sConflictException_Message
+var ConflictException_ResourceId = &sConflictException_ResourceId
+var ConflictException_ResourceType = &sConflictException_ResourceType
+var ConflictException_Reason = &sConflictException_Reason
+
+var _ConflictReason = &s_ConflictReason
+
+var _CountryCode = &s_CountryCode
+
+var _CountryCodeList = &s_CountryCodeList
+var _CountryCodeList_member = &s_CountryCodeList_member
+
+var _CurrencyCode = &s_CurrencyCode
+
+var CustomerSegment = &sCustomerSegment
+var CustomerSegment_ENTERPRISE = &sCustomerSegment_ENTERPRISE
+var CustomerSegment_SMB = &sCustomerSegment_SMB
+var CustomerSegment_PUBLIC_SECTOR = &sCustomerSegment_PUBLIC_SECTOR
+var CustomerSegment_ISV = &sCustomerSegment_ISV
+
+var _CustomerSegmentFilterList = &s_CustomerSegmentFilterList
+var _CustomerSegmentFilterList_member = &s_CustomerSegmentFilterList_member
+
+var _CustomerSegmentList = &s_CustomerSegmentList
+var _CustomerSegmentList_member = &s_CustomerSegmentList_member
+
+var DeliveryStatus = &sDeliveryStatus
+var DeliveryStatus_PENDING = &sDeliveryStatus_PENDING
+var DeliveryStatus_DELIVERED = &sDeliveryStatus_DELIVERED
+var DeliveryStatus_FAILED = &sDeliveryStatus_FAILED
+
+var EmailTargetDetail = &sEmailTargetDetail
+var EmailTargetDetail_ScanStatus = &sEmailTargetDetail_ScanStatus
+var EmailTargetDetail_AttachedAt = &sEmailTargetDetail_AttachedAt
+var EmailTargetDetail_ValidCount = &sEmailTargetDetail_ValidCount
+var EmailTargetDetail_RejectedCount = &sEmailTargetDetail_RejectedCount
+var EmailTargetDetail_DuplicateCount = &sEmailTargetDetail_DuplicateCount
+var EmailTargetDetail_FileName = &sEmailTargetDetail_FileName
+
+var _EngagementGroupId = &s_EngagementGroupId
+
+var _EngagementGroupIdList = &s_EngagementGroupIdList
+var _EngagementGroupIdList_member = &s_EngagementGroupIdList_member
+
+var _ErrorMessage = &s_ErrorMessage
+
+var FieldType = &sFieldType
+var FieldType_Text = &sFieldType_Text
+var FieldType_RichText = &sFieldType_RichText
+var FieldType_Image = &sFieldType_Image
+var FieldType_AssetLink = &sFieldType_AssetLink
+
+var FieldValueInput = &sFieldValueInput
+var FieldValueInput_FieldId = &sFieldValueInput_FieldId
+var FieldValueInput_Value = &sFieldValueInput_Value
+
+var _FieldValueInputList = &s_FieldValueInputList
+var _FieldValueInputList_member = &s_FieldValueInputList_member
+
+var FileFormat = &sFileFormat
+var FileFormat_PDF = &sFileFormat_PDF
+var FileFormat_DOCX = &sFileFormat_DOCX
+var FileFormat_PPTX = &sFileFormat_PPTX
+var FileFormat_HTML = &sFileFormat_HTML
+var FileFormat_IMAGE = &sFileFormat_IMAGE
+
+var FileRef = &sFileRef
+var FileRef_S3Uri = &sFileRef_S3Uri
+var FileRef_VersionId = &sFileRef_VersionId
+
+var _FileReference = &s_FileReference
+
+var _HtmlTagName = &s_HtmlTagName
+
+var _Id = &s_Id
+
+var _Identifier = &s_Identifier
+
+var ImageFieldType = &sImageFieldType
+var ImageFieldType_MaxSizeBytes = &sImageFieldType_MaxSizeBytes
+var ImageFieldType_AllowedFormats = &sImageFieldType_AllowedFormats
+var ImageFieldType_DefaultValue = &sImageFieldType_DefaultValue
+var ImageFieldType_RecommendedWidthPixels = &sImageFieldType_RecommendedWidthPixels
+var ImageFieldType_RecommendedHeightPixels = &sImageFieldType_RecommendedHeightPixels
+
+var ImageFormat = &sImageFormat
+var ImageFormat_PNG = &sImageFormat_PNG
+var ImageFormat_JPEG = &sImageFormat_JPEG
+
+var _ImageFormatList = &s_ImageFormatList
+var _ImageFormatList_member = &s_ImageFormatList_member
+
+var Industry = &sIndustry
+var Industry_FINANCIAL_SERVICES = &sIndustry_FINANCIAL_SERVICES
+var Industry_HEALTHCARE = &sIndustry_HEALTHCARE
+var Industry_MANUFACTURING = &sIndustry_MANUFACTURING
+var Industry_RETAIL = &sIndustry_RETAIL
+var Industry_MEDIA_ENTERTAINMENT = &sIndustry_MEDIA_ENTERTAINMENT
+var Industry_ENERGY = &sIndustry_ENERGY
+var Industry_EDUCATION = &sIndustry_EDUCATION
+var Industry_GOVERNMENT = &sIndustry_GOVERNMENT
+var Industry_TELECOMMUNICATIONS = &sIndustry_TELECOMMUNICATIONS
+var Industry_AUTOMOTIVE = &sIndustry_AUTOMOTIVE
+var Industry_INSURANCE = &sIndustry_INSURANCE
+var Industry_OTHER = &sIndustry_OTHER
+
+var _IndustryFilterList = &s_IndustryFilterList
+var _IndustryFilterList_member = &s_IndustryFilterList_member
+
+var _IndustryList = &s_IndustryList
+var _IndustryList_member = &s_IndustryList_member
+
+var InternalServerException = &sInternalServerException
+var InternalServerException_Message = &sInternalServerException_Message
+var InternalServerException_RetryAfterSeconds = &sInternalServerException_RetryAfterSeconds
+
+var _LanguageFilterList = &s_LanguageFilterList
+var _LanguageFilterList_member = &s_LanguageFilterList_member
+
+var LayoutFormat = &sLayoutFormat
+var LayoutFormat_HTML = &sLayoutFormat_HTML
+var LayoutFormat_PDF = &sLayoutFormat_PDF
+var LayoutFormat_IMAGE = &sLayoutFormat_IMAGE
+
+var _LayoutOptionValue = &s_LayoutOptionValue
+
+var LayoutPageType = &sLayoutPageType
+var LayoutPageType_FORM = &sLayoutPageType_FORM
+var LayoutPageType_CONFIRMATION = &sLayoutPageType_CONFIRMATION
+
+var LayoutPreview = &sLayoutPreview
+var LayoutPreview_Format = &sLayoutPreview_Format
+var LayoutPreview_Url = &sLayoutPreview_Url
+var LayoutPreview_PageType = &sLayoutPreview_PageType
+
+var _LayoutPreviewList = &s_LayoutPreviewList
+var _LayoutPreviewList_member = &s_LayoutPreviewList_member
+
+var _LayoutUrl = &s_LayoutUrl
+
+var _LinkLabel = &s_LinkLabel
+
+var _MaxResults = &s_MaxResults
+
+var MonetaryValue = &sMonetaryValue
+var MonetaryValue_Amount = &sMonetaryValue_Amount
+var MonetaryValue_CurrencyCode = &sMonetaryValue_CurrencyCode
+
+var _NextToken = &s_NextToken
+
+var _PartnerAddress = &s_PartnerAddress
+
+var PartnerBadgeDetail = &sPartnerBadgeDetail
+var PartnerBadgeDetail_Url = &sPartnerBadgeDetail_Url
+var PartnerBadgeDetail_AttachedAt = &sPartnerBadgeDetail_AttachedAt
+
+var _PartnerLogoUrl = &s_PartnerLogoUrl
+
+var PartnerProfileBranding = &sPartnerProfileBranding
+var PartnerProfileBranding_DisplayName = &sPartnerProfileBranding_DisplayName
+var PartnerProfileBranding_WebsiteUrl = &sPartnerProfileBranding_WebsiteUrl
+var PartnerProfileBranding_LogoUrl = &sPartnerProfileBranding_LogoUrl
+var PartnerProfileBranding_RefreshedAt = &sPartnerProfileBranding_RefreshedAt
+
+var PartnerProfileField = &sPartnerProfileField
+var PartnerProfileField_DISPLAY_NAME = &sPartnerProfileField_DISPLAY_NAME
+var PartnerProfileField_WEBSITE_URL = &sPartnerProfileField_WEBSITE_URL
+var PartnerProfileField_LOGO = &sPartnerProfileField_LOGO
+var PartnerProfileField_WEBSITE_DOMAIN = &sPartnerProfileField_WEBSITE_DOMAIN
+var PartnerProfileField_COPYRIGHT_LINE = &sPartnerProfileField_COPYRIGHT_LINE
+var PartnerProfileField_PARTNER_DETAILS = &sPartnerProfileField_PARTNER_DETAILS
+var PartnerProfileField_COPYRIGHT_AND_DETAILS = &sPartnerProfileField_COPYRIGHT_AND_DETAILS
+var PartnerProfileField_COPYRIGHT_YEAR_LINE = &sPartnerProfileField_COPYRIGHT_YEAR_LINE
+
+var Platform = &sPlatform
+var Platform_FACEBOOK = &sPlatform_FACEBOOK
+var Platform_LINKEDIN = &sPlatform_LINKEDIN
+var Platform_X = &sPlatform_X
+
+var _PresignedUrl = &s_PresignedUrl
+
+var _PrivacyPolicyUrl = &s_PrivacyPolicyUrl
+
+var _PublicUrl = &s_PublicUrl
+
+var ReferenceMaterial = &sReferenceMaterial
+var ReferenceMaterial_Name = &sReferenceMaterial_Name
+var ReferenceMaterial_Url = &sReferenceMaterial_Url
+
+var _ReferenceMaterialList = &s_ReferenceMaterialList
+var _ReferenceMaterialList_member = &s_ReferenceMaterialList_member
+
+var ResourceNotFoundException = &sResourceNotFoundException
+var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
+var ResourceNotFoundException_ResourceId = &sResourceNotFoundException_ResourceId
+var ResourceNotFoundException_ResourceType = &sResourceNotFoundException_ResourceType
+
+var RichTextFieldType = &sRichTextFieldType
+var RichTextFieldType_MaxLength = &sRichTextFieldType_MaxLength
+var RichTextFieldType_AllowedTags = &sRichTextFieldType_AllowedTags
+var RichTextFieldType_Placeholder = &sRichTextFieldType_Placeholder
+
+var _S3Uri = &s_S3Uri
+
+var _S3VersionId = &s_S3VersionId
+
+var ScanStatus = &sScanStatus
+var ScanStatus_PENDING = &sScanStatus_PENDING
+var ScanStatus_CLEAN = &sScanStatus_CLEAN
+var ScanStatus_REJECTED = &sScanStatus_REJECTED
+
+var _SenderEmail = &s_SenderEmail
+
+var SendMode = &sSendMode
+var SendMode_ON_ACTIVATION = &sSendMode_ON_ACTIVATION
+var SendMode_SCHEDULED = &sSendMode_SCHEDULED
+
+var ServiceQuotaExceededException = &sServiceQuotaExceededException
+var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
+var ServiceQuotaExceededException_ResourceType = &sServiceQuotaExceededException_ResourceType
+var ServiceQuotaExceededException_QuotaCode = &sServiceQuotaExceededException_QuotaCode
+var ServiceQuotaExceededException_ServiceCode = &sServiceQuotaExceededException_ServiceCode
+
+var _SocialAccountName = &s_SocialAccountName
+
+var _SocialConnectionId = &s_SocialConnectionId
+
+var _SocialConnectionIdentifier = &s_SocialConnectionIdentifier
+
+var SocialConnectionStatus = &sSocialConnectionStatus
+var SocialConnectionStatus_AUTHORIZED = &sSocialConnectionStatus_AUTHORIZED
+var SocialConnectionStatus_EXPIRED = &sSocialConnectionStatus_EXPIRED
+var SocialConnectionStatus_PAGE_REQUIRED = &sSocialConnectionStatus_PAGE_REQUIRED
+
+var SocialConnectionSummary = &sSocialConnectionSummary
+var SocialConnectionSummary_Id = &sSocialConnectionSummary_Id
+var SocialConnectionSummary_Platform = &sSocialConnectionSummary_Platform
+var SocialConnectionSummary_Status = &sSocialConnectionSummary_Status
+var SocialConnectionSummary_PageName = &sSocialConnectionSummary_PageName
+var SocialConnectionSummary_AccountName = &sSocialConnectionSummary_AccountName
+var SocialConnectionSummary_ConnectedAt = &sSocialConnectionSummary_ConnectedAt
+var SocialConnectionSummary_ExpiresAt = &sSocialConnectionSummary_ExpiresAt
+
+var _SocialConnectionSummaryList = &s_SocialConnectionSummaryList
+var _SocialConnectionSummaryList_member = &s_SocialConnectionSummaryList_member
+
+var _SocialPageName = &s_SocialPageName
+
+var SortOrder = &sSortOrder
+var SortOrder_ASCENDING = &sSortOrder_ASCENDING
+var SortOrder_DESCENDING = &sSortOrder_DESCENDING
+
+var Tag = &sTag
+var Tag_Key = &sTag_Key
+var Tag_Value = &sTag_Value
+
+var _TaggableResourceArn = &s_TaggableResourceArn
+
+var _TagKey = &s_TagKey
+
+var _TagKeyList = &s_TagKeyList
+var _TagKeyList_member = &s_TagKeyList_member
+
+var _TagList = &s_TagList
+var _TagList_member = &s_TagList_member
+
+var _TagValue = &s_TagValue
+
+var TargetAudience = &sTargetAudience
+var TargetAudience_Industries = &sTargetAudience_Industries
+var TargetAudience_CompanySizes = &sTargetAudience_CompanySizes
+var TargetAudience_Countries = &sTargetAudience_Countries
+
+var _TemplateFieldDescription = &s_TemplateFieldDescription
+
+var _TemplateFieldId = &s_TemplateFieldId
+
+var _TemplateFieldIdList = &s_TemplateFieldIdList
+var _TemplateFieldIdList_member = &s_TemplateFieldIdList_member
+
+var _TemplateFieldLabel = &s_TemplateFieldLabel
+
+var _TemplateFieldPattern = &s_TemplateFieldPattern
+
+var TemplateFieldSection = &sTemplateFieldSection
+var TemplateFieldSection_HEADER = &sTemplateFieldSection_HEADER
+var TemplateFieldSection_BODY = &sTemplateFieldSection_BODY
+var TemplateFieldSection_FOOTER = &sTemplateFieldSection_FOOTER
+
+var TemplateFieldValue = &sTemplateFieldValue
+var TemplateFieldValue_Text = &sTemplateFieldValue_Text
+var TemplateFieldValue_ImageReference = &sTemplateFieldValue_ImageReference
+var TemplateFieldValue_LinkedAssetId = &sTemplateFieldValue_LinkedAssetId
+var TemplateFieldValue_CampaignAssetImage = &sTemplateFieldValue_CampaignAssetImage
+
+var _TemplateName = &s_TemplateName
+
+var _TemplateSearchText = &s_TemplateSearchText
+
+var TextFieldType = &sTextFieldType
+var TextFieldType_MinLength = &sTextFieldType_MinLength
+var TextFieldType_MaxLength = &sTextFieldType_MaxLength
+var TextFieldType_Pattern = &sTextFieldType_Pattern
+var TextFieldType_Placeholder = &sTextFieldType_Placeholder
+
+var Theme = &sTheme
+var Theme_AI = &sTheme_AI
+var Theme_MIGRATION_MODERNIZATION = &sTheme_MIGRATION_MODERNIZATION
+var Theme_SECURITY = &sTheme_SECURITY
+var Theme_DATA_ANALYTICS = &sTheme_DATA_ANALYTICS
+var Theme_AWS_TRAINING_CERTIFICATION = &sTheme_AWS_TRAINING_CERTIFICATION
+var Theme_AWS_MARKETPLACE = &sTheme_AWS_MARKETPLACE
+var Theme_CONNECT = &sTheme_CONNECT
+var Theme_EVENTS = &sTheme_EVENTS
+
+var _ThemeFilterList = &s_ThemeFilterList
+var _ThemeFilterList_member = &s_ThemeFilterList_member
+
+var _ThemeList = &s_ThemeList
+var _ThemeList_member = &s_ThemeList_member
+
+var ThrottlingException = &sThrottlingException
+var ThrottlingException_Message = &sThrottlingException_Message
+var ThrottlingException_RetryAfterSeconds = &sThrottlingException_RetryAfterSeconds
+
+var _Timestamp = &s_Timestamp
+
+var _UseCaseFilter = &s_UseCaseFilter
+
+var _UseCaseFilterList = &s_UseCaseFilterList
+var _UseCaseFilterList_member = &s_UseCaseFilterList_member
+
+var _UtcDate = &s_UtcDate
+
+var ValidationException = &sValidationException
+var ValidationException_Message = &sValidationException_Message
+var ValidationException_Reason = &sValidationException_Reason
+var ValidationException_FieldList = &sValidationException_FieldList
+
+var ValidationExceptionField = &sValidationExceptionField
+var ValidationExceptionField_Name = &sValidationExceptionField_Name
+var ValidationExceptionField_FieldId = &sValidationExceptionField_FieldId
+var ValidationExceptionField_Message = &sValidationExceptionField_Message
+var ValidationExceptionField_Code = &sValidationExceptionField_Code
+
+var ValidationExceptionFieldCode = &sValidationExceptionFieldCode
+var ValidationExceptionFieldCode_VALUE_TOO_SHORT = &sValidationExceptionFieldCode_VALUE_TOO_SHORT
+var ValidationExceptionFieldCode_VALUE_TOO_LONG = &sValidationExceptionFieldCode_VALUE_TOO_LONG
+var ValidationExceptionFieldCode_PATTERN_MISMATCH = &sValidationExceptionFieldCode_PATTERN_MISMATCH
+var ValidationExceptionFieldCode_DISALLOWED_HTML_TAG = &sValidationExceptionFieldCode_DISALLOWED_HTML_TAG
+var ValidationExceptionFieldCode_WRONG_VALUE_TYPE = &sValidationExceptionFieldCode_WRONG_VALUE_TYPE
+var ValidationExceptionFieldCode_FILE_REFERENCE_INVALID = &sValidationExceptionFieldCode_FILE_REFERENCE_INVALID
+var ValidationExceptionFieldCode_FILE_REFERENCE_NOT_OWNED = &sValidationExceptionFieldCode_FILE_REFERENCE_NOT_OWNED
+var ValidationExceptionFieldCode_IMAGE_FORMAT_NOT_SUPPORTED = &sValidationExceptionFieldCode_IMAGE_FORMAT_NOT_SUPPORTED
+var ValidationExceptionFieldCode_IMAGE_FORMAT_NOT_ALLOWED = &sValidationExceptionFieldCode_IMAGE_FORMAT_NOT_ALLOWED
+var ValidationExceptionFieldCode_IMAGE_TOO_LARGE = &sValidationExceptionFieldCode_IMAGE_TOO_LARGE
+var ValidationExceptionFieldCode_FILE_TOO_LARGE = &sValidationExceptionFieldCode_FILE_TOO_LARGE
+var ValidationExceptionFieldCode_SCAN_REJECTED = &sValidationExceptionFieldCode_SCAN_REJECTED
+var ValidationExceptionFieldCode_UNKNOWN_FIELD = &sValidationExceptionFieldCode_UNKNOWN_FIELD
+var ValidationExceptionFieldCode_IMAGE_ASPECT_RATIO_MISMATCH = &sValidationExceptionFieldCode_IMAGE_ASPECT_RATIO_MISMATCH
+var ValidationExceptionFieldCode_FIELD_SET_ON_CAMPAIGN = &sValidationExceptionFieldCode_FIELD_SET_ON_CAMPAIGN
+var ValidationExceptionFieldCode_EMAIL_COLUMN_MISSING = &sValidationExceptionFieldCode_EMAIL_COLUMN_MISSING
+var ValidationExceptionFieldCode_RECIPIENT_LIST_TOO_LARGE = &sValidationExceptionFieldCode_RECIPIENT_LIST_TOO_LARGE
+var ValidationExceptionFieldCode_RECIPIENT_LIST_EMPTY = &sValidationExceptionFieldCode_RECIPIENT_LIST_EMPTY
+var ValidationExceptionFieldCode_INVALID_VALUE = &sValidationExceptionFieldCode_INVALID_VALUE
+var ValidationExceptionFieldCode_NOT_SUPPORTED_FOR_CATEGORY = &sValidationExceptionFieldCode_NOT_SUPPORTED_FOR_CATEGORY
+var ValidationExceptionFieldCode_RECIPIENT_LIST_NOT_UTF8 = &sValidationExceptionFieldCode_RECIPIENT_LIST_NOT_UTF8
+var ValidationExceptionFieldCode_FIELD_FROM_PARTNER_PROFILE = &sValidationExceptionFieldCode_FIELD_FROM_PARTNER_PROFILE
+var ValidationExceptionFieldCode_COPY_SOURCE_INVALID = &sValidationExceptionFieldCode_COPY_SOURCE_INVALID
+var ValidationExceptionFieldCode_SENDER_DOMAIN_NOT_ALLIANCE_LEAD = &sValidationExceptionFieldCode_SENDER_DOMAIN_NOT_ALLIANCE_LEAD
+var ValidationExceptionFieldCode_SENDER_DOMAIN_DKIM_MISSING = &sValidationExceptionFieldCode_SENDER_DOMAIN_DKIM_MISSING
+var ValidationExceptionFieldCode_SENDER_DOMAIN_DMARC_MISSING = &sValidationExceptionFieldCode_SENDER_DOMAIN_DMARC_MISSING
+var ValidationExceptionFieldCode_PARTNER_BADGE_NOT_ELIGIBLE = &sValidationExceptionFieldCode_PARTNER_BADGE_NOT_ELIGIBLE
+
+var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
+var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
+
+var ValidationExceptionReason = &sValidationExceptionReason
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
+var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
+var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
+var ValidationExceptionReason_CAMPAIGN_INCOMPLETE = &sValidationExceptionReason_CAMPAIGN_INCOMPLETE
+
+var BatchCreateCampaignAssetRequest = &sBatchCreateCampaignAssetRequest
+var BatchCreateCampaignAssetRequest_Catalog = &sBatchCreateCampaignAssetRequest_Catalog
+var BatchCreateCampaignAssetRequest_CampaignIdentifier = &sBatchCreateCampaignAssetRequest_CampaignIdentifier
+var BatchCreateCampaignAssetRequest_Entries = &sBatchCreateCampaignAssetRequest_Entries
+
+var BatchCreateCampaignAssetResponse = &sBatchCreateCampaignAssetResponse
+var BatchCreateCampaignAssetResponse_Errors = &sBatchCreateCampaignAssetResponse_Errors
+var BatchCreateCampaignAssetResponse_Successful = &sBatchCreateCampaignAssetResponse_Successful
+
+var CreateCampaignRequest = &sCreateCampaignRequest
+var CreateCampaignRequest_Catalog = &sCreateCampaignRequest_Catalog
+var CreateCampaignRequest_Name = &sCreateCampaignRequest_Name
+var CreateCampaignRequest_CampaignTemplateId = &sCreateCampaignRequest_CampaignTemplateId
+var CreateCampaignRequest_SenderEmail = &sCreateCampaignRequest_SenderEmail
+var CreateCampaignRequest_PrivacyPolicyUrl = &sCreateCampaignRequest_PrivacyPolicyUrl
+var CreateCampaignRequest_PartnerAddress = &sCreateCampaignRequest_PartnerAddress
+var CreateCampaignRequest_PartnerBadge = &sCreateCampaignRequest_PartnerBadge
+var CreateCampaignRequest_EmailTarget = &sCreateCampaignRequest_EmailTarget
+var CreateCampaignRequest_EmailTargetEngagementGroupIds = &sCreateCampaignRequest_EmailTargetEngagementGroupIds
+var CreateCampaignRequest_TargetAudience = &sCreateCampaignRequest_TargetAudience
+var CreateCampaignRequest_EstimatedBudget = &sCreateCampaignRequest_EstimatedBudget
+var CreateCampaignRequest_TotalBudget = &sCreateCampaignRequest_TotalBudget
+var CreateCampaignRequest_StartOn = &sCreateCampaignRequest_StartOn
+var CreateCampaignRequest_EndOn = &sCreateCampaignRequest_EndOn
+var CreateCampaignRequest_ClientToken = &sCreateCampaignRequest_ClientToken
+var CreateCampaignRequest_Tags = &sCreateCampaignRequest_Tags
+
+var CreateCampaignResponse = &sCreateCampaignResponse
+var CreateCampaignResponse_Id = &sCreateCampaignResponse_Id
+var CreateCampaignResponse_Arn = &sCreateCampaignResponse_Arn
+
+var CreateSocialConnectionAuthorizationUrlRequest = &sCreateSocialConnectionAuthorizationUrlRequest
+var CreateSocialConnectionAuthorizationUrlRequest_Catalog = &sCreateSocialConnectionAuthorizationUrlRequest_Catalog
+var CreateSocialConnectionAuthorizationUrlRequest_Platform = &sCreateSocialConnectionAuthorizationUrlRequest_Platform
+
+var CreateSocialConnectionAuthorizationUrlResponse = &sCreateSocialConnectionAuthorizationUrlResponse
+var CreateSocialConnectionAuthorizationUrlResponse_Platform = &sCreateSocialConnectionAuthorizationUrlResponse_Platform
+var CreateSocialConnectionAuthorizationUrlResponse_AuthorizationUrl = &sCreateSocialConnectionAuthorizationUrlResponse_AuthorizationUrl
+
+var DeactivateCampaignAssetRequest = &sDeactivateCampaignAssetRequest
+var DeactivateCampaignAssetRequest_Catalog = &sDeactivateCampaignAssetRequest_Catalog
+var DeactivateCampaignAssetRequest_CampaignIdentifier = &sDeactivateCampaignAssetRequest_CampaignIdentifier
+var DeactivateCampaignAssetRequest_CampaignAssetIdentifier = &sDeactivateCampaignAssetRequest_CampaignAssetIdentifier
+
+var DeactivateCampaignAssetResponse = &sDeactivateCampaignAssetResponse
+var DeactivateCampaignAssetResponse_Id = &sDeactivateCampaignAssetResponse_Id
+var DeactivateCampaignAssetResponse_State = &sDeactivateCampaignAssetResponse_State
+var DeactivateCampaignAssetResponse_LastActivationStatus = &sDeactivateCampaignAssetResponse_LastActivationStatus
+var DeactivateCampaignAssetResponse_StateReason = &sDeactivateCampaignAssetResponse_StateReason
+
+var DeleteCampaignAssetRequest = &sDeleteCampaignAssetRequest
+var DeleteCampaignAssetRequest_Catalog = &sDeleteCampaignAssetRequest_Catalog
+var DeleteCampaignAssetRequest_CampaignIdentifier = &sDeleteCampaignAssetRequest_CampaignIdentifier
+var DeleteCampaignAssetRequest_CampaignAssetIdentifier = &sDeleteCampaignAssetRequest_CampaignAssetIdentifier
+
+var DeleteCampaignRequest = &sDeleteCampaignRequest
+var DeleteCampaignRequest_Catalog = &sDeleteCampaignRequest_Catalog
+var DeleteCampaignRequest_CampaignIdentifier = &sDeleteCampaignRequest_CampaignIdentifier
+
+var DeleteSocialConnectionRequest = &sDeleteSocialConnectionRequest
+var DeleteSocialConnectionRequest_Catalog = &sDeleteSocialConnectionRequest_Catalog
+var DeleteSocialConnectionRequest_Identifier = &sDeleteSocialConnectionRequest_Identifier
+var DeleteSocialConnectionRequest_ClientToken = &sDeleteSocialConnectionRequest_ClientToken
+
+var GetCampaignAssetActivationTaskRequest = &sGetCampaignAssetActivationTaskRequest
+var GetCampaignAssetActivationTaskRequest_Catalog = &sGetCampaignAssetActivationTaskRequest_Catalog
+var GetCampaignAssetActivationTaskRequest_CampaignIdentifier = &sGetCampaignAssetActivationTaskRequest_CampaignIdentifier
+
+var GetCampaignAssetActivationTaskResponse = &sGetCampaignAssetActivationTaskResponse
+var GetCampaignAssetActivationTaskResponse_CampaignId = &sGetCampaignAssetActivationTaskResponse_CampaignId
+var GetCampaignAssetActivationTaskResponse_TaskId = &sGetCampaignAssetActivationTaskResponse_TaskId
+var GetCampaignAssetActivationTaskResponse_TaskStatus = &sGetCampaignAssetActivationTaskResponse_TaskStatus
+var GetCampaignAssetActivationTaskResponse_StartedAt = &sGetCampaignAssetActivationTaskResponse_StartedAt
+var GetCampaignAssetActivationTaskResponse_EndedAt = &sGetCampaignAssetActivationTaskResponse_EndedAt
+var GetCampaignAssetActivationTaskResponse_Assets = &sGetCampaignAssetActivationTaskResponse_Assets
+
+var GetCampaignAssetExportTaskRequest = &sGetCampaignAssetExportTaskRequest
+var GetCampaignAssetExportTaskRequest_Catalog = &sGetCampaignAssetExportTaskRequest_Catalog
+var GetCampaignAssetExportTaskRequest_CampaignIdentifier = &sGetCampaignAssetExportTaskRequest_CampaignIdentifier
+var GetCampaignAssetExportTaskRequest_CampaignAssetExportTaskIdentifier = &sGetCampaignAssetExportTaskRequest_CampaignAssetExportTaskIdentifier
+
+var GetCampaignAssetExportTaskResponse = &sGetCampaignAssetExportTaskResponse
+var GetCampaignAssetExportTaskResponse_Id = &sGetCampaignAssetExportTaskResponse_Id
+var GetCampaignAssetExportTaskResponse_Status = &sGetCampaignAssetExportTaskResponse_Status
+var GetCampaignAssetExportTaskResponse_CreatedAt = &sGetCampaignAssetExportTaskResponse_CreatedAt
+var GetCampaignAssetExportTaskResponse_DownloadUrl = &sGetCampaignAssetExportTaskResponse_DownloadUrl
+var GetCampaignAssetExportTaskResponse_ExpiresAt = &sGetCampaignAssetExportTaskResponse_ExpiresAt
+var GetCampaignAssetExportTaskResponse_FailureReason = &sGetCampaignAssetExportTaskResponse_FailureReason
+
+var GetCampaignAssetRequest = &sGetCampaignAssetRequest
+var GetCampaignAssetRequest_Catalog = &sGetCampaignAssetRequest_Catalog
+var GetCampaignAssetRequest_CampaignIdentifier = &sGetCampaignAssetRequest_CampaignIdentifier
+var GetCampaignAssetRequest_CampaignAssetIdentifier = &sGetCampaignAssetRequest_CampaignAssetIdentifier
+
+var GetCampaignAssetResponse = &sGetCampaignAssetResponse
+var GetCampaignAssetResponse_Asset = &sGetCampaignAssetResponse_Asset
+
+var GetCampaignRequest = &sGetCampaignRequest
+var GetCampaignRequest_Catalog = &sGetCampaignRequest_Catalog
+var GetCampaignRequest_CampaignIdentifier = &sGetCampaignRequest_CampaignIdentifier
+
+var GetCampaignResponse = &sGetCampaignResponse
+var GetCampaignResponse_Campaign = &sGetCampaignResponse_Campaign
+
+var GetCampaignTemplateRequest = &sGetCampaignTemplateRequest
+var GetCampaignTemplateRequest_Catalog = &sGetCampaignTemplateRequest_Catalog
+var GetCampaignTemplateRequest_Identifier = &sGetCampaignTemplateRequest_Identifier
+
+var GetCampaignTemplateResponse = &sGetCampaignTemplateResponse
+var GetCampaignTemplateResponse_CampaignTemplate = &sGetCampaignTemplateResponse_CampaignTemplate
+
+var ListCampaignAssetsRequest = &sListCampaignAssetsRequest
+var ListCampaignAssetsRequest_Catalog = &sListCampaignAssetsRequest_Catalog
+var ListCampaignAssetsRequest_CampaignIdentifier = &sListCampaignAssetsRequest_CampaignIdentifier
+var ListCampaignAssetsRequest_MaxResults = &sListCampaignAssetsRequest_MaxResults
+var ListCampaignAssetsRequest_NextToken = &sListCampaignAssetsRequest_NextToken
+
+var ListCampaignAssetsResponse = &sListCampaignAssetsResponse
+var ListCampaignAssetsResponse_Items = &sListCampaignAssetsResponse_Items
+var ListCampaignAssetsResponse_NextToken = &sListCampaignAssetsResponse_NextToken
+
+var ListCampaignsRequest = &sListCampaignsRequest
+var ListCampaignsRequest_Catalog = &sListCampaignsRequest_Catalog
+var ListCampaignsRequest_CampaignIdentifiers = &sListCampaignsRequest_CampaignIdentifiers
+var ListCampaignsRequest_Name = &sListCampaignsRequest_Name
+var ListCampaignsRequest_States = &sListCampaignsRequest_States
+var ListCampaignsRequest_Sort = &sListCampaignsRequest_Sort
+var ListCampaignsRequest_MaxResults = &sListCampaignsRequest_MaxResults
+var ListCampaignsRequest_NextToken = &sListCampaignsRequest_NextToken
+
+var ListCampaignsResponse = &sListCampaignsResponse
+var ListCampaignsResponse_Items = &sListCampaignsResponse_Items
+var ListCampaignsResponse_NextToken = &sListCampaignsResponse_NextToken
+
+var ListSocialConnectionsRequest = &sListSocialConnectionsRequest
+var ListSocialConnectionsRequest_Catalog = &sListSocialConnectionsRequest_Catalog
+var ListSocialConnectionsRequest_Platform = &sListSocialConnectionsRequest_Platform
+var ListSocialConnectionsRequest_MaxResults = &sListSocialConnectionsRequest_MaxResults
+var ListSocialConnectionsRequest_NextToken = &sListSocialConnectionsRequest_NextToken
+
+var ListSocialConnectionsResponse = &sListSocialConnectionsResponse
+var ListSocialConnectionsResponse_Items = &sListSocialConnectionsResponse_Items
+var ListSocialConnectionsResponse_NextToken = &sListSocialConnectionsResponse_NextToken
+
+var ListTagsForResourceRequest = &sListTagsForResourceRequest
+var ListTagsForResourceRequest_ResourceArn = &sListTagsForResourceRequest_ResourceArn
+
+var ListTagsForResourceResponse = &sListTagsForResourceResponse
+var ListTagsForResourceResponse_ResourceArn = &sListTagsForResourceResponse_ResourceArn
+var ListTagsForResourceResponse_Tags = &sListTagsForResourceResponse_Tags
+
+var SearchCampaignTemplatesRequest = &sSearchCampaignTemplatesRequest
+var SearchCampaignTemplatesRequest_Catalog = &sSearchCampaignTemplatesRequest_Catalog
+var SearchCampaignTemplatesRequest_SearchText = &sSearchCampaignTemplatesRequest_SearchText
+var SearchCampaignTemplatesRequest_Industry = &sSearchCampaignTemplatesRequest_Industry
+var SearchCampaignTemplatesRequest_UseCase = &sSearchCampaignTemplatesRequest_UseCase
+var SearchCampaignTemplatesRequest_Language = &sSearchCampaignTemplatesRequest_Language
+var SearchCampaignTemplatesRequest_AwsServices = &sSearchCampaignTemplatesRequest_AwsServices
+var SearchCampaignTemplatesRequest_CustomerSegments = &sSearchCampaignTemplatesRequest_CustomerSegments
+var SearchCampaignTemplatesRequest_Themes = &sSearchCampaignTemplatesRequest_Themes
+var SearchCampaignTemplatesRequest_Collection = &sSearchCampaignTemplatesRequest_Collection
+var SearchCampaignTemplatesRequest_MaxResults = &sSearchCampaignTemplatesRequest_MaxResults
+var SearchCampaignTemplatesRequest_NextToken = &sSearchCampaignTemplatesRequest_NextToken
+
+var SearchCampaignTemplatesResponse = &sSearchCampaignTemplatesResponse
+var SearchCampaignTemplatesResponse_TotalResults = &sSearchCampaignTemplatesResponse_TotalResults
+var SearchCampaignTemplatesResponse_CampaignTemplates = &sSearchCampaignTemplatesResponse_CampaignTemplates
+var SearchCampaignTemplatesResponse_NextToken = &sSearchCampaignTemplatesResponse_NextToken
+
+var StartCampaignAssetActivationTaskRequest = &sStartCampaignAssetActivationTaskRequest
+var StartCampaignAssetActivationTaskRequest_Catalog = &sStartCampaignAssetActivationTaskRequest_Catalog
+var StartCampaignAssetActivationTaskRequest_CampaignIdentifier = &sStartCampaignAssetActivationTaskRequest_CampaignIdentifier
+var StartCampaignAssetActivationTaskRequest_CampaignAssetIdentifiers = &sStartCampaignAssetActivationTaskRequest_CampaignAssetIdentifiers
+var StartCampaignAssetActivationTaskRequest_ClientToken = &sStartCampaignAssetActivationTaskRequest_ClientToken
+
+var StartCampaignAssetActivationTaskResponse = &sStartCampaignAssetActivationTaskResponse
+var StartCampaignAssetActivationTaskResponse_CampaignId = &sStartCampaignAssetActivationTaskResponse_CampaignId
+var StartCampaignAssetActivationTaskResponse_TaskId = &sStartCampaignAssetActivationTaskResponse_TaskId
+var StartCampaignAssetActivationTaskResponse_TaskStatus = &sStartCampaignAssetActivationTaskResponse_TaskStatus
+var StartCampaignAssetActivationTaskResponse_StartedAt = &sStartCampaignAssetActivationTaskResponse_StartedAt
+var StartCampaignAssetActivationTaskResponse_EndedAt = &sStartCampaignAssetActivationTaskResponse_EndedAt
+var StartCampaignAssetActivationTaskResponse_Assets = &sStartCampaignAssetActivationTaskResponse_Assets
+
+var StartCampaignAssetExportTaskRequest = &sStartCampaignAssetExportTaskRequest
+var StartCampaignAssetExportTaskRequest_Catalog = &sStartCampaignAssetExportTaskRequest_Catalog
+var StartCampaignAssetExportTaskRequest_CampaignIdentifier = &sStartCampaignAssetExportTaskRequest_CampaignIdentifier
+var StartCampaignAssetExportTaskRequest_ClientToken = &sStartCampaignAssetExportTaskRequest_ClientToken
+
+var StartCampaignAssetExportTaskResponse = &sStartCampaignAssetExportTaskResponse
+var StartCampaignAssetExportTaskResponse_Id = &sStartCampaignAssetExportTaskResponse_Id
+var StartCampaignAssetExportTaskResponse_Status = &sStartCampaignAssetExportTaskResponse_Status
+
+var TagResourceRequest = &sTagResourceRequest
+var TagResourceRequest_ResourceArn = &sTagResourceRequest_ResourceArn
+var TagResourceRequest_Tags = &sTagResourceRequest_Tags
+
+var TagResourceResponse = &sTagResourceResponse
+
+var UntagResourceRequest = &sUntagResourceRequest
+var UntagResourceRequest_ResourceArn = &sUntagResourceRequest_ResourceArn
+var UntagResourceRequest_TagKeys = &sUntagResourceRequest_TagKeys
+
+var UntagResourceResponse = &sUntagResourceResponse
+
+var UpdateCampaignAssetRequest = &sUpdateCampaignAssetRequest
+var UpdateCampaignAssetRequest_Catalog = &sUpdateCampaignAssetRequest_Catalog
+var UpdateCampaignAssetRequest_CampaignIdentifier = &sUpdateCampaignAssetRequest_CampaignIdentifier
+var UpdateCampaignAssetRequest_CampaignAssetIdentifier = &sUpdateCampaignAssetRequest_CampaignAssetIdentifier
+var UpdateCampaignAssetRequest_FieldValues = &sUpdateCampaignAssetRequest_FieldValues
+var UpdateCampaignAssetRequest_Layout = &sUpdateCampaignAssetRequest_Layout
+var UpdateCampaignAssetRequest_SendMode = &sUpdateCampaignAssetRequest_SendMode
+var UpdateCampaignAssetRequest_ScheduledSendAt = &sUpdateCampaignAssetRequest_ScheduledSendAt
+var UpdateCampaignAssetRequest_ClientToken = &sUpdateCampaignAssetRequest_ClientToken
+
+var UpdateCampaignAssetResponse = &sUpdateCampaignAssetResponse
+var UpdateCampaignAssetResponse_Id = &sUpdateCampaignAssetResponse_Id
+var UpdateCampaignAssetResponse_State = &sUpdateCampaignAssetResponse_State
+var UpdateCampaignAssetResponse_ActivationIssues = &sUpdateCampaignAssetResponse_ActivationIssues
+
+var UpdateCampaignRequest = &sUpdateCampaignRequest
+var UpdateCampaignRequest_Catalog = &sUpdateCampaignRequest_Catalog
+var UpdateCampaignRequest_CampaignIdentifier = &sUpdateCampaignRequest_CampaignIdentifier
+var UpdateCampaignRequest_Name = &sUpdateCampaignRequest_Name
+var UpdateCampaignRequest_SenderEmail = &sUpdateCampaignRequest_SenderEmail
+var UpdateCampaignRequest_PrivacyPolicyUrl = &sUpdateCampaignRequest_PrivacyPolicyUrl
+var UpdateCampaignRequest_PartnerAddress = &sUpdateCampaignRequest_PartnerAddress
+var UpdateCampaignRequest_PartnerBadge = &sUpdateCampaignRequest_PartnerBadge
+var UpdateCampaignRequest_EmailTarget = &sUpdateCampaignRequest_EmailTarget
+var UpdateCampaignRequest_EmailTargetEngagementGroupIds = &sUpdateCampaignRequest_EmailTargetEngagementGroupIds
+var UpdateCampaignRequest_SocialConnections = &sUpdateCampaignRequest_SocialConnections
+var UpdateCampaignRequest_EstimatedBudget = &sUpdateCampaignRequest_EstimatedBudget
+var UpdateCampaignRequest_TotalBudget = &sUpdateCampaignRequest_TotalBudget
+var UpdateCampaignRequest_TargetAudience = &sUpdateCampaignRequest_TargetAudience
+var UpdateCampaignRequest_ClientToken = &sUpdateCampaignRequest_ClientToken
+var UpdateCampaignRequest_StartOn = &sUpdateCampaignRequest_StartOn
+var UpdateCampaignRequest_EndOn = &sUpdateCampaignRequest_EndOn
+
+var UpdateCampaignResponse = &sUpdateCampaignResponse
+var UpdateCampaignResponse_Id = &sUpdateCampaignResponse_Id
+
+var AWSPartnerDemandGenerator = &smithy.ServiceSchema{Schema: &s_AWSPartnerDemandGenerator, Version: "2026-05-31"}
