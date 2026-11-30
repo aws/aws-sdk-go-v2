@@ -3417,7 +3417,7 @@
                 "upstreamRegistryUrl": {
                     "target": "com.amazonaws.ecr#Url",
                     "traits": {
-                        "smithy.api#documentation": "<p>The registry URL of the upstream public registry to use as the source for the pull\n            through cache rule. The following is the syntax to use for each supported upstream\n            registry.</p>\n         <ul>\n            <li>\n               <p>Amazon ECR (<code>ecr</code>) –\n                        <code><accountId>.dkr.ecr.<region>.amazonaws.com</code>\n               </p>\n            </li>\n            <li>\n               <p>Amazon ECR Public (<code>ecr-public</code>) – <code>public.ecr.aws</code>\n               </p>\n            </li>\n            <li>\n               <p>Docker Hub (<code>docker-hub</code>) –\n                    <code>registry-1.docker.io</code>\n               </p>\n            </li>\n            <li>\n               <p>GitHub Container Registry (<code>github-container-registry</code>) –\n                        <code>ghcr.io</code>\n               </p>\n            </li>\n            <li>\n               <p>GitLab Container Registry (<code>gitlab-container-registry</code>) –\n                        <code>registry.gitlab.com</code>\n               </p>\n            </li>\n            <li>\n               <p>Kubernetes (<code>k8s</code>) – <code>registry.k8s.io</code>\n               </p>\n            </li>\n            <li>\n               <p>Microsoft Azure Container Registry (<code>azure-container-registry</code>) –\n                        <code><custom>.azurecr.io</code>\n               </p>\n            </li>\n            <li>\n               <p>Quay (<code>quay</code>) – <code>quay.io</code>\n               </p>\n            </li>\n         </ul>",
+                        "smithy.api#documentation": "<p>The registry URL of the upstream public registry to use as the source for the pull\n            through cache rule. The following is the syntax to use for each supported upstream\n            registry.</p>\n         <ul>\n            <li>\n               <p>Amazon ECR (<code>ecr</code>) –\n                        <code><accountId>.dkr.ecr.<region>.amazonaws.com</code>\n               </p>\n            </li>\n            <li>\n               <p>Amazon ECR Public (<code>ecr-public</code>) – <code>public.ecr.aws</code>\n               </p>\n            </li>\n            <li>\n               <p>Amazon ECR Public Premium (<code>ecr-public-premium</code>) –\n                    <code>ecr-premium.aws.com</code>, the registry endpoint for Amazon ECR Public Premium\n                    images</p>\n            </li>\n            <li>\n               <p>Docker Hub (<code>docker-hub</code>) –\n                    <code>registry-1.docker.io</code>\n               </p>\n            </li>\n            <li>\n               <p>GitHub Container Registry (<code>github-container-registry</code>) –\n                        <code>ghcr.io</code>\n               </p>\n            </li>\n            <li>\n               <p>GitLab Container Registry (<code>gitlab-container-registry</code>) –\n                        <code>registry.gitlab.com</code>\n               </p>\n            </li>\n            <li>\n               <p>Kubernetes (<code>k8s</code>) – <code>registry.k8s.io</code>\n               </p>\n            </li>\n            <li>\n               <p>Microsoft Azure Container Registry (<code>azure-container-registry</code>) –\n                        <code><custom>.azurecr.io</code>\n               </p>\n            </li>\n            <li>\n               <p>Quay (<code>quay</code>) – <code>quay.io</code>\n               </p>\n            </li>\n         </ul>",
                         "smithy.api#required": {}
                     }
                 },
@@ -3436,13 +3436,19 @@
                 "credentialArn": {
                     "target": "com.amazonaws.ecr#CredentialArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate\n            to the upstream registry.</p>"
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate\n            to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream\n            registry.</p>"
                     }
                 },
                 "customRoleArn": {
                     "target": "com.amazonaws.ecr#CustomRoleArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to\n            the ECR upstream registry. This role must be in the same account as the registry that\n            you are configuring.</p>"
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the\n            upstream registry. This role must be in the same account as the registry that you are\n            configuring.</p>\n         <p>For an Amazon ECR Public Premium upstream registry, specify this role together with\n            <code>upstreamRoleArn</code>. If you specify neither role, Amazon ECR uses its service-linked\n            role.</p>"
+                    }
+                },
+                "upstreamRoleArn": {
+                    "target": "com.amazonaws.ecr#CustomRoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role in the <code>aws</code> partition that Amazon ECR\n            assumes through <code>customRoleArn</code> to authenticate to the Amazon ECR Public Premium upstream\n            registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it\n            requires <code>customRoleArn</code>.</p>"
                     }
                 },
                 "upstreamRepositoryPrefix": {
@@ -3499,6 +3505,12 @@
                     "target": "com.amazonaws.ecr#CustomRoleArn",
                     "traits": {
                         "smithy.api#documentation": "<p>The ARN of the IAM role associated with the pull through cache rule.</p>"
+                    }
+                },
+                "upstreamRoleArn": {
+                    "target": "com.amazonaws.ecr#CustomRoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium\n            upstream registry.</p>"
                     }
                 },
                 "upstreamRepositoryPrefix": {
@@ -4042,6 +4054,12 @@
                     "target": "com.amazonaws.ecr#CustomRoleArn",
                     "traits": {
                         "smithy.api#documentation": "<p>The ARN of the IAM role associated with the pull through cache rule.</p>"
+                    }
+                },
+                "upstreamRoleArn": {
+                    "target": "com.amazonaws.ecr#CustomRoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium\n            upstream registry.</p>"
                     }
                 },
                 "upstreamRepositoryPrefix": {
@@ -8644,6 +8662,12 @@
                         "smithy.api#documentation": "<p>The ARN of the IAM role associated with the pull through cache rule.</p>"
                     }
                 },
+                "upstreamRoleArn": {
+                    "target": "com.amazonaws.ecr#CustomRoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium\n            upstream registry.</p>"
+                    }
+                },
                 "upstreamRepositoryPrefix": {
                     "target": "com.amazonaws.ecr#PullThroughCacheRuleRepositoryPrefix",
                     "traits": {
@@ -11908,13 +11932,19 @@
                 "credentialArn": {
                     "target": "com.amazonaws.ecr#CredentialArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate\n            to the upstream registry.</p>"
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret that identifies the credentials to authenticate\n            to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream\n            registry.</p>"
                     }
                 },
                 "customRoleArn": {
                     "target": "com.amazonaws.ecr#CustomRoleArn",
                     "traits": {
-                        "smithy.api#documentation": "<p>Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to\n            the ECR upstream registry. This role must be in the same account as the registry that\n            you are configuring.</p>"
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the\n            upstream registry. This role must be in the same account as the registry that you are\n            configuring.</p>\n         <p>For an Amazon ECR Public Premium upstream registry, specify this role together with\n            <code>upstreamRoleArn</code>. If you specify neither role, Amazon ECR uses its service-linked\n            role.</p>"
+                    }
+                },
+                "upstreamRoleArn": {
+                    "target": "com.amazonaws.ecr#CustomRoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role in the <code>aws</code> partition that Amazon ECR\n            assumes through <code>customRoleArn</code> to authenticate to the Amazon ECR Public Premium upstream\n            registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it\n            requires <code>customRoleArn</code>. If you omit both <code>customRoleArn</code> and\n            <code>upstreamRoleArn</code>, Amazon ECR uses its service-linked role.</p>"
                     }
                 }
             },
@@ -11953,6 +11983,12 @@
                     "target": "com.amazonaws.ecr#CustomRoleArn",
                     "traits": {
                         "smithy.api#documentation": "<p>The ARN of the IAM role associated with the pull through cache rule.</p>"
+                    }
+                },
+                "upstreamRoleArn": {
+                    "target": "com.amazonaws.ecr#CustomRoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium\n            upstream registry.</p>"
                     }
                 },
                 "upstreamRepositoryPrefix": {
@@ -12233,6 +12269,12 @@
                         "smithy.api#enumValue": "ecr-public"
                     }
                 },
+                "EcrPublicPremium": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ecr-public-premium"
+                    }
+                },
                 "Quay": {
                     "target": "smithy.api#Unit",
                     "traits": {
@@ -12358,6 +12400,12 @@
                     "target": "com.amazonaws.ecr#CustomRoleArn",
                     "traits": {
                         "smithy.api#documentation": "<p>The ARN of the IAM role associated with the pull through cache rule.</p>"
+                    }
+                },
+                "upstreamRoleArn": {
+                    "target": "com.amazonaws.ecr#CustomRoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium\n            upstream registry.</p>"
                     }
                 },
                 "upstreamRepositoryPrefix": {

@@ -1666,6 +1666,43 @@
         "com.amazonaws.sagemaker#AcceptEula": {
             "type": "boolean"
         },
+        "com.amazonaws.sagemaker#AccessControlConfiguration": {
+            "type": "structure",
+            "members": {
+                "Status": {
+                    "target": "com.amazonaws.sagemaker#AccessControlStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether the MLflow App uses fine-grained access control (FGAC). If you don't specify this parameter, the app doesn't use FGAC. Valid values:</p> <ul> <li> <p> <code>ENABLED</code> – You must register each principal other than the Platform Admin and grant it access before it has permissions in the app.</p> </li> <li> <p> <code>DISABLED</code> – The app uses IAM-only access.</p> </li> </ul>"
+                    }
+                },
+                "AdminPrincipalArn": {
+                    "target": "com.amazonaws.sagemaker#RoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ARN of the IAM role that you designate as the Platform Admin for the MLflow App. When you use this role while FGAC is enabled, you have unrestricted access inside the app. You can set the Platform Admin only with <code>CreateMlflowApp</code> or <code>UpdateMlflowApp</code>, not from the MLflow UI or MLflow APIs.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The fine-grained access control (FGAC) configuration for an MLflow App. FGAC is an optional authorization layer that uses workspaces, roles, and permissions to control what an IAM principal can do with MLflow resources in the app. FGAC supplements IAM: a principal must still have <code>sagemaker:CallMlflowAppApi</code> permission to reach the app. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-fine-grained-access-control.html\">Manage fine-grained access control for MLflow Apps</a>.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#AccessControlStatus": {
+            "type": "enum",
+            "members": {
+                "ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ENABLED"
+                    }
+                },
+                "DISABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DISABLED"
+                    }
+                }
+            }
+        },
         "com.amazonaws.sagemaker#AccountDefaultStatus": {
             "type": "enum",
             "members": {
@@ -1936,6 +1973,94 @@
                     "target": "com.amazonaws.sagemaker#AssociationEntityArn",
                     "traits": {
                         "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the destination.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.sagemaker#AddCandidate": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sagemaker#AddCandidateRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sagemaker#AddCandidateResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sagemaker#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#ResourceLimitExceeded"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#ResourceNotFound"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Adds a candidate and its evaluation metrics to a leaderboard, or adds evaluation metrics to an existing candidate.</p> <p>The candidate configuration (<code>CandidateConfig</code>) identifies the candidate. SageMaker derives the <code>CandidateId</code> from the configuration, so the same configuration always produces the same <code>CandidateId</code> on a leaderboard. The display name and labels aren't part of the identity.</p> <p>If a candidate with the same configuration already exists on the leaderboard, <code>AddCandidate</code> updates it as follows:</p> <ul> <li> <p>Adds the evaluation metrics in the request to the candidate's existing metrics.</p> </li> <li> <p>Replaces the candidate's labels if you specify <code>Labels</code>. If you don't specify <code>Labels</code>, the existing labels are kept.</p> </li> <li> <p>Keeps the existing display name. <code>DisplayName</code> takes effect only when the candidate is created.</p> </li> </ul>"
+            }
+        },
+        "com.amazonaws.sagemaker#AddCandidateRequest": {
+            "type": "structure",
+            "members": {
+                "LeaderboardArn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the leaderboard to add the candidate to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DisplayName": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateDisplayName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A display name for the candidate. SageMaker uses this value only when it creates the candidate. If the candidate already exists, SageMaker keeps its existing display name. The display name can't contain control characters or format characters.</p>"
+                    }
+                },
+                "Labels": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardLabelMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Key-value pairs that describe the candidate. Labels aren't part of the candidate's identity. If the candidate already exists, these labels replace its existing labels. To remove all labels, specify an empty map. If you don't specify labels, the existing labels are kept. Label keys and values can contain only Unicode letters, numbers, spaces, and the following characters: <code>_ . : / = + - @</code>.</p>"
+                    }
+                },
+                "CandidateConfig": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateConfig",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The configuration that identifies the candidate. Candidates with the same configuration have the same <code>CandidateId</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "EvaluationResults": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardEvaluationResultList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The evaluation metrics to add to the candidate, grouped by evaluation criterion.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ClientToken": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier for the request. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#AddCandidateResponse": {
+            "type": "structure",
+            "members": {
+                "CandidateId": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the candidate. If the candidate already existed, this is its existing ID.</p>"
                     }
                 }
             },
@@ -8187,6 +8312,33 @@
                 "smithy.api#documentation": "<p> The metadata of the Amazon Bedrock model import. </p>"
             }
         },
+        "com.amazonaws.sagemaker#BedrockModelSource": {
+            "type": "structure",
+            "members": {
+                "ModelId": {
+                    "target": "com.amazonaws.sagemaker#String",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The ID of the Amazon Bedrock model.</p>",
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 1024
+                        },
+                        "smithy.api#pattern": "^[A-Za-z0-9]([A-Za-z0-9._:/-]*[A-Za-z0-9])?$",
+                        "smithy.api#required": {}
+                    }
+                },
+                "RequestMetadata": {
+                    "target": "com.amazonaws.sagemaker#BedrockRequestMetadata",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Limits monitoring to the model invocations that carry these Amazon Bedrock request metadata entries. For more information, see <a href=\"https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-request-metadata.html\">request metadata</a> in the <i>Amazon Bedrock User Guide</i>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An Amazon Bedrock model that a model monitor configuration monitors.</p>"
+            }
+        },
         "com.amazonaws.sagemaker#BedrockProvisionedModelThroughputMetadata": {
             "type": "structure",
             "members": {
@@ -8199,6 +8351,41 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p> The metadata of the Amazon Bedrock provisioned model throughput. </p>"
+            }
+        },
+        "com.amazonaws.sagemaker#BedrockRequestMetadata": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.sagemaker#BedrockRequestMetadataKey"
+            },
+            "value": {
+                "target": "com.amazonaws.sagemaker#BedrockRequestMetadataValue"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A map of Amazon Bedrock request metadata keys and values. The map can have up to 16 entries.</p>",
+                "smithy.api#length": {
+                    "max": 16
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#BedrockRequestMetadataKey": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>An Amazon Bedrock request metadata key.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9\\s:_@$#=/+,-.]+$"
+            }
+        },
+        "com.amazonaws.sagemaker#BedrockRequestMetadataValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>An Amazon Bedrock request metadata value.</p>",
+                "smithy.api#length": {
+                    "max": 256
+                }
             }
         },
         "com.amazonaws.sagemaker#BestObjectiveNotImproving": {
@@ -15305,6 +15492,32 @@
                 "smithy.api#documentation": "<p>Defines the configuration for managed tier checkpointing in a HyperPod cluster. Managed tier checkpointing uses multiple storage tiers, including cluster CPU memory, to provide faster checkpoint operations and improved fault tolerance for large-scale model training. The system automatically saves checkpoints at high frequency to memory and periodically persists them to durable storage, like Amazon S3.</p>"
             }
         },
+        "com.amazonaws.sagemaker#CodeCommitConfig": {
+            "type": "structure",
+            "members": {
+                "RepositoryName": {
+                    "target": "com.amazonaws.sagemaker#CodeCommitRepositoryName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of an existing CodeCommit repository in your account.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the name of an existing Amazon Web Services CodeCommit repository to use for a <code>STANDARD</code> project.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#CodeCommitRepositoryName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 100
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9._\\-]+$"
+            }
+        },
         "com.amazonaws.sagemaker#CodeEditorAppImageConfig": {
             "type": "structure",
             "members": {
@@ -18873,6 +19086,13 @@
                         "smithy.api#documentation": "<p>The configuration parameters for utilization metrics.</p>"
                     }
                 },
+                "TracingConfig": {
+                    "target": "com.amazonaws.sagemaker#TracingConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for tracing the inference requests that the endpoint receives.</p>",
+                        "smithy.api#unstable": {}
+                    }
+                },
                 "CrossRegionTrafficConfig": {
                     "target": "com.amazonaws.sagemaker#CrossRegionTrafficConfig",
                     "traits": {
@@ -20368,7 +20588,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Creates a model customization job in Amazon SageMaker. A job runs a workload based on the job category and configuration you provide. You specify the job category, a schema-versioned configuration document, and an IAM role that grants Amazon SageMaker permission to access resources on your behalf.</p> <p>Specify one of the following job categories, which determines the type of workload that the job runs:</p> <dl> <dt>AgentRFT</dt> <dd> <p>Fine-tune a model using multi-turn reinforcement learning with reward signals.</p> </dd> <dt>AgentRFTEvaluation</dt> <dd> <p>Evaluate a fine-tuned or base model by running multi-turn rollouts against a held-out prompt dataset. This category computes metrics such as pass@k and mean reward.</p> </dd> <dt>DataQualityEvaluation</dt> <dd> <p>Evaluate the quality of a generated or bring-your-own dataset using quality metrics or your own specification.</p> </dd> <dt>DataTransformation</dt> <dd> <p>Transform datasets into the format you need, for example for model customization.</p> </dd> <dt>SyntheticDataGeneration</dt> <dd> <p>Generate synthetic training and testing datasets from your context data and specifications.</p> </dd> </dl> <p>Before creating a job, call <code>ListJobSchemaVersions</code> and <code>DescribeJobSchemaVersion</code> to retrieve the configuration schema for your job category. The <code>JobConfigDocument</code> must conform to the schema specified by <code>JobConfigSchemaVersion</code>.</p> <p>The following operations are related to <code>CreateJob</code>:</p> <ul> <li> <p> <code>DescribeJob</code> </p> </li> <li> <p> <code>ListJobs</code> </p> </li> <li> <p> <code>StopJob</code> </p> </li> <li> <p> <code>DeleteJob</code> </p> </li> <li> <p> <code>ListJobSchemaVersions</code> </p> </li> <li> <p> <code>DescribeJobSchemaVersion</code> </p> </li> </ul>"
+                "smithy.api#documentation": "<p>Creates a model customization job in Amazon SageMaker. A job runs a workload based on the job category and configuration you provide. You specify the job category, a schema-versioned configuration document, and an IAM role that grants Amazon SageMaker permission to access resources on your behalf.</p> <p>Specify one of the following job categories, which determines the type of workload that the job runs:</p> <dl> <dt>AgentRFT</dt> <dd> <p>Fine-tune a model using multi-turn reinforcement learning with reward signals.</p> </dd> <dt>AgentRFTEvaluation</dt> <dd> <p>Evaluate a fine-tuned or base model by running multi-turn rollouts against a held-out prompt dataset. This category computes metrics such as pass@k and mean reward.</p> </dd> <dt>DataQualityEvaluation</dt> <dd> <p>Evaluate the quality of a generated or bring-your-own dataset using quality metrics or your own specification.</p> </dd> <dt>DataTransformation</dt> <dd> <p>Transform datasets into the format you need, for example for model customization.</p> </dd> <dt>GapAnalysis</dt> <dd> <p>Run a gap analysis job. Analyze completed model evaluation results against your evaluation criteria to find the records that fail and categorize the failures behind model underperformance in your domain.</p> </dd> <dt>GenAIEvaluation</dt> <dd> <p>Evaluate models against evaluation criteria, such as large language model (LLM)-as-a-judge evaluators, or score your own pre-generated responses. Use this category to check response quality before you deploy.</p> </dd> <dt>SyntheticDataGeneration</dt> <dd> <p>Generate synthetic training and testing datasets from your context data and specifications.</p> </dd> </dl> <p>Before creating a job, call <code>ListJobSchemaVersions</code> and <code>DescribeJobSchemaVersion</code> to retrieve the configuration schema for your job category. The <code>JobConfigDocument</code> must conform to the schema specified by <code>JobConfigSchemaVersion</code>.</p> <p>The following operations are related to <code>CreateJob</code>:</p> <ul> <li> <p> <code>DescribeJob</code> </p> </li> <li> <p> <code>ListJobs</code> </p> </li> <li> <p> <code>StopJob</code> </p> </li> <li> <p> <code>DeleteJob</code> </p> </li> <li> <p> <code>ListJobSchemaVersions</code> </p> </li> <li> <p> <code>DescribeJobSchemaVersion</code> </p> </li> </ul>"
             }
         },
         "com.amazonaws.sagemaker#CreateJobRequest": {
@@ -20557,6 +20777,92 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.sagemaker#CreateLeaderboard": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sagemaker#CreateLeaderboardRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sagemaker#CreateLeaderboardResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sagemaker#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#ResourceAlreadyExists"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#ResourceLimitExceeded"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates a leaderboard. A leaderboard ranks candidates, such as your models, by the evaluation metrics that you add to it with <code>AddCandidate</code>.</p> <p>The leaderboard name must be unique in your account in the current Region. If a leaderboard with the same name already exists, <code>CreateLeaderboard</code> returns a <code>ResourceAlreadyExists</code> error.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#CreateLeaderboardRequest": {
+            "type": "structure",
+            "members": {
+                "Name": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the leaderboard. The name must be unique in your account in the current Region.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Type": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardType",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The type of the leaderboard. The type determines what kind of candidates the leaderboard ranks.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Description": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardDescription",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A description of the leaderboard.</p>"
+                    }
+                },
+                "RequiredMetrics": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardRequiredMetricList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The metrics that you expect each candidate on the leaderboard to report, grouped by evaluation criterion. SageMaker stores this list with the leaderboard and returns it in <code>GetLeaderboard</code>. <code>AddCandidate</code> doesn't check evaluation metrics against this list. You can't change the list after you create the leaderboard.</p>"
+                    }
+                },
+                "ClientToken": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier for the request. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon Web Services CLI generate one for you.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.sagemaker#TagList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Tags to apply to the leaderboard. You can add tags to your leaderboard in the same way you add them in other Amazon Web Services services that support tagging. For more information about tagging Amazon Web Services resources, see <a href=\"https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html\">Tagging your Amazon Web Services resources</a> in the <i>Tagging Amazon Web Services Resources User Guide</i>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#CreateLeaderboardResponse": {
+            "type": "structure",
+            "members": {
+                "Arn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the leaderboard.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.sagemaker#CreateMlflowApp": {
             "type": "operation",
             "input": {
@@ -20605,6 +20911,12 @@
                     "target": "com.amazonaws.sagemaker#KmsKeyId",
                     "traits": {
                         "smithy.api#documentation": "<p>The ID of the Amazon Web Services KMS key used to encrypt the data at rest associated with the MLflow App. If you don't specify a value, the MLflow App is not encrypted with a customer-managed key.</p>"
+                    }
+                },
+                "AccessControlConfiguration": {
+                    "target": "com.amazonaws.sagemaker#AccessControlConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the Platform Admin. To enable FGAC when you create the app, set <code>Status</code> to <code>ENABLED</code> and specify an <code>AdminPrincipalArn</code>. If you don't specify this parameter, the app doesn't use FGAC.</p>"
                     }
                 },
                 "ModelRegistrationMode": {
@@ -21213,6 +21525,108 @@
             },
             "traits": {
                 "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#CreateModelMonitorConfig": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sagemaker#CreateModelMonitorConfigRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sagemaker#CreateModelMonitorConfigResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sagemaker#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#ResourceInUse"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#ResourceLimitExceeded"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#ResourceNotFound"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates a model monitor configuration.</p> <p>The operation runs synchronously and is idempotent. If you retry the request with the same <code>ClientToken</code>, you get the result of the original request.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>",
+                "smithy.api#unstable": {}
+            }
+        },
+        "com.amazonaws.sagemaker#CreateModelMonitorConfigRequest": {
+            "type": "structure",
+            "members": {
+                "ModelMonitorConfigName": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the model monitor configuration.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "MonitoringSource": {
+                    "target": "com.amazonaws.sagemaker#MonitoringSource",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The source that the model monitor configuration monitors.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "EvaluationConfig": {
+                    "target": "com.amazonaws.sagemaker#EvaluationConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The evaluation monitoring settings. Specify <code>EvaluationConfig</code>.</p>"
+                    }
+                },
+                "ScheduleConfig": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorScheduleConfig",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The schedule on which the model monitor configuration runs.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "RoleArn": {
+                    "target": "com.amazonaws.sagemaker#RoleArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.sagemaker#TagList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of key-value pairs to apply to the model monitor configuration. For information about tagging, see <a href=\"https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html\">Tagging Amazon Web Services resources</a> in the <i>Amazon Web Services General Reference</i>.</p>"
+                    }
+                },
+                "ClientToken": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, you get the result of the original request and no error.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#CreateModelMonitorConfigResponse": {
+            "type": "structure",
+            "members": {
+                "ModelMonitorConfigArn": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the model monitor configuration.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
             }
         },
         "com.amazonaws.sagemaker#CreateModelOutput": {
@@ -22687,7 +23101,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Creates a machine learning (ML) project that can contain one or more templates that set up an ML pipeline from training to deploying an approved model.</p>"
+                "smithy.api#documentation": "<p>Creates a machine learning (ML) project. You can create the following types of projects:</p> <ul> <li> <p> <code>CLASSIC</code> - A project that contains one or more templates that set up an ML pipeline from training to deploying an approved model. To create a <code>CLASSIC</code> project, specify <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p> </li> <li> <p> <code>STANDARD</code> - A project that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard. To create a <code>STANDARD</code> project, specify <code>ProjectConfig</code>.</p> </li> </ul> <p> <code>STANDARD</code> projects are available only in the US East (N. Virginia) and US West (Oregon) Regions.</p>"
             }
         },
         "com.amazonaws.sagemaker#CreateProjectInput": {
@@ -22723,6 +23137,12 @@
                     "target": "com.amazonaws.sagemaker#CreateTemplateProviderList",
                     "traits": {
                         "smithy.api#documentation": "<p> An array of template provider configurations for creating infrastructure resources for the project. </p>"
+                    }
+                },
+                "ProjectConfig": {
+                    "target": "com.amazonaws.sagemaker#ProjectConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for a <code>STANDARD</code> project. Specify this to create a <code>STANDARD</code> project. You can't specify <code>ProjectConfig</code> together with <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p>"
                     }
                 }
             },
@@ -25427,6 +25847,54 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.sagemaker#DeleteCandidate": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sagemaker#DeleteCandidateRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sagemaker#DeleteCandidateResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sagemaker#ResourceNotFound"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Deletes a candidate and all of its evaluation metrics from a leaderboard.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#DeleteCandidateRequest": {
+            "type": "structure",
+            "members": {
+                "LeaderboardArn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CandidateId": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The ID of the candidate to delete.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#DeleteCandidateResponse": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.sagemaker#DeleteCluster": {
             "type": "operation",
             "input": {
@@ -26657,6 +27125,49 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.sagemaker#DeleteLeaderboard": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sagemaker#DeleteLeaderboardRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sagemaker#DeleteLeaderboardResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sagemaker#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#ResourceNotFound"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Deletes a leaderboard and its tags.</p> <p>You can't delete a leaderboard that has candidates. Delete its candidates first with <code>DeleteCandidate</code>. If the leaderboard still has candidates, <code>DeleteLeaderboard</code> returns a <code>ConflictException</code> error.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#DeleteLeaderboardRequest": {
+            "type": "structure",
+            "members": {
+                "Arn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the leaderboard to delete.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#DeleteLeaderboardResponse": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.sagemaker#DeleteMlflowApp": {
             "type": "operation",
             "input": {
@@ -26879,6 +27390,51 @@
             },
             "traits": {
                 "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#DeleteModelMonitorConfig": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sagemaker#DeleteModelMonitorConfigRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sagemaker#DeleteModelMonitorConfigResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sagemaker#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#ResourceNotFound"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Deletes a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN). Deletion is asynchronous: the status of the configuration changes to <code>Deleting</code>, and SageMaker AI removes the configuration when deletion completes. The response is empty.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>",
+                "smithy.api#idempotent": {},
+                "smithy.api#unstable": {}
+            }
+        },
+        "com.amazonaws.sagemaker#DeleteModelMonitorConfigRequest": {
+            "type": "structure",
+            "members": {
+                "ModelMonitorConfigNameOrArn": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigNameOrArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#DeleteModelMonitorConfigResponse": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#output": {}
             }
         },
         "com.amazonaws.sagemaker#DeleteModelPackage": {
@@ -31399,6 +31955,13 @@
                         "smithy.api#documentation": "<p>The configuration parameters for utilization metrics.</p>"
                     }
                 },
+                "TracingConfig": {
+                    "target": "com.amazonaws.sagemaker#TracingConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tracing configuration, if the endpoint configuration sets one.</p>",
+                        "smithy.api#unstable": {}
+                    }
+                },
                 "CrossRegionTrafficConfig": {
                     "target": "com.amazonaws.sagemaker#CrossRegionTrafficConfig",
                     "traits": {
@@ -31524,6 +32087,13 @@
                     "target": "com.amazonaws.sagemaker#MetricsConfig",
                     "traits": {
                         "smithy.api#documentation": "<p>The configuration parameters for utilization metrics.</p>"
+                    }
+                },
+                "TracingConfig": {
+                    "target": "com.amazonaws.sagemaker#TracingConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tracing configuration of the endpoint, if its endpoint configuration sets one.</p>",
+                        "smithy.api#unstable": {}
                     }
                 },
                 "CrossRegionTrafficConfig": {
@@ -34176,6 +34746,12 @@
                     "target": "com.amazonaws.sagemaker#KmsKeyId",
                     "traits": {
                         "smithy.api#documentation": "<p>The ID of the Amazon Web Services KMS key used to encrypt the data at rest associated with the MLflow App. This field is absent if the MLflow App is not encrypted with a customer-managed key.</p>"
+                    }
+                },
+                "AccessControlConfiguration": {
+                    "target": "com.amazonaws.sagemaker#AccessControlConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Contains the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the ARN of the Platform Admin.</p>"
                     }
                 },
                 "Status": {
@@ -36847,6 +37423,18 @@
                 },
                 "LastModifiedBy": {
                     "target": "com.amazonaws.sagemaker#UserContext"
+                },
+                "ProjectType": {
+                    "target": "com.amazonaws.sagemaker#ProjectType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of the project. If this value is not returned, the project is a <code>CLASSIC</code> project.</p>"
+                    }
+                },
+                "ProjectConfigDetails": {
+                    "target": "com.amazonaws.sagemaker#ProjectConfigDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration of a <code>STANDARD</code> project. Returned only for <code>STANDARD</code> projects.</p>"
+                    }
                 }
             },
             "traits": {
@@ -40883,6 +41471,9 @@
         "com.amazonaws.sagemaker#EnableSessionTagChaining": {
             "type": "boolean"
         },
+        "com.amazonaws.sagemaker#EnableTracing": {
+            "type": "boolean"
+        },
         "com.amazonaws.sagemaker#EnabledOrDisabled": {
             "type": "enum",
             "members": {
@@ -41697,6 +42288,79 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>This is an error field object that contains the error code and the reason for an operation failure.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#EvalCriteriaConfig": {
+            "type": "structure",
+            "members": {
+                "EvalCriteriaArn": {
+                    "target": "com.amazonaws.sagemaker#String",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the Eval Criteria, a SageMaker AI hub content resource. The ARN can end with a version in the form <code>major.minor.patch</code>.</p>",
+                        "smithy.api#length": {
+                            "min": 20,
+                            "max": 2048
+                        },
+                        "smithy.api#pattern": "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:[0-9]{12}:hub-content/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}/[A-Za-z]+/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}(/[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4})?$",
+                        "smithy.api#required": {}
+                    }
+                },
+                "EvalCriteriaVersion": {
+                    "target": "com.amazonaws.sagemaker#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the Eval Criteria, in the form <code>major.minor.patch</code>. Each part is 1 to 4 digits.</p>",
+                        "smithy.api#length": {
+                            "min": 5,
+                            "max": 14
+                        },
+                        "smithy.api#pattern": "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}$"
+                    }
+                },
+                "Sampling": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorSampling",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The sampling settings that every evaluator under the Eval Criteria shares.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>One Eval Criteria and the sampling settings that every evaluator under it shares.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#EvalCriteriaConfigList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sagemaker#EvalCriteriaConfig"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of Eval Criteria, each with its own sampling settings, which every evaluator under that Eval Criteria shares. During the public preview, the list holds one Eval Criteria.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#EvaluationConfig": {
+            "type": "union",
+            "members": {
+                "EvalCriteria": {
+                    "target": "com.amazonaws.sagemaker#EvalCriteriaConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>One Eval Criteria and its sampling settings.</p>"
+                    }
+                },
+                "EvalCriteriaList": {
+                    "target": "com.amazonaws.sagemaker#EvalCriteriaConfigList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of Eval Criteria, each with its own sampling settings.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The evaluation monitoring settings. Specify exactly one member: <code>EvalCriteria</code> for one Eval Criteria, or <code>EvalCriteriaList</code> for a list of Eval Criteria, each with its own sampling.</p>"
             }
         },
         "com.amazonaws.sagemaker#EvaluationType": {
@@ -44099,6 +44763,103 @@
                 "smithy.api#documentation": "<p>The generative AI settings for the SageMaker Canvas application.</p> <p>Configure these settings for Canvas users starting chats with generative AI foundation models. For more information, see <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-fm-chat.html\"> Use generative AI with foundation models</a>.</p>"
             }
         },
+        "com.amazonaws.sagemaker#GetCandidate": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sagemaker#GetCandidateRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sagemaker#GetCandidateResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sagemaker#ResourceNotFound"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns information about a candidate on a leaderboard, including all of its evaluation metrics.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#GetCandidateRequest": {
+            "type": "structure",
+            "members": {
+                "LeaderboardArn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CandidateId": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateId",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The ID of the candidate.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#GetCandidateResponse": {
+            "type": "structure",
+            "members": {
+                "CandidateId": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the candidate.</p>"
+                    }
+                },
+                "LeaderboardArn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the leaderboard that the candidate belongs to.</p>"
+                    }
+                },
+                "DisplayName": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateDisplayName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The display name of the candidate.</p>"
+                    }
+                },
+                "Labels": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardLabelMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The labels of the candidate.</p>"
+                    }
+                },
+                "CandidateConfig": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration that identifies the candidate.</p>"
+                    }
+                },
+                "EvaluationResults": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardEvaluationResultList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>All of the evaluation metrics that were added to the candidate, grouped by evaluation criterion.</p>"
+                    }
+                },
+                "CreationTime": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>When the candidate was added to the leaderboard.</p>"
+                    }
+                },
+                "LastModifiedTime": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>When the candidate was last modified.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.sagemaker#GetCapacityReservationUsage": {
             "type": "operation",
             "input": {
@@ -44351,6 +45112,89 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.sagemaker#GetLeaderboard": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sagemaker#GetLeaderboardRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sagemaker#GetLeaderboardResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sagemaker#ResourceNotFound"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns information about a leaderboard.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#GetLeaderboardRequest": {
+            "type": "structure",
+            "members": {
+                "Arn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the leaderboard.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#GetLeaderboardResponse": {
+            "type": "structure",
+            "members": {
+                "Arn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the leaderboard.</p>"
+                    }
+                },
+                "Name": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the leaderboard.</p>"
+                    }
+                },
+                "Type": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of the leaderboard.</p>"
+                    }
+                },
+                "Description": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardDescription",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The description of the leaderboard.</p>"
+                    }
+                },
+                "RequiredMetrics": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardRequiredMetricList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The metrics that you specified for the leaderboard when you created it, grouped by evaluation criterion.</p>"
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.sagemaker#TagList",
+                    "traits": {
+                        "smithy.api#documentation": "<p> <code>GetLeaderboard</code> doesn't return this field. To get the tags of a leaderboard, use <code>ListTags</code>.</p>"
+                    }
+                },
+                "CreationTime": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>When the leaderboard was created.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.sagemaker#GetLineageGroupPolicy": {
             "type": "operation",
             "input": {
@@ -44397,6 +45241,292 @@
                     "target": "com.amazonaws.sagemaker#ResourcePolicyString",
                     "traits": {
                         "smithy.api#documentation": "<p>The resource policy that gives access to the lineage group in another account.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.sagemaker#GetModelMonitorConfig": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sagemaker#GetModelMonitorConfigRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sagemaker#GetModelMonitorConfigResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sagemaker#ResourceNotFound"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>",
+                "smithy.api#readonly": {},
+                "smithy.api#unstable": {}
+            }
+        },
+        "com.amazonaws.sagemaker#GetModelMonitorConfigRequest": {
+            "type": "structure",
+            "members": {
+                "ModelMonitorConfigNameOrArn": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigNameOrArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#GetModelMonitorConfigResponse": {
+            "type": "structure",
+            "members": {
+                "ModelMonitorConfigArn": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the model monitor configuration.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ModelMonitorConfigName": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the model monitor configuration.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "MonitoringSource": {
+                    "target": "com.amazonaws.sagemaker#MonitoringSource",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The source that the model monitor configuration monitors.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "EvaluationConfig": {
+                    "target": "com.amazonaws.sagemaker#EvaluationConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The evaluation monitoring settings. This field is present for an evaluation monitor.</p>"
+                    }
+                },
+                "ScheduleConfig": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorScheduleConfig",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The schedule on which the model monitor configuration runs.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the model monitor configuration.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "StatusReason": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigStatusReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Details about the failure, if the status of the model monitor configuration is <code>Failed</code> or <code>DeleteFailed</code>.</p>"
+                    }
+                },
+                "Version": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigVersion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the model monitor configuration. The version increments each time you update the configuration, so you can trace results to the configuration that produced them.</p>"
+                    }
+                },
+                "RoleArn": {
+                    "target": "com.amazonaws.sagemaker#RoleArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time that the model monitor configuration was created.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "UpdatedAt": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time that the model monitor configuration was last updated.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.sagemaker#GetModelMonitorExecution": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sagemaker#GetModelMonitorExecutionRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sagemaker#GetModelMonitorExecutionResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sagemaker#ResourceNotFound"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns information about one execution of a model monitor configuration. You identify the execution by the name or Amazon Resource Name (ARN) of the configuration and the time that the execution was scheduled to run.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>",
+                "smithy.api#readonly": {},
+                "smithy.api#unstable": {}
+            }
+        },
+        "com.amazonaws.sagemaker#GetModelMonitorExecutionRequest": {
+            "type": "structure",
+            "members": {
+                "ModelMonitorConfigNameOrArn": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigNameOrArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ScheduledAt": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time that the execution was scheduled to run.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#GetModelMonitorExecutionResponse": {
+            "type": "structure",
+            "members": {
+                "ModelMonitorConfigArn": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the model monitor configuration.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ModelMonitorConfigName": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the model monitor configuration.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ConfigVersion": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigVersion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the model monitor configuration that the execution used.</p>"
+                    }
+                },
+                "ScheduledAt": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time that the execution was scheduled to run.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "StartedAt": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time that the execution started.</p>"
+                    }
+                },
+                "EndedAt": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time that the execution ended.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorExecutionStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the execution.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "FailureReason": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorExecutionFailureReason",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason that the execution failed, if it failed.</p>"
+                    }
+                },
+                "ReasonCode": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorExecutionReasonCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason that the execution produced no scored result. This field is absent when the execution produced a scored result.</p>"
+                    }
+                },
+                "TracesRead": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorExecutionCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of traces that the execution read.</p>"
+                    }
+                },
+                "TracesSampled": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorExecutionCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of traces that the execution sampled.</p>"
+                    }
+                },
+                "ScorerCount": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorScorerCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of scorers that the execution used.</p>"
+                    }
+                },
+                "ScorerInvocationsRun": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorExecutionCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of scorer invocations that ran.</p>"
+                    }
+                },
+                "ScorerInvocationsSucceeded": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorExecutionCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of scorer invocations that succeeded.</p>"
+                    }
+                },
+                "ScorerInvocationsFailed": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorExecutionCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of scorer invocations that failed.</p>"
+                    }
+                },
+                "PerScorer": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorScorerStatList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The invocation counts for each scorer in the execution.</p>"
+                    }
+                },
+                "EvalCriteriaVersion": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorCriteriaVersion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the Eval Criteria that the execution used.</p>"
                     }
                 }
             },
@@ -52026,6 +53156,18 @@
                         "smithy.api#enumValue": "AgentRFTEvaluation"
                     }
                 },
+                "GEN_AI_EVALUATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GenAIEvaluation"
+                    }
+                },
+                "GAP_ANALYSIS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GapAnalysis"
+                    }
+                },
                 "DATA_TRANSFORMATION": {
                     "target": "smithy.api#Unit",
                     "traits": {
@@ -53353,6 +54495,748 @@
                 }
             }
         },
+        "com.amazonaws.sagemaker#LeaderboardArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^arn:(aws|aws-cn|aws-us-gov):sagemaker:[a-z0-9-]+:[0-9]{12}:leaderboard/[a-zA-Z0-9/_-]+$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardCandidateConfig": {
+            "type": "structure",
+            "members": {
+                "CustomerModelConfig": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCustomerModelConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration of a candidate that is one of your models.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration that identifies a leaderboard candidate.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardCandidateDimension": {
+            "type": "structure",
+            "members": {
+                "Key": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateDimensionKey",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "The dimension key.",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Value": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateDimensionValue",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "The dimension value. The required format depends on the key.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A key-value pair that, together with the other fields of the customer model configuration,\ndefines a leaderboard candidate."
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardCandidateDimensionKey": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The key of a leaderboard candidate dimension, in upper snake case. The following keys are supported;\nrequests with any other key are rejected with a ValidationException.\n\n- RAG_KNOWLEDGE_BASE_ARN: the ARN of the Amazon Bedrock Knowledge Base used for retrieval,\n  optionally followed by a \":<12 hexadecimal characters>\" revision suffix.\n- RAG_PROMPT_TEMPLATE_ARN: the versioned ARN of the Amazon Bedrock prompt used as the RAG prompt\n  template. Optional; when absent, the default RAG prompt template is used. Requires\n  RAG_KNOWLEDGE_BASE_ARN.\n- RAG_NUMBER_OF_RESULTS: the number of passages retrieved from the Knowledge Base, as a decimal\n  integer from 1 to 100 with no leading zeros. Required when RAG_KNOWLEDGE_BASE_ARN is set; specify\n  the value even when it is the default.\n- PROMPT_TEMPLATE_ARN: the ARN of the candidate's prompt template. Equivalent to the\n  PromptTemplateArn field of the customer model configuration.\n\nKeys prefixed with RAG_ describe retrieval-augmented generation (RAG): the Knowledge Base, the RAG\nprompt template, and the number of passages retrieved. RAG_KNOWLEDGE_BASE_ARN and\nRAG_NUMBER_OF_RESULTS must be set together.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[A-Z][A-Z0-9_]*$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardCandidateDimensionList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sagemaker#LeaderboardCandidateDimension"
+            },
+            "traits": {
+                "smithy.api#documentation": "A list of candidate dimensions. Each key can appear at most once.",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 50
+                },
+                "smithy.api#uniqueItems": {}
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardCandidateDimensionValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The value of a candidate dimension. Must not contain the '|' character or whitespace. The required\nformat depends on the dimension key.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^[^|\\s]+$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardCandidateDisplayName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 256
+                },
+                "smithy.api#pattern": "^[\\p{L}\\p{M}\\p{Z}\\p{S}\\p{N}\\p{P}]*$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardCandidateEvaluationResult": {
+            "type": "structure",
+            "members": {
+                "CriterionName": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCriterionName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the evaluation criterion.</p>"
+                    }
+                },
+                "Metrics": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardMetricMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The metric values for the criterion, as a map of metric name to value.</p>"
+                    }
+                },
+                "SourceId": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardSourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifier of the source run that produced the result, such as an MLflow run ID.</p>"
+                    }
+                },
+                "RecordedAt": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>When the evaluation result was produced.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The metrics for one evaluation criterion from a candidate's most recent evaluation run, as returned by <code>ListCandidates</code>.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardCandidateEvaluationResultList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sagemaker#LeaderboardCandidateEvaluationResult"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardCandidateFilters": {
+            "type": "structure",
+            "members": {
+                "DatasetArn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardDatasetArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Returns only the candidates with this dataset. You can specify:</p> <ul> <li> <p>The ARN of a SageMaker hub content document of type <code>DataSet</code>.</p> </li> <li> <p>The S3 URI of the dataset.</p> </li> </ul>"
+                    }
+                },
+                "EvalCriteriaArn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardEvalCriteriaArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Returns only the candidates with this evaluation criteria ARN, the ARN of a SageMaker hub content document of type <code>JsonDoc</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Filters for <code>ListCandidates</code>. If you specify more than one filter, a candidate must match all of them.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardCandidateId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9][a-zA-Z0-9\\-]{0,63}$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardCandidateProducer": {
+            "type": "enum",
+            "members": {
+                "MLFLOW": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The result was produced by MLflow.</p>",
+                        "smithy.api#enumValue": "MLFLOW"
+                    }
+                },
+                "EXTERNAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The result was produced by a source other than MLflow.</p>",
+                        "smithy.api#enumValue": "EXTERNAL"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The source that produced an evaluation result.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardCandidateSummary": {
+            "type": "structure",
+            "members": {
+                "CandidateId": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID of the candidate.</p>"
+                    }
+                },
+                "DisplayName": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateDisplayName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The display name of the candidate.</p>"
+                    }
+                },
+                "Labels": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardLabelMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The labels of the candidate.</p>"
+                    }
+                },
+                "CandidateConfig": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration that identifies the candidate.</p>"
+                    }
+                },
+                "EvaluationResults": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateEvaluationResultList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>For each evaluation criterion, the metrics from the candidate's most recent evaluation run.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A candidate in a <code>ListCandidates</code> response.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardCandidateSummaryList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sagemaker#LeaderboardCandidateSummary"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardClientToken": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9-]+$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardCriterionName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9][a-zA-Z0-9_\\-]{0,63}$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardCustomerModelConfig": {
+            "type": "structure",
+            "members": {
+                "ModelRef": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardModelRef",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>A reference to the model that was evaluated, such as the ARN of a SageMaker model package or a model identifier.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "DatasetArn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardDatasetArn",
+                    "traits": {
+                        "smithy.api#documentation": "The dataset the candidate was evaluated on: the ARN of a SageMaker hub content DataSet, or the S3 URI of the\ndataset. Optional."
+                    }
+                },
+                "EvalCriteriaArn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardEvalCriteriaArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The ARN of the evaluation criteria that the candidate was evaluated with. Specify the ARN of a SageMaker hub content document of type <code>JsonDoc</code>, optionally with its version, for example <code>arn:aws:sagemaker:aa-example-3:111122223333:hub-content/my-hub/JsonDoc/my-criteria/1.0.0</code>. For content in a public hub, the account is <code>aws</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "PromptTemplateArn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardPromptTemplateArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the prompt template that you use with the model. Optional. Specify the ARN of a SageMaker hub content document or of an Amazon Bedrock prompt, such as a prompt version ARN.</p>"
+                    }
+                },
+                "Dimensions": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateDimensionList",
+                    "traits": {
+                        "smithy.api#documentation": "Additional key-value pairs that define the candidate, such as the retrieval-augmented generation\n(RAG) Knowledge Base, RAG prompt template, and RAG number of results. Dimensions are part of the\ncandidate's identity: two candidates that differ only in their dimensions are distinct candidates.\nEach key can appear at most once."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration of a candidate that is one of your models. The values of <code>ModelRef</code>, <code>DatasetArn</code>, <code>EvalCriteriaArn</code>, <code>PromptTemplateArn</code>, and <code>Dimensions</code> together identify the candidate. If any of these values differ, the configurations are different candidates.</p> <p> <code>Dimensions</code> supports the following keys. If you specify another key, <code>AddCandidate</code> returns a <code>ValidationException</code> error.</p> <ul> <li> <p> <code>RAG_KNOWLEDGE_BASE_ARN</code> - The ARN of the Amazon Bedrock knowledge base used for retrieval, in the format <code>arn:partition:bedrock:region:account-id:knowledge-base/knowledge-base-id</code>. The partition is <code>aws</code>, <code>aws-cn</code>, or <code>aws-us-gov</code>, the account ID is 12 digits, and the knowledge base ID is 10 letters or digits. You can add a revision suffix, a colon followed by 12 lowercase hexadecimal characters.</p> </li> <li> <p> <code>RAG_NUMBER_OF_RESULTS</code> - The number of passages retrieved from the knowledge base, from 1 to 100, with no leading zeros. Required when you specify <code>RAG_KNOWLEDGE_BASE_ARN</code>. Specify the value even if it's the default.</p> </li> <li> <p> <code>RAG_PROMPT_TEMPLATE_ARN</code> - The versioned ARN of the Amazon Bedrock prompt used as the retrieval-augmented generation (RAG) prompt template, in the format <code>arn:partition:bedrock:region:account-id:prompt/prompt-id:version</code>. The prompt ID is 10 letters or digits, and the version number (1 to 5 digits) is required. This key is optional. If you don't specify it, the default RAG prompt template is used. Requires <code>RAG_KNOWLEDGE_BASE_ARN</code>.</p> </li> <li> <p> <code>RAG_KNOWLEDGE_BASE_LAST_MODIFIED_TIME</code> - When the knowledge base's settings or synced content last changed, as an RFC 3339 timestamp in UTC that ends in <code>Z</code>, such as <code>2026-11-20T18:30:00Z</code>. A fractional second can have 1 to 9 digits, without trailing zeros. Optional. Requires <code>RAG_KNOWLEDGE_BASE_ARN</code>.</p> </li> <li> <p> <code>PROMPT_TEMPLATE_ARN</code> - The ARN of the candidate's prompt template, from 20 to 2048 characters. This is the same as <code>PromptTemplateArn</code>. If you specify both, they must have the same value.</p> </li> </ul> <p>You must specify <code>RAG_KNOWLEDGE_BASE_ARN</code> and <code>RAG_NUMBER_OF_RESULTS</code> together. Each key can appear only once. Dimension values can't contain whitespace, control characters, format characters, or the <code>|</code> character.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardDatasetArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The dataset the candidate was evaluated on: a SageMaker hub content DataSet ARN, optionally versioned, with a\n12-digit or \"aws\" (public hub) account, or the S3 URI of an S3-backed dataset. These are the two forms the\nevaluation service records.",
+                "smithy.api#length": {
+                    "min": 8,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:([0-9]{12}|aws):hub-content/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}/DataSet/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}(/[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4})?|s3://[a-z0-9][a-z0-9.\\-]{1,61}[a-z0-9](/[^\\s\\p{Cc}\\p{Cf}]*)?)$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardDescription": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "max": 1024
+                },
+                "smithy.api#pattern": "^[\\p{L}\\p{M}\\p{Z}\\p{S}\\p{N}\\p{P}]*$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardEvalCriteriaArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The ARN of the evaluation criteria: a SageMaker hub content JsonDoc, optionally versioned. The account is a\n12-digit account ID, or \"aws\" for content in a public hub. Same grammar as the evaluation service's criteria\nARN check.",
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:([0-9]{12}|aws):hub-content/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}/JsonDoc/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}(/[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4})?$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardEvaluationResult": {
+            "type": "structure",
+            "members": {
+                "CriterionName": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCriterionName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the evaluation criterion.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Metrics": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardMetricMap",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The metric values for the criterion, as a map of metric name to value.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Producer": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateProducer",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The source that produced the evaluation result.</p>"
+                    }
+                },
+                "SourceId": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardSourceId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID that the producer's system, such as MLflow, assigns to the evaluation run that produced the result. The ID must begin with a letter or number and can contain only letters, numbers, hyphens (-), and underscores (_).</p>"
+                    }
+                },
+                "SourceUrl": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardSourceUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A URL where you can view the evaluation run that produced the result. The URL must begin with <code>https://</code>.</p>"
+                    }
+                },
+                "References": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardReferenceMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Key-value pairs that link the result to related resources. Keys can contain only Unicode letters, numbers, spaces, and the following characters: <code>_ . : / = + - @</code>. Values can't contain control characters or format characters.</p>"
+                    }
+                },
+                "RecordedAt": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>When the evaluation result was produced. <code>ListCandidates</code> uses this value to find the candidate's most recent evaluation run.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "IngestedAt": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>When SageMaker added the result to the leaderboard. SageMaker sets this value. If you specify it in <code>AddCandidate</code>, SageMaker ignores it.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The result of evaluating a candidate against one evaluation criterion.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardEvaluationResultList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sagemaker#LeaderboardEvaluationResult"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardLabelKey": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                },
+                "smithy.api#pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardLabelMap": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.sagemaker#LeaderboardLabelKey"
+            },
+            "value": {
+                "target": "com.amazonaws.sagemaker#LeaderboardLabelValue"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 50
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardLabelValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 256
+                },
+                "smithy.api#pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardMaxResults": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardMetricMap": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.sagemaker#LeaderboardMetricName"
+            },
+            "value": {
+                "target": "com.amazonaws.sagemaker#LeaderboardMetricValue"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardMetricName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9][a-zA-Z0-9_\\-/:.]{0,255}$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardMetricNameList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sagemaker#LeaderboardMetricName"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardMetricValue": {
+            "type": "double"
+        },
+        "com.amazonaws.sagemaker#LeaderboardModelRef": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^\\S{1,2048}$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 63
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardPromptTemplateArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The ARN of the prompt template: a SageMaker hub content ARN or an Amazon Bedrock prompt ARN, such as a\nPrompt Management version ARN.",
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]+:([0-9]{12}|aws):hub-content/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}/[a-zA-Z]+/[a-zA-Z0-9](-*[a-zA-Z0-9]){0,63}(/[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4})?|arn:aws[a-z\\-]*:bedrock:[a-z0-9\\-]+:[0-9]{12}:prompt/[^\\s\\p{Cc}\\p{Cf}]+)$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardReferenceKey": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                },
+                "smithy.api#pattern": "^([\\p{L}\\p{Z}\\p{N}_.:/=+\\-@]*)$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardReferenceMap": {
+            "type": "map",
+            "key": {
+                "target": "com.amazonaws.sagemaker#LeaderboardReferenceKey"
+            },
+            "value": {
+                "target": "com.amazonaws.sagemaker#LeaderboardReferenceValue"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardReferenceValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^[\\p{L}\\p{M}\\p{Z}\\p{S}\\p{N}\\p{P}]*$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardRequiredMetric": {
+            "type": "structure",
+            "members": {
+                "CriterionName": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCriterionName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the evaluation criterion.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "MetricNames": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardMetricNameList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The names of the metrics for the criterion.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The metrics that candidates are expected to report for one evaluation criterion.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardRequiredMetricList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sagemaker#LeaderboardRequiredMetric"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardSortBy": {
+            "type": "enum",
+            "members": {
+                "CREATION_TIME": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Sort by when the candidate was added to the leaderboard.</p>",
+                        "smithy.api#enumValue": "CREATION_TIME"
+                    }
+                },
+                "METRIC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Sort by the value of the metric in <code>SortMetric</code> from each candidate's most recent evaluation run.</p>",
+                        "smithy.api#enumValue": "METRIC"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The field to sort leaderboard candidates by.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardSortMetric": {
+            "type": "structure",
+            "members": {
+                "CriterionName": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCriterionName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the evaluation criterion that reports the metric.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "MetricName": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardMetricName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the metric.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The metric to sort candidates by in <code>ListCandidates</code>.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardSortOrder": {
+            "type": "enum",
+            "members": {
+                "ASCENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Ascending order.</p>",
+                        "smithy.api#enumValue": "ASCENDING"
+                    }
+                },
+                "DESCENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Descending order.</p>",
+                        "smithy.api#enumValue": "DESCENDING"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The order to sort leaderboard candidates in.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardSourceId": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The identifier of the run that produced the result, such as an MLflow run ID. Same pattern as an\nMLflow run ID.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9][a-zA-Z0-9_\\-]{0,255}$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardSourceUrl": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "An https URL that links to the source of the evaluation result.",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^https://([^/]+)/?(.*)$"
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardSummary": {
+            "type": "structure",
+            "members": {
+                "Arn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardArn",
+                    "traits": {
+                        "smithy.api#documentation": "The ARN of the leaderboard."
+                    }
+                },
+                "Name": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardName",
+                    "traits": {
+                        "smithy.api#documentation": "The name of the leaderboard."
+                    }
+                },
+                "CreationTime": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the leaderboard was created."
+                    }
+                },
+                "LastModifiedTime": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "When the leaderboard was last modified."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A leaderboard in a ListLeaderboards response."
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardSummaryList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sagemaker#LeaderboardSummary"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#LeaderboardType": {
+            "type": "enum",
+            "members": {
+                "CUSTOMER_MODEL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A leaderboard that ranks your own models. Each candidate has a <code>CustomerModelConfig</code>.</p>",
+                        "smithy.api#enumValue": "CUSTOMER_MODEL"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The type of a leaderboard.</p>"
+            }
+        },
         "com.amazonaws.sagemaker#LifecycleConfigArns": {
             "type": "list",
             "member": {
@@ -54645,6 +56529,29 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.sagemaker#ListCandidates": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sagemaker#ListCandidatesRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sagemaker#ListCandidatesResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sagemaker#ResourceNotFound"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Lists the candidates on a leaderboard. You can filter the candidates by dataset or by evaluation criteria, and sort them by creation time or by a metric.</p> <p>For each evaluation criterion, <code>ListCandidates</code> returns the metrics from the candidate's most recent evaluation run. To get all of a candidate's evaluation metrics, use <code>GetCandidate</code>.</p> <p>Changes that you make with <code>AddCandidate</code> or <code>DeleteCandidate</code> can take a short time to appear in <code>ListCandidates</code> results.</p>",
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "Items",
+                    "pageSize": "MaxResults"
+                }
+            }
+        },
         "com.amazonaws.sagemaker#ListCandidatesForAutoMLJob": {
             "type": "operation",
             "input": {
@@ -54735,6 +56642,78 @@
                     "target": "com.amazonaws.sagemaker#NextToken",
                     "traits": {
                         "smithy.api#documentation": "<p>If the previous response was truncated, you receive this token. Use it in your next request to receive the next set of results.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.sagemaker#ListCandidatesRequest": {
+            "type": "structure",
+            "members": {
+                "LeaderboardArn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the leaderboard.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Filters": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateFilters",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Filters that return only the candidates that match all of the filter values that you specify.</p>"
+                    }
+                },
+                "SortBy": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardSortBy",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The field to sort the candidates by. If you specify <code>METRIC</code>, you must also specify <code>SortMetric</code>. If you don't specify <code>SortBy</code>, the candidates are sorted by <code>CandidateId</code>.</p>"
+                    }
+                },
+                "SortMetric": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardSortMetric",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The metric to sort the candidates by. Required when <code>SortBy</code> is <code>METRIC</code>. The response includes only the candidates whose most recent evaluation run reports this metric.</p>"
+                    }
+                },
+                "SortOrder": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardSortOrder",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The sort order. The default is <code>DESCENDING</code>.</p>"
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardMaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of candidates to return in the response. The default is 20.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.sagemaker#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If the result of the previous <code>ListCandidates</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of candidates, use the token in the next request. Use the same <code>Filters</code>, <code>SortBy</code>, <code>SortMetric</code>, and <code>SortOrder</code> as in the previous request. Otherwise, <code>ListCandidates</code> returns a <code>ValidationException</code> error.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#ListCandidatesResponse": {
+            "type": "structure",
+            "members": {
+                "Items": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardCandidateSummaryList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The candidates on the leaderboard that match the request.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.sagemaker#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If the response is truncated, SageMaker returns this token. To retrieve the next set of candidates, use it in the next request.</p>"
                     }
                 }
             },
@@ -58826,6 +60805,64 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.sagemaker#ListLeaderboards": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sagemaker#ListLeaderboardsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sagemaker#ListLeaderboardsResponse"
+            },
+            "traits": {
+                "smithy.api#documentation": "Lists the leaderboards in the caller's account and Region.",
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "Items",
+                    "pageSize": "MaxResults"
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#ListLeaderboardsRequest": {
+            "type": "structure",
+            "members": {
+                "MaxResults": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardMaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of leaderboards to return in the response. The default is 20.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.sagemaker#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If the result of the previous <code>ListLeaderboards</code> request was truncated, the response includes a <code>NextToken</code>. To retrieve the next set of leaderboards, use the token in the next request.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#ListLeaderboardsResponse": {
+            "type": "structure",
+            "members": {
+                "Items": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardSummaryList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The leaderboards in your account in the current Region.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.sagemaker#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If the response is truncated, SageMaker returns this token. To retrieve the next set of leaderboards, use it in the next request.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.sagemaker#ListLineageEntityParameterKey": {
             "type": "list",
             "member": {
@@ -59682,6 +61719,172 @@
                     "target": "com.amazonaws.sagemaker#NextToken",
                     "traits": {
                         "smithy.api#documentation": "<p>A token for getting the next set of recommendations, if there are any.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.sagemaker#ListModelMonitorConfigs": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sagemaker#ListModelMonitorConfigsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sagemaker#ListModelMonitorConfigsResponse"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Lists the model monitor configurations that are attached to a single target, a SageMaker AI endpoint or an Amazon Bedrock model, in your account. SageMaker AI lists the configurations newest first. Results are paginated. To get the next page, use <code>NextToken</code>. A target can have more than one configuration, so the response includes every configuration that is attached to the target that you specify.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>",
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "ModelMonitorConfigSummaries",
+                    "pageSize": "MaxResults"
+                },
+                "smithy.api#readonly": {},
+                "smithy.api#unstable": {}
+            }
+        },
+        "com.amazonaws.sagemaker#ListModelMonitorConfigsRequest": {
+            "type": "structure",
+            "members": {
+                "TargetType": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorTargetType",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The type of the target whose model monitor configurations you want to list.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TargetName": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorTargetName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the target whose model monitor configurations you want to list: the endpoint name or the Amazon Bedrock model ID, depending on <code>TargetType</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.sagemaker#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If the previous response was truncated, you receive this token. To get the next set of results, use it in your next request.</p>"
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.sagemaker#MaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of results to return in the response.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#ListModelMonitorConfigsResponse": {
+            "type": "structure",
+            "members": {
+                "ModelMonitorConfigSummaries": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigSummaryList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>A list of summaries of the model monitor configurations.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.sagemaker#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If the response is truncated, SageMaker AI returns this token. To get the next set of results, use it in your next request.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.sagemaker#ListModelMonitorExecutions": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sagemaker#ListModelMonitorExecutionsRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sagemaker#ListModelMonitorExecutionsResponse"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Lists the executions of a model monitor configuration, newest first. Results are paginated. To get the next page, use <code>NextToken</code>.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>",
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "ModelMonitorExecutionSummaries",
+                    "pageSize": "MaxResults"
+                },
+                "smithy.api#readonly": {},
+                "smithy.api#unstable": {}
+            }
+        },
+        "com.amazonaws.sagemaker#ListModelMonitorExecutionsRequest": {
+            "type": "structure",
+            "members": {
+                "ModelMonitorConfigNameOrArn": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigNameOrArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "StatusEquals": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorExecutionStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A filter that returns only executions with the specified status.</p>"
+                    }
+                },
+                "ScheduledAfter": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A filter that returns only executions that were scheduled to run after the specified time.</p>"
+                    }
+                },
+                "ScheduledBefore": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A filter that returns only executions that were scheduled to run before the specified time.</p>"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.sagemaker#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If the previous response was truncated, you receive this token. To get the next set of results, use it in your next request.</p>"
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.sagemaker#MaxResults",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of results to return in the response.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#ListModelMonitorExecutionsResponse": {
+            "type": "structure",
+            "members": {
+                "ModelMonitorExecutionSummaries": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorExecutionSummaryList",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>A list of summaries of the executions.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.sagemaker#NextToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If the response is truncated, SageMaker AI returns this token. To get the next set of results, use it in your next request.</p>"
                     }
                 }
             },
@@ -61537,6 +63740,12 @@
                     "target": "com.amazonaws.sagemaker#ProjectSortOrder",
                     "traits": {
                         "smithy.api#documentation": "<p>The sort order for results. The default is <code>Ascending</code>.</p>"
+                    }
+                },
+                "ProjectType": {
+                    "target": "com.amazonaws.sagemaker#ProjectType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A filter that returns only projects of the specified type. A <code>CLASSIC</code> filter also returns projects that have no project type.</p>"
                     }
                 }
             },
@@ -64301,6 +66510,12 @@
                     "traits": {
                         "smithy.api#enumValue": "Evaluators"
                     }
+                },
+                "OPTIMIZER": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "Optimizer"
+                    }
                 }
             }
         },
@@ -66078,6 +68293,570 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Contains metrics captured from a model.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorClientToken": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>A unique identifier that you provide to ensure the idempotency of a request. The token can contain only printable ASCII characters.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[\\x21-\\x7E]+$"
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorConfigArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of a model monitor configuration.</p>",
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:model-monitor-config/\\S+$"
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorConfigName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The name of a model monitor configuration. The name must start with a letter and can contain only letters, numbers, hyphens (-), and underscores (_).</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 128
+                },
+                "smithy.api#pattern": "^[a-zA-Z][a-zA-Z0-9-_]{0,127}$"
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorConfigNameOrArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                },
+                "smithy.api#pattern": "^(arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]*:[0-9]{12}:model-monitor-config/\\S+|[a-zA-Z][a-zA-Z0-9-_]{0,127})$"
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorConfigStatus": {
+            "type": "enum",
+            "members": {
+                "CREATING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration is being created.</p>",
+                        "smithy.api#enumValue": "Creating"
+                    }
+                },
+                "ACTIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration is enabled and runs on its schedule.</p>",
+                        "smithy.api#enumValue": "Active"
+                    }
+                },
+                "INACTIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration is paused. Its schedule is kept, but the configuration doesn't run.</p>",
+                        "smithy.api#enumValue": "Inactive"
+                    }
+                },
+                "UPDATING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration is being updated.</p>",
+                        "smithy.api#enumValue": "Updating"
+                    }
+                },
+                "DELETING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration is being deleted.</p>",
+                        "smithy.api#enumValue": "Deleting"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration failed. For details, see <code>StatusReason</code>.</p>",
+                        "smithy.api#enumValue": "Failed"
+                    }
+                },
+                "DELETE_FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration couldn't be deleted. For details, see <code>StatusReason</code>.</p>",
+                        "smithy.api#enumValue": "DeleteFailed"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The status of a model monitor configuration.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorConfigStatusReason": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>Details about the status of a model monitor configuration.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1024
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorConfigSummary": {
+            "type": "structure",
+            "members": {
+                "ModelMonitorConfigArn": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the model monitor configuration.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ModelMonitorConfigName": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the model monitor configuration.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the model monitor configuration.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Target": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorTarget",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The target that the model monitor configuration is attached to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time that the model monitor configuration was created.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Summary information about a model monitor configuration.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorConfigSummaryList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sagemaker#ModelMonitorConfigSummary"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of summaries of model monitor configurations.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorConfigVersion": {
+            "type": "long",
+            "traits": {
+                "smithy.api#documentation": "<p>The version of a model monitor configuration.</p>",
+                "smithy.api#range": {
+                    "min": 1
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorCriteriaVersion": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The version of an Eval Criteria.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorEvaluatorArn": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of an evaluator.</p>",
+                "smithy.api#length": {
+                    "min": 20,
+                    "max": 1011
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorExecutionCount": {
+            "type": "long",
+            "traits": {
+                "smithy.api#documentation": "<p>A count of items in an execution.</p>",
+                "smithy.api#range": {
+                    "min": 0
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorExecutionFailureReason": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The reason that an execution failed.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1024
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorExecutionReasonCode": {
+            "type": "enum",
+            "members": {
+                "NO_TRAFFIC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>No traces were found in the window.</p>",
+                        "smithy.api#enumValue": "NoTraffic"
+                    }
+                },
+                "MOSTLY_UNPARSABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Most of the records in the window couldn't be parsed, so too few usable spans remained to score.</p>",
+                        "smithy.api#enumValue": "MostlyUnparsable"
+                    }
+                },
+                "SPANS_MISSING_TRACE_ID": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Spans were received, but none had a trace ID, so none could be grouped into a trace.</p>",
+                        "smithy.api#enumValue": "SpansMissingTraceId"
+                    }
+                },
+                "NO_USABLE_SPANS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The records were parsed, but they produced no usable span content for the window.</p>",
+                        "smithy.api#enumValue": "NoUsableSpans"
+                    }
+                },
+                "TRACES_INCOMPLETE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Traces were assembled, but none had a captured response, so none could be sampled.</p>",
+                        "smithy.api#enumValue": "TracesIncomplete"
+                    }
+                },
+                "SAMPLING_EXCLUDED_ALL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Complete traces were available, but sampling excluded all of them for the window.</p>",
+                        "smithy.api#enumValue": "SamplingExcludedAll"
+                    }
+                },
+                "ALL_UNEVALUABLE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Every sampled trace reached a scorer, but every scorer abstained, so there's no gradeable score.</p>",
+                        "smithy.api#enumValue": "AllUnevaluable"
+                    }
+                },
+                "TRACE_FORMAT_NOT_SUPPORTED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>None of the records in the window could be parsed in the configured trace format.</p>",
+                        "smithy.api#enumValue": "TraceFormatNotSupported"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The reason that an execution produced no scored result.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorExecutionStatus": {
+            "type": "enum",
+            "members": {
+                "PENDING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The execution is pending.</p>",
+                        "smithy.api#enumValue": "Pending"
+                    }
+                },
+                "IN_PROGRESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The execution is in progress.</p>",
+                        "smithy.api#enumValue": "InProgress"
+                    }
+                },
+                "COMPLETED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The execution completed.</p>",
+                        "smithy.api#enumValue": "Completed"
+                    }
+                },
+                "FAILED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The execution failed.</p>",
+                        "smithy.api#enumValue": "Failed"
+                    }
+                },
+                "STOPPING": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The execution is stopping.</p>",
+                        "smithy.api#enumValue": "Stopping"
+                    }
+                },
+                "STOPPED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The execution stopped.</p>",
+                        "smithy.api#enumValue": "Stopped"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The status of an execution of a model monitor configuration.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorExecutionSummary": {
+            "type": "structure",
+            "members": {
+                "ScheduledAt": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The date and time that the execution was scheduled to run.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorExecutionStatus",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The status of the execution.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "StartedAt": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time that the execution started.</p>"
+                    }
+                },
+                "EndedAt": {
+                    "target": "com.amazonaws.sagemaker#Timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The date and time that the execution ended.</p>"
+                    }
+                },
+                "TracesSampled": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorExecutionCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of traces that the execution sampled.</p>"
+                    }
+                },
+                "ReasonCode": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorExecutionReasonCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The reason that the execution produced no scored result. This field is absent when the execution produced a scored result.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Summary information about an execution of a model monitor configuration.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorExecutionSummaryList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sagemaker#ModelMonitorExecutionSummary"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of summaries of executions.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorSampling": {
+            "type": "structure",
+            "members": {
+                "SamplingPercentage": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorSamplingPercentage",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The percentage of traces to sample. Valid values are from 0.01 to 100.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "MaxRecords": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorSamplingMaxRecords",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of records to sample. Valid values are from 1 to 5000.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The settings that determine how many traces a model monitor configuration samples.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorSamplingMaxRecords": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#documentation": "<p>A maximum number of records to sample.</p>",
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 5000
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorSamplingPercentage": {
+            "type": "double",
+            "traits": {
+                "smithy.api#documentation": "<p>A percentage of traces to sample.</p>",
+                "smithy.api#range": {
+                    "min": 0.01,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorScheduleConfig": {
+            "type": "structure",
+            "members": {
+                "ScheduleExpression": {
+                    "target": "com.amazonaws.sagemaker#String",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The schedule expression for the model monitor configuration.</p>",
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 256
+                        },
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The schedule on which a model monitor configuration runs.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorScorerCount": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#documentation": "<p>A number of scorers.</p>",
+                "smithy.api#range": {
+                    "min": 0
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorScorerStat": {
+            "type": "structure",
+            "members": {
+                "EvaluatorArn": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorEvaluatorArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the evaluator.</p>"
+                    }
+                },
+                "ScorerInvocationsRun": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorExecutionCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of scorer invocations that ran.</p>"
+                    }
+                },
+                "ScorerInvocationsSucceeded": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorExecutionCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of scorer invocations that succeeded.</p>"
+                    }
+                },
+                "ScorerInvocationsFailed": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorExecutionCount",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The number of scorer invocations that failed.</p>"
+                    }
+                },
+                "FailureKind": {
+                    "target": "com.amazonaws.sagemaker#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The kind of failure, if the scorer's invocations failed.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The invocation counts for one scorer in an execution.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorScorerStatList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.sagemaker#ModelMonitorScorerStat"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of invocation counts for each scorer. The list can have up to 100 items.</p>",
+                "smithy.api#length": {
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorTarget": {
+            "type": "structure",
+            "members": {
+                "TargetType": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorTargetType",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The type of the target.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "TargetName": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorTargetName",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the target: the endpoint name or the Amazon Bedrock model ID, depending on <code>TargetType</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A monitored target: one SageMaker AI endpoint or Amazon Bedrock model.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorTargetName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "<p>The name of a monitored target: the endpoint name or the Amazon Bedrock model ID, depending on the target type.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1024
+                }
+            }
+        },
+        "com.amazonaws.sagemaker#ModelMonitorTargetType": {
+            "type": "enum",
+            "members": {
+                "SAGEMAKER_ENDPOINT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A SageMaker AI endpoint.</p>",
+                        "smithy.api#enumValue": "SageMakerEndpoint"
+                    }
+                },
+                "BEDROCK_MODEL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An Amazon Bedrock model.</p>",
+                        "smithy.api#enumValue": "BedrockModel"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The type of target that a model monitor configuration is attached to. A configuration that you create with <code>MonitoringSource.SageMakerEndpoint</code> is listed under <code>SageMakerEndpoint</code>, and a configuration that you create with <code>MonitoringSource.BedrockModel</code> is listed under <code>BedrockModel</code>.</p>"
             }
         },
         "com.amazonaws.sagemaker#ModelName": {
@@ -68593,6 +71372,26 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.sagemaker#MonitoringScheduleSummary"
+            }
+        },
+        "com.amazonaws.sagemaker#MonitoringSource": {
+            "type": "union",
+            "members": {
+                "SageMakerEndpoint": {
+                    "target": "com.amazonaws.sagemaker#SageMakerEndpointSource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A SageMaker AI endpoint to monitor.</p>"
+                    }
+                },
+                "BedrockModel": {
+                    "target": "com.amazonaws.sagemaker#BedrockModelSource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An Amazon Bedrock model to monitor.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The source that a model monitor configuration monitors. Specify exactly one member.</p>"
             }
         },
         "com.amazonaws.sagemaker#MonitoringStatisticsResource": {
@@ -77558,6 +80357,18 @@
                 },
                 "LastModifiedBy": {
                     "target": "com.amazonaws.sagemaker#UserContext"
+                },
+                "ProjectType": {
+                    "target": "com.amazonaws.sagemaker#ProjectType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of the project. If this value is not returned, the project is a <code>CLASSIC</code> project.</p>"
+                    }
+                },
+                "ProjectConfigDetails": {
+                    "target": "com.amazonaws.sagemaker#ProjectConfigDetails",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration of a <code>STANDARD</code> project. Returned only for <code>STANDARD</code> projects.</p>"
+                    }
                 }
             },
             "traits": {
@@ -77572,6 +80383,58 @@
                     "max": 2048
                 },
                 "smithy.api#pattern": "^arn:aws[a-z\\-]*:sagemaker:[a-z0-9\\-]{9,16}:[0-9]{12}:project/[\\S]{1,2048}$"
+            }
+        },
+        "com.amazonaws.sagemaker#ProjectConfig": {
+            "type": "structure",
+            "members": {
+                "RepositoryConfig": {
+                    "target": "com.amazonaws.sagemaker#RepositoryConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The source code repository for the project. If you don't specify a repository, SageMaker creates an Amazon Web Services CodeCommit repository named <code>sagemaker-</code> followed by the project ID.</p>"
+                    }
+                },
+                "LeaderboardArn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of an existing leaderboard to use for the project. If you don't specify a leaderboard, SageMaker creates one.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration for a <code>STANDARD</code> project.</p> <p> <code>STANDARD</code> projects are available only in the US East (N. Virginia) and US West (Oregon) Regions.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#ProjectConfigDetails": {
+            "type": "structure",
+            "members": {
+                "RepositoryConfig": {
+                    "target": "com.amazonaws.sagemaker#RepositoryConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The source code repository for the project.</p>"
+                    }
+                },
+                "RepositoryUrl": {
+                    "target": "com.amazonaws.sagemaker#ProjectRepositoryUrl",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The HTTPS clone URL of the project's source code repository.</p>"
+                    }
+                },
+                "LeaderboardArn": {
+                    "target": "com.amazonaws.sagemaker#LeaderboardArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the project's leaderboard.</p>"
+                    }
+                },
+                "StatusMessage": {
+                    "target": "com.amazonaws.sagemaker#ProjectStatusMessage",
+                    "traits": {
+                        "smithy.api#documentation": "Why creating the project failed. Set only when creation fails."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration of a <code>STANDARD</code> project.</p>"
             }
         },
         "com.amazonaws.sagemaker#ProjectEntityName": {
@@ -77592,6 +80455,15 @@
                     "max": 20
                 },
                 "smithy.api#pattern": "^[a-zA-Z0-9](-*[a-zA-Z0-9])*$"
+            }
+        },
+        "com.amazonaws.sagemaker#ProjectRepositoryUrl": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 2048
+                }
             }
         },
         "com.amazonaws.sagemaker#ProjectSortBy": {
@@ -77693,6 +80565,15 @@
                 }
             }
         },
+        "com.amazonaws.sagemaker#ProjectStatusMessage": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 1024
+                }
+            }
+        },
         "com.amazonaws.sagemaker#ProjectSummary": {
             "type": "structure",
             "members": {
@@ -77741,6 +80622,12 @@
                         "smithy.api#documentation": "<p>The status of the project.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "ProjectType": {
+                    "target": "com.amazonaws.sagemaker#ProjectType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of the project.</p>"
+                    }
                 }
             },
             "traits": {
@@ -77751,6 +80638,28 @@
             "type": "list",
             "member": {
                 "target": "com.amazonaws.sagemaker#ProjectSummary"
+            }
+        },
+        "com.amazonaws.sagemaker#ProjectType": {
+            "type": "enum",
+            "members": {
+                "CLASSIC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A project that provisions resources from an Amazon Web Services Service Catalog product or from template providers.</p>",
+                        "smithy.api#enumValue": "CLASSIC"
+                    }
+                },
+                "STANDARD": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A project that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard.</p>",
+                        "smithy.api#enumValue": "STANDARD"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The type of a project, <code>STANDARD</code> or <code>CLASSIC</code>.</p>"
             }
         },
         "com.amazonaws.sagemaker#PropertyNameHint": {
@@ -78158,6 +81067,12 @@
                     "target": "com.amazonaws.sagemaker#Boolean",
                     "traits": {
                         "smithy.api#documentation": "<p> Setting this value to <code>True</code> retrieves not only the entities of interest but also the <a href=\"https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html\">Associations</a> and lineage entities on the path. Set to <code>False</code> to only return lineage entities that match your query.</p>"
+                    }
+                },
+                "IncludeSource": {
+                    "target": "com.amazonaws.sagemaker#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Set to <code>True</code> to include the <code>Source</code> of each lineage entity in the response. The default is <code>False</code>.</p>"
                     }
                 },
                 "Filters": {
@@ -79715,6 +82630,20 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Specifies an authentication configuration for the private docker registry where your model image is hosted. Specify a value for this property only if you specified <code>Vpc</code> as the value for the <code>RepositoryAccessMode</code> field of the <code>ImageConfig</code> object that you passed to a call to <code>CreateModel</code> and the private Docker registry where the model image is hosted requires authentication.</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#RepositoryConfig": {
+            "type": "structure",
+            "members": {
+                "CodeCommitConfig": {
+                    "target": "com.amazonaws.sagemaker#CodeCommitConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>An existing Amazon Web Services CodeCommit repository to use for the project.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The source code repository configuration for a project. Specify exactly one repository type.</p>"
             }
         },
         "com.amazonaws.sagemaker#RepositoryCredentialsProviderArn": {
@@ -81494,6 +84423,9 @@
                     "target": "com.amazonaws.sagemaker#AddAssociation"
                 },
                 {
+                    "target": "com.amazonaws.sagemaker#AddCandidate"
+                },
+                {
                     "target": "com.amazonaws.sagemaker#AddInferenceGateway"
                 },
                 {
@@ -81650,6 +84582,9 @@
                     "target": "com.amazonaws.sagemaker#CreateLabelingJob"
                 },
                 {
+                    "target": "com.amazonaws.sagemaker#CreateLeaderboard"
+                },
+                {
                     "target": "com.amazonaws.sagemaker#CreateMlflowApp"
                 },
                 {
@@ -81669,6 +84604,9 @@
                 },
                 {
                     "target": "com.amazonaws.sagemaker#CreateModelExplainabilityJobDefinition"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#CreateModelMonitorConfig"
                 },
                 {
                     "target": "com.amazonaws.sagemaker#CreateModelPackage"
@@ -81779,6 +84717,9 @@
                     "target": "com.amazonaws.sagemaker#DeleteAssociation"
                 },
                 {
+                    "target": "com.amazonaws.sagemaker#DeleteCandidate"
+                },
+                {
                     "target": "com.amazonaws.sagemaker#DeleteCluster"
                 },
                 {
@@ -81869,6 +84810,9 @@
                     "target": "com.amazonaws.sagemaker#DeleteJob"
                 },
                 {
+                    "target": "com.amazonaws.sagemaker#DeleteLeaderboard"
+                },
+                {
                     "target": "com.amazonaws.sagemaker#DeleteMlflowApp"
                 },
                 {
@@ -81885,6 +84829,9 @@
                 },
                 {
                     "target": "com.amazonaws.sagemaker#DeleteModelExplainabilityJobDefinition"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#DeleteModelMonitorConfig"
                 },
                 {
                     "target": "com.amazonaws.sagemaker#DeleteModelPackage"
@@ -82220,6 +85167,9 @@
                     "target": "com.amazonaws.sagemaker#ExtendTrainingPlan"
                 },
                 {
+                    "target": "com.amazonaws.sagemaker#GetCandidate"
+                },
+                {
                     "target": "com.amazonaws.sagemaker#GetCapacityReservationUsage"
                 },
                 {
@@ -82229,7 +85179,16 @@
                     "target": "com.amazonaws.sagemaker#GetEndpointPolicy"
                 },
                 {
+                    "target": "com.amazonaws.sagemaker#GetLeaderboard"
+                },
+                {
                     "target": "com.amazonaws.sagemaker#GetLineageGroupPolicy"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#GetModelMonitorConfig"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#GetModelMonitorExecution"
                 },
                 {
                     "target": "com.amazonaws.sagemaker#GetModelPackageGroupPolicy"
@@ -82278,6 +85237,9 @@
                 },
                 {
                     "target": "com.amazonaws.sagemaker#ListAutoMLJobs"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#ListCandidates"
                 },
                 {
                     "target": "com.amazonaws.sagemaker#ListCandidatesForAutoMLJob"
@@ -82406,6 +85368,9 @@
                     "target": "com.amazonaws.sagemaker#ListLabelingJobsForWorkteam"
                 },
                 {
+                    "target": "com.amazonaws.sagemaker#ListLeaderboards"
+                },
+                {
                     "target": "com.amazonaws.sagemaker#ListLineageGroups"
                 },
                 {
@@ -82431,6 +85396,12 @@
                 },
                 {
                     "target": "com.amazonaws.sagemaker#ListModelMetadata"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#ListModelMonitorConfigs"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#ListModelMonitorExecutions"
                 },
                 {
                     "target": "com.amazonaws.sagemaker#ListModelPackageGroups"
@@ -82752,6 +85723,9 @@
                 },
                 {
                     "target": "com.amazonaws.sagemaker#UpdateModelCard"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#UpdateModelMonitorConfig"
                 },
                 {
                     "target": "com.amazonaws.sagemaker#UpdateModelPackage"
@@ -84028,6 +87002,37 @@
             "traits": {
                 "smithy.api#documentation": "<p>The ID of a SageMaker Capacity Reservation.</p>",
                 "smithy.api#pattern": "^smcr-[0-9a-z]{12}$"
+            }
+        },
+        "com.amazonaws.sagemaker#SageMakerEndpointSource": {
+            "type": "structure",
+            "members": {
+                "EndpointName": {
+                    "target": "com.amazonaws.sagemaker#String",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name of the endpoint.</p>",
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 63
+                        },
+                        "smithy.api#pattern": "^[a-zA-Z0-9](-*[a-zA-Z0-9]){0,62}$",
+                        "smithy.api#required": {}
+                    }
+                },
+                "VariantName": {
+                    "target": "com.amazonaws.sagemaker#String",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the production variant on the endpoint.</p>",
+                        "smithy.api#length": {
+                            "min": 1,
+                            "max": 63
+                        }
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A SageMaker AI endpoint that a model monitor configuration monitors.</p>"
             }
         },
         "com.amazonaws.sagemaker#SageMakerImageName": {
@@ -89588,6 +92593,42 @@
                 "smithy.api#range": {
                     "min": 0
                 }
+            }
+        },
+        "com.amazonaws.sagemaker#TracingConfig": {
+            "type": "structure",
+            "members": {
+                "EnableTracing": {
+                    "target": "com.amazonaws.sagemaker#EnableTracing",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>Specifies whether tracing is enabled. Set to <code>true</code> to send traces to the log group. If you don't specify <code>TracingConfig</code>, tracing is disabled.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "InitialSamplingPercentage": {
+                    "target": "com.amazonaws.sagemaker#SamplingPercentage",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The percentage of inference requests to trace. Valid values: <code>0</code> to <code>100</code>. With <code>0</code>, SageMaker traces no requests.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "LargePayloadDeliveryS3Uri": {
+                    "target": "com.amazonaws.sagemaker#DestinationS3Uri",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon S3 URI that SageMaker delivers large request and response payloads of traced requests to. SageMaker truncates payloads larger than 512 KiB in the trace and delivers the full payload to the specified S3 URI. If you don't specify one, only the truncated payload is available.</p>"
+                    }
+                },
+                "KmsKeyId": {
+                    "target": "com.amazonaws.sagemaker#KmsKeyId",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The ID or ARN of the Key Management Service key that SageMaker uses to encrypt the payloads that it delivers to <code>LargePayloadDeliveryS3Uri</code>. If you specify a key, you also need to specify <code>LargePayloadDeliveryS3Uri</code>.</p> <p>The <code>KmsKeyId</code> can be any of the following formats, in the endpoint's Region:</p> <ul> <li> <p>Key ID – the unique identifier of the key</p> </li> <li> <p>Key ARN – the Amazon Resource Name (ARN) of the key</p> </li> <li> <p>Alias name – an alias for the key, starting with <code>alias/</code> </p> </li> <li> <p>Alias ARN – the ARN of the alias</p> </li> </ul>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The Amazon CloudWatch tracing configuration of a SageMaker endpoint. Traces include the request and response payloads, and SageMaker sends them to the Amazon CloudWatch Logs log group <code>/aws/sagemaker/Endpoints/&lt;endpoint-name&gt;/traces</code>.</p> <p>You can't enable tracing together with data capture (<code>EnableCapture</code> set to <code>True</code> in <code>DataCaptureConfig</code>), with serverless variants, or with multi-model endpoints.</p>"
             }
         },
         "com.amazonaws.sagemaker#TrackingServerArn": {
@@ -97698,6 +100739,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>Indicates whether this this MLflow App is the default for the account.</p>"
                     }
+                },
+                "AccessControlConfiguration": {
+                    "target": "com.amazonaws.sagemaker#AccessControlConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies the fine-grained access control (FGAC) configuration for the MLflow App. Use this parameter to enable or disable FGAC, or to change the Platform Admin. Enable FGAC when you need to control which IAM principals can access specific MLflow resources in the app. If you disable FGAC, the app stops enforcing permissions. If you re-enable FGAC, the app enforces the permissions that you configured before you disabled it.</p>"
+                    }
                 }
             },
             "traits": {
@@ -97867,6 +100914,102 @@
                         "smithy.api#clientOptional": {},
                         "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the updated model card.</p>",
                         "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.sagemaker#UpdateModelMonitorConfig": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.sagemaker#UpdateModelMonitorConfigRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.sagemaker#UpdateModelMonitorConfigResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.sagemaker#ConflictException"
+                },
+                {
+                    "target": "com.amazonaws.sagemaker#ResourceNotFound"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Updates a model monitor configuration. Parameters that you don't specify keep their current values. If another request modifies the configuration at the same time, you get a <code>ConflictException</code>.</p> <p>The operation runs synchronously and is idempotent. If you retry the request with the same <code>ClientToken</code>, you get the result of the original request.</p> <note> <p>This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not recommended for production environments.</p> </note>",
+                "smithy.api#unstable": {}
+            }
+        },
+        "com.amazonaws.sagemaker#UpdateModelMonitorConfigRequest": {
+            "type": "structure",
+            "members": {
+                "ModelMonitorConfigNameOrArn": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigNameOrArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The name or Amazon Resource Name (ARN) of the model monitor configuration. Specify one of the following:</p> <ul> <li> <p>The name of the model monitor configuration.</p> </li> <li> <p>The Amazon Resource Name (ARN) of the model monitor configuration.</p> </li> </ul>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "EvaluationConfig": {
+                    "target": "com.amazonaws.sagemaker#EvaluationConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The evaluation monitoring settings. The settings that you specify replace the current evaluation settings. If you omit this parameter, the current value doesn't change.</p>"
+                    }
+                },
+                "ScheduleConfig": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorScheduleConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The schedule on which the model monitor configuration runs. If you omit this parameter, the current value doesn't change.</p>"
+                    }
+                },
+                "RoleArn": {
+                    "target": "com.amazonaws.sagemaker#RoleArn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the IAM role that the model monitor configuration uses. If you omit this parameter, the current value doesn't change.</p>"
+                    }
+                },
+                "Enabled": {
+                    "target": "com.amazonaws.sagemaker#Boolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether the model monitor configuration is enabled. Use this parameter to pause or resume the configuration.</p> <ul> <li> <p> <code>true</code> - Resume the configuration. The status becomes <code>Active</code>, and the configuration runs on its schedule.</p> </li> <li> <p> <code>false</code> - Pause the configuration. The status becomes <code>Inactive</code>. The configuration keeps its schedule but doesn't run.</p> </li> </ul> <p>If you omit this parameter, the configuration stays enabled or disabled as it is. You can enable or disable a configuration only when its status is <code>Active</code> or <code>Inactive</code>. Otherwise, you get a <code>ConflictException</code>.</p>"
+                    }
+                },
+                "ClientToken": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorClientToken",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, you get the result of the original request and no error.</p>",
+                        "smithy.api#idempotencyToken": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.sagemaker#UpdateModelMonitorConfigResponse": {
+            "type": "structure",
+            "members": {
+                "ModelMonitorConfigArn": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigArn",
+                    "traits": {
+                        "smithy.api#clientOptional": {},
+                        "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the model monitor configuration.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Version": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigVersion",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The version of the model monitor configuration after the update is applied.</p>"
+                    }
+                },
+                "Status": {
+                    "target": "com.amazonaws.sagemaker#ModelMonitorConfigStatus",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The status of the model monitor configuration after the update is applied: <code>Active</code> if the configuration is enabled, or <code>Inactive</code> if it's disabled. Use this field to confirm that a pause or resume took effect.</p>"
                     }
                 }
             },
@@ -99848,10 +102991,30 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The type of resource of the lineage entity.</p>"
                     }
+                },
+                "Source": {
+                    "target": "com.amazonaws.sagemaker#VertexSource",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The source of the lineage entity. <code>QueryLineage</code> returns this only when you set <code>IncludeSource</code> to <code>True</code>. <code>QueryLineage</code> doesn't return the source for a deleted entity or for an entity in another account.</p>"
+                    }
                 }
             },
             "traits": {
                 "smithy.api#documentation": "<p>A lineage entity connected to the starting entity(ies).</p>"
+            }
+        },
+        "com.amazonaws.sagemaker#VertexSource": {
+            "type": "structure",
+            "members": {
+                "SourceUri": {
+                    "target": "com.amazonaws.sagemaker#String2048",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The URI of the source of the lineage entity. For a trial component, this is the ARN of the job that created it.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Information about the source of a lineage entity, such as its URI.</p>"
             }
         },
         "com.amazonaws.sagemaker#Vertices": {

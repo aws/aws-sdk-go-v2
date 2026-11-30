@@ -6480,6 +6480,89 @@
                 "smithy.api#documentation": "<p>Details about automated evaluations.</p>"
             }
         },
+        "com.amazonaws.connect#AutoEvaluationParticipantIdentifier": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 500
+                }
+            }
+        },
+        "com.amazonaws.connect#AutoEvaluationParticipantIdentifierList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.connect#AutoEvaluationParticipantIdentifier"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.connect#AutoEvaluationParticipantSelection": {
+            "type": "structure",
+            "members": {
+                "ParticipantType": {
+                    "target": "com.amazonaws.connect#AutoEvaluationParticipantType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of automated participant to evaluate. If the evaluation form specifies an automated participant\n   role, this value must match it.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "SelectionMode": {
+                    "target": "com.amazonaws.connect#AutoEvaluationParticipantSelectionMode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether to evaluate all participants of the specified type in the contact (<code>ALL</code>) or only the\n   participants listed in <code>ParticipantIdentifiers</code> (<code>SPECIFIC</code>).</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ParticipantIdentifiers": {
+                    "target": "com.amazonaws.connect#AutoEvaluationParticipantIdentifierList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The identifiers of the participants to evaluate. Each entry can be a resource ID or an ARN of an AI agent\n   or an Amazon Lex bot alias; version qualifiers are ignored. This field is required when\n   <code>SelectionMode</code> is <code>SPECIFIC</code>, and is not supported when <code>SelectionMode</code> is\n   <code>ALL</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Specifies which automated participants in a contact to evaluate with an automated evaluation.</p>"
+            }
+        },
+        "com.amazonaws.connect#AutoEvaluationParticipantSelectionMode": {
+            "type": "enum",
+            "members": {
+                "ALL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ALL"
+                    }
+                },
+                "SPECIFIC": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SPECIFIC"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.connect#AutoEvaluationParticipantType": {
+            "type": "enum",
+            "members": {
+                "AI_AGENT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AI_AGENT"
+                    }
+                },
+                "LEX_BOT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEX_BOT"
+                    }
+                }
+            }
+        },
         "com.amazonaws.connect#AutoEvaluationStatus": {
             "type": "enum",
             "members": {
@@ -10958,6 +11041,18 @@
                     "target": "smithy.api#Unit",
                     "traits": {
                         "smithy.api#enumValue": "CUSTOMER"
+                    }
+                },
+                "LEX_BOT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEX_BOT"
+                    }
+                },
+                "AI_AGENT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AI_AGENT"
                     }
                 }
             }
@@ -15439,6 +15534,12 @@
                     "target": "com.amazonaws.connect#TestCaseInitializationData",
                     "traits": {
                         "smithy.api#documentation": "<p>Defines the initial custom attributes for your test.</p>"
+                    }
+                },
+                "SyntheticCustomerConfiguration": {
+                    "target": "com.amazonaws.connect#SyntheticCustomerConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the\n  test. If you set <code>Enabled</code> to <code>true</code> and the test case status to <code>PUBLISHED</code>,\n  you must provide a <code>Persona</code> with a <code>Name</code>, and a <code>Scenario</code> with a\n  <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>. If the test case status is\n  <code>SAVED</code>, you can provide a partial configuration.</p>"
                     }
                 },
                 "Status": {
@@ -26861,6 +26962,18 @@
                         "smithy.api#enumValue": "AI_AGENT_MAX_PROMPT_LATENCY"
                     }
                 },
+                "AI_AGENT_INVOCATION_SUCCESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AI_AGENT_INVOCATION_SUCCESS"
+                    }
+                },
+                "AI_AGENT_GOAL_SUCCESS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AI_AGENT_GOAL_SUCCESS"
+                    }
+                },
                 "AI_TOOL_MAX_LATENCY": {
                     "target": "smithy.api#Unit",
                     "traits": {
@@ -26901,6 +27014,29 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>The automatic evaluation configuration of an evaluation form.</p>"
+            }
+        },
+        "com.amazonaws.connect#EvaluationFormAutomatedParticipantRole": {
+            "type": "enum",
+            "members": {
+                "LEX_BOT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEX_BOT"
+                    }
+                },
+                "AI_AGENT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AI_AGENT"
+                    }
+                },
+                "SYSTEM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "SYSTEM"
+                    }
+                }
             }
         },
         "com.amazonaws.connect#EvaluationFormContactAttributeKey": {
@@ -29028,6 +29164,12 @@
                         "smithy.api#documentation": "<p>The contact interaction type for this evaluation form.</p>"
                     }
                 },
+                "AutomatedParticipantRole": {
+                    "target": "com.amazonaws.connect#EvaluationFormAutomatedParticipantRole",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>"
+                    }
+                },
                 "Tags": {
                     "target": "com.amazonaws.connect#TagMap",
                     "traits": {
@@ -29377,6 +29519,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The contact interaction type for this evaluation form.</p>",
                         "smithy.api#required": {}
+                    }
+                },
+                "AutomatedParticipantRole": {
+                    "target": "com.amazonaws.connect#EvaluationFormAutomatedParticipantRole",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The role of the automated participant that this evaluation form targets. This applies when the <code>ContactInteractionType</code> is <code>AUTOMATED</code>, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (<code>LEX_BOT</code>), an AI agent (<code>AI_AGENT</code>), or the system (<code>SYSTEM</code>).</p>"
                     }
                 }
             },
@@ -30920,6 +31068,12 @@
                     "traits": {
                         "smithy.api#enumValue": "OnScheduleTimeOffRequestActivity"
                     }
+                },
+                "OnAIAgentLogAvailable": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "OnAIAgentLogAvailable"
+                    }
                 }
             }
         },
@@ -30948,6 +31102,12 @@
                     "target": "com.amazonaws.connect#ExecutionRecordString",
                     "traits": {
                         "smithy.api#documentation": "<p>The details of the executed record.</p>"
+                    }
+                },
+                "RecordType": {
+                    "target": "com.amazonaws.connect#RecordType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of the execution record. Valid values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>INITIATION</code> - The test case execution was requested. If the execution couldn't start, the\n    record includes an error message.</p>\n            </li>\n            <li>\n               <p>\n                  <code>EXECUTION_START</code> - The test case execution started.</p>\n            </li>\n            <li>\n               <p>\n                  <code>OBSERVATION</code> - An observation in the test case was evaluated.</p>\n            </li>\n            <li>\n               <p>\n                  <code>MESSAGE</code> - A message was exchanged during the test, such as a turn between the synthetic\n    customer and your flow.</p>\n            </li>\n            <li>\n               <p>\n                  <code>COMPLETION</code> - The test case execution ended. This includes executions that passed, failed,\n    timed out, or were stopped. The record includes the final status.</p>\n            </li>\n         </ul>"
                     }
                 }
             },
@@ -46404,6 +46564,24 @@
                     "traits": {
                         "smithy.api#enumValue": "AI_TOOL_UTILIZATION_ACCURACY"
                     }
+                },
+                "AI_AGENT_CONVERSATION_TURNS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AI_AGENT_CONVERSATION_TURNS"
+                    }
+                },
+                "AI_AGENT_CONTEXT_FIDELITY_SCORE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AI_AGENT_CONTEXT_FIDELITY_SCORE"
+                    }
+                },
+                "LEX_BOT_INTENTS_SUCCESS_RATE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LEX_BOT_INTENTS_SUCCESS_RATE"
+                    }
                 }
             }
         },
@@ -47656,6 +47834,158 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>The list of persistent connection configuration settings for each channel.</p>"
+            }
+        },
+        "com.amazonaws.connect#PersonaCommunicationStyle": {
+            "type": "enum",
+            "members": {
+                "STANDARD": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STANDARD"
+                    }
+                },
+                "VERBOSE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "VERBOSE"
+                    }
+                },
+                "CONCISE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CONCISE"
+                    }
+                },
+                "TERSE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "TERSE"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.connect#PersonaCooperativeness": {
+            "type": "enum",
+            "members": {
+                "NEUTRAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NEUTRAL"
+                    }
+                },
+                "COOPERATIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "COOPERATIVE"
+                    }
+                },
+                "UNCOOPERATIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "UNCOOPERATIVE"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.connect#PersonaDomainKnowledge": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 1024
+                }
+            }
+        },
+        "com.amazonaws.connect#PersonaEmotionalState": {
+            "type": "enum",
+            "members": {
+                "NEUTRAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NEUTRAL"
+                    }
+                },
+                "FRUSTRATED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "FRUSTRATED"
+                    }
+                },
+                "ANGRY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ANGRY"
+                    }
+                },
+                "ANXIOUS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "ANXIOUS"
+                    }
+                },
+                "HAPPY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "HAPPY"
+                    }
+                },
+                "CONFUSED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CONFUSED"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.connect#PersonaLanguage": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 256
+                }
+            }
+        },
+        "com.amazonaws.connect#PersonaName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                }
+            }
+        },
+        "com.amazonaws.connect#PersonaVoice": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 256
+                }
+            }
+        },
+        "com.amazonaws.connect#PersonaVoiceEngine": {
+            "type": "enum",
+            "members": {
+                "STANDARD": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "STANDARD"
+                    }
+                },
+                "NEURAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "NEURAL"
+                    }
+                },
+                "GENERATIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GENERATIVE"
+                    }
+                }
             }
         },
         "com.amazonaws.connect#PersonalizeDomainName": {
@@ -52254,6 +52584,41 @@
                 "smithy.api#documentation": "<p>A record primary value.</p>"
             }
         },
+        "com.amazonaws.connect#RecordType": {
+            "type": "enum",
+            "members": {
+                "INITIATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INITIATION"
+                    }
+                },
+                "EXECUTION_START": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EXECUTION_START"
+                    }
+                },
+                "OBSERVATION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "OBSERVATION"
+                    }
+                },
+                "COMPLETION": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "COMPLETION"
+                    }
+                },
+                "MESSAGE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MESSAGE"
+                    }
+                }
+            }
+        },
         "com.amazonaws.connect#RecordingDeletionReason": {
             "type": "string"
         },
@@ -54810,6 +55175,119 @@
                     "max": 2000
                 },
                 "smithy.api#pattern": "^s3://\\S+/.+|https://\\\\S+\\\\.s3\\\\.\\\\S+\\\\.amazonaws\\\\.com/\\\\S+$"
+            }
+        },
+        "com.amazonaws.connect#ScenarioExpectedOutcome": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 512
+                }
+            }
+        },
+        "com.amazonaws.connect#ScenarioGoal": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 512
+                }
+            }
+        },
+        "com.amazonaws.connect#ScenarioInitialQuery": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 512
+                }
+            }
+        },
+        "com.amazonaws.connect#ScenarioKnownInput": {
+            "type": "structure",
+            "members": {
+                "InputName": {
+                    "target": "com.amazonaws.connect#ScenarioKnownInputName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the input, for example <code>ReservationId</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "InputValue": {
+                    "target": "com.amazonaws.connect#ScenarioKnownInputValue",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The value of the input.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains a named value that the synthetic customer provides when asked.</p>"
+            }
+        },
+        "com.amazonaws.connect#ScenarioKnownInputName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 32
+                },
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.connect#ScenarioKnownInputValue": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                },
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.connect#ScenarioKnownInputsList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.connect#ScenarioKnownInput"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.connect#ScenarioMaxTurns": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 50
+                }
+            }
+        },
+        "com.amazonaws.connect#ScenarioName": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 256
+                }
+            }
+        },
+        "com.amazonaws.connect#ScenarioStopConditions": {
+            "type": "structure",
+            "members": {
+                "MaxTurns": {
+                    "target": "com.amazonaws.connect#ScenarioMaxTurns",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The maximum number of exchanges between the synthetic customer and your flow. If you don't specify a\n  value, the default is 50.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the limits that end a synthetic customer simulation.</p>"
             }
         },
         "com.amazonaws.connect#ScreenShareCapability": {
@@ -60233,6 +60711,12 @@
                         "smithy.api#required": {}
                     }
                 },
+                "ContactParticipant": {
+                    "target": "com.amazonaws.connect#EvaluationContactParticipant",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.</p>"
+                    }
+                },
                 "AutoEvaluationConfiguration": {
                     "target": "com.amazonaws.connect#AutoEvaluationConfiguration",
                     "traits": {
@@ -62239,6 +62723,12 @@
                         "smithy.api#documentation": "<p>The identifier of the auto-evaluation enabled form.</p>",
                         "smithy.api#required": {}
                     }
+                },
+                "ParticipantSelection": {
+                    "target": "com.amazonaws.connect#AutoEvaluationParticipantSelection",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The automated participants in the contact to evaluate. Amazon Connect submits one evaluation for each\n   selected participant. This field is required when <code>TriggerEventSource</code> is\n   <code>OnAIAgentLogAvailable</code>, and is not supported for any other event source.</p>"
+                    }
                 }
             },
             "traits": {
@@ -62564,6 +63054,133 @@
             "members": {},
             "traits": {
                 "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.connect#SyntheticCustomerConfiguration": {
+            "type": "structure",
+            "members": {
+                "Enabled": {
+                    "target": "com.amazonaws.connect#NullableBoolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Specifies whether the test case runs with the AI-driven synthetic customer. If you set this to\n  <code>true</code>, the synthetic customer interacts with your flow, and you must include a <code>Persona</code>\n  with a <code>Name</code>, and a <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and\n  <code>ExpectedOutcome</code>, before you publish the test case. If you set this to <code>false</code>, the test\n  case runs from its observations. Your <code>Persona</code> and <code>Scenario</code> remain part of the test\n  case, so you can turn the synthetic customer back on later, but they aren't used in the test.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Persona": {
+                    "target": "com.amazonaws.connect#SyntheticCustomerPersona",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Who the synthetic customer is.</p>"
+                    }
+                },
+                "Scenario": {
+                    "target": "com.amazonaws.connect#SyntheticCustomerScenario",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The situation and goal of the synthetic customer.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Contains the configuration of an AI-driven synthetic customer that you use to simulate the customer side\n  of a test case.</p>"
+            }
+        },
+        "com.amazonaws.connect#SyntheticCustomerPersona": {
+            "type": "structure",
+            "members": {
+                "Name": {
+                    "target": "com.amazonaws.connect#PersonaName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the persona.</p>"
+                    }
+                },
+                "CommunicationStyle": {
+                    "target": "com.amazonaws.connect#PersonaCommunicationStyle",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How the synthetic customer communicates.</p>"
+                    }
+                },
+                "Language": {
+                    "target": "com.amazonaws.connect#PersonaLanguage",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The language that the synthetic customer uses, for example <code>en-US</code>.</p>"
+                    }
+                },
+                "Voice": {
+                    "target": "com.amazonaws.connect#PersonaVoice",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Polly voice for the synthetic customer, for example <code>Joanna</code>.</p>"
+                    }
+                },
+                "VoiceEngine": {
+                    "target": "com.amazonaws.connect#PersonaVoiceEngine",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Polly engine that synthesizes the speech of the synthetic customer. Choose an engine that the\n  selected <code>Voice</code> supports. If you don't specify an engine, Amazon Polly uses the standard\n  engine.</p>"
+                    }
+                },
+                "DomainKnowledge": {
+                    "target": "com.amazonaws.connect#PersonaDomainKnowledge",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The background knowledge that the synthetic customer brings to the conversation.</p>"
+                    }
+                },
+                "EmotionalState": {
+                    "target": "com.amazonaws.connect#PersonaEmotionalState",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How the synthetic customer feels during the conversation.</p>"
+                    }
+                },
+                "Cooperativeness": {
+                    "target": "com.amazonaws.connect#PersonaCooperativeness",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How cooperative the synthetic customer is.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Defines who the synthetic customer is, including how they communicate, what they know, and how they\n  behave.</p>"
+            }
+        },
+        "com.amazonaws.connect#SyntheticCustomerScenario": {
+            "type": "structure",
+            "members": {
+                "Name": {
+                    "target": "com.amazonaws.connect#ScenarioName",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The name of the scenario.</p>"
+                    }
+                },
+                "Goal": {
+                    "target": "com.amazonaws.connect#ScenarioGoal",
+                    "traits": {
+                        "smithy.api#documentation": "<p>What the synthetic customer is trying to accomplish.</p>"
+                    }
+                },
+                "ExpectedOutcome": {
+                    "target": "com.amazonaws.connect#ScenarioExpectedOutcome",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The result that counts as a successful test.</p>"
+                    }
+                },
+                "InitialQuery": {
+                    "target": "com.amazonaws.connect#ScenarioInitialQuery",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The opening message of the synthetic customer.</p>"
+                    }
+                },
+                "StopConditions": {
+                    "target": "com.amazonaws.connect#ScenarioStopConditions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The limits that end the simulation if the expected outcome isn't reached.</p>"
+                    }
+                },
+                "KnownInputs": {
+                    "target": "com.amazonaws.connect#ScenarioKnownInputsList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The information that the synthetic customer knows and provides when asked, such as a reservation\n  number. You can specify up to 20 inputs.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Defines the situation of the synthetic customer, what they're trying to accomplish, and the result that\n  counts as success.</p>"
             }
         },
         "com.amazonaws.connect#TagAndConditionList": {
@@ -63478,6 +64095,12 @@
                         "smithy.api#documentation": "<p>Defines the test attributes for precise data representation. The value must be a valid JSON string.</p>"
                     }
                 },
+                "SyntheticCustomerConfiguration": {
+                    "target": "com.amazonaws.connect#SyntheticCustomerConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration of the AI-driven synthetic customer that you use to simulate the customer side of the\n  test.</p>"
+                    }
+                },
                 "Description": {
                     "target": "com.amazonaws.connect#TestCaseDescription",
                     "traits": {
@@ -64249,6 +64872,28 @@
                 "smithy.api#length": {
                     "min": 0,
                     "max": 6
+                }
+            }
+        },
+        "com.amazonaws.connect#TranscriptionLanguageCode": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 20
+                },
+                "smithy.api#pattern": "^[a-z]{2,3}-[A-Z]{2}$"
+            }
+        },
+        "com.amazonaws.connect#TranscriptionLanguageCodeList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.connect#TranscriptionLanguageCode"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 5
                 }
             }
         },
@@ -69470,6 +70115,12 @@
                         "smithy.api#documentation": "<p>Defines the test attributes for precise data representation.</p>"
                     }
                 },
+                "SyntheticCustomerConfiguration": {
+                    "target": "com.amazonaws.connect#SyntheticCustomerConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the\n  test. If you specify this parameter, it replaces your entire existing configuration. If you omit it, Amazon\n  Connect keeps your existing configuration. If you set <code>Enabled</code> to <code>true</code> and the test\n  case status to <code>PUBLISHED</code>, you must provide a <code>Persona</code> with a <code>Name</code>, and a\n  <code>Scenario</code> with a <code>Name</code>, <code>Goal</code>, and <code>ExpectedOutcome</code>.</p>"
+                    }
+                },
                 "Name": {
                     "target": "com.amazonaws.connect#TestCaseName",
                     "traits": {
@@ -70804,7 +71455,7 @@
                 "Visibility": {
                     "target": "com.amazonaws.connect#Visibility",
                     "traits": {
-                        "smithy.api#documentation": "<p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users),\n    <code>ASSIGNED</code> (available only to assigned users and routing profiles), and <code>NONE</code> (not visible to\n   any users).</p>",
+                        "smithy.api#documentation": "<p>The visibility setting for the workspace. Valid values are: <code>ALL</code> (available to all users),\n    <code>ASSIGNED</code> (available only to assigned users and routing profiles), <code>PUBLIC</code> (available to\n   end customers who sign in with a customer profile), and <code>NONE</code> (not visible to any users).</p>",
                         "smithy.api#required": {}
                     }
                 }
@@ -72384,6 +73035,12 @@
                         "smithy.api#enumValue": "ASSIGNED"
                     }
                 },
+                "Public": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PUBLIC"
+                    }
+                },
                 "None": {
                     "target": "smithy.api#Unit",
                     "traits": {
@@ -72818,6 +73475,12 @@
                     "traits": {
                         "smithy.api#documentation": "<p>The flow identifier for the test.</p>"
                     }
+                },
+                "TranscriptionLanguageCodes": {
+                    "target": "com.amazonaws.connect#TranscriptionLanguageCodeList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The language codes that Amazon Connect uses to transcribe the voice call during the test, for example\n  <code>en-US</code>. You can specify up to 5 unique codes. If you specify more than one code, Amazon Connect\n  identifies the language automatically from those codes.</p>"
+                    }
                 }
             },
             "traits": {
@@ -73209,7 +73872,7 @@
                 "Visibility": {
                     "target": "com.amazonaws.connect#Visibility",
                     "traits": {
-                        "smithy.api#documentation": "<p>Controls who can access the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code>\n   (only assigned users and routing profiles), and <code>NONE</code> (not visible).</p>"
+                        "smithy.api#documentation": "<p>Controls who can access the workspace. Valid values are: <code>ALL</code> (all users), <code>ASSIGNED</code>\n   (only assigned users and routing profiles), <code>PUBLIC</code> (end customers who sign in with a customer\n   profile), and <code>NONE</code> (not visible).</p>"
                     }
                 },
                 "Id": {

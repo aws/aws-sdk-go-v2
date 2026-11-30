@@ -829,6 +829,12 @@
                     "traits": {
                         "smithy.api#enumValue": "AWS_TYPES"
                     }
+                },
+                "AWS_MANAGED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "AWS_MANAGED"
+                    }
                 }
             }
         },
@@ -3071,7 +3077,7 @@
                 "OnStackFailure": {
                     "target": "com.amazonaws.cloudformation#OnStackFailure",
                     "traits": {
-                        "smithy.api#documentation": "<p>Determines what action will be taken if stack creation fails. If this parameter is\n      specified, the <code>DisableRollback</code> parameter to the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation must not be specified. This must be one of these\n      values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>DELETE</code> - Deletes the change set if the stack creation fails. This is only\n          valid when the <code>ChangeSetType</code> parameter is set to <code>CREATE</code>. If the\n          deletion of the stack fails, the status of the stack is <code>DELETE_FAILED</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DO_NOTHING</code> - if the stack creation fails, do nothing. This is equivalent\n          to specifying <code>true</code> for the <code>DisableRollback</code> parameter to the\n            <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ROLLBACK</code> - if the stack creation fails, roll back the stack. This is\n          equivalent to specifying <code>false</code> for the <code>DisableRollback</code> parameter\n          to the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation.</p>\n            </li>\n         </ul>\n         <p>For nested stacks, when the <code>OnStackFailure</code> parameter is set to\n        <code>DELETE</code> for the change set for the parent stack, any failure in a child stack\n      will cause the parent stack creation to fail and all stacks to be deleted.</p>"
+                        "smithy.api#documentation": "<p>Determines what action will be taken if stack creation fails. If this parameter is\n      specified, the <code>DisableRollback</code> parameter to the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation must not be specified. This must be one of these\n      values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>DELETE</code> – Deletes the stack if the stack creation fails. This is only\n          valid when the <code>ChangeSetType</code> parameter is set to <code>CREATE</code>. If the\n          deletion of the stack fails, the status of the stack is <code>DELETE_FAILED</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DO_NOTHING</code> – If the stack creation fails, do nothing. This is equivalent\n          to specifying <code>true</code> for the <code>DisableRollback</code> parameter to the\n            <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ROLLBACK</code> – If the stack creation fails, roll back the stack. This is\n          equivalent to specifying <code>false</code> for the <code>DisableRollback</code> parameter\n          to the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation.</p>\n            </li>\n         </ul>\n         <p>For nested stacks, when the <code>OnStackFailure</code> parameter is set to\n        <code>DELETE</code> for the change set for the parent stack, any failure in a child stack\n      will cause the parent stack creation to fail and all stacks to be deleted.</p>"
                     }
                 },
                 "ImportExistingResources": {
@@ -4712,7 +4718,7 @@
                 "OnStackFailure": {
                     "target": "com.amazonaws.cloudformation#OnStackFailure",
                     "traits": {
-                        "smithy.api#documentation": "<p>Determines what action will be taken if stack creation fails. When this parameter is\n      specified, the <code>DisableRollback</code> parameter to the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation must not be specified. This must be one of these\n      values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>DELETE</code> - Deletes the change set if the stack creation fails. This is only\n          valid when the <code>ChangeSetType</code> parameter is set to <code>CREATE</code>. If the\n          deletion of the stack fails, the status of the stack is <code>DELETE_FAILED</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DO_NOTHING</code> - if the stack creation fails, do nothing. This is equivalent\n          to specifying <code>true</code> for the <code>DisableRollback</code> parameter to the\n            <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ROLLBACK</code> - if the stack creation fails, roll back the stack. This is\n          equivalent to specifying <code>false</code> for the <code>DisableRollback</code> parameter\n          to the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation.</p>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>Determines what action will be taken if stack creation fails. When this parameter is\n      specified, the <code>DisableRollback</code> parameter to the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation must not be specified. This must be one of these\n      values:</p>\n         <ul>\n            <li>\n               <p>\n                  <code>DELETE</code> – Deletes the stack if the stack creation fails. This is only\n          valid when the <code>ChangeSetType</code> parameter is set to <code>CREATE</code>. If the\n          deletion of the stack fails, the status of the stack is <code>DELETE_FAILED</code>.</p>\n            </li>\n            <li>\n               <p>\n                  <code>DO_NOTHING</code> – If the stack creation fails, do nothing. This is equivalent\n          to specifying <code>true</code> for the <code>DisableRollback</code> parameter to the\n            <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ROLLBACK</code> – If the stack creation fails, roll back the stack. This is\n          equivalent to specifying <code>false</code> for the <code>DisableRollback</code> parameter\n          to the <a href=\"https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_ExecuteChangeSet.html\">ExecuteChangeSet</a> API operation.</p>\n            </li>\n         </ul>"
                     }
                 },
                 "ImportExistingResources": {
@@ -7999,6 +8005,23 @@
                 }
             }
         },
+        "com.amazonaws.cloudformation#HookCategory": {
+            "type": "enum",
+            "members": {
+                "MANAGED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "MANAGED"
+                    }
+                },
+                "CUSTOM": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CUSTOM"
+                    }
+                }
+            }
+        },
         "com.amazonaws.cloudformation#HookFailureMode": {
             "type": "enum",
             "members": {
@@ -8158,6 +8181,12 @@
                     "target": "com.amazonaws.cloudformation#HookResultId",
                     "traits": {
                         "smithy.api#documentation": "<p>The Amazon Resource Name (ARN) of the target stack or request token of the Cloud Control API\n   operation.</p>\n         <p>Only shown in responses when the request does not specify <code>TargetType</code> and\n    <code>TargetId</code> filters.</p>"
+                    }
+                },
+                "HookCategory": {
+                    "target": "com.amazonaws.cloudformation#HookCategory",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The category of the Hook, either <code>MANAGED</code> or <code>CUSTOM</code>.</p>"
                     }
                 }
             },
@@ -8830,7 +8859,7 @@
                 }
             ],
             "traits": {
-                "smithy.api#documentation": "<p>Returns summaries of invoked Hooks. For more information, see <a href=\"https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-view-invocations.html\">View invocation\n        summaries for CloudFormation Hooks</a> in the <i>CloudFormation Hooks User Guide</i>.</p>\n         <p>This operation supports the following parameter combinations:</p>\n         <ul>\n            <li>\n               <p>No parameters: Returns all Hook invocation summaries.</p>\n            </li>\n            <li>\n               <p>\n                  <code>TypeArn</code> only: Returns summaries for a specific Hook.</p>\n            </li>\n            <li>\n               <p>\n                  <code>TypeArn</code> and <code>Status</code>: Returns summaries for a specific Hook\n          filtered by status.</p>\n            </li>\n            <li>\n               <p>\n                  <code>TargetId</code> and <code>TargetType</code>: Returns summaries for a specific\n          Hook invocation target.</p>\n            </li>\n         </ul>"
+                "smithy.api#documentation": "<p>Returns summaries of invoked Hooks. For more information, see <a href=\"https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-view-invocations.html\">View invocation\n        summaries for CloudFormation Hooks</a> in the <i>CloudFormation Hooks User Guide</i>.</p>\n         <p>This operation supports the following parameter combinations:</p>\n         <ul>\n            <li>\n               <p>No parameters: Returns all Hook invocation summaries.</p>\n            </li>\n            <li>\n               <p>\n                  <code>TypeArn</code> only: Returns summaries for a specific Hook.</p>\n            </li>\n            <li>\n               <p>\n                  <code>TypeArn</code> and <code>Status</code>: Returns summaries for a specific Hook\n          filtered by status.</p>\n            </li>\n            <li>\n               <p>\n                  <code>TargetId</code> and <code>TargetType</code>: Returns summaries for a specific\n          Hook invocation target.</p>\n            </li>\n            <li>\n               <p>\n                  <code>HookCategory</code> only: Returns summaries for the specified category.</p>\n            </li>\n            <li>\n               <p>\n                  <code>HookCategory</code>, <code>TargetId</code>, and <code>TargetType</code> set to\n            <code>CHANGE_SET</code>: Returns summaries for the specified category and change\n          set.</p>\n            </li>\n         </ul>\n         <p>A response can contain no results and a <code>NextToken</code>. Continue calling with\n        <code>NextToken</code> until no token is returned.</p>"
             }
         },
         "com.amazonaws.cloudformation#ListHookResultsInput": {
@@ -8864,6 +8893,12 @@
                     "target": "com.amazonaws.cloudformation#NextToken",
                     "traits": {
                         "smithy.api#documentation": "<p>The token for the next set of items to return. (You received this token from a previous\n      call.)</p>"
+                    }
+                },
+                "HookCategory": {
+                    "target": "com.amazonaws.cloudformation#HookCategory",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Filters results by Hook category. Can be used alone or with a <code>CHANGE_SET</code>\n      target. Can't be used with <code>TypeArn</code> or <code>Status</code>. Valid values\n      are:</p>\n         <dl>\n            <dt>\n          \n            MANAGED\n          \n        </dt>\n            <dd>\n               <p>Results from Hooks managed by Amazon Web Services.</p>\n            </dd>\n            <dt>\n          \n            CUSTOM\n          \n        </dt>\n            <dd>\n               <p>Results from all other Hooks, including Amazon Web Services published Hooks that you\n            activate.</p>\n            </dd>\n         </dl>"
                     }
                 }
             },
@@ -17527,7 +17562,7 @@
                 "Category": {
                     "target": "com.amazonaws.cloudformation#Category",
                     "traits": {
-                        "smithy.api#documentation": "<p>The category of extensions to return.</p>\n         <ul>\n            <li>\n               <p>\n                  <code>REGISTERED</code>: Private extensions that have been registered for this account and\n     Region.</p>\n            </li>\n            <li>\n               <p>\n                  <code>ACTIVATED</code>: Public extensions that have been activated for this account and\n     Region.</p>\n            </li>\n            <li>\n               <p>\n                  <code>THIRD_PARTY</code>: Extensions available for use from publishers other than Amazon.\n     This includes:</p>\n               <ul>\n                  <li>\n                     <p>Private extensions registered in the account.</p>\n                  </li>\n                  <li>\n                     <p>Public extensions from publishers other than Amazon, whether activated or not.</p>\n                  </li>\n               </ul>\n            </li>\n            <li>\n               <p>\n                  <code>AWS_TYPES</code>: Extensions available for use from Amazon.</p>\n            </li>\n         </ul>"
+                        "smithy.api#documentation": "<p>The category of extensions to return.</p>\n         <dl>\n            <dt>\n     \n      REGISTERED\n     \n    </dt>\n            <dd>\n               <p>Private extensions that have been registered for this account and Region.</p>\n            </dd>\n            <dt>\n     \n      ACTIVATED\n     \n    </dt>\n            <dd>\n               <p>Public extensions that have been activated for this account and Region.</p>\n            </dd>\n            <dt>\n     \n      THIRD_PARTY\n     \n    </dt>\n            <dd>\n               <p>Extensions available for use from publishers other than Amazon. This includes:</p>\n               <ul>\n                  <li>\n                     <p>Private extensions registered in the account.</p>\n                  </li>\n                  <li>\n                     <p>Public extensions from publishers other than Amazon, whether activated or not.</p>\n                  </li>\n               </ul>\n            </dd>\n            <dt>\n     \n      AWS_TYPES\n     \n    </dt>\n            <dd>\n               <p>Extensions available for use from Amazon.</p>\n            </dd>\n            <dt>\n     \n      AWS_MANAGED\n     \n    </dt>\n            <dd>\n               <p>Hooks managed by Amazon. Use with <code>Type</code> set to <code>HOOK</code> and\n       <code>Visibility</code> set to <code>PUBLIC</code>.</p>\n            </dd>\n         </dl>"
                     }
                 },
                 "PublisherId": {

@@ -1095,6 +1095,117 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.customerprofiles#BatchGetIntentForProfile": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.customerprofiles#BatchGetIntentForProfileRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.customerprofiles#BatchGetIntentForProfileResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.customerprofiles#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ThrottlingException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns intents for a profile. Predictive Intent analyzes the recent web clickstream activity of the profile to generate the requested intents. The profile is identified using a search key, which consists of a <code>KeyName</code> and a <code>KeyValues</code> list.</p>\n         <p>The search key must match exactly one profile. If no profile matches the search key, the operation returns a <code>ResourceNotFoundException</code>. If more than one profile matches the search key, the operation returns a <code>BadRequestException</code>.</p>\n         <p>The operation supports partial success. Intents that can't be generated, for example because the intent type isn't enabled in the intent definition or the profile doesn't have enough recent activity, are returned in <code>Errors</code>.</p>",
+                "smithy.api#http": {
+                    "method": "POST",
+                    "uri": "/domains/{DomainName}/intents/{IntentDomain}/batch-get-for-profile",
+                    "code": 200
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#BatchGetIntentForProfileRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.customerprofiles#name",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique name of the Customer Profiles domain.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "IntentDomain": {
+                    "target": "com.amazonaws.customerprofiles#IntentDomain",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Intents": {
+                    "target": "com.amazonaws.customerprofiles#IntentTypeList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of intent types to generate. Intent types that aren't enabled in the intent definition are returned in <code>Errors</code> with the <code>INTENT_NOT_ENABLED</code> error code.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "KeyName": {
+                    "target": "com.amazonaws.customerprofiles#BatchGetIntentForProfileRequestKeyNameString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A searchable identifier of a customer profile. You can use a predefined key, such as <code>_profileId</code>, <code>_phone</code>, or <code>_email</code>, or a custom-defined key. For more information, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/mapping-key-definitions.html#object-type-mapping-default-search-keys\">Key\n            definitions in Customer Profiles object type mappings</a>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "KeyValues": {
+                    "target": "com.amazonaws.customerprofiles#KeyValues",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of key values. Provide one value for each field of the search key.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#BatchGetIntentForProfileRequestKeyNameString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 64
+                },
+                "smithy.api#pattern": "^[a-zA-Z0-9_-]+$"
+            }
+        },
+        "com.amazonaws.customerprofiles#BatchGetIntentForProfileResponse": {
+            "type": "structure",
+            "members": {
+                "Intents": {
+                    "target": "com.amazonaws.customerprofiles#IntentResultList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of the intents that were generated. The list is empty if no intent could be generated.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Errors": {
+                    "target": "com.amazonaws.customerprofiles#IntentErrorList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of errors for the requested intent types that couldn't be generated. The list is empty if every requested intent was generated.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.customerprofiles#BatchGetProfile": {
             "type": "operation",
             "input": {
@@ -2689,6 +2800,12 @@
                         "smithy.api#documentation": "<p>The destination is triggered only for profiles that meet the criteria of a segment\n         definition.</p>"
                     }
                 },
+                "IntentFilterDefinition": {
+                    "target": "com.amazonaws.customerprofiles#IntentFilterDefinition",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.</p>"
+                    }
+                },
                 "EventTriggerLimits": {
                     "target": "com.amazonaws.customerprofiles#EventTriggerLimits",
                     "traits": {
@@ -2737,6 +2854,12 @@
                     "target": "com.amazonaws.customerprofiles#name",
                     "traits": {
                         "smithy.api#documentation": "<p>The destination is triggered only for profiles that meet the criteria of a segment\n         definition.</p>"
+                    }
+                },
+                "IntentFilterDefinition": {
+                    "target": "com.amazonaws.customerprofiles#IntentFilterDefinition",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.</p>"
                     }
                 },
                 "EventTriggerLimits": {
@@ -3874,6 +3997,9 @@
                     "target": "com.amazonaws.customerprofiles#BatchGetCalculatedAttributeForProfile"
                 },
                 {
+                    "target": "com.amazonaws.customerprofiles#BatchGetIntentForProfile"
+                },
+                {
                     "target": "com.amazonaws.customerprofiles#BatchGetProfile"
                 },
                 {
@@ -3943,6 +4069,9 @@
                     "target": "com.amazonaws.customerprofiles#DeleteIntegration"
                 },
                 {
+                    "target": "com.amazonaws.customerprofiles#DeleteIntentDefinition"
+                },
+                {
                     "target": "com.amazonaws.customerprofiles#DeleteProfile"
                 },
                 {
@@ -4007,6 +4136,9 @@
                 },
                 {
                     "target": "com.amazonaws.customerprofiles#GetIntegration"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#GetIntentDefinition"
                 },
                 {
                     "target": "com.amazonaws.customerprofiles#GetMatches"
@@ -4099,6 +4231,9 @@
                     "target": "com.amazonaws.customerprofiles#ListIntegrations"
                 },
                 {
+                    "target": "com.amazonaws.customerprofiles#ListIntentTypes"
+                },
+                {
                     "target": "com.amazonaws.customerprofiles#ListObjectTypeAttributes"
                 },
                 {
@@ -4157,6 +4292,9 @@
                 },
                 {
                     "target": "com.amazonaws.customerprofiles#PutIntegration"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#PutIntentDefinition"
                 },
                 {
                     "target": "com.amazonaws.customerprofiles#PutProfileObject"
@@ -5749,6 +5887,72 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.customerprofiles#DeleteIntentDefinition": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.customerprofiles#DeleteIntentDefinitionRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.customerprofiles#DeleteIntentDefinitionResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.customerprofiles#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ThrottlingException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Deletes the intent definition for an intent domain in a domain.</p>",
+                "smithy.api#http": {
+                    "method": "DELETE",
+                    "uri": "/domains/{DomainName}/intents/{IntentDomain}",
+                    "code": 200
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#DeleteIntentDefinitionRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.customerprofiles#name",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique name of the Customer Profiles domain.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "IntentDomain": {
+                    "target": "com.amazonaws.customerprofiles#IntentDomain",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#DeleteIntentDefinitionResponse": {
+            "type": "structure",
+            "members": {},
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
         "com.amazonaws.customerprofiles#DeleteProfile": {
             "type": "operation",
             "input": {
@@ -6831,7 +7035,7 @@
                     "min": 1,
                     "max": 64
                 },
-                "smithy.api#pattern": "^(\\d+|\\$[a-z_]+)$"
+                "smithy.api#pattern": "^(\\d+|\\$[A-Za-z0-9_]+)$"
             }
         },
         "com.amazonaws.customerprofiles#DiversityValuesMap": {
@@ -9026,6 +9230,12 @@
                         "smithy.api#documentation": "<p>The destination is triggered only for profiles that meet the criteria of a segment\n         definition.</p>"
                     }
                 },
+                "IntentFilterDefinition": {
+                    "target": "com.amazonaws.customerprofiles#IntentFilterDefinition",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.</p>"
+                    }
+                },
                 "EventTriggerLimits": {
                     "target": "com.amazonaws.customerprofiles#EventTriggerLimits",
                     "traits": {
@@ -9321,6 +9531,108 @@
                     "target": "com.amazonaws.customerprofiles#Scope",
                     "traits": {
                         "smithy.api#documentation": "<p>Specifies whether the integration applies to profile level data (associated with profiles) or domain level data (not associated with any specific profile). The default value is PROFILE.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#GetIntentDefinition": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.customerprofiles#GetIntentDefinitionRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.customerprofiles#GetIntentDefinitionResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.customerprofiles#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ThrottlingException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the intent definition for an intent domain in a domain.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/domains/{DomainName}/intents/{IntentDomain}",
+                    "code": 200
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#GetIntentDefinitionRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.customerprofiles#name",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique name of the Customer Profiles domain.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "IntentDomain": {
+                    "target": "com.amazonaws.customerprofiles#IntentDomain",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#GetIntentDefinitionResponse": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.customerprofiles#name",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique name of the Customer Profiles domain.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "IntentDomain": {
+                    "target": "com.amazonaws.customerprofiles#IntentDomain",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent domain of the intent definition.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Intents": {
+                    "target": "com.amazonaws.customerprofiles#IntentConfigList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent configurations of the intent definition.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.customerprofiles#timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp of when the intent definition was created.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "LastUpdatedAt": {
+                    "target": "com.amazonaws.customerprofiles#timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp of when the intent definition was most recently updated.</p>",
+                        "smithy.api#required": {}
                     }
                 }
             },
@@ -12052,6 +12364,471 @@
                 "target": "com.amazonaws.customerprofiles#ListIntegrationItem"
             }
         },
+        "com.amazonaws.customerprofiles#Intent": {
+            "type": "structure",
+            "members": {
+                "IntentDomain": {
+                    "target": "com.amazonaws.customerprofiles#IntentDomain",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent domain of the intent. The only supported value is <code>DEFAULT</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Type": {
+                    "target": "com.amazonaws.customerprofiles#IntentType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent type. You can use <code>PRICE_SENSITIVITY</code>, <code>UPGRADE_UPSELL_PROPENSITY</code>, or <code>LAST_SEARCH_INTENT</code>. <code>WEB_SESSION_SUMMARY</code> can't be used in an intent filter.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Identifies an intent by its intent domain and intent type.</p>"
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentConfig": {
+            "type": "union",
+            "members": {
+                "PriceSensitivityConfig": {
+                    "target": "com.amazonaws.customerprofiles#PriceSensitivityConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration of the <code>PRICE_SENSITIVITY</code> intent type.</p>"
+                    }
+                },
+                "WebSessionSummaryConfig": {
+                    "target": "com.amazonaws.customerprofiles#WebSessionSummaryConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration of the <code>WEB_SESSION_SUMMARY</code> intent type.</p>"
+                    }
+                },
+                "UpgradeUpsellPropensityConfig": {
+                    "target": "com.amazonaws.customerprofiles#UpgradeUpsellPropensityConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration of the <code>UPGRADE_UPSELL_PROPENSITY</code> intent type.</p>"
+                    }
+                },
+                "LastSearchIntentConfig": {
+                    "target": "com.amazonaws.customerprofiles#LastSearchIntentConfig",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration of the <code>LAST_SEARCH_INTENT</code> intent type.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration of a single intent type. Specify exactly one member.</p>"
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentConfigList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.customerprofiles#IntentConfig"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentDomain": {
+            "type": "enum",
+            "members": {
+                "DEFAULT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "DEFAULT"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentError": {
+            "type": "structure",
+            "members": {
+                "IntentType": {
+                    "target": "com.amazonaws.customerprofiles#IntentType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent type that couldn't be generated.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Code": {
+                    "target": "com.amazonaws.customerprofiles#IntentErrorCode",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The error code that describes why the intent couldn't be generated.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Message": {
+                    "target": "com.amazonaws.customerprofiles#IntentErrorMessageString",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A message that describes the error.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An error for an intent type that couldn't be generated.</p>"
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentErrorCode": {
+            "type": "enum",
+            "members": {
+                "INSUFFICIENT_DATA": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INSUFFICIENT_DATA"
+                    }
+                },
+                "INTENT_NOT_ENABLED": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INTENT_NOT_ENABLED"
+                    }
+                },
+                "INTERNAL_SERVER_ERROR": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INTERNAL_SERVER_ERROR"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Error codes for intents that couldn't be generated.</p>"
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentErrorList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.customerprofiles#IntentError"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A list of errors for intents that couldn't be generated.</p>",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentErrorMessageString": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 1024
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentFilterComparisonOperator": {
+            "type": "enum",
+            "members": {
+                "INCLUSIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "INCLUSIVE"
+                    }
+                },
+                "EXCLUSIVE": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EXCLUSIVE"
+                    }
+                },
+                "CONTAINS": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "CONTAINS"
+                    }
+                },
+                "GREATER_THAN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GREATER_THAN"
+                    }
+                },
+                "LESS_THAN": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LESS_THAN"
+                    }
+                },
+                "GREATER_THAN_OR_EQUAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "GREATER_THAN_OR_EQUAL"
+                    }
+                },
+                "LESS_THAN_OR_EQUAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LESS_THAN_OR_EQUAL"
+                    }
+                },
+                "EQUAL": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "EQUAL"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentFilterCondition": {
+            "type": "structure",
+            "members": {
+                "Intent": {
+                    "target": "com.amazonaws.customerprofiles#Intent",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent to evaluate.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "ComparisonOperator": {
+                    "target": "com.amazonaws.customerprofiles#IntentFilterComparisonOperator",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The operator used to compare the intent against the values. For <code>PRICE_SENSITIVITY</code> and <code>UPGRADE_UPSELL_PROPENSITY</code>, use <code>INCLUSIVE</code>, <code>EXCLUSIVE</code>, <code>EQUAL</code>, <code>GREATER_THAN</code>, <code>GREATER_THAN_OR_EQUAL</code>, <code>LESS_THAN</code>, or <code>LESS_THAN_OR_EQUAL</code>. For <code>LAST_SEARCH_INTENT</code>, use <code>CONTAINS</code>.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Values": {
+                    "target": "com.amazonaws.customerprofiles#IntentFilterValues",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of values used for comparison. For <code>PRICE_SENSITIVITY</code> and <code>UPGRADE_UPSELL_PROPENSITY</code>, specify exactly one value, <code>HIGH</code> or <code>LOW</code>. For <code>LAST_SEARCH_INTENT</code>, specify up to 10 search phrases. The condition is met if the last search intent of the profile contains any of the phrases.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A condition that an intent of a profile must meet.</p>"
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentFilterConditions": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.customerprofiles#IntentFilterCondition"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 5
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentFilterDefinition": {
+            "type": "structure",
+            "members": {
+                "Groups": {
+                    "target": "com.amazonaws.customerprofiles#IntentFilterGroups",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of groups of intent conditions. Only one group is supported.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "LogicalOperator": {
+                    "target": "com.amazonaws.customerprofiles#EventTriggerLogicalOperator",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The operator used to combine the groups.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Defines a filter on the intents of a profile. An event trigger with an intent filter triggers the destination only for profiles whose intents meet the filter.</p>"
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentFilterGroup": {
+            "type": "structure",
+            "members": {
+                "Conditions": {
+                    "target": "com.amazonaws.customerprofiles#IntentFilterConditions",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of intent conditions. You can specify up to 5 conditions, and each intent type can appear at most once in a group.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "LogicalOperator": {
+                    "target": "com.amazonaws.customerprofiles#EventTriggerLogicalOperator",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The operator used to combine the conditions in the group.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A group of intent conditions that are combined using a logical operator.</p>"
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentFilterGroups": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.customerprofiles#IntentFilterGroup"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 1
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentFilterValues": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.customerprofiles#string1To255"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentResult": {
+            "type": "structure",
+            "members": {
+                "IntentType": {
+                    "target": "com.amazonaws.customerprofiles#IntentType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent type.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Summary": {
+                    "target": "com.amazonaws.customerprofiles#sensitiveString1To4000",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A natural language summary of the intent. This is returned for the <code>WEB_SESSION_SUMMARY</code> and <code>LAST_SEARCH_INTENT</code> intent types.</p>"
+                    }
+                },
+                "Value": {
+                    "target": "com.amazonaws.customerprofiles#sensitiveString1To255",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The classification of the intent, such as <code>HIGH</code> or <code>LOW</code>. This is returned for the <code>PRICE_SENSITIVITY</code> and <code>UPGRADE_UPSELL_PROPENSITY</code> intent types.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>An intent generated for a profile.</p>"
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentResultList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.customerprofiles#IntentResult"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>List of successfully resolved intent results.</p>",
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 10
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentType": {
+            "type": "enum",
+            "members": {
+                "PRICE_SENSITIVITY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "PRICE_SENSITIVITY"
+                    }
+                },
+                "WEB_SESSION_SUMMARY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "WEB_SESSION_SUMMARY"
+                    }
+                },
+                "UPGRADE_UPSELL_PROPENSITY": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "UPGRADE_UPSELL_PROPENSITY"
+                    }
+                },
+                "LAST_SEARCH_INTENT": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "LAST_SEARCH_INTENT"
+                    }
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentTypeGroup": {
+            "type": "structure",
+            "members": {
+                "IntentDomain": {
+                    "target": "com.amazonaws.customerprofiles#IntentDomain",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent domain.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Types": {
+                    "target": "com.amazonaws.customerprofiles#IntentTypeInfoList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent types that are available for the intent domain.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The intent types that are available for an intent domain.</p>"
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentTypeGroupList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.customerprofiles#IntentTypeGroup"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 25
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentTypeInfo": {
+            "type": "structure",
+            "members": {
+                "IntentType": {
+                    "target": "com.amazonaws.customerprofiles#IntentType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent type.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Description": {
+                    "target": "com.amazonaws.customerprofiles#text",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A description of the intent type.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>Information about an intent type.</p>"
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentTypeInfoList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.customerprofiles#IntentTypeInfo"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 0,
+                    "max": 25
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#IntentTypeList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.customerprofiles#IntentType"
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The intent types that can be requested and returned.</p>",
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                }
+            }
+        },
         "com.amazonaws.customerprofiles#InternalServerException": {
             "type": "structure",
             "members": {
@@ -12194,6 +12971,28 @@
                 "smithy.api#sensitive": {}
             }
         },
+        "com.amazonaws.customerprofiles#KeyValueMember": {
+            "type": "string",
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 255
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#KeyValues": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.customerprofiles#KeyValueMember"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 10
+                },
+                "smithy.api#sensitive": {}
+            }
+        },
         "com.amazonaws.customerprofiles#KeyValuesList": {
             "type": "list",
             "member": {
@@ -12215,6 +13014,21 @@
                     "max": 2048
                 },
                 "smithy.api#pattern": "^arn:aws:kms:.*:[0-9]+:"
+            }
+        },
+        "com.amazonaws.customerprofiles#LastSearchIntentConfig": {
+            "type": "structure",
+            "members": {
+                "Enabled": {
+                    "target": "com.amazonaws.customerprofiles#optionalBoolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether the intent type is enabled.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration of the <code>LAST_SEARCH_INTENT</code> intent type.</p>"
             }
         },
         "com.amazonaws.customerprofiles#LayoutItem": {
@@ -13380,6 +14194,104 @@
                     "target": "com.amazonaws.customerprofiles#token",
                     "traits": {
                         "smithy.api#documentation": "<p>The pagination token from the previous ListIntegrations API call.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#ListIntentTypes": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.customerprofiles#ListIntentTypesRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.customerprofiles#ListIntentTypesResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.customerprofiles#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ThrottlingException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Returns the Predictive Intent types that you can enable in an intent definition, grouped by intent domain.</p>",
+                "smithy.api#http": {
+                    "method": "GET",
+                    "uri": "/intent-types",
+                    "code": 200
+                },
+                "smithy.api#paginated": {
+                    "inputToken": "NextToken",
+                    "outputToken": "NextToken",
+                    "items": "Items",
+                    "pageSize": "MaxResults"
+                },
+                "smithy.api#readonly": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#ListIntentTypesRequest": {
+            "type": "structure",
+            "members": {
+                "IntentDomain": {
+                    "target": "com.amazonaws.customerprofiles#IntentDomain",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent domain to return intent types for. If you don't specify a value, intent types for all intent domains are returned.</p>",
+                        "smithy.api#httpQuery": "intent-domain"
+                    }
+                },
+                "MaxResults": {
+                    "target": "com.amazonaws.customerprofiles#ListIntentTypesRequestMaxResultsInteger",
+                    "traits": {
+                        "smithy.api#default": 10,
+                        "smithy.api#documentation": "<p>The maximum number of results to return per page. The value must be between 10 and 100. The default value is 10.</p>",
+                        "smithy.api#httpQuery": "max-results"
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.customerprofiles#token",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The token for the next set of results. Use the value returned in the previous \nresponse in the next request to retrieve the next set of results.</p>",
+                        "smithy.api#httpQuery": "next-token"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#ListIntentTypesRequestMaxResultsInteger": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 10,
+                    "max": 100
+                }
+            }
+        },
+        "com.amazonaws.customerprofiles#ListIntentTypesResponse": {
+            "type": "structure",
+            "members": {
+                "Items": {
+                    "target": "com.amazonaws.customerprofiles#IntentTypeGroupList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of intent types, grouped by intent domain.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "NextToken": {
+                    "target": "com.amazonaws.customerprofiles#token",
+                    "traits": {
+                        "smithy.api#documentation": "<p>If there are additional results, this is the token for the next set of results.</p>"
                     }
                 }
             },
@@ -15987,6 +16899,21 @@
                 "target": "com.amazonaws.customerprofiles#ContactPreference"
             }
         },
+        "com.amazonaws.customerprofiles#PriceSensitivityConfig": {
+            "type": "structure",
+            "members": {
+                "Enabled": {
+                    "target": "com.amazonaws.customerprofiles#optionalBoolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether the intent type is enabled.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration of the <code>PRICE_SENSITIVITY</code> intent type.</p>"
+            }
+        },
         "com.amazonaws.customerprofiles#Profile": {
             "type": "structure",
             "members": {
@@ -16980,6 +17907,134 @@
                     "target": "com.amazonaws.customerprofiles#Scope",
                     "traits": {
                         "smithy.api#documentation": "<p>Specifies whether the integration applies to profile level data (associated with profiles) or domain level data (not associated with any specific profile). The default value is PROFILE.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#output": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#PutIntentDefinition": {
+            "type": "operation",
+            "input": {
+                "target": "com.amazonaws.customerprofiles#PutIntentDefinitionRequest"
+            },
+            "output": {
+                "target": "com.amazonaws.customerprofiles#PutIntentDefinitionResponse"
+            },
+            "errors": [
+                {
+                    "target": "com.amazonaws.customerprofiles#AccessDeniedException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#BadRequestException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#InternalServerException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ResourceNotFoundException"
+                },
+                {
+                    "target": "com.amazonaws.customerprofiles#ThrottlingException"
+                }
+            ],
+            "traits": {
+                "smithy.api#documentation": "<p>Creates or updates the intent definition for an intent domain in a domain. The intent definition specifies which Predictive Intent types are enabled. Each request replaces the full set of intent configurations, so include every intent type that you want to keep.</p>\n         <p>To add or remove tags on an existing intent definition, see <a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_TagResource.html\">TagResource</a>/<a href=\"https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_UntagResource.html\">UntagResource</a>.</p>",
+                "smithy.api#http": {
+                    "method": "PUT",
+                    "uri": "/domains/{DomainName}/intents/{IntentDomain}",
+                    "code": 200
+                },
+                "smithy.api#idempotent": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#PutIntentDefinitionRequest": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.customerprofiles#name",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique name of the Customer Profiles domain.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "IntentDomain": {
+                    "target": "com.amazonaws.customerprofiles#IntentDomain",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>",
+                        "smithy.api#httpLabel": {},
+                        "smithy.api#required": {}
+                    }
+                },
+                "Intents": {
+                    "target": "com.amazonaws.customerprofiles#IntentConfigList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>A list of intent configurations. Each entry configures one intent type, and each intent type can appear at most once. At least one intent type must be enabled.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.customerprofiles#TagMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tags used to organize, track, or control access for this resource. You can specify tags only when you create the intent definition. If you specify tags when you update an existing intent definition, the operation returns a <code>BadRequestException</code>.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#input": {}
+            }
+        },
+        "com.amazonaws.customerprofiles#PutIntentDefinitionResponse": {
+            "type": "structure",
+            "members": {
+                "DomainName": {
+                    "target": "com.amazonaws.customerprofiles#name",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The unique name of the Customer Profiles domain.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "IntentDomain": {
+                    "target": "com.amazonaws.customerprofiles#IntentDomain",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent domain of the intent definition.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "IntentDefinitionArn": {
+                    "target": "com.amazonaws.customerprofiles#Arn",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The Amazon Resource Name of the intent definition.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Intents": {
+                    "target": "com.amazonaws.customerprofiles#IntentConfigList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The intent configurations of the intent definition.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "CreatedAt": {
+                    "target": "com.amazonaws.customerprofiles#timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp of when the intent definition was created.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "LastUpdatedAt": {
+                    "target": "com.amazonaws.customerprofiles#timestamp",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timestamp of when the intent definition was most recently updated.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "Tags": {
+                    "target": "com.amazonaws.customerprofiles#TagMap",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The tags used to organize, track, or control access for this resource.</p>"
                     }
                 }
             },
@@ -18021,7 +19076,7 @@
             "traits": {
                 "smithy.api#length": {
                     "min": 1,
-                    "max": 9
+                    "max": 100
                 }
             }
         },
@@ -21583,6 +22638,12 @@
                         "smithy.api#documentation": "<p>The destination is triggered only for profiles that meet the criteria of a segment\n         definition.</p>"
                     }
                 },
+                "IntentFilterDefinition": {
+                    "target": "com.amazonaws.customerprofiles#IntentFilterDefinition",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.</p>"
+                    }
+                },
                 "EventTriggerLimits": {
                     "target": "com.amazonaws.customerprofiles#EventTriggerLimits",
                     "traits": {
@@ -21625,6 +22686,12 @@
                     "target": "com.amazonaws.customerprofiles#name",
                     "traits": {
                         "smithy.api#documentation": "<p>The destination is triggered only for profiles that meet the criteria of a segment\n         definition.</p>"
+                    }
+                },
+                "IntentFilterDefinition": {
+                    "target": "com.amazonaws.customerprofiles#IntentFilterDefinition",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.</p>"
                     }
                 },
                 "EventTriggerLimits": {
@@ -21969,6 +23036,21 @@
                 "smithy.api#output": {}
             }
         },
+        "com.amazonaws.customerprofiles#UpgradeUpsellPropensityConfig": {
+            "type": "structure",
+            "members": {
+                "Enabled": {
+                    "target": "com.amazonaws.customerprofiles#optionalBoolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether the intent type is enabled.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration of the <code>UPGRADE_UPSELL_PROPENSITY</code> intent type.</p>"
+            }
+        },
         "com.amazonaws.customerprofiles#UploadJobItem": {
             "type": "structure",
             "members": {
@@ -22132,6 +23214,21 @@
                     "min": 1,
                     "max": 50
                 }
+            }
+        },
+        "com.amazonaws.customerprofiles#WebSessionSummaryConfig": {
+            "type": "structure",
+            "members": {
+                "Enabled": {
+                    "target": "com.amazonaws.customerprofiles#optionalBoolean",
+                    "traits": {
+                        "smithy.api#documentation": "<p>Whether the intent type is enabled.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The configuration of the <code>WEB_SESSION_SUMMARY</code> intent type.</p>"
             }
         },
         "com.amazonaws.customerprofiles#WorkflowAttributes": {

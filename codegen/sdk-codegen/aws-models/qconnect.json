@@ -3387,6 +3387,112 @@
                 "smithy.api#pattern": "^(text/(plain|html|csv))|(application/(pdf|vnd\\.openxmlformats-officedocument\\.wordprocessingml\\.document))|(application/x\\.wisdom-json;source=(salesforce|servicenow|zendesk))$"
             }
         },
+        "com.amazonaws.qconnect#ContextConfiguration": {
+            "type": "structure",
+            "members": {
+                "entries": {
+                    "target": "com.amazonaws.qconnect#ContextConfigurationList",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The context sources for the AI Agent. You can configure between 1 and 20 context sources.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "maxMergedContextCharacters": {
+                    "target": "com.amazonaws.qconnect#MaxMergedContextCharacters",
+                    "traits": {
+                        "smithy.api#documentation": "Maximum size in characters of the merged context. Absent means the service merged-context default of 150000 characters applies"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Agent-level context configuration: the set of context sources plus list-level settings such as the merged context size cap."
+            }
+        },
+        "com.amazonaws.qconnect#ContextConfigurationEntry": {
+            "type": "structure",
+            "members": {
+                "destinationConfiguration": {
+                    "target": "com.amazonaws.qconnect#DestinationConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The destination that this hydrated context is written to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "dataConfiguration": {
+                    "target": "com.amazonaws.qconnect#DataConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The timing and the fulfillment method for this context source.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "A single self-contained context source: its destination, fulfillment timing, and fulfillment."
+            }
+        },
+        "com.amazonaws.qconnect#ContextConfigurationList": {
+            "type": "list",
+            "member": {
+                "target": "com.amazonaws.qconnect#ContextConfigurationEntry"
+            },
+            "traits": {
+                "smithy.api#length": {
+                    "min": 1,
+                    "max": 20
+                }
+            }
+        },
+        "com.amazonaws.qconnect#ContextDataDestinationConfiguration": {
+            "type": "structure",
+            "members": {
+                "key": {
+                    "target": "com.amazonaws.qconnect#ContextDataDestinationKey",
+                    "traits": {
+                        "smithy.api#documentation": "The SessionData system-variable name this context is written under.",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The destination configuration for context that is written to session data.</p>"
+            }
+        },
+        "com.amazonaws.qconnect#ContextDataDestinationKey": {
+            "type": "string",
+            "traits": {
+                "smithy.api#pattern": "^[A-Za-z0-9_]{1,64}$",
+                "smithy.api#sensitive": {}
+            }
+        },
+        "com.amazonaws.qconnect#ContextFulfillmentConfiguration": {
+            "type": "union",
+            "members": {
+                "dataRequestFulfillmentConfiguration": {
+                    "target": "com.amazonaws.qconnect#DataRequestFulfillmentConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "1P fulfillment via the system-provided context-fetch API."
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "How the context is fetched."
+            }
+        },
+        "com.amazonaws.qconnect#ContextFulfillmentTiming": {
+            "type": "string",
+            "traits": {
+                "smithy.api#enum": [
+                    {
+                        "value": "SESSION_INITIALIZATION",
+                        "name": "SESSION_INITIALIZATION"
+                    },
+                    {
+                        "value": "BEFORE_EACH_TURN",
+                        "name": "BEFORE_EACH_TURN"
+                    }
+                ]
+            }
+        },
         "com.amazonaws.qconnect#ConversationContext": {
             "type": "structure",
             "members": {
@@ -5617,6 +5723,28 @@
                 "smithy.api#documentation": "<p>The customer profile attributes that are used with the message template.</p>"
             }
         },
+        "com.amazonaws.qconnect#DataConfiguration": {
+            "type": "structure",
+            "members": {
+                "contextFulfillmentTiming": {
+                    "target": "com.amazonaws.qconnect#ContextFulfillmentTiming",
+                    "traits": {
+                        "smithy.api#documentation": "<p>When the context is hydrated. Context can be hydrated once when the session is initialized, or before each turn.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "contextFulfillmentConfiguration": {
+                    "target": "com.amazonaws.qconnect#ContextFulfillmentConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>How the context is fetched.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The timing and the fulfillment method for a context source.</p>"
+            }
+        },
         "com.amazonaws.qconnect#DataDetails": {
             "type": "union",
             "members": {
@@ -5724,6 +5852,51 @@
             },
             "traits": {
                 "smithy.api#documentation": "<p>Reference data.</p>"
+            }
+        },
+        "com.amazonaws.qconnect#DataRequestFulfillmentConfiguration": {
+            "type": "structure",
+            "members": {
+                "dataRequestType": {
+                    "target": "com.amazonaws.qconnect#DataRequestType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The data source that the context is fetched from.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "maxSingleContextCharacters": {
+                    "target": "com.amazonaws.qconnect#MaxSingleContextCharacters",
+                    "traits": {
+                        "smithy.api#documentation": "Maximum size in characters of this context when it is referenced individually in the prompt. Absent means the service per-context default of 100000 characters applies"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>The fulfillment configuration for context that is fetched by the system-provided context fetch API.</p>"
+            }
+        },
+        "com.amazonaws.qconnect#DataRequestType": {
+            "type": "string",
+            "traits": {
+                "smithy.api#documentation": "The 1P data source to fetch",
+                "smithy.api#enum": [
+                    {
+                        "value": "CUSTOMER_PROFILE",
+                        "name": "CUSTOMER_PROFILE"
+                    },
+                    {
+                        "value": "CASES",
+                        "name": "CASES"
+                    },
+                    {
+                        "value": "EMAIL",
+                        "name": "EMAIL"
+                    },
+                    {
+                        "value": "TASK",
+                        "name": "TASK"
+                    }
+                ]
             }
         },
         "com.amazonaws.qconnect#DataSummary": {
@@ -6881,6 +7054,53 @@
                     "max": 255
                 },
                 "smithy.api#pattern": "^[a-zA-Z0-9\\s_.,-]+"
+            }
+        },
+        "com.amazonaws.qconnect#DestinationConfiguration": {
+            "type": "structure",
+            "members": {
+                "destinationType": {
+                    "target": "com.amazonaws.qconnect#DestinationType",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The type of destination that the hydrated context is written to.</p>",
+                        "smithy.api#required": {}
+                    }
+                },
+                "destination": {
+                    "target": "com.amazonaws.qconnect#DestinationTypeConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The destination that the hydrated context is written to.</p>",
+                        "smithy.api#required": {}
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "Where hydrated context is written."
+            }
+        },
+        "com.amazonaws.qconnect#DestinationType": {
+            "type": "string",
+            "traits": {
+                "smithy.api#enum": [
+                    {
+                        "value": "CONTEXT_DATA",
+                        "name": "CONTEXT_DATA"
+                    }
+                ]
+            }
+        },
+        "com.amazonaws.qconnect#DestinationTypeConfiguration": {
+            "type": "union",
+            "members": {
+                "contextData": {
+                    "target": "com.amazonaws.qconnect#ContextDataDestinationConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The configuration for context that is written to session data.</p>"
+                    }
+                }
+            },
+            "traits": {
+                "smithy.api#documentation": "<p>A union that specifies where hydrated context is written. Specify exactly one member.</p>"
             }
         },
         "com.amazonaws.qconnect#Document": {
@@ -12085,12 +12305,30 @@
                 "smithy.api#documentation": "<p>The configuration for the <code>MANUAL_SEARCH</code> AI Agent type.</p>"
             }
         },
+        "com.amazonaws.qconnect#MaxMergedContextCharacters": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 200000
+                }
+            }
+        },
         "com.amazonaws.qconnect#MaxResults": {
             "type": "integer",
             "traits": {
                 "smithy.api#range": {
                     "min": 1,
                     "max": 100
+                }
+            }
+        },
+        "com.amazonaws.qconnect#MaxSingleContextCharacters": {
+            "type": "integer",
+            "traits": {
+                "smithy.api#range": {
+                    "min": 1,
+                    "max": 150000
                 }
             }
         },
@@ -13656,6 +13894,12 @@
                     "target": "com.amazonaws.qconnect#ToolConfigurationList",
                     "traits": {
                         "smithy.api#documentation": "<p>The tool configurations used by the Orchestration AI Agent.</p>"
+                    }
+                },
+                "contextConfiguration": {
+                    "target": "com.amazonaws.qconnect#ContextConfiguration",
+                    "traits": {
+                        "smithy.api#documentation": "<p>The context sources that are hydrated before the reasoning loop runs.</p>"
                     }
                 },
                 "multiAgentConfigurations": {

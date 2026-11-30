@@ -73065,6 +73065,12 @@
                     "traits": {
                         "smithy.api#enumValue": "GLUE_DATA_CATALOG"
                     }
+                },
+                "KIRO": {
+                    "target": "smithy.api#Unit",
+                    "traits": {
+                        "smithy.api#enumValue": "KIRO"
+                    }
                 }
             }
         },
