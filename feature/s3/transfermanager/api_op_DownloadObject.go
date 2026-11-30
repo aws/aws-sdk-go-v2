@@ -578,7 +578,7 @@ func (d *downloader) download(ctx context.Context) (*DownloadObjectOutput, error
 		func(o *s3.Options) {
 			o.APIOptions = append(o.APIOptions,
 				middleware.AddSDKAgentKeyValue(middleware.FeatureMetadata, userAgentKey, goModuleVersion),
-				addFeatureUserAgent,
+				addFeatureUserAgent(d.userAgentFeatures()...),
 			)
 		}}
 
@@ -826,6 +826,17 @@ func getWriteSize(partSize int64) int64 {
 
 func (d *downloader) useDirectIO() bool {
 	return d.directIO && d.options.GetObjectType == types.GetObjectRanges
+}
+
+func (d *downloader) userAgentFeatures() []middleware.UserAgentFeature {
+	features := customPartSizeFeatures(d.options)
+	if _, ok := d.in.WriterAt.(internalio.File); ok {
+		features = append(features, middleware.UserAgentFeatureS3FilePath)
+	}
+	if d.useDirectIO() {
+		features = append(features, middleware.UserAgentFeatureS3TransferDirectIO)
+	}
+	return features
 }
 
 func (d *downloader) tryDownloadChunk(ctx context.Context, params *s3.GetObjectInput, chunk *dlChunk, clientOptions ...func(*s3.Options)) (*s3.GetObjectOutput, error) {
