@@ -10,8 +10,19 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Creates a machine learning (ML) project that can contain one or more templates
-// that set up an ML pipeline from training to deploying an approved model.
+// Creates a machine learning (ML) project. You can create the following types of
+// projects:
+//
+//   - CLASSIC - A project that contains one or more templates that set up an ML
+//     pipeline from training to deploying an approved model. To create a CLASSIC
+//     project, specify ServiceCatalogProvisioningDetails or TemplateProviders .
+//
+//   - STANDARD - A project that SageMaker sets up with an Amazon Web Services
+//     CodeCommit repository and a leaderboard. To create a STANDARD project, specify
+//     ProjectConfig .
+//
+// STANDARD projects are available only in the US East (N. Virginia) and US West
+// (Oregon) Regions.
 func (c *Client) CreateProject(ctx context.Context, params *CreateProjectInput, optFns ...func(*Options)) (*CreateProjectOutput, error) {
 	if params == nil {
 		params = &CreateProjectInput{}
@@ -33,6 +44,11 @@ type CreateProjectInput struct {
 	//
 	// This member is required.
 	ProjectName *string
+
+	// The configuration for a STANDARD project. Specify this to create a STANDARD
+	// project. You can't specify ProjectConfig together with
+	// ServiceCatalogProvisioningDetails or TemplateProviders .
+	ProjectConfig *types.ProjectConfig
 
 	// A description for the project.
 	ProjectDescription *string
@@ -66,6 +82,11 @@ func (v *CreateProjectInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CreateProjectInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProjectConfig != nil {
+		s.WriteStruct(schemas.CreateProjectInput_ProjectConfig)
+		v.ProjectConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.ProjectDescription != nil {
 		s.WriteString(schemas.CreateProjectInput_ProjectDescription, *v.ProjectDescription)
 	}

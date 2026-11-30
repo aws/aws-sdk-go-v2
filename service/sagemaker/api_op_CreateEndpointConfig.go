@@ -158,6 +158,9 @@ type CreateEndpointConfigInput struct {
 	// [Tagging Amazon Web Services Resources]: https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html
 	Tags []types.Tag
 
+	// The configuration for tracing the inference requests that the endpoint receives.
+	TracingConfig *types.TracingConfig
+
 	// Specifies an Amazon Virtual Private Cloud (VPC) that your SageMaker jobs,
 	// hosted models, and compute resources have access to. You can control access to
 	// and from your resources by configuring a VPC. For more information, see [Give SageMaker Access to Resources in your Amazon VPC].
@@ -220,6 +223,11 @@ func (v *CreateEndpointConfigInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Tags != nil {
 		serializeTagList(s, schemas.CreateEndpointConfigInput_Tags, v.Tags)
+	}
+	if v.TracingConfig != nil {
+		s.WriteStruct(schemas.CreateEndpointConfigInput_TracingConfig)
+		v.TracingConfig.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.VpcConfig != nil {
 		s.WriteStruct(schemas.CreateEndpointConfigInput_VpcConfig)

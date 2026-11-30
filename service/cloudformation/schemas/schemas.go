@@ -770,7 +770,7 @@ var Capability_CAPABILITY_AUTO_EXPAND *smithy.Schema
 var Category = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudformation",
 	Name:      "Category",
-}, smithy.ShapeTypeEnum, 4)
+}, smithy.ShapeTypeEnum, 5)
 var Category_REGISTERED *smithy.Schema
 
 var Category_ACTIVATED *smithy.Schema
@@ -778,6 +778,8 @@ var Category_ACTIVATED *smithy.Schema
 var Category_THIRD_PARTY *smithy.Schema
 
 var Category_AWS_TYPES *smithy.Schema
+
+var Category_AWS_MANAGED *smithy.Schema
 
 var _CausingEntity = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudformation",
@@ -1405,6 +1407,14 @@ var HandlerErrorCode_Unknown *smithy.Schema
 
 var HandlerErrorCode_UnsupportedTarget *smithy.Schema
 
+var HookCategory = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.cloudformation",
+	Name:      "HookCategory",
+}, smithy.ShapeTypeEnum, 2)
+var HookCategory_MANAGED *smithy.Schema
+
+var HookCategory_CUSTOM *smithy.Schema
+
 var HookFailureMode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudformation",
 	Name:      "HookFailureMode",
@@ -1452,7 +1462,7 @@ var _HookResultSummaries_member *smithy.Schema
 var HookResultSummary = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudformation",
 	Name:      "HookResultSummary",
-}, smithy.ShapeTypeStructure, 13)
+}, smithy.ShapeTypeStructure, 14)
 var HookResultSummary_HookResultId *smithy.Schema
 
 var HookResultSummary_InvocationPoint *smithy.Schema
@@ -1478,6 +1488,8 @@ var HookResultSummary_TargetId *smithy.Schema
 var HookResultSummary_TypeArn *smithy.Schema
 
 var HookResultSummary_HookExecutionTarget *smithy.Schema
+
+var HookResultSummary_HookCategory *smithy.Schema
 
 var HookStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudformation",
@@ -6066,7 +6078,7 @@ var ListGeneratedTemplatesOutput_NextToken *smithy.Schema
 var ListHookResultsInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudformation",
 	Name:      "ListHookResultsInput",
-}, smithy.ShapeTypeStructure, 5)
+}, smithy.ShapeTypeStructure, 6)
 var ListHookResultsInput_TargetType *smithy.Schema
 
 var ListHookResultsInput_TargetId *smithy.Schema
@@ -6076,6 +6088,8 @@ var ListHookResultsInput_TypeArn *smithy.Schema
 var ListHookResultsInput_Status *smithy.Schema
 
 var ListHookResultsInput_NextToken *smithy.Schema
+
+var ListHookResultsInput_HookCategory *smithy.Schema
 
 var ListHookResultsOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.cloudformation",
@@ -6999,6 +7013,8 @@ func init() {
 
 	Category_AWS_TYPES = Category.AddMember("AWS_TYPES", smithyprelude.Unit)
 
+	Category_AWS_MANAGED = Category.AddMember("AWS_MANAGED", smithyprelude.Unit)
+
 	CFNRegistryException_Message = CFNRegistryException.AddMember("Message", _ErrorMessage)
 
 	ChangeType_Resource = ChangeType.AddMember("Resource", smithyprelude.Unit)
@@ -7413,6 +7429,10 @@ func init() {
 
 	HandlerErrorCode_UnsupportedTarget = HandlerErrorCode.AddMember("UnsupportedTarget", smithyprelude.Unit)
 
+	HookCategory_MANAGED = HookCategory.AddMember("MANAGED", smithyprelude.Unit)
+
+	HookCategory_CUSTOM = HookCategory.AddMember("CUSTOM", smithyprelude.Unit)
+
 	HookResultNotFoundException_Message = HookResultNotFoundException.AddMember("Message", _ErrorMessage)
 
 	HookStatus_HOOK_IN_PROGRESS = HookStatus.AddMember("HOOK_IN_PROGRESS", smithyprelude.Unit)
@@ -7456,6 +7476,8 @@ func init() {
 	HookResultSummary_TypeArn = HookResultSummary.AddMember("TypeArn", _HookTypeArn)
 
 	HookResultSummary_HookExecutionTarget = HookResultSummary.AddMember("HookExecutionTarget", _HookResultId)
+
+	HookResultSummary_HookCategory = HookResultSummary.AddMember("HookCategory", HookCategory)
 
 	_HookResultSummaries_member = _HookResultSummaries.AddMember("member", HookResultSummary)
 
@@ -9652,6 +9674,8 @@ func init() {
 	ListHookResultsInput_Status = ListHookResultsInput.AddMember("Status", HookStatus)
 
 	ListHookResultsInput_NextToken = ListHookResultsInput.AddMember("NextToken", _NextToken)
+
+	ListHookResultsInput_HookCategory = ListHookResultsInput.AddMember("HookCategory", HookCategory)
 
 	ListHookResultsOutput_TargetType = ListHookResultsOutput.AddMember("TargetType", ListHookResultsTargetType)
 

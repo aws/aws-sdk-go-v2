@@ -2,6 +2,25 @@
 
 package types
 
+type AccessControlStatus string
+
+// Enum values for AccessControlStatus
+const (
+	AccessControlStatusEnabled  AccessControlStatus = "ENABLED"
+	AccessControlStatusDisabled AccessControlStatus = "DISABLED"
+)
+
+// Values returns all known values for AccessControlStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AccessControlStatus) Values() []AccessControlStatus {
+	return []AccessControlStatus{
+		"ENABLED",
+		"DISABLED",
+	}
+}
+
 type AccountDefaultStatus string
 
 // Enum values for AccountDefaultStatus
@@ -5505,6 +5524,8 @@ const (
 	JobCategorySyntheticDataGeneration JobCategory = "SyntheticDataGeneration"
 	JobCategoryDataQualityEvaluation   JobCategory = "DataQualityEvaluation"
 	JobCategoryAgentRftEvaluation      JobCategory = "AgentRFTEvaluation"
+	JobCategoryGenAiEvaluation         JobCategory = "GenAIEvaluation"
+	JobCategoryGapAnalysis             JobCategory = "GapAnalysis"
 	JobCategoryDataTransformation      JobCategory = "DataTransformation"
 )
 
@@ -5518,6 +5539,8 @@ func (JobCategory) Values() []JobCategory {
 		"SyntheticDataGeneration",
 		"DataQualityEvaluation",
 		"AgentRFTEvaluation",
+		"GenAIEvaluation",
+		"GapAnalysis",
 		"DataTransformation",
 	}
 }
@@ -5697,6 +5720,90 @@ func (LastUpdateStatusValue) Values() []LastUpdateStatusValue {
 		"Successful",
 		"Failed",
 		"InProgress",
+	}
+}
+
+type LeaderboardCandidateProducer string
+
+// Enum values for LeaderboardCandidateProducer
+const (
+	// The result was produced by MLflow.
+	LeaderboardCandidateProducerMlflow LeaderboardCandidateProducer = "MLFLOW"
+	// The result was produced by a source other than MLflow.
+	LeaderboardCandidateProducerExternal LeaderboardCandidateProducer = "EXTERNAL"
+)
+
+// Values returns all known values for LeaderboardCandidateProducer. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LeaderboardCandidateProducer) Values() []LeaderboardCandidateProducer {
+	return []LeaderboardCandidateProducer{
+		"MLFLOW",
+		"EXTERNAL",
+	}
+}
+
+type LeaderboardSortBy string
+
+// Enum values for LeaderboardSortBy
+const (
+	// Sort by when the candidate was added to the leaderboard.
+	LeaderboardSortByCreationTime LeaderboardSortBy = "CREATION_TIME"
+	// Sort by the value of the metric in SortMetric from each candidate's most recent
+	// evaluation run.
+	LeaderboardSortByMetric LeaderboardSortBy = "METRIC"
+)
+
+// Values returns all known values for LeaderboardSortBy. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LeaderboardSortBy) Values() []LeaderboardSortBy {
+	return []LeaderboardSortBy{
+		"CREATION_TIME",
+		"METRIC",
+	}
+}
+
+type LeaderboardSortOrder string
+
+// Enum values for LeaderboardSortOrder
+const (
+	// Ascending order.
+	LeaderboardSortOrderAscending LeaderboardSortOrder = "ASCENDING"
+	// Descending order.
+	LeaderboardSortOrderDescending LeaderboardSortOrder = "DESCENDING"
+)
+
+// Values returns all known values for LeaderboardSortOrder. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LeaderboardSortOrder) Values() []LeaderboardSortOrder {
+	return []LeaderboardSortOrder{
+		"ASCENDING",
+		"DESCENDING",
+	}
+}
+
+type LeaderboardType string
+
+// Enum values for LeaderboardType
+const (
+	// A leaderboard that ranks your own models. Each candidate has a
+	// CustomerModelConfig .
+	LeaderboardTypeCustomerModel LeaderboardType = "CUSTOMER_MODEL"
+)
+
+// Values returns all known values for LeaderboardType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (LeaderboardType) Values() []LeaderboardType {
+	return []LeaderboardType{
+		"CUSTOMER_MODEL",
 	}
 }
 
@@ -6244,6 +6351,7 @@ const (
 	MlToolsRunningInstances        MlTools = "RunningInstances"
 	MlToolsDatasets                MlTools = "Datasets"
 	MlToolsEvaluators              MlTools = "Evaluators"
+	MlToolsOptimizer               MlTools = "Optimizer"
 )
 
 // Values returns all known values for MlTools. Note that this can be expanded in
@@ -6275,6 +6383,7 @@ func (MlTools) Values() []MlTools {
 		"RunningInstances",
 		"Datasets",
 		"Evaluators",
+		"Optimizer",
 	}
 }
 
@@ -6540,6 +6649,144 @@ func (ModelMetadataFilterType) Values() []ModelMetadataFilterType {
 		"Framework",
 		"Task",
 		"FrameworkVersion",
+	}
+}
+
+type ModelMonitorConfigStatus string
+
+// Enum values for ModelMonitorConfigStatus
+const (
+	// The configuration is being created.
+	ModelMonitorConfigStatusCreating ModelMonitorConfigStatus = "Creating"
+	// The configuration is enabled and runs on its schedule.
+	ModelMonitorConfigStatusActive ModelMonitorConfigStatus = "Active"
+	// The configuration is paused. Its schedule is kept, but the configuration
+	// doesn't run.
+	ModelMonitorConfigStatusInactive ModelMonitorConfigStatus = "Inactive"
+	// The configuration is being updated.
+	ModelMonitorConfigStatusUpdating ModelMonitorConfigStatus = "Updating"
+	// The configuration is being deleted.
+	ModelMonitorConfigStatusDeleting ModelMonitorConfigStatus = "Deleting"
+	// The configuration failed. For details, see StatusReason .
+	ModelMonitorConfigStatusFailed ModelMonitorConfigStatus = "Failed"
+	// The configuration couldn't be deleted. For details, see StatusReason .
+	ModelMonitorConfigStatusDeleteFailed ModelMonitorConfigStatus = "DeleteFailed"
+)
+
+// Values returns all known values for ModelMonitorConfigStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ModelMonitorConfigStatus) Values() []ModelMonitorConfigStatus {
+	return []ModelMonitorConfigStatus{
+		"Creating",
+		"Active",
+		"Inactive",
+		"Updating",
+		"Deleting",
+		"Failed",
+		"DeleteFailed",
+	}
+}
+
+type ModelMonitorExecutionReasonCode string
+
+// Enum values for ModelMonitorExecutionReasonCode
+const (
+	// No traces were found in the window.
+	ModelMonitorExecutionReasonCodeNoTraffic ModelMonitorExecutionReasonCode = "NoTraffic"
+	// Most of the records in the window couldn't be parsed, so too few usable spans
+	// remained to score.
+	ModelMonitorExecutionReasonCodeMostlyUnparsable ModelMonitorExecutionReasonCode = "MostlyUnparsable"
+	// Spans were received, but none had a trace ID, so none could be grouped into a
+	// trace.
+	ModelMonitorExecutionReasonCodeSpansMissingTraceId ModelMonitorExecutionReasonCode = "SpansMissingTraceId"
+	// The records were parsed, but they produced no usable span content for the
+	// window.
+	ModelMonitorExecutionReasonCodeNoUsableSpans ModelMonitorExecutionReasonCode = "NoUsableSpans"
+	// Traces were assembled, but none had a captured response, so none could be
+	// sampled.
+	ModelMonitorExecutionReasonCodeTracesIncomplete ModelMonitorExecutionReasonCode = "TracesIncomplete"
+	// Complete traces were available, but sampling excluded all of them for the
+	// window.
+	ModelMonitorExecutionReasonCodeSamplingExcludedAll ModelMonitorExecutionReasonCode = "SamplingExcludedAll"
+	// Every sampled trace reached a scorer, but every scorer abstained, so there's no
+	// gradeable score.
+	ModelMonitorExecutionReasonCodeAllUnevaluable ModelMonitorExecutionReasonCode = "AllUnevaluable"
+	// None of the records in the window could be parsed in the configured trace
+	// format.
+	ModelMonitorExecutionReasonCodeTraceFormatNotSupported ModelMonitorExecutionReasonCode = "TraceFormatNotSupported"
+)
+
+// Values returns all known values for ModelMonitorExecutionReasonCode. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ModelMonitorExecutionReasonCode) Values() []ModelMonitorExecutionReasonCode {
+	return []ModelMonitorExecutionReasonCode{
+		"NoTraffic",
+		"MostlyUnparsable",
+		"SpansMissingTraceId",
+		"NoUsableSpans",
+		"TracesIncomplete",
+		"SamplingExcludedAll",
+		"AllUnevaluable",
+		"TraceFormatNotSupported",
+	}
+}
+
+type ModelMonitorExecutionStatus string
+
+// Enum values for ModelMonitorExecutionStatus
+const (
+	// The execution is pending.
+	ModelMonitorExecutionStatusPending ModelMonitorExecutionStatus = "Pending"
+	// The execution is in progress.
+	ModelMonitorExecutionStatusInProgress ModelMonitorExecutionStatus = "InProgress"
+	// The execution completed.
+	ModelMonitorExecutionStatusCompleted ModelMonitorExecutionStatus = "Completed"
+	// The execution failed.
+	ModelMonitorExecutionStatusFailed ModelMonitorExecutionStatus = "Failed"
+	// The execution is stopping.
+	ModelMonitorExecutionStatusStopping ModelMonitorExecutionStatus = "Stopping"
+	// The execution stopped.
+	ModelMonitorExecutionStatusStopped ModelMonitorExecutionStatus = "Stopped"
+)
+
+// Values returns all known values for ModelMonitorExecutionStatus. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ModelMonitorExecutionStatus) Values() []ModelMonitorExecutionStatus {
+	return []ModelMonitorExecutionStatus{
+		"Pending",
+		"InProgress",
+		"Completed",
+		"Failed",
+		"Stopping",
+		"Stopped",
+	}
+}
+
+type ModelMonitorTargetType string
+
+// Enum values for ModelMonitorTargetType
+const (
+	// A SageMaker AI endpoint.
+	ModelMonitorTargetTypeSagemakerEndpoint ModelMonitorTargetType = "SageMakerEndpoint"
+	// An Amazon Bedrock model.
+	ModelMonitorTargetTypeBedrockModel ModelMonitorTargetType = "BedrockModel"
+)
+
+// Values returns all known values for ModelMonitorTargetType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ModelMonitorTargetType) Values() []ModelMonitorTargetType {
+	return []ModelMonitorTargetType{
+		"SageMakerEndpoint",
+		"BedrockModel",
 	}
 }
 
@@ -8914,6 +9161,29 @@ func (ProjectStatus) Values() []ProjectStatus {
 		"UpdateInProgress",
 		"UpdateCompleted",
 		"UpdateFailed",
+	}
+}
+
+type ProjectType string
+
+// Enum values for ProjectType
+const (
+	// A project that provisions resources from an Amazon Web Services Service Catalog
+	// product or from template providers.
+	ProjectTypeClassic ProjectType = "CLASSIC"
+	// A project that SageMaker sets up with an Amazon Web Services CodeCommit
+	// repository and a leaderboard.
+	ProjectTypeStandard ProjectType = "STANDARD"
+)
+
+// Values returns all known values for ProjectType. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ProjectType) Values() []ProjectType {
+	return []ProjectType{
+		"CLASSIC",
+		"STANDARD",
 	}
 }
 

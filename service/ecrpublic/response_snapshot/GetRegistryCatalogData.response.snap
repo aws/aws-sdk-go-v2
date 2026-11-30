@@ -2,4 +2,4 @@
 Content-Type: application/x-amz-json-1.1
 X-Amz-Target: SpencerFrontendService.GetRegistryCatalogData
 
-{"registryCatalogData":{"displayName":"__DisplayName__"}}
+{"registryCatalogData":{"description":"__Description__","displayName":"__DisplayName__","logoUrl":"__LogoUrl__"}}

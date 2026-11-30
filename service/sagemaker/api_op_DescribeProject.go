@@ -85,8 +85,15 @@ type DescribeProjectOutput struct {
 	// The timestamp when project was last modified.
 	LastModifiedTime *time.Time
 
+	// The configuration of a STANDARD project. Returned only for STANDARD projects.
+	ProjectConfigDetails *types.ProjectConfigDetails
+
 	// The description of the project.
 	ProjectDescription *string
+
+	// The type of the project. If this value is not returned, the project is a CLASSIC
+	// project.
+	ProjectType types.ProjectType
 
 	// Information about a provisioned service catalog product.
 	ServiceCatalogProvisionedProductDetails *types.ServiceCatalogProvisionedProductDetails
@@ -131,6 +138,11 @@ func (v *DescribeProjectOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ProjectArn != nil {
 		s.WriteString(schemas.DescribeProjectOutput_ProjectArn, *v.ProjectArn)
 	}
+	if v.ProjectConfigDetails != nil {
+		s.WriteStruct(schemas.DescribeProjectOutput_ProjectConfigDetails)
+		v.ProjectConfigDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.ProjectDescription != nil {
 		s.WriteString(schemas.DescribeProjectOutput_ProjectDescription, *v.ProjectDescription)
 	}
@@ -142,6 +154,9 @@ func (v *DescribeProjectOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ProjectStatus != "" {
 		s.WriteString(schemas.DescribeProjectOutput_ProjectStatus, string(v.ProjectStatus))
+	}
+	if v.ProjectType != "" {
+		s.WriteString(schemas.DescribeProjectOutput_ProjectType, string(v.ProjectType))
 	}
 	if v.ServiceCatalogProvisionedProductDetails != nil {
 		s.WriteStruct(schemas.DescribeProjectOutput_ServiceCatalogProvisionedProductDetails)
@@ -175,6 +190,9 @@ func (v *DescribeProjectOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DescribeProjectOutput_ProjectArn:
 			v.ProjectArn = new(string)
 			return d.ReadString(schemas.DescribeProjectOutput_ProjectArn, v.ProjectArn)
+		case schemas.DescribeProjectOutput_ProjectConfigDetails:
+			v.ProjectConfigDetails = &types.ProjectConfigDetails{}
+			return v.ProjectConfigDetails.Deserialize(d)
 		case schemas.DescribeProjectOutput_ProjectDescription:
 			v.ProjectDescription = new(string)
 			return d.ReadString(schemas.DescribeProjectOutput_ProjectDescription, v.ProjectDescription)
@@ -190,6 +208,13 @@ func (v *DescribeProjectOutput) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.ProjectStatus = types.ProjectStatus(ev)
+			return nil
+		case schemas.DescribeProjectOutput_ProjectType:
+			var ev string
+			if err := d.ReadString(schemas.DescribeProjectOutput_ProjectType, &ev); err != nil {
+				return err
+			}
+			v.ProjectType = types.ProjectType(ev)
 			return nil
 		case schemas.DescribeProjectOutput_ServiceCatalogProvisionedProductDetails:
 			v.ServiceCatalogProvisionedProductDetails = &types.ServiceCatalogProvisionedProductDetails{}

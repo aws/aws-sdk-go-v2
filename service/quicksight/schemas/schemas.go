@@ -20102,7 +20102,7 @@ var ServiceRoleType_CUSTOMER_MANAGED *smithy.Schema
 var ServiceType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.quicksight",
 	Name:      "ServiceType",
-}, smithy.ShapeTypeEnum, 4)
+}, smithy.ShapeTypeEnum, 5)
 var ServiceType_REDSHIFT *smithy.Schema
 
 var ServiceType_QBUSINESS *smithy.Schema
@@ -20110,6 +20110,8 @@ var ServiceType_QBUSINESS *smithy.Schema
 var ServiceType_ATHENA *smithy.Schema
 
 var ServiceType_GLUE_DATA_CATALOG *smithy.Schema
+
+var ServiceType_KIRO *smithy.Schema
 
 var _SessionLifetimeInMinutes = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.quicksight",
@@ -40097,6 +40099,8 @@ func init() {
 	ServiceType_ATHENA = ServiceType.AddMember("ATHENA", smithyprelude.Unit)
 
 	ServiceType_GLUE_DATA_CATALOG = ServiceType.AddMember("GLUE_DATA_CATALOG", smithyprelude.Unit)
+
+	ServiceType_KIRO = ServiceType.AddMember("KIRO", smithyprelude.Unit)
 
 	_AuthorizedTargetsList_member = _AuthorizedTargetsList.AddMember("member", _String)
 

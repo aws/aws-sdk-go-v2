@@ -39,7 +39,8 @@ type UpdateWorkspaceVisibilityInput struct {
 
 	// The visibility setting for the workspace. Valid values are: ALL (available to
 	// all users), ASSIGNED (available only to assigned users and routing profiles),
-	// and NONE (not visible to any users).
+	// PUBLIC (available to end customers who sign in with a customer profile), and
+	// NONE (not visible to any users).
 	//
 	// This member is required.
 	Visibility types.Visibility

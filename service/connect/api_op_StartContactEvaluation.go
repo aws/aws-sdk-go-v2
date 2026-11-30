@@ -61,6 +61,11 @@ type StartContactEvaluationInput struct {
 	// [Making retries safe with idempotent APIs]: https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/
 	ClientToken *string
 
+	// The target contact participant in this evaluation. Specify this when you need
+	// to evaluate a particular automated participant, such as an AI agent or an Amazon
+	// Lex bot.
+	ContactParticipant *types.EvaluationContactParticipant
+
 	// The tags used to organize, track, or control access for this resource. For
 	// example, { "Tags": {"key1":"value1", "key2":"value2"} }.
 	Tags map[string]string
@@ -85,6 +90,11 @@ func (v *StartContactEvaluationInput) SerializeMembers(s smithy.ShapeSerializer)
 	}
 	if v.ContactId != nil {
 		s.WriteString(schemas.StartContactEvaluationRequest_ContactId, *v.ContactId)
+	}
+	if v.ContactParticipant != nil {
+		s.WriteStruct(schemas.StartContactEvaluationRequest_ContactParticipant)
+		v.ContactParticipant.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.EvaluationFormId != nil {
 		s.WriteString(schemas.StartContactEvaluationRequest_EvaluationFormId, *v.EvaluationFormId)

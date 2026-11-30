@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: SageMaker.ListModelMonitorConfigs
+
+{"ModelMonitorConfigSummaries":[{"CreatedAt":946684800,"ModelMonitorConfigArn":"__ModelMonitorConfigArn__","ModelMonitorConfigName":"__ModelMonitorConfigName__","Status":"Creating","Target":{"TargetName":"__TargetName__","TargetType":"SageMakerEndpoint"}},{"CreatedAt":946684800,"ModelMonitorConfigArn":"__ModelMonitorConfigArn__","ModelMonitorConfigName":"__ModelMonitorConfigName__","Status":"Creating","Target":{"TargetName":"__TargetName__","TargetType":"SageMakerEndpoint"}}],"NextToken":"__NextToken__"}

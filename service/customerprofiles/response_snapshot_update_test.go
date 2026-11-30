@@ -251,6 +251,53 @@ func TestUpdateResponseSnapshot_BatchGetCalculatedAttributeForProfile(t *testing
 	}
 }
 
+func TestUpdateResponseSnapshot_BatchGetIntentForProfile(t *testing.T) {
+	want := &BatchGetIntentForProfileOutput{
+		Intents: []types.IntentResult{
+			{
+				IntentType: types.IntentType("PRICE_SENSITIVITY"),
+				Summary:    ptr.String("__Summary__"),
+				Value:      ptr.String("__Value__"),
+			},
+			{
+				IntentType: types.IntentType("PRICE_SENSITIVITY"),
+				Summary:    ptr.String("__Summary__"),
+				Value:      ptr.String("__Value__"),
+			},
+		},
+		Errors: []types.IntentError{
+			{
+				IntentType: types.IntentType("PRICE_SENSITIVITY"),
+				Code:       types.IntentErrorCode("INSUFFICIENT_DATA"),
+				Message:    ptr.String("__Message__"),
+			},
+			{
+				IntentType: types.IntentType("PRICE_SENSITIVITY"),
+				Code:       types.IntentErrorCode("INSUFFICIENT_DATA"),
+				Message:    ptr.String("__Message__"),
+			},
+		},
+	}
+	proto := restjson1.New(schemas.CustomerProfiles_20200815)
+	opSchema := smithy.NewOperationSchema(schemas.BatchGetIntentForProfile, schemas.BatchGetIntentForProfileResponse, schemas.BatchGetIntentForProfileResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchGetIntentForProfile.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_BatchGetProfile(t *testing.T) {
 	want := &BatchGetProfileOutput{
 		Errors: []types.BatchGetProfileError{
@@ -981,6 +1028,65 @@ func TestUpdateResponseSnapshot_CreateEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{
@@ -1434,6 +1540,28 @@ func TestUpdateResponseSnapshot_DeleteIntegration(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteIntegration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteIntentDefinition(t *testing.T) {
+	want := &DeleteIntentDefinitionOutput{}
+	proto := restjson1.New(schemas.CustomerProfiles_20200815)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteIntentDefinition, schemas.DeleteIntentDefinitionResponse, schemas.DeleteIntentDefinitionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteIntentDefinition.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2309,6 +2437,65 @@ func TestUpdateResponseSnapshot_GetEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{
@@ -2452,6 +2639,45 @@ func TestUpdateResponseSnapshot_GetIntegration(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetIntegration.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetIntentDefinition(t *testing.T) {
+	want := &GetIntentDefinitionOutput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+		Intents: []types.IntentConfig{
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+		},
+		CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastUpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.CustomerProfiles_20200815)
+	opSchema := smithy.NewOperationSchema(schemas.GetIntentDefinition, schemas.GetIntentDefinitionResponse, schemas.GetIntentDefinitionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetIntentDefinition.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5446,6 +5672,58 @@ func TestUpdateResponseSnapshot_ListIntegrations(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListIntentTypes(t *testing.T) {
+	want := &ListIntentTypesOutput{
+		Items: []types.IntentTypeGroup{
+			{
+				IntentDomain: types.IntentDomain("DEFAULT"),
+				Types: []types.IntentTypeInfo{
+					{
+						IntentType:  types.IntentType("PRICE_SENSITIVITY"),
+						Description: ptr.String("__Description__"),
+					},
+					{
+						IntentType:  types.IntentType("PRICE_SENSITIVITY"),
+						Description: ptr.String("__Description__"),
+					},
+				},
+			},
+			{
+				IntentDomain: types.IntentDomain("DEFAULT"),
+				Types: []types.IntentTypeInfo{
+					{
+						IntentType:  types.IntentType("PRICE_SENSITIVITY"),
+						Description: ptr.String("__Description__"),
+					},
+					{
+						IntentType:  types.IntentType("PRICE_SENSITIVITY"),
+						Description: ptr.String("__Description__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.CustomerProfiles_20200815)
+	opSchema := smithy.NewOperationSchema(schemas.ListIntentTypes, schemas.ListIntentTypesResponse, schemas.ListIntentTypesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListIntentTypes.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListObjectTypeAttributeValues(t *testing.T) {
 	want := &ListObjectTypeAttributeValuesOutput{
 		Items: []types.ListObjectTypeAttributeValuesItem{
@@ -6443,6 +6721,49 @@ func TestUpdateResponseSnapshot_PutIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_PutIntentDefinition(t *testing.T) {
+	want := &PutIntentDefinitionOutput{
+		DomainName:          ptr.String("__DomainName__"),
+		IntentDomain:        types.IntentDomain("DEFAULT"),
+		IntentDefinitionArn: ptr.String("__IntentDefinitionArn__"),
+		Intents: []types.IntentConfig{
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+		},
+		CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastUpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	proto := restjson1.New(schemas.CustomerProfiles_20200815)
+	opSchema := smithy.NewOperationSchema(schemas.PutIntentDefinition, schemas.PutIntentDefinitionResponse, schemas.PutIntentDefinitionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("PutIntentDefinition.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_PutProfileObject(t *testing.T) {
 	want := &PutProfileObjectOutput{
 		ProfileObjectUniqueKey: ptr.String("__ProfileObjectUniqueKey__"),
@@ -7351,6 +7672,65 @@ func TestUpdateResponseSnapshot_UpdateEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{

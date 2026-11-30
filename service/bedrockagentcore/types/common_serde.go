@@ -907,9 +907,21 @@ func serializePaymentTokenRequestInput(s smithy.ShapeSerializer, schema *smithy.
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
+	case *PaymentTokenRequestInputMemberPayPalTokenRequest:
+		s.WriteUnion(schema, schemas.PaymentTokenRequestInput_payPalTokenRequest)
+		s.WriteStruct(schemas.PaymentTokenRequestInput_payPalTokenRequest)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	case *PaymentTokenRequestInputMemberStripePrivyTokenRequest:
 		s.WriteUnion(schema, schemas.PaymentTokenRequestInput_stripePrivyTokenRequest)
 		s.WriteStruct(schemas.PaymentTokenRequestInput_stripePrivyTokenRequest)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *PaymentTokenRequestInputMemberStripeTokenRequest:
+		s.WriteUnion(schema, schemas.PaymentTokenRequestInput_stripeTokenRequest)
+		s.WriteStruct(schemas.PaymentTokenRequestInput_stripeTokenRequest)
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
@@ -924,9 +936,21 @@ func serializePaymentTokenResponseOutput(s smithy.ShapeSerializer, schema *smith
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
+	case *PaymentTokenResponseOutputMemberPayPalTokenResponse:
+		s.WriteUnion(schema, schemas.PaymentTokenResponseOutput_payPalTokenResponse)
+		s.WriteStruct(schemas.PaymentTokenResponseOutput_payPalTokenResponse)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	case *PaymentTokenResponseOutputMemberStripePrivyTokenResponse:
 		s.WriteUnion(schema, schemas.PaymentTokenResponseOutput_stripePrivyTokenResponse)
 		s.WriteStruct(schemas.PaymentTokenResponseOutput_stripePrivyTokenResponse)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *PaymentTokenResponseOutputMemberStripeTokenResponse:
+		s.WriteUnion(schema, schemas.PaymentTokenResponseOutput_stripeTokenResponse)
+		s.WriteStruct(schemas.PaymentTokenResponseOutput_stripeTokenResponse)
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
@@ -2022,8 +2046,16 @@ func deserializePaymentTokenRequestInput(d smithy.ShapeDeserializer, s *smithy.S
 			vv := &PaymentTokenRequestInputMemberCoinbaseCdpTokenRequest{}
 			*v = vv
 			return vv.Deserialize(d)
+		case schemas.PaymentTokenRequestInput_payPalTokenRequest:
+			vv := &PaymentTokenRequestInputMemberPayPalTokenRequest{}
+			*v = vv
+			return vv.Deserialize(d)
 		case schemas.PaymentTokenRequestInput_stripePrivyTokenRequest:
 			vv := &PaymentTokenRequestInputMemberStripePrivyTokenRequest{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.PaymentTokenRequestInput_stripeTokenRequest:
+			vv := &PaymentTokenRequestInputMemberStripeTokenRequest{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -2038,8 +2070,16 @@ func deserializePaymentTokenResponseOutput(d smithy.ShapeDeserializer, s *smithy
 			vv := &PaymentTokenResponseOutputMemberCoinbaseCdpTokenResponse{}
 			*v = vv
 			return vv.Deserialize(d)
+		case schemas.PaymentTokenResponseOutput_payPalTokenResponse:
+			vv := &PaymentTokenResponseOutputMemberPayPalTokenResponse{}
+			*v = vv
+			return vv.Deserialize(d)
 		case schemas.PaymentTokenResponseOutput_stripePrivyTokenResponse:
 			vv := &PaymentTokenResponseOutputMemberStripePrivyTokenResponse{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.PaymentTokenResponseOutput_stripeTokenResponse:
+			vv := &PaymentTokenResponseOutputMemberStripeTokenResponse{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -2330,6 +2370,16 @@ func serializeBrowserExtensions(s smithy.ShapeSerializer, schema *smithy.Schema,
 }
 
 func serializeBrowserSessionSummaries(s smithy.ShapeSerializer, schema *smithy.Schema, v []BrowserSessionSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeCaptureList(s smithy.ShapeSerializer, schema *smithy.Schema, v []Capture) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -2971,6 +3021,16 @@ func serializePaymentInstrumentSummaryList(s smithy.ShapeSerializer, schema *smi
 	s.CloseList()
 }
 
+func serializePaymentLineItems(s smithy.ShapeSerializer, schema *smithy.Schema, v []PaymentLineItem) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializePaymentSessionSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []PaymentSessionSummary) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -3467,6 +3527,28 @@ func deserializeBrowserSessionSummaries(d smithy.ShapeDeserializer, s *smithy.Sc
 		}
 
 		vv = BrowserSessionSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeCaptureList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]Capture) error {
+	*v = make([]Capture, 0)
+	var vv Capture
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero Capture
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = Capture{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -4956,6 +5038,28 @@ func deserializePaymentInstrumentSummaryList(d smithy.ShapeDeserializer, s *smit
 		}
 
 		vv = PaymentInstrumentSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePaymentLineItems(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]PaymentLineItem) error {
+	*v = make([]PaymentLineItem, 0)
+	var vv PaymentLineItem
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero PaymentLineItem
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = PaymentLineItem{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

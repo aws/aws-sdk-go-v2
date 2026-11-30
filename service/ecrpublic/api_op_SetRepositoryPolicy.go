@@ -10,10 +10,10 @@ import (
 )
 
 // Applies a repository policy to the specified public repository to control
-// access permissions. For more information, see [Amazon ECR Repository Policies]in the Amazon Elastic Container
-// Registry User Guide.
+// access permissions. For more information, see [Amazon ECR repository policies]in the Amazon Elastic Container
+// Registry Public User Guide.
 //
-// [Amazon ECR Repository Policies]: https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.html
+// [Amazon ECR repository policies]: https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html
 func (c *Client) SetRepositoryPolicy(ctx context.Context, params *SetRepositoryPolicyInput, optFns ...func(*Options)) (*SetRepositoryPolicyOutput, error) {
 	if params == nil {
 		params = &SetRepositoryPolicyInput{}
@@ -32,9 +32,9 @@ func (c *Client) SetRepositoryPolicy(ctx context.Context, params *SetRepositoryP
 type SetRepositoryPolicyInput struct {
 
 	// The JSON repository policy text to apply to the repository. For more
-	// information, see [Amazon ECR Repository Policies]in the Amazon Elastic Container Registry User Guide.
+	// information, see [Amazon ECR repository policies]in the Amazon Elastic Container Registry Public User Guide.
 	//
-	// [Amazon ECR Repository Policies]: https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policy-examples.html
+	// [Amazon ECR repository policies]: https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html
 	//
 	// This member is required.
 	PolicyText *string
@@ -45,8 +45,8 @@ type SetRepositoryPolicyInput struct {
 	RepositoryName *string
 
 	// If the policy that you want to set on a repository policy would prevent you
-	// from setting another policy in the future, you must force the SetRepositoryPolicyoperation. This
-	// prevents accidental repository lockouts.
+	// from setting another policy in the future, you must force the
+	// SetRepositoryPolicy operation. This prevents accidental repository lockouts.
 	Force bool
 
 	// The Amazon Web Services account ID that's associated with the registry that

@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: SageMaker.CreateLeaderboard
+
+{"ClientToken":"__ClientToken__","Description":"__Description__","Name":"__Name__","RequiredMetrics":[{"CriterionName":"__CriterionName__","MetricNames":["__Member__","__Member__"]},{"CriterionName":"__CriterionName__","MetricNames":["__Member__","__Member__"]}],"Tags":[{"Key":"__Key__","Value":"__Value__"},{"Key":"__Key__","Value":"__Value__"}],"Type":"CUSTOMER_MODEL"}

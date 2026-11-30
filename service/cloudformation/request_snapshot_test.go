@@ -2135,11 +2135,12 @@ func TestCheckRequestSnapshot_ListGeneratedTemplates(t *testing.T) {
 
 func TestCheckRequestSnapshot_ListHookResults(t *testing.T) {
 	input := &ListHookResultsInput{
-		TargetType: types.ListHookResultsTargetType("CHANGE_SET"),
-		TargetId:   ptr.String("__TargetId__"),
-		TypeArn:    ptr.String("__TypeArn__"),
-		Status:     types.HookStatus("HOOK_IN_PROGRESS"),
-		NextToken:  ptr.String("__NextToken__"),
+		TargetType:   types.ListHookResultsTargetType("CHANGE_SET"),
+		TargetId:     ptr.String("__TargetId__"),
+		TypeArn:      ptr.String("__TypeArn__"),
+		Status:       types.HookStatus("HOOK_IN_PROGRESS"),
+		NextToken:    ptr.String("__NextToken__"),
+		HookCategory: types.HookCategory("MANAGED"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -5504,11 +5505,12 @@ func TestUpdateRequestSnapshot_ListGeneratedTemplates(t *testing.T) {
 
 func TestUpdateRequestSnapshot_ListHookResults(t *testing.T) {
 	input := &ListHookResultsInput{
-		TargetType: types.ListHookResultsTargetType("CHANGE_SET"),
-		TargetId:   ptr.String("__TargetId__"),
-		TypeArn:    ptr.String("__TypeArn__"),
-		Status:     types.HookStatus("HOOK_IN_PROGRESS"),
-		NextToken:  ptr.String("__NextToken__"),
+		TargetType:   types.ListHookResultsTargetType("CHANGE_SET"),
+		TargetId:     ptr.String("__TargetId__"),
+		TypeArn:      ptr.String("__TypeArn__"),
+		Status:       types.HookStatus("HOOK_IN_PROGRESS"),
+		NextToken:    ptr.String("__NextToken__"),
+		HookCategory: types.HookCategory("MANAGED"),
 	}
 	body := &bytes.Buffer{}
 	method := ""

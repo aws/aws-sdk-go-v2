@@ -689,6 +689,14 @@ func TestCheckResponseSnapshot_CreateAgentRuntime(t *testing.T) {
 				},
 			},
 		},
+		CpuConfigurations: []types.CpuConfiguration{
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+		},
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
@@ -5766,6 +5774,14 @@ func TestCheckResponseSnapshot_GetAgentRuntime(t *testing.T) {
 			},
 			{
 				MinimumMemoryInMiB: ptr.Int32(1),
+			},
+		},
+		CpuConfigurations: []types.CpuConfiguration{
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
 			},
 		},
 	}
@@ -11717,6 +11733,14 @@ func TestCheckResponseSnapshot_UpdateAgentRuntime(t *testing.T) {
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		CpuConfigurations: []types.CpuConfiguration{
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+		},
 	})
 	if err != nil {
 		t.Fatal(err)

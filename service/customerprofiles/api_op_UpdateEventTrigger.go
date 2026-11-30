@@ -51,6 +51,12 @@ type UpdateEventTriggerInput struct {
 	// periods.
 	EventTriggerLimits *types.EventTriggerLimits
 
+	// Defines a filter on the intents of a profile. When set, the destination is
+	// triggered only if the event trigger conditions are met and the profile's intents
+	// also meet this filter. The intent types used in the filter must be enabled in
+	// the intent definition of the domain.
+	IntentFilterDefinition *types.IntentFilterDefinition
+
 	// The unique name of the object type.
 	ObjectTypeName *string
 
@@ -85,6 +91,11 @@ func (v *UpdateEventTriggerInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EventTriggerName != nil {
 		s.WriteString(schemas.UpdateEventTriggerRequest_EventTriggerName, *v.EventTriggerName)
 	}
+	if v.IntentFilterDefinition != nil {
+		s.WriteStruct(schemas.UpdateEventTriggerRequest_IntentFilterDefinition)
+		v.IntentFilterDefinition.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.ObjectTypeName != nil {
 		s.WriteString(schemas.UpdateEventTriggerRequest_ObjectTypeName, *v.ObjectTypeName)
 	}
@@ -112,6 +123,10 @@ type UpdateEventTriggerOutput struct {
 
 	// The unique name of the event trigger.
 	EventTriggerName *string
+
+	// The filter on the intents of a profile. The destination is triggered only for
+	// profiles whose intents meet this filter.
+	IntentFilterDefinition *types.IntentFilterDefinition
 
 	// The timestamp of when the event trigger was most recently updated.
 	LastUpdatedAt *time.Time
@@ -156,6 +171,11 @@ func (v *UpdateEventTriggerOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EventTriggerName != nil {
 		s.WriteString(schemas.UpdateEventTriggerResponse_EventTriggerName, *v.EventTriggerName)
 	}
+	if v.IntentFilterDefinition != nil {
+		s.WriteStruct(schemas.UpdateEventTriggerResponse_IntentFilterDefinition)
+		v.IntentFilterDefinition.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.LastUpdatedAt != nil {
 		s.WriteTime(schemas.UpdateEventTriggerResponse_LastUpdatedAt, *v.LastUpdatedAt)
 	}
@@ -186,6 +206,9 @@ func (v *UpdateEventTriggerOutput) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.UpdateEventTriggerResponse_EventTriggerName:
 			v.EventTriggerName = new(string)
 			return d.ReadString(schemas.UpdateEventTriggerResponse_EventTriggerName, v.EventTriggerName)
+		case schemas.UpdateEventTriggerResponse_IntentFilterDefinition:
+			v.IntentFilterDefinition = &types.IntentFilterDefinition{}
+			return v.IntentFilterDefinition.Deserialize(d)
 		case schemas.UpdateEventTriggerResponse_LastUpdatedAt:
 			v.LastUpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.UpdateEventTriggerResponse_LastUpdatedAt, v.LastUpdatedAt)

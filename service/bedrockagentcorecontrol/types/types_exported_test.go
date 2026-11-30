@@ -379,10 +379,19 @@ func ExampleCredentialsProviderConfiguration_outputUsage() {
 	var union types.CredentialsProviderConfiguration
 	// type switches can be used to check the union value
 	switch v := union.(type) {
+	case *types.CredentialsProviderConfigurationMemberAmazonPay:
+		_ = v.Value // Value is types.PaymentCredentialProviderConfiguration
+
 	case *types.CredentialsProviderConfigurationMemberAwsBilling:
 		_ = v.Value // Value is types.AwsBillingConnectorConfiguration
 
 	case *types.CredentialsProviderConfigurationMemberCoinbaseCDP:
+		_ = v.Value // Value is types.PaymentCredentialProviderConfiguration
+
+	case *types.CredentialsProviderConfigurationMemberPayPal:
+		_ = v.Value // Value is types.PaymentCredentialProviderConfiguration
+
+	case *types.CredentialsProviderConfigurationMemberStripe:
 		_ = v.Value // Value is types.PaymentCredentialProviderConfiguration
 
 	case *types.CredentialsProviderConfigurationMemberStripePrivy:
@@ -1574,8 +1583,17 @@ func ExamplePaymentProviderConfigurationInput_outputUsage() {
 	var union types.PaymentProviderConfigurationInput
 	// type switches can be used to check the union value
 	switch v := union.(type) {
+	case *types.PaymentProviderConfigurationInputMemberAmazonPayConfiguration:
+		_ = v.Value // Value is types.AmazonPayConfigurationInput
+
 	case *types.PaymentProviderConfigurationInputMemberCoinbaseCdpConfiguration:
 		_ = v.Value // Value is types.CoinbaseCdpConfigurationInput
+
+	case *types.PaymentProviderConfigurationInputMemberPayPalConfiguration:
+		_ = v.Value // Value is types.PayPalConfigurationInput
+
+	case *types.PaymentProviderConfigurationInputMemberStripeConfiguration:
+		_ = v.Value // Value is types.StripeConfigurationInput
 
 	case *types.PaymentProviderConfigurationInputMemberStripePrivyConfiguration:
 		_ = v.Value // Value is types.StripePrivyConfigurationInput
@@ -1590,14 +1608,26 @@ func ExamplePaymentProviderConfigurationInput_outputUsage() {
 }
 
 var _ *types.CoinbaseCdpConfigurationInput
+var _ *types.PayPalConfigurationInput
 var _ *types.StripePrivyConfigurationInput
+var _ *types.AmazonPayConfigurationInput
+var _ *types.StripeConfigurationInput
 
 func ExamplePaymentProviderConfigurationOutput_outputUsage() {
 	var union types.PaymentProviderConfigurationOutput
 	// type switches can be used to check the union value
 	switch v := union.(type) {
+	case *types.PaymentProviderConfigurationOutputMemberAmazonPayConfiguration:
+		_ = v.Value // Value is types.AmazonPayConfigurationOutput
+
 	case *types.PaymentProviderConfigurationOutputMemberCoinbaseCdpConfiguration:
 		_ = v.Value // Value is types.CoinbaseCdpConfigurationOutput
+
+	case *types.PaymentProviderConfigurationOutputMemberPayPalConfiguration:
+		_ = v.Value // Value is types.PayPalConfigurationOutput
+
+	case *types.PaymentProviderConfigurationOutputMemberStripeConfiguration:
+		_ = v.Value // Value is types.StripeConfigurationOutput
 
 	case *types.PaymentProviderConfigurationOutputMemberStripePrivyConfiguration:
 		_ = v.Value // Value is types.StripePrivyConfigurationOutput
@@ -1611,8 +1641,11 @@ func ExamplePaymentProviderConfigurationOutput_outputUsage() {
 	}
 }
 
+var _ *types.AmazonPayConfigurationOutput
 var _ *types.CoinbaseCdpConfigurationOutput
+var _ *types.StripeConfigurationOutput
 var _ *types.StripePrivyConfigurationOutput
+var _ *types.PayPalConfigurationOutput
 
 func ExamplePolicyDefinition_outputUsage() {
 	var union types.PolicyDefinition

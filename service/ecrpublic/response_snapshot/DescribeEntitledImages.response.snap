@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: SpencerFrontendService.DescribeEntitledImages
+
+{"imageDetails":[{"artifactMediaType":"__ArtifactMediaType__","imageDigest":"__ImageDigest__","imageManifestMediaType":"__ImageManifestMediaType__","imagePushedAt":946684800,"imageSizeInBytes":1,"imageStatus":"ACTIVE","imageTags":["__Member__","__Member__"],"repositoryName":"__RepositoryName__","scheduledDeletionAt":946684800},{"artifactMediaType":"__ArtifactMediaType__","imageDigest":"__ImageDigest__","imageManifestMediaType":"__ImageManifestMediaType__","imagePushedAt":946684800,"imageSizeInBytes":1,"imageStatus":"ACTIVE","imageTags":["__Member__","__Member__"],"repositoryName":"__RepositoryName__","scheduledDeletionAt":946684800}],"nextToken":"__NextToken__","registryAlias":"__RegistryAlias__","repositoryName":"__RepositoryName__"}

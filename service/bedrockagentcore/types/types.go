@@ -1050,7 +1050,7 @@ func (v *AvailableLimits) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Optional settings for an AWS Billing payment.
+// Optional settings for an Amazon Web Services Billing payment.
 type AwsBillingPaymentOptions struct {
 
 	// The agent's public key for Demonstrating Proof of Possession (DPoP), as
@@ -1087,14 +1087,14 @@ func (v *AwsBillingPaymentOptions) Deserialize(d smithy.ShapeDeserializer) error
 	})
 }
 
-// The input for an AWS Billing x402 payment. The payment pays an AWS Marketplace
-// seller's x402 (HTTP 402) payment requirement and is billed to the AWS account
-// that owns the payment manager, through the payment manager's AWS Billing payment
-// connector.
+// The input for an Amazon Web Services Billing x402 payment. The payment pays an
+// Amazon Web Services Marketplace seller's x402 (HTTP 402) payment requirement and
+// is billed to the Amazon Web Services account that owns the payment manager,
+// through the payment manager's Amazon Web Services Billing payment connector.
 type AwsBillingX402PaymentInput struct {
 
-	// The seller's x402 payment requirement for AWS Billing, passed unchanged as a
-	// JSON object. The service reads the seller-signed quote token from
+	// The seller's x402 payment requirement for Amazon Web Services Billing, passed
+	// unchanged as a JSON object. The service reads the seller-signed quote token from
 	// extra.quoteToken and returns a ValidationException if it is missing or invalid.
 	// Any change to the quote token invalidates its signature.
 	//
@@ -1107,7 +1107,7 @@ type AwsBillingX402PaymentInput struct {
 	// This member is required.
 	Version *string
 
-	// Optional settings for the AWS Billing payment.
+	// Optional settings for the Amazon Web Services Billing payment.
 	Options *AwsBillingPaymentOptions
 
 	noSmithyDocumentSerde
@@ -1155,7 +1155,7 @@ func (v *AwsBillingX402PaymentInput) Deserialize(d smithy.ShapeDeserializer) err
 	})
 }
 
-// The output of an AWS Billing x402 payment.
+// The output of an Amazon Web Services Billing x402 payment.
 type AwsBillingX402PaymentOutput struct {
 
 	// The payment token, a signed JSON Web Token (JWT). Include it when you retry
@@ -2108,6 +2108,100 @@ func (v *BrowserSessionSummary) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Status = BrowserSessionStatus(ev)
 			return nil
+		}
+		return nil
+	})
+}
+
+// A capture of previously-authorized funds against a payment intent. Created by
+// CapturePaymentIntent (FUTURE) or at Authorize (INSTANT).
+type Capture struct {
+
+	// The amount captured.
+	//
+	// This member is required.
+	CaptureAmount *PaymentIntentAmount
+
+	// The AgentCore identifier for this capture.
+	//
+	// This member is required.
+	CaptureId *string
+
+	// The timestamp when this capture was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The status of this capture.
+	//
+	// This member is required.
+	Status CaptureStatus
+
+	// The timestamp when this capture was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The provider capture reference (Stripe the pi/charge, PayPal/Amazon Pay capture
+	// id).
+	PartnerCaptureReference *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Capture) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Capture)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Capture) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CaptureAmount != nil {
+		s.WriteStruct(schemas.Capture_captureAmount)
+		v.CaptureAmount.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CaptureId != nil {
+		s.WriteString(schemas.Capture_captureId, *v.CaptureId)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.Capture_createdAt, *v.CreatedAt)
+	}
+	if v.PartnerCaptureReference != nil {
+		s.WriteString(schemas.Capture_partnerCaptureReference, *v.PartnerCaptureReference)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.Capture_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.Capture_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *Capture) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Capture, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Capture_captureAmount:
+			v.CaptureAmount = &PaymentIntentAmount{}
+			return v.CaptureAmount.Deserialize(d)
+		case schemas.Capture_captureId:
+			v.CaptureId = new(string)
+			return d.ReadString(schemas.Capture_captureId, v.CaptureId)
+		case schemas.Capture_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.Capture_createdAt, v.CreatedAt)
+		case schemas.Capture_partnerCaptureReference:
+			v.PartnerCaptureReference = new(string)
+			return d.ReadString(schemas.Capture_partnerCaptureReference, v.PartnerCaptureReference)
+		case schemas.Capture_status:
+			var ev string
+			if err := d.ReadString(schemas.Capture_status, &ev); err != nil {
+				return err
+			}
+			v.Status = CaptureStatus(ev)
+			return nil
+		case schemas.Capture_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.Capture_updatedAt, v.UpdatedAt)
 		}
 		return nil
 	})
@@ -11325,6 +11419,51 @@ func (v *MemoryRecordUpdateInput) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
+// A merchant (payee) that receives the payment. Copied into the Payment Mandate
+// payee from trusted server state when the buyer confirms; the agent does not
+// supply it at authorization.
+type Merchant struct {
+
+	// The merchant name. The widget shows it to the buyer on the Trusted Surface.
+	//
+	// This member is required.
+	Name *string
+
+	// The optional website URL. The widget shows it so the buyer can confirm the
+	// payee.
+	Website *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Merchant) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Merchant)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Merchant) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Name != nil {
+		s.WriteString(schemas.Merchant_name, *v.Name)
+	}
+	if v.Website != nil {
+		s.WriteString(schemas.Merchant_website, *v.Website)
+	}
+}
+func (v *Merchant) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Merchant, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Merchant_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.Merchant_name, v.Name)
+		case schemas.Merchant_website:
+			v.Website = new(string)
+			return d.ReadString(schemas.Merchant_website, v.Website)
+		}
+		return nil
+	})
+}
+
 // Metadata information associated with this message.
 type MessageMetadata struct {
 
@@ -12353,8 +12492,9 @@ type PaymentInput interface {
 	isPaymentInput()
 }
 
-// Input for an AWS Billing x402 payment, which pays an AWS Marketplace seller's
-// quote and charges it to the AWS account that owns the payment manager.
+// Input for an Amazon Web Services Billing x402 payment, which pays an Amazon Web
+// Services Marketplace seller's quote and charges it to the Amazon Web Services
+// account that owns the payment manager.
 type PaymentInputMemberAwsBillingX402 struct {
 	Value AwsBillingX402PaymentInput
 
@@ -12680,6 +12820,477 @@ func (v *PaymentInstrumentSummary) Deserialize(d smithy.ShapeDeserializer) error
 	})
 }
 
+// Represents a payment intent
+type PaymentIntent struct {
+
+	// Buyer Approval state for the current PaymentIntent version.
+	//
+	// This member is required.
+	BuyerApprovalStatus BuyerApprovalStatus
+
+	// The checkout details for this payment intent.
+	//
+	// This member is required.
+	CheckoutDetails *PaymentIntentCheckoutDetails
+
+	// The timestamp when this payment intent was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The single connector selected when this payment intent was created.
+	//
+	// This member is required.
+	PaymentConnectorId *string
+
+	// The unique identifier for this payment intent.
+	//
+	// This member is required.
+	PaymentIntentId *string
+
+	// The ARN of the payment manager that owns this payment intent.
+	//
+	// This member is required.
+	PaymentManagerArn *string
+
+	// The current status of this payment intent.
+	//
+	// This member is required.
+	Status PaymentIntentStatus
+
+	// The timestamp when this payment intent was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	// The immutable version represented by this response.
+	//
+	// This member is required.
+	Version *int32
+
+	// The amount held at Authorize (for FUTURE); normally equal to
+	// checkoutDetails.totalAmount.
+	AuthorizedAmount *PaymentIntentAmount
+
+	// The capture timing strategy for this intent (INSTANT | FUTURE). Set at
+	// CreatePaymentIntent.
+	CaptureStrategy CaptureStrategy
+
+	// The cumulative amount captured across all captures (aggregate roll-up).
+	CapturedAmount *PaymentIntentAmount
+
+	// The captures created against this intent (populated on Get). Empty until first
+	// capture.
+	Captures []Capture
+
+	// The provider authorization reference produced at Authorize (Stripe pi_, PayPal
+	// authorization_id, Amazon Pay chargeId). Consumed by CapturePaymentIntent and
+	// CancelPaymentIntent.
+	PartnerAuthorizationReference *string
+
+	// The PSP session reference created by InitiatePaymentIntent.
+	PartnerIntentReference *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PaymentIntent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentIntent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PaymentIntent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AuthorizedAmount != nil {
+		s.WriteStruct(schemas.PaymentIntent_authorizedAmount)
+		v.AuthorizedAmount.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.BuyerApprovalStatus != "" {
+		s.WriteString(schemas.PaymentIntent_buyerApprovalStatus, string(v.BuyerApprovalStatus))
+	}
+	if v.CaptureStrategy != "" {
+		s.WriteString(schemas.PaymentIntent_captureStrategy, string(v.CaptureStrategy))
+	}
+	if v.CapturedAmount != nil {
+		s.WriteStruct(schemas.PaymentIntent_capturedAmount)
+		v.CapturedAmount.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Captures != nil {
+		serializeCaptureList(s, schemas.PaymentIntent_captures, v.Captures)
+	}
+	if v.CheckoutDetails != nil {
+		s.WriteStruct(schemas.PaymentIntent_checkoutDetails)
+		v.CheckoutDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PaymentIntent_createdAt, *v.CreatedAt)
+	}
+	if v.PartnerAuthorizationReference != nil {
+		s.WriteString(schemas.PaymentIntent_partnerAuthorizationReference, *v.PartnerAuthorizationReference)
+	}
+	if v.PartnerIntentReference != nil {
+		s.WriteString(schemas.PaymentIntent_partnerIntentReference, *v.PartnerIntentReference)
+	}
+	if v.PaymentConnectorId != nil {
+		s.WriteString(schemas.PaymentIntent_paymentConnectorId, *v.PaymentConnectorId)
+	}
+	if v.PaymentIntentId != nil {
+		s.WriteString(schemas.PaymentIntent_paymentIntentId, *v.PaymentIntentId)
+	}
+	if v.PaymentManagerArn != nil {
+		s.WriteString(schemas.PaymentIntent_paymentManagerArn, *v.PaymentManagerArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PaymentIntent_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PaymentIntent_updatedAt, *v.UpdatedAt)
+	}
+	if v.Version != nil {
+		s.WriteInt32(schemas.PaymentIntent_version, *v.Version)
+	}
+}
+func (v *PaymentIntent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PaymentIntent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PaymentIntent_authorizedAmount:
+			v.AuthorizedAmount = &PaymentIntentAmount{}
+			return v.AuthorizedAmount.Deserialize(d)
+		case schemas.PaymentIntent_buyerApprovalStatus:
+			var ev string
+			if err := d.ReadString(schemas.PaymentIntent_buyerApprovalStatus, &ev); err != nil {
+				return err
+			}
+			v.BuyerApprovalStatus = BuyerApprovalStatus(ev)
+			return nil
+		case schemas.PaymentIntent_captureStrategy:
+			var ev string
+			if err := d.ReadString(schemas.PaymentIntent_captureStrategy, &ev); err != nil {
+				return err
+			}
+			v.CaptureStrategy = CaptureStrategy(ev)
+			return nil
+		case schemas.PaymentIntent_capturedAmount:
+			v.CapturedAmount = &PaymentIntentAmount{}
+			return v.CapturedAmount.Deserialize(d)
+		case schemas.PaymentIntent_captures:
+			return deserializeCaptureList(d, schemas.PaymentIntent_captures, &v.Captures)
+		case schemas.PaymentIntent_checkoutDetails:
+			v.CheckoutDetails = &PaymentIntentCheckoutDetails{}
+			return v.CheckoutDetails.Deserialize(d)
+		case schemas.PaymentIntent_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PaymentIntent_createdAt, v.CreatedAt)
+		case schemas.PaymentIntent_partnerAuthorizationReference:
+			v.PartnerAuthorizationReference = new(string)
+			return d.ReadString(schemas.PaymentIntent_partnerAuthorizationReference, v.PartnerAuthorizationReference)
+		case schemas.PaymentIntent_partnerIntentReference:
+			v.PartnerIntentReference = new(string)
+			return d.ReadString(schemas.PaymentIntent_partnerIntentReference, v.PartnerIntentReference)
+		case schemas.PaymentIntent_paymentConnectorId:
+			v.PaymentConnectorId = new(string)
+			return d.ReadString(schemas.PaymentIntent_paymentConnectorId, v.PaymentConnectorId)
+		case schemas.PaymentIntent_paymentIntentId:
+			v.PaymentIntentId = new(string)
+			return d.ReadString(schemas.PaymentIntent_paymentIntentId, v.PaymentIntentId)
+		case schemas.PaymentIntent_paymentManagerArn:
+			v.PaymentManagerArn = new(string)
+			return d.ReadString(schemas.PaymentIntent_paymentManagerArn, v.PaymentManagerArn)
+		case schemas.PaymentIntent_status:
+			var ev string
+			if err := d.ReadString(schemas.PaymentIntent_status, &ev); err != nil {
+				return err
+			}
+			v.Status = PaymentIntentStatus(ev)
+			return nil
+		case schemas.PaymentIntent_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PaymentIntent_updatedAt, v.UpdatedAt)
+		case schemas.PaymentIntent_version:
+			v.Version = new(int32)
+			return d.ReadInt32(schemas.PaymentIntent_version, v.Version)
+		}
+		return nil
+	})
+}
+
+// Money amount with currency for payment intents, captures, and the mandates and
+// buyer approvals that bind to them. Separate from Amount , which payment sessions
+// use, so the currencies supported for traditional commerce can grow without
+// widening session budgets.
+type PaymentIntentAmount struct {
+
+	// The currency code for this amount.
+	//
+	// This member is required.
+	Currency PaymentIntentCurrency
+
+	// The numeric value of the amount.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PaymentIntentAmount) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentIntentAmount)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PaymentIntentAmount) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Currency != "" {
+		s.WriteString(schemas.PaymentIntentAmount_currency, string(v.Currency))
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.PaymentIntentAmount_value, *v.Value)
+	}
+}
+func (v *PaymentIntentAmount) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PaymentIntentAmount, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PaymentIntentAmount_currency:
+			var ev string
+			if err := d.ReadString(schemas.PaymentIntentAmount_currency, &ev); err != nil {
+				return err
+			}
+			v.Currency = PaymentIntentCurrency(ev)
+			return nil
+		case schemas.PaymentIntentAmount_value:
+			v.Value = new(string)
+			return d.ReadString(schemas.PaymentIntentAmount_value, v.Value)
+		}
+		return nil
+	})
+}
+
+// The non-item parts of a payment intent's total. Each amount is optional, must
+// be zero or more, and must be in the same currency as totalAmount .
+type PaymentIntentAmountBreakdown struct {
+
+	// The discount applied to the order, as a positive amount that is subtracted from
+	// the total.
+	Discount *PaymentIntentAmount
+
+	// The shipping charge for the order.
+	Shipping *PaymentIntentAmount
+
+	// The tax charged on the order.
+	Tax *PaymentIntentAmount
+
+	noSmithyDocumentSerde
+}
+
+func (v *PaymentIntentAmountBreakdown) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentIntentAmountBreakdown)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PaymentIntentAmountBreakdown) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Discount != nil {
+		s.WriteStruct(schemas.PaymentIntentAmountBreakdown_discount)
+		v.Discount.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Shipping != nil {
+		s.WriteStruct(schemas.PaymentIntentAmountBreakdown_shipping)
+		v.Shipping.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Tax != nil {
+		s.WriteStruct(schemas.PaymentIntentAmountBreakdown_tax)
+		v.Tax.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PaymentIntentAmountBreakdown) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PaymentIntentAmountBreakdown, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PaymentIntentAmountBreakdown_discount:
+			v.Discount = &PaymentIntentAmount{}
+			return v.Discount.Deserialize(d)
+		case schemas.PaymentIntentAmountBreakdown_shipping:
+			v.Shipping = &PaymentIntentAmount{}
+			return v.Shipping.Deserialize(d)
+		case schemas.PaymentIntentAmountBreakdown_tax:
+			v.Tax = &PaymentIntentAmount{}
+			return v.Tax.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Checkout details for a payment intent
+type PaymentIntentCheckoutDetails struct {
+
+	// The merchant (payee) that receives this payment. The service copies it into the
+	// Payment Mandate payee when the buyer confirms, so the payee is trusted server
+	// state — the agent does not supply it at authorization.
+	//
+	// This member is required.
+	Merchant *Merchant
+
+	// The total amount for this payment intent.
+	//
+	// This member is required.
+	TotalAmount *PaymentIntentAmount
+
+	// The shipping, tax and discount that make up totalAmount alongside the line
+	// items. Optional; absent means none of them apply.
+	AmountBreakdown *PaymentIntentAmountBreakdown
+
+	// How to interpret totalAmount. EXACT (default) charges totalAmount exactly. UPTO
+	// treats totalAmount as a ceiling for the save-and-reuse flow: off-session charges
+	// accumulate up to it, and the service rejects any charge that would take the
+	// total above it. Optional; absent means EXACT, so existing callers are
+	// unaffected.
+	AmountMode AmountMode
+
+	// The line items included in this payment intent. When present, the service
+	// requires the sum of amount × quantity across them, plus amountBreakdown.shipping
+	// and amountBreakdown.tax , minus amountBreakdown.discount , to equal totalAmount
+	// , or, for a SETUP intent whose totalAmount is an UPTO ceiling, not to exceed it.
+	LineItems []PaymentLineItem
+
+	// The merchant's reference identifier. The service sends it to the payment
+	// provider. Optional.
+	ReferenceId *string
+
+	// The URL to redirect to after payment selection.
+	ReturnUrl *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PaymentIntentCheckoutDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentIntentCheckoutDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PaymentIntentCheckoutDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AmountBreakdown != nil {
+		s.WriteStruct(schemas.PaymentIntentCheckoutDetails_amountBreakdown)
+		v.AmountBreakdown.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AmountMode != "" {
+		s.WriteString(schemas.PaymentIntentCheckoutDetails_amountMode, string(v.AmountMode))
+	}
+	if v.LineItems != nil {
+		serializePaymentLineItems(s, schemas.PaymentIntentCheckoutDetails_lineItems, v.LineItems)
+	}
+	if v.Merchant != nil {
+		s.WriteStruct(schemas.PaymentIntentCheckoutDetails_merchant)
+		v.Merchant.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ReferenceId != nil {
+		s.WriteString(schemas.PaymentIntentCheckoutDetails_referenceId, *v.ReferenceId)
+	}
+	if v.ReturnUrl != nil {
+		s.WriteString(schemas.PaymentIntentCheckoutDetails_returnUrl, *v.ReturnUrl)
+	}
+	if v.TotalAmount != nil {
+		s.WriteStruct(schemas.PaymentIntentCheckoutDetails_totalAmount)
+		v.TotalAmount.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PaymentIntentCheckoutDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PaymentIntentCheckoutDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PaymentIntentCheckoutDetails_amountBreakdown:
+			v.AmountBreakdown = &PaymentIntentAmountBreakdown{}
+			return v.AmountBreakdown.Deserialize(d)
+		case schemas.PaymentIntentCheckoutDetails_amountMode:
+			var ev string
+			if err := d.ReadString(schemas.PaymentIntentCheckoutDetails_amountMode, &ev); err != nil {
+				return err
+			}
+			v.AmountMode = AmountMode(ev)
+			return nil
+		case schemas.PaymentIntentCheckoutDetails_lineItems:
+			return deserializePaymentLineItems(d, schemas.PaymentIntentCheckoutDetails_lineItems, &v.LineItems)
+		case schemas.PaymentIntentCheckoutDetails_merchant:
+			v.Merchant = &Merchant{}
+			return v.Merchant.Deserialize(d)
+		case schemas.PaymentIntentCheckoutDetails_referenceId:
+			v.ReferenceId = new(string)
+			return d.ReadString(schemas.PaymentIntentCheckoutDetails_referenceId, v.ReferenceId)
+		case schemas.PaymentIntentCheckoutDetails_returnUrl:
+			v.ReturnUrl = new(string)
+			return d.ReadString(schemas.PaymentIntentCheckoutDetails_returnUrl, v.ReturnUrl)
+		case schemas.PaymentIntentCheckoutDetails_totalAmount:
+			v.TotalAmount = &PaymentIntentAmount{}
+			return v.TotalAmount.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A line item in a payment intent
+type PaymentLineItem struct {
+
+	// The unit price of one item. The line total is amount × quantity .
+	//
+	// This member is required.
+	Amount *PaymentIntentAmount
+
+	// The quantity of this line item. Defaults to 1 if not specified.
+	//
+	// This member is required.
+	Quantity *int32
+
+	// The SKU identifier for this line item.
+	//
+	// This member is required.
+	Sku *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PaymentLineItem) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentLineItem)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PaymentLineItem) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Amount != nil {
+		s.WriteStruct(schemas.PaymentLineItem_amount)
+		v.Amount.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Quantity != nil {
+		s.WriteInt32(schemas.PaymentLineItem_quantity, *v.Quantity)
+	}
+	if v.Sku != nil {
+		s.WriteString(schemas.PaymentLineItem_sku, *v.Sku)
+	}
+}
+func (v *PaymentLineItem) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PaymentLineItem, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PaymentLineItem_amount:
+			v.Amount = &PaymentIntentAmount{}
+			return v.Amount.Deserialize(d)
+		case schemas.PaymentLineItem_quantity:
+			v.Quantity = new(int32)
+			return d.ReadInt32(schemas.PaymentLineItem_quantity, v.Quantity)
+		case schemas.PaymentLineItem_sku:
+			v.Sku = new(string)
+			return d.ReadString(schemas.PaymentLineItem_sku, v.Sku)
+		}
+		return nil
+	})
+}
+
 // The payment output details, which vary by payment type.
 //
 // The following types satisfy this interface:
@@ -12691,7 +13302,7 @@ type PaymentOutput interface {
 	isPaymentOutput()
 }
 
-// Output from an AWS Billing x402 payment.
+// Output from an Amazon Web Services Billing x402 payment.
 type PaymentOutputMemberAwsBillingX402 struct {
 	Value AwsBillingX402PaymentOutput
 
@@ -12945,7 +13556,9 @@ func (v *PaymentSessionSummary) Deserialize(d smithy.ShapeDeserializer) error {
 // The following types satisfy this interface:
 //
 //	PaymentTokenRequestInputMemberCoinbaseCdpTokenRequest
+//	PaymentTokenRequestInputMemberPayPalTokenRequest
 //	PaymentTokenRequestInputMemberStripePrivyTokenRequest
+//	PaymentTokenRequestInputMemberStripeTokenRequest
 type PaymentTokenRequestInput interface {
 	isPaymentTokenRequestInput()
 }
@@ -12967,6 +13580,23 @@ func (v *PaymentTokenRequestInputMemberCoinbaseCdpTokenRequest) Deserialize(d sm
 	return v.Value.Deserialize(d)
 }
 
+// Request for a short-lived PayPal OAuth2 access token.
+type PaymentTokenRequestInputMemberPayPalTokenRequest struct {
+	Value PayPalTokenRequestInput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentTokenRequestInputMemberPayPalTokenRequest) isPaymentTokenRequestInput() {}
+func (v *PaymentTokenRequestInputMemberPayPalTokenRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentTokenRequestInput_payPalTokenRequest)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentTokenRequestInputMemberPayPalTokenRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // The Stripe Privy token request.
 type PaymentTokenRequestInputMemberStripePrivyTokenRequest struct {
 	Value StripePrivyTokenRequestInput
@@ -12984,12 +13614,31 @@ func (v *PaymentTokenRequestInputMemberStripePrivyTokenRequest) Deserialize(d sm
 	return v.Value.Deserialize(d)
 }
 
+// Request for the Stripe restricted key that the credential provider stores.
+type PaymentTokenRequestInputMemberStripeTokenRequest struct {
+	Value StripeTokenRequestInput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentTokenRequestInputMemberStripeTokenRequest) isPaymentTokenRequestInput() {}
+func (v *PaymentTokenRequestInputMemberStripeTokenRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentTokenRequestInput_stripeTokenRequest)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentTokenRequestInputMemberStripeTokenRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // Vendor-specific token response configuration.
 //
 // The following types satisfy this interface:
 //
 //	PaymentTokenResponseOutputMemberCoinbaseCdpTokenResponse
+//	PaymentTokenResponseOutputMemberPayPalTokenResponse
 //	PaymentTokenResponseOutputMemberStripePrivyTokenResponse
+//	PaymentTokenResponseOutputMemberStripeTokenResponse
 type PaymentTokenResponseOutput interface {
 	isPaymentTokenResponseOutput()
 }
@@ -13011,6 +13660,23 @@ func (v *PaymentTokenResponseOutputMemberCoinbaseCdpTokenResponse) Deserialize(d
 	return v.Value.Deserialize(d)
 }
 
+// The short-lived PayPal OAuth2 access token and the environment it is valid in.
+type PaymentTokenResponseOutputMemberPayPalTokenResponse struct {
+	Value PayPalTokenResponseOutput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentTokenResponseOutputMemberPayPalTokenResponse) isPaymentTokenResponseOutput() {}
+func (v *PaymentTokenResponseOutputMemberPayPalTokenResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentTokenResponseOutput_payPalTokenResponse)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentTokenResponseOutputMemberPayPalTokenResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // The Stripe Privy token response.
 type PaymentTokenResponseOutputMemberStripePrivyTokenResponse struct {
 	Value StripePrivyTokenResponseOutput
@@ -13026,6 +13692,114 @@ func (v *PaymentTokenResponseOutputMemberStripePrivyTokenResponse) Serialize(s s
 }
 func (v *PaymentTokenResponseOutputMemberStripePrivyTokenResponse) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
+}
+
+// The Stripe restricted key that the credential provider stores.
+type PaymentTokenResponseOutputMemberStripeTokenResponse struct {
+	Value StripeTokenResponseOutput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentTokenResponseOutputMemberStripeTokenResponse) isPaymentTokenResponseOutput() {}
+func (v *PaymentTokenResponseOutputMemberStripeTokenResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentTokenResponseOutput_stripeTokenResponse)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentTokenResponseOutputMemberStripeTokenResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// PayPal token request. Takes no parameters. The service mints a short-lived
+// OAuth2 bearer from the credential provider's PayPal client ID and client secret.
+type PayPalTokenRequestInput struct {
+	noSmithyDocumentSerde
+}
+
+func (v *PayPalTokenRequestInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PayPalTokenRequestInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PayPalTokenRequestInput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *PayPalTokenRequestInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PayPalTokenRequestInput, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// PayPal token response carrying the short-lived OAuth2 bearer and the
+// environment it is valid in.
+type PayPalTokenResponseOutput struct {
+
+	// Bearer credential for the Authorization header. A short-lived OAuth2 access
+	// token minted from the merchant's clientId/clientSecret. The caller applies it as
+	// Authorization: Bearer <bearerToken> .
+	//
+	// This member is required.
+	BearerToken *string
+
+	// The provider's PayPal environment. The bearer is valid only against this
+	// environment's API: https://api-m.paypal.com for LIVE,
+	// https://api-m.sandbox.paypal.com for SANDBOX.
+	Environment PayPalEnvironmentType
+
+	// Space-delimited OAuth2 scopes granted to the token, when PayPal returns them.
+	Scope *string
+
+	// Unix timestamp (seconds) when the bearer token expires.
+	TokenExpiry *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *PayPalTokenResponseOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PayPalTokenResponseOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PayPalTokenResponseOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BearerToken != nil {
+		s.WriteString(schemas.PayPalTokenResponseOutput_bearerToken, *v.BearerToken)
+	}
+	if v.Environment != "" {
+		s.WriteString(schemas.PayPalTokenResponseOutput_environment, string(v.Environment))
+	}
+	if v.Scope != nil {
+		s.WriteString(schemas.PayPalTokenResponseOutput_scope, *v.Scope)
+	}
+	if v.TokenExpiry != nil {
+		s.WriteInt64(schemas.PayPalTokenResponseOutput_tokenExpiry, *v.TokenExpiry)
+	}
+}
+func (v *PayPalTokenResponseOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PayPalTokenResponseOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PayPalTokenResponseOutput_bearerToken:
+			v.BearerToken = new(string)
+			return d.ReadString(schemas.PayPalTokenResponseOutput_bearerToken, v.BearerToken)
+		case schemas.PayPalTokenResponseOutput_environment:
+			var ev string
+			if err := d.ReadString(schemas.PayPalTokenResponseOutput_environment, &ev); err != nil {
+				return err
+			}
+			v.Environment = PayPalEnvironmentType(ev)
+			return nil
+		case schemas.PayPalTokenResponseOutput_scope:
+			v.Scope = new(string)
+			return d.ReadString(schemas.PayPalTokenResponseOutput_scope, v.Scope)
+		case schemas.PayPalTokenResponseOutput_tokenExpiry:
+			v.TokenExpiry = new(int64)
+			return d.ReadInt64(schemas.PayPalTokenResponseOutput_tokenExpiry, v.TokenExpiry)
+		}
+		return nil
+	})
 }
 
 // An online evaluation configuration associated with a specific A/B test variant.
@@ -13222,8 +13996,9 @@ type PublishedDateFilter struct {
 	PublishedAfter *time.Time
 
 	// The latest publication time of the results, inclusive. A date without a time,
-	// such as one passed to the AWS CLI, means midnight UTC. To include a whole day,
-	// use the last second of that day, for example 2026-01-31T23:59:59Z .
+	// such as one passed to the Amazon Web Services CLI, means midnight UTC. To
+	// include a whole day, use the last second of that day, for example
+	// 2026-01-31T23:59:59Z .
 	PublishedBefore *time.Time
 
 	noSmithyDocumentSerde
@@ -15142,6 +15917,92 @@ func (v *StripePrivyTokenResponseOutput) Deserialize(d smithy.ShapeDeserializer)
 		case schemas.StripePrivyTokenResponseOutput_requestExpiry:
 			v.RequestExpiry = new(int64)
 			return d.ReadInt64(schemas.StripePrivyTokenResponseOutput_requestExpiry, v.RequestExpiry)
+		}
+		return nil
+	})
+}
+
+// Stripe token request. Intentionally empty: the vend takes no parameters.
+//
+// The member exists because paymentTokenRequest is @required and a union needs
+// exactly one member set, so a Stripe caller has to select this one. Nothing about
+// the request varies the result.
+//
+// No requestPath: unlike Coinbase and Privy, Stripe is a bearer partner, so the
+// declared path cannot constrain anything. A signature is valid only over the call
+// it was computed for; a restricted key is not, and the caller can send it to any
+// path Stripe accepts. What limits a restricted key is the scope the merchant set
+// on it in the Stripe Dashboard.
+//
+// No requestHost: there is a single Stripe host, api.stripe.com, in live and test
+// mode alike, and the mode comes from the key rather than from the caller.
+type StripeTokenRequestInput struct {
+	noSmithyDocumentSerde
+}
+
+func (v *StripeTokenRequestInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StripeTokenRequestInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StripeTokenRequestInput) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *StripeTokenRequestInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StripeTokenRequestInput, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// Stripe token response carrying the bearer credential for the Authorization
+// header.
+//
+// One member, because that is all a bearer partner needs. A MANUAL restricted key
+// does not expire and only the merchant can revoke it, so there is no expiry to
+// report. Task 06's QUICK_CREATE tokens do expire; adding an optional expiry
+// member then is additive and breaks no client.
+type StripeTokenResponseOutput struct {
+
+	// Bearer credential for the Authorization header. A merchant-created restricted
+	// key (rk_live_* or rk_test_*) for a MANUAL connector. The caller applies it as
+	// Authorization: Bearer <bearerToken> .
+	//
+	// This member is required.
+	BearerToken *string
+
+	// Stripe publishable key (pk_live_* or pk_test_*). Present only when one is
+	// stored on the provider. Public by design, so the caller returns it to the
+	// browser for the Payment Element.
+	PublishableKey *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *StripeTokenResponseOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StripeTokenResponseOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StripeTokenResponseOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BearerToken != nil {
+		s.WriteString(schemas.StripeTokenResponseOutput_bearerToken, *v.BearerToken)
+	}
+	if v.PublishableKey != nil {
+		s.WriteString(schemas.StripeTokenResponseOutput_publishableKey, *v.PublishableKey)
+	}
+}
+func (v *StripeTokenResponseOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StripeTokenResponseOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StripeTokenResponseOutput_bearerToken:
+			v.BearerToken = new(string)
+			return d.ReadString(schemas.StripeTokenResponseOutput_bearerToken, v.BearerToken)
+		case schemas.StripeTokenResponseOutput_publishableKey:
+			v.PublishableKey = new(string)
+			return d.ReadString(schemas.StripeTokenResponseOutput_publishableKey, v.PublishableKey)
 		}
 		return nil
 	})

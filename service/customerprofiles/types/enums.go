@@ -606,6 +606,99 @@ func (IncludeOptions) Values() []IncludeOptions {
 	}
 }
 
+type IntentDomain string
+
+// Enum values for IntentDomain
+const (
+	IntentDomainDefault IntentDomain = "DEFAULT"
+)
+
+// Values returns all known values for IntentDomain. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IntentDomain) Values() []IntentDomain {
+	return []IntentDomain{
+		"DEFAULT",
+	}
+}
+
+type IntentErrorCode string
+
+// Enum values for IntentErrorCode
+const (
+	IntentErrorCodeInsufficientData    IntentErrorCode = "INSUFFICIENT_DATA"
+	IntentErrorCodeIntentNotEnabled    IntentErrorCode = "INTENT_NOT_ENABLED"
+	IntentErrorCodeInternalServerError IntentErrorCode = "INTERNAL_SERVER_ERROR"
+)
+
+// Values returns all known values for IntentErrorCode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IntentErrorCode) Values() []IntentErrorCode {
+	return []IntentErrorCode{
+		"INSUFFICIENT_DATA",
+		"INTENT_NOT_ENABLED",
+		"INTERNAL_SERVER_ERROR",
+	}
+}
+
+type IntentFilterComparisonOperator string
+
+// Enum values for IntentFilterComparisonOperator
+const (
+	IntentFilterComparisonOperatorInclusive          IntentFilterComparisonOperator = "INCLUSIVE"
+	IntentFilterComparisonOperatorExclusive          IntentFilterComparisonOperator = "EXCLUSIVE"
+	IntentFilterComparisonOperatorContains           IntentFilterComparisonOperator = "CONTAINS"
+	IntentFilterComparisonOperatorGreaterThan        IntentFilterComparisonOperator = "GREATER_THAN"
+	IntentFilterComparisonOperatorLessThan           IntentFilterComparisonOperator = "LESS_THAN"
+	IntentFilterComparisonOperatorGreaterThanOrEqual IntentFilterComparisonOperator = "GREATER_THAN_OR_EQUAL"
+	IntentFilterComparisonOperatorLessThanOrEqual    IntentFilterComparisonOperator = "LESS_THAN_OR_EQUAL"
+	IntentFilterComparisonOperatorEqual              IntentFilterComparisonOperator = "EQUAL"
+)
+
+// Values returns all known values for IntentFilterComparisonOperator. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IntentFilterComparisonOperator) Values() []IntentFilterComparisonOperator {
+	return []IntentFilterComparisonOperator{
+		"INCLUSIVE",
+		"EXCLUSIVE",
+		"CONTAINS",
+		"GREATER_THAN",
+		"LESS_THAN",
+		"GREATER_THAN_OR_EQUAL",
+		"LESS_THAN_OR_EQUAL",
+		"EQUAL",
+	}
+}
+
+type IntentType string
+
+// Enum values for IntentType
+const (
+	IntentTypePriceSensitivity        IntentType = "PRICE_SENSITIVITY"
+	IntentTypeWebSessionSummary       IntentType = "WEB_SESSION_SUMMARY"
+	IntentTypeUpgradeUpsellPropensity IntentType = "UPGRADE_UPSELL_PROPENSITY"
+	IntentTypeLastSearchIntent        IntentType = "LAST_SEARCH_INTENT"
+)
+
+// Values returns all known values for IntentType. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IntentType) Values() []IntentType {
+	return []IntentType{
+		"PRICE_SENSITIVITY",
+		"WEB_SESSION_SUMMARY",
+		"UPGRADE_UPSELL_PROPENSITY",
+		"LAST_SEARCH_INTENT",
+	}
+}
+
 type JobScheduleDayOfTheWeek string
 
 // Enum values for JobScheduleDayOfTheWeek

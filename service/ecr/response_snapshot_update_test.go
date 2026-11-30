@@ -409,6 +409,7 @@ func TestUpdateResponseSnapshot_CreatePullThroughCacheRule(t *testing.T) {
 		UpstreamRegistry:         types.UpstreamRegistry("ecr"),
 		CredentialArn:            ptr.String("__CredentialArn__"),
 		CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 		UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 	}
 	proto := awsjson.New11(schemas.AmazonEC2ContainerRegistry_V20150921)
@@ -576,6 +577,7 @@ func TestUpdateResponseSnapshot_DeletePullThroughCacheRule(t *testing.T) {
 		RegistryId:               ptr.String("__RegistryId__"),
 		CredentialArn:            ptr.String("__CredentialArn__"),
 		CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 		UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 	}
 	proto := awsjson.New11(schemas.AmazonEC2ContainerRegistry_V20150921)
@@ -1379,6 +1381,7 @@ func TestUpdateResponseSnapshot_DescribePullThroughCacheRules(t *testing.T) {
 				RegistryId:               ptr.String("__RegistryId__"),
 				CredentialArn:            ptr.String("__CredentialArn__"),
 				CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+				UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 				UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 				UpstreamRegistry:         types.UpstreamRegistry("ecr"),
 				UpdatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -1390,6 +1393,7 @@ func TestUpdateResponseSnapshot_DescribePullThroughCacheRules(t *testing.T) {
 				RegistryId:               ptr.String("__RegistryId__"),
 				CredentialArn:            ptr.String("__CredentialArn__"),
 				CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+				UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 				UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 				UpstreamRegistry:         types.UpstreamRegistry("ecr"),
 				UpdatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -2932,6 +2936,7 @@ func TestUpdateResponseSnapshot_UpdatePullThroughCacheRule(t *testing.T) {
 		UpdatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		CredentialArn:            ptr.String("__CredentialArn__"),
 		CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 		UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 	}
 	proto := awsjson.New11(schemas.AmazonEC2ContainerRegistry_V20150921)
@@ -3050,6 +3055,7 @@ func TestUpdateResponseSnapshot_ValidatePullThroughCacheRule(t *testing.T) {
 		UpstreamRegistryUrl:      ptr.String("__UpstreamRegistryUrl__"),
 		CredentialArn:            ptr.String("__CredentialArn__"),
 		CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 		UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 		IsValid:                  true,
 		Failure:                  ptr.String("__Failure__"),

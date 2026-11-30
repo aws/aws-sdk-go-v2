@@ -260,6 +260,12 @@ func serializeCredentialRotationConfig(s smithy.ShapeSerializer, schema *smithy.
 
 func serializeCredentialsProviderConfiguration(s smithy.ShapeSerializer, schema *smithy.Schema, v CredentialsProviderConfiguration) {
 	switch vv := v.(type) {
+	case *CredentialsProviderConfigurationMemberAmazonPay:
+		s.WriteUnion(schema, schemas.CredentialsProviderConfiguration_amazonPay)
+		s.WriteStruct(schemas.CredentialsProviderConfiguration_amazonPay)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	case *CredentialsProviderConfigurationMemberAwsBilling:
 		s.WriteUnion(schema, schemas.CredentialsProviderConfiguration_awsBilling)
 		s.WriteStruct(schemas.CredentialsProviderConfiguration_awsBilling)
@@ -269,6 +275,18 @@ func serializeCredentialsProviderConfiguration(s smithy.ShapeSerializer, schema 
 	case *CredentialsProviderConfigurationMemberCoinbaseCDP:
 		s.WriteUnion(schema, schemas.CredentialsProviderConfiguration_coinbaseCDP)
 		s.WriteStruct(schemas.CredentialsProviderConfiguration_coinbaseCDP)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *CredentialsProviderConfigurationMemberPayPal:
+		s.WriteUnion(schema, schemas.CredentialsProviderConfiguration_payPal)
+		s.WriteStruct(schemas.CredentialsProviderConfiguration_payPal)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *CredentialsProviderConfigurationMemberStripe:
+		s.WriteUnion(schema, schemas.CredentialsProviderConfiguration_stripe)
+		s.WriteStruct(schemas.CredentialsProviderConfiguration_stripe)
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
@@ -1237,9 +1255,27 @@ func serializeOperatingSystemConfiguration(s smithy.ShapeSerializer, schema *smi
 
 func serializePaymentProviderConfigurationInput(s smithy.ShapeSerializer, schema *smithy.Schema, v PaymentProviderConfigurationInput) {
 	switch vv := v.(type) {
+	case *PaymentProviderConfigurationInputMemberAmazonPayConfiguration:
+		s.WriteUnion(schema, schemas.PaymentProviderConfigurationInput_amazonPayConfiguration)
+		s.WriteStruct(schemas.PaymentProviderConfigurationInput_amazonPayConfiguration)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	case *PaymentProviderConfigurationInputMemberCoinbaseCdpConfiguration:
 		s.WriteUnion(schema, schemas.PaymentProviderConfigurationInput_coinbaseCdpConfiguration)
 		s.WriteStruct(schemas.PaymentProviderConfigurationInput_coinbaseCdpConfiguration)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *PaymentProviderConfigurationInputMemberPayPalConfiguration:
+		s.WriteUnion(schema, schemas.PaymentProviderConfigurationInput_payPalConfiguration)
+		s.WriteStruct(schemas.PaymentProviderConfigurationInput_payPalConfiguration)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *PaymentProviderConfigurationInputMemberStripeConfiguration:
+		s.WriteUnion(schema, schemas.PaymentProviderConfigurationInput_stripeConfiguration)
+		s.WriteStruct(schemas.PaymentProviderConfigurationInput_stripeConfiguration)
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
@@ -1254,9 +1290,27 @@ func serializePaymentProviderConfigurationInput(s smithy.ShapeSerializer, schema
 
 func serializePaymentProviderConfigurationOutput(s smithy.ShapeSerializer, schema *smithy.Schema, v PaymentProviderConfigurationOutput) {
 	switch vv := v.(type) {
+	case *PaymentProviderConfigurationOutputMemberAmazonPayConfiguration:
+		s.WriteUnion(schema, schemas.PaymentProviderConfigurationOutput_amazonPayConfiguration)
+		s.WriteStruct(schemas.PaymentProviderConfigurationOutput_amazonPayConfiguration)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	case *PaymentProviderConfigurationOutputMemberCoinbaseCdpConfiguration:
 		s.WriteUnion(schema, schemas.PaymentProviderConfigurationOutput_coinbaseCdpConfiguration)
 		s.WriteStruct(schemas.PaymentProviderConfigurationOutput_coinbaseCdpConfiguration)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *PaymentProviderConfigurationOutputMemberPayPalConfiguration:
+		s.WriteUnion(schema, schemas.PaymentProviderConfigurationOutput_payPalConfiguration)
+		s.WriteStruct(schemas.PaymentProviderConfigurationOutput_payPalConfiguration)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *PaymentProviderConfigurationOutputMemberStripeConfiguration:
+		s.WriteUnion(schema, schemas.PaymentProviderConfigurationOutput_stripeConfiguration)
+		s.WriteStruct(schemas.PaymentProviderConfigurationOutput_stripeConfiguration)
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
@@ -1838,12 +1892,24 @@ func deserializeCredentialRotationConfig(d smithy.ShapeDeserializer, s *smithy.S
 func deserializeCredentialsProviderConfiguration(d smithy.ShapeDeserializer, s *smithy.Schema, v *CredentialsProviderConfiguration) error {
 	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
 		switch ms {
+		case schemas.CredentialsProviderConfiguration_amazonPay:
+			vv := &CredentialsProviderConfigurationMemberAmazonPay{}
+			*v = vv
+			return vv.Deserialize(d)
 		case schemas.CredentialsProviderConfiguration_awsBilling:
 			vv := &CredentialsProviderConfigurationMemberAwsBilling{}
 			*v = vv
 			return vv.Deserialize(d)
 		case schemas.CredentialsProviderConfiguration_coinbaseCDP:
 			vv := &CredentialsProviderConfigurationMemberCoinbaseCDP{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.CredentialsProviderConfiguration_payPal:
+			vv := &CredentialsProviderConfigurationMemberPayPal{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.CredentialsProviderConfiguration_stripe:
+			vv := &CredentialsProviderConfigurationMemberStripe{}
 			*v = vv
 			return vv.Deserialize(d)
 		case schemas.CredentialsProviderConfiguration_stripePrivy:
@@ -2742,8 +2808,20 @@ func deserializeOperatingSystemConfiguration(d smithy.ShapeDeserializer, s *smit
 func deserializePaymentProviderConfigurationInput(d smithy.ShapeDeserializer, s *smithy.Schema, v *PaymentProviderConfigurationInput) error {
 	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
 		switch ms {
+		case schemas.PaymentProviderConfigurationInput_amazonPayConfiguration:
+			vv := &PaymentProviderConfigurationInputMemberAmazonPayConfiguration{}
+			*v = vv
+			return vv.Deserialize(d)
 		case schemas.PaymentProviderConfigurationInput_coinbaseCdpConfiguration:
 			vv := &PaymentProviderConfigurationInputMemberCoinbaseCdpConfiguration{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.PaymentProviderConfigurationInput_payPalConfiguration:
+			vv := &PaymentProviderConfigurationInputMemberPayPalConfiguration{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.PaymentProviderConfigurationInput_stripeConfiguration:
+			vv := &PaymentProviderConfigurationInputMemberStripeConfiguration{}
 			*v = vv
 			return vv.Deserialize(d)
 		case schemas.PaymentProviderConfigurationInput_stripePrivyConfiguration:
@@ -2758,8 +2836,20 @@ func deserializePaymentProviderConfigurationInput(d smithy.ShapeDeserializer, s 
 func deserializePaymentProviderConfigurationOutput(d smithy.ShapeDeserializer, s *smithy.Schema, v *PaymentProviderConfigurationOutput) error {
 	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
 		switch ms {
+		case schemas.PaymentProviderConfigurationOutput_amazonPayConfiguration:
+			vv := &PaymentProviderConfigurationOutputMemberAmazonPayConfiguration{}
+			*v = vv
+			return vv.Deserialize(d)
 		case schemas.PaymentProviderConfigurationOutput_coinbaseCdpConfiguration:
 			vv := &PaymentProviderConfigurationOutputMemberCoinbaseCdpConfiguration{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.PaymentProviderConfigurationOutput_payPalConfiguration:
+			vv := &PaymentProviderConfigurationOutputMemberPayPalConfiguration{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.PaymentProviderConfigurationOutput_stripeConfiguration:
+			vv := &PaymentProviderConfigurationOutputMemberStripeConfiguration{}
 			*v = vv
 			return vv.Deserialize(d)
 		case schemas.PaymentProviderConfigurationOutput_stripePrivyConfiguration:
@@ -3426,6 +3516,16 @@ func serializeConsentPortalSummaries(s smithy.ShapeSerializer, schema *smithy.Sc
 }
 
 func serializeContentConfigurationList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ContentConfiguration) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeCpuConfigurations(s smithy.ShapeSerializer, schema *smithy.Schema, v []CpuConfiguration) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -5320,6 +5420,28 @@ func deserializeContentConfigurationList(d smithy.ShapeDeserializer, s *smithy.S
 		}
 
 		vv = ContentConfiguration{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeCpuConfigurations(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]CpuConfiguration) error {
+	*v = make([]CpuConfiguration, 0)
+	var vv CpuConfiguration
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero CpuConfiguration
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = CpuConfiguration{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

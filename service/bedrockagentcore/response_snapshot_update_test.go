@@ -142,6 +142,130 @@ func serdeRespXMLErrorEnvelope(body []byte, code string) []byte {
 	}
 	return []byte("<ErrorResponse><Error><Code>" + code + "</Code>" + inner + "</Error></ErrorResponse>")
 }
+func TestUpdateResponseSnapshot_AuthorizePaymentIntent(t *testing.T) {
+	want := &AuthorizePaymentIntentOutput{
+		PaymentIntent: &types.PaymentIntent{
+			PaymentIntentId:     ptr.String("__PaymentIntentId__"),
+			PaymentManagerArn:   ptr.String("__PaymentManagerArn__"),
+			Version:             ptr.Int32(1),
+			BuyerApprovalStatus: types.BuyerApprovalStatus("BUYER_APPROVAL_REQUIRED"),
+			PaymentConnectorId:  ptr.String("__PaymentConnectorId__"),
+			CheckoutDetails: &types.PaymentIntentCheckoutDetails{
+				LineItems: []types.PaymentLineItem{
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+				},
+				TotalAmount: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				AmountBreakdown: &types.PaymentIntentAmountBreakdown{
+					Shipping: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Tax: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Discount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+				AmountMode:  types.AmountMode("EXACT"),
+				ReturnUrl:   ptr.String("__ReturnUrl__"),
+				ReferenceId: ptr.String("__ReferenceId__"),
+				Merchant: &types.Merchant{
+					Name:    ptr.String("__Name__"),
+					Website: ptr.String("__Website__"),
+				},
+			},
+			Status:          types.PaymentIntentStatus("CREATED"),
+			CaptureStrategy: types.CaptureStrategy("INSTANT"),
+			AuthorizedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			CapturedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			PartnerIntentReference:        ptr.String("__PartnerIntentReference__"),
+			PartnerAuthorizationReference: ptr.String("__PartnerAuthorizationReference__"),
+			Captures: []types.Capture{
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Capture: &types.Capture{
+			CaptureId: ptr.String("__CaptureId__"),
+			CaptureAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+			PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+			CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := restjson1.New(schemas.AmazonBedrockAgentCore)
+	opSchema := smithy.NewOperationSchema(schemas.AuthorizePaymentIntent, schemas.AuthorizePaymentIntentResponse, schemas.AuthorizePaymentIntentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("AuthorizePaymentIntent.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_BatchCreateMemoryRecords(t *testing.T) {
 	want := &BatchCreateMemoryRecordsOutput{
 		SuccessfulRecords: []types.MemoryRecordOutput{
@@ -307,6 +431,243 @@ func TestUpdateResponseSnapshot_BatchUpdateMemoryRecords(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CancelPaymentIntent(t *testing.T) {
+	want := &CancelPaymentIntentOutput{
+		PaymentIntent: &types.PaymentIntent{
+			PaymentIntentId:     ptr.String("__PaymentIntentId__"),
+			PaymentManagerArn:   ptr.String("__PaymentManagerArn__"),
+			Version:             ptr.Int32(1),
+			BuyerApprovalStatus: types.BuyerApprovalStatus("BUYER_APPROVAL_REQUIRED"),
+			PaymentConnectorId:  ptr.String("__PaymentConnectorId__"),
+			CheckoutDetails: &types.PaymentIntentCheckoutDetails{
+				LineItems: []types.PaymentLineItem{
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+				},
+				TotalAmount: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				AmountBreakdown: &types.PaymentIntentAmountBreakdown{
+					Shipping: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Tax: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Discount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+				AmountMode:  types.AmountMode("EXACT"),
+				ReturnUrl:   ptr.String("__ReturnUrl__"),
+				ReferenceId: ptr.String("__ReferenceId__"),
+				Merchant: &types.Merchant{
+					Name:    ptr.String("__Name__"),
+					Website: ptr.String("__Website__"),
+				},
+			},
+			Status:          types.PaymentIntentStatus("CREATED"),
+			CaptureStrategy: types.CaptureStrategy("INSTANT"),
+			AuthorizedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			CapturedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			PartnerIntentReference:        ptr.String("__PartnerIntentReference__"),
+			PartnerAuthorizationReference: ptr.String("__PartnerAuthorizationReference__"),
+			Captures: []types.Capture{
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := restjson1.New(schemas.AmazonBedrockAgentCore)
+	opSchema := smithy.NewOperationSchema(schemas.CancelPaymentIntent, schemas.CancelPaymentIntentResponse, schemas.CancelPaymentIntentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CancelPaymentIntent.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CapturePaymentIntent(t *testing.T) {
+	want := &CapturePaymentIntentOutput{
+		PaymentIntent: &types.PaymentIntent{
+			PaymentIntentId:     ptr.String("__PaymentIntentId__"),
+			PaymentManagerArn:   ptr.String("__PaymentManagerArn__"),
+			Version:             ptr.Int32(1),
+			BuyerApprovalStatus: types.BuyerApprovalStatus("BUYER_APPROVAL_REQUIRED"),
+			PaymentConnectorId:  ptr.String("__PaymentConnectorId__"),
+			CheckoutDetails: &types.PaymentIntentCheckoutDetails{
+				LineItems: []types.PaymentLineItem{
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+				},
+				TotalAmount: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				AmountBreakdown: &types.PaymentIntentAmountBreakdown{
+					Shipping: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Tax: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Discount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+				AmountMode:  types.AmountMode("EXACT"),
+				ReturnUrl:   ptr.String("__ReturnUrl__"),
+				ReferenceId: ptr.String("__ReferenceId__"),
+				Merchant: &types.Merchant{
+					Name:    ptr.String("__Name__"),
+					Website: ptr.String("__Website__"),
+				},
+			},
+			Status:          types.PaymentIntentStatus("CREATED"),
+			CaptureStrategy: types.CaptureStrategy("INSTANT"),
+			AuthorizedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			CapturedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			PartnerIntentReference:        ptr.String("__PartnerIntentReference__"),
+			PartnerAuthorizationReference: ptr.String("__PartnerAuthorizationReference__"),
+			Captures: []types.Capture{
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Capture: &types.Capture{
+			CaptureId: ptr.String("__CaptureId__"),
+			CaptureAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+			PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+			CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := restjson1.New(schemas.AmazonBedrockAgentCore)
+	opSchema := smithy.NewOperationSchema(schemas.CapturePaymentIntent, schemas.CapturePaymentIntentResponse, schemas.CapturePaymentIntentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CapturePaymentIntent.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CompleteResourceTokenAuth(t *testing.T) {
 	want := &CompleteResourceTokenAuthOutput{}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCore)
@@ -354,6 +715,33 @@ func TestUpdateResponseSnapshot_CreateABTest(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("CreateABTest.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateBuyerApprovalUrl(t *testing.T) {
+	want := &CreateBuyerApprovalUrlOutput{
+		PaymentIntentId:      ptr.String("__PaymentIntentId__"),
+		PaymentIntentVersion: ptr.Int32(1),
+		BuyerApprovalUrl:     ptr.String("__BuyerApprovalUrl__"),
+		ExpiresAt:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.AmazonBedrockAgentCore)
+	opSchema := smithy.NewOperationSchema(schemas.CreateBuyerApprovalUrl, schemas.CreateBuyerApprovalUrlResponse, schemas.CreateBuyerApprovalUrlResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateBuyerApprovalUrl.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -463,6 +851,119 @@ func TestUpdateResponseSnapshot_CreatePaymentInstrument(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("CreatePaymentInstrument.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreatePaymentIntent(t *testing.T) {
+	want := &CreatePaymentIntentOutput{
+		PaymentIntent: &types.PaymentIntent{
+			PaymentIntentId:     ptr.String("__PaymentIntentId__"),
+			PaymentManagerArn:   ptr.String("__PaymentManagerArn__"),
+			Version:             ptr.Int32(1),
+			BuyerApprovalStatus: types.BuyerApprovalStatus("BUYER_APPROVAL_REQUIRED"),
+			PaymentConnectorId:  ptr.String("__PaymentConnectorId__"),
+			CheckoutDetails: &types.PaymentIntentCheckoutDetails{
+				LineItems: []types.PaymentLineItem{
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+				},
+				TotalAmount: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				AmountBreakdown: &types.PaymentIntentAmountBreakdown{
+					Shipping: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Tax: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Discount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+				AmountMode:  types.AmountMode("EXACT"),
+				ReturnUrl:   ptr.String("__ReturnUrl__"),
+				ReferenceId: ptr.String("__ReferenceId__"),
+				Merchant: &types.Merchant{
+					Name:    ptr.String("__Name__"),
+					Website: ptr.String("__Website__"),
+				},
+			},
+			Status:          types.PaymentIntentStatus("CREATED"),
+			CaptureStrategy: types.CaptureStrategy("INSTANT"),
+			AuthorizedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			CapturedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			PartnerIntentReference:        ptr.String("__PartnerIntentReference__"),
+			PartnerAuthorizationReference: ptr.String("__PartnerAuthorizationReference__"),
+			Captures: []types.Capture{
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := restjson1.New(schemas.AmazonBedrockAgentCore)
+	opSchema := smithy.NewOperationSchema(schemas.CreatePaymentIntent, schemas.CreatePaymentIntentResponse, schemas.CreatePaymentIntentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreatePaymentIntent.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3043,6 +3544,119 @@ func TestUpdateResponseSnapshot_GetPaymentInstrumentBalance(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetPaymentIntent(t *testing.T) {
+	want := &GetPaymentIntentOutput{
+		PaymentIntent: &types.PaymentIntent{
+			PaymentIntentId:     ptr.String("__PaymentIntentId__"),
+			PaymentManagerArn:   ptr.String("__PaymentManagerArn__"),
+			Version:             ptr.Int32(1),
+			BuyerApprovalStatus: types.BuyerApprovalStatus("BUYER_APPROVAL_REQUIRED"),
+			PaymentConnectorId:  ptr.String("__PaymentConnectorId__"),
+			CheckoutDetails: &types.PaymentIntentCheckoutDetails{
+				LineItems: []types.PaymentLineItem{
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+					{
+						Sku:      ptr.String("__Sku__"),
+						Quantity: ptr.Int32(1),
+						Amount: &types.PaymentIntentAmount{
+							Value:    ptr.String("__Value__"),
+							Currency: types.PaymentIntentCurrency("USD"),
+						},
+					},
+				},
+				TotalAmount: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				AmountBreakdown: &types.PaymentIntentAmountBreakdown{
+					Shipping: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Tax: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Discount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+				AmountMode:  types.AmountMode("EXACT"),
+				ReturnUrl:   ptr.String("__ReturnUrl__"),
+				ReferenceId: ptr.String("__ReferenceId__"),
+				Merchant: &types.Merchant{
+					Name:    ptr.String("__Name__"),
+					Website: ptr.String("__Website__"),
+				},
+			},
+			Status:          types.PaymentIntentStatus("CREATED"),
+			CaptureStrategy: types.CaptureStrategy("INSTANT"),
+			AuthorizedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			CapturedAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			PartnerIntentReference:        ptr.String("__PartnerIntentReference__"),
+			PartnerAuthorizationReference: ptr.String("__PartnerAuthorizationReference__"),
+			Captures: []types.Capture{
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					CaptureId: ptr.String("__CaptureId__"),
+					CaptureAmount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+					Status:                  types.CaptureStatus("CAPTURE_PENDING"),
+					PartnerCaptureReference: ptr.String("__PartnerCaptureReference__"),
+					CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	proto := restjson1.New(schemas.AmazonBedrockAgentCore)
+	opSchema := smithy.NewOperationSchema(schemas.GetPaymentIntent, schemas.GetPaymentIntentResponse, schemas.GetPaymentIntentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetPaymentIntent.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetPaymentSession(t *testing.T) {
 	want := &GetPaymentSessionOutput{
 		PaymentSession: &types.PaymentSession{
@@ -3326,6 +3940,34 @@ func TestUpdateResponseSnapshot_IngestData(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("IngestData.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_InitiatePaymentIntent(t *testing.T) {
+	want := &InitiatePaymentIntentOutput{
+		PaymentManagerArn:      ptr.String("__PaymentManagerArn__"),
+		PaymentConnectorId:     ptr.String("__PaymentConnectorId__"),
+		PaymentIntentId:        ptr.String("__PaymentIntentId__"),
+		PartnerIntentReference: ptr.String("__PartnerIntentReference__"),
+		PartnerIntentData:      document.NewLazyDocument("__Document__"),
+	}
+	proto := restjson1.New(schemas.AmazonBedrockAgentCore)
+	opSchema := smithy.NewOperationSchema(schemas.InitiatePaymentIntent, schemas.InitiatePaymentIntentResponse, schemas.InitiatePaymentIntentResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("InitiatePaymentIntent.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4888,7 +5530,7 @@ func TestUpdateResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCore)
-	opSchema := smithy.NewOperationSchema(schemas.BatchCreateMemoryRecords, schemas.AccessDeniedException, schemas.AccessDeniedException)
+	opSchema := smithy.NewOperationSchema(schemas.AuthorizePaymentIntent, schemas.AccessDeniedException, schemas.AccessDeniedException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -4913,7 +5555,7 @@ func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCore)
-	opSchema := smithy.NewOperationSchema(schemas.CreateABTest, schemas.ConflictException, schemas.ConflictException)
+	opSchema := smithy.NewOperationSchema(schemas.AuthorizePaymentIntent, schemas.ConflictException, schemas.ConflictException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -4963,7 +5605,7 @@ func TestUpdateResponseSnapshot_Error_InternalServerException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCore)
-	opSchema := smithy.NewOperationSchema(schemas.CompleteResourceTokenAuth, schemas.InternalServerException, schemas.InternalServerException)
+	opSchema := smithy.NewOperationSchema(schemas.AuthorizePaymentIntent, schemas.InternalServerException, schemas.InternalServerException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -5013,7 +5655,7 @@ func TestUpdateResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCore)
-	opSchema := smithy.NewOperationSchema(schemas.BatchCreateMemoryRecords, schemas.ResourceNotFoundException, schemas.ResourceNotFoundException)
+	opSchema := smithy.NewOperationSchema(schemas.AuthorizePaymentIntent, schemas.ResourceNotFoundException, schemas.ResourceNotFoundException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -5216,7 +5858,7 @@ func TestUpdateResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCore)
-	opSchema := smithy.NewOperationSchema(schemas.CompleteResourceTokenAuth, schemas.ThrottlingException, schemas.ThrottlingException)
+	opSchema := smithy.NewOperationSchema(schemas.AuthorizePaymentIntent, schemas.ThrottlingException, schemas.ThrottlingException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -5277,7 +5919,7 @@ func TestUpdateResponseSnapshot_Error_ValidationException(t *testing.T) {
 		},
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCore)
-	opSchema := smithy.NewOperationSchema(schemas.BatchCreateMemoryRecords, schemas.ValidationException, schemas.ValidationException)
+	opSchema := smithy.NewOperationSchema(schemas.AuthorizePaymentIntent, schemas.ValidationException, schemas.ValidationException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)

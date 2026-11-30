@@ -3202,6 +3202,7 @@ func TestCheckResponseSnapshot_ListHookResults(t *testing.T) {
 				TargetId:                   ptr.String("__TargetId__"),
 				TypeArn:                    ptr.String("__TypeArn__"),
 				HookExecutionTarget:        ptr.String("__HookExecutionTarget__"),
+				HookCategory:               types.HookCategory("MANAGED"),
 			},
 			{
 				HookResultId:               ptr.String("__HookResultId__"),
@@ -3217,6 +3218,7 @@ func TestCheckResponseSnapshot_ListHookResults(t *testing.T) {
 				TargetId:                   ptr.String("__TargetId__"),
 				TypeArn:                    ptr.String("__TypeArn__"),
 				HookExecutionTarget:        ptr.String("__HookExecutionTarget__"),
+				HookCategory:               types.HookCategory("MANAGED"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -3230,11 +3232,12 @@ func TestCheckResponseSnapshot_ListHookResults(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.ListHookResults(context.Background(), &ListHookResultsInput{
-		TargetType: types.ListHookResultsTargetType("CHANGE_SET"),
-		TargetId:   ptr.String("__TargetId__"),
-		TypeArn:    ptr.String("__TypeArn__"),
-		Status:     types.HookStatus("HOOK_IN_PROGRESS"),
-		NextToken:  ptr.String("__NextToken__"),
+		TargetType:   types.ListHookResultsTargetType("CHANGE_SET"),
+		TargetId:     ptr.String("__TargetId__"),
+		TypeArn:      ptr.String("__TypeArn__"),
+		Status:       types.HookStatus("HOOK_IN_PROGRESS"),
+		NextToken:    ptr.String("__NextToken__"),
+		HookCategory: types.HookCategory("MANAGED"),
 	})
 	if err != nil {
 		t.Fatal(err)

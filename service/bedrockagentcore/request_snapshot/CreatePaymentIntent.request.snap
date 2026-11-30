@@ -1,0 +1,7 @@
+POST /payments/createPaymentIntent
+
+Content-Type: application/json
+X-Amzn-Bedrock-Agentcore-Payments-Agent-Name: __AgentName__
+X-Amzn-Bedrock-Agentcore-Payments-User-Id: __UserId__
+
+{"captureStrategy":"INSTANT","checkoutDetails":{"amountBreakdown":{"discount":{"currency":"USD","value":"__Value__"},"shipping":{"currency":"USD","value":"__Value__"},"tax":{"currency":"USD","value":"__Value__"}},"amountMode":"EXACT","lineItems":[{"amount":{"currency":"USD","value":"__Value__"},"quantity":1,"sku":"__Sku__"},{"amount":{"currency":"USD","value":"__Value__"},"quantity":1,"sku":"__Sku__"}],"merchant":{"name":"__Name__","website":"__Website__"},"referenceId":"__ReferenceId__","returnUrl":"__ReturnUrl__","totalAmount":{"currency":"USD","value":"__Value__"}},"clientToken":"__ClientToken__","paymentConnectorId":"__PaymentConnectorId__","paymentManagerArn":"__PaymentManagerArn__"}

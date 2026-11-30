@@ -77,6 +77,10 @@ type GetEventTriggerOutput struct {
 	// The unique name of the event trigger.
 	EventTriggerName *string
 
+	// The filter on the intents of a profile. The destination is triggered only for
+	// profiles whose intents meet this filter.
+	IntentFilterDefinition *types.IntentFilterDefinition
+
 	// The timestamp of when the event trigger was most recently updated.
 	LastUpdatedAt *time.Time
 
@@ -120,6 +124,11 @@ func (v *GetEventTriggerOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.EventTriggerName != nil {
 		s.WriteString(schemas.GetEventTriggerResponse_EventTriggerName, *v.EventTriggerName)
 	}
+	if v.IntentFilterDefinition != nil {
+		s.WriteStruct(schemas.GetEventTriggerResponse_IntentFilterDefinition)
+		v.IntentFilterDefinition.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.LastUpdatedAt != nil {
 		s.WriteTime(schemas.GetEventTriggerResponse_LastUpdatedAt, *v.LastUpdatedAt)
 	}
@@ -150,6 +159,9 @@ func (v *GetEventTriggerOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetEventTriggerResponse_EventTriggerName:
 			v.EventTriggerName = new(string)
 			return d.ReadString(schemas.GetEventTriggerResponse_EventTriggerName, v.EventTriggerName)
+		case schemas.GetEventTriggerResponse_IntentFilterDefinition:
+			v.IntentFilterDefinition = &types.IntentFilterDefinition{}
+			return v.IntentFilterDefinition.Deserialize(d)
 		case schemas.GetEventTriggerResponse_LastUpdatedAt:
 			v.LastUpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.GetEventTriggerResponse_LastUpdatedAt, v.LastUpdatedAt)

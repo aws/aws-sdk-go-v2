@@ -213,6 +213,24 @@ func ExampleContentFeedbackData_outputUsage() {
 
 var _ *types.GenerativeContentFeedbackData
 
+func ExampleContextFulfillmentConfiguration_outputUsage() {
+	var union types.ContextFulfillmentConfiguration
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ContextFulfillmentConfigurationMemberDataRequestFulfillmentConfiguration:
+		_ = v.Value // Value is types.DataRequestFulfillmentConfiguration
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.DataRequestFulfillmentConfiguration
+
 func ExampleDataDetails_outputUsage() {
 	var union types.DataDetails
 	// type switches can be used to check the union value
@@ -304,6 +322,24 @@ func ExampleDataReference_outputUsage() {
 var _ *types.GenerativeReference
 var _ *types.SuggestedMessageReference
 var _ *types.ContentReference
+
+func ExampleDestinationTypeConfiguration_outputUsage() {
+	var union types.DestinationTypeConfiguration
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.DestinationTypeConfigurationMemberContextData:
+		_ = v.Value // Value is types.ContextDataDestinationConfiguration
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.ContextDataDestinationConfiguration
 
 func ExampleKnowledgeSource_outputUsage() {
 	var union types.KnowledgeSource

@@ -65,6 +65,13 @@ type CreateTestCaseInput struct {
 	// validation of the content.
 	Status types.TestCaseStatus
 
+	// The configuration of an AI-driven synthetic customer that you use to simulate
+	// the customer side of the test. If you set Enabled to true and the test case
+	// status to PUBLISHED , you must provide a Persona with a Name , and a Scenario
+	// with a Name , Goal , and ExpectedOutcome . If the test case status is SAVED ,
+	// you can provide a partial configuration.
+	SyntheticCustomerConfiguration *types.SyntheticCustomerConfiguration
+
 	// The tags used to organize, track, or control access for this resource.
 	Tags map[string]string
 
@@ -110,6 +117,11 @@ func (v *CreateTestCaseInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.CreateTestCaseRequest_Status, string(v.Status))
+	}
+	if v.SyntheticCustomerConfiguration != nil {
+		s.WriteStruct(schemas.CreateTestCaseRequest_SyntheticCustomerConfiguration)
+		v.SyntheticCustomerConfiguration.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	if v.Tags != nil {
 		serializeTagMap(s, schemas.CreateTestCaseRequest_Tags, v.Tags)

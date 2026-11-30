@@ -35,17 +35,30 @@ type UpdatePullThroughCacheRuleInput struct {
 
 	// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager
 	// secret that identifies the credentials to authenticate to the upstream registry.
+	// You can't use this parameter with the Amazon ECR Public Premium upstream
+	// registry.
 	CredentialArn *string
 
-	// Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to
-	// authenticate to the ECR upstream registry. This role must be in the same account
-	// as the registry that you are configuring.
+	// The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to
+	// authenticate to the upstream registry. This role must be in the same account as
+	// the registry that you are configuring.
+	//
+	// For an Amazon ECR Public Premium upstream registry, specify this role together
+	// with upstreamRoleArn . If you specify neither role, Amazon ECR uses its
+	// service-linked role.
 	CustomRoleArn *string
 
 	// The Amazon Web Services account ID associated with the registry associated with
 	// the pull through cache rule. If you do not specify a registry, the default
 	// registry is assumed.
 	RegistryId *string
+
+	// The Amazon Resource Name (ARN) of the IAM role in the aws partition that Amazon
+	// ECR assumes through customRoleArn to authenticate to the Amazon ECR Public
+	// Premium upstream registry. You can use this parameter only for the Amazon ECR
+	// Public Premium upstream registry, and it requires customRoleArn . If you omit
+	// both customRoleArn and upstreamRoleArn , Amazon ECR uses its service-linked role.
+	UpstreamRoleArn *string
 
 	noSmithyDocumentSerde
 }
@@ -68,6 +81,9 @@ func (v *UpdatePullThroughCacheRuleInput) SerializeMembers(s smithy.ShapeSeriali
 	}
 	if v.RegistryId != nil {
 		s.WriteString(schemas.UpdatePullThroughCacheRuleRequest_registryId, *v.RegistryId)
+	}
+	if v.UpstreamRoleArn != nil {
+		s.WriteString(schemas.UpdatePullThroughCacheRuleRequest_upstreamRoleArn, *v.UpstreamRoleArn)
 	}
 }
 
@@ -92,6 +108,10 @@ type UpdatePullThroughCacheRuleOutput struct {
 
 	// The upstream repository prefix associated with the pull through cache rule.
 	UpstreamRepositoryPrefix *string
+
+	// The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon
+	// ECR Public Premium upstream registry.
+	UpstreamRoleArn *string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -124,6 +144,9 @@ func (v *UpdatePullThroughCacheRuleOutput) SerializeMembers(s smithy.ShapeSerial
 	if v.UpstreamRepositoryPrefix != nil {
 		s.WriteString(schemas.UpdatePullThroughCacheRuleResponse_upstreamRepositoryPrefix, *v.UpstreamRepositoryPrefix)
 	}
+	if v.UpstreamRoleArn != nil {
+		s.WriteString(schemas.UpdatePullThroughCacheRuleResponse_upstreamRoleArn, *v.UpstreamRoleArn)
+	}
 }
 func (v *UpdatePullThroughCacheRuleOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UpdatePullThroughCacheRuleResponse, func(s *smithy.Schema) error {
@@ -146,6 +169,9 @@ func (v *UpdatePullThroughCacheRuleOutput) Deserialize(d smithy.ShapeDeserialize
 		case schemas.UpdatePullThroughCacheRuleResponse_upstreamRepositoryPrefix:
 			v.UpstreamRepositoryPrefix = new(string)
 			return d.ReadString(schemas.UpdatePullThroughCacheRuleResponse_upstreamRepositoryPrefix, v.UpstreamRepositoryPrefix)
+		case schemas.UpdatePullThroughCacheRuleResponse_upstreamRoleArn:
+			v.UpstreamRoleArn = new(string)
+			return d.ReadString(schemas.UpdatePullThroughCacheRuleResponse_upstreamRoleArn, v.UpstreamRoleArn)
 		}
 		return nil
 	})

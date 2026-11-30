@@ -4347,6 +4347,159 @@ func (v *ContentSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Agent-level context configuration: the set of context sources plus list-level
+// settings such as the merged context size cap.
+type ContextConfiguration struct {
+
+	// The context sources for the AI Agent. You can configure between 1 and 20
+	// context sources.
+	//
+	// This member is required.
+	Entries []ContextConfigurationEntry
+
+	// Maximum size in characters of the merged context. Absent means the service
+	// merged-context default of 150000 characters applies
+	MaxMergedContextCharacters *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContextConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Entries != nil {
+		serializeContextConfigurationList(s, schemas.ContextConfiguration_entries, v.Entries)
+	}
+	if v.MaxMergedContextCharacters != nil {
+		s.WriteInt32(schemas.ContextConfiguration_maxMergedContextCharacters, *v.MaxMergedContextCharacters)
+	}
+}
+func (v *ContextConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextConfiguration_entries:
+			return deserializeContextConfigurationList(d, schemas.ContextConfiguration_entries, &v.Entries)
+		case schemas.ContextConfiguration_maxMergedContextCharacters:
+			v.MaxMergedContextCharacters = new(int32)
+			return d.ReadInt32(schemas.ContextConfiguration_maxMergedContextCharacters, v.MaxMergedContextCharacters)
+		}
+		return nil
+	})
+}
+
+// A single self-contained context source: its destination, fulfillment timing,
+// and fulfillment.
+type ContextConfigurationEntry struct {
+
+	// The timing and the fulfillment method for this context source.
+	//
+	// This member is required.
+	DataConfiguration *DataConfiguration
+
+	// The destination that this hydrated context is written to.
+	//
+	// This member is required.
+	DestinationConfiguration *DestinationConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContextConfigurationEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextConfigurationEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextConfigurationEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataConfiguration != nil {
+		s.WriteStruct(schemas.ContextConfigurationEntry_dataConfiguration)
+		v.DataConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DestinationConfiguration != nil {
+		s.WriteStruct(schemas.ContextConfigurationEntry_destinationConfiguration)
+		v.DestinationConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ContextConfigurationEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextConfigurationEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextConfigurationEntry_dataConfiguration:
+			v.DataConfiguration = &DataConfiguration{}
+			return v.DataConfiguration.Deserialize(d)
+		case schemas.ContextConfigurationEntry_destinationConfiguration:
+			v.DestinationConfiguration = &DestinationConfiguration{}
+			return v.DestinationConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The destination configuration for context that is written to session data.
+type ContextDataDestinationConfiguration struct {
+
+	// The SessionData system-variable name this context is written under.
+	//
+	// This member is required.
+	Key *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ContextDataDestinationConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextDataDestinationConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ContextDataDestinationConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.ContextDataDestinationConfiguration_key, *v.Key)
+	}
+}
+func (v *ContextDataDestinationConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ContextDataDestinationConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ContextDataDestinationConfiguration_key:
+			v.Key = new(string)
+			return d.ReadString(schemas.ContextDataDestinationConfiguration_key, v.Key)
+		}
+		return nil
+	})
+}
+
+// How the context is fetched.
+//
+// The following types satisfy this interface:
+//
+//	ContextFulfillmentConfigurationMemberDataRequestFulfillmentConfiguration
+type ContextFulfillmentConfiguration interface {
+	isContextFulfillmentConfiguration()
+}
+
+// 1P fulfillment via the system-provided context-fetch API.
+type ContextFulfillmentConfigurationMemberDataRequestFulfillmentConfiguration struct {
+	Value DataRequestFulfillmentConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*ContextFulfillmentConfigurationMemberDataRequestFulfillmentConfiguration) isContextFulfillmentConfiguration() {
+}
+func (v *ContextFulfillmentConfigurationMemberDataRequestFulfillmentConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ContextFulfillmentConfiguration_dataRequestFulfillmentConfiguration)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ContextFulfillmentConfigurationMemberDataRequestFulfillmentConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // The conversation context to include in SendMessage.
 type ConversationContext struct {
 
@@ -4991,6 +5144,54 @@ func (v *CustomerProfileAttributes) Deserialize(d smithy.ShapeDeserializer) erro
 	})
 }
 
+// The timing and the fulfillment method for a context source.
+type DataConfiguration struct {
+
+	// How the context is fetched.
+	//
+	// This member is required.
+	ContextFulfillmentConfiguration ContextFulfillmentConfiguration
+
+	// When the context is hydrated. Context can be hydrated once when the session is
+	// initialized, or before each turn.
+	//
+	// This member is required.
+	ContextFulfillmentTiming ContextFulfillmentTiming
+
+	noSmithyDocumentSerde
+}
+
+func (v *DataConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ContextFulfillmentConfiguration != nil {
+		serializeContextFulfillmentConfiguration(s, schemas.DataConfiguration_contextFulfillmentConfiguration, v.ContextFulfillmentConfiguration)
+	}
+	if v.ContextFulfillmentTiming != "" {
+		s.WriteString(schemas.DataConfiguration_contextFulfillmentTiming, string(v.ContextFulfillmentTiming))
+	}
+}
+func (v *DataConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataConfiguration_contextFulfillmentConfiguration:
+			return deserializeContextFulfillmentConfiguration(d, schemas.DataConfiguration_contextFulfillmentConfiguration, &v.ContextFulfillmentConfiguration)
+		case schemas.DataConfiguration_contextFulfillmentTiming:
+			var ev string
+			if err := d.ReadString(schemas.DataConfiguration_contextFulfillmentTiming, &ev); err != nil {
+				return err
+			}
+			v.ContextFulfillmentTiming = ContextFulfillmentTiming(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Details about the data.
 //
 // The following types satisfy this interface:
@@ -5298,6 +5499,55 @@ func (v *DataReferenceMemberSuggestedMessageReference) Deserialize(d smithy.Shap
 	return v.Value.Deserialize(d)
 }
 
+// The fulfillment configuration for context that is fetched by the
+// system-provided context fetch API.
+type DataRequestFulfillmentConfiguration struct {
+
+	// The data source that the context is fetched from.
+	//
+	// This member is required.
+	DataRequestType DataRequestType
+
+	// Maximum size in characters of this context when it is referenced individually
+	// in the prompt. Absent means the service per-context default of 100000 characters
+	// applies
+	MaxSingleContextCharacters *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *DataRequestFulfillmentConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DataRequestFulfillmentConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DataRequestFulfillmentConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DataRequestType != "" {
+		s.WriteString(schemas.DataRequestFulfillmentConfiguration_dataRequestType, string(v.DataRequestType))
+	}
+	if v.MaxSingleContextCharacters != nil {
+		s.WriteInt32(schemas.DataRequestFulfillmentConfiguration_maxSingleContextCharacters, *v.MaxSingleContextCharacters)
+	}
+}
+func (v *DataRequestFulfillmentConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DataRequestFulfillmentConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DataRequestFulfillmentConfiguration_dataRequestType:
+			var ev string
+			if err := d.ReadString(schemas.DataRequestFulfillmentConfiguration_dataRequestType, &ev); err != nil {
+				return err
+			}
+			v.DataRequestType = DataRequestType(ev)
+			return nil
+		case schemas.DataRequestFulfillmentConfiguration_maxSingleContextCharacters:
+			v.MaxSingleContextCharacters = new(int32)
+			return d.ReadInt32(schemas.DataRequestFulfillmentConfiguration_maxSingleContextCharacters, v.MaxSingleContextCharacters)
+		}
+		return nil
+	})
+}
+
 // Summary of the data.
 type DataSummary struct {
 
@@ -5383,6 +5633,80 @@ func (v *DelegateAgentConfiguration) Deserialize(d smithy.ShapeDeserializer) err
 		}
 		return nil
 	})
+}
+
+// Where hydrated context is written.
+type DestinationConfiguration struct {
+
+	// The destination that the hydrated context is written to.
+	//
+	// This member is required.
+	Destination DestinationTypeConfiguration
+
+	// The type of destination that the hydrated context is written to.
+	//
+	// This member is required.
+	DestinationType DestinationType
+
+	noSmithyDocumentSerde
+}
+
+func (v *DestinationConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DestinationConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Destination != nil {
+		serializeDestinationTypeConfiguration(s, schemas.DestinationConfiguration_destination, v.Destination)
+	}
+	if v.DestinationType != "" {
+		s.WriteString(schemas.DestinationConfiguration_destinationType, string(v.DestinationType))
+	}
+}
+func (v *DestinationConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DestinationConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DestinationConfiguration_destination:
+			return deserializeDestinationTypeConfiguration(d, schemas.DestinationConfiguration_destination, &v.Destination)
+		case schemas.DestinationConfiguration_destinationType:
+			var ev string
+			if err := d.ReadString(schemas.DestinationConfiguration_destinationType, &ev); err != nil {
+				return err
+			}
+			v.DestinationType = DestinationType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A union that specifies where hydrated context is written. Specify exactly one
+// member.
+//
+// The following types satisfy this interface:
+//
+//	DestinationTypeConfigurationMemberContextData
+type DestinationTypeConfiguration interface {
+	isDestinationTypeConfiguration()
+}
+
+// The configuration for context that is written to session data.
+type DestinationTypeConfigurationMemberContextData struct {
+	Value ContextDataDestinationConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*DestinationTypeConfigurationMemberContextData) isDestinationTypeConfiguration() {}
+func (v *DestinationTypeConfigurationMemberContextData) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationTypeConfiguration_contextData)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *DestinationTypeConfigurationMemberContextData) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // The document.
@@ -10416,6 +10740,9 @@ type OrchestrationAIAgentConfiguration struct {
 	// Orchestration AI Agent.
 	ConnectInstanceArn *string
 
+	// The context sources that are hydrated before the reasoning loop runs.
+	ContextConfiguration *ContextConfiguration
+
 	// The JSON schemas that define the structure of the structured data input
 	// accepted by the Orchestration AI Agent. The data in a DATA message sent to the
 	// agent is validated against these schemas. You can specify at most one schema.
@@ -10455,6 +10782,11 @@ func (v *OrchestrationAIAgentConfiguration) SerializeMembers(s smithy.ShapeSeria
 	if v.ConnectInstanceArn != nil {
 		s.WriteString(schemas.OrchestrationAIAgentConfiguration_connectInstanceArn, *v.ConnectInstanceArn)
 	}
+	if v.ContextConfiguration != nil {
+		s.WriteStruct(schemas.OrchestrationAIAgentConfiguration_contextConfiguration)
+		v.ContextConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.InputSchemas != nil {
 		serializeJSONDocumentList(s, schemas.OrchestrationAIAgentConfiguration_inputSchemas, v.InputSchemas)
 	}
@@ -10483,6 +10815,9 @@ func (v *OrchestrationAIAgentConfiguration) Deserialize(d smithy.ShapeDeserializ
 		case schemas.OrchestrationAIAgentConfiguration_connectInstanceArn:
 			v.ConnectInstanceArn = new(string)
 			return d.ReadString(schemas.OrchestrationAIAgentConfiguration_connectInstanceArn, v.ConnectInstanceArn)
+		case schemas.OrchestrationAIAgentConfiguration_contextConfiguration:
+			v.ContextConfiguration = &ContextConfiguration{}
+			return v.ContextConfiguration.Deserialize(d)
 		case schemas.OrchestrationAIAgentConfiguration_inputSchemas:
 			return deserializeJSONDocumentList(d, schemas.OrchestrationAIAgentConfiguration_inputSchemas, &v.InputSchemas)
 		case schemas.OrchestrationAIAgentConfiguration_locale:
@@ -16668,8 +17003,10 @@ func (*UnknownUnionMember) isAssociationConfigurationData()              {}
 func (*UnknownUnionMember) isConfiguration()                             {}
 func (*UnknownUnionMember) isContentAssociationContents()                {}
 func (*UnknownUnionMember) isContentFeedbackData()                       {}
+func (*UnknownUnionMember) isContextFulfillmentConfiguration()           {}
 func (*UnknownUnionMember) isDataDetails()                               {}
 func (*UnknownUnionMember) isDataReference()                             {}
+func (*UnknownUnionMember) isDestinationTypeConfiguration()              {}
 func (*UnknownUnionMember) isKnowledgeSource()                           {}
 func (*UnknownUnionMember) isManagedSourceConfiguration()                {}
 func (*UnknownUnionMember) isMessageData()                               {}

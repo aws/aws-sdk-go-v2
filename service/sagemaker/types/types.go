@@ -103,6 +103,65 @@ func (v *AcceleratorPartitionLayout) Deserialize(d smithy.ShapeDeserializer) err
 	})
 }
 
+// The fine-grained access control (FGAC) configuration for an MLflow App. FGAC is
+// an optional authorization layer that uses workspaces, roles, and permissions to
+// control what an IAM principal can do with MLflow resources in the app. FGAC
+// supplements IAM: a principal must still have sagemaker:CallMlflowAppApi
+// permission to reach the app. For more information, see [Manage fine-grained access control for MLflow Apps].
+//
+// [Manage fine-grained access control for MLflow Apps]: https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-fine-grained-access-control.html
+type AccessControlConfiguration struct {
+
+	// The ARN of the IAM role that you designate as the Platform Admin for the MLflow
+	// App. When you use this role while FGAC is enabled, you have unrestricted access
+	// inside the app. You can set the Platform Admin only with CreateMlflowApp or
+	// UpdateMlflowApp , not from the MLflow UI or MLflow APIs.
+	AdminPrincipalArn *string
+
+	// Specifies whether the MLflow App uses fine-grained access control (FGAC). If
+	// you don't specify this parameter, the app doesn't use FGAC. Valid values:
+	//
+	//   - ENABLED – You must register each principal other than the Platform Admin and
+	//   grant it access before it has permissions in the app.
+	//
+	//   - DISABLED – The app uses IAM-only access.
+	Status AccessControlStatus
+
+	noSmithyDocumentSerde
+}
+
+func (v *AccessControlConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AccessControlConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AccessControlConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AdminPrincipalArn != nil {
+		s.WriteString(schemas.AccessControlConfiguration_AdminPrincipalArn, *v.AdminPrincipalArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.AccessControlConfiguration_Status, string(v.Status))
+	}
+}
+func (v *AccessControlConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AccessControlConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AccessControlConfiguration_AdminPrincipalArn:
+			v.AdminPrincipalArn = new(string)
+			return d.ReadString(schemas.AccessControlConfiguration_AdminPrincipalArn, v.AdminPrincipalArn)
+		case schemas.AccessControlConfiguration_Status:
+			var ev string
+			if err := d.ReadString(schemas.AccessControlConfiguration_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = AccessControlStatus(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // A structure describing the source of an action.
 type ActionSource struct {
 
@@ -7684,6 +7743,51 @@ func (v *BedrockModelImportMetadata) Deserialize(d smithy.ShapeDeserializer) err
 	})
 }
 
+// An Amazon Bedrock model that a model monitor configuration monitors.
+type BedrockModelSource struct {
+
+	// The ID of the Amazon Bedrock model.
+	//
+	// This member is required.
+	ModelId *string
+
+	// Limits monitoring to the model invocations that carry these Amazon Bedrock
+	// request metadata entries. For more information, see [request metadata]in the Amazon Bedrock User
+	// Guide.
+	//
+	// [request metadata]: https://docs.aws.amazon.com/bedrock/latest/userguide/cost-mgmt-request-metadata.html
+	RequestMetadata map[string]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *BedrockModelSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.BedrockModelSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *BedrockModelSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ModelId != nil {
+		s.WriteString(schemas.BedrockModelSource_ModelId, *v.ModelId)
+	}
+	if v.RequestMetadata != nil {
+		serializeBedrockRequestMetadata(s, schemas.BedrockModelSource_RequestMetadata, v.RequestMetadata)
+	}
+}
+func (v *BedrockModelSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.BedrockModelSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.BedrockModelSource_ModelId:
+			v.ModelId = new(string)
+			return d.ReadString(schemas.BedrockModelSource_ModelId, v.ModelId)
+		case schemas.BedrockModelSource_RequestMetadata:
+			return deserializeBedrockRequestMetadata(d, schemas.BedrockModelSource_RequestMetadata, &v.RequestMetadata)
+		}
+		return nil
+	})
+}
+
 // The metadata of the Amazon Bedrock provisioned model throughput.
 type BedrockProvisionedModelThroughputMetadata struct {
 
@@ -14823,6 +14927,40 @@ func (v *ClusterTieredStorageConfig) Deserialize(d smithy.ShapeDeserializer) err
 	})
 }
 
+// Contains the name of an existing Amazon Web Services CodeCommit repository to
+// use for a STANDARD project.
+type CodeCommitConfig struct {
+
+	// The name of an existing CodeCommit repository in your account.
+	//
+	// This member is required.
+	RepositoryName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CodeCommitConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CodeCommitConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CodeCommitConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.RepositoryName != nil {
+		s.WriteString(schemas.CodeCommitConfig_RepositoryName, *v.RepositoryName)
+	}
+}
+func (v *CodeCommitConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CodeCommitConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CodeCommitConfig_RepositoryName:
+			v.RepositoryName = new(string)
+			return d.ReadString(schemas.CodeCommitConfig_RepositoryName, v.RepositoryName)
+		}
+		return nil
+	})
+}
+
 // The configuration for the file system and kernels in a SageMaker image running
 // as a Code Editor app. The FileSystemConfig object is not supported.
 type CodeEditorAppImageConfig struct {
@@ -21928,6 +22066,108 @@ func (v *ErrorInfo) Deserialize(d smithy.ShapeDeserializer) error {
 		}
 		return nil
 	})
+}
+
+// One Eval Criteria and the sampling settings that every evaluator under it
+// shares.
+type EvalCriteriaConfig struct {
+
+	// The Amazon Resource Name (ARN) of the Eval Criteria, a SageMaker AI hub content
+	// resource. The ARN can end with a version in the form major.minor.patch .
+	//
+	// This member is required.
+	EvalCriteriaArn *string
+
+	// The sampling settings that every evaluator under the Eval Criteria shares.
+	//
+	// This member is required.
+	Sampling *ModelMonitorSampling
+
+	// The version of the Eval Criteria, in the form major.minor.patch . Each part is 1
+	// to 4 digits.
+	EvalCriteriaVersion *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EvalCriteriaConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvalCriteriaConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EvalCriteriaConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EvalCriteriaArn != nil {
+		s.WriteString(schemas.EvalCriteriaConfig_EvalCriteriaArn, *v.EvalCriteriaArn)
+	}
+	if v.EvalCriteriaVersion != nil {
+		s.WriteString(schemas.EvalCriteriaConfig_EvalCriteriaVersion, *v.EvalCriteriaVersion)
+	}
+	if v.Sampling != nil {
+		s.WriteStruct(schemas.EvalCriteriaConfig_Sampling)
+		v.Sampling.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *EvalCriteriaConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EvalCriteriaConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EvalCriteriaConfig_EvalCriteriaArn:
+			v.EvalCriteriaArn = new(string)
+			return d.ReadString(schemas.EvalCriteriaConfig_EvalCriteriaArn, v.EvalCriteriaArn)
+		case schemas.EvalCriteriaConfig_EvalCriteriaVersion:
+			v.EvalCriteriaVersion = new(string)
+			return d.ReadString(schemas.EvalCriteriaConfig_EvalCriteriaVersion, v.EvalCriteriaVersion)
+		case schemas.EvalCriteriaConfig_Sampling:
+			v.Sampling = &ModelMonitorSampling{}
+			return v.Sampling.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The evaluation monitoring settings. Specify exactly one member: EvalCriteria
+// for one Eval Criteria, or EvalCriteriaList for a list of Eval Criteria, each
+// with its own sampling.
+//
+// The following types satisfy this interface:
+//
+//	EvaluationConfigMemberEvalCriteria
+//	EvaluationConfigMemberEvalCriteriaList
+type EvaluationConfig interface {
+	isEvaluationConfig()
+}
+
+// One Eval Criteria and its sampling settings.
+type EvaluationConfigMemberEvalCriteria struct {
+	Value EvalCriteriaConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*EvaluationConfigMemberEvalCriteria) isEvaluationConfig() {}
+func (v *EvaluationConfigMemberEvalCriteria) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EvaluationConfig_EvalCriteria)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *EvaluationConfigMemberEvalCriteria) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A list of Eval Criteria, each with its own sampling settings.
+type EvaluationConfigMemberEvalCriteriaList struct {
+	Value []EvalCriteriaConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*EvaluationConfigMemberEvalCriteriaList) isEvaluationConfig() {}
+func (v *EvaluationConfigMemberEvalCriteriaList) Serialize(s smithy.ShapeSerializer) {
+	serializeEvalCriteriaConfigList(s, schemas.EvaluationConfig_EvalCriteriaList, v.Value)
+}
+func (v *EvaluationConfigMemberEvalCriteriaList) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeEvalCriteriaConfigList(d, schemas.EvaluationConfig_EvalCriteriaList, &v.Value)
 }
 
 // Detailed information about a specific event, including event metadata.
@@ -34340,6 +34580,630 @@ func (v *LastUpdateStatus) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The configuration that identifies a leaderboard candidate.
+type LeaderboardCandidateConfig struct {
+
+	// The configuration of a candidate that is one of your models.
+	CustomerModelConfig *LeaderboardCustomerModelConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardCandidateConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardCandidateConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardCandidateConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CustomerModelConfig != nil {
+		s.WriteStruct(schemas.LeaderboardCandidateConfig_CustomerModelConfig)
+		v.CustomerModelConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *LeaderboardCandidateConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardCandidateConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardCandidateConfig_CustomerModelConfig:
+			v.CustomerModelConfig = &LeaderboardCustomerModelConfig{}
+			return v.CustomerModelConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A key-value pair that, together with the other fields of the customer model
+// configuration, defines a leaderboard candidate.
+type LeaderboardCandidateDimension struct {
+
+	// The dimension key.
+	//
+	// This member is required.
+	Key *string
+
+	// The dimension value. The required format depends on the key.
+	//
+	// This member is required.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardCandidateDimension) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardCandidateDimension)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardCandidateDimension) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Key != nil {
+		s.WriteString(schemas.LeaderboardCandidateDimension_Key, *v.Key)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.LeaderboardCandidateDimension_Value, *v.Value)
+	}
+}
+func (v *LeaderboardCandidateDimension) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardCandidateDimension, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardCandidateDimension_Key:
+			v.Key = new(string)
+			return d.ReadString(schemas.LeaderboardCandidateDimension_Key, v.Key)
+		case schemas.LeaderboardCandidateDimension_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.LeaderboardCandidateDimension_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// The metrics for one evaluation criterion from a candidate's most recent
+// evaluation run, as returned by ListCandidates .
+type LeaderboardCandidateEvaluationResult struct {
+
+	// The name of the evaluation criterion.
+	CriterionName *string
+
+	// The metric values for the criterion, as a map of metric name to value.
+	Metrics map[string]float64
+
+	// When the evaluation result was produced.
+	RecordedAt *time.Time
+
+	// The identifier of the source run that produced the result, such as an MLflow
+	// run ID.
+	SourceId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardCandidateEvaluationResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardCandidateEvaluationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardCandidateEvaluationResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CriterionName != nil {
+		s.WriteString(schemas.LeaderboardCandidateEvaluationResult_CriterionName, *v.CriterionName)
+	}
+	if v.Metrics != nil {
+		serializeLeaderboardMetricMap(s, schemas.LeaderboardCandidateEvaluationResult_Metrics, v.Metrics)
+	}
+	if v.RecordedAt != nil {
+		s.WriteTime(schemas.LeaderboardCandidateEvaluationResult_RecordedAt, *v.RecordedAt)
+	}
+	if v.SourceId != nil {
+		s.WriteString(schemas.LeaderboardCandidateEvaluationResult_SourceId, *v.SourceId)
+	}
+}
+func (v *LeaderboardCandidateEvaluationResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardCandidateEvaluationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardCandidateEvaluationResult_CriterionName:
+			v.CriterionName = new(string)
+			return d.ReadString(schemas.LeaderboardCandidateEvaluationResult_CriterionName, v.CriterionName)
+		case schemas.LeaderboardCandidateEvaluationResult_Metrics:
+			return deserializeLeaderboardMetricMap(d, schemas.LeaderboardCandidateEvaluationResult_Metrics, &v.Metrics)
+		case schemas.LeaderboardCandidateEvaluationResult_RecordedAt:
+			v.RecordedAt = new(time.Time)
+			return d.ReadTime(schemas.LeaderboardCandidateEvaluationResult_RecordedAt, v.RecordedAt)
+		case schemas.LeaderboardCandidateEvaluationResult_SourceId:
+			v.SourceId = new(string)
+			return d.ReadString(schemas.LeaderboardCandidateEvaluationResult_SourceId, v.SourceId)
+		}
+		return nil
+	})
+}
+
+// Filters for ListCandidates . If you specify more than one filter, a candidate
+// must match all of them.
+type LeaderboardCandidateFilters struct {
+
+	// Returns only the candidates with this dataset. You can specify:
+	//
+	//   - The ARN of a SageMaker hub content document of type DataSet .
+	//
+	//   - The S3 URI of the dataset.
+	DatasetArn *string
+
+	// Returns only the candidates with this evaluation criteria ARN, the ARN of a
+	// SageMaker hub content document of type JsonDoc .
+	EvalCriteriaArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardCandidateFilters) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardCandidateFilters)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardCandidateFilters) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DatasetArn != nil {
+		s.WriteString(schemas.LeaderboardCandidateFilters_DatasetArn, *v.DatasetArn)
+	}
+	if v.EvalCriteriaArn != nil {
+		s.WriteString(schemas.LeaderboardCandidateFilters_EvalCriteriaArn, *v.EvalCriteriaArn)
+	}
+}
+func (v *LeaderboardCandidateFilters) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardCandidateFilters, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardCandidateFilters_DatasetArn:
+			v.DatasetArn = new(string)
+			return d.ReadString(schemas.LeaderboardCandidateFilters_DatasetArn, v.DatasetArn)
+		case schemas.LeaderboardCandidateFilters_EvalCriteriaArn:
+			v.EvalCriteriaArn = new(string)
+			return d.ReadString(schemas.LeaderboardCandidateFilters_EvalCriteriaArn, v.EvalCriteriaArn)
+		}
+		return nil
+	})
+}
+
+// A candidate in a ListCandidates response.
+type LeaderboardCandidateSummary struct {
+
+	// The configuration that identifies the candidate.
+	CandidateConfig *LeaderboardCandidateConfig
+
+	// The ID of the candidate.
+	CandidateId *string
+
+	// The display name of the candidate.
+	DisplayName *string
+
+	// For each evaluation criterion, the metrics from the candidate's most recent
+	// evaluation run.
+	EvaluationResults []LeaderboardCandidateEvaluationResult
+
+	// The labels of the candidate.
+	Labels map[string]string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardCandidateSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardCandidateSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardCandidateSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CandidateConfig != nil {
+		s.WriteStruct(schemas.LeaderboardCandidateSummary_CandidateConfig)
+		v.CandidateConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CandidateId != nil {
+		s.WriteString(schemas.LeaderboardCandidateSummary_CandidateId, *v.CandidateId)
+	}
+	if v.DisplayName != nil {
+		s.WriteString(schemas.LeaderboardCandidateSummary_DisplayName, *v.DisplayName)
+	}
+	if v.EvaluationResults != nil {
+		serializeLeaderboardCandidateEvaluationResultList(s, schemas.LeaderboardCandidateSummary_EvaluationResults, v.EvaluationResults)
+	}
+	if v.Labels != nil {
+		serializeLeaderboardLabelMap(s, schemas.LeaderboardCandidateSummary_Labels, v.Labels)
+	}
+}
+func (v *LeaderboardCandidateSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardCandidateSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardCandidateSummary_CandidateConfig:
+			v.CandidateConfig = &LeaderboardCandidateConfig{}
+			return v.CandidateConfig.Deserialize(d)
+		case schemas.LeaderboardCandidateSummary_CandidateId:
+			v.CandidateId = new(string)
+			return d.ReadString(schemas.LeaderboardCandidateSummary_CandidateId, v.CandidateId)
+		case schemas.LeaderboardCandidateSummary_DisplayName:
+			v.DisplayName = new(string)
+			return d.ReadString(schemas.LeaderboardCandidateSummary_DisplayName, v.DisplayName)
+		case schemas.LeaderboardCandidateSummary_EvaluationResults:
+			return deserializeLeaderboardCandidateEvaluationResultList(d, schemas.LeaderboardCandidateSummary_EvaluationResults, &v.EvaluationResults)
+		case schemas.LeaderboardCandidateSummary_Labels:
+			return deserializeLeaderboardLabelMap(d, schemas.LeaderboardCandidateSummary_Labels, &v.Labels)
+		}
+		return nil
+	})
+}
+
+// The configuration of a candidate that is one of your models. The values of
+// ModelRef , DatasetArn , EvalCriteriaArn , PromptTemplateArn , and Dimensions
+// together identify the candidate. If any of these values differ, the
+// configurations are different candidates.
+//
+// Dimensions supports the following keys. If you specify another key, AddCandidate
+// returns a ValidationException error.
+//
+//   - RAG_KNOWLEDGE_BASE_ARN - The ARN of the Amazon Bedrock knowledge base used
+//     for retrieval, in the format
+//     arn:partition:bedrock:region:account-id:knowledge-base/knowledge-base-id . The
+//     partition is aws , aws-cn , or aws-us-gov , the account ID is 12 digits, and
+//     the knowledge base ID is 10 letters or digits. You can add a revision suffix, a
+//     colon followed by 12 lowercase hexadecimal characters.
+//
+//   - RAG_NUMBER_OF_RESULTS - The number of passages retrieved from the knowledge
+//     base, from 1 to 100, with no leading zeros. Required when you specify
+//     RAG_KNOWLEDGE_BASE_ARN . Specify the value even if it's the default.
+//
+//   - RAG_PROMPT_TEMPLATE_ARN - The versioned ARN of the Amazon Bedrock prompt
+//     used as the retrieval-augmented generation (RAG) prompt template, in the format
+//     arn:partition:bedrock:region:account-id:prompt/prompt-id:version . The prompt
+//     ID is 10 letters or digits, and the version number (1 to 5 digits) is required.
+//     This key is optional. If you don't specify it, the default RAG prompt template
+//     is used. Requires RAG_KNOWLEDGE_BASE_ARN .
+//
+//   - RAG_KNOWLEDGE_BASE_LAST_MODIFIED_TIME - When the knowledge base's settings
+//     or synced content last changed, as an RFC 3339 timestamp in UTC that ends in Z
+//     , such as 2026-11-20T18:30:00Z . A fractional second can have 1 to 9 digits,
+//     without trailing zeros. Optional. Requires RAG_KNOWLEDGE_BASE_ARN .
+//
+//   - PROMPT_TEMPLATE_ARN - The ARN of the candidate's prompt template, from 20 to
+//     2048 characters. This is the same as PromptTemplateArn . If you specify both,
+//     they must have the same value.
+//
+// You must specify RAG_KNOWLEDGE_BASE_ARN and RAG_NUMBER_OF_RESULTS together.
+// Each key can appear only once. Dimension values can't contain whitespace,
+// control characters, format characters, or the | character.
+type LeaderboardCustomerModelConfig struct {
+
+	// The ARN of the evaluation criteria that the candidate was evaluated with.
+	// Specify the ARN of a SageMaker hub content document of type JsonDoc , optionally
+	// with its version, for example
+	// arn:aws:sagemaker:aa-example-3:111122223333:hub-content/my-hub/JsonDoc/my-criteria/1.0.0
+	// . For content in a public hub, the account is aws .
+	//
+	// This member is required.
+	EvalCriteriaArn *string
+
+	// A reference to the model that was evaluated, such as the ARN of a SageMaker
+	// model package or a model identifier.
+	//
+	// This member is required.
+	ModelRef *string
+
+	// The dataset the candidate was evaluated on: the ARN of a SageMaker hub content
+	// DataSet, or the S3 URI of the dataset. Optional.
+	DatasetArn *string
+
+	// Additional key-value pairs that define the candidate, such as the
+	// retrieval-augmented generation (RAG) Knowledge Base, RAG prompt template, and
+	// RAG number of results. Dimensions are part of the candidate's identity: two
+	// candidates that differ only in their dimensions are distinct candidates. Each
+	// key can appear at most once.
+	Dimensions []LeaderboardCandidateDimension
+
+	// The Amazon Resource Name (ARN) of the prompt template that you use with the
+	// model. Optional. Specify the ARN of a SageMaker hub content document or of an
+	// Amazon Bedrock prompt, such as a prompt version ARN.
+	PromptTemplateArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardCustomerModelConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardCustomerModelConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardCustomerModelConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DatasetArn != nil {
+		s.WriteString(schemas.LeaderboardCustomerModelConfig_DatasetArn, *v.DatasetArn)
+	}
+	if v.Dimensions != nil {
+		serializeLeaderboardCandidateDimensionList(s, schemas.LeaderboardCustomerModelConfig_Dimensions, v.Dimensions)
+	}
+	if v.EvalCriteriaArn != nil {
+		s.WriteString(schemas.LeaderboardCustomerModelConfig_EvalCriteriaArn, *v.EvalCriteriaArn)
+	}
+	if v.ModelRef != nil {
+		s.WriteString(schemas.LeaderboardCustomerModelConfig_ModelRef, *v.ModelRef)
+	}
+	if v.PromptTemplateArn != nil {
+		s.WriteString(schemas.LeaderboardCustomerModelConfig_PromptTemplateArn, *v.PromptTemplateArn)
+	}
+}
+func (v *LeaderboardCustomerModelConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardCustomerModelConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardCustomerModelConfig_DatasetArn:
+			v.DatasetArn = new(string)
+			return d.ReadString(schemas.LeaderboardCustomerModelConfig_DatasetArn, v.DatasetArn)
+		case schemas.LeaderboardCustomerModelConfig_Dimensions:
+			return deserializeLeaderboardCandidateDimensionList(d, schemas.LeaderboardCustomerModelConfig_Dimensions, &v.Dimensions)
+		case schemas.LeaderboardCustomerModelConfig_EvalCriteriaArn:
+			v.EvalCriteriaArn = new(string)
+			return d.ReadString(schemas.LeaderboardCustomerModelConfig_EvalCriteriaArn, v.EvalCriteriaArn)
+		case schemas.LeaderboardCustomerModelConfig_ModelRef:
+			v.ModelRef = new(string)
+			return d.ReadString(schemas.LeaderboardCustomerModelConfig_ModelRef, v.ModelRef)
+		case schemas.LeaderboardCustomerModelConfig_PromptTemplateArn:
+			v.PromptTemplateArn = new(string)
+			return d.ReadString(schemas.LeaderboardCustomerModelConfig_PromptTemplateArn, v.PromptTemplateArn)
+		}
+		return nil
+	})
+}
+
+// The result of evaluating a candidate against one evaluation criterion.
+type LeaderboardEvaluationResult struct {
+
+	// The name of the evaluation criterion.
+	//
+	// This member is required.
+	CriterionName *string
+
+	// The metric values for the criterion, as a map of metric name to value.
+	//
+	// This member is required.
+	Metrics map[string]float64
+
+	// When the evaluation result was produced. ListCandidates uses this value to find
+	// the candidate's most recent evaluation run.
+	//
+	// This member is required.
+	RecordedAt *time.Time
+
+	// When SageMaker added the result to the leaderboard. SageMaker sets this value.
+	// If you specify it in AddCandidate , SageMaker ignores it.
+	IngestedAt *time.Time
+
+	// The source that produced the evaluation result.
+	Producer LeaderboardCandidateProducer
+
+	// Key-value pairs that link the result to related resources. Keys can contain
+	// only Unicode letters, numbers, spaces, and the following characters: _ . : / =
+	// + - @ . Values can't contain control characters or format characters.
+	References map[string]string
+
+	// The ID that the producer's system, such as MLflow, assigns to the evaluation
+	// run that produced the result. The ID must begin with a letter or number and can
+	// contain only letters, numbers, hyphens (-), and underscores (_).
+	SourceId *string
+
+	// A URL where you can view the evaluation run that produced the result. The URL
+	// must begin with https:// .
+	SourceUrl *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardEvaluationResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardEvaluationResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardEvaluationResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CriterionName != nil {
+		s.WriteString(schemas.LeaderboardEvaluationResult_CriterionName, *v.CriterionName)
+	}
+	if v.IngestedAt != nil {
+		s.WriteTime(schemas.LeaderboardEvaluationResult_IngestedAt, *v.IngestedAt)
+	}
+	if v.Metrics != nil {
+		serializeLeaderboardMetricMap(s, schemas.LeaderboardEvaluationResult_Metrics, v.Metrics)
+	}
+	if v.Producer != "" {
+		s.WriteString(schemas.LeaderboardEvaluationResult_Producer, string(v.Producer))
+	}
+	if v.RecordedAt != nil {
+		s.WriteTime(schemas.LeaderboardEvaluationResult_RecordedAt, *v.RecordedAt)
+	}
+	if v.References != nil {
+		serializeLeaderboardReferenceMap(s, schemas.LeaderboardEvaluationResult_References, v.References)
+	}
+	if v.SourceId != nil {
+		s.WriteString(schemas.LeaderboardEvaluationResult_SourceId, *v.SourceId)
+	}
+	if v.SourceUrl != nil {
+		s.WriteString(schemas.LeaderboardEvaluationResult_SourceUrl, *v.SourceUrl)
+	}
+}
+func (v *LeaderboardEvaluationResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardEvaluationResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardEvaluationResult_CriterionName:
+			v.CriterionName = new(string)
+			return d.ReadString(schemas.LeaderboardEvaluationResult_CriterionName, v.CriterionName)
+		case schemas.LeaderboardEvaluationResult_IngestedAt:
+			v.IngestedAt = new(time.Time)
+			return d.ReadTime(schemas.LeaderboardEvaluationResult_IngestedAt, v.IngestedAt)
+		case schemas.LeaderboardEvaluationResult_Metrics:
+			return deserializeLeaderboardMetricMap(d, schemas.LeaderboardEvaluationResult_Metrics, &v.Metrics)
+		case schemas.LeaderboardEvaluationResult_Producer:
+			var ev string
+			if err := d.ReadString(schemas.LeaderboardEvaluationResult_Producer, &ev); err != nil {
+				return err
+			}
+			v.Producer = LeaderboardCandidateProducer(ev)
+			return nil
+		case schemas.LeaderboardEvaluationResult_RecordedAt:
+			v.RecordedAt = new(time.Time)
+			return d.ReadTime(schemas.LeaderboardEvaluationResult_RecordedAt, v.RecordedAt)
+		case schemas.LeaderboardEvaluationResult_References:
+			return deserializeLeaderboardReferenceMap(d, schemas.LeaderboardEvaluationResult_References, &v.References)
+		case schemas.LeaderboardEvaluationResult_SourceId:
+			v.SourceId = new(string)
+			return d.ReadString(schemas.LeaderboardEvaluationResult_SourceId, v.SourceId)
+		case schemas.LeaderboardEvaluationResult_SourceUrl:
+			v.SourceUrl = new(string)
+			return d.ReadString(schemas.LeaderboardEvaluationResult_SourceUrl, v.SourceUrl)
+		}
+		return nil
+	})
+}
+
+// The metrics that candidates are expected to report for one evaluation criterion.
+type LeaderboardRequiredMetric struct {
+
+	// The name of the evaluation criterion.
+	//
+	// This member is required.
+	CriterionName *string
+
+	// The names of the metrics for the criterion.
+	//
+	// This member is required.
+	MetricNames []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardRequiredMetric) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardRequiredMetric)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardRequiredMetric) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CriterionName != nil {
+		s.WriteString(schemas.LeaderboardRequiredMetric_CriterionName, *v.CriterionName)
+	}
+	if v.MetricNames != nil {
+		serializeLeaderboardMetricNameList(s, schemas.LeaderboardRequiredMetric_MetricNames, v.MetricNames)
+	}
+}
+func (v *LeaderboardRequiredMetric) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardRequiredMetric, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardRequiredMetric_CriterionName:
+			v.CriterionName = new(string)
+			return d.ReadString(schemas.LeaderboardRequiredMetric_CriterionName, v.CriterionName)
+		case schemas.LeaderboardRequiredMetric_MetricNames:
+			return deserializeLeaderboardMetricNameList(d, schemas.LeaderboardRequiredMetric_MetricNames, &v.MetricNames)
+		}
+		return nil
+	})
+}
+
+// The metric to sort candidates by in ListCandidates .
+type LeaderboardSortMetric struct {
+
+	// The name of the evaluation criterion that reports the metric.
+	//
+	// This member is required.
+	CriterionName *string
+
+	// The name of the metric.
+	//
+	// This member is required.
+	MetricName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardSortMetric) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardSortMetric)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardSortMetric) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CriterionName != nil {
+		s.WriteString(schemas.LeaderboardSortMetric_CriterionName, *v.CriterionName)
+	}
+	if v.MetricName != nil {
+		s.WriteString(schemas.LeaderboardSortMetric_MetricName, *v.MetricName)
+	}
+}
+func (v *LeaderboardSortMetric) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardSortMetric, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardSortMetric_CriterionName:
+			v.CriterionName = new(string)
+			return d.ReadString(schemas.LeaderboardSortMetric_CriterionName, v.CriterionName)
+		case schemas.LeaderboardSortMetric_MetricName:
+			v.MetricName = new(string)
+			return d.ReadString(schemas.LeaderboardSortMetric_MetricName, v.MetricName)
+		}
+		return nil
+	})
+}
+
+// A leaderboard in a ListLeaderboards response.
+type LeaderboardSummary struct {
+
+	// The ARN of the leaderboard.
+	Arn *string
+
+	// When the leaderboard was created.
+	CreationTime *time.Time
+
+	// When the leaderboard was last modified.
+	LastModifiedTime *time.Time
+
+	// The name of the leaderboard.
+	Name *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *LeaderboardSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LeaderboardSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LeaderboardSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.LeaderboardSummary_Arn, *v.Arn)
+	}
+	if v.CreationTime != nil {
+		s.WriteTime(schemas.LeaderboardSummary_CreationTime, *v.CreationTime)
+	}
+	if v.LastModifiedTime != nil {
+		s.WriteTime(schemas.LeaderboardSummary_LastModifiedTime, *v.LastModifiedTime)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.LeaderboardSummary_Name, *v.Name)
+	}
+}
+func (v *LeaderboardSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LeaderboardSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LeaderboardSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.LeaderboardSummary_Arn, v.Arn)
+		case schemas.LeaderboardSummary_CreationTime:
+			v.CreationTime = new(time.Time)
+			return d.ReadTime(schemas.LeaderboardSummary_CreationTime, v.CreationTime)
+		case schemas.LeaderboardSummary_LastModifiedTime:
+			v.LastModifiedTime = new(time.Time)
+			return d.ReadTime(schemas.LeaderboardSummary_LastModifiedTime, v.LastModifiedTime)
+		case schemas.LeaderboardSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.LeaderboardSummary_Name, v.Name)
+		}
+		return nil
+	})
+}
+
 // Lists a summary of the properties of a lineage group. A lineage group provides
 // a group of shareable lineage entity resources.
 type LineageGroupSummary struct {
@@ -37563,6 +38427,370 @@ func (v *ModelMetrics) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ModelMetrics_ModelQuality:
 			v.ModelQuality = &ModelQuality{}
 			return v.ModelQuality.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Summary information about a model monitor configuration.
+type ModelMonitorConfigSummary struct {
+
+	// The date and time that the model monitor configuration was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The Amazon Resource Name (ARN) of the model monitor configuration.
+	//
+	// This member is required.
+	ModelMonitorConfigArn *string
+
+	// The name of the model monitor configuration.
+	//
+	// This member is required.
+	ModelMonitorConfigName *string
+
+	// The status of the model monitor configuration.
+	//
+	// This member is required.
+	Status ModelMonitorConfigStatus
+
+	// The target that the model monitor configuration is attached to.
+	//
+	// This member is required.
+	Target *ModelMonitorTarget
+
+	noSmithyDocumentSerde
+}
+
+func (v *ModelMonitorConfigSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModelMonitorConfigSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModelMonitorConfigSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.ModelMonitorConfigSummary_CreatedAt, *v.CreatedAt)
+	}
+	if v.ModelMonitorConfigArn != nil {
+		s.WriteString(schemas.ModelMonitorConfigSummary_ModelMonitorConfigArn, *v.ModelMonitorConfigArn)
+	}
+	if v.ModelMonitorConfigName != nil {
+		s.WriteString(schemas.ModelMonitorConfigSummary_ModelMonitorConfigName, *v.ModelMonitorConfigName)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ModelMonitorConfigSummary_Status, string(v.Status))
+	}
+	if v.Target != nil {
+		s.WriteStruct(schemas.ModelMonitorConfigSummary_Target)
+		v.Target.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ModelMonitorConfigSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModelMonitorConfigSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModelMonitorConfigSummary_CreatedAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.ModelMonitorConfigSummary_CreatedAt, v.CreatedAt)
+		case schemas.ModelMonitorConfigSummary_ModelMonitorConfigArn:
+			v.ModelMonitorConfigArn = new(string)
+			return d.ReadString(schemas.ModelMonitorConfigSummary_ModelMonitorConfigArn, v.ModelMonitorConfigArn)
+		case schemas.ModelMonitorConfigSummary_ModelMonitorConfigName:
+			v.ModelMonitorConfigName = new(string)
+			return d.ReadString(schemas.ModelMonitorConfigSummary_ModelMonitorConfigName, v.ModelMonitorConfigName)
+		case schemas.ModelMonitorConfigSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.ModelMonitorConfigSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ModelMonitorConfigStatus(ev)
+			return nil
+		case schemas.ModelMonitorConfigSummary_Target:
+			v.Target = &ModelMonitorTarget{}
+			return v.Target.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Summary information about an execution of a model monitor configuration.
+type ModelMonitorExecutionSummary struct {
+
+	// The date and time that the execution was scheduled to run.
+	//
+	// This member is required.
+	ScheduledAt *time.Time
+
+	// The status of the execution.
+	//
+	// This member is required.
+	Status ModelMonitorExecutionStatus
+
+	// The date and time that the execution ended.
+	EndedAt *time.Time
+
+	// The reason that the execution produced no scored result. This field is absent
+	// when the execution produced a scored result.
+	ReasonCode ModelMonitorExecutionReasonCode
+
+	// The date and time that the execution started.
+	StartedAt *time.Time
+
+	// The number of traces that the execution sampled.
+	TracesSampled *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *ModelMonitorExecutionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModelMonitorExecutionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModelMonitorExecutionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndedAt != nil {
+		s.WriteTime(schemas.ModelMonitorExecutionSummary_EndedAt, *v.EndedAt)
+	}
+	if v.ReasonCode != "" {
+		s.WriteString(schemas.ModelMonitorExecutionSummary_ReasonCode, string(v.ReasonCode))
+	}
+	if v.ScheduledAt != nil {
+		s.WriteTime(schemas.ModelMonitorExecutionSummary_ScheduledAt, *v.ScheduledAt)
+	}
+	if v.StartedAt != nil {
+		s.WriteTime(schemas.ModelMonitorExecutionSummary_StartedAt, *v.StartedAt)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.ModelMonitorExecutionSummary_Status, string(v.Status))
+	}
+	if v.TracesSampled != nil {
+		s.WriteInt64(schemas.ModelMonitorExecutionSummary_TracesSampled, *v.TracesSampled)
+	}
+}
+func (v *ModelMonitorExecutionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModelMonitorExecutionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModelMonitorExecutionSummary_EndedAt:
+			v.EndedAt = new(time.Time)
+			return d.ReadTime(schemas.ModelMonitorExecutionSummary_EndedAt, v.EndedAt)
+		case schemas.ModelMonitorExecutionSummary_ReasonCode:
+			var ev string
+			if err := d.ReadString(schemas.ModelMonitorExecutionSummary_ReasonCode, &ev); err != nil {
+				return err
+			}
+			v.ReasonCode = ModelMonitorExecutionReasonCode(ev)
+			return nil
+		case schemas.ModelMonitorExecutionSummary_ScheduledAt:
+			v.ScheduledAt = new(time.Time)
+			return d.ReadTime(schemas.ModelMonitorExecutionSummary_ScheduledAt, v.ScheduledAt)
+		case schemas.ModelMonitorExecutionSummary_StartedAt:
+			v.StartedAt = new(time.Time)
+			return d.ReadTime(schemas.ModelMonitorExecutionSummary_StartedAt, v.StartedAt)
+		case schemas.ModelMonitorExecutionSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.ModelMonitorExecutionSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = ModelMonitorExecutionStatus(ev)
+			return nil
+		case schemas.ModelMonitorExecutionSummary_TracesSampled:
+			v.TracesSampled = new(int64)
+			return d.ReadInt64(schemas.ModelMonitorExecutionSummary_TracesSampled, v.TracesSampled)
+		}
+		return nil
+	})
+}
+
+// The settings that determine how many traces a model monitor configuration
+// samples.
+type ModelMonitorSampling struct {
+
+	// The percentage of traces to sample. Valid values are from 0.01 to 100.
+	//
+	// This member is required.
+	SamplingPercentage *float64
+
+	// The maximum number of records to sample. Valid values are from 1 to 5000.
+	MaxRecords *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ModelMonitorSampling) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModelMonitorSampling)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModelMonitorSampling) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxRecords != nil {
+		s.WriteInt32(schemas.ModelMonitorSampling_MaxRecords, *v.MaxRecords)
+	}
+	if v.SamplingPercentage != nil {
+		s.WriteFloat64(schemas.ModelMonitorSampling_SamplingPercentage, *v.SamplingPercentage)
+	}
+}
+func (v *ModelMonitorSampling) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModelMonitorSampling, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModelMonitorSampling_MaxRecords:
+			v.MaxRecords = new(int32)
+			return d.ReadInt32(schemas.ModelMonitorSampling_MaxRecords, v.MaxRecords)
+		case schemas.ModelMonitorSampling_SamplingPercentage:
+			v.SamplingPercentage = new(float64)
+			return d.ReadFloat64(schemas.ModelMonitorSampling_SamplingPercentage, v.SamplingPercentage)
+		}
+		return nil
+	})
+}
+
+// The schedule on which a model monitor configuration runs.
+type ModelMonitorScheduleConfig struct {
+
+	// The schedule expression for the model monitor configuration.
+	//
+	// This member is required.
+	ScheduleExpression *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ModelMonitorScheduleConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModelMonitorScheduleConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModelMonitorScheduleConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ScheduleExpression != nil {
+		s.WriteString(schemas.ModelMonitorScheduleConfig_ScheduleExpression, *v.ScheduleExpression)
+	}
+}
+func (v *ModelMonitorScheduleConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModelMonitorScheduleConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModelMonitorScheduleConfig_ScheduleExpression:
+			v.ScheduleExpression = new(string)
+			return d.ReadString(schemas.ModelMonitorScheduleConfig_ScheduleExpression, v.ScheduleExpression)
+		}
+		return nil
+	})
+}
+
+// The invocation counts for one scorer in an execution.
+type ModelMonitorScorerStat struct {
+
+	// The Amazon Resource Name (ARN) of the evaluator.
+	EvaluatorArn *string
+
+	// The kind of failure, if the scorer's invocations failed.
+	FailureKind *string
+
+	// The number of scorer invocations that failed.
+	ScorerInvocationsFailed *int64
+
+	// The number of scorer invocations that ran.
+	ScorerInvocationsRun *int64
+
+	// The number of scorer invocations that succeeded.
+	ScorerInvocationsSucceeded *int64
+
+	noSmithyDocumentSerde
+}
+
+func (v *ModelMonitorScorerStat) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModelMonitorScorerStat)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModelMonitorScorerStat) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EvaluatorArn != nil {
+		s.WriteString(schemas.ModelMonitorScorerStat_EvaluatorArn, *v.EvaluatorArn)
+	}
+	if v.FailureKind != nil {
+		s.WriteString(schemas.ModelMonitorScorerStat_FailureKind, *v.FailureKind)
+	}
+	if v.ScorerInvocationsFailed != nil {
+		s.WriteInt64(schemas.ModelMonitorScorerStat_ScorerInvocationsFailed, *v.ScorerInvocationsFailed)
+	}
+	if v.ScorerInvocationsRun != nil {
+		s.WriteInt64(schemas.ModelMonitorScorerStat_ScorerInvocationsRun, *v.ScorerInvocationsRun)
+	}
+	if v.ScorerInvocationsSucceeded != nil {
+		s.WriteInt64(schemas.ModelMonitorScorerStat_ScorerInvocationsSucceeded, *v.ScorerInvocationsSucceeded)
+	}
+}
+func (v *ModelMonitorScorerStat) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModelMonitorScorerStat, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModelMonitorScorerStat_EvaluatorArn:
+			v.EvaluatorArn = new(string)
+			return d.ReadString(schemas.ModelMonitorScorerStat_EvaluatorArn, v.EvaluatorArn)
+		case schemas.ModelMonitorScorerStat_FailureKind:
+			v.FailureKind = new(string)
+			return d.ReadString(schemas.ModelMonitorScorerStat_FailureKind, v.FailureKind)
+		case schemas.ModelMonitorScorerStat_ScorerInvocationsFailed:
+			v.ScorerInvocationsFailed = new(int64)
+			return d.ReadInt64(schemas.ModelMonitorScorerStat_ScorerInvocationsFailed, v.ScorerInvocationsFailed)
+		case schemas.ModelMonitorScorerStat_ScorerInvocationsRun:
+			v.ScorerInvocationsRun = new(int64)
+			return d.ReadInt64(schemas.ModelMonitorScorerStat_ScorerInvocationsRun, v.ScorerInvocationsRun)
+		case schemas.ModelMonitorScorerStat_ScorerInvocationsSucceeded:
+			v.ScorerInvocationsSucceeded = new(int64)
+			return d.ReadInt64(schemas.ModelMonitorScorerStat_ScorerInvocationsSucceeded, v.ScorerInvocationsSucceeded)
+		}
+		return nil
+	})
+}
+
+// A monitored target: one SageMaker AI endpoint or Amazon Bedrock model.
+type ModelMonitorTarget struct {
+
+	// The name of the target: the endpoint name or the Amazon Bedrock model ID,
+	// depending on TargetType .
+	//
+	// This member is required.
+	TargetName *string
+
+	// The type of the target.
+	//
+	// This member is required.
+	TargetType ModelMonitorTargetType
+
+	noSmithyDocumentSerde
+}
+
+func (v *ModelMonitorTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ModelMonitorTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ModelMonitorTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.TargetName != nil {
+		s.WriteString(schemas.ModelMonitorTarget_TargetName, *v.TargetName)
+	}
+	if v.TargetType != "" {
+		s.WriteString(schemas.ModelMonitorTarget_TargetType, string(v.TargetType))
+	}
+}
+func (v *ModelMonitorTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ModelMonitorTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ModelMonitorTarget_TargetName:
+			v.TargetName = new(string)
+			return d.ReadString(schemas.ModelMonitorTarget_TargetName, v.TargetName)
+		case schemas.ModelMonitorTarget_TargetType:
+			var ev string
+			if err := d.ReadString(schemas.ModelMonitorTarget_TargetType, &ev); err != nil {
+				return err
+			}
+			v.TargetType = ModelMonitorTargetType(ev)
+			return nil
 		}
 		return nil
 	})
@@ -41071,6 +42299,51 @@ func (v *MonitoringScheduleSummary) Deserialize(d smithy.ShapeDeserializer) erro
 		}
 		return nil
 	})
+}
+
+// The source that a model monitor configuration monitors. Specify exactly one
+// member.
+//
+// The following types satisfy this interface:
+//
+//	MonitoringSourceMemberBedrockModel
+//	MonitoringSourceMemberSageMakerEndpoint
+type MonitoringSource interface {
+	isMonitoringSource()
+}
+
+// An Amazon Bedrock model to monitor.
+type MonitoringSourceMemberBedrockModel struct {
+	Value BedrockModelSource
+
+	noSmithyDocumentSerde
+}
+
+func (*MonitoringSourceMemberBedrockModel) isMonitoringSource() {}
+func (v *MonitoringSourceMemberBedrockModel) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MonitoringSource_BedrockModel)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MonitoringSourceMemberBedrockModel) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A SageMaker AI endpoint to monitor.
+type MonitoringSourceMemberSageMakerEndpoint struct {
+	Value SageMakerEndpointSource
+
+	noSmithyDocumentSerde
+}
+
+func (*MonitoringSourceMemberSageMakerEndpoint) isMonitoringSource() {}
+func (v *MonitoringSourceMemberSageMakerEndpoint) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MonitoringSource_SageMakerEndpoint)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *MonitoringSourceMemberSageMakerEndpoint) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // The statistics resource for a monitoring job.
@@ -48292,6 +49565,9 @@ type Project struct {
 	// The Amazon Resource Name (ARN) of the project.
 	ProjectArn *string
 
+	// The configuration of a STANDARD project. Returned only for STANDARD projects.
+	ProjectConfigDetails *ProjectConfigDetails
+
 	// The description of the project.
 	ProjectDescription *string
 
@@ -48303,6 +49579,10 @@ type Project struct {
 
 	// The status of the project.
 	ProjectStatus ProjectStatus
+
+	// The type of the project. If this value is not returned, the project is a CLASSIC
+	// project.
+	ProjectType ProjectType
 
 	// Details of a provisioned service catalog product. For information about service
 	// catalog, see [What is Amazon Web Services Service Catalog].
@@ -48355,6 +49635,11 @@ func (v *Project) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ProjectArn != nil {
 		s.WriteString(schemas.Project_ProjectArn, *v.ProjectArn)
 	}
+	if v.ProjectConfigDetails != nil {
+		s.WriteStruct(schemas.Project_ProjectConfigDetails)
+		v.ProjectConfigDetails.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.ProjectDescription != nil {
 		s.WriteString(schemas.Project_ProjectDescription, *v.ProjectDescription)
 	}
@@ -48366,6 +49651,9 @@ func (v *Project) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ProjectStatus != "" {
 		s.WriteString(schemas.Project_ProjectStatus, string(v.ProjectStatus))
+	}
+	if v.ProjectType != "" {
+		s.WriteString(schemas.Project_ProjectType, string(v.ProjectType))
 	}
 	if v.ServiceCatalogProvisionedProductDetails != nil {
 		s.WriteStruct(schemas.Project_ServiceCatalogProvisionedProductDetails)
@@ -48402,6 +49690,9 @@ func (v *Project) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Project_ProjectArn:
 			v.ProjectArn = new(string)
 			return d.ReadString(schemas.Project_ProjectArn, v.ProjectArn)
+		case schemas.Project_ProjectConfigDetails:
+			v.ProjectConfigDetails = &ProjectConfigDetails{}
+			return v.ProjectConfigDetails.Deserialize(d)
 		case schemas.Project_ProjectDescription:
 			v.ProjectDescription = new(string)
 			return d.ReadString(schemas.Project_ProjectDescription, v.ProjectDescription)
@@ -48418,6 +49709,13 @@ func (v *Project) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.ProjectStatus = ProjectStatus(ev)
 			return nil
+		case schemas.Project_ProjectType:
+			var ev string
+			if err := d.ReadString(schemas.Project_ProjectType, &ev); err != nil {
+				return err
+			}
+			v.ProjectType = ProjectType(ev)
+			return nil
 		case schemas.Project_ServiceCatalogProvisionedProductDetails:
 			v.ServiceCatalogProvisionedProductDetails = &ServiceCatalogProvisionedProductDetails{}
 			return v.ServiceCatalogProvisionedProductDetails.Deserialize(d)
@@ -48428,6 +49726,114 @@ func (v *Project) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeTagList(d, schemas.Project_Tags, &v.Tags)
 		case schemas.Project_TemplateProviderDetails:
 			return deserializeTemplateProviderDetailList(d, schemas.Project_TemplateProviderDetails, &v.TemplateProviderDetails)
+		}
+		return nil
+	})
+}
+
+// The configuration for a STANDARD project.
+//
+// STANDARD projects are available only in the US East (N. Virginia) and US West
+// (Oregon) Regions.
+type ProjectConfig struct {
+
+	// The Amazon Resource Name (ARN) of an existing leaderboard to use for the
+	// project. If you don't specify a leaderboard, SageMaker creates one.
+	LeaderboardArn *string
+
+	// The source code repository for the project. If you don't specify a repository,
+	// SageMaker creates an Amazon Web Services CodeCommit repository named sagemaker-
+	// followed by the project ID.
+	RepositoryConfig *RepositoryConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProjectConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProjectConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProjectConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LeaderboardArn != nil {
+		s.WriteString(schemas.ProjectConfig_LeaderboardArn, *v.LeaderboardArn)
+	}
+	if v.RepositoryConfig != nil {
+		s.WriteStruct(schemas.ProjectConfig_RepositoryConfig)
+		v.RepositoryConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *ProjectConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProjectConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProjectConfig_LeaderboardArn:
+			v.LeaderboardArn = new(string)
+			return d.ReadString(schemas.ProjectConfig_LeaderboardArn, v.LeaderboardArn)
+		case schemas.ProjectConfig_RepositoryConfig:
+			v.RepositoryConfig = &RepositoryConfig{}
+			return v.RepositoryConfig.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// The configuration of a STANDARD project.
+type ProjectConfigDetails struct {
+
+	// The Amazon Resource Name (ARN) of the project's leaderboard.
+	LeaderboardArn *string
+
+	// The source code repository for the project.
+	RepositoryConfig *RepositoryConfig
+
+	// The HTTPS clone URL of the project's source code repository.
+	RepositoryUrl *string
+
+	// Why creating the project failed. Set only when creation fails.
+	StatusMessage *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ProjectConfigDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ProjectConfigDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ProjectConfigDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.LeaderboardArn != nil {
+		s.WriteString(schemas.ProjectConfigDetails_LeaderboardArn, *v.LeaderboardArn)
+	}
+	if v.RepositoryConfig != nil {
+		s.WriteStruct(schemas.ProjectConfigDetails_RepositoryConfig)
+		v.RepositoryConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RepositoryUrl != nil {
+		s.WriteString(schemas.ProjectConfigDetails_RepositoryUrl, *v.RepositoryUrl)
+	}
+	if v.StatusMessage != nil {
+		s.WriteString(schemas.ProjectConfigDetails_StatusMessage, *v.StatusMessage)
+	}
+}
+func (v *ProjectConfigDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ProjectConfigDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ProjectConfigDetails_LeaderboardArn:
+			v.LeaderboardArn = new(string)
+			return d.ReadString(schemas.ProjectConfigDetails_LeaderboardArn, v.LeaderboardArn)
+		case schemas.ProjectConfigDetails_RepositoryConfig:
+			v.RepositoryConfig = &RepositoryConfig{}
+			return v.RepositoryConfig.Deserialize(d)
+		case schemas.ProjectConfigDetails_RepositoryUrl:
+			v.RepositoryUrl = new(string)
+			return d.ReadString(schemas.ProjectConfigDetails_RepositoryUrl, v.RepositoryUrl)
+		case schemas.ProjectConfigDetails_StatusMessage:
+			v.StatusMessage = new(string)
+			return d.ReadString(schemas.ProjectConfigDetails_StatusMessage, v.StatusMessage)
 		}
 		return nil
 	})
@@ -48464,6 +49870,9 @@ type ProjectSummary struct {
 	// The description of the project.
 	ProjectDescription *string
 
+	// The type of the project.
+	ProjectType ProjectType
+
 	noSmithyDocumentSerde
 }
 
@@ -48492,6 +49901,9 @@ func (v *ProjectSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ProjectStatus != "" {
 		s.WriteString(schemas.ProjectSummary_ProjectStatus, string(v.ProjectStatus))
 	}
+	if v.ProjectType != "" {
+		s.WriteString(schemas.ProjectSummary_ProjectType, string(v.ProjectType))
+	}
 }
 func (v *ProjectSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ProjectSummary, func(s *smithy.Schema) error {
@@ -48517,6 +49929,13 @@ func (v *ProjectSummary) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.ProjectStatus = ProjectStatus(ev)
+			return nil
+		case schemas.ProjectSummary_ProjectType:
+			var ev string
+			if err := d.ReadString(schemas.ProjectSummary_ProjectType, &ev); err != nil {
+				return err
+			}
+			v.ProjectType = ProjectType(ev)
 			return nil
 		}
 		return nil
@@ -50306,6 +51725,40 @@ func (v *RepositoryAuthConfig) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.RepositoryAuthConfig_RepositoryCredentialsProviderArn:
 			v.RepositoryCredentialsProviderArn = new(string)
 			return d.ReadString(schemas.RepositoryAuthConfig_RepositoryCredentialsProviderArn, v.RepositoryCredentialsProviderArn)
+		}
+		return nil
+	})
+}
+
+// The source code repository configuration for a project. Specify exactly one
+// repository type.
+type RepositoryConfig struct {
+
+	// An existing Amazon Web Services CodeCommit repository to use for the project.
+	CodeCommitConfig *CodeCommitConfig
+
+	noSmithyDocumentSerde
+}
+
+func (v *RepositoryConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RepositoryConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RepositoryConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CodeCommitConfig != nil {
+		s.WriteStruct(schemas.RepositoryConfig_CodeCommitConfig)
+		v.CodeCommitConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RepositoryConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RepositoryConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RepositoryConfig_CodeCommitConfig:
+			v.CodeCommitConfig = &CodeCommitConfig{}
+			return v.CodeCommitConfig.Deserialize(d)
 		}
 		return nil
 	})
@@ -52555,6 +54008,48 @@ func (v *S3StorageConfig) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.S3StorageConfig_S3Uri:
 			v.S3Uri = new(string)
 			return d.ReadString(schemas.S3StorageConfig_S3Uri, v.S3Uri)
+		}
+		return nil
+	})
+}
+
+// A SageMaker AI endpoint that a model monitor configuration monitors.
+type SageMakerEndpointSource struct {
+
+	// The name of the endpoint.
+	//
+	// This member is required.
+	EndpointName *string
+
+	// The name of the production variant on the endpoint.
+	VariantName *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SageMakerEndpointSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SageMakerEndpointSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SageMakerEndpointSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndpointName != nil {
+		s.WriteString(schemas.SageMakerEndpointSource_EndpointName, *v.EndpointName)
+	}
+	if v.VariantName != nil {
+		s.WriteString(schemas.SageMakerEndpointSource_VariantName, *v.VariantName)
+	}
+}
+func (v *SageMakerEndpointSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SageMakerEndpointSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SageMakerEndpointSource_EndpointName:
+			v.EndpointName = new(string)
+			return d.ReadString(schemas.SageMakerEndpointSource_EndpointName, v.EndpointName)
+		case schemas.SageMakerEndpointSource_VariantName:
+			v.VariantName = new(string)
+			return d.ReadString(schemas.SageMakerEndpointSource_VariantName, v.VariantName)
 		}
 		return nil
 	})
@@ -56591,6 +58086,91 @@ func (v *TotalHits) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.TotalHits_Value:
 			v.Value = new(int64)
 			return d.ReadInt64(schemas.TotalHits_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// The Amazon CloudWatch tracing configuration of a SageMaker endpoint. Traces
+// include the request and response payloads, and SageMaker sends them to the
+// Amazon CloudWatch Logs log group /aws/sagemaker/Endpoints/<endpoint-name>/traces
+// .
+//
+// You can't enable tracing together with data capture ( EnableCapture set to True
+// in DataCaptureConfig ), with serverless variants, or with multi-model endpoints.
+type TracingConfig struct {
+
+	// Specifies whether tracing is enabled. Set to true to send traces to the log
+	// group. If you don't specify TracingConfig , tracing is disabled.
+	//
+	// This member is required.
+	EnableTracing *bool
+
+	// The percentage of inference requests to trace. Valid values: 0 to 100 . With 0 ,
+	// SageMaker traces no requests.
+	//
+	// This member is required.
+	InitialSamplingPercentage *int32
+
+	// The ID or ARN of the Key Management Service key that SageMaker uses to encrypt
+	// the payloads that it delivers to LargePayloadDeliveryS3Uri . If you specify a
+	// key, you also need to specify LargePayloadDeliveryS3Uri .
+	//
+	// The KmsKeyId can be any of the following formats, in the endpoint's Region:
+	//
+	//   - Key ID – the unique identifier of the key
+	//
+	//   - Key ARN – the Amazon Resource Name (ARN) of the key
+	//
+	//   - Alias name – an alias for the key, starting with alias/
+	//
+	//   - Alias ARN – the ARN of the alias
+	KmsKeyId *string
+
+	// The Amazon S3 URI that SageMaker delivers large request and response payloads
+	// of traced requests to. SageMaker truncates payloads larger than 512 KiB in the
+	// trace and delivers the full payload to the specified S3 URI. If you don't
+	// specify one, only the truncated payload is available.
+	LargePayloadDeliveryS3Uri *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *TracingConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.TracingConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *TracingConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnableTracing != nil {
+		s.WriteBool(schemas.TracingConfig_EnableTracing, *v.EnableTracing)
+	}
+	if v.InitialSamplingPercentage != nil {
+		s.WriteInt32(schemas.TracingConfig_InitialSamplingPercentage, *v.InitialSamplingPercentage)
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.TracingConfig_KmsKeyId, *v.KmsKeyId)
+	}
+	if v.LargePayloadDeliveryS3Uri != nil {
+		s.WriteString(schemas.TracingConfig_LargePayloadDeliveryS3Uri, *v.LargePayloadDeliveryS3Uri)
+	}
+}
+func (v *TracingConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.TracingConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.TracingConfig_EnableTracing:
+			v.EnableTracing = new(bool)
+			return d.ReadBool(schemas.TracingConfig_EnableTracing, v.EnableTracing)
+		case schemas.TracingConfig_InitialSamplingPercentage:
+			v.InitialSamplingPercentage = new(int32)
+			return d.ReadInt32(schemas.TracingConfig_InitialSamplingPercentage, v.InitialSamplingPercentage)
+		case schemas.TracingConfig_KmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.TracingConfig_KmsKeyId, v.KmsKeyId)
+		case schemas.TracingConfig_LargePayloadDeliveryS3Uri:
+			v.LargePayloadDeliveryS3Uri = new(string)
+			return d.ReadString(schemas.TracingConfig_LargePayloadDeliveryS3Uri, v.LargePayloadDeliveryS3Uri)
 		}
 		return nil
 	})
@@ -62379,6 +63959,11 @@ type Vertex struct {
 	// The type of resource of the lineage entity.
 	LineageType LineageType
 
+	// The source of the lineage entity. QueryLineage returns this only when you set
+	// IncludeSource to True . QueryLineage doesn't return the source for a deleted
+	// entity or for an entity in another account.
+	Source *VertexSource
+
 	// The type of the lineage entity resource. For example: DataSet , Model , Endpoint
 	// , etc...
 	Type *string
@@ -62399,6 +63984,11 @@ func (v *Vertex) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.LineageType != "" {
 		s.WriteString(schemas.Vertex_LineageType, string(v.LineageType))
 	}
+	if v.Source != nil {
+		s.WriteStruct(schemas.Vertex_Source)
+		v.Source.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Type != nil {
 		s.WriteString(schemas.Vertex_Type, *v.Type)
 	}
@@ -62416,9 +64006,44 @@ func (v *Vertex) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.LineageType = LineageType(ev)
 			return nil
+		case schemas.Vertex_Source:
+			v.Source = &VertexSource{}
+			return v.Source.Deserialize(d)
 		case schemas.Vertex_Type:
 			v.Type = new(string)
 			return d.ReadString(schemas.Vertex_Type, v.Type)
+		}
+		return nil
+	})
+}
+
+// Information about the source of a lineage entity, such as its URI.
+type VertexSource struct {
+
+	// The URI of the source of the lineage entity. For a trial component, this is the
+	// ARN of the job that created it.
+	SourceUri *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *VertexSource) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.VertexSource)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *VertexSource) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.SourceUri != nil {
+		s.WriteString(schemas.VertexSource_SourceUri, *v.SourceUri)
+	}
+}
+func (v *VertexSource) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.VertexSource, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.VertexSource_SourceUri:
+			v.SourceUri = new(string)
+			return d.ReadString(schemas.VertexSource_SourceUri, v.SourceUri)
 		}
 		return nil
 	})
@@ -63136,8 +64761,10 @@ func (*UnknownUnionMember) isClusterInstanceStorageConfig()           {}
 func (*UnknownUnionMember) isCollectionConfig()                       {}
 func (*UnknownUnionMember) isCustomFileSystem()                       {}
 func (*UnknownUnionMember) isCustomFileSystemConfig()                 {}
+func (*UnknownUnionMember) isEvaluationConfig()                       {}
 func (*UnknownUnionMember) isEventMetadata()                          {}
 func (*UnknownUnionMember) isMetricSpecification()                    {}
+func (*UnknownUnionMember) isMonitoringSource()                       {}
 func (*UnknownUnionMember) isOptimizationConfig()                     {}
 func (*UnknownUnionMember) isScalingPolicy()                          {}
 func (*UnknownUnionMember) isTrialComponentParameterValue()           {}

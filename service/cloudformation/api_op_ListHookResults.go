@@ -25,6 +25,14 @@ import (
 //   - TargetId and TargetType : Returns summaries for a specific Hook invocation
 //     target.
 //
+//   - HookCategory only: Returns summaries for the specified category.
+//
+//   - HookCategory , TargetId , and TargetType set to CHANGE_SET : Returns
+//     summaries for the specified category and change set.
+//
+// A response can contain no results and a NextToken . Continue calling with
+// NextToken until no token is returned.
+//
 // [View invocation summaries for CloudFormation Hooks]: https://docs.aws.amazon.com/cloudformation-cli/latest/hooks-userguide/hooks-view-invocations.html
 func (c *Client) ListHookResults(ctx context.Context, params *ListHookResultsInput, optFns ...func(*Options)) (*ListHookResultsOutput, error) {
 	if params == nil {
@@ -42,6 +50,19 @@ func (c *Client) ListHookResults(ctx context.Context, params *ListHookResultsInp
 }
 
 type ListHookResultsInput struct {
+
+	// Filters results by Hook category. Can be used alone or with a CHANGE_SET
+	// target. Can't be used with TypeArn or Status . Valid values are:
+	//
+	// MANAGED
+	//
+	// Results from Hooks managed by Amazon Web Services.
+	//
+	// CUSTOM
+	//
+	// Results from all other Hooks, including Amazon Web Services published Hooks
+	// that you activate.
+	HookCategory types.HookCategory
 
 	// The token for the next set of items to return. (You received this token from a
 	// previous call.)
@@ -91,6 +112,9 @@ func (v *ListHookResultsInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ListHookResultsInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HookCategory != "" {
+		s.WriteString(schemas.ListHookResultsInput_HookCategory, string(v.HookCategory))
+	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListHookResultsInput_NextToken, *v.NextToken)
 	}

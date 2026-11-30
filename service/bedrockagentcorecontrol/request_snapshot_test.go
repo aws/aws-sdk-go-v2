@@ -600,6 +600,14 @@ func TestCheckRequestSnapshot_CreateAgentRuntime(t *testing.T) {
 				},
 			},
 		},
+		CpuConfigurations: []types.CpuConfiguration{
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+		},
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
@@ -6714,6 +6722,14 @@ func TestCheckRequestSnapshot_UpdateAgentRuntime(t *testing.T) {
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		CpuConfigurations: []types.CpuConfiguration{
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -9520,6 +9536,14 @@ func TestUpdateRequestSnapshot_CreateAgentRuntime(t *testing.T) {
 				Value: types.LinuxOperatingSystemConfiguration{
 					PrivilegeMode: types.PrivilegeMode("STANDARD"),
 				},
+			},
+		},
+		CpuConfigurations: []types.CpuConfiguration{
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
 			},
 		},
 		Tags: map[string]string{
@@ -15636,6 +15660,14 @@ func TestUpdateRequestSnapshot_UpdateAgentRuntime(t *testing.T) {
 			},
 		},
 		ClientToken: ptr.String("__ClientToken__"),
+		CpuConfigurations: []types.CpuConfiguration{
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""

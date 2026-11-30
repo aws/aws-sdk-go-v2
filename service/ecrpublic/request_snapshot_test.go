@@ -205,10 +205,42 @@ func serdeDecodeJSON(b []byte) (any, bool) {
 	}
 	return v, true
 }
+func TestCheckRequestSnapshot_AssociateRepositories(t *testing.T) {
+	input := &AssociateRepositoriesInput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AssociateRepositories(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociateRepositories"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_BatchCheckLayerAvailability(t *testing.T) {
 	input := &BatchCheckLayerAvailabilityInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		LayerDigests: []string{
 			"__Member__",
 			"__Member__",
@@ -241,6 +273,7 @@ func TestCheckRequestSnapshot_BatchDeleteImage(t *testing.T) {
 	input := &BatchDeleteImageInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		ImageIds: []types.ImageIdentifier{
 			{
 				ImageDigest: ptr.String("__ImageDigest__"),
@@ -279,6 +312,7 @@ func TestCheckRequestSnapshot_CompleteLayerUpload(t *testing.T) {
 	input := &CompleteLayerUploadInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		UploadId:       ptr.String("__UploadId__"),
 		LayerDigests: []string{
 			"__Member__",
@@ -308,6 +342,65 @@ func TestCheckRequestSnapshot_CompleteLayerUpload(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreatePremiumRepository(t *testing.T) {
+	input := &CreatePremiumRepositoryInput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		CatalogData: &types.RepositoryCatalogDataInput{
+			Description: ptr.String("__Description__"),
+			Architectures: []string{
+				"__Member__",
+				"__Member__",
+			},
+			OperatingSystems: []string{
+				"__Member__",
+				"__Member__",
+			},
+			LogoImageBlob: []byte("blob"),
+			AboutText:     ptr.String("__AboutText__"),
+			UsageText:     ptr.String("__UsageText__"),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+		},
+		MarketplaceProducts: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreatePremiumRepository(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreatePremiumRepository"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateRepository(t *testing.T) {
 	input := &CreateRepositoryInput{
 		RepositoryName: ptr.String("__RepositoryName__"),
@@ -324,6 +417,10 @@ func TestCheckRequestSnapshot_CreateRepository(t *testing.T) {
 			LogoImageBlob: []byte("blob"),
 			AboutText:     ptr.String("__AboutText__"),
 			UsageText:     ptr.String("__UsageText__"),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
 		},
 		Tags: []types.Tag{
 			{
@@ -355,6 +452,62 @@ func TestCheckRequestSnapshot_CreateRepository(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateRepository"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeletePremiumRepository(t *testing.T) {
+	input := &DeletePremiumRepositoryInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeletePremiumRepository(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeletePremiumRepository"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeletePremiumRepositoryPolicy(t *testing.T) {
+	input := &DeletePremiumRepositoryPolicyInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeletePremiumRepositoryPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeletePremiumRepositoryPolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -416,10 +569,109 @@ func TestCheckRequestSnapshot_DeleteRepositoryPolicy(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DescribeEntitledImages(t *testing.T) {
+	input := &DescribeEntitledImagesInput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RegistryAlias:  ptr.String("__RegistryAlias__"),
+		ImageIds: []types.ImageIdentifier{
+			{
+				ImageDigest: ptr.String("__ImageDigest__"),
+				ImageTag:    ptr.String("__ImageTag__"),
+			},
+			{
+				ImageDigest: ptr.String("__ImageDigest__"),
+				ImageTag:    ptr.String("__ImageTag__"),
+			},
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeEntitledImages(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeEntitledImages"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeEntitledImageTags(t *testing.T) {
+	input := &DescribeEntitledImageTagsInput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RegistryAlias:  ptr.String("__RegistryAlias__"),
+		NextToken:      ptr.String("__NextToken__"),
+		MaxResults:     ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeEntitledImageTags(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeEntitledImageTags"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribeEntitledRepositories(t *testing.T) {
+	input := &DescribeEntitledRepositoriesInput{
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeEntitledRepositories(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeEntitledRepositories"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DescribeImages(t *testing.T) {
 	input := &DescribeImagesInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		ImageIds: []types.ImageIdentifier{
 			{
 				ImageDigest: ptr.String("__ImageDigest__"),
@@ -456,10 +708,46 @@ func TestCheckRequestSnapshot_DescribeImages(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DescribeImageScanFindings(t *testing.T) {
+	input := &DescribeImageScanFindingsInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
+		ImageId: &types.ImageIdentifier{
+			ImageDigest: ptr.String("__ImageDigest__"),
+			ImageTag:    ptr.String("__ImageTag__"),
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeImageScanFindings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeImageScanFindings"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DescribeImageTags(t *testing.T) {
 	input := &DescribeImageTagsInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		NextToken:      ptr.String("__NextToken__"),
 		MaxResults:     ptr.Int32(1),
 	}
@@ -482,6 +770,39 @@ func TestCheckRequestSnapshot_DescribeImageTags(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeImageTags"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DescribePremiumRepositories(t *testing.T) {
+	input := &DescribePremiumRepositoriesInput{
+		RegistryId: ptr.String("__RegistryId__"),
+		RepositoryNames: []string{
+			"__Member__",
+			"__Member__",
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribePremiumRepositories(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribePremiumRepositories"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -547,6 +868,37 @@ func TestCheckRequestSnapshot_DescribeRepositories(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DisassociateRepositories(t *testing.T) {
+	input := &DisassociateRepositoriesInput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisassociateRepositories(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisassociateRepositories"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetAuthorizationToken(t *testing.T) {
 	input := &GetAuthorizationTokenInput{}
 	body := &bytes.Buffer{}
@@ -568,6 +920,89 @@ func TestCheckRequestSnapshot_GetAuthorizationToken(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetAuthorizationToken"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetDownloadUrlForPublisherReport(t *testing.T) {
+	input := &GetDownloadUrlForPublisherReportInput{
+		ReportId: ptr.String("__ReportId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetDownloadUrlForPublisherReport(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetDownloadUrlForPublisherReport"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetPremiumRepositoryCatalogData(t *testing.T) {
+	input := &GetPremiumRepositoryCatalogDataInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPremiumRepositoryCatalogData(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPremiumRepositoryCatalogData"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetPremiumRepositoryPolicy(t *testing.T) {
+	input := &GetPremiumRepositoryPolicyInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPremiumRepositoryPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPremiumRepositoryPolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -657,6 +1092,7 @@ func TestCheckRequestSnapshot_InitiateLayerUpload(t *testing.T) {
 	input := &InitiateLayerUploadInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -677,6 +1113,36 @@ func TestCheckRequestSnapshot_InitiateLayerUpload(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "InitiateLayerUpload"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListPublisherReports(t *testing.T) {
+	input := &ListPublisherReportsInput{
+		ReportType:  types.PublisherReportType("SUMMARY"),
+		Granularity: types.PublisherReportGranularity("WEEKLY"),
+		MaxResults:  ptr.Int32(1),
+		NextToken:   ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPublisherReports(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPublisherReports"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -712,6 +1178,7 @@ func TestCheckRequestSnapshot_PutImage(t *testing.T) {
 	input := &PutImageInput{
 		RegistryId:             ptr.String("__RegistryId__"),
 		RepositoryName:         ptr.String("__RepositoryName__"),
+		RepositoryType:         types.RepositoryType("FREE"),
 		ImageManifest:          ptr.String("__ImageManifest__"),
 		ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
 		ImageTag:               ptr.String("__ImageTag__"),
@@ -740,9 +1207,89 @@ func TestCheckRequestSnapshot_PutImage(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_PutPremiumRepositoryCatalogData(t *testing.T) {
+	input := &PutPremiumRepositoryCatalogDataInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		CatalogData: &types.RepositoryCatalogDataInput{
+			Description: ptr.String("__Description__"),
+			Architectures: []string{
+				"__Member__",
+				"__Member__",
+			},
+			OperatingSystems: []string{
+				"__Member__",
+				"__Member__",
+			},
+			LogoImageBlob: []byte("blob"),
+			AboutText:     ptr.String("__AboutText__"),
+			UsageText:     ptr.String("__UsageText__"),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutPremiumRepositoryCatalogData(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutPremiumRepositoryCatalogData"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_PutPremiumRepositoryProducts(t *testing.T) {
+	input := &PutPremiumRepositoryProductsInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		MarketplaceProducts: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutPremiumRepositoryProducts(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutPremiumRepositoryProducts"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_PutRegistryCatalogData(t *testing.T) {
 	input := &PutRegistryCatalogDataInput{
-		DisplayName: ptr.String("__DisplayName__"),
+		DisplayName:   ptr.String("__DisplayName__"),
+		Description:   ptr.String("__Description__"),
+		LogoImageBlob: []byte("blob"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -784,6 +1331,10 @@ func TestCheckRequestSnapshot_PutRepositoryCatalogData(t *testing.T) {
 			LogoImageBlob: []byte("blob"),
 			AboutText:     ptr.String("__AboutText__"),
 			UsageText:     ptr.String("__UsageText__"),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
 		},
 	}
 	body := &bytes.Buffer{}
@@ -805,6 +1356,71 @@ func TestCheckRequestSnapshot_PutRepositoryCatalogData(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutRepositoryCatalogData"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_SetImageStatus(t *testing.T) {
+	input := &SetImageStatusInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
+		ImageId: &types.ImageIdentifier{
+			ImageDigest: ptr.String("__ImageDigest__"),
+			ImageTag:    ptr.String("__ImageTag__"),
+		},
+		Status:                types.ImageStatus("ACTIVE"),
+		DeprecationPeriodDays: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SetImageStatus(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SetImageStatus"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_SetPremiumRepositoryPolicy(t *testing.T) {
+	input := &SetPremiumRepositoryPolicyInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		PolicyText:     ptr.String("__PolicyText__"),
+		Force:          true,
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SetPremiumRepositoryPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SetPremiumRepositoryPolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -835,6 +1451,36 @@ func TestCheckRequestSnapshot_SetRepositoryPolicy(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SetRepositoryPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_SetRepositoryState(t *testing.T) {
+	input := &SetRepositoryStateInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
+		State:          types.RepositoryState("DRAFT"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SetRepositoryState(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SetRepositoryState"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -911,6 +1557,7 @@ func TestCheckRequestSnapshot_UploadLayerPart(t *testing.T) {
 	input := &UploadLayerPartInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		UploadId:       ptr.String("__UploadId__"),
 		PartFirstByte:  ptr.Int64(1),
 		PartLastByte:   ptr.Int64(1),
@@ -938,10 +1585,42 @@ func TestCheckRequestSnapshot_UploadLayerPart(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+func TestUpdateRequestSnapshot_AssociateRepositories(t *testing.T) {
+	input := &AssociateRepositoriesInput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AssociateRepositories(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AssociateRepositories"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_BatchCheckLayerAvailability(t *testing.T) {
 	input := &BatchCheckLayerAvailabilityInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		LayerDigests: []string{
 			"__Member__",
 			"__Member__",
@@ -974,6 +1653,7 @@ func TestUpdateRequestSnapshot_BatchDeleteImage(t *testing.T) {
 	input := &BatchDeleteImageInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		ImageIds: []types.ImageIdentifier{
 			{
 				ImageDigest: ptr.String("__ImageDigest__"),
@@ -1012,6 +1692,7 @@ func TestUpdateRequestSnapshot_CompleteLayerUpload(t *testing.T) {
 	input := &CompleteLayerUploadInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		UploadId:       ptr.String("__UploadId__"),
 		LayerDigests: []string{
 			"__Member__",
@@ -1041,6 +1722,65 @@ func TestUpdateRequestSnapshot_CompleteLayerUpload(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CreatePremiumRepository(t *testing.T) {
+	input := &CreatePremiumRepositoryInput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		CatalogData: &types.RepositoryCatalogDataInput{
+			Description: ptr.String("__Description__"),
+			Architectures: []string{
+				"__Member__",
+				"__Member__",
+			},
+			OperatingSystems: []string{
+				"__Member__",
+				"__Member__",
+			},
+			LogoImageBlob: []byte("blob"),
+			AboutText:     ptr.String("__AboutText__"),
+			UsageText:     ptr.String("__UsageText__"),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+		},
+		MarketplaceProducts: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreatePremiumRepository(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreatePremiumRepository"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateRepository(t *testing.T) {
 	input := &CreateRepositoryInput{
 		RepositoryName: ptr.String("__RepositoryName__"),
@@ -1057,6 +1797,10 @@ func TestUpdateRequestSnapshot_CreateRepository(t *testing.T) {
 			LogoImageBlob: []byte("blob"),
 			AboutText:     ptr.String("__AboutText__"),
 			UsageText:     ptr.String("__UsageText__"),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
 		},
 		Tags: []types.Tag{
 			{
@@ -1088,6 +1832,62 @@ func TestUpdateRequestSnapshot_CreateRepository(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateRepository"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeletePremiumRepository(t *testing.T) {
+	input := &DeletePremiumRepositoryInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeletePremiumRepository(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeletePremiumRepository"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeletePremiumRepositoryPolicy(t *testing.T) {
+	input := &DeletePremiumRepositoryPolicyInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeletePremiumRepositoryPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeletePremiumRepositoryPolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1149,10 +1949,109 @@ func TestUpdateRequestSnapshot_DeleteRepositoryPolicy(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DescribeEntitledImages(t *testing.T) {
+	input := &DescribeEntitledImagesInput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RegistryAlias:  ptr.String("__RegistryAlias__"),
+		ImageIds: []types.ImageIdentifier{
+			{
+				ImageDigest: ptr.String("__ImageDigest__"),
+				ImageTag:    ptr.String("__ImageTag__"),
+			},
+			{
+				ImageDigest: ptr.String("__ImageDigest__"),
+				ImageTag:    ptr.String("__ImageTag__"),
+			},
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeEntitledImages(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeEntitledImages"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeEntitledImageTags(t *testing.T) {
+	input := &DescribeEntitledImageTagsInput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RegistryAlias:  ptr.String("__RegistryAlias__"),
+		NextToken:      ptr.String("__NextToken__"),
+		MaxResults:     ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeEntitledImageTags(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeEntitledImageTags"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribeEntitledRepositories(t *testing.T) {
+	input := &DescribeEntitledRepositoriesInput{
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeEntitledRepositories(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeEntitledRepositories"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DescribeImages(t *testing.T) {
 	input := &DescribeImagesInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		ImageIds: []types.ImageIdentifier{
 			{
 				ImageDigest: ptr.String("__ImageDigest__"),
@@ -1189,10 +2088,46 @@ func TestUpdateRequestSnapshot_DescribeImages(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DescribeImageScanFindings(t *testing.T) {
+	input := &DescribeImageScanFindingsInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
+		ImageId: &types.ImageIdentifier{
+			ImageDigest: ptr.String("__ImageDigest__"),
+			ImageTag:    ptr.String("__ImageTag__"),
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribeImageScanFindings(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeImageScanFindings"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DescribeImageTags(t *testing.T) {
 	input := &DescribeImageTagsInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		NextToken:      ptr.String("__NextToken__"),
 		MaxResults:     ptr.Int32(1),
 	}
@@ -1215,6 +2150,39 @@ func TestUpdateRequestSnapshot_DescribeImageTags(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribeImageTags"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DescribePremiumRepositories(t *testing.T) {
+	input := &DescribePremiumRepositoriesInput{
+		RegistryId: ptr.String("__RegistryId__"),
+		RepositoryNames: []string{
+			"__Member__",
+			"__Member__",
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DescribePremiumRepositories(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DescribePremiumRepositories"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1280,6 +2248,37 @@ func TestUpdateRequestSnapshot_DescribeRepositories(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DisassociateRepositories(t *testing.T) {
+	input := &DisassociateRepositoriesInput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DisassociateRepositories(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DisassociateRepositories"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetAuthorizationToken(t *testing.T) {
 	input := &GetAuthorizationTokenInput{}
 	body := &bytes.Buffer{}
@@ -1301,6 +2300,89 @@ func TestUpdateRequestSnapshot_GetAuthorizationToken(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetAuthorizationToken"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetDownloadUrlForPublisherReport(t *testing.T) {
+	input := &GetDownloadUrlForPublisherReportInput{
+		ReportId: ptr.String("__ReportId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetDownloadUrlForPublisherReport(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetDownloadUrlForPublisherReport"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetPremiumRepositoryCatalogData(t *testing.T) {
+	input := &GetPremiumRepositoryCatalogDataInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPremiumRepositoryCatalogData(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPremiumRepositoryCatalogData"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetPremiumRepositoryPolicy(t *testing.T) {
+	input := &GetPremiumRepositoryPolicyInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPremiumRepositoryPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPremiumRepositoryPolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1390,6 +2472,7 @@ func TestUpdateRequestSnapshot_InitiateLayerUpload(t *testing.T) {
 	input := &InitiateLayerUploadInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1410,6 +2493,36 @@ func TestUpdateRequestSnapshot_InitiateLayerUpload(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "InitiateLayerUpload"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListPublisherReports(t *testing.T) {
+	input := &ListPublisherReportsInput{
+		ReportType:  types.PublisherReportType("SUMMARY"),
+		Granularity: types.PublisherReportGranularity("WEEKLY"),
+		MaxResults:  ptr.Int32(1),
+		NextToken:   ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPublisherReports(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPublisherReports"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1445,6 +2558,7 @@ func TestUpdateRequestSnapshot_PutImage(t *testing.T) {
 	input := &PutImageInput{
 		RegistryId:             ptr.String("__RegistryId__"),
 		RepositoryName:         ptr.String("__RepositoryName__"),
+		RepositoryType:         types.RepositoryType("FREE"),
 		ImageManifest:          ptr.String("__ImageManifest__"),
 		ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
 		ImageTag:               ptr.String("__ImageTag__"),
@@ -1473,9 +2587,89 @@ func TestUpdateRequestSnapshot_PutImage(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_PutPremiumRepositoryCatalogData(t *testing.T) {
+	input := &PutPremiumRepositoryCatalogDataInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		CatalogData: &types.RepositoryCatalogDataInput{
+			Description: ptr.String("__Description__"),
+			Architectures: []string{
+				"__Member__",
+				"__Member__",
+			},
+			OperatingSystems: []string{
+				"__Member__",
+				"__Member__",
+			},
+			LogoImageBlob: []byte("blob"),
+			AboutText:     ptr.String("__AboutText__"),
+			UsageText:     ptr.String("__UsageText__"),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutPremiumRepositoryCatalogData(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutPremiumRepositoryCatalogData"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_PutPremiumRepositoryProducts(t *testing.T) {
+	input := &PutPremiumRepositoryProductsInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		MarketplaceProducts: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutPremiumRepositoryProducts(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutPremiumRepositoryProducts"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_PutRegistryCatalogData(t *testing.T) {
 	input := &PutRegistryCatalogDataInput{
-		DisplayName: ptr.String("__DisplayName__"),
+		DisplayName:   ptr.String("__DisplayName__"),
+		Description:   ptr.String("__Description__"),
+		LogoImageBlob: []byte("blob"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1517,6 +2711,10 @@ func TestUpdateRequestSnapshot_PutRepositoryCatalogData(t *testing.T) {
 			LogoImageBlob: []byte("blob"),
 			AboutText:     ptr.String("__AboutText__"),
 			UsageText:     ptr.String("__UsageText__"),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
 		},
 	}
 	body := &bytes.Buffer{}
@@ -1538,6 +2736,71 @@ func TestUpdateRequestSnapshot_PutRepositoryCatalogData(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutRepositoryCatalogData"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_SetImageStatus(t *testing.T) {
+	input := &SetImageStatusInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
+		ImageId: &types.ImageIdentifier{
+			ImageDigest: ptr.String("__ImageDigest__"),
+			ImageTag:    ptr.String("__ImageTag__"),
+		},
+		Status:                types.ImageStatus("ACTIVE"),
+		DeprecationPeriodDays: ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SetImageStatus(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SetImageStatus"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_SetPremiumRepositoryPolicy(t *testing.T) {
+	input := &SetPremiumRepositoryPolicyInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		PolicyText:     ptr.String("__PolicyText__"),
+		Force:          true,
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SetPremiumRepositoryPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SetPremiumRepositoryPolicy"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1568,6 +2831,36 @@ func TestUpdateRequestSnapshot_SetRepositoryPolicy(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SetRepositoryPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_SetRepositoryState(t *testing.T) {
+	input := &SetRepositoryStateInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
+		State:          types.RepositoryState("DRAFT"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.SetRepositoryState(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "SetRepositoryState"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1644,6 +2937,7 @@ func TestUpdateRequestSnapshot_UploadLayerPart(t *testing.T) {
 	input := &UploadLayerPartInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		UploadId:       ptr.String("__UploadId__"),
 		PartFirstByte:  ptr.Int64(1),
 		PartLastByte:   ptr.Int64(1),

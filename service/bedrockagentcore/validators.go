@@ -10,6 +10,26 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
+type validateOpAuthorizePaymentIntent struct {
+}
+
+func (*validateOpAuthorizePaymentIntent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpAuthorizePaymentIntent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*AuthorizePaymentIntentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpAuthorizePaymentIntentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpBatchCreateMemoryRecords struct {
 }
 
@@ -70,6 +90,46 @@ func (m *validateOpBatchUpdateMemoryRecords) HandleInitialize(ctx context.Contex
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCancelPaymentIntent struct {
+}
+
+func (*validateOpCancelPaymentIntent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCancelPaymentIntent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CancelPaymentIntentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCancelPaymentIntentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCapturePaymentIntent struct {
+}
+
+func (*validateOpCapturePaymentIntent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCapturePaymentIntent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CapturePaymentIntentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCapturePaymentIntentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCompleteResourceTokenAuth struct {
 }
 
@@ -110,6 +170,26 @@ func (m *validateOpCreateABTest) HandleInitialize(ctx context.Context, in middle
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreateBuyerApprovalUrl struct {
+}
+
+func (*validateOpCreateBuyerApprovalUrl) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateBuyerApprovalUrl) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateBuyerApprovalUrlInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateBuyerApprovalUrlInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpCreateEvent struct {
 }
 
@@ -145,6 +225,26 @@ func (m *validateOpCreatePaymentInstrument) HandleInitialize(ctx context.Context
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpCreatePaymentInstrumentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreatePaymentIntent struct {
+}
+
+func (*validateOpCreatePaymentIntent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreatePaymentIntent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreatePaymentIntentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreatePaymentIntentInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -590,6 +690,26 @@ func (m *validateOpGetPaymentInstrument) HandleInitialize(ctx context.Context, i
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetPaymentIntent struct {
+}
+
+func (*validateOpGetPaymentIntent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetPaymentIntent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetPaymentIntentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetPaymentIntentInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetPaymentSession struct {
 }
 
@@ -765,6 +885,26 @@ func (m *validateOpIngestData) HandleInitialize(ctx context.Context, in middlewa
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpIngestDataInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpInitiatePaymentIntent struct {
+}
+
+func (*validateOpInitiatePaymentIntent) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpInitiatePaymentIntent) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*InitiatePaymentIntentInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpInitiatePaymentIntentInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1430,6 +1570,10 @@ func (m *validateOpUpdateBrowserStream) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+func addOpAuthorizePaymentIntentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpAuthorizePaymentIntent{}, middleware.After)
+}
+
 func addOpBatchCreateMemoryRecordsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpBatchCreateMemoryRecords{}, middleware.After)
 }
@@ -1442,6 +1586,14 @@ func addOpBatchUpdateMemoryRecordsValidationMiddleware(stack *middleware.Stack) 
 	return stack.Initialize.Add(&validateOpBatchUpdateMemoryRecords{}, middleware.After)
 }
 
+func addOpCancelPaymentIntentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCancelPaymentIntent{}, middleware.After)
+}
+
+func addOpCapturePaymentIntentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCapturePaymentIntent{}, middleware.After)
+}
+
 func addOpCompleteResourceTokenAuthValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCompleteResourceTokenAuth{}, middleware.After)
 }
@@ -1450,12 +1602,20 @@ func addOpCreateABTestValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateABTest{}, middleware.After)
 }
 
+func addOpCreateBuyerApprovalUrlValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateBuyerApprovalUrl{}, middleware.After)
+}
+
 func addOpCreateEventValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateEvent{}, middleware.After)
 }
 
 func addOpCreatePaymentInstrumentValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreatePaymentInstrument{}, middleware.After)
+}
+
+func addOpCreatePaymentIntentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreatePaymentIntent{}, middleware.After)
 }
 
 func addOpCreatePaymentSessionValidationMiddleware(stack *middleware.Stack) error {
@@ -1546,6 +1706,10 @@ func addOpGetPaymentInstrumentValidationMiddleware(stack *middleware.Stack) erro
 	return stack.Initialize.Add(&validateOpGetPaymentInstrument{}, middleware.After)
 }
 
+func addOpGetPaymentIntentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetPaymentIntent{}, middleware.After)
+}
+
 func addOpGetPaymentSessionValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetPaymentSession{}, middleware.After)
 }
@@ -1580,6 +1744,10 @@ func addOpGetWorkloadAccessTokenValidationMiddleware(stack *middleware.Stack) er
 
 func addOpIngestDataValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpIngestData{}, middleware.After)
+}
+
+func addOpInitiatePaymentIntentValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpInitiatePaymentIntent{}, middleware.After)
 }
 
 func addOpInvokeAgentRuntimeCommandValidationMiddleware(stack *middleware.Stack) error {
@@ -3912,6 +4080,21 @@ func validateMemoryRecordUpdateInput(v *types.MemoryRecordUpdateInput) error {
 	}
 }
 
+func validateMerchant(v *types.Merchant) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Merchant"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateMouseClickArguments(v *types.MouseClickArguments) error {
 	if v == nil {
 		return nil
@@ -4173,6 +4356,129 @@ func validatePaymentInstrumentDetails(v types.PaymentInstrumentDetails) error {
 			invalidParams.AddNested("[embeddedCryptoWallet]", err.(smithy.InvalidParamsError))
 		}
 
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePaymentIntentAmount(v *types.PaymentIntentAmount) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PaymentIntentAmount"}
+	if v.Value == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Value"))
+	}
+	if len(v.Currency) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Currency"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePaymentIntentAmountBreakdown(v *types.PaymentIntentAmountBreakdown) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PaymentIntentAmountBreakdown"}
+	if v.Shipping != nil {
+		if err := validatePaymentIntentAmount(v.Shipping); err != nil {
+			invalidParams.AddNested("Shipping", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Tax != nil {
+		if err := validatePaymentIntentAmount(v.Tax); err != nil {
+			invalidParams.AddNested("Tax", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Discount != nil {
+		if err := validatePaymentIntentAmount(v.Discount); err != nil {
+			invalidParams.AddNested("Discount", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePaymentIntentCheckoutDetails(v *types.PaymentIntentCheckoutDetails) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PaymentIntentCheckoutDetails"}
+	if v.LineItems != nil {
+		if err := validatePaymentLineItems(v.LineItems); err != nil {
+			invalidParams.AddNested("LineItems", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.TotalAmount == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TotalAmount"))
+	} else if v.TotalAmount != nil {
+		if err := validatePaymentIntentAmount(v.TotalAmount); err != nil {
+			invalidParams.AddNested("TotalAmount", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.AmountBreakdown != nil {
+		if err := validatePaymentIntentAmountBreakdown(v.AmountBreakdown); err != nil {
+			invalidParams.AddNested("AmountBreakdown", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Merchant == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Merchant"))
+	} else if v.Merchant != nil {
+		if err := validateMerchant(v.Merchant); err != nil {
+			invalidParams.AddNested("Merchant", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePaymentLineItem(v *types.PaymentLineItem) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PaymentLineItem"}
+	if v.Sku == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Sku"))
+	}
+	if v.Quantity == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Quantity"))
+	}
+	if v.Amount == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Amount"))
+	} else if v.Amount != nil {
+		if err := validatePaymentIntentAmount(v.Amount); err != nil {
+			invalidParams.AddNested("Amount", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePaymentLineItems(v []types.PaymentLineItem) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PaymentLineItems"}
+	for i := range v {
+		if err := validatePaymentLineItem(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5036,6 +5342,24 @@ func validateViewPort(v *types.ViewPort) error {
 	}
 }
 
+func validateOpAuthorizePaymentIntentInput(v *AuthorizePaymentIntentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AuthorizePaymentIntentInput"}
+	if v.PaymentManagerArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentManagerArn"))
+	}
+	if v.PaymentIntentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentIntentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpBatchCreateMemoryRecordsInput(v *BatchCreateMemoryRecordsInput) error {
 	if v == nil {
 		return nil
@@ -5102,6 +5426,47 @@ func validateOpBatchUpdateMemoryRecordsInput(v *BatchUpdateMemoryRecordsInput) e
 	}
 }
 
+func validateOpCancelPaymentIntentInput(v *CancelPaymentIntentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CancelPaymentIntentInput"}
+	if v.PaymentManagerArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentManagerArn"))
+	}
+	if v.PaymentIntentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentIntentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCapturePaymentIntentInput(v *CapturePaymentIntentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CapturePaymentIntentInput"}
+	if v.PaymentManagerArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentManagerArn"))
+	}
+	if v.PaymentIntentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentIntentId"))
+	}
+	if v.CaptureAmount != nil {
+		if err := validatePaymentIntentAmount(v.CaptureAmount); err != nil {
+			invalidParams.AddNested("CaptureAmount", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpCompleteResourceTokenAuthInput(v *CompleteResourceTokenAuthInput) error {
 	if v == nil {
 		return nil
@@ -5147,6 +5512,27 @@ func validateOpCreateABTestInput(v *CreateABTestInput) error {
 	}
 	if v.RoleArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("RoleArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateBuyerApprovalUrlInput(v *CreateBuyerApprovalUrlInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateBuyerApprovalUrlInput"}
+	if v.PaymentManagerArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentManagerArn"))
+	}
+	if v.PaymentIntentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentIntentId"))
+	}
+	if v.ParentOrigin == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ParentOrigin"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5208,6 +5594,34 @@ func validateOpCreatePaymentInstrumentInput(v *CreatePaymentInstrumentInput) err
 		if err := validatePaymentInstrumentDetails(v.PaymentInstrumentDetails); err != nil {
 			invalidParams.AddNested("PaymentInstrumentDetails", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreatePaymentIntentInput(v *CreatePaymentIntentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreatePaymentIntentInput"}
+	if v.PaymentManagerArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentManagerArn"))
+	}
+	if v.PaymentConnectorId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentConnectorId"))
+	}
+	if v.CheckoutDetails == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CheckoutDetails"))
+	} else if v.CheckoutDetails != nil {
+		if err := validatePaymentIntentCheckoutDetails(v.CheckoutDetails); err != nil {
+			invalidParams.AddNested("CheckoutDetails", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.CaptureStrategy) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("CaptureStrategy"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5628,6 +6042,24 @@ func validateOpGetPaymentInstrumentInput(v *GetPaymentInstrumentInput) error {
 	}
 }
 
+func validateOpGetPaymentIntentInput(v *GetPaymentIntentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetPaymentIntentInput"}
+	if v.PaymentManagerArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentManagerArn"))
+	}
+	if v.PaymentIntentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentIntentId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetPaymentSessionInput(v *GetPaymentSessionInput) error {
 	if v == nil {
 		return nil
@@ -5799,6 +6231,24 @@ func validateOpIngestDataInput(v *IngestDataInput) error {
 	}
 	if v.ActorId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("ActorId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpInitiatePaymentIntentInput(v *InitiatePaymentIntentInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "InitiatePaymentIntentInput"}
+	if v.PaymentManagerArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentManagerArn"))
+	}
+	if v.PaymentIntentId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PaymentIntentId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

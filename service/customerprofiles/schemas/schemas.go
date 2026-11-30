@@ -29,6 +29,13 @@ var BatchGetCalculatedAttributeForProfile = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/domains/{DomainName}/calculated-attributes/{CalculatedAttributeName}/batch-get-for-profiles",
 	Code: 200})
 
+var BatchGetIntentForProfile = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "BatchGetIntentForProfile",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/domains/{DomainName}/intents/{IntentDomain}/batch-get-for-profile",
+	Code: 200})
+
 var BatchGetProfile = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "BatchGetProfile",
@@ -190,6 +197,13 @@ var DeleteIntegration = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/domains/{DomainName}/integrations/delete",
 	Code: 200})
 
+var DeleteIntentDefinition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "DeleteIntentDefinition",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/domains/{DomainName}/intents/{IntentDomain}",
+	Code: 200})
+
 var DeleteProfile = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "DeleteProfile",
@@ -342,6 +356,13 @@ var GetIntegration = smithy.NewSchema(smithy.ShapeID{
 	Name:      "GetIntegration",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
 	URI:  "/domains/{DomainName}/integrations",
+	Code: 200})
+
+var GetIntentDefinition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "GetIntentDefinition",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/domains/{DomainName}/intents/{IntentDomain}",
 	Code: 200})
 
 var GetMatches = smithy.NewSchema(smithy.ShapeID{
@@ -554,6 +575,13 @@ var ListIntegrations = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/domains/{DomainName}/integrations",
 	Code: 200})
 
+var ListIntentTypes = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "ListIntentTypes",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/intent-types",
+	Code: 200})
+
 var ListObjectTypeAttributes = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "ListObjectTypeAttributes",
@@ -692,6 +720,13 @@ var PutIntegration = smithy.NewSchema(smithy.ShapeID{
 	Name:      "PutIntegration",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/domains/{DomainName}/integrations",
+	Code: 200})
+
+var PutIntentDefinition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "PutIntentDefinition",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/domains/{DomainName}/intents/{IntentDomain}",
 	Code: 200})
 
 var PutProfileObject = smithy.NewSchema(smithy.ShapeID{
@@ -1159,6 +1194,11 @@ var _BatchGetCalculatedAttributeForProfileIdList = smithy.NewSchema(smithy.Shape
 	Name:      "BatchGetCalculatedAttributeForProfileIdList",
 }, smithy.ShapeTypeList, 1)
 var _BatchGetCalculatedAttributeForProfileIdList_member *smithy.Schema
+
+var _BatchGetIntentForProfileRequestKeyNameString = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "BatchGetIntentForProfileRequestKeyNameString",
+}, smithy.ShapeTypeString, 0)
 
 var BatchGetProfileError = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
@@ -2367,6 +2407,195 @@ var _IntegrationList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _IntegrationList_member *smithy.Schema
 
+var Intent = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "Intent",
+}, smithy.ShapeTypeStructure, 2)
+var Intent_IntentDomain *smithy.Schema
+
+var Intent_Type *smithy.Schema
+
+var IntentConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentConfig",
+}, smithy.ShapeTypeUnion, 4)
+var IntentConfig_PriceSensitivityConfig *smithy.Schema
+
+var IntentConfig_WebSessionSummaryConfig *smithy.Schema
+
+var IntentConfig_UpgradeUpsellPropensityConfig *smithy.Schema
+
+var IntentConfig_LastSearchIntentConfig *smithy.Schema
+
+var _IntentConfigList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentConfigList",
+}, smithy.ShapeTypeList, 1)
+var _IntentConfigList_member *smithy.Schema
+
+var IntentDomain = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentDomain",
+}, smithy.ShapeTypeEnum, 1)
+var IntentDomain_DEFAULT *smithy.Schema
+
+var IntentError = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentError",
+}, smithy.ShapeTypeStructure, 3)
+var IntentError_IntentType *smithy.Schema
+
+var IntentError_Code *smithy.Schema
+
+var IntentError_Message *smithy.Schema
+
+var IntentErrorCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentErrorCode",
+}, smithy.ShapeTypeEnum, 3)
+var IntentErrorCode_INSUFFICIENT_DATA *smithy.Schema
+
+var IntentErrorCode_INTENT_NOT_ENABLED *smithy.Schema
+
+var IntentErrorCode_INTERNAL_SERVER_ERROR *smithy.Schema
+
+var _IntentErrorList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentErrorList",
+}, smithy.ShapeTypeList, 1)
+var _IntentErrorList_member *smithy.Schema
+
+var _IntentErrorMessageString = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentErrorMessageString",
+}, smithy.ShapeTypeString, 0)
+
+var IntentFilterComparisonOperator = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentFilterComparisonOperator",
+}, smithy.ShapeTypeEnum, 8)
+var IntentFilterComparisonOperator_INCLUSIVE *smithy.Schema
+
+var IntentFilterComparisonOperator_EXCLUSIVE *smithy.Schema
+
+var IntentFilterComparisonOperator_CONTAINS *smithy.Schema
+
+var IntentFilterComparisonOperator_GREATER_THAN *smithy.Schema
+
+var IntentFilterComparisonOperator_LESS_THAN *smithy.Schema
+
+var IntentFilterComparisonOperator_GREATER_THAN_OR_EQUAL *smithy.Schema
+
+var IntentFilterComparisonOperator_LESS_THAN_OR_EQUAL *smithy.Schema
+
+var IntentFilterComparisonOperator_EQUAL *smithy.Schema
+
+var IntentFilterCondition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentFilterCondition",
+}, smithy.ShapeTypeStructure, 3)
+var IntentFilterCondition_Intent *smithy.Schema
+
+var IntentFilterCondition_ComparisonOperator *smithy.Schema
+
+var IntentFilterCondition_Values *smithy.Schema
+
+var _IntentFilterConditions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentFilterConditions",
+}, smithy.ShapeTypeList, 1)
+var _IntentFilterConditions_member *smithy.Schema
+
+var IntentFilterDefinition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentFilterDefinition",
+}, smithy.ShapeTypeStructure, 2)
+var IntentFilterDefinition_Groups *smithy.Schema
+
+var IntentFilterDefinition_LogicalOperator *smithy.Schema
+
+var IntentFilterGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentFilterGroup",
+}, smithy.ShapeTypeStructure, 2)
+var IntentFilterGroup_Conditions *smithy.Schema
+
+var IntentFilterGroup_LogicalOperator *smithy.Schema
+
+var _IntentFilterGroups = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentFilterGroups",
+}, smithy.ShapeTypeList, 1)
+var _IntentFilterGroups_member *smithy.Schema
+
+var _IntentFilterValues = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentFilterValues",
+}, smithy.ShapeTypeList, 1)
+var _IntentFilterValues_member *smithy.Schema
+
+var IntentResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentResult",
+}, smithy.ShapeTypeStructure, 3)
+var IntentResult_IntentType *smithy.Schema
+
+var IntentResult_Summary *smithy.Schema
+
+var IntentResult_Value *smithy.Schema
+
+var _IntentResultList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentResultList",
+}, smithy.ShapeTypeList, 1)
+var _IntentResultList_member *smithy.Schema
+
+var IntentType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentType",
+}, smithy.ShapeTypeEnum, 4)
+var IntentType_PRICE_SENSITIVITY *smithy.Schema
+
+var IntentType_WEB_SESSION_SUMMARY *smithy.Schema
+
+var IntentType_UPGRADE_UPSELL_PROPENSITY *smithy.Schema
+
+var IntentType_LAST_SEARCH_INTENT *smithy.Schema
+
+var IntentTypeGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentTypeGroup",
+}, smithy.ShapeTypeStructure, 2)
+var IntentTypeGroup_IntentDomain *smithy.Schema
+
+var IntentTypeGroup_Types *smithy.Schema
+
+var _IntentTypeGroupList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentTypeGroupList",
+}, smithy.ShapeTypeList, 1)
+var _IntentTypeGroupList_member *smithy.Schema
+
+var IntentTypeInfo = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentTypeInfo",
+}, smithy.ShapeTypeStructure, 2)
+var IntentTypeInfo_IntentType *smithy.Schema
+
+var IntentTypeInfo_Description *smithy.Schema
+
+var _IntentTypeInfoList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentTypeInfoList",
+}, smithy.ShapeTypeList, 1)
+var _IntentTypeInfoList_member *smithy.Schema
+
+var _IntentTypeList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "IntentTypeList",
+}, smithy.ShapeTypeList, 1)
+var _IntentTypeList_member *smithy.Schema
+
 var InternalServerException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "InternalServerException",
@@ -2428,6 +2657,17 @@ var _KeyMap_key *smithy.Schema
 
 var _KeyMap_value *smithy.Schema
 
+var _KeyValueMember = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "KeyValueMember",
+}, smithy.ShapeTypeString, 0)
+
+var _KeyValues = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "KeyValues",
+}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
+var _KeyValues_member *smithy.Schema
+
 var _KeyValuesList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "KeyValuesList",
@@ -2438,6 +2678,12 @@ var _KmsArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "KmsArn",
 }, smithy.ShapeTypeString, 0)
+
+var LastSearchIntentConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "LastSearchIntentConfig",
+}, smithy.ShapeTypeStructure, 1)
+var LastSearchIntentConfig_Enabled *smithy.Schema
 
 var LayoutItem = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
@@ -2544,6 +2790,11 @@ var ListIntegrationItem_RoleArn *smithy.Schema
 var ListIntegrationItem_EventTriggerNames *smithy.Schema
 
 var ListIntegrationItem_Scope *smithy.Schema
+
+var _ListIntentTypesRequestMaxResultsInteger = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "ListIntentTypesRequestMaxResultsInteger",
+}, smithy.ShapeTypeInteger, 0)
 
 var ListObjectTypeAttributeItem = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
@@ -3049,6 +3300,12 @@ var _PhonePreferenceList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "PhonePreferenceList",
 }, smithy.ShapeTypeList, 1)
 var _PhonePreferenceList_member *smithy.Schema
+
+var PriceSensitivityConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "PriceSensitivityConfig",
+}, smithy.ShapeTypeStructure, 1)
+var PriceSensitivityConfig_Enabled *smithy.Schema
 
 var Profile = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
@@ -4662,6 +4919,12 @@ var _UpdateAttributes_key *smithy.Schema
 
 var _UpdateAttributes_value *smithy.Schema
 
+var UpgradeUpsellPropensityConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "UpgradeUpsellPropensityConfig",
+}, smithy.ShapeTypeStructure, 1)
+var UpgradeUpsellPropensityConfig_Enabled *smithy.Schema
+
 var UploadJobItem = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "UploadJobItem",
@@ -4741,6 +5004,12 @@ var _Values = smithy.NewSchema(smithy.ShapeID{
 	Name:      "Values",
 }, smithy.ShapeTypeList, 1)
 var _Values_member *smithy.Schema
+
+var WebSessionSummaryConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "WebSessionSummaryConfig",
+}, smithy.ShapeTypeStructure, 1)
+var WebSessionSummaryConfig_Enabled *smithy.Schema
 
 var WorkflowAttributes = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
@@ -4872,6 +5141,28 @@ var BatchGetCalculatedAttributeForProfileResponse_Errors *smithy.Schema
 var BatchGetCalculatedAttributeForProfileResponse_CalculatedAttributeValues *smithy.Schema
 
 var BatchGetCalculatedAttributeForProfileResponse_ConditionOverrides *smithy.Schema
+
+var BatchGetIntentForProfileRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "BatchGetIntentForProfileRequest",
+}, smithy.ShapeTypeStructure, 5)
+var BatchGetIntentForProfileRequest_DomainName *smithy.Schema
+
+var BatchGetIntentForProfileRequest_IntentDomain *smithy.Schema
+
+var BatchGetIntentForProfileRequest_Intents *smithy.Schema
+
+var BatchGetIntentForProfileRequest_KeyName *smithy.Schema
+
+var BatchGetIntentForProfileRequest_KeyValues *smithy.Schema
+
+var BatchGetIntentForProfileResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "BatchGetIntentForProfileResponse",
+}, smithy.ShapeTypeStructure, 2)
+var BatchGetIntentForProfileResponse_Intents *smithy.Schema
+
+var BatchGetIntentForProfileResponse_Errors *smithy.Schema
 
 var BatchGetProfileRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
@@ -5072,7 +5363,7 @@ var CreateEventStreamResponse_Tags *smithy.Schema
 var CreateEventTriggerRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "CreateEventTriggerRequest",
-}, smithy.ShapeTypeStructure, 8)
+}, smithy.ShapeTypeStructure, 9)
 var CreateEventTriggerRequest_DomainName *smithy.Schema
 
 var CreateEventTriggerRequest_EventTriggerName *smithy.Schema
@@ -5085,6 +5376,8 @@ var CreateEventTriggerRequest_EventTriggerConditions *smithy.Schema
 
 var CreateEventTriggerRequest_SegmentFilter *smithy.Schema
 
+var CreateEventTriggerRequest_IntentFilterDefinition *smithy.Schema
+
 var CreateEventTriggerRequest_EventTriggerLimits *smithy.Schema
 
 var CreateEventTriggerRequest_Tags *smithy.Schema
@@ -5092,7 +5385,7 @@ var CreateEventTriggerRequest_Tags *smithy.Schema
 var CreateEventTriggerResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "CreateEventTriggerResponse",
-}, smithy.ShapeTypeStructure, 9)
+}, smithy.ShapeTypeStructure, 10)
 var CreateEventTriggerResponse_EventTriggerName *smithy.Schema
 
 var CreateEventTriggerResponse_ObjectTypeName *smithy.Schema
@@ -5102,6 +5395,8 @@ var CreateEventTriggerResponse_Description *smithy.Schema
 var CreateEventTriggerResponse_EventTriggerConditions *smithy.Schema
 
 var CreateEventTriggerResponse_SegmentFilter *smithy.Schema
+
+var CreateEventTriggerResponse_IntentFilterDefinition *smithy.Schema
 
 var CreateEventTriggerResponse_EventTriggerLimits *smithy.Schema
 
@@ -5465,6 +5760,19 @@ var DeleteIntegrationResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteIntegrationResponse",
 }, smithy.ShapeTypeStructure, 1)
 var DeleteIntegrationResponse_Message *smithy.Schema
+
+var DeleteIntentDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "DeleteIntentDefinitionRequest",
+}, smithy.ShapeTypeStructure, 2)
+var DeleteIntentDefinitionRequest_DomainName *smithy.Schema
+
+var DeleteIntentDefinitionRequest_IntentDomain *smithy.Schema
+
+var DeleteIntentDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "DeleteIntentDefinitionResponse",
+}, smithy.ShapeTypeStructure, 0)
 
 var DeleteProfileRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
@@ -5850,7 +6158,7 @@ var GetEventTriggerRequest_EventTriggerName *smithy.Schema
 var GetEventTriggerResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "GetEventTriggerResponse",
-}, smithy.ShapeTypeStructure, 9)
+}, smithy.ShapeTypeStructure, 10)
 var GetEventTriggerResponse_EventTriggerName *smithy.Schema
 
 var GetEventTriggerResponse_ObjectTypeName *smithy.Schema
@@ -5860,6 +6168,8 @@ var GetEventTriggerResponse_Description *smithy.Schema
 var GetEventTriggerResponse_EventTriggerConditions *smithy.Schema
 
 var GetEventTriggerResponse_SegmentFilter *smithy.Schema
+
+var GetEventTriggerResponse_IntentFilterDefinition *smithy.Schema
 
 var GetEventTriggerResponse_EventTriggerLimits *smithy.Schema
 
@@ -5938,6 +6248,28 @@ var GetIntegrationResponse_RoleArn *smithy.Schema
 var GetIntegrationResponse_EventTriggerNames *smithy.Schema
 
 var GetIntegrationResponse_Scope *smithy.Schema
+
+var GetIntentDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "GetIntentDefinitionRequest",
+}, smithy.ShapeTypeStructure, 2)
+var GetIntentDefinitionRequest_DomainName *smithy.Schema
+
+var GetIntentDefinitionRequest_IntentDomain *smithy.Schema
+
+var GetIntentDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "GetIntentDefinitionResponse",
+}, smithy.ShapeTypeStructure, 5)
+var GetIntentDefinitionResponse_DomainName *smithy.Schema
+
+var GetIntentDefinitionResponse_IntentDomain *smithy.Schema
+
+var GetIntentDefinitionResponse_Intents *smithy.Schema
+
+var GetIntentDefinitionResponse_CreatedAt *smithy.Schema
+
+var GetIntentDefinitionResponse_LastUpdatedAt *smithy.Schema
 
 var GetMatchesRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
@@ -6673,6 +7005,24 @@ var ListIntegrationsResponse_Items *smithy.Schema
 
 var ListIntegrationsResponse_NextToken *smithy.Schema
 
+var ListIntentTypesRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "ListIntentTypesRequest",
+}, smithy.ShapeTypeStructure, 3)
+var ListIntentTypesRequest_IntentDomain *smithy.Schema
+
+var ListIntentTypesRequest_MaxResults *smithy.Schema
+
+var ListIntentTypesRequest_NextToken *smithy.Schema
+
+var ListIntentTypesResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "ListIntentTypesResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListIntentTypesResponse_Items *smithy.Schema
+
+var ListIntentTypesResponse_NextToken *smithy.Schema
+
 var ListObjectTypeAttributesRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "ListObjectTypeAttributesRequest",
@@ -7103,6 +7453,36 @@ var PutIntegrationResponse_EventTriggerNames *smithy.Schema
 
 var PutIntegrationResponse_Scope *smithy.Schema
 
+var PutIntentDefinitionRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "PutIntentDefinitionRequest",
+}, smithy.ShapeTypeStructure, 4)
+var PutIntentDefinitionRequest_DomainName *smithy.Schema
+
+var PutIntentDefinitionRequest_IntentDomain *smithy.Schema
+
+var PutIntentDefinitionRequest_Intents *smithy.Schema
+
+var PutIntentDefinitionRequest_Tags *smithy.Schema
+
+var PutIntentDefinitionResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.customerprofiles",
+	Name:      "PutIntentDefinitionResponse",
+}, smithy.ShapeTypeStructure, 7)
+var PutIntentDefinitionResponse_DomainName *smithy.Schema
+
+var PutIntentDefinitionResponse_IntentDomain *smithy.Schema
+
+var PutIntentDefinitionResponse_IntentDefinitionArn *smithy.Schema
+
+var PutIntentDefinitionResponse_Intents *smithy.Schema
+
+var PutIntentDefinitionResponse_CreatedAt *smithy.Schema
+
+var PutIntentDefinitionResponse_LastUpdatedAt *smithy.Schema
+
+var PutIntentDefinitionResponse_Tags *smithy.Schema
+
 var PutProfileObjectRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "PutProfileObjectRequest",
@@ -7468,7 +7848,7 @@ var UpdateDomainResponse_Tags *smithy.Schema
 var UpdateEventTriggerRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "UpdateEventTriggerRequest",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 8)
 var UpdateEventTriggerRequest_DomainName *smithy.Schema
 
 var UpdateEventTriggerRequest_EventTriggerName *smithy.Schema
@@ -7481,12 +7861,14 @@ var UpdateEventTriggerRequest_EventTriggerConditions *smithy.Schema
 
 var UpdateEventTriggerRequest_SegmentFilter *smithy.Schema
 
+var UpdateEventTriggerRequest_IntentFilterDefinition *smithy.Schema
+
 var UpdateEventTriggerRequest_EventTriggerLimits *smithy.Schema
 
 var UpdateEventTriggerResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.customerprofiles",
 	Name:      "UpdateEventTriggerResponse",
-}, smithy.ShapeTypeStructure, 9)
+}, smithy.ShapeTypeStructure, 10)
 var UpdateEventTriggerResponse_EventTriggerName *smithy.Schema
 
 var UpdateEventTriggerResponse_ObjectTypeName *smithy.Schema
@@ -7496,6 +7878,8 @@ var UpdateEventTriggerResponse_Description *smithy.Schema
 var UpdateEventTriggerResponse_EventTriggerConditions *smithy.Schema
 
 var UpdateEventTriggerResponse_SegmentFilter *smithy.Schema
+
+var UpdateEventTriggerResponse_IntentFilterDefinition *smithy.Schema
 
 var UpdateEventTriggerResponse_EventTriggerLimits *smithy.Schema
 
@@ -9064,6 +9448,110 @@ func init() {
 
 	_IntegrationList_member = _IntegrationList.AddMember("member", ListIntegrationItem)
 
+	IntentDomain_DEFAULT = IntentDomain.AddMember("DEFAULT", smithyprelude.Unit)
+
+	IntentType_PRICE_SENSITIVITY = IntentType.AddMember("PRICE_SENSITIVITY", smithyprelude.Unit)
+
+	IntentType_WEB_SESSION_SUMMARY = IntentType.AddMember("WEB_SESSION_SUMMARY", smithyprelude.Unit)
+
+	IntentType_UPGRADE_UPSELL_PROPENSITY = IntentType.AddMember("UPGRADE_UPSELL_PROPENSITY", smithyprelude.Unit)
+
+	IntentType_LAST_SEARCH_INTENT = IntentType.AddMember("LAST_SEARCH_INTENT", smithyprelude.Unit)
+
+	Intent_IntentDomain = Intent.AddMember("IntentDomain", IntentDomain)
+
+	Intent_Type = Intent.AddMember("Type", IntentType)
+
+	PriceSensitivityConfig_Enabled = PriceSensitivityConfig.AddMember("Enabled", _optionalBoolean)
+
+	WebSessionSummaryConfig_Enabled = WebSessionSummaryConfig.AddMember("Enabled", _optionalBoolean)
+
+	UpgradeUpsellPropensityConfig_Enabled = UpgradeUpsellPropensityConfig.AddMember("Enabled", _optionalBoolean)
+
+	LastSearchIntentConfig_Enabled = LastSearchIntentConfig.AddMember("Enabled", _optionalBoolean)
+
+	IntentConfig_PriceSensitivityConfig = IntentConfig.AddMember("PriceSensitivityConfig", PriceSensitivityConfig)
+
+	IntentConfig_WebSessionSummaryConfig = IntentConfig.AddMember("WebSessionSummaryConfig", WebSessionSummaryConfig)
+
+	IntentConfig_UpgradeUpsellPropensityConfig = IntentConfig.AddMember("UpgradeUpsellPropensityConfig", UpgradeUpsellPropensityConfig)
+
+	IntentConfig_LastSearchIntentConfig = IntentConfig.AddMember("LastSearchIntentConfig", LastSearchIntentConfig)
+
+	_IntentConfigList_member = _IntentConfigList.AddMember("member", IntentConfig)
+
+	IntentErrorCode_INSUFFICIENT_DATA = IntentErrorCode.AddMember("INSUFFICIENT_DATA", smithyprelude.Unit)
+
+	IntentErrorCode_INTENT_NOT_ENABLED = IntentErrorCode.AddMember("INTENT_NOT_ENABLED", smithyprelude.Unit)
+
+	IntentErrorCode_INTERNAL_SERVER_ERROR = IntentErrorCode.AddMember("INTERNAL_SERVER_ERROR", smithyprelude.Unit)
+
+	IntentError_IntentType = IntentError.AddMember("IntentType", IntentType)
+
+	IntentError_Code = IntentError.AddMember("Code", IntentErrorCode)
+
+	IntentError_Message = IntentError.AddMember("Message", _IntentErrorMessageString)
+
+	_IntentErrorList_member = _IntentErrorList.AddMember("member", IntentError)
+
+	IntentFilterComparisonOperator_INCLUSIVE = IntentFilterComparisonOperator.AddMember("INCLUSIVE", smithyprelude.Unit)
+
+	IntentFilterComparisonOperator_EXCLUSIVE = IntentFilterComparisonOperator.AddMember("EXCLUSIVE", smithyprelude.Unit)
+
+	IntentFilterComparisonOperator_CONTAINS = IntentFilterComparisonOperator.AddMember("CONTAINS", smithyprelude.Unit)
+
+	IntentFilterComparisonOperator_GREATER_THAN = IntentFilterComparisonOperator.AddMember("GREATER_THAN", smithyprelude.Unit)
+
+	IntentFilterComparisonOperator_LESS_THAN = IntentFilterComparisonOperator.AddMember("LESS_THAN", smithyprelude.Unit)
+
+	IntentFilterComparisonOperator_GREATER_THAN_OR_EQUAL = IntentFilterComparisonOperator.AddMember("GREATER_THAN_OR_EQUAL", smithyprelude.Unit)
+
+	IntentFilterComparisonOperator_LESS_THAN_OR_EQUAL = IntentFilterComparisonOperator.AddMember("LESS_THAN_OR_EQUAL", smithyprelude.Unit)
+
+	IntentFilterComparisonOperator_EQUAL = IntentFilterComparisonOperator.AddMember("EQUAL", smithyprelude.Unit)
+
+	_IntentFilterValues_member = _IntentFilterValues.AddMember("member", _string1To255)
+
+	IntentFilterCondition_Intent = IntentFilterCondition.AddMember("Intent", Intent)
+
+	IntentFilterCondition_ComparisonOperator = IntentFilterCondition.AddMember("ComparisonOperator", IntentFilterComparisonOperator)
+
+	IntentFilterCondition_Values = IntentFilterCondition.AddMember("Values", _IntentFilterValues)
+
+	_IntentFilterConditions_member = _IntentFilterConditions.AddMember("member", IntentFilterCondition)
+
+	IntentFilterGroup_Conditions = IntentFilterGroup.AddMember("Conditions", _IntentFilterConditions)
+
+	IntentFilterGroup_LogicalOperator = IntentFilterGroup.AddMember("LogicalOperator", EventTriggerLogicalOperator)
+
+	_IntentFilterGroups_member = _IntentFilterGroups.AddMember("member", IntentFilterGroup)
+
+	IntentFilterDefinition_Groups = IntentFilterDefinition.AddMember("Groups", _IntentFilterGroups)
+
+	IntentFilterDefinition_LogicalOperator = IntentFilterDefinition.AddMember("LogicalOperator", EventTriggerLogicalOperator)
+
+	IntentResult_IntentType = IntentResult.AddMember("IntentType", IntentType)
+
+	IntentResult_Summary = IntentResult.AddMember("Summary", _sensitiveString1To4000)
+
+	IntentResult_Value = IntentResult.AddMember("Value", _sensitiveString1To255)
+
+	_IntentResultList_member = _IntentResultList.AddMember("member", IntentResult)
+
+	IntentTypeInfo_IntentType = IntentTypeInfo.AddMember("IntentType", IntentType)
+
+	IntentTypeInfo_Description = IntentTypeInfo.AddMember("Description", _text)
+
+	_IntentTypeInfoList_member = _IntentTypeInfoList.AddMember("member", IntentTypeInfo)
+
+	IntentTypeGroup_IntentDomain = IntentTypeGroup.AddMember("IntentDomain", IntentDomain)
+
+	IntentTypeGroup_Types = IntentTypeGroup.AddMember("Types", _IntentTypeInfoList)
+
+	_IntentTypeGroupList_member = _IntentTypeGroupList.AddMember("member", IntentTypeGroup)
+
+	_IntentTypeList_member = _IntentTypeList.AddMember("member", IntentType)
+
 	InternalServerException_Message = InternalServerException.AddMember("Message", _message)
 
 	JobScheduleDayOfTheWeek_SUNDAY = JobScheduleDayOfTheWeek.AddMember("SUNDAY", smithyprelude.Unit)
@@ -9083,6 +9571,8 @@ func init() {
 	JobSchedule_DayOfTheWeek = JobSchedule.AddMember("DayOfTheWeek", JobScheduleDayOfTheWeek)
 
 	JobSchedule_Time = JobSchedule.AddMember("Time", _JobScheduleTime)
+
+	_KeyValues_member = _KeyValues.AddMember("member", _KeyValueMember)
 
 	_KeyValuesList_member = _KeyValuesList.AddMember("member", _string1To255)
 
@@ -9790,6 +10280,20 @@ func init() {
 
 	BatchGetCalculatedAttributeForProfileResponse_ConditionOverrides = BatchGetCalculatedAttributeForProfileResponse.AddMember("ConditionOverrides", ConditionOverrides)
 
+	BatchGetIntentForProfileRequest_DomainName = BatchGetIntentForProfileRequest.AddMember("DomainName", _name, &smithytraits.HTTPLabel{})
+
+	BatchGetIntentForProfileRequest_IntentDomain = BatchGetIntentForProfileRequest.AddMember("IntentDomain", IntentDomain, &smithytraits.HTTPLabel{})
+
+	BatchGetIntentForProfileRequest_Intents = BatchGetIntentForProfileRequest.AddMember("Intents", _IntentTypeList)
+
+	BatchGetIntentForProfileRequest_KeyName = BatchGetIntentForProfileRequest.AddMember("KeyName", _BatchGetIntentForProfileRequestKeyNameString)
+
+	BatchGetIntentForProfileRequest_KeyValues = BatchGetIntentForProfileRequest.AddMember("KeyValues", _KeyValues)
+
+	BatchGetIntentForProfileResponse_Intents = BatchGetIntentForProfileResponse.AddMember("Intents", _IntentResultList)
+
+	BatchGetIntentForProfileResponse_Errors = BatchGetIntentForProfileResponse.AddMember("Errors", _IntentErrorList)
+
 	BatchGetProfileRequest_DomainName = BatchGetProfileRequest.AddMember("DomainName", _name, &smithytraits.HTTPLabel{})
 
 	BatchGetProfileRequest_ProfileIds = BatchGetProfileRequest.AddMember("ProfileIds", _BatchGetProfileIdList)
@@ -9950,6 +10454,8 @@ func init() {
 
 	CreateEventTriggerRequest_SegmentFilter = CreateEventTriggerRequest.AddMember("SegmentFilter", _name)
 
+	CreateEventTriggerRequest_IntentFilterDefinition = CreateEventTriggerRequest.AddMember("IntentFilterDefinition", IntentFilterDefinition)
+
 	CreateEventTriggerRequest_EventTriggerLimits = CreateEventTriggerRequest.AddMember("EventTriggerLimits", EventTriggerLimits)
 
 	CreateEventTriggerRequest_Tags = CreateEventTriggerRequest.AddMember("Tags", _TagMap)
@@ -9963,6 +10469,8 @@ func init() {
 	CreateEventTriggerResponse_EventTriggerConditions = CreateEventTriggerResponse.AddMember("EventTriggerConditions", _EventTriggerConditions)
 
 	CreateEventTriggerResponse_SegmentFilter = CreateEventTriggerResponse.AddMember("SegmentFilter", _name)
+
+	CreateEventTriggerResponse_IntentFilterDefinition = CreateEventTriggerResponse.AddMember("IntentFilterDefinition", IntentFilterDefinition)
 
 	CreateEventTriggerResponse_EventTriggerLimits = CreateEventTriggerResponse.AddMember("EventTriggerLimits", EventTriggerLimits)
 
@@ -10196,6 +10704,10 @@ func init() {
 
 	DeleteIntegrationResponse_Message = DeleteIntegrationResponse.AddMember("Message", _message)
 
+	DeleteIntentDefinitionRequest_DomainName = DeleteIntentDefinitionRequest.AddMember("DomainName", _name, &smithytraits.HTTPLabel{})
+
+	DeleteIntentDefinitionRequest_IntentDomain = DeleteIntentDefinitionRequest.AddMember("IntentDomain", IntentDomain, &smithytraits.HTTPLabel{})
+
 	DeleteProfileRequest_ProfileId = DeleteProfileRequest.AddMember("ProfileId", _uuid)
 
 	DeleteProfileRequest_DomainName = DeleteProfileRequest.AddMember("DomainName", _name, &smithytraits.HTTPLabel{})
@@ -10428,6 +10940,8 @@ func init() {
 
 	GetEventTriggerResponse_SegmentFilter = GetEventTriggerResponse.AddMember("SegmentFilter", _name)
 
+	GetEventTriggerResponse_IntentFilterDefinition = GetEventTriggerResponse.AddMember("IntentFilterDefinition", IntentFilterDefinition)
+
 	GetEventTriggerResponse_EventTriggerLimits = GetEventTriggerResponse.AddMember("EventTriggerLimits", EventTriggerLimits)
 
 	GetEventTriggerResponse_CreatedAt = GetEventTriggerResponse.AddMember("CreatedAt", _timestamp)
@@ -10489,6 +11003,20 @@ func init() {
 	GetIntegrationResponse_EventTriggerNames = GetIntegrationResponse.AddMember("EventTriggerNames", _EventTriggerNames)
 
 	GetIntegrationResponse_Scope = GetIntegrationResponse.AddMember("Scope", Scope)
+
+	GetIntentDefinitionRequest_DomainName = GetIntentDefinitionRequest.AddMember("DomainName", _name, &smithytraits.HTTPLabel{})
+
+	GetIntentDefinitionRequest_IntentDomain = GetIntentDefinitionRequest.AddMember("IntentDomain", IntentDomain, &smithytraits.HTTPLabel{})
+
+	GetIntentDefinitionResponse_DomainName = GetIntentDefinitionResponse.AddMember("DomainName", _name)
+
+	GetIntentDefinitionResponse_IntentDomain = GetIntentDefinitionResponse.AddMember("IntentDomain", IntentDomain)
+
+	GetIntentDefinitionResponse_Intents = GetIntentDefinitionResponse.AddMember("Intents", _IntentConfigList)
+
+	GetIntentDefinitionResponse_CreatedAt = GetIntentDefinitionResponse.AddMember("CreatedAt", _timestamp)
+
+	GetIntentDefinitionResponse_LastUpdatedAt = GetIntentDefinitionResponse.AddMember("LastUpdatedAt", _timestamp)
 
 	GetMatchesRequest_NextToken = GetMatchesRequest.AddMember("NextToken", _token, &smithytraits.HTTPQuery{Name: "next-token"})
 
@@ -10984,6 +11512,16 @@ func init() {
 
 	ListIntegrationsResponse_NextToken = ListIntegrationsResponse.AddMember("NextToken", _token)
 
+	ListIntentTypesRequest_IntentDomain = ListIntentTypesRequest.AddMember("IntentDomain", IntentDomain, &smithytraits.HTTPQuery{Name: "intent-domain"})
+
+	ListIntentTypesRequest_MaxResults = ListIntentTypesRequest.AddMember("MaxResults", _ListIntentTypesRequestMaxResultsInteger, &smithytraits.HTTPQuery{Name: "max-results"})
+
+	ListIntentTypesRequest_NextToken = ListIntentTypesRequest.AddMember("NextToken", _token, &smithytraits.HTTPQuery{Name: "next-token"})
+
+	ListIntentTypesResponse_Items = ListIntentTypesResponse.AddMember("Items", _IntentTypeGroupList)
+
+	ListIntentTypesResponse_NextToken = ListIntentTypesResponse.AddMember("NextToken", _token)
+
 	ListObjectTypeAttributesRequest_NextToken = ListObjectTypeAttributesRequest.AddMember("NextToken", _token, &smithytraits.HTTPQuery{Name: "next-token"})
 
 	ListObjectTypeAttributesRequest_MaxResults = ListObjectTypeAttributesRequest.AddMember("MaxResults", _maxSize100, &smithytraits.HTTPQuery{Name: "max-results"})
@@ -11254,6 +11792,28 @@ func init() {
 
 	PutIntegrationResponse_Scope = PutIntegrationResponse.AddMember("Scope", Scope)
 
+	PutIntentDefinitionRequest_DomainName = PutIntentDefinitionRequest.AddMember("DomainName", _name, &smithytraits.HTTPLabel{})
+
+	PutIntentDefinitionRequest_IntentDomain = PutIntentDefinitionRequest.AddMember("IntentDomain", IntentDomain, &smithytraits.HTTPLabel{})
+
+	PutIntentDefinitionRequest_Intents = PutIntentDefinitionRequest.AddMember("Intents", _IntentConfigList)
+
+	PutIntentDefinitionRequest_Tags = PutIntentDefinitionRequest.AddMember("Tags", _TagMap)
+
+	PutIntentDefinitionResponse_DomainName = PutIntentDefinitionResponse.AddMember("DomainName", _name)
+
+	PutIntentDefinitionResponse_IntentDomain = PutIntentDefinitionResponse.AddMember("IntentDomain", IntentDomain)
+
+	PutIntentDefinitionResponse_IntentDefinitionArn = PutIntentDefinitionResponse.AddMember("IntentDefinitionArn", _Arn)
+
+	PutIntentDefinitionResponse_Intents = PutIntentDefinitionResponse.AddMember("Intents", _IntentConfigList)
+
+	PutIntentDefinitionResponse_CreatedAt = PutIntentDefinitionResponse.AddMember("CreatedAt", _timestamp)
+
+	PutIntentDefinitionResponse_LastUpdatedAt = PutIntentDefinitionResponse.AddMember("LastUpdatedAt", _timestamp)
+
+	PutIntentDefinitionResponse_Tags = PutIntentDefinitionResponse.AddMember("Tags", _TagMap)
+
 	PutProfileObjectRequest_ObjectTypeName = PutProfileObjectRequest.AddMember("ObjectTypeName", _typeName)
 
 	PutProfileObjectRequest_Object = PutProfileObjectRequest.AddMember("Object", _stringifiedJson)
@@ -11510,6 +12070,8 @@ func init() {
 
 	UpdateEventTriggerRequest_SegmentFilter = UpdateEventTriggerRequest.AddMember("SegmentFilter", _name)
 
+	UpdateEventTriggerRequest_IntentFilterDefinition = UpdateEventTriggerRequest.AddMember("IntentFilterDefinition", IntentFilterDefinition)
+
 	UpdateEventTriggerRequest_EventTriggerLimits = UpdateEventTriggerRequest.AddMember("EventTriggerLimits", EventTriggerLimits)
 
 	UpdateEventTriggerResponse_EventTriggerName = UpdateEventTriggerResponse.AddMember("EventTriggerName", _name)
@@ -11521,6 +12083,8 @@ func init() {
 	UpdateEventTriggerResponse_EventTriggerConditions = UpdateEventTriggerResponse.AddMember("EventTriggerConditions", _EventTriggerConditions)
 
 	UpdateEventTriggerResponse_SegmentFilter = UpdateEventTriggerResponse.AddMember("SegmentFilter", _name)
+
+	UpdateEventTriggerResponse_IntentFilterDefinition = UpdateEventTriggerResponse.AddMember("IntentFilterDefinition", IntentFilterDefinition)
 
 	UpdateEventTriggerResponse_EventTriggerLimits = UpdateEventTriggerResponse.AddMember("EventTriggerLimits", EventTriggerLimits)
 

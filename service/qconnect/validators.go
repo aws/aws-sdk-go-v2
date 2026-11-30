@@ -2718,6 +2718,102 @@ func validateContentFeedbackData(v types.ContentFeedbackData) error {
 	}
 }
 
+func validateContextConfiguration(v *types.ContextConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContextConfiguration"}
+	if v.Entries == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Entries"))
+	} else if v.Entries != nil {
+		if err := validateContextConfigurationList(v.Entries); err != nil {
+			invalidParams.AddNested("Entries", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateContextConfigurationEntry(v *types.ContextConfigurationEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContextConfigurationEntry"}
+	if v.DestinationConfiguration == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DestinationConfiguration"))
+	} else if v.DestinationConfiguration != nil {
+		if err := validateDestinationConfiguration(v.DestinationConfiguration); err != nil {
+			invalidParams.AddNested("DestinationConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.DataConfiguration == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DataConfiguration"))
+	} else if v.DataConfiguration != nil {
+		if err := validateDataConfiguration(v.DataConfiguration); err != nil {
+			invalidParams.AddNested("DataConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateContextConfigurationList(v []types.ContextConfigurationEntry) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContextConfigurationList"}
+	for i := range v {
+		if err := validateContextConfigurationEntry(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateContextDataDestinationConfiguration(v *types.ContextDataDestinationConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContextDataDestinationConfiguration"}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateContextFulfillmentConfiguration(v types.ContextFulfillmentConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ContextFulfillmentConfiguration"}
+	switch uv := v.(type) {
+	case *types.ContextFulfillmentConfigurationMemberDataRequestFulfillmentConfiguration:
+		if err := validateDataRequestFulfillmentConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[dataRequestFulfillmentConfiguration]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateConversationContext(v *types.ConversationContext) error {
 	if v == nil {
 		return nil
@@ -2733,6 +2829,43 @@ func validateConversationContext(v *types.ConversationContext) error {
 	}
 }
 
+func validateDataConfiguration(v *types.DataConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DataConfiguration"}
+	if len(v.ContextFulfillmentTiming) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ContextFulfillmentTiming"))
+	}
+	if v.ContextFulfillmentConfiguration == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ContextFulfillmentConfiguration"))
+	} else if v.ContextFulfillmentConfiguration != nil {
+		if err := validateContextFulfillmentConfiguration(v.ContextFulfillmentConfiguration); err != nil {
+			invalidParams.AddNested("ContextFulfillmentConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDataRequestFulfillmentConfiguration(v *types.DataRequestFulfillmentConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DataRequestFulfillmentConfiguration"}
+	if len(v.DataRequestType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("DataRequestType"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateDelegateAgentConfiguration(v *types.DelegateAgentConfiguration) error {
 	if v == nil {
 		return nil
@@ -2740,6 +2873,47 @@ func validateDelegateAgentConfiguration(v *types.DelegateAgentConfiguration) err
 	invalidParams := smithy.InvalidParamsError{Context: "DelegateAgentConfiguration"}
 	if v.AgentTarget == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("AgentTarget"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDestinationConfiguration(v *types.DestinationConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DestinationConfiguration"}
+	if len(v.DestinationType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("DestinationType"))
+	}
+	if v.Destination == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Destination"))
+	} else if v.Destination != nil {
+		if err := validateDestinationTypeConfiguration(v.Destination); err != nil {
+			invalidParams.AddNested("Destination", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDestinationTypeConfiguration(v types.DestinationTypeConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DestinationTypeConfiguration"}
+	switch uv := v.(type) {
+	case *types.DestinationTypeConfigurationMemberContextData:
+		if err := validateContextDataDestinationConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[contextData]", err.(smithy.InvalidParamsError))
+		}
+
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3515,6 +3689,11 @@ func validateOrchestrationAIAgentConfiguration(v *types.OrchestrationAIAgentConf
 	if v.ToolConfigurations != nil {
 		if err := validateToolConfigurationList(v.ToolConfigurations); err != nil {
 			invalidParams.AddNested("ToolConfigurations", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.ContextConfiguration != nil {
+		if err := validateContextConfiguration(v.ContextConfiguration); err != nil {
+			invalidParams.AddNested("ContextConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.MultiAgentConfigurations != nil {

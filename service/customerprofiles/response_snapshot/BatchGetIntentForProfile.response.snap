@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"Errors":[{"Code":"INSUFFICIENT_DATA","IntentType":"PRICE_SENSITIVITY","Message":"__Message__"},{"Code":"INSUFFICIENT_DATA","IntentType":"PRICE_SENSITIVITY","Message":"__Message__"}],"Intents":[{"IntentType":"PRICE_SENSITIVITY","Summary":"__Summary__","Value":"__Value__"},{"IntentType":"PRICE_SENSITIVITY","Summary":"__Summary__","Value":"__Value__"}]}

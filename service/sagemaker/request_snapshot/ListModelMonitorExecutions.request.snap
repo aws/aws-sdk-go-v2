@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: SageMaker.ListModelMonitorExecutions
+
+{"MaxResults":1,"ModelMonitorConfigNameOrArn":"__ModelMonitorConfigNameOrArn__","NextToken":"__NextToken__","ScheduledAfter":946684800,"ScheduledBefore":946684800,"StatusEquals":"Pending"}

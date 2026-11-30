@@ -98,6 +98,18 @@ func TestCheckSnapshot_BatchGetCalculatedAttributeForProfile(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_BatchGetIntentForProfile(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetIntentForProfile(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchGetIntentForProfile")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_BatchGetProfile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.BatchGetProfile(context.Background(), nil, func(o *Options) {
@@ -374,6 +386,18 @@ func TestCheckSnapshot_DeleteIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteIntentDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteIntentDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteIntentDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteProfile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteProfile(context.Background(), nil, func(o *Options) {
@@ -631,6 +655,18 @@ func TestCheckSnapshot_GetIntegration(t *testing.T) {
 	_, err := svc.GetIntegration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetIntegration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetIntentDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetIntentDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetIntentDefinition")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -998,6 +1034,18 @@ func TestCheckSnapshot_ListIntegrations(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListIntentTypes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListIntentTypes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListIntentTypes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListObjectTypeAttributes(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListObjectTypeAttributes(context.Background(), nil, func(o *Options) {
@@ -1238,6 +1286,18 @@ func TestCheckSnapshot_PutIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_PutIntentDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutIntentDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutIntentDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PutProfileObject(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutProfileObject(context.Background(), nil, func(o *Options) {
@@ -1470,6 +1530,18 @@ func TestUpdateSnapshot_BatchGetCalculatedAttributeForProfile(t *testing.T) {
 	_, err := svc.BatchGetCalculatedAttributeForProfile(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "BatchGetCalculatedAttributeForProfile")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_BatchGetIntentForProfile(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchGetIntentForProfile(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchGetIntentForProfile")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1753,6 +1825,18 @@ func TestUpdateSnapshot_DeleteIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteIntentDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteIntentDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteIntentDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteProfile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteProfile(context.Background(), nil, func(o *Options) {
@@ -2010,6 +2094,18 @@ func TestUpdateSnapshot_GetIntegration(t *testing.T) {
 	_, err := svc.GetIntegration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetIntegration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetIntentDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetIntentDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetIntentDefinition")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2377,6 +2473,18 @@ func TestUpdateSnapshot_ListIntegrations(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListIntentTypes(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListIntentTypes(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListIntentTypes")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListObjectTypeAttributes(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListObjectTypeAttributes(context.Background(), nil, func(o *Options) {
@@ -2610,6 +2718,18 @@ func TestUpdateSnapshot_PutIntegration(t *testing.T) {
 	_, err := svc.PutIntegration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "PutIntegration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutIntentDefinition(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutIntentDefinition(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutIntentDefinition")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

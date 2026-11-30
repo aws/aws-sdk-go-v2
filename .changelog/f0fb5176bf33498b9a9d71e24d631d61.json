@@ -1,0 +1,8 @@
+{
+    "id": "f0fb5176-bf33-498b-9a9d-71e24d631d61",
+    "type": "feature",
+    "description": "ECR Pull Through Cache Support for ECR Public release",
+    "modules": [
+        "service/ecr"
+    ]
+}

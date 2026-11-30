@@ -4049,6 +4049,43 @@ var AutoEvaluationDetails_AutoEvaluationEnabled *smithy.Schema
 
 var AutoEvaluationDetails_AutoEvaluationStatus *smithy.Schema
 
+var _AutoEvaluationParticipantIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "AutoEvaluationParticipantIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var _AutoEvaluationParticipantIdentifierList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "AutoEvaluationParticipantIdentifierList",
+}, smithy.ShapeTypeList, 1)
+var _AutoEvaluationParticipantIdentifierList_member *smithy.Schema
+
+var AutoEvaluationParticipantSelection = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "AutoEvaluationParticipantSelection",
+}, smithy.ShapeTypeStructure, 3)
+var AutoEvaluationParticipantSelection_ParticipantType *smithy.Schema
+
+var AutoEvaluationParticipantSelection_SelectionMode *smithy.Schema
+
+var AutoEvaluationParticipantSelection_ParticipantIdentifiers *smithy.Schema
+
+var AutoEvaluationParticipantSelectionMode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "AutoEvaluationParticipantSelectionMode",
+}, smithy.ShapeTypeEnum, 2)
+var AutoEvaluationParticipantSelectionMode_ALL *smithy.Schema
+
+var AutoEvaluationParticipantSelectionMode_SPECIFIC *smithy.Schema
+
+var AutoEvaluationParticipantType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "AutoEvaluationParticipantType",
+}, smithy.ShapeTypeEnum, 2)
+var AutoEvaluationParticipantType_AI_AGENT *smithy.Schema
+
+var AutoEvaluationParticipantType_LEX_BOT *smithy.Schema
+
 var AutoEvaluationStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "AutoEvaluationStatus",
@@ -5595,7 +5632,7 @@ var ContactNotTerminatedException_Message *smithy.Schema
 var ContactParticipantRole = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "ContactParticipantRole",
-}, smithy.ShapeTypeEnum, 4)
+}, smithy.ShapeTypeEnum, 6)
 var ContactParticipantRole_AGENT *smithy.Schema
 
 var ContactParticipantRole_SYSTEM *smithy.Schema
@@ -5603,6 +5640,10 @@ var ContactParticipantRole_SYSTEM *smithy.Schema
 var ContactParticipantRole_CUSTOM_BOT *smithy.Schema
 
 var ContactParticipantRole_CUSTOMER *smithy.Schema
+
+var ContactParticipantRole_LEX_BOT *smithy.Schema
+
+var ContactParticipantRole_AI_AGENT *smithy.Schema
 
 var ContactRecordingType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
@@ -7244,7 +7285,7 @@ var EvaluationForm_AIVersion *smithy.Schema
 var EvaluationFormAiMetricsField = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "EvaluationFormAiMetricsField",
-}, smithy.ShapeTypeEnum, 10)
+}, smithy.ShapeTypeEnum, 12)
 var EvaluationFormAiMetricsField_AI_SESSION_IS_HANDED_OFF *smithy.Schema
 
 var EvaluationFormAiMetricsField_AI_SESSION_SELF_SERVICE_DURATION *smithy.Schema
@@ -7256,6 +7297,10 @@ var EvaluationFormAiMetricsField_AI_SESSION_COMPLETENESS_SCORE *smithy.Schema
 var EvaluationFormAiMetricsField_AI_SESSION_FAITHFULNESS_SCORE *smithy.Schema
 
 var EvaluationFormAiMetricsField_AI_AGENT_MAX_PROMPT_LATENCY *smithy.Schema
+
+var EvaluationFormAiMetricsField_AI_AGENT_INVOCATION_SUCCESS *smithy.Schema
+
+var EvaluationFormAiMetricsField_AI_AGENT_GOAL_SUCCESS *smithy.Schema
 
 var EvaluationFormAiMetricsField_AI_TOOL_MAX_LATENCY *smithy.Schema
 
@@ -7311,6 +7356,16 @@ var EvaluationFormAutoEvaluationConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Name:      "EvaluationFormAutoEvaluationConfiguration",
 }, smithy.ShapeTypeStructure, 1)
 var EvaluationFormAutoEvaluationConfiguration_Enabled *smithy.Schema
+
+var EvaluationFormAutomatedParticipantRole = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "EvaluationFormAutomatedParticipantRole",
+}, smithy.ShapeTypeEnum, 3)
+var EvaluationFormAutomatedParticipantRole_LEX_BOT *smithy.Schema
+
+var EvaluationFormAutomatedParticipantRole_AI_AGENT *smithy.Schema
+
+var EvaluationFormAutomatedParticipantRole_SYSTEM *smithy.Schema
 
 var _EvaluationFormContactAttributeKey = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
@@ -8107,7 +8162,7 @@ var EvaluationFormSearchFilter_AttributeFilter *smithy.Schema
 var EvaluationFormSearchSummary = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "EvaluationFormSearchSummary",
-}, smithy.ShapeTypeStructure, 18)
+}, smithy.ShapeTypeStructure, 19)
 var EvaluationFormSearchSummary_EvaluationFormId *smithy.Schema
 
 var EvaluationFormSearchSummary_EvaluationFormArn *smithy.Schema
@@ -8139,6 +8194,8 @@ var EvaluationFormSearchSummary_AutoEvaluationEnabled *smithy.Schema
 var EvaluationFormSearchSummary_EvaluationFormLanguage *smithy.Schema
 
 var EvaluationFormSearchSummary_ContactInteractionType *smithy.Schema
+
+var EvaluationFormSearchSummary_AutomatedParticipantRole *smithy.Schema
 
 var EvaluationFormSearchSummary_Tags *smithy.Schema
 
@@ -8284,8 +8341,10 @@ var _EvaluationFormSummaryList_member *smithy.Schema
 var EvaluationFormTargetConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "EvaluationFormTargetConfiguration",
-}, smithy.ShapeTypeStructure, 1)
+}, smithy.ShapeTypeStructure, 2)
 var EvaluationFormTargetConfiguration_ContactInteractionType *smithy.Schema
+
+var EvaluationFormTargetConfiguration_AutomatedParticipantRole *smithy.Schema
 
 var EvaluationFormTextQuestionAutomation = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
@@ -8895,7 +8954,7 @@ var _EventBridgeActionName = smithy.NewSchema(smithy.ShapeID{
 var EventSourceName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "EventSourceName",
-}, smithy.ShapeTypeEnum, 19)
+}, smithy.ShapeTypeEnum, 20)
 var EventSourceName_OnPostCallAnalysisAvailable *smithy.Schema
 
 var EventSourceName_OnRealTimeCallAnalysisAvailable *smithy.Schema
@@ -8934,10 +8993,12 @@ var EventSourceName_OnScheduleUpdate *smithy.Schema
 
 var EventSourceName_OnScheduleTimeOffRequestActivity *smithy.Schema
 
+var EventSourceName_OnAIAgentLogAvailable *smithy.Schema
+
 var ExecutionRecord = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "ExecutionRecord",
-}, smithy.ShapeTypeStructure, 4)
+}, smithy.ShapeTypeStructure, 5)
 var ExecutionRecord_ObservationId *smithy.Schema
 
 var ExecutionRecord_Status *smithy.Schema
@@ -8945,6 +9006,8 @@ var ExecutionRecord_Status *smithy.Schema
 var ExecutionRecord_Timestamp *smithy.Schema
 
 var ExecutionRecord_Record *smithy.Schema
+
+var ExecutionRecord_RecordType *smithy.Schema
 
 var _ExecutionRecordList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
@@ -11632,7 +11695,7 @@ var _NumberValueList_member *smithy.Schema
 var NumericQuestionPropertyAutomationLabel = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "NumericQuestionPropertyAutomationLabel",
-}, smithy.ShapeTypeEnum, 22)
+}, smithy.ShapeTypeEnum, 25)
 var NumericQuestionPropertyAutomationLabel_OVERALL_CUSTOMER_SENTIMENT_SCORE *smithy.Schema
 
 var NumericQuestionPropertyAutomationLabel_OVERALL_AGENT_SENTIMENT_SCORE *smithy.Schema
@@ -11676,6 +11739,12 @@ var NumericQuestionPropertyAutomationLabel_AI_TOOL_SELECTION_ACCURACY *smithy.Sc
 var NumericQuestionPropertyAutomationLabel_AI_TOOL_PARAMETER_ACCURACY *smithy.Schema
 
 var NumericQuestionPropertyAutomationLabel_AI_TOOL_UTILIZATION_ACCURACY *smithy.Schema
+
+var NumericQuestionPropertyAutomationLabel_AI_AGENT_CONVERSATION_TURNS *smithy.Schema
+
+var NumericQuestionPropertyAutomationLabel_AI_AGENT_CONTEXT_FIDELITY_SCORE *smithy.Schema
+
+var NumericQuestionPropertyAutomationLabel_LEX_BOT_INTENTS_SUCCESS_RATE *smithy.Schema
 
 var NumericQuestionPropertyValueAutomation = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
@@ -12195,10 +12264,78 @@ var _PersistentConnectionConfigs = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _PersistentConnectionConfigs_member *smithy.Schema
 
+var PersonaCommunicationStyle = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "PersonaCommunicationStyle",
+}, smithy.ShapeTypeEnum, 4)
+var PersonaCommunicationStyle_STANDARD *smithy.Schema
+
+var PersonaCommunicationStyle_VERBOSE *smithy.Schema
+
+var PersonaCommunicationStyle_CONCISE *smithy.Schema
+
+var PersonaCommunicationStyle_TERSE *smithy.Schema
+
+var PersonaCooperativeness = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "PersonaCooperativeness",
+}, smithy.ShapeTypeEnum, 3)
+var PersonaCooperativeness_NEUTRAL *smithy.Schema
+
+var PersonaCooperativeness_COOPERATIVE *smithy.Schema
+
+var PersonaCooperativeness_UNCOOPERATIVE *smithy.Schema
+
+var _PersonaDomainKnowledge = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "PersonaDomainKnowledge",
+}, smithy.ShapeTypeString, 0)
+
+var PersonaEmotionalState = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "PersonaEmotionalState",
+}, smithy.ShapeTypeEnum, 6)
+var PersonaEmotionalState_NEUTRAL *smithy.Schema
+
+var PersonaEmotionalState_FRUSTRATED *smithy.Schema
+
+var PersonaEmotionalState_ANGRY *smithy.Schema
+
+var PersonaEmotionalState_ANXIOUS *smithy.Schema
+
+var PersonaEmotionalState_HAPPY *smithy.Schema
+
+var PersonaEmotionalState_CONFUSED *smithy.Schema
+
+var _PersonaLanguage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "PersonaLanguage",
+}, smithy.ShapeTypeString, 0)
+
 var _PersonalizeDomainName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "PersonalizeDomainName",
 }, smithy.ShapeTypeString, 0)
+
+var _PersonaName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "PersonaName",
+}, smithy.ShapeTypeString, 0)
+
+var _PersonaVoice = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "PersonaVoice",
+}, smithy.ShapeTypeString, 0)
+
+var PersonaVoiceEngine = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "PersonaVoiceEngine",
+}, smithy.ShapeTypeEnum, 3)
+var PersonaVoiceEngine_STANDARD *smithy.Schema
+
+var PersonaVoiceEngine_NEURAL *smithy.Schema
+
+var PersonaVoiceEngine_GENERATIVE *smithy.Schema
 
 var _PhoneNumber = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
@@ -14147,6 +14284,20 @@ var RecordPrimaryValue_LastModifiedTime *smithy.Schema
 
 var RecordPrimaryValue_LastModifiedRegion *smithy.Schema
 
+var RecordType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "RecordType",
+}, smithy.ShapeTypeEnum, 5)
+var RecordType_INITIATION *smithy.Schema
+
+var RecordType_EXECUTION_START *smithy.Schema
+
+var RecordType_OBSERVATION *smithy.Schema
+
+var RecordType_COMPLETION *smithy.Schema
+
+var RecordType_MESSAGE *smithy.Schema
+
 var RecurrenceConfig = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "RecurrenceConfig",
@@ -15090,6 +15241,61 @@ var _S3Uri = smithy.NewSchema(smithy.ShapeID{
 	Name:      "S3Uri",
 }, smithy.ShapeTypeString, 0)
 
+var _ScenarioExpectedOutcome = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "ScenarioExpectedOutcome",
+}, smithy.ShapeTypeString, 0)
+
+var _ScenarioGoal = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "ScenarioGoal",
+}, smithy.ShapeTypeString, 0)
+
+var _ScenarioInitialQuery = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "ScenarioInitialQuery",
+}, smithy.ShapeTypeString, 0)
+
+var ScenarioKnownInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "ScenarioKnownInput",
+}, smithy.ShapeTypeStructure, 2)
+var ScenarioKnownInput_InputName *smithy.Schema
+
+var ScenarioKnownInput_InputValue *smithy.Schema
+
+var _ScenarioKnownInputName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "ScenarioKnownInputName",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _ScenarioKnownInputsList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "ScenarioKnownInputsList",
+}, smithy.ShapeTypeList, 1)
+var _ScenarioKnownInputsList_member *smithy.Schema
+
+var _ScenarioKnownInputValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "ScenarioKnownInputValue",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _ScenarioMaxTurns = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "ScenarioMaxTurns",
+}, smithy.ShapeTypeInteger, 0)
+
+var _ScenarioName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "ScenarioName",
+}, smithy.ShapeTypeString, 0)
+
+var ScenarioStopConditions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "ScenarioStopConditions",
+}, smithy.ShapeTypeStructure, 1)
+var ScenarioStopConditions_MaxTurns *smithy.Schema
+
 var ScreenShareCapability = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "ScreenShareCapability",
@@ -15891,8 +16097,10 @@ var _Subject = smithy.NewSchema(smithy.ShapeID{
 var SubmitAutoEvaluationActionDefinition = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "SubmitAutoEvaluationActionDefinition",
-}, smithy.ShapeTypeStructure, 1)
+}, smithy.ShapeTypeStructure, 2)
 var SubmitAutoEvaluationActionDefinition_EvaluationFormId *smithy.Schema
+
+var SubmitAutoEvaluationActionDefinition_ParticipantSelection *smithy.Schema
 
 var _Subtype = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
@@ -15979,6 +16187,52 @@ var _SupportsPreaggregateCalculation = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "SupportsPreaggregateCalculation",
 }, smithy.ShapeTypeBoolean, 0)
+
+var SyntheticCustomerConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "SyntheticCustomerConfiguration",
+}, smithy.ShapeTypeStructure, 3)
+var SyntheticCustomerConfiguration_Enabled *smithy.Schema
+
+var SyntheticCustomerConfiguration_Persona *smithy.Schema
+
+var SyntheticCustomerConfiguration_Scenario *smithy.Schema
+
+var SyntheticCustomerPersona = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "SyntheticCustomerPersona",
+}, smithy.ShapeTypeStructure, 8)
+var SyntheticCustomerPersona_Name *smithy.Schema
+
+var SyntheticCustomerPersona_CommunicationStyle *smithy.Schema
+
+var SyntheticCustomerPersona_Language *smithy.Schema
+
+var SyntheticCustomerPersona_Voice *smithy.Schema
+
+var SyntheticCustomerPersona_VoiceEngine *smithy.Schema
+
+var SyntheticCustomerPersona_DomainKnowledge *smithy.Schema
+
+var SyntheticCustomerPersona_EmotionalState *smithy.Schema
+
+var SyntheticCustomerPersona_Cooperativeness *smithy.Schema
+
+var SyntheticCustomerScenario = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "SyntheticCustomerScenario",
+}, smithy.ShapeTypeStructure, 6)
+var SyntheticCustomerScenario_Name *smithy.Schema
+
+var SyntheticCustomerScenario_Goal *smithy.Schema
+
+var SyntheticCustomerScenario_ExpectedOutcome *smithy.Schema
+
+var SyntheticCustomerScenario_InitialQuery *smithy.Schema
+
+var SyntheticCustomerScenario_StopConditions *smithy.Schema
+
+var SyntheticCustomerScenario_KnownInputs *smithy.Schema
 
 var _TagAndConditionList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
@@ -16322,7 +16576,7 @@ var _TemplateId = smithy.NewSchema(smithy.ShapeID{
 var TestCase = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "TestCase",
-}, smithy.ShapeTypeStructure, 12)
+}, smithy.ShapeTypeStructure, 13)
 var TestCase_Arn *smithy.Schema
 
 var TestCase_Id *smithy.Schema
@@ -16334,6 +16588,8 @@ var TestCase_Content *smithy.Schema
 var TestCase_EntryPoint *smithy.Schema
 
 var TestCase_InitializationData *smithy.Schema
+
+var TestCase_SyntheticCustomerConfiguration *smithy.Schema
 
 var TestCase_Description *smithy.Schema
 
@@ -16698,6 +16954,17 @@ var _TranscriptCriteriaList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "TranscriptCriteriaList",
 }, smithy.ShapeTypeList, 1)
 var _TranscriptCriteriaList_member *smithy.Schema
+
+var _TranscriptionLanguageCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "TranscriptionLanguageCode",
+}, smithy.ShapeTypeString, 0)
+
+var _TranscriptionLanguageCodeList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.connect",
+	Name:      "TranscriptionLanguageCodeList",
+}, smithy.ShapeTypeList, 1)
+var _TranscriptionLanguageCodeList_member *smithy.Schema
 
 var TrendIndicator = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
@@ -17486,10 +17753,12 @@ var _ViewVersionSummaryList_member *smithy.Schema
 var Visibility = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "Visibility",
-}, smithy.ShapeTypeEnum, 3)
+}, smithy.ShapeTypeEnum, 4)
 var Visibility_All *smithy.Schema
 
 var Visibility_Assigned *smithy.Schema
+
+var Visibility_Public *smithy.Schema
 
 var Visibility_None *smithy.Schema
 
@@ -17654,12 +17923,14 @@ var _VocabularySummaryList_member *smithy.Schema
 var VoiceCallEntryPointParameters = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "VoiceCallEntryPointParameters",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 4)
 var VoiceCallEntryPointParameters_SourcePhoneNumber *smithy.Schema
 
 var VoiceCallEntryPointParameters_DestinationPhoneNumber *smithy.Schema
 
 var VoiceCallEntryPointParameters_FlowId *smithy.Schema
+
+var VoiceCallEntryPointParameters_TranscriptionLanguageCodes *smithy.Schema
 
 var VoiceEnhancementConfig = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
@@ -19433,7 +19704,7 @@ var CreateTaskTemplateResponse_Arn *smithy.Schema
 var CreateTestCaseRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "CreateTestCaseRequest",
-}, smithy.ShapeTypeStructure, 11)
+}, smithy.ShapeTypeStructure, 12)
 var CreateTestCaseRequest_InstanceId *smithy.Schema
 
 var CreateTestCaseRequest_Name *smithy.Schema
@@ -19445,6 +19716,8 @@ var CreateTestCaseRequest_Content *smithy.Schema
 var CreateTestCaseRequest_EntryPoint *smithy.Schema
 
 var CreateTestCaseRequest_InitializationData *smithy.Schema
+
+var CreateTestCaseRequest_SyntheticCustomerConfiguration *smithy.Schema
 
 var CreateTestCaseRequest_Status *smithy.Schema
 
@@ -23961,12 +24234,14 @@ var StartContactConversationalAnalyticsJobResponse_ContactId *smithy.Schema
 var StartContactEvaluationRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "StartContactEvaluationRequest",
-}, smithy.ShapeTypeStructure, 6)
+}, smithy.ShapeTypeStructure, 7)
 var StartContactEvaluationRequest_InstanceId *smithy.Schema
 
 var StartContactEvaluationRequest_ContactId *smithy.Schema
 
 var StartContactEvaluationRequest_EvaluationFormId *smithy.Schema
+
+var StartContactEvaluationRequest_ContactParticipant *smithy.Schema
 
 var StartContactEvaluationRequest_AutoEvaluationConfiguration *smithy.Schema
 
@@ -25447,7 +25722,7 @@ var UpdateTaskTemplateResponse_CreatedTime *smithy.Schema
 var UpdateTestCaseRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.connect",
 	Name:      "UpdateTestCaseRequest",
-}, smithy.ShapeTypeStructure, 10)
+}, smithy.ShapeTypeStructure, 11)
 var UpdateTestCaseRequest_InstanceId *smithy.Schema
 
 var UpdateTestCaseRequest_TestCaseId *smithy.Schema
@@ -25457,6 +25732,8 @@ var UpdateTestCaseRequest_Content *smithy.Schema
 var UpdateTestCaseRequest_EntryPoint *smithy.Schema
 
 var UpdateTestCaseRequest_InitializationData *smithy.Schema
+
+var UpdateTestCaseRequest_SyntheticCustomerConfiguration *smithy.Schema
 
 var UpdateTestCaseRequest_Name *smithy.Schema
 
@@ -26686,6 +26963,22 @@ func init() {
 	AutoEvaluationDetails_AutoEvaluationEnabled = AutoEvaluationDetails.AddMember("AutoEvaluationEnabled", _Boolean)
 
 	AutoEvaluationDetails_AutoEvaluationStatus = AutoEvaluationDetails.AddMember("AutoEvaluationStatus", AutoEvaluationStatus)
+
+	_AutoEvaluationParticipantIdentifierList_member = _AutoEvaluationParticipantIdentifierList.AddMember("member", _AutoEvaluationParticipantIdentifier)
+
+	AutoEvaluationParticipantType_AI_AGENT = AutoEvaluationParticipantType.AddMember("AI_AGENT", smithyprelude.Unit)
+
+	AutoEvaluationParticipantType_LEX_BOT = AutoEvaluationParticipantType.AddMember("LEX_BOT", smithyprelude.Unit)
+
+	AutoEvaluationParticipantSelectionMode_ALL = AutoEvaluationParticipantSelectionMode.AddMember("ALL", smithyprelude.Unit)
+
+	AutoEvaluationParticipantSelectionMode_SPECIFIC = AutoEvaluationParticipantSelectionMode.AddMember("SPECIFIC", smithyprelude.Unit)
+
+	AutoEvaluationParticipantSelection_ParticipantType = AutoEvaluationParticipantSelection.AddMember("ParticipantType", AutoEvaluationParticipantType)
+
+	AutoEvaluationParticipantSelection_SelectionMode = AutoEvaluationParticipantSelection.AddMember("SelectionMode", AutoEvaluationParticipantSelectionMode)
+
+	AutoEvaluationParticipantSelection_ParticipantIdentifiers = AutoEvaluationParticipantSelection.AddMember("ParticipantIdentifiers", _AutoEvaluationParticipantIdentifierList)
 
 	AutomaticFailConfiguration_TargetSection = AutomaticFailConfiguration.AddMember("TargetSection", _ReferenceId)
 
@@ -28367,6 +28660,10 @@ func init() {
 
 	ContactParticipantRole_CUSTOMER = ContactParticipantRole.AddMember("CUSTOMER", smithyprelude.Unit)
 
+	ContactParticipantRole_LEX_BOT = ContactParticipantRole.AddMember("LEX_BOT", smithyprelude.Unit)
+
+	ContactParticipantRole_AI_AGENT = ContactParticipantRole.AddMember("AI_AGENT", smithyprelude.Unit)
+
 	ContactRecordingType_AGENT = ContactRecordingType.AddMember("AGENT", smithyprelude.Unit)
 
 	ContactRecordingType_IVR = ContactRecordingType.AddMember("IVR", smithyprelude.Unit)
@@ -29301,6 +29598,10 @@ func init() {
 
 	EvaluationFormAiMetricsField_AI_AGENT_MAX_PROMPT_LATENCY = EvaluationFormAiMetricsField.AddMember("AI_AGENT_MAX_PROMPT_LATENCY", smithyprelude.Unit)
 
+	EvaluationFormAiMetricsField_AI_AGENT_INVOCATION_SUCCESS = EvaluationFormAiMetricsField.AddMember("AI_AGENT_INVOCATION_SUCCESS", smithyprelude.Unit)
+
+	EvaluationFormAiMetricsField_AI_AGENT_GOAL_SUCCESS = EvaluationFormAiMetricsField.AddMember("AI_AGENT_GOAL_SUCCESS", smithyprelude.Unit)
+
 	EvaluationFormAiMetricsField_AI_TOOL_MAX_LATENCY = EvaluationFormAiMetricsField.AddMember("AI_TOOL_MAX_LATENCY", smithyprelude.Unit)
 
 	EvaluationFormAiMetricsField_AI_TOOL_SELECTION_ACCURACY = EvaluationFormAiMetricsField.AddMember("AI_TOOL_SELECTION_ACCURACY", smithyprelude.Unit)
@@ -29547,6 +29848,12 @@ func init() {
 
 	NumericQuestionPropertyAutomationLabel_AI_TOOL_UTILIZATION_ACCURACY = NumericQuestionPropertyAutomationLabel.AddMember("AI_TOOL_UTILIZATION_ACCURACY", smithyprelude.Unit)
 
+	NumericQuestionPropertyAutomationLabel_AI_AGENT_CONVERSATION_TURNS = NumericQuestionPropertyAutomationLabel.AddMember("AI_AGENT_CONVERSATION_TURNS", smithyprelude.Unit)
+
+	NumericQuestionPropertyAutomationLabel_AI_AGENT_CONTEXT_FIDELITY_SCORE = NumericQuestionPropertyAutomationLabel.AddMember("AI_AGENT_CONTEXT_FIDELITY_SCORE", smithyprelude.Unit)
+
+	NumericQuestionPropertyAutomationLabel_LEX_BOT_INTENTS_SUCCESS_RATE = NumericQuestionPropertyAutomationLabel.AddMember("LEX_BOT_INTENTS_SUCCESS_RATE", smithyprelude.Unit)
+
 	NumericQuestionPropertyValueAutomation_Label = NumericQuestionPropertyValueAutomation.AddMember("Label", NumericQuestionPropertyAutomationLabel)
 
 	EvaluationFormQuestionAutomationAnswerSourceType_CONTACT_LENS_DATA = EvaluationFormQuestionAutomationAnswerSourceType.AddMember("CONTACT_LENS_DATA", smithyprelude.Unit)
@@ -29753,7 +30060,15 @@ func init() {
 
 	EvaluationReviewConfiguration_EligibilityDays = EvaluationReviewConfiguration.AddMember("EligibilityDays", _Integer)
 
+	EvaluationFormAutomatedParticipantRole_LEX_BOT = EvaluationFormAutomatedParticipantRole.AddMember("LEX_BOT", smithyprelude.Unit)
+
+	EvaluationFormAutomatedParticipantRole_AI_AGENT = EvaluationFormAutomatedParticipantRole.AddMember("AI_AGENT", smithyprelude.Unit)
+
+	EvaluationFormAutomatedParticipantRole_SYSTEM = EvaluationFormAutomatedParticipantRole.AddMember("SYSTEM", smithyprelude.Unit)
+
 	EvaluationFormTargetConfiguration_ContactInteractionType = EvaluationFormTargetConfiguration.AddMember("ContactInteractionType", ContactInteractionType)
+
+	EvaluationFormTargetConfiguration_AutomatedParticipantRole = EvaluationFormTargetConfiguration.AddMember("AutomatedParticipantRole", EvaluationFormAutomatedParticipantRole)
 
 	EvaluationFormLanguageCode_DE_DE = EvaluationFormLanguageCode.AddMember("DE_DE", smithyprelude.Unit)
 
@@ -30109,6 +30424,8 @@ func init() {
 
 	EvaluationFormSearchSummary_ContactInteractionType = EvaluationFormSearchSummary.AddMember("ContactInteractionType", ContactInteractionType)
 
+	EvaluationFormSearchSummary_AutomatedParticipantRole = EvaluationFormSearchSummary.AddMember("AutomatedParticipantRole", EvaluationFormAutomatedParticipantRole)
+
 	EvaluationFormSearchSummary_Tags = EvaluationFormSearchSummary.AddMember("Tags", _TagMap)
 
 	EvaluationFormSearchSummary_AIVersion = EvaluationFormSearchSummary.AddMember("AIVersion", _EvaluationFormAIVersion)
@@ -30337,6 +30654,8 @@ func init() {
 
 	EventSourceName_OnScheduleTimeOffRequestActivity = EventSourceName.AddMember("OnScheduleTimeOffRequestActivity", smithyprelude.Unit)
 
+	EventSourceName_OnAIAgentLogAvailable = EventSourceName.AddMember("OnAIAgentLogAvailable", smithyprelude.Unit)
+
 	ExecutionRecordStatus_PASSED = ExecutionRecordStatus.AddMember("PASSED", smithyprelude.Unit)
 
 	ExecutionRecordStatus_FAILED = ExecutionRecordStatus.AddMember("FAILED", smithyprelude.Unit)
@@ -30345,6 +30664,16 @@ func init() {
 
 	ExecutionRecordStatus_STOPPED = ExecutionRecordStatus.AddMember("STOPPED", smithyprelude.Unit)
 
+	RecordType_INITIATION = RecordType.AddMember("INITIATION", smithyprelude.Unit)
+
+	RecordType_EXECUTION_START = RecordType.AddMember("EXECUTION_START", smithyprelude.Unit)
+
+	RecordType_OBSERVATION = RecordType.AddMember("OBSERVATION", smithyprelude.Unit)
+
+	RecordType_COMPLETION = RecordType.AddMember("COMPLETION", smithyprelude.Unit)
+
+	RecordType_MESSAGE = RecordType.AddMember("MESSAGE", smithyprelude.Unit)
+
 	ExecutionRecord_ObservationId = ExecutionRecord.AddMember("ObservationId", _TestCaseResourceId)
 
 	ExecutionRecord_Status = ExecutionRecord.AddMember("Status", ExecutionRecordStatus)
@@ -30352,6 +30681,8 @@ func init() {
 	ExecutionRecord_Timestamp = ExecutionRecord.AddMember("Timestamp", _Timestamp)
 
 	ExecutionRecord_Record = ExecutionRecord.AddMember("Record", _ExecutionRecordString)
+
+	ExecutionRecord_RecordType = ExecutionRecord.AddMember("RecordType", RecordType)
 
 	_ExecutionRecordList_member = _ExecutionRecordList.AddMember("member", ExecutionRecord)
 
@@ -31643,6 +31974,38 @@ func init() {
 
 	_PersistentConnectionConfigs_member = _PersistentConnectionConfigs.AddMember("member", PersistentConnectionConfig)
 
+	PersonaCommunicationStyle_STANDARD = PersonaCommunicationStyle.AddMember("STANDARD", smithyprelude.Unit)
+
+	PersonaCommunicationStyle_VERBOSE = PersonaCommunicationStyle.AddMember("VERBOSE", smithyprelude.Unit)
+
+	PersonaCommunicationStyle_CONCISE = PersonaCommunicationStyle.AddMember("CONCISE", smithyprelude.Unit)
+
+	PersonaCommunicationStyle_TERSE = PersonaCommunicationStyle.AddMember("TERSE", smithyprelude.Unit)
+
+	PersonaCooperativeness_NEUTRAL = PersonaCooperativeness.AddMember("NEUTRAL", smithyprelude.Unit)
+
+	PersonaCooperativeness_COOPERATIVE = PersonaCooperativeness.AddMember("COOPERATIVE", smithyprelude.Unit)
+
+	PersonaCooperativeness_UNCOOPERATIVE = PersonaCooperativeness.AddMember("UNCOOPERATIVE", smithyprelude.Unit)
+
+	PersonaEmotionalState_NEUTRAL = PersonaEmotionalState.AddMember("NEUTRAL", smithyprelude.Unit)
+
+	PersonaEmotionalState_FRUSTRATED = PersonaEmotionalState.AddMember("FRUSTRATED", smithyprelude.Unit)
+
+	PersonaEmotionalState_ANGRY = PersonaEmotionalState.AddMember("ANGRY", smithyprelude.Unit)
+
+	PersonaEmotionalState_ANXIOUS = PersonaEmotionalState.AddMember("ANXIOUS", smithyprelude.Unit)
+
+	PersonaEmotionalState_HAPPY = PersonaEmotionalState.AddMember("HAPPY", smithyprelude.Unit)
+
+	PersonaEmotionalState_CONFUSED = PersonaEmotionalState.AddMember("CONFUSED", smithyprelude.Unit)
+
+	PersonaVoiceEngine_STANDARD = PersonaVoiceEngine.AddMember("STANDARD", smithyprelude.Unit)
+
+	PersonaVoiceEngine_NEURAL = PersonaVoiceEngine.AddMember("NEURAL", smithyprelude.Unit)
+
+	PersonaVoiceEngine_GENERATIVE = PersonaVoiceEngine.AddMember("GENERATIVE", smithyprelude.Unit)
+
 	PhoneType_SOFT_PHONE = PhoneType.AddMember("SOFT_PHONE", smithyprelude.Unit)
 
 	PhoneType_DESK_PHONE = PhoneType.AddMember("DESK_PHONE", smithyprelude.Unit)
@@ -32435,6 +32798,8 @@ func init() {
 
 	SubmitAutoEvaluationActionDefinition_EvaluationFormId = SubmitAutoEvaluationActionDefinition.AddMember("EvaluationFormId", _EvaluationFormId)
 
+	SubmitAutoEvaluationActionDefinition_ParticipantSelection = SubmitAutoEvaluationActionDefinition.AddMember("ParticipantSelection", AutoEvaluationParticipantSelection)
+
 	SendInAppNotificationActionDefinition_Content = SendInAppNotificationActionDefinition.AddMember("Content", _NotificationContent)
 
 	SendInAppNotificationActionDefinition_Recipient = SendInAppNotificationActionDefinition.AddMember("Recipient", NotificationRecipientType)
@@ -32566,6 +32931,14 @@ func init() {
 	RuleSummary_LastUpdatedTime = RuleSummary.AddMember("LastUpdatedTime", _Timestamp)
 
 	_RuleSummaryList_member = _RuleSummaryList.AddMember("member", RuleSummary)
+
+	ScenarioKnownInput_InputName = ScenarioKnownInput.AddMember("InputName", _ScenarioKnownInputName)
+
+	ScenarioKnownInput_InputValue = ScenarioKnownInput.AddMember("InputValue", _ScenarioKnownInputValue)
+
+	_ScenarioKnownInputsList_member = _ScenarioKnownInputsList.AddMember("member", ScenarioKnownInput)
+
+	ScenarioStopConditions_MaxTurns = ScenarioStopConditions.AddMember("MaxTurns", _ScenarioMaxTurns)
 
 	SearchableAgentCriteriaStep_AgentIds = SearchableAgentCriteriaStep.AddMember("AgentIds", _AgentResourceIdList)
 
@@ -32799,6 +33172,40 @@ func init() {
 
 	_SuccessfulRequestList_member = _SuccessfulRequestList.AddMember("member", SuccessfulRequest)
 
+	SyntheticCustomerPersona_Name = SyntheticCustomerPersona.AddMember("Name", _PersonaName)
+
+	SyntheticCustomerPersona_CommunicationStyle = SyntheticCustomerPersona.AddMember("CommunicationStyle", PersonaCommunicationStyle)
+
+	SyntheticCustomerPersona_Language = SyntheticCustomerPersona.AddMember("Language", _PersonaLanguage)
+
+	SyntheticCustomerPersona_Voice = SyntheticCustomerPersona.AddMember("Voice", _PersonaVoice)
+
+	SyntheticCustomerPersona_VoiceEngine = SyntheticCustomerPersona.AddMember("VoiceEngine", PersonaVoiceEngine)
+
+	SyntheticCustomerPersona_DomainKnowledge = SyntheticCustomerPersona.AddMember("DomainKnowledge", _PersonaDomainKnowledge)
+
+	SyntheticCustomerPersona_EmotionalState = SyntheticCustomerPersona.AddMember("EmotionalState", PersonaEmotionalState)
+
+	SyntheticCustomerPersona_Cooperativeness = SyntheticCustomerPersona.AddMember("Cooperativeness", PersonaCooperativeness)
+
+	SyntheticCustomerScenario_Name = SyntheticCustomerScenario.AddMember("Name", _ScenarioName)
+
+	SyntheticCustomerScenario_Goal = SyntheticCustomerScenario.AddMember("Goal", _ScenarioGoal)
+
+	SyntheticCustomerScenario_ExpectedOutcome = SyntheticCustomerScenario.AddMember("ExpectedOutcome", _ScenarioExpectedOutcome)
+
+	SyntheticCustomerScenario_InitialQuery = SyntheticCustomerScenario.AddMember("InitialQuery", _ScenarioInitialQuery)
+
+	SyntheticCustomerScenario_StopConditions = SyntheticCustomerScenario.AddMember("StopConditions", ScenarioStopConditions)
+
+	SyntheticCustomerScenario_KnownInputs = SyntheticCustomerScenario.AddMember("KnownInputs", _ScenarioKnownInputsList)
+
+	SyntheticCustomerConfiguration_Enabled = SyntheticCustomerConfiguration.AddMember("Enabled", _NullableBoolean)
+
+	SyntheticCustomerConfiguration_Persona = SyntheticCustomerConfiguration.AddMember("Persona", SyntheticCustomerPersona)
+
+	SyntheticCustomerConfiguration_Scenario = SyntheticCustomerConfiguration.AddMember("Scenario", SyntheticCustomerScenario)
+
 	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
 
 	TagSet_key = TagSet.AddMember("key", _TagKey)
@@ -32893,11 +33300,15 @@ func init() {
 
 	TestCaseEntryPointType_CHAT = TestCaseEntryPointType.AddMember("CHAT", smithyprelude.Unit)
 
+	_TranscriptionLanguageCodeList_member = _TranscriptionLanguageCodeList.AddMember("member", _TranscriptionLanguageCode)
+
 	VoiceCallEntryPointParameters_SourcePhoneNumber = VoiceCallEntryPointParameters.AddMember("SourcePhoneNumber", _PhoneNumber)
 
 	VoiceCallEntryPointParameters_DestinationPhoneNumber = VoiceCallEntryPointParameters.AddMember("DestinationPhoneNumber", _PhoneNumber)
 
 	VoiceCallEntryPointParameters_FlowId = VoiceCallEntryPointParameters.AddMember("FlowId", _ContactFlowId)
+
+	VoiceCallEntryPointParameters_TranscriptionLanguageCodes = VoiceCallEntryPointParameters.AddMember("TranscriptionLanguageCodes", _TranscriptionLanguageCodeList)
 
 	TestCaseEntryPoint_Type = TestCaseEntryPoint.AddMember("Type", TestCaseEntryPointType)
 
@@ -32920,6 +33331,8 @@ func init() {
 	TestCase_EntryPoint = TestCase.AddMember("EntryPoint", TestCaseEntryPoint)
 
 	TestCase_InitializationData = TestCase.AddMember("InitializationData", _TestCaseInitializationData)
+
+	TestCase_SyntheticCustomerConfiguration = TestCase.AddMember("SyntheticCustomerConfiguration", SyntheticCustomerConfiguration)
 
 	TestCase_Description = TestCase.AddMember("Description", _TestCaseDescription)
 
@@ -33378,6 +33791,8 @@ func init() {
 	Visibility_All = Visibility.AddMember("All", smithyprelude.Unit)
 
 	Visibility_Assigned = Visibility.AddMember("Assigned", smithyprelude.Unit)
+
+	Visibility_Public = Visibility.AddMember("Public", smithyprelude.Unit)
 
 	Visibility_None = Visibility.AddMember("None", smithyprelude.Unit)
 
@@ -34450,6 +34865,8 @@ func init() {
 	CreateTestCaseRequest_EntryPoint = CreateTestCaseRequest.AddMember("EntryPoint", TestCaseEntryPoint)
 
 	CreateTestCaseRequest_InitializationData = CreateTestCaseRequest.AddMember("InitializationData", _TestCaseInitializationData)
+
+	CreateTestCaseRequest_SyntheticCustomerConfiguration = CreateTestCaseRequest.AddMember("SyntheticCustomerConfiguration", SyntheticCustomerConfiguration)
 
 	CreateTestCaseRequest_Status = CreateTestCaseRequest.AddMember("Status", TestCaseStatus)
 
@@ -37101,6 +37518,8 @@ func init() {
 
 	StartContactEvaluationRequest_EvaluationFormId = StartContactEvaluationRequest.AddMember("EvaluationFormId", _ResourceId)
 
+	StartContactEvaluationRequest_ContactParticipant = StartContactEvaluationRequest.AddMember("ContactParticipant", EvaluationContactParticipant)
+
 	StartContactEvaluationRequest_AutoEvaluationConfiguration = StartContactEvaluationRequest.AddMember("AutoEvaluationConfiguration", AutoEvaluationConfiguration)
 
 	StartContactEvaluationRequest_ClientToken = StartContactEvaluationRequest.AddMember("ClientToken", _ClientToken)
@@ -38036,6 +38455,8 @@ func init() {
 	UpdateTestCaseRequest_EntryPoint = UpdateTestCaseRequest.AddMember("EntryPoint", TestCaseEntryPoint)
 
 	UpdateTestCaseRequest_InitializationData = UpdateTestCaseRequest.AddMember("InitializationData", _TestCaseInitializationData)
+
+	UpdateTestCaseRequest_SyntheticCustomerConfiguration = UpdateTestCaseRequest.AddMember("SyntheticCustomerConfiguration", SyntheticCustomerConfiguration)
 
 	UpdateTestCaseRequest_Name = UpdateTestCaseRequest.AddMember("Name", _TestCaseName)
 

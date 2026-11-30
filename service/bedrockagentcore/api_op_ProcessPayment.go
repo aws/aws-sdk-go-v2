@@ -40,7 +40,8 @@ type ProcessPaymentInput struct {
 	// types, specify the ID of a payment instrument that you created. For the
 	// AWS_BILLING_X402 payment type, specify the service-managed instrument ID
 	// aws.agentcorepayments.awsbilling.v1 . You don't create this instrument; it's
-	// available for any payment manager that has an AWS Billing payment connector.
+	// available for any payment manager that has an Amazon Web Services Billing
+	// payment connector.
 	//
 	// This member is required.
 	PaymentInstrumentId *string

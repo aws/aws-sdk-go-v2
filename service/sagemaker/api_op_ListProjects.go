@@ -47,6 +47,10 @@ type ListProjectsInput struct {
 	// the next request.
 	NextToken *string
 
+	// A filter that returns only projects of the specified type. A CLASSIC filter
+	// also returns projects that have no project type.
+	ProjectType types.ProjectType
+
 	// The field by which to sort results. The default is CreationTime .
 	SortBy types.ProjectSortBy
 
@@ -77,6 +81,9 @@ func (v *ListProjectsInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.ListProjectsInput_NextToken, *v.NextToken)
+	}
+	if v.ProjectType != "" {
+		s.WriteString(schemas.ListProjectsInput_ProjectType, string(v.ProjectType))
 	}
 	if v.SortBy != "" {
 		s.WriteString(schemas.ListProjectsInput_SortBy, string(v.SortBy))

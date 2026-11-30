@@ -388,6 +388,7 @@ func TestCheckRequestSnapshot_CreatePullThroughCacheRule(t *testing.T) {
 		UpstreamRegistry:         types.UpstreamRegistry("ecr"),
 		CredentialArn:            ptr.String("__CredentialArn__"),
 		CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 		UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 	}
 	body := &bytes.Buffer{}
@@ -2149,6 +2150,7 @@ func TestCheckRequestSnapshot_UpdatePullThroughCacheRule(t *testing.T) {
 		EcrRepositoryPrefix: ptr.String("__EcrRepositoryPrefix__"),
 		CredentialArn:       ptr.String("__CredentialArn__"),
 		CustomRoleArn:       ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:     ptr.String("__UpstreamRoleArn__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2475,6 +2477,7 @@ func TestUpdateRequestSnapshot_CreatePullThroughCacheRule(t *testing.T) {
 		UpstreamRegistry:         types.UpstreamRegistry("ecr"),
 		CredentialArn:            ptr.String("__CredentialArn__"),
 		CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 		UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 	}
 	body := &bytes.Buffer{}
@@ -4236,6 +4239,7 @@ func TestUpdateRequestSnapshot_UpdatePullThroughCacheRule(t *testing.T) {
 		EcrRepositoryPrefix: ptr.String("__EcrRepositoryPrefix__"),
 		CredentialArn:       ptr.String("__CredentialArn__"),
 		CustomRoleArn:       ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:     ptr.String("__UpstreamRoleArn__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""

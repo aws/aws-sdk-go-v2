@@ -361,6 +361,46 @@ func (AuthCodeEntityType) Values() []AuthCodeEntityType {
 	}
 }
 
+type AutoEvaluationParticipantSelectionMode string
+
+// Enum values for AutoEvaluationParticipantSelectionMode
+const (
+	AutoEvaluationParticipantSelectionModeAll      AutoEvaluationParticipantSelectionMode = "ALL"
+	AutoEvaluationParticipantSelectionModeSpecific AutoEvaluationParticipantSelectionMode = "SPECIFIC"
+)
+
+// Values returns all known values for AutoEvaluationParticipantSelectionMode.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AutoEvaluationParticipantSelectionMode) Values() []AutoEvaluationParticipantSelectionMode {
+	return []AutoEvaluationParticipantSelectionMode{
+		"ALL",
+		"SPECIFIC",
+	}
+}
+
+type AutoEvaluationParticipantType string
+
+// Enum values for AutoEvaluationParticipantType
+const (
+	AutoEvaluationParticipantTypeAiAgent AutoEvaluationParticipantType = "AI_AGENT"
+	AutoEvaluationParticipantTypeLexBot  AutoEvaluationParticipantType = "LEX_BOT"
+)
+
+// Values returns all known values for AutoEvaluationParticipantType. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AutoEvaluationParticipantType) Values() []AutoEvaluationParticipantType {
+	return []AutoEvaluationParticipantType{
+		"AI_AGENT",
+		"LEX_BOT",
+	}
+}
+
 type AutoEvaluationStatus string
 
 // Enum values for AutoEvaluationStatus
@@ -858,6 +898,8 @@ const (
 	ContactParticipantRoleSystem    ContactParticipantRole = "SYSTEM"
 	ContactParticipantRoleCustomBot ContactParticipantRole = "CUSTOM_BOT"
 	ContactParticipantRoleCustomer  ContactParticipantRole = "CUSTOMER"
+	ContactParticipantRoleLexBot    ContactParticipantRole = "LEX_BOT"
+	ContactParticipantRoleAiAgent   ContactParticipantRole = "AI_AGENT"
 )
 
 // Values returns all known values for ContactParticipantRole. Note that this can
@@ -870,6 +912,8 @@ func (ContactParticipantRole) Values() []ContactParticipantRole {
 		"SYSTEM",
 		"CUSTOM_BOT",
 		"CUSTOMER",
+		"LEX_BOT",
+		"AI_AGENT",
 	}
 }
 
@@ -1312,6 +1356,8 @@ const (
 	EvaluationFormAiMetricsFieldAiSessionCompletenessScore   EvaluationFormAiMetricsField = "AI_SESSION_COMPLETENESS_SCORE"
 	EvaluationFormAiMetricsFieldAiSessionFaithfulnessScore   EvaluationFormAiMetricsField = "AI_SESSION_FAITHFULNESS_SCORE"
 	EvaluationFormAiMetricsFieldAiAgentMaxPromptLatency      EvaluationFormAiMetricsField = "AI_AGENT_MAX_PROMPT_LATENCY"
+	EvaluationFormAiMetricsFieldAiAgentInvocationSuccess     EvaluationFormAiMetricsField = "AI_AGENT_INVOCATION_SUCCESS"
+	EvaluationFormAiMetricsFieldAiAgentGoalSuccess           EvaluationFormAiMetricsField = "AI_AGENT_GOAL_SUCCESS"
 	EvaluationFormAiMetricsFieldAiToolMaxLatency             EvaluationFormAiMetricsField = "AI_TOOL_MAX_LATENCY"
 	EvaluationFormAiMetricsFieldAiToolSelectionAccuracy      EvaluationFormAiMetricsField = "AI_TOOL_SELECTION_ACCURACY"
 	EvaluationFormAiMetricsFieldAiToolParameterAccuracy      EvaluationFormAiMetricsField = "AI_TOOL_PARAMETER_ACCURACY"
@@ -1331,6 +1377,8 @@ func (EvaluationFormAiMetricsField) Values() []EvaluationFormAiMetricsField {
 		"AI_SESSION_COMPLETENESS_SCORE",
 		"AI_SESSION_FAITHFULNESS_SCORE",
 		"AI_AGENT_MAX_PROMPT_LATENCY",
+		"AI_AGENT_INVOCATION_SUCCESS",
+		"AI_AGENT_GOAL_SUCCESS",
 		"AI_TOOL_MAX_LATENCY",
 		"AI_TOOL_SELECTION_ACCURACY",
 		"AI_TOOL_PARAMETER_ACCURACY",
@@ -1359,6 +1407,28 @@ func (EvaluationFormAIVersionStatus) Values() []EvaluationFormAIVersionStatus {
 		"PREVIEW",
 		"ACTIVE",
 		"DEPRECATED",
+	}
+}
+
+type EvaluationFormAutomatedParticipantRole string
+
+// Enum values for EvaluationFormAutomatedParticipantRole
+const (
+	EvaluationFormAutomatedParticipantRoleLexBot  EvaluationFormAutomatedParticipantRole = "LEX_BOT"
+	EvaluationFormAutomatedParticipantRoleAiAgent EvaluationFormAutomatedParticipantRole = "AI_AGENT"
+	EvaluationFormAutomatedParticipantRoleSystem  EvaluationFormAutomatedParticipantRole = "SYSTEM"
+)
+
+// Values returns all known values for EvaluationFormAutomatedParticipantRole.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EvaluationFormAutomatedParticipantRole) Values() []EvaluationFormAutomatedParticipantRole {
+	return []EvaluationFormAutomatedParticipantRole{
+		"LEX_BOT",
+		"AI_AGENT",
+		"SYSTEM",
 	}
 }
 
@@ -2165,6 +2235,7 @@ const (
 	EventSourceNameOnSchedulePublish                EventSourceName = "OnSchedulePublish"
 	EventSourceNameOnScheduleUpdate                 EventSourceName = "OnScheduleUpdate"
 	EventSourceNameOnScheduleTimeOffRequestActivity EventSourceName = "OnScheduleTimeOffRequestActivity"
+	EventSourceNameOnAIAgentLogAvailable            EventSourceName = "OnAIAgentLogAvailable"
 )
 
 // Values returns all known values for EventSourceName. Note that this can be
@@ -2192,6 +2263,7 @@ func (EventSourceName) Values() []EventSourceName {
 		"OnSchedulePublish",
 		"OnScheduleUpdate",
 		"OnScheduleTimeOffRequestActivity",
+		"OnAIAgentLogAvailable",
 	}
 }
 
@@ -3328,6 +3400,9 @@ const (
 	NumericQuestionPropertyAutomationLabelAiToolSelectionAccuracy            NumericQuestionPropertyAutomationLabel = "AI_TOOL_SELECTION_ACCURACY"
 	NumericQuestionPropertyAutomationLabelAiToolParameterAccuracy            NumericQuestionPropertyAutomationLabel = "AI_TOOL_PARAMETER_ACCURACY"
 	NumericQuestionPropertyAutomationLabelAiToolUtilizationAccuracy          NumericQuestionPropertyAutomationLabel = "AI_TOOL_UTILIZATION_ACCURACY"
+	NumericQuestionPropertyAutomationLabelAiAgentConversationTurns           NumericQuestionPropertyAutomationLabel = "AI_AGENT_CONVERSATION_TURNS"
+	NumericQuestionPropertyAutomationLabelAiAgentContextFidelityScore        NumericQuestionPropertyAutomationLabel = "AI_AGENT_CONTEXT_FIDELITY_SCORE"
+	NumericQuestionPropertyAutomationLabelLexBotIntentsSuccessRate           NumericQuestionPropertyAutomationLabel = "LEX_BOT_INTENTS_SUCCESS_RATE"
 )
 
 // Values returns all known values for NumericQuestionPropertyAutomationLabel.
@@ -3359,6 +3434,9 @@ func (NumericQuestionPropertyAutomationLabel) Values() []NumericQuestionProperty
 		"AI_TOOL_SELECTION_ACCURACY",
 		"AI_TOOL_PARAMETER_ACCURACY",
 		"AI_TOOL_UTILIZATION_ACCURACY",
+		"AI_AGENT_CONVERSATION_TURNS",
+		"AI_AGENT_CONTEXT_FIDELITY_SCORE",
+		"LEX_BOT_INTENTS_SUCCESS_RATE",
 	}
 }
 
@@ -3592,6 +3670,98 @@ func (PerformanceCategoryName) Values() []PerformanceCategoryName {
 	return []PerformanceCategoryName{
 		"NEEDS_IMPROVEMENT",
 		"EXCEEDS_EXPECTATIONS",
+	}
+}
+
+type PersonaCommunicationStyle string
+
+// Enum values for PersonaCommunicationStyle
+const (
+	PersonaCommunicationStyleStandard PersonaCommunicationStyle = "STANDARD"
+	PersonaCommunicationStyleVerbose  PersonaCommunicationStyle = "VERBOSE"
+	PersonaCommunicationStyleConcise  PersonaCommunicationStyle = "CONCISE"
+	PersonaCommunicationStyleTerse    PersonaCommunicationStyle = "TERSE"
+)
+
+// Values returns all known values for PersonaCommunicationStyle. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PersonaCommunicationStyle) Values() []PersonaCommunicationStyle {
+	return []PersonaCommunicationStyle{
+		"STANDARD",
+		"VERBOSE",
+		"CONCISE",
+		"TERSE",
+	}
+}
+
+type PersonaCooperativeness string
+
+// Enum values for PersonaCooperativeness
+const (
+	PersonaCooperativenessNeutral       PersonaCooperativeness = "NEUTRAL"
+	PersonaCooperativenessCooperative   PersonaCooperativeness = "COOPERATIVE"
+	PersonaCooperativenessUncooperative PersonaCooperativeness = "UNCOOPERATIVE"
+)
+
+// Values returns all known values for PersonaCooperativeness. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PersonaCooperativeness) Values() []PersonaCooperativeness {
+	return []PersonaCooperativeness{
+		"NEUTRAL",
+		"COOPERATIVE",
+		"UNCOOPERATIVE",
+	}
+}
+
+type PersonaEmotionalState string
+
+// Enum values for PersonaEmotionalState
+const (
+	PersonaEmotionalStateNeutral    PersonaEmotionalState = "NEUTRAL"
+	PersonaEmotionalStateFrustrated PersonaEmotionalState = "FRUSTRATED"
+	PersonaEmotionalStateAngry      PersonaEmotionalState = "ANGRY"
+	PersonaEmotionalStateAnxious    PersonaEmotionalState = "ANXIOUS"
+	PersonaEmotionalStateHappy      PersonaEmotionalState = "HAPPY"
+	PersonaEmotionalStateConfused   PersonaEmotionalState = "CONFUSED"
+)
+
+// Values returns all known values for PersonaEmotionalState. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PersonaEmotionalState) Values() []PersonaEmotionalState {
+	return []PersonaEmotionalState{
+		"NEUTRAL",
+		"FRUSTRATED",
+		"ANGRY",
+		"ANXIOUS",
+		"HAPPY",
+		"CONFUSED",
+	}
+}
+
+type PersonaVoiceEngine string
+
+// Enum values for PersonaVoiceEngine
+const (
+	PersonaVoiceEngineStandard   PersonaVoiceEngine = "STANDARD"
+	PersonaVoiceEngineNeural     PersonaVoiceEngine = "NEURAL"
+	PersonaVoiceEngineGenerative PersonaVoiceEngine = "GENERATIVE"
+)
+
+// Values returns all known values for PersonaVoiceEngine. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PersonaVoiceEngine) Values() []PersonaVoiceEngine {
+	return []PersonaVoiceEngine{
+		"STANDARD",
+		"NEURAL",
+		"GENERATIVE",
 	}
 }
 
@@ -4544,6 +4714,31 @@ func (RecordingStatus) Values() []RecordingStatus {
 	}
 }
 
+type RecordType string
+
+// Enum values for RecordType
+const (
+	RecordTypeInitiation     RecordType = "INITIATION"
+	RecordTypeExecutionStart RecordType = "EXECUTION_START"
+	RecordTypeObservation    RecordType = "OBSERVATION"
+	RecordTypeCompletion     RecordType = "COMPLETION"
+	RecordTypeMessage        RecordType = "MESSAGE"
+)
+
+// Values returns all known values for RecordType. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RecordType) Values() []RecordType {
+	return []RecordType{
+		"INITIATION",
+		"EXECUTION_START",
+		"OBSERVATION",
+		"COMPLETION",
+		"MESSAGE",
+	}
+}
+
 type RecurrenceFrequency string
 
 // Enum values for RecurrenceFrequency
@@ -5482,6 +5677,7 @@ type Visibility string
 const (
 	VisibilityAll      Visibility = "ALL"
 	VisibilityAssigned Visibility = "ASSIGNED"
+	VisibilityPublic   Visibility = "PUBLIC"
 	VisibilityNone     Visibility = "NONE"
 )
 
@@ -5493,6 +5689,7 @@ func (Visibility) Values() []Visibility {
 	return []Visibility{
 		"ALL",
 		"ASSIGNED",
+		"PUBLIC",
 		"NONE",
 	}
 }

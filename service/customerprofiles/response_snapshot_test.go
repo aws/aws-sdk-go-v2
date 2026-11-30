@@ -234,6 +234,62 @@ func TestCheckResponseSnapshot_BatchGetCalculatedAttributeForProfile(t *testing.
 	}
 }
 
+func TestCheckResponseSnapshot_BatchGetIntentForProfile(t *testing.T) {
+	want := &BatchGetIntentForProfileOutput{
+		Intents: []types.IntentResult{
+			{
+				IntentType: types.IntentType("PRICE_SENSITIVITY"),
+				Summary:    ptr.String("__Summary__"),
+				Value:      ptr.String("__Value__"),
+			},
+			{
+				IntentType: types.IntentType("PRICE_SENSITIVITY"),
+				Summary:    ptr.String("__Summary__"),
+				Value:      ptr.String("__Value__"),
+			},
+		},
+		Errors: []types.IntentError{
+			{
+				IntentType: types.IntentType("PRICE_SENSITIVITY"),
+				Code:       types.IntentErrorCode("INSUFFICIENT_DATA"),
+				Message:    ptr.String("__Message__"),
+			},
+			{
+				IntentType: types.IntentType("PRICE_SENSITIVITY"),
+				Code:       types.IntentErrorCode("INSUFFICIENT_DATA"),
+				Message:    ptr.String("__Message__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("BatchGetIntentForProfile.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.BatchGetIntentForProfile(context.Background(), &BatchGetIntentForProfileInput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+		Intents: []types.IntentType{
+			types.IntentType("PRICE_SENSITIVITY"),
+			types.IntentType("PRICE_SENSITIVITY"),
+		},
+		KeyName: ptr.String("__KeyName__"),
+		KeyValues: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "BatchGetIntentForProfile.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_BatchGetProfile(t *testing.T) {
 	want := &BatchGetProfileOutput{
 		Errors: []types.BatchGetProfileError{
@@ -1168,6 +1224,65 @@ func TestCheckResponseSnapshot_CreateEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{
@@ -1305,6 +1420,65 @@ func TestCheckResponseSnapshot_CreateEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{
@@ -4589,6 +4763,28 @@ func TestCheckResponseSnapshot_DeleteIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteIntentDefinition(t *testing.T) {
+	want := &DeleteIntentDefinitionOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteIntentDefinition.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteIntentDefinition(context.Background(), &DeleteIntentDefinitionInput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteIntentDefinition.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteProfile(t *testing.T) {
 	want := &DeleteProfileOutput{
 		Message: ptr.String("__Message__"),
@@ -5485,6 +5681,65 @@ func TestCheckResponseSnapshot_GetEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{
@@ -5629,6 +5884,45 @@ func TestCheckResponseSnapshot_GetIntegration(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetIntegration.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetIntentDefinition(t *testing.T) {
+	want := &GetIntentDefinitionOutput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+		Intents: []types.IntentConfig{
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+		},
+		CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastUpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetIntentDefinition.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetIntentDefinition(context.Background(), &GetIntentDefinitionInput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetIntentDefinition.response", err)
 	}
 }
 
@@ -8700,6 +8994,59 @@ func TestCheckResponseSnapshot_ListIntegrations(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListIntentTypes(t *testing.T) {
+	want := &ListIntentTypesOutput{
+		Items: []types.IntentTypeGroup{
+			{
+				IntentDomain: types.IntentDomain("DEFAULT"),
+				Types: []types.IntentTypeInfo{
+					{
+						IntentType:  types.IntentType("PRICE_SENSITIVITY"),
+						Description: ptr.String("__Description__"),
+					},
+					{
+						IntentType:  types.IntentType("PRICE_SENSITIVITY"),
+						Description: ptr.String("__Description__"),
+					},
+				},
+			},
+			{
+				IntentDomain: types.IntentDomain("DEFAULT"),
+				Types: []types.IntentTypeInfo{
+					{
+						IntentType:  types.IntentType("PRICE_SENSITIVITY"),
+						Description: ptr.String("__Description__"),
+					},
+					{
+						IntentType:  types.IntentType("PRICE_SENSITIVITY"),
+						Description: ptr.String("__Description__"),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListIntentTypes.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListIntentTypes(context.Background(), &ListIntentTypesInput{
+		IntentDomain: types.IntentDomain("DEFAULT"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListIntentTypes.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListObjectTypeAttributeValues(t *testing.T) {
 	want := &ListObjectTypeAttributeValuesOutput{
 		Items: []types.ListObjectTypeAttributeValuesItem{
@@ -9871,6 +10218,64 @@ func TestCheckResponseSnapshot_PutIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_PutIntentDefinition(t *testing.T) {
+	want := &PutIntentDefinitionOutput{
+		DomainName:          ptr.String("__DomainName__"),
+		IntentDomain:        types.IntentDomain("DEFAULT"),
+		IntentDefinitionArn: ptr.String("__IntentDefinitionArn__"),
+		Intents: []types.IntentConfig{
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+		},
+		CreatedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastUpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("PutIntentDefinition.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutIntentDefinition(context.Background(), &PutIntentDefinitionInput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+		Intents: []types.IntentConfig{
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutIntentDefinition.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_PutProfileObject(t *testing.T) {
 	want := &PutProfileObjectOutput{
 		ProfileObjectUniqueKey: ptr.String("__ProfileObjectUniqueKey__"),
@@ -11022,6 +11427,65 @@ func TestCheckResponseSnapshot_UpdateEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{
@@ -11159,6 +11623,65 @@ func TestCheckResponseSnapshot_UpdateEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{

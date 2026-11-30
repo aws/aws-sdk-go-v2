@@ -107,6 +107,37 @@ func serdeRespClient(status int, header http.Header, body []byte) *Client {
 		},
 	})
 }
+func TestCheckResponseSnapshot_AssociateRepositories(t *testing.T) {
+	want := &AssociateRepositoriesOutput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("AssociateRepositories.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AssociateRepositories(context.Background(), &AssociateRepositoriesInput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AssociateRepositories.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_BatchCheckLayerAvailability(t *testing.T) {
 	want := &BatchCheckLayerAvailabilityOutput{
 		Layers: []types.Layer{
@@ -147,6 +178,7 @@ func TestCheckResponseSnapshot_BatchCheckLayerAvailability(t *testing.T) {
 	got, err := svc.BatchCheckLayerAvailability(context.Background(), &BatchCheckLayerAvailabilityInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		LayerDigests: []string{
 			"__Member__",
 			"__Member__",
@@ -202,6 +234,7 @@ func TestCheckResponseSnapshot_BatchDeleteImage(t *testing.T) {
 	got, err := svc.BatchDeleteImage(context.Background(), &BatchDeleteImageInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		ImageIds: []types.ImageIdentifier{
 			{
 				ImageDigest: ptr.String("__ImageDigest__"),
@@ -225,6 +258,7 @@ func TestCheckResponseSnapshot_CompleteLayerUpload(t *testing.T) {
 	want := &CompleteLayerUploadOutput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		UploadId:       ptr.String("__UploadId__"),
 		LayerDigest:    ptr.String("__LayerDigest__"),
 	}
@@ -239,6 +273,7 @@ func TestCheckResponseSnapshot_CompleteLayerUpload(t *testing.T) {
 	got, err := svc.CompleteLayerUpload(context.Background(), &CompleteLayerUploadInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		UploadId:       ptr.String("__UploadId__"),
 		LayerDigests: []string{
 			"__Member__",
@@ -253,14 +288,29 @@ func TestCheckResponseSnapshot_CompleteLayerUpload(t *testing.T) {
 	}
 }
 
-func TestCheckResponseSnapshot_CreateRepository(t *testing.T) {
-	want := &CreateRepositoryOutput{
-		Repository: &types.Repository{
+func TestCheckResponseSnapshot_CreatePremiumRepository(t *testing.T) {
+	want := &CreatePremiumRepositoryOutput{
+		PremiumRepository: &types.PremiumRepository{
 			RepositoryArn:  ptr.String("__RepositoryArn__"),
 			RegistryId:     ptr.String("__RegistryId__"),
 			RepositoryName: ptr.String("__RepositoryName__"),
 			RepositoryUri:  ptr.String("__RepositoryUri__"),
 			CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			MarketplaceProducts: []string{
+				"__Member__",
+				"__Member__",
+			},
+			AssociatedRepositories: []types.AssociatedRepository{
+				{
+					RepositoryName: ptr.String("__RepositoryName__"),
+					RepositoryType: types.RepositoryType("FREE"),
+				},
+				{
+					RepositoryName: ptr.String("__RepositoryName__"),
+					RepositoryType: types.RepositoryType("FREE"),
+				},
+			},
+			State: types.RepositoryState("DRAFT"),
 		},
 		CatalogData: &types.RepositoryCatalogData{
 			Description: ptr.String("__Description__"),
@@ -276,6 +326,116 @@ func TestCheckResponseSnapshot_CreateRepository(t *testing.T) {
 			AboutText:            ptr.String("__AboutText__"),
 			UsageText:            ptr.String("__UsageText__"),
 			MarketplaceCertified: ptr.Bool(true),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+			Badges: []types.RepositoryBadge{
+				types.RepositoryBadge("FIPS"),
+				types.RepositoryBadge("FIPS"),
+			},
+			ArtifactTypes: []types.RepositoryArtifactType{
+				types.RepositoryArtifactType("IMAGE"),
+				types.RepositoryArtifactType("IMAGE"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreatePremiumRepository.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreatePremiumRepository(context.Background(), &CreatePremiumRepositoryInput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		CatalogData: &types.RepositoryCatalogDataInput{
+			Description: ptr.String("__Description__"),
+			Architectures: []string{
+				"__Member__",
+				"__Member__",
+			},
+			OperatingSystems: []string{
+				"__Member__",
+				"__Member__",
+			},
+			LogoImageBlob: []byte("blob"),
+			AboutText:     ptr.String("__AboutText__"),
+			UsageText:     ptr.String("__UsageText__"),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+		},
+		MarketplaceProducts: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreatePremiumRepository.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateRepository(t *testing.T) {
+	want := &CreateRepositoryOutput{
+		Repository: &types.Repository{
+			RepositoryArn:  ptr.String("__RepositoryArn__"),
+			RegistryId:     ptr.String("__RegistryId__"),
+			RepositoryName: ptr.String("__RepositoryName__"),
+			RepositoryUri:  ptr.String("__RepositoryUri__"),
+			CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			AssociatedRepositories: []types.AssociatedRepository{
+				{
+					RepositoryName: ptr.String("__RepositoryName__"),
+					RepositoryType: types.RepositoryType("FREE"),
+				},
+				{
+					RepositoryName: ptr.String("__RepositoryName__"),
+					RepositoryType: types.RepositoryType("FREE"),
+				},
+			},
+		},
+		CatalogData: &types.RepositoryCatalogData{
+			Description: ptr.String("__Description__"),
+			Architectures: []string{
+				"__Member__",
+				"__Member__",
+			},
+			OperatingSystems: []string{
+				"__Member__",
+				"__Member__",
+			},
+			LogoUrl:              ptr.String("__LogoUrl__"),
+			AboutText:            ptr.String("__AboutText__"),
+			UsageText:            ptr.String("__UsageText__"),
+			MarketplaceCertified: ptr.Bool(true),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+			Badges: []types.RepositoryBadge{
+				types.RepositoryBadge("FIPS"),
+				types.RepositoryBadge("FIPS"),
+			},
+			ArtifactTypes: []types.RepositoryArtifactType{
+				types.RepositoryArtifactType("IMAGE"),
+				types.RepositoryArtifactType("IMAGE"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateRepository.response")
@@ -301,6 +461,10 @@ func TestCheckResponseSnapshot_CreateRepository(t *testing.T) {
 			LogoImageBlob: []byte("blob"),
 			AboutText:     ptr.String("__AboutText__"),
 			UsageText:     ptr.String("__UsageText__"),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
 		},
 		Tags: []types.Tag{
 			{
@@ -321,6 +485,77 @@ func TestCheckResponseSnapshot_CreateRepository(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeletePremiumRepository(t *testing.T) {
+	want := &DeletePremiumRepositoryOutput{
+		PremiumRepository: &types.PremiumRepository{
+			RepositoryArn:  ptr.String("__RepositoryArn__"),
+			RegistryId:     ptr.String("__RegistryId__"),
+			RepositoryName: ptr.String("__RepositoryName__"),
+			RepositoryUri:  ptr.String("__RepositoryUri__"),
+			CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			MarketplaceProducts: []string{
+				"__Member__",
+				"__Member__",
+			},
+			AssociatedRepositories: []types.AssociatedRepository{
+				{
+					RepositoryName: ptr.String("__RepositoryName__"),
+					RepositoryType: types.RepositoryType("FREE"),
+				},
+				{
+					RepositoryName: ptr.String("__RepositoryName__"),
+					RepositoryType: types.RepositoryType("FREE"),
+				},
+			},
+			State: types.RepositoryState("DRAFT"),
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeletePremiumRepository.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeletePremiumRepository(context.Background(), &DeletePremiumRepositoryInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeletePremiumRepository.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeletePremiumRepositoryPolicy(t *testing.T) {
+	want := &DeletePremiumRepositoryPolicyOutput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		PolicyText:     ptr.String("__PolicyText__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeletePremiumRepositoryPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeletePremiumRepositoryPolicy(context.Background(), &DeletePremiumRepositoryPolicyInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeletePremiumRepositoryPolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteRepository(t *testing.T) {
 	want := &DeleteRepositoryOutput{
 		Repository: &types.Repository{
@@ -329,6 +564,16 @@ func TestCheckResponseSnapshot_DeleteRepository(t *testing.T) {
 			RepositoryName: ptr.String("__RepositoryName__"),
 			RepositoryUri:  ptr.String("__RepositoryUri__"),
 			CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			AssociatedRepositories: []types.AssociatedRepository{
+				{
+					RepositoryName: ptr.String("__RepositoryName__"),
+					RepositoryType: types.RepositoryType("FREE"),
+				},
+				{
+					RepositoryName: ptr.String("__RepositoryName__"),
+					RepositoryType: types.RepositoryType("FREE"),
+				},
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeleteRepository.response")
@@ -378,6 +623,486 @@ func TestCheckResponseSnapshot_DeleteRepositoryPolicy(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DescribeEntitledImageTags(t *testing.T) {
+	want := &DescribeEntitledImageTagsOutput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RegistryAlias:  ptr.String("__RegistryAlias__"),
+		ImageTagDetails: []types.EntitledImageTagDetail{
+			{
+				ImageTag:  ptr.String("__ImageTag__"),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ImageDetail: &types.ReferencedImageDetail{
+					ImageDigest:            ptr.String("__ImageDigest__"),
+					ImageSizeInBytes:       ptr.Int64(1),
+					ImagePushedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
+					ArtifactMediaType:      ptr.String("__ArtifactMediaType__"),
+					ImageStatus:            types.ImageStatus("ACTIVE"),
+					ScheduledDeletionAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			{
+				ImageTag:  ptr.String("__ImageTag__"),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ImageDetail: &types.ReferencedImageDetail{
+					ImageDigest:            ptr.String("__ImageDigest__"),
+					ImageSizeInBytes:       ptr.Int64(1),
+					ImagePushedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
+					ArtifactMediaType:      ptr.String("__ArtifactMediaType__"),
+					ImageStatus:            types.ImageStatus("ACTIVE"),
+					ScheduledDeletionAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeEntitledImageTags.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeEntitledImageTags(context.Background(), &DescribeEntitledImageTagsInput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RegistryAlias:  ptr.String("__RegistryAlias__"),
+		NextToken:      ptr.String("__NextToken__"),
+		MaxResults:     ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeEntitledImageTags.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeEntitledImages(t *testing.T) {
+	want := &DescribeEntitledImagesOutput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RegistryAlias:  ptr.String("__RegistryAlias__"),
+		ImageDetails: []types.EntitledImageDetail{
+			{
+				RepositoryName: ptr.String("__RepositoryName__"),
+				ImageDigest:    ptr.String("__ImageDigest__"),
+				ImageTags: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ImageSizeInBytes:       ptr.Int64(1),
+				ImagePushedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
+				ArtifactMediaType:      ptr.String("__ArtifactMediaType__"),
+				ImageStatus:            types.ImageStatus("ACTIVE"),
+				ScheduledDeletionAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				RepositoryName: ptr.String("__RepositoryName__"),
+				ImageDigest:    ptr.String("__ImageDigest__"),
+				ImageTags: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ImageSizeInBytes:       ptr.Int64(1),
+				ImagePushedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
+				ArtifactMediaType:      ptr.String("__ArtifactMediaType__"),
+				ImageStatus:            types.ImageStatus("ACTIVE"),
+				ScheduledDeletionAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeEntitledImages.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeEntitledImages(context.Background(), &DescribeEntitledImagesInput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RegistryAlias:  ptr.String("__RegistryAlias__"),
+		ImageIds: []types.ImageIdentifier{
+			{
+				ImageDigest: ptr.String("__ImageDigest__"),
+				ImageTag:    ptr.String("__ImageTag__"),
+			},
+			{
+				ImageDigest: ptr.String("__ImageDigest__"),
+				ImageTag:    ptr.String("__ImageTag__"),
+			},
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeEntitledImages.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeEntitledRepositories(t *testing.T) {
+	want := &DescribeEntitledRepositoriesOutput{
+		Repositories: []types.EntitledRepository{
+			{
+				RegistryAlias:        ptr.String("__RegistryAlias__"),
+				RepositoryName:       ptr.String("__RepositoryName__"),
+				RepositoryArn:        ptr.String("__RepositoryArn__"),
+				RepositoryUri:        ptr.String("__RepositoryUri__"),
+				State:                types.RepositoryState("DRAFT"),
+				EntitledViaProductId: ptr.String("__EntitledViaProductId__"),
+				RegistryDisplayName:  ptr.String("__RegistryDisplayName__"),
+			},
+			{
+				RegistryAlias:        ptr.String("__RegistryAlias__"),
+				RepositoryName:       ptr.String("__RepositoryName__"),
+				RepositoryArn:        ptr.String("__RepositoryArn__"),
+				RepositoryUri:        ptr.String("__RepositoryUri__"),
+				State:                types.RepositoryState("DRAFT"),
+				EntitledViaProductId: ptr.String("__EntitledViaProductId__"),
+				RegistryDisplayName:  ptr.String("__RegistryDisplayName__"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeEntitledRepositories.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeEntitledRepositories(context.Background(), &DescribeEntitledRepositoriesInput{
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeEntitledRepositories.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribeImageScanFindings(t *testing.T) {
+	want := &DescribeImageScanFindingsOutput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		ImageId: &types.ImageIdentifier{
+			ImageDigest: ptr.String("__ImageDigest__"),
+			ImageTag:    ptr.String("__ImageTag__"),
+		},
+		ImageScanStatus: &types.ImageScanStatus{
+			Status:      types.ScanStatus("FAILED"),
+			Description: ptr.String("__Description__"),
+		},
+		ImageScanFindings: &types.ImageScanFindings{
+			ImageScanCompletedAt:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			VulnerabilitySourceUpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			FindingSeverityCounts: map[string]int32{
+				"key0": 1,
+			},
+			Findings: []types.ImageScanFinding{
+				{
+					AwsAccountId:    ptr.String("__AwsAccountId__"),
+					FindingId:       ptr.String("__FindingId__"),
+					Description:     ptr.String("__Description__"),
+					FirstObservedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					LastObservedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					PackageVulnerabilityDetails: &types.PackageVulnerabilityDetails{
+						Cvss: []types.CvssScore{
+							{
+								BaseScore:     1.0,
+								ScoringVector: ptr.String("__ScoringVector__"),
+								Source:        ptr.String("__Source__"),
+								Version:       ptr.String("__Version__"),
+							},
+							{
+								BaseScore:     1.0,
+								ScoringVector: ptr.String("__ScoringVector__"),
+								Source:        ptr.String("__Source__"),
+								Version:       ptr.String("__Version__"),
+							},
+						},
+						ReferenceUrls: []string{
+							"__Member__",
+							"__Member__",
+						},
+						RelatedVulnerabilities: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Source:          ptr.String("__Source__"),
+						SourceUrl:       ptr.String("__SourceUrl__"),
+						VendorCreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						VendorSeverity:  ptr.String("__VendorSeverity__"),
+						VendorUpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						VulnerabilityId: ptr.String("__VulnerabilityId__"),
+						VulnerablePackages: []types.VulnerablePackage{
+							{
+								Arch:            ptr.String("__Arch__"),
+								Epoch:           ptr.Int32(1),
+								FilePath:        ptr.String("__FilePath__"),
+								Name:            ptr.String("__Name__"),
+								PackageManager:  ptr.String("__PackageManager__"),
+								Release:         ptr.String("__Release__"),
+								SourceLayerHash: ptr.String("__SourceLayerHash__"),
+								Version:         ptr.String("__Version__"),
+								FixedInVersion:  ptr.String("__FixedInVersion__"),
+							},
+							{
+								Arch:            ptr.String("__Arch__"),
+								Epoch:           ptr.Int32(1),
+								FilePath:        ptr.String("__FilePath__"),
+								Name:            ptr.String("__Name__"),
+								PackageManager:  ptr.String("__PackageManager__"),
+								Release:         ptr.String("__Release__"),
+								SourceLayerHash: ptr.String("__SourceLayerHash__"),
+								Version:         ptr.String("__Version__"),
+								FixedInVersion:  ptr.String("__FixedInVersion__"),
+							},
+						},
+					},
+					Remediation: &types.Remediation{
+						Recommendation: &types.Recommendation{
+							Url:  ptr.String("__Url__"),
+							Text: ptr.String("__Text__"),
+						},
+					},
+					Resources: []types.Resource{
+						{
+							Details: &types.ResourceDetails{
+								ContainerImage: &types.ContainerImageDetails{
+									Architecture: ptr.String("__Architecture__"),
+									Author:       ptr.String("__Author__"),
+									ImageHash:    ptr.String("__ImageHash__"),
+									ImageTags: []string{
+										"__Member__",
+										"__Member__",
+									},
+									Platform:       ptr.String("__Platform__"),
+									PushedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+									Registry:       ptr.String("__Registry__"),
+									RepositoryName: ptr.String("__RepositoryName__"),
+								},
+							},
+							Type: ptr.String("__Type__"),
+						},
+						{
+							Details: &types.ResourceDetails{
+								ContainerImage: &types.ContainerImageDetails{
+									Architecture: ptr.String("__Architecture__"),
+									Author:       ptr.String("__Author__"),
+									ImageHash:    ptr.String("__ImageHash__"),
+									ImageTags: []string{
+										"__Member__",
+										"__Member__",
+									},
+									Platform:       ptr.String("__Platform__"),
+									PushedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+									Registry:       ptr.String("__Registry__"),
+									RepositoryName: ptr.String("__RepositoryName__"),
+								},
+							},
+							Type: ptr.String("__Type__"),
+						},
+					},
+					Score: 1.0,
+					ScoreDetails: &types.ScoreDetails{
+						Cvss: &types.CvssScoreDetails{
+							Adjustments: []types.CvssScoreAdjustment{
+								{
+									Metric: ptr.String("__Metric__"),
+									Reason: ptr.String("__Reason__"),
+								},
+								{
+									Metric: ptr.String("__Metric__"),
+									Reason: ptr.String("__Reason__"),
+								},
+							},
+							Score:         1.0,
+							ScoreSource:   ptr.String("__ScoreSource__"),
+							ScoringVector: ptr.String("__ScoringVector__"),
+							Version:       ptr.String("__Version__"),
+						},
+					},
+					Severity:         ptr.String("__Severity__"),
+					Status:           ptr.String("__Status__"),
+					Title:            ptr.String("__Title__"),
+					Type:             ptr.String("__Type__"),
+					UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					FixAvailable:     ptr.String("__FixAvailable__"),
+					ExploitAvailable: ptr.String("__ExploitAvailable__"),
+				},
+				{
+					AwsAccountId:    ptr.String("__AwsAccountId__"),
+					FindingId:       ptr.String("__FindingId__"),
+					Description:     ptr.String("__Description__"),
+					FirstObservedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					LastObservedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					PackageVulnerabilityDetails: &types.PackageVulnerabilityDetails{
+						Cvss: []types.CvssScore{
+							{
+								BaseScore:     1.0,
+								ScoringVector: ptr.String("__ScoringVector__"),
+								Source:        ptr.String("__Source__"),
+								Version:       ptr.String("__Version__"),
+							},
+							{
+								BaseScore:     1.0,
+								ScoringVector: ptr.String("__ScoringVector__"),
+								Source:        ptr.String("__Source__"),
+								Version:       ptr.String("__Version__"),
+							},
+						},
+						ReferenceUrls: []string{
+							"__Member__",
+							"__Member__",
+						},
+						RelatedVulnerabilities: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Source:          ptr.String("__Source__"),
+						SourceUrl:       ptr.String("__SourceUrl__"),
+						VendorCreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						VendorSeverity:  ptr.String("__VendorSeverity__"),
+						VendorUpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+						VulnerabilityId: ptr.String("__VulnerabilityId__"),
+						VulnerablePackages: []types.VulnerablePackage{
+							{
+								Arch:            ptr.String("__Arch__"),
+								Epoch:           ptr.Int32(1),
+								FilePath:        ptr.String("__FilePath__"),
+								Name:            ptr.String("__Name__"),
+								PackageManager:  ptr.String("__PackageManager__"),
+								Release:         ptr.String("__Release__"),
+								SourceLayerHash: ptr.String("__SourceLayerHash__"),
+								Version:         ptr.String("__Version__"),
+								FixedInVersion:  ptr.String("__FixedInVersion__"),
+							},
+							{
+								Arch:            ptr.String("__Arch__"),
+								Epoch:           ptr.Int32(1),
+								FilePath:        ptr.String("__FilePath__"),
+								Name:            ptr.String("__Name__"),
+								PackageManager:  ptr.String("__PackageManager__"),
+								Release:         ptr.String("__Release__"),
+								SourceLayerHash: ptr.String("__SourceLayerHash__"),
+								Version:         ptr.String("__Version__"),
+								FixedInVersion:  ptr.String("__FixedInVersion__"),
+							},
+						},
+					},
+					Remediation: &types.Remediation{
+						Recommendation: &types.Recommendation{
+							Url:  ptr.String("__Url__"),
+							Text: ptr.String("__Text__"),
+						},
+					},
+					Resources: []types.Resource{
+						{
+							Details: &types.ResourceDetails{
+								ContainerImage: &types.ContainerImageDetails{
+									Architecture: ptr.String("__Architecture__"),
+									Author:       ptr.String("__Author__"),
+									ImageHash:    ptr.String("__ImageHash__"),
+									ImageTags: []string{
+										"__Member__",
+										"__Member__",
+									},
+									Platform:       ptr.String("__Platform__"),
+									PushedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+									Registry:       ptr.String("__Registry__"),
+									RepositoryName: ptr.String("__RepositoryName__"),
+								},
+							},
+							Type: ptr.String("__Type__"),
+						},
+						{
+							Details: &types.ResourceDetails{
+								ContainerImage: &types.ContainerImageDetails{
+									Architecture: ptr.String("__Architecture__"),
+									Author:       ptr.String("__Author__"),
+									ImageHash:    ptr.String("__ImageHash__"),
+									ImageTags: []string{
+										"__Member__",
+										"__Member__",
+									},
+									Platform:       ptr.String("__Platform__"),
+									PushedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+									Registry:       ptr.String("__Registry__"),
+									RepositoryName: ptr.String("__RepositoryName__"),
+								},
+							},
+							Type: ptr.String("__Type__"),
+						},
+					},
+					Score: 1.0,
+					ScoreDetails: &types.ScoreDetails{
+						Cvss: &types.CvssScoreDetails{
+							Adjustments: []types.CvssScoreAdjustment{
+								{
+									Metric: ptr.String("__Metric__"),
+									Reason: ptr.String("__Reason__"),
+								},
+								{
+									Metric: ptr.String("__Metric__"),
+									Reason: ptr.String("__Reason__"),
+								},
+							},
+							Score:         1.0,
+							ScoreSource:   ptr.String("__ScoreSource__"),
+							ScoringVector: ptr.String("__ScoringVector__"),
+							Version:       ptr.String("__Version__"),
+						},
+					},
+					Severity:         ptr.String("__Severity__"),
+					Status:           ptr.String("__Status__"),
+					Title:            ptr.String("__Title__"),
+					Type:             ptr.String("__Type__"),
+					UpdatedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					FixAvailable:     ptr.String("__FixAvailable__"),
+					ExploitAvailable: ptr.String("__ExploitAvailable__"),
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribeImageScanFindings.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribeImageScanFindings(context.Background(), &DescribeImageScanFindingsInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
+		ImageId: &types.ImageIdentifier{
+			ImageDigest: ptr.String("__ImageDigest__"),
+			ImageTag:    ptr.String("__ImageTag__"),
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribeImageScanFindings.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DescribeImageTags(t *testing.T) {
 	want := &DescribeImageTagsOutput{
 		ImageTagDetails: []types.ImageTagDetail{
@@ -390,6 +1115,8 @@ func TestCheckResponseSnapshot_DescribeImageTags(t *testing.T) {
 					ImagePushedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
 					ArtifactMediaType:      ptr.String("__ArtifactMediaType__"),
+					ImageStatus:            types.ImageStatus("ACTIVE"),
+					ScheduledDeletionAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
 			},
 			{
@@ -401,6 +1128,8 @@ func TestCheckResponseSnapshot_DescribeImageTags(t *testing.T) {
 					ImagePushedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 					ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
 					ArtifactMediaType:      ptr.String("__ArtifactMediaType__"),
+					ImageStatus:            types.ImageStatus("ACTIVE"),
+					ScheduledDeletionAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				},
 			},
 		},
@@ -417,6 +1146,7 @@ func TestCheckResponseSnapshot_DescribeImageTags(t *testing.T) {
 	got, err := svc.DescribeImageTags(context.Background(), &DescribeImageTagsInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		NextToken:      ptr.String("__NextToken__"),
 		MaxResults:     ptr.Int32(1),
 	})
@@ -434,6 +1164,7 @@ func TestCheckResponseSnapshot_DescribeImages(t *testing.T) {
 			{
 				RegistryId:     ptr.String("__RegistryId__"),
 				RepositoryName: ptr.String("__RepositoryName__"),
+				RepositoryType: types.RepositoryType("FREE"),
 				ImageDigest:    ptr.String("__ImageDigest__"),
 				ImageTags: []string{
 					"__Member__",
@@ -443,10 +1174,14 @@ func TestCheckResponseSnapshot_DescribeImages(t *testing.T) {
 				ImagePushedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
 				ArtifactMediaType:      ptr.String("__ArtifactMediaType__"),
+				SubjectManifestDigest:  ptr.String("__SubjectManifestDigest__"),
+				ImageStatus:            types.ImageStatus("ACTIVE"),
+				ScheduledDeletionAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 			{
 				RegistryId:     ptr.String("__RegistryId__"),
 				RepositoryName: ptr.String("__RepositoryName__"),
+				RepositoryType: types.RepositoryType("FREE"),
 				ImageDigest:    ptr.String("__ImageDigest__"),
 				ImageTags: []string{
 					"__Member__",
@@ -456,6 +1191,9 @@ func TestCheckResponseSnapshot_DescribeImages(t *testing.T) {
 				ImagePushedAt:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
 				ArtifactMediaType:      ptr.String("__ArtifactMediaType__"),
+				SubjectManifestDigest:  ptr.String("__SubjectManifestDigest__"),
+				ImageStatus:            types.ImageStatus("ACTIVE"),
+				ScheduledDeletionAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -471,6 +1209,7 @@ func TestCheckResponseSnapshot_DescribeImages(t *testing.T) {
 	got, err := svc.DescribeImages(context.Background(), &DescribeImagesInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		ImageIds: []types.ImageIdentifier{
 			{
 				ImageDigest: ptr.String("__ImageDigest__"),
@@ -489,6 +1228,81 @@ func TestCheckResponseSnapshot_DescribeImages(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DescribeImages.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DescribePremiumRepositories(t *testing.T) {
+	want := &DescribePremiumRepositoriesOutput{
+		Repositories: []types.PremiumRepository{
+			{
+				RepositoryArn:  ptr.String("__RepositoryArn__"),
+				RegistryId:     ptr.String("__RegistryId__"),
+				RepositoryName: ptr.String("__RepositoryName__"),
+				RepositoryUri:  ptr.String("__RepositoryUri__"),
+				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				MarketplaceProducts: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AssociatedRepositories: []types.AssociatedRepository{
+					{
+						RepositoryName: ptr.String("__RepositoryName__"),
+						RepositoryType: types.RepositoryType("FREE"),
+					},
+					{
+						RepositoryName: ptr.String("__RepositoryName__"),
+						RepositoryType: types.RepositoryType("FREE"),
+					},
+				},
+				State: types.RepositoryState("DRAFT"),
+			},
+			{
+				RepositoryArn:  ptr.String("__RepositoryArn__"),
+				RegistryId:     ptr.String("__RegistryId__"),
+				RepositoryName: ptr.String("__RepositoryName__"),
+				RepositoryUri:  ptr.String("__RepositoryUri__"),
+				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				MarketplaceProducts: []string{
+					"__Member__",
+					"__Member__",
+				},
+				AssociatedRepositories: []types.AssociatedRepository{
+					{
+						RepositoryName: ptr.String("__RepositoryName__"),
+						RepositoryType: types.RepositoryType("FREE"),
+					},
+					{
+						RepositoryName: ptr.String("__RepositoryName__"),
+						RepositoryType: types.RepositoryType("FREE"),
+					},
+				},
+				State: types.RepositoryState("DRAFT"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DescribePremiumRepositories.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DescribePremiumRepositories(context.Background(), &DescribePremiumRepositoriesInput{
+		RegistryId: ptr.String("__RegistryId__"),
+		RepositoryNames: []string{
+			"__Member__",
+			"__Member__",
+		},
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DescribePremiumRepositories.response", err)
 	}
 }
 
@@ -514,6 +1328,8 @@ func TestCheckResponseSnapshot_DescribeRegistries(t *testing.T) {
 						DefaultRegistryAlias: true,
 					},
 				},
+				PremiumStatus:      types.RegistryPremiumStatus("ENABLED"),
+				PremiumRegistryUri: ptr.String("__PremiumRegistryUri__"),
 			},
 			{
 				RegistryId:  ptr.String("__RegistryId__"),
@@ -534,6 +1350,8 @@ func TestCheckResponseSnapshot_DescribeRegistries(t *testing.T) {
 						DefaultRegistryAlias: true,
 					},
 				},
+				PremiumStatus:      types.RegistryPremiumStatus("ENABLED"),
+				PremiumRegistryUri: ptr.String("__PremiumRegistryUri__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -567,6 +1385,16 @@ func TestCheckResponseSnapshot_DescribeRepositories(t *testing.T) {
 				RepositoryName: ptr.String("__RepositoryName__"),
 				RepositoryUri:  ptr.String("__RepositoryUri__"),
 				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AssociatedRepositories: []types.AssociatedRepository{
+					{
+						RepositoryName: ptr.String("__RepositoryName__"),
+						RepositoryType: types.RepositoryType("FREE"),
+					},
+					{
+						RepositoryName: ptr.String("__RepositoryName__"),
+						RepositoryType: types.RepositoryType("FREE"),
+					},
+				},
 			},
 			{
 				RepositoryArn:  ptr.String("__RepositoryArn__"),
@@ -574,6 +1402,16 @@ func TestCheckResponseSnapshot_DescribeRepositories(t *testing.T) {
 				RepositoryName: ptr.String("__RepositoryName__"),
 				RepositoryUri:  ptr.String("__RepositoryUri__"),
 				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AssociatedRepositories: []types.AssociatedRepository{
+					{
+						RepositoryName: ptr.String("__RepositoryName__"),
+						RepositoryType: types.RepositoryType("FREE"),
+					},
+					{
+						RepositoryName: ptr.String("__RepositoryName__"),
+						RepositoryType: types.RepositoryType("FREE"),
+					},
+				},
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -603,6 +1441,37 @@ func TestCheckResponseSnapshot_DescribeRepositories(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DisassociateRepositories(t *testing.T) {
+	want := &DisassociateRepositoriesOutput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DisassociateRepositories.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DisassociateRepositories(context.Background(), &DisassociateRepositoriesInput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DisassociateRepositories.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetAuthorizationToken(t *testing.T) {
 	want := &GetAuthorizationTokenOutput{
 		AuthorizationData: &types.AuthorizationData{
@@ -627,10 +1496,114 @@ func TestCheckResponseSnapshot_GetAuthorizationToken(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetDownloadUrlForPublisherReport(t *testing.T) {
+	want := &GetDownloadUrlForPublisherReportOutput{
+		ReportId:    ptr.String("__ReportId__"),
+		DownloadUrl: ptr.String("__DownloadUrl__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetDownloadUrlForPublisherReport.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetDownloadUrlForPublisherReport(context.Background(), &GetDownloadUrlForPublisherReportInput{
+		ReportId: ptr.String("__ReportId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetDownloadUrlForPublisherReport.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetPremiumRepositoryCatalogData(t *testing.T) {
+	want := &GetPremiumRepositoryCatalogDataOutput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		CatalogData: &types.RepositoryCatalogData{
+			Description: ptr.String("__Description__"),
+			Architectures: []string{
+				"__Member__",
+				"__Member__",
+			},
+			OperatingSystems: []string{
+				"__Member__",
+				"__Member__",
+			},
+			LogoUrl:              ptr.String("__LogoUrl__"),
+			AboutText:            ptr.String("__AboutText__"),
+			UsageText:            ptr.String("__UsageText__"),
+			MarketplaceCertified: ptr.Bool(true),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+			Badges: []types.RepositoryBadge{
+				types.RepositoryBadge("FIPS"),
+				types.RepositoryBadge("FIPS"),
+			},
+			ArtifactTypes: []types.RepositoryArtifactType{
+				types.RepositoryArtifactType("IMAGE"),
+				types.RepositoryArtifactType("IMAGE"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetPremiumRepositoryCatalogData.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetPremiumRepositoryCatalogData(context.Background(), &GetPremiumRepositoryCatalogDataInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetPremiumRepositoryCatalogData.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetPremiumRepositoryPolicy(t *testing.T) {
+	want := &GetPremiumRepositoryPolicyOutput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		PolicyText:     ptr.String("__PolicyText__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetPremiumRepositoryPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetPremiumRepositoryPolicy(context.Background(), &GetPremiumRepositoryPolicyInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetPremiumRepositoryPolicy.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetRegistryCatalogData(t *testing.T) {
 	want := &GetRegistryCatalogDataOutput{
 		RegistryCatalogData: &types.RegistryCatalogData{
 			DisplayName: ptr.String("__DisplayName__"),
+			Description: ptr.String("__Description__"),
+			LogoUrl:     ptr.String("__LogoUrl__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetRegistryCatalogData.response")
@@ -666,6 +1639,18 @@ func TestCheckResponseSnapshot_GetRepositoryCatalogData(t *testing.T) {
 			AboutText:            ptr.String("__AboutText__"),
 			UsageText:            ptr.String("__UsageText__"),
 			MarketplaceCertified: ptr.Bool(true),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+			Badges: []types.RepositoryBadge{
+				types.RepositoryBadge("FIPS"),
+				types.RepositoryBadge("FIPS"),
+			},
+			ArtifactTypes: []types.RepositoryArtifactType{
+				types.RepositoryArtifactType("IMAGE"),
+				types.RepositoryArtifactType("IMAGE"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetRepositoryCatalogData.response")
@@ -730,12 +1715,63 @@ func TestCheckResponseSnapshot_InitiateLayerUpload(t *testing.T) {
 	got, err := svc.InitiateLayerUpload(context.Background(), &InitiateLayerUploadInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "InitiateLayerUpload.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListPublisherReports(t *testing.T) {
+	want := &ListPublisherReportsOutput{
+		Reports: []types.PublisherReport{
+			{
+				ReportId:    ptr.String("__ReportId__"),
+				ReportType:  types.PublisherReportType("SUMMARY"),
+				Granularity: types.PublisherReportGranularity("WEEKLY"),
+				Period: &types.PublisherReportPeriod{
+					StartDate: ptr.String("__StartDate__"),
+					EndDate:   ptr.String("__EndDate__"),
+				},
+				SizeInBytes: ptr.Int64(1),
+				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ReportId:    ptr.String("__ReportId__"),
+				ReportType:  types.PublisherReportType("SUMMARY"),
+				Granularity: types.PublisherReportGranularity("WEEKLY"),
+				Period: &types.PublisherReportPeriod{
+					StartDate: ptr.String("__StartDate__"),
+					EndDate:   ptr.String("__EndDate__"),
+				},
+				SizeInBytes: ptr.Int64(1),
+				CreatedAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListPublisherReports.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListPublisherReports(context.Background(), &ListPublisherReportsInput{
+		ReportType:  types.PublisherReportType("SUMMARY"),
+		Granularity: types.PublisherReportGranularity("WEEKLY"),
+		MaxResults:  ptr.Int32(1),
+		NextToken:   ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListPublisherReports.response", err)
 	}
 }
 
@@ -776,12 +1812,14 @@ func TestCheckResponseSnapshot_PutImage(t *testing.T) {
 		Image: &types.Image{
 			RegistryId:     ptr.String("__RegistryId__"),
 			RepositoryName: ptr.String("__RepositoryName__"),
+			RepositoryType: types.RepositoryType("FREE"),
 			ImageId: &types.ImageIdentifier{
 				ImageDigest: ptr.String("__ImageDigest__"),
 				ImageTag:    ptr.String("__ImageTag__"),
 			},
 			ImageManifest:          ptr.String("__ImageManifest__"),
 			ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
+			SubjectManifestDigest:  ptr.String("__SubjectManifestDigest__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("PutImage.response")
@@ -795,6 +1833,7 @@ func TestCheckResponseSnapshot_PutImage(t *testing.T) {
 	got, err := svc.PutImage(context.Background(), &PutImageInput{
 		RegistryId:             ptr.String("__RegistryId__"),
 		RepositoryName:         ptr.String("__RepositoryName__"),
+		RepositoryType:         types.RepositoryType("FREE"),
 		ImageManifest:          ptr.String("__ImageManifest__"),
 		ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
 		ImageTag:               ptr.String("__ImageTag__"),
@@ -808,10 +1847,115 @@ func TestCheckResponseSnapshot_PutImage(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_PutPremiumRepositoryCatalogData(t *testing.T) {
+	want := &PutPremiumRepositoryCatalogDataOutput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		CatalogData: &types.RepositoryCatalogData{
+			Description: ptr.String("__Description__"),
+			Architectures: []string{
+				"__Member__",
+				"__Member__",
+			},
+			OperatingSystems: []string{
+				"__Member__",
+				"__Member__",
+			},
+			LogoUrl:              ptr.String("__LogoUrl__"),
+			AboutText:            ptr.String("__AboutText__"),
+			UsageText:            ptr.String("__UsageText__"),
+			MarketplaceCertified: ptr.Bool(true),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+			Badges: []types.RepositoryBadge{
+				types.RepositoryBadge("FIPS"),
+				types.RepositoryBadge("FIPS"),
+			},
+			ArtifactTypes: []types.RepositoryArtifactType{
+				types.RepositoryArtifactType("IMAGE"),
+				types.RepositoryArtifactType("IMAGE"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("PutPremiumRepositoryCatalogData.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutPremiumRepositoryCatalogData(context.Background(), &PutPremiumRepositoryCatalogDataInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		CatalogData: &types.RepositoryCatalogDataInput{
+			Description: ptr.String("__Description__"),
+			Architectures: []string{
+				"__Member__",
+				"__Member__",
+			},
+			OperatingSystems: []string{
+				"__Member__",
+				"__Member__",
+			},
+			LogoImageBlob: []byte("blob"),
+			AboutText:     ptr.String("__AboutText__"),
+			UsageText:     ptr.String("__UsageText__"),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutPremiumRepositoryCatalogData.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_PutPremiumRepositoryProducts(t *testing.T) {
+	want := &PutPremiumRepositoryProductsOutput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		MarketplaceProducts: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("PutPremiumRepositoryProducts.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.PutPremiumRepositoryProducts(context.Background(), &PutPremiumRepositoryProductsInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		MarketplaceProducts: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "PutPremiumRepositoryProducts.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_PutRegistryCatalogData(t *testing.T) {
 	want := &PutRegistryCatalogDataOutput{
 		RegistryCatalogData: &types.RegistryCatalogData{
 			DisplayName: ptr.String("__DisplayName__"),
+			Description: ptr.String("__Description__"),
+			LogoUrl:     ptr.String("__LogoUrl__"),
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("PutRegistryCatalogData.response")
@@ -823,7 +1967,9 @@ func TestCheckResponseSnapshot_PutRegistryCatalogData(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.PutRegistryCatalogData(context.Background(), &PutRegistryCatalogDataInput{
-		DisplayName: ptr.String("__DisplayName__"),
+		DisplayName:   ptr.String("__DisplayName__"),
+		Description:   ptr.String("__Description__"),
+		LogoImageBlob: []byte("blob"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -849,6 +1995,18 @@ func TestCheckResponseSnapshot_PutRepositoryCatalogData(t *testing.T) {
 			AboutText:            ptr.String("__AboutText__"),
 			UsageText:            ptr.String("__UsageText__"),
 			MarketplaceCertified: ptr.Bool(true),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+			Badges: []types.RepositoryBadge{
+				types.RepositoryBadge("FIPS"),
+				types.RepositoryBadge("FIPS"),
+			},
+			ArtifactTypes: []types.RepositoryArtifactType{
+				types.RepositoryArtifactType("IMAGE"),
+				types.RepositoryArtifactType("IMAGE"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("PutRepositoryCatalogData.response")
@@ -875,6 +2033,10 @@ func TestCheckResponseSnapshot_PutRepositoryCatalogData(t *testing.T) {
 			LogoImageBlob: []byte("blob"),
 			AboutText:     ptr.String("__AboutText__"),
 			UsageText:     ptr.String("__UsageText__"),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
 		},
 	})
 	if err != nil {
@@ -882,6 +2044,72 @@ func TestCheckResponseSnapshot_PutRepositoryCatalogData(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "PutRepositoryCatalogData.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_SetImageStatus(t *testing.T) {
+	want := &SetImageStatusOutput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
+		ImageId: &types.ImageIdentifier{
+			ImageDigest: ptr.String("__ImageDigest__"),
+			ImageTag:    ptr.String("__ImageTag__"),
+		},
+		Status:              types.ImageStatus("ACTIVE"),
+		ScheduledDeletionAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("SetImageStatus.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.SetImageStatus(context.Background(), &SetImageStatusInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
+		ImageId: &types.ImageIdentifier{
+			ImageDigest: ptr.String("__ImageDigest__"),
+			ImageTag:    ptr.String("__ImageTag__"),
+		},
+		Status:                types.ImageStatus("ACTIVE"),
+		DeprecationPeriodDays: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "SetImageStatus.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_SetPremiumRepositoryPolicy(t *testing.T) {
+	want := &SetPremiumRepositoryPolicyOutput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		PolicyText:     ptr.String("__PolicyText__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("SetPremiumRepositoryPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.SetPremiumRepositoryPolicy(context.Background(), &SetPremiumRepositoryPolicyInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		PolicyText:     ptr.String("__PolicyText__"),
+		Force:          true,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "SetPremiumRepositoryPolicy.response", err)
 	}
 }
 
@@ -910,6 +2138,35 @@ func TestCheckResponseSnapshot_SetRepositoryPolicy(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "SetRepositoryPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_SetRepositoryState(t *testing.T) {
+	want := &SetRepositoryStateOutput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
+		State:          types.RepositoryState("DRAFT"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("SetRepositoryState.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.SetRepositoryState(context.Background(), &SetRepositoryStateInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
+		State:          types.RepositoryState("DRAFT"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "SetRepositoryState.response", err)
 	}
 }
 
@@ -973,6 +2230,7 @@ func TestCheckResponseSnapshot_UploadLayerPart(t *testing.T) {
 	want := &UploadLayerPartOutput{
 		RegistryId:       ptr.String("__RegistryId__"),
 		RepositoryName:   ptr.String("__RepositoryName__"),
+		RepositoryType:   types.RepositoryType("FREE"),
 		UploadId:         ptr.String("__UploadId__"),
 		LastByteReceived: ptr.Int64(1),
 	}
@@ -987,6 +2245,7 @@ func TestCheckResponseSnapshot_UploadLayerPart(t *testing.T) {
 	got, err := svc.UploadLayerPart(context.Background(), &UploadLayerPartInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		UploadId:       ptr.String("__UploadId__"),
 		PartFirstByte:  ptr.Int64(1),
 		PartLastByte:   ptr.Int64(1),
@@ -997,6 +2256,140 @@ func TestCheckResponseSnapshot_UploadLayerPart(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UploadLayerPart.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_AssociationAlreadyExistsException(t *testing.T) {
+	want := &types.AssociationAlreadyExistsException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("AssociationAlreadyExistsException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.AssociateRepositories(context.Background(), &AssociateRepositoriesInput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.AssociationAlreadyExistsException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.AssociationAlreadyExistsException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "AssociationAlreadyExistsException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_AssociationNotFoundException(t *testing.T) {
+	want := &types.AssociationNotFoundException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("AssociationNotFoundException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.DisassociateRepositories(context.Background(), &DisassociateRepositoriesInput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.AssociationNotFoundException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.AssociationNotFoundException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "AssociationNotFoundException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
+	want := &types.ConflictException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ConflictException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.PutImage(context.Background(), &PutImageInput{
+		RegistryId:             ptr.String("__RegistryId__"),
+		RepositoryName:         ptr.String("__RepositoryName__"),
+		RepositoryType:         types.RepositoryType("FREE"),
+		ImageManifest:          ptr.String("__ImageManifest__"),
+		ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
+		ImageTag:               ptr.String("__ImageTag__"),
+		ImageDigest:            ptr.String("__ImageDigest__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ConflictException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ConflictException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ConflictException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_DeletionNotAllowedException(t *testing.T) {
+	want := &types.DeletionNotAllowedException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeletionNotAllowedException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.BatchDeleteImage(context.Background(), &BatchDeleteImageInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
+		ImageIds: []types.ImageIdentifier{
+			{
+				ImageDigest: ptr.String("__ImageDigest__"),
+				ImageTag:    ptr.String("__ImageTag__"),
+			},
+			{
+				ImageDigest: ptr.String("__ImageDigest__"),
+				ImageTag:    ptr.String("__ImageTag__"),
+			},
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.DeletionNotAllowedException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.DeletionNotAllowedException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "DeletionNotAllowedException.error", err)
 	}
 }
 
@@ -1015,6 +2408,7 @@ func TestCheckResponseSnapshot_Error_EmptyUploadException(t *testing.T) {
 	_, opErr := svc.CompleteLayerUpload(context.Background(), &CompleteLayerUploadInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		UploadId:       ptr.String("__UploadId__"),
 		LayerDigests: []string{
 			"__Member__",
@@ -1033,6 +2427,36 @@ func TestCheckResponseSnapshot_Error_EmptyUploadException(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_Error_EntitlementNotFoundException(t *testing.T) {
+	want := &types.EntitlementNotFoundException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("EntitlementNotFoundException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.DescribeEntitledImageTags(context.Background(), &DescribeEntitledImageTagsInput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RegistryAlias:  ptr.String("__RegistryAlias__"),
+		NextToken:      ptr.String("__NextToken__"),
+		MaxResults:     ptr.Int32(1),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.EntitlementNotFoundException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.EntitlementNotFoundException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "EntitlementNotFoundException.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_ImageAlreadyExistsException(t *testing.T) {
 	want := &types.ImageAlreadyExistsException{
 		Message: ptr.String("__Message__"),
@@ -1048,6 +2472,7 @@ func TestCheckResponseSnapshot_Error_ImageAlreadyExistsException(t *testing.T) {
 	_, opErr := svc.PutImage(context.Background(), &PutImageInput{
 		RegistryId:             ptr.String("__RegistryId__"),
 		RepositoryName:         ptr.String("__RepositoryName__"),
+		RepositoryType:         types.RepositoryType("FREE"),
 		ImageManifest:          ptr.String("__ImageManifest__"),
 		ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
 		ImageTag:               ptr.String("__ImageTag__"),
@@ -1080,6 +2505,7 @@ func TestCheckResponseSnapshot_Error_ImageDigestDoesNotMatchException(t *testing
 	_, opErr := svc.PutImage(context.Background(), &PutImageInput{
 		RegistryId:             ptr.String("__RegistryId__"),
 		RepositoryName:         ptr.String("__RepositoryName__"),
+		RepositoryType:         types.RepositoryType("FREE"),
 		ImageManifest:          ptr.String("__ImageManifest__"),
 		ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
 		ImageTag:               ptr.String("__ImageTag__"),
@@ -1109,9 +2535,9 @@ func TestCheckResponseSnapshot_Error_ImageNotFoundException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.DescribeImages(context.Background(), &DescribeImagesInput{
-		RegistryId:     ptr.String("__RegistryId__"),
+	_, opErr := svc.DescribeEntitledImages(context.Background(), &DescribeEntitledImagesInput{
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RegistryAlias:  ptr.String("__RegistryAlias__"),
 		ImageIds: []types.ImageIdentifier{
 			{
 				ImageDigest: ptr.String("__ImageDigest__"),
@@ -1152,6 +2578,7 @@ func TestCheckResponseSnapshot_Error_ImageTagAlreadyExistsException(t *testing.T
 	_, opErr := svc.PutImage(context.Background(), &PutImageInput{
 		RegistryId:             ptr.String("__RegistryId__"),
 		RepositoryName:         ptr.String("__RepositoryName__"),
+		RepositoryType:         types.RepositoryType("FREE"),
 		ImageManifest:          ptr.String("__ImageManifest__"),
 		ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
 		ImageTag:               ptr.String("__ImageTag__"),
@@ -1184,6 +2611,7 @@ func TestCheckResponseSnapshot_Error_InvalidLayerException(t *testing.T) {
 	_, opErr := svc.CompleteLayerUpload(context.Background(), &CompleteLayerUploadInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		UploadId:       ptr.String("__UploadId__"),
 		LayerDigests: []string{
 			"__Member__",
@@ -1221,6 +2649,7 @@ func TestCheckResponseSnapshot_Error_InvalidLayerPartException(t *testing.T) {
 	_, opErr := svc.UploadLayerPart(context.Background(), &UploadLayerPartInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		UploadId:       ptr.String("__UploadId__"),
 		PartFirstByte:  ptr.Int64(1),
 		PartLastByte:   ptr.Int64(1),
@@ -1250,13 +2679,12 @@ func TestCheckResponseSnapshot_Error_InvalidParameterException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.BatchCheckLayerAvailability(context.Background(), &BatchCheckLayerAvailabilityInput{
-		RegistryId:     ptr.String("__RegistryId__"),
-		RepositoryName: ptr.String("__RepositoryName__"),
-		LayerDigests: []string{
-			"__Member__",
-			"__Member__",
-		},
+	_, opErr := svc.AssociateRepositories(context.Background(), &AssociateRepositoriesInput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1282,7 +2710,7 @@ func TestCheckResponseSnapshot_Error_InvalidTagParameterException(t *testing.T) 
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateRepository(context.Background(), &CreateRepositoryInput{
+	_, opErr := svc.CreatePremiumRepository(context.Background(), &CreatePremiumRepositoryInput{
 		RepositoryName: ptr.String("__RepositoryName__"),
 		CatalogData: &types.RepositoryCatalogDataInput{
 			Description: ptr.String("__Description__"),
@@ -1297,6 +2725,14 @@ func TestCheckResponseSnapshot_Error_InvalidTagParameterException(t *testing.T) 
 			LogoImageBlob: []byte("blob"),
 			AboutText:     ptr.String("__AboutText__"),
 			UsageText:     ptr.String("__UsageText__"),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+		},
+		MarketplaceProducts: []string{
+			"__Member__",
+			"__Member__",
 		},
 		Tags: []types.Tag{
 			{
@@ -1336,6 +2772,7 @@ func TestCheckResponseSnapshot_Error_LayerAlreadyExistsException(t *testing.T) {
 	_, opErr := svc.CompleteLayerUpload(context.Background(), &CompleteLayerUploadInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		UploadId:       ptr.String("__UploadId__"),
 		LayerDigests: []string{
 			"__Member__",
@@ -1369,6 +2806,7 @@ func TestCheckResponseSnapshot_Error_LayerPartTooSmallException(t *testing.T) {
 	_, opErr := svc.CompleteLayerUpload(context.Background(), &CompleteLayerUploadInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		UploadId:       ptr.String("__UploadId__"),
 		LayerDigests: []string{
 			"__Member__",
@@ -1402,6 +2840,7 @@ func TestCheckResponseSnapshot_Error_LayersNotFoundException(t *testing.T) {
 	_, opErr := svc.PutImage(context.Background(), &PutImageInput{
 		RegistryId:             ptr.String("__RegistryId__"),
 		RepositoryName:         ptr.String("__RepositoryName__"),
+		RepositoryType:         types.RepositoryType("FREE"),
 		ImageManifest:          ptr.String("__ImageManifest__"),
 		ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
 		ImageTag:               ptr.String("__ImageTag__"),
@@ -1431,32 +2870,12 @@ func TestCheckResponseSnapshot_Error_LimitExceededException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateRepository(context.Background(), &CreateRepositoryInput{
-		RepositoryName: ptr.String("__RepositoryName__"),
-		CatalogData: &types.RepositoryCatalogDataInput{
-			Description: ptr.String("__Description__"),
-			Architectures: []string{
-				"__Member__",
-				"__Member__",
-			},
-			OperatingSystems: []string{
-				"__Member__",
-				"__Member__",
-			},
-			LogoImageBlob: []byte("blob"),
-			AboutText:     ptr.String("__AboutText__"),
-			UsageText:     ptr.String("__UsageText__"),
-		},
-		Tags: []types.Tag{
-			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
-			},
-			{
-				Key:   ptr.String("__Key__"),
-				Value: ptr.String("__Value__"),
-			},
-		},
+	_, opErr := svc.AssociateRepositories(context.Background(), &AssociateRepositoriesInput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1467,6 +2886,33 @@ func TestCheckResponseSnapshot_Error_LimitExceededException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "LimitExceededException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_PublisherReportNotFoundException(t *testing.T) {
+	want := &types.PublisherReportNotFoundException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("PublisherReportNotFoundException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.GetDownloadUrlForPublisherReport(context.Background(), &GetDownloadUrlForPublisherReportInput{
+		ReportId: ptr.String("__ReportId__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.PublisherReportNotFoundException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.PublisherReportNotFoundException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "PublisherReportNotFoundException.error", err)
 	}
 }
 
@@ -1485,6 +2931,7 @@ func TestCheckResponseSnapshot_Error_ReferencedImagesNotFoundException(t *testin
 	_, opErr := svc.PutImage(context.Background(), &PutImageInput{
 		RegistryId:             ptr.String("__RegistryId__"),
 		RepositoryName:         ptr.String("__RepositoryName__"),
+		RepositoryType:         types.RepositoryType("FREE"),
 		ImageManifest:          ptr.String("__ImageManifest__"),
 		ImageManifestMediaType: ptr.String("__ImageManifestMediaType__"),
 		ImageTag:               ptr.String("__ImageTag__"),
@@ -1517,6 +2964,7 @@ func TestCheckResponseSnapshot_Error_RegistryNotFoundException(t *testing.T) {
 	_, opErr := svc.BatchCheckLayerAvailability(context.Background(), &BatchCheckLayerAvailabilityInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		LayerDigests: []string{
 			"__Member__",
 			"__Member__",
@@ -1546,7 +2994,7 @@ func TestCheckResponseSnapshot_Error_RepositoryAlreadyExistsException(t *testing
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateRepository(context.Background(), &CreateRepositoryInput{
+	_, opErr := svc.CreatePremiumRepository(context.Background(), &CreatePremiumRepositoryInput{
 		RepositoryName: ptr.String("__RepositoryName__"),
 		CatalogData: &types.RepositoryCatalogDataInput{
 			Description: ptr.String("__Description__"),
@@ -1561,6 +3009,14 @@ func TestCheckResponseSnapshot_Error_RepositoryAlreadyExistsException(t *testing
 			LogoImageBlob: []byte("blob"),
 			AboutText:     ptr.String("__AboutText__"),
 			UsageText:     ptr.String("__UsageText__"),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+		},
+		MarketplaceProducts: []string{
+			"__Member__",
+			"__Member__",
 		},
 		Tags: []types.Tag{
 			{
@@ -1597,7 +3053,7 @@ func TestCheckResponseSnapshot_Error_RepositoryCatalogDataNotFoundException(t *t
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.GetRepositoryCatalogData(context.Background(), &GetRepositoryCatalogDataInput{
+	_, opErr := svc.GetPremiumRepositoryCatalogData(context.Background(), &GetPremiumRepositoryCatalogDataInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
 	})
@@ -1625,10 +3081,9 @@ func TestCheckResponseSnapshot_Error_RepositoryNotEmptyException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.DeleteRepository(context.Background(), &DeleteRepositoryInput{
+	_, opErr := svc.DeletePremiumRepository(context.Background(), &DeletePremiumRepositoryInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
-		Force:          true,
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1654,13 +3109,12 @@ func TestCheckResponseSnapshot_Error_RepositoryNotFoundException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.BatchCheckLayerAvailability(context.Background(), &BatchCheckLayerAvailabilityInput{
-		RegistryId:     ptr.String("__RegistryId__"),
-		RepositoryName: ptr.String("__RepositoryName__"),
-		LayerDigests: []string{
-			"__Member__",
-			"__Member__",
-		},
+	_, opErr := svc.AssociateRepositories(context.Background(), &AssociateRepositoriesInput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1686,7 +3140,7 @@ func TestCheckResponseSnapshot_Error_RepositoryPolicyNotFoundException(t *testin
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.DeleteRepositoryPolicy(context.Background(), &DeleteRepositoryPolicyInput{
+	_, opErr := svc.DeletePremiumRepositoryPolicy(context.Background(), &DeletePremiumRepositoryPolicyInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
 	})
@@ -1702,6 +3156,41 @@ func TestCheckResponseSnapshot_Error_RepositoryPolicyNotFoundException(t *testin
 	}
 }
 
+func TestCheckResponseSnapshot_Error_ScanNotFoundException(t *testing.T) {
+	want := &types.ScanNotFoundException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ScanNotFoundException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.DescribeImageScanFindings(context.Background(), &DescribeImageScanFindingsInput{
+		RegistryId:     ptr.String("__RegistryId__"),
+		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
+		ImageId: &types.ImageIdentifier{
+			ImageDigest: ptr.String("__ImageDigest__"),
+			ImageTag:    ptr.String("__ImageTag__"),
+		},
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ScanNotFoundException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ScanNotFoundException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ScanNotFoundException.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_ServerException(t *testing.T) {
 	want := &types.ServerException{
 		Message: ptr.String("__Message__"),
@@ -1714,13 +3203,12 @@ func TestCheckResponseSnapshot_Error_ServerException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.BatchCheckLayerAvailability(context.Background(), &BatchCheckLayerAvailabilityInput{
-		RegistryId:     ptr.String("__RegistryId__"),
-		RepositoryName: ptr.String("__RepositoryName__"),
-		LayerDigests: []string{
-			"__Member__",
-			"__Member__",
-		},
+	_, opErr := svc.AssociateRepositories(context.Background(), &AssociateRepositoriesInput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1746,7 +3234,7 @@ func TestCheckResponseSnapshot_Error_TooManyTagsException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.CreateRepository(context.Background(), &CreateRepositoryInput{
+	_, opErr := svc.CreatePremiumRepository(context.Background(), &CreatePremiumRepositoryInput{
 		RepositoryName: ptr.String("__RepositoryName__"),
 		CatalogData: &types.RepositoryCatalogDataInput{
 			Description: ptr.String("__Description__"),
@@ -1761,6 +3249,14 @@ func TestCheckResponseSnapshot_Error_TooManyTagsException(t *testing.T) {
 			LogoImageBlob: []byte("blob"),
 			AboutText:     ptr.String("__AboutText__"),
 			UsageText:     ptr.String("__UsageText__"),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+		},
+		MarketplaceProducts: []string{
+			"__Member__",
+			"__Member__",
 		},
 		Tags: []types.Tag{
 			{
@@ -1797,13 +3293,12 @@ func TestCheckResponseSnapshot_Error_UnsupportedCommandException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.BatchCheckLayerAvailability(context.Background(), &BatchCheckLayerAvailabilityInput{
-		RegistryId:     ptr.String("__RegistryId__"),
-		RepositoryName: ptr.String("__RepositoryName__"),
-		LayerDigests: []string{
-			"__Member__",
-			"__Member__",
-		},
+	_, opErr := svc.AssociateRepositories(context.Background(), &AssociateRepositoriesInput{
+		RegistryId:               ptr.String("__RegistryId__"),
+		RepositoryName:           ptr.String("__RepositoryName__"),
+		RepositoryType:           types.RepositoryType("FREE"),
+		AssociatedRepositoryName: ptr.String("__AssociatedRepositoryName__"),
+		AssociatedRepositoryType: types.RepositoryType("FREE"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1832,6 +3327,7 @@ func TestCheckResponseSnapshot_Error_UploadNotFoundException(t *testing.T) {
 	_, opErr := svc.CompleteLayerUpload(context.Background(), &CompleteLayerUploadInput{
 		RegistryId:     ptr.String("__RegistryId__"),
 		RepositoryName: ptr.String("__RepositoryName__"),
+		RepositoryType: types.RepositoryType("FREE"),
 		UploadId:       ptr.String("__UploadId__"),
 		LayerDigests: []string{
 			"__Member__",
@@ -1847,5 +3343,64 @@ func TestCheckResponseSnapshot_Error_UploadNotFoundException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "UploadNotFoundException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ValidationException(t *testing.T) {
+	want := &types.ValidationException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ValidationException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.CreatePremiumRepository(context.Background(), &CreatePremiumRepositoryInput{
+		RepositoryName: ptr.String("__RepositoryName__"),
+		CatalogData: &types.RepositoryCatalogDataInput{
+			Description: ptr.String("__Description__"),
+			Architectures: []string{
+				"__Member__",
+				"__Member__",
+			},
+			OperatingSystems: []string{
+				"__Member__",
+				"__Member__",
+			},
+			LogoImageBlob: []byte("blob"),
+			AboutText:     ptr.String("__AboutText__"),
+			UsageText:     ptr.String("__UsageText__"),
+			Categories: []types.RepositoryCategory{
+				types.RepositoryCategory("BASE_IMAGES"),
+				types.RepositoryCategory("BASE_IMAGES"),
+			},
+		},
+		MarketplaceProducts: []string{
+			"__Member__",
+			"__Member__",
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ValidationException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ValidationException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ValidationException.error", err)
 	}
 }

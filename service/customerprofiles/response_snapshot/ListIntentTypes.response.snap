@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"Items":[{"IntentDomain":"DEFAULT","Types":[{"Description":"__Description__","IntentType":"PRICE_SENSITIVITY"},{"Description":"__Description__","IntentType":"PRICE_SENSITIVITY"}]},{"IntentDomain":"DEFAULT","Types":[{"Description":"__Description__","IntentType":"PRICE_SENSITIVITY"},{"Description":"__Description__","IntentType":"PRICE_SENSITIVITY"}]}],"NextToken":"__NextToken__"}

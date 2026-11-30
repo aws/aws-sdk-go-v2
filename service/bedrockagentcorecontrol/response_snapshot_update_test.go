@@ -3734,6 +3734,14 @@ func TestUpdateResponseSnapshot_GetAgentRuntime(t *testing.T) {
 				MinimumMemoryInMiB: ptr.Int32(1),
 			},
 		},
+		CpuConfigurations: []types.CpuConfiguration{
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+			{
+				Architecture: types.AgentRuntimeArchitecture("ARM64"),
+			},
+		},
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCoreControl)
 	opSchema := smithy.NewOperationSchema(schemas.GetAgentRuntime, schemas.GetAgentRuntimeResponse, schemas.GetAgentRuntimeResponse)

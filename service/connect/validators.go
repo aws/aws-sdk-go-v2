@@ -9861,6 +9861,24 @@ func validateAutoEvaluationConfiguration(v *types.AutoEvaluationConfiguration) e
 	}
 }
 
+func validateAutoEvaluationParticipantSelection(v *types.AutoEvaluationParticipantSelection) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AutoEvaluationParticipantSelection"}
+	if len(v.ParticipantType) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ParticipantType"))
+	}
+	if len(v.SelectionMode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("SelectionMode"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateCalculationComponent(v *types.CalculationComponent) error {
 	if v == nil {
 		return nil
@@ -12887,6 +12905,41 @@ func validateS3Config(v *types.S3Config) error {
 	}
 }
 
+func validateScenarioKnownInput(v *types.ScenarioKnownInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ScenarioKnownInput"}
+	if v.InputName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InputName"))
+	}
+	if v.InputValue == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("InputValue"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateScenarioKnownInputsList(v []types.ScenarioKnownInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ScenarioKnownInputsList"}
+	for i := range v {
+		if err := validateScenarioKnownInput(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateSearchableContactAttributes(v *types.SearchableContactAttributes) error {
 	if v == nil {
 		return nil
@@ -13309,6 +13362,11 @@ func validateSubmitAutoEvaluationActionDefinition(v *types.SubmitAutoEvaluationA
 	if v.EvaluationFormId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("EvaluationFormId"))
 	}
+	if v.ParticipantSelection != nil {
+		if err := validateAutoEvaluationParticipantSelection(v.ParticipantSelection); err != nil {
+			invalidParams.AddNested("ParticipantSelection", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -13323,6 +13381,43 @@ func validateSummaryConfiguration(v *types.SummaryConfiguration) error {
 	invalidParams := smithy.InvalidParamsError{Context: "SummaryConfiguration"}
 	if v.SummaryModes == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("SummaryModes"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSyntheticCustomerConfiguration(v *types.SyntheticCustomerConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SyntheticCustomerConfiguration"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
+	}
+	if v.Scenario != nil {
+		if err := validateSyntheticCustomerScenario(v.Scenario); err != nil {
+			invalidParams.AddNested("Scenario", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSyntheticCustomerScenario(v *types.SyntheticCustomerScenario) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SyntheticCustomerScenario"}
+	if v.KnownInputs != nil {
+		if err := validateScenarioKnownInputsList(v.KnownInputs); err != nil {
+			invalidParams.AddNested("KnownInputs", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -15320,6 +15415,11 @@ func validateOpCreateTestCaseInput(v *CreateTestCaseInput) error {
 	}
 	if v.Content == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Content"))
+	}
+	if v.SyntheticCustomerConfiguration != nil {
+		if err := validateSyntheticCustomerConfiguration(v.SyntheticCustomerConfiguration); err != nil {
+			invalidParams.AddNested("SyntheticCustomerConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -21585,6 +21685,11 @@ func validateOpUpdateTestCaseInput(v *UpdateTestCaseInput) error {
 	}
 	if v.TestCaseId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("TestCaseId"))
+	}
+	if v.SyntheticCustomerConfiguration != nil {
+		if err := validateSyntheticCustomerConfiguration(v.SyntheticCustomerConfiguration); err != nil {
+			invalidParams.AddNested("SyntheticCustomerConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

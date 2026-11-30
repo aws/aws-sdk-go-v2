@@ -1,0 +1,8 @@
+{
+    "id": "3ea1e8fd-7dba-4446-9d57-8c569b38d12e",
+    "type": "feature",
+    "description": "Adding support for Context reuse",
+    "modules": [
+        "service/qconnect"
+    ]
+}

@@ -307,6 +307,43 @@ func TestCheckRequestSnapshot_BatchGetCalculatedAttributeForProfile(t *testing.T
 	}
 }
 
+func TestCheckRequestSnapshot_BatchGetIntentForProfile(t *testing.T) {
+	input := &BatchGetIntentForProfileInput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+		Intents: []types.IntentType{
+			types.IntentType("PRICE_SENSITIVITY"),
+			types.IntentType("PRICE_SENSITIVITY"),
+		},
+		KeyName: ptr.String("__KeyName__"),
+		KeyValues: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetIntentForProfile(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetIntentForProfile"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_BatchGetProfile(t *testing.T) {
 	input := &BatchGetProfileInput{
 		DomainName: ptr.String("__DomainName__"),
@@ -786,6 +823,65 @@ func TestCheckRequestSnapshot_CreateEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{
@@ -4119,6 +4215,34 @@ func TestCheckRequestSnapshot_DeleteIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteIntentDefinition(t *testing.T) {
+	input := &DeleteIntentDefinitionInput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteIntentDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteIntentDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteProfile(t *testing.T) {
 	input := &DeleteProfileInput{
 		ProfileId:  ptr.String("__ProfileId__"),
@@ -4756,6 +4880,34 @@ func TestCheckRequestSnapshot_GetIntegration(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetIntegration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetIntentDefinition(t *testing.T) {
+	input := &GetIntentDefinitionInput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetIntentDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetIntentDefinition"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -5678,6 +5830,35 @@ func TestCheckRequestSnapshot_ListIntegrations(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListIntentTypes(t *testing.T) {
+	input := &ListIntentTypesInput{
+		IntentDomain: types.IntentDomain("DEFAULT"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListIntentTypes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListIntentTypes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListObjectTypeAttributes(t *testing.T) {
 	input := &ListObjectTypeAttributesInput{
 		NextToken:      ptr.String("__NextToken__"),
@@ -6408,6 +6589,49 @@ func TestCheckRequestSnapshot_PutIntegration(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutIntegration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_PutIntentDefinition(t *testing.T) {
+	input := &PutIntentDefinitionInput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+		Intents: []types.IntentConfig{
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutIntentDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutIntentDefinition"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -7154,6 +7378,65 @@ func TestCheckRequestSnapshot_UpdateEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{
@@ -7495,6 +7778,43 @@ func TestUpdateRequestSnapshot_BatchGetCalculatedAttributeForProfile(t *testing.
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetCalculatedAttributeForProfile"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_BatchGetIntentForProfile(t *testing.T) {
+	input := &BatchGetIntentForProfileInput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+		Intents: []types.IntentType{
+			types.IntentType("PRICE_SENSITIVITY"),
+			types.IntentType("PRICE_SENSITIVITY"),
+		},
+		KeyName: ptr.String("__KeyName__"),
+		KeyValues: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchGetIntentForProfile(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchGetIntentForProfile"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -7978,6 +8298,65 @@ func TestUpdateRequestSnapshot_CreateEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{
@@ -11311,6 +11690,34 @@ func TestUpdateRequestSnapshot_DeleteIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteIntentDefinition(t *testing.T) {
+	input := &DeleteIntentDefinitionInput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteIntentDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteIntentDefinition"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteProfile(t *testing.T) {
 	input := &DeleteProfileInput{
 		ProfileId:  ptr.String("__ProfileId__"),
@@ -11948,6 +12355,34 @@ func TestUpdateRequestSnapshot_GetIntegration(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetIntegration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetIntentDefinition(t *testing.T) {
+	input := &GetIntentDefinitionInput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetIntentDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetIntentDefinition"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -12870,6 +13305,35 @@ func TestUpdateRequestSnapshot_ListIntegrations(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListIntentTypes(t *testing.T) {
+	input := &ListIntentTypesInput{
+		IntentDomain: types.IntentDomain("DEFAULT"),
+		MaxResults:   ptr.Int32(1),
+		NextToken:    ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListIntentTypes(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListIntentTypes"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListObjectTypeAttributes(t *testing.T) {
 	input := &ListObjectTypeAttributesInput{
 		NextToken:      ptr.String("__NextToken__"),
@@ -13600,6 +14064,49 @@ func TestUpdateRequestSnapshot_PutIntegration(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutIntegration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_PutIntentDefinition(t *testing.T) {
+	input := &PutIntentDefinitionInput{
+		DomainName:   ptr.String("__DomainName__"),
+		IntentDomain: types.IntentDomain("DEFAULT"),
+		Intents: []types.IntentConfig{
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+			&types.IntentConfigMemberPriceSensitivityConfig{
+				Value: types.PriceSensitivityConfig{
+					Enabled: ptr.Bool(true),
+				},
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.PutIntentDefinition(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "PutIntentDefinition"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -14346,6 +14853,65 @@ func TestUpdateRequestSnapshot_UpdateEventTrigger(t *testing.T) {
 			},
 		},
 		SegmentFilter: ptr.String("__SegmentFilter__"),
+		IntentFilterDefinition: &types.IntentFilterDefinition{
+			Groups: []types.IntentFilterGroup{
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+				{
+					Conditions: []types.IntentFilterCondition{
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						{
+							Intent: &types.Intent{
+								IntentDomain: types.IntentDomain("DEFAULT"),
+								Type:         types.IntentType("PRICE_SENSITIVITY"),
+							},
+							ComparisonOperator: types.IntentFilterComparisonOperator("INCLUSIVE"),
+							Values: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+					},
+					LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+				},
+			},
+			LogicalOperator: types.EventTriggerLogicalOperator("ANY"),
+		},
 		EventTriggerLimits: &types.EventTriggerLimits{
 			EventExpiration: ptr.Int64(1),
 			Periods: []types.Period{

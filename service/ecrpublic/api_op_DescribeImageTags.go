@@ -56,6 +56,14 @@ type DescribeImageTagsInput struct {
 	// registry, the default public registry is assumed.
 	RegistryId *string
 
+	// The type of the repository. If you don't specify a type, Amazon ECR uses FREE .
+	// Valid values:
+	//
+	//   - FREE : A free repository.
+	//
+	//   - PREMIUM : A premium repository that holds paid content.
+	RepositoryType types.RepositoryType
+
 	noSmithyDocumentSerde
 }
 
@@ -77,6 +85,9 @@ func (v *DescribeImageTagsInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.RepositoryName != nil {
 		s.WriteString(schemas.DescribeImageTagsRequest_repositoryName, *v.RepositoryName)
+	}
+	if v.RepositoryType != "" {
+		s.WriteString(schemas.DescribeImageTagsRequest_repositoryType, string(v.RepositoryType))
 	}
 }
 

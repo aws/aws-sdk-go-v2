@@ -138,9 +138,10 @@ type AgentInsightStoreEncryptionConfiguration struct {
 	// This member is required.
 	Mode AgentInsightStoreEncryptionMode
 
-	// Specifies the Amazon Resource Name (ARN) of the customer managed AWS KMS key
-	// that you use to encrypt new Agent Insights. This field is required when mode is
-	// CUSTOMER_MANAGED_KMS and cannot be specified when mode is AWS_OWNED_KMS_KEY .
+	// Specifies the Amazon Resource Name (ARN) of the customer managed Amazon Web
+	// Services KMS key that you use to encrypt new Agent Insights. This field is
+	// required when mode is CUSTOMER_MANAGED_KMS and cannot be specified when mode is
+	// AWS_OWNED_KMS_KEY .
 	KmsKeyArn *string
 
 	noSmithyDocumentSerde
@@ -773,6 +774,236 @@ func (v *AllowedWorkloadConfiguration) Deserialize(d smithy.ShapeDeserializer) e
 	})
 }
 
+// Amazon Pay configuration - AgentCore is a hosted Solution Provider (SP). The
+// merchant grants SP access in Seller Central out of band, then shares merchantId,
+// storeId, and authorizationToken: either the MWSAuthToken (amzn.mws.) from the
+// grant, or the delegated token from the V2 authorization-token exchange. The vend
+// exchanges an MWSAuthToken with the AgentCore Payments live SP key, signs each
+// call (AMZN-PAY-RSASSA-PSS-V2) with the SP KMS key named on the vend request, and
+// sends the delegated token in the X-Amz-Pay-AuthToken header.
+// https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+type AmazonPayConfigurationInput struct {
+
+	// The Amazon Pay region the merchant's authorization token belongs to (NA or EU).
+	// AgentCore uses it to pick the Amazon Pay API host and the x-amz-pay-region
+	// value.
+	//
+	// This member is required.
+	AmazonPayRegion AmazonPayRegionType
+
+	// Amazon Pay environment: LIVE or SANDBOX.
+	//
+	// This member is required.
+	Environment AmazonPayEnvironmentType
+
+	// Amazon Pay merchant ID (Seller ID) of the merchant account.
+	//
+	// This member is required.
+	MerchantId *string
+
+	// Amazon Pay client store ID of the merchant's store.
+	//
+	// This member is required.
+	StoreId *string
+
+	// Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually
+	// exclusive with authorizationTokenConfig. AgentCore stores it as given and
+	// exchanges an MWSAuthToken at vend.
+	AuthorizationToken *string
+
+	// Reference to your Secrets Manager secret that holds the authorization token
+	// (EXTERNAL). Mutually exclusive with authorizationToken.
+	AuthorizationTokenConfig *SecretReference
+
+	// Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in
+	// your Secrets Manager secret.
+	AuthorizationTokenSource SecretSourceType
+
+	noSmithyDocumentSerde
+}
+
+func (v *AmazonPayConfigurationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AmazonPayConfigurationInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AmazonPayConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AmazonPayRegion != "" {
+		s.WriteString(schemas.AmazonPayConfigurationInput_amazonPayRegion, string(v.AmazonPayRegion))
+	}
+	if v.AuthorizationToken != nil {
+		s.WriteString(schemas.AmazonPayConfigurationInput_authorizationToken, *v.AuthorizationToken)
+	}
+	if v.AuthorizationTokenConfig != nil {
+		s.WriteStruct(schemas.AmazonPayConfigurationInput_authorizationTokenConfig)
+		v.AuthorizationTokenConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AuthorizationTokenSource != "" {
+		s.WriteString(schemas.AmazonPayConfigurationInput_authorizationTokenSource, string(v.AuthorizationTokenSource))
+	}
+	if v.Environment != "" {
+		s.WriteString(schemas.AmazonPayConfigurationInput_environment, string(v.Environment))
+	}
+	if v.MerchantId != nil {
+		s.WriteString(schemas.AmazonPayConfigurationInput_merchantId, *v.MerchantId)
+	}
+	if v.StoreId != nil {
+		s.WriteString(schemas.AmazonPayConfigurationInput_storeId, *v.StoreId)
+	}
+}
+func (v *AmazonPayConfigurationInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AmazonPayConfigurationInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AmazonPayConfigurationInput_amazonPayRegion:
+			var ev string
+			if err := d.ReadString(schemas.AmazonPayConfigurationInput_amazonPayRegion, &ev); err != nil {
+				return err
+			}
+			v.AmazonPayRegion = AmazonPayRegionType(ev)
+			return nil
+		case schemas.AmazonPayConfigurationInput_authorizationToken:
+			v.AuthorizationToken = new(string)
+			return d.ReadString(schemas.AmazonPayConfigurationInput_authorizationToken, v.AuthorizationToken)
+		case schemas.AmazonPayConfigurationInput_authorizationTokenConfig:
+			v.AuthorizationTokenConfig = &SecretReference{}
+			return v.AuthorizationTokenConfig.Deserialize(d)
+		case schemas.AmazonPayConfigurationInput_authorizationTokenSource:
+			var ev string
+			if err := d.ReadString(schemas.AmazonPayConfigurationInput_authorizationTokenSource, &ev); err != nil {
+				return err
+			}
+			v.AuthorizationTokenSource = SecretSourceType(ev)
+			return nil
+		case schemas.AmazonPayConfigurationInput_environment:
+			var ev string
+			if err := d.ReadString(schemas.AmazonPayConfigurationInput_environment, &ev); err != nil {
+				return err
+			}
+			v.Environment = AmazonPayEnvironmentType(ev)
+			return nil
+		case schemas.AmazonPayConfigurationInput_merchantId:
+			v.MerchantId = new(string)
+			return d.ReadString(schemas.AmazonPayConfigurationInput_merchantId, v.MerchantId)
+		case schemas.AmazonPayConfigurationInput_storeId:
+			v.StoreId = new(string)
+			return d.ReadString(schemas.AmazonPayConfigurationInput_storeId, v.StoreId)
+		}
+		return nil
+	})
+}
+
+// Amazon Pay configuration output with secret ARNs. No SP key pair
+// (service-owned) and no raw token value.
+type AmazonPayConfigurationOutput struct {
+
+	// ARN of the secret that holds the authorization token.
+	//
+	// This member is required.
+	AuthorizationTokenArn *Secret
+
+	// Amazon Pay environment: LIVE or SANDBOX.
+	//
+	// This member is required.
+	Environment AmazonPayEnvironmentType
+
+	// Amazon Pay merchant ID (Seller ID) of the merchant account.
+	//
+	// This member is required.
+	MerchantId *string
+
+	// Amazon Pay client store ID of the merchant's store.
+	//
+	// This member is required.
+	StoreId *string
+
+	// The Amazon Pay region the merchant's authorization token belongs to (NA or EU).
+	AmazonPayRegion AmazonPayRegionType
+
+	// JSON key of the authorization token inside the secret value, for an EXTERNAL
+	// secret.
+	AuthorizationTokenJsonKey *string
+
+	// Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in
+	// your Secrets Manager secret.
+	AuthorizationTokenSource SecretSourceType
+
+	noSmithyDocumentSerde
+}
+
+func (v *AmazonPayConfigurationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AmazonPayConfigurationOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AmazonPayConfigurationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AmazonPayRegion != "" {
+		s.WriteString(schemas.AmazonPayConfigurationOutput_amazonPayRegion, string(v.AmazonPayRegion))
+	}
+	if v.AuthorizationTokenArn != nil {
+		s.WriteStruct(schemas.AmazonPayConfigurationOutput_authorizationTokenArn)
+		v.AuthorizationTokenArn.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.AuthorizationTokenJsonKey != nil {
+		s.WriteString(schemas.AmazonPayConfigurationOutput_authorizationTokenJsonKey, *v.AuthorizationTokenJsonKey)
+	}
+	if v.AuthorizationTokenSource != "" {
+		s.WriteString(schemas.AmazonPayConfigurationOutput_authorizationTokenSource, string(v.AuthorizationTokenSource))
+	}
+	if v.Environment != "" {
+		s.WriteString(schemas.AmazonPayConfigurationOutput_environment, string(v.Environment))
+	}
+	if v.MerchantId != nil {
+		s.WriteString(schemas.AmazonPayConfigurationOutput_merchantId, *v.MerchantId)
+	}
+	if v.StoreId != nil {
+		s.WriteString(schemas.AmazonPayConfigurationOutput_storeId, *v.StoreId)
+	}
+}
+func (v *AmazonPayConfigurationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AmazonPayConfigurationOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AmazonPayConfigurationOutput_amazonPayRegion:
+			var ev string
+			if err := d.ReadString(schemas.AmazonPayConfigurationOutput_amazonPayRegion, &ev); err != nil {
+				return err
+			}
+			v.AmazonPayRegion = AmazonPayRegionType(ev)
+			return nil
+		case schemas.AmazonPayConfigurationOutput_authorizationTokenArn:
+			v.AuthorizationTokenArn = &Secret{}
+			return v.AuthorizationTokenArn.Deserialize(d)
+		case schemas.AmazonPayConfigurationOutput_authorizationTokenJsonKey:
+			v.AuthorizationTokenJsonKey = new(string)
+			return d.ReadString(schemas.AmazonPayConfigurationOutput_authorizationTokenJsonKey, v.AuthorizationTokenJsonKey)
+		case schemas.AmazonPayConfigurationOutput_authorizationTokenSource:
+			var ev string
+			if err := d.ReadString(schemas.AmazonPayConfigurationOutput_authorizationTokenSource, &ev); err != nil {
+				return err
+			}
+			v.AuthorizationTokenSource = SecretSourceType(ev)
+			return nil
+		case schemas.AmazonPayConfigurationOutput_environment:
+			var ev string
+			if err := d.ReadString(schemas.AmazonPayConfigurationOutput_environment, &ev); err != nil {
+				return err
+			}
+			v.Environment = AmazonPayEnvironmentType(ev)
+			return nil
+		case schemas.AmazonPayConfigurationOutput_merchantId:
+			v.MerchantId = new(string)
+			return d.ReadString(schemas.AmazonPayConfigurationOutput_merchantId, v.MerchantId)
+		case schemas.AmazonPayConfigurationOutput_storeId:
+			v.StoreId = new(string)
+			return d.ReadString(schemas.AmazonPayConfigurationOutput_storeId, v.StoreId)
+		}
+		return nil
+	})
+}
+
 // The configuration for an Amazon API Gateway target.
 type ApiGatewayTargetConfiguration struct {
 
@@ -1354,15 +1585,16 @@ func (v *AuthorizingClaimMatchValueType) Deserialize(d smithy.ShapeDeserializer)
 	})
 }
 
-// The configuration for an AWS Billing payment connector. Payments made through
-// an AWS Billing payment connector are charged to the AWS account that owns the
-// payment manager, and appear on that account's AWS bill as AWS Marketplace
-// charges.
+// The configuration for an Amazon Web Services Billing payment connector.
+// Payments made through an Amazon Web Services Billing payment connector are
+// charged to the Amazon Web Services account that owns the payment manager, and
+// appear on that account's Amazon Web Services bill as Amazon Web Services
+// Marketplace charges.
 type AwsBillingConnectorConfiguration struct {
 
-	// The Amazon Resource Name (ARN) of the AWS Marketplace service-linked role in
-	// the account that owns the payment manager. The service sets this value when it
-	// creates the connector.
+	// The Amazon Resource Name (ARN) of the Amazon Web Services Marketplace
+	// service-linked role in the account that owns the payment manager. The service
+	// sets this value when it creates the connector.
 	//
 	// This member is required.
 	IamRoleArn *string
@@ -4123,6 +4355,43 @@ func (v *ContentConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The CPU configuration for an AgentCore Runtime.
+type CpuConfiguration struct {
+
+	// The CPU architecture for the AgentCore Runtime.
+	//
+	// This member is required.
+	Architecture AgentRuntimeArchitecture
+
+	noSmithyDocumentSerde
+}
+
+func (v *CpuConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CpuConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CpuConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Architecture != "" {
+		s.WriteString(schemas.CpuConfiguration_architecture, string(v.Architecture))
+	}
+}
+func (v *CpuConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CpuConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CpuConfiguration_architecture:
+			var ev string
+			if err := d.ReadString(schemas.CpuConfiguration_architecture, &ev); err != nil {
+				return err
+			}
+			v.Architecture = AgentRuntimeArchitecture(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The CPU configuration for capacity provider instances, including nested
 // virtualization.
 type CpuOptions struct {
@@ -4309,21 +4578,43 @@ func (v *CredentialRotationConfigMemberCoinbaseCDP) Deserialize(d smithy.ShapeDe
 }
 
 // The configuration for a payment connector. Specifies the payment provider type
-// and either its associated credential provider or, for an AWS Billing payment
-// connector, its billing configuration.
+// and either its associated credential provider or, for an Amazon Web Services
+// Billing payment connector, its billing configuration.
 //
 // The following types satisfy this interface:
 //
+//	CredentialsProviderConfigurationMemberAmazonPay
 //	CredentialsProviderConfigurationMemberAwsBilling
 //	CredentialsProviderConfigurationMemberCoinbaseCDP
+//	CredentialsProviderConfigurationMemberPayPal
+//	CredentialsProviderConfigurationMemberStripe
 //	CredentialsProviderConfigurationMemberStripePrivy
 type CredentialsProviderConfiguration interface {
 	isCredentialsProviderConfiguration()
 }
 
-// The configuration for an AWS Billing payment connector. The service sets this
-// configuration when it creates the connector and returns it in responses. Don't
-// specify it when you create an AWS Billing payment connector.
+// Configuration for a payment credential provider that stores authentication
+// credentials for a payment provider.
+type CredentialsProviderConfigurationMemberAmazonPay struct {
+	Value PaymentCredentialProviderConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*CredentialsProviderConfigurationMemberAmazonPay) isCredentialsProviderConfiguration() {}
+func (v *CredentialsProviderConfigurationMemberAmazonPay) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CredentialsProviderConfiguration_amazonPay)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *CredentialsProviderConfigurationMemberAmazonPay) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration for an Amazon Web Services Billing payment connector. The
+// service sets this configuration when it creates the connector and returns it in
+// responses. Don't specify it when you create an Amazon Web Services Billing
+// payment connector.
 type CredentialsProviderConfigurationMemberAwsBilling struct {
 	Value AwsBillingConnectorConfiguration
 
@@ -4354,6 +4645,42 @@ func (v *CredentialsProviderConfigurationMemberCoinbaseCDP) Serialize(s smithy.S
 	s.CloseStruct()
 }
 func (v *CredentialsProviderConfigurationMemberCoinbaseCDP) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Configuration for a payment credential provider that stores authentication
+// credentials for a payment provider.
+type CredentialsProviderConfigurationMemberPayPal struct {
+	Value PaymentCredentialProviderConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*CredentialsProviderConfigurationMemberPayPal) isCredentialsProviderConfiguration() {}
+func (v *CredentialsProviderConfigurationMemberPayPal) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CredentialsProviderConfiguration_payPal)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *CredentialsProviderConfigurationMemberPayPal) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Configuration for a payment credential provider that stores authentication
+// credentials for a payment provider.
+type CredentialsProviderConfigurationMemberStripe struct {
+	Value PaymentCredentialProviderConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*CredentialsProviderConfigurationMemberStripe) isCredentialsProviderConfiguration() {}
+func (v *CredentialsProviderConfigurationMemberStripe) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CredentialsProviderConfiguration_stripe)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *CredentialsProviderConfigurationMemberStripe) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -18096,10 +18423,31 @@ func (v *PaymentManagerSummary) Deserialize(d smithy.ShapeDeserializer) error {
 //
 // The following types satisfy this interface:
 //
+//	PaymentProviderConfigurationInputMemberAmazonPayConfiguration
 //	PaymentProviderConfigurationInputMemberCoinbaseCdpConfiguration
+//	PaymentProviderConfigurationInputMemberPayPalConfiguration
+//	PaymentProviderConfigurationInputMemberStripeConfiguration
 //	PaymentProviderConfigurationInputMemberStripePrivyConfiguration
 type PaymentProviderConfigurationInput interface {
 	isPaymentProviderConfigurationInput()
+}
+
+// Configuration for an Amazon Pay payment credential provider.
+type PaymentProviderConfigurationInputMemberAmazonPayConfiguration struct {
+	Value AmazonPayConfigurationInput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentProviderConfigurationInputMemberAmazonPayConfiguration) isPaymentProviderConfigurationInput() {
+}
+func (v *PaymentProviderConfigurationInputMemberAmazonPayConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentProviderConfigurationInput_amazonPayConfiguration)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentProviderConfigurationInputMemberAmazonPayConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // The Coinbase CDP configuration.
@@ -18117,6 +18465,42 @@ func (v *PaymentProviderConfigurationInputMemberCoinbaseCdpConfiguration) Serial
 	s.CloseStruct()
 }
 func (v *PaymentProviderConfigurationInputMemberCoinbaseCdpConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Configuration for a PayPal payment credential provider.
+type PaymentProviderConfigurationInputMemberPayPalConfiguration struct {
+	Value PayPalConfigurationInput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentProviderConfigurationInputMemberPayPalConfiguration) isPaymentProviderConfigurationInput() {
+}
+func (v *PaymentProviderConfigurationInputMemberPayPalConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentProviderConfigurationInput_payPalConfiguration)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentProviderConfigurationInputMemberPayPalConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Configuration for a Stripe payment credential provider.
+type PaymentProviderConfigurationInputMemberStripeConfiguration struct {
+	Value StripeConfigurationInput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentProviderConfigurationInputMemberStripeConfiguration) isPaymentProviderConfigurationInput() {
+}
+func (v *PaymentProviderConfigurationInputMemberStripeConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentProviderConfigurationInput_stripeConfiguration)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentProviderConfigurationInputMemberStripeConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -18143,10 +18527,31 @@ func (v *PaymentProviderConfigurationInputMemberStripePrivyConfiguration) Deseri
 //
 // The following types satisfy this interface:
 //
+//	PaymentProviderConfigurationOutputMemberAmazonPayConfiguration
 //	PaymentProviderConfigurationOutputMemberCoinbaseCdpConfiguration
+//	PaymentProviderConfigurationOutputMemberPayPalConfiguration
+//	PaymentProviderConfigurationOutputMemberStripeConfiguration
 //	PaymentProviderConfigurationOutputMemberStripePrivyConfiguration
 type PaymentProviderConfigurationOutput interface {
 	isPaymentProviderConfigurationOutput()
+}
+
+// Configuration of an Amazon Pay payment credential provider.
+type PaymentProviderConfigurationOutputMemberAmazonPayConfiguration struct {
+	Value AmazonPayConfigurationOutput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentProviderConfigurationOutputMemberAmazonPayConfiguration) isPaymentProviderConfigurationOutput() {
+}
+func (v *PaymentProviderConfigurationOutputMemberAmazonPayConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentProviderConfigurationOutput_amazonPayConfiguration)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentProviderConfigurationOutputMemberAmazonPayConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // The Coinbase CDP configuration.
@@ -18167,6 +18572,42 @@ func (v *PaymentProviderConfigurationOutputMemberCoinbaseCdpConfiguration) Deser
 	return v.Value.Deserialize(d)
 }
 
+// Configuration of a PayPal payment credential provider.
+type PaymentProviderConfigurationOutputMemberPayPalConfiguration struct {
+	Value PayPalConfigurationOutput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentProviderConfigurationOutputMemberPayPalConfiguration) isPaymentProviderConfigurationOutput() {
+}
+func (v *PaymentProviderConfigurationOutputMemberPayPalConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentProviderConfigurationOutput_payPalConfiguration)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentProviderConfigurationOutputMemberPayPalConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Configuration of a Stripe payment credential provider.
+type PaymentProviderConfigurationOutputMemberStripeConfiguration struct {
+	Value StripeConfigurationOutput
+
+	noSmithyDocumentSerde
+}
+
+func (*PaymentProviderConfigurationOutputMemberStripeConfiguration) isPaymentProviderConfigurationOutput() {
+}
+func (v *PaymentProviderConfigurationOutputMemberStripeConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PaymentProviderConfigurationOutput_stripeConfiguration)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PaymentProviderConfigurationOutputMemberStripeConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // The Stripe Privy configuration.
 type PaymentProviderConfigurationOutputMemberStripePrivyConfiguration struct {
 	Value StripePrivyConfigurationOutput
@@ -18183,6 +18624,179 @@ func (v *PaymentProviderConfigurationOutputMemberStripePrivyConfiguration) Seria
 }
 func (v *PaymentProviderConfigurationOutputMemberStripePrivyConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
+}
+
+// PayPal configuration - the merchant's own PayPal REST app
+// (clientId/clientSecret created in the PayPal Developer Dashboard). AgentCore
+// mints a short-lived OAuth2 access token from these credentials when you request
+// a token. https://developer.paypal.com/api/rest/
+type PayPalConfigurationInput struct {
+
+	// PayPal REST app client ID.
+	//
+	// This member is required.
+	ClientId *string
+
+	// PayPal environment: LIVE or SANDBOX.
+	//
+	// This member is required.
+	Environment PayPalEnvironmentType
+
+	// Inline client secret. AgentCore stores it for you (clientSecretSource MANAGED).
+	// Mutually exclusive with clientSecretConfig.
+	ClientSecret *string
+
+	// Reference to your Secrets Manager secret that holds the client secret
+	// (EXTERNAL). Mutually exclusive with clientSecret.
+	ClientSecretConfig *SecretReference
+
+	// Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets
+	// Manager reference).
+	ClientSecretSource SecretSourceType
+
+	noSmithyDocumentSerde
+}
+
+func (v *PayPalConfigurationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PayPalConfigurationInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PayPalConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientId != nil {
+		s.WriteString(schemas.PayPalConfigurationInput_clientId, *v.ClientId)
+	}
+	if v.ClientSecret != nil {
+		s.WriteString(schemas.PayPalConfigurationInput_clientSecret, *v.ClientSecret)
+	}
+	if v.ClientSecretConfig != nil {
+		s.WriteStruct(schemas.PayPalConfigurationInput_clientSecretConfig)
+		v.ClientSecretConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ClientSecretSource != "" {
+		s.WriteString(schemas.PayPalConfigurationInput_clientSecretSource, string(v.ClientSecretSource))
+	}
+	if v.Environment != "" {
+		s.WriteString(schemas.PayPalConfigurationInput_environment, string(v.Environment))
+	}
+}
+func (v *PayPalConfigurationInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PayPalConfigurationInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PayPalConfigurationInput_clientId:
+			v.ClientId = new(string)
+			return d.ReadString(schemas.PayPalConfigurationInput_clientId, v.ClientId)
+		case schemas.PayPalConfigurationInput_clientSecret:
+			v.ClientSecret = new(string)
+			return d.ReadString(schemas.PayPalConfigurationInput_clientSecret, v.ClientSecret)
+		case schemas.PayPalConfigurationInput_clientSecretConfig:
+			v.ClientSecretConfig = &SecretReference{}
+			return v.ClientSecretConfig.Deserialize(d)
+		case schemas.PayPalConfigurationInput_clientSecretSource:
+			var ev string
+			if err := d.ReadString(schemas.PayPalConfigurationInput_clientSecretSource, &ev); err != nil {
+				return err
+			}
+			v.ClientSecretSource = SecretSourceType(ev)
+			return nil
+		case schemas.PayPalConfigurationInput_environment:
+			var ev string
+			if err := d.ReadString(schemas.PayPalConfigurationInput_environment, &ev); err != nil {
+				return err
+			}
+			v.Environment = PayPalEnvironmentType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// PayPal configuration output with secret ARNs
+type PayPalConfigurationOutput struct {
+
+	// PayPal REST app client ID.
+	//
+	// This member is required.
+	ClientId *string
+
+	// ARN of the secret that holds the client secret.
+	//
+	// This member is required.
+	ClientSecretArn *Secret
+
+	// PayPal environment: LIVE or SANDBOX.
+	//
+	// This member is required.
+	Environment PayPalEnvironmentType
+
+	// The key within the Secrets Manager secret's JSON payload that holds the client
+	// secret. Present only when the secret stores the value under a named key rather
+	// than as the whole payload.
+	ClientSecretJsonKey *string
+
+	// Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets
+	// Manager reference).
+	ClientSecretSource SecretSourceType
+
+	noSmithyDocumentSerde
+}
+
+func (v *PayPalConfigurationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PayPalConfigurationOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PayPalConfigurationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClientId != nil {
+		s.WriteString(schemas.PayPalConfigurationOutput_clientId, *v.ClientId)
+	}
+	if v.ClientSecretArn != nil {
+		s.WriteStruct(schemas.PayPalConfigurationOutput_clientSecretArn)
+		v.ClientSecretArn.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ClientSecretJsonKey != nil {
+		s.WriteString(schemas.PayPalConfigurationOutput_clientSecretJsonKey, *v.ClientSecretJsonKey)
+	}
+	if v.ClientSecretSource != "" {
+		s.WriteString(schemas.PayPalConfigurationOutput_clientSecretSource, string(v.ClientSecretSource))
+	}
+	if v.Environment != "" {
+		s.WriteString(schemas.PayPalConfigurationOutput_environment, string(v.Environment))
+	}
+}
+func (v *PayPalConfigurationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PayPalConfigurationOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PayPalConfigurationOutput_clientId:
+			v.ClientId = new(string)
+			return d.ReadString(schemas.PayPalConfigurationOutput_clientId, v.ClientId)
+		case schemas.PayPalConfigurationOutput_clientSecretArn:
+			v.ClientSecretArn = &Secret{}
+			return v.ClientSecretArn.Deserialize(d)
+		case schemas.PayPalConfigurationOutput_clientSecretJsonKey:
+			v.ClientSecretJsonKey = new(string)
+			return d.ReadString(schemas.PayPalConfigurationOutput_clientSecretJsonKey, v.ClientSecretJsonKey)
+		case schemas.PayPalConfigurationOutput_clientSecretSource:
+			var ev string
+			if err := d.ReadString(schemas.PayPalConfigurationOutput_clientSecretSource, &ev); err != nil {
+				return err
+			}
+			v.ClientSecretSource = SecretSourceType(ev)
+			return nil
+		case schemas.PayPalConfigurationOutput_environment:
+			var ev string
+			if err := d.ReadString(schemas.PayPalConfigurationOutput_environment, &ev); err != nil {
+				return err
+			}
+			v.Environment = PayPalEnvironmentType(ev)
+			return nil
+		}
+		return nil
+	})
 }
 
 // The permissions configuration for a capacity provider. This specifies the IAM
@@ -20865,12 +21479,12 @@ type S3BucketMountConfiguration struct {
 	// bucket is mounted.
 	Prefix *string
 
-	// The AWS account ID that must own the bucket. If you omit it, the bucket must be
-	// owned by the account that owns the AgentCore Runtime.
+	// The Amazon Web Services account ID that must own the bucket. If you omit it,
+	// the bucket must be owned by the account that owns the AgentCore Runtime.
 	S3BucketOwner *string
 
-	// The AWS Region of the S3 bucket. If you omit it, the bucket must be in the same
-	// Region as the AgentCore Runtime.
+	// The Amazon Web Services Region of the S3 bucket. If you omit it, the bucket
+	// must be in the same Region as the AgentCore Runtime.
 	S3BucketRegion *string
 
 	noSmithyDocumentSerde
@@ -22736,6 +23350,181 @@ func (v *StringValidation) Deserialize(d smithy.ShapeDeserializer) error {
 		switch s {
 		case schemas.StringValidation_allowedValues:
 			return deserializeAllowedStringValuesList(d, schemas.StringValidation_allowedValues, &v.AllowedValues)
+		}
+		return nil
+	})
+}
+
+// Stripe configuration - a restricted key the merchant creates in the Stripe
+// Dashboard. Stripe documents these as restricted API keys:
+// https://docs.stripe.com/keys/restricted-api-keys
+//
+// The key is supplied only as a Secrets Manager reference. AgentCore accepts a
+// restricted key ( rk_live_* or rk_test_* ) and rejects a secret key ( sk_* ) or a
+// publishable key ( pk_* ). Rotate by pointing restrictedKeyConfig at a new secret
+// version.
+type StripeConfigurationInput struct {
+
+	// Stripe publishable key (pk_live_* or pk_test_*). Optional. Public by Stripe's
+	// design, so it is stored as a plain attribute on the provider record, never in
+	// Secrets Manager. Its mode must match the restricted key's (pk_test_ with
+	// rk_test_, pk_live_ with rk_live_).
+	PublishableKey *string
+
+	// The restricted key value, supplied inline. Use this when AgentCore should own
+	// the secret (MANAGED): the service stores the value in a service-linked Secrets
+	// Manager secret. Mutually exclusive with restrictedKeyConfig.
+	RestrictedKey *string
+
+	// Secrets Manager reference to a restricted key the merchant owns (EXTERNAL).
+	// Preferred over restrictedKey: the value never travels through this API, so it
+	// stays out of the CloudTrail request body and out of shell history. Mutually
+	// exclusive with restrictedKey.
+	RestrictedKeyConfig *SecretReference
+
+	// Who owns the Secrets Manager secret: MANAGED for AgentCore, EXTERNAL for the
+	// merchant. Optional — supply restrictedKey inline and MANAGED is implied,
+	// matching CoinbaseCDP and StripePrivy.
+	RestrictedKeySource SecretSourceType
+
+	noSmithyDocumentSerde
+}
+
+func (v *StripeConfigurationInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StripeConfigurationInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StripeConfigurationInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PublishableKey != nil {
+		s.WriteString(schemas.StripeConfigurationInput_publishableKey, *v.PublishableKey)
+	}
+	if v.RestrictedKey != nil {
+		s.WriteString(schemas.StripeConfigurationInput_restrictedKey, *v.RestrictedKey)
+	}
+	if v.RestrictedKeyConfig != nil {
+		s.WriteStruct(schemas.StripeConfigurationInput_restrictedKeyConfig)
+		v.RestrictedKeyConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RestrictedKeySource != "" {
+		s.WriteString(schemas.StripeConfigurationInput_restrictedKeySource, string(v.RestrictedKeySource))
+	}
+}
+func (v *StripeConfigurationInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StripeConfigurationInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StripeConfigurationInput_publishableKey:
+			v.PublishableKey = new(string)
+			return d.ReadString(schemas.StripeConfigurationInput_publishableKey, v.PublishableKey)
+		case schemas.StripeConfigurationInput_restrictedKey:
+			v.RestrictedKey = new(string)
+			return d.ReadString(schemas.StripeConfigurationInput_restrictedKey, v.RestrictedKey)
+		case schemas.StripeConfigurationInput_restrictedKeyConfig:
+			v.RestrictedKeyConfig = &SecretReference{}
+			return v.RestrictedKeyConfig.Deserialize(d)
+		case schemas.StripeConfigurationInput_restrictedKeySource:
+			var ev string
+			if err := d.ReadString(schemas.StripeConfigurationInput_restrictedKeySource, &ev); err != nil {
+				return err
+			}
+			v.RestrictedKeySource = SecretSourceType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Stripe configuration output with secret ARNs Stripe configuration output for a
+// MANUAL provider.
+//
+// Scoped to MANUAL on purpose. A QUICK_CREATE provider holds an OAuth access and
+// refresh token and no restricted key, so it needs its own output shape rather
+// than reusing this one — sharing it would leave a caller unable to tell which
+// credential members to expect, since neither shape carries a mode discriminator.
+type StripeConfigurationOutput struct {
+
+	// Secrets Manager ARN of the restricted key. Always present: a MANUAL provider
+	// either points at the merchant's own secret (EXTERNAL) or at the service-linked
+	// secret AgentCore wrote (MANAGED).
+	//
+	// This member is required.
+	RestrictedKeyArn *Secret
+
+	// The Stripe account the restricted key belongs to.
+	//
+	// Reserved, and not populated yet: resolving it needs a Stripe GET /v1/account
+	// call the service does not make. Treat it as server-written and immutable — no
+	// request member sets it, and an update carries the stored value forward
+	// untouched. The check that a rotated key still belongs to the same Stripe account
+	// is NOT implemented, so do not rely on this field as a control.
+	ConnectedAccountId *string
+
+	// Stripe publishable key stored on the provider record. Present only when the
+	// merchant supplied one at create/update. Public by design, so it is echoed in
+	// plaintext, not as a secret ARN.
+	PublishableKey *string
+
+	// The key within the Secrets Manager secret's JSON payload that holds the
+	// restricted key. Present only when the secret stores the value under a named key
+	// rather than as the whole payload.
+	RestrictedKeyJsonKey *string
+
+	// Where the restricted key is stored: MANAGED (inline) or EXTERNAL (Secrets
+	// Manager reference).
+	RestrictedKeySource SecretSourceType
+
+	noSmithyDocumentSerde
+}
+
+func (v *StripeConfigurationOutput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.StripeConfigurationOutput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *StripeConfigurationOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ConnectedAccountId != nil {
+		s.WriteString(schemas.StripeConfigurationOutput_connectedAccountId, *v.ConnectedAccountId)
+	}
+	if v.PublishableKey != nil {
+		s.WriteString(schemas.StripeConfigurationOutput_publishableKey, *v.PublishableKey)
+	}
+	if v.RestrictedKeyArn != nil {
+		s.WriteStruct(schemas.StripeConfigurationOutput_restrictedKeyArn)
+		v.RestrictedKeyArn.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.RestrictedKeyJsonKey != nil {
+		s.WriteString(schemas.StripeConfigurationOutput_restrictedKeyJsonKey, *v.RestrictedKeyJsonKey)
+	}
+	if v.RestrictedKeySource != "" {
+		s.WriteString(schemas.StripeConfigurationOutput_restrictedKeySource, string(v.RestrictedKeySource))
+	}
+}
+func (v *StripeConfigurationOutput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.StripeConfigurationOutput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.StripeConfigurationOutput_connectedAccountId:
+			v.ConnectedAccountId = new(string)
+			return d.ReadString(schemas.StripeConfigurationOutput_connectedAccountId, v.ConnectedAccountId)
+		case schemas.StripeConfigurationOutput_publishableKey:
+			v.PublishableKey = new(string)
+			return d.ReadString(schemas.StripeConfigurationOutput_publishableKey, v.PublishableKey)
+		case schemas.StripeConfigurationOutput_restrictedKeyArn:
+			v.RestrictedKeyArn = &Secret{}
+			return v.RestrictedKeyArn.Deserialize(d)
+		case schemas.StripeConfigurationOutput_restrictedKeyJsonKey:
+			v.RestrictedKeyJsonKey = new(string)
+			return d.ReadString(schemas.StripeConfigurationOutput_restrictedKeyJsonKey, v.RestrictedKeyJsonKey)
+		case schemas.StripeConfigurationOutput_restrictedKeySource:
+			var ev string
+			if err := d.ReadString(schemas.StripeConfigurationOutput_restrictedKeySource, &ev); err != nil {
+				return err
+			}
+			v.RestrictedKeySource = SecretSourceType(ev)
+			return nil
 		}
 		return nil
 	})

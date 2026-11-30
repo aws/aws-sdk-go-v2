@@ -3987,6 +3987,514 @@ func (v *IntegrationConfig) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Identifies an intent by its intent domain and intent type.
+type Intent struct {
+
+	// The intent domain of the intent. The only supported value is DEFAULT .
+	//
+	// This member is required.
+	IntentDomain IntentDomain
+
+	// The intent type. You can use PRICE_SENSITIVITY , UPGRADE_UPSELL_PROPENSITY , or
+	// LAST_SEARCH_INTENT . WEB_SESSION_SUMMARY can't be used in an intent filter.
+	//
+	// This member is required.
+	Type IntentType
+
+	noSmithyDocumentSerde
+}
+
+func (v *Intent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Intent)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Intent) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IntentDomain != "" {
+		s.WriteString(schemas.Intent_IntentDomain, string(v.IntentDomain))
+	}
+	if v.Type != "" {
+		s.WriteString(schemas.Intent_Type, string(v.Type))
+	}
+}
+func (v *Intent) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Intent, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Intent_IntentDomain:
+			var ev string
+			if err := d.ReadString(schemas.Intent_IntentDomain, &ev); err != nil {
+				return err
+			}
+			v.IntentDomain = IntentDomain(ev)
+			return nil
+		case schemas.Intent_Type:
+			var ev string
+			if err := d.ReadString(schemas.Intent_Type, &ev); err != nil {
+				return err
+			}
+			v.Type = IntentType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The configuration of a single intent type. Specify exactly one member.
+//
+// The following types satisfy this interface:
+//
+//	IntentConfigMemberLastSearchIntentConfig
+//	IntentConfigMemberPriceSensitivityConfig
+//	IntentConfigMemberUpgradeUpsellPropensityConfig
+//	IntentConfigMemberWebSessionSummaryConfig
+type IntentConfig interface {
+	isIntentConfig()
+}
+
+// The configuration of the LAST_SEARCH_INTENT intent type.
+type IntentConfigMemberLastSearchIntentConfig struct {
+	Value LastSearchIntentConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*IntentConfigMemberLastSearchIntentConfig) isIntentConfig() {}
+func (v *IntentConfigMemberLastSearchIntentConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntentConfig_LastSearchIntentConfig)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *IntentConfigMemberLastSearchIntentConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration of the PRICE_SENSITIVITY intent type.
+type IntentConfigMemberPriceSensitivityConfig struct {
+	Value PriceSensitivityConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*IntentConfigMemberPriceSensitivityConfig) isIntentConfig() {}
+func (v *IntentConfigMemberPriceSensitivityConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntentConfig_PriceSensitivityConfig)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *IntentConfigMemberPriceSensitivityConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration of the UPGRADE_UPSELL_PROPENSITY intent type.
+type IntentConfigMemberUpgradeUpsellPropensityConfig struct {
+	Value UpgradeUpsellPropensityConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*IntentConfigMemberUpgradeUpsellPropensityConfig) isIntentConfig() {}
+func (v *IntentConfigMemberUpgradeUpsellPropensityConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntentConfig_UpgradeUpsellPropensityConfig)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *IntentConfigMemberUpgradeUpsellPropensityConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The configuration of the WEB_SESSION_SUMMARY intent type.
+type IntentConfigMemberWebSessionSummaryConfig struct {
+	Value WebSessionSummaryConfig
+
+	noSmithyDocumentSerde
+}
+
+func (*IntentConfigMemberWebSessionSummaryConfig) isIntentConfig() {}
+func (v *IntentConfigMemberWebSessionSummaryConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntentConfig_WebSessionSummaryConfig)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *IntentConfigMemberWebSessionSummaryConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// An error for an intent type that couldn't be generated.
+type IntentError struct {
+
+	// The error code that describes why the intent couldn't be generated.
+	//
+	// This member is required.
+	Code IntentErrorCode
+
+	// The intent type that couldn't be generated.
+	//
+	// This member is required.
+	IntentType IntentType
+
+	// A message that describes the error.
+	Message *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IntentError) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntentError)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IntentError) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Code != "" {
+		s.WriteString(schemas.IntentError_Code, string(v.Code))
+	}
+	if v.IntentType != "" {
+		s.WriteString(schemas.IntentError_IntentType, string(v.IntentType))
+	}
+	if v.Message != nil {
+		s.WriteString(schemas.IntentError_Message, *v.Message)
+	}
+}
+func (v *IntentError) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IntentError, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IntentError_Code:
+			var ev string
+			if err := d.ReadString(schemas.IntentError_Code, &ev); err != nil {
+				return err
+			}
+			v.Code = IntentErrorCode(ev)
+			return nil
+		case schemas.IntentError_IntentType:
+			var ev string
+			if err := d.ReadString(schemas.IntentError_IntentType, &ev); err != nil {
+				return err
+			}
+			v.IntentType = IntentType(ev)
+			return nil
+		case schemas.IntentError_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.IntentError_Message, v.Message)
+		}
+		return nil
+	})
+}
+
+// A condition that an intent of a profile must meet.
+type IntentFilterCondition struct {
+
+	// The operator used to compare the intent against the values. For
+	// PRICE_SENSITIVITY and UPGRADE_UPSELL_PROPENSITY , use INCLUSIVE , EXCLUSIVE ,
+	// EQUAL , GREATER_THAN , GREATER_THAN_OR_EQUAL , LESS_THAN , or LESS_THAN_OR_EQUAL
+	// . For LAST_SEARCH_INTENT , use CONTAINS .
+	//
+	// This member is required.
+	ComparisonOperator IntentFilterComparisonOperator
+
+	// The intent to evaluate.
+	//
+	// This member is required.
+	Intent *Intent
+
+	// A list of values used for comparison. For PRICE_SENSITIVITY and
+	// UPGRADE_UPSELL_PROPENSITY , specify exactly one value, HIGH or LOW . For
+	// LAST_SEARCH_INTENT , specify up to 10 search phrases. The condition is met if
+	// the last search intent of the profile contains any of the phrases.
+	//
+	// This member is required.
+	Values []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IntentFilterCondition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntentFilterCondition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IntentFilterCondition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ComparisonOperator != "" {
+		s.WriteString(schemas.IntentFilterCondition_ComparisonOperator, string(v.ComparisonOperator))
+	}
+	if v.Intent != nil {
+		s.WriteStruct(schemas.IntentFilterCondition_Intent)
+		v.Intent.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Values != nil {
+		serializeIntentFilterValues(s, schemas.IntentFilterCondition_Values, v.Values)
+	}
+}
+func (v *IntentFilterCondition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IntentFilterCondition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IntentFilterCondition_ComparisonOperator:
+			var ev string
+			if err := d.ReadString(schemas.IntentFilterCondition_ComparisonOperator, &ev); err != nil {
+				return err
+			}
+			v.ComparisonOperator = IntentFilterComparisonOperator(ev)
+			return nil
+		case schemas.IntentFilterCondition_Intent:
+			v.Intent = &Intent{}
+			return v.Intent.Deserialize(d)
+		case schemas.IntentFilterCondition_Values:
+			return deserializeIntentFilterValues(d, schemas.IntentFilterCondition_Values, &v.Values)
+		}
+		return nil
+	})
+}
+
+// Defines a filter on the intents of a profile. An event trigger with an intent
+// filter triggers the destination only for profiles whose intents meet the filter.
+type IntentFilterDefinition struct {
+
+	// A list of groups of intent conditions. Only one group is supported.
+	//
+	// This member is required.
+	Groups []IntentFilterGroup
+
+	// The operator used to combine the groups.
+	//
+	// This member is required.
+	LogicalOperator EventTriggerLogicalOperator
+
+	noSmithyDocumentSerde
+}
+
+func (v *IntentFilterDefinition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntentFilterDefinition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IntentFilterDefinition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Groups != nil {
+		serializeIntentFilterGroups(s, schemas.IntentFilterDefinition_Groups, v.Groups)
+	}
+	if v.LogicalOperator != "" {
+		s.WriteString(schemas.IntentFilterDefinition_LogicalOperator, string(v.LogicalOperator))
+	}
+}
+func (v *IntentFilterDefinition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IntentFilterDefinition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IntentFilterDefinition_Groups:
+			return deserializeIntentFilterGroups(d, schemas.IntentFilterDefinition_Groups, &v.Groups)
+		case schemas.IntentFilterDefinition_LogicalOperator:
+			var ev string
+			if err := d.ReadString(schemas.IntentFilterDefinition_LogicalOperator, &ev); err != nil {
+				return err
+			}
+			v.LogicalOperator = EventTriggerLogicalOperator(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// A group of intent conditions that are combined using a logical operator.
+type IntentFilterGroup struct {
+
+	// A list of intent conditions. You can specify up to 5 conditions, and each
+	// intent type can appear at most once in a group.
+	//
+	// This member is required.
+	Conditions []IntentFilterCondition
+
+	// The operator used to combine the conditions in the group.
+	//
+	// This member is required.
+	LogicalOperator EventTriggerLogicalOperator
+
+	noSmithyDocumentSerde
+}
+
+func (v *IntentFilterGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntentFilterGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IntentFilterGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Conditions != nil {
+		serializeIntentFilterConditions(s, schemas.IntentFilterGroup_Conditions, v.Conditions)
+	}
+	if v.LogicalOperator != "" {
+		s.WriteString(schemas.IntentFilterGroup_LogicalOperator, string(v.LogicalOperator))
+	}
+}
+func (v *IntentFilterGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IntentFilterGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IntentFilterGroup_Conditions:
+			return deserializeIntentFilterConditions(d, schemas.IntentFilterGroup_Conditions, &v.Conditions)
+		case schemas.IntentFilterGroup_LogicalOperator:
+			var ev string
+			if err := d.ReadString(schemas.IntentFilterGroup_LogicalOperator, &ev); err != nil {
+				return err
+			}
+			v.LogicalOperator = EventTriggerLogicalOperator(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// An intent generated for a profile.
+type IntentResult struct {
+
+	// The intent type.
+	//
+	// This member is required.
+	IntentType IntentType
+
+	// A natural language summary of the intent. This is returned for the
+	// WEB_SESSION_SUMMARY and LAST_SEARCH_INTENT intent types.
+	Summary *string
+
+	// The classification of the intent, such as HIGH or LOW . This is returned for the
+	// PRICE_SENSITIVITY and UPGRADE_UPSELL_PROPENSITY intent types.
+	Value *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *IntentResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntentResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IntentResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IntentType != "" {
+		s.WriteString(schemas.IntentResult_IntentType, string(v.IntentType))
+	}
+	if v.Summary != nil {
+		s.WriteString(schemas.IntentResult_Summary, *v.Summary)
+	}
+	if v.Value != nil {
+		s.WriteString(schemas.IntentResult_Value, *v.Value)
+	}
+}
+func (v *IntentResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IntentResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IntentResult_IntentType:
+			var ev string
+			if err := d.ReadString(schemas.IntentResult_IntentType, &ev); err != nil {
+				return err
+			}
+			v.IntentType = IntentType(ev)
+			return nil
+		case schemas.IntentResult_Summary:
+			v.Summary = new(string)
+			return d.ReadString(schemas.IntentResult_Summary, v.Summary)
+		case schemas.IntentResult_Value:
+			v.Value = new(string)
+			return d.ReadString(schemas.IntentResult_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// The intent types that are available for an intent domain.
+type IntentTypeGroup struct {
+
+	// The intent domain.
+	//
+	// This member is required.
+	IntentDomain IntentDomain
+
+	// The intent types that are available for the intent domain.
+	//
+	// This member is required.
+	Types []IntentTypeInfo
+
+	noSmithyDocumentSerde
+}
+
+func (v *IntentTypeGroup) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntentTypeGroup)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IntentTypeGroup) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.IntentDomain != "" {
+		s.WriteString(schemas.IntentTypeGroup_IntentDomain, string(v.IntentDomain))
+	}
+	if v.Types != nil {
+		serializeIntentTypeInfoList(s, schemas.IntentTypeGroup_Types, v.Types)
+	}
+}
+func (v *IntentTypeGroup) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IntentTypeGroup, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IntentTypeGroup_IntentDomain:
+			var ev string
+			if err := d.ReadString(schemas.IntentTypeGroup_IntentDomain, &ev); err != nil {
+				return err
+			}
+			v.IntentDomain = IntentDomain(ev)
+			return nil
+		case schemas.IntentTypeGroup_Types:
+			return deserializeIntentTypeInfoList(d, schemas.IntentTypeGroup_Types, &v.Types)
+		}
+		return nil
+	})
+}
+
+// Information about an intent type.
+type IntentTypeInfo struct {
+
+	// A description of the intent type.
+	//
+	// This member is required.
+	Description *string
+
+	// The intent type.
+	//
+	// This member is required.
+	IntentType IntentType
+
+	noSmithyDocumentSerde
+}
+
+func (v *IntentTypeInfo) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IntentTypeInfo)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IntentTypeInfo) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.IntentTypeInfo_Description, *v.Description)
+	}
+	if v.IntentType != "" {
+		s.WriteString(schemas.IntentTypeInfo_IntentType, string(v.IntentType))
+	}
+}
+func (v *IntentTypeInfo) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IntentTypeInfo, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IntentTypeInfo_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.IntentTypeInfo_Description, v.Description)
+		case schemas.IntentTypeInfo_IntentType:
+			var ev string
+			if err := d.ReadString(schemas.IntentTypeInfo_IntentType, &ev); err != nil {
+				return err
+			}
+			v.IntentType = IntentType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // The day and time when do you want to start the Identity Resolution Job every
 // week.
 type JobSchedule struct {
@@ -4077,6 +4585,39 @@ func (v *JobStats) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadInt64(schemas.JobStats_NumberOfMergesDone, &v.NumberOfMergesDone)
 		case schemas.JobStats_NumberOfProfilesReviewed:
 			return d.ReadInt64(schemas.JobStats_NumberOfProfilesReviewed, &v.NumberOfProfilesReviewed)
+		}
+		return nil
+	})
+}
+
+// The configuration of the LAST_SEARCH_INTENT intent type.
+type LastSearchIntentConfig struct {
+
+	// Whether the intent type is enabled.
+	//
+	// This member is required.
+	Enabled *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *LastSearchIntentConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.LastSearchIntentConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *LastSearchIntentConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.LastSearchIntentConfig_Enabled, *v.Enabled)
+	}
+}
+func (v *LastSearchIntentConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.LastSearchIntentConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.LastSearchIntentConfig_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.LastSearchIntentConfig_Enabled, v.Enabled)
 		}
 		return nil
 	})
@@ -5555,6 +6096,39 @@ func (v *Period) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.Period_Value:
 			v.Value = new(int32)
 			return d.ReadInt32(schemas.Period_Value, v.Value)
+		}
+		return nil
+	})
+}
+
+// The configuration of the PRICE_SENSITIVITY intent type.
+type PriceSensitivityConfig struct {
+
+	// Whether the intent type is enabled.
+	//
+	// This member is required.
+	Enabled *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *PriceSensitivityConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PriceSensitivityConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PriceSensitivityConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.PriceSensitivityConfig_Enabled, *v.Enabled)
+	}
+}
+func (v *PriceSensitivityConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PriceSensitivityConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PriceSensitivityConfig_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.PriceSensitivityConfig_Enabled, v.Enabled)
 		}
 		return nil
 	})
@@ -9080,6 +9654,39 @@ func (v *UpdateAddress) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The configuration of the UPGRADE_UPSELL_PROPENSITY intent type.
+type UpgradeUpsellPropensityConfig struct {
+
+	// Whether the intent type is enabled.
+	//
+	// This member is required.
+	Enabled *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpgradeUpsellPropensityConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpgradeUpsellPropensityConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpgradeUpsellPropensityConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.UpgradeUpsellPropensityConfig_Enabled, *v.Enabled)
+	}
+}
+func (v *UpgradeUpsellPropensityConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpgradeUpsellPropensityConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpgradeUpsellPropensityConfig_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.UpgradeUpsellPropensityConfig_Enabled, v.Enabled)
+		}
+		return nil
+	})
+}
+
 // The summary information for an individual upload job.
 type UploadJobItem struct {
 
@@ -9219,6 +9826,39 @@ func (v *ValueRange) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ValueRange_Start:
 			v.Start = new(int32)
 			return d.ReadInt32(schemas.ValueRange_Start, v.Start)
+		}
+		return nil
+	})
+}
+
+// The configuration of the WEB_SESSION_SUMMARY intent type.
+type WebSessionSummaryConfig struct {
+
+	// Whether the intent type is enabled.
+	//
+	// This member is required.
+	Enabled *bool
+
+	noSmithyDocumentSerde
+}
+
+func (v *WebSessionSummaryConfig) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WebSessionSummaryConfig)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WebSessionSummaryConfig) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.WebSessionSummaryConfig_Enabled, *v.Enabled)
+	}
+}
+func (v *WebSessionSummaryConfig) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WebSessionSummaryConfig, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WebSessionSummaryConfig_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.WebSessionSummaryConfig_Enabled, v.Enabled)
 		}
 		return nil
 	})
@@ -9367,4 +10007,5 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
-func (*UnknownUnionMember) isDimension() {}
+func (*UnknownUnionMember) isDimension()    {}
+func (*UnknownUnionMember) isIntentConfig() {}

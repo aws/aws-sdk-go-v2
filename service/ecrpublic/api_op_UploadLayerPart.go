@@ -5,6 +5,7 @@ package ecrpublic
 import (
 	"context"
 	"github.com/aws/aws-sdk-go-v2/service/ecrpublic/schemas"
+	"github.com/aws/aws-sdk-go-v2/service/ecrpublic/types"
 	smithy "github.com/aws/smithy-go"
 	"github.com/aws/smithy-go/middleware"
 )
@@ -55,8 +56,8 @@ type UploadLayerPartInput struct {
 	// This member is required.
 	RepositoryName *string
 
-	// The upload ID from a previous InitiateLayerUpload operation to associate with the layer part
-	// upload.
+	// The upload ID from a previous InitiateLayerUpload operation to associate with
+	// the layer part upload.
 	//
 	// This member is required.
 	UploadId *string
@@ -65,6 +66,14 @@ type UploadLayerPartInput struct {
 	// the registry that you're uploading layer parts to. If you do not specify a
 	// registry, the default public registry is assumed.
 	RegistryId *string
+
+	// The type of the repository. If you don't specify a type, Amazon ECR uses FREE .
+	// Valid values:
+	//
+	//   - FREE : A free repository.
+	//
+	//   - PREMIUM : A premium repository that holds paid content.
+	RepositoryType types.RepositoryType
 
 	noSmithyDocumentSerde
 }
@@ -91,6 +100,9 @@ func (v *UploadLayerPartInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RepositoryName != nil {
 		s.WriteString(schemas.UploadLayerPartRequest_repositoryName, *v.RepositoryName)
 	}
+	if v.RepositoryType != "" {
+		s.WriteString(schemas.UploadLayerPartRequest_repositoryType, string(v.RepositoryType))
+	}
 	if v.UploadId != nil {
 		s.WriteString(schemas.UploadLayerPartRequest_uploadId, *v.UploadId)
 	}
@@ -106,6 +118,9 @@ type UploadLayerPartOutput struct {
 
 	// The repository name that's associated with the request.
 	RepositoryName *string
+
+	// The type of the repository.
+	RepositoryType types.RepositoryType
 
 	// The upload ID that's associated with the request.
 	UploadId *string
@@ -132,6 +147,9 @@ func (v *UploadLayerPartOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RepositoryName != nil {
 		s.WriteString(schemas.UploadLayerPartResponse_repositoryName, *v.RepositoryName)
 	}
+	if v.RepositoryType != "" {
+		s.WriteString(schemas.UploadLayerPartResponse_repositoryType, string(v.RepositoryType))
+	}
 	if v.UploadId != nil {
 		s.WriteString(schemas.UploadLayerPartResponse_uploadId, *v.UploadId)
 	}
@@ -148,6 +166,13 @@ func (v *UploadLayerPartOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UploadLayerPartResponse_repositoryName:
 			v.RepositoryName = new(string)
 			return d.ReadString(schemas.UploadLayerPartResponse_repositoryName, v.RepositoryName)
+		case schemas.UploadLayerPartResponse_repositoryType:
+			var ev string
+			if err := d.ReadString(schemas.UploadLayerPartResponse_repositoryType, &ev); err != nil {
+				return err
+			}
+			v.RepositoryType = types.RepositoryType(ev)
+			return nil
 		case schemas.UploadLayerPartResponse_uploadId:
 			v.UploadId = new(string)
 			return d.ReadString(schemas.UploadLayerPartResponse_uploadId, v.UploadId)

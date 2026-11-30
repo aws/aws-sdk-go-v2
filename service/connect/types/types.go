@@ -3091,6 +3091,72 @@ func (v *AutoEvaluationDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Specifies which automated participants in a contact to evaluate with an
+// automated evaluation.
+type AutoEvaluationParticipantSelection struct {
+
+	// The type of automated participant to evaluate. If the evaluation form specifies
+	// an automated participant role, this value must match it.
+	//
+	// This member is required.
+	ParticipantType AutoEvaluationParticipantType
+
+	// Whether to evaluate all participants of the specified type in the contact ( ALL
+	// ) or only the participants listed in ParticipantIdentifiers ( SPECIFIC ).
+	//
+	// This member is required.
+	SelectionMode AutoEvaluationParticipantSelectionMode
+
+	// The identifiers of the participants to evaluate. Each entry can be a resource
+	// ID or an ARN of an AI agent or an Amazon Lex bot alias; version qualifiers are
+	// ignored. This field is required when SelectionMode is SPECIFIC , and is not
+	// supported when SelectionMode is ALL .
+	ParticipantIdentifiers []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *AutoEvaluationParticipantSelection) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.AutoEvaluationParticipantSelection)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *AutoEvaluationParticipantSelection) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ParticipantIdentifiers != nil {
+		serializeAutoEvaluationParticipantIdentifierList(s, schemas.AutoEvaluationParticipantSelection_ParticipantIdentifiers, v.ParticipantIdentifiers)
+	}
+	if v.ParticipantType != "" {
+		s.WriteString(schemas.AutoEvaluationParticipantSelection_ParticipantType, string(v.ParticipantType))
+	}
+	if v.SelectionMode != "" {
+		s.WriteString(schemas.AutoEvaluationParticipantSelection_SelectionMode, string(v.SelectionMode))
+	}
+}
+func (v *AutoEvaluationParticipantSelection) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.AutoEvaluationParticipantSelection, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.AutoEvaluationParticipantSelection_ParticipantIdentifiers:
+			return deserializeAutoEvaluationParticipantIdentifierList(d, schemas.AutoEvaluationParticipantSelection_ParticipantIdentifiers, &v.ParticipantIdentifiers)
+		case schemas.AutoEvaluationParticipantSelection_ParticipantType:
+			var ev string
+			if err := d.ReadString(schemas.AutoEvaluationParticipantSelection_ParticipantType, &ev); err != nil {
+				return err
+			}
+			v.ParticipantType = AutoEvaluationParticipantType(ev)
+			return nil
+		case schemas.AutoEvaluationParticipantSelection_SelectionMode:
+			var ev string
+			if err := d.ReadString(schemas.AutoEvaluationParticipantSelection_SelectionMode, &ev); err != nil {
+				return err
+			}
+			v.SelectionMode = AutoEvaluationParticipantSelectionMode(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Information about automatic fail configuration for an evaluation form.
 type AutomaticFailConfiguration struct {
 
@@ -14068,6 +14134,12 @@ type EvaluationFormSearchSummary struct {
 	// Whether automated evaluation is enabled.
 	AutoEvaluationEnabled bool
 
+	// The role of the automated participant that this evaluation form targets. This
+	// applies when the ContactInteractionType is AUTOMATED , and identifies which
+	// automated participant the evaluation is for, such as an Amazon Lex bot ( LEX_BOT
+	// ), an AI agent ( AI_AGENT ), or the system ( SYSTEM ).
+	AutomatedParticipantRole EvaluationFormAutomatedParticipantRole
+
 	// The contact interaction type for this evaluation form.
 	ContactInteractionType ContactInteractionType
 
@@ -14105,6 +14177,9 @@ func (v *EvaluationFormSearchSummary) SerializeMembers(s smithy.ShapeSerializer)
 	}
 	if v.AutoEvaluationEnabled != false {
 		s.WriteBool(schemas.EvaluationFormSearchSummary_AutoEvaluationEnabled, v.AutoEvaluationEnabled)
+	}
+	if v.AutomatedParticipantRole != "" {
+		s.WriteString(schemas.EvaluationFormSearchSummary_AutomatedParticipantRole, string(v.AutomatedParticipantRole))
 	}
 	if v.ContactInteractionType != "" {
 		s.WriteString(schemas.EvaluationFormSearchSummary_ContactInteractionType, string(v.ContactInteractionType))
@@ -14163,6 +14238,13 @@ func (v *EvaluationFormSearchSummary) Deserialize(d smithy.ShapeDeserializer) er
 			return d.ReadInt32(schemas.EvaluationFormSearchSummary_ActiveVersion, v.ActiveVersion)
 		case schemas.EvaluationFormSearchSummary_AutoEvaluationEnabled:
 			return d.ReadBool(schemas.EvaluationFormSearchSummary_AutoEvaluationEnabled, &v.AutoEvaluationEnabled)
+		case schemas.EvaluationFormSearchSummary_AutomatedParticipantRole:
+			var ev string
+			if err := d.ReadString(schemas.EvaluationFormSearchSummary_AutomatedParticipantRole, &ev); err != nil {
+				return err
+			}
+			v.AutomatedParticipantRole = EvaluationFormAutomatedParticipantRole(ev)
+			return nil
 		case schemas.EvaluationFormSearchSummary_ContactInteractionType:
 			var ev string
 			if err := d.ReadString(schemas.EvaluationFormSearchSummary_ContactInteractionType, &ev); err != nil {
@@ -14710,6 +14792,12 @@ type EvaluationFormTargetConfiguration struct {
 	// This member is required.
 	ContactInteractionType ContactInteractionType
 
+	// The role of the automated participant that this evaluation form targets. This
+	// applies when the ContactInteractionType is AUTOMATED , and identifies which
+	// automated participant the evaluation is for, such as an Amazon Lex bot ( LEX_BOT
+	// ), an AI agent ( AI_AGENT ), or the system ( SYSTEM ).
+	AutomatedParticipantRole EvaluationFormAutomatedParticipantRole
+
 	noSmithyDocumentSerde
 }
 
@@ -14720,6 +14808,9 @@ func (v *EvaluationFormTargetConfiguration) Serialize(s smithy.ShapeSerializer) 
 }
 
 func (v *EvaluationFormTargetConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AutomatedParticipantRole != "" {
+		s.WriteString(schemas.EvaluationFormTargetConfiguration_AutomatedParticipantRole, string(v.AutomatedParticipantRole))
+	}
 	if v.ContactInteractionType != "" {
 		s.WriteString(schemas.EvaluationFormTargetConfiguration_ContactInteractionType, string(v.ContactInteractionType))
 	}
@@ -14727,6 +14818,13 @@ func (v *EvaluationFormTargetConfiguration) SerializeMembers(s smithy.ShapeSeria
 func (v *EvaluationFormTargetConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EvaluationFormTargetConfiguration, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.EvaluationFormTargetConfiguration_AutomatedParticipantRole:
+			var ev string
+			if err := d.ReadString(schemas.EvaluationFormTargetConfiguration_AutomatedParticipantRole, &ev); err != nil {
+				return err
+			}
+			v.AutomatedParticipantRole = EvaluationFormAutomatedParticipantRole(ev)
+			return nil
 		case schemas.EvaluationFormTargetConfiguration_ContactInteractionType:
 			var ev string
 			if err := d.ReadString(schemas.EvaluationFormTargetConfiguration_ContactInteractionType, &ev); err != nil {
@@ -16631,6 +16729,23 @@ type ExecutionRecord struct {
 	// The details of the executed record.
 	Record *string
 
+	// The type of the execution record. Valid values:
+	//
+	//   - INITIATION - The test case execution was requested. If the execution
+	//   couldn't start, the record includes an error message.
+	//
+	//   - EXECUTION_START - The test case execution started.
+	//
+	//   - OBSERVATION - An observation in the test case was evaluated.
+	//
+	//   - MESSAGE - A message was exchanged during the test, such as a turn between
+	//   the synthetic customer and your flow.
+	//
+	//   - COMPLETION - The test case execution ended. This includes executions that
+	//   passed, failed, timed out, or were stopped. The record includes the final
+	//   status.
+	RecordType RecordType
+
 	// The status of the action execution.
 	Status ExecutionRecordStatus
 
@@ -16653,6 +16768,9 @@ func (v *ExecutionRecord) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Record != nil {
 		s.WriteString(schemas.ExecutionRecord_Record, *v.Record)
 	}
+	if v.RecordType != "" {
+		s.WriteString(schemas.ExecutionRecord_RecordType, string(v.RecordType))
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.ExecutionRecord_Status, string(v.Status))
 	}
@@ -16669,6 +16787,13 @@ func (v *ExecutionRecord) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.ExecutionRecord_Record:
 			v.Record = new(string)
 			return d.ReadString(schemas.ExecutionRecord_Record, v.Record)
+		case schemas.ExecutionRecord_RecordType:
+			var ev string
+			if err := d.ReadString(schemas.ExecutionRecord_RecordType, &ev); err != nil {
+				return err
+			}
+			v.RecordType = RecordType(ev)
+			return nil
 		case schemas.ExecutionRecord_Status:
 			var ev string
 			if err := d.ReadString(schemas.ExecutionRecord_Status, &ev); err != nil {
@@ -30982,6 +31107,82 @@ func (v *S3Config) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Contains a named value that the synthetic customer provides when asked.
+type ScenarioKnownInput struct {
+
+	// The name of the input, for example ReservationId .
+	//
+	// This member is required.
+	InputName *string
+
+	// The value of the input.
+	//
+	// This member is required.
+	InputValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ScenarioKnownInput) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScenarioKnownInput)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScenarioKnownInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.InputName != nil {
+		s.WriteString(schemas.ScenarioKnownInput_InputName, *v.InputName)
+	}
+	if v.InputValue != nil {
+		s.WriteString(schemas.ScenarioKnownInput_InputValue, *v.InputValue)
+	}
+}
+func (v *ScenarioKnownInput) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScenarioKnownInput, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScenarioKnownInput_InputName:
+			v.InputName = new(string)
+			return d.ReadString(schemas.ScenarioKnownInput_InputName, v.InputName)
+		case schemas.ScenarioKnownInput_InputValue:
+			v.InputValue = new(string)
+			return d.ReadString(schemas.ScenarioKnownInput_InputValue, v.InputValue)
+		}
+		return nil
+	})
+}
+
+// Contains the limits that end a synthetic customer simulation.
+type ScenarioStopConditions struct {
+
+	// The maximum number of exchanges between the synthetic customer and your flow.
+	// If you don't specify a value, the default is 50.
+	MaxTurns *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ScenarioStopConditions) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ScenarioStopConditions)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ScenarioStopConditions) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxTurns != nil {
+		s.WriteInt32(schemas.ScenarioStopConditions_MaxTurns, *v.MaxTurns)
+	}
+}
+func (v *ScenarioStopConditions) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ScenarioStopConditions, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ScenarioStopConditions_MaxTurns:
+			v.MaxTurns = new(int32)
+			return d.ReadInt32(schemas.ScenarioStopConditions_MaxTurns, v.MaxTurns)
+		}
+		return nil
+	})
+}
+
 // The agent criteria to search for preferred agents on the routing criteria.
 type SearchableAgentCriteriaStep struct {
 
@@ -32955,6 +33156,12 @@ type SubmitAutoEvaluationActionDefinition struct {
 	// This member is required.
 	EvaluationFormId *string
 
+	// The automated participants in the contact to evaluate. Amazon Connect submits
+	// one evaluation for each selected participant. This field is required when
+	// TriggerEventSource is OnAIAgentLogAvailable , and is not supported for any other
+	// event source.
+	ParticipantSelection *AutoEvaluationParticipantSelection
+
 	noSmithyDocumentSerde
 }
 
@@ -32968,6 +33175,11 @@ func (v *SubmitAutoEvaluationActionDefinition) SerializeMembers(s smithy.ShapeSe
 	if v.EvaluationFormId != nil {
 		s.WriteString(schemas.SubmitAutoEvaluationActionDefinition_EvaluationFormId, *v.EvaluationFormId)
 	}
+	if v.ParticipantSelection != nil {
+		s.WriteStruct(schemas.SubmitAutoEvaluationActionDefinition_ParticipantSelection)
+		v.ParticipantSelection.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *SubmitAutoEvaluationActionDefinition) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.SubmitAutoEvaluationActionDefinition, func(s *smithy.Schema) error {
@@ -32975,6 +33187,9 @@ func (v *SubmitAutoEvaluationActionDefinition) Deserialize(d smithy.ShapeDeseria
 		case schemas.SubmitAutoEvaluationActionDefinition_EvaluationFormId:
 			v.EvaluationFormId = new(string)
 			return d.ReadString(schemas.SubmitAutoEvaluationActionDefinition_EvaluationFormId, v.EvaluationFormId)
+		case schemas.SubmitAutoEvaluationActionDefinition_ParticipantSelection:
+			v.ParticipantSelection = &AutoEvaluationParticipantSelection{}
+			return v.ParticipantSelection.Deserialize(d)
 		}
 		return nil
 	})
@@ -33081,6 +33296,260 @@ func (v *SummaryConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 		switch s {
 		case schemas.SummaryConfiguration_SummaryModes:
 			return deserializeSummaryModes(d, schemas.SummaryConfiguration_SummaryModes, &v.SummaryModes)
+		}
+		return nil
+	})
+}
+
+// Contains the configuration of an AI-driven synthetic customer that you use to
+// simulate the customer side of a test case.
+type SyntheticCustomerConfiguration struct {
+
+	// Specifies whether the test case runs with the AI-driven synthetic customer. If
+	// you set this to true , the synthetic customer interacts with your flow, and you
+	// must include a Persona with a Name , and a Scenario with a Name , Goal , and
+	// ExpectedOutcome , before you publish the test case. If you set this to false ,
+	// the test case runs from its observations. Your Persona and Scenario remain part
+	// of the test case, so you can turn the synthetic customer back on later, but they
+	// aren't used in the test.
+	//
+	// This member is required.
+	Enabled *bool
+
+	// Who the synthetic customer is.
+	Persona *SyntheticCustomerPersona
+
+	// The situation and goal of the synthetic customer.
+	Scenario *SyntheticCustomerScenario
+
+	noSmithyDocumentSerde
+}
+
+func (v *SyntheticCustomerConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SyntheticCustomerConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SyntheticCustomerConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.SyntheticCustomerConfiguration_Enabled, *v.Enabled)
+	}
+	if v.Persona != nil {
+		s.WriteStruct(schemas.SyntheticCustomerConfiguration_Persona)
+		v.Persona.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Scenario != nil {
+		s.WriteStruct(schemas.SyntheticCustomerConfiguration_Scenario)
+		v.Scenario.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SyntheticCustomerConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SyntheticCustomerConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SyntheticCustomerConfiguration_Enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.SyntheticCustomerConfiguration_Enabled, v.Enabled)
+		case schemas.SyntheticCustomerConfiguration_Persona:
+			v.Persona = &SyntheticCustomerPersona{}
+			return v.Persona.Deserialize(d)
+		case schemas.SyntheticCustomerConfiguration_Scenario:
+			v.Scenario = &SyntheticCustomerScenario{}
+			return v.Scenario.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Defines who the synthetic customer is, including how they communicate, what
+// they know, and how they behave.
+type SyntheticCustomerPersona struct {
+
+	// How the synthetic customer communicates.
+	CommunicationStyle PersonaCommunicationStyle
+
+	// How cooperative the synthetic customer is.
+	Cooperativeness PersonaCooperativeness
+
+	// The background knowledge that the synthetic customer brings to the conversation.
+	DomainKnowledge *string
+
+	// How the synthetic customer feels during the conversation.
+	EmotionalState PersonaEmotionalState
+
+	// The language that the synthetic customer uses, for example en-US .
+	Language *string
+
+	// The name of the persona.
+	Name *string
+
+	// The Amazon Polly voice for the synthetic customer, for example Joanna .
+	Voice *string
+
+	// The Amazon Polly engine that synthesizes the speech of the synthetic customer.
+	// Choose an engine that the selected Voice supports. If you don't specify an
+	// engine, Amazon Polly uses the standard engine.
+	VoiceEngine PersonaVoiceEngine
+
+	noSmithyDocumentSerde
+}
+
+func (v *SyntheticCustomerPersona) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SyntheticCustomerPersona)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SyntheticCustomerPersona) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CommunicationStyle != "" {
+		s.WriteString(schemas.SyntheticCustomerPersona_CommunicationStyle, string(v.CommunicationStyle))
+	}
+	if v.Cooperativeness != "" {
+		s.WriteString(schemas.SyntheticCustomerPersona_Cooperativeness, string(v.Cooperativeness))
+	}
+	if v.DomainKnowledge != nil {
+		s.WriteString(schemas.SyntheticCustomerPersona_DomainKnowledge, *v.DomainKnowledge)
+	}
+	if v.EmotionalState != "" {
+		s.WriteString(schemas.SyntheticCustomerPersona_EmotionalState, string(v.EmotionalState))
+	}
+	if v.Language != nil {
+		s.WriteString(schemas.SyntheticCustomerPersona_Language, *v.Language)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.SyntheticCustomerPersona_Name, *v.Name)
+	}
+	if v.Voice != nil {
+		s.WriteString(schemas.SyntheticCustomerPersona_Voice, *v.Voice)
+	}
+	if v.VoiceEngine != "" {
+		s.WriteString(schemas.SyntheticCustomerPersona_VoiceEngine, string(v.VoiceEngine))
+	}
+}
+func (v *SyntheticCustomerPersona) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SyntheticCustomerPersona, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SyntheticCustomerPersona_CommunicationStyle:
+			var ev string
+			if err := d.ReadString(schemas.SyntheticCustomerPersona_CommunicationStyle, &ev); err != nil {
+				return err
+			}
+			v.CommunicationStyle = PersonaCommunicationStyle(ev)
+			return nil
+		case schemas.SyntheticCustomerPersona_Cooperativeness:
+			var ev string
+			if err := d.ReadString(schemas.SyntheticCustomerPersona_Cooperativeness, &ev); err != nil {
+				return err
+			}
+			v.Cooperativeness = PersonaCooperativeness(ev)
+			return nil
+		case schemas.SyntheticCustomerPersona_DomainKnowledge:
+			v.DomainKnowledge = new(string)
+			return d.ReadString(schemas.SyntheticCustomerPersona_DomainKnowledge, v.DomainKnowledge)
+		case schemas.SyntheticCustomerPersona_EmotionalState:
+			var ev string
+			if err := d.ReadString(schemas.SyntheticCustomerPersona_EmotionalState, &ev); err != nil {
+				return err
+			}
+			v.EmotionalState = PersonaEmotionalState(ev)
+			return nil
+		case schemas.SyntheticCustomerPersona_Language:
+			v.Language = new(string)
+			return d.ReadString(schemas.SyntheticCustomerPersona_Language, v.Language)
+		case schemas.SyntheticCustomerPersona_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.SyntheticCustomerPersona_Name, v.Name)
+		case schemas.SyntheticCustomerPersona_Voice:
+			v.Voice = new(string)
+			return d.ReadString(schemas.SyntheticCustomerPersona_Voice, v.Voice)
+		case schemas.SyntheticCustomerPersona_VoiceEngine:
+			var ev string
+			if err := d.ReadString(schemas.SyntheticCustomerPersona_VoiceEngine, &ev); err != nil {
+				return err
+			}
+			v.VoiceEngine = PersonaVoiceEngine(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Defines the situation of the synthetic customer, what they're trying to
+// accomplish, and the result that counts as success.
+type SyntheticCustomerScenario struct {
+
+	// The result that counts as a successful test.
+	ExpectedOutcome *string
+
+	// What the synthetic customer is trying to accomplish.
+	Goal *string
+
+	// The opening message of the synthetic customer.
+	InitialQuery *string
+
+	// The information that the synthetic customer knows and provides when asked, such
+	// as a reservation number. You can specify up to 20 inputs.
+	KnownInputs []ScenarioKnownInput
+
+	// The name of the scenario.
+	Name *string
+
+	// The limits that end the simulation if the expected outcome isn't reached.
+	StopConditions *ScenarioStopConditions
+
+	noSmithyDocumentSerde
+}
+
+func (v *SyntheticCustomerScenario) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SyntheticCustomerScenario)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SyntheticCustomerScenario) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExpectedOutcome != nil {
+		s.WriteString(schemas.SyntheticCustomerScenario_ExpectedOutcome, *v.ExpectedOutcome)
+	}
+	if v.Goal != nil {
+		s.WriteString(schemas.SyntheticCustomerScenario_Goal, *v.Goal)
+	}
+	if v.InitialQuery != nil {
+		s.WriteString(schemas.SyntheticCustomerScenario_InitialQuery, *v.InitialQuery)
+	}
+	if v.KnownInputs != nil {
+		serializeScenarioKnownInputsList(s, schemas.SyntheticCustomerScenario_KnownInputs, v.KnownInputs)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.SyntheticCustomerScenario_Name, *v.Name)
+	}
+	if v.StopConditions != nil {
+		s.WriteStruct(schemas.SyntheticCustomerScenario_StopConditions)
+		v.StopConditions.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *SyntheticCustomerScenario) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SyntheticCustomerScenario, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SyntheticCustomerScenario_ExpectedOutcome:
+			v.ExpectedOutcome = new(string)
+			return d.ReadString(schemas.SyntheticCustomerScenario_ExpectedOutcome, v.ExpectedOutcome)
+		case schemas.SyntheticCustomerScenario_Goal:
+			v.Goal = new(string)
+			return d.ReadString(schemas.SyntheticCustomerScenario_Goal, v.Goal)
+		case schemas.SyntheticCustomerScenario_InitialQuery:
+			v.InitialQuery = new(string)
+			return d.ReadString(schemas.SyntheticCustomerScenario_InitialQuery, v.InitialQuery)
+		case schemas.SyntheticCustomerScenario_KnownInputs:
+			return deserializeScenarioKnownInputsList(d, schemas.SyntheticCustomerScenario_KnownInputs, &v.KnownInputs)
+		case schemas.SyntheticCustomerScenario_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.SyntheticCustomerScenario_Name, v.Name)
+		case schemas.SyntheticCustomerScenario_StopConditions:
+			v.StopConditions = &ScenarioStopConditions{}
+			return v.StopConditions.Deserialize(d)
 		}
 		return nil
 	})
@@ -33894,6 +34363,10 @@ type TestCase struct {
 	// Indicates the test status as either SAVED or PUBLISHED.
 	Status TestCaseStatus
 
+	// The configuration of the AI-driven synthetic customer that you use to simulate
+	// the customer side of the test.
+	SyntheticCustomerConfiguration *SyntheticCustomerConfiguration
+
 	// The tags used to organize, track, or control access for this resource.
 	Tags map[string]string
 
@@ -33942,6 +34415,11 @@ func (v *TestCase) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Status != "" {
 		s.WriteString(schemas.TestCase_Status, string(v.Status))
 	}
+	if v.SyntheticCustomerConfiguration != nil {
+		s.WriteStruct(schemas.TestCase_SyntheticCustomerConfiguration)
+		v.SyntheticCustomerConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Tags != nil {
 		serializeTagMap(s, schemas.TestCase_Tags, v.Tags)
 	}
@@ -33986,6 +34464,9 @@ func (v *TestCase) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.Status = TestCaseStatus(ev)
 			return nil
+		case schemas.TestCase_SyntheticCustomerConfiguration:
+			v.SyntheticCustomerConfiguration = &SyntheticCustomerConfiguration{}
+			return v.SyntheticCustomerConfiguration.Deserialize(d)
 		case schemas.TestCase_Tags:
 			return deserializeTagMap(d, schemas.TestCase_Tags, &v.Tags)
 		case schemas.TestCase_TestCaseSha256:
@@ -37377,6 +37858,12 @@ type VoiceCallEntryPointParameters struct {
 	// The source phone number for the test.
 	SourcePhoneNumber *string
 
+	// The language codes that Amazon Connect uses to transcribe the voice call during
+	// the test, for example en-US . You can specify up to 5 unique codes. If you
+	// specify more than one code, Amazon Connect identifies the language automatically
+	// from those codes.
+	TranscriptionLanguageCodes []string
+
 	noSmithyDocumentSerde
 }
 
@@ -37396,6 +37883,9 @@ func (v *VoiceCallEntryPointParameters) SerializeMembers(s smithy.ShapeSerialize
 	if v.SourcePhoneNumber != nil {
 		s.WriteString(schemas.VoiceCallEntryPointParameters_SourcePhoneNumber, *v.SourcePhoneNumber)
 	}
+	if v.TranscriptionLanguageCodes != nil {
+		serializeTranscriptionLanguageCodeList(s, schemas.VoiceCallEntryPointParameters_TranscriptionLanguageCodes, v.TranscriptionLanguageCodes)
+	}
 }
 func (v *VoiceCallEntryPointParameters) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.VoiceCallEntryPointParameters, func(s *smithy.Schema) error {
@@ -37409,6 +37899,8 @@ func (v *VoiceCallEntryPointParameters) Deserialize(d smithy.ShapeDeserializer) 
 		case schemas.VoiceCallEntryPointParameters_SourcePhoneNumber:
 			v.SourcePhoneNumber = new(string)
 			return d.ReadString(schemas.VoiceCallEntryPointParameters_SourcePhoneNumber, v.SourcePhoneNumber)
+		case schemas.VoiceCallEntryPointParameters_TranscriptionLanguageCodes:
+			return deserializeTranscriptionLanguageCodeList(d, schemas.VoiceCallEntryPointParameters_TranscriptionLanguageCodes, &v.TranscriptionLanguageCodes)
 		}
 		return nil
 	})
@@ -38002,7 +38494,8 @@ type Workspace struct {
 	Title *string
 
 	// Controls who can access the workspace. Valid values are: ALL (all users),
-	// ASSIGNED (only assigned users and routing profiles), and NONE (not visible).
+	// ASSIGNED (only assigned users and routing profiles), PUBLIC (end customers who
+	// sign in with a customer profile), and NONE (not visible).
 	Visibility Visibility
 
 	noSmithyDocumentSerde

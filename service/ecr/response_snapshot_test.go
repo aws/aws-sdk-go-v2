@@ -410,6 +410,7 @@ func TestCheckResponseSnapshot_CreatePullThroughCacheRule(t *testing.T) {
 		UpstreamRegistry:         types.UpstreamRegistry("ecr"),
 		CredentialArn:            ptr.String("__CredentialArn__"),
 		CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 		UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreatePullThroughCacheRule.response")
@@ -427,6 +428,7 @@ func TestCheckResponseSnapshot_CreatePullThroughCacheRule(t *testing.T) {
 		UpstreamRegistry:         types.UpstreamRegistry("ecr"),
 		CredentialArn:            ptr.String("__CredentialArn__"),
 		CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 		UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 	})
 	if err != nil {
@@ -642,6 +644,7 @@ func TestCheckResponseSnapshot_DeletePullThroughCacheRule(t *testing.T) {
 		RegistryId:               ptr.String("__RegistryId__"),
 		CredentialArn:            ptr.String("__CredentialArn__"),
 		CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 		UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeletePullThroughCacheRule.response")
@@ -1468,6 +1471,7 @@ func TestCheckResponseSnapshot_DescribePullThroughCacheRules(t *testing.T) {
 				RegistryId:               ptr.String("__RegistryId__"),
 				CredentialArn:            ptr.String("__CredentialArn__"),
 				CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+				UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 				UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 				UpstreamRegistry:         types.UpstreamRegistry("ecr"),
 				UpdatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -1479,6 +1483,7 @@ func TestCheckResponseSnapshot_DescribePullThroughCacheRules(t *testing.T) {
 				RegistryId:               ptr.String("__RegistryId__"),
 				CredentialArn:            ptr.String("__CredentialArn__"),
 				CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+				UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 				UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 				UpstreamRegistry:         types.UpstreamRegistry("ecr"),
 				UpdatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -3212,6 +3217,7 @@ func TestCheckResponseSnapshot_UpdatePullThroughCacheRule(t *testing.T) {
 		UpdatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		CredentialArn:            ptr.String("__CredentialArn__"),
 		CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 		UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdatePullThroughCacheRule.response")
@@ -3227,6 +3233,7 @@ func TestCheckResponseSnapshot_UpdatePullThroughCacheRule(t *testing.T) {
 		EcrRepositoryPrefix: ptr.String("__EcrRepositoryPrefix__"),
 		CredentialArn:       ptr.String("__CredentialArn__"),
 		CustomRoleArn:       ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:     ptr.String("__UpstreamRoleArn__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -3368,6 +3375,7 @@ func TestCheckResponseSnapshot_ValidatePullThroughCacheRule(t *testing.T) {
 		UpstreamRegistryUrl:      ptr.String("__UpstreamRegistryUrl__"),
 		CredentialArn:            ptr.String("__CredentialArn__"),
 		CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 		UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 		IsValid:                  true,
 		Failure:                  ptr.String("__Failure__"),
@@ -4203,6 +4211,7 @@ func TestCheckResponseSnapshot_Error_PullThroughCacheRuleAlreadyExistsException(
 		UpstreamRegistry:         types.UpstreamRegistry("ecr"),
 		CredentialArn:            ptr.String("__CredentialArn__"),
 		CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 		UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 	})
 	if opErr == nil {
@@ -4590,6 +4599,7 @@ func TestCheckResponseSnapshot_Error_SecretNotFoundException(t *testing.T) {
 		UpstreamRegistry:         types.UpstreamRegistry("ecr"),
 		CredentialArn:            ptr.String("__CredentialArn__"),
 		CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 		UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 	})
 	if opErr == nil {
@@ -4823,6 +4833,7 @@ func TestCheckResponseSnapshot_Error_UnableToAccessSecretException(t *testing.T)
 		UpstreamRegistry:         types.UpstreamRegistry("ecr"),
 		CredentialArn:            ptr.String("__CredentialArn__"),
 		CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 		UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 	})
 	if opErr == nil {
@@ -4856,6 +4867,7 @@ func TestCheckResponseSnapshot_Error_UnableToDecryptSecretValueException(t *test
 		UpstreamRegistry:         types.UpstreamRegistry("ecr"),
 		CredentialArn:            ptr.String("__CredentialArn__"),
 		CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 		UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 	})
 	if opErr == nil {
@@ -5032,6 +5044,7 @@ func TestCheckResponseSnapshot_Error_UnsupportedUpstreamRegistryException(t *tes
 		UpstreamRegistry:         types.UpstreamRegistry("ecr"),
 		CredentialArn:            ptr.String("__CredentialArn__"),
 		CustomRoleArn:            ptr.String("__CustomRoleArn__"),
+		UpstreamRoleArn:          ptr.String("__UpstreamRoleArn__"),
 		UpstreamRepositoryPrefix: ptr.String("__UpstreamRepositoryPrefix__"),
 	})
 	if opErr == nil {

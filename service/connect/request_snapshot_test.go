@@ -2800,7 +2800,8 @@ func TestCheckRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 			EligibilityDays: 1,
 		},
 		TargetConfiguration: &types.EvaluationFormTargetConfiguration{
-			ContactInteractionType: types.ContactInteractionType("AGENT"),
+			ContactInteractionType:   types.ContactInteractionType("AGENT"),
+			AutomatedParticipantRole: types.EvaluationFormAutomatedParticipantRole("LEX_BOT"),
 		},
 		LanguageConfiguration: &types.EvaluationFormLanguageConfiguration{
 			FormLanguage: types.EvaluationFormLanguageCode("de-DE"),
@@ -3783,6 +3784,14 @@ func TestCheckRequestSnapshot_CreateRule(t *testing.T) {
 				EndAssociatedEmailsAction: &types.EndAssociatedEmailsActionDefinition{},
 				SubmitAutoEvaluationAction: &types.SubmitAutoEvaluationActionDefinition{
 					EvaluationFormId: ptr.String("__EvaluationFormId__"),
+					ParticipantSelection: &types.AutoEvaluationParticipantSelection{
+						ParticipantType: types.AutoEvaluationParticipantType("AI_AGENT"),
+						SelectionMode:   types.AutoEvaluationParticipantSelectionMode("ALL"),
+						ParticipantIdentifiers: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ExtractInformationAction: &types.ExtractInformationActionDefinition{
 					RulesExtractionDefinitions: []types.RulesExtractionDefinitionIdentifier{
@@ -3935,6 +3944,14 @@ func TestCheckRequestSnapshot_CreateRule(t *testing.T) {
 				EndAssociatedEmailsAction: &types.EndAssociatedEmailsActionDefinition{},
 				SubmitAutoEvaluationAction: &types.SubmitAutoEvaluationActionDefinition{
 					EvaluationFormId: ptr.String("__EvaluationFormId__"),
+					ParticipantSelection: &types.AutoEvaluationParticipantSelection{
+						ParticipantType: types.AutoEvaluationParticipantType("AI_AGENT"),
+						SelectionMode:   types.AutoEvaluationParticipantSelectionMode("ALL"),
+						ParticipantIdentifiers: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ExtractInformationAction: &types.ExtractInformationActionDefinition{
 					RulesExtractionDefinitions: []types.RulesExtractionDefinitionIdentifier{
@@ -4255,14 +4272,50 @@ func TestCheckRequestSnapshot_CreateTestCase(t *testing.T) {
 				SourcePhoneNumber:      ptr.String("__SourcePhoneNumber__"),
 				DestinationPhoneNumber: ptr.String("__DestinationPhoneNumber__"),
 				FlowId:                 ptr.String("__FlowId__"),
+				TranscriptionLanguageCodes: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			ChatEntryPointParameters: &types.ChatEntryPointParameters{
 				FlowId: ptr.String("__FlowId__"),
 			},
 		},
 		InitializationData: ptr.String("__InitializationData__"),
-		Status:             types.TestCaseStatus("PUBLISHED"),
-		TestCaseId:         ptr.String("__TestCaseId__"),
+		SyntheticCustomerConfiguration: &types.SyntheticCustomerConfiguration{
+			Enabled: ptr.Bool(true),
+			Persona: &types.SyntheticCustomerPersona{
+				Name:               ptr.String("__Name__"),
+				CommunicationStyle: types.PersonaCommunicationStyle("STANDARD"),
+				Language:           ptr.String("__Language__"),
+				Voice:              ptr.String("__Voice__"),
+				VoiceEngine:        types.PersonaVoiceEngine("STANDARD"),
+				DomainKnowledge:    ptr.String("__DomainKnowledge__"),
+				EmotionalState:     types.PersonaEmotionalState("NEUTRAL"),
+				Cooperativeness:    types.PersonaCooperativeness("NEUTRAL"),
+			},
+			Scenario: &types.SyntheticCustomerScenario{
+				Name:            ptr.String("__Name__"),
+				Goal:            ptr.String("__Goal__"),
+				ExpectedOutcome: ptr.String("__ExpectedOutcome__"),
+				InitialQuery:    ptr.String("__InitialQuery__"),
+				StopConditions: &types.ScenarioStopConditions{
+					MaxTurns: ptr.Int32(1),
+				},
+				KnownInputs: []types.ScenarioKnownInput{
+					{
+						InputName:  ptr.String("__InputName__"),
+						InputValue: ptr.String("__InputValue__"),
+					},
+					{
+						InputName:  ptr.String("__InputName__"),
+						InputValue: ptr.String("__InputValue__"),
+					},
+				},
+			},
+		},
+		Status:     types.TestCaseStatus("PUBLISHED"),
+		TestCaseId: ptr.String("__TestCaseId__"),
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
@@ -14123,6 +14176,10 @@ func TestCheckRequestSnapshot_StartContactEvaluation(t *testing.T) {
 		InstanceId:       ptr.String("__InstanceId__"),
 		ContactId:        ptr.String("__ContactId__"),
 		EvaluationFormId: ptr.String("__EvaluationFormId__"),
+		ContactParticipant: &types.EvaluationContactParticipant{
+			ContactParticipantRole: types.ContactParticipantRole("AGENT"),
+			ContactParticipantId:   ptr.String("__ContactParticipantId__"),
+		},
 		AutoEvaluationConfiguration: &types.AutoEvaluationConfiguration{
 			Enabled: true,
 		},
@@ -16872,7 +16929,8 @@ func TestCheckRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 		AsDraft:     true,
 		ClientToken: ptr.String("__ClientToken__"),
 		TargetConfiguration: &types.EvaluationFormTargetConfiguration{
-			ContactInteractionType: types.ContactInteractionType("AGENT"),
+			ContactInteractionType:   types.ContactInteractionType("AGENT"),
+			AutomatedParticipantRole: types.EvaluationFormAutomatedParticipantRole("LEX_BOT"),
 		},
 		LanguageConfiguration: &types.EvaluationFormLanguageConfiguration{
 			FormLanguage: types.EvaluationFormLanguageCode("de-DE"),
@@ -18187,6 +18245,14 @@ func TestCheckRequestSnapshot_UpdateRule(t *testing.T) {
 				EndAssociatedEmailsAction: &types.EndAssociatedEmailsActionDefinition{},
 				SubmitAutoEvaluationAction: &types.SubmitAutoEvaluationActionDefinition{
 					EvaluationFormId: ptr.String("__EvaluationFormId__"),
+					ParticipantSelection: &types.AutoEvaluationParticipantSelection{
+						ParticipantType: types.AutoEvaluationParticipantType("AI_AGENT"),
+						SelectionMode:   types.AutoEvaluationParticipantSelectionMode("ALL"),
+						ParticipantIdentifiers: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ExtractInformationAction: &types.ExtractInformationActionDefinition{
 					RulesExtractionDefinitions: []types.RulesExtractionDefinitionIdentifier{
@@ -18339,6 +18405,14 @@ func TestCheckRequestSnapshot_UpdateRule(t *testing.T) {
 				EndAssociatedEmailsAction: &types.EndAssociatedEmailsActionDefinition{},
 				SubmitAutoEvaluationAction: &types.SubmitAutoEvaluationActionDefinition{
 					EvaluationFormId: ptr.String("__EvaluationFormId__"),
+					ParticipantSelection: &types.AutoEvaluationParticipantSelection{
+						ParticipantType: types.AutoEvaluationParticipantType("AI_AGENT"),
+						SelectionMode:   types.AutoEvaluationParticipantSelectionMode("ALL"),
+						ParticipantIdentifiers: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ExtractInformationAction: &types.ExtractInformationActionDefinition{
 					RulesExtractionDefinitions: []types.RulesExtractionDefinitionIdentifier{
@@ -18651,12 +18725,48 @@ func TestCheckRequestSnapshot_UpdateTestCase(t *testing.T) {
 				SourcePhoneNumber:      ptr.String("__SourcePhoneNumber__"),
 				DestinationPhoneNumber: ptr.String("__DestinationPhoneNumber__"),
 				FlowId:                 ptr.String("__FlowId__"),
+				TranscriptionLanguageCodes: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			ChatEntryPointParameters: &types.ChatEntryPointParameters{
 				FlowId: ptr.String("__FlowId__"),
 			},
 		},
 		InitializationData: ptr.String("__InitializationData__"),
+		SyntheticCustomerConfiguration: &types.SyntheticCustomerConfiguration{
+			Enabled: ptr.Bool(true),
+			Persona: &types.SyntheticCustomerPersona{
+				Name:               ptr.String("__Name__"),
+				CommunicationStyle: types.PersonaCommunicationStyle("STANDARD"),
+				Language:           ptr.String("__Language__"),
+				Voice:              ptr.String("__Voice__"),
+				VoiceEngine:        types.PersonaVoiceEngine("STANDARD"),
+				DomainKnowledge:    ptr.String("__DomainKnowledge__"),
+				EmotionalState:     types.PersonaEmotionalState("NEUTRAL"),
+				Cooperativeness:    types.PersonaCooperativeness("NEUTRAL"),
+			},
+			Scenario: &types.SyntheticCustomerScenario{
+				Name:            ptr.String("__Name__"),
+				Goal:            ptr.String("__Goal__"),
+				ExpectedOutcome: ptr.String("__ExpectedOutcome__"),
+				InitialQuery:    ptr.String("__InitialQuery__"),
+				StopConditions: &types.ScenarioStopConditions{
+					MaxTurns: ptr.Int32(1),
+				},
+				KnownInputs: []types.ScenarioKnownInput{
+					{
+						InputName:  ptr.String("__InputName__"),
+						InputValue: ptr.String("__InputValue__"),
+					},
+					{
+						InputName:  ptr.String("__InputName__"),
+						InputValue: ptr.String("__InputValue__"),
+					},
+				},
+			},
+		},
 		Name:               ptr.String("__Name__"),
 		Description:        ptr.String("__Description__"),
 		Status:             types.TestCaseStatus("PUBLISHED"),
@@ -22008,7 +22118,8 @@ func TestUpdateRequestSnapshot_CreateEvaluationForm(t *testing.T) {
 			EligibilityDays: 1,
 		},
 		TargetConfiguration: &types.EvaluationFormTargetConfiguration{
-			ContactInteractionType: types.ContactInteractionType("AGENT"),
+			ContactInteractionType:   types.ContactInteractionType("AGENT"),
+			AutomatedParticipantRole: types.EvaluationFormAutomatedParticipantRole("LEX_BOT"),
 		},
 		LanguageConfiguration: &types.EvaluationFormLanguageConfiguration{
 			FormLanguage: types.EvaluationFormLanguageCode("de-DE"),
@@ -22991,6 +23102,14 @@ func TestUpdateRequestSnapshot_CreateRule(t *testing.T) {
 				EndAssociatedEmailsAction: &types.EndAssociatedEmailsActionDefinition{},
 				SubmitAutoEvaluationAction: &types.SubmitAutoEvaluationActionDefinition{
 					EvaluationFormId: ptr.String("__EvaluationFormId__"),
+					ParticipantSelection: &types.AutoEvaluationParticipantSelection{
+						ParticipantType: types.AutoEvaluationParticipantType("AI_AGENT"),
+						SelectionMode:   types.AutoEvaluationParticipantSelectionMode("ALL"),
+						ParticipantIdentifiers: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ExtractInformationAction: &types.ExtractInformationActionDefinition{
 					RulesExtractionDefinitions: []types.RulesExtractionDefinitionIdentifier{
@@ -23143,6 +23262,14 @@ func TestUpdateRequestSnapshot_CreateRule(t *testing.T) {
 				EndAssociatedEmailsAction: &types.EndAssociatedEmailsActionDefinition{},
 				SubmitAutoEvaluationAction: &types.SubmitAutoEvaluationActionDefinition{
 					EvaluationFormId: ptr.String("__EvaluationFormId__"),
+					ParticipantSelection: &types.AutoEvaluationParticipantSelection{
+						ParticipantType: types.AutoEvaluationParticipantType("AI_AGENT"),
+						SelectionMode:   types.AutoEvaluationParticipantSelectionMode("ALL"),
+						ParticipantIdentifiers: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ExtractInformationAction: &types.ExtractInformationActionDefinition{
 					RulesExtractionDefinitions: []types.RulesExtractionDefinitionIdentifier{
@@ -23463,14 +23590,50 @@ func TestUpdateRequestSnapshot_CreateTestCase(t *testing.T) {
 				SourcePhoneNumber:      ptr.String("__SourcePhoneNumber__"),
 				DestinationPhoneNumber: ptr.String("__DestinationPhoneNumber__"),
 				FlowId:                 ptr.String("__FlowId__"),
+				TranscriptionLanguageCodes: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			ChatEntryPointParameters: &types.ChatEntryPointParameters{
 				FlowId: ptr.String("__FlowId__"),
 			},
 		},
 		InitializationData: ptr.String("__InitializationData__"),
-		Status:             types.TestCaseStatus("PUBLISHED"),
-		TestCaseId:         ptr.String("__TestCaseId__"),
+		SyntheticCustomerConfiguration: &types.SyntheticCustomerConfiguration{
+			Enabled: ptr.Bool(true),
+			Persona: &types.SyntheticCustomerPersona{
+				Name:               ptr.String("__Name__"),
+				CommunicationStyle: types.PersonaCommunicationStyle("STANDARD"),
+				Language:           ptr.String("__Language__"),
+				Voice:              ptr.String("__Voice__"),
+				VoiceEngine:        types.PersonaVoiceEngine("STANDARD"),
+				DomainKnowledge:    ptr.String("__DomainKnowledge__"),
+				EmotionalState:     types.PersonaEmotionalState("NEUTRAL"),
+				Cooperativeness:    types.PersonaCooperativeness("NEUTRAL"),
+			},
+			Scenario: &types.SyntheticCustomerScenario{
+				Name:            ptr.String("__Name__"),
+				Goal:            ptr.String("__Goal__"),
+				ExpectedOutcome: ptr.String("__ExpectedOutcome__"),
+				InitialQuery:    ptr.String("__InitialQuery__"),
+				StopConditions: &types.ScenarioStopConditions{
+					MaxTurns: ptr.Int32(1),
+				},
+				KnownInputs: []types.ScenarioKnownInput{
+					{
+						InputName:  ptr.String("__InputName__"),
+						InputValue: ptr.String("__InputValue__"),
+					},
+					{
+						InputName:  ptr.String("__InputName__"),
+						InputValue: ptr.String("__InputValue__"),
+					},
+				},
+			},
+		},
+		Status:     types.TestCaseStatus("PUBLISHED"),
+		TestCaseId: ptr.String("__TestCaseId__"),
 		Tags: map[string]string{
 			"key0": "__Value__",
 		},
@@ -33331,6 +33494,10 @@ func TestUpdateRequestSnapshot_StartContactEvaluation(t *testing.T) {
 		InstanceId:       ptr.String("__InstanceId__"),
 		ContactId:        ptr.String("__ContactId__"),
 		EvaluationFormId: ptr.String("__EvaluationFormId__"),
+		ContactParticipant: &types.EvaluationContactParticipant{
+			ContactParticipantRole: types.ContactParticipantRole("AGENT"),
+			ContactParticipantId:   ptr.String("__ContactParticipantId__"),
+		},
 		AutoEvaluationConfiguration: &types.AutoEvaluationConfiguration{
 			Enabled: true,
 		},
@@ -36080,7 +36247,8 @@ func TestUpdateRequestSnapshot_UpdateEvaluationForm(t *testing.T) {
 		AsDraft:     true,
 		ClientToken: ptr.String("__ClientToken__"),
 		TargetConfiguration: &types.EvaluationFormTargetConfiguration{
-			ContactInteractionType: types.ContactInteractionType("AGENT"),
+			ContactInteractionType:   types.ContactInteractionType("AGENT"),
+			AutomatedParticipantRole: types.EvaluationFormAutomatedParticipantRole("LEX_BOT"),
 		},
 		LanguageConfiguration: &types.EvaluationFormLanguageConfiguration{
 			FormLanguage: types.EvaluationFormLanguageCode("de-DE"),
@@ -37395,6 +37563,14 @@ func TestUpdateRequestSnapshot_UpdateRule(t *testing.T) {
 				EndAssociatedEmailsAction: &types.EndAssociatedEmailsActionDefinition{},
 				SubmitAutoEvaluationAction: &types.SubmitAutoEvaluationActionDefinition{
 					EvaluationFormId: ptr.String("__EvaluationFormId__"),
+					ParticipantSelection: &types.AutoEvaluationParticipantSelection{
+						ParticipantType: types.AutoEvaluationParticipantType("AI_AGENT"),
+						SelectionMode:   types.AutoEvaluationParticipantSelectionMode("ALL"),
+						ParticipantIdentifiers: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ExtractInformationAction: &types.ExtractInformationActionDefinition{
 					RulesExtractionDefinitions: []types.RulesExtractionDefinitionIdentifier{
@@ -37547,6 +37723,14 @@ func TestUpdateRequestSnapshot_UpdateRule(t *testing.T) {
 				EndAssociatedEmailsAction: &types.EndAssociatedEmailsActionDefinition{},
 				SubmitAutoEvaluationAction: &types.SubmitAutoEvaluationActionDefinition{
 					EvaluationFormId: ptr.String("__EvaluationFormId__"),
+					ParticipantSelection: &types.AutoEvaluationParticipantSelection{
+						ParticipantType: types.AutoEvaluationParticipantType("AI_AGENT"),
+						SelectionMode:   types.AutoEvaluationParticipantSelectionMode("ALL"),
+						ParticipantIdentifiers: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
 				},
 				ExtractInformationAction: &types.ExtractInformationActionDefinition{
 					RulesExtractionDefinitions: []types.RulesExtractionDefinitionIdentifier{
@@ -37859,12 +38043,48 @@ func TestUpdateRequestSnapshot_UpdateTestCase(t *testing.T) {
 				SourcePhoneNumber:      ptr.String("__SourcePhoneNumber__"),
 				DestinationPhoneNumber: ptr.String("__DestinationPhoneNumber__"),
 				FlowId:                 ptr.String("__FlowId__"),
+				TranscriptionLanguageCodes: []string{
+					"__Member__",
+					"__Member__",
+				},
 			},
 			ChatEntryPointParameters: &types.ChatEntryPointParameters{
 				FlowId: ptr.String("__FlowId__"),
 			},
 		},
 		InitializationData: ptr.String("__InitializationData__"),
+		SyntheticCustomerConfiguration: &types.SyntheticCustomerConfiguration{
+			Enabled: ptr.Bool(true),
+			Persona: &types.SyntheticCustomerPersona{
+				Name:               ptr.String("__Name__"),
+				CommunicationStyle: types.PersonaCommunicationStyle("STANDARD"),
+				Language:           ptr.String("__Language__"),
+				Voice:              ptr.String("__Voice__"),
+				VoiceEngine:        types.PersonaVoiceEngine("STANDARD"),
+				DomainKnowledge:    ptr.String("__DomainKnowledge__"),
+				EmotionalState:     types.PersonaEmotionalState("NEUTRAL"),
+				Cooperativeness:    types.PersonaCooperativeness("NEUTRAL"),
+			},
+			Scenario: &types.SyntheticCustomerScenario{
+				Name:            ptr.String("__Name__"),
+				Goal:            ptr.String("__Goal__"),
+				ExpectedOutcome: ptr.String("__ExpectedOutcome__"),
+				InitialQuery:    ptr.String("__InitialQuery__"),
+				StopConditions: &types.ScenarioStopConditions{
+					MaxTurns: ptr.Int32(1),
+				},
+				KnownInputs: []types.ScenarioKnownInput{
+					{
+						InputName:  ptr.String("__InputName__"),
+						InputValue: ptr.String("__InputValue__"),
+					},
+					{
+						InputName:  ptr.String("__InputName__"),
+						InputValue: ptr.String("__InputValue__"),
+					},
+				},
+			},
+		},
 		Name:               ptr.String("__Name__"),
 		Description:        ptr.String("__Description__"),
 		Status:             types.TestCaseStatus("PUBLISHED"),

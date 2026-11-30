@@ -1430,6 +1430,14 @@ var AgentRuntime_lastUpdatedAt *smithy.Schema
 
 var AgentRuntime_status *smithy.Schema
 
+var AgentRuntimeArchitecture = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "AgentRuntimeArchitecture",
+}, smithy.ShapeTypeEnum, 2)
+var AgentRuntimeArchitecture_ARM64 *smithy.Schema
+
+var AgentRuntimeArchitecture_X86_64 *smithy.Schema
+
 var _AgentRuntimeArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "AgentRuntimeArn",
@@ -1663,6 +1671,68 @@ var AllowedWorkloadConfiguration = smithy.NewSchema(smithy.ShapeID{
 var AllowedWorkloadConfiguration_hostingEnvironments *smithy.Schema
 
 var AllowedWorkloadConfiguration_workloadIdentities *smithy.Schema
+
+var AmazonPayConfigurationInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "AmazonPayConfigurationInput",
+}, smithy.ShapeTypeStructure, 7)
+var AmazonPayConfigurationInput_merchantId *smithy.Schema
+
+var AmazonPayConfigurationInput_storeId *smithy.Schema
+
+var AmazonPayConfigurationInput_authorizationToken *smithy.Schema
+
+var AmazonPayConfigurationInput_authorizationTokenSource *smithy.Schema
+
+var AmazonPayConfigurationInput_authorizationTokenConfig *smithy.Schema
+
+var AmazonPayConfigurationInput_environment *smithy.Schema
+
+var AmazonPayConfigurationInput_amazonPayRegion *smithy.Schema
+
+var AmazonPayConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "AmazonPayConfigurationOutput",
+}, smithy.ShapeTypeStructure, 7)
+var AmazonPayConfigurationOutput_merchantId *smithy.Schema
+
+var AmazonPayConfigurationOutput_storeId *smithy.Schema
+
+var AmazonPayConfigurationOutput_authorizationTokenArn *smithy.Schema
+
+var AmazonPayConfigurationOutput_authorizationTokenJsonKey *smithy.Schema
+
+var AmazonPayConfigurationOutput_authorizationTokenSource *smithy.Schema
+
+var AmazonPayConfigurationOutput_environment *smithy.Schema
+
+var AmazonPayConfigurationOutput_amazonPayRegion *smithy.Schema
+
+var AmazonPayEnvironmentType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "AmazonPayEnvironmentType",
+}, smithy.ShapeTypeEnum, 2)
+var AmazonPayEnvironmentType_LIVE *smithy.Schema
+
+var AmazonPayEnvironmentType_SANDBOX *smithy.Schema
+
+var _AmazonPayMerchantIdType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "AmazonPayMerchantIdType",
+}, smithy.ShapeTypeString, 0)
+
+var AmazonPayRegionType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "AmazonPayRegionType",
+}, smithy.ShapeTypeEnum, 2)
+var AmazonPayRegionType_NA *smithy.Schema
+
+var AmazonPayRegionType_EU *smithy.Schema
+
+var _AmazonPayStoreIdType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "AmazonPayStoreIdType",
+}, smithy.ShapeTypeString, 0)
 
 var ApiGatewayTargetConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -2892,6 +2962,18 @@ var ContentType = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeEnum, 1)
 var ContentType_MEMORY_RECORDS *smithy.Schema
 
+var CpuConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "CpuConfiguration",
+}, smithy.ShapeTypeStructure, 1)
+var CpuConfiguration_architecture *smithy.Schema
+
+var _CpuConfigurations = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "CpuConfigurations",
+}, smithy.ShapeTypeList, 1)
+var _CpuConfigurations_member *smithy.Schema
+
 var CpuOptions = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "CpuOptions",
@@ -3014,10 +3096,16 @@ var CredentialRotationConfig_coinbaseCDP *smithy.Schema
 var CredentialsProviderConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "CredentialsProviderConfiguration",
-}, smithy.ShapeTypeUnion, 3)
+}, smithy.ShapeTypeUnion, 6)
 var CredentialsProviderConfiguration_coinbaseCDP *smithy.Schema
 
 var CredentialsProviderConfiguration_stripePrivy *smithy.Schema
+
+var CredentialsProviderConfiguration_stripe *smithy.Schema
+
+var CredentialsProviderConfiguration_payPal *smithy.Schema
+
+var CredentialsProviderConfiguration_amazonPay *smithy.Schema
 
 var CredentialsProviderConfiguration_awsBilling *smithy.Schema
 
@@ -3372,6 +3460,11 @@ var DecryptionFailure = smithy.NewSchema(smithy.ShapeID{
 	&smithytraits.HTTPError{Code: 400})
 var DecryptionFailure_message *smithy.Schema
 
+var _DefaultAmazonPayAuthorizationTokenType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "DefaultAmazonPayAuthorizationTokenType",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
 var _DefaultApiKeyType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "DefaultApiKeyType",
@@ -3397,6 +3490,11 @@ var _DefaultCoinbaseCdpWalletSecretType = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DefaultCoinbaseCdpWalletSecretType",
 }, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
+var _DefaultPayPalClientSecretType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "DefaultPayPalClientSecretType",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
 var _DefaultStripePrivyAppSecretType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "DefaultStripePrivyAppSecretType",
@@ -3405,6 +3503,11 @@ var _DefaultStripePrivyAppSecretType = smithy.NewSchema(smithy.ShapeID{
 var _DefaultStripePrivyAuthorizationPrivateKeyType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "DefaultStripePrivyAuthorizationPrivateKeyType",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _DefaultStripeRestrictedKeyType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "DefaultStripeRestrictedKeyType",
 }, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
 var _Definition = smithy.NewSchema(smithy.ShapeID{
@@ -7242,10 +7345,16 @@ var PaymentConnectorSummary_lastUpdatedAt *smithy.Schema
 var PaymentConnectorType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "PaymentConnectorType",
-}, smithy.ShapeTypeEnum, 3)
+}, smithy.ShapeTypeEnum, 6)
 var PaymentConnectorType_COINBASE_CDP *smithy.Schema
 
 var PaymentConnectorType_STRIPE_PRIVY *smithy.Schema
+
+var PaymentConnectorType_STRIPE *smithy.Schema
+
+var PaymentConnectorType_PAYPAL *smithy.Schema
+
+var PaymentConnectorType_AMAZON_PAY *smithy.Schema
 
 var PaymentConnectorType_AWS_BILLING *smithy.Schema
 
@@ -7288,10 +7397,16 @@ var _PaymentCredentialProviders_member *smithy.Schema
 var PaymentCredentialProviderVendorType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "PaymentCredentialProviderVendorType",
-}, smithy.ShapeTypeEnum, 2)
+}, smithy.ShapeTypeEnum, 5)
 var PaymentCredentialProviderVendorType_CoinbaseCDP *smithy.Schema
 
 var PaymentCredentialProviderVendorType_StripePrivy *smithy.Schema
+
+var PaymentCredentialProviderVendorType_Stripe *smithy.Schema
+
+var PaymentCredentialProviderVendorType_PayPal *smithy.Schema
+
+var PaymentCredentialProviderVendorType_AmazonPay *smithy.Schema
 
 var _PaymentManagerArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -7359,18 +7474,30 @@ var PaymentManagerSummary_kmsKeyArn *smithy.Schema
 var PaymentProviderConfigurationInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "PaymentProviderConfigurationInput",
-}, smithy.ShapeTypeUnion, 2)
+}, smithy.ShapeTypeUnion, 5)
 var PaymentProviderConfigurationInput_coinbaseCdpConfiguration *smithy.Schema
 
 var PaymentProviderConfigurationInput_stripePrivyConfiguration *smithy.Schema
 
+var PaymentProviderConfigurationInput_stripeConfiguration *smithy.Schema
+
+var PaymentProviderConfigurationInput_payPalConfiguration *smithy.Schema
+
+var PaymentProviderConfigurationInput_amazonPayConfiguration *smithy.Schema
+
 var PaymentProviderConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "PaymentProviderConfigurationOutput",
-}, smithy.ShapeTypeUnion, 2)
+}, smithy.ShapeTypeUnion, 5)
 var PaymentProviderConfigurationOutput_coinbaseCdpConfiguration *smithy.Schema
 
 var PaymentProviderConfigurationOutput_stripePrivyConfiguration *smithy.Schema
+
+var PaymentProviderConfigurationOutput_stripeConfiguration *smithy.Schema
+
+var PaymentProviderConfigurationOutput_payPalConfiguration *smithy.Schema
+
+var PaymentProviderConfigurationOutput_amazonPayConfiguration *smithy.Schema
 
 var PaymentsAuthorizerType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -7384,6 +7511,47 @@ var _PaymentsDescription = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "PaymentsDescription",
 }, smithy.ShapeTypeString, 0)
+
+var _PayPalClientIdType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PayPalClientIdType",
+}, smithy.ShapeTypeString, 0)
+
+var PayPalConfigurationInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PayPalConfigurationInput",
+}, smithy.ShapeTypeStructure, 5)
+var PayPalConfigurationInput_clientId *smithy.Schema
+
+var PayPalConfigurationInput_clientSecret *smithy.Schema
+
+var PayPalConfigurationInput_clientSecretSource *smithy.Schema
+
+var PayPalConfigurationInput_clientSecretConfig *smithy.Schema
+
+var PayPalConfigurationInput_environment *smithy.Schema
+
+var PayPalConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PayPalConfigurationOutput",
+}, smithy.ShapeTypeStructure, 5)
+var PayPalConfigurationOutput_clientId *smithy.Schema
+
+var PayPalConfigurationOutput_clientSecretArn *smithy.Schema
+
+var PayPalConfigurationOutput_clientSecretJsonKey *smithy.Schema
+
+var PayPalConfigurationOutput_clientSecretSource *smithy.Schema
+
+var PayPalConfigurationOutput_environment *smithy.Schema
+
+var PayPalEnvironmentType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PayPalEnvironmentType",
+}, smithy.ShapeTypeEnum, 2)
+var PayPalEnvironmentType_LIVE *smithy.Schema
+
+var PayPalEnvironmentType_SANDBOX *smithy.Schema
 
 var Period = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -8988,6 +9156,37 @@ var StringValidation = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var StringValidation_allowedValues *smithy.Schema
 
+var StripeConfigurationInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "StripeConfigurationInput",
+}, smithy.ShapeTypeStructure, 4)
+var StripeConfigurationInput_restrictedKey *smithy.Schema
+
+var StripeConfigurationInput_restrictedKeySource *smithy.Schema
+
+var StripeConfigurationInput_restrictedKeyConfig *smithy.Schema
+
+var StripeConfigurationInput_publishableKey *smithy.Schema
+
+var StripeConfigurationOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "StripeConfigurationOutput",
+}, smithy.ShapeTypeStructure, 5)
+var StripeConfigurationOutput_restrictedKeyArn *smithy.Schema
+
+var StripeConfigurationOutput_restrictedKeyJsonKey *smithy.Schema
+
+var StripeConfigurationOutput_restrictedKeySource *smithy.Schema
+
+var StripeConfigurationOutput_connectedAccountId *smithy.Schema
+
+var StripeConfigurationOutput_publishableKey *smithy.Schema
+
+var _StripeConnectedAccountIdType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "StripeConnectedAccountIdType",
+}, smithy.ShapeTypeString, 0)
+
 var _StripePrivyAppIdType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "StripePrivyAppIdType",
@@ -9037,6 +9236,11 @@ var StripePrivyConfigurationOutput_authorizationPrivateKeyJsonKey *smithy.Schema
 var StripePrivyConfigurationOutput_authorizationPrivateKeySource *smithy.Schema
 
 var StripePrivyConfigurationOutput_authorizationId *smithy.Schema
+
+var _StripePublishableKeyType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "StripePublishableKeyType",
+}, smithy.ShapeTypeString, 0)
 
 var _SubnetId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -10010,7 +10214,7 @@ var CreateAgentRuntimeEndpointResponse_createdAt *smithy.Schema
 var CreateAgentRuntimeRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "CreateAgentRuntimeRequest",
-}, smithy.ShapeTypeStructure, 18)
+}, smithy.ShapeTypeStructure, 19)
 var CreateAgentRuntimeRequest_agentRuntimeName *smithy.Schema
 
 var CreateAgentRuntimeRequest_agentRuntimeArtifact *smithy.Schema
@@ -10038,6 +10242,8 @@ var CreateAgentRuntimeRequest_environmentVariables *smithy.Schema
 var CreateAgentRuntimeRequest_filesystemConfigurations *smithy.Schema
 
 var CreateAgentRuntimeRequest_capacityProviderConfiguration *smithy.Schema
+
+var CreateAgentRuntimeRequest_cpuConfigurations *smithy.Schema
 
 var CreateAgentRuntimeRequest_tags *smithy.Schema
 
@@ -11611,7 +11817,7 @@ var GetAgentRuntimeRequest_agentRuntimeVersion *smithy.Schema
 var GetAgentRuntimeResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "GetAgentRuntimeResponse",
-}, smithy.ShapeTypeStructure, 25)
+}, smithy.ShapeTypeStructure, 26)
 var GetAgentRuntimeResponse_agentRuntimeArn *smithy.Schema
 
 var GetAgentRuntimeResponse_agentRuntimeName *smithy.Schema
@@ -11661,6 +11867,8 @@ var GetAgentRuntimeResponse_platformVersion *smithy.Schema
 var GetAgentRuntimeResponse_allowedPorts *smithy.Schema
 
 var GetAgentRuntimeResponse_resourceConfigurations *smithy.Schema
+
+var GetAgentRuntimeResponse_cpuConfigurations *smithy.Schema
 
 var GetApiKeyCredentialProviderRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -13635,7 +13843,7 @@ var UpdateAgentRuntimeEndpointResponse_lastUpdatedAt *smithy.Schema
 var UpdateAgentRuntimeRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "UpdateAgentRuntimeRequest",
-}, smithy.ShapeTypeStructure, 18)
+}, smithy.ShapeTypeStructure, 19)
 var UpdateAgentRuntimeRequest_agentRuntimeId *smithy.Schema
 
 var UpdateAgentRuntimeRequest_agentRuntimeArtifact *smithy.Schema
@@ -13671,6 +13879,8 @@ var UpdateAgentRuntimeRequest_allowedPorts *smithy.Schema
 var UpdateAgentRuntimeRequest_resourceConfigurations *smithy.Schema
 
 var UpdateAgentRuntimeRequest_clientToken *smithy.Schema
+
+var UpdateAgentRuntimeRequest_cpuConfigurations *smithy.Schema
 
 var UpdateAgentRuntimeResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -14805,6 +15015,10 @@ func init() {
 
 	AgentRuntime_status = AgentRuntime.AddMember("status", AgentRuntimeStatus)
 
+	AgentRuntimeArchitecture_ARM64 = AgentRuntimeArchitecture.AddMember("ARM64", smithyprelude.Unit)
+
+	AgentRuntimeArchitecture_X86_64 = AgentRuntimeArchitecture.AddMember("X86_64", smithyprelude.Unit)
+
 	ContainerConfiguration_containerUri = ContainerConfiguration.AddMember("containerUri", _RuntimeContainerUri)
 
 	S3Location_bucket = S3Location.AddMember("bucket", smithyprelude.String)
@@ -14919,6 +15133,52 @@ func init() {
 
 	AllowedWorkloadConfiguration_workloadIdentities = AllowedWorkloadConfiguration.AddMember("workloadIdentities", _WorkloadIdentityNameListType)
 
+	SecretSourceType_MANAGED = SecretSourceType.AddMember("MANAGED", smithyprelude.Unit)
+
+	SecretSourceType_EXTERNAL = SecretSourceType.AddMember("EXTERNAL", smithyprelude.Unit)
+
+	SecretReference_secretId = SecretReference.AddMember("secretId", _SecretIdType)
+
+	SecretReference_jsonKey = SecretReference.AddMember("jsonKey", _SecretJsonKeyType)
+
+	AmazonPayEnvironmentType_LIVE = AmazonPayEnvironmentType.AddMember("LIVE", smithyprelude.Unit)
+
+	AmazonPayEnvironmentType_SANDBOX = AmazonPayEnvironmentType.AddMember("SANDBOX", smithyprelude.Unit)
+
+	AmazonPayRegionType_NA = AmazonPayRegionType.AddMember("NA", smithyprelude.Unit)
+
+	AmazonPayRegionType_EU = AmazonPayRegionType.AddMember("EU", smithyprelude.Unit)
+
+	AmazonPayConfigurationInput_merchantId = AmazonPayConfigurationInput.AddMember("merchantId", _AmazonPayMerchantIdType)
+
+	AmazonPayConfigurationInput_storeId = AmazonPayConfigurationInput.AddMember("storeId", _AmazonPayStoreIdType)
+
+	AmazonPayConfigurationInput_authorizationToken = AmazonPayConfigurationInput.AddMember("authorizationToken", _DefaultAmazonPayAuthorizationTokenType)
+
+	AmazonPayConfigurationInput_authorizationTokenSource = AmazonPayConfigurationInput.AddMember("authorizationTokenSource", SecretSourceType)
+
+	AmazonPayConfigurationInput_authorizationTokenConfig = AmazonPayConfigurationInput.AddMember("authorizationTokenConfig", SecretReference)
+
+	AmazonPayConfigurationInput_environment = AmazonPayConfigurationInput.AddMember("environment", AmazonPayEnvironmentType)
+
+	AmazonPayConfigurationInput_amazonPayRegion = AmazonPayConfigurationInput.AddMember("amazonPayRegion", AmazonPayRegionType)
+
+	Secret_secretArn = Secret.AddMember("secretArn", _SecretArn)
+
+	AmazonPayConfigurationOutput_merchantId = AmazonPayConfigurationOutput.AddMember("merchantId", _AmazonPayMerchantIdType)
+
+	AmazonPayConfigurationOutput_storeId = AmazonPayConfigurationOutput.AddMember("storeId", _AmazonPayStoreIdType)
+
+	AmazonPayConfigurationOutput_authorizationTokenArn = AmazonPayConfigurationOutput.AddMember("authorizationTokenArn", Secret)
+
+	AmazonPayConfigurationOutput_authorizationTokenJsonKey = AmazonPayConfigurationOutput.AddMember("authorizationTokenJsonKey", _SecretJsonKeyType)
+
+	AmazonPayConfigurationOutput_authorizationTokenSource = AmazonPayConfigurationOutput.AddMember("authorizationTokenSource", SecretSourceType)
+
+	AmazonPayConfigurationOutput_environment = AmazonPayConfigurationOutput.AddMember("environment", AmazonPayEnvironmentType)
+
+	AmazonPayConfigurationOutput_amazonPayRegion = AmazonPayConfigurationOutput.AddMember("amazonPayRegion", AmazonPayRegionType)
+
 	RestApiMethod_GET = RestApiMethod.AddMember("GET", smithyprelude.Unit)
 
 	RestApiMethod_DELETE = RestApiMethod.AddMember("DELETE", smithyprelude.Unit)
@@ -14984,14 +15244,6 @@ func init() {
 	ApiSchemaConfiguration_inlinePayload = ApiSchemaConfiguration.AddMember("inlinePayload", _InlinePayload)
 
 	ApprovalConfiguration_autoApproval = ApprovalConfiguration.AddMember("autoApproval", smithyprelude.Boolean)
-
-	SecretReference_secretId = SecretReference.AddMember("secretId", _SecretIdType)
-
-	SecretReference_jsonKey = SecretReference.AddMember("jsonKey", _SecretJsonKeyType)
-
-	SecretSourceType_MANAGED = SecretSourceType.AddMember("MANAGED", smithyprelude.Unit)
-
-	SecretSourceType_EXTERNAL = SecretSourceType.AddMember("EXTERNAL", smithyprelude.Unit)
 
 	AtlassianOauth2ProviderConfigInput_clientId = AtlassianOauth2ProviderConfigInput.AddMember("clientId", _ClientIdType)
 
@@ -15469,8 +15721,6 @@ func init() {
 
 	CoinbaseCdpConfigurationInput_walletSecretConfig = CoinbaseCdpConfigurationInput.AddMember("walletSecretConfig", SecretReference)
 
-	Secret_secretArn = Secret.AddMember("secretArn", _SecretArn)
-
 	CoinbaseCdpConfigurationOutput_apiKeyId = CoinbaseCdpConfigurationOutput.AddMember("apiKeyId", _CoinbaseCdpApiKeyIdType)
 
 	CoinbaseCdpConfigurationOutput_apiKeySecretArn = CoinbaseCdpConfigurationOutput.AddMember("apiKeySecretArn", Secret)
@@ -15851,6 +16101,10 @@ func init() {
 
 	_ContentConfigurationList_member = _ContentConfigurationList.AddMember("member", ContentConfiguration)
 
+	CpuConfiguration_architecture = CpuConfiguration.AddMember("architecture", AgentRuntimeArchitecture)
+
+	_CpuConfigurations_member = _CpuConfigurations.AddMember("member", CpuConfiguration)
+
 	_OAuthScopes_member = _OAuthScopes.AddMember("member", _OAuthScope)
 
 	_OAuthCustomParameters_key = _OAuthCustomParameters.AddMember("key", _OAuthCustomParametersKey)
@@ -15964,6 +16218,12 @@ func init() {
 	CredentialsProviderConfiguration_coinbaseCDP = CredentialsProviderConfiguration.AddMember("coinbaseCDP", PaymentCredentialProviderConfiguration)
 
 	CredentialsProviderConfiguration_stripePrivy = CredentialsProviderConfiguration.AddMember("stripePrivy", PaymentCredentialProviderConfiguration)
+
+	CredentialsProviderConfiguration_stripe = CredentialsProviderConfiguration.AddMember("stripe", PaymentCredentialProviderConfiguration)
+
+	CredentialsProviderConfiguration_payPal = CredentialsProviderConfiguration.AddMember("payPal", PaymentCredentialProviderConfiguration)
+
+	CredentialsProviderConfiguration_amazonPay = CredentialsProviderConfiguration.AddMember("amazonPay", PaymentCredentialProviderConfiguration)
 
 	CredentialsProviderConfiguration_awsBilling = CredentialsProviderConfiguration.AddMember("awsBilling", AwsBillingConnectorConfiguration)
 
@@ -18057,6 +18317,12 @@ func init() {
 
 	PaymentConnectorType_STRIPE_PRIVY = PaymentConnectorType.AddMember("STRIPE_PRIVY", smithyprelude.Unit)
 
+	PaymentConnectorType_STRIPE = PaymentConnectorType.AddMember("STRIPE", smithyprelude.Unit)
+
+	PaymentConnectorType_PAYPAL = PaymentConnectorType.AddMember("PAYPAL", smithyprelude.Unit)
+
+	PaymentConnectorType_AMAZON_PAY = PaymentConnectorType.AddMember("AMAZON_PAY", smithyprelude.Unit)
+
 	PaymentConnectorType_AWS_BILLING = PaymentConnectorType.AddMember("AWS_BILLING", smithyprelude.Unit)
 
 	PaymentConnectorSummary_paymentConnectorId = PaymentConnectorSummary.AddMember("paymentConnectorId", _PaymentConnectorId)
@@ -18076,6 +18342,12 @@ func init() {
 	PaymentCredentialProviderVendorType_CoinbaseCDP = PaymentCredentialProviderVendorType.AddMember("CoinbaseCDP", smithyprelude.Unit)
 
 	PaymentCredentialProviderVendorType_StripePrivy = PaymentCredentialProviderVendorType.AddMember("StripePrivy", smithyprelude.Unit)
+
+	PaymentCredentialProviderVendorType_Stripe = PaymentCredentialProviderVendorType.AddMember("Stripe", smithyprelude.Unit)
+
+	PaymentCredentialProviderVendorType_PayPal = PaymentCredentialProviderVendorType.AddMember("PayPal", smithyprelude.Unit)
+
+	PaymentCredentialProviderVendorType_AmazonPay = PaymentCredentialProviderVendorType.AddMember("AmazonPay", smithyprelude.Unit)
 
 	PaymentCredentialProviderItem_name = PaymentCredentialProviderItem.AddMember("name", _CredentialProviderName)
 
@@ -18145,9 +18417,37 @@ func init() {
 
 	StripePrivyConfigurationInput_authorizationId = StripePrivyConfigurationInput.AddMember("authorizationId", _StripePrivyAuthorizationIdType)
 
+	StripeConfigurationInput_restrictedKey = StripeConfigurationInput.AddMember("restrictedKey", _DefaultStripeRestrictedKeyType)
+
+	StripeConfigurationInput_restrictedKeySource = StripeConfigurationInput.AddMember("restrictedKeySource", SecretSourceType)
+
+	StripeConfigurationInput_restrictedKeyConfig = StripeConfigurationInput.AddMember("restrictedKeyConfig", SecretReference)
+
+	StripeConfigurationInput_publishableKey = StripeConfigurationInput.AddMember("publishableKey", _StripePublishableKeyType)
+
+	PayPalEnvironmentType_LIVE = PayPalEnvironmentType.AddMember("LIVE", smithyprelude.Unit)
+
+	PayPalEnvironmentType_SANDBOX = PayPalEnvironmentType.AddMember("SANDBOX", smithyprelude.Unit)
+
+	PayPalConfigurationInput_clientId = PayPalConfigurationInput.AddMember("clientId", _PayPalClientIdType)
+
+	PayPalConfigurationInput_clientSecret = PayPalConfigurationInput.AddMember("clientSecret", _DefaultPayPalClientSecretType)
+
+	PayPalConfigurationInput_clientSecretSource = PayPalConfigurationInput.AddMember("clientSecretSource", SecretSourceType)
+
+	PayPalConfigurationInput_clientSecretConfig = PayPalConfigurationInput.AddMember("clientSecretConfig", SecretReference)
+
+	PayPalConfigurationInput_environment = PayPalConfigurationInput.AddMember("environment", PayPalEnvironmentType)
+
 	PaymentProviderConfigurationInput_coinbaseCdpConfiguration = PaymentProviderConfigurationInput.AddMember("coinbaseCdpConfiguration", CoinbaseCdpConfigurationInput)
 
 	PaymentProviderConfigurationInput_stripePrivyConfiguration = PaymentProviderConfigurationInput.AddMember("stripePrivyConfiguration", StripePrivyConfigurationInput)
+
+	PaymentProviderConfigurationInput_stripeConfiguration = PaymentProviderConfigurationInput.AddMember("stripeConfiguration", StripeConfigurationInput)
+
+	PaymentProviderConfigurationInput_payPalConfiguration = PaymentProviderConfigurationInput.AddMember("payPalConfiguration", PayPalConfigurationInput)
+
+	PaymentProviderConfigurationInput_amazonPayConfiguration = PaymentProviderConfigurationInput.AddMember("amazonPayConfiguration", AmazonPayConfigurationInput)
 
 	StripePrivyConfigurationOutput_appId = StripePrivyConfigurationOutput.AddMember("appId", _StripePrivyAppIdType)
 
@@ -18165,9 +18465,35 @@ func init() {
 
 	StripePrivyConfigurationOutput_authorizationId = StripePrivyConfigurationOutput.AddMember("authorizationId", _StripePrivyAuthorizationIdType)
 
+	StripeConfigurationOutput_restrictedKeyArn = StripeConfigurationOutput.AddMember("restrictedKeyArn", Secret)
+
+	StripeConfigurationOutput_restrictedKeyJsonKey = StripeConfigurationOutput.AddMember("restrictedKeyJsonKey", _SecretJsonKeyType)
+
+	StripeConfigurationOutput_restrictedKeySource = StripeConfigurationOutput.AddMember("restrictedKeySource", SecretSourceType)
+
+	StripeConfigurationOutput_connectedAccountId = StripeConfigurationOutput.AddMember("connectedAccountId", _StripeConnectedAccountIdType)
+
+	StripeConfigurationOutput_publishableKey = StripeConfigurationOutput.AddMember("publishableKey", _StripePublishableKeyType)
+
+	PayPalConfigurationOutput_clientId = PayPalConfigurationOutput.AddMember("clientId", _PayPalClientIdType)
+
+	PayPalConfigurationOutput_clientSecretArn = PayPalConfigurationOutput.AddMember("clientSecretArn", Secret)
+
+	PayPalConfigurationOutput_clientSecretJsonKey = PayPalConfigurationOutput.AddMember("clientSecretJsonKey", _SecretJsonKeyType)
+
+	PayPalConfigurationOutput_clientSecretSource = PayPalConfigurationOutput.AddMember("clientSecretSource", SecretSourceType)
+
+	PayPalConfigurationOutput_environment = PayPalConfigurationOutput.AddMember("environment", PayPalEnvironmentType)
+
 	PaymentProviderConfigurationOutput_coinbaseCdpConfiguration = PaymentProviderConfigurationOutput.AddMember("coinbaseCdpConfiguration", CoinbaseCdpConfigurationOutput)
 
 	PaymentProviderConfigurationOutput_stripePrivyConfiguration = PaymentProviderConfigurationOutput.AddMember("stripePrivyConfiguration", StripePrivyConfigurationOutput)
+
+	PaymentProviderConfigurationOutput_stripeConfiguration = PaymentProviderConfigurationOutput.AddMember("stripeConfiguration", StripeConfigurationOutput)
+
+	PaymentProviderConfigurationOutput_payPalConfiguration = PaymentProviderConfigurationOutput.AddMember("payPalConfiguration", PayPalConfigurationOutput)
+
+	PaymentProviderConfigurationOutput_amazonPayConfiguration = PaymentProviderConfigurationOutput.AddMember("amazonPayConfiguration", AmazonPayConfigurationOutput)
 
 	PermissionsConfiguration_capacityProviderOperatorRoleArn = PermissionsConfiguration.AddMember("capacityProviderOperatorRoleArn", _RoleArn)
 
@@ -18750,6 +19076,8 @@ func init() {
 	CreateAgentRuntimeRequest_filesystemConfigurations = CreateAgentRuntimeRequest.AddMember("filesystemConfigurations", _FilesystemConfigurations)
 
 	CreateAgentRuntimeRequest_capacityProviderConfiguration = CreateAgentRuntimeRequest.AddMember("capacityProviderConfiguration", CapacityProviderConfiguration)
+
+	CreateAgentRuntimeRequest_cpuConfigurations = CreateAgentRuntimeRequest.AddMember("cpuConfigurations", _CpuConfigurations)
 
 	CreateAgentRuntimeRequest_tags = CreateAgentRuntimeRequest.AddMember("tags", _TagsMap)
 
@@ -19882,6 +20210,8 @@ func init() {
 	GetAgentRuntimeResponse_allowedPorts = GetAgentRuntimeResponse.AddMember("allowedPorts", _AllowedPorts)
 
 	GetAgentRuntimeResponse_resourceConfigurations = GetAgentRuntimeResponse.AddMember("resourceConfigurations", _ResourceConfigurations)
+
+	GetAgentRuntimeResponse_cpuConfigurations = GetAgentRuntimeResponse.AddMember("cpuConfigurations", _CpuConfigurations)
 
 	GetApiKeyCredentialProviderRequest_name = GetApiKeyCredentialProviderRequest.AddMember("name", _CredentialProviderName)
 
@@ -21206,6 +21536,8 @@ func init() {
 	UpdateAgentRuntimeRequest_resourceConfigurations = UpdateAgentRuntimeRequest.AddMember("resourceConfigurations", _ResourceConfigurations)
 
 	UpdateAgentRuntimeRequest_clientToken = UpdateAgentRuntimeRequest.AddMember("clientToken", _ClientToken)
+
+	UpdateAgentRuntimeRequest_cpuConfigurations = UpdateAgentRuntimeRequest.AddMember("cpuConfigurations", _CpuConfigurations)
 
 	UpdateAgentRuntimeResponse_agentRuntimeArn = UpdateAgentRuntimeResponse.AddMember("agentRuntimeArn", _AgentRuntimeArn)
 

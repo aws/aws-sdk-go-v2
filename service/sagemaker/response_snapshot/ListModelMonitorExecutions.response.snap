@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: SageMaker.ListModelMonitorExecutions
+
+{"ModelMonitorExecutionSummaries":[{"EndedAt":946684800,"ReasonCode":"NoTraffic","ScheduledAt":946684800,"StartedAt":946684800,"Status":"Pending","TracesSampled":1},{"EndedAt":946684800,"ReasonCode":"NoTraffic","ScheduledAt":946684800,"StartedAt":946684800,"Status":"Pending","TracesSampled":1}],"NextToken":"__NextToken__"}

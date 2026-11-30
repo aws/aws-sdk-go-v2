@@ -28,3 +28,33 @@ func ExampleDimension_outputUsage() {
 
 var _ map[string]types.CalculatedAttributeDimension
 var _ *types.ProfileAttributes
+
+func ExampleIntentConfig_outputUsage() {
+	var union types.IntentConfig
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.IntentConfigMemberLastSearchIntentConfig:
+		_ = v.Value // Value is types.LastSearchIntentConfig
+
+	case *types.IntentConfigMemberPriceSensitivityConfig:
+		_ = v.Value // Value is types.PriceSensitivityConfig
+
+	case *types.IntentConfigMemberUpgradeUpsellPropensityConfig:
+		_ = v.Value // Value is types.UpgradeUpsellPropensityConfig
+
+	case *types.IntentConfigMemberWebSessionSummaryConfig:
+		_ = v.Value // Value is types.WebSessionSummaryConfig
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.WebSessionSummaryConfig
+var _ *types.LastSearchIntentConfig
+var _ *types.UpgradeUpsellPropensityConfig
+var _ *types.PriceSensitivityConfig

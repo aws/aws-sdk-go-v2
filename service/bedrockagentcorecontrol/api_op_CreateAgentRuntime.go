@@ -62,6 +62,11 @@ type CreateAgentRuntimeInput struct {
 	// A unique, case-sensitive identifier to ensure idempotency of the request.
 	ClientToken *string
 
+	// The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64
+	// configuration when omitted. At most one entry is permitted. Immutable after
+	// creation. Supported only with Runtime platform version V2.
+	CpuConfigurations []types.CpuConfiguration
+
 	// The description of the AgentCore Runtime.
 	Description *string
 
@@ -134,6 +139,9 @@ func (v *CreateAgentRuntimeInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ClientToken != nil {
 		s.WriteString(schemas.CreateAgentRuntimeRequest_clientToken, *v.ClientToken)
+	}
+	if v.CpuConfigurations != nil {
+		serializeCpuConfigurations(s, schemas.CreateAgentRuntimeRequest_cpuConfigurations, v.CpuConfigurations)
 	}
 	if v.Description != nil {
 		s.WriteString(schemas.CreateAgentRuntimeRequest_description, *v.Description)

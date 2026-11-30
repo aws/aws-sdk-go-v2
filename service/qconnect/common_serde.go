@@ -170,6 +170,17 @@ func serializeContentFeedbackData(s smithy.ShapeSerializer, schema *smithy.Schem
 	}
 }
 
+func serializeContextFulfillmentConfiguration(s smithy.ShapeSerializer, schema *smithy.Schema, v types.ContextFulfillmentConfiguration) {
+	switch vv := v.(type) {
+	case *types.ContextFulfillmentConfigurationMemberDataRequestFulfillmentConfiguration:
+		s.WriteUnion(schema, schemas.ContextFulfillmentConfiguration_dataRequestFulfillmentConfiguration)
+		s.WriteStruct(schemas.ContextFulfillmentConfiguration_dataRequestFulfillmentConfiguration)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func serializeDataDetails(s smithy.ShapeSerializer, schema *smithy.Schema, v types.DataDetails) {
 	switch vv := v.(type) {
 	case *types.DataDetailsMemberCaseSummarizationChunkData:
@@ -270,6 +281,17 @@ func serializeDataReference(s smithy.ShapeSerializer, schema *smithy.Schema, v t
 	case *types.DataReferenceMemberSuggestedMessageReference:
 		s.WriteUnion(schema, schemas.DataReference_suggestedMessageReference)
 		s.WriteStruct(schemas.DataReference_suggestedMessageReference)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
+func serializeDestinationTypeConfiguration(s smithy.ShapeSerializer, schema *smithy.Schema, v types.DestinationTypeConfiguration) {
+	switch vv := v.(type) {
+	case *types.DestinationTypeConfigurationMemberContextData:
+		s.WriteUnion(schema, schemas.DestinationTypeConfiguration_contextData)
+		s.WriteStruct(schemas.DestinationTypeConfiguration_contextData)
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
@@ -786,6 +808,18 @@ func deserializeContentFeedbackData(d smithy.ShapeDeserializer, s *smithy.Schema
 	})
 }
 
+func deserializeContextFulfillmentConfiguration(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.ContextFulfillmentConfiguration) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.ContextFulfillmentConfiguration_dataRequestFulfillmentConfiguration:
+			vv := &types.ContextFulfillmentConfigurationMemberDataRequestFulfillmentConfiguration{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 func deserializeDataDetails(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.DataDetails) error {
 	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
 		switch ms {
@@ -859,6 +893,18 @@ func deserializeDataReference(d smithy.ShapeDeserializer, s *smithy.Schema, v *t
 			return vv.Deserialize(d)
 		case schemas.DataReference_suggestedMessageReference:
 			vv := &types.DataReferenceMemberSuggestedMessageReference{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeDestinationTypeConfiguration(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.DestinationTypeConfiguration) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.DestinationTypeConfiguration_contextData:
+			vv := &types.DestinationTypeConfigurationMemberContextData{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -1367,6 +1413,16 @@ func serializeContentAssociationSummaryList(s smithy.ShapeSerializer, schema *sm
 }
 
 func serializeContentSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ContentSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeContextConfigurationList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.ContextConfigurationEntry) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -2399,6 +2455,28 @@ func deserializeContentSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema,
 		}
 
 		vv = types.ContentSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeContextConfigurationList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.ContextConfigurationEntry) error {
+	*v = make([]types.ContextConfigurationEntry, 0)
+	var vv types.ContextConfigurationEntry
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.ContextConfigurationEntry
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.ContextConfigurationEntry{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

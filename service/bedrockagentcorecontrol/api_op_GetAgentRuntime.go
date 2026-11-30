@@ -115,6 +115,9 @@ type GetAgentRuntimeOutput struct {
 	// The capacity provider configuration for the AgentCore Runtime.
 	CapacityProviderConfiguration *types.CapacityProviderConfiguration
 
+	// The CPU configurations for the AgentCore Runtime.
+	CpuConfigurations []types.CpuConfiguration
+
 	// The description of the AgentCore Runtime.
 	Description *string
 
@@ -192,6 +195,9 @@ func (v *GetAgentRuntimeOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		s.WriteStruct(schemas.GetAgentRuntimeResponse_capacityProviderConfiguration)
 		v.CapacityProviderConfiguration.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	if v.CpuConfigurations != nil {
+		serializeCpuConfigurations(s, schemas.GetAgentRuntimeResponse_cpuConfigurations, v.CpuConfigurations)
 	}
 	if v.CreatedAt != nil {
 		s.WriteTime(schemas.GetAgentRuntimeResponse_createdAt, *v.CreatedAt)
@@ -281,6 +287,8 @@ func (v *GetAgentRuntimeOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetAgentRuntimeResponse_capacityProviderConfiguration:
 			v.CapacityProviderConfiguration = &types.CapacityProviderConfiguration{}
 			return v.CapacityProviderConfiguration.Deserialize(d)
+		case schemas.GetAgentRuntimeResponse_cpuConfigurations:
+			return deserializeCpuConfigurations(d, schemas.GetAgentRuntimeResponse_cpuConfigurations, &v.CpuConfigurations)
 		case schemas.GetAgentRuntimeResponse_createdAt:
 			v.CreatedAt = new(time.Time)
 			return d.ReadTime(schemas.GetAgentRuntimeResponse_createdAt, v.CreatedAt)

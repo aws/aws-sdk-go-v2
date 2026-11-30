@@ -28,12 +28,20 @@ func (c *Client) PutRegistryCatalogData(ctx context.Context, params *PutRegistry
 
 type PutRegistryCatalogDataInput struct {
 
+	// A description of the public registry. This description is shown in the Amazon
+	// ECR Public Gallery.
+	Description *string
+
 	// The display name for a public registry. The display name is shown as the
 	// repository author in the Amazon ECR Public Gallery.
 	//
 	// The registry display name is only publicly visible in the Amazon ECR Public
 	// Gallery for verified accounts.
 	DisplayName *string
+
+	// The base64-encoded logo image for the public registry. This logo is shown in
+	// the Amazon ECR Public Gallery.
+	LogoImageBlob []byte
 
 	noSmithyDocumentSerde
 }
@@ -45,8 +53,14 @@ func (v *PutRegistryCatalogDataInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PutRegistryCatalogDataInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.PutRegistryCatalogDataRequest_description, *v.Description)
+	}
 	if v.DisplayName != nil {
 		s.WriteString(schemas.PutRegistryCatalogDataRequest_displayName, *v.DisplayName)
+	}
+	if v.LogoImageBlob != nil {
+		s.WriteBlob(schemas.PutRegistryCatalogDataRequest_logoImageBlob, v.LogoImageBlob)
 	}
 }
 

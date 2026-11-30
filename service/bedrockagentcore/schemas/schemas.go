@@ -8,6 +8,13 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
+var AuthorizePaymentIntent = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "AuthorizePaymentIntent",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/payments/authorizePaymentIntent",
+	Code: 200})
+
 var BatchCreateMemoryRecords = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "BatchCreateMemoryRecords",
@@ -29,6 +36,20 @@ var BatchUpdateMemoryRecords = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/memories/{memoryId}/memoryRecords/batchUpdate",
 	Code: 200})
 
+var CancelPaymentIntent = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "CancelPaymentIntent",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/payments/cancelPaymentIntent",
+	Code: 200})
+
+var CapturePaymentIntent = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "CapturePaymentIntent",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/payments/capturePaymentIntent",
+	Code: 200})
+
 var CompleteResourceTokenAuth = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "CompleteResourceTokenAuth",
@@ -43,6 +64,13 @@ var CreateABTest = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/ab-tests",
 	Code: 202})
 
+var CreateBuyerApprovalUrl = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "CreateBuyerApprovalUrl",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/payments/createBuyerApprovalUrl",
+	Code: 201})
+
 var CreateEvent = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "CreateEvent",
@@ -55,6 +83,13 @@ var CreatePaymentInstrument = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CreatePaymentInstrument",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
 	URI:  "/payments/createPaymentInstrument",
+	Code: 201})
+
+var CreatePaymentIntent = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "CreatePaymentIntent",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/payments/createPaymentIntent",
 	Code: 201})
 
 var CreatePaymentSession = smithy.NewSchema(smithy.ShapeID{
@@ -211,6 +246,13 @@ var GetPaymentInstrumentBalance = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/payments/getPaymentInstrumentBalance",
 	Code: 200})
 
+var GetPaymentIntent = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "GetPaymentIntent",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/payments/getPaymentIntent",
+	Code: 200})
+
 var GetPaymentSession = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "GetPaymentSession",
@@ -273,6 +315,13 @@ var IngestData = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
 	URI:  "/memories/{memoryId}/ingest",
 	Code: 202})
+
+var InitiatePaymentIntent = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "InitiatePaymentIntent",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/payments/initiatePaymentIntent",
+	Code: 200})
 
 var InvokeAgentRuntime = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
@@ -834,6 +883,19 @@ var Amount_value *smithy.Schema
 
 var Amount_currency *smithy.Schema
 
+var AmountMode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "AmountMode",
+}, smithy.ShapeTypeEnum, 2)
+var AmountMode_EXACT *smithy.Schema
+
+var AmountMode_UPTO *smithy.Schema
+
+var _AmountValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "AmountValue",
+}, smithy.ShapeTypeString, 0)
+
 var _ApiKeyArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "ApiKeyArn",
@@ -1197,6 +1259,30 @@ var _BrowserStreamEndpoint = smithy.NewSchema(smithy.ShapeID{
 	Name:      "BrowserStreamEndpoint",
 }, smithy.ShapeTypeString, 0)
 
+var _BuyerApprovalParentOrigin = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "BuyerApprovalParentOrigin",
+}, smithy.ShapeTypeString, 0)
+
+var BuyerApprovalStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "BuyerApprovalStatus",
+}, smithy.ShapeTypeEnum, 5)
+var BuyerApprovalStatus_BUYER_APPROVAL_REQUIRED *smithy.Schema
+
+var BuyerApprovalStatus_BUYER_APPROVAL_IN_PROGRESS *smithy.Schema
+
+var BuyerApprovalStatus_BUYER_APPROVAL_CONFIRMED *smithy.Schema
+
+var BuyerApprovalStatus_BUYER_APPROVAL_REJECTED *smithy.Schema
+
+var BuyerApprovalStatus_BUYER_APPROVAL_EXPIRED *smithy.Schema
+
+var _BuyerApprovalUrl = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "BuyerApprovalUrl",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
 var _CapacityProviderArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "CapacityProviderArn",
@@ -1222,6 +1308,53 @@ var CapacityProviderSessionStatus_DELETING *smithy.Schema
 var CapacityProviderSessionStatus_DELETED *smithy.Schema
 
 var CapacityProviderSessionStatus_STOPPED *smithy.Schema
+
+var Capture = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "Capture",
+}, smithy.ShapeTypeStructure, 6)
+var Capture_captureId *smithy.Schema
+
+var Capture_captureAmount *smithy.Schema
+
+var Capture_status *smithy.Schema
+
+var Capture_partnerCaptureReference *smithy.Schema
+
+var Capture_createdAt *smithy.Schema
+
+var Capture_updatedAt *smithy.Schema
+
+var _CaptureId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "CaptureId",
+}, smithy.ShapeTypeString, 0)
+
+var _CaptureList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "CaptureList",
+}, smithy.ShapeTypeList, 1)
+var _CaptureList_member *smithy.Schema
+
+var CaptureStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "CaptureStatus",
+}, smithy.ShapeTypeEnum, 3)
+var CaptureStatus_CAPTURE_PENDING *smithy.Schema
+
+var CaptureStatus_CAPTURED *smithy.Schema
+
+var CaptureStatus_FAILED *smithy.Schema
+
+var CaptureStrategy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "CaptureStrategy",
+}, smithy.ShapeTypeEnum, 3)
+var CaptureStrategy_INSTANT *smithy.Schema
+
+var CaptureStrategy_FUTURE *smithy.Schema
+
+var CaptureStrategy_SETUP *smithy.Schema
 
 var Certificate = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
@@ -4157,6 +4290,24 @@ var _MemoryStrategyId = smithy.NewSchema(smithy.ShapeID{
 	Name:      "MemoryStrategyId",
 }, smithy.ShapeTypeString, 0)
 
+var Merchant = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "Merchant",
+}, smithy.ShapeTypeStructure, 2)
+var Merchant_name *smithy.Schema
+
+var Merchant_website *smithy.Schema
+
+var _MerchantName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "MerchantName",
+}, smithy.ShapeTypeString, 0)
+
+var _MerchantWebsite = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "MerchantWebsite",
+}, smithy.ShapeTypeString, 0)
+
 var MessageMetadata = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "MessageMetadata",
@@ -4516,6 +4667,31 @@ var _PaginationToken = smithy.NewSchema(smithy.ShapeID{
 	Name:      "PaginationToken",
 }, smithy.ShapeTypeString, 0)
 
+var _PartnerAuthorizationReference = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PartnerAuthorizationReference",
+}, smithy.ShapeTypeString, 0)
+
+var _PartnerCallbackResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PartnerCallbackResult",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _PartnerCaptureReference = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PartnerCaptureReference",
+}, smithy.ShapeTypeString, 0)
+
+var _PartnerIntentData = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PartnerIntentData",
+}, smithy.ShapeTypeDocument, 0, &smithytraits.Sensitive{})
+
+var _PartnerIntentReference = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PartnerIntentReference",
+}, smithy.ShapeTypeString, 0)
+
 var _PathPattern = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "PathPattern",
@@ -4655,6 +4831,138 @@ var PaymentInstrumentType = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeEnum, 1)
 var PaymentInstrumentType_EMBEDDED_CRYPTO_WALLET *smithy.Schema
 
+var PaymentIntent = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PaymentIntent",
+}, smithy.ShapeTypeStructure, 15)
+var PaymentIntent_paymentIntentId *smithy.Schema
+
+var PaymentIntent_paymentManagerArn *smithy.Schema
+
+var PaymentIntent_version *smithy.Schema
+
+var PaymentIntent_buyerApprovalStatus *smithy.Schema
+
+var PaymentIntent_paymentConnectorId *smithy.Schema
+
+var PaymentIntent_checkoutDetails *smithy.Schema
+
+var PaymentIntent_status *smithy.Schema
+
+var PaymentIntent_captureStrategy *smithy.Schema
+
+var PaymentIntent_authorizedAmount *smithy.Schema
+
+var PaymentIntent_capturedAmount *smithy.Schema
+
+var PaymentIntent_partnerIntentReference *smithy.Schema
+
+var PaymentIntent_partnerAuthorizationReference *smithy.Schema
+
+var PaymentIntent_captures *smithy.Schema
+
+var PaymentIntent_createdAt *smithy.Schema
+
+var PaymentIntent_updatedAt *smithy.Schema
+
+var PaymentIntentAmount = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PaymentIntentAmount",
+}, smithy.ShapeTypeStructure, 2)
+var PaymentIntentAmount_value *smithy.Schema
+
+var PaymentIntentAmount_currency *smithy.Schema
+
+var PaymentIntentAmountBreakdown = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PaymentIntentAmountBreakdown",
+}, smithy.ShapeTypeStructure, 3)
+var PaymentIntentAmountBreakdown_shipping *smithy.Schema
+
+var PaymentIntentAmountBreakdown_tax *smithy.Schema
+
+var PaymentIntentAmountBreakdown_discount *smithy.Schema
+
+var PaymentIntentCheckoutDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PaymentIntentCheckoutDetails",
+}, smithy.ShapeTypeStructure, 7)
+var PaymentIntentCheckoutDetails_lineItems *smithy.Schema
+
+var PaymentIntentCheckoutDetails_totalAmount *smithy.Schema
+
+var PaymentIntentCheckoutDetails_amountBreakdown *smithy.Schema
+
+var PaymentIntentCheckoutDetails_amountMode *smithy.Schema
+
+var PaymentIntentCheckoutDetails_returnUrl *smithy.Schema
+
+var PaymentIntentCheckoutDetails_referenceId *smithy.Schema
+
+var PaymentIntentCheckoutDetails_merchant *smithy.Schema
+
+var PaymentIntentCurrency = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PaymentIntentCurrency",
+}, smithy.ShapeTypeEnum, 2)
+var PaymentIntentCurrency_USD *smithy.Schema
+
+var PaymentIntentCurrency_EUR *smithy.Schema
+
+var _PaymentIntentId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PaymentIntentId",
+}, smithy.ShapeTypeString, 0)
+
+var PaymentIntentStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PaymentIntentStatus",
+}, smithy.ShapeTypeEnum, 12)
+var PaymentIntentStatus_CREATED *smithy.Schema
+
+var PaymentIntentStatus_INITIATED *smithy.Schema
+
+var PaymentIntentStatus_AUTHORIZED *smithy.Schema
+
+var PaymentIntentStatus_PARTIALLY_CAPTURED *smithy.Schema
+
+var PaymentIntentStatus_CAPTURED *smithy.Schema
+
+var PaymentIntentStatus_FAILED *smithy.Schema
+
+var PaymentIntentStatus_CANCELLED *smithy.Schema
+
+var PaymentIntentStatus_SAVE_PENDING *smithy.Schema
+
+var PaymentIntentStatus_SAVED *smithy.Schema
+
+var PaymentIntentStatus_SAVE_FAILED *smithy.Schema
+
+var PaymentIntentStatus_REAUTH_REQUIRED *smithy.Schema
+
+var PaymentIntentStatus_PAYMENT_DECLINED *smithy.Schema
+
+var _PaymentIntentVersion = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PaymentIntentVersion",
+}, smithy.ShapeTypeInteger, 0)
+
+var PaymentLineItem = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PaymentLineItem",
+}, smithy.ShapeTypeStructure, 3)
+var PaymentLineItem_sku *smithy.Schema
+
+var PaymentLineItem_quantity *smithy.Schema
+
+var PaymentLineItem_amount *smithy.Schema
+
+var _PaymentLineItems = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PaymentLineItems",
+}, smithy.ShapeTypeList, 1)
+var _PaymentLineItems_member *smithy.Schema
+
 var _PaymentManagerArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "PaymentManagerArn",
@@ -4746,18 +5054,26 @@ var PaymentStatus_PROOF_GENERATED *smithy.Schema
 var PaymentTokenRequestInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "PaymentTokenRequestInput",
-}, smithy.ShapeTypeUnion, 2)
+}, smithy.ShapeTypeUnion, 4)
 var PaymentTokenRequestInput_coinbaseCdpTokenRequest *smithy.Schema
 
 var PaymentTokenRequestInput_stripePrivyTokenRequest *smithy.Schema
 
+var PaymentTokenRequestInput_stripeTokenRequest *smithy.Schema
+
+var PaymentTokenRequestInput_payPalTokenRequest *smithy.Schema
+
 var PaymentTokenResponseOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "PaymentTokenResponseOutput",
-}, smithy.ShapeTypeUnion, 2)
+}, smithy.ShapeTypeUnion, 4)
 var PaymentTokenResponseOutput_coinbaseCdpTokenResponse *smithy.Schema
 
 var PaymentTokenResponseOutput_stripePrivyTokenResponse *smithy.Schema
+
+var PaymentTokenResponseOutput_stripeTokenResponse *smithy.Schema
+
+var PaymentTokenResponseOutput_payPalTokenResponse *smithy.Schema
 
 var PaymentType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
@@ -4768,6 +5084,41 @@ var PaymentType_CRYPTO_X402 *smithy.Schema
 var PaymentType_MPP *smithy.Schema
 
 var PaymentType_AWS_BILLING_X402 *smithy.Schema
+
+var _PayPalBearerTokenType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PayPalBearerTokenType",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var PayPalEnvironmentType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PayPalEnvironmentType",
+}, smithy.ShapeTypeEnum, 2)
+var PayPalEnvironmentType_LIVE *smithy.Schema
+
+var PayPalEnvironmentType_SANDBOX *smithy.Schema
+
+var _PayPalScopeType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PayPalScopeType",
+}, smithy.ShapeTypeString, 0)
+
+var PayPalTokenRequestInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PayPalTokenRequestInput",
+}, smithy.ShapeTypeStructure, 0)
+
+var PayPalTokenResponseOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "PayPalTokenResponseOutput",
+}, smithy.ShapeTypeStructure, 4)
+var PayPalTokenResponseOutput_bearerToken *smithy.Schema
+
+var PayPalTokenResponseOutput_tokenExpiry *smithy.Schema
+
+var PayPalTokenResponseOutput_scope *smithy.Schema
+
+var PayPalTokenResponseOutput_environment *smithy.Schema
 
 var _Permit2AllowanceLimit = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
@@ -5223,6 +5574,11 @@ var RedactionSummary_scenariosScanned *smithy.Schema
 
 var RedactionSummary_findingCounts *smithy.Schema
 
+var _ReferenceId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "ReferenceId",
+}, smithy.ShapeTypeString, 0)
+
 var _RegistryArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "RegistryArn",
@@ -5415,6 +5771,11 @@ var RetryableConflictException = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
 	&smithytraits.HTTPError{Code: 409})
 var RetryableConflictException_message *smithy.Schema
+
+var _ReturnUrl = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "ReturnUrl",
+}, smithy.ShapeTypeString, 0)
 
 var RightExpression = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
@@ -5764,6 +6125,11 @@ var SkillMdDefinition = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var SkillMdDefinition_inlineContent *smithy.Schema
 
+var _Sku = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "Sku",
+}, smithy.ShapeTypeString, 0)
+
 var _Span = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "Span",
@@ -5842,6 +6208,11 @@ var _StringValueList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _StringValueList_member *smithy.Schema
 
+var _StripeBearerTokenType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "StripeBearerTokenType",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
 var _StripePrivyAppIdType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "StripePrivyAppIdType",
@@ -5895,6 +6266,24 @@ var StripePrivyTokenResponseOutput_requestExpiry *smithy.Schema
 var StripePrivyTokenResponseOutput_appId *smithy.Schema
 
 var StripePrivyTokenResponseOutput_basicAuthToken *smithy.Schema
+
+var _StripePublishableKeyType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "StripePublishableKeyType",
+}, smithy.ShapeTypeString, 0)
+
+var StripeTokenRequestInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "StripeTokenRequestInput",
+}, smithy.ShapeTypeStructure, 0)
+
+var StripeTokenResponseOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "StripeTokenResponseOutput",
+}, smithy.ShapeTypeStructure, 2)
+var StripeTokenResponseOutput_bearerToken *smithy.Schema
+
+var StripeTokenResponseOutput_publishableKey *smithy.Schema
 
 var SubscriptionRequiredException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
@@ -6549,6 +6938,30 @@ var _WwwAuthenticateHeaderList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _WwwAuthenticateHeaderList_member *smithy.Schema
 
+var AuthorizePaymentIntentRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "AuthorizePaymentIntentRequest",
+}, smithy.ShapeTypeStructure, 6)
+var AuthorizePaymentIntentRequest_userId *smithy.Schema
+
+var AuthorizePaymentIntentRequest_agentName *smithy.Schema
+
+var AuthorizePaymentIntentRequest_paymentManagerArn *smithy.Schema
+
+var AuthorizePaymentIntentRequest_paymentIntentId *smithy.Schema
+
+var AuthorizePaymentIntentRequest_partnerCallbackResult *smithy.Schema
+
+var AuthorizePaymentIntentRequest_clientToken *smithy.Schema
+
+var AuthorizePaymentIntentResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "AuthorizePaymentIntentResponse",
+}, smithy.ShapeTypeStructure, 2)
+var AuthorizePaymentIntentResponse_paymentIntent *smithy.Schema
+
+var AuthorizePaymentIntentResponse_capture *smithy.Schema
+
 var BatchCreateMemoryRecordsInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "BatchCreateMemoryRecordsInput",
@@ -6603,6 +7016,50 @@ var BatchUpdateMemoryRecordsOutput_successfulRecords *smithy.Schema
 
 var BatchUpdateMemoryRecordsOutput_failedRecords *smithy.Schema
 
+var CancelPaymentIntentRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "CancelPaymentIntentRequest",
+}, smithy.ShapeTypeStructure, 5)
+var CancelPaymentIntentRequest_userId *smithy.Schema
+
+var CancelPaymentIntentRequest_agentName *smithy.Schema
+
+var CancelPaymentIntentRequest_paymentManagerArn *smithy.Schema
+
+var CancelPaymentIntentRequest_paymentIntentId *smithy.Schema
+
+var CancelPaymentIntentRequest_clientToken *smithy.Schema
+
+var CancelPaymentIntentResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "CancelPaymentIntentResponse",
+}, smithy.ShapeTypeStructure, 1)
+var CancelPaymentIntentResponse_paymentIntent *smithy.Schema
+
+var CapturePaymentIntentRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "CapturePaymentIntentRequest",
+}, smithy.ShapeTypeStructure, 6)
+var CapturePaymentIntentRequest_userId *smithy.Schema
+
+var CapturePaymentIntentRequest_agentName *smithy.Schema
+
+var CapturePaymentIntentRequest_paymentManagerArn *smithy.Schema
+
+var CapturePaymentIntentRequest_paymentIntentId *smithy.Schema
+
+var CapturePaymentIntentRequest_captureAmount *smithy.Schema
+
+var CapturePaymentIntentRequest_clientToken *smithy.Schema
+
+var CapturePaymentIntentResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "CapturePaymentIntentResponse",
+}, smithy.ShapeTypeStructure, 2)
+var CapturePaymentIntentResponse_paymentIntent *smithy.Schema
+
+var CapturePaymentIntentResponse_capture *smithy.Schema
+
 var CompleteResourceTokenAuthRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "CompleteResourceTokenAuthRequest",
@@ -6655,6 +7112,34 @@ var CreateABTestResponse_status *smithy.Schema
 var CreateABTestResponse_executionStatus *smithy.Schema
 
 var CreateABTestResponse_createdAt *smithy.Schema
+
+var CreateBuyerApprovalUrlRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "CreateBuyerApprovalUrlRequest",
+}, smithy.ShapeTypeStructure, 6)
+var CreateBuyerApprovalUrlRequest_userId *smithy.Schema
+
+var CreateBuyerApprovalUrlRequest_agentName *smithy.Schema
+
+var CreateBuyerApprovalUrlRequest_paymentManagerArn *smithy.Schema
+
+var CreateBuyerApprovalUrlRequest_paymentIntentId *smithy.Schema
+
+var CreateBuyerApprovalUrlRequest_parentOrigin *smithy.Schema
+
+var CreateBuyerApprovalUrlRequest_clientToken *smithy.Schema
+
+var CreateBuyerApprovalUrlResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "CreateBuyerApprovalUrlResponse",
+}, smithy.ShapeTypeStructure, 4)
+var CreateBuyerApprovalUrlResponse_paymentIntentId *smithy.Schema
+
+var CreateBuyerApprovalUrlResponse_paymentIntentVersion *smithy.Schema
+
+var CreateBuyerApprovalUrlResponse_buyerApprovalUrl *smithy.Schema
+
+var CreateBuyerApprovalUrlResponse_expiresAt *smithy.Schema
 
 var CreateEventInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
@@ -6709,6 +7194,30 @@ var CreatePaymentInstrumentResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CreatePaymentInstrumentResponse",
 }, smithy.ShapeTypeStructure, 1)
 var CreatePaymentInstrumentResponse_paymentInstrument *smithy.Schema
+
+var CreatePaymentIntentRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "CreatePaymentIntentRequest",
+}, smithy.ShapeTypeStructure, 7)
+var CreatePaymentIntentRequest_userId *smithy.Schema
+
+var CreatePaymentIntentRequest_agentName *smithy.Schema
+
+var CreatePaymentIntentRequest_paymentManagerArn *smithy.Schema
+
+var CreatePaymentIntentRequest_paymentConnectorId *smithy.Schema
+
+var CreatePaymentIntentRequest_checkoutDetails *smithy.Schema
+
+var CreatePaymentIntentRequest_captureStrategy *smithy.Schema
+
+var CreatePaymentIntentRequest_clientToken *smithy.Schema
+
+var CreatePaymentIntentResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "CreatePaymentIntentResponse",
+}, smithy.ShapeTypeStructure, 1)
+var CreatePaymentIntentResponse_paymentIntent *smithy.Schema
 
 var CreatePaymentSessionRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
@@ -7246,6 +7755,24 @@ var GetPaymentInstrumentResponse = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var GetPaymentInstrumentResponse_paymentInstrument *smithy.Schema
 
+var GetPaymentIntentRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "GetPaymentIntentRequest",
+}, smithy.ShapeTypeStructure, 4)
+var GetPaymentIntentRequest_userId *smithy.Schema
+
+var GetPaymentIntentRequest_agentName *smithy.Schema
+
+var GetPaymentIntentRequest_paymentManagerArn *smithy.Schema
+
+var GetPaymentIntentRequest_paymentIntentId *smithy.Schema
+
+var GetPaymentIntentResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "GetPaymentIntentResponse",
+}, smithy.ShapeTypeStructure, 1)
+var GetPaymentIntentResponse_paymentIntent *smithy.Schema
+
 var GetPaymentSessionRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
 	Name:      "GetPaymentSessionRequest",
@@ -7429,6 +7956,34 @@ var IngestDataOutput = smithy.NewSchema(smithy.ShapeID{
 	Name:      "IngestDataOutput",
 }, smithy.ShapeTypeStructure, 1)
 var IngestDataOutput_sessionId *smithy.Schema
+
+var InitiatePaymentIntentRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "InitiatePaymentIntentRequest",
+}, smithy.ShapeTypeStructure, 5)
+var InitiatePaymentIntentRequest_userId *smithy.Schema
+
+var InitiatePaymentIntentRequest_agentName *smithy.Schema
+
+var InitiatePaymentIntentRequest_paymentManagerArn *smithy.Schema
+
+var InitiatePaymentIntentRequest_paymentIntentId *smithy.Schema
+
+var InitiatePaymentIntentRequest_clientToken *smithy.Schema
+
+var InitiatePaymentIntentResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcore",
+	Name:      "InitiatePaymentIntentResponse",
+}, smithy.ShapeTypeStructure, 5)
+var InitiatePaymentIntentResponse_paymentManagerArn *smithy.Schema
+
+var InitiatePaymentIntentResponse_paymentConnectorId *smithy.Schema
+
+var InitiatePaymentIntentResponse_paymentIntentId *smithy.Schema
+
+var InitiatePaymentIntentResponse_partnerIntentReference *smithy.Schema
+
+var InitiatePaymentIntentResponse_partnerIntentData *smithy.Schema
 
 var InvokeAgentRuntimeCommandRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcore",
@@ -8755,9 +9310,13 @@ func init() {
 
 	Currency_USD = Currency.AddMember("USD", smithyprelude.Unit)
 
-	Amount_value = Amount.AddMember("value", smithyprelude.String)
+	Amount_value = Amount.AddMember("value", _AmountValue)
 
 	Amount_currency = Amount.AddMember("currency", Currency)
+
+	AmountMode_EXACT = AmountMode.AddMember("EXACT", smithyprelude.Unit)
+
+	AmountMode_UPTO = AmountMode.AddMember("UPTO", smithyprelude.Unit)
 
 	_AudiencesListType_member = _AudiencesListType.AddMember("member", _AudienceType)
 
@@ -9071,6 +9630,16 @@ func init() {
 
 	_BrowserSessionSummaries_member = _BrowserSessionSummaries.AddMember("member", BrowserSessionSummary)
 
+	BuyerApprovalStatus_BUYER_APPROVAL_REQUIRED = BuyerApprovalStatus.AddMember("BUYER_APPROVAL_REQUIRED", smithyprelude.Unit)
+
+	BuyerApprovalStatus_BUYER_APPROVAL_IN_PROGRESS = BuyerApprovalStatus.AddMember("BUYER_APPROVAL_IN_PROGRESS", smithyprelude.Unit)
+
+	BuyerApprovalStatus_BUYER_APPROVAL_CONFIRMED = BuyerApprovalStatus.AddMember("BUYER_APPROVAL_CONFIRMED", smithyprelude.Unit)
+
+	BuyerApprovalStatus_BUYER_APPROVAL_REJECTED = BuyerApprovalStatus.AddMember("BUYER_APPROVAL_REJECTED", smithyprelude.Unit)
+
+	BuyerApprovalStatus_BUYER_APPROVAL_EXPIRED = BuyerApprovalStatus.AddMember("BUYER_APPROVAL_EXPIRED", smithyprelude.Unit)
+
 	CapacityProviderSessionStatus_PROVISIONING = CapacityProviderSessionStatus.AddMember("PROVISIONING", smithyprelude.Unit)
 
 	CapacityProviderSessionStatus_DEPROVISIONING = CapacityProviderSessionStatus.AddMember("DEPROVISIONING", smithyprelude.Unit)
@@ -9082,6 +9651,40 @@ func init() {
 	CapacityProviderSessionStatus_DELETED = CapacityProviderSessionStatus.AddMember("DELETED", smithyprelude.Unit)
 
 	CapacityProviderSessionStatus_STOPPED = CapacityProviderSessionStatus.AddMember("STOPPED", smithyprelude.Unit)
+
+	PaymentIntentCurrency_USD = PaymentIntentCurrency.AddMember("USD", smithyprelude.Unit)
+
+	PaymentIntentCurrency_EUR = PaymentIntentCurrency.AddMember("EUR", smithyprelude.Unit)
+
+	PaymentIntentAmount_value = PaymentIntentAmount.AddMember("value", _AmountValue)
+
+	PaymentIntentAmount_currency = PaymentIntentAmount.AddMember("currency", PaymentIntentCurrency)
+
+	CaptureStatus_CAPTURE_PENDING = CaptureStatus.AddMember("CAPTURE_PENDING", smithyprelude.Unit)
+
+	CaptureStatus_CAPTURED = CaptureStatus.AddMember("CAPTURED", smithyprelude.Unit)
+
+	CaptureStatus_FAILED = CaptureStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	Capture_captureId = Capture.AddMember("captureId", _CaptureId)
+
+	Capture_captureAmount = Capture.AddMember("captureAmount", PaymentIntentAmount)
+
+	Capture_status = Capture.AddMember("status", CaptureStatus)
+
+	Capture_partnerCaptureReference = Capture.AddMember("partnerCaptureReference", _PartnerCaptureReference)
+
+	Capture_createdAt = Capture.AddMember("createdAt", _DateTimestamp)
+
+	Capture_updatedAt = Capture.AddMember("updatedAt", _DateTimestamp)
+
+	_CaptureList_member = _CaptureList.AddMember("member", Capture)
+
+	CaptureStrategy_INSTANT = CaptureStrategy.AddMember("INSTANT", smithyprelude.Unit)
+
+	CaptureStrategy_FUTURE = CaptureStrategy.AddMember("FUTURE", smithyprelude.Unit)
+
+	CaptureStrategy_SETUP = CaptureStrategy.AddMember("SETUP", smithyprelude.Unit)
 
 	SecretsManagerLocation_secretArn = SecretsManagerLocation.AddMember("secretArn", _SecretArn)
 
@@ -10807,6 +11410,10 @@ func init() {
 
 	_MemoryRecordsUpdateInputList_member = _MemoryRecordsUpdateInputList.AddMember("member", MemoryRecordUpdateInput)
 
+	Merchant_name = Merchant.AddMember("name", _MerchantName)
+
+	Merchant_website = Merchant.AddMember("website", _MerchantWebsite)
+
 	_WwwAuthenticateHeaderList_member = _WwwAuthenticateHeaderList.AddMember("member", _WwwAuthenticateHeader)
 
 	MppPaymentInput_version = MppPaymentInput.AddMember("version", _Version)
@@ -10885,6 +11492,88 @@ func init() {
 
 	_PaymentInstrumentSummaryList_member = _PaymentInstrumentSummaryList.AddMember("member", PaymentInstrumentSummary)
 
+	PaymentLineItem_sku = PaymentLineItem.AddMember("sku", _Sku)
+
+	PaymentLineItem_quantity = PaymentLineItem.AddMember("quantity", smithyprelude.Integer)
+
+	PaymentLineItem_amount = PaymentLineItem.AddMember("amount", PaymentIntentAmount)
+
+	_PaymentLineItems_member = _PaymentLineItems.AddMember("member", PaymentLineItem)
+
+	PaymentIntentAmountBreakdown_shipping = PaymentIntentAmountBreakdown.AddMember("shipping", PaymentIntentAmount)
+
+	PaymentIntentAmountBreakdown_tax = PaymentIntentAmountBreakdown.AddMember("tax", PaymentIntentAmount)
+
+	PaymentIntentAmountBreakdown_discount = PaymentIntentAmountBreakdown.AddMember("discount", PaymentIntentAmount)
+
+	PaymentIntentCheckoutDetails_lineItems = PaymentIntentCheckoutDetails.AddMember("lineItems", _PaymentLineItems)
+
+	PaymentIntentCheckoutDetails_totalAmount = PaymentIntentCheckoutDetails.AddMember("totalAmount", PaymentIntentAmount)
+
+	PaymentIntentCheckoutDetails_amountBreakdown = PaymentIntentCheckoutDetails.AddMember("amountBreakdown", PaymentIntentAmountBreakdown)
+
+	PaymentIntentCheckoutDetails_amountMode = PaymentIntentCheckoutDetails.AddMember("amountMode", AmountMode)
+
+	PaymentIntentCheckoutDetails_returnUrl = PaymentIntentCheckoutDetails.AddMember("returnUrl", _ReturnUrl)
+
+	PaymentIntentCheckoutDetails_referenceId = PaymentIntentCheckoutDetails.AddMember("referenceId", _ReferenceId)
+
+	PaymentIntentCheckoutDetails_merchant = PaymentIntentCheckoutDetails.AddMember("merchant", Merchant)
+
+	PaymentIntentStatus_CREATED = PaymentIntentStatus.AddMember("CREATED", smithyprelude.Unit)
+
+	PaymentIntentStatus_INITIATED = PaymentIntentStatus.AddMember("INITIATED", smithyprelude.Unit)
+
+	PaymentIntentStatus_AUTHORIZED = PaymentIntentStatus.AddMember("AUTHORIZED", smithyprelude.Unit)
+
+	PaymentIntentStatus_PARTIALLY_CAPTURED = PaymentIntentStatus.AddMember("PARTIALLY_CAPTURED", smithyprelude.Unit)
+
+	PaymentIntentStatus_CAPTURED = PaymentIntentStatus.AddMember("CAPTURED", smithyprelude.Unit)
+
+	PaymentIntentStatus_FAILED = PaymentIntentStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	PaymentIntentStatus_CANCELLED = PaymentIntentStatus.AddMember("CANCELLED", smithyprelude.Unit)
+
+	PaymentIntentStatus_SAVE_PENDING = PaymentIntentStatus.AddMember("SAVE_PENDING", smithyprelude.Unit)
+
+	PaymentIntentStatus_SAVED = PaymentIntentStatus.AddMember("SAVED", smithyprelude.Unit)
+
+	PaymentIntentStatus_SAVE_FAILED = PaymentIntentStatus.AddMember("SAVE_FAILED", smithyprelude.Unit)
+
+	PaymentIntentStatus_REAUTH_REQUIRED = PaymentIntentStatus.AddMember("REAUTH_REQUIRED", smithyprelude.Unit)
+
+	PaymentIntentStatus_PAYMENT_DECLINED = PaymentIntentStatus.AddMember("PAYMENT_DECLINED", smithyprelude.Unit)
+
+	PaymentIntent_paymentIntentId = PaymentIntent.AddMember("paymentIntentId", _PaymentIntentId)
+
+	PaymentIntent_paymentManagerArn = PaymentIntent.AddMember("paymentManagerArn", _PaymentManagerArn)
+
+	PaymentIntent_version = PaymentIntent.AddMember("version", _PaymentIntentVersion)
+
+	PaymentIntent_buyerApprovalStatus = PaymentIntent.AddMember("buyerApprovalStatus", BuyerApprovalStatus)
+
+	PaymentIntent_paymentConnectorId = PaymentIntent.AddMember("paymentConnectorId", _PaymentConnectorId)
+
+	PaymentIntent_checkoutDetails = PaymentIntent.AddMember("checkoutDetails", PaymentIntentCheckoutDetails)
+
+	PaymentIntent_status = PaymentIntent.AddMember("status", PaymentIntentStatus)
+
+	PaymentIntent_captureStrategy = PaymentIntent.AddMember("captureStrategy", CaptureStrategy)
+
+	PaymentIntent_authorizedAmount = PaymentIntent.AddMember("authorizedAmount", PaymentIntentAmount)
+
+	PaymentIntent_capturedAmount = PaymentIntent.AddMember("capturedAmount", PaymentIntentAmount)
+
+	PaymentIntent_partnerIntentReference = PaymentIntent.AddMember("partnerIntentReference", _PartnerIntentReference)
+
+	PaymentIntent_partnerAuthorizationReference = PaymentIntent.AddMember("partnerAuthorizationReference", _PartnerAuthorizationReference)
+
+	PaymentIntent_captures = PaymentIntent.AddMember("captures", _CaptureList)
+
+	PaymentIntent_createdAt = PaymentIntent.AddMember("createdAt", _DateTimestamp)
+
+	PaymentIntent_updatedAt = PaymentIntent.AddMember("updatedAt", _DateTimestamp)
+
 	PaymentOutput_cryptoX402 = PaymentOutput.AddMember("cryptoX402", CryptoX402PaymentOutput)
 
 	PaymentOutput_mpp = PaymentOutput.AddMember("mpp", MppPaymentOutput)
@@ -10943,6 +11632,10 @@ func init() {
 
 	PaymentTokenRequestInput_stripePrivyTokenRequest = PaymentTokenRequestInput.AddMember("stripePrivyTokenRequest", StripePrivyTokenRequestInput)
 
+	PaymentTokenRequestInput_stripeTokenRequest = PaymentTokenRequestInput.AddMember("stripeTokenRequest", StripeTokenRequestInput)
+
+	PaymentTokenRequestInput_payPalTokenRequest = PaymentTokenRequestInput.AddMember("payPalTokenRequest", PayPalTokenRequestInput)
+
 	StripePrivyTokenResponseOutput_authorizationSignature = StripePrivyTokenResponseOutput.AddMember("authorizationSignature", _StripePrivyAuthorizationSignatureType)
 
 	StripePrivyTokenResponseOutput_requestExpiry = StripePrivyTokenResponseOutput.AddMember("requestExpiry", smithyprelude.Long)
@@ -10951,9 +11644,29 @@ func init() {
 
 	StripePrivyTokenResponseOutput_basicAuthToken = StripePrivyTokenResponseOutput.AddMember("basicAuthToken", _StripePrivyBasicAuthTokenType)
 
+	StripeTokenResponseOutput_bearerToken = StripeTokenResponseOutput.AddMember("bearerToken", _StripeBearerTokenType)
+
+	StripeTokenResponseOutput_publishableKey = StripeTokenResponseOutput.AddMember("publishableKey", _StripePublishableKeyType)
+
+	PayPalEnvironmentType_LIVE = PayPalEnvironmentType.AddMember("LIVE", smithyprelude.Unit)
+
+	PayPalEnvironmentType_SANDBOX = PayPalEnvironmentType.AddMember("SANDBOX", smithyprelude.Unit)
+
+	PayPalTokenResponseOutput_bearerToken = PayPalTokenResponseOutput.AddMember("bearerToken", _PayPalBearerTokenType)
+
+	PayPalTokenResponseOutput_tokenExpiry = PayPalTokenResponseOutput.AddMember("tokenExpiry", smithyprelude.Long)
+
+	PayPalTokenResponseOutput_scope = PayPalTokenResponseOutput.AddMember("scope", _PayPalScopeType)
+
+	PayPalTokenResponseOutput_environment = PayPalTokenResponseOutput.AddMember("environment", PayPalEnvironmentType)
+
 	PaymentTokenResponseOutput_coinbaseCdpTokenResponse = PaymentTokenResponseOutput.AddMember("coinbaseCdpTokenResponse", CoinbaseCdpTokenResponseOutput)
 
 	PaymentTokenResponseOutput_stripePrivyTokenResponse = PaymentTokenResponseOutput.AddMember("stripePrivyTokenResponse", StripePrivyTokenResponseOutput)
+
+	PaymentTokenResponseOutput_stripeTokenResponse = PaymentTokenResponseOutput.AddMember("stripeTokenResponse", StripeTokenResponseOutput)
+
+	PaymentTokenResponseOutput_payPalTokenResponse = PaymentTokenResponseOutput.AddMember("payPalTokenResponse", PayPalTokenResponseOutput)
 
 	PaymentType_CRYPTO_X402 = PaymentType.AddMember("CRYPTO_X402", smithyprelude.Unit)
 
@@ -11315,6 +12028,22 @@ func init() {
 
 	WebSearchUserLocation_country = WebSearchUserLocation.AddMember("country", _WebSearchCountryCode)
 
+	AuthorizePaymentIntentRequest_userId = AuthorizePaymentIntentRequest.AddMember("userId", _UserId, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"})
+
+	AuthorizePaymentIntentRequest_agentName = AuthorizePaymentIntentRequest.AddMember("agentName", _PaymentAgentName, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"})
+
+	AuthorizePaymentIntentRequest_paymentManagerArn = AuthorizePaymentIntentRequest.AddMember("paymentManagerArn", _PaymentManagerArn)
+
+	AuthorizePaymentIntentRequest_paymentIntentId = AuthorizePaymentIntentRequest.AddMember("paymentIntentId", _PaymentIntentId)
+
+	AuthorizePaymentIntentRequest_partnerCallbackResult = AuthorizePaymentIntentRequest.AddMember("partnerCallbackResult", _PartnerCallbackResult)
+
+	AuthorizePaymentIntentRequest_clientToken = AuthorizePaymentIntentRequest.AddMember("clientToken", _ClientToken)
+
+	AuthorizePaymentIntentResponse_paymentIntent = AuthorizePaymentIntentResponse.AddMember("paymentIntent", PaymentIntent)
+
+	AuthorizePaymentIntentResponse_capture = AuthorizePaymentIntentResponse.AddMember("capture", Capture)
+
 	BatchCreateMemoryRecordsInput_memoryId = BatchCreateMemoryRecordsInput.AddMember("memoryId", _MemoryId, &smithytraits.HTTPLabel{})
 
 	BatchCreateMemoryRecordsInput_records = BatchCreateMemoryRecordsInput.AddMember("records", _MemoryRecordsCreateInputList)
@@ -11344,6 +12073,34 @@ func init() {
 	BatchUpdateMemoryRecordsOutput_successfulRecords = BatchUpdateMemoryRecordsOutput.AddMember("successfulRecords", _MemoryRecordsOutputList)
 
 	BatchUpdateMemoryRecordsOutput_failedRecords = BatchUpdateMemoryRecordsOutput.AddMember("failedRecords", _MemoryRecordsOutputList)
+
+	CancelPaymentIntentRequest_userId = CancelPaymentIntentRequest.AddMember("userId", _UserId, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"})
+
+	CancelPaymentIntentRequest_agentName = CancelPaymentIntentRequest.AddMember("agentName", _PaymentAgentName, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"})
+
+	CancelPaymentIntentRequest_paymentManagerArn = CancelPaymentIntentRequest.AddMember("paymentManagerArn", _PaymentManagerArn)
+
+	CancelPaymentIntentRequest_paymentIntentId = CancelPaymentIntentRequest.AddMember("paymentIntentId", _PaymentIntentId)
+
+	CancelPaymentIntentRequest_clientToken = CancelPaymentIntentRequest.AddMember("clientToken", _ClientToken)
+
+	CancelPaymentIntentResponse_paymentIntent = CancelPaymentIntentResponse.AddMember("paymentIntent", PaymentIntent)
+
+	CapturePaymentIntentRequest_userId = CapturePaymentIntentRequest.AddMember("userId", _UserId, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"})
+
+	CapturePaymentIntentRequest_agentName = CapturePaymentIntentRequest.AddMember("agentName", _PaymentAgentName, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"})
+
+	CapturePaymentIntentRequest_paymentManagerArn = CapturePaymentIntentRequest.AddMember("paymentManagerArn", _PaymentManagerArn)
+
+	CapturePaymentIntentRequest_paymentIntentId = CapturePaymentIntentRequest.AddMember("paymentIntentId", _PaymentIntentId)
+
+	CapturePaymentIntentRequest_captureAmount = CapturePaymentIntentRequest.AddMember("captureAmount", PaymentIntentAmount)
+
+	CapturePaymentIntentRequest_clientToken = CapturePaymentIntentRequest.AddMember("clientToken", _ClientToken)
+
+	CapturePaymentIntentResponse_paymentIntent = CapturePaymentIntentResponse.AddMember("paymentIntent", PaymentIntent)
+
+	CapturePaymentIntentResponse_capture = CapturePaymentIntentResponse.AddMember("capture", Capture)
 
 	CompleteResourceTokenAuthRequest_userIdentifier = CompleteResourceTokenAuthRequest.AddMember("userIdentifier", UserIdentifier)
 
@@ -11380,6 +12137,26 @@ func init() {
 	CreateABTestResponse_executionStatus = CreateABTestResponse.AddMember("executionStatus", ABTestExecutionStatus)
 
 	CreateABTestResponse_createdAt = CreateABTestResponse.AddMember("createdAt", smithyprelude.Timestamp)
+
+	CreateBuyerApprovalUrlRequest_userId = CreateBuyerApprovalUrlRequest.AddMember("userId", _UserId, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"})
+
+	CreateBuyerApprovalUrlRequest_agentName = CreateBuyerApprovalUrlRequest.AddMember("agentName", _PaymentAgentName, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"})
+
+	CreateBuyerApprovalUrlRequest_paymentManagerArn = CreateBuyerApprovalUrlRequest.AddMember("paymentManagerArn", _PaymentManagerArn)
+
+	CreateBuyerApprovalUrlRequest_paymentIntentId = CreateBuyerApprovalUrlRequest.AddMember("paymentIntentId", _PaymentIntentId)
+
+	CreateBuyerApprovalUrlRequest_parentOrigin = CreateBuyerApprovalUrlRequest.AddMember("parentOrigin", _BuyerApprovalParentOrigin)
+
+	CreateBuyerApprovalUrlRequest_clientToken = CreateBuyerApprovalUrlRequest.AddMember("clientToken", _ClientToken)
+
+	CreateBuyerApprovalUrlResponse_paymentIntentId = CreateBuyerApprovalUrlResponse.AddMember("paymentIntentId", _PaymentIntentId)
+
+	CreateBuyerApprovalUrlResponse_paymentIntentVersion = CreateBuyerApprovalUrlResponse.AddMember("paymentIntentVersion", _PaymentIntentVersion)
+
+	CreateBuyerApprovalUrlResponse_buyerApprovalUrl = CreateBuyerApprovalUrlResponse.AddMember("buyerApprovalUrl", _BuyerApprovalUrl)
+
+	CreateBuyerApprovalUrlResponse_expiresAt = CreateBuyerApprovalUrlResponse.AddMember("expiresAt", _DateTimestamp)
 
 	CreateEventInput_memoryId = CreateEventInput.AddMember("memoryId", _MemoryId, &smithytraits.HTTPLabel{})
 
@@ -11418,6 +12195,22 @@ func init() {
 	CreatePaymentInstrumentRequest_clientToken = CreatePaymentInstrumentRequest.AddMember("clientToken", _ClientToken)
 
 	CreatePaymentInstrumentResponse_paymentInstrument = CreatePaymentInstrumentResponse.AddMember("paymentInstrument", PaymentInstrument)
+
+	CreatePaymentIntentRequest_userId = CreatePaymentIntentRequest.AddMember("userId", _UserId, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"})
+
+	CreatePaymentIntentRequest_agentName = CreatePaymentIntentRequest.AddMember("agentName", _PaymentAgentName, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"})
+
+	CreatePaymentIntentRequest_paymentManagerArn = CreatePaymentIntentRequest.AddMember("paymentManagerArn", _PaymentManagerArn)
+
+	CreatePaymentIntentRequest_paymentConnectorId = CreatePaymentIntentRequest.AddMember("paymentConnectorId", _PaymentConnectorId)
+
+	CreatePaymentIntentRequest_checkoutDetails = CreatePaymentIntentRequest.AddMember("checkoutDetails", PaymentIntentCheckoutDetails)
+
+	CreatePaymentIntentRequest_captureStrategy = CreatePaymentIntentRequest.AddMember("captureStrategy", CaptureStrategy)
+
+	CreatePaymentIntentRequest_clientToken = CreatePaymentIntentRequest.AddMember("clientToken", _ClientToken)
+
+	CreatePaymentIntentResponse_paymentIntent = CreatePaymentIntentResponse.AddMember("paymentIntent", PaymentIntent)
 
 	CreatePaymentSessionRequest_userId = CreatePaymentSessionRequest.AddMember("userId", _UserId, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"})
 
@@ -11779,6 +12572,16 @@ func init() {
 
 	GetPaymentInstrumentResponse_paymentInstrument = GetPaymentInstrumentResponse.AddMember("paymentInstrument", PaymentInstrument)
 
+	GetPaymentIntentRequest_userId = GetPaymentIntentRequest.AddMember("userId", _UserId, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"})
+
+	GetPaymentIntentRequest_agentName = GetPaymentIntentRequest.AddMember("agentName", _PaymentAgentName, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"})
+
+	GetPaymentIntentRequest_paymentManagerArn = GetPaymentIntentRequest.AddMember("paymentManagerArn", _PaymentManagerArn)
+
+	GetPaymentIntentRequest_paymentIntentId = GetPaymentIntentRequest.AddMember("paymentIntentId", _PaymentIntentId)
+
+	GetPaymentIntentResponse_paymentIntent = GetPaymentIntentResponse.AddMember("paymentIntent", PaymentIntent)
+
 	GetPaymentSessionRequest_userId = GetPaymentSessionRequest.AddMember("userId", _UserId, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"})
 
 	GetPaymentSessionRequest_agentName = GetPaymentSessionRequest.AddMember("agentName", _PaymentAgentName, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"})
@@ -11890,6 +12693,26 @@ func init() {
 	IngestDataInput_clientToken = IngestDataInput.AddMember("clientToken", smithyprelude.String)
 
 	IngestDataOutput_sessionId = IngestDataOutput.AddMember("sessionId", _SessionId)
+
+	InitiatePaymentIntentRequest_userId = InitiatePaymentIntentRequest.AddMember("userId", _UserId, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-User-Id"})
+
+	InitiatePaymentIntentRequest_agentName = InitiatePaymentIntentRequest.AddMember("agentName", _PaymentAgentName, &smithytraits.HTTPHeader{Name: "X-Amzn-Bedrock-AgentCore-Payments-Agent-Name"})
+
+	InitiatePaymentIntentRequest_paymentManagerArn = InitiatePaymentIntentRequest.AddMember("paymentManagerArn", _PaymentManagerArn)
+
+	InitiatePaymentIntentRequest_paymentIntentId = InitiatePaymentIntentRequest.AddMember("paymentIntentId", _PaymentIntentId)
+
+	InitiatePaymentIntentRequest_clientToken = InitiatePaymentIntentRequest.AddMember("clientToken", _ClientToken)
+
+	InitiatePaymentIntentResponse_paymentManagerArn = InitiatePaymentIntentResponse.AddMember("paymentManagerArn", _PaymentManagerArn)
+
+	InitiatePaymentIntentResponse_paymentConnectorId = InitiatePaymentIntentResponse.AddMember("paymentConnectorId", _PaymentConnectorId)
+
+	InitiatePaymentIntentResponse_paymentIntentId = InitiatePaymentIntentResponse.AddMember("paymentIntentId", _PaymentIntentId)
+
+	InitiatePaymentIntentResponse_partnerIntentReference = InitiatePaymentIntentResponse.AddMember("partnerIntentReference", _PartnerIntentReference)
+
+	InitiatePaymentIntentResponse_partnerIntentData = InitiatePaymentIntentResponse.AddMember("partnerIntentData", _PartnerIntentData)
 
 	InvokeAgentRuntimeCommandRequest_contentType = InvokeAgentRuntimeCommandRequest.AddMember("contentType", _MimeType, &smithytraits.HTTPHeader{Name: "Content-Type"})
 

@@ -50,6 +50,9 @@ type CreatePullThroughCacheRuleInput struct {
 	//
 	//   - Amazon ECR Public ( ecr-public ) – public.ecr.aws
 	//
+	//   - Amazon ECR Public Premium ( ecr-public-premium ) – ecr-premium.aws.com , the
+	//   registry endpoint for Amazon ECR Public Premium images
+	//
 	//   - Docker Hub ( docker-hub ) – registry-1.docker.io
 	//
 	//   - GitHub Container Registry ( github-container-registry ) – ghcr.io
@@ -69,11 +72,17 @@ type CreatePullThroughCacheRuleInput struct {
 
 	// The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager
 	// secret that identifies the credentials to authenticate to the upstream registry.
+	// You can't use this parameter with the Amazon ECR Public Premium upstream
+	// registry.
 	CredentialArn *string
 
-	// Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to
-	// authenticate to the ECR upstream registry. This role must be in the same account
-	// as the registry that you are configuring.
+	// The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to
+	// authenticate to the upstream registry. This role must be in the same account as
+	// the registry that you are configuring.
+	//
+	// For an Amazon ECR Public Premium upstream registry, specify this role together
+	// with upstreamRoleArn . If you specify neither role, Amazon ECR uses its
+	// service-linked role.
 	CustomRoleArn *string
 
 	// The Amazon Web Services account ID associated with the registry to create the
@@ -87,6 +96,12 @@ type CreatePullThroughCacheRuleInput struct {
 	// The repository name prefix of the upstream registry to match with the upstream
 	// repository name. When this field isn't specified, Amazon ECR will use the ROOT .
 	UpstreamRepositoryPrefix *string
+
+	// The Amazon Resource Name (ARN) of the IAM role in the aws partition that Amazon
+	// ECR assumes through customRoleArn to authenticate to the Amazon ECR Public
+	// Premium upstream registry. You can use this parameter only for the Amazon ECR
+	// Public Premium upstream registry, and it requires customRoleArn .
+	UpstreamRoleArn *string
 
 	noSmithyDocumentSerde
 }
@@ -119,6 +134,9 @@ func (v *CreatePullThroughCacheRuleInput) SerializeMembers(s smithy.ShapeSeriali
 	if v.UpstreamRepositoryPrefix != nil {
 		s.WriteString(schemas.CreatePullThroughCacheRuleRequest_upstreamRepositoryPrefix, *v.UpstreamRepositoryPrefix)
 	}
+	if v.UpstreamRoleArn != nil {
+		s.WriteString(schemas.CreatePullThroughCacheRuleRequest_upstreamRoleArn, *v.UpstreamRoleArn)
+	}
 }
 
 type CreatePullThroughCacheRuleOutput struct {
@@ -148,6 +166,10 @@ type CreatePullThroughCacheRuleOutput struct {
 
 	// The upstream repository prefix associated with the pull through cache rule.
 	UpstreamRepositoryPrefix *string
+
+	// The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon
+	// ECR Public Premium upstream registry.
+	UpstreamRoleArn *string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -186,6 +208,9 @@ func (v *CreatePullThroughCacheRuleOutput) SerializeMembers(s smithy.ShapeSerial
 	if v.UpstreamRepositoryPrefix != nil {
 		s.WriteString(schemas.CreatePullThroughCacheRuleResponse_upstreamRepositoryPrefix, *v.UpstreamRepositoryPrefix)
 	}
+	if v.UpstreamRoleArn != nil {
+		s.WriteString(schemas.CreatePullThroughCacheRuleResponse_upstreamRoleArn, *v.UpstreamRoleArn)
+	}
 }
 func (v *CreatePullThroughCacheRuleOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CreatePullThroughCacheRuleResponse, func(s *smithy.Schema) error {
@@ -218,6 +243,9 @@ func (v *CreatePullThroughCacheRuleOutput) Deserialize(d smithy.ShapeDeserialize
 		case schemas.CreatePullThroughCacheRuleResponse_upstreamRepositoryPrefix:
 			v.UpstreamRepositoryPrefix = new(string)
 			return d.ReadString(schemas.CreatePullThroughCacheRuleResponse_upstreamRepositoryPrefix, v.UpstreamRepositoryPrefix)
+		case schemas.CreatePullThroughCacheRuleResponse_upstreamRoleArn:
+			v.UpstreamRoleArn = new(string)
+			return d.ReadString(schemas.CreatePullThroughCacheRuleResponse_upstreamRoleArn, v.UpstreamRoleArn)
 		}
 		return nil
 	})

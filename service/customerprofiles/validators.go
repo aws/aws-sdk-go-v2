@@ -70,6 +70,26 @@ func (m *validateOpBatchGetCalculatedAttributeForProfile) HandleInitialize(ctx c
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpBatchGetIntentForProfile struct {
+}
+
+func (*validateOpBatchGetIntentForProfile) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpBatchGetIntentForProfile) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*BatchGetIntentForProfileInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpBatchGetIntentForProfileInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpBatchGetProfile struct {
 }
 
@@ -530,6 +550,26 @@ func (m *validateOpDeleteIntegration) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDeleteIntentDefinition struct {
+}
+
+func (*validateOpDeleteIntentDefinition) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteIntentDefinition) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteIntentDefinitionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteIntentDefinitionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteProfile struct {
 }
 
@@ -965,6 +1005,26 @@ func (m *validateOpGetIntegration) HandleInitialize(ctx context.Context, in midd
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetIntegrationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetIntentDefinition struct {
+}
+
+func (*validateOpGetIntentDefinition) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetIntentDefinition) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetIntentDefinitionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetIntentDefinitionInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -1910,6 +1970,26 @@ func (m *validateOpPutIntegration) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpPutIntentDefinition struct {
+}
+
+func (*validateOpPutIntentDefinition) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpPutIntentDefinition) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*PutIntentDefinitionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpPutIntentDefinitionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpPutProfileObject struct {
 }
 
@@ -2262,6 +2342,10 @@ func addOpBatchGetCalculatedAttributeForProfileValidationMiddleware(stack *middl
 	return stack.Initialize.Add(&validateOpBatchGetCalculatedAttributeForProfile{}, middleware.After)
 }
 
+func addOpBatchGetIntentForProfileValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpBatchGetIntentForProfile{}, middleware.After)
+}
+
 func addOpBatchGetProfileValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpBatchGetProfile{}, middleware.After)
 }
@@ -2354,6 +2438,10 @@ func addOpDeleteIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteIntegration{}, middleware.After)
 }
 
+func addOpDeleteIntentDefinitionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteIntentDefinition{}, middleware.After)
+}
+
 func addOpDeleteProfileValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteProfile{}, middleware.After)
 }
@@ -2440,6 +2528,10 @@ func addOpGetIdentityResolutionJobValidationMiddleware(stack *middleware.Stack) 
 
 func addOpGetIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetIntegration{}, middleware.After)
+}
+
+func addOpGetIntentDefinitionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetIntentDefinition{}, middleware.After)
 }
 
 func addOpGetMatchesValidationMiddleware(stack *middleware.Stack) error {
@@ -2628,6 +2720,10 @@ func addOpPutDomainObjectTypeValidationMiddleware(stack *middleware.Stack) error
 
 func addOpPutIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPutIntegration{}, middleware.After)
+}
+
+func addOpPutIntentDefinitionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpPutIntentDefinition{}, middleware.After)
 }
 
 func addOpPutProfileObjectValidationMiddleware(stack *middleware.Stack) error {
@@ -3643,6 +3739,178 @@ func validateIntegrationConfig(v *types.IntegrationConfig) error {
 	}
 }
 
+func validateIntent(v *types.Intent) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Intent"}
+	if len(v.IntentDomain) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("IntentDomain"))
+	}
+	if len(v.Type) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntentConfig(v types.IntentConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntentConfig"}
+	switch uv := v.(type) {
+	case *types.IntentConfigMemberLastSearchIntentConfig:
+		if err := validateLastSearchIntentConfig(&uv.Value); err != nil {
+			invalidParams.AddNested("[LastSearchIntentConfig]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.IntentConfigMemberPriceSensitivityConfig:
+		if err := validatePriceSensitivityConfig(&uv.Value); err != nil {
+			invalidParams.AddNested("[PriceSensitivityConfig]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.IntentConfigMemberUpgradeUpsellPropensityConfig:
+		if err := validateUpgradeUpsellPropensityConfig(&uv.Value); err != nil {
+			invalidParams.AddNested("[UpgradeUpsellPropensityConfig]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.IntentConfigMemberWebSessionSummaryConfig:
+		if err := validateWebSessionSummaryConfig(&uv.Value); err != nil {
+			invalidParams.AddNested("[WebSessionSummaryConfig]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntentConfigList(v []types.IntentConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntentConfigList"}
+	for i := range v {
+		if err := validateIntentConfig(v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntentFilterCondition(v *types.IntentFilterCondition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntentFilterCondition"}
+	if v.Intent == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Intent"))
+	} else if v.Intent != nil {
+		if err := validateIntent(v.Intent); err != nil {
+			invalidParams.AddNested("Intent", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.ComparisonOperator) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("ComparisonOperator"))
+	}
+	if v.Values == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Values"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntentFilterConditions(v []types.IntentFilterCondition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntentFilterConditions"}
+	for i := range v {
+		if err := validateIntentFilterCondition(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntentFilterDefinition(v *types.IntentFilterDefinition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntentFilterDefinition"}
+	if v.Groups == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Groups"))
+	} else if v.Groups != nil {
+		if err := validateIntentFilterGroups(v.Groups); err != nil {
+			invalidParams.AddNested("Groups", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.LogicalOperator) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("LogicalOperator"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntentFilterGroup(v *types.IntentFilterGroup) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntentFilterGroup"}
+	if v.Conditions == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Conditions"))
+	} else if v.Conditions != nil {
+		if err := validateIntentFilterConditions(v.Conditions); err != nil {
+			invalidParams.AddNested("Conditions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.LogicalOperator) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("LogicalOperator"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIntentFilterGroups(v []types.IntentFilterGroup) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IntentFilterGroups"}
+	for i := range v {
+		if err := validateIntentFilterGroup(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateJobSchedule(v *types.JobSchedule) error {
 	if v == nil {
 		return nil
@@ -3653,6 +3921,21 @@ func validateJobSchedule(v *types.JobSchedule) error {
 	}
 	if v.Time == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Time"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateLastSearchIntentConfig(v *types.LastSearchIntentConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "LastSearchIntentConfig"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -3818,6 +4101,21 @@ func validatePeriods(v []types.Period) error {
 		if err := validatePeriod(&v[i]); err != nil {
 			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePriceSensitivityConfig(v *types.PriceSensitivityConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PriceSensitivityConfig"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4499,6 +4797,21 @@ func validateTriggerProperties(v *types.TriggerProperties) error {
 	}
 }
 
+func validateUpgradeUpsellPropensityConfig(v *types.UpgradeUpsellPropensityConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpgradeUpsellPropensityConfig"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateValueRange(v *types.ValueRange) error {
 	if v == nil {
 		return nil
@@ -4509,6 +4822,21 @@ func validateValueRange(v *types.ValueRange) error {
 	}
 	if v.End == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("End"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateWebSessionSummaryConfig(v *types.WebSessionSummaryConfig) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "WebSessionSummaryConfig"}
+	if v.Enabled == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Enabled"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4595,6 +4923,33 @@ func validateOpBatchGetCalculatedAttributeForProfileInput(v *BatchGetCalculatedA
 		if err := validateConditionOverrides(v.ConditionOverrides); err != nil {
 			invalidParams.AddNested("ConditionOverrides", err.(smithy.InvalidParamsError))
 		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpBatchGetIntentForProfileInput(v *BatchGetIntentForProfileInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BatchGetIntentForProfileInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if len(v.IntentDomain) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("IntentDomain"))
+	}
+	if v.Intents == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Intents"))
+	}
+	if v.KeyName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("KeyName"))
+	}
+	if v.KeyValues == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("KeyValues"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -4782,6 +5137,11 @@ func validateOpCreateEventTriggerInput(v *CreateEventTriggerInput) error {
 	} else if v.EventTriggerConditions != nil {
 		if err := validateEventTriggerConditions(v.EventTriggerConditions); err != nil {
 			invalidParams.AddNested("EventTriggerConditions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.IntentFilterDefinition != nil {
+		if err := validateIntentFilterDefinition(v.IntentFilterDefinition); err != nil {
+			invalidParams.AddNested("IntentFilterDefinition", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.EventTriggerLimits != nil {
@@ -5125,6 +5485,24 @@ func validateOpDeleteIntegrationInput(v *DeleteIntegrationInput) error {
 	}
 	if v.Uri == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Uri"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteIntentDefinitionInput(v *DeleteIntentDefinitionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteIntentDefinitionInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if len(v.IntentDomain) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("IntentDomain"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -5541,6 +5919,24 @@ func validateOpGetIntegrationInput(v *GetIntegrationInput) error {
 	}
 	if v.Uri == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Uri"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetIntentDefinitionInput(v *GetIntentDefinitionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetIntentDefinitionInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if len(v.IntentDomain) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("IntentDomain"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -6384,6 +6780,31 @@ func validateOpPutIntegrationInput(v *PutIntegrationInput) error {
 	}
 }
 
+func validateOpPutIntentDefinitionInput(v *PutIntentDefinitionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PutIntentDefinitionInput"}
+	if v.DomainName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DomainName"))
+	}
+	if len(v.IntentDomain) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("IntentDomain"))
+	}
+	if v.Intents == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Intents"))
+	} else if v.Intents != nil {
+		if err := validateIntentConfigList(v.Intents); err != nil {
+			invalidParams.AddNested("Intents", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpPutProfileObjectInput(v *PutProfileObjectInput) error {
 	if v == nil {
 		return nil
@@ -6696,6 +7117,11 @@ func validateOpUpdateEventTriggerInput(v *UpdateEventTriggerInput) error {
 	if v.EventTriggerConditions != nil {
 		if err := validateEventTriggerConditions(v.EventTriggerConditions); err != nil {
 			invalidParams.AddNested("EventTriggerConditions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.IntentFilterDefinition != nil {
+		if err := validateIntentFilterDefinition(v.IntentFilterDefinition); err != nil {
+			invalidParams.AddNested("IntentFilterDefinition", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.EventTriggerLimits != nil {

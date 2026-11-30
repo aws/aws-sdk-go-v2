@@ -90,6 +90,10 @@ type ValidatePullThroughCacheRuleOutput struct {
 	// The upstream repository prefix associated with the pull through cache rule.
 	UpstreamRepositoryPrefix *string
 
+	// The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon
+	// ECR Public Premium upstream registry.
+	UpstreamRoleArn *string
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -127,6 +131,9 @@ func (v *ValidatePullThroughCacheRuleOutput) SerializeMembers(s smithy.ShapeSeri
 	if v.UpstreamRepositoryPrefix != nil {
 		s.WriteString(schemas.ValidatePullThroughCacheRuleResponse_upstreamRepositoryPrefix, *v.UpstreamRepositoryPrefix)
 	}
+	if v.UpstreamRoleArn != nil {
+		s.WriteString(schemas.ValidatePullThroughCacheRuleResponse_upstreamRoleArn, *v.UpstreamRoleArn)
+	}
 }
 func (v *ValidatePullThroughCacheRuleOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ValidatePullThroughCacheRuleResponse, func(s *smithy.Schema) error {
@@ -154,6 +161,9 @@ func (v *ValidatePullThroughCacheRuleOutput) Deserialize(d smithy.ShapeDeseriali
 		case schemas.ValidatePullThroughCacheRuleResponse_upstreamRepositoryPrefix:
 			v.UpstreamRepositoryPrefix = new(string)
 			return d.ReadString(schemas.ValidatePullThroughCacheRuleResponse_upstreamRepositoryPrefix, v.UpstreamRepositoryPrefix)
+		case schemas.ValidatePullThroughCacheRuleResponse_upstreamRoleArn:
+			v.UpstreamRoleArn = new(string)
+			return d.ReadString(schemas.ValidatePullThroughCacheRuleResponse_upstreamRoleArn, v.UpstreamRoleArn)
 		}
 		return nil
 	})

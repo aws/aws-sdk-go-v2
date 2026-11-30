@@ -31,6 +31,14 @@ import (
 // DataTransformation Transform datasets into the format you need, for example for
 // model customization.
 //
+// GapAnalysis Run a gap analysis job. Analyze completed model evaluation results
+// against your evaluation criteria to find the records that fail and categorize
+// the failures behind model underperformance in your domain.
+//
+// GenAIEvaluation Evaluate models against evaluation criteria, such as large
+// language model (LLM)-as-a-judge evaluators, or score your own pre-generated
+// responses. Use this category to check response quality before you deploy.
+//
 // SyntheticDataGeneration Generate synthetic training and testing datasets from
 // your context data and specifications.
 //

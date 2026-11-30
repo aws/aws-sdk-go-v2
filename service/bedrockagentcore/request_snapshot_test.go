@@ -207,6 +207,38 @@ func serdeDecodeJSON(b []byte) (any, bool) {
 	}
 	return v, true
 }
+func TestCheckRequestSnapshot_AuthorizePaymentIntent(t *testing.T) {
+	input := &AuthorizePaymentIntentInput{
+		UserId:                ptr.String("__UserId__"),
+		AgentName:             ptr.String("__AgentName__"),
+		PaymentManagerArn:     ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:       ptr.String("__PaymentIntentId__"),
+		PartnerCallbackResult: ptr.String("__PartnerCallbackResult__"),
+		ClientToken:           ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AuthorizePaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AuthorizePaymentIntent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_BatchCreateMemoryRecords(t *testing.T) {
 	input := &BatchCreateMemoryRecordsInput{
 		MemoryId: ptr.String("__MemoryId__"),
@@ -385,6 +417,72 @@ func TestCheckRequestSnapshot_BatchUpdateMemoryRecords(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CancelPaymentIntent(t *testing.T) {
+	input := &CancelPaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CancelPaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CancelPaymentIntent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CapturePaymentIntent(t *testing.T) {
+	input := &CapturePaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		CaptureAmount: &types.PaymentIntentAmount{
+			Value:    ptr.String("__Value__"),
+			Currency: types.PaymentIntentCurrency("USD"),
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CapturePaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CapturePaymentIntent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CompleteResourceTokenAuth(t *testing.T) {
 	input := &CompleteResourceTokenAuthInput{
 		UserIdentifier: &types.UserIdentifierMemberUserToken{
@@ -483,6 +581,38 @@ func TestCheckRequestSnapshot_CreateABTest(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateABTest"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateBuyerApprovalUrl(t *testing.T) {
+	input := &CreateBuyerApprovalUrlInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		ParentOrigin:      ptr.String("__ParentOrigin__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateBuyerApprovalUrl(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateBuyerApprovalUrl"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -598,6 +728,83 @@ func TestCheckRequestSnapshot_CreatePaymentInstrument(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreatePaymentInstrument"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreatePaymentIntent(t *testing.T) {
+	input := &CreatePaymentIntentInput{
+		UserId:             ptr.String("__UserId__"),
+		AgentName:          ptr.String("__AgentName__"),
+		PaymentManagerArn:  ptr.String("__PaymentManagerArn__"),
+		PaymentConnectorId: ptr.String("__PaymentConnectorId__"),
+		CheckoutDetails: &types.PaymentIntentCheckoutDetails{
+			LineItems: []types.PaymentLineItem{
+				{
+					Sku:      ptr.String("__Sku__"),
+					Quantity: ptr.Int32(1),
+					Amount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+				{
+					Sku:      ptr.String("__Sku__"),
+					Quantity: ptr.Int32(1),
+					Amount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+			},
+			TotalAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			AmountBreakdown: &types.PaymentIntentAmountBreakdown{
+				Shipping: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				Tax: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				Discount: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+			},
+			AmountMode:  types.AmountMode("EXACT"),
+			ReturnUrl:   ptr.String("__ReturnUrl__"),
+			ReferenceId: ptr.String("__ReferenceId__"),
+			Merchant: &types.Merchant{
+				Name:    ptr.String("__Name__"),
+				Website: ptr.String("__Website__"),
+			},
+		},
+		CaptureStrategy: types.CaptureStrategy("INSTANT"),
+		ClientToken:     ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreatePaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreatePaymentIntent"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1305,6 +1512,36 @@ func TestCheckRequestSnapshot_GetPaymentInstrumentBalance(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetPaymentIntent(t *testing.T) {
+	input := &GetPaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPaymentIntent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetPaymentSession(t *testing.T) {
 	input := &GetPaymentSessionInput{
 		UserId:            ptr.String("__UserId__"),
@@ -1617,6 +1854,37 @@ func TestCheckRequestSnapshot_IngestData(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "IngestData"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_InitiatePaymentIntent(t *testing.T) {
+	input := &InitiatePaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.InitiatePaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "InitiatePaymentIntent"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3293,6 +3561,38 @@ func TestCheckRequestSnapshot_UpdateBrowserStream(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+func TestUpdateRequestSnapshot_AuthorizePaymentIntent(t *testing.T) {
+	input := &AuthorizePaymentIntentInput{
+		UserId:                ptr.String("__UserId__"),
+		AgentName:             ptr.String("__AgentName__"),
+		PaymentManagerArn:     ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:       ptr.String("__PaymentIntentId__"),
+		PartnerCallbackResult: ptr.String("__PartnerCallbackResult__"),
+		ClientToken:           ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.AuthorizePaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "AuthorizePaymentIntent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_BatchCreateMemoryRecords(t *testing.T) {
 	input := &BatchCreateMemoryRecordsInput{
 		MemoryId: ptr.String("__MemoryId__"),
@@ -3471,6 +3771,72 @@ func TestUpdateRequestSnapshot_BatchUpdateMemoryRecords(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CancelPaymentIntent(t *testing.T) {
+	input := &CancelPaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CancelPaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CancelPaymentIntent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CapturePaymentIntent(t *testing.T) {
+	input := &CapturePaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		CaptureAmount: &types.PaymentIntentAmount{
+			Value:    ptr.String("__Value__"),
+			Currency: types.PaymentIntentCurrency("USD"),
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CapturePaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CapturePaymentIntent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CompleteResourceTokenAuth(t *testing.T) {
 	input := &CompleteResourceTokenAuthInput{
 		UserIdentifier: &types.UserIdentifierMemberUserToken{
@@ -3569,6 +3935,38 @@ func TestUpdateRequestSnapshot_CreateABTest(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateABTest"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateBuyerApprovalUrl(t *testing.T) {
+	input := &CreateBuyerApprovalUrlInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		ParentOrigin:      ptr.String("__ParentOrigin__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateBuyerApprovalUrl(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateBuyerApprovalUrl"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3684,6 +4082,83 @@ func TestUpdateRequestSnapshot_CreatePaymentInstrument(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreatePaymentInstrument"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreatePaymentIntent(t *testing.T) {
+	input := &CreatePaymentIntentInput{
+		UserId:             ptr.String("__UserId__"),
+		AgentName:          ptr.String("__AgentName__"),
+		PaymentManagerArn:  ptr.String("__PaymentManagerArn__"),
+		PaymentConnectorId: ptr.String("__PaymentConnectorId__"),
+		CheckoutDetails: &types.PaymentIntentCheckoutDetails{
+			LineItems: []types.PaymentLineItem{
+				{
+					Sku:      ptr.String("__Sku__"),
+					Quantity: ptr.Int32(1),
+					Amount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+				{
+					Sku:      ptr.String("__Sku__"),
+					Quantity: ptr.Int32(1),
+					Amount: &types.PaymentIntentAmount{
+						Value:    ptr.String("__Value__"),
+						Currency: types.PaymentIntentCurrency("USD"),
+					},
+				},
+			},
+			TotalAmount: &types.PaymentIntentAmount{
+				Value:    ptr.String("__Value__"),
+				Currency: types.PaymentIntentCurrency("USD"),
+			},
+			AmountBreakdown: &types.PaymentIntentAmountBreakdown{
+				Shipping: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				Tax: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+				Discount: &types.PaymentIntentAmount{
+					Value:    ptr.String("__Value__"),
+					Currency: types.PaymentIntentCurrency("USD"),
+				},
+			},
+			AmountMode:  types.AmountMode("EXACT"),
+			ReturnUrl:   ptr.String("__ReturnUrl__"),
+			ReferenceId: ptr.String("__ReferenceId__"),
+			Merchant: &types.Merchant{
+				Name:    ptr.String("__Name__"),
+				Website: ptr.String("__Website__"),
+			},
+		},
+		CaptureStrategy: types.CaptureStrategy("INSTANT"),
+		ClientToken:     ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreatePaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreatePaymentIntent"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4391,6 +4866,36 @@ func TestUpdateRequestSnapshot_GetPaymentInstrumentBalance(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetPaymentIntent(t *testing.T) {
+	input := &GetPaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPaymentIntent"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetPaymentSession(t *testing.T) {
 	input := &GetPaymentSessionInput{
 		UserId:            ptr.String("__UserId__"),
@@ -4703,6 +5208,37 @@ func TestUpdateRequestSnapshot_IngestData(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "IngestData"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_InitiatePaymentIntent(t *testing.T) {
+	input := &InitiatePaymentIntentInput{
+		UserId:            ptr.String("__UserId__"),
+		AgentName:         ptr.String("__AgentName__"),
+		PaymentManagerArn: ptr.String("__PaymentManagerArn__"),
+		PaymentIntentId:   ptr.String("__PaymentIntentId__"),
+		ClientToken:       ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.InitiatePaymentIntent(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "InitiatePaymentIntent"); err != nil {
 		t.Fatal(err)
 	}
 }

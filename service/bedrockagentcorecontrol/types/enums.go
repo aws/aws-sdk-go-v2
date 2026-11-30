@@ -121,6 +121,25 @@ func (AgentManagedRuntimeType) Values() []AgentManagedRuntimeType {
 	}
 }
 
+type AgentRuntimeArchitecture string
+
+// Enum values for AgentRuntimeArchitecture
+const (
+	AgentRuntimeArchitectureArm64 AgentRuntimeArchitecture = "ARM64"
+	AgentRuntimeArchitectureX8664 AgentRuntimeArchitecture = "X86_64"
+)
+
+// Values returns all known values for AgentRuntimeArchitecture. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgentRuntimeArchitecture) Values() []AgentRuntimeArchitecture {
+	return []AgentRuntimeArchitecture{
+		"ARM64",
+		"X86_64",
+	}
+}
+
 type AgentRuntimeEndpointStatus string
 
 // Enum values for AgentRuntimeEndpointStatus
@@ -176,6 +195,48 @@ func (AgentRuntimeStatus) Values() []AgentRuntimeStatus {
 		"READY",
 		"DELETING",
 		"DELETE_FAILED",
+	}
+}
+
+type AmazonPayEnvironmentType string
+
+// Enum values for AmazonPayEnvironmentType
+const (
+	// Production (pay-api.amazon.com).
+	AmazonPayEnvironmentTypeLive AmazonPayEnvironmentType = "LIVE"
+	// Test (pay-api.amazon.com/sandbox).
+	AmazonPayEnvironmentTypeSandbox AmazonPayEnvironmentType = "SANDBOX"
+)
+
+// Values returns all known values for AmazonPayEnvironmentType. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AmazonPayEnvironmentType) Values() []AmazonPayEnvironmentType {
+	return []AmazonPayEnvironmentType{
+		"LIVE",
+		"SANDBOX",
+	}
+}
+
+type AmazonPayRegionType string
+
+// Enum values for AmazonPayRegionType
+const (
+	// North America (pay-api.amazon.com).
+	AmazonPayRegionTypeNa AmazonPayRegionType = "NA"
+	// Europe (pay-api.amazon.eu).
+	AmazonPayRegionTypeEu AmazonPayRegionType = "EU"
+)
+
+// Values returns all known values for AmazonPayRegionType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AmazonPayRegionType) Values() []AmazonPayRegionType {
+	return []AmazonPayRegionType{
+		"NA",
+		"EU",
 	}
 }
 
@@ -1984,6 +2045,9 @@ type PaymentConnectorType string
 const (
 	PaymentConnectorTypeCoinbaseCdp PaymentConnectorType = "CoinbaseCDP"
 	PaymentConnectorTypeStripePrivy PaymentConnectorType = "StripePrivy"
+	PaymentConnectorTypeStripe      PaymentConnectorType = "Stripe"
+	PaymentConnectorTypePaypal      PaymentConnectorType = "PayPal"
+	PaymentConnectorTypeAmazonPay   PaymentConnectorType = "AmazonPay"
 	PaymentConnectorTypeAwsBilling  PaymentConnectorType = "AwsBilling"
 )
 
@@ -1995,6 +2059,9 @@ func (PaymentConnectorType) Values() []PaymentConnectorType {
 	return []PaymentConnectorType{
 		"CoinbaseCDP",
 		"StripePrivy",
+		"Stripe",
+		"PayPal",
+		"AmazonPay",
 		"AwsBilling",
 	}
 }
@@ -2007,6 +2074,23 @@ const (
 	PaymentCredentialProviderVendorTypeCoinbaseCDP PaymentCredentialProviderVendorType = "CoinbaseCDP"
 	// Stripe and Privy.
 	PaymentCredentialProviderVendorTypeStripePrivy PaymentCredentialProviderVendorType = "StripePrivy"
+	// Stripe - the merchant's own Stripe account, called with a restricted key the
+	// merchant creates in the Stripe Dashboard.
+	// https://docs.stripe.com/keys/restricted-api-keys
+	PaymentCredentialProviderVendorTypeStripe PaymentCredentialProviderVendorType = "Stripe"
+	// PayPal - the merchant's own PayPal REST app, called with a
+	// clientId/clientSecret the merchant creates in the PayPal Developer Dashboard.
+	// AgentCore mints a short-lived OAuth2 access token from these credentials when
+	// you request a token. https://developer.paypal.com/api/rest/
+	PaymentCredentialProviderVendorTypePayPal PaymentCredentialProviderVendorType = "PayPal"
+	// Amazon Pay - AgentCore is a hosted Solution Provider (SP). The merchant grants
+	// SP access in Seller Central and shares merchantId, storeId, and its MWSAuthToken
+	// (or the delegated token from the V2 authorization-token exchange). AgentCore
+	// exchanges an MWSAuthToken, signs each API call with its own SP key
+	// (AMZN-PAY-RSASSA-PSS-V2), and sends the delegated token in the
+	// X-Amz-Pay-AuthToken header.
+	// https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+	PaymentCredentialProviderVendorTypeAmazonPay PaymentCredentialProviderVendorType = "AmazonPay"
 )
 
 // Values returns all known values for PaymentCredentialProviderVendorType. Note
@@ -2018,6 +2102,9 @@ func (PaymentCredentialProviderVendorType) Values() []PaymentCredentialProviderV
 	return []PaymentCredentialProviderVendorType{
 		"CoinbaseCDP",
 		"StripePrivy",
+		"Stripe",
+		"PayPal",
+		"AmazonPay",
 	}
 }
 
@@ -2066,6 +2153,25 @@ func (PaymentsAuthorizerType) Values() []PaymentsAuthorizerType {
 	return []PaymentsAuthorizerType{
 		"CUSTOM_JWT",
 		"AWS_IAM",
+	}
+}
+
+type PayPalEnvironmentType string
+
+// Enum values for PayPalEnvironmentType
+const (
+	PayPalEnvironmentTypeLive    PayPalEnvironmentType = "LIVE"
+	PayPalEnvironmentTypeSandbox PayPalEnvironmentType = "SANDBOX"
+)
+
+// Values returns all known values for PayPalEnvironmentType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PayPalEnvironmentType) Values() []PayPalEnvironmentType {
+	return []PayPalEnvironmentType{
+		"LIVE",
+		"SANDBOX",
 	}
 }
 

@@ -133,6 +133,82 @@ func TestCheckResponseSnapshot_AddAssociation(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_AddCandidate(t *testing.T) {
+	want := &AddCandidateOutput{
+		CandidateId: ptr.String("__CandidateId__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("AddCandidate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.AddCandidate(context.Background(), &AddCandidateInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		DisplayName:    ptr.String("__DisplayName__"),
+		Labels: map[string]string{
+			"key0": "__Value__",
+		},
+		CandidateConfig: &types.LeaderboardCandidateConfig{
+			CustomerModelConfig: &types.LeaderboardCustomerModelConfig{
+				ModelRef:          ptr.String("__ModelRef__"),
+				DatasetArn:        ptr.String("__DatasetArn__"),
+				EvalCriteriaArn:   ptr.String("__EvalCriteriaArn__"),
+				PromptTemplateArn: ptr.String("__PromptTemplateArn__"),
+				Dimensions: []types.LeaderboardCandidateDimension{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		EvaluationResults: []types.LeaderboardEvaluationResult{
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "AddCandidate.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_AddInferenceGateway(t *testing.T) {
 	want := &AddInferenceGatewayOutput{
 		Arn:  ptr.String("__Arn__"),
@@ -4363,6 +4439,12 @@ func TestCheckResponseSnapshot_CreateEndpointConfig(t *testing.T) {
 			EnableDetailedObservability:     ptr.Bool(true),
 			MetricPublishFrequencyInSeconds: types.MetricPublishFrequencyInSeconds(10),
 		},
+		TracingConfig: &types.TracingConfig{
+			EnableTracing:             ptr.Bool(true),
+			InitialSamplingPercentage: ptr.Int32(1),
+			LargePayloadDeliveryS3Uri: ptr.String("__LargePayloadDeliveryS3Uri__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+		},
 		CrossRegionTrafficConfig: &types.CrossRegionTrafficConfig{
 			MaxInvocationsPerSecondPerInstance: ptr.Int32(1),
 			MaxCrossRegionPercentPerEndpoint:   ptr.Int32(1),
@@ -6502,6 +6584,58 @@ func TestCheckResponseSnapshot_CreateLabelingJob(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateLeaderboard(t *testing.T) {
+	want := &CreateLeaderboardOutput{
+		Arn: ptr.String("__Arn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateLeaderboard.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateLeaderboard(context.Background(), &CreateLeaderboardInput{
+		Name:        ptr.String("__Name__"),
+		Type:        types.LeaderboardType("CUSTOMER_MODEL"),
+		Description: ptr.String("__Description__"),
+		RequiredMetrics: []types.LeaderboardRequiredMetric{
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				MetricNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				MetricNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateLeaderboard.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateMlflowApp(t *testing.T) {
 	want := &CreateMlflowAppOutput{
 		Arn: ptr.String("__Arn__"),
@@ -6515,10 +6649,14 @@ func TestCheckResponseSnapshot_CreateMlflowApp(t *testing.T) {
 	}
 	svc := serdeRespClient(status, header, body)
 	got, err := svc.CreateMlflowApp(context.Background(), &CreateMlflowAppInput{
-		Name:                         ptr.String("__Name__"),
-		ArtifactStoreUri:             ptr.String("__ArtifactStoreUri__"),
-		RoleArn:                      ptr.String("__RoleArn__"),
-		KmsKeyId:                     ptr.String("__KmsKeyId__"),
+		Name:             ptr.String("__Name__"),
+		ArtifactStoreUri: ptr.String("__ArtifactStoreUri__"),
+		RoleArn:          ptr.String("__RoleArn__"),
+		KmsKeyId:         ptr.String("__KmsKeyId__"),
+		AccessControlConfiguration: &types.AccessControlConfiguration{
+			Status:            types.AccessControlStatus("ENABLED"),
+			AdminPrincipalArn: ptr.String("__AdminPrincipalArn__"),
+		},
 		ModelRegistrationMode:        types.ModelRegistrationMode("AutoModelRegistrationEnabled"),
 		WeeklyMaintenanceWindowStart: ptr.String("__WeeklyMaintenanceWindowStart__"),
 		AccountDefaultStatus:         types.AccountDefaultStatus("ENABLED"),
@@ -7210,6 +7348,60 @@ func TestCheckResponseSnapshot_CreateModelExplainabilityJobDefinition(t *testing
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateModelExplainabilityJobDefinition.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateModelMonitorConfig(t *testing.T) {
+	want := &CreateModelMonitorConfigOutput{
+		ModelMonitorConfigArn: ptr.String("__ModelMonitorConfigArn__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateModelMonitorConfig.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateModelMonitorConfig(context.Background(), &CreateModelMonitorConfigInput{
+		ModelMonitorConfigName: ptr.String("__ModelMonitorConfigName__"),
+		MonitoringSource: &types.MonitoringSourceMemberSageMakerEndpoint{
+			Value: types.SageMakerEndpointSource{
+				EndpointName: ptr.String("__EndpointName__"),
+				VariantName:  ptr.String("__VariantName__"),
+			},
+		},
+		EvaluationConfig: &types.EvaluationConfigMemberEvalCriteria{
+			Value: types.EvalCriteriaConfig{
+				EvalCriteriaArn:     ptr.String("__EvalCriteriaArn__"),
+				EvalCriteriaVersion: ptr.String("__EvalCriteriaVersion__"),
+				Sampling: &types.ModelMonitorSampling{
+					SamplingPercentage: ptr.Float64(1.0),
+					MaxRecords:         ptr.Int32(1),
+				},
+			},
+		},
+		ScheduleConfig: &types.ModelMonitorScheduleConfig{
+			ScheduleExpression: ptr.String("__ScheduleExpression__"),
+		},
+		RoleArn: ptr.String("__RoleArn__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateModelMonitorConfig.response", err)
 	}
 }
 
@@ -9153,6 +9345,14 @@ func TestCheckResponseSnapshot_CreateProject(t *testing.T) {
 				},
 			},
 		},
+		ProjectConfig: &types.ProjectConfig{
+			RepositoryConfig: &types.RepositoryConfig{
+				CodeCommitConfig: &types.CodeCommitConfig{
+					RepositoryName: ptr.String("__RepositoryName__"),
+				},
+			},
+			LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -10657,6 +10857,28 @@ func TestCheckResponseSnapshot_DeleteAssociation(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteCandidate(t *testing.T) {
+	want := &DeleteCandidateOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteCandidate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteCandidate(context.Background(), &DeleteCandidateInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		CandidateId:    ptr.String("__CandidateId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteCandidate.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteCluster(t *testing.T) {
 	want := &DeleteClusterOutput{
 		ClusterArn: ptr.String("__ClusterArn__"),
@@ -11314,6 +11536,27 @@ func TestCheckResponseSnapshot_DeleteJob(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteLeaderboard(t *testing.T) {
+	want := &DeleteLeaderboardOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteLeaderboard.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteLeaderboard(context.Background(), &DeleteLeaderboardInput{
+		Arn: ptr.String("__Arn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteLeaderboard.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteMlflowApp(t *testing.T) {
 	want := &DeleteMlflowAppOutput{
 		Arn: ptr.String("__Arn__"),
@@ -11441,6 +11684,27 @@ func TestCheckResponseSnapshot_DeleteModelExplainabilityJobDefinition(t *testing
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteModelExplainabilityJobDefinition.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteModelMonitorConfig(t *testing.T) {
+	want := &DeleteModelMonitorConfigOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteModelMonitorConfig.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteModelMonitorConfig(context.Background(), &DeleteModelMonitorConfigInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteModelMonitorConfig.response", err)
 	}
 }
 
@@ -16854,6 +17118,12 @@ func TestCheckResponseSnapshot_DescribeEndpoint(t *testing.T) {
 			EnableDetailedObservability:     ptr.Bool(true),
 			MetricPublishFrequencyInSeconds: types.MetricPublishFrequencyInSeconds(10),
 		},
+		TracingConfig: &types.TracingConfig{
+			EnableTracing:             ptr.Bool(true),
+			InitialSamplingPercentage: ptr.Int32(1),
+			LargePayloadDeliveryS3Uri: ptr.String("__LargePayloadDeliveryS3Uri__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
+		},
 		CrossRegionTrafficConfig: &types.CrossRegionTrafficConfig{
 			MaxInvocationsPerSecondPerInstance: ptr.Int32(1),
 			MaxCrossRegionPercentPerEndpoint:   ptr.Int32(1),
@@ -17267,6 +17537,12 @@ func TestCheckResponseSnapshot_DescribeEndpointConfig(t *testing.T) {
 			EnableEnhancedMetrics:           ptr.Bool(true),
 			EnableDetailedObservability:     ptr.Bool(true),
 			MetricPublishFrequencyInSeconds: types.MetricPublishFrequencyInSeconds(10),
+		},
+		TracingConfig: &types.TracingConfig{
+			EnableTracing:             ptr.Bool(true),
+			InitialSamplingPercentage: ptr.Int32(1),
+			LargePayloadDeliveryS3Uri: ptr.String("__LargePayloadDeliveryS3Uri__"),
+			KmsKeyId:                  ptr.String("__KmsKeyId__"),
 		},
 		CrossRegionTrafficConfig: &types.CrossRegionTrafficConfig{
 			MaxInvocationsPerSecondPerInstance: ptr.Int32(1),
@@ -19745,12 +20021,16 @@ func TestCheckResponseSnapshot_DescribeLineageGroup(t *testing.T) {
 
 func TestCheckResponseSnapshot_DescribeMlflowApp(t *testing.T) {
 	want := &DescribeMlflowAppOutput{
-		Arn:                   ptr.String("__Arn__"),
-		Name:                  ptr.String("__Name__"),
-		ArtifactStoreUri:      ptr.String("__ArtifactStoreUri__"),
-		MlflowVersion:         ptr.String("__MlflowVersion__"),
-		RoleArn:               ptr.String("__RoleArn__"),
-		KmsKeyId:              ptr.String("__KmsKeyId__"),
+		Arn:              ptr.String("__Arn__"),
+		Name:             ptr.String("__Name__"),
+		ArtifactStoreUri: ptr.String("__ArtifactStoreUri__"),
+		MlflowVersion:    ptr.String("__MlflowVersion__"),
+		RoleArn:          ptr.String("__RoleArn__"),
+		KmsKeyId:         ptr.String("__KmsKeyId__"),
+		AccessControlConfiguration: &types.AccessControlConfiguration{
+			Status:            types.AccessControlStatus("ENABLED"),
+			AdminPrincipalArn: ptr.String("__AdminPrincipalArn__"),
+		},
 		Status:                types.MlflowAppStatus("Creating"),
 		ModelRegistrationMode: types.ModelRegistrationMode("AutoModelRegistrationEnabled"),
 		AccountDefaultStatus:  types.AccountDefaultStatus("ENABLED"),
@@ -22498,6 +22778,17 @@ func TestCheckResponseSnapshot_DescribeProject(t *testing.T) {
 				SourceIdentity: ptr.String("__SourceIdentity__"),
 			},
 		},
+		ProjectType: types.ProjectType("CLASSIC"),
+		ProjectConfigDetails: &types.ProjectConfigDetails{
+			RepositoryConfig: &types.RepositoryConfig{
+				CodeCommitConfig: &types.CodeCommitConfig{
+					RepositoryName: ptr.String("__RepositoryName__"),
+				},
+			},
+			RepositoryUrl:  ptr.String("__RepositoryUrl__"),
+			LeaderboardArn: ptr.String("__LeaderboardArn__"),
+			StatusMessage:  ptr.String("__StatusMessage__"),
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribeProject.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -24287,6 +24578,85 @@ func TestCheckResponseSnapshot_ExtendTrainingPlan(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetCandidate(t *testing.T) {
+	want := &GetCandidateOutput{
+		CandidateId:    ptr.String("__CandidateId__"),
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		DisplayName:    ptr.String("__DisplayName__"),
+		Labels: map[string]string{
+			"key0": "__Value__",
+		},
+		CandidateConfig: &types.LeaderboardCandidateConfig{
+			CustomerModelConfig: &types.LeaderboardCustomerModelConfig{
+				ModelRef:          ptr.String("__ModelRef__"),
+				DatasetArn:        ptr.String("__DatasetArn__"),
+				EvalCriteriaArn:   ptr.String("__EvalCriteriaArn__"),
+				PromptTemplateArn: ptr.String("__PromptTemplateArn__"),
+				Dimensions: []types.LeaderboardCandidateDimension{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		EvaluationResults: []types.LeaderboardEvaluationResult{
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetCandidate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetCandidate(context.Background(), &GetCandidateInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		CandidateId:    ptr.String("__CandidateId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetCandidate.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetCapacityReservationUsage(t *testing.T) {
 	want := &GetCapacityReservationUsageOutput{
 		SMCapacityReservationId: ptr.String("__SMCapacityReservationId__"),
@@ -24435,6 +24805,59 @@ func TestCheckResponseSnapshot_GetEndpointPolicy(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetLeaderboard(t *testing.T) {
+	want := &GetLeaderboardOutput{
+		Arn:         ptr.String("__Arn__"),
+		Name:        ptr.String("__Name__"),
+		Type:        types.LeaderboardType("CUSTOMER_MODEL"),
+		Description: ptr.String("__Description__"),
+		RequiredMetrics: []types.LeaderboardRequiredMetric{
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				MetricNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				MetricNames: []string{
+					"__Member__",
+					"__Member__",
+				},
+			},
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		CreationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetLeaderboard.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetLeaderboard(context.Background(), &GetLeaderboardInput{
+		Arn: ptr.String("__Arn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetLeaderboard.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetLineageGroupPolicy(t *testing.T) {
 	want := &GetLineageGroupPolicyOutput{
 		LineageGroupArn: ptr.String("__LineageGroupArn__"),
@@ -24456,6 +24879,110 @@ func TestCheckResponseSnapshot_GetLineageGroupPolicy(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetLineageGroupPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetModelMonitorConfig(t *testing.T) {
+	want := &GetModelMonitorConfigOutput{
+		ModelMonitorConfigArn:  ptr.String("__ModelMonitorConfigArn__"),
+		ModelMonitorConfigName: ptr.String("__ModelMonitorConfigName__"),
+		MonitoringSource: &types.MonitoringSourceMemberSageMakerEndpoint{
+			Value: types.SageMakerEndpointSource{
+				EndpointName: ptr.String("__EndpointName__"),
+				VariantName:  ptr.String("__VariantName__"),
+			},
+		},
+		EvaluationConfig: &types.EvaluationConfigMemberEvalCriteria{
+			Value: types.EvalCriteriaConfig{
+				EvalCriteriaArn:     ptr.String("__EvalCriteriaArn__"),
+				EvalCriteriaVersion: ptr.String("__EvalCriteriaVersion__"),
+				Sampling: &types.ModelMonitorSampling{
+					SamplingPercentage: ptr.Float64(1.0),
+					MaxRecords:         ptr.Int32(1),
+				},
+			},
+		},
+		ScheduleConfig: &types.ModelMonitorScheduleConfig{
+			ScheduleExpression: ptr.String("__ScheduleExpression__"),
+		},
+		Status:       types.ModelMonitorConfigStatus("Creating"),
+		StatusReason: ptr.String("__StatusReason__"),
+		Version:      ptr.Int64(1),
+		RoleArn:      ptr.String("__RoleArn__"),
+		CreatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetModelMonitorConfig.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetModelMonitorConfig(context.Background(), &GetModelMonitorConfigInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetModelMonitorConfig.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetModelMonitorExecution(t *testing.T) {
+	want := &GetModelMonitorExecutionOutput{
+		ModelMonitorConfigArn:      ptr.String("__ModelMonitorConfigArn__"),
+		ModelMonitorConfigName:     ptr.String("__ModelMonitorConfigName__"),
+		ConfigVersion:              ptr.Int64(1),
+		ScheduledAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		StartedAt:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		EndedAt:                    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Status:                     types.ModelMonitorExecutionStatus("Pending"),
+		FailureReason:              ptr.String("__FailureReason__"),
+		ReasonCode:                 types.ModelMonitorExecutionReasonCode("NoTraffic"),
+		TracesRead:                 ptr.Int64(1),
+		TracesSampled:              ptr.Int64(1),
+		ScorerCount:                ptr.Int32(1),
+		ScorerInvocationsRun:       ptr.Int64(1),
+		ScorerInvocationsSucceeded: ptr.Int64(1),
+		ScorerInvocationsFailed:    ptr.Int64(1),
+		PerScorer: []types.ModelMonitorScorerStat{
+			{
+				EvaluatorArn:               ptr.String("__EvaluatorArn__"),
+				ScorerInvocationsRun:       ptr.Int64(1),
+				ScorerInvocationsSucceeded: ptr.Int64(1),
+				ScorerInvocationsFailed:    ptr.Int64(1),
+				FailureKind:                ptr.String("__FailureKind__"),
+			},
+			{
+				EvaluatorArn:               ptr.String("__EvaluatorArn__"),
+				ScorerInvocationsRun:       ptr.Int64(1),
+				ScorerInvocationsSucceeded: ptr.Int64(1),
+				ScorerInvocationsFailed:    ptr.Int64(1),
+				FailureKind:                ptr.String("__FailureKind__"),
+			},
+		},
+		EvalCriteriaVersion: ptr.String("__EvalCriteriaVersion__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetModelMonitorExecution.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetModelMonitorExecution(context.Background(), &GetModelMonitorExecutionInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+		ScheduledAt:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetModelMonitorExecution.response", err)
 	}
 }
 
@@ -25361,6 +25888,129 @@ func TestCheckResponseSnapshot_ListAutoMLJobs(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListAutoMLJobs.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListCandidates(t *testing.T) {
+	want := &ListCandidatesOutput{
+		Items: []types.LeaderboardCandidateSummary{
+			{
+				CandidateId: ptr.String("__CandidateId__"),
+				DisplayName: ptr.String("__DisplayName__"),
+				Labels: map[string]string{
+					"key0": "__Value__",
+				},
+				CandidateConfig: &types.LeaderboardCandidateConfig{
+					CustomerModelConfig: &types.LeaderboardCustomerModelConfig{
+						ModelRef:          ptr.String("__ModelRef__"),
+						DatasetArn:        ptr.String("__DatasetArn__"),
+						EvalCriteriaArn:   ptr.String("__EvalCriteriaArn__"),
+						PromptTemplateArn: ptr.String("__PromptTemplateArn__"),
+						Dimensions: []types.LeaderboardCandidateDimension{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+				EvaluationResults: []types.LeaderboardCandidateEvaluationResult{
+					{
+						CriterionName: ptr.String("__CriterionName__"),
+						Metrics: map[string]float64{
+							"key0": 1.0,
+						},
+						SourceId:   ptr.String("__SourceId__"),
+						RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+					{
+						CriterionName: ptr.String("__CriterionName__"),
+						Metrics: map[string]float64{
+							"key0": 1.0,
+						},
+						SourceId:   ptr.String("__SourceId__"),
+						RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+				},
+			},
+			{
+				CandidateId: ptr.String("__CandidateId__"),
+				DisplayName: ptr.String("__DisplayName__"),
+				Labels: map[string]string{
+					"key0": "__Value__",
+				},
+				CandidateConfig: &types.LeaderboardCandidateConfig{
+					CustomerModelConfig: &types.LeaderboardCustomerModelConfig{
+						ModelRef:          ptr.String("__ModelRef__"),
+						DatasetArn:        ptr.String("__DatasetArn__"),
+						EvalCriteriaArn:   ptr.String("__EvalCriteriaArn__"),
+						PromptTemplateArn: ptr.String("__PromptTemplateArn__"),
+						Dimensions: []types.LeaderboardCandidateDimension{
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+							{
+								Key:   ptr.String("__Key__"),
+								Value: ptr.String("__Value__"),
+							},
+						},
+					},
+				},
+				EvaluationResults: []types.LeaderboardCandidateEvaluationResult{
+					{
+						CriterionName: ptr.String("__CriterionName__"),
+						Metrics: map[string]float64{
+							"key0": 1.0,
+						},
+						SourceId:   ptr.String("__SourceId__"),
+						RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+					{
+						CriterionName: ptr.String("__CriterionName__"),
+						Metrics: map[string]float64{
+							"key0": 1.0,
+						},
+						SourceId:   ptr.String("__SourceId__"),
+						RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListCandidates.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListCandidates(context.Background(), &ListCandidatesInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		Filters: &types.LeaderboardCandidateFilters{
+			DatasetArn:      ptr.String("__DatasetArn__"),
+			EvalCriteriaArn: ptr.String("__EvalCriteriaArn__"),
+		},
+		SortBy: types.LeaderboardSortBy("CREATION_TIME"),
+		SortMetric: &types.LeaderboardSortMetric{
+			CriterionName: ptr.String("__CriterionName__"),
+			MetricName:    ptr.String("__MetricName__"),
+		},
+		SortOrder:  types.LeaderboardSortOrder("ASCENDING"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListCandidates.response", err)
 	}
 }
 
@@ -28017,6 +28667,44 @@ func TestCheckResponseSnapshot_ListLabelingJobsForWorkteam(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListLeaderboards(t *testing.T) {
+	want := &ListLeaderboardsOutput{
+		Items: []types.LeaderboardSummary{
+			{
+				Arn:              ptr.String("__Arn__"),
+				Name:             ptr.String("__Name__"),
+				CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Arn:              ptr.String("__Arn__"),
+				Name:             ptr.String("__Name__"),
+				CreationTime:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListLeaderboards.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListLeaderboards(context.Background(), &ListLeaderboardsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListLeaderboards.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListLineageGroups(t *testing.T) {
 	want := &ListLineageGroupsOutput{
 		LineageGroupSummaries: []types.LineageGroupSummary{
@@ -28444,6 +29132,100 @@ func TestCheckResponseSnapshot_ListModelMetadata(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListModelMetadata.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListModelMonitorConfigs(t *testing.T) {
+	want := &ListModelMonitorConfigsOutput{
+		ModelMonitorConfigSummaries: []types.ModelMonitorConfigSummary{
+			{
+				ModelMonitorConfigArn:  ptr.String("__ModelMonitorConfigArn__"),
+				ModelMonitorConfigName: ptr.String("__ModelMonitorConfigName__"),
+				Status:                 types.ModelMonitorConfigStatus("Creating"),
+				Target: &types.ModelMonitorTarget{
+					TargetType: types.ModelMonitorTargetType("SageMakerEndpoint"),
+					TargetName: ptr.String("__TargetName__"),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				ModelMonitorConfigArn:  ptr.String("__ModelMonitorConfigArn__"),
+				ModelMonitorConfigName: ptr.String("__ModelMonitorConfigName__"),
+				Status:                 types.ModelMonitorConfigStatus("Creating"),
+				Target: &types.ModelMonitorTarget{
+					TargetType: types.ModelMonitorTargetType("SageMakerEndpoint"),
+					TargetName: ptr.String("__TargetName__"),
+				},
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListModelMonitorConfigs.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListModelMonitorConfigs(context.Background(), &ListModelMonitorConfigsInput{
+		TargetType: types.ModelMonitorTargetType("SageMakerEndpoint"),
+		TargetName: ptr.String("__TargetName__"),
+		NextToken:  ptr.String("__NextToken__"),
+		MaxResults: ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListModelMonitorConfigs.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListModelMonitorExecutions(t *testing.T) {
+	want := &ListModelMonitorExecutionsOutput{
+		ModelMonitorExecutionSummaries: []types.ModelMonitorExecutionSummary{
+			{
+				ScheduledAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Status:        types.ModelMonitorExecutionStatus("Pending"),
+				StartedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TracesSampled: ptr.Int64(1),
+				ReasonCode:    types.ModelMonitorExecutionReasonCode("NoTraffic"),
+			},
+			{
+				ScheduledAt:   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				Status:        types.ModelMonitorExecutionStatus("Pending"),
+				StartedAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				TracesSampled: ptr.Int64(1),
+				ReasonCode:    types.ModelMonitorExecutionReasonCode("NoTraffic"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListModelMonitorExecutions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListModelMonitorExecutions(context.Background(), &ListModelMonitorExecutionsInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+		StatusEquals:                types.ModelMonitorExecutionStatus("Pending"),
+		ScheduledAfter:              ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		ScheduledBefore:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		NextToken:                   ptr.String("__NextToken__"),
+		MaxResults:                  ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListModelMonitorExecutions.response", err)
 	}
 }
 
@@ -29770,6 +30552,7 @@ func TestCheckResponseSnapshot_ListProjects(t *testing.T) {
 				ProjectId:          ptr.String("__ProjectId__"),
 				CreationTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				ProjectStatus:      types.ProjectStatus("Pending"),
+				ProjectType:        types.ProjectType("CLASSIC"),
 			},
 			{
 				ProjectName:        ptr.String("__ProjectName__"),
@@ -29778,6 +30561,7 @@ func TestCheckResponseSnapshot_ListProjects(t *testing.T) {
 				ProjectId:          ptr.String("__ProjectId__"),
 				CreationTime:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				ProjectStatus:      types.ProjectStatus("Pending"),
+				ProjectType:        types.ProjectType("CLASSIC"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -29798,6 +30582,7 @@ func TestCheckResponseSnapshot_ListProjects(t *testing.T) {
 		NextToken:          ptr.String("__NextToken__"),
 		SortBy:             types.ProjectSortBy("Name"),
 		SortOrder:          types.ProjectSortOrder("Ascending"),
+		ProjectType:        types.ProjectType("CLASSIC"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -31111,11 +31896,17 @@ func TestCheckResponseSnapshot_QueryLineage(t *testing.T) {
 				Arn:         ptr.String("__Arn__"),
 				Type:        ptr.String("__Type__"),
 				LineageType: types.LineageType("TrialComponent"),
+				Source: &types.VertexSource{
+					SourceUri: ptr.String("__SourceUri__"),
+				},
 			},
 			{
 				Arn:         ptr.String("__Arn__"),
 				Type:        ptr.String("__Type__"),
 				LineageType: types.LineageType("TrialComponent"),
+				Source: &types.VertexSource{
+					SourceUri: ptr.String("__SourceUri__"),
+				},
 			},
 		},
 		Edges: []types.Edge{
@@ -31145,8 +31936,9 @@ func TestCheckResponseSnapshot_QueryLineage(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
-		Direction:    types.Direction("Both"),
-		IncludeEdges: ptr.Bool(true),
+		Direction:     types.Direction("Both"),
+		IncludeEdges:  ptr.Bool(true),
+		IncludeSource: ptr.Bool(true),
 		Filters: &types.QueryFilters{
 			Types: []string{
 				"__Member__",
@@ -34573,6 +35365,17 @@ func TestCheckResponseSnapshot_Search(t *testing.T) {
 							PrincipalId:    ptr.String("__PrincipalId__"),
 							SourceIdentity: ptr.String("__SourceIdentity__"),
 						},
+					},
+					ProjectType: types.ProjectType("CLASSIC"),
+					ProjectConfigDetails: &types.ProjectConfigDetails{
+						RepositoryConfig: &types.RepositoryConfig{
+							CodeCommitConfig: &types.CodeCommitConfig{
+								RepositoryName: ptr.String("__RepositoryName__"),
+							},
+						},
+						RepositoryUrl:  ptr.String("__RepositoryUrl__"),
+						LeaderboardArn: ptr.String("__LeaderboardArn__"),
+						StatusMessage:  ptr.String("__StatusMessage__"),
 					},
 				},
 				HyperParameterTuningJob: &types.HyperParameterTuningJobSearchEntity{
@@ -39851,6 +40654,17 @@ func TestCheckResponseSnapshot_Search(t *testing.T) {
 							PrincipalId:    ptr.String("__PrincipalId__"),
 							SourceIdentity: ptr.String("__SourceIdentity__"),
 						},
+					},
+					ProjectType: types.ProjectType("CLASSIC"),
+					ProjectConfigDetails: &types.ProjectConfigDetails{
+						RepositoryConfig: &types.RepositoryConfig{
+							CodeCommitConfig: &types.CodeCommitConfig{
+								RepositoryName: ptr.String("__RepositoryName__"),
+							},
+						},
+						RepositoryUrl:  ptr.String("__RepositoryUrl__"),
+						LeaderboardArn: ptr.String("__LeaderboardArn__"),
+						StatusMessage:  ptr.String("__StatusMessage__"),
 					},
 				},
 				HyperParameterTuningJob: &types.HyperParameterTuningJobSearchEntity{
@@ -45145,6 +45959,10 @@ func TestCheckResponseSnapshot_UpdateMlflowApp(t *testing.T) {
 			"__Member__",
 		},
 		AccountDefaultStatus: types.AccountDefaultStatus("ENABLED"),
+		AccessControlConfiguration: &types.AccessControlConfiguration{
+			Status:            types.AccessControlStatus("ENABLED"),
+			AdminPrincipalArn: ptr.String("__AdminPrincipalArn__"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -45205,6 +46023,47 @@ func TestCheckResponseSnapshot_UpdateModelCard(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateModelCard.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateModelMonitorConfig(t *testing.T) {
+	want := &UpdateModelMonitorConfigOutput{
+		ModelMonitorConfigArn: ptr.String("__ModelMonitorConfigArn__"),
+		Version:               ptr.Int64(1),
+		Status:                types.ModelMonitorConfigStatus("Creating"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateModelMonitorConfig.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateModelMonitorConfig(context.Background(), &UpdateModelMonitorConfigInput{
+		ModelMonitorConfigNameOrArn: ptr.String("__ModelMonitorConfigNameOrArn__"),
+		EvaluationConfig: &types.EvaluationConfigMemberEvalCriteria{
+			Value: types.EvalCriteriaConfig{
+				EvalCriteriaArn:     ptr.String("__EvalCriteriaArn__"),
+				EvalCriteriaVersion: ptr.String("__EvalCriteriaVersion__"),
+				Sampling: &types.ModelMonitorSampling{
+					SamplingPercentage: ptr.Float64(1.0),
+					MaxRecords:         ptr.Int32(1),
+				},
+			},
+		},
+		ScheduleConfig: &types.ModelMonitorScheduleConfig{
+			ScheduleExpression: ptr.String("__ScheduleExpression__"),
+		},
+		RoleArn:     ptr.String("__RoleArn__"),
+		Enabled:     ptr.Bool(true),
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateModelMonitorConfig.response", err)
 	}
 }
 
@@ -47159,11 +48018,61 @@ func TestCheckResponseSnapshot_Error_ConflictException(t *testing.T) {
 		t.Fatal(err)
 	}
 	svc := serdeRespClient(status, header, body)
-	_, opErr := svc.AddInferenceGateway(context.Background(), &AddInferenceGatewayInput{
-		Identifier: ptr.String("__Identifier__"),
-		ClusterArn: ptr.String("__ClusterArn__"),
-		Namespace:  ptr.String("__Namespace__"),
-		Name:       ptr.String("__Name__"),
+	_, opErr := svc.AddCandidate(context.Background(), &AddCandidateInput{
+		LeaderboardArn: ptr.String("__LeaderboardArn__"),
+		DisplayName:    ptr.String("__DisplayName__"),
+		Labels: map[string]string{
+			"key0": "__Value__",
+		},
+		CandidateConfig: &types.LeaderboardCandidateConfig{
+			CustomerModelConfig: &types.LeaderboardCustomerModelConfig{
+				ModelRef:          ptr.String("__ModelRef__"),
+				DatasetArn:        ptr.String("__DatasetArn__"),
+				EvalCriteriaArn:   ptr.String("__EvalCriteriaArn__"),
+				PromptTemplateArn: ptr.String("__PromptTemplateArn__"),
+				Dimensions: []types.LeaderboardCandidateDimension{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+			},
+		},
+		EvaluationResults: []types.LeaderboardEvaluationResult{
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				CriterionName: ptr.String("__CriterionName__"),
+				Metrics: map[string]float64{
+					"key0": 1.0,
+				},
+				Producer:  types.LeaderboardCandidateProducer("MLFLOW"),
+				SourceId:  ptr.String("__SourceId__"),
+				SourceUrl: ptr.String("__SourceUrl__"),
+				References: map[string]string{
+					"key0": "__Value__",
+				},
+				RecordedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				IngestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		ClientToken: ptr.String("__ClientToken__"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")

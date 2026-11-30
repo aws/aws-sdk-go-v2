@@ -2870,6 +2870,7 @@ func TestUpdateResponseSnapshot_ListHookResults(t *testing.T) {
 				TargetId:                   ptr.String("__TargetId__"),
 				TypeArn:                    ptr.String("__TypeArn__"),
 				HookExecutionTarget:        ptr.String("__HookExecutionTarget__"),
+				HookCategory:               types.HookCategory("MANAGED"),
 			},
 			{
 				HookResultId:               ptr.String("__HookResultId__"),
@@ -2885,6 +2886,7 @@ func TestUpdateResponseSnapshot_ListHookResults(t *testing.T) {
 				TargetId:                   ptr.String("__TargetId__"),
 				TypeArn:                    ptr.String("__TypeArn__"),
 				HookExecutionTarget:        ptr.String("__HookExecutionTarget__"),
+				HookCategory:               types.HookCategory("MANAGED"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),

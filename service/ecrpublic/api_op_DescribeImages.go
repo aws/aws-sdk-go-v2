@@ -17,7 +17,7 @@ import (
 // Beginning with Docker version 1.9, the Docker client compresses image layers
 // before pushing them to a V2 Docker registry. The output of the docker images
 // command shows the uncompressed image size. Therefore, it might return a larger
-// image size than the image sizes that are returned by DescribeImages.
+// image size than the image sizes that are returned by DescribeImages .
 func (c *Client) DescribeImages(ctx context.Context, params *DescribeImagesInput, optFns ...func(*Options)) (*DescribeImagesOutput, error) {
 	if params == nil {
 		params = &DescribeImagesInput{}
@@ -65,6 +65,14 @@ type DescribeImagesInput struct {
 	// registry, the default public registry is assumed.
 	RegistryId *string
 
+	// The type of the repository. If you don't specify a type, Amazon ECR uses FREE .
+	// Valid values:
+	//
+	//   - FREE : A free repository.
+	//
+	//   - PREMIUM : A premium repository that holds paid content.
+	RepositoryType types.RepositoryType
+
 	noSmithyDocumentSerde
 }
 
@@ -89,6 +97,9 @@ func (v *DescribeImagesInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.RepositoryName != nil {
 		s.WriteString(schemas.DescribeImagesRequest_repositoryName, *v.RepositoryName)
+	}
+	if v.RepositoryType != "" {
+		s.WriteString(schemas.DescribeImagesRequest_repositoryType, string(v.RepositoryType))
 	}
 }
 

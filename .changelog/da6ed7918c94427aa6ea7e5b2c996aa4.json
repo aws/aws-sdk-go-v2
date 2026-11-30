@@ -1,0 +1,8 @@
+{
+    "id": "da6ed791-8c94-427a-a6ea-7e5b2c996aa4",
+    "type": "feature",
+    "description": "ECR Public now supports premium content.",
+    "modules": [
+        "service/ecrpublic"
+    ]
+}

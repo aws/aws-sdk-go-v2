@@ -13,6 +13,11 @@ var AddAssociation = smithy.NewSchema(smithy.ShapeID{
 	Name:      "AddAssociation",
 }, smithy.ShapeTypeOperation, 0)
 
+var AddCandidate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "AddCandidate",
+}, smithy.ShapeTypeOperation, 0)
+
 var AddInferenceGateway = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "AddInferenceGateway",
@@ -273,6 +278,11 @@ var CreateLabelingJob = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CreateLabelingJob",
 }, smithy.ShapeTypeOperation, 0)
 
+var CreateLeaderboard = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "CreateLeaderboard",
+}, smithy.ShapeTypeOperation, 0)
+
 var CreateMlflowApp = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "CreateMlflowApp",
@@ -306,6 +316,11 @@ var CreateModelCardExportJob = smithy.NewSchema(smithy.ShapeID{
 var CreateModelExplainabilityJobDefinition = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "CreateModelExplainabilityJobDefinition",
+}, smithy.ShapeTypeOperation, 0)
+
+var CreateModelMonitorConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "CreateModelMonitorConfig",
 }, smithy.ShapeTypeOperation, 0)
 
 var CreateModelPackage = smithy.NewSchema(smithy.ShapeID{
@@ -488,6 +503,11 @@ var DeleteAssociation = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteAssociation",
 }, smithy.ShapeTypeOperation, 0)
 
+var DeleteCandidate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "DeleteCandidate",
+}, smithy.ShapeTypeOperation, 0)
+
 var DeleteCluster = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "DeleteCluster",
@@ -638,6 +658,11 @@ var DeleteJob = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteJob",
 }, smithy.ShapeTypeOperation, 0)
 
+var DeleteLeaderboard = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "DeleteLeaderboard",
+}, smithy.ShapeTypeOperation, 0)
+
 var DeleteMlflowApp = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "DeleteMlflowApp",
@@ -666,6 +691,11 @@ var DeleteModelCard = smithy.NewSchema(smithy.ShapeID{
 var DeleteModelExplainabilityJobDefinition = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "DeleteModelExplainabilityJobDefinition",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteModelMonitorConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "DeleteModelMonitorConfig",
 }, smithy.ShapeTypeOperation, 0)
 
 var DeleteModelPackage = smithy.NewSchema(smithy.ShapeID{
@@ -1223,6 +1253,11 @@ var ExtendTrainingPlan = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ExtendTrainingPlan",
 }, smithy.ShapeTypeOperation, 0)
 
+var GetCandidate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "GetCandidate",
+}, smithy.ShapeTypeOperation, 0)
+
 var GetCapacityReservationUsage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "GetCapacityReservationUsage",
@@ -1238,9 +1273,24 @@ var GetEndpointPolicy = smithy.NewSchema(smithy.ShapeID{
 	Name:      "GetEndpointPolicy",
 }, smithy.ShapeTypeOperation, 0)
 
+var GetLeaderboard = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "GetLeaderboard",
+}, smithy.ShapeTypeOperation, 0)
+
 var GetLineageGroupPolicy = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "GetLineageGroupPolicy",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetModelMonitorConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "GetModelMonitorConfig",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetModelMonitorExecution = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "GetModelMonitorExecution",
 }, smithy.ShapeTypeOperation, 0)
 
 var GetModelPackageGroupPolicy = smithy.NewSchema(smithy.ShapeID{
@@ -1321,6 +1371,11 @@ var ListAssociations = smithy.NewSchema(smithy.ShapeID{
 var ListAutoMLJobs = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "ListAutoMLJobs",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListCandidates = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ListCandidates",
 }, smithy.ShapeTypeOperation, 0)
 
 var ListCandidatesForAutoMLJob = smithy.NewSchema(smithy.ShapeID{
@@ -1533,6 +1588,11 @@ var ListLabelingJobsForWorkteam = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ListLabelingJobsForWorkteam",
 }, smithy.ShapeTypeOperation, 0)
 
+var ListLeaderboards = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ListLeaderboards",
+}, smithy.ShapeTypeOperation, 0)
+
 var ListLineageGroups = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "ListLineageGroups",
@@ -1576,6 +1636,16 @@ var ListModelExplainabilityJobDefinitions = smithy.NewSchema(smithy.ShapeID{
 var ListModelMetadata = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "ListModelMetadata",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListModelMonitorConfigs = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ListModelMonitorConfigs",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListModelMonitorExecutions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ListModelMonitorExecutions",
 }, smithy.ShapeTypeOperation, 0)
 
 var ListModelPackageGroups = smithy.NewSchema(smithy.ShapeID{
@@ -2113,6 +2183,11 @@ var UpdateModelCard = smithy.NewSchema(smithy.ShapeID{
 	Name:      "UpdateModelCard",
 }, smithy.ShapeTypeOperation, 0)
 
+var UpdateModelMonitorConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "UpdateModelMonitorConfig",
+}, smithy.ShapeTypeOperation, 0)
+
 var UpdateModelPackage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "UpdateModelPackage",
@@ -2256,6 +2331,22 @@ var _AcceptEula = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "AcceptEula",
 }, smithy.ShapeTypeBoolean, 0)
+
+var AccessControlConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "AccessControlConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var AccessControlConfiguration_Status *smithy.Schema
+
+var AccessControlConfiguration_AdminPrincipalArn *smithy.Schema
+
+var AccessControlStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "AccessControlStatus",
+}, smithy.ShapeTypeEnum, 2)
+var AccessControlStatus_ENABLED *smithy.Schema
+
+var AccessControlStatus_DISABLED *smithy.Schema
 
 var AccountDefaultStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -5146,11 +5237,37 @@ var BedrockModelImportMetadata = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var BedrockModelImportMetadata_Arn *smithy.Schema
 
+var BedrockModelSource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "BedrockModelSource",
+}, smithy.ShapeTypeStructure, 2)
+var BedrockModelSource_ModelId *smithy.Schema
+
+var BedrockModelSource_RequestMetadata *smithy.Schema
+
 var BedrockProvisionedModelThroughputMetadata = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "BedrockProvisionedModelThroughputMetadata",
 }, smithy.ShapeTypeStructure, 1)
 var BedrockProvisionedModelThroughputMetadata_Arn *smithy.Schema
+
+var _BedrockRequestMetadata = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "BedrockRequestMetadata",
+}, smithy.ShapeTypeMap, 2)
+var _BedrockRequestMetadata_key *smithy.Schema
+
+var _BedrockRequestMetadata_value *smithy.Schema
+
+var _BedrockRequestMetadataKey = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "BedrockRequestMetadataKey",
+}, smithy.ShapeTypeString, 0)
+
+var _BedrockRequestMetadataValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "BedrockRequestMetadataValue",
+}, smithy.ShapeTypeString, 0)
 
 var BestObjectiveNotImproving = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -7953,6 +8070,17 @@ var ClusterTieredStorageConfig_Mode *smithy.Schema
 
 var ClusterTieredStorageConfig_InstanceMemoryAllocationPercentage *smithy.Schema
 
+var CodeCommitConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "CodeCommitConfig",
+}, smithy.ShapeTypeStructure, 1)
+var CodeCommitConfig_RepositoryName *smithy.Schema
+
+var _CodeCommitRepositoryName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "CodeCommitRepositoryName",
+}, smithy.ShapeTypeString, 0)
+
 var CodeEditorAppImageConfig = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "CodeEditorAppImageConfig",
@@ -10010,6 +10138,11 @@ var _EnableSessionTagChaining = smithy.NewSchema(smithy.ShapeID{
 	Name:      "EnableSessionTagChaining",
 }, smithy.ShapeTypeBoolean, 0)
 
+var _EnableTracing = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "EnableTracing",
+}, smithy.ShapeTypeBoolean, 0)
+
 var Endpoint = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "Endpoint",
@@ -10328,6 +10461,30 @@ var ErrorInfo = smithy.NewSchema(smithy.ShapeID{
 var ErrorInfo_Code *smithy.Schema
 
 var ErrorInfo_Reason *smithy.Schema
+
+var EvalCriteriaConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "EvalCriteriaConfig",
+}, smithy.ShapeTypeStructure, 3)
+var EvalCriteriaConfig_EvalCriteriaArn *smithy.Schema
+
+var EvalCriteriaConfig_EvalCriteriaVersion *smithy.Schema
+
+var EvalCriteriaConfig_Sampling *smithy.Schema
+
+var _EvalCriteriaConfigList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "EvalCriteriaConfigList",
+}, smithy.ShapeTypeList, 1)
+var _EvalCriteriaConfigList_member *smithy.Schema
+
+var EvaluationConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "EvaluationConfig",
+}, smithy.ShapeTypeUnion, 2)
+var EvaluationConfig_EvalCriteria *smithy.Schema
+
+var EvaluationConfig_EvalCriteriaList *smithy.Schema
 
 var EvaluationType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -14206,7 +14363,7 @@ var _JobArn = smithy.NewSchema(smithy.ShapeID{
 var JobCategory = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "JobCategory",
-}, smithy.ShapeTypeEnum, 5)
+}, smithy.ShapeTypeEnum, 7)
 var JobCategory_AGENT_RFT *smithy.Schema
 
 var JobCategory_SYNTHETIC_DATA_GENERATION *smithy.Schema
@@ -14214,6 +14371,10 @@ var JobCategory_SYNTHETIC_DATA_GENERATION *smithy.Schema
 var JobCategory_DATA_QUALITY_EVALUATION *smithy.Schema
 
 var JobCategory_AGENT_RFT_EVALUATION *smithy.Schema
+
+var JobCategory_GEN_AI_EVALUATION *smithy.Schema
+
+var JobCategory_GAP_ANALYSIS *smithy.Schema
 
 var JobCategory_DATA_TRANSFORMATION *smithy.Schema
 
@@ -14749,6 +14910,322 @@ var LastUpdateStatusValue_SUCCESSFUL *smithy.Schema
 var LastUpdateStatusValue_FAILED *smithy.Schema
 
 var LastUpdateStatusValue_IN_PROGRESS *smithy.Schema
+
+var _LeaderboardArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardArn",
+}, smithy.ShapeTypeString, 0)
+
+var LeaderboardCandidateConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardCandidateConfig",
+}, smithy.ShapeTypeStructure, 1)
+var LeaderboardCandidateConfig_CustomerModelConfig *smithy.Schema
+
+var LeaderboardCandidateDimension = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardCandidateDimension",
+}, smithy.ShapeTypeStructure, 2)
+var LeaderboardCandidateDimension_Key *smithy.Schema
+
+var LeaderboardCandidateDimension_Value *smithy.Schema
+
+var _LeaderboardCandidateDimensionKey = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardCandidateDimensionKey",
+}, smithy.ShapeTypeString, 0)
+
+var _LeaderboardCandidateDimensionList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardCandidateDimensionList",
+}, smithy.ShapeTypeList, 1)
+var _LeaderboardCandidateDimensionList_member *smithy.Schema
+
+var _LeaderboardCandidateDimensionValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardCandidateDimensionValue",
+}, smithy.ShapeTypeString, 0)
+
+var _LeaderboardCandidateDisplayName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardCandidateDisplayName",
+}, smithy.ShapeTypeString, 0)
+
+var LeaderboardCandidateEvaluationResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardCandidateEvaluationResult",
+}, smithy.ShapeTypeStructure, 4)
+var LeaderboardCandidateEvaluationResult_CriterionName *smithy.Schema
+
+var LeaderboardCandidateEvaluationResult_Metrics *smithy.Schema
+
+var LeaderboardCandidateEvaluationResult_SourceId *smithy.Schema
+
+var LeaderboardCandidateEvaluationResult_RecordedAt *smithy.Schema
+
+var _LeaderboardCandidateEvaluationResultList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardCandidateEvaluationResultList",
+}, smithy.ShapeTypeList, 1)
+var _LeaderboardCandidateEvaluationResultList_member *smithy.Schema
+
+var LeaderboardCandidateFilters = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardCandidateFilters",
+}, smithy.ShapeTypeStructure, 2)
+var LeaderboardCandidateFilters_DatasetArn *smithy.Schema
+
+var LeaderboardCandidateFilters_EvalCriteriaArn *smithy.Schema
+
+var _LeaderboardCandidateId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardCandidateId",
+}, smithy.ShapeTypeString, 0)
+
+var LeaderboardCandidateProducer = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardCandidateProducer",
+}, smithy.ShapeTypeEnum, 2)
+var LeaderboardCandidateProducer_MLFLOW *smithy.Schema
+
+var LeaderboardCandidateProducer_EXTERNAL *smithy.Schema
+
+var LeaderboardCandidateSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardCandidateSummary",
+}, smithy.ShapeTypeStructure, 5)
+var LeaderboardCandidateSummary_CandidateId *smithy.Schema
+
+var LeaderboardCandidateSummary_DisplayName *smithy.Schema
+
+var LeaderboardCandidateSummary_Labels *smithy.Schema
+
+var LeaderboardCandidateSummary_CandidateConfig *smithy.Schema
+
+var LeaderboardCandidateSummary_EvaluationResults *smithy.Schema
+
+var _LeaderboardCandidateSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardCandidateSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _LeaderboardCandidateSummaryList_member *smithy.Schema
+
+var _LeaderboardClientToken = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardClientToken",
+}, smithy.ShapeTypeString, 0)
+
+var _LeaderboardCriterionName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardCriterionName",
+}, smithy.ShapeTypeString, 0)
+
+var LeaderboardCustomerModelConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardCustomerModelConfig",
+}, smithy.ShapeTypeStructure, 5)
+var LeaderboardCustomerModelConfig_ModelRef *smithy.Schema
+
+var LeaderboardCustomerModelConfig_DatasetArn *smithy.Schema
+
+var LeaderboardCustomerModelConfig_EvalCriteriaArn *smithy.Schema
+
+var LeaderboardCustomerModelConfig_PromptTemplateArn *smithy.Schema
+
+var LeaderboardCustomerModelConfig_Dimensions *smithy.Schema
+
+var _LeaderboardDatasetArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardDatasetArn",
+}, smithy.ShapeTypeString, 0)
+
+var _LeaderboardDescription = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardDescription",
+}, smithy.ShapeTypeString, 0)
+
+var _LeaderboardEvalCriteriaArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardEvalCriteriaArn",
+}, smithy.ShapeTypeString, 0)
+
+var LeaderboardEvaluationResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardEvaluationResult",
+}, smithy.ShapeTypeStructure, 8)
+var LeaderboardEvaluationResult_CriterionName *smithy.Schema
+
+var LeaderboardEvaluationResult_Metrics *smithy.Schema
+
+var LeaderboardEvaluationResult_Producer *smithy.Schema
+
+var LeaderboardEvaluationResult_SourceId *smithy.Schema
+
+var LeaderboardEvaluationResult_SourceUrl *smithy.Schema
+
+var LeaderboardEvaluationResult_References *smithy.Schema
+
+var LeaderboardEvaluationResult_RecordedAt *smithy.Schema
+
+var LeaderboardEvaluationResult_IngestedAt *smithy.Schema
+
+var _LeaderboardEvaluationResultList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardEvaluationResultList",
+}, smithy.ShapeTypeList, 1)
+var _LeaderboardEvaluationResultList_member *smithy.Schema
+
+var _LeaderboardLabelKey = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardLabelKey",
+}, smithy.ShapeTypeString, 0)
+
+var _LeaderboardLabelMap = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardLabelMap",
+}, smithy.ShapeTypeMap, 2)
+var _LeaderboardLabelMap_key *smithy.Schema
+
+var _LeaderboardLabelMap_value *smithy.Schema
+
+var _LeaderboardLabelValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardLabelValue",
+}, smithy.ShapeTypeString, 0)
+
+var _LeaderboardMaxResults = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardMaxResults",
+}, smithy.ShapeTypeInteger, 0)
+
+var _LeaderboardMetricMap = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardMetricMap",
+}, smithy.ShapeTypeMap, 2)
+var _LeaderboardMetricMap_key *smithy.Schema
+
+var _LeaderboardMetricMap_value *smithy.Schema
+
+var _LeaderboardMetricName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardMetricName",
+}, smithy.ShapeTypeString, 0)
+
+var _LeaderboardMetricNameList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardMetricNameList",
+}, smithy.ShapeTypeList, 1)
+var _LeaderboardMetricNameList_member *smithy.Schema
+
+var _LeaderboardMetricValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardMetricValue",
+}, smithy.ShapeTypeDouble, 0)
+
+var _LeaderboardModelRef = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardModelRef",
+}, smithy.ShapeTypeString, 0)
+
+var _LeaderboardName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardName",
+}, smithy.ShapeTypeString, 0)
+
+var _LeaderboardPromptTemplateArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardPromptTemplateArn",
+}, smithy.ShapeTypeString, 0)
+
+var _LeaderboardReferenceKey = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardReferenceKey",
+}, smithy.ShapeTypeString, 0)
+
+var _LeaderboardReferenceMap = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardReferenceMap",
+}, smithy.ShapeTypeMap, 2)
+var _LeaderboardReferenceMap_key *smithy.Schema
+
+var _LeaderboardReferenceMap_value *smithy.Schema
+
+var _LeaderboardReferenceValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardReferenceValue",
+}, smithy.ShapeTypeString, 0)
+
+var LeaderboardRequiredMetric = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardRequiredMetric",
+}, smithy.ShapeTypeStructure, 2)
+var LeaderboardRequiredMetric_CriterionName *smithy.Schema
+
+var LeaderboardRequiredMetric_MetricNames *smithy.Schema
+
+var _LeaderboardRequiredMetricList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardRequiredMetricList",
+}, smithy.ShapeTypeList, 1)
+var _LeaderboardRequiredMetricList_member *smithy.Schema
+
+var LeaderboardSortBy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardSortBy",
+}, smithy.ShapeTypeEnum, 2)
+var LeaderboardSortBy_CREATION_TIME *smithy.Schema
+
+var LeaderboardSortBy_METRIC *smithy.Schema
+
+var LeaderboardSortMetric = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardSortMetric",
+}, smithy.ShapeTypeStructure, 2)
+var LeaderboardSortMetric_CriterionName *smithy.Schema
+
+var LeaderboardSortMetric_MetricName *smithy.Schema
+
+var LeaderboardSortOrder = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardSortOrder",
+}, smithy.ShapeTypeEnum, 2)
+var LeaderboardSortOrder_ASCENDING *smithy.Schema
+
+var LeaderboardSortOrder_DESCENDING *smithy.Schema
+
+var _LeaderboardSourceId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardSourceId",
+}, smithy.ShapeTypeString, 0)
+
+var _LeaderboardSourceUrl = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardSourceUrl",
+}, smithy.ShapeTypeString, 0)
+
+var LeaderboardSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardSummary",
+}, smithy.ShapeTypeStructure, 4)
+var LeaderboardSummary_Arn *smithy.Schema
+
+var LeaderboardSummary_Name *smithy.Schema
+
+var LeaderboardSummary_CreationTime *smithy.Schema
+
+var LeaderboardSummary_LastModifiedTime *smithy.Schema
+
+var _LeaderboardSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _LeaderboardSummaryList_member *smithy.Schema
+
+var LeaderboardType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "LeaderboardType",
+}, smithy.ShapeTypeEnum, 1)
+var LeaderboardType_CUSTOMER_MODEL *smithy.Schema
 
 var _LifecycleConfigArns = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -15549,7 +16026,7 @@ var _MlReservationArn = smithy.NewSchema(smithy.ShapeID{
 var MlTools = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "MlTools",
-}, smithy.ShapeTypeEnum, 23)
+}, smithy.ShapeTypeEnum, 24)
 var MlTools_DATA_WRANGLER *smithy.Schema
 
 var MlTools_FEATURE_STORE *smithy.Schema
@@ -15595,6 +16072,8 @@ var MlTools_RUNNING_INSTANCES *smithy.Schema
 var MlTools_DATASETS *smithy.Schema
 
 var MlTools_EVALUATORS *smithy.Schema
+
+var MlTools_OPTIMIZER *smithy.Schema
 
 var Model = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -16207,6 +16686,222 @@ var ModelMetrics_ModelDataQuality *smithy.Schema
 var ModelMetrics_Bias *smithy.Schema
 
 var ModelMetrics_Explainability *smithy.Schema
+
+var _ModelMonitorClientToken = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorClientToken",
+}, smithy.ShapeTypeString, 0)
+
+var _ModelMonitorConfigArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorConfigArn",
+}, smithy.ShapeTypeString, 0)
+
+var _ModelMonitorConfigName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorConfigName",
+}, smithy.ShapeTypeString, 0)
+
+var _ModelMonitorConfigNameOrArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorConfigNameOrArn",
+}, smithy.ShapeTypeString, 0)
+
+var ModelMonitorConfigStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorConfigStatus",
+}, smithy.ShapeTypeEnum, 7)
+var ModelMonitorConfigStatus_CREATING *smithy.Schema
+
+var ModelMonitorConfigStatus_ACTIVE *smithy.Schema
+
+var ModelMonitorConfigStatus_INACTIVE *smithy.Schema
+
+var ModelMonitorConfigStatus_UPDATING *smithy.Schema
+
+var ModelMonitorConfigStatus_DELETING *smithy.Schema
+
+var ModelMonitorConfigStatus_FAILED *smithy.Schema
+
+var ModelMonitorConfigStatus_DELETE_FAILED *smithy.Schema
+
+var _ModelMonitorConfigStatusReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorConfigStatusReason",
+}, smithy.ShapeTypeString, 0)
+
+var ModelMonitorConfigSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorConfigSummary",
+}, smithy.ShapeTypeStructure, 5)
+var ModelMonitorConfigSummary_ModelMonitorConfigArn *smithy.Schema
+
+var ModelMonitorConfigSummary_ModelMonitorConfigName *smithy.Schema
+
+var ModelMonitorConfigSummary_Status *smithy.Schema
+
+var ModelMonitorConfigSummary_Target *smithy.Schema
+
+var ModelMonitorConfigSummary_CreatedAt *smithy.Schema
+
+var _ModelMonitorConfigSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorConfigSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _ModelMonitorConfigSummaryList_member *smithy.Schema
+
+var _ModelMonitorConfigVersion = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorConfigVersion",
+}, smithy.ShapeTypeLong, 0)
+
+var _ModelMonitorCriteriaVersion = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorCriteriaVersion",
+}, smithy.ShapeTypeString, 0)
+
+var _ModelMonitorEvaluatorArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorEvaluatorArn",
+}, smithy.ShapeTypeString, 0)
+
+var _ModelMonitorExecutionCount = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorExecutionCount",
+}, smithy.ShapeTypeLong, 0)
+
+var _ModelMonitorExecutionFailureReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorExecutionFailureReason",
+}, smithy.ShapeTypeString, 0)
+
+var ModelMonitorExecutionReasonCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorExecutionReasonCode",
+}, smithy.ShapeTypeEnum, 8)
+var ModelMonitorExecutionReasonCode_NO_TRAFFIC *smithy.Schema
+
+var ModelMonitorExecutionReasonCode_MOSTLY_UNPARSABLE *smithy.Schema
+
+var ModelMonitorExecutionReasonCode_SPANS_MISSING_TRACE_ID *smithy.Schema
+
+var ModelMonitorExecutionReasonCode_NO_USABLE_SPANS *smithy.Schema
+
+var ModelMonitorExecutionReasonCode_TRACES_INCOMPLETE *smithy.Schema
+
+var ModelMonitorExecutionReasonCode_SAMPLING_EXCLUDED_ALL *smithy.Schema
+
+var ModelMonitorExecutionReasonCode_ALL_UNEVALUABLE *smithy.Schema
+
+var ModelMonitorExecutionReasonCode_TRACE_FORMAT_NOT_SUPPORTED *smithy.Schema
+
+var ModelMonitorExecutionStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorExecutionStatus",
+}, smithy.ShapeTypeEnum, 6)
+var ModelMonitorExecutionStatus_PENDING *smithy.Schema
+
+var ModelMonitorExecutionStatus_IN_PROGRESS *smithy.Schema
+
+var ModelMonitorExecutionStatus_COMPLETED *smithy.Schema
+
+var ModelMonitorExecutionStatus_FAILED *smithy.Schema
+
+var ModelMonitorExecutionStatus_STOPPING *smithy.Schema
+
+var ModelMonitorExecutionStatus_STOPPED *smithy.Schema
+
+var ModelMonitorExecutionSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorExecutionSummary",
+}, smithy.ShapeTypeStructure, 6)
+var ModelMonitorExecutionSummary_ScheduledAt *smithy.Schema
+
+var ModelMonitorExecutionSummary_Status *smithy.Schema
+
+var ModelMonitorExecutionSummary_StartedAt *smithy.Schema
+
+var ModelMonitorExecutionSummary_EndedAt *smithy.Schema
+
+var ModelMonitorExecutionSummary_TracesSampled *smithy.Schema
+
+var ModelMonitorExecutionSummary_ReasonCode *smithy.Schema
+
+var _ModelMonitorExecutionSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorExecutionSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _ModelMonitorExecutionSummaryList_member *smithy.Schema
+
+var ModelMonitorSampling = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorSampling",
+}, smithy.ShapeTypeStructure, 2)
+var ModelMonitorSampling_SamplingPercentage *smithy.Schema
+
+var ModelMonitorSampling_MaxRecords *smithy.Schema
+
+var _ModelMonitorSamplingMaxRecords = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorSamplingMaxRecords",
+}, smithy.ShapeTypeInteger, 0)
+
+var _ModelMonitorSamplingPercentage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorSamplingPercentage",
+}, smithy.ShapeTypeDouble, 0)
+
+var ModelMonitorScheduleConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorScheduleConfig",
+}, smithy.ShapeTypeStructure, 1)
+var ModelMonitorScheduleConfig_ScheduleExpression *smithy.Schema
+
+var _ModelMonitorScorerCount = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorScorerCount",
+}, smithy.ShapeTypeInteger, 0)
+
+var ModelMonitorScorerStat = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorScorerStat",
+}, smithy.ShapeTypeStructure, 5)
+var ModelMonitorScorerStat_EvaluatorArn *smithy.Schema
+
+var ModelMonitorScorerStat_ScorerInvocationsRun *smithy.Schema
+
+var ModelMonitorScorerStat_ScorerInvocationsSucceeded *smithy.Schema
+
+var ModelMonitorScorerStat_ScorerInvocationsFailed *smithy.Schema
+
+var ModelMonitorScorerStat_FailureKind *smithy.Schema
+
+var _ModelMonitorScorerStatList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorScorerStatList",
+}, smithy.ShapeTypeList, 1)
+var _ModelMonitorScorerStatList_member *smithy.Schema
+
+var ModelMonitorTarget = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorTarget",
+}, smithy.ShapeTypeStructure, 2)
+var ModelMonitorTarget_TargetType *smithy.Schema
+
+var ModelMonitorTarget_TargetName *smithy.Schema
+
+var _ModelMonitorTargetName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorTargetName",
+}, smithy.ShapeTypeString, 0)
+
+var ModelMonitorTargetType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ModelMonitorTargetType",
+}, smithy.ShapeTypeEnum, 2)
+var ModelMonitorTargetType_SAGEMAKER_ENDPOINT *smithy.Schema
+
+var ModelMonitorTargetType_BEDROCK_MODEL *smithy.Schema
 
 var _ModelName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -17216,6 +17911,14 @@ var _MonitoringScheduleSummaryList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "MonitoringScheduleSummaryList",
 }, smithy.ShapeTypeList, 1)
 var _MonitoringScheduleSummaryList_member *smithy.Schema
+
+var MonitoringSource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "MonitoringSource",
+}, smithy.ShapeTypeUnion, 2)
+var MonitoringSource_SageMakerEndpoint *smithy.Schema
+
+var MonitoringSource_BedrockModel *smithy.Schema
 
 var MonitoringStatisticsResource = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -20612,7 +21315,7 @@ var _ProgrammingLang = smithy.NewSchema(smithy.ShapeID{
 var Project = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "Project",
-}, smithy.ShapeTypeStructure, 13)
+}, smithy.ShapeTypeStructure, 15)
 var Project_ProjectArn *smithy.Schema
 
 var Project_ProjectName *smithy.Schema
@@ -20639,10 +21342,34 @@ var Project_LastModifiedTime *smithy.Schema
 
 var Project_LastModifiedBy *smithy.Schema
 
+var Project_ProjectType *smithy.Schema
+
+var Project_ProjectConfigDetails *smithy.Schema
+
 var _ProjectArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "ProjectArn",
 }, smithy.ShapeTypeString, 0)
+
+var ProjectConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ProjectConfig",
+}, smithy.ShapeTypeStructure, 2)
+var ProjectConfig_RepositoryConfig *smithy.Schema
+
+var ProjectConfig_LeaderboardArn *smithy.Schema
+
+var ProjectConfigDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ProjectConfigDetails",
+}, smithy.ShapeTypeStructure, 4)
+var ProjectConfigDetails_RepositoryConfig *smithy.Schema
+
+var ProjectConfigDetails_RepositoryUrl *smithy.Schema
+
+var ProjectConfigDetails_LeaderboardArn *smithy.Schema
+
+var ProjectConfigDetails_StatusMessage *smithy.Schema
 
 var _ProjectEntityName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -20652,6 +21379,11 @@ var _ProjectEntityName = smithy.NewSchema(smithy.ShapeID{
 var _ProjectId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "ProjectId",
+}, smithy.ShapeTypeString, 0)
+
+var _ProjectRepositoryUrl = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ProjectRepositoryUrl",
 }, smithy.ShapeTypeString, 0)
 
 var ProjectSortBy = smithy.NewSchema(smithy.ShapeID{
@@ -20694,10 +21426,15 @@ var ProjectStatus_UPDATE_COMPLETED *smithy.Schema
 
 var ProjectStatus_UPDATE_FAILED *smithy.Schema
 
+var _ProjectStatusMessage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ProjectStatusMessage",
+}, smithy.ShapeTypeString, 0)
+
 var ProjectSummary = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "ProjectSummary",
-}, smithy.ShapeTypeStructure, 6)
+}, smithy.ShapeTypeStructure, 7)
 var ProjectSummary_ProjectName *smithy.Schema
 
 var ProjectSummary_ProjectDescription *smithy.Schema
@@ -20710,11 +21447,21 @@ var ProjectSummary_CreationTime *smithy.Schema
 
 var ProjectSummary_ProjectStatus *smithy.Schema
 
+var ProjectSummary_ProjectType *smithy.Schema
+
 var _ProjectSummaryList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "ProjectSummaryList",
 }, smithy.ShapeTypeList, 1)
 var _ProjectSummaryList_member *smithy.Schema
+
+var ProjectType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ProjectType",
+}, smithy.ShapeTypeEnum, 2)
+var ProjectType_CLASSIC *smithy.Schema
+
+var ProjectType_STANDARD *smithy.Schema
 
 var _PropertyNameHint = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -21325,6 +22072,12 @@ var RepositoryAuthConfig = smithy.NewSchema(smithy.ShapeID{
 	Name:      "RepositoryAuthConfig",
 }, smithy.ShapeTypeStructure, 1)
 var RepositoryAuthConfig_RepositoryCredentialsProviderArn *smithy.Schema
+
+var RepositoryConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "RepositoryConfig",
+}, smithy.ShapeTypeStructure, 1)
+var RepositoryConfig_CodeCommitConfig *smithy.Schema
 
 var _RepositoryCredentialsProviderArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -22069,6 +22822,14 @@ var _SageMakerCapacityReservationId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "SageMakerCapacityReservationId",
 }, smithy.ShapeTypeString, 0)
+
+var SageMakerEndpointSource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "SageMakerEndpointSource",
+}, smithy.ShapeTypeStructure, 2)
+var SageMakerEndpointSource_EndpointName *smithy.Schema
+
+var SageMakerEndpointSource_VariantName *smithy.Schema
 
 var SageMakerImageName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -23808,6 +24569,18 @@ var _TotalStepCountPerEpoch = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "TotalStepCountPerEpoch",
 }, smithy.ShapeTypeLong, 0)
+
+var TracingConfig = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "TracingConfig",
+}, smithy.ShapeTypeStructure, 4)
+var TracingConfig_EnableTracing *smithy.Schema
+
+var TracingConfig_InitialSamplingPercentage *smithy.Schema
+
+var TracingConfig_LargePayloadDeliveryS3Uri *smithy.Schema
+
+var TracingConfig_KmsKeyId *smithy.Schema
 
 var _TrackingServerArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -26309,12 +27082,20 @@ var _VersionId = smithy.NewSchema(smithy.ShapeID{
 var Vertex = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "Vertex",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 4)
 var Vertex_Arn *smithy.Schema
 
 var Vertex_Type *smithy.Schema
 
 var Vertex_LineageType *smithy.Schema
+
+var Vertex_Source *smithy.Schema
+
+var VertexSource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "VertexSource",
+}, smithy.ShapeTypeStructure, 1)
+var VertexSource_SourceUri *smithy.Schema
 
 var _Vertices = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -26646,6 +27427,28 @@ var AddAssociationResponse = smithy.NewSchema(smithy.ShapeID{
 var AddAssociationResponse_SourceArn *smithy.Schema
 
 var AddAssociationResponse_DestinationArn *smithy.Schema
+
+var AddCandidateRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "AddCandidateRequest",
+}, smithy.ShapeTypeStructure, 6)
+var AddCandidateRequest_LeaderboardArn *smithy.Schema
+
+var AddCandidateRequest_DisplayName *smithy.Schema
+
+var AddCandidateRequest_Labels *smithy.Schema
+
+var AddCandidateRequest_CandidateConfig *smithy.Schema
+
+var AddCandidateRequest_EvaluationResults *smithy.Schema
+
+var AddCandidateRequest_ClientToken *smithy.Schema
+
+var AddCandidateResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "AddCandidateResponse",
+}, smithy.ShapeTypeStructure, 1)
+var AddCandidateResponse_CandidateId *smithy.Schema
 
 var AddInferenceGatewayRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -27410,7 +28213,7 @@ var CreateEdgePackagingJobRequest_Tags *smithy.Schema
 var CreateEndpointConfigInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "CreateEndpointConfigInput",
-}, smithy.ShapeTypeStructure, 13)
+}, smithy.ShapeTypeStructure, 14)
 var CreateEndpointConfigInput_EndpointConfigName *smithy.Schema
 
 var CreateEndpointConfigInput_ProductionVariants *smithy.Schema
@@ -27434,6 +28237,8 @@ var CreateEndpointConfigInput_VpcConfig *smithy.Schema
 var CreateEndpointConfigInput_EnableNetworkIsolation *smithy.Schema
 
 var CreateEndpointConfigInput_MetricsConfig *smithy.Schema
+
+var CreateEndpointConfigInput_TracingConfig *smithy.Schema
 
 var CreateEndpointConfigInput_CrossRegionTrafficConfig *smithy.Schema
 
@@ -27881,10 +28686,32 @@ var CreateLabelingJobResponse = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var CreateLabelingJobResponse_LabelingJobArn *smithy.Schema
 
+var CreateLeaderboardRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "CreateLeaderboardRequest",
+}, smithy.ShapeTypeStructure, 6)
+var CreateLeaderboardRequest_Name *smithy.Schema
+
+var CreateLeaderboardRequest_Type *smithy.Schema
+
+var CreateLeaderboardRequest_Description *smithy.Schema
+
+var CreateLeaderboardRequest_RequiredMetrics *smithy.Schema
+
+var CreateLeaderboardRequest_ClientToken *smithy.Schema
+
+var CreateLeaderboardRequest_Tags *smithy.Schema
+
+var CreateLeaderboardResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "CreateLeaderboardResponse",
+}, smithy.ShapeTypeStructure, 1)
+var CreateLeaderboardResponse_Arn *smithy.Schema
+
 var CreateMlflowAppRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "CreateMlflowAppRequest",
-}, smithy.ShapeTypeStructure, 9)
+}, smithy.ShapeTypeStructure, 10)
 var CreateMlflowAppRequest_Name *smithy.Schema
 
 var CreateMlflowAppRequest_ArtifactStoreUri *smithy.Schema
@@ -27892,6 +28719,8 @@ var CreateMlflowAppRequest_ArtifactStoreUri *smithy.Schema
 var CreateMlflowAppRequest_RoleArn *smithy.Schema
 
 var CreateMlflowAppRequest_KmsKeyId *smithy.Schema
+
+var CreateMlflowAppRequest_AccessControlConfiguration *smithy.Schema
 
 var CreateMlflowAppRequest_ModelRegistrationMode *smithy.Schema
 
@@ -28056,6 +28885,30 @@ var CreateModelInput_Tags *smithy.Schema
 var CreateModelInput_VpcConfig *smithy.Schema
 
 var CreateModelInput_EnableNetworkIsolation *smithy.Schema
+
+var CreateModelMonitorConfigRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "CreateModelMonitorConfigRequest",
+}, smithy.ShapeTypeStructure, 7)
+var CreateModelMonitorConfigRequest_ModelMonitorConfigName *smithy.Schema
+
+var CreateModelMonitorConfigRequest_MonitoringSource *smithy.Schema
+
+var CreateModelMonitorConfigRequest_EvaluationConfig *smithy.Schema
+
+var CreateModelMonitorConfigRequest_ScheduleConfig *smithy.Schema
+
+var CreateModelMonitorConfigRequest_RoleArn *smithy.Schema
+
+var CreateModelMonitorConfigRequest_Tags *smithy.Schema
+
+var CreateModelMonitorConfigRequest_ClientToken *smithy.Schema
+
+var CreateModelMonitorConfigResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "CreateModelMonitorConfigResponse",
+}, smithy.ShapeTypeStructure, 1)
+var CreateModelMonitorConfigResponse_ModelMonitorConfigArn *smithy.Schema
 
 var CreateModelOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -28468,7 +29321,7 @@ var CreateProcessingJobResponse_ProcessingJobArn *smithy.Schema
 var CreateProjectInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "CreateProjectInput",
-}, smithy.ShapeTypeStructure, 5)
+}, smithy.ShapeTypeStructure, 6)
 var CreateProjectInput_ProjectName *smithy.Schema
 
 var CreateProjectInput_ProjectDescription *smithy.Schema
@@ -28478,6 +29331,8 @@ var CreateProjectInput_ServiceCatalogProvisioningDetails *smithy.Schema
 var CreateProjectInput_Tags *smithy.Schema
 
 var CreateProjectInput_TemplateProviders *smithy.Schema
+
+var CreateProjectInput_ProjectConfig *smithy.Schema
 
 var CreateProjectOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -28901,6 +29756,19 @@ var DeleteAssociationResponse_SourceArn *smithy.Schema
 
 var DeleteAssociationResponse_DestinationArn *smithy.Schema
 
+var DeleteCandidateRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "DeleteCandidateRequest",
+}, smithy.ShapeTypeStructure, 2)
+var DeleteCandidateRequest_LeaderboardArn *smithy.Schema
+
+var DeleteCandidateRequest_CandidateId *smithy.Schema
+
+var DeleteCandidateResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "DeleteCandidateResponse",
+}, smithy.ShapeTypeStructure, 0)
+
 var DeleteClusterExtensionRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "DeleteClusterExtensionRequest",
@@ -29173,6 +30041,17 @@ var DeleteJobResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteJobResponse",
 }, smithy.ShapeTypeStructure, 0)
 
+var DeleteLeaderboardRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "DeleteLeaderboardRequest",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteLeaderboardRequest_Arn *smithy.Schema
+
+var DeleteLeaderboardResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "DeleteLeaderboardResponse",
+}, smithy.ShapeTypeStructure, 0)
+
 var DeleteMlflowAppRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "DeleteMlflowAppRequest",
@@ -29220,6 +30099,17 @@ var DeleteModelInput = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteModelInput",
 }, smithy.ShapeTypeStructure, 1)
 var DeleteModelInput_ModelName *smithy.Schema
+
+var DeleteModelMonitorConfigRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "DeleteModelMonitorConfigRequest",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteModelMonitorConfigRequest_ModelMonitorConfigNameOrArn *smithy.Schema
+
+var DeleteModelMonitorConfigResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "DeleteModelMonitorConfigResponse",
+}, smithy.ShapeTypeStructure, 0)
 
 var DeleteModelPackageGroupInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -30343,7 +31233,7 @@ var DescribeEndpointConfigInput_EndpointConfigName *smithy.Schema
 var DescribeEndpointConfigOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "DescribeEndpointConfigOutput",
-}, smithy.ShapeTypeStructure, 14)
+}, smithy.ShapeTypeStructure, 15)
 var DescribeEndpointConfigOutput_EndpointConfigName *smithy.Schema
 
 var DescribeEndpointConfigOutput_EndpointConfigArn *smithy.Schema
@@ -30370,6 +31260,8 @@ var DescribeEndpointConfigOutput_EnableNetworkIsolation *smithy.Schema
 
 var DescribeEndpointConfigOutput_MetricsConfig *smithy.Schema
 
+var DescribeEndpointConfigOutput_TracingConfig *smithy.Schema
+
 var DescribeEndpointConfigOutput_CrossRegionTrafficConfig *smithy.Schema
 
 var DescribeEndpointInput = smithy.NewSchema(smithy.ShapeID{
@@ -30381,7 +31273,7 @@ var DescribeEndpointInput_EndpointName *smithy.Schema
 var DescribeEndpointOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "DescribeEndpointOutput",
-}, smithy.ShapeTypeStructure, 16)
+}, smithy.ShapeTypeStructure, 17)
 var DescribeEndpointOutput_EndpointName *smithy.Schema
 
 var DescribeEndpointOutput_EndpointArn *smithy.Schema
@@ -30411,6 +31303,8 @@ var DescribeEndpointOutput_ExplainerConfig *smithy.Schema
 var DescribeEndpointOutput_ShadowProductionVariants *smithy.Schema
 
 var DescribeEndpointOutput_MetricsConfig *smithy.Schema
+
+var DescribeEndpointOutput_TracingConfig *smithy.Schema
 
 var DescribeEndpointOutput_CrossRegionTrafficConfig *smithy.Schema
 
@@ -31091,7 +31985,7 @@ var DescribeMlflowAppRequest_Arn *smithy.Schema
 var DescribeMlflowAppResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "DescribeMlflowAppResponse",
-}, smithy.ShapeTypeStructure, 16)
+}, smithy.ShapeTypeStructure, 17)
 var DescribeMlflowAppResponse_Arn *smithy.Schema
 
 var DescribeMlflowAppResponse_Name *smithy.Schema
@@ -31103,6 +31997,8 @@ var DescribeMlflowAppResponse_MlflowVersion *smithy.Schema
 var DescribeMlflowAppResponse_RoleArn *smithy.Schema
 
 var DescribeMlflowAppResponse_KmsKeyId *smithy.Schema
+
+var DescribeMlflowAppResponse_AccessControlConfiguration *smithy.Schema
 
 var DescribeMlflowAppResponse_Status *smithy.Schema
 
@@ -31835,7 +32731,7 @@ var DescribeProjectInput_ProjectName *smithy.Schema
 var DescribeProjectOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "DescribeProjectOutput",
-}, smithy.ShapeTypeStructure, 12)
+}, smithy.ShapeTypeStructure, 14)
 var DescribeProjectOutput_ProjectArn *smithy.Schema
 
 var DescribeProjectOutput_ProjectName *smithy.Schema
@@ -31859,6 +32755,10 @@ var DescribeProjectOutput_CreationTime *smithy.Schema
 var DescribeProjectOutput_LastModifiedTime *smithy.Schema
 
 var DescribeProjectOutput_LastModifiedBy *smithy.Schema
+
+var DescribeProjectOutput_ProjectType *smithy.Schema
+
+var DescribeProjectOutput_ProjectConfigDetails *smithy.Schema
 
 var DescribeReservedCapacityRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -32436,6 +33336,34 @@ var ExtendTrainingPlanResponse = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var ExtendTrainingPlanResponse_TrainingPlanExtensions *smithy.Schema
 
+var GetCandidateRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "GetCandidateRequest",
+}, smithy.ShapeTypeStructure, 2)
+var GetCandidateRequest_LeaderboardArn *smithy.Schema
+
+var GetCandidateRequest_CandidateId *smithy.Schema
+
+var GetCandidateResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "GetCandidateResponse",
+}, smithy.ShapeTypeStructure, 8)
+var GetCandidateResponse_CandidateId *smithy.Schema
+
+var GetCandidateResponse_LeaderboardArn *smithy.Schema
+
+var GetCandidateResponse_DisplayName *smithy.Schema
+
+var GetCandidateResponse_Labels *smithy.Schema
+
+var GetCandidateResponse_CandidateConfig *smithy.Schema
+
+var GetCandidateResponse_EvaluationResults *smithy.Schema
+
+var GetCandidateResponse_CreationTime *smithy.Schema
+
+var GetCandidateResponse_LastModifiedTime *smithy.Schema
+
 var GetCapacityReservationUsageRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "GetCapacityReservationUsageRequest",
@@ -32504,6 +33432,30 @@ var GetEndpointPolicyResponse_EndpointArn *smithy.Schema
 
 var GetEndpointPolicyResponse_ResourcePolicy *smithy.Schema
 
+var GetLeaderboardRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "GetLeaderboardRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetLeaderboardRequest_Arn *smithy.Schema
+
+var GetLeaderboardResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "GetLeaderboardResponse",
+}, smithy.ShapeTypeStructure, 7)
+var GetLeaderboardResponse_Arn *smithy.Schema
+
+var GetLeaderboardResponse_Name *smithy.Schema
+
+var GetLeaderboardResponse_Type *smithy.Schema
+
+var GetLeaderboardResponse_Description *smithy.Schema
+
+var GetLeaderboardResponse_RequiredMetrics *smithy.Schema
+
+var GetLeaderboardResponse_Tags *smithy.Schema
+
+var GetLeaderboardResponse_CreationTime *smithy.Schema
+
 var GetLineageGroupPolicyRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "GetLineageGroupPolicyRequest",
@@ -32517,6 +33469,84 @@ var GetLineageGroupPolicyResponse = smithy.NewSchema(smithy.ShapeID{
 var GetLineageGroupPolicyResponse_LineageGroupArn *smithy.Schema
 
 var GetLineageGroupPolicyResponse_ResourcePolicy *smithy.Schema
+
+var GetModelMonitorConfigRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "GetModelMonitorConfigRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetModelMonitorConfigRequest_ModelMonitorConfigNameOrArn *smithy.Schema
+
+var GetModelMonitorConfigResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "GetModelMonitorConfigResponse",
+}, smithy.ShapeTypeStructure, 11)
+var GetModelMonitorConfigResponse_ModelMonitorConfigArn *smithy.Schema
+
+var GetModelMonitorConfigResponse_ModelMonitorConfigName *smithy.Schema
+
+var GetModelMonitorConfigResponse_MonitoringSource *smithy.Schema
+
+var GetModelMonitorConfigResponse_EvaluationConfig *smithy.Schema
+
+var GetModelMonitorConfigResponse_ScheduleConfig *smithy.Schema
+
+var GetModelMonitorConfigResponse_Status *smithy.Schema
+
+var GetModelMonitorConfigResponse_StatusReason *smithy.Schema
+
+var GetModelMonitorConfigResponse_Version *smithy.Schema
+
+var GetModelMonitorConfigResponse_RoleArn *smithy.Schema
+
+var GetModelMonitorConfigResponse_CreatedAt *smithy.Schema
+
+var GetModelMonitorConfigResponse_UpdatedAt *smithy.Schema
+
+var GetModelMonitorExecutionRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "GetModelMonitorExecutionRequest",
+}, smithy.ShapeTypeStructure, 2)
+var GetModelMonitorExecutionRequest_ModelMonitorConfigNameOrArn *smithy.Schema
+
+var GetModelMonitorExecutionRequest_ScheduledAt *smithy.Schema
+
+var GetModelMonitorExecutionResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "GetModelMonitorExecutionResponse",
+}, smithy.ShapeTypeStructure, 17)
+var GetModelMonitorExecutionResponse_ModelMonitorConfigArn *smithy.Schema
+
+var GetModelMonitorExecutionResponse_ModelMonitorConfigName *smithy.Schema
+
+var GetModelMonitorExecutionResponse_ConfigVersion *smithy.Schema
+
+var GetModelMonitorExecutionResponse_ScheduledAt *smithy.Schema
+
+var GetModelMonitorExecutionResponse_StartedAt *smithy.Schema
+
+var GetModelMonitorExecutionResponse_EndedAt *smithy.Schema
+
+var GetModelMonitorExecutionResponse_Status *smithy.Schema
+
+var GetModelMonitorExecutionResponse_FailureReason *smithy.Schema
+
+var GetModelMonitorExecutionResponse_ReasonCode *smithy.Schema
+
+var GetModelMonitorExecutionResponse_TracesRead *smithy.Schema
+
+var GetModelMonitorExecutionResponse_TracesSampled *smithy.Schema
+
+var GetModelMonitorExecutionResponse_ScorerCount *smithy.Schema
+
+var GetModelMonitorExecutionResponse_ScorerInvocationsRun *smithy.Schema
+
+var GetModelMonitorExecutionResponse_ScorerInvocationsSucceeded *smithy.Schema
+
+var GetModelMonitorExecutionResponse_ScorerInvocationsFailed *smithy.Schema
+
+var GetModelMonitorExecutionResponse_PerScorer *smithy.Schema
+
+var GetModelMonitorExecutionResponse_EvalCriteriaVersion *smithy.Schema
 
 var GetModelPackageGroupPolicyInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -32956,6 +33986,32 @@ var ListCandidatesForAutoMLJobResponse = smithy.NewSchema(smithy.ShapeID{
 var ListCandidatesForAutoMLJobResponse_Candidates *smithy.Schema
 
 var ListCandidatesForAutoMLJobResponse_NextToken *smithy.Schema
+
+var ListCandidatesRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ListCandidatesRequest",
+}, smithy.ShapeTypeStructure, 7)
+var ListCandidatesRequest_LeaderboardArn *smithy.Schema
+
+var ListCandidatesRequest_Filters *smithy.Schema
+
+var ListCandidatesRequest_SortBy *smithy.Schema
+
+var ListCandidatesRequest_SortMetric *smithy.Schema
+
+var ListCandidatesRequest_SortOrder *smithy.Schema
+
+var ListCandidatesRequest_MaxResults *smithy.Schema
+
+var ListCandidatesRequest_NextToken *smithy.Schema
+
+var ListCandidatesResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ListCandidatesResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListCandidatesResponse_Items *smithy.Schema
+
+var ListCandidatesResponse_NextToken *smithy.Schema
 
 var ListCapacityReservationsRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -34087,6 +35143,22 @@ var ListLabelingJobsResponse_LabelingJobSummaryList *smithy.Schema
 
 var ListLabelingJobsResponse_NextToken *smithy.Schema
 
+var ListLeaderboardsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ListLeaderboardsRequest",
+}, smithy.ShapeTypeStructure, 2)
+var ListLeaderboardsRequest_MaxResults *smithy.Schema
+
+var ListLeaderboardsRequest_NextToken *smithy.Schema
+
+var ListLeaderboardsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ListLeaderboardsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListLeaderboardsResponse_Items *smithy.Schema
+
+var ListLeaderboardsResponse_NextToken *smithy.Schema
+
 var ListLineageGroupsRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "ListLineageGroupsRequest",
@@ -34332,6 +35404,50 @@ var ListModelMetadataResponse = smithy.NewSchema(smithy.ShapeID{
 var ListModelMetadataResponse_ModelMetadataSummaries *smithy.Schema
 
 var ListModelMetadataResponse_NextToken *smithy.Schema
+
+var ListModelMonitorConfigsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ListModelMonitorConfigsRequest",
+}, smithy.ShapeTypeStructure, 4)
+var ListModelMonitorConfigsRequest_TargetType *smithy.Schema
+
+var ListModelMonitorConfigsRequest_TargetName *smithy.Schema
+
+var ListModelMonitorConfigsRequest_NextToken *smithy.Schema
+
+var ListModelMonitorConfigsRequest_MaxResults *smithy.Schema
+
+var ListModelMonitorConfigsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ListModelMonitorConfigsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListModelMonitorConfigsResponse_ModelMonitorConfigSummaries *smithy.Schema
+
+var ListModelMonitorConfigsResponse_NextToken *smithy.Schema
+
+var ListModelMonitorExecutionsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ListModelMonitorExecutionsRequest",
+}, smithy.ShapeTypeStructure, 6)
+var ListModelMonitorExecutionsRequest_ModelMonitorConfigNameOrArn *smithy.Schema
+
+var ListModelMonitorExecutionsRequest_StatusEquals *smithy.Schema
+
+var ListModelMonitorExecutionsRequest_ScheduledAfter *smithy.Schema
+
+var ListModelMonitorExecutionsRequest_ScheduledBefore *smithy.Schema
+
+var ListModelMonitorExecutionsRequest_NextToken *smithy.Schema
+
+var ListModelMonitorExecutionsRequest_MaxResults *smithy.Schema
+
+var ListModelMonitorExecutionsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "ListModelMonitorExecutionsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListModelMonitorExecutionsResponse_ModelMonitorExecutionSummaries *smithy.Schema
+
+var ListModelMonitorExecutionsResponse_NextToken *smithy.Schema
 
 var ListModelPackageGroupsInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -34846,7 +35962,7 @@ var ListProcessingJobsResponse_NextToken *smithy.Schema
 var ListProjectsInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "ListProjectsInput",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 8)
 var ListProjectsInput_CreationTimeAfter *smithy.Schema
 
 var ListProjectsInput_CreationTimeBefore *smithy.Schema
@@ -34860,6 +35976,8 @@ var ListProjectsInput_NextToken *smithy.Schema
 var ListProjectsInput_SortBy *smithy.Schema
 
 var ListProjectsInput_SortOrder *smithy.Schema
+
+var ListProjectsInput_ProjectType *smithy.Schema
 
 var ListProjectsOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -35358,12 +36476,14 @@ var PutModelPackageGroupPolicyOutput_ModelPackageGroupArn *smithy.Schema
 var QueryLineageRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "QueryLineageRequest",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 8)
 var QueryLineageRequest_StartArns *smithy.Schema
 
 var QueryLineageRequest_Direction *smithy.Schema
 
 var QueryLineageRequest_IncludeEdges *smithy.Schema
+
+var QueryLineageRequest_IncludeSource *smithy.Schema
 
 var QueryLineageRequest_Filters *smithy.Schema
 
@@ -36382,7 +37502,7 @@ var UpdateInferenceRouterOutput_InferenceRouterArn *smithy.Schema
 var UpdateMlflowAppRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
 	Name:      "UpdateMlflowAppRequest",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 8)
 var UpdateMlflowAppRequest_Arn *smithy.Schema
 
 var UpdateMlflowAppRequest_Name *smithy.Schema
@@ -36396,6 +37516,8 @@ var UpdateMlflowAppRequest_WeeklyMaintenanceWindowStart *smithy.Schema
 var UpdateMlflowAppRequest_DefaultDomainIdList *smithy.Schema
 
 var UpdateMlflowAppRequest_AccountDefaultStatus *smithy.Schema
+
+var UpdateMlflowAppRequest_AccessControlConfiguration *smithy.Schema
 
 var UpdateMlflowAppResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -36442,6 +37564,32 @@ var UpdateModelCardResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "UpdateModelCardResponse",
 }, smithy.ShapeTypeStructure, 1)
 var UpdateModelCardResponse_ModelCardArn *smithy.Schema
+
+var UpdateModelMonitorConfigRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "UpdateModelMonitorConfigRequest",
+}, smithy.ShapeTypeStructure, 6)
+var UpdateModelMonitorConfigRequest_ModelMonitorConfigNameOrArn *smithy.Schema
+
+var UpdateModelMonitorConfigRequest_EvaluationConfig *smithy.Schema
+
+var UpdateModelMonitorConfigRequest_ScheduleConfig *smithy.Schema
+
+var UpdateModelMonitorConfigRequest_RoleArn *smithy.Schema
+
+var UpdateModelMonitorConfigRequest_Enabled *smithy.Schema
+
+var UpdateModelMonitorConfigRequest_ClientToken *smithy.Schema
+
+var UpdateModelMonitorConfigResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.sagemaker",
+	Name:      "UpdateModelMonitorConfigResponse",
+}, smithy.ShapeTypeStructure, 3)
+var UpdateModelMonitorConfigResponse_ModelMonitorConfigArn *smithy.Schema
+
+var UpdateModelMonitorConfigResponse_Version *smithy.Schema
+
+var UpdateModelMonitorConfigResponse_Status *smithy.Schema
 
 var UpdateModelPackageInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.sagemaker",
@@ -37327,6 +38475,14 @@ func init() {
 	AcceleratorPartitionLayout_AcceleratorPartitionTypes = AcceleratorPartitionLayout.AddMember("AcceleratorPartitionTypes", _AcceleratorPartitionTypeList)
 
 	_AcceleratorPartitionLayouts_member = _AcceleratorPartitionLayouts.AddMember("member", AcceleratorPartitionLayout)
+
+	AccessControlStatus_ENABLED = AccessControlStatus.AddMember("ENABLED", smithyprelude.Unit)
+
+	AccessControlStatus_DISABLED = AccessControlStatus.AddMember("DISABLED", smithyprelude.Unit)
+
+	AccessControlConfiguration_Status = AccessControlConfiguration.AddMember("Status", AccessControlStatus)
+
+	AccessControlConfiguration_AdminPrincipalArn = AccessControlConfiguration.AddMember("AdminPrincipalArn", _RoleArn)
 
 	AccountDefaultStatus_ENABLED = AccountDefaultStatus.AddMember("ENABLED", smithyprelude.Unit)
 
@@ -40916,6 +42072,14 @@ func init() {
 
 	BedrockModelImportMetadata_Arn = BedrockModelImportMetadata.AddMember("Arn", _String1024)
 
+	_BedrockRequestMetadata_key = _BedrockRequestMetadata.AddMember("key", _BedrockRequestMetadataKey)
+
+	_BedrockRequestMetadata_value = _BedrockRequestMetadata.AddMember("value", _BedrockRequestMetadataValue)
+
+	BedrockModelSource_ModelId = BedrockModelSource.AddMember("ModelId", _String)
+
+	BedrockModelSource_RequestMetadata = BedrockModelSource.AddMember("RequestMetadata", _BedrockRequestMetadata)
+
 	BedrockProvisionedModelThroughputMetadata_Arn = BedrockProvisionedModelThroughputMetadata.AddMember("Arn", _String1024)
 
 	BestObjectiveNotImproving_MaxNumberOfTrainingJobsNotImproving = BestObjectiveNotImproving.AddMember("MaxNumberOfTrainingJobsNotImproving", _MaxNumberOfTrainingJobsNotImproving)
@@ -42351,6 +43515,8 @@ func init() {
 	ClusterTieredStorageConfig_Mode = ClusterTieredStorageConfig.AddMember("Mode", ClusterConfigMode)
 
 	ClusterTieredStorageConfig_InstanceMemoryAllocationPercentage = ClusterTieredStorageConfig.AddMember("InstanceMemoryAllocationPercentage", _ClusterInstanceMemoryAllocationPercentage)
+
+	CodeCommitConfig_RepositoryName = CodeCommitConfig.AddMember("RepositoryName", _CodeCommitRepositoryName)
 
 	CustomImage_ImageName = CustomImage.AddMember("ImageName", _ImageName)
 
@@ -44470,6 +45636,22 @@ func init() {
 
 	ErrorInfo_Reason = ErrorInfo.AddMember("Reason", _NonEmptyString256)
 
+	ModelMonitorSampling_SamplingPercentage = ModelMonitorSampling.AddMember("SamplingPercentage", _ModelMonitorSamplingPercentage)
+
+	ModelMonitorSampling_MaxRecords = ModelMonitorSampling.AddMember("MaxRecords", _ModelMonitorSamplingMaxRecords)
+
+	EvalCriteriaConfig_EvalCriteriaArn = EvalCriteriaConfig.AddMember("EvalCriteriaArn", _String)
+
+	EvalCriteriaConfig_EvalCriteriaVersion = EvalCriteriaConfig.AddMember("EvalCriteriaVersion", _String)
+
+	EvalCriteriaConfig_Sampling = EvalCriteriaConfig.AddMember("Sampling", ModelMonitorSampling)
+
+	_EvalCriteriaConfigList_member = _EvalCriteriaConfigList.AddMember("member", EvalCriteriaConfig)
+
+	EvaluationConfig_EvalCriteria = EvaluationConfig.AddMember("EvalCriteria", EvalCriteriaConfig)
+
+	EvaluationConfig_EvalCriteriaList = EvaluationConfig.AddMember("EvalCriteriaList", _EvalCriteriaConfigList)
+
 	EvaluationType_LLMAJ_EVALUATION = EvaluationType.AddMember("LLMAJ_EVALUATION", smithyprelude.Unit)
 
 	EvaluationType_CUSTOM_SCORER_EVALUATION = EvaluationType.AddMember("CUSTOM_SCORER_EVALUATION", smithyprelude.Unit)
@@ -45047,6 +46229,8 @@ func init() {
 	MlTools_DATASETS = MlTools.AddMember("DATASETS", smithyprelude.Unit)
 
 	MlTools_EVALUATORS = MlTools.AddMember("EVALUATORS", smithyprelude.Unit)
+
+	MlTools_OPTIMIZER = MlTools.AddMember("OPTIMIZER", smithyprelude.Unit)
 
 	_HiddenMlToolsList_member = _HiddenMlToolsList.AddMember("member", MlTools)
 
@@ -46490,6 +47674,10 @@ func init() {
 
 	JobCategory_AGENT_RFT_EVALUATION = JobCategory.AddMember("AGENT_RFT_EVALUATION", smithyprelude.Unit)
 
+	JobCategory_GEN_AI_EVALUATION = JobCategory.AddMember("GEN_AI_EVALUATION", smithyprelude.Unit)
+
+	JobCategory_GAP_ANALYSIS = JobCategory.AddMember("GAP_ANALYSIS", smithyprelude.Unit)
+
 	JobCategory_DATA_TRANSFORMATION = JobCategory.AddMember("DATA_TRANSFORMATION", smithyprelude.Unit)
 
 	JobStatus_IN_PROGRESS = JobStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
@@ -46729,6 +47917,116 @@ func init() {
 	LambdaStepMetadata_Arn = LambdaStepMetadata.AddMember("Arn", _String256)
 
 	LambdaStepMetadata_OutputParameters = LambdaStepMetadata.AddMember("OutputParameters", _OutputParameterList)
+
+	LeaderboardCandidateDimension_Key = LeaderboardCandidateDimension.AddMember("Key", _LeaderboardCandidateDimensionKey)
+
+	LeaderboardCandidateDimension_Value = LeaderboardCandidateDimension.AddMember("Value", _LeaderboardCandidateDimensionValue)
+
+	_LeaderboardCandidateDimensionList_member = _LeaderboardCandidateDimensionList.AddMember("member", LeaderboardCandidateDimension)
+
+	LeaderboardCustomerModelConfig_ModelRef = LeaderboardCustomerModelConfig.AddMember("ModelRef", _LeaderboardModelRef)
+
+	LeaderboardCustomerModelConfig_DatasetArn = LeaderboardCustomerModelConfig.AddMember("DatasetArn", _LeaderboardDatasetArn)
+
+	LeaderboardCustomerModelConfig_EvalCriteriaArn = LeaderboardCustomerModelConfig.AddMember("EvalCriteriaArn", _LeaderboardEvalCriteriaArn)
+
+	LeaderboardCustomerModelConfig_PromptTemplateArn = LeaderboardCustomerModelConfig.AddMember("PromptTemplateArn", _LeaderboardPromptTemplateArn)
+
+	LeaderboardCustomerModelConfig_Dimensions = LeaderboardCustomerModelConfig.AddMember("Dimensions", _LeaderboardCandidateDimensionList)
+
+	LeaderboardCandidateConfig_CustomerModelConfig = LeaderboardCandidateConfig.AddMember("CustomerModelConfig", LeaderboardCustomerModelConfig)
+
+	_LeaderboardMetricMap_key = _LeaderboardMetricMap.AddMember("key", _LeaderboardMetricName)
+
+	_LeaderboardMetricMap_value = _LeaderboardMetricMap.AddMember("value", _LeaderboardMetricValue)
+
+	LeaderboardCandidateEvaluationResult_CriterionName = LeaderboardCandidateEvaluationResult.AddMember("CriterionName", _LeaderboardCriterionName)
+
+	LeaderboardCandidateEvaluationResult_Metrics = LeaderboardCandidateEvaluationResult.AddMember("Metrics", _LeaderboardMetricMap)
+
+	LeaderboardCandidateEvaluationResult_SourceId = LeaderboardCandidateEvaluationResult.AddMember("SourceId", _LeaderboardSourceId)
+
+	LeaderboardCandidateEvaluationResult_RecordedAt = LeaderboardCandidateEvaluationResult.AddMember("RecordedAt", _Timestamp)
+
+	_LeaderboardCandidateEvaluationResultList_member = _LeaderboardCandidateEvaluationResultList.AddMember("member", LeaderboardCandidateEvaluationResult)
+
+	LeaderboardCandidateFilters_DatasetArn = LeaderboardCandidateFilters.AddMember("DatasetArn", _LeaderboardDatasetArn)
+
+	LeaderboardCandidateFilters_EvalCriteriaArn = LeaderboardCandidateFilters.AddMember("EvalCriteriaArn", _LeaderboardEvalCriteriaArn)
+
+	LeaderboardCandidateProducer_MLFLOW = LeaderboardCandidateProducer.AddMember("MLFLOW", smithyprelude.Unit)
+
+	LeaderboardCandidateProducer_EXTERNAL = LeaderboardCandidateProducer.AddMember("EXTERNAL", smithyprelude.Unit)
+
+	_LeaderboardLabelMap_key = _LeaderboardLabelMap.AddMember("key", _LeaderboardLabelKey)
+
+	_LeaderboardLabelMap_value = _LeaderboardLabelMap.AddMember("value", _LeaderboardLabelValue)
+
+	LeaderboardCandidateSummary_CandidateId = LeaderboardCandidateSummary.AddMember("CandidateId", _LeaderboardCandidateId)
+
+	LeaderboardCandidateSummary_DisplayName = LeaderboardCandidateSummary.AddMember("DisplayName", _LeaderboardCandidateDisplayName)
+
+	LeaderboardCandidateSummary_Labels = LeaderboardCandidateSummary.AddMember("Labels", _LeaderboardLabelMap)
+
+	LeaderboardCandidateSummary_CandidateConfig = LeaderboardCandidateSummary.AddMember("CandidateConfig", LeaderboardCandidateConfig)
+
+	LeaderboardCandidateSummary_EvaluationResults = LeaderboardCandidateSummary.AddMember("EvaluationResults", _LeaderboardCandidateEvaluationResultList)
+
+	_LeaderboardCandidateSummaryList_member = _LeaderboardCandidateSummaryList.AddMember("member", LeaderboardCandidateSummary)
+
+	_LeaderboardReferenceMap_key = _LeaderboardReferenceMap.AddMember("key", _LeaderboardReferenceKey)
+
+	_LeaderboardReferenceMap_value = _LeaderboardReferenceMap.AddMember("value", _LeaderboardReferenceValue)
+
+	LeaderboardEvaluationResult_CriterionName = LeaderboardEvaluationResult.AddMember("CriterionName", _LeaderboardCriterionName)
+
+	LeaderboardEvaluationResult_Metrics = LeaderboardEvaluationResult.AddMember("Metrics", _LeaderboardMetricMap)
+
+	LeaderboardEvaluationResult_Producer = LeaderboardEvaluationResult.AddMember("Producer", LeaderboardCandidateProducer)
+
+	LeaderboardEvaluationResult_SourceId = LeaderboardEvaluationResult.AddMember("SourceId", _LeaderboardSourceId)
+
+	LeaderboardEvaluationResult_SourceUrl = LeaderboardEvaluationResult.AddMember("SourceUrl", _LeaderboardSourceUrl)
+
+	LeaderboardEvaluationResult_References = LeaderboardEvaluationResult.AddMember("References", _LeaderboardReferenceMap)
+
+	LeaderboardEvaluationResult_RecordedAt = LeaderboardEvaluationResult.AddMember("RecordedAt", _Timestamp)
+
+	LeaderboardEvaluationResult_IngestedAt = LeaderboardEvaluationResult.AddMember("IngestedAt", _Timestamp)
+
+	_LeaderboardEvaluationResultList_member = _LeaderboardEvaluationResultList.AddMember("member", LeaderboardEvaluationResult)
+
+	_LeaderboardMetricNameList_member = _LeaderboardMetricNameList.AddMember("member", _LeaderboardMetricName)
+
+	LeaderboardRequiredMetric_CriterionName = LeaderboardRequiredMetric.AddMember("CriterionName", _LeaderboardCriterionName)
+
+	LeaderboardRequiredMetric_MetricNames = LeaderboardRequiredMetric.AddMember("MetricNames", _LeaderboardMetricNameList)
+
+	_LeaderboardRequiredMetricList_member = _LeaderboardRequiredMetricList.AddMember("member", LeaderboardRequiredMetric)
+
+	LeaderboardSortBy_CREATION_TIME = LeaderboardSortBy.AddMember("CREATION_TIME", smithyprelude.Unit)
+
+	LeaderboardSortBy_METRIC = LeaderboardSortBy.AddMember("METRIC", smithyprelude.Unit)
+
+	LeaderboardSortMetric_CriterionName = LeaderboardSortMetric.AddMember("CriterionName", _LeaderboardCriterionName)
+
+	LeaderboardSortMetric_MetricName = LeaderboardSortMetric.AddMember("MetricName", _LeaderboardMetricName)
+
+	LeaderboardSortOrder_ASCENDING = LeaderboardSortOrder.AddMember("ASCENDING", smithyprelude.Unit)
+
+	LeaderboardSortOrder_DESCENDING = LeaderboardSortOrder.AddMember("DESCENDING", smithyprelude.Unit)
+
+	LeaderboardSummary_Arn = LeaderboardSummary.AddMember("Arn", _LeaderboardArn)
+
+	LeaderboardSummary_Name = LeaderboardSummary.AddMember("Name", _LeaderboardName)
+
+	LeaderboardSummary_CreationTime = LeaderboardSummary.AddMember("CreationTime", _Timestamp)
+
+	LeaderboardSummary_LastModifiedTime = LeaderboardSummary.AddMember("LastModifiedTime", _Timestamp)
+
+	_LeaderboardSummaryList_member = _LeaderboardSummaryList.AddMember("member", LeaderboardSummary)
+
+	LeaderboardType_CUSTOMER_MODEL = LeaderboardType.AddMember("CUSTOMER_MODEL", smithyprelude.Unit)
 
 	_LineageEntityParameters_key = _LineageEntityParameters.AddMember("key", _StringParameterValue)
 
@@ -47334,6 +48632,96 @@ func init() {
 
 	ModelMetrics_Explainability = ModelMetrics.AddMember("Explainability", Explainability)
 
+	ModelMonitorConfigStatus_CREATING = ModelMonitorConfigStatus.AddMember("CREATING", smithyprelude.Unit)
+
+	ModelMonitorConfigStatus_ACTIVE = ModelMonitorConfigStatus.AddMember("ACTIVE", smithyprelude.Unit)
+
+	ModelMonitorConfigStatus_INACTIVE = ModelMonitorConfigStatus.AddMember("INACTIVE", smithyprelude.Unit)
+
+	ModelMonitorConfigStatus_UPDATING = ModelMonitorConfigStatus.AddMember("UPDATING", smithyprelude.Unit)
+
+	ModelMonitorConfigStatus_DELETING = ModelMonitorConfigStatus.AddMember("DELETING", smithyprelude.Unit)
+
+	ModelMonitorConfigStatus_FAILED = ModelMonitorConfigStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	ModelMonitorConfigStatus_DELETE_FAILED = ModelMonitorConfigStatus.AddMember("DELETE_FAILED", smithyprelude.Unit)
+
+	ModelMonitorTargetType_SAGEMAKER_ENDPOINT = ModelMonitorTargetType.AddMember("SAGEMAKER_ENDPOINT", smithyprelude.Unit)
+
+	ModelMonitorTargetType_BEDROCK_MODEL = ModelMonitorTargetType.AddMember("BEDROCK_MODEL", smithyprelude.Unit)
+
+	ModelMonitorTarget_TargetType = ModelMonitorTarget.AddMember("TargetType", ModelMonitorTargetType)
+
+	ModelMonitorTarget_TargetName = ModelMonitorTarget.AddMember("TargetName", _ModelMonitorTargetName)
+
+	ModelMonitorConfigSummary_ModelMonitorConfigArn = ModelMonitorConfigSummary.AddMember("ModelMonitorConfigArn", _ModelMonitorConfigArn)
+
+	ModelMonitorConfigSummary_ModelMonitorConfigName = ModelMonitorConfigSummary.AddMember("ModelMonitorConfigName", _ModelMonitorConfigName)
+
+	ModelMonitorConfigSummary_Status = ModelMonitorConfigSummary.AddMember("Status", ModelMonitorConfigStatus)
+
+	ModelMonitorConfigSummary_Target = ModelMonitorConfigSummary.AddMember("Target", ModelMonitorTarget)
+
+	ModelMonitorConfigSummary_CreatedAt = ModelMonitorConfigSummary.AddMember("CreatedAt", _Timestamp)
+
+	_ModelMonitorConfigSummaryList_member = _ModelMonitorConfigSummaryList.AddMember("member", ModelMonitorConfigSummary)
+
+	ModelMonitorExecutionReasonCode_NO_TRAFFIC = ModelMonitorExecutionReasonCode.AddMember("NO_TRAFFIC", smithyprelude.Unit)
+
+	ModelMonitorExecutionReasonCode_MOSTLY_UNPARSABLE = ModelMonitorExecutionReasonCode.AddMember("MOSTLY_UNPARSABLE", smithyprelude.Unit)
+
+	ModelMonitorExecutionReasonCode_SPANS_MISSING_TRACE_ID = ModelMonitorExecutionReasonCode.AddMember("SPANS_MISSING_TRACE_ID", smithyprelude.Unit)
+
+	ModelMonitorExecutionReasonCode_NO_USABLE_SPANS = ModelMonitorExecutionReasonCode.AddMember("NO_USABLE_SPANS", smithyprelude.Unit)
+
+	ModelMonitorExecutionReasonCode_TRACES_INCOMPLETE = ModelMonitorExecutionReasonCode.AddMember("TRACES_INCOMPLETE", smithyprelude.Unit)
+
+	ModelMonitorExecutionReasonCode_SAMPLING_EXCLUDED_ALL = ModelMonitorExecutionReasonCode.AddMember("SAMPLING_EXCLUDED_ALL", smithyprelude.Unit)
+
+	ModelMonitorExecutionReasonCode_ALL_UNEVALUABLE = ModelMonitorExecutionReasonCode.AddMember("ALL_UNEVALUABLE", smithyprelude.Unit)
+
+	ModelMonitorExecutionReasonCode_TRACE_FORMAT_NOT_SUPPORTED = ModelMonitorExecutionReasonCode.AddMember("TRACE_FORMAT_NOT_SUPPORTED", smithyprelude.Unit)
+
+	ModelMonitorExecutionStatus_PENDING = ModelMonitorExecutionStatus.AddMember("PENDING", smithyprelude.Unit)
+
+	ModelMonitorExecutionStatus_IN_PROGRESS = ModelMonitorExecutionStatus.AddMember("IN_PROGRESS", smithyprelude.Unit)
+
+	ModelMonitorExecutionStatus_COMPLETED = ModelMonitorExecutionStatus.AddMember("COMPLETED", smithyprelude.Unit)
+
+	ModelMonitorExecutionStatus_FAILED = ModelMonitorExecutionStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	ModelMonitorExecutionStatus_STOPPING = ModelMonitorExecutionStatus.AddMember("STOPPING", smithyprelude.Unit)
+
+	ModelMonitorExecutionStatus_STOPPED = ModelMonitorExecutionStatus.AddMember("STOPPED", smithyprelude.Unit)
+
+	ModelMonitorExecutionSummary_ScheduledAt = ModelMonitorExecutionSummary.AddMember("ScheduledAt", _Timestamp)
+
+	ModelMonitorExecutionSummary_Status = ModelMonitorExecutionSummary.AddMember("Status", ModelMonitorExecutionStatus)
+
+	ModelMonitorExecutionSummary_StartedAt = ModelMonitorExecutionSummary.AddMember("StartedAt", _Timestamp)
+
+	ModelMonitorExecutionSummary_EndedAt = ModelMonitorExecutionSummary.AddMember("EndedAt", _Timestamp)
+
+	ModelMonitorExecutionSummary_TracesSampled = ModelMonitorExecutionSummary.AddMember("TracesSampled", _ModelMonitorExecutionCount)
+
+	ModelMonitorExecutionSummary_ReasonCode = ModelMonitorExecutionSummary.AddMember("ReasonCode", ModelMonitorExecutionReasonCode)
+
+	_ModelMonitorExecutionSummaryList_member = _ModelMonitorExecutionSummaryList.AddMember("member", ModelMonitorExecutionSummary)
+
+	ModelMonitorScheduleConfig_ScheduleExpression = ModelMonitorScheduleConfig.AddMember("ScheduleExpression", _String)
+
+	ModelMonitorScorerStat_EvaluatorArn = ModelMonitorScorerStat.AddMember("EvaluatorArn", _ModelMonitorEvaluatorArn)
+
+	ModelMonitorScorerStat_ScorerInvocationsRun = ModelMonitorScorerStat.AddMember("ScorerInvocationsRun", _ModelMonitorExecutionCount)
+
+	ModelMonitorScorerStat_ScorerInvocationsSucceeded = ModelMonitorScorerStat.AddMember("ScorerInvocationsSucceeded", _ModelMonitorExecutionCount)
+
+	ModelMonitorScorerStat_ScorerInvocationsFailed = ModelMonitorScorerStat.AddMember("ScorerInvocationsFailed", _ModelMonitorExecutionCount)
+
+	ModelMonitorScorerStat_FailureKind = ModelMonitorScorerStat.AddMember("FailureKind", _String)
+
+	_ModelMonitorScorerStatList_member = _ModelMonitorScorerStatList.AddMember("member", ModelMonitorScorerStat)
+
 	SourceAlgorithm_ModelDataUrl = SourceAlgorithm.AddMember("ModelDataUrl", _Url)
 
 	SourceAlgorithm_ModelDataSource = SourceAlgorithm.AddMember("ModelDataSource", ModelDataSource)
@@ -47701,6 +49089,14 @@ func init() {
 	MonitoringScheduleSummary_MonitoringType = MonitoringScheduleSummary.AddMember("MonitoringType", MonitoringType)
 
 	_MonitoringScheduleSummaryList_member = _MonitoringScheduleSummaryList.AddMember("member", MonitoringScheduleSummary)
+
+	SageMakerEndpointSource_EndpointName = SageMakerEndpointSource.AddMember("EndpointName", _String)
+
+	SageMakerEndpointSource_VariantName = SageMakerEndpointSource.AddMember("VariantName", _String)
+
+	MonitoringSource_SageMakerEndpoint = MonitoringSource.AddMember("SageMakerEndpoint", SageMakerEndpointSource)
+
+	MonitoringSource_BedrockModel = MonitoringSource.AddMember("BedrockModel", BedrockModelSource)
 
 	_MoveClusterNodeIds_member = _MoveClusterNodeIds.AddMember("member", _ClusterNodeId)
 
@@ -48854,6 +50250,20 @@ func init() {
 
 	_TemplateProviderDetailList_member = _TemplateProviderDetailList.AddMember("member", TemplateProviderDetail)
 
+	ProjectType_CLASSIC = ProjectType.AddMember("CLASSIC", smithyprelude.Unit)
+
+	ProjectType_STANDARD = ProjectType.AddMember("STANDARD", smithyprelude.Unit)
+
+	RepositoryConfig_CodeCommitConfig = RepositoryConfig.AddMember("CodeCommitConfig", CodeCommitConfig)
+
+	ProjectConfigDetails_RepositoryConfig = ProjectConfigDetails.AddMember("RepositoryConfig", RepositoryConfig)
+
+	ProjectConfigDetails_RepositoryUrl = ProjectConfigDetails.AddMember("RepositoryUrl", _ProjectRepositoryUrl)
+
+	ProjectConfigDetails_LeaderboardArn = ProjectConfigDetails.AddMember("LeaderboardArn", _LeaderboardArn)
+
+	ProjectConfigDetails_StatusMessage = ProjectConfigDetails.AddMember("StatusMessage", _ProjectStatusMessage)
+
 	Project_ProjectArn = Project.AddMember("ProjectArn", _ProjectArn)
 
 	Project_ProjectName = Project.AddMember("ProjectName", _ProjectEntityName)
@@ -48880,6 +50290,14 @@ func init() {
 
 	Project_LastModifiedBy = Project.AddMember("LastModifiedBy", UserContext)
 
+	Project_ProjectType = Project.AddMember("ProjectType", ProjectType)
+
+	Project_ProjectConfigDetails = Project.AddMember("ProjectConfigDetails", ProjectConfigDetails)
+
+	ProjectConfig_RepositoryConfig = ProjectConfig.AddMember("RepositoryConfig", RepositoryConfig)
+
+	ProjectConfig_LeaderboardArn = ProjectConfig.AddMember("LeaderboardArn", _LeaderboardArn)
+
 	ProjectSortBy_NAME = ProjectSortBy.AddMember("NAME", smithyprelude.Unit)
 
 	ProjectSortBy_CREATION_TIME = ProjectSortBy.AddMember("CREATION_TIME", smithyprelude.Unit)
@@ -48899,6 +50317,8 @@ func init() {
 	ProjectSummary_CreationTime = ProjectSummary.AddMember("CreationTime", _Timestamp)
 
 	ProjectSummary_ProjectStatus = ProjectSummary.AddMember("ProjectStatus", ProjectStatus)
+
+	ProjectSummary_ProjectType = ProjectSummary.AddMember("ProjectType", ProjectType)
 
 	_ProjectSummaryList_member = _ProjectSummaryList.AddMember("member", ProjectSummary)
 
@@ -49948,6 +51368,14 @@ func init() {
 
 	TotalHits_Relation = TotalHits.AddMember("Relation", Relation)
 
+	TracingConfig_EnableTracing = TracingConfig.AddMember("EnableTracing", _EnableTracing)
+
+	TracingConfig_InitialSamplingPercentage = TracingConfig.AddMember("InitialSamplingPercentage", _SamplingPercentage)
+
+	TracingConfig_LargePayloadDeliveryS3Uri = TracingConfig.AddMember("LargePayloadDeliveryS3Uri", _DestinationS3Uri)
+
+	TracingConfig_KmsKeyId = TracingConfig.AddMember("KmsKeyId", _KmsKeyId)
+
 	TrackingServerMaintenanceStatus_MAINTENANCE_IN_PROGRESS = TrackingServerMaintenanceStatus.AddMember("MAINTENANCE_IN_PROGRESS", smithyprelude.Unit)
 
 	TrackingServerMaintenanceStatus_MAINTENANCE_COMPLETE = TrackingServerMaintenanceStatus.AddMember("MAINTENANCE_COMPLETE", smithyprelude.Unit)
@@ -50456,11 +51884,15 @@ func init() {
 
 	VendorGuidance_ARCHIVED = VendorGuidance.AddMember("ARCHIVED", smithyprelude.Unit)
 
+	VertexSource_SourceUri = VertexSource.AddMember("SourceUri", _String2048)
+
 	Vertex_Arn = Vertex.AddMember("Arn", _AssociationEntityArn)
 
 	Vertex_Type = Vertex.AddMember("Type", _String40)
 
 	Vertex_LineageType = Vertex.AddMember("LineageType", LineageType)
+
+	Vertex_Source = Vertex.AddMember("Source", VertexSource)
 
 	_Vertices_member = _Vertices.AddMember("member", Vertex)
 
@@ -50573,6 +52005,20 @@ func init() {
 	AddAssociationResponse_SourceArn = AddAssociationResponse.AddMember("SourceArn", _AssociationEntityArn)
 
 	AddAssociationResponse_DestinationArn = AddAssociationResponse.AddMember("DestinationArn", _AssociationEntityArn)
+
+	AddCandidateRequest_LeaderboardArn = AddCandidateRequest.AddMember("LeaderboardArn", _LeaderboardArn)
+
+	AddCandidateRequest_DisplayName = AddCandidateRequest.AddMember("DisplayName", _LeaderboardCandidateDisplayName)
+
+	AddCandidateRequest_Labels = AddCandidateRequest.AddMember("Labels", _LeaderboardLabelMap)
+
+	AddCandidateRequest_CandidateConfig = AddCandidateRequest.AddMember("CandidateConfig", LeaderboardCandidateConfig)
+
+	AddCandidateRequest_EvaluationResults = AddCandidateRequest.AddMember("EvaluationResults", _LeaderboardEvaluationResultList)
+
+	AddCandidateRequest_ClientToken = AddCandidateRequest.AddMember("ClientToken", _LeaderboardClientToken)
+
+	AddCandidateResponse_CandidateId = AddCandidateResponse.AddMember("CandidateId", _LeaderboardCandidateId)
 
 	AddInferenceGatewayRequest_Identifier = AddInferenceGatewayRequest.AddMember("Identifier", _GlobalInferenceGatewayIdentifier)
 
@@ -51106,6 +52552,8 @@ func init() {
 
 	CreateEndpointConfigInput_MetricsConfig = CreateEndpointConfigInput.AddMember("MetricsConfig", MetricsConfig)
 
+	CreateEndpointConfigInput_TracingConfig = CreateEndpointConfigInput.AddMember("TracingConfig", TracingConfig)
+
 	CreateEndpointConfigInput_CrossRegionTrafficConfig = CreateEndpointConfigInput.AddMember("CrossRegionTrafficConfig", CrossRegionTrafficConfig)
 
 	CreateEndpointConfigOutput_EndpointConfigArn = CreateEndpointConfigOutput.AddMember("EndpointConfigArn", _EndpointConfigArn)
@@ -51404,6 +52852,20 @@ func init() {
 
 	CreateLabelingJobResponse_LabelingJobArn = CreateLabelingJobResponse.AddMember("LabelingJobArn", _LabelingJobArn)
 
+	CreateLeaderboardRequest_Name = CreateLeaderboardRequest.AddMember("Name", _LeaderboardName)
+
+	CreateLeaderboardRequest_Type = CreateLeaderboardRequest.AddMember("Type", LeaderboardType)
+
+	CreateLeaderboardRequest_Description = CreateLeaderboardRequest.AddMember("Description", _LeaderboardDescription)
+
+	CreateLeaderboardRequest_RequiredMetrics = CreateLeaderboardRequest.AddMember("RequiredMetrics", _LeaderboardRequiredMetricList)
+
+	CreateLeaderboardRequest_ClientToken = CreateLeaderboardRequest.AddMember("ClientToken", _LeaderboardClientToken)
+
+	CreateLeaderboardRequest_Tags = CreateLeaderboardRequest.AddMember("Tags", _TagList)
+
+	CreateLeaderboardResponse_Arn = CreateLeaderboardResponse.AddMember("Arn", _LeaderboardArn)
+
 	CreateMlflowAppRequest_Name = CreateMlflowAppRequest.AddMember("Name", _MlflowAppName)
 
 	CreateMlflowAppRequest_ArtifactStoreUri = CreateMlflowAppRequest.AddMember("ArtifactStoreUri", _S3Uri)
@@ -51411,6 +52873,8 @@ func init() {
 	CreateMlflowAppRequest_RoleArn = CreateMlflowAppRequest.AddMember("RoleArn", _RoleArn)
 
 	CreateMlflowAppRequest_KmsKeyId = CreateMlflowAppRequest.AddMember("KmsKeyId", _KmsKeyId)
+
+	CreateMlflowAppRequest_AccessControlConfiguration = CreateMlflowAppRequest.AddMember("AccessControlConfiguration", AccessControlConfiguration)
 
 	CreateMlflowAppRequest_ModelRegistrationMode = CreateMlflowAppRequest.AddMember("ModelRegistrationMode", ModelRegistrationMode)
 
@@ -51527,6 +52991,22 @@ func init() {
 	CreateModelInput_VpcConfig = CreateModelInput.AddMember("VpcConfig", VpcConfig)
 
 	CreateModelInput_EnableNetworkIsolation = CreateModelInput.AddMember("EnableNetworkIsolation", _Boolean)
+
+	CreateModelMonitorConfigRequest_ModelMonitorConfigName = CreateModelMonitorConfigRequest.AddMember("ModelMonitorConfigName", _ModelMonitorConfigName)
+
+	CreateModelMonitorConfigRequest_MonitoringSource = CreateModelMonitorConfigRequest.AddMember("MonitoringSource", MonitoringSource)
+
+	CreateModelMonitorConfigRequest_EvaluationConfig = CreateModelMonitorConfigRequest.AddMember("EvaluationConfig", EvaluationConfig)
+
+	CreateModelMonitorConfigRequest_ScheduleConfig = CreateModelMonitorConfigRequest.AddMember("ScheduleConfig", ModelMonitorScheduleConfig)
+
+	CreateModelMonitorConfigRequest_RoleArn = CreateModelMonitorConfigRequest.AddMember("RoleArn", _RoleArn)
+
+	CreateModelMonitorConfigRequest_Tags = CreateModelMonitorConfigRequest.AddMember("Tags", _TagList)
+
+	CreateModelMonitorConfigRequest_ClientToken = CreateModelMonitorConfigRequest.AddMember("ClientToken", _ModelMonitorClientToken)
+
+	CreateModelMonitorConfigResponse_ModelMonitorConfigArn = CreateModelMonitorConfigResponse.AddMember("ModelMonitorConfigArn", _ModelMonitorConfigArn)
 
 	CreateModelOutput_ModelArn = CreateModelOutput.AddMember("ModelArn", _ModelArn)
 
@@ -51822,6 +53302,8 @@ func init() {
 
 	CreateProjectInput_TemplateProviders = CreateProjectInput.AddMember("TemplateProviders", _CreateTemplateProviderList)
 
+	CreateProjectInput_ProjectConfig = CreateProjectInput.AddMember("ProjectConfig", ProjectConfig)
+
 	CreateProjectOutput_ProjectArn = CreateProjectOutput.AddMember("ProjectArn", _ProjectArn)
 
 	CreateProjectOutput_ProjectId = CreateProjectOutput.AddMember("ProjectId", _ProjectId)
@@ -52092,6 +53574,10 @@ func init() {
 
 	DeleteAssociationResponse_DestinationArn = DeleteAssociationResponse.AddMember("DestinationArn", _AssociationEntityArn)
 
+	DeleteCandidateRequest_LeaderboardArn = DeleteCandidateRequest.AddMember("LeaderboardArn", _LeaderboardArn)
+
+	DeleteCandidateRequest_CandidateId = DeleteCandidateRequest.AddMember("CandidateId", _LeaderboardCandidateId)
+
 	DeleteClusterExtensionRequest_ClusterArn = DeleteClusterExtensionRequest.AddMember("ClusterArn", _ClusterArn)
 
 	DeleteClusterExtensionRequest_ExtensionArn = DeleteClusterExtensionRequest.AddMember("ExtensionArn", _ExtensionArn)
@@ -52190,6 +53676,8 @@ func init() {
 
 	DeleteJobRequest_JobCategory = DeleteJobRequest.AddMember("JobCategory", JobCategory)
 
+	DeleteLeaderboardRequest_Arn = DeleteLeaderboardRequest.AddMember("Arn", _LeaderboardArn)
+
 	DeleteMlflowAppRequest_Arn = DeleteMlflowAppRequest.AddMember("Arn", _MlflowAppArn)
 
 	DeleteMlflowAppResponse_Arn = DeleteMlflowAppResponse.AddMember("Arn", _MlflowAppArn)
@@ -52205,6 +53693,8 @@ func init() {
 	DeleteModelExplainabilityJobDefinitionRequest_JobDefinitionName = DeleteModelExplainabilityJobDefinitionRequest.AddMember("JobDefinitionName", _MonitoringJobDefinitionName)
 
 	DeleteModelInput_ModelName = DeleteModelInput.AddMember("ModelName", _ModelName)
+
+	DeleteModelMonitorConfigRequest_ModelMonitorConfigNameOrArn = DeleteModelMonitorConfigRequest.AddMember("ModelMonitorConfigNameOrArn", _ModelMonitorConfigNameOrArn)
 
 	DeleteModelPackageGroupInput_ModelPackageGroupName = DeleteModelPackageGroupInput.AddMember("ModelPackageGroupName", _ArnOrName)
 
@@ -53004,6 +54494,8 @@ func init() {
 
 	DescribeEndpointConfigOutput_MetricsConfig = DescribeEndpointConfigOutput.AddMember("MetricsConfig", MetricsConfig)
 
+	DescribeEndpointConfigOutput_TracingConfig = DescribeEndpointConfigOutput.AddMember("TracingConfig", TracingConfig)
+
 	DescribeEndpointConfigOutput_CrossRegionTrafficConfig = DescribeEndpointConfigOutput.AddMember("CrossRegionTrafficConfig", CrossRegionTrafficConfig)
 
 	DescribeEndpointInput_EndpointName = DescribeEndpointInput.AddMember("EndpointName", _EndpointName)
@@ -53037,6 +54529,8 @@ func init() {
 	DescribeEndpointOutput_ShadowProductionVariants = DescribeEndpointOutput.AddMember("ShadowProductionVariants", _ProductionVariantSummaryList)
 
 	DescribeEndpointOutput_MetricsConfig = DescribeEndpointOutput.AddMember("MetricsConfig", MetricsConfig)
+
+	DescribeEndpointOutput_TracingConfig = DescribeEndpointOutput.AddMember("TracingConfig", TracingConfig)
 
 	DescribeEndpointOutput_CrossRegionTrafficConfig = DescribeEndpointOutput.AddMember("CrossRegionTrafficConfig", CrossRegionTrafficConfig)
 
@@ -53569,6 +55063,8 @@ func init() {
 	DescribeMlflowAppResponse_RoleArn = DescribeMlflowAppResponse.AddMember("RoleArn", _RoleArn)
 
 	DescribeMlflowAppResponse_KmsKeyId = DescribeMlflowAppResponse.AddMember("KmsKeyId", _KmsKeyId)
+
+	DescribeMlflowAppResponse_AccessControlConfiguration = DescribeMlflowAppResponse.AddMember("AccessControlConfiguration", AccessControlConfiguration)
 
 	DescribeMlflowAppResponse_Status = DescribeMlflowAppResponse.AddMember("Status", MlflowAppStatus)
 
@@ -54174,6 +55670,10 @@ func init() {
 
 	DescribeProjectOutput_LastModifiedBy = DescribeProjectOutput.AddMember("LastModifiedBy", UserContext)
 
+	DescribeProjectOutput_ProjectType = DescribeProjectOutput.AddMember("ProjectType", ProjectType)
+
+	DescribeProjectOutput_ProjectConfigDetails = DescribeProjectOutput.AddMember("ProjectConfigDetails", ProjectConfigDetails)
+
 	DescribeReservedCapacityRequest_ReservedCapacityArn = DescribeReservedCapacityRequest.AddMember("ReservedCapacityArn", _ReservedCapacityArn)
 
 	DescribeReservedCapacityResponse_ReservedCapacityArn = DescribeReservedCapacityResponse.AddMember("ReservedCapacityArn", _ReservedCapacityArn)
@@ -54586,6 +56086,26 @@ func init() {
 
 	ExtendTrainingPlanResponse_TrainingPlanExtensions = ExtendTrainingPlanResponse.AddMember("TrainingPlanExtensions", _TrainingPlanExtensions)
 
+	GetCandidateRequest_LeaderboardArn = GetCandidateRequest.AddMember("LeaderboardArn", _LeaderboardArn)
+
+	GetCandidateRequest_CandidateId = GetCandidateRequest.AddMember("CandidateId", _LeaderboardCandidateId)
+
+	GetCandidateResponse_CandidateId = GetCandidateResponse.AddMember("CandidateId", _LeaderboardCandidateId)
+
+	GetCandidateResponse_LeaderboardArn = GetCandidateResponse.AddMember("LeaderboardArn", _LeaderboardArn)
+
+	GetCandidateResponse_DisplayName = GetCandidateResponse.AddMember("DisplayName", _LeaderboardCandidateDisplayName)
+
+	GetCandidateResponse_Labels = GetCandidateResponse.AddMember("Labels", _LeaderboardLabelMap)
+
+	GetCandidateResponse_CandidateConfig = GetCandidateResponse.AddMember("CandidateConfig", LeaderboardCandidateConfig)
+
+	GetCandidateResponse_EvaluationResults = GetCandidateResponse.AddMember("EvaluationResults", _LeaderboardEvaluationResultList)
+
+	GetCandidateResponse_CreationTime = GetCandidateResponse.AddMember("CreationTime", _Timestamp)
+
+	GetCandidateResponse_LastModifiedTime = GetCandidateResponse.AddMember("LastModifiedTime", _Timestamp)
+
 	GetCapacityReservationUsageRequest_SMCapacityReservationArn = GetCapacityReservationUsageRequest.AddMember("SMCapacityReservationArn", _CapacityReservationArn)
 
 	GetCapacityReservationUsageRequest_MaxResults = GetCapacityReservationUsageRequest.AddMember("MaxResults", _MaxResults)
@@ -54630,11 +56150,89 @@ func init() {
 
 	GetEndpointPolicyResponse_ResourcePolicy = GetEndpointPolicyResponse.AddMember("ResourcePolicy", _EndpointPolicyDocument)
 
+	GetLeaderboardRequest_Arn = GetLeaderboardRequest.AddMember("Arn", _LeaderboardArn)
+
+	GetLeaderboardResponse_Arn = GetLeaderboardResponse.AddMember("Arn", _LeaderboardArn)
+
+	GetLeaderboardResponse_Name = GetLeaderboardResponse.AddMember("Name", _LeaderboardName)
+
+	GetLeaderboardResponse_Type = GetLeaderboardResponse.AddMember("Type", LeaderboardType)
+
+	GetLeaderboardResponse_Description = GetLeaderboardResponse.AddMember("Description", _LeaderboardDescription)
+
+	GetLeaderboardResponse_RequiredMetrics = GetLeaderboardResponse.AddMember("RequiredMetrics", _LeaderboardRequiredMetricList)
+
+	GetLeaderboardResponse_Tags = GetLeaderboardResponse.AddMember("Tags", _TagList)
+
+	GetLeaderboardResponse_CreationTime = GetLeaderboardResponse.AddMember("CreationTime", _Timestamp)
+
 	GetLineageGroupPolicyRequest_LineageGroupName = GetLineageGroupPolicyRequest.AddMember("LineageGroupName", _LineageGroupNameOrArn)
 
 	GetLineageGroupPolicyResponse_LineageGroupArn = GetLineageGroupPolicyResponse.AddMember("LineageGroupArn", _LineageGroupArn)
 
 	GetLineageGroupPolicyResponse_ResourcePolicy = GetLineageGroupPolicyResponse.AddMember("ResourcePolicy", _ResourcePolicyString)
+
+	GetModelMonitorConfigRequest_ModelMonitorConfigNameOrArn = GetModelMonitorConfigRequest.AddMember("ModelMonitorConfigNameOrArn", _ModelMonitorConfigNameOrArn)
+
+	GetModelMonitorConfigResponse_ModelMonitorConfigArn = GetModelMonitorConfigResponse.AddMember("ModelMonitorConfigArn", _ModelMonitorConfigArn)
+
+	GetModelMonitorConfigResponse_ModelMonitorConfigName = GetModelMonitorConfigResponse.AddMember("ModelMonitorConfigName", _ModelMonitorConfigName)
+
+	GetModelMonitorConfigResponse_MonitoringSource = GetModelMonitorConfigResponse.AddMember("MonitoringSource", MonitoringSource)
+
+	GetModelMonitorConfigResponse_EvaluationConfig = GetModelMonitorConfigResponse.AddMember("EvaluationConfig", EvaluationConfig)
+
+	GetModelMonitorConfigResponse_ScheduleConfig = GetModelMonitorConfigResponse.AddMember("ScheduleConfig", ModelMonitorScheduleConfig)
+
+	GetModelMonitorConfigResponse_Status = GetModelMonitorConfigResponse.AddMember("Status", ModelMonitorConfigStatus)
+
+	GetModelMonitorConfigResponse_StatusReason = GetModelMonitorConfigResponse.AddMember("StatusReason", _ModelMonitorConfigStatusReason)
+
+	GetModelMonitorConfigResponse_Version = GetModelMonitorConfigResponse.AddMember("Version", _ModelMonitorConfigVersion)
+
+	GetModelMonitorConfigResponse_RoleArn = GetModelMonitorConfigResponse.AddMember("RoleArn", _RoleArn)
+
+	GetModelMonitorConfigResponse_CreatedAt = GetModelMonitorConfigResponse.AddMember("CreatedAt", _Timestamp)
+
+	GetModelMonitorConfigResponse_UpdatedAt = GetModelMonitorConfigResponse.AddMember("UpdatedAt", _Timestamp)
+
+	GetModelMonitorExecutionRequest_ModelMonitorConfigNameOrArn = GetModelMonitorExecutionRequest.AddMember("ModelMonitorConfigNameOrArn", _ModelMonitorConfigNameOrArn)
+
+	GetModelMonitorExecutionRequest_ScheduledAt = GetModelMonitorExecutionRequest.AddMember("ScheduledAt", _Timestamp)
+
+	GetModelMonitorExecutionResponse_ModelMonitorConfigArn = GetModelMonitorExecutionResponse.AddMember("ModelMonitorConfigArn", _ModelMonitorConfigArn)
+
+	GetModelMonitorExecutionResponse_ModelMonitorConfigName = GetModelMonitorExecutionResponse.AddMember("ModelMonitorConfigName", _ModelMonitorConfigName)
+
+	GetModelMonitorExecutionResponse_ConfigVersion = GetModelMonitorExecutionResponse.AddMember("ConfigVersion", _ModelMonitorConfigVersion)
+
+	GetModelMonitorExecutionResponse_ScheduledAt = GetModelMonitorExecutionResponse.AddMember("ScheduledAt", _Timestamp)
+
+	GetModelMonitorExecutionResponse_StartedAt = GetModelMonitorExecutionResponse.AddMember("StartedAt", _Timestamp)
+
+	GetModelMonitorExecutionResponse_EndedAt = GetModelMonitorExecutionResponse.AddMember("EndedAt", _Timestamp)
+
+	GetModelMonitorExecutionResponse_Status = GetModelMonitorExecutionResponse.AddMember("Status", ModelMonitorExecutionStatus)
+
+	GetModelMonitorExecutionResponse_FailureReason = GetModelMonitorExecutionResponse.AddMember("FailureReason", _ModelMonitorExecutionFailureReason)
+
+	GetModelMonitorExecutionResponse_ReasonCode = GetModelMonitorExecutionResponse.AddMember("ReasonCode", ModelMonitorExecutionReasonCode)
+
+	GetModelMonitorExecutionResponse_TracesRead = GetModelMonitorExecutionResponse.AddMember("TracesRead", _ModelMonitorExecutionCount)
+
+	GetModelMonitorExecutionResponse_TracesSampled = GetModelMonitorExecutionResponse.AddMember("TracesSampled", _ModelMonitorExecutionCount)
+
+	GetModelMonitorExecutionResponse_ScorerCount = GetModelMonitorExecutionResponse.AddMember("ScorerCount", _ModelMonitorScorerCount)
+
+	GetModelMonitorExecutionResponse_ScorerInvocationsRun = GetModelMonitorExecutionResponse.AddMember("ScorerInvocationsRun", _ModelMonitorExecutionCount)
+
+	GetModelMonitorExecutionResponse_ScorerInvocationsSucceeded = GetModelMonitorExecutionResponse.AddMember("ScorerInvocationsSucceeded", _ModelMonitorExecutionCount)
+
+	GetModelMonitorExecutionResponse_ScorerInvocationsFailed = GetModelMonitorExecutionResponse.AddMember("ScorerInvocationsFailed", _ModelMonitorExecutionCount)
+
+	GetModelMonitorExecutionResponse_PerScorer = GetModelMonitorExecutionResponse.AddMember("PerScorer", _ModelMonitorScorerStatList)
+
+	GetModelMonitorExecutionResponse_EvalCriteriaVersion = GetModelMonitorExecutionResponse.AddMember("EvalCriteriaVersion", _ModelMonitorCriteriaVersion)
 
 	GetModelPackageGroupPolicyInput_ModelPackageGroupName = GetModelPackageGroupPolicyInput.AddMember("ModelPackageGroupName", _EntityName)
 
@@ -54937,6 +56535,24 @@ func init() {
 	ListCandidatesForAutoMLJobResponse_Candidates = ListCandidatesForAutoMLJobResponse.AddMember("Candidates", _AutoMLCandidates)
 
 	ListCandidatesForAutoMLJobResponse_NextToken = ListCandidatesForAutoMLJobResponse.AddMember("NextToken", _NextToken)
+
+	ListCandidatesRequest_LeaderboardArn = ListCandidatesRequest.AddMember("LeaderboardArn", _LeaderboardArn)
+
+	ListCandidatesRequest_Filters = ListCandidatesRequest.AddMember("Filters", LeaderboardCandidateFilters)
+
+	ListCandidatesRequest_SortBy = ListCandidatesRequest.AddMember("SortBy", LeaderboardSortBy)
+
+	ListCandidatesRequest_SortMetric = ListCandidatesRequest.AddMember("SortMetric", LeaderboardSortMetric)
+
+	ListCandidatesRequest_SortOrder = ListCandidatesRequest.AddMember("SortOrder", LeaderboardSortOrder)
+
+	ListCandidatesRequest_MaxResults = ListCandidatesRequest.AddMember("MaxResults", _LeaderboardMaxResults)
+
+	ListCandidatesRequest_NextToken = ListCandidatesRequest.AddMember("NextToken", _NextToken)
+
+	ListCandidatesResponse_Items = ListCandidatesResponse.AddMember("Items", _LeaderboardCandidateSummaryList)
+
+	ListCandidatesResponse_NextToken = ListCandidatesResponse.AddMember("NextToken", _NextToken)
 
 	ListCapacityReservationsRequest_MaxResults = ListCapacityReservationsRequest.AddMember("MaxResults", _MaxResults)
 
@@ -55740,6 +57356,14 @@ func init() {
 
 	ListLabelingJobsResponse_NextToken = ListLabelingJobsResponse.AddMember("NextToken", _NextToken)
 
+	ListLeaderboardsRequest_MaxResults = ListLeaderboardsRequest.AddMember("MaxResults", _LeaderboardMaxResults)
+
+	ListLeaderboardsRequest_NextToken = ListLeaderboardsRequest.AddMember("NextToken", _NextToken)
+
+	ListLeaderboardsResponse_Items = ListLeaderboardsResponse.AddMember("Items", _LeaderboardSummaryList)
+
+	ListLeaderboardsResponse_NextToken = ListLeaderboardsResponse.AddMember("NextToken", _NextToken)
+
 	ListLineageGroupsRequest_CreatedAfter = ListLineageGroupsRequest.AddMember("CreatedAfter", _Timestamp)
 
 	ListLineageGroupsRequest_CreatedBefore = ListLineageGroupsRequest.AddMember("CreatedBefore", _Timestamp)
@@ -55913,6 +57537,34 @@ func init() {
 	ListModelMetadataResponse_ModelMetadataSummaries = ListModelMetadataResponse.AddMember("ModelMetadataSummaries", _ModelMetadataSummaries)
 
 	ListModelMetadataResponse_NextToken = ListModelMetadataResponse.AddMember("NextToken", _NextToken)
+
+	ListModelMonitorConfigsRequest_TargetType = ListModelMonitorConfigsRequest.AddMember("TargetType", ModelMonitorTargetType)
+
+	ListModelMonitorConfigsRequest_TargetName = ListModelMonitorConfigsRequest.AddMember("TargetName", _ModelMonitorTargetName)
+
+	ListModelMonitorConfigsRequest_NextToken = ListModelMonitorConfigsRequest.AddMember("NextToken", _NextToken)
+
+	ListModelMonitorConfigsRequest_MaxResults = ListModelMonitorConfigsRequest.AddMember("MaxResults", _MaxResults)
+
+	ListModelMonitorConfigsResponse_ModelMonitorConfigSummaries = ListModelMonitorConfigsResponse.AddMember("ModelMonitorConfigSummaries", _ModelMonitorConfigSummaryList)
+
+	ListModelMonitorConfigsResponse_NextToken = ListModelMonitorConfigsResponse.AddMember("NextToken", _NextToken)
+
+	ListModelMonitorExecutionsRequest_ModelMonitorConfigNameOrArn = ListModelMonitorExecutionsRequest.AddMember("ModelMonitorConfigNameOrArn", _ModelMonitorConfigNameOrArn)
+
+	ListModelMonitorExecutionsRequest_StatusEquals = ListModelMonitorExecutionsRequest.AddMember("StatusEquals", ModelMonitorExecutionStatus)
+
+	ListModelMonitorExecutionsRequest_ScheduledAfter = ListModelMonitorExecutionsRequest.AddMember("ScheduledAfter", _Timestamp)
+
+	ListModelMonitorExecutionsRequest_ScheduledBefore = ListModelMonitorExecutionsRequest.AddMember("ScheduledBefore", _Timestamp)
+
+	ListModelMonitorExecutionsRequest_NextToken = ListModelMonitorExecutionsRequest.AddMember("NextToken", _NextToken)
+
+	ListModelMonitorExecutionsRequest_MaxResults = ListModelMonitorExecutionsRequest.AddMember("MaxResults", _MaxResults)
+
+	ListModelMonitorExecutionsResponse_ModelMonitorExecutionSummaries = ListModelMonitorExecutionsResponse.AddMember("ModelMonitorExecutionSummaries", _ModelMonitorExecutionSummaryList)
+
+	ListModelMonitorExecutionsResponse_NextToken = ListModelMonitorExecutionsResponse.AddMember("NextToken", _NextToken)
 
 	ListModelPackageGroupsInput_CreationTimeAfter = ListModelPackageGroupsInput.AddMember("CreationTimeAfter", _CreationTime)
 
@@ -56294,6 +57946,8 @@ func init() {
 
 	ListProjectsInput_SortOrder = ListProjectsInput.AddMember("SortOrder", ProjectSortOrder)
 
+	ListProjectsInput_ProjectType = ListProjectsInput.AddMember("ProjectType", ProjectType)
+
 	ListProjectsOutput_ProjectSummaryList = ListProjectsOutput.AddMember("ProjectSummaryList", _ProjectSummaryList)
 
 	ListProjectsOutput_NextToken = ListProjectsOutput.AddMember("NextToken", _NextToken)
@@ -56629,6 +58283,8 @@ func init() {
 	QueryLineageRequest_Direction = QueryLineageRequest.AddMember("Direction", Direction)
 
 	QueryLineageRequest_IncludeEdges = QueryLineageRequest.AddMember("IncludeEdges", _Boolean)
+
+	QueryLineageRequest_IncludeSource = QueryLineageRequest.AddMember("IncludeSource", _Boolean)
 
 	QueryLineageRequest_Filters = QueryLineageRequest.AddMember("Filters", QueryFilters)
 
@@ -57220,6 +58876,8 @@ func init() {
 
 	UpdateMlflowAppRequest_AccountDefaultStatus = UpdateMlflowAppRequest.AddMember("AccountDefaultStatus", AccountDefaultStatus)
 
+	UpdateMlflowAppRequest_AccessControlConfiguration = UpdateMlflowAppRequest.AddMember("AccessControlConfiguration", AccessControlConfiguration)
+
 	UpdateMlflowAppResponse_Arn = UpdateMlflowAppResponse.AddMember("Arn", _MlflowAppArn)
 
 	UpdateMlflowTrackingServerRequest_TrackingServerName = UpdateMlflowTrackingServerRequest.AddMember("TrackingServerName", _TrackingServerName)
@@ -57245,6 +58903,24 @@ func init() {
 	UpdateModelCardRequest_ModelCardStatus = UpdateModelCardRequest.AddMember("ModelCardStatus", ModelCardStatus)
 
 	UpdateModelCardResponse_ModelCardArn = UpdateModelCardResponse.AddMember("ModelCardArn", _ModelCardArn)
+
+	UpdateModelMonitorConfigRequest_ModelMonitorConfigNameOrArn = UpdateModelMonitorConfigRequest.AddMember("ModelMonitorConfigNameOrArn", _ModelMonitorConfigNameOrArn)
+
+	UpdateModelMonitorConfigRequest_EvaluationConfig = UpdateModelMonitorConfigRequest.AddMember("EvaluationConfig", EvaluationConfig)
+
+	UpdateModelMonitorConfigRequest_ScheduleConfig = UpdateModelMonitorConfigRequest.AddMember("ScheduleConfig", ModelMonitorScheduleConfig)
+
+	UpdateModelMonitorConfigRequest_RoleArn = UpdateModelMonitorConfigRequest.AddMember("RoleArn", _RoleArn)
+
+	UpdateModelMonitorConfigRequest_Enabled = UpdateModelMonitorConfigRequest.AddMember("Enabled", _Boolean)
+
+	UpdateModelMonitorConfigRequest_ClientToken = UpdateModelMonitorConfigRequest.AddMember("ClientToken", _ModelMonitorClientToken)
+
+	UpdateModelMonitorConfigResponse_ModelMonitorConfigArn = UpdateModelMonitorConfigResponse.AddMember("ModelMonitorConfigArn", _ModelMonitorConfigArn)
+
+	UpdateModelMonitorConfigResponse_Version = UpdateModelMonitorConfigResponse.AddMember("Version", _ModelMonitorConfigVersion)
+
+	UpdateModelMonitorConfigResponse_Status = UpdateModelMonitorConfigResponse.AddMember("Status", ModelMonitorConfigStatus)
 
 	UpdateModelPackageInput_ModelPackageArn = UpdateModelPackageInput.AddMember("ModelPackageArn", _ModelPackageArn)
 

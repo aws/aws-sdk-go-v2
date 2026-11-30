@@ -61,9 +61,9 @@ type CreatePaymentConnectorInput struct {
 	// provider.
 	//
 	// For an AwsBilling payment connector, omit this parameter or specify an empty
-	// list. The service uses the AWS Marketplace service-linked role in your account,
-	// which must exist before you create the connector, and you must have permission
-	// to call iam:GetRole on it.
+	// list. The service uses the Amazon Web Services Marketplace service-linked role
+	// in your account, which must exist before you create the connector, and you must
+	// have permission to call iam:GetRole on it.
 	CredentialProviderConfigurations []types.CredentialsProviderConfiguration
 
 	// A description of the payment connector.

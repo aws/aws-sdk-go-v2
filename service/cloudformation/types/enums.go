@@ -220,6 +220,7 @@ const (
 	CategoryActivated  Category = "ACTIVATED"
 	CategoryThirdParty Category = "THIRD_PARTY"
 	CategoryAwsTypes   Category = "AWS_TYPES"
+	CategoryAwsManaged Category = "AWS_MANAGED"
 )
 
 // Values returns all known values for Category. Note that this can be expanded in
@@ -232,6 +233,7 @@ func (Category) Values() []Category {
 		"ACTIVATED",
 		"THIRD_PARTY",
 		"AWS_TYPES",
+		"AWS_MANAGED",
 	}
 }
 
@@ -749,6 +751,25 @@ func (HandlerErrorCode) Values() []HandlerErrorCode {
 		"NonCompliant",
 		"Unknown",
 		"UnsupportedTarget",
+	}
+}
+
+type HookCategory string
+
+// Enum values for HookCategory
+const (
+	HookCategoryManaged HookCategory = "MANAGED"
+	HookCategoryCustom  HookCategory = "CUSTOM"
+)
+
+// Values returns all known values for HookCategory. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (HookCategory) Values() []HookCategory {
+	return []HookCategory{
+		"MANAGED",
+		"CUSTOM",
 	}
 }
 

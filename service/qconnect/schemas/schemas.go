@@ -1778,6 +1778,50 @@ var _ContentType = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ContentType",
 }, smithy.ShapeTypeString, 0)
 
+var ContextConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.qconnect",
+	Name:      "ContextConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var ContextConfiguration_entries *smithy.Schema
+
+var ContextConfiguration_maxMergedContextCharacters *smithy.Schema
+
+var ContextConfigurationEntry = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.qconnect",
+	Name:      "ContextConfigurationEntry",
+}, smithy.ShapeTypeStructure, 2)
+var ContextConfigurationEntry_destinationConfiguration *smithy.Schema
+
+var ContextConfigurationEntry_dataConfiguration *smithy.Schema
+
+var _ContextConfigurationList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.qconnect",
+	Name:      "ContextConfigurationList",
+}, smithy.ShapeTypeList, 1)
+var _ContextConfigurationList_member *smithy.Schema
+
+var ContextDataDestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.qconnect",
+	Name:      "ContextDataDestinationConfiguration",
+}, smithy.ShapeTypeStructure, 1)
+var ContextDataDestinationConfiguration_key *smithy.Schema
+
+var _ContextDataDestinationKey = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.qconnect",
+	Name:      "ContextDataDestinationKey",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var ContextFulfillmentConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.qconnect",
+	Name:      "ContextFulfillmentConfiguration",
+}, smithy.ShapeTypeUnion, 1)
+var ContextFulfillmentConfiguration_dataRequestFulfillmentConfiguration *smithy.Schema
+
+var _ContextFulfillmentTiming = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.qconnect",
+	Name:      "ContextFulfillmentTiming",
+}, smithy.ShapeTypeString, 0)
+
 var ConversationContext = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.qconnect",
 	Name:      "ConversationContext",
@@ -1939,6 +1983,14 @@ var CustomerProfileAttributes_recommendations *smithy.Schema
 
 var CustomerProfileAttributes_calculatedAttributes *smithy.Schema
 
+var DataConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.qconnect",
+	Name:      "DataConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var DataConfiguration_contextFulfillmentTiming *smithy.Schema
+
+var DataConfiguration_contextFulfillmentConfiguration *smithy.Schema
+
 var DataDetails = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.qconnect",
 	Name:      "DataDetails",
@@ -1979,6 +2031,19 @@ var DataReference_generativeReference *smithy.Schema
 
 var DataReference_suggestedMessageReference *smithy.Schema
 
+var DataRequestFulfillmentConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.qconnect",
+	Name:      "DataRequestFulfillmentConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var DataRequestFulfillmentConfiguration_dataRequestType *smithy.Schema
+
+var DataRequestFulfillmentConfiguration_maxSingleContextCharacters *smithy.Schema
+
+var _DataRequestType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.qconnect",
+	Name:      "DataRequestType",
+}, smithy.ShapeTypeString, 0)
+
 var DataSummary = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.qconnect",
 	Name:      "DataSummary",
@@ -2012,6 +2077,25 @@ var _Description = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.qconnect",
 	Name:      "Description",
 }, smithy.ShapeTypeString, 0)
+
+var DestinationConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.qconnect",
+	Name:      "DestinationConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var DestinationConfiguration_destinationType *smithy.Schema
+
+var DestinationConfiguration_destination *smithy.Schema
+
+var _DestinationType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.qconnect",
+	Name:      "DestinationType",
+}, smithy.ShapeTypeString, 0)
+
+var DestinationTypeConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.qconnect",
+	Name:      "DestinationTypeConfiguration",
+}, smithy.ShapeTypeUnion, 1)
+var DestinationTypeConfiguration_contextData *smithy.Schema
 
 var Document = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.qconnect",
@@ -2837,9 +2921,19 @@ var ManualSearchAIAgentConfiguration_associationConfigurations *smithy.Schema
 
 var ManualSearchAIAgentConfiguration_locale *smithy.Schema
 
+var _MaxMergedContextCharacters = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.qconnect",
+	Name:      "MaxMergedContextCharacters",
+}, smithy.ShapeTypeInteger, 0)
+
 var _MaxResults = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.qconnect",
 	Name:      "MaxResults",
+}, smithy.ShapeTypeInteger, 0)
+
+var _MaxSingleContextCharacters = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.qconnect",
+	Name:      "MaxSingleContextCharacters",
 }, smithy.ShapeTypeInteger, 0)
 
 var _MaxTokensToSample = smithy.NewSchema(smithy.ShapeID{
@@ -3393,12 +3487,14 @@ var _ObjectFieldsList_member *smithy.Schema
 var OrchestrationAIAgentConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.qconnect",
 	Name:      "OrchestrationAIAgentConfiguration",
-}, smithy.ShapeTypeStructure, 8)
+}, smithy.ShapeTypeStructure, 9)
 var OrchestrationAIAgentConfiguration_orchestrationAIPromptId *smithy.Schema
 
 var OrchestrationAIAgentConfiguration_orchestrationAIGuardrailId *smithy.Schema
 
 var OrchestrationAIAgentConfiguration_toolConfigurations *smithy.Schema
+
+var OrchestrationAIAgentConfiguration_contextConfiguration *smithy.Schema
 
 var OrchestrationAIAgentConfiguration_multiAgentConfigurations *smithy.Schema
 
@@ -7190,6 +7286,34 @@ func init() {
 
 	_ToolConfigurationList_member = _ToolConfigurationList.AddMember("member", ToolConfiguration)
 
+	ContextDataDestinationConfiguration_key = ContextDataDestinationConfiguration.AddMember("key", _ContextDataDestinationKey)
+
+	DestinationTypeConfiguration_contextData = DestinationTypeConfiguration.AddMember("contextData", ContextDataDestinationConfiguration)
+
+	DestinationConfiguration_destinationType = DestinationConfiguration.AddMember("destinationType", _DestinationType)
+
+	DestinationConfiguration_destination = DestinationConfiguration.AddMember("destination", DestinationTypeConfiguration)
+
+	DataRequestFulfillmentConfiguration_dataRequestType = DataRequestFulfillmentConfiguration.AddMember("dataRequestType", _DataRequestType)
+
+	DataRequestFulfillmentConfiguration_maxSingleContextCharacters = DataRequestFulfillmentConfiguration.AddMember("maxSingleContextCharacters", _MaxSingleContextCharacters)
+
+	ContextFulfillmentConfiguration_dataRequestFulfillmentConfiguration = ContextFulfillmentConfiguration.AddMember("dataRequestFulfillmentConfiguration", DataRequestFulfillmentConfiguration)
+
+	DataConfiguration_contextFulfillmentTiming = DataConfiguration.AddMember("contextFulfillmentTiming", _ContextFulfillmentTiming)
+
+	DataConfiguration_contextFulfillmentConfiguration = DataConfiguration.AddMember("contextFulfillmentConfiguration", ContextFulfillmentConfiguration)
+
+	ContextConfigurationEntry_destinationConfiguration = ContextConfigurationEntry.AddMember("destinationConfiguration", DestinationConfiguration)
+
+	ContextConfigurationEntry_dataConfiguration = ContextConfigurationEntry.AddMember("dataConfiguration", DataConfiguration)
+
+	_ContextConfigurationList_member = _ContextConfigurationList.AddMember("member", ContextConfigurationEntry)
+
+	ContextConfiguration_entries = ContextConfiguration.AddMember("entries", _ContextConfigurationList)
+
+	ContextConfiguration_maxMergedContextCharacters = ContextConfiguration.AddMember("maxMergedContextCharacters", _MaxMergedContextCharacters)
+
 	_MultiAgentExampleList_member = _MultiAgentExampleList.AddMember("member", smithyprelude.String)
 
 	MultiAgentInstruction_instruction = MultiAgentInstruction.AddMember("instruction", smithyprelude.String)
@@ -7221,6 +7345,8 @@ func init() {
 	OrchestrationAIAgentConfiguration_orchestrationAIGuardrailId = OrchestrationAIAgentConfiguration.AddMember("orchestrationAIGuardrailId", _UuidWithQualifier)
 
 	OrchestrationAIAgentConfiguration_toolConfigurations = OrchestrationAIAgentConfiguration.AddMember("toolConfigurations", _ToolConfigurationList)
+
+	OrchestrationAIAgentConfiguration_contextConfiguration = OrchestrationAIAgentConfiguration.AddMember("contextConfiguration", ContextConfiguration)
 
 	OrchestrationAIAgentConfiguration_multiAgentConfigurations = OrchestrationAIAgentConfiguration.AddMember("multiAgentConfigurations", _MultiAgentConfigurationList)
 

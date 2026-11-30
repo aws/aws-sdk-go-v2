@@ -52,6 +52,14 @@ type BatchDeleteImageInput struct {
 	// registry, the default public registry is assumed.
 	RegistryId *string
 
+	// The type of the repository. If you don't specify a type, Amazon ECR uses FREE .
+	// Valid values:
+	//
+	//   - FREE : A free repository.
+	//
+	//   - PREMIUM : A premium repository that holds paid content.
+	RepositoryType types.RepositoryType
+
 	noSmithyDocumentSerde
 }
 
@@ -70,6 +78,9 @@ func (v *BatchDeleteImageInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.RepositoryName != nil {
 		s.WriteString(schemas.BatchDeleteImageRequest_repositoryName, *v.RepositoryName)
+	}
+	if v.RepositoryType != "" {
+		s.WriteString(schemas.BatchDeleteImageRequest_repositoryType, string(v.RepositoryType))
 	}
 }
 

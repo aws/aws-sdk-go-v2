@@ -1,0 +1,6 @@
+POST /
+
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: SageMaker.ListCandidates
+
+{"Filters":{"DatasetArn":"__DatasetArn__","EvalCriteriaArn":"__EvalCriteriaArn__"},"LeaderboardArn":"__LeaderboardArn__","MaxResults":1,"NextToken":"__NextToken__","SortBy":"CREATION_TIME","SortMetric":{"CriterionName":"__CriterionName__","MetricName":"__MetricName__"},"SortOrder":"ASCENDING"}

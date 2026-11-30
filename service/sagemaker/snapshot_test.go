@@ -74,6 +74,18 @@ func TestCheckSnapshot_AddAssociation(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_AddCandidate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AddCandidate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "AddCandidate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_AddInferenceGateway(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.AddInferenceGateway(context.Background(), nil, func(o *Options) {
@@ -698,6 +710,18 @@ func TestCheckSnapshot_CreateLabelingJob(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateLeaderboard(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateLeaderboard(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateLeaderboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateMlflowApp(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateMlflowApp(context.Background(), nil, func(o *Options) {
@@ -775,6 +799,18 @@ func TestCheckSnapshot_CreateModelExplainabilityJobDefinition(t *testing.T) {
 	_, err := svc.CreateModelExplainabilityJobDefinition(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CreateModelExplainabilityJobDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateModelMonitorConfig(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateModelMonitorConfig(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateModelMonitorConfig")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1214,6 +1250,18 @@ func TestCheckSnapshot_DeleteAssociation(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteCandidate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteCandidate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteCandidate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteCluster(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteCluster(context.Background(), nil, func(o *Options) {
@@ -1574,6 +1622,18 @@ func TestCheckSnapshot_DeleteJob(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteLeaderboard(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteLeaderboard(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteLeaderboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteMlflowApp(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteMlflowApp(context.Background(), nil, func(o *Options) {
@@ -1639,6 +1699,18 @@ func TestCheckSnapshot_DeleteModelExplainabilityJobDefinition(t *testing.T) {
 	_, err := svc.DeleteModelExplainabilityJobDefinition(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteModelExplainabilityJobDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteModelMonitorConfig(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteModelMonitorConfig(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteModelMonitorConfig")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2978,6 +3050,18 @@ func TestCheckSnapshot_ExtendTrainingPlan(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetCandidate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetCandidate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetCandidate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetCapacityReservationUsage(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetCapacityReservationUsage(context.Background(), nil, func(o *Options) {
@@ -3014,11 +3098,47 @@ func TestCheckSnapshot_GetEndpointPolicy(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetLeaderboard(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetLeaderboard(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetLeaderboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetLineageGroupPolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetLineageGroupPolicy(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetLineageGroupPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetModelMonitorConfig(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetModelMonitorConfig(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetModelMonitorConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetModelMonitorExecution(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetModelMonitorExecution(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetModelMonitorExecution")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -3211,6 +3331,18 @@ func TestCheckSnapshot_ListAutoMLJobs(t *testing.T) {
 	_, err := svc.ListAutoMLJobs(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListAutoMLJobs")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListCandidates(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListCandidates(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListCandidates")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -3722,6 +3854,18 @@ func TestCheckSnapshot_ListLabelingJobsForWorkteam(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListLeaderboards(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListLeaderboards(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListLeaderboards")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListLineageGroups(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListLineageGroups(context.Background(), nil, func(o *Options) {
@@ -3823,6 +3967,30 @@ func TestCheckSnapshot_ListModelMetadata(t *testing.T) {
 	_, err := svc.ListModelMetadata(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "ListModelMetadata")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListModelMonitorConfigs(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListModelMonitorConfigs(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListModelMonitorConfigs")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListModelMonitorExecutions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListModelMonitorExecutions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListModelMonitorExecutions")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -5114,6 +5282,18 @@ func TestCheckSnapshot_UpdateModelCard(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_UpdateModelMonitorConfig(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateModelMonitorConfig(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateModelMonitorConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UpdateModelPackage(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UpdateModelPackage(context.Background(), nil, func(o *Options) {
@@ -5322,6 +5502,18 @@ func TestUpdateSnapshot_AddAssociation(t *testing.T) {
 	_, err := svc.AddAssociation(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "AddAssociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_AddCandidate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.AddCandidate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "AddCandidate")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -5953,6 +6145,18 @@ func TestUpdateSnapshot_CreateLabelingJob(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateLeaderboard(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateLeaderboard(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateLeaderboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateMlflowApp(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateMlflowApp(context.Background(), nil, func(o *Options) {
@@ -6030,6 +6234,18 @@ func TestUpdateSnapshot_CreateModelExplainabilityJobDefinition(t *testing.T) {
 	_, err := svc.CreateModelExplainabilityJobDefinition(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateModelExplainabilityJobDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateModelMonitorConfig(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateModelMonitorConfig(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateModelMonitorConfig")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -6469,6 +6685,18 @@ func TestUpdateSnapshot_DeleteAssociation(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteCandidate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteCandidate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteCandidate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteCluster(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteCluster(context.Background(), nil, func(o *Options) {
@@ -6829,6 +7057,18 @@ func TestUpdateSnapshot_DeleteJob(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteLeaderboard(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteLeaderboard(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteLeaderboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteMlflowApp(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteMlflowApp(context.Background(), nil, func(o *Options) {
@@ -6894,6 +7134,18 @@ func TestUpdateSnapshot_DeleteModelExplainabilityJobDefinition(t *testing.T) {
 	_, err := svc.DeleteModelExplainabilityJobDefinition(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteModelExplainabilityJobDefinition")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteModelMonitorConfig(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteModelMonitorConfig(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteModelMonitorConfig")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -8233,6 +8485,18 @@ func TestUpdateSnapshot_ExtendTrainingPlan(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetCandidate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetCandidate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetCandidate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetCapacityReservationUsage(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetCapacityReservationUsage(context.Background(), nil, func(o *Options) {
@@ -8269,11 +8533,47 @@ func TestUpdateSnapshot_GetEndpointPolicy(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetLeaderboard(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetLeaderboard(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetLeaderboard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetLineageGroupPolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetLineageGroupPolicy(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetLineageGroupPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetModelMonitorConfig(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetModelMonitorConfig(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetModelMonitorConfig")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetModelMonitorExecution(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetModelMonitorExecution(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetModelMonitorExecution")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -8466,6 +8766,18 @@ func TestUpdateSnapshot_ListAutoMLJobs(t *testing.T) {
 	_, err := svc.ListAutoMLJobs(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListAutoMLJobs")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListCandidates(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListCandidates(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListCandidates")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -8977,6 +9289,18 @@ func TestUpdateSnapshot_ListLabelingJobsForWorkteam(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListLeaderboards(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListLeaderboards(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListLeaderboards")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListLineageGroups(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListLineageGroups(context.Background(), nil, func(o *Options) {
@@ -9078,6 +9402,30 @@ func TestUpdateSnapshot_ListModelMetadata(t *testing.T) {
 	_, err := svc.ListModelMetadata(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListModelMetadata")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListModelMonitorConfigs(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListModelMonitorConfigs(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListModelMonitorConfigs")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListModelMonitorExecutions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListModelMonitorExecutions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListModelMonitorExecutions")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -10362,6 +10710,18 @@ func TestUpdateSnapshot_UpdateModelCard(t *testing.T) {
 	_, err := svc.UpdateModelCard(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateModelCard")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateModelMonitorConfig(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateModelMonitorConfig(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateModelMonitorConfig")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

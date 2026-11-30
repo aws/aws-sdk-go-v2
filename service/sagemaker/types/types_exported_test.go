@@ -257,6 +257,28 @@ var _ *types.FSxLustreFileSystemConfig
 var _ *types.S3FileSystemConfig
 var _ *types.EFSFileSystemConfig
 
+func ExampleEvaluationConfig_outputUsage() {
+	var union types.EvaluationConfig
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.EvaluationConfigMemberEvalCriteria:
+		_ = v.Value // Value is types.EvalCriteriaConfig
+
+	case *types.EvaluationConfigMemberEvalCriteriaList:
+		_ = v.Value // Value is []types.EvalCriteriaConfig
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.EvalCriteriaConfig
+var _ []types.EvalCriteriaConfig
+
 func ExampleEventMetadata_outputUsage() {
 	var union types.EventMetadata
 	// type switches can be used to check the union value
@@ -316,6 +338,28 @@ func ExampleMetricSpecification_outputUsage() {
 
 var _ *types.PredefinedMetricSpecification
 var _ *types.CustomizedMetricSpecification
+
+func ExampleMonitoringSource_outputUsage() {
+	var union types.MonitoringSource
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.MonitoringSourceMemberBedrockModel:
+		_ = v.Value // Value is types.BedrockModelSource
+
+	case *types.MonitoringSourceMemberSageMakerEndpoint:
+		_ = v.Value // Value is types.SageMakerEndpointSource
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.BedrockModelSource
+var _ *types.SageMakerEndpointSource
 
 func ExampleOptimizationConfig_outputUsage() {
 	var union types.OptimizationConfig

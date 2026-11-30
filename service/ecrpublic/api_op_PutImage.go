@@ -55,15 +55,21 @@ type PutImageInput struct {
 	// in the request.
 	ImageManifestMediaType *string
 
-	// The tag to associate with the image. This parameter is required for images that
-	// use the Docker Image Manifest V2 Schema 2 or Open Container Initiative (OCI)
-	// formats.
+	// The tag to associate with the image. This parameter is optional.
 	ImageTag *string
 
 	// The Amazon Web Services account ID, or registry alias, that's associated with
 	// the public registry that contains the repository where the image is put. If you
 	// do not specify a registry, the default public registry is assumed.
 	RegistryId *string
+
+	// The type of the repository. If you don't specify a type, Amazon ECR uses FREE .
+	// Valid values:
+	//
+	//   - FREE : A free repository.
+	//
+	//   - PREMIUM : A premium repository that holds paid content.
+	RepositoryType types.RepositoryType
 
 	noSmithyDocumentSerde
 }
@@ -92,6 +98,9 @@ func (v *PutImageInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.RepositoryName != nil {
 		s.WriteString(schemas.PutImageRequest_repositoryName, *v.RepositoryName)
+	}
+	if v.RepositoryType != "" {
+		s.WriteString(schemas.PutImageRequest_repositoryType, string(v.RepositoryType))
 	}
 }
 

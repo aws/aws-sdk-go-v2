@@ -161,6 +161,10 @@ type DescribeEndpointOutput struct {
 	// [ProductionVariantSummary]: https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ProductionVariantSummary.html
 	ShadowProductionVariants []types.ProductionVariantSummary
 
+	// The tracing configuration of the endpoint, if its endpoint configuration sets
+	// one.
+	TracingConfig *types.TracingConfig
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -236,6 +240,11 @@ func (v *DescribeEndpointOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ShadowProductionVariants != nil {
 		serializeProductionVariantSummaryList(s, schemas.DescribeEndpointOutput_ShadowProductionVariants, v.ShadowProductionVariants)
 	}
+	if v.TracingConfig != nil {
+		s.WriteStruct(schemas.DescribeEndpointOutput_TracingConfig)
+		v.TracingConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *DescribeEndpointOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.DescribeEndpointOutput, func(s *smithy.Schema) error {
@@ -290,6 +299,9 @@ func (v *DescribeEndpointOutput) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeProductionVariantSummaryList(d, schemas.DescribeEndpointOutput_ProductionVariants, &v.ProductionVariants)
 		case schemas.DescribeEndpointOutput_ShadowProductionVariants:
 			return deserializeProductionVariantSummaryList(d, schemas.DescribeEndpointOutput_ShadowProductionVariants, &v.ShadowProductionVariants)
+		case schemas.DescribeEndpointOutput_TracingConfig:
+			v.TracingConfig = &types.TracingConfig{}
+			return v.TracingConfig.Deserialize(d)
 		}
 		return nil
 	})

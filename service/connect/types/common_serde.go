@@ -1131,6 +1131,14 @@ func serializeAutoAcceptConfigs(s smithy.ShapeSerializer, schema *smithy.Schema,
 	s.CloseList()
 }
 
+func serializeAutoEvaluationParticipantIdentifierList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeAvailableFilterList(s smithy.ShapeSerializer, schema *smithy.Schema, v []AvailableFilter) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -3399,6 +3407,16 @@ func serializeRuleSummaryList(s smithy.ShapeSerializer, schema *smithy.Schema, v
 	s.CloseList()
 }
 
+func serializeScenarioKnownInputsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []ScenarioKnownInput) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeSearchableContactAttributesCriteriaList(s smithy.ShapeSerializer, schema *smithy.Schema, v []SearchableContactAttributesCriteria) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -3809,6 +3827,14 @@ func serializeTranscriptCriteriaList(s smithy.ShapeSerializer, schema *smithy.Sc
 		s.WriteStruct(schema.ListMember())
 		vv.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeTranscriptionLanguageCodeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
 	}
 	s.CloseList()
 }
@@ -4922,6 +4948,27 @@ func deserializeAutoAcceptConfigs(d smithy.ShapeDeserializer, s *smithy.Schema, 
 
 		vv = AutoAcceptConfig{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeAutoEvaluationParticipantIdentifierList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
 		}
 
@@ -10127,6 +10174,28 @@ func deserializeRuleSummaryList(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	})
 }
 
+func deserializeScenarioKnownInputsList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]ScenarioKnownInput) error {
+	*v = make([]ScenarioKnownInput, 0)
+	var vv ScenarioKnownInput
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero ScenarioKnownInput
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = ScenarioKnownInput{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeSearchableContactAttributesCriteriaList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]SearchableContactAttributesCriteria) error {
 	*v = make([]SearchableContactAttributesCriteria, 0)
 	var vv SearchableContactAttributesCriteria
@@ -11075,6 +11144,27 @@ func deserializeTranscriptCriteriaList(d smithy.ShapeDeserializer, s *smithy.Sch
 
 		vv = TranscriptCriteria{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeTranscriptionLanguageCodeList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
 		}
 

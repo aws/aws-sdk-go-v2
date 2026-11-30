@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: SageMaker.GetModelMonitorExecution
+
+{"ConfigVersion":1,"EndedAt":946684800,"EvalCriteriaVersion":"__EvalCriteriaVersion__","FailureReason":"__FailureReason__","ModelMonitorConfigArn":"__ModelMonitorConfigArn__","ModelMonitorConfigName":"__ModelMonitorConfigName__","PerScorer":[{"EvaluatorArn":"__EvaluatorArn__","FailureKind":"__FailureKind__","ScorerInvocationsFailed":1,"ScorerInvocationsRun":1,"ScorerInvocationsSucceeded":1},{"EvaluatorArn":"__EvaluatorArn__","FailureKind":"__FailureKind__","ScorerInvocationsFailed":1,"ScorerInvocationsRun":1,"ScorerInvocationsSucceeded":1}],"ReasonCode":"NoTraffic","ScheduledAt":946684800,"ScorerCount":1,"ScorerInvocationsFailed":1,"ScorerInvocationsRun":1,"ScorerInvocationsSucceeded":1,"StartedAt":946684800,"Status":"Pending","TracesRead":1,"TracesSampled":1}

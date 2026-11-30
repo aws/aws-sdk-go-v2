@@ -58,6 +58,10 @@ type QueryLineageInput struct {
 	// [Associations]: https://docs.aws.amazon.com/sagemaker/latest/dg/lineage-tracking-entities.html
 	IncludeEdges *bool
 
+	// Set to True to include the Source of each lineage entity in the response. The
+	// default is False .
+	IncludeSource *bool
+
 	// The maximum depth in lineage relationships from the StartArns that are
 	// traversed. Depth is a measure of the number of Associations from the StartArn
 	// entity to the matched results.
@@ -95,6 +99,9 @@ func (v *QueryLineageInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.IncludeEdges != nil {
 		s.WriteBool(schemas.QueryLineageRequest_IncludeEdges, *v.IncludeEdges)
+	}
+	if v.IncludeSource != nil {
+		s.WriteBool(schemas.QueryLineageRequest_IncludeSource, *v.IncludeSource)
 	}
 	if v.MaxDepth != nil {
 		s.WriteInt32(schemas.QueryLineageRequest_MaxDepth, *v.MaxDepth)

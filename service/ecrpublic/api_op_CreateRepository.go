@@ -10,10 +10,10 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Creates a repository in a public registry. For more information, see [Amazon ECR repositories] in the
-// Amazon Elastic Container Registry User Guide.
+// Creates a repository in a public registry. For more information, see [Public repositories] in the
+// Amazon Elastic Container Registry Public User Guide.
 //
-// [Amazon ECR repositories]: https://docs.aws.amazon.com/AmazonECR/latest/userguide/Repositories.html
+// [Public repositories]: https://docs.aws.amazon.com/AmazonECR/latest/public/public-repositories.html
 func (c *Client) CreateRepository(ctx context.Context, params *CreateRepositoryInput, optFns ...func(*Options)) (*CreateRepositoryOutput, error) {
 	if params == nil {
 		params = &CreateRepositoryInput{}
@@ -74,8 +74,7 @@ func (v *CreateRepositoryInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type CreateRepositoryOutput struct {
 
-	// The catalog data for a repository. This data is publicly visible in the Amazon
-	// ECR Public Gallery.
+	// The catalog data for the repository that was created.
 	CatalogData *types.RepositoryCatalogData
 
 	// The repository that was created.

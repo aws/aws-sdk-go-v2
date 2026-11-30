@@ -5870,6 +5870,7 @@ const (
 	ServiceTypeQbusiness       ServiceType = "QBUSINESS"
 	ServiceTypeAthena          ServiceType = "ATHENA"
 	ServiceTypeGlueDataCatalog ServiceType = "GLUE_DATA_CATALOG"
+	ServiceTypeKiro            ServiceType = "KIRO"
 )
 
 // Values returns all known values for ServiceType. Note that this can be expanded
@@ -5882,6 +5883,7 @@ func (ServiceType) Values() []ServiceType {
 		"QBUSINESS",
 		"ATHENA",
 		"GLUE_DATA_CATALOG",
+		"KIRO",
 	}
 }
 

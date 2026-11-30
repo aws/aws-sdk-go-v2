@@ -97,6 +97,25 @@ func (AgentInsightCustomerMetadataStatus) Values() []AgentInsightCustomerMetadat
 	}
 }
 
+type AmountMode string
+
+// Enum values for AmountMode
+const (
+	AmountModeExact AmountMode = "EXACT"
+	AmountModeUpto  AmountMode = "UPTO"
+)
+
+// Values returns all known values for AmountMode. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AmountMode) Values() []AmountMode {
+	return []AmountMode{
+		"EXACT",
+		"UPTO",
+	}
+}
+
 type AutomationStreamStatus string
 
 // Enum values for AutomationStreamStatus
@@ -234,6 +253,31 @@ func (BrowserSessionStatus) Values() []BrowserSessionStatus {
 	}
 }
 
+type BuyerApprovalStatus string
+
+// Enum values for BuyerApprovalStatus
+const (
+	BuyerApprovalStatusBuyerApprovalRequired   BuyerApprovalStatus = "BUYER_APPROVAL_REQUIRED"
+	BuyerApprovalStatusBuyerApprovalInProgress BuyerApprovalStatus = "BUYER_APPROVAL_IN_PROGRESS"
+	BuyerApprovalStatusBuyerApprovalConfirmed  BuyerApprovalStatus = "BUYER_APPROVAL_CONFIRMED"
+	BuyerApprovalStatusBuyerApprovalRejected   BuyerApprovalStatus = "BUYER_APPROVAL_REJECTED"
+	BuyerApprovalStatusBuyerApprovalExpired    BuyerApprovalStatus = "BUYER_APPROVAL_EXPIRED"
+)
+
+// Values returns all known values for BuyerApprovalStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (BuyerApprovalStatus) Values() []BuyerApprovalStatus {
+	return []BuyerApprovalStatus{
+		"BUYER_APPROVAL_REQUIRED",
+		"BUYER_APPROVAL_IN_PROGRESS",
+		"BUYER_APPROVAL_CONFIRMED",
+		"BUYER_APPROVAL_REJECTED",
+		"BUYER_APPROVAL_EXPIRED",
+	}
+}
+
 type CapacityProviderSessionStatus string
 
 // Enum values for CapacityProviderSessionStatus
@@ -259,6 +303,53 @@ func (CapacityProviderSessionStatus) Values() []CapacityProviderSessionStatus {
 		"Deleting",
 		"Deleted",
 		"Stopped",
+	}
+}
+
+type CaptureStatus string
+
+// Enum values for CaptureStatus
+const (
+	// Capture acknowledged by the provider but not yet confirmed (PayPal "PENDING",
+	// Amazon Pay "Pending"). Not counted in the intent's capturedAmount until it
+	// settles.
+	CaptureStatusCapturePending CaptureStatus = "CAPTURE_PENDING"
+	// Funds captured.
+	CaptureStatusCaptured CaptureStatus = "CAPTURED"
+	// Capture failed.
+	CaptureStatusFailed CaptureStatus = "FAILED"
+)
+
+// Values returns all known values for CaptureStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CaptureStatus) Values() []CaptureStatus {
+	return []CaptureStatus{
+		"CAPTURE_PENDING",
+		"CAPTURED",
+		"FAILED",
+	}
+}
+
+type CaptureStrategy string
+
+// Enum values for CaptureStrategy
+const (
+	CaptureStrategyInstant CaptureStrategy = "INSTANT"
+	CaptureStrategyFuture  CaptureStrategy = "FUTURE"
+	CaptureStrategySetup   CaptureStrategy = "SETUP"
+)
+
+// Values returns all known values for CaptureStrategy. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CaptureStrategy) Values() []CaptureStrategy {
+	return []CaptureStrategy{
+		"INSTANT",
+		"FUTURE",
+		"SETUP",
 	}
 }
 
@@ -1167,6 +1258,86 @@ func (PaymentInstrumentType) Values() []PaymentInstrumentType {
 	}
 }
 
+type PaymentIntentCurrency string
+
+// Enum values for PaymentIntentCurrency
+const (
+	PaymentIntentCurrencyUsd PaymentIntentCurrency = "USD"
+	PaymentIntentCurrencyEur PaymentIntentCurrency = "EUR"
+)
+
+// Values returns all known values for PaymentIntentCurrency. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PaymentIntentCurrency) Values() []PaymentIntentCurrency {
+	return []PaymentIntentCurrency{
+		"USD",
+		"EUR",
+	}
+}
+
+type PaymentIntentStatus string
+
+// Enum values for PaymentIntentStatus
+const (
+	// Payment intent has been created.
+	PaymentIntentStatusCreated PaymentIntentStatus = "CREATED"
+	// Payment intent has been initiated with a partner.
+	PaymentIntentStatusInitiated PaymentIntentStatus = "INITIATED"
+	// Funds have been authorized (held) but not yet captured (FUTURE capture
+	// strategy).
+	PaymentIntentStatusAuthorized PaymentIntentStatus = "AUTHORIZED"
+	// Part of the authorized funds has been captured; further captures may follow.
+	// For SETUP (save-and-reuse), part of the UPTO ceiling has been charged
+	// off-session; further charges may follow until the ceiling is reached.
+	PaymentIntentStatusPartiallyCaptured PaymentIntentStatus = "PARTIALLY_CAPTURED"
+	// Funds have been captured.
+	PaymentIntentStatusCaptured PaymentIntentStatus = "CAPTURED"
+	// The payment failed (decline, authorization expiry, or terminal error).
+	PaymentIntentStatusFailed PaymentIntentStatus = "FAILED"
+	// Payment intent has been cancelled (abandoned before authorization, or
+	// authorization voided).
+	PaymentIntentStatusCancelled PaymentIntentStatus = "CANCELLED"
+	// SETUP (save-and-reuse): the Stripe-hosted setup Checkout Session was created at
+	// InitiatePaymentIntent and is waiting for the buyer to save a payment method.
+	PaymentIntentStatusSavePending PaymentIntentStatus = "SAVE_PENDING"
+	// SETUP (save-and-reuse): a payment method was saved and can be charged
+	// off-session later.
+	PaymentIntentStatusSaved PaymentIntentStatus = "SAVED"
+	// SETUP (save-and-reuse): the buyer abandoned or failed the hosted save. Terminal.
+	PaymentIntentStatusSaveFailed PaymentIntentStatus = "SAVE_FAILED"
+	// SETUP (save-and-reuse): the first off-session charge needs the buyer to
+	// authenticate again. Terminal. A later charge that needs authentication fails
+	// without changing a PARTIALLY_CAPTURED intent.
+	PaymentIntentStatusReauthRequired PaymentIntentStatus = "REAUTH_REQUIRED"
+	// SETUP (save-and-reuse): the first off-session charge against the saved method
+	// was declined. Terminal. A later declined charge fails without changing a
+	// PARTIALLY_CAPTURED intent.
+	PaymentIntentStatusPaymentDeclined PaymentIntentStatus = "PAYMENT_DECLINED"
+)
+
+// Values returns all known values for PaymentIntentStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PaymentIntentStatus) Values() []PaymentIntentStatus {
+	return []PaymentIntentStatus{
+		"CREATED",
+		"INITIATED",
+		"AUTHORIZED",
+		"PARTIALLY_CAPTURED",
+		"CAPTURED",
+		"FAILED",
+		"CANCELLED",
+		"SAVE_PENDING",
+		"SAVED",
+		"SAVE_FAILED",
+		"REAUTH_REQUIRED",
+		"PAYMENT_DECLINED",
+	}
+}
+
 type PaymentSessionStatus string
 
 // Enum values for PaymentSessionStatus
@@ -1223,6 +1394,25 @@ func (PaymentType) Values() []PaymentType {
 		"CRYPTO_X402",
 		"MPP",
 		"AWS_BILLING_X402",
+	}
+}
+
+type PayPalEnvironmentType string
+
+// Enum values for PayPalEnvironmentType
+const (
+	PayPalEnvironmentTypeLive    PayPalEnvironmentType = "LIVE"
+	PayPalEnvironmentTypeSandbox PayPalEnvironmentType = "SANDBOX"
+)
+
+// Values returns all known values for PayPalEnvironmentType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PayPalEnvironmentType) Values() []PayPalEnvironmentType {
+	return []PayPalEnvironmentType{
+		"LIVE",
+		"SANDBOX",
 	}
 }
 

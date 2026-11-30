@@ -1282,8 +1282,14 @@ func ExamplePaymentTokenRequestInput_outputUsage() {
 	case *types.PaymentTokenRequestInputMemberCoinbaseCdpTokenRequest:
 		_ = v.Value // Value is types.CoinbaseCdpTokenRequestInput
 
+	case *types.PaymentTokenRequestInputMemberPayPalTokenRequest:
+		_ = v.Value // Value is types.PayPalTokenRequestInput
+
 	case *types.PaymentTokenRequestInputMemberStripePrivyTokenRequest:
 		_ = v.Value // Value is types.StripePrivyTokenRequestInput
+
+	case *types.PaymentTokenRequestInputMemberStripeTokenRequest:
+		_ = v.Value // Value is types.StripeTokenRequestInput
 
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
@@ -1296,6 +1302,8 @@ func ExamplePaymentTokenRequestInput_outputUsage() {
 
 var _ *types.StripePrivyTokenRequestInput
 var _ *types.CoinbaseCdpTokenRequestInput
+var _ *types.PayPalTokenRequestInput
+var _ *types.StripeTokenRequestInput
 
 func ExamplePaymentTokenResponseOutput_outputUsage() {
 	var union types.PaymentTokenResponseOutput
@@ -1304,8 +1312,14 @@ func ExamplePaymentTokenResponseOutput_outputUsage() {
 	case *types.PaymentTokenResponseOutputMemberCoinbaseCdpTokenResponse:
 		_ = v.Value // Value is types.CoinbaseCdpTokenResponseOutput
 
+	case *types.PaymentTokenResponseOutputMemberPayPalTokenResponse:
+		_ = v.Value // Value is types.PayPalTokenResponseOutput
+
 	case *types.PaymentTokenResponseOutputMemberStripePrivyTokenResponse:
 		_ = v.Value // Value is types.StripePrivyTokenResponseOutput
+
+	case *types.PaymentTokenResponseOutputMemberStripeTokenResponse:
+		_ = v.Value // Value is types.StripeTokenResponseOutput
 
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
@@ -1316,8 +1330,10 @@ func ExamplePaymentTokenResponseOutput_outputUsage() {
 	}
 }
 
+var _ *types.PayPalTokenResponseOutput
 var _ *types.CoinbaseCdpTokenResponseOutput
 var _ *types.StripePrivyTokenResponseOutput
+var _ *types.StripeTokenResponseOutput
 
 func ExampleProxy_outputUsage() {
 	var union types.Proxy

@@ -639,6 +639,7 @@ type UpstreamRegistry string
 const (
 	UpstreamRegistryEcr                     UpstreamRegistry = "ecr"
 	UpstreamRegistryEcrPublic               UpstreamRegistry = "ecr-public"
+	UpstreamRegistryEcrPublicPremium        UpstreamRegistry = "ecr-public-premium"
 	UpstreamRegistryQuay                    UpstreamRegistry = "quay"
 	UpstreamRegistryK8s                     UpstreamRegistry = "k8s"
 	UpstreamRegistryDockerHub               UpstreamRegistry = "docker-hub"
@@ -656,6 +657,7 @@ func (UpstreamRegistry) Values() []UpstreamRegistry {
 	return []UpstreamRegistry{
 		"ecr",
 		"ecr-public",
+		"ecr-public-premium",
 		"quay",
 		"k8s",
 		"docker-hub",

@@ -1021,6 +1021,9 @@ type HookResultSummary struct {
 	// The failure mode of the invocation.
 	FailureMode HookFailureMode
 
+	// The category of the Hook, either MANAGED or CUSTOM .
+	HookCategory HookCategory
+
 	// The Amazon Resource Name (ARN) of the target stack or request token of the
 	// Cloud Control API operation.
 	//
@@ -1086,6 +1089,9 @@ func (v *HookResultSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.FailureMode != "" {
 		s.WriteString(schemas.HookResultSummary_FailureMode, string(v.FailureMode))
 	}
+	if v.HookCategory != "" {
+		s.WriteString(schemas.HookResultSummary_HookCategory, string(v.HookCategory))
+	}
 	if v.HookExecutionTarget != nil {
 		s.WriteString(schemas.HookResultSummary_HookExecutionTarget, *v.HookExecutionTarget)
 	}
@@ -1132,6 +1138,13 @@ func (v *HookResultSummary) Deserialize(d smithy.ShapeDeserializer) error {
 				return err
 			}
 			v.FailureMode = HookFailureMode(ev)
+			return nil
+		case schemas.HookResultSummary_HookCategory:
+			var ev string
+			if err := d.ReadString(schemas.HookResultSummary_HookCategory, &ev); err != nil {
+				return err
+			}
+			v.HookCategory = HookCategory(ev)
 			return nil
 		case schemas.HookResultSummary_HookExecutionTarget:
 			v.HookExecutionTarget = new(string)
@@ -8457,21 +8470,30 @@ type TypeFilters struct {
 
 	// The category of extensions to return.
 	//
-	//   - REGISTERED : Private extensions that have been registered for this account
-	//   and Region.
+	// REGISTERED
 	//
-	//   - ACTIVATED : Public extensions that have been activated for this account and
-	//   Region.
+	// Private extensions that have been registered for this account and Region.
 	//
-	//   - THIRD_PARTY : Extensions available for use from publishers other than
-	//   Amazon. This includes:
+	// ACTIVATED
+	//
+	// Public extensions that have been activated for this account and Region.
+	//
+	// THIRD_PARTY
+	//
+	// Extensions available for use from publishers other than Amazon. This includes:
 	//
 	//   - Private extensions registered in the account.
 	//
 	//   - Public extensions from publishers other than Amazon, whether activated or
 	//   not.
 	//
-	//   - AWS_TYPES : Extensions available for use from Amazon.
+	// AWS_TYPES
+	//
+	// Extensions available for use from Amazon.
+	//
+	// AWS_MANAGED
+	//
+	// Hooks managed by Amazon. Use with Type set to HOOK and Visibility set to PUBLIC .
 	Category Category
 
 	// The id of the publisher of the extension.

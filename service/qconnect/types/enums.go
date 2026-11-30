@@ -343,6 +343,25 @@ func (ContentStatus) Values() []ContentStatus {
 	}
 }
 
+type ContextFulfillmentTiming string
+
+// Enum values for ContextFulfillmentTiming
+const (
+	ContextFulfillmentTimingSessionInitialization ContextFulfillmentTiming = "SESSION_INITIALIZATION"
+	ContextFulfillmentTimingBeforeEachTurn        ContextFulfillmentTiming = "BEFORE_EACH_TURN"
+)
+
+// Values returns all known values for ContextFulfillmentTiming. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ContextFulfillmentTiming) Values() []ContextFulfillmentTiming {
+	return []ContextFulfillmentTiming{
+		"SESSION_INITIALIZATION",
+		"BEFORE_EACH_TURN",
+	}
+}
+
 type ConversationStatus string
 
 // Enum values for ConversationStatus
@@ -403,6 +422,46 @@ func (CrossRegionStatus) Values() []CrossRegionStatus {
 		"NONE",
 		"REGIONAL",
 		"GLOBAL",
+	}
+}
+
+type DataRequestType string
+
+// Enum values for DataRequestType
+const (
+	DataRequestTypeCustomerProfile DataRequestType = "CUSTOMER_PROFILE"
+	DataRequestTypeCases           DataRequestType = "CASES"
+	DataRequestTypeEmail           DataRequestType = "EMAIL"
+	DataRequestTypeTask            DataRequestType = "TASK"
+)
+
+// Values returns all known values for DataRequestType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DataRequestType) Values() []DataRequestType {
+	return []DataRequestType{
+		"CUSTOMER_PROFILE",
+		"CASES",
+		"EMAIL",
+		"TASK",
+	}
+}
+
+type DestinationType string
+
+// Enum values for DestinationType
+const (
+	DestinationTypeContextData DestinationType = "CONTEXT_DATA"
+)
+
+// Values returns all known values for DestinationType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DestinationType) Values() []DestinationType {
+	return []DestinationType{
+		"CONTEXT_DATA",
 	}
 }
 

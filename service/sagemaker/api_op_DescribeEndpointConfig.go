@@ -109,6 +109,9 @@ type DescribeEndpointConfigOutput struct {
 	// model specified on ProductionVariants .
 	ShadowProductionVariants []types.ProductionVariant
 
+	// The tracing configuration, if the endpoint configuration sets one.
+	TracingConfig *types.TracingConfig
+
 	// Specifies an Amazon Virtual Private Cloud (VPC) that your SageMaker jobs,
 	// hosted models, and compute resources have access to. You can control access to
 	// and from your resources by configuring a VPC. For more information, see [Give SageMaker Access to Resources in your Amazon VPC].
@@ -178,6 +181,11 @@ func (v *DescribeEndpointConfigOutput) SerializeMembers(s smithy.ShapeSerializer
 	if v.ShadowProductionVariants != nil {
 		serializeProductionVariantList(s, schemas.DescribeEndpointConfigOutput_ShadowProductionVariants, v.ShadowProductionVariants)
 	}
+	if v.TracingConfig != nil {
+		s.WriteStruct(schemas.DescribeEndpointConfigOutput_TracingConfig)
+		v.TracingConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.VpcConfig != nil {
 		s.WriteStruct(schemas.DescribeEndpointConfigOutput_VpcConfig)
 		v.VpcConfig.SerializeMembers(s)
@@ -224,6 +232,9 @@ func (v *DescribeEndpointConfigOutput) Deserialize(d smithy.ShapeDeserializer) e
 			return deserializeProductionVariantList(d, schemas.DescribeEndpointConfigOutput_ProductionVariants, &v.ProductionVariants)
 		case schemas.DescribeEndpointConfigOutput_ShadowProductionVariants:
 			return deserializeProductionVariantList(d, schemas.DescribeEndpointConfigOutput_ShadowProductionVariants, &v.ShadowProductionVariants)
+		case schemas.DescribeEndpointConfigOutput_TracingConfig:
+			v.TracingConfig = &types.TracingConfig{}
+			return v.TracingConfig.Deserialize(d)
 		case schemas.DescribeEndpointConfigOutput_VpcConfig:
 			v.VpcConfig = &types.VpcConfig{}
 			return v.VpcConfig.Deserialize(d)

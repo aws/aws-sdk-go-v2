@@ -22,6 +22,35 @@ func serializeDimension(s smithy.ShapeSerializer, schema *smithy.Schema, v Dimen
 	}
 }
 
+func serializeIntentConfig(s smithy.ShapeSerializer, schema *smithy.Schema, v IntentConfig) {
+	switch vv := v.(type) {
+	case *IntentConfigMemberLastSearchIntentConfig:
+		s.WriteUnion(schema, schemas.IntentConfig_LastSearchIntentConfig)
+		s.WriteStruct(schemas.IntentConfig_LastSearchIntentConfig)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *IntentConfigMemberPriceSensitivityConfig:
+		s.WriteUnion(schema, schemas.IntentConfig_PriceSensitivityConfig)
+		s.WriteStruct(schemas.IntentConfig_PriceSensitivityConfig)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *IntentConfigMemberUpgradeUpsellPropensityConfig:
+		s.WriteUnion(schema, schemas.IntentConfig_UpgradeUpsellPropensityConfig)
+		s.WriteStruct(schemas.IntentConfig_UpgradeUpsellPropensityConfig)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *IntentConfigMemberWebSessionSummaryConfig:
+		s.WriteUnion(schema, schemas.IntentConfig_WebSessionSummaryConfig)
+		s.WriteStruct(schemas.IntentConfig_WebSessionSummaryConfig)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func deserializeDimension(d smithy.ShapeDeserializer, s *smithy.Schema, v *Dimension) error {
 	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
 		switch ms {
@@ -31,6 +60,30 @@ func deserializeDimension(d smithy.ShapeDeserializer, s *smithy.Schema, v *Dimen
 			return vv.Deserialize(d)
 		case schemas.Dimension_ProfileAttributes:
 			vv := &DimensionMemberProfileAttributes{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeIntentConfig(d smithy.ShapeDeserializer, s *smithy.Schema, v *IntentConfig) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.IntentConfig_LastSearchIntentConfig:
+			vv := &IntentConfigMemberLastSearchIntentConfig{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.IntentConfig_PriceSensitivityConfig:
+			vv := &IntentConfigMemberPriceSensitivityConfig{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.IntentConfig_UpgradeUpsellPropensityConfig:
+			vv := &IntentConfigMemberUpgradeUpsellPropensityConfig{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.IntentConfig_WebSessionSummaryConfig:
+			vv := &IntentConfigMemberWebSessionSummaryConfig{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -420,6 +473,98 @@ func serializeIntegrationList(s smithy.ShapeSerializer, schema *smithy.Schema, v
 		s.WriteStruct(schema.ListMember())
 		vv.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeIntentConfigList(s smithy.ShapeSerializer, schema *smithy.Schema, v []IntentConfig) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		serializeIntentConfig(s, schema.ListMember(), vv)
+	}
+	s.CloseList()
+}
+
+func serializeIntentErrorList(s smithy.ShapeSerializer, schema *smithy.Schema, v []IntentError) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeIntentFilterConditions(s smithy.ShapeSerializer, schema *smithy.Schema, v []IntentFilterCondition) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeIntentFilterGroups(s smithy.ShapeSerializer, schema *smithy.Schema, v []IntentFilterGroup) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeIntentFilterValues(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeIntentResultList(s smithy.ShapeSerializer, schema *smithy.Schema, v []IntentResult) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeIntentTypeGroupList(s smithy.ShapeSerializer, schema *smithy.Schema, v []IntentTypeGroup) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeIntentTypeInfoList(s smithy.ShapeSerializer, schema *smithy.Schema, v []IntentTypeInfo) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeIntentTypeList(s smithy.ShapeSerializer, schema *smithy.Schema, v []IntentType) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeKeyValues(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
 	}
 	s.CloseList()
 }
@@ -1780,6 +1925,222 @@ func deserializeIntegrationList(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 
 		vv = ListIntegrationItem{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeIntentConfigList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]IntentConfig) error {
+	*v = make([]IntentConfig, 0)
+	var vv IntentConfig
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero IntentConfig
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := deserializeIntentConfig(d, s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeIntentErrorList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]IntentError) error {
+	*v = make([]IntentError, 0)
+	var vv IntentError
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero IntentError
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = IntentError{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeIntentFilterConditions(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]IntentFilterCondition) error {
+	*v = make([]IntentFilterCondition, 0)
+	var vv IntentFilterCondition
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero IntentFilterCondition
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = IntentFilterCondition{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeIntentFilterGroups(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]IntentFilterGroup) error {
+	*v = make([]IntentFilterGroup, 0)
+	var vv IntentFilterGroup
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero IntentFilterGroup
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = IntentFilterGroup{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeIntentFilterValues(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeIntentResultList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]IntentResult) error {
+	*v = make([]IntentResult, 0)
+	var vv IntentResult
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero IntentResult
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = IntentResult{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeIntentTypeGroupList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]IntentTypeGroup) error {
+	*v = make([]IntentTypeGroup, 0)
+	var vv IntentTypeGroup
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero IntentTypeGroup
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = IntentTypeGroup{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeIntentTypeInfoList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]IntentTypeInfo) error {
+	*v = make([]IntentTypeInfo, 0)
+	var vv IntentTypeInfo
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero IntentTypeInfo
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = IntentTypeInfo{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeIntentTypeList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]IntentType) error {
+	*v = make([]IntentType, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero IntentType
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, IntentType(vv))
+		return nil
+	})
+}
+
+func deserializeKeyValues(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
 		}
 

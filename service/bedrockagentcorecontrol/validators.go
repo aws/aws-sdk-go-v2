@@ -3791,6 +3791,35 @@ func validateAllowedWorkloadConfiguration(v *types.AllowedWorkloadConfiguration)
 	}
 }
 
+func validateAmazonPayConfigurationInput(v *types.AmazonPayConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "AmazonPayConfigurationInput"}
+	if v.MerchantId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MerchantId"))
+	}
+	if v.StoreId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("StoreId"))
+	}
+	if v.AuthorizationTokenConfig != nil {
+		if err := validateSecretReference(v.AuthorizationTokenConfig); err != nil {
+			invalidParams.AddNested("AuthorizationTokenConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.Environment) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Environment"))
+	}
+	if len(v.AmazonPayRegion) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("AmazonPayRegion"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateApiGatewayTargetConfiguration(v *types.ApiGatewayTargetConfiguration) error {
 	if v == nil {
 		return nil
@@ -4804,6 +4833,38 @@ func validateContentConfigurationList(v []types.ContentConfiguration) error {
 	}
 }
 
+func validateCpuConfiguration(v *types.CpuConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CpuConfiguration"}
+	if len(v.Architecture) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Architecture"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCpuConfigurations(v []types.CpuConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CpuConfigurations"}
+	for i := range v {
+		if err := validateCpuConfiguration(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateCredentialProvider(v types.CredentialProvider) error {
 	if v == nil {
 		return nil
@@ -4895,6 +4956,11 @@ func validateCredentialsProviderConfiguration(v types.CredentialsProviderConfigu
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "CredentialsProviderConfiguration"}
 	switch uv := v.(type) {
+	case *types.CredentialsProviderConfigurationMemberAmazonPay:
+		if err := validatePaymentCredentialProviderConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[amazonPay]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.CredentialsProviderConfigurationMemberAwsBilling:
 		if err := validateAwsBillingConnectorConfiguration(&uv.Value); err != nil {
 			invalidParams.AddNested("[awsBilling]", err.(smithy.InvalidParamsError))
@@ -4903,6 +4969,16 @@ func validateCredentialsProviderConfiguration(v types.CredentialsProviderConfigu
 	case *types.CredentialsProviderConfigurationMemberCoinbaseCDP:
 		if err := validatePaymentCredentialProviderConfiguration(&uv.Value); err != nil {
 			invalidParams.AddNested("[coinbaseCDP]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.CredentialsProviderConfigurationMemberPayPal:
+		if err := validatePaymentCredentialProviderConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[payPal]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.CredentialsProviderConfigurationMemberStripe:
+		if err := validatePaymentCredentialProviderConfiguration(&uv.Value); err != nil {
+			invalidParams.AddNested("[stripe]", err.(smithy.InvalidParamsError))
 		}
 
 	case *types.CredentialsProviderConfigurationMemberStripePrivy:
@@ -8250,9 +8326,24 @@ func validatePaymentProviderConfigurationInput(v types.PaymentProviderConfigurat
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "PaymentProviderConfigurationInput"}
 	switch uv := v.(type) {
+	case *types.PaymentProviderConfigurationInputMemberAmazonPayConfiguration:
+		if err := validateAmazonPayConfigurationInput(&uv.Value); err != nil {
+			invalidParams.AddNested("[amazonPayConfiguration]", err.(smithy.InvalidParamsError))
+		}
+
 	case *types.PaymentProviderConfigurationInputMemberCoinbaseCdpConfiguration:
 		if err := validateCoinbaseCdpConfigurationInput(&uv.Value); err != nil {
 			invalidParams.AddNested("[coinbaseCdpConfiguration]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.PaymentProviderConfigurationInputMemberPayPalConfiguration:
+		if err := validatePayPalConfigurationInput(&uv.Value); err != nil {
+			invalidParams.AddNested("[payPalConfiguration]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.PaymentProviderConfigurationInputMemberStripeConfiguration:
+		if err := validateStripeConfigurationInput(&uv.Value); err != nil {
+			invalidParams.AddNested("[stripeConfiguration]", err.(smithy.InvalidParamsError))
 		}
 
 	case *types.PaymentProviderConfigurationInputMemberStripePrivyConfiguration:
@@ -8260,6 +8351,29 @@ func validatePaymentProviderConfigurationInput(v types.PaymentProviderConfigurat
 			invalidParams.AddNested("[stripePrivyConfiguration]", err.(smithy.InvalidParamsError))
 		}
 
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePayPalConfigurationInput(v *types.PayPalConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PayPalConfigurationInput"}
+	if v.ClientId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClientId"))
+	}
+	if v.ClientSecretConfig != nil {
+		if err := validateSecretReference(v.ClientSecretConfig); err != nil {
+			invalidParams.AddNested("ClientSecretConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if len(v.Environment) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Environment"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -9283,6 +9397,23 @@ func validateStringValidation(v *types.StringValidation) error {
 	}
 }
 
+func validateStripeConfigurationInput(v *types.StripeConfigurationInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "StripeConfigurationInput"}
+	if v.RestrictedKeyConfig != nil {
+		if err := validateSecretReference(v.RestrictedKeyConfig); err != nil {
+			invalidParams.AddNested("RestrictedKeyConfig", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateStripePrivyConfigurationInput(v *types.StripePrivyConfigurationInput) error {
 	if v == nil {
 		return nil
@@ -10034,6 +10165,11 @@ func validateOpCreateAgentRuntimeInput(v *CreateAgentRuntimeInput) error {
 	if v.CapacityProviderConfiguration != nil {
 		if err := validateCapacityProviderConfiguration(v.CapacityProviderConfiguration); err != nil {
 			invalidParams.AddNested("CapacityProviderConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.CpuConfigurations != nil {
+		if err := validateCpuConfigurations(v.CpuConfigurations); err != nil {
+			invalidParams.AddNested("CpuConfigurations", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.AllowedPorts != nil {
@@ -12418,6 +12554,11 @@ func validateOpUpdateAgentRuntimeInput(v *UpdateAgentRuntimeInput) error {
 	if v.ResourceConfigurations != nil {
 		if err := validateResourceConfigurations(v.ResourceConfigurations); err != nil {
 			invalidParams.AddNested("ResourceConfigurations", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.CpuConfigurations != nil {
+		if err := validateCpuConfigurations(v.CpuConfigurations); err != nil {
+			invalidParams.AddNested("CpuConfigurations", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

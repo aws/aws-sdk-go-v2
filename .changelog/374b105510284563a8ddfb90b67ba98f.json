@@ -1,0 +1,8 @@
+{
+    "id": "374b1055-1028-4563-a8dd-fb90b67ba98f",
+    "type": "feature",
+    "description": "This is the combined reInvent release for Amazon Connect.",
+    "modules": [
+        "service/connect"
+    ]
+}

@@ -47,6 +47,12 @@ type CreateMlflowAppInput struct {
 	// This member is required.
 	RoleArn *string
 
+	// Specifies the fine-grained access control (FGAC) configuration for the MLflow
+	// App, including whether FGAC is enabled and the Platform Admin. To enable FGAC
+	// when you create the app, set Status to ENABLED and specify an AdminPrincipalArn
+	// . If you don't specify this parameter, the app doesn't use FGAC.
+	AccessControlConfiguration *types.AccessControlConfiguration
+
 	// Indicates whether this MLflow app is the default for the entire account.
 	AccountDefaultStatus types.AccountDefaultStatus
 
@@ -83,6 +89,11 @@ func (v *CreateMlflowAppInput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *CreateMlflowAppInput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccessControlConfiguration != nil {
+		s.WriteStruct(schemas.CreateMlflowAppRequest_AccessControlConfiguration)
+		v.AccessControlConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.AccountDefaultStatus != "" {
 		s.WriteString(schemas.CreateMlflowAppRequest_AccountDefaultStatus, string(v.AccountDefaultStatus))
 	}
