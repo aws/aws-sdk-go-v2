@@ -1,8 +1,0 @@
-{
-    "id": "1b50a904-3cd2-4ea2-a6dc-31debfd2f196",
-    "type": "feature",
-    "description": "Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail.",
-    "modules": [
-        "service/bedrockagentcore"
-    ]
-}

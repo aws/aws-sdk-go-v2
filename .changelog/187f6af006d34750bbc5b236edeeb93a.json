@@ -1,8 +1,0 @@
-{
-    "id": "187f6af0-06d3-4750-bbc5-b236edeeb93a",
-    "type": "feature",
-    "description": "This release adds Kiro identity propagation support for AWS Quick customers using IAM Identity Center",
-    "modules": [
-        "service/quicksight"
-    ]
-}

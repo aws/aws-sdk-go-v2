@@ -1,3 +1,27 @@
+# Release (2026-11-30)
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/service/bedrockagentcore`: [v1.62.0](service/bedrockagentcore/CHANGELOG.md#v1620-2026-11-30)
+  * **Feature**: Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail.
+* `github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol`: [v1.85.0](service/bedrockagentcorecontrol/CHANGELOG.md#v1850-2026-11-30)
+  * **Feature**: Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail. The CPU configurations for Runtime now have x86
+* `github.com/aws/aws-sdk-go-v2/service/cloudformation`: [v1.87.0](service/cloudformation/CHANGELOG.md#v1870-2026-11-30)
+  * **Feature**: AWS CloudFormation ListHookResults adds a HookCategory filter. MANAGED for results from Hooks managed by AWS, CUSTOM for all other Hooks. ListTypes adds the AWS MANAGED category to list Hooks managed by Amazon (Type HOOK, Visibility PUBLIC).
+* `github.com/aws/aws-sdk-go-v2/service/connect`: [v1.220.0](service/connect/CHANGELOG.md#v12200-2026-11-30)
+  * **Feature**: This is the combined reInvent release for Amazon Connect.
+* `github.com/aws/aws-sdk-go-v2/service/customerprofiles`: [v1.76.0](service/customerprofiles/CHANGELOG.md#v1760-2026-11-30)
+  * **Feature**: Amazon Connect Customer Profiles now supports PredictiveIntent, AI-powered model delivering four real-time customer intent Web Session Summary, Price Sensitivity, Upgrade,Upsell Propensity, and Last Search Intent enabling personalized customer interactions.
+* `github.com/aws/aws-sdk-go-v2/service/ecr`: [v1.70.0](service/ecr/CHANGELOG.md#v1700-2026-11-30)
+  * **Feature**: ECR Pull Through Cache Support for ECR Public release
+* `github.com/aws/aws-sdk-go-v2/service/ecrpublic`: [v1.48.0](service/ecrpublic/CHANGELOG.md#v1480-2026-11-30)
+  * **Feature**: ECR Public now supports premium content.
+* `github.com/aws/aws-sdk-go-v2/service/qconnect`: [v1.45.0](service/qconnect/CHANGELOG.md#v1450-2026-11-30)
+  * **Feature**: Adding support for Context reuse
+* `github.com/aws/aws-sdk-go-v2/service/quicksight`: [v1.141.0](service/quicksight/CHANGELOG.md#v11410-2026-11-30)
+  * **Feature**: This release adds Kiro identity propagation support for AWS Quick customers using IAM Identity Center
+* `github.com/aws/aws-sdk-go-v2/service/sagemaker`: [v1.294.0](service/sagemaker/CHANGELOG.md#v12940-2026-11-30)
+  * **Feature**: Amazon SageMaker Studio - UI-based, evaluation-driven model optimization platform
+
 # Release (2026-11-29)
 
 ## General Highlights

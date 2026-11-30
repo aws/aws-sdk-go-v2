@@ -1,3 +1,7 @@
+# v1.294.0 (2026-11-30)
+
+* **Feature**: Amazon SageMaker Studio - UI-based, evaluation-driven model optimization platform
+
 # v1.293.2 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

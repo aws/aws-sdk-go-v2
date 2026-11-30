@@ -1,3 +1,7 @@
+# v1.141.0 (2026-11-30)
+
+* **Feature**: This release adds Kiro identity propagation support for AWS Quick customers using IAM Identity Center
+
 # v1.140.2 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

@@ -1,3 +1,7 @@
+# v1.87.0 (2026-11-30)
+
+* **Feature**: AWS CloudFormation ListHookResults adds a HookCategory filter. MANAGED for results from Hooks managed by AWS, CUSTOM for all other Hooks. ListTypes adds the AWS MANAGED category to list Hooks managed by Amazon (Type HOOK, Visibility PUBLIC).
+
 # v1.86.2 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

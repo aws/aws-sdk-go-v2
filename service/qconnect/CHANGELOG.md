@@ -1,3 +1,7 @@
+# v1.45.0 (2026-11-30)
+
+* **Feature**: Adding support for Context reuse
+
 # v1.44.2 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

@@ -1,3 +1,7 @@
+# v1.85.0 (2026-11-30)
+
+* **Feature**: Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail. The CPU configurations for Runtime now have x86
+
 # v1.84.2 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11

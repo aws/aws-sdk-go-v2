@@ -1,3 +1,7 @@
+# v1.220.0 (2026-11-30)
+
+* **Feature**: This is the combined reInvent release for Amazon Connect.
+
 # v1.219.2 (2026-11-27)
 
 * **Dependency Update**: Update smithy-go to v1.28.11
