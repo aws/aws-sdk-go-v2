@@ -4,2139 +4,2049 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var CreateNetworkConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "CreateNetworkConnector",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
-	URI:  "/2026-04-04/network-connectors",
-	Code: 202})
+var (
+	eCreateNetworkConnector                                                             smithy.SchemaExtensions
+	eCreateRuntime                                                                      smithy.SchemaExtensions
+	eCreateRuntimeAlias                                                                 smithy.SchemaExtensions
+	eCreateRuntimeVersion                                                               smithy.SchemaExtensions
+	eDeleteNetworkConnector                                                             smithy.SchemaExtensions
+	eDeleteRuntime                                                                      smithy.SchemaExtensions
+	eDeleteRuntimeAlias                                                                 smithy.SchemaExtensions
+	eDeleteRuntimeVersion                                                               smithy.SchemaExtensions
+	eGetNetworkConnector                                                                smithy.SchemaExtensions
+	eGetRuntime                                                                         smithy.SchemaExtensions
+	eGetRuntimeAlias                                                                    smithy.SchemaExtensions
+	eGetRuntimeVersion                                                                  smithy.SchemaExtensions
+	eListNetworkConnectors                                                              smithy.SchemaExtensions
+	eListNetworkConnectorVersions                                                       smithy.SchemaExtensions
+	eListRuntimeAliases                                                                 smithy.SchemaExtensions
+	eListRuntimes                                                                       smithy.SchemaExtensions
+	eListRuntimeVersions                                                                smithy.SchemaExtensions
+	eRestoreRuntime                                                                     smithy.SchemaExtensions
+	eUpdateNetworkConnector                                                             smithy.SchemaExtensions
+	eUpdateRuntime                                                                      smithy.SchemaExtensions
+	eUpdateRuntimeAlias                                                                 smithy.SchemaExtensions
+	eUpdateRuntimeVersion                                                               smithy.SchemaExtensions
+	e_LambdaCoreApiService                                                              smithy.SchemaExtensions
+	e_AssociatedComputeResourceTypesList                                                smithy.SchemaExtensions
+	e_AssociatedComputeResourceTypesList_member                                         smithy.SchemaExtensions
+	e_AwsGirApiString                                                                   smithy.SchemaExtensions
+	e_ClientTokenString                                                                 smithy.SchemaExtensions
+	eCompatibility                                                                      smithy.SchemaExtensions
+	eCompatibility_IntegrationModels                                                    smithy.SchemaExtensions
+	eCompatibility_Architectures                                                        smithy.SchemaExtensions
+	eCompatibility_ManagedInstances                                                     smithy.SchemaExtensions
+	eCompatibilityPolicy                                                                smithy.SchemaExtensions
+	eCompatibilityPolicy_SUPPORTED                                                      smithy.SchemaExtensions
+	eCompatibilityPolicy_NOT_SUPPORTED                                                  smithy.SchemaExtensions
+	eComputeResourceType                                                                smithy.SchemaExtensions
+	eComputeResourceType_MicroVm                                                        smithy.SchemaExtensions
+	eComputeResourceType_WebFunction                                                    smithy.SchemaExtensions
+	e_CoreTimestamp                                                                     smithy.SchemaExtensions
+	eElasticIpConfiguration                                                             smithy.SchemaExtensions
+	eElasticIpConfiguration_Type                                                        smithy.SchemaExtensions
+	eElasticIpType                                                                      smithy.SchemaExtensions
+	eElasticIpType_None                                                                 smithy.SchemaExtensions
+	eElasticIpType_ServiceManaged                                                       smithy.SchemaExtensions
+	eIntegrationModel                                                                   smithy.SchemaExtensions
+	eIntegrationModel_RUNTIME_API                                                       smithy.SchemaExtensions
+	e_IntegrationModelList                                                              smithy.SchemaExtensions
+	e_IntegrationModelList_member                                                       smithy.SchemaExtensions
+	eInvalidParameterValueException                                                     smithy.SchemaExtensions
+	eInvalidParameterValueException_Type                                                smithy.SchemaExtensions
+	eInvalidParameterValueException_message                                             smithy.SchemaExtensions
+	e_MaxHundredListItems                                                               smithy.SchemaExtensions
+	e_NetworkConnectorArn                                                               smithy.SchemaExtensions
+	eNetworkConnectorConfiguration                                                      smithy.SchemaExtensions
+	eNetworkConnectorConfiguration_VpcEgressConfiguration                               smithy.SchemaExtensions
+	e_NetworkConnectorId                                                                smithy.SchemaExtensions
+	e_NetworkConnectorIdentifier                                                        smithy.SchemaExtensions
+	eNetworkConnectorLastUpdateStatus                                                   smithy.SchemaExtensions
+	eNetworkConnectorLastUpdateStatus_Successful                                        smithy.SchemaExtensions
+	eNetworkConnectorLastUpdateStatus_Failed                                            smithy.SchemaExtensions
+	eNetworkConnectorLastUpdateStatus_InProgress                                        smithy.SchemaExtensions
+	e_NetworkConnectorLastUpdateStatusReason                                            smithy.SchemaExtensions
+	eNetworkConnectorLastUpdateStatusReasonCode                                         smithy.SchemaExtensions
+	eNetworkConnectorLastUpdateStatusReasonCode_DisallowedByVpcEncryptionControl        smithy.SchemaExtensions
+	eNetworkConnectorLastUpdateStatusReasonCode_Ec2RequestLimitExceeded                 smithy.SchemaExtensions
+	eNetworkConnectorLastUpdateStatusReasonCode_InsufficientRolePermissions             smithy.SchemaExtensions
+	eNetworkConnectorLastUpdateStatusReasonCode_InternalError                           smithy.SchemaExtensions
+	eNetworkConnectorLastUpdateStatusReasonCode_InternetGatewayNotAttached              smithy.SchemaExtensions
+	eNetworkConnectorLastUpdateStatusReasonCode_InvalidSecurityGroup                    smithy.SchemaExtensions
+	eNetworkConnectorLastUpdateStatusReasonCode_InvalidSubnet                           smithy.SchemaExtensions
+	eNetworkConnectorLastUpdateStatusReasonCode_SecurityGroupsPerInterfaceLimitExceeded smithy.SchemaExtensions
+	eNetworkConnectorLastUpdateStatusReasonCode_SubnetOutOfIPAddresses                  smithy.SchemaExtensions
+	eNetworkConnectorLimitExceededException                                             smithy.SchemaExtensions
+	eNetworkConnectorLimitExceededException_Type                                        smithy.SchemaExtensions
+	eNetworkConnectorLimitExceededException_message                                     smithy.SchemaExtensions
+	e_NetworkConnectorName                                                              smithy.SchemaExtensions
+	e_NetworkConnectorRoleArn                                                           smithy.SchemaExtensions
+	e_NetworkConnectorSecurityGroupId                                                   smithy.SchemaExtensions
+	e_NetworkConnectorSecurityGroupIds                                                  smithy.SchemaExtensions
+	e_NetworkConnectorSecurityGroupIds_member                                           smithy.SchemaExtensions
+	e_NetworkConnectorsList                                                             smithy.SchemaExtensions
+	e_NetworkConnectorsList_member                                                      smithy.SchemaExtensions
+	eNetworkConnectorState                                                              smithy.SchemaExtensions
+	eNetworkConnectorState_PENDING                                                      smithy.SchemaExtensions
+	eNetworkConnectorState_ACTIVE                                                       smithy.SchemaExtensions
+	eNetworkConnectorState_INACTIVE                                                     smithy.SchemaExtensions
+	eNetworkConnectorState_FAILED                                                       smithy.SchemaExtensions
+	eNetworkConnectorState_DELETING                                                     smithy.SchemaExtensions
+	eNetworkConnectorState_DELETE_FAILED                                                smithy.SchemaExtensions
+	eNetworkConnectorStateReasonCode                                                    smithy.SchemaExtensions
+	eNetworkConnectorStateReasonCode_DisallowedByVpcEncryptionControl                   smithy.SchemaExtensions
+	eNetworkConnectorStateReasonCode_Ec2RequestLimitExceeded                            smithy.SchemaExtensions
+	eNetworkConnectorStateReasonCode_InsufficientRolePermissions                        smithy.SchemaExtensions
+	eNetworkConnectorStateReasonCode_InternalError                                      smithy.SchemaExtensions
+	eNetworkConnectorStateReasonCode_InternetGatewayNotAttached                         smithy.SchemaExtensions
+	eNetworkConnectorStateReasonCode_InvalidSecurityGroup                               smithy.SchemaExtensions
+	eNetworkConnectorStateReasonCode_InvalidSubnet                                      smithy.SchemaExtensions
+	eNetworkConnectorStateReasonCode_SecurityGroupsPerInterfaceLimitExceeded            smithy.SchemaExtensions
+	eNetworkConnectorStateReasonCode_SubnetOutOfIPAddresses                             smithy.SchemaExtensions
+	e_NetworkConnectorSubnetId                                                          smithy.SchemaExtensions
+	e_NetworkConnectorSubnetIds                                                         smithy.SchemaExtensions
+	e_NetworkConnectorSubnetIds_member                                                  smithy.SchemaExtensions
+	eNetworkConnectorSummary                                                            smithy.SchemaExtensions
+	eNetworkConnectorSummary_Arn                                                        smithy.SchemaExtensions
+	eNetworkConnectorSummary_Name                                                       smithy.SchemaExtensions
+	eNetworkConnectorSummary_Id                                                         smithy.SchemaExtensions
+	eNetworkConnectorSummary_Type                                                       smithy.SchemaExtensions
+	eNetworkConnectorSummary_State                                                      smithy.SchemaExtensions
+	eNetworkConnectorSummary_LastModified                                               smithy.SchemaExtensions
+	eNetworkConnectorSummary_LatestVersionArn                                           smithy.SchemaExtensions
+	eNetworkConnectorSummary_LatestVersion                                              smithy.SchemaExtensions
+	e_NetworkConnectorTagKey                                                            smithy.SchemaExtensions
+	e_NetworkConnectorTags                                                              smithy.SchemaExtensions
+	e_NetworkConnectorTags_key                                                          smithy.SchemaExtensions
+	e_NetworkConnectorTags_value                                                        smithy.SchemaExtensions
+	e_NetworkConnectorTagValue                                                          smithy.SchemaExtensions
+	eNetworkConnectorType                                                               smithy.SchemaExtensions
+	eNetworkConnectorType_VPC_EGRESS                                                    smithy.SchemaExtensions
+	e_NetworkConnectorVersion                                                           smithy.SchemaExtensions
+	e_NetworkConnectorVersionsList                                                      smithy.SchemaExtensions
+	e_NetworkConnectorVersionsList_member                                               smithy.SchemaExtensions
+	eNetworkConnectorVersionSummary                                                     smithy.SchemaExtensions
+	eNetworkConnectorVersionSummary_Arn                                                 smithy.SchemaExtensions
+	eNetworkConnectorVersionSummary_VersionArn                                          smithy.SchemaExtensions
+	eNetworkConnectorVersionSummary_Name                                                smithy.SchemaExtensions
+	eNetworkConnectorVersionSummary_Id                                                  smithy.SchemaExtensions
+	eNetworkConnectorVersionSummary_Version                                             smithy.SchemaExtensions
+	eNetworkConnectorVersionSummary_State                                               smithy.SchemaExtensions
+	eNetworkConnectorVersionSummary_StateReason                                         smithy.SchemaExtensions
+	eNetworkConnectorVersionSummary_StateReasonCode                                     smithy.SchemaExtensions
+	eNetworkConnectorVersionSummary_LastModified                                        smithy.SchemaExtensions
+	eNetworkConnectorVpcEgressConfiguration                                             smithy.SchemaExtensions
+	eNetworkConnectorVpcEgressConfiguration_SubnetIds                                   smithy.SchemaExtensions
+	eNetworkConnectorVpcEgressConfiguration_SecurityGroupIds                            smithy.SchemaExtensions
+	eNetworkConnectorVpcEgressConfiguration_NetworkProtocol                             smithy.SchemaExtensions
+	eNetworkConnectorVpcEgressConfiguration_AssociatedComputeResourceTypes              smithy.SchemaExtensions
+	eNetworkConnectorVpcEgressConfiguration_ElasticIpConfiguration                      smithy.SchemaExtensions
+	eNetworkProtocol                                                                    smithy.SchemaExtensions
+	eNetworkProtocol_IPv4                                                               smithy.SchemaExtensions
+	eNetworkProtocol_DualStack                                                          smithy.SchemaExtensions
+	ePlatform                                                                           smithy.SchemaExtensions
+	ePlatform_Architecture                                                              smithy.SchemaExtensions
+	ePlatform_Os                                                                        smithy.SchemaExtensions
+	ePlatform_Digest                                                                    smithy.SchemaExtensions
+	e_PlatformList                                                                      smithy.SchemaExtensions
+	e_PlatformList_member                                                               smithy.SchemaExtensions
+	eResourceConflictException                                                          smithy.SchemaExtensions
+	eResourceConflictException_Type                                                     smithy.SchemaExtensions
+	eResourceConflictException_message                                                  smithy.SchemaExtensions
+	eResourceNotFoundException                                                          smithy.SchemaExtensions
+	eResourceNotFoundException_Type                                                     smithy.SchemaExtensions
+	eResourceNotFoundException_Message                                                  smithy.SchemaExtensions
+	e_RuntimeAliasDescription                                                           smithy.SchemaExtensions
+	eRuntimeAliasInfo                                                                   smithy.SchemaExtensions
+	eRuntimeAliasInfo_Name                                                              smithy.SchemaExtensions
+	eRuntimeAliasInfo_Arn                                                               smithy.SchemaExtensions
+	eRuntimeAliasInfo_RuntimeVersion                                                    smithy.SchemaExtensions
+	eRuntimeAliasInfo_RuntimeVersionArn                                                 smithy.SchemaExtensions
+	eRuntimeAliasInfo_State                                                             smithy.SchemaExtensions
+	eRuntimeAliasInfo_PendingDeletionAt                                                 smithy.SchemaExtensions
+	eRuntimeAliasInfo_Description                                                       smithy.SchemaExtensions
+	eRuntimeAliasInfo_Compatibility                                                     smithy.SchemaExtensions
+	eRuntimeAliasInfo_ReleaseLifecycle                                                  smithy.SchemaExtensions
+	eRuntimeAliasInfo_Created                                                           smithy.SchemaExtensions
+	eRuntimeAliasInfo_LastModified                                                      smithy.SchemaExtensions
+	e_RuntimeAliasList                                                                  smithy.SchemaExtensions
+	e_RuntimeAliasList_member                                                           smithy.SchemaExtensions
+	e_RuntimeAliasName                                                                  smithy.SchemaExtensions
+	eRuntimeAliasState                                                                  smithy.SchemaExtensions
+	eRuntimeAliasState_CREATING                                                         smithy.SchemaExtensions
+	eRuntimeAliasState_ACTIVE                                                           smithy.SchemaExtensions
+	eRuntimeAliasState_UPDATING                                                         smithy.SchemaExtensions
+	eRuntimeAliasState_DELETING                                                         smithy.SchemaExtensions
+	eRuntimeAliasState_PENDING_DELETION                                                 smithy.SchemaExtensions
+	eRuntimeArchitecture                                                                smithy.SchemaExtensions
+	eRuntimeArchitecture_x86_64                                                         smithy.SchemaExtensions
+	eRuntimeArchitecture_arm64                                                          smithy.SchemaExtensions
+	e_RuntimeArchitectureList                                                           smithy.SchemaExtensions
+	e_RuntimeArchitectureList_member                                                    smithy.SchemaExtensions
+	e_RuntimeArn                                                                        smithy.SchemaExtensions
+	e_RuntimeDescription                                                                smithy.SchemaExtensions
+	e_RuntimeIdentifier                                                                 smithy.SchemaExtensions
+	eRuntimeInfo                                                                        smithy.SchemaExtensions
+	eRuntimeInfo_Arn                                                                    smithy.SchemaExtensions
+	eRuntimeInfo_Name                                                                   smithy.SchemaExtensions
+	eRuntimeInfo_Description                                                            smithy.SchemaExtensions
+	eRuntimeInfo_LicenseInfo                                                            smithy.SchemaExtensions
+	eRuntimeInfo_ReleaseLifecycle                                                       smithy.SchemaExtensions
+	eRuntimeInfo_State                                                                  smithy.SchemaExtensions
+	eRuntimeInfo_PendingDeletionAt                                                      smithy.SchemaExtensions
+	eRuntimeInfo_Created                                                                smithy.SchemaExtensions
+	eRuntimeInfo_LastModified                                                           smithy.SchemaExtensions
+	e_RuntimeLicenseInfo                                                                smithy.SchemaExtensions
+	e_RuntimeLifecycleDate                                                              smithy.SchemaExtensions
+	e_RuntimeList                                                                       smithy.SchemaExtensions
+	e_RuntimeList_member                                                                smithy.SchemaExtensions
+	e_RuntimeName                                                                       smithy.SchemaExtensions
+	eRuntimeReleaseLifecycle                                                            smithy.SchemaExtensions
+	eRuntimeReleaseLifecycle_ReleaseState                                               smithy.SchemaExtensions
+	eRuntimeReleaseLifecycle_DeprecationDate                                            smithy.SchemaExtensions
+	eRuntimeReleaseLifecycle_FunctionCreateBlockDate                                    smithy.SchemaExtensions
+	eRuntimeReleaseLifecycle_FunctionUpdateBlockDate                                    smithy.SchemaExtensions
+	eRuntimeReleaseState                                                                smithy.SchemaExtensions
+	eRuntimeReleaseState_PREVIEW                                                        smithy.SchemaExtensions
+	eRuntimeReleaseState_GA                                                             smithy.SchemaExtensions
+	eRuntimeReleaseState_DEPRECATED                                                     smithy.SchemaExtensions
+	eRuntimeState                                                                       smithy.SchemaExtensions
+	eRuntimeState_ACTIVE                                                                smithy.SchemaExtensions
+	eRuntimeState_PENDING_DELETION                                                      smithy.SchemaExtensions
+	eRuntimeState_DELETING                                                              smithy.SchemaExtensions
+	eRuntimeState_FAILED                                                                smithy.SchemaExtensions
+	e_RuntimeTimestamp                                                                  smithy.SchemaExtensions
+	eRuntimeVersionInfo                                                                 smithy.SchemaExtensions
+	eRuntimeVersionInfo_Name                                                            smithy.SchemaExtensions
+	eRuntimeVersionInfo_Arn                                                             smithy.SchemaExtensions
+	eRuntimeVersionInfo_ResolvedUri                                                     smithy.SchemaExtensions
+	eRuntimeVersionInfo_State                                                           smithy.SchemaExtensions
+	eRuntimeVersionInfo_PendingDeletionAt                                               smithy.SchemaExtensions
+	eRuntimeVersionInfo_ReleaseNotes                                                    smithy.SchemaExtensions
+	eRuntimeVersionInfo_Compatibility                                                   smithy.SchemaExtensions
+	eRuntimeVersionInfo_Created                                                         smithy.SchemaExtensions
+	eRuntimeVersionInfo_LastModified                                                    smithy.SchemaExtensions
+	e_RuntimeVersionList                                                                smithy.SchemaExtensions
+	e_RuntimeVersionList_member                                                         smithy.SchemaExtensions
+	e_RuntimeVersionName                                                                smithy.SchemaExtensions
+	eRuntimeVersionState                                                                smithy.SchemaExtensions
+	eRuntimeVersionState_CREATING                                                       smithy.SchemaExtensions
+	eRuntimeVersionState_ACTIVE                                                         smithy.SchemaExtensions
+	eRuntimeVersionState_FAILED                                                         smithy.SchemaExtensions
+	eRuntimeVersionState_DELETING                                                       smithy.SchemaExtensions
+	eRuntimeVersionState_PENDING_DELETION                                               smithy.SchemaExtensions
+	eServiceException                                                                   smithy.SchemaExtensions
+	eServiceException_Type                                                              smithy.SchemaExtensions
+	eServiceException_Message                                                           smithy.SchemaExtensions
+	eServiceQuotaExceededException                                                      smithy.SchemaExtensions
+	eServiceQuotaExceededException_Type                                                 smithy.SchemaExtensions
+	eServiceQuotaExceededException_Message                                              smithy.SchemaExtensions
+	e_TagMap                                                                            smithy.SchemaExtensions
+	e_TagMap_key                                                                        smithy.SchemaExtensions
+	e_TagMap_value                                                                      smithy.SchemaExtensions
+	eThrottleReason                                                                     smithy.SchemaExtensions
+	eThrottleReason_ConcurrentInvocationLimitExceeded                                   smithy.SchemaExtensions
+	eThrottleReason_FunctionInvocationRateLimitExceeded                                 smithy.SchemaExtensions
+	eThrottleReason_ReservedFunctionConcurrentInvocationLimitExceeded                   smithy.SchemaExtensions
+	eThrottleReason_ReservedFunctionInvocationRateLimitExceeded                         smithy.SchemaExtensions
+	eThrottleReason_CallerRateLimitExceeded                                             smithy.SchemaExtensions
+	eThrottleReason_ConcurrentSnapshotCreateLimitExceeded                               smithy.SchemaExtensions
+	eTooManyRequestsException                                                           smithy.SchemaExtensions
+	eTooManyRequestsException_retryAfterSeconds                                         smithy.SchemaExtensions
+	eTooManyRequestsException_Type                                                      smithy.SchemaExtensions
+	eTooManyRequestsException_message                                                   smithy.SchemaExtensions
+	eTooManyRequestsException_Reason                                                    smithy.SchemaExtensions
+	eCreateNetworkConnectorRequest                                                      smithy.SchemaExtensions
+	eCreateNetworkConnectorRequest_Name                                                 smithy.SchemaExtensions
+	eCreateNetworkConnectorRequest_Configuration                                        smithy.SchemaExtensions
+	eCreateNetworkConnectorRequest_OperatorRole                                         smithy.SchemaExtensions
+	eCreateNetworkConnectorRequest_ClientToken                                          smithy.SchemaExtensions
+	eCreateNetworkConnectorRequest_Tags                                                 smithy.SchemaExtensions
+	eCreateNetworkConnectorResponse                                                     smithy.SchemaExtensions
+	eCreateNetworkConnectorResponse_Arn                                                 smithy.SchemaExtensions
+	eCreateNetworkConnectorResponse_Name                                                smithy.SchemaExtensions
+	eCreateNetworkConnectorResponse_Id                                                  smithy.SchemaExtensions
+	eCreateNetworkConnectorResponse_VersionArn                                          smithy.SchemaExtensions
+	eCreateNetworkConnectorResponse_Version                                             smithy.SchemaExtensions
+	eCreateNetworkConnectorResponse_Configuration                                       smithy.SchemaExtensions
+	eCreateNetworkConnectorResponse_OperatorRole                                        smithy.SchemaExtensions
+	eCreateNetworkConnectorResponse_State                                               smithy.SchemaExtensions
+	eCreateRuntimeAliasRequest                                                          smithy.SchemaExtensions
+	eCreateRuntimeAliasRequest_RuntimeName                                              smithy.SchemaExtensions
+	eCreateRuntimeAliasRequest_RuntimeVersion                                           smithy.SchemaExtensions
+	eCreateRuntimeAliasRequest_Name                                                     smithy.SchemaExtensions
+	eCreateRuntimeAliasRequest_Description                                              smithy.SchemaExtensions
+	eCreateRuntimeAliasRequest_ReleaseLifecycle                                         smithy.SchemaExtensions
+	eCreateRuntimeAliasResponse                                                         smithy.SchemaExtensions
+	eCreateRuntimeAliasResponse_Name                                                    smithy.SchemaExtensions
+	eCreateRuntimeAliasResponse_Arn                                                     smithy.SchemaExtensions
+	eCreateRuntimeAliasResponse_RuntimeVersion                                          smithy.SchemaExtensions
+	eCreateRuntimeAliasResponse_RuntimeVersionArn                                       smithy.SchemaExtensions
+	eCreateRuntimeAliasResponse_State                                                   smithy.SchemaExtensions
+	eCreateRuntimeAliasResponse_Description                                             smithy.SchemaExtensions
+	eCreateRuntimeAliasResponse_ReleaseLifecycle                                        smithy.SchemaExtensions
+	eCreateRuntimeAliasResponse_Created                                                 smithy.SchemaExtensions
+	eCreateRuntimeAliasResponse_LastModified                                            smithy.SchemaExtensions
+	eCreateRuntimeRequest                                                               smithy.SchemaExtensions
+	eCreateRuntimeRequest_Name                                                          smithy.SchemaExtensions
+	eCreateRuntimeRequest_Tags                                                          smithy.SchemaExtensions
+	eCreateRuntimeRequest_Description                                                   smithy.SchemaExtensions
+	eCreateRuntimeRequest_LicenseInfo                                                   smithy.SchemaExtensions
+	eCreateRuntimeRequest_ReleaseLifecycle                                              smithy.SchemaExtensions
+	eCreateRuntimeResponse                                                              smithy.SchemaExtensions
+	eCreateRuntimeResponse_Arn                                                          smithy.SchemaExtensions
+	eCreateRuntimeResponse_Name                                                         smithy.SchemaExtensions
+	eCreateRuntimeResponse_Description                                                  smithy.SchemaExtensions
+	eCreateRuntimeResponse_LicenseInfo                                                  smithy.SchemaExtensions
+	eCreateRuntimeResponse_ReleaseLifecycle                                             smithy.SchemaExtensions
+	eCreateRuntimeResponse_Created                                                      smithy.SchemaExtensions
+	eCreateRuntimeResponse_LastModified                                                 smithy.SchemaExtensions
+	eCreateRuntimeVersionRequest                                                        smithy.SchemaExtensions
+	eCreateRuntimeVersionRequest_RuntimeName                                            smithy.SchemaExtensions
+	eCreateRuntimeVersionRequest_ImageUri                                               smithy.SchemaExtensions
+	eCreateRuntimeVersionRequest_Name                                                   smithy.SchemaExtensions
+	eCreateRuntimeVersionRequest_ReleaseNotes                                           smithy.SchemaExtensions
+	eCreateRuntimeVersionRequest_DryRun                                                 smithy.SchemaExtensions
+	eCreateRuntimeVersionResponse                                                       smithy.SchemaExtensions
+	eCreateRuntimeVersionResponse_Name                                                  smithy.SchemaExtensions
+	eCreateRuntimeVersionResponse_Arn                                                   smithy.SchemaExtensions
+	eCreateRuntimeVersionResponse_ResolvedUri                                           smithy.SchemaExtensions
+	eCreateRuntimeVersionResponse_State                                                 smithy.SchemaExtensions
+	eCreateRuntimeVersionResponse_ReleaseNotes                                          smithy.SchemaExtensions
+	eCreateRuntimeVersionResponse_Platforms                                             smithy.SchemaExtensions
+	eCreateRuntimeVersionResponse_Compatibility                                         smithy.SchemaExtensions
+	eCreateRuntimeVersionResponse_Created                                               smithy.SchemaExtensions
+	eCreateRuntimeVersionResponse_LastModified                                          smithy.SchemaExtensions
+	eDeleteNetworkConnectorRequest                                                      smithy.SchemaExtensions
+	eDeleteNetworkConnectorRequest_Identifier                                           smithy.SchemaExtensions
+	eDeleteNetworkConnectorResponse                                                     smithy.SchemaExtensions
+	eDeleteNetworkConnectorResponse_Arn                                                 smithy.SchemaExtensions
+	eDeleteNetworkConnectorResponse_Name                                                smithy.SchemaExtensions
+	eDeleteNetworkConnectorResponse_Id                                                  smithy.SchemaExtensions
+	eDeleteNetworkConnectorResponse_VersionArn                                          smithy.SchemaExtensions
+	eDeleteNetworkConnectorResponse_Version                                             smithy.SchemaExtensions
+	eDeleteNetworkConnectorResponse_Configuration                                       smithy.SchemaExtensions
+	eDeleteNetworkConnectorResponse_OperatorRole                                        smithy.SchemaExtensions
+	eDeleteNetworkConnectorResponse_State                                               smithy.SchemaExtensions
+	eDeleteRuntimeAliasRequest                                                          smithy.SchemaExtensions
+	eDeleteRuntimeAliasRequest_RuntimeName                                              smithy.SchemaExtensions
+	eDeleteRuntimeAliasRequest_Name                                                     smithy.SchemaExtensions
+	eDeleteRuntimeAliasRequest_RecoveryWindowInDays                                     smithy.SchemaExtensions
+	eDeleteRuntimeAliasResponse                                                         smithy.SchemaExtensions
+	eDeleteRuntimeRequest                                                               smithy.SchemaExtensions
+	eDeleteRuntimeRequest_RuntimeName                                                   smithy.SchemaExtensions
+	eDeleteRuntimeRequest_RecoveryWindowInDays                                          smithy.SchemaExtensions
+	eDeleteRuntimeResponse                                                              smithy.SchemaExtensions
+	eDeleteRuntimeVersionRequest                                                        smithy.SchemaExtensions
+	eDeleteRuntimeVersionRequest_RuntimeName                                            smithy.SchemaExtensions
+	eDeleteRuntimeVersionRequest_Name                                                   smithy.SchemaExtensions
+	eDeleteRuntimeVersionRequest_RecoveryWindowInDays                                   smithy.SchemaExtensions
+	eDeleteRuntimeVersionResponse                                                       smithy.SchemaExtensions
+	eGetNetworkConnectorRequest                                                         smithy.SchemaExtensions
+	eGetNetworkConnectorRequest_Identifier                                              smithy.SchemaExtensions
+	eGetNetworkConnectorResponse                                                        smithy.SchemaExtensions
+	eGetNetworkConnectorResponse_Arn                                                    smithy.SchemaExtensions
+	eGetNetworkConnectorResponse_Name                                                   smithy.SchemaExtensions
+	eGetNetworkConnectorResponse_Id                                                     smithy.SchemaExtensions
+	eGetNetworkConnectorResponse_VersionArn                                             smithy.SchemaExtensions
+	eGetNetworkConnectorResponse_Version                                                smithy.SchemaExtensions
+	eGetNetworkConnectorResponse_LatestVersionArn                                       smithy.SchemaExtensions
+	eGetNetworkConnectorResponse_LatestVersion                                          smithy.SchemaExtensions
+	eGetNetworkConnectorResponse_Configuration                                          smithy.SchemaExtensions
+	eGetNetworkConnectorResponse_OperatorRole                                           smithy.SchemaExtensions
+	eGetNetworkConnectorResponse_State                                                  smithy.SchemaExtensions
+	eGetNetworkConnectorResponse_StateReason                                            smithy.SchemaExtensions
+	eGetNetworkConnectorResponse_StateReasonCode                                        smithy.SchemaExtensions
+	eGetNetworkConnectorResponse_LastUpdateStatus                                       smithy.SchemaExtensions
+	eGetNetworkConnectorResponse_LastUpdateStatusReason                                 smithy.SchemaExtensions
+	eGetNetworkConnectorResponse_LastUpdateStatusReasonCode                             smithy.SchemaExtensions
+	eGetNetworkConnectorResponse_LastModified                                           smithy.SchemaExtensions
+	eGetRuntimeAliasRequest                                                             smithy.SchemaExtensions
+	eGetRuntimeAliasRequest_RuntimeName                                                 smithy.SchemaExtensions
+	eGetRuntimeAliasRequest_Name                                                        smithy.SchemaExtensions
+	eGetRuntimeAliasResponse                                                            smithy.SchemaExtensions
+	eGetRuntimeAliasResponse_Name                                                       smithy.SchemaExtensions
+	eGetRuntimeAliasResponse_Arn                                                        smithy.SchemaExtensions
+	eGetRuntimeAliasResponse_RuntimeVersion                                             smithy.SchemaExtensions
+	eGetRuntimeAliasResponse_RuntimeVersionArn                                          smithy.SchemaExtensions
+	eGetRuntimeAliasResponse_State                                                      smithy.SchemaExtensions
+	eGetRuntimeAliasResponse_PendingDeletionAt                                          smithy.SchemaExtensions
+	eGetRuntimeAliasResponse_Description                                                smithy.SchemaExtensions
+	eGetRuntimeAliasResponse_Compatibility                                              smithy.SchemaExtensions
+	eGetRuntimeAliasResponse_ReleaseLifecycle                                           smithy.SchemaExtensions
+	eGetRuntimeAliasResponse_Created                                                    smithy.SchemaExtensions
+	eGetRuntimeAliasResponse_LastModified                                               smithy.SchemaExtensions
+	eGetRuntimeRequest                                                                  smithy.SchemaExtensions
+	eGetRuntimeRequest_RuntimeName                                                      smithy.SchemaExtensions
+	eGetRuntimeResponse                                                                 smithy.SchemaExtensions
+	eGetRuntimeResponse_Arn                                                             smithy.SchemaExtensions
+	eGetRuntimeResponse_Name                                                            smithy.SchemaExtensions
+	eGetRuntimeResponse_Description                                                     smithy.SchemaExtensions
+	eGetRuntimeResponse_LicenseInfo                                                     smithy.SchemaExtensions
+	eGetRuntimeResponse_ReleaseLifecycle                                                smithy.SchemaExtensions
+	eGetRuntimeResponse_State                                                           smithy.SchemaExtensions
+	eGetRuntimeResponse_PendingDeletionAt                                               smithy.SchemaExtensions
+	eGetRuntimeResponse_Created                                                         smithy.SchemaExtensions
+	eGetRuntimeResponse_LastModified                                                    smithy.SchemaExtensions
+	eGetRuntimeResponse_Id                                                              smithy.SchemaExtensions
+	eGetRuntimeVersionRequest                                                           smithy.SchemaExtensions
+	eGetRuntimeVersionRequest_RuntimeName                                               smithy.SchemaExtensions
+	eGetRuntimeVersionRequest_Name                                                      smithy.SchemaExtensions
+	eGetRuntimeVersionResponse                                                          smithy.SchemaExtensions
+	eGetRuntimeVersionResponse_Name                                                     smithy.SchemaExtensions
+	eGetRuntimeVersionResponse_Arn                                                      smithy.SchemaExtensions
+	eGetRuntimeVersionResponse_ResolvedUri                                              smithy.SchemaExtensions
+	eGetRuntimeVersionResponse_State                                                    smithy.SchemaExtensions
+	eGetRuntimeVersionResponse_PendingDeletionAt                                        smithy.SchemaExtensions
+	eGetRuntimeVersionResponse_ReleaseNotes                                             smithy.SchemaExtensions
+	eGetRuntimeVersionResponse_Platforms                                                smithy.SchemaExtensions
+	eGetRuntimeVersionResponse_Compatibility                                            smithy.SchemaExtensions
+	eGetRuntimeVersionResponse_Created                                                  smithy.SchemaExtensions
+	eGetRuntimeVersionResponse_LastModified                                             smithy.SchemaExtensions
+	eListNetworkConnectorsRequest                                                       smithy.SchemaExtensions
+	eListNetworkConnectorsRequest_State                                                 smithy.SchemaExtensions
+	eListNetworkConnectorsRequest_Marker                                                smithy.SchemaExtensions
+	eListNetworkConnectorsRequest_MaxItems                                              smithy.SchemaExtensions
+	eListNetworkConnectorsResponse                                                      smithy.SchemaExtensions
+	eListNetworkConnectorsResponse_NetworkConnectors                                    smithy.SchemaExtensions
+	eListNetworkConnectorsResponse_NextMarker                                           smithy.SchemaExtensions
+	eListNetworkConnectorVersionsRequest                                                smithy.SchemaExtensions
+	eListNetworkConnectorVersionsRequest_Identifier                                     smithy.SchemaExtensions
+	eListNetworkConnectorVersionsRequest_State                                          smithy.SchemaExtensions
+	eListNetworkConnectorVersionsRequest_Marker                                         smithy.SchemaExtensions
+	eListNetworkConnectorVersionsRequest_MaxItems                                       smithy.SchemaExtensions
+	eListNetworkConnectorVersionsResponse                                               smithy.SchemaExtensions
+	eListNetworkConnectorVersionsResponse_NetworkConnectorVersions                      smithy.SchemaExtensions
+	eListNetworkConnectorVersionsResponse_NextMarker                                    smithy.SchemaExtensions
+	eListRuntimeAliasesRequest                                                          smithy.SchemaExtensions
+	eListRuntimeAliasesRequest_RuntimeName                                              smithy.SchemaExtensions
+	eListRuntimeAliasesRequest_NextToken                                                smithy.SchemaExtensions
+	eListRuntimeAliasesRequest_MaxResults                                               smithy.SchemaExtensions
+	eListRuntimeAliasesResponse                                                         smithy.SchemaExtensions
+	eListRuntimeAliasesResponse_Items                                                   smithy.SchemaExtensions
+	eListRuntimeAliasesResponse_NextToken                                               smithy.SchemaExtensions
+	eListRuntimesRequest                                                                smithy.SchemaExtensions
+	eListRuntimesRequest_NextToken                                                      smithy.SchemaExtensions
+	eListRuntimesRequest_MaxResults                                                     smithy.SchemaExtensions
+	eListRuntimesResponse                                                               smithy.SchemaExtensions
+	eListRuntimesResponse_NextToken                                                     smithy.SchemaExtensions
+	eListRuntimesResponse_Items                                                         smithy.SchemaExtensions
+	eListRuntimeVersionsRequest                                                         smithy.SchemaExtensions
+	eListRuntimeVersionsRequest_RuntimeName                                             smithy.SchemaExtensions
+	eListRuntimeVersionsRequest_NextToken                                               smithy.SchemaExtensions
+	eListRuntimeVersionsRequest_MaxResults                                              smithy.SchemaExtensions
+	eListRuntimeVersionsResponse                                                        smithy.SchemaExtensions
+	eListRuntimeVersionsResponse_Items                                                  smithy.SchemaExtensions
+	eListRuntimeVersionsResponse_NextToken                                              smithy.SchemaExtensions
+	eRestoreRuntimeRequest                                                              smithy.SchemaExtensions
+	eRestoreRuntimeRequest_RuntimeName                                                  smithy.SchemaExtensions
+	eRestoreRuntimeRequest_RuntimeVersion                                               smithy.SchemaExtensions
+	eRestoreRuntimeRequest_RuntimeAlias                                                 smithy.SchemaExtensions
+	eRestoreRuntimeResponse                                                             smithy.SchemaExtensions
+	eRestoreRuntimeResponse_RuntimeName                                                 smithy.SchemaExtensions
+	eRestoreRuntimeResponse_RuntimeVersion                                              smithy.SchemaExtensions
+	eRestoreRuntimeResponse_RuntimeAlias                                                smithy.SchemaExtensions
+	eRestoreRuntimeResponse_Arn                                                         smithy.SchemaExtensions
+	eRestoreRuntimeResponse_State                                                       smithy.SchemaExtensions
+	eRestoreRuntimeResponse_LastModified                                                smithy.SchemaExtensions
+	eUpdateNetworkConnectorRequest                                                      smithy.SchemaExtensions
+	eUpdateNetworkConnectorRequest_Identifier                                           smithy.SchemaExtensions
+	eUpdateNetworkConnectorRequest_Configuration                                        smithy.SchemaExtensions
+	eUpdateNetworkConnectorRequest_OperatorRole                                         smithy.SchemaExtensions
+	eUpdateNetworkConnectorRequest_ClientToken                                          smithy.SchemaExtensions
+	eUpdateNetworkConnectorResponse                                                     smithy.SchemaExtensions
+	eUpdateNetworkConnectorResponse_Arn                                                 smithy.SchemaExtensions
+	eUpdateNetworkConnectorResponse_Name                                                smithy.SchemaExtensions
+	eUpdateNetworkConnectorResponse_Id                                                  smithy.SchemaExtensions
+	eUpdateNetworkConnectorResponse_VersionArn                                          smithy.SchemaExtensions
+	eUpdateNetworkConnectorResponse_Version                                             smithy.SchemaExtensions
+	eUpdateNetworkConnectorResponse_OperatorRole                                        smithy.SchemaExtensions
+	eUpdateNetworkConnectorResponse_Configuration                                       smithy.SchemaExtensions
+	eUpdateNetworkConnectorResponse_State                                               smithy.SchemaExtensions
+	eUpdateNetworkConnectorResponse_LastUpdateStatus                                    smithy.SchemaExtensions
+	eUpdateNetworkConnectorResponse_LastUpdateStatusReason                              smithy.SchemaExtensions
+	eUpdateNetworkConnectorResponse_LastModified                                        smithy.SchemaExtensions
+	eUpdateRuntimeAliasRequest                                                          smithy.SchemaExtensions
+	eUpdateRuntimeAliasRequest_RuntimeName                                              smithy.SchemaExtensions
+	eUpdateRuntimeAliasRequest_Name                                                     smithy.SchemaExtensions
+	eUpdateRuntimeAliasRequest_RuntimeVersion                                           smithy.SchemaExtensions
+	eUpdateRuntimeAliasRequest_Description                                              smithy.SchemaExtensions
+	eUpdateRuntimeAliasRequest_ReleaseLifecycle                                         smithy.SchemaExtensions
+	eUpdateRuntimeAliasResponse                                                         smithy.SchemaExtensions
+	eUpdateRuntimeAliasResponse_RuntimeName                                             smithy.SchemaExtensions
+	eUpdateRuntimeAliasResponse_Name                                                    smithy.SchemaExtensions
+	eUpdateRuntimeAliasResponse_Arn                                                     smithy.SchemaExtensions
+	eUpdateRuntimeAliasResponse_RuntimeVersion                                          smithy.SchemaExtensions
+	eUpdateRuntimeAliasResponse_RuntimeVersionArn                                       smithy.SchemaExtensions
+	eUpdateRuntimeAliasResponse_State                                                   smithy.SchemaExtensions
+	eUpdateRuntimeAliasResponse_Description                                             smithy.SchemaExtensions
+	eUpdateRuntimeAliasResponse_Compatibility                                           smithy.SchemaExtensions
+	eUpdateRuntimeAliasResponse_ReleaseLifecycle                                        smithy.SchemaExtensions
+	eUpdateRuntimeAliasResponse_Created                                                 smithy.SchemaExtensions
+	eUpdateRuntimeAliasResponse_LastModified                                            smithy.SchemaExtensions
+	eUpdateRuntimeRequest                                                               smithy.SchemaExtensions
+	eUpdateRuntimeRequest_RuntimeName                                                   smithy.SchemaExtensions
+	eUpdateRuntimeRequest_Description                                                   smithy.SchemaExtensions
+	eUpdateRuntimeRequest_LicenseInfo                                                   smithy.SchemaExtensions
+	eUpdateRuntimeRequest_ReleaseLifecycle                                              smithy.SchemaExtensions
+	eUpdateRuntimeResponse                                                              smithy.SchemaExtensions
+	eUpdateRuntimeResponse_Arn                                                          smithy.SchemaExtensions
+	eUpdateRuntimeResponse_Name                                                         smithy.SchemaExtensions
+	eUpdateRuntimeResponse_Description                                                  smithy.SchemaExtensions
+	eUpdateRuntimeResponse_LicenseInfo                                                  smithy.SchemaExtensions
+	eUpdateRuntimeResponse_ReleaseLifecycle                                             smithy.SchemaExtensions
+	eUpdateRuntimeResponse_Created                                                      smithy.SchemaExtensions
+	eUpdateRuntimeResponse_LastModified                                                 smithy.SchemaExtensions
+	eUpdateRuntimeVersionRequest                                                        smithy.SchemaExtensions
+	eUpdateRuntimeVersionRequest_RuntimeName                                            smithy.SchemaExtensions
+	eUpdateRuntimeVersionRequest_Name                                                   smithy.SchemaExtensions
+	eUpdateRuntimeVersionRequest_ReleaseNotes                                           smithy.SchemaExtensions
+	eUpdateRuntimeVersionResponse                                                       smithy.SchemaExtensions
+	eUpdateRuntimeVersionResponse_Name                                                  smithy.SchemaExtensions
+	eUpdateRuntimeVersionResponse_Arn                                                   smithy.SchemaExtensions
+	eUpdateRuntimeVersionResponse_ResolvedUri                                           smithy.SchemaExtensions
+	eUpdateRuntimeVersionResponse_State                                                 smithy.SchemaExtensions
+	eUpdateRuntimeVersionResponse_ReleaseNotes                                          smithy.SchemaExtensions
+	eUpdateRuntimeVersionResponse_Platforms                                             smithy.SchemaExtensions
+	eUpdateRuntimeVersionResponse_Compatibility                                         smithy.SchemaExtensions
+	eUpdateRuntimeVersionResponse_Created                                               smithy.SchemaExtensions
+	eUpdateRuntimeVersionResponse_LastModified                                          smithy.SchemaExtensions
+)
 
-var CreateRuntime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "CreateRuntime",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+var (
+	iCreateNetworkConnector                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "CreateNetworkConnector"}
+	iCreateRuntime                              = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "CreateRuntime"}
+	iCreateRuntimeAlias                         = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "CreateRuntimeAlias"}
+	iCreateRuntimeVersion                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "CreateRuntimeVersion"}
+	iDeleteNetworkConnector                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "DeleteNetworkConnector"}
+	iDeleteRuntime                              = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "DeleteRuntime"}
+	iDeleteRuntimeAlias                         = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "DeleteRuntimeAlias"}
+	iDeleteRuntimeVersion                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "DeleteRuntimeVersion"}
+	iGetNetworkConnector                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "GetNetworkConnector"}
+	iGetRuntime                                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "GetRuntime"}
+	iGetRuntimeAlias                            = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "GetRuntimeAlias"}
+	iGetRuntimeVersion                          = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "GetRuntimeVersion"}
+	iListNetworkConnectors                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ListNetworkConnectors"}
+	iListNetworkConnectorVersions               = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ListNetworkConnectorVersions"}
+	iListRuntimeAliases                         = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ListRuntimeAliases"}
+	iListRuntimes                               = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ListRuntimes"}
+	iListRuntimeVersions                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ListRuntimeVersions"}
+	iRestoreRuntime                             = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RestoreRuntime"}
+	iUpdateNetworkConnector                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "UpdateNetworkConnector"}
+	iUpdateRuntime                              = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "UpdateRuntime"}
+	iUpdateRuntimeAlias                         = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "UpdateRuntimeAlias"}
+	iUpdateRuntimeVersion                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "UpdateRuntimeVersion"}
+	i_LambdaCoreApiService                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "LambdaCoreApiService"}
+	i_AssociatedComputeResourceTypesList        = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "AssociatedComputeResourceTypesList"}
+	i_AwsGirApiString                           = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "AwsGirApiString"}
+	i_ClientTokenString                         = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ClientTokenString"}
+	iCompatibility                              = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "Compatibility"}
+	iCompatibilityPolicy                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "CompatibilityPolicy"}
+	iComputeResourceType                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ComputeResourceType"}
+	i_CoreTimestamp                             = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "CoreTimestamp"}
+	iElasticIpConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ElasticIpConfiguration"}
+	iElasticIpType                              = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ElasticIpType"}
+	iIntegrationModel                           = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "IntegrationModel"}
+	i_IntegrationModelList                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "IntegrationModelList"}
+	iInvalidParameterValueException             = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "InvalidParameterValueException"}
+	i_MaxHundredListItems                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "MaxHundredListItems"}
+	i_NetworkConnectorArn                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorArn"}
+	iNetworkConnectorConfiguration              = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorConfiguration"}
+	i_NetworkConnectorId                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorId"}
+	i_NetworkConnectorIdentifier                = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorIdentifier"}
+	iNetworkConnectorLastUpdateStatus           = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorLastUpdateStatus"}
+	i_NetworkConnectorLastUpdateStatusReason    = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorLastUpdateStatusReason"}
+	iNetworkConnectorLastUpdateStatusReasonCode = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorLastUpdateStatusReasonCode"}
+	iNetworkConnectorLimitExceededException     = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorLimitExceededException"}
+	i_NetworkConnectorName                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorName"}
+	i_NetworkConnectorRoleArn                   = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorRoleArn"}
+	i_NetworkConnectorSecurityGroupId           = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorSecurityGroupId"}
+	i_NetworkConnectorSecurityGroupIds          = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorSecurityGroupIds"}
+	i_NetworkConnectorsList                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorsList"}
+	iNetworkConnectorState                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorState"}
+	iNetworkConnectorStateReasonCode            = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorStateReasonCode"}
+	i_NetworkConnectorSubnetId                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorSubnetId"}
+	i_NetworkConnectorSubnetIds                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorSubnetIds"}
+	iNetworkConnectorSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorSummary"}
+	i_NetworkConnectorTagKey                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorTagKey"}
+	i_NetworkConnectorTags                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorTags"}
+	i_NetworkConnectorTagValue                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorTagValue"}
+	iNetworkConnectorType                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorType"}
+	i_NetworkConnectorVersion                   = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorVersion"}
+	i_NetworkConnectorVersionsList              = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorVersionsList"}
+	iNetworkConnectorVersionSummary             = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorVersionSummary"}
+	iNetworkConnectorVpcEgressConfiguration     = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkConnectorVpcEgressConfiguration"}
+	iNetworkProtocol                            = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "NetworkProtocol"}
+	iPlatform                                   = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "Platform"}
+	i_PlatformList                              = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "PlatformList"}
+	iResourceConflictException                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ResourceConflictException"}
+	iResourceNotFoundException                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ResourceNotFoundException"}
+	i_RuntimeAliasDescription                   = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeAliasDescription"}
+	iRuntimeAliasInfo                           = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeAliasInfo"}
+	i_RuntimeAliasList                          = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeAliasList"}
+	i_RuntimeAliasName                          = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeAliasName"}
+	iRuntimeAliasState                          = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeAliasState"}
+	iRuntimeArchitecture                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeArchitecture"}
+	i_RuntimeArchitectureList                   = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeArchitectureList"}
+	i_RuntimeArn                                = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeArn"}
+	i_RuntimeDescription                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeDescription"}
+	i_RuntimeIdentifier                         = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeIdentifier"}
+	iRuntimeInfo                                = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeInfo"}
+	i_RuntimeLicenseInfo                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeLicenseInfo"}
+	i_RuntimeLifecycleDate                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeLifecycleDate"}
+	i_RuntimeList                               = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeList"}
+	i_RuntimeName                               = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeName"}
+	iRuntimeReleaseLifecycle                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeReleaseLifecycle"}
+	iRuntimeReleaseState                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeReleaseState"}
+	iRuntimeState                               = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeState"}
+	i_RuntimeTimestamp                          = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeTimestamp"}
+	iRuntimeVersionInfo                         = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeVersionInfo"}
+	i_RuntimeVersionList                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeVersionList"}
+	i_RuntimeVersionName                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeVersionName"}
+	iRuntimeVersionState                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RuntimeVersionState"}
+	iServiceException                           = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ServiceException"}
+	iServiceQuotaExceededException              = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ServiceQuotaExceededException"}
+	i_TagMap                                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "TagMap"}
+	iThrottleReason                             = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ThrottleReason"}
+	iTooManyRequestsException                   = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "TooManyRequestsException"}
+	iCreateNetworkConnectorRequest              = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "CreateNetworkConnectorRequest"}
+	iCreateNetworkConnectorResponse             = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "CreateNetworkConnectorResponse"}
+	iCreateRuntimeAliasRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "CreateRuntimeAliasRequest"}
+	iCreateRuntimeAliasResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "CreateRuntimeAliasResponse"}
+	iCreateRuntimeRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "CreateRuntimeRequest"}
+	iCreateRuntimeResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "CreateRuntimeResponse"}
+	iCreateRuntimeVersionRequest                = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "CreateRuntimeVersionRequest"}
+	iCreateRuntimeVersionResponse               = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "CreateRuntimeVersionResponse"}
+	iDeleteNetworkConnectorRequest              = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "DeleteNetworkConnectorRequest"}
+	iDeleteNetworkConnectorResponse             = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "DeleteNetworkConnectorResponse"}
+	iDeleteRuntimeAliasRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "DeleteRuntimeAliasRequest"}
+	iDeleteRuntimeAliasResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "DeleteRuntimeAliasResponse"}
+	iDeleteRuntimeRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "DeleteRuntimeRequest"}
+	iDeleteRuntimeResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "DeleteRuntimeResponse"}
+	iDeleteRuntimeVersionRequest                = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "DeleteRuntimeVersionRequest"}
+	iDeleteRuntimeVersionResponse               = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "DeleteRuntimeVersionResponse"}
+	iGetNetworkConnectorRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "GetNetworkConnectorRequest"}
+	iGetNetworkConnectorResponse                = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "GetNetworkConnectorResponse"}
+	iGetRuntimeAliasRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "GetRuntimeAliasRequest"}
+	iGetRuntimeAliasResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "GetRuntimeAliasResponse"}
+	iGetRuntimeRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "GetRuntimeRequest"}
+	iGetRuntimeResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "GetRuntimeResponse"}
+	iGetRuntimeVersionRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "GetRuntimeVersionRequest"}
+	iGetRuntimeVersionResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "GetRuntimeVersionResponse"}
+	iListNetworkConnectorsRequest               = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ListNetworkConnectorsRequest"}
+	iListNetworkConnectorsResponse              = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ListNetworkConnectorsResponse"}
+	iListNetworkConnectorVersionsRequest        = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ListNetworkConnectorVersionsRequest"}
+	iListNetworkConnectorVersionsResponse       = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ListNetworkConnectorVersionsResponse"}
+	iListRuntimeAliasesRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ListRuntimeAliasesRequest"}
+	iListRuntimeAliasesResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ListRuntimeAliasesResponse"}
+	iListRuntimesRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ListRuntimesRequest"}
+	iListRuntimesResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ListRuntimesResponse"}
+	iListRuntimeVersionsRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ListRuntimeVersionsRequest"}
+	iListRuntimeVersionsResponse                = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "ListRuntimeVersionsResponse"}
+	iRestoreRuntimeRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RestoreRuntimeRequest"}
+	iRestoreRuntimeResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "RestoreRuntimeResponse"}
+	iUpdateNetworkConnectorRequest              = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "UpdateNetworkConnectorRequest"}
+	iUpdateNetworkConnectorResponse             = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "UpdateNetworkConnectorResponse"}
+	iUpdateRuntimeAliasRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "UpdateRuntimeAliasRequest"}
+	iUpdateRuntimeAliasResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "UpdateRuntimeAliasResponse"}
+	iUpdateRuntimeRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "UpdateRuntimeRequest"}
+	iUpdateRuntimeResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "UpdateRuntimeResponse"}
+	iUpdateRuntimeVersionRequest                = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "UpdateRuntimeVersionRequest"}
+	iUpdateRuntimeVersionResponse               = smithy.ShapeName{Namespace: "com.amazonaws.lambdacore", Name: "UpdateRuntimeVersionResponse"}
+	pUnit                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
+	pString                                     = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
+	pBoolean                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
+	pInteger                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
+)
+
+var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
+	URI:  "/2026-04-04/network-connectors",
+	Code: 202}}, DirectMask: 0x2}
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2026-10-01/runtimes",
-	Code: 202})
-
-var CreateRuntimeAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "CreateRuntimeAlias",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 202}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2026-10-01/runtimes/{RuntimeName}/aliases",
-	Code: 201})
-
-var CreateRuntimeVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "CreateRuntimeVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 201}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2026-10-01/runtimes/{RuntimeName}/versions",
-	Code: 201})
-
-var DeleteNetworkConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "DeleteNetworkConnector",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 201}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/2026-04-04/network-connectors/{Identifier}",
-	Code: 202})
-
-var DeleteRuntime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "DeleteRuntime",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 202}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/2026-10-01/runtimes/{RuntimeName}",
-	Code: 202})
-
-var DeleteRuntimeAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "DeleteRuntimeAlias",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 202}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/2026-10-01/runtimes/{RuntimeName}/aliases/{Name}",
-	Code: 202})
-
-var DeleteRuntimeVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "DeleteRuntimeVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 202}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/2026-10-01/runtimes/{RuntimeName}/versions/{Name}",
-	Code: 202})
-
-var GetNetworkConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "GetNetworkConnector",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 202}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/2026-04-04/network-connectors/{Identifier}",
-	Code: 200})
-
-var GetRuntime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "GetRuntime",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/2026-10-01/runtimes/{RuntimeName}",
-	Code: 200})
-
-var GetRuntimeAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "GetRuntimeAlias",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/2026-10-01/runtimes/{RuntimeName}/aliases/{Name}",
-	Code: 200})
-
-var GetRuntimeVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "GetRuntimeVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/2026-10-01/runtimes/{RuntimeName}/versions/{Name}",
-	Code: 200})
-
-var ListNetworkConnectors = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ListNetworkConnectors",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/2026-04-04/network-connectors",
-	Code: 200})
-
-var ListNetworkConnectorVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ListNetworkConnectorVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/2026-04-04/network-connectors/{Identifier}/versions",
-	Code: 200})
-
-var ListRuntimeAliases = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ListRuntimeAliases",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/2026-10-01/runtimes/{RuntimeName}/aliases",
-	Code: 200})
-
-var ListRuntimes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ListRuntimes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/2026-10-01/runtimes",
-	Code: 200})
-
-var ListRuntimeVersions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ListRuntimeVersions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/2026-10-01/runtimes/{RuntimeName}/versions",
-	Code: 200})
-
-var RestoreRuntime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RestoreRuntime",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/2026-10-01/runtimes/{RuntimeName}/restore",
-	Code: 200})
-
-var UpdateNetworkConnector = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "UpdateNetworkConnector",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/2026-04-04/network-connectors/{Identifier}",
-	Code: 202})
-
-var UpdateRuntime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "UpdateRuntime",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	Code: 202}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/2026-10-01/runtimes/{RuntimeName}",
-	Code: 200})
-
-var UpdateRuntimeAlias = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "UpdateRuntimeAlias",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/2026-10-01/runtimes/{RuntimeName}/aliases/{Name}",
-	Code: 200})
-
-var UpdateRuntimeVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "UpdateRuntimeVersion",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/2026-10-01/runtimes/{RuntimeName}/versions/{Name}",
-	Code: 200})
-
-var _LambdaCoreApiService = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "LambdaCoreApiService",
-}, smithy.ShapeTypeService, 0)
-
-var LambdaCoreApiService = smithy.NewServiceSchema(_LambdaCoreApiService, "2026-04-30")
-
-var _AssociatedComputeResourceTypesList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "AssociatedComputeResourceTypesList",
-}, smithy.ShapeTypeList, 1)
-var _AssociatedComputeResourceTypesList_member *smithy.Schema
-
-var _AwsGirApiString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "AwsGirApiString",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientTokenString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ClientTokenString",
-}, smithy.ShapeTypeString, 0)
-
-var Compatibility = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "Compatibility",
-}, smithy.ShapeTypeStructure, 3)
-var Compatibility_IntegrationModels *smithy.Schema
-
-var Compatibility_Architectures *smithy.Schema
-
-var Compatibility_ManagedInstances *smithy.Schema
-
-var CompatibilityPolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "CompatibilityPolicy",
-}, smithy.ShapeTypeEnum, 2)
-var CompatibilityPolicy_SUPPORTED *smithy.Schema
-
-var CompatibilityPolicy_NOT_SUPPORTED *smithy.Schema
-
-var ComputeResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ComputeResourceType",
-}, smithy.ShapeTypeEnum, 2)
-var ComputeResourceType_MicroVm *smithy.Schema
-
-var ComputeResourceType_WebFunction *smithy.Schema
-
-var _CoreTimestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "CoreTimestamp",
-}, smithy.ShapeTypeTimestamp, 0, &smithytraits.TimestampFormat{Format: "date-time"})
-
-var ElasticIpConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ElasticIpConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var ElasticIpConfiguration_Type *smithy.Schema
-
-var ElasticIpType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ElasticIpType",
-}, smithy.ShapeTypeEnum, 2)
-var ElasticIpType_None *smithy.Schema
-
-var ElasticIpType_ServiceManaged *smithy.Schema
-
-var IntegrationModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "IntegrationModel",
-}, smithy.ShapeTypeEnum, 1)
-var IntegrationModel_RUNTIME_API *smithy.Schema
-
-var _IntegrationModelList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "IntegrationModelList",
-}, smithy.ShapeTypeList, 1)
-var _IntegrationModelList_member *smithy.Schema
-
-var InvalidParameterValueException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "InvalidParameterValueException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
-var InvalidParameterValueException_Type *smithy.Schema
-
-var InvalidParameterValueException_message *smithy.Schema
-
-var _MaxHundredListItems = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "MaxHundredListItems",
-}, smithy.ShapeTypeInteger, 0)
-
-var _NetworkConnectorArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorArn",
-}, smithy.ShapeTypeString, 0)
-
-var NetworkConnectorConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorConfiguration",
-}, smithy.ShapeTypeUnion, 1)
-var NetworkConnectorConfiguration_VpcEgressConfiguration *smithy.Schema
-
-var _NetworkConnectorId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorId",
-}, smithy.ShapeTypeString, 0)
-
-var _NetworkConnectorIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var NetworkConnectorLastUpdateStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorLastUpdateStatus",
-}, smithy.ShapeTypeEnum, 3)
-var NetworkConnectorLastUpdateStatus_Successful *smithy.Schema
-
-var NetworkConnectorLastUpdateStatus_Failed *smithy.Schema
-
-var NetworkConnectorLastUpdateStatus_InProgress *smithy.Schema
-
-var _NetworkConnectorLastUpdateStatusReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorLastUpdateStatusReason",
-}, smithy.ShapeTypeString, 0)
-
-var NetworkConnectorLastUpdateStatusReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorLastUpdateStatusReasonCode",
-}, smithy.ShapeTypeEnum, 9)
-var NetworkConnectorLastUpdateStatusReasonCode_DisallowedByVpcEncryptionControl *smithy.Schema
-
-var NetworkConnectorLastUpdateStatusReasonCode_Ec2RequestLimitExceeded *smithy.Schema
-
-var NetworkConnectorLastUpdateStatusReasonCode_InsufficientRolePermissions *smithy.Schema
-
-var NetworkConnectorLastUpdateStatusReasonCode_InternalError *smithy.Schema
-
-var NetworkConnectorLastUpdateStatusReasonCode_InternetGatewayNotAttached *smithy.Schema
-
-var NetworkConnectorLastUpdateStatusReasonCode_InvalidSecurityGroup *smithy.Schema
-
-var NetworkConnectorLastUpdateStatusReasonCode_InvalidSubnet *smithy.Schema
-
-var NetworkConnectorLastUpdateStatusReasonCode_SecurityGroupsPerInterfaceLimitExceeded *smithy.Schema
-
-var NetworkConnectorLastUpdateStatusReasonCode_SubnetOutOfIPAddresses *smithy.Schema
-
-var NetworkConnectorLimitExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorLimitExceededException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
-var NetworkConnectorLimitExceededException_Type *smithy.Schema
-
-var NetworkConnectorLimitExceededException_message *smithy.Schema
-
-var _NetworkConnectorName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorName",
-}, smithy.ShapeTypeString, 0)
-
-var _NetworkConnectorRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _NetworkConnectorSecurityGroupId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorSecurityGroupId",
-}, smithy.ShapeTypeString, 0)
-
-var _NetworkConnectorSecurityGroupIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorSecurityGroupIds",
-}, smithy.ShapeTypeList, 1)
-var _NetworkConnectorSecurityGroupIds_member *smithy.Schema
-
-var _NetworkConnectorsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorsList",
-}, smithy.ShapeTypeList, 1)
-var _NetworkConnectorsList_member *smithy.Schema
-
-var NetworkConnectorState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorState",
-}, smithy.ShapeTypeEnum, 6)
-var NetworkConnectorState_PENDING *smithy.Schema
-
-var NetworkConnectorState_ACTIVE *smithy.Schema
-
-var NetworkConnectorState_INACTIVE *smithy.Schema
-
-var NetworkConnectorState_FAILED *smithy.Schema
-
-var NetworkConnectorState_DELETING *smithy.Schema
-
-var NetworkConnectorState_DELETE_FAILED *smithy.Schema
-
-var NetworkConnectorStateReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorStateReasonCode",
-}, smithy.ShapeTypeEnum, 9)
-var NetworkConnectorStateReasonCode_DisallowedByVpcEncryptionControl *smithy.Schema
-
-var NetworkConnectorStateReasonCode_Ec2RequestLimitExceeded *smithy.Schema
-
-var NetworkConnectorStateReasonCode_InsufficientRolePermissions *smithy.Schema
-
-var NetworkConnectorStateReasonCode_InternalError *smithy.Schema
-
-var NetworkConnectorStateReasonCode_InternetGatewayNotAttached *smithy.Schema
-
-var NetworkConnectorStateReasonCode_InvalidSecurityGroup *smithy.Schema
-
-var NetworkConnectorStateReasonCode_InvalidSubnet *smithy.Schema
-
-var NetworkConnectorStateReasonCode_SecurityGroupsPerInterfaceLimitExceeded *smithy.Schema
-
-var NetworkConnectorStateReasonCode_SubnetOutOfIPAddresses *smithy.Schema
-
-var _NetworkConnectorSubnetId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorSubnetId",
-}, smithy.ShapeTypeString, 0)
-
-var _NetworkConnectorSubnetIds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorSubnetIds",
-}, smithy.ShapeTypeList, 1)
-var _NetworkConnectorSubnetIds_member *smithy.Schema
-
-var NetworkConnectorSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorSummary",
-}, smithy.ShapeTypeStructure, 8)
-var NetworkConnectorSummary_Arn *smithy.Schema
-
-var NetworkConnectorSummary_Name *smithy.Schema
-
-var NetworkConnectorSummary_Id *smithy.Schema
-
-var NetworkConnectorSummary_Type *smithy.Schema
-
-var NetworkConnectorSummary_State *smithy.Schema
-
-var NetworkConnectorSummary_LastModified *smithy.Schema
-
-var NetworkConnectorSummary_LatestVersionArn *smithy.Schema
-
-var NetworkConnectorSummary_LatestVersion *smithy.Schema
-
-var _NetworkConnectorTagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorTagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _NetworkConnectorTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorTags",
-}, smithy.ShapeTypeMap, 2)
-var _NetworkConnectorTags_key *smithy.Schema
-
-var _NetworkConnectorTags_value *smithy.Schema
-
-var _NetworkConnectorTagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorTagValue",
-}, smithy.ShapeTypeString, 0)
-
-var NetworkConnectorType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorType",
-}, smithy.ShapeTypeEnum, 1)
-var NetworkConnectorType_VPC_EGRESS *smithy.Schema
-
-var _NetworkConnectorVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorVersion",
-}, smithy.ShapeTypeLong, 0)
-
-var _NetworkConnectorVersionsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorVersionsList",
-}, smithy.ShapeTypeList, 1)
-var _NetworkConnectorVersionsList_member *smithy.Schema
-
-var NetworkConnectorVersionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorVersionSummary",
-}, smithy.ShapeTypeStructure, 9)
-var NetworkConnectorVersionSummary_Arn *smithy.Schema
-
-var NetworkConnectorVersionSummary_VersionArn *smithy.Schema
-
-var NetworkConnectorVersionSummary_Name *smithy.Schema
-
-var NetworkConnectorVersionSummary_Id *smithy.Schema
-
-var NetworkConnectorVersionSummary_Version *smithy.Schema
-
-var NetworkConnectorVersionSummary_State *smithy.Schema
-
-var NetworkConnectorVersionSummary_StateReason *smithy.Schema
-
-var NetworkConnectorVersionSummary_StateReasonCode *smithy.Schema
-
-var NetworkConnectorVersionSummary_LastModified *smithy.Schema
-
-var NetworkConnectorVpcEgressConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkConnectorVpcEgressConfiguration",
-}, smithy.ShapeTypeStructure, 5)
-var NetworkConnectorVpcEgressConfiguration_SubnetIds *smithy.Schema
-
-var NetworkConnectorVpcEgressConfiguration_SecurityGroupIds *smithy.Schema
-
-var NetworkConnectorVpcEgressConfiguration_NetworkProtocol *smithy.Schema
-
-var NetworkConnectorVpcEgressConfiguration_AssociatedComputeResourceTypes *smithy.Schema
-
-var NetworkConnectorVpcEgressConfiguration_ElasticIpConfiguration *smithy.Schema
-
-var NetworkProtocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "NetworkProtocol",
-}, smithy.ShapeTypeEnum, 2)
-var NetworkProtocol_IPv4 *smithy.Schema
-
-var NetworkProtocol_DualStack *smithy.Schema
-
-var Platform = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "Platform",
-}, smithy.ShapeTypeStructure, 3)
-var Platform_Architecture *smithy.Schema
-
-var Platform_Os *smithy.Schema
-
-var Platform_Digest *smithy.Schema
-
-var _PlatformList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "PlatformList",
-}, smithy.ShapeTypeList, 1)
-var _PlatformList_member *smithy.Schema
-
-var ResourceConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ResourceConflictException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 409})
-var ResourceConflictException_Type *smithy.Schema
-
-var ResourceConflictException_message *smithy.Schema
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Type *smithy.Schema
-
-var ResourceNotFoundException_Message *smithy.Schema
-
-var _RuntimeAliasDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeAliasDescription",
-}, smithy.ShapeTypeString, 0)
-
-var RuntimeAliasInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeAliasInfo",
-}, smithy.ShapeTypeStructure, 11)
-var RuntimeAliasInfo_Name *smithy.Schema
-
-var RuntimeAliasInfo_Arn *smithy.Schema
-
-var RuntimeAliasInfo_RuntimeVersion *smithy.Schema
-
-var RuntimeAliasInfo_RuntimeVersionArn *smithy.Schema
-
-var RuntimeAliasInfo_State *smithy.Schema
-
-var RuntimeAliasInfo_PendingDeletionAt *smithy.Schema
-
-var RuntimeAliasInfo_Description *smithy.Schema
-
-var RuntimeAliasInfo_Compatibility *smithy.Schema
-
-var RuntimeAliasInfo_ReleaseLifecycle *smithy.Schema
-
-var RuntimeAliasInfo_Created *smithy.Schema
-
-var RuntimeAliasInfo_LastModified *smithy.Schema
-
-var _RuntimeAliasList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeAliasList",
-}, smithy.ShapeTypeList, 1)
-var _RuntimeAliasList_member *smithy.Schema
-
-var _RuntimeAliasName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeAliasName",
-}, smithy.ShapeTypeString, 0)
-
-var RuntimeAliasState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeAliasState",
-}, smithy.ShapeTypeEnum, 5)
-var RuntimeAliasState_CREATING *smithy.Schema
-
-var RuntimeAliasState_ACTIVE *smithy.Schema
-
-var RuntimeAliasState_UPDATING *smithy.Schema
-
-var RuntimeAliasState_DELETING *smithy.Schema
-
-var RuntimeAliasState_PENDING_DELETION *smithy.Schema
-
-var RuntimeArchitecture = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeArchitecture",
-}, smithy.ShapeTypeEnum, 2)
-var RuntimeArchitecture_x86_64 *smithy.Schema
-
-var RuntimeArchitecture_arm64 *smithy.Schema
-
-var _RuntimeArchitectureList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeArchitectureList",
-}, smithy.ShapeTypeList, 1)
-var _RuntimeArchitectureList_member *smithy.Schema
-
-var _RuntimeArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeArn",
-}, smithy.ShapeTypeString, 0)
-
-var _RuntimeDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _RuntimeIdentifier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeIdentifier",
-}, smithy.ShapeTypeString, 0)
-
-var RuntimeInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeInfo",
-}, smithy.ShapeTypeStructure, 9)
-var RuntimeInfo_Arn *smithy.Schema
-
-var RuntimeInfo_Name *smithy.Schema
-
-var RuntimeInfo_Description *smithy.Schema
-
-var RuntimeInfo_LicenseInfo *smithy.Schema
-
-var RuntimeInfo_ReleaseLifecycle *smithy.Schema
-
-var RuntimeInfo_State *smithy.Schema
-
-var RuntimeInfo_PendingDeletionAt *smithy.Schema
-
-var RuntimeInfo_Created *smithy.Schema
-
-var RuntimeInfo_LastModified *smithy.Schema
-
-var _RuntimeLicenseInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeLicenseInfo",
-}, smithy.ShapeTypeString, 0)
-
-var _RuntimeLifecycleDate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeLifecycleDate",
-}, smithy.ShapeTypeString, 0)
-
-var _RuntimeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeList",
-}, smithy.ShapeTypeList, 1)
-var _RuntimeList_member *smithy.Schema
-
-var _RuntimeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeName",
-}, smithy.ShapeTypeString, 0)
-
-var RuntimeReleaseLifecycle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeReleaseLifecycle",
-}, smithy.ShapeTypeStructure, 4)
-var RuntimeReleaseLifecycle_ReleaseState *smithy.Schema
-
-var RuntimeReleaseLifecycle_DeprecationDate *smithy.Schema
-
-var RuntimeReleaseLifecycle_FunctionCreateBlockDate *smithy.Schema
-
-var RuntimeReleaseLifecycle_FunctionUpdateBlockDate *smithy.Schema
-
-var RuntimeReleaseState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeReleaseState",
-}, smithy.ShapeTypeEnum, 3)
-var RuntimeReleaseState_PREVIEW *smithy.Schema
-
-var RuntimeReleaseState_GA *smithy.Schema
-
-var RuntimeReleaseState_DEPRECATED *smithy.Schema
-
-var RuntimeState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeState",
-}, smithy.ShapeTypeEnum, 4)
-var RuntimeState_ACTIVE *smithy.Schema
-
-var RuntimeState_PENDING_DELETION *smithy.Schema
-
-var RuntimeState_DELETING *smithy.Schema
-
-var RuntimeState_FAILED *smithy.Schema
-
-var _RuntimeTimestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeTimestamp",
-}, smithy.ShapeTypeString, 0)
-
-var RuntimeVersionInfo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeVersionInfo",
-}, smithy.ShapeTypeStructure, 9)
-var RuntimeVersionInfo_Name *smithy.Schema
-
-var RuntimeVersionInfo_Arn *smithy.Schema
-
-var RuntimeVersionInfo_ResolvedUri *smithy.Schema
-
-var RuntimeVersionInfo_State *smithy.Schema
-
-var RuntimeVersionInfo_PendingDeletionAt *smithy.Schema
-
-var RuntimeVersionInfo_ReleaseNotes *smithy.Schema
-
-var RuntimeVersionInfo_Compatibility *smithy.Schema
-
-var RuntimeVersionInfo_Created *smithy.Schema
-
-var RuntimeVersionInfo_LastModified *smithy.Schema
-
-var _RuntimeVersionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeVersionList",
-}, smithy.ShapeTypeList, 1)
-var _RuntimeVersionList_member *smithy.Schema
-
-var _RuntimeVersionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeVersionName",
-}, smithy.ShapeTypeString, 0)
-
-var RuntimeVersionState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RuntimeVersionState",
-}, smithy.ShapeTypeEnum, 5)
-var RuntimeVersionState_CREATING *smithy.Schema
-
-var RuntimeVersionState_ACTIVE *smithy.Schema
-
-var RuntimeVersionState_FAILED *smithy.Schema
-
-var RuntimeVersionState_DELETING *smithy.Schema
-
-var RuntimeVersionState_PENDING_DELETION *smithy.Schema
-
-var ServiceException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ServiceException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
-var ServiceException_Type *smithy.Schema
-
-var ServiceException_Message *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Type *smithy.Schema
-
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var ThrottleReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ThrottleReason",
-}, smithy.ShapeTypeEnum, 6)
-var ThrottleReason_ConcurrentInvocationLimitExceeded *smithy.Schema
-
-var ThrottleReason_FunctionInvocationRateLimitExceeded *smithy.Schema
-
-var ThrottleReason_ReservedFunctionConcurrentInvocationLimitExceeded *smithy.Schema
-
-var ThrottleReason_ReservedFunctionInvocationRateLimitExceeded *smithy.Schema
-
-var ThrottleReason_CallerRateLimitExceeded *smithy.Schema
-
-var ThrottleReason_ConcurrentSnapshotCreateLimitExceeded *smithy.Schema
-
-var TooManyRequestsException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "TooManyRequestsException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
-var TooManyRequestsException_retryAfterSeconds *smithy.Schema
-
-var TooManyRequestsException_Type *smithy.Schema
-
-var TooManyRequestsException_message *smithy.Schema
-
-var TooManyRequestsException_Reason *smithy.Schema
-
-var CreateNetworkConnectorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "CreateNetworkConnectorRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateNetworkConnectorRequest_Name *smithy.Schema
-
-var CreateNetworkConnectorRequest_Configuration *smithy.Schema
-
-var CreateNetworkConnectorRequest_OperatorRole *smithy.Schema
-
-var CreateNetworkConnectorRequest_ClientToken *smithy.Schema
-
-var CreateNetworkConnectorRequest_Tags *smithy.Schema
-
-var CreateNetworkConnectorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "CreateNetworkConnectorResponse",
-}, smithy.ShapeTypeStructure, 8)
-var CreateNetworkConnectorResponse_Arn *smithy.Schema
-
-var CreateNetworkConnectorResponse_Name *smithy.Schema
-
-var CreateNetworkConnectorResponse_Id *smithy.Schema
-
-var CreateNetworkConnectorResponse_VersionArn *smithy.Schema
-
-var CreateNetworkConnectorResponse_Version *smithy.Schema
-
-var CreateNetworkConnectorResponse_Configuration *smithy.Schema
-
-var CreateNetworkConnectorResponse_OperatorRole *smithy.Schema
-
-var CreateNetworkConnectorResponse_State *smithy.Schema
-
-var CreateRuntimeAliasRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "CreateRuntimeAliasRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateRuntimeAliasRequest_RuntimeName *smithy.Schema
-
-var CreateRuntimeAliasRequest_RuntimeVersion *smithy.Schema
-
-var CreateRuntimeAliasRequest_Name *smithy.Schema
-
-var CreateRuntimeAliasRequest_Description *smithy.Schema
-
-var CreateRuntimeAliasRequest_ReleaseLifecycle *smithy.Schema
-
-var CreateRuntimeAliasResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "CreateRuntimeAliasResponse",
-}, smithy.ShapeTypeStructure, 9)
-var CreateRuntimeAliasResponse_Name *smithy.Schema
-
-var CreateRuntimeAliasResponse_Arn *smithy.Schema
-
-var CreateRuntimeAliasResponse_RuntimeVersion *smithy.Schema
-
-var CreateRuntimeAliasResponse_RuntimeVersionArn *smithy.Schema
-
-var CreateRuntimeAliasResponse_State *smithy.Schema
-
-var CreateRuntimeAliasResponse_Description *smithy.Schema
-
-var CreateRuntimeAliasResponse_ReleaseLifecycle *smithy.Schema
-
-var CreateRuntimeAliasResponse_Created *smithy.Schema
-
-var CreateRuntimeAliasResponse_LastModified *smithy.Schema
-
-var CreateRuntimeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "CreateRuntimeRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateRuntimeRequest_Name *smithy.Schema
-
-var CreateRuntimeRequest_Tags *smithy.Schema
-
-var CreateRuntimeRequest_Description *smithy.Schema
-
-var CreateRuntimeRequest_LicenseInfo *smithy.Schema
-
-var CreateRuntimeRequest_ReleaseLifecycle *smithy.Schema
-
-var CreateRuntimeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "CreateRuntimeResponse",
-}, smithy.ShapeTypeStructure, 7)
-var CreateRuntimeResponse_Arn *smithy.Schema
-
-var CreateRuntimeResponse_Name *smithy.Schema
-
-var CreateRuntimeResponse_Description *smithy.Schema
-
-var CreateRuntimeResponse_LicenseInfo *smithy.Schema
-
-var CreateRuntimeResponse_ReleaseLifecycle *smithy.Schema
-
-var CreateRuntimeResponse_Created *smithy.Schema
-
-var CreateRuntimeResponse_LastModified *smithy.Schema
-
-var CreateRuntimeVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "CreateRuntimeVersionRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateRuntimeVersionRequest_RuntimeName *smithy.Schema
-
-var CreateRuntimeVersionRequest_ImageUri *smithy.Schema
-
-var CreateRuntimeVersionRequest_Name *smithy.Schema
-
-var CreateRuntimeVersionRequest_ReleaseNotes *smithy.Schema
-
-var CreateRuntimeVersionRequest_DryRun *smithy.Schema
-
-var CreateRuntimeVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "CreateRuntimeVersionResponse",
-}, smithy.ShapeTypeStructure, 9)
-var CreateRuntimeVersionResponse_Name *smithy.Schema
-
-var CreateRuntimeVersionResponse_Arn *smithy.Schema
-
-var CreateRuntimeVersionResponse_ResolvedUri *smithy.Schema
-
-var CreateRuntimeVersionResponse_State *smithy.Schema
-
-var CreateRuntimeVersionResponse_ReleaseNotes *smithy.Schema
-
-var CreateRuntimeVersionResponse_Platforms *smithy.Schema
-
-var CreateRuntimeVersionResponse_Compatibility *smithy.Schema
-
-var CreateRuntimeVersionResponse_Created *smithy.Schema
-
-var CreateRuntimeVersionResponse_LastModified *smithy.Schema
-
-var DeleteNetworkConnectorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "DeleteNetworkConnectorRequest",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteNetworkConnectorRequest_Identifier *smithy.Schema
-
-var DeleteNetworkConnectorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "DeleteNetworkConnectorResponse",
-}, smithy.ShapeTypeStructure, 8)
-var DeleteNetworkConnectorResponse_Arn *smithy.Schema
-
-var DeleteNetworkConnectorResponse_Name *smithy.Schema
-
-var DeleteNetworkConnectorResponse_Id *smithy.Schema
-
-var DeleteNetworkConnectorResponse_VersionArn *smithy.Schema
-
-var DeleteNetworkConnectorResponse_Version *smithy.Schema
-
-var DeleteNetworkConnectorResponse_Configuration *smithy.Schema
-
-var DeleteNetworkConnectorResponse_OperatorRole *smithy.Schema
-
-var DeleteNetworkConnectorResponse_State *smithy.Schema
-
-var DeleteRuntimeAliasRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "DeleteRuntimeAliasRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteRuntimeAliasRequest_RuntimeName *smithy.Schema
-
-var DeleteRuntimeAliasRequest_Name *smithy.Schema
-
-var DeleteRuntimeAliasRequest_RecoveryWindowInDays *smithy.Schema
-
-var DeleteRuntimeAliasResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "DeleteRuntimeAliasResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteRuntimeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "DeleteRuntimeRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteRuntimeRequest_RuntimeName *smithy.Schema
-
-var DeleteRuntimeRequest_RecoveryWindowInDays *smithy.Schema
-
-var DeleteRuntimeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "DeleteRuntimeResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteRuntimeVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "DeleteRuntimeVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteRuntimeVersionRequest_RuntimeName *smithy.Schema
-
-var DeleteRuntimeVersionRequest_Name *smithy.Schema
-
-var DeleteRuntimeVersionRequest_RecoveryWindowInDays *smithy.Schema
-
-var DeleteRuntimeVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "DeleteRuntimeVersionResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetNetworkConnectorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "GetNetworkConnectorRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetNetworkConnectorRequest_Identifier *smithy.Schema
-
-var GetNetworkConnectorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "GetNetworkConnectorResponse",
-}, smithy.ShapeTypeStructure, 16)
-var GetNetworkConnectorResponse_Arn *smithy.Schema
-
-var GetNetworkConnectorResponse_Name *smithy.Schema
-
-var GetNetworkConnectorResponse_Id *smithy.Schema
-
-var GetNetworkConnectorResponse_VersionArn *smithy.Schema
-
-var GetNetworkConnectorResponse_Version *smithy.Schema
-
-var GetNetworkConnectorResponse_LatestVersionArn *smithy.Schema
-
-var GetNetworkConnectorResponse_LatestVersion *smithy.Schema
-
-var GetNetworkConnectorResponse_Configuration *smithy.Schema
-
-var GetNetworkConnectorResponse_OperatorRole *smithy.Schema
-
-var GetNetworkConnectorResponse_State *smithy.Schema
-
-var GetNetworkConnectorResponse_StateReason *smithy.Schema
-
-var GetNetworkConnectorResponse_StateReasonCode *smithy.Schema
-
-var GetNetworkConnectorResponse_LastUpdateStatus *smithy.Schema
-
-var GetNetworkConnectorResponse_LastUpdateStatusReason *smithy.Schema
-
-var GetNetworkConnectorResponse_LastUpdateStatusReasonCode *smithy.Schema
-
-var GetNetworkConnectorResponse_LastModified *smithy.Schema
-
-var GetRuntimeAliasRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "GetRuntimeAliasRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetRuntimeAliasRequest_RuntimeName *smithy.Schema
-
-var GetRuntimeAliasRequest_Name *smithy.Schema
-
-var GetRuntimeAliasResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "GetRuntimeAliasResponse",
-}, smithy.ShapeTypeStructure, 11)
-var GetRuntimeAliasResponse_Name *smithy.Schema
-
-var GetRuntimeAliasResponse_Arn *smithy.Schema
-
-var GetRuntimeAliasResponse_RuntimeVersion *smithy.Schema
-
-var GetRuntimeAliasResponse_RuntimeVersionArn *smithy.Schema
-
-var GetRuntimeAliasResponse_State *smithy.Schema
-
-var GetRuntimeAliasResponse_PendingDeletionAt *smithy.Schema
-
-var GetRuntimeAliasResponse_Description *smithy.Schema
-
-var GetRuntimeAliasResponse_Compatibility *smithy.Schema
-
-var GetRuntimeAliasResponse_ReleaseLifecycle *smithy.Schema
-
-var GetRuntimeAliasResponse_Created *smithy.Schema
-
-var GetRuntimeAliasResponse_LastModified *smithy.Schema
-
-var GetRuntimeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "GetRuntimeRequest",
-}, smithy.ShapeTypeStructure, 1)
-var GetRuntimeRequest_RuntimeName *smithy.Schema
-
-var GetRuntimeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "GetRuntimeResponse",
-}, smithy.ShapeTypeStructure, 10)
-var GetRuntimeResponse_Arn *smithy.Schema
-
-var GetRuntimeResponse_Name *smithy.Schema
-
-var GetRuntimeResponse_Description *smithy.Schema
-
-var GetRuntimeResponse_LicenseInfo *smithy.Schema
-
-var GetRuntimeResponse_ReleaseLifecycle *smithy.Schema
-
-var GetRuntimeResponse_State *smithy.Schema
-
-var GetRuntimeResponse_PendingDeletionAt *smithy.Schema
-
-var GetRuntimeResponse_Created *smithy.Schema
-
-var GetRuntimeResponse_LastModified *smithy.Schema
-
-var GetRuntimeResponse_Id *smithy.Schema
-
-var GetRuntimeVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "GetRuntimeVersionRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetRuntimeVersionRequest_RuntimeName *smithy.Schema
-
-var GetRuntimeVersionRequest_Name *smithy.Schema
-
-var GetRuntimeVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "GetRuntimeVersionResponse",
-}, smithy.ShapeTypeStructure, 10)
-var GetRuntimeVersionResponse_Name *smithy.Schema
-
-var GetRuntimeVersionResponse_Arn *smithy.Schema
-
-var GetRuntimeVersionResponse_ResolvedUri *smithy.Schema
-
-var GetRuntimeVersionResponse_State *smithy.Schema
-
-var GetRuntimeVersionResponse_PendingDeletionAt *smithy.Schema
-
-var GetRuntimeVersionResponse_ReleaseNotes *smithy.Schema
-
-var GetRuntimeVersionResponse_Platforms *smithy.Schema
-
-var GetRuntimeVersionResponse_Compatibility *smithy.Schema
-
-var GetRuntimeVersionResponse_Created *smithy.Schema
-
-var GetRuntimeVersionResponse_LastModified *smithy.Schema
-
-var ListNetworkConnectorsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ListNetworkConnectorsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListNetworkConnectorsRequest_State *smithy.Schema
-
-var ListNetworkConnectorsRequest_Marker *smithy.Schema
-
-var ListNetworkConnectorsRequest_MaxItems *smithy.Schema
-
-var ListNetworkConnectorsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ListNetworkConnectorsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListNetworkConnectorsResponse_NetworkConnectors *smithy.Schema
-
-var ListNetworkConnectorsResponse_NextMarker *smithy.Schema
-
-var ListNetworkConnectorVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ListNetworkConnectorVersionsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListNetworkConnectorVersionsRequest_Identifier *smithy.Schema
-
-var ListNetworkConnectorVersionsRequest_State *smithy.Schema
-
-var ListNetworkConnectorVersionsRequest_Marker *smithy.Schema
-
-var ListNetworkConnectorVersionsRequest_MaxItems *smithy.Schema
-
-var ListNetworkConnectorVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ListNetworkConnectorVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListNetworkConnectorVersionsResponse_NetworkConnectorVersions *smithy.Schema
-
-var ListNetworkConnectorVersionsResponse_NextMarker *smithy.Schema
-
-var ListRuntimeAliasesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ListRuntimeAliasesRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListRuntimeAliasesRequest_RuntimeName *smithy.Schema
-
-var ListRuntimeAliasesRequest_NextToken *smithy.Schema
-
-var ListRuntimeAliasesRequest_MaxResults *smithy.Schema
-
-var ListRuntimeAliasesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ListRuntimeAliasesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRuntimeAliasesResponse_Items *smithy.Schema
-
-var ListRuntimeAliasesResponse_NextToken *smithy.Schema
-
-var ListRuntimesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ListRuntimesRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListRuntimesRequest_NextToken *smithy.Schema
-
-var ListRuntimesRequest_MaxResults *smithy.Schema
-
-var ListRuntimesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ListRuntimesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRuntimesResponse_NextToken *smithy.Schema
-
-var ListRuntimesResponse_Items *smithy.Schema
-
-var ListRuntimeVersionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ListRuntimeVersionsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListRuntimeVersionsRequest_RuntimeName *smithy.Schema
-
-var ListRuntimeVersionsRequest_NextToken *smithy.Schema
-
-var ListRuntimeVersionsRequest_MaxResults *smithy.Schema
-
-var ListRuntimeVersionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "ListRuntimeVersionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListRuntimeVersionsResponse_Items *smithy.Schema
-
-var ListRuntimeVersionsResponse_NextToken *smithy.Schema
-
-var RestoreRuntimeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RestoreRuntimeRequest",
-}, smithy.ShapeTypeStructure, 3)
-var RestoreRuntimeRequest_RuntimeName *smithy.Schema
-
-var RestoreRuntimeRequest_RuntimeVersion *smithy.Schema
-
-var RestoreRuntimeRequest_RuntimeAlias *smithy.Schema
-
-var RestoreRuntimeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "RestoreRuntimeResponse",
-}, smithy.ShapeTypeStructure, 6)
-var RestoreRuntimeResponse_RuntimeName *smithy.Schema
-
-var RestoreRuntimeResponse_RuntimeVersion *smithy.Schema
-
-var RestoreRuntimeResponse_RuntimeAlias *smithy.Schema
-
-var RestoreRuntimeResponse_Arn *smithy.Schema
-
-var RestoreRuntimeResponse_State *smithy.Schema
-
-var RestoreRuntimeResponse_LastModified *smithy.Schema
-
-var UpdateNetworkConnectorRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "UpdateNetworkConnectorRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateNetworkConnectorRequest_Identifier *smithy.Schema
-
-var UpdateNetworkConnectorRequest_Configuration *smithy.Schema
-
-var UpdateNetworkConnectorRequest_OperatorRole *smithy.Schema
-
-var UpdateNetworkConnectorRequest_ClientToken *smithy.Schema
-
-var UpdateNetworkConnectorResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "UpdateNetworkConnectorResponse",
-}, smithy.ShapeTypeStructure, 11)
-var UpdateNetworkConnectorResponse_Arn *smithy.Schema
-
-var UpdateNetworkConnectorResponse_Name *smithy.Schema
-
-var UpdateNetworkConnectorResponse_Id *smithy.Schema
-
-var UpdateNetworkConnectorResponse_VersionArn *smithy.Schema
-
-var UpdateNetworkConnectorResponse_Version *smithy.Schema
-
-var UpdateNetworkConnectorResponse_OperatorRole *smithy.Schema
-
-var UpdateNetworkConnectorResponse_Configuration *smithy.Schema
-
-var UpdateNetworkConnectorResponse_State *smithy.Schema
-
-var UpdateNetworkConnectorResponse_LastUpdateStatus *smithy.Schema
-
-var UpdateNetworkConnectorResponse_LastUpdateStatusReason *smithy.Schema
-
-var UpdateNetworkConnectorResponse_LastModified *smithy.Schema
-
-var UpdateRuntimeAliasRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "UpdateRuntimeAliasRequest",
-}, smithy.ShapeTypeStructure, 5)
-var UpdateRuntimeAliasRequest_RuntimeName *smithy.Schema
-
-var UpdateRuntimeAliasRequest_Name *smithy.Schema
-
-var UpdateRuntimeAliasRequest_RuntimeVersion *smithy.Schema
-
-var UpdateRuntimeAliasRequest_Description *smithy.Schema
-
-var UpdateRuntimeAliasRequest_ReleaseLifecycle *smithy.Schema
-
-var UpdateRuntimeAliasResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "UpdateRuntimeAliasResponse",
-}, smithy.ShapeTypeStructure, 11)
-var UpdateRuntimeAliasResponse_RuntimeName *smithy.Schema
-
-var UpdateRuntimeAliasResponse_Name *smithy.Schema
-
-var UpdateRuntimeAliasResponse_Arn *smithy.Schema
-
-var UpdateRuntimeAliasResponse_RuntimeVersion *smithy.Schema
-
-var UpdateRuntimeAliasResponse_RuntimeVersionArn *smithy.Schema
-
-var UpdateRuntimeAliasResponse_State *smithy.Schema
-
-var UpdateRuntimeAliasResponse_Description *smithy.Schema
-
-var UpdateRuntimeAliasResponse_Compatibility *smithy.Schema
-
-var UpdateRuntimeAliasResponse_ReleaseLifecycle *smithy.Schema
-
-var UpdateRuntimeAliasResponse_Created *smithy.Schema
-
-var UpdateRuntimeAliasResponse_LastModified *smithy.Schema
-
-var UpdateRuntimeRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "UpdateRuntimeRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateRuntimeRequest_RuntimeName *smithy.Schema
-
-var UpdateRuntimeRequest_Description *smithy.Schema
-
-var UpdateRuntimeRequest_LicenseInfo *smithy.Schema
-
-var UpdateRuntimeRequest_ReleaseLifecycle *smithy.Schema
-
-var UpdateRuntimeResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "UpdateRuntimeResponse",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateRuntimeResponse_Arn *smithy.Schema
-
-var UpdateRuntimeResponse_Name *smithy.Schema
-
-var UpdateRuntimeResponse_Description *smithy.Schema
-
-var UpdateRuntimeResponse_LicenseInfo *smithy.Schema
-
-var UpdateRuntimeResponse_ReleaseLifecycle *smithy.Schema
-
-var UpdateRuntimeResponse_Created *smithy.Schema
-
-var UpdateRuntimeResponse_LastModified *smithy.Schema
-
-var UpdateRuntimeVersionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "UpdateRuntimeVersionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateRuntimeVersionRequest_RuntimeName *smithy.Schema
-
-var UpdateRuntimeVersionRequest_Name *smithy.Schema
-
-var UpdateRuntimeVersionRequest_ReleaseNotes *smithy.Schema
-
-var UpdateRuntimeVersionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.lambdacore",
-	Name:      "UpdateRuntimeVersionResponse",
-}, smithy.ShapeTypeStructure, 9)
-var UpdateRuntimeVersionResponse_Name *smithy.Schema
-
-var UpdateRuntimeVersionResponse_Arn *smithy.Schema
-
-var UpdateRuntimeVersionResponse_ResolvedUri *smithy.Schema
-
-var UpdateRuntimeVersionResponse_State *smithy.Schema
-
-var UpdateRuntimeVersionResponse_ReleaseNotes *smithy.Schema
-
-var UpdateRuntimeVersionResponse_Platforms *smithy.Schema
-
-var UpdateRuntimeVersionResponse_Compatibility *smithy.Schema
-
-var UpdateRuntimeVersionResponse_Created *smithy.Schema
-
-var UpdateRuntimeVersionResponse_LastModified *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	ComputeResourceType_MicroVm = ComputeResourceType.AddMember("MicroVm", smithyprelude.Unit)
-
-	ComputeResourceType_WebFunction = ComputeResourceType.AddMember("WebFunction", smithyprelude.Unit)
-
-	_AssociatedComputeResourceTypesList_member = _AssociatedComputeResourceTypesList.AddMember("member", ComputeResourceType)
-
-	IntegrationModel_RUNTIME_API = IntegrationModel.AddMember("RUNTIME_API", smithyprelude.Unit)
-
-	_IntegrationModelList_member = _IntegrationModelList.AddMember("member", IntegrationModel)
-
-	RuntimeArchitecture_x86_64 = RuntimeArchitecture.AddMember("x86_64", smithyprelude.Unit)
-
-	RuntimeArchitecture_arm64 = RuntimeArchitecture.AddMember("arm64", smithyprelude.Unit)
-
-	_RuntimeArchitectureList_member = _RuntimeArchitectureList.AddMember("member", RuntimeArchitecture)
-
-	CompatibilityPolicy_SUPPORTED = CompatibilityPolicy.AddMember("SUPPORTED", smithyprelude.Unit)
-
-	CompatibilityPolicy_NOT_SUPPORTED = CompatibilityPolicy.AddMember("NOT_SUPPORTED", smithyprelude.Unit)
-
-	Compatibility_IntegrationModels = Compatibility.AddMember("IntegrationModels", _IntegrationModelList)
-
-	Compatibility_Architectures = Compatibility.AddMember("Architectures", _RuntimeArchitectureList)
-
-	Compatibility_ManagedInstances = Compatibility.AddMember("ManagedInstances", CompatibilityPolicy)
-
-	ElasticIpType_None = ElasticIpType.AddMember("None", smithyprelude.Unit)
-
-	ElasticIpType_ServiceManaged = ElasticIpType.AddMember("ServiceManaged", smithyprelude.Unit)
-
-	ElasticIpConfiguration_Type = ElasticIpConfiguration.AddMember("Type", ElasticIpType)
-
-	InvalidParameterValueException_Type = InvalidParameterValueException.AddMember("Type", _AwsGirApiString)
-
-	InvalidParameterValueException_message = InvalidParameterValueException.AddMember("message", _AwsGirApiString)
-
-	_NetworkConnectorSubnetIds_member = _NetworkConnectorSubnetIds.AddMember("member", _NetworkConnectorSubnetId)
-
-	_NetworkConnectorSecurityGroupIds_member = _NetworkConnectorSecurityGroupIds.AddMember("member", _NetworkConnectorSecurityGroupId)
-
-	NetworkProtocol_IPv4 = NetworkProtocol.AddMember("IPv4", smithyprelude.Unit)
-
-	NetworkProtocol_DualStack = NetworkProtocol.AddMember("DualStack", smithyprelude.Unit)
-
-	NetworkConnectorVpcEgressConfiguration_SubnetIds = NetworkConnectorVpcEgressConfiguration.AddMember("SubnetIds", _NetworkConnectorSubnetIds)
-
-	NetworkConnectorVpcEgressConfiguration_SecurityGroupIds = NetworkConnectorVpcEgressConfiguration.AddMember("SecurityGroupIds", _NetworkConnectorSecurityGroupIds)
-
-	NetworkConnectorVpcEgressConfiguration_NetworkProtocol = NetworkConnectorVpcEgressConfiguration.AddMember("NetworkProtocol", NetworkProtocol)
-
-	NetworkConnectorVpcEgressConfiguration_AssociatedComputeResourceTypes = NetworkConnectorVpcEgressConfiguration.AddMember("AssociatedComputeResourceTypes", _AssociatedComputeResourceTypesList)
-
-	NetworkConnectorVpcEgressConfiguration_ElasticIpConfiguration = NetworkConnectorVpcEgressConfiguration.AddMember("ElasticIpConfiguration", ElasticIpConfiguration)
-
-	NetworkConnectorConfiguration_VpcEgressConfiguration = NetworkConnectorConfiguration.AddMember("VpcEgressConfiguration", NetworkConnectorVpcEgressConfiguration)
-
-	NetworkConnectorLastUpdateStatus_Successful = NetworkConnectorLastUpdateStatus.AddMember("Successful", smithyprelude.Unit)
-
-	NetworkConnectorLastUpdateStatus_Failed = NetworkConnectorLastUpdateStatus.AddMember("Failed", smithyprelude.Unit)
-
-	NetworkConnectorLastUpdateStatus_InProgress = NetworkConnectorLastUpdateStatus.AddMember("InProgress", smithyprelude.Unit)
-
-	NetworkConnectorLastUpdateStatusReasonCode_DisallowedByVpcEncryptionControl = NetworkConnectorLastUpdateStatusReasonCode.AddMember("DisallowedByVpcEncryptionControl", smithyprelude.Unit)
-
-	NetworkConnectorLastUpdateStatusReasonCode_Ec2RequestLimitExceeded = NetworkConnectorLastUpdateStatusReasonCode.AddMember("Ec2RequestLimitExceeded", smithyprelude.Unit)
-
-	NetworkConnectorLastUpdateStatusReasonCode_InsufficientRolePermissions = NetworkConnectorLastUpdateStatusReasonCode.AddMember("InsufficientRolePermissions", smithyprelude.Unit)
-
-	NetworkConnectorLastUpdateStatusReasonCode_InternalError = NetworkConnectorLastUpdateStatusReasonCode.AddMember("InternalError", smithyprelude.Unit)
-
-	NetworkConnectorLastUpdateStatusReasonCode_InternetGatewayNotAttached = NetworkConnectorLastUpdateStatusReasonCode.AddMember("InternetGatewayNotAttached", smithyprelude.Unit)
-
-	NetworkConnectorLastUpdateStatusReasonCode_InvalidSecurityGroup = NetworkConnectorLastUpdateStatusReasonCode.AddMember("InvalidSecurityGroup", smithyprelude.Unit)
-
-	NetworkConnectorLastUpdateStatusReasonCode_InvalidSubnet = NetworkConnectorLastUpdateStatusReasonCode.AddMember("InvalidSubnet", smithyprelude.Unit)
-
-	NetworkConnectorLastUpdateStatusReasonCode_SecurityGroupsPerInterfaceLimitExceeded = NetworkConnectorLastUpdateStatusReasonCode.AddMember("SecurityGroupsPerInterfaceLimitExceeded", smithyprelude.Unit)
-
-	NetworkConnectorLastUpdateStatusReasonCode_SubnetOutOfIPAddresses = NetworkConnectorLastUpdateStatusReasonCode.AddMember("SubnetOutOfIPAddresses", smithyprelude.Unit)
-
-	NetworkConnectorLimitExceededException_Type = NetworkConnectorLimitExceededException.AddMember("Type", _AwsGirApiString)
-
-	NetworkConnectorLimitExceededException_message = NetworkConnectorLimitExceededException.AddMember("message", _AwsGirApiString)
-
-	NetworkConnectorType_VPC_EGRESS = NetworkConnectorType.AddMember("VPC_EGRESS", smithyprelude.Unit)
-
-	NetworkConnectorState_PENDING = NetworkConnectorState.AddMember("PENDING", smithyprelude.Unit)
-
-	NetworkConnectorState_ACTIVE = NetworkConnectorState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	NetworkConnectorState_INACTIVE = NetworkConnectorState.AddMember("INACTIVE", smithyprelude.Unit)
-
-	NetworkConnectorState_FAILED = NetworkConnectorState.AddMember("FAILED", smithyprelude.Unit)
-
-	NetworkConnectorState_DELETING = NetworkConnectorState.AddMember("DELETING", smithyprelude.Unit)
-
-	NetworkConnectorState_DELETE_FAILED = NetworkConnectorState.AddMember("DELETE_FAILED", smithyprelude.Unit)
-
-	NetworkConnectorSummary_Arn = NetworkConnectorSummary.AddMember("Arn", _NetworkConnectorArn)
-
-	NetworkConnectorSummary_Name = NetworkConnectorSummary.AddMember("Name", _NetworkConnectorName)
-
-	NetworkConnectorSummary_Id = NetworkConnectorSummary.AddMember("Id", _NetworkConnectorId)
-
-	NetworkConnectorSummary_Type = NetworkConnectorSummary.AddMember("Type", NetworkConnectorType)
-
-	NetworkConnectorSummary_State = NetworkConnectorSummary.AddMember("State", NetworkConnectorState)
-
-	NetworkConnectorSummary_LastModified = NetworkConnectorSummary.AddMember("LastModified", _CoreTimestamp)
-
-	NetworkConnectorSummary_LatestVersionArn = NetworkConnectorSummary.AddMember("LatestVersionArn", _NetworkConnectorArn)
-
-	NetworkConnectorSummary_LatestVersion = NetworkConnectorSummary.AddMember("LatestVersion", _NetworkConnectorVersion)
-
-	_NetworkConnectorsList_member = _NetworkConnectorsList.AddMember("member", NetworkConnectorSummary)
-
-	NetworkConnectorStateReasonCode_DisallowedByVpcEncryptionControl = NetworkConnectorStateReasonCode.AddMember("DisallowedByVpcEncryptionControl", smithyprelude.Unit)
-
-	NetworkConnectorStateReasonCode_Ec2RequestLimitExceeded = NetworkConnectorStateReasonCode.AddMember("Ec2RequestLimitExceeded", smithyprelude.Unit)
-
-	NetworkConnectorStateReasonCode_InsufficientRolePermissions = NetworkConnectorStateReasonCode.AddMember("InsufficientRolePermissions", smithyprelude.Unit)
-
-	NetworkConnectorStateReasonCode_InternalError = NetworkConnectorStateReasonCode.AddMember("InternalError", smithyprelude.Unit)
-
-	NetworkConnectorStateReasonCode_InternetGatewayNotAttached = NetworkConnectorStateReasonCode.AddMember("InternetGatewayNotAttached", smithyprelude.Unit)
-
-	NetworkConnectorStateReasonCode_InvalidSecurityGroup = NetworkConnectorStateReasonCode.AddMember("InvalidSecurityGroup", smithyprelude.Unit)
-
-	NetworkConnectorStateReasonCode_InvalidSubnet = NetworkConnectorStateReasonCode.AddMember("InvalidSubnet", smithyprelude.Unit)
-
-	NetworkConnectorStateReasonCode_SecurityGroupsPerInterfaceLimitExceeded = NetworkConnectorStateReasonCode.AddMember("SecurityGroupsPerInterfaceLimitExceeded", smithyprelude.Unit)
-
-	NetworkConnectorStateReasonCode_SubnetOutOfIPAddresses = NetworkConnectorStateReasonCode.AddMember("SubnetOutOfIPAddresses", smithyprelude.Unit)
-
-	_NetworkConnectorTags_key = _NetworkConnectorTags.AddMember("key", _NetworkConnectorTagKey)
-
-	_NetworkConnectorTags_value = _NetworkConnectorTags.AddMember("value", _NetworkConnectorTagValue)
-
-	NetworkConnectorVersionSummary_Arn = NetworkConnectorVersionSummary.AddMember("Arn", _NetworkConnectorArn)
-
-	NetworkConnectorVersionSummary_VersionArn = NetworkConnectorVersionSummary.AddMember("VersionArn", _NetworkConnectorArn)
-
-	NetworkConnectorVersionSummary_Name = NetworkConnectorVersionSummary.AddMember("Name", _NetworkConnectorName)
-
-	NetworkConnectorVersionSummary_Id = NetworkConnectorVersionSummary.AddMember("Id", _NetworkConnectorId)
-
-	NetworkConnectorVersionSummary_Version = NetworkConnectorVersionSummary.AddMember("Version", _NetworkConnectorVersion)
-
-	NetworkConnectorVersionSummary_State = NetworkConnectorVersionSummary.AddMember("State", NetworkConnectorState)
-
-	NetworkConnectorVersionSummary_StateReason = NetworkConnectorVersionSummary.AddMember("StateReason", _AwsGirApiString)
-
-	NetworkConnectorVersionSummary_StateReasonCode = NetworkConnectorVersionSummary.AddMember("StateReasonCode", NetworkConnectorStateReasonCode)
-
-	NetworkConnectorVersionSummary_LastModified = NetworkConnectorVersionSummary.AddMember("LastModified", _CoreTimestamp)
-
-	_NetworkConnectorVersionsList_member = _NetworkConnectorVersionsList.AddMember("member", NetworkConnectorVersionSummary)
-
-	Platform_Architecture = Platform.AddMember("Architecture", smithyprelude.String)
-
-	Platform_Os = Platform.AddMember("Os", smithyprelude.String)
-
-	Platform_Digest = Platform.AddMember("Digest", smithyprelude.String)
-
-	_PlatformList_member = _PlatformList.AddMember("member", Platform)
-
-	ResourceConflictException_Type = ResourceConflictException.AddMember("Type", _AwsGirApiString)
-
-	ResourceConflictException_message = ResourceConflictException.AddMember("message", _AwsGirApiString)
-
-	ResourceNotFoundException_Type = ResourceNotFoundException.AddMember("Type", _AwsGirApiString)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _AwsGirApiString)
-
-	RuntimeAliasState_CREATING = RuntimeAliasState.AddMember("CREATING", smithyprelude.Unit)
-
-	RuntimeAliasState_ACTIVE = RuntimeAliasState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	RuntimeAliasState_UPDATING = RuntimeAliasState.AddMember("UPDATING", smithyprelude.Unit)
-
-	RuntimeAliasState_DELETING = RuntimeAliasState.AddMember("DELETING", smithyprelude.Unit)
-
-	RuntimeAliasState_PENDING_DELETION = RuntimeAliasState.AddMember("PENDING_DELETION", smithyprelude.Unit)
-
-	RuntimeReleaseState_PREVIEW = RuntimeReleaseState.AddMember("PREVIEW", smithyprelude.Unit)
-
-	RuntimeReleaseState_GA = RuntimeReleaseState.AddMember("GA", smithyprelude.Unit)
-
-	RuntimeReleaseState_DEPRECATED = RuntimeReleaseState.AddMember("DEPRECATED", smithyprelude.Unit)
-
-	RuntimeReleaseLifecycle_ReleaseState = RuntimeReleaseLifecycle.AddMember("ReleaseState", RuntimeReleaseState)
-
-	RuntimeReleaseLifecycle_DeprecationDate = RuntimeReleaseLifecycle.AddMember("DeprecationDate", _RuntimeLifecycleDate)
-
-	RuntimeReleaseLifecycle_FunctionCreateBlockDate = RuntimeReleaseLifecycle.AddMember("FunctionCreateBlockDate", _RuntimeLifecycleDate)
-
-	RuntimeReleaseLifecycle_FunctionUpdateBlockDate = RuntimeReleaseLifecycle.AddMember("FunctionUpdateBlockDate", _RuntimeLifecycleDate)
-
-	RuntimeAliasInfo_Name = RuntimeAliasInfo.AddMember("Name", _RuntimeAliasName)
-
-	RuntimeAliasInfo_Arn = RuntimeAliasInfo.AddMember("Arn", _RuntimeArn)
-
-	RuntimeAliasInfo_RuntimeVersion = RuntimeAliasInfo.AddMember("RuntimeVersion", _RuntimeVersionName)
-
-	RuntimeAliasInfo_RuntimeVersionArn = RuntimeAliasInfo.AddMember("RuntimeVersionArn", _RuntimeArn)
-
-	RuntimeAliasInfo_State = RuntimeAliasInfo.AddMember("State", RuntimeAliasState)
-
-	RuntimeAliasInfo_PendingDeletionAt = RuntimeAliasInfo.AddMember("PendingDeletionAt", _RuntimeTimestamp)
-
-	RuntimeAliasInfo_Description = RuntimeAliasInfo.AddMember("Description", _RuntimeAliasDescription)
-
-	RuntimeAliasInfo_Compatibility = RuntimeAliasInfo.AddMember("Compatibility", Compatibility)
-
-	RuntimeAliasInfo_ReleaseLifecycle = RuntimeAliasInfo.AddMember("ReleaseLifecycle", RuntimeReleaseLifecycle)
-
-	RuntimeAliasInfo_Created = RuntimeAliasInfo.AddMember("Created", _RuntimeTimestamp)
-
-	RuntimeAliasInfo_LastModified = RuntimeAliasInfo.AddMember("LastModified", _RuntimeTimestamp)
-
-	_RuntimeAliasList_member = _RuntimeAliasList.AddMember("member", RuntimeAliasInfo)
-
-	RuntimeState_ACTIVE = RuntimeState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	RuntimeState_PENDING_DELETION = RuntimeState.AddMember("PENDING_DELETION", smithyprelude.Unit)
-
-	RuntimeState_DELETING = RuntimeState.AddMember("DELETING", smithyprelude.Unit)
-
-	RuntimeState_FAILED = RuntimeState.AddMember("FAILED", smithyprelude.Unit)
-
-	RuntimeInfo_Arn = RuntimeInfo.AddMember("Arn", _RuntimeArn)
-
-	RuntimeInfo_Name = RuntimeInfo.AddMember("Name", _RuntimeName)
-
-	RuntimeInfo_Description = RuntimeInfo.AddMember("Description", _RuntimeDescription)
-
-	RuntimeInfo_LicenseInfo = RuntimeInfo.AddMember("LicenseInfo", _RuntimeLicenseInfo)
-
-	RuntimeInfo_ReleaseLifecycle = RuntimeInfo.AddMember("ReleaseLifecycle", RuntimeReleaseLifecycle)
-
-	RuntimeInfo_State = RuntimeInfo.AddMember("State", RuntimeState)
-
-	RuntimeInfo_PendingDeletionAt = RuntimeInfo.AddMember("PendingDeletionAt", _RuntimeTimestamp)
-
-	RuntimeInfo_Created = RuntimeInfo.AddMember("Created", _RuntimeTimestamp)
-
-	RuntimeInfo_LastModified = RuntimeInfo.AddMember("LastModified", _RuntimeTimestamp)
-
-	_RuntimeList_member = _RuntimeList.AddMember("member", RuntimeInfo)
-
-	RuntimeVersionState_CREATING = RuntimeVersionState.AddMember("CREATING", smithyprelude.Unit)
-
-	RuntimeVersionState_ACTIVE = RuntimeVersionState.AddMember("ACTIVE", smithyprelude.Unit)
-
-	RuntimeVersionState_FAILED = RuntimeVersionState.AddMember("FAILED", smithyprelude.Unit)
-
-	RuntimeVersionState_DELETING = RuntimeVersionState.AddMember("DELETING", smithyprelude.Unit)
-
-	RuntimeVersionState_PENDING_DELETION = RuntimeVersionState.AddMember("PENDING_DELETION", smithyprelude.Unit)
-
-	RuntimeVersionInfo_Name = RuntimeVersionInfo.AddMember("Name", _RuntimeVersionName)
-
-	RuntimeVersionInfo_Arn = RuntimeVersionInfo.AddMember("Arn", _RuntimeArn)
-
-	RuntimeVersionInfo_ResolvedUri = RuntimeVersionInfo.AddMember("ResolvedUri", smithyprelude.String)
-
-	RuntimeVersionInfo_State = RuntimeVersionInfo.AddMember("State", RuntimeVersionState)
-
-	RuntimeVersionInfo_PendingDeletionAt = RuntimeVersionInfo.AddMember("PendingDeletionAt", _RuntimeTimestamp)
-
-	RuntimeVersionInfo_ReleaseNotes = RuntimeVersionInfo.AddMember("ReleaseNotes", smithyprelude.String)
-
-	RuntimeVersionInfo_Compatibility = RuntimeVersionInfo.AddMember("Compatibility", Compatibility)
-
-	RuntimeVersionInfo_Created = RuntimeVersionInfo.AddMember("Created", _RuntimeTimestamp)
-
-	RuntimeVersionInfo_LastModified = RuntimeVersionInfo.AddMember("LastModified", _RuntimeTimestamp)
-
-	_RuntimeVersionList_member = _RuntimeVersionList.AddMember("member", RuntimeVersionInfo)
-
-	ServiceException_Type = ServiceException.AddMember("Type", _AwsGirApiString)
-
-	ServiceException_Message = ServiceException.AddMember("Message", _AwsGirApiString)
-
-	ServiceQuotaExceededException_Type = ServiceQuotaExceededException.AddMember("Type", _AwsGirApiString)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _AwsGirApiString)
-
-	_TagMap_key = _TagMap.AddMember("key", smithyprelude.String)
-
-	_TagMap_value = _TagMap.AddMember("value", smithyprelude.String)
-
-	ThrottleReason_ConcurrentInvocationLimitExceeded = ThrottleReason.AddMember("ConcurrentInvocationLimitExceeded", smithyprelude.Unit)
-
-	ThrottleReason_FunctionInvocationRateLimitExceeded = ThrottleReason.AddMember("FunctionInvocationRateLimitExceeded", smithyprelude.Unit)
-
-	ThrottleReason_ReservedFunctionConcurrentInvocationLimitExceeded = ThrottleReason.AddMember("ReservedFunctionConcurrentInvocationLimitExceeded", smithyprelude.Unit)
-
-	ThrottleReason_ReservedFunctionInvocationRateLimitExceeded = ThrottleReason.AddMember("ReservedFunctionInvocationRateLimitExceeded", smithyprelude.Unit)
-
-	ThrottleReason_CallerRateLimitExceeded = ThrottleReason.AddMember("CallerRateLimitExceeded", smithyprelude.Unit)
-
-	ThrottleReason_ConcurrentSnapshotCreateLimitExceeded = ThrottleReason.AddMember("ConcurrentSnapshotCreateLimitExceeded", smithyprelude.Unit)
-
-	TooManyRequestsException_retryAfterSeconds = TooManyRequestsException.AddMember("retryAfterSeconds", _AwsGirApiString, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	TooManyRequestsException_Type = TooManyRequestsException.AddMember("Type", _AwsGirApiString)
-
-	TooManyRequestsException_message = TooManyRequestsException.AddMember("message", _AwsGirApiString)
-
-	TooManyRequestsException_Reason = TooManyRequestsException.AddMember("Reason", ThrottleReason)
-
-	CreateNetworkConnectorRequest_Name = CreateNetworkConnectorRequest.AddMember("Name", _NetworkConnectorName)
-
-	CreateNetworkConnectorRequest_Configuration = CreateNetworkConnectorRequest.AddMember("Configuration", NetworkConnectorConfiguration)
-
-	CreateNetworkConnectorRequest_OperatorRole = CreateNetworkConnectorRequest.AddMember("OperatorRole", _NetworkConnectorRoleArn)
-
-	CreateNetworkConnectorRequest_ClientToken = CreateNetworkConnectorRequest.AddMember("ClientToken", _ClientTokenString)
-
-	CreateNetworkConnectorRequest_Tags = CreateNetworkConnectorRequest.AddMember("Tags", _NetworkConnectorTags)
-
-	CreateNetworkConnectorResponse_Arn = CreateNetworkConnectorResponse.AddMember("Arn", _NetworkConnectorArn)
-
-	CreateNetworkConnectorResponse_Name = CreateNetworkConnectorResponse.AddMember("Name", _NetworkConnectorName)
-
-	CreateNetworkConnectorResponse_Id = CreateNetworkConnectorResponse.AddMember("Id", _NetworkConnectorId)
-
-	CreateNetworkConnectorResponse_VersionArn = CreateNetworkConnectorResponse.AddMember("VersionArn", _NetworkConnectorArn)
-
-	CreateNetworkConnectorResponse_Version = CreateNetworkConnectorResponse.AddMember("Version", _NetworkConnectorVersion)
-
-	CreateNetworkConnectorResponse_Configuration = CreateNetworkConnectorResponse.AddMember("Configuration", NetworkConnectorConfiguration)
-
-	CreateNetworkConnectorResponse_OperatorRole = CreateNetworkConnectorResponse.AddMember("OperatorRole", _NetworkConnectorRoleArn)
-
-	CreateNetworkConnectorResponse_State = CreateNetworkConnectorResponse.AddMember("State", NetworkConnectorState)
-
-	CreateRuntimeAliasRequest_RuntimeName = CreateRuntimeAliasRequest.AddMember("RuntimeName", _RuntimeIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateRuntimeAliasRequest_RuntimeVersion = CreateRuntimeAliasRequest.AddMember("RuntimeVersion", _RuntimeVersionName)
-
-	CreateRuntimeAliasRequest_Name = CreateRuntimeAliasRequest.AddMember("Name", _RuntimeAliasName)
-
-	CreateRuntimeAliasRequest_Description = CreateRuntimeAliasRequest.AddMember("Description", _RuntimeAliasDescription)
-
-	CreateRuntimeAliasRequest_ReleaseLifecycle = CreateRuntimeAliasRequest.AddMember("ReleaseLifecycle", RuntimeReleaseLifecycle)
-
-	CreateRuntimeAliasResponse_Name = CreateRuntimeAliasResponse.AddMember("Name", _RuntimeAliasName)
-
-	CreateRuntimeAliasResponse_Arn = CreateRuntimeAliasResponse.AddMember("Arn", _RuntimeArn)
-
-	CreateRuntimeAliasResponse_RuntimeVersion = CreateRuntimeAliasResponse.AddMember("RuntimeVersion", _RuntimeVersionName)
-
-	CreateRuntimeAliasResponse_RuntimeVersionArn = CreateRuntimeAliasResponse.AddMember("RuntimeVersionArn", _RuntimeArn)
-
-	CreateRuntimeAliasResponse_State = CreateRuntimeAliasResponse.AddMember("State", RuntimeAliasState)
-
-	CreateRuntimeAliasResponse_Description = CreateRuntimeAliasResponse.AddMember("Description", _RuntimeAliasDescription)
-
-	CreateRuntimeAliasResponse_ReleaseLifecycle = CreateRuntimeAliasResponse.AddMember("ReleaseLifecycle", RuntimeReleaseLifecycle)
-
-	CreateRuntimeAliasResponse_Created = CreateRuntimeAliasResponse.AddMember("Created", _RuntimeTimestamp)
-
-	CreateRuntimeAliasResponse_LastModified = CreateRuntimeAliasResponse.AddMember("LastModified", _RuntimeTimestamp)
-
-	CreateRuntimeRequest_Name = CreateRuntimeRequest.AddMember("Name", _RuntimeName)
-
-	CreateRuntimeRequest_Tags = CreateRuntimeRequest.AddMember("Tags", _TagMap)
-
-	CreateRuntimeRequest_Description = CreateRuntimeRequest.AddMember("Description", _RuntimeDescription)
-
-	CreateRuntimeRequest_LicenseInfo = CreateRuntimeRequest.AddMember("LicenseInfo", _RuntimeLicenseInfo)
-
-	CreateRuntimeRequest_ReleaseLifecycle = CreateRuntimeRequest.AddMember("ReleaseLifecycle", RuntimeReleaseLifecycle)
-
-	CreateRuntimeResponse_Arn = CreateRuntimeResponse.AddMember("Arn", _RuntimeArn)
-
-	CreateRuntimeResponse_Name = CreateRuntimeResponse.AddMember("Name", _RuntimeName)
-
-	CreateRuntimeResponse_Description = CreateRuntimeResponse.AddMember("Description", _RuntimeDescription)
-
-	CreateRuntimeResponse_LicenseInfo = CreateRuntimeResponse.AddMember("LicenseInfo", _RuntimeLicenseInfo)
-
-	CreateRuntimeResponse_ReleaseLifecycle = CreateRuntimeResponse.AddMember("ReleaseLifecycle", RuntimeReleaseLifecycle)
-
-	CreateRuntimeResponse_Created = CreateRuntimeResponse.AddMember("Created", _RuntimeTimestamp)
-
-	CreateRuntimeResponse_LastModified = CreateRuntimeResponse.AddMember("LastModified", _RuntimeTimestamp)
-
-	CreateRuntimeVersionRequest_RuntimeName = CreateRuntimeVersionRequest.AddMember("RuntimeName", _RuntimeIdentifier, &smithytraits.HTTPLabel{})
-
-	CreateRuntimeVersionRequest_ImageUri = CreateRuntimeVersionRequest.AddMember("ImageUri", smithyprelude.String)
-
-	CreateRuntimeVersionRequest_Name = CreateRuntimeVersionRequest.AddMember("Name", _RuntimeVersionName)
-
-	CreateRuntimeVersionRequest_ReleaseNotes = CreateRuntimeVersionRequest.AddMember("ReleaseNotes", smithyprelude.String)
-
-	CreateRuntimeVersionRequest_DryRun = CreateRuntimeVersionRequest.AddMember("DryRun", smithyprelude.Boolean)
-
-	CreateRuntimeVersionResponse_Name = CreateRuntimeVersionResponse.AddMember("Name", _RuntimeVersionName)
-
-	CreateRuntimeVersionResponse_Arn = CreateRuntimeVersionResponse.AddMember("Arn", _RuntimeArn)
-
-	CreateRuntimeVersionResponse_ResolvedUri = CreateRuntimeVersionResponse.AddMember("ResolvedUri", smithyprelude.String)
-
-	CreateRuntimeVersionResponse_State = CreateRuntimeVersionResponse.AddMember("State", RuntimeVersionState)
-
-	CreateRuntimeVersionResponse_ReleaseNotes = CreateRuntimeVersionResponse.AddMember("ReleaseNotes", smithyprelude.String)
-
-	CreateRuntimeVersionResponse_Platforms = CreateRuntimeVersionResponse.AddMember("Platforms", _PlatformList)
-
-	CreateRuntimeVersionResponse_Compatibility = CreateRuntimeVersionResponse.AddMember("Compatibility", Compatibility)
-
-	CreateRuntimeVersionResponse_Created = CreateRuntimeVersionResponse.AddMember("Created", _RuntimeTimestamp)
-
-	CreateRuntimeVersionResponse_LastModified = CreateRuntimeVersionResponse.AddMember("LastModified", _RuntimeTimestamp)
-
-	DeleteNetworkConnectorRequest_Identifier = DeleteNetworkConnectorRequest.AddMember("Identifier", _NetworkConnectorIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteNetworkConnectorResponse_Arn = DeleteNetworkConnectorResponse.AddMember("Arn", _NetworkConnectorArn)
-
-	DeleteNetworkConnectorResponse_Name = DeleteNetworkConnectorResponse.AddMember("Name", _NetworkConnectorName)
-
-	DeleteNetworkConnectorResponse_Id = DeleteNetworkConnectorResponse.AddMember("Id", _NetworkConnectorId)
-
-	DeleteNetworkConnectorResponse_VersionArn = DeleteNetworkConnectorResponse.AddMember("VersionArn", _NetworkConnectorArn)
-
-	DeleteNetworkConnectorResponse_Version = DeleteNetworkConnectorResponse.AddMember("Version", _NetworkConnectorVersion)
-
-	DeleteNetworkConnectorResponse_Configuration = DeleteNetworkConnectorResponse.AddMember("Configuration", NetworkConnectorConfiguration)
-
-	DeleteNetworkConnectorResponse_OperatorRole = DeleteNetworkConnectorResponse.AddMember("OperatorRole", _NetworkConnectorRoleArn)
-
-	DeleteNetworkConnectorResponse_State = DeleteNetworkConnectorResponse.AddMember("State", NetworkConnectorState)
-
-	DeleteRuntimeAliasRequest_RuntimeName = DeleteRuntimeAliasRequest.AddMember("RuntimeName", _RuntimeIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteRuntimeAliasRequest_Name = DeleteRuntimeAliasRequest.AddMember("Name", _RuntimeAliasName, &smithytraits.HTTPLabel{})
-
-	DeleteRuntimeAliasRequest_RecoveryWindowInDays = DeleteRuntimeAliasRequest.AddMember("RecoveryWindowInDays", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "x-amzn-runtime-recovery-window-in-days"})
-
-	DeleteRuntimeRequest_RuntimeName = DeleteRuntimeRequest.AddMember("RuntimeName", _RuntimeIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteRuntimeRequest_RecoveryWindowInDays = DeleteRuntimeRequest.AddMember("RecoveryWindowInDays", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "x-amzn-runtime-recovery-window-in-days"})
-
-	DeleteRuntimeVersionRequest_RuntimeName = DeleteRuntimeVersionRequest.AddMember("RuntimeName", _RuntimeIdentifier, &smithytraits.HTTPLabel{})
-
-	DeleteRuntimeVersionRequest_Name = DeleteRuntimeVersionRequest.AddMember("Name", _RuntimeVersionName, &smithytraits.HTTPLabel{})
-
-	DeleteRuntimeVersionRequest_RecoveryWindowInDays = DeleteRuntimeVersionRequest.AddMember("RecoveryWindowInDays", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "x-amzn-runtime-recovery-window-in-days"})
-
-	GetNetworkConnectorRequest_Identifier = GetNetworkConnectorRequest.AddMember("Identifier", _NetworkConnectorIdentifier, &smithytraits.HTTPLabel{})
-
-	GetNetworkConnectorResponse_Arn = GetNetworkConnectorResponse.AddMember("Arn", _NetworkConnectorArn)
-
-	GetNetworkConnectorResponse_Name = GetNetworkConnectorResponse.AddMember("Name", _NetworkConnectorName)
-
-	GetNetworkConnectorResponse_Id = GetNetworkConnectorResponse.AddMember("Id", _NetworkConnectorId)
-
-	GetNetworkConnectorResponse_VersionArn = GetNetworkConnectorResponse.AddMember("VersionArn", _NetworkConnectorArn)
-
-	GetNetworkConnectorResponse_Version = GetNetworkConnectorResponse.AddMember("Version", _NetworkConnectorVersion)
-
-	GetNetworkConnectorResponse_LatestVersionArn = GetNetworkConnectorResponse.AddMember("LatestVersionArn", _NetworkConnectorArn)
-
-	GetNetworkConnectorResponse_LatestVersion = GetNetworkConnectorResponse.AddMember("LatestVersion", _NetworkConnectorVersion)
-
-	GetNetworkConnectorResponse_Configuration = GetNetworkConnectorResponse.AddMember("Configuration", NetworkConnectorConfiguration)
-
-	GetNetworkConnectorResponse_OperatorRole = GetNetworkConnectorResponse.AddMember("OperatorRole", _NetworkConnectorRoleArn)
-
-	GetNetworkConnectorResponse_State = GetNetworkConnectorResponse.AddMember("State", NetworkConnectorState)
-
-	GetNetworkConnectorResponse_StateReason = GetNetworkConnectorResponse.AddMember("StateReason", _AwsGirApiString)
-
-	GetNetworkConnectorResponse_StateReasonCode = GetNetworkConnectorResponse.AddMember("StateReasonCode", NetworkConnectorStateReasonCode)
-
-	GetNetworkConnectorResponse_LastUpdateStatus = GetNetworkConnectorResponse.AddMember("LastUpdateStatus", NetworkConnectorLastUpdateStatus)
-
-	GetNetworkConnectorResponse_LastUpdateStatusReason = GetNetworkConnectorResponse.AddMember("LastUpdateStatusReason", _NetworkConnectorLastUpdateStatusReason)
-
-	GetNetworkConnectorResponse_LastUpdateStatusReasonCode = GetNetworkConnectorResponse.AddMember("LastUpdateStatusReasonCode", NetworkConnectorLastUpdateStatusReasonCode)
-
-	GetNetworkConnectorResponse_LastModified = GetNetworkConnectorResponse.AddMember("LastModified", _CoreTimestamp)
-
-	GetRuntimeAliasRequest_RuntimeName = GetRuntimeAliasRequest.AddMember("RuntimeName", _RuntimeIdentifier, &smithytraits.HTTPLabel{})
-
-	GetRuntimeAliasRequest_Name = GetRuntimeAliasRequest.AddMember("Name", _RuntimeAliasName, &smithytraits.HTTPLabel{})
-
-	GetRuntimeAliasResponse_Name = GetRuntimeAliasResponse.AddMember("Name", _RuntimeAliasName)
-
-	GetRuntimeAliasResponse_Arn = GetRuntimeAliasResponse.AddMember("Arn", _RuntimeArn)
-
-	GetRuntimeAliasResponse_RuntimeVersion = GetRuntimeAliasResponse.AddMember("RuntimeVersion", _RuntimeVersionName)
-
-	GetRuntimeAliasResponse_RuntimeVersionArn = GetRuntimeAliasResponse.AddMember("RuntimeVersionArn", _RuntimeArn)
-
-	GetRuntimeAliasResponse_State = GetRuntimeAliasResponse.AddMember("State", RuntimeAliasState)
-
-	GetRuntimeAliasResponse_PendingDeletionAt = GetRuntimeAliasResponse.AddMember("PendingDeletionAt", _RuntimeTimestamp)
-
-	GetRuntimeAliasResponse_Description = GetRuntimeAliasResponse.AddMember("Description", _RuntimeAliasDescription)
-
-	GetRuntimeAliasResponse_Compatibility = GetRuntimeAliasResponse.AddMember("Compatibility", Compatibility)
-
-	GetRuntimeAliasResponse_ReleaseLifecycle = GetRuntimeAliasResponse.AddMember("ReleaseLifecycle", RuntimeReleaseLifecycle)
-
-	GetRuntimeAliasResponse_Created = GetRuntimeAliasResponse.AddMember("Created", _RuntimeTimestamp)
-
-	GetRuntimeAliasResponse_LastModified = GetRuntimeAliasResponse.AddMember("LastModified", _RuntimeTimestamp)
-
-	GetRuntimeRequest_RuntimeName = GetRuntimeRequest.AddMember("RuntimeName", _RuntimeIdentifier, &smithytraits.HTTPLabel{})
-
-	GetRuntimeResponse_Arn = GetRuntimeResponse.AddMember("Arn", _RuntimeArn)
-
-	GetRuntimeResponse_Name = GetRuntimeResponse.AddMember("Name", _RuntimeName)
-
-	GetRuntimeResponse_Description = GetRuntimeResponse.AddMember("Description", _RuntimeDescription)
-
-	GetRuntimeResponse_LicenseInfo = GetRuntimeResponse.AddMember("LicenseInfo", _RuntimeLicenseInfo)
-
-	GetRuntimeResponse_ReleaseLifecycle = GetRuntimeResponse.AddMember("ReleaseLifecycle", RuntimeReleaseLifecycle)
-
-	GetRuntimeResponse_State = GetRuntimeResponse.AddMember("State", RuntimeState)
-
-	GetRuntimeResponse_PendingDeletionAt = GetRuntimeResponse.AddMember("PendingDeletionAt", _RuntimeTimestamp)
-
-	GetRuntimeResponse_Created = GetRuntimeResponse.AddMember("Created", _RuntimeTimestamp)
-
-	GetRuntimeResponse_LastModified = GetRuntimeResponse.AddMember("LastModified", _RuntimeTimestamp)
-
-	GetRuntimeResponse_Id = GetRuntimeResponse.AddMember("Id", smithyprelude.String)
-
-	GetRuntimeVersionRequest_RuntimeName = GetRuntimeVersionRequest.AddMember("RuntimeName", _RuntimeIdentifier, &smithytraits.HTTPLabel{})
-
-	GetRuntimeVersionRequest_Name = GetRuntimeVersionRequest.AddMember("Name", _RuntimeVersionName, &smithytraits.HTTPLabel{})
-
-	GetRuntimeVersionResponse_Name = GetRuntimeVersionResponse.AddMember("Name", _RuntimeVersionName)
-
-	GetRuntimeVersionResponse_Arn = GetRuntimeVersionResponse.AddMember("Arn", _RuntimeArn)
-
-	GetRuntimeVersionResponse_ResolvedUri = GetRuntimeVersionResponse.AddMember("ResolvedUri", smithyprelude.String)
-
-	GetRuntimeVersionResponse_State = GetRuntimeVersionResponse.AddMember("State", RuntimeVersionState)
-
-	GetRuntimeVersionResponse_PendingDeletionAt = GetRuntimeVersionResponse.AddMember("PendingDeletionAt", _RuntimeTimestamp)
-
-	GetRuntimeVersionResponse_ReleaseNotes = GetRuntimeVersionResponse.AddMember("ReleaseNotes", smithyprelude.String)
-
-	GetRuntimeVersionResponse_Platforms = GetRuntimeVersionResponse.AddMember("Platforms", _PlatformList)
-
-	GetRuntimeVersionResponse_Compatibility = GetRuntimeVersionResponse.AddMember("Compatibility", Compatibility)
-
-	GetRuntimeVersionResponse_Created = GetRuntimeVersionResponse.AddMember("Created", _RuntimeTimestamp)
-
-	GetRuntimeVersionResponse_LastModified = GetRuntimeVersionResponse.AddMember("LastModified", _RuntimeTimestamp)
-
-	ListNetworkConnectorsRequest_State = ListNetworkConnectorsRequest.AddMember("State", NetworkConnectorState, &smithytraits.HTTPQuery{Name: "State"})
-
-	ListNetworkConnectorsRequest_Marker = ListNetworkConnectorsRequest.AddMember("Marker", _AwsGirApiString, &smithytraits.HTTPQuery{Name: "Marker"})
-
-	ListNetworkConnectorsRequest_MaxItems = ListNetworkConnectorsRequest.AddMember("MaxItems", _MaxHundredListItems, &smithytraits.HTTPQuery{Name: "MaxItems"})
-
-	ListNetworkConnectorsResponse_NetworkConnectors = ListNetworkConnectorsResponse.AddMember("NetworkConnectors", _NetworkConnectorsList)
-
-	ListNetworkConnectorsResponse_NextMarker = ListNetworkConnectorsResponse.AddMember("NextMarker", _AwsGirApiString)
-
-	ListNetworkConnectorVersionsRequest_Identifier = ListNetworkConnectorVersionsRequest.AddMember("Identifier", _NetworkConnectorIdentifier, &smithytraits.HTTPLabel{})
-
-	ListNetworkConnectorVersionsRequest_State = ListNetworkConnectorVersionsRequest.AddMember("State", NetworkConnectorState, &smithytraits.HTTPQuery{Name: "State"})
-
-	ListNetworkConnectorVersionsRequest_Marker = ListNetworkConnectorVersionsRequest.AddMember("Marker", _AwsGirApiString, &smithytraits.HTTPQuery{Name: "Marker"})
-
-	ListNetworkConnectorVersionsRequest_MaxItems = ListNetworkConnectorVersionsRequest.AddMember("MaxItems", _MaxHundredListItems, &smithytraits.HTTPQuery{Name: "MaxItems"})
-
-	ListNetworkConnectorVersionsResponse_NetworkConnectorVersions = ListNetworkConnectorVersionsResponse.AddMember("NetworkConnectorVersions", _NetworkConnectorVersionsList)
-
-	ListNetworkConnectorVersionsResponse_NextMarker = ListNetworkConnectorVersionsResponse.AddMember("NextMarker", _AwsGirApiString)
-
-	ListRuntimeAliasesRequest_RuntimeName = ListRuntimeAliasesRequest.AddMember("RuntimeName", _RuntimeIdentifier, &smithytraits.HTTPLabel{})
-
-	ListRuntimeAliasesRequest_NextToken = ListRuntimeAliasesRequest.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRuntimeAliasesRequest_MaxResults = ListRuntimeAliasesRequest.AddMember("MaxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRuntimeAliasesResponse_Items = ListRuntimeAliasesResponse.AddMember("Items", _RuntimeAliasList)
-
-	ListRuntimeAliasesResponse_NextToken = ListRuntimeAliasesResponse.AddMember("NextToken", smithyprelude.String)
-
-	ListRuntimesRequest_NextToken = ListRuntimesRequest.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRuntimesRequest_MaxResults = ListRuntimesRequest.AddMember("MaxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRuntimesResponse_NextToken = ListRuntimesResponse.AddMember("NextToken", smithyprelude.String)
-
-	ListRuntimesResponse_Items = ListRuntimesResponse.AddMember("Items", _RuntimeList)
-
-	ListRuntimeVersionsRequest_RuntimeName = ListRuntimeVersionsRequest.AddMember("RuntimeName", _RuntimeIdentifier, &smithytraits.HTTPLabel{})
-
-	ListRuntimeVersionsRequest_NextToken = ListRuntimeVersionsRequest.AddMember("NextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListRuntimeVersionsRequest_MaxResults = ListRuntimeVersionsRequest.AddMember("MaxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListRuntimeVersionsResponse_Items = ListRuntimeVersionsResponse.AddMember("Items", _RuntimeVersionList)
-
-	ListRuntimeVersionsResponse_NextToken = ListRuntimeVersionsResponse.AddMember("NextToken", smithyprelude.String)
-
-	RestoreRuntimeRequest_RuntimeName = RestoreRuntimeRequest.AddMember("RuntimeName", _RuntimeIdentifier, &smithytraits.HTTPLabel{})
-
-	RestoreRuntimeRequest_RuntimeVersion = RestoreRuntimeRequest.AddMember("RuntimeVersion", _RuntimeVersionName, &smithytraits.HTTPQuery{Name: "RuntimeVersion"})
-
-	RestoreRuntimeRequest_RuntimeAlias = RestoreRuntimeRequest.AddMember("RuntimeAlias", _RuntimeAliasName, &smithytraits.HTTPQuery{Name: "RuntimeAlias"})
-
-	RestoreRuntimeResponse_RuntimeName = RestoreRuntimeResponse.AddMember("RuntimeName", _RuntimeIdentifier)
-
-	RestoreRuntimeResponse_RuntimeVersion = RestoreRuntimeResponse.AddMember("RuntimeVersion", _RuntimeVersionName)
-
-	RestoreRuntimeResponse_RuntimeAlias = RestoreRuntimeResponse.AddMember("RuntimeAlias", _RuntimeAliasName)
-
-	RestoreRuntimeResponse_Arn = RestoreRuntimeResponse.AddMember("Arn", _RuntimeArn)
-
-	RestoreRuntimeResponse_State = RestoreRuntimeResponse.AddMember("State", RuntimeState)
-
-	RestoreRuntimeResponse_LastModified = RestoreRuntimeResponse.AddMember("LastModified", _RuntimeTimestamp)
-
-	UpdateNetworkConnectorRequest_Identifier = UpdateNetworkConnectorRequest.AddMember("Identifier", _NetworkConnectorIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateNetworkConnectorRequest_Configuration = UpdateNetworkConnectorRequest.AddMember("Configuration", NetworkConnectorConfiguration)
-
-	UpdateNetworkConnectorRequest_OperatorRole = UpdateNetworkConnectorRequest.AddMember("OperatorRole", _NetworkConnectorRoleArn)
-
-	UpdateNetworkConnectorRequest_ClientToken = UpdateNetworkConnectorRequest.AddMember("ClientToken", _ClientTokenString)
-
-	UpdateNetworkConnectorResponse_Arn = UpdateNetworkConnectorResponse.AddMember("Arn", _NetworkConnectorArn)
-
-	UpdateNetworkConnectorResponse_Name = UpdateNetworkConnectorResponse.AddMember("Name", _NetworkConnectorName)
-
-	UpdateNetworkConnectorResponse_Id = UpdateNetworkConnectorResponse.AddMember("Id", _NetworkConnectorId)
-
-	UpdateNetworkConnectorResponse_VersionArn = UpdateNetworkConnectorResponse.AddMember("VersionArn", _NetworkConnectorArn)
-
-	UpdateNetworkConnectorResponse_Version = UpdateNetworkConnectorResponse.AddMember("Version", _NetworkConnectorVersion)
-
-	UpdateNetworkConnectorResponse_OperatorRole = UpdateNetworkConnectorResponse.AddMember("OperatorRole", _NetworkConnectorRoleArn)
-
-	UpdateNetworkConnectorResponse_Configuration = UpdateNetworkConnectorResponse.AddMember("Configuration", NetworkConnectorConfiguration)
-
-	UpdateNetworkConnectorResponse_State = UpdateNetworkConnectorResponse.AddMember("State", NetworkConnectorState)
-
-	UpdateNetworkConnectorResponse_LastUpdateStatus = UpdateNetworkConnectorResponse.AddMember("LastUpdateStatus", NetworkConnectorLastUpdateStatus)
-
-	UpdateNetworkConnectorResponse_LastUpdateStatusReason = UpdateNetworkConnectorResponse.AddMember("LastUpdateStatusReason", _NetworkConnectorLastUpdateStatusReason)
-
-	UpdateNetworkConnectorResponse_LastModified = UpdateNetworkConnectorResponse.AddMember("LastModified", _CoreTimestamp)
-
-	UpdateRuntimeAliasRequest_RuntimeName = UpdateRuntimeAliasRequest.AddMember("RuntimeName", _RuntimeIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateRuntimeAliasRequest_Name = UpdateRuntimeAliasRequest.AddMember("Name", _RuntimeAliasName, &smithytraits.HTTPLabel{})
-
-	UpdateRuntimeAliasRequest_RuntimeVersion = UpdateRuntimeAliasRequest.AddMember("RuntimeVersion", _RuntimeVersionName)
-
-	UpdateRuntimeAliasRequest_Description = UpdateRuntimeAliasRequest.AddMember("Description", _RuntimeAliasDescription)
-
-	UpdateRuntimeAliasRequest_ReleaseLifecycle = UpdateRuntimeAliasRequest.AddMember("ReleaseLifecycle", RuntimeReleaseLifecycle)
-
-	UpdateRuntimeAliasResponse_RuntimeName = UpdateRuntimeAliasResponse.AddMember("RuntimeName", _RuntimeIdentifier)
-
-	UpdateRuntimeAliasResponse_Name = UpdateRuntimeAliasResponse.AddMember("Name", _RuntimeAliasName)
-
-	UpdateRuntimeAliasResponse_Arn = UpdateRuntimeAliasResponse.AddMember("Arn", _RuntimeArn)
-
-	UpdateRuntimeAliasResponse_RuntimeVersion = UpdateRuntimeAliasResponse.AddMember("RuntimeVersion", _RuntimeVersionName)
-
-	UpdateRuntimeAliasResponse_RuntimeVersionArn = UpdateRuntimeAliasResponse.AddMember("RuntimeVersionArn", _RuntimeArn)
-
-	UpdateRuntimeAliasResponse_State = UpdateRuntimeAliasResponse.AddMember("State", RuntimeAliasState)
-
-	UpdateRuntimeAliasResponse_Description = UpdateRuntimeAliasResponse.AddMember("Description", _RuntimeAliasDescription)
-
-	UpdateRuntimeAliasResponse_Compatibility = UpdateRuntimeAliasResponse.AddMember("Compatibility", Compatibility)
-
-	UpdateRuntimeAliasResponse_ReleaseLifecycle = UpdateRuntimeAliasResponse.AddMember("ReleaseLifecycle", RuntimeReleaseLifecycle)
-
-	UpdateRuntimeAliasResponse_Created = UpdateRuntimeAliasResponse.AddMember("Created", _RuntimeTimestamp)
-
-	UpdateRuntimeAliasResponse_LastModified = UpdateRuntimeAliasResponse.AddMember("LastModified", _RuntimeTimestamp)
-
-	UpdateRuntimeRequest_RuntimeName = UpdateRuntimeRequest.AddMember("RuntimeName", _RuntimeIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateRuntimeRequest_Description = UpdateRuntimeRequest.AddMember("Description", _RuntimeDescription)
-
-	UpdateRuntimeRequest_LicenseInfo = UpdateRuntimeRequest.AddMember("LicenseInfo", _RuntimeLicenseInfo)
-
-	UpdateRuntimeRequest_ReleaseLifecycle = UpdateRuntimeRequest.AddMember("ReleaseLifecycle", RuntimeReleaseLifecycle)
-
-	UpdateRuntimeResponse_Arn = UpdateRuntimeResponse.AddMember("Arn", _RuntimeArn)
-
-	UpdateRuntimeResponse_Name = UpdateRuntimeResponse.AddMember("Name", _RuntimeName)
-
-	UpdateRuntimeResponse_Description = UpdateRuntimeResponse.AddMember("Description", _RuntimeDescription)
-
-	UpdateRuntimeResponse_LicenseInfo = UpdateRuntimeResponse.AddMember("LicenseInfo", _RuntimeLicenseInfo)
-
-	UpdateRuntimeResponse_ReleaseLifecycle = UpdateRuntimeResponse.AddMember("ReleaseLifecycle", RuntimeReleaseLifecycle)
-
-	UpdateRuntimeResponse_Created = UpdateRuntimeResponse.AddMember("Created", _RuntimeTimestamp)
-
-	UpdateRuntimeResponse_LastModified = UpdateRuntimeResponse.AddMember("LastModified", _RuntimeTimestamp)
-
-	UpdateRuntimeVersionRequest_RuntimeName = UpdateRuntimeVersionRequest.AddMember("RuntimeName", _RuntimeIdentifier, &smithytraits.HTTPLabel{})
-
-	UpdateRuntimeVersionRequest_Name = UpdateRuntimeVersionRequest.AddMember("Name", _RuntimeVersionName, &smithytraits.HTTPLabel{})
-
-	UpdateRuntimeVersionRequest_ReleaseNotes = UpdateRuntimeVersionRequest.AddMember("ReleaseNotes", smithyprelude.String)
-
-	UpdateRuntimeVersionResponse_Name = UpdateRuntimeVersionResponse.AddMember("Name", _RuntimeVersionName)
-
-	UpdateRuntimeVersionResponse_Arn = UpdateRuntimeVersionResponse.AddMember("Arn", _RuntimeArn)
-
-	UpdateRuntimeVersionResponse_ResolvedUri = UpdateRuntimeVersionResponse.AddMember("ResolvedUri", smithyprelude.String)
-
-	UpdateRuntimeVersionResponse_State = UpdateRuntimeVersionResponse.AddMember("State", RuntimeVersionState)
-
-	UpdateRuntimeVersionResponse_ReleaseNotes = UpdateRuntimeVersionResponse.AddMember("ReleaseNotes", smithyprelude.String)
-
-	UpdateRuntimeVersionResponse_Platforms = UpdateRuntimeVersionResponse.AddMember("Platforms", _PlatformList)
-
-	UpdateRuntimeVersionResponse_Compatibility = UpdateRuntimeVersionResponse.AddMember("Compatibility", Compatibility)
-
-	UpdateRuntimeVersionResponse_Created = UpdateRuntimeVersionResponse.AddMember("Created", _RuntimeTimestamp)
-
-	UpdateRuntimeVersionResponse_LastModified = UpdateRuntimeVersionResponse.AddMember("LastModified", _RuntimeTimestamp)
-
-}
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}, DirectMask: 0x400}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.TimestampFormat{Format: "date-time"}}}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amzn-runtime-recovery-window-in-days"}}, DirectMask: 0x80}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "State"}}, DirectMask: 0x10}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "Marker"}}, DirectMask: 0x10}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "MaxItems"}}, DirectMask: 0x10}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RuntimeVersion"}}, DirectMask: 0x10}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "RuntimeAlias"}}, DirectMask: 0x10}
+
+var m_AssociatedComputeResourceTypesList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AssociatedComputeResourceTypesList_member}}
+var mCompatibility = smithy.SchemaMembers{List: []*smithy.Schema{&sCompatibility_IntegrationModels, &sCompatibility_Architectures, &sCompatibility_ManagedInstances}}
+var mCompatibilityPolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sCompatibilityPolicy_SUPPORTED, &sCompatibilityPolicy_NOT_SUPPORTED}}
+var mComputeResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sComputeResourceType_MicroVm, &sComputeResourceType_WebFunction}}
+var mElasticIpConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sElasticIpConfiguration_Type}}
+var mElasticIpType = smithy.SchemaMembers{List: []*smithy.Schema{&sElasticIpType_None, &sElasticIpType_ServiceManaged}}
+var mIntegrationModel = smithy.SchemaMembers{List: []*smithy.Schema{&sIntegrationModel_RUNTIME_API}}
+var m_IntegrationModelList = smithy.SchemaMembers{List: []*smithy.Schema{&s_IntegrationModelList_member}}
+var mInvalidParameterValueException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidParameterValueException_Type, &sInvalidParameterValueException_message}}
+var mNetworkConnectorConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkConnectorConfiguration_VpcEgressConfiguration}}
+var mNetworkConnectorLastUpdateStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkConnectorLastUpdateStatus_Successful, &sNetworkConnectorLastUpdateStatus_Failed, &sNetworkConnectorLastUpdateStatus_InProgress}}
+var mNetworkConnectorLastUpdateStatusReasonCode = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkConnectorLastUpdateStatusReasonCode_DisallowedByVpcEncryptionControl, &sNetworkConnectorLastUpdateStatusReasonCode_Ec2RequestLimitExceeded, &sNetworkConnectorLastUpdateStatusReasonCode_InsufficientRolePermissions, &sNetworkConnectorLastUpdateStatusReasonCode_InternalError, &sNetworkConnectorLastUpdateStatusReasonCode_InternetGatewayNotAttached, &sNetworkConnectorLastUpdateStatusReasonCode_InvalidSecurityGroup, &sNetworkConnectorLastUpdateStatusReasonCode_InvalidSubnet, &sNetworkConnectorLastUpdateStatusReasonCode_SecurityGroupsPerInterfaceLimitExceeded, &sNetworkConnectorLastUpdateStatusReasonCode_SubnetOutOfIPAddresses}, Hash: &hNetworkConnectorLastUpdateStatusReasonCode}
+var mNetworkConnectorLimitExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkConnectorLimitExceededException_Type, &sNetworkConnectorLimitExceededException_message}}
+var m_NetworkConnectorSecurityGroupIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_NetworkConnectorSecurityGroupIds_member}}
+var m_NetworkConnectorsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NetworkConnectorsList_member}}
+var mNetworkConnectorState = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkConnectorState_PENDING, &sNetworkConnectorState_ACTIVE, &sNetworkConnectorState_INACTIVE, &sNetworkConnectorState_FAILED, &sNetworkConnectorState_DELETING, &sNetworkConnectorState_DELETE_FAILED}}
+var mNetworkConnectorStateReasonCode = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkConnectorStateReasonCode_DisallowedByVpcEncryptionControl, &sNetworkConnectorStateReasonCode_Ec2RequestLimitExceeded, &sNetworkConnectorStateReasonCode_InsufficientRolePermissions, &sNetworkConnectorStateReasonCode_InternalError, &sNetworkConnectorStateReasonCode_InternetGatewayNotAttached, &sNetworkConnectorStateReasonCode_InvalidSecurityGroup, &sNetworkConnectorStateReasonCode_InvalidSubnet, &sNetworkConnectorStateReasonCode_SecurityGroupsPerInterfaceLimitExceeded, &sNetworkConnectorStateReasonCode_SubnetOutOfIPAddresses}, Hash: &hNetworkConnectorStateReasonCode}
+var m_NetworkConnectorSubnetIds = smithy.SchemaMembers{List: []*smithy.Schema{&s_NetworkConnectorSubnetIds_member}}
+var mNetworkConnectorSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkConnectorSummary_Arn, &sNetworkConnectorSummary_Name, &sNetworkConnectorSummary_Id, &sNetworkConnectorSummary_Type, &sNetworkConnectorSummary_State, &sNetworkConnectorSummary_LastModified, &sNetworkConnectorSummary_LatestVersionArn, &sNetworkConnectorSummary_LatestVersion}}
+var m_NetworkConnectorTags = smithy.SchemaMembers{List: []*smithy.Schema{&s_NetworkConnectorTags_key, &s_NetworkConnectorTags_value}}
+var mNetworkConnectorType = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkConnectorType_VPC_EGRESS}}
+var m_NetworkConnectorVersionsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NetworkConnectorVersionsList_member}}
+var mNetworkConnectorVersionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkConnectorVersionSummary_Arn, &sNetworkConnectorVersionSummary_VersionArn, &sNetworkConnectorVersionSummary_Name, &sNetworkConnectorVersionSummary_Id, &sNetworkConnectorVersionSummary_Version, &sNetworkConnectorVersionSummary_State, &sNetworkConnectorVersionSummary_StateReason, &sNetworkConnectorVersionSummary_StateReasonCode, &sNetworkConnectorVersionSummary_LastModified}, Hash: &hNetworkConnectorVersionSummary}
+var mNetworkConnectorVpcEgressConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkConnectorVpcEgressConfiguration_SubnetIds, &sNetworkConnectorVpcEgressConfiguration_SecurityGroupIds, &sNetworkConnectorVpcEgressConfiguration_NetworkProtocol, &sNetworkConnectorVpcEgressConfiguration_AssociatedComputeResourceTypes, &sNetworkConnectorVpcEgressConfiguration_ElasticIpConfiguration}}
+var mNetworkProtocol = smithy.SchemaMembers{List: []*smithy.Schema{&sNetworkProtocol_IPv4, &sNetworkProtocol_DualStack}}
+var mPlatform = smithy.SchemaMembers{List: []*smithy.Schema{&sPlatform_Architecture, &sPlatform_Os, &sPlatform_Digest}}
+var m_PlatformList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PlatformList_member}}
+var mResourceConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceConflictException_Type, &sResourceConflictException_message}}
+var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Type, &sResourceNotFoundException_Message}}
+var mRuntimeAliasInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sRuntimeAliasInfo_Name, &sRuntimeAliasInfo_Arn, &sRuntimeAliasInfo_RuntimeVersion, &sRuntimeAliasInfo_RuntimeVersionArn, &sRuntimeAliasInfo_State, &sRuntimeAliasInfo_PendingDeletionAt, &sRuntimeAliasInfo_Description, &sRuntimeAliasInfo_Compatibility, &sRuntimeAliasInfo_ReleaseLifecycle, &sRuntimeAliasInfo_Created, &sRuntimeAliasInfo_LastModified}, Hash: &hRuntimeAliasInfo}
+var m_RuntimeAliasList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuntimeAliasList_member}}
+var mRuntimeAliasState = smithy.SchemaMembers{List: []*smithy.Schema{&sRuntimeAliasState_CREATING, &sRuntimeAliasState_ACTIVE, &sRuntimeAliasState_UPDATING, &sRuntimeAliasState_DELETING, &sRuntimeAliasState_PENDING_DELETION}}
+var mRuntimeArchitecture = smithy.SchemaMembers{List: []*smithy.Schema{&sRuntimeArchitecture_x86_64, &sRuntimeArchitecture_arm64}}
+var m_RuntimeArchitectureList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuntimeArchitectureList_member}}
+var mRuntimeInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sRuntimeInfo_Arn, &sRuntimeInfo_Name, &sRuntimeInfo_Description, &sRuntimeInfo_LicenseInfo, &sRuntimeInfo_ReleaseLifecycle, &sRuntimeInfo_State, &sRuntimeInfo_PendingDeletionAt, &sRuntimeInfo_Created, &sRuntimeInfo_LastModified}, Hash: &hRuntimeInfo}
+var m_RuntimeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuntimeList_member}}
+var mRuntimeReleaseLifecycle = smithy.SchemaMembers{List: []*smithy.Schema{&sRuntimeReleaseLifecycle_ReleaseState, &sRuntimeReleaseLifecycle_DeprecationDate, &sRuntimeReleaseLifecycle_FunctionCreateBlockDate, &sRuntimeReleaseLifecycle_FunctionUpdateBlockDate}}
+var mRuntimeReleaseState = smithy.SchemaMembers{List: []*smithy.Schema{&sRuntimeReleaseState_PREVIEW, &sRuntimeReleaseState_GA, &sRuntimeReleaseState_DEPRECATED}}
+var mRuntimeState = smithy.SchemaMembers{List: []*smithy.Schema{&sRuntimeState_ACTIVE, &sRuntimeState_PENDING_DELETION, &sRuntimeState_DELETING, &sRuntimeState_FAILED}}
+var mRuntimeVersionInfo = smithy.SchemaMembers{List: []*smithy.Schema{&sRuntimeVersionInfo_Name, &sRuntimeVersionInfo_Arn, &sRuntimeVersionInfo_ResolvedUri, &sRuntimeVersionInfo_State, &sRuntimeVersionInfo_PendingDeletionAt, &sRuntimeVersionInfo_ReleaseNotes, &sRuntimeVersionInfo_Compatibility, &sRuntimeVersionInfo_Created, &sRuntimeVersionInfo_LastModified}, Hash: &hRuntimeVersionInfo}
+var m_RuntimeVersionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RuntimeVersionList_member}}
+var mRuntimeVersionState = smithy.SchemaMembers{List: []*smithy.Schema{&sRuntimeVersionState_CREATING, &sRuntimeVersionState_ACTIVE, &sRuntimeVersionState_FAILED, &sRuntimeVersionState_DELETING, &sRuntimeVersionState_PENDING_DELETION}}
+var mServiceException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceException_Type, &sServiceException_Message}}
+var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Type, &sServiceQuotaExceededException_Message}}
+var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
+var mThrottleReason = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottleReason_ConcurrentInvocationLimitExceeded, &sThrottleReason_FunctionInvocationRateLimitExceeded, &sThrottleReason_ReservedFunctionConcurrentInvocationLimitExceeded, &sThrottleReason_ReservedFunctionInvocationRateLimitExceeded, &sThrottleReason_CallerRateLimitExceeded, &sThrottleReason_ConcurrentSnapshotCreateLimitExceeded}}
+var mTooManyRequestsException = smithy.SchemaMembers{List: []*smithy.Schema{&sTooManyRequestsException_retryAfterSeconds, &sTooManyRequestsException_Type, &sTooManyRequestsException_message, &sTooManyRequestsException_Reason}}
+var mCreateNetworkConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNetworkConnectorRequest_Name, &sCreateNetworkConnectorRequest_Configuration, &sCreateNetworkConnectorRequest_OperatorRole, &sCreateNetworkConnectorRequest_ClientToken, &sCreateNetworkConnectorRequest_Tags}}
+var mCreateNetworkConnectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateNetworkConnectorResponse_Arn, &sCreateNetworkConnectorResponse_Name, &sCreateNetworkConnectorResponse_Id, &sCreateNetworkConnectorResponse_VersionArn, &sCreateNetworkConnectorResponse_Version, &sCreateNetworkConnectorResponse_Configuration, &sCreateNetworkConnectorResponse_OperatorRole, &sCreateNetworkConnectorResponse_State}}
+var mCreateRuntimeAliasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuntimeAliasRequest_RuntimeName, &sCreateRuntimeAliasRequest_RuntimeVersion, &sCreateRuntimeAliasRequest_Name, &sCreateRuntimeAliasRequest_Description, &sCreateRuntimeAliasRequest_ReleaseLifecycle}}
+var mCreateRuntimeAliasResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuntimeAliasResponse_Name, &sCreateRuntimeAliasResponse_Arn, &sCreateRuntimeAliasResponse_RuntimeVersion, &sCreateRuntimeAliasResponse_RuntimeVersionArn, &sCreateRuntimeAliasResponse_State, &sCreateRuntimeAliasResponse_Description, &sCreateRuntimeAliasResponse_ReleaseLifecycle, &sCreateRuntimeAliasResponse_Created, &sCreateRuntimeAliasResponse_LastModified}, Hash: &hCreateRuntimeAliasResponse}
+var mCreateRuntimeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuntimeRequest_Name, &sCreateRuntimeRequest_Tags, &sCreateRuntimeRequest_Description, &sCreateRuntimeRequest_LicenseInfo, &sCreateRuntimeRequest_ReleaseLifecycle}}
+var mCreateRuntimeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuntimeResponse_Arn, &sCreateRuntimeResponse_Name, &sCreateRuntimeResponse_Description, &sCreateRuntimeResponse_LicenseInfo, &sCreateRuntimeResponse_ReleaseLifecycle, &sCreateRuntimeResponse_Created, &sCreateRuntimeResponse_LastModified}}
+var mCreateRuntimeVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuntimeVersionRequest_RuntimeName, &sCreateRuntimeVersionRequest_ImageUri, &sCreateRuntimeVersionRequest_Name, &sCreateRuntimeVersionRequest_ReleaseNotes, &sCreateRuntimeVersionRequest_DryRun}}
+var mCreateRuntimeVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateRuntimeVersionResponse_Name, &sCreateRuntimeVersionResponse_Arn, &sCreateRuntimeVersionResponse_ResolvedUri, &sCreateRuntimeVersionResponse_State, &sCreateRuntimeVersionResponse_ReleaseNotes, &sCreateRuntimeVersionResponse_Platforms, &sCreateRuntimeVersionResponse_Compatibility, &sCreateRuntimeVersionResponse_Created, &sCreateRuntimeVersionResponse_LastModified}, Hash: &hCreateRuntimeVersionResponse}
+var mDeleteNetworkConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteNetworkConnectorRequest_Identifier}}
+var mDeleteNetworkConnectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteNetworkConnectorResponse_Arn, &sDeleteNetworkConnectorResponse_Name, &sDeleteNetworkConnectorResponse_Id, &sDeleteNetworkConnectorResponse_VersionArn, &sDeleteNetworkConnectorResponse_Version, &sDeleteNetworkConnectorResponse_Configuration, &sDeleteNetworkConnectorResponse_OperatorRole, &sDeleteNetworkConnectorResponse_State}}
+var mDeleteRuntimeAliasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRuntimeAliasRequest_RuntimeName, &sDeleteRuntimeAliasRequest_Name, &sDeleteRuntimeAliasRequest_RecoveryWindowInDays}}
+var mDeleteRuntimeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRuntimeRequest_RuntimeName, &sDeleteRuntimeRequest_RecoveryWindowInDays}}
+var mDeleteRuntimeVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteRuntimeVersionRequest_RuntimeName, &sDeleteRuntimeVersionRequest_Name, &sDeleteRuntimeVersionRequest_RecoveryWindowInDays}}
+var mGetNetworkConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNetworkConnectorRequest_Identifier}}
+var mGetNetworkConnectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNetworkConnectorResponse_Arn, &sGetNetworkConnectorResponse_Name, &sGetNetworkConnectorResponse_Id, &sGetNetworkConnectorResponse_VersionArn, &sGetNetworkConnectorResponse_Version, &sGetNetworkConnectorResponse_LatestVersionArn, &sGetNetworkConnectorResponse_LatestVersion, &sGetNetworkConnectorResponse_Configuration, &sGetNetworkConnectorResponse_OperatorRole, &sGetNetworkConnectorResponse_State, &sGetNetworkConnectorResponse_StateReason, &sGetNetworkConnectorResponse_StateReasonCode, &sGetNetworkConnectorResponse_LastUpdateStatus, &sGetNetworkConnectorResponse_LastUpdateStatusReason, &sGetNetworkConnectorResponse_LastUpdateStatusReasonCode, &sGetNetworkConnectorResponse_LastModified}, Hash: &hGetNetworkConnectorResponse}
+var mGetRuntimeAliasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuntimeAliasRequest_RuntimeName, &sGetRuntimeAliasRequest_Name}}
+var mGetRuntimeAliasResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuntimeAliasResponse_Name, &sGetRuntimeAliasResponse_Arn, &sGetRuntimeAliasResponse_RuntimeVersion, &sGetRuntimeAliasResponse_RuntimeVersionArn, &sGetRuntimeAliasResponse_State, &sGetRuntimeAliasResponse_PendingDeletionAt, &sGetRuntimeAliasResponse_Description, &sGetRuntimeAliasResponse_Compatibility, &sGetRuntimeAliasResponse_ReleaseLifecycle, &sGetRuntimeAliasResponse_Created, &sGetRuntimeAliasResponse_LastModified}, Hash: &hGetRuntimeAliasResponse}
+var mGetRuntimeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuntimeRequest_RuntimeName}}
+var mGetRuntimeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuntimeResponse_Arn, &sGetRuntimeResponse_Name, &sGetRuntimeResponse_Description, &sGetRuntimeResponse_LicenseInfo, &sGetRuntimeResponse_ReleaseLifecycle, &sGetRuntimeResponse_State, &sGetRuntimeResponse_PendingDeletionAt, &sGetRuntimeResponse_Created, &sGetRuntimeResponse_LastModified, &sGetRuntimeResponse_Id}, Hash: &hGetRuntimeResponse}
+var mGetRuntimeVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuntimeVersionRequest_RuntimeName, &sGetRuntimeVersionRequest_Name}}
+var mGetRuntimeVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetRuntimeVersionResponse_Name, &sGetRuntimeVersionResponse_Arn, &sGetRuntimeVersionResponse_ResolvedUri, &sGetRuntimeVersionResponse_State, &sGetRuntimeVersionResponse_PendingDeletionAt, &sGetRuntimeVersionResponse_ReleaseNotes, &sGetRuntimeVersionResponse_Platforms, &sGetRuntimeVersionResponse_Compatibility, &sGetRuntimeVersionResponse_Created, &sGetRuntimeVersionResponse_LastModified}, Hash: &hGetRuntimeVersionResponse}
+var mListNetworkConnectorsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListNetworkConnectorsRequest_State, &sListNetworkConnectorsRequest_Marker, &sListNetworkConnectorsRequest_MaxItems}}
+var mListNetworkConnectorsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListNetworkConnectorsResponse_NetworkConnectors, &sListNetworkConnectorsResponse_NextMarker}}
+var mListNetworkConnectorVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListNetworkConnectorVersionsRequest_Identifier, &sListNetworkConnectorVersionsRequest_State, &sListNetworkConnectorVersionsRequest_Marker, &sListNetworkConnectorVersionsRequest_MaxItems}}
+var mListNetworkConnectorVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListNetworkConnectorVersionsResponse_NetworkConnectorVersions, &sListNetworkConnectorVersionsResponse_NextMarker}}
+var mListRuntimeAliasesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRuntimeAliasesRequest_RuntimeName, &sListRuntimeAliasesRequest_NextToken, &sListRuntimeAliasesRequest_MaxResults}}
+var mListRuntimeAliasesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRuntimeAliasesResponse_Items, &sListRuntimeAliasesResponse_NextToken}}
+var mListRuntimesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRuntimesRequest_NextToken, &sListRuntimesRequest_MaxResults}}
+var mListRuntimesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRuntimesResponse_NextToken, &sListRuntimesResponse_Items}}
+var mListRuntimeVersionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListRuntimeVersionsRequest_RuntimeName, &sListRuntimeVersionsRequest_NextToken, &sListRuntimeVersionsRequest_MaxResults}}
+var mListRuntimeVersionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListRuntimeVersionsResponse_Items, &sListRuntimeVersionsResponse_NextToken}}
+var mRestoreRuntimeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreRuntimeRequest_RuntimeName, &sRestoreRuntimeRequest_RuntimeVersion, &sRestoreRuntimeRequest_RuntimeAlias}}
+var mRestoreRuntimeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sRestoreRuntimeResponse_RuntimeName, &sRestoreRuntimeResponse_RuntimeVersion, &sRestoreRuntimeResponse_RuntimeAlias, &sRestoreRuntimeResponse_Arn, &sRestoreRuntimeResponse_State, &sRestoreRuntimeResponse_LastModified}}
+var mUpdateNetworkConnectorRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNetworkConnectorRequest_Identifier, &sUpdateNetworkConnectorRequest_Configuration, &sUpdateNetworkConnectorRequest_OperatorRole, &sUpdateNetworkConnectorRequest_ClientToken}}
+var mUpdateNetworkConnectorResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateNetworkConnectorResponse_Arn, &sUpdateNetworkConnectorResponse_Name, &sUpdateNetworkConnectorResponse_Id, &sUpdateNetworkConnectorResponse_VersionArn, &sUpdateNetworkConnectorResponse_Version, &sUpdateNetworkConnectorResponse_OperatorRole, &sUpdateNetworkConnectorResponse_Configuration, &sUpdateNetworkConnectorResponse_State, &sUpdateNetworkConnectorResponse_LastUpdateStatus, &sUpdateNetworkConnectorResponse_LastUpdateStatusReason, &sUpdateNetworkConnectorResponse_LastModified}, Hash: &hUpdateNetworkConnectorResponse}
+var mUpdateRuntimeAliasRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRuntimeAliasRequest_RuntimeName, &sUpdateRuntimeAliasRequest_Name, &sUpdateRuntimeAliasRequest_RuntimeVersion, &sUpdateRuntimeAliasRequest_Description, &sUpdateRuntimeAliasRequest_ReleaseLifecycle}}
+var mUpdateRuntimeAliasResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRuntimeAliasResponse_RuntimeName, &sUpdateRuntimeAliasResponse_Name, &sUpdateRuntimeAliasResponse_Arn, &sUpdateRuntimeAliasResponse_RuntimeVersion, &sUpdateRuntimeAliasResponse_RuntimeVersionArn, &sUpdateRuntimeAliasResponse_State, &sUpdateRuntimeAliasResponse_Description, &sUpdateRuntimeAliasResponse_Compatibility, &sUpdateRuntimeAliasResponse_ReleaseLifecycle, &sUpdateRuntimeAliasResponse_Created, &sUpdateRuntimeAliasResponse_LastModified}, Hash: &hUpdateRuntimeAliasResponse}
+var mUpdateRuntimeRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRuntimeRequest_RuntimeName, &sUpdateRuntimeRequest_Description, &sUpdateRuntimeRequest_LicenseInfo, &sUpdateRuntimeRequest_ReleaseLifecycle}}
+var mUpdateRuntimeResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRuntimeResponse_Arn, &sUpdateRuntimeResponse_Name, &sUpdateRuntimeResponse_Description, &sUpdateRuntimeResponse_LicenseInfo, &sUpdateRuntimeResponse_ReleaseLifecycle, &sUpdateRuntimeResponse_Created, &sUpdateRuntimeResponse_LastModified}}
+var mUpdateRuntimeVersionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRuntimeVersionRequest_RuntimeName, &sUpdateRuntimeVersionRequest_Name, &sUpdateRuntimeVersionRequest_ReleaseNotes}}
+var mUpdateRuntimeVersionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateRuntimeVersionResponse_Name, &sUpdateRuntimeVersionResponse_Arn, &sUpdateRuntimeVersionResponse_ResolvedUri, &sUpdateRuntimeVersionResponse_State, &sUpdateRuntimeVersionResponse_ReleaseNotes, &sUpdateRuntimeVersionResponse_Platforms, &sUpdateRuntimeVersionResponse_Compatibility, &sUpdateRuntimeVersionResponse_Created, &sUpdateRuntimeVersionResponse_LastModified}, Hash: &hUpdateRuntimeVersionResponse}
+
+var hNetworkConnectorLastUpdateStatusReasonCode = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 7, 0, 0, 0, 0, 0, 3, 6, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 2, 0, 0, 9,
+	0, 4, 1, 8, 0, 0, 0, 0,
+}}
+var hNetworkConnectorStateReasonCode = smithy.MemberHash{Seed: 6, Slots: []uint16{
+	0, 0, 7, 0, 0, 0, 0, 0, 3, 6, 0, 0, 0, 0, 5, 0, 0, 0, 0, 0, 2, 0, 0, 9,
+	0, 4, 1, 8, 0, 0, 0, 0,
+}}
+var hNetworkConnectorVersionSummary = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	2, 0, 0, 4, 3, 8, 0, 0, 0, 5, 9, 0, 0, 0, 0, 6, 0, 1, 0, 0, 0, 7, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hRuntimeAliasInfo = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	3, 4, 0, 0, 1, 0, 6, 9, 0, 0, 11, 0, 8, 0, 0, 5, 0, 2, 10, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 7,
+}}
+var hRuntimeInfo = smithy.MemberHash{Seed: 3, Slots: []uint16{
+	7, 0, 0, 4, 0, 9, 0, 0, 3, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 1, 0,
+	0, 5, 0, 8, 0, 0, 6, 0,
+}}
+var hRuntimeVersionInfo = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 9, 0, 1, 0, 4, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 5, 2, 0, 0,
+	0, 0, 3, 0, 8, 0, 0, 0,
+}}
+var hCreateRuntimeAliasResponse = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	3, 4, 0, 0, 1, 0, 0, 7, 0, 0, 9, 0, 0, 0, 0, 5, 0, 2, 8, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 6,
+}}
+var hCreateRuntimeVersionResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 9, 6, 1, 0, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 2, 0, 0,
+	0, 0, 3, 0, 8, 0, 0, 0,
+}}
+var hGetNetworkConnectorResponse = smithy.MemberHash{Seed: 84, Slots: []uint16{
+	0, 3, 0, 1, 0, 8, 0, 0, 0, 15, 0, 0, 0, 10, 0, 14, 0, 11, 9, 7, 16, 0, 2, 13,
+	12, 0, 0, 5, 6, 0, 4, 0,
+}}
+var hGetRuntimeAliasResponse = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	3, 4, 0, 0, 1, 0, 6, 9, 0, 0, 11, 0, 8, 0, 0, 5, 0, 2, 10, 0, 0, 0, 0, 0,
+	0, 0, 0, 0, 0, 0, 0, 7,
+}}
+var hGetRuntimeResponse = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 10, 2, 0, 7, 5, 0, 0, 9, 0, 0, 0, 0, 6, 0, 1, 8, 0, 0, 0, 4, 0,
+	0, 0, 0, 0, 0, 0, 0, 3,
+}}
+var hGetRuntimeVersionResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 10, 7, 1, 0, 4, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 5, 2, 0, 0,
+	0, 0, 3, 0, 9, 0, 0, 0,
+}}
+var hUpdateNetworkConnectorResponse = smithy.MemberHash{Seed: 23, Slots: []uint16{
+	9, 0, 2, 0, 10, 0, 5, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 1, 0,
+	0, 0, 0, 11, 7, 3, 0, 6,
+}}
+var hUpdateRuntimeAliasResponse = smithy.MemberHash{Seed: 12, Slots: []uint16{
+	4, 1, 0, 2, 0, 0, 5, 9, 0, 0, 8, 11, 0, 0, 0, 0, 0, 0, 6, 0, 0, 0, 3, 10,
+	0, 0, 0, 0, 0, 7, 0, 0,
+}}
+var hUpdateRuntimeVersionResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 9, 6, 1, 0, 4, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 0, 0, 2, 0, 0,
+	0, 0, 3, 0, 8, 0, 0, 0,
+}}
+
+var sCreateNetworkConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNetworkConnector, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eCreateNetworkConnector})
+var sCreateRuntime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuntime, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateRuntime})
+var sCreateRuntimeAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuntimeAlias, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateRuntimeAlias})
+var sCreateRuntimeVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuntimeVersion, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateRuntimeVersion})
+var sDeleteNetworkConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNetworkConnector, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteNetworkConnector})
+var sDeleteRuntime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuntime, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRuntime})
+var sDeleteRuntimeAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuntimeAlias, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRuntimeAlias})
+var sDeleteRuntimeVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuntimeVersion, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eDeleteRuntimeVersion})
+var sGetNetworkConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNetworkConnector, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetNetworkConnector})
+var sGetRuntime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuntime, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetRuntime})
+var sGetRuntimeAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuntimeAlias, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetRuntimeAlias})
+var sGetRuntimeVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuntimeVersion, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetRuntimeVersion})
+var sListNetworkConnectors = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNetworkConnectors, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eListNetworkConnectors})
+var sListNetworkConnectorVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNetworkConnectorVersions, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eListNetworkConnectorVersions})
+var sListRuntimeAliases = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuntimeAliases, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eListRuntimeAliases})
+var sListRuntimes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuntimes, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListRuntimes})
+var sListRuntimeVersions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuntimeVersions, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListRuntimeVersions})
+var sRestoreRuntime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreRuntime, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eRestoreRuntime})
+var sUpdateNetworkConnector = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNetworkConnector, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eUpdateNetworkConnector})
+var sUpdateRuntime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuntime, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRuntime})
+var sUpdateRuntimeAlias = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuntimeAlias, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRuntimeAlias})
+var sUpdateRuntimeVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuntimeVersion, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eUpdateRuntimeVersion})
+var s_LambdaCoreApiService = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LambdaCoreApiService, Type: smithy.ShapeTypeService, Ext: &e_LambdaCoreApiService})
+var s_AssociatedComputeResourceTypesList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AssociatedComputeResourceTypesList, Members: &m_AssociatedComputeResourceTypesList, Type: smithy.ShapeTypeList, Ext: &e_AssociatedComputeResourceTypesList})
+var s_AssociatedComputeResourceTypesList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iComputeResourceType, Members: &mComputeResourceType, Type: smithy.ShapeTypeEnum, Ext: &e_AssociatedComputeResourceTypesList_member})
+var s_AwsGirApiString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &e_AwsGirApiString})
+var s_ClientTokenString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientTokenString, Type: smithy.ShapeTypeString, Ext: &e_ClientTokenString})
+var sCompatibility = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompatibility, Members: &mCompatibility, Type: smithy.ShapeTypeStructure, Ext: &eCompatibility})
+var sCompatibility_IntegrationModels = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IntegrationModels", ID: &i_IntegrationModelList, Members: &m_IntegrationModelList, Type: smithy.ShapeTypeList, Ext: &eCompatibility_IntegrationModels})
+var sCompatibility_Architectures = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Architectures", ID: &i_RuntimeArchitectureList, Members: &m_RuntimeArchitectureList, Type: smithy.ShapeTypeList, Ext: &eCompatibility_Architectures})
+var sCompatibility_ManagedInstances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ManagedInstances", ID: &iCompatibilityPolicy, Members: &mCompatibilityPolicy, Type: smithy.ShapeTypeEnum, Ext: &eCompatibility_ManagedInstances})
+var sCompatibilityPolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCompatibilityPolicy, Members: &mCompatibilityPolicy, Type: smithy.ShapeTypeEnum, Ext: &eCompatibilityPolicy})
+var sCompatibilityPolicy_SUPPORTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUPPORTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompatibilityPolicy_SUPPORTED})
+var sCompatibilityPolicy_NOT_SUPPORTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_SUPPORTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCompatibilityPolicy_NOT_SUPPORTED})
+var sComputeResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComputeResourceType, Members: &mComputeResourceType, Type: smithy.ShapeTypeEnum, Ext: &eComputeResourceType})
+var sComputeResourceType_MicroVm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MicroVm", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeResourceType_MicroVm})
+var sComputeResourceType_WebFunction = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WebFunction", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComputeResourceType_WebFunction})
+var s_CoreTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CoreTimestamp, Traits: &t22, Type: smithy.ShapeTypeTimestamp, Ext: &e_CoreTimestamp})
+var sElasticIpConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iElasticIpConfiguration, Members: &mElasticIpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eElasticIpConfiguration})
+var sElasticIpConfiguration_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iElasticIpType, Members: &mElasticIpType, Type: smithy.ShapeTypeEnum, Ext: &eElasticIpConfiguration_Type})
+var sElasticIpType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iElasticIpType, Members: &mElasticIpType, Type: smithy.ShapeTypeEnum, Ext: &eElasticIpType})
+var sElasticIpType_None = smithy.NewStaticSchema(smithy.StaticSchema{Member: "None", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eElasticIpType_None})
+var sElasticIpType_ServiceManaged = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceManaged", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eElasticIpType_ServiceManaged})
+var sIntegrationModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIntegrationModel, Members: &mIntegrationModel, Type: smithy.ShapeTypeEnum, Ext: &eIntegrationModel})
+var sIntegrationModel_RUNTIME_API = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNTIME_API", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eIntegrationModel_RUNTIME_API})
+var s_IntegrationModelList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IntegrationModelList, Members: &m_IntegrationModelList, Type: smithy.ShapeTypeList, Ext: &e_IntegrationModelList})
+var s_IntegrationModelList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iIntegrationModel, Members: &mIntegrationModel, Type: smithy.ShapeTypeEnum, Ext: &e_IntegrationModelList_member})
+var sInvalidParameterValueException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidParameterValueException, Members: &mInvalidParameterValueException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eInvalidParameterValueException})
+var sInvalidParameterValueException_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterValueException_Type})
+var sInvalidParameterValueException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eInvalidParameterValueException_message})
+var s_MaxHundredListItems = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxHundredListItems, Type: smithy.ShapeTypeInteger, Ext: &e_MaxHundredListItems})
+var s_NetworkConnectorArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorArn, Type: smithy.ShapeTypeString, Ext: &e_NetworkConnectorArn})
+var sNetworkConnectorConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkConnectorConfiguration, Members: &mNetworkConnectorConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eNetworkConnectorConfiguration})
+var sNetworkConnectorConfiguration_VpcEgressConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VpcEgressConfiguration", ID: &iNetworkConnectorVpcEgressConfiguration, Members: &mNetworkConnectorVpcEgressConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorConfiguration_VpcEgressConfiguration})
+var s_NetworkConnectorId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorId, Type: smithy.ShapeTypeString, Ext: &e_NetworkConnectorId})
+var s_NetworkConnectorIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorIdentifier, Type: smithy.ShapeTypeString, Ext: &e_NetworkConnectorIdentifier})
+var sNetworkConnectorLastUpdateStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkConnectorLastUpdateStatus, Members: &mNetworkConnectorLastUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eNetworkConnectorLastUpdateStatus})
+var sNetworkConnectorLastUpdateStatus_Successful = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Successful", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorLastUpdateStatus_Successful})
+var sNetworkConnectorLastUpdateStatus_Failed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Failed", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorLastUpdateStatus_Failed})
+var sNetworkConnectorLastUpdateStatus_InProgress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InProgress", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorLastUpdateStatus_InProgress})
+var s_NetworkConnectorLastUpdateStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorLastUpdateStatusReason, Type: smithy.ShapeTypeString, Ext: &e_NetworkConnectorLastUpdateStatusReason})
+var sNetworkConnectorLastUpdateStatusReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkConnectorLastUpdateStatusReasonCode, Members: &mNetworkConnectorLastUpdateStatusReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eNetworkConnectorLastUpdateStatusReasonCode})
+var sNetworkConnectorLastUpdateStatusReasonCode_DisallowedByVpcEncryptionControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisallowedByVpcEncryptionControl", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorLastUpdateStatusReasonCode_DisallowedByVpcEncryptionControl})
+var sNetworkConnectorLastUpdateStatusReasonCode_Ec2RequestLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ec2RequestLimitExceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorLastUpdateStatusReasonCode_Ec2RequestLimitExceeded})
+var sNetworkConnectorLastUpdateStatusReasonCode_InsufficientRolePermissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsufficientRolePermissions", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorLastUpdateStatusReasonCode_InsufficientRolePermissions})
+var sNetworkConnectorLastUpdateStatusReasonCode_InternalError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternalError", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorLastUpdateStatusReasonCode_InternalError})
+var sNetworkConnectorLastUpdateStatusReasonCode_InternetGatewayNotAttached = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternetGatewayNotAttached", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorLastUpdateStatusReasonCode_InternetGatewayNotAttached})
+var sNetworkConnectorLastUpdateStatusReasonCode_InvalidSecurityGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidSecurityGroup", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorLastUpdateStatusReasonCode_InvalidSecurityGroup})
+var sNetworkConnectorLastUpdateStatusReasonCode_InvalidSubnet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidSubnet", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorLastUpdateStatusReasonCode_InvalidSubnet})
+var sNetworkConnectorLastUpdateStatusReasonCode_SecurityGroupsPerInterfaceLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupsPerInterfaceLimitExceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorLastUpdateStatusReasonCode_SecurityGroupsPerInterfaceLimitExceeded})
+var sNetworkConnectorLastUpdateStatusReasonCode_SubnetOutOfIPAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetOutOfIPAddresses", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorLastUpdateStatusReasonCode_SubnetOutOfIPAddresses})
+var sNetworkConnectorLimitExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkConnectorLimitExceededException, Members: &mNetworkConnectorLimitExceededException, Traits: &t23, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorLimitExceededException})
+var sNetworkConnectorLimitExceededException_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eNetworkConnectorLimitExceededException_Type})
+var sNetworkConnectorLimitExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eNetworkConnectorLimitExceededException_message})
+var s_NetworkConnectorName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorName, Type: smithy.ShapeTypeString, Ext: &e_NetworkConnectorName})
+var s_NetworkConnectorRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorRoleArn, Type: smithy.ShapeTypeString, Ext: &e_NetworkConnectorRoleArn})
+var s_NetworkConnectorSecurityGroupId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorSecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_NetworkConnectorSecurityGroupId})
+var s_NetworkConnectorSecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorSecurityGroupIds, Members: &m_NetworkConnectorSecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &e_NetworkConnectorSecurityGroupIds})
+var s_NetworkConnectorSecurityGroupIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NetworkConnectorSecurityGroupId, Type: smithy.ShapeTypeString, Ext: &e_NetworkConnectorSecurityGroupIds_member})
+var s_NetworkConnectorsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorsList, Members: &m_NetworkConnectorsList, Type: smithy.ShapeTypeList, Ext: &e_NetworkConnectorsList})
+var s_NetworkConnectorsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNetworkConnectorSummary, Members: &mNetworkConnectorSummary, Type: smithy.ShapeTypeStructure, Ext: &e_NetworkConnectorsList_member})
+var sNetworkConnectorState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkConnectorState, Members: &mNetworkConnectorState, Type: smithy.ShapeTypeEnum, Ext: &eNetworkConnectorState})
+var sNetworkConnectorState_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorState_PENDING})
+var sNetworkConnectorState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorState_ACTIVE})
+var sNetworkConnectorState_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorState_INACTIVE})
+var sNetworkConnectorState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorState_FAILED})
+var sNetworkConnectorState_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorState_DELETING})
+var sNetworkConnectorState_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorState_DELETE_FAILED})
+var sNetworkConnectorStateReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkConnectorStateReasonCode, Members: &mNetworkConnectorStateReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eNetworkConnectorStateReasonCode})
+var sNetworkConnectorStateReasonCode_DisallowedByVpcEncryptionControl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DisallowedByVpcEncryptionControl", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorStateReasonCode_DisallowedByVpcEncryptionControl})
+var sNetworkConnectorStateReasonCode_Ec2RequestLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Ec2RequestLimitExceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorStateReasonCode_Ec2RequestLimitExceeded})
+var sNetworkConnectorStateReasonCode_InsufficientRolePermissions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InsufficientRolePermissions", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorStateReasonCode_InsufficientRolePermissions})
+var sNetworkConnectorStateReasonCode_InternalError = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternalError", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorStateReasonCode_InternalError})
+var sNetworkConnectorStateReasonCode_InternetGatewayNotAttached = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InternetGatewayNotAttached", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorStateReasonCode_InternetGatewayNotAttached})
+var sNetworkConnectorStateReasonCode_InvalidSecurityGroup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidSecurityGroup", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorStateReasonCode_InvalidSecurityGroup})
+var sNetworkConnectorStateReasonCode_InvalidSubnet = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvalidSubnet", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorStateReasonCode_InvalidSubnet})
+var sNetworkConnectorStateReasonCode_SecurityGroupsPerInterfaceLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupsPerInterfaceLimitExceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorStateReasonCode_SecurityGroupsPerInterfaceLimitExceeded})
+var sNetworkConnectorStateReasonCode_SubnetOutOfIPAddresses = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetOutOfIPAddresses", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorStateReasonCode_SubnetOutOfIPAddresses})
+var s_NetworkConnectorSubnetId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorSubnetId, Type: smithy.ShapeTypeString, Ext: &e_NetworkConnectorSubnetId})
+var s_NetworkConnectorSubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorSubnetIds, Members: &m_NetworkConnectorSubnetIds, Type: smithy.ShapeTypeList, Ext: &e_NetworkConnectorSubnetIds})
+var s_NetworkConnectorSubnetIds_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NetworkConnectorSubnetId, Type: smithy.ShapeTypeString, Ext: &e_NetworkConnectorSubnetIds_member})
+var sNetworkConnectorSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkConnectorSummary, Members: &mNetworkConnectorSummary, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorSummary})
+var sNetworkConnectorSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NetworkConnectorArn, Type: smithy.ShapeTypeString, Ext: &eNetworkConnectorSummary_Arn})
+var sNetworkConnectorSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NetworkConnectorName, Type: smithy.ShapeTypeString, Ext: &eNetworkConnectorSummary_Name})
+var sNetworkConnectorSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_NetworkConnectorId, Type: smithy.ShapeTypeString, Ext: &eNetworkConnectorSummary_Id})
+var sNetworkConnectorSummary_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &iNetworkConnectorType, Members: &mNetworkConnectorType, Type: smithy.ShapeTypeEnum, Ext: &eNetworkConnectorSummary_Type})
+var sNetworkConnectorSummary_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iNetworkConnectorState, Members: &mNetworkConnectorState, Type: smithy.ShapeTypeEnum, Ext: &eNetworkConnectorSummary_State})
+var sNetworkConnectorSummary_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_CoreTimestamp, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eNetworkConnectorSummary_LastModified})
+var sNetworkConnectorSummary_LatestVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestVersionArn", ID: &i_NetworkConnectorArn, Type: smithy.ShapeTypeString, Ext: &eNetworkConnectorSummary_LatestVersionArn})
+var sNetworkConnectorSummary_LatestVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestVersion", ID: &i_NetworkConnectorVersion, Type: smithy.ShapeTypeLong, Ext: &eNetworkConnectorSummary_LatestVersion})
+var s_NetworkConnectorTagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorTagKey, Type: smithy.ShapeTypeString, Ext: &e_NetworkConnectorTagKey})
+var s_NetworkConnectorTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorTags, Members: &m_NetworkConnectorTags, Type: smithy.ShapeTypeMap, Ext: &e_NetworkConnectorTags})
+var s_NetworkConnectorTags_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_NetworkConnectorTagKey, Type: smithy.ShapeTypeString, Ext: &e_NetworkConnectorTags_key})
+var s_NetworkConnectorTags_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_NetworkConnectorTagValue, Type: smithy.ShapeTypeString, Ext: &e_NetworkConnectorTags_value})
+var s_NetworkConnectorTagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorTagValue, Type: smithy.ShapeTypeString, Ext: &e_NetworkConnectorTagValue})
+var sNetworkConnectorType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkConnectorType, Members: &mNetworkConnectorType, Type: smithy.ShapeTypeEnum, Ext: &eNetworkConnectorType})
+var sNetworkConnectorType_VPC_EGRESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VPC_EGRESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorType_VPC_EGRESS})
+var s_NetworkConnectorVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorVersion, Type: smithy.ShapeTypeLong, Ext: &e_NetworkConnectorVersion})
+var s_NetworkConnectorVersionsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NetworkConnectorVersionsList, Members: &m_NetworkConnectorVersionsList, Type: smithy.ShapeTypeList, Ext: &e_NetworkConnectorVersionsList})
+var s_NetworkConnectorVersionsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNetworkConnectorVersionSummary, Members: &mNetworkConnectorVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_NetworkConnectorVersionsList_member})
+var sNetworkConnectorVersionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkConnectorVersionSummary, Members: &mNetworkConnectorVersionSummary, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorVersionSummary})
+var sNetworkConnectorVersionSummary_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NetworkConnectorArn, Type: smithy.ShapeTypeString, Ext: &eNetworkConnectorVersionSummary_Arn})
+var sNetworkConnectorVersionSummary_VersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionArn", ID: &i_NetworkConnectorArn, Type: smithy.ShapeTypeString, Ext: &eNetworkConnectorVersionSummary_VersionArn})
+var sNetworkConnectorVersionSummary_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NetworkConnectorName, Type: smithy.ShapeTypeString, Ext: &eNetworkConnectorVersionSummary_Name})
+var sNetworkConnectorVersionSummary_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_NetworkConnectorId, Type: smithy.ShapeTypeString, Ext: &eNetworkConnectorVersionSummary_Id})
+var sNetworkConnectorVersionSummary_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_NetworkConnectorVersion, Type: smithy.ShapeTypeLong, Ext: &eNetworkConnectorVersionSummary_Version})
+var sNetworkConnectorVersionSummary_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iNetworkConnectorState, Members: &mNetworkConnectorState, Type: smithy.ShapeTypeEnum, Ext: &eNetworkConnectorVersionSummary_State})
+var sNetworkConnectorVersionSummary_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReason", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eNetworkConnectorVersionSummary_StateReason})
+var sNetworkConnectorVersionSummary_StateReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReasonCode", ID: &iNetworkConnectorStateReasonCode, Members: &mNetworkConnectorStateReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eNetworkConnectorVersionSummary_StateReasonCode})
+var sNetworkConnectorVersionSummary_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_CoreTimestamp, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eNetworkConnectorVersionSummary_LastModified})
+var sNetworkConnectorVpcEgressConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkConnectorVpcEgressConfiguration, Members: &mNetworkConnectorVpcEgressConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorVpcEgressConfiguration})
+var sNetworkConnectorVpcEgressConfiguration_SubnetIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetIds", ID: &i_NetworkConnectorSubnetIds, Members: &m_NetworkConnectorSubnetIds, Type: smithy.ShapeTypeList, Ext: &eNetworkConnectorVpcEgressConfiguration_SubnetIds})
+var sNetworkConnectorVpcEgressConfiguration_SecurityGroupIds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecurityGroupIds", ID: &i_NetworkConnectorSecurityGroupIds, Members: &m_NetworkConnectorSecurityGroupIds, Type: smithy.ShapeTypeList, Ext: &eNetworkConnectorVpcEgressConfiguration_SecurityGroupIds})
+var sNetworkConnectorVpcEgressConfiguration_NetworkProtocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkProtocol", ID: &iNetworkProtocol, Members: &mNetworkProtocol, Type: smithy.ShapeTypeEnum, Ext: &eNetworkConnectorVpcEgressConfiguration_NetworkProtocol})
+var sNetworkConnectorVpcEgressConfiguration_AssociatedComputeResourceTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedComputeResourceTypes", ID: &i_AssociatedComputeResourceTypesList, Members: &m_AssociatedComputeResourceTypesList, Type: smithy.ShapeTypeList, Ext: &eNetworkConnectorVpcEgressConfiguration_AssociatedComputeResourceTypes})
+var sNetworkConnectorVpcEgressConfiguration_ElasticIpConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ElasticIpConfiguration", ID: &iElasticIpConfiguration, Members: &mElasticIpConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eNetworkConnectorVpcEgressConfiguration_ElasticIpConfiguration})
+var sNetworkProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNetworkProtocol, Members: &mNetworkProtocol, Type: smithy.ShapeTypeEnum, Ext: &eNetworkProtocol})
+var sNetworkProtocol_IPv4 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IPv4", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkProtocol_IPv4})
+var sNetworkProtocol_DualStack = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DualStack", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNetworkProtocol_DualStack})
+var sPlatform = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeStructure, Ext: &ePlatform})
+var sPlatform_Architecture = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Architecture", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePlatform_Architecture})
+var sPlatform_Os = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Os", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePlatform_Os})
+var sPlatform_Digest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Digest", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePlatform_Digest})
+var s_PlatformList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlatformList, Members: &m_PlatformList, Type: smithy.ShapeTypeList, Ext: &e_PlatformList})
+var s_PlatformList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPlatform, Members: &mPlatform, Type: smithy.ShapeTypeStructure, Ext: &e_PlatformList_member})
+var sResourceConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceConflictException, Members: &mResourceConflictException, Traits: &t25, Type: smithy.ShapeTypeStructure, Ext: &eResourceConflictException})
+var sResourceConflictException_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eResourceConflictException_Type})
+var sResourceConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eResourceConflictException_message})
+var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t26, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
+var sResourceNotFoundException_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Type})
+var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
+var s_RuntimeAliasDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeAliasDescription, Type: smithy.ShapeTypeString, Ext: &e_RuntimeAliasDescription})
+var sRuntimeAliasInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuntimeAliasInfo, Members: &mRuntimeAliasInfo, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeAliasInfo})
+var sRuntimeAliasInfo_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeAliasName, Type: smithy.ShapeTypeString, Ext: &eRuntimeAliasInfo_Name})
+var sRuntimeAliasInfo_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eRuntimeAliasInfo_Arn})
+var sRuntimeAliasInfo_RuntimeVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeVersion", ID: &i_RuntimeVersionName, Type: smithy.ShapeTypeString, Ext: &eRuntimeAliasInfo_RuntimeVersion})
+var sRuntimeAliasInfo_RuntimeVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeVersionArn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eRuntimeAliasInfo_RuntimeVersionArn})
+var sRuntimeAliasInfo_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iRuntimeAliasState, Members: &mRuntimeAliasState, Type: smithy.ShapeTypeEnum, Ext: &eRuntimeAliasInfo_State})
+var sRuntimeAliasInfo_PendingDeletionAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingDeletionAt", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eRuntimeAliasInfo_PendingDeletionAt})
+var sRuntimeAliasInfo_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_RuntimeAliasDescription, Type: smithy.ShapeTypeString, Ext: &eRuntimeAliasInfo_Description})
+var sRuntimeAliasInfo_Compatibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Compatibility", ID: &iCompatibility, Members: &mCompatibility, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeAliasInfo_Compatibility})
+var sRuntimeAliasInfo_ReleaseLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseLifecycle", ID: &iRuntimeReleaseLifecycle, Members: &mRuntimeReleaseLifecycle, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeAliasInfo_ReleaseLifecycle})
+var sRuntimeAliasInfo_Created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Created", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eRuntimeAliasInfo_Created})
+var sRuntimeAliasInfo_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eRuntimeAliasInfo_LastModified})
+var s_RuntimeAliasList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeAliasList, Members: &m_RuntimeAliasList, Type: smithy.ShapeTypeList, Ext: &e_RuntimeAliasList})
+var s_RuntimeAliasList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuntimeAliasInfo, Members: &mRuntimeAliasInfo, Type: smithy.ShapeTypeStructure, Ext: &e_RuntimeAliasList_member})
+var s_RuntimeAliasName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeAliasName, Type: smithy.ShapeTypeString, Ext: &e_RuntimeAliasName})
+var sRuntimeAliasState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuntimeAliasState, Members: &mRuntimeAliasState, Type: smithy.ShapeTypeEnum, Ext: &eRuntimeAliasState})
+var sRuntimeAliasState_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeAliasState_CREATING})
+var sRuntimeAliasState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeAliasState_ACTIVE})
+var sRuntimeAliasState_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeAliasState_UPDATING})
+var sRuntimeAliasState_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeAliasState_DELETING})
+var sRuntimeAliasState_PENDING_DELETION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DELETION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeAliasState_PENDING_DELETION})
+var sRuntimeArchitecture = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuntimeArchitecture, Members: &mRuntimeArchitecture, Type: smithy.ShapeTypeEnum, Ext: &eRuntimeArchitecture})
+var sRuntimeArchitecture_x86_64 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "x86_64", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeArchitecture_x86_64})
+var sRuntimeArchitecture_arm64 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arm64", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeArchitecture_arm64})
+var s_RuntimeArchitectureList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeArchitectureList, Members: &m_RuntimeArchitectureList, Type: smithy.ShapeTypeList, Ext: &e_RuntimeArchitectureList})
+var s_RuntimeArchitectureList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuntimeArchitecture, Members: &mRuntimeArchitecture, Type: smithy.ShapeTypeEnum, Ext: &e_RuntimeArchitectureList_member})
+var s_RuntimeArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &e_RuntimeArn})
+var s_RuntimeDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeDescription, Type: smithy.ShapeTypeString, Ext: &e_RuntimeDescription})
+var s_RuntimeIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeIdentifier, Type: smithy.ShapeTypeString, Ext: &e_RuntimeIdentifier})
+var sRuntimeInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuntimeInfo, Members: &mRuntimeInfo, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeInfo})
+var sRuntimeInfo_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eRuntimeInfo_Arn})
+var sRuntimeInfo_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeName, Type: smithy.ShapeTypeString, Ext: &eRuntimeInfo_Name})
+var sRuntimeInfo_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_RuntimeDescription, Type: smithy.ShapeTypeString, Ext: &eRuntimeInfo_Description})
+var sRuntimeInfo_LicenseInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseInfo", ID: &i_RuntimeLicenseInfo, Type: smithy.ShapeTypeString, Ext: &eRuntimeInfo_LicenseInfo})
+var sRuntimeInfo_ReleaseLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseLifecycle", ID: &iRuntimeReleaseLifecycle, Members: &mRuntimeReleaseLifecycle, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeInfo_ReleaseLifecycle})
+var sRuntimeInfo_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iRuntimeState, Members: &mRuntimeState, Type: smithy.ShapeTypeEnum, Ext: &eRuntimeInfo_State})
+var sRuntimeInfo_PendingDeletionAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingDeletionAt", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eRuntimeInfo_PendingDeletionAt})
+var sRuntimeInfo_Created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Created", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eRuntimeInfo_Created})
+var sRuntimeInfo_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eRuntimeInfo_LastModified})
+var s_RuntimeLicenseInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeLicenseInfo, Type: smithy.ShapeTypeString, Ext: &e_RuntimeLicenseInfo})
+var s_RuntimeLifecycleDate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeLifecycleDate, Type: smithy.ShapeTypeString, Ext: &e_RuntimeLifecycleDate})
+var s_RuntimeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeList, Members: &m_RuntimeList, Type: smithy.ShapeTypeList, Ext: &e_RuntimeList})
+var s_RuntimeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuntimeInfo, Members: &mRuntimeInfo, Type: smithy.ShapeTypeStructure, Ext: &e_RuntimeList_member})
+var s_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeName, Type: smithy.ShapeTypeString, Ext: &e_RuntimeName})
+var sRuntimeReleaseLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuntimeReleaseLifecycle, Members: &mRuntimeReleaseLifecycle, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeReleaseLifecycle})
+var sRuntimeReleaseLifecycle_ReleaseState = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseState", ID: &iRuntimeReleaseState, Members: &mRuntimeReleaseState, Type: smithy.ShapeTypeEnum, Ext: &eRuntimeReleaseLifecycle_ReleaseState})
+var sRuntimeReleaseLifecycle_DeprecationDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeprecationDate", ID: &i_RuntimeLifecycleDate, Type: smithy.ShapeTypeString, Ext: &eRuntimeReleaseLifecycle_DeprecationDate})
+var sRuntimeReleaseLifecycle_FunctionCreateBlockDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FunctionCreateBlockDate", ID: &i_RuntimeLifecycleDate, Type: smithy.ShapeTypeString, Ext: &eRuntimeReleaseLifecycle_FunctionCreateBlockDate})
+var sRuntimeReleaseLifecycle_FunctionUpdateBlockDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FunctionUpdateBlockDate", ID: &i_RuntimeLifecycleDate, Type: smithy.ShapeTypeString, Ext: &eRuntimeReleaseLifecycle_FunctionUpdateBlockDate})
+var sRuntimeReleaseState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuntimeReleaseState, Members: &mRuntimeReleaseState, Type: smithy.ShapeTypeEnum, Ext: &eRuntimeReleaseState})
+var sRuntimeReleaseState_PREVIEW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PREVIEW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeReleaseState_PREVIEW})
+var sRuntimeReleaseState_GA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeReleaseState_GA})
+var sRuntimeReleaseState_DEPRECATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DEPRECATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeReleaseState_DEPRECATED})
+var sRuntimeState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuntimeState, Members: &mRuntimeState, Type: smithy.ShapeTypeEnum, Ext: &eRuntimeState})
+var sRuntimeState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeState_ACTIVE})
+var sRuntimeState_PENDING_DELETION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DELETION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeState_PENDING_DELETION})
+var sRuntimeState_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeState_DELETING})
+var sRuntimeState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeState_FAILED})
+var s_RuntimeTimestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &e_RuntimeTimestamp})
+var sRuntimeVersionInfo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuntimeVersionInfo, Members: &mRuntimeVersionInfo, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeVersionInfo})
+var sRuntimeVersionInfo_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeVersionName, Type: smithy.ShapeTypeString, Ext: &eRuntimeVersionInfo_Name})
+var sRuntimeVersionInfo_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eRuntimeVersionInfo_Arn})
+var sRuntimeVersionInfo_ResolvedUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResolvedUri", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRuntimeVersionInfo_ResolvedUri})
+var sRuntimeVersionInfo_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iRuntimeVersionState, Members: &mRuntimeVersionState, Type: smithy.ShapeTypeEnum, Ext: &eRuntimeVersionInfo_State})
+var sRuntimeVersionInfo_PendingDeletionAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingDeletionAt", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eRuntimeVersionInfo_PendingDeletionAt})
+var sRuntimeVersionInfo_ReleaseNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseNotes", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRuntimeVersionInfo_ReleaseNotes})
+var sRuntimeVersionInfo_Compatibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Compatibility", ID: &iCompatibility, Members: &mCompatibility, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeVersionInfo_Compatibility})
+var sRuntimeVersionInfo_Created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Created", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eRuntimeVersionInfo_Created})
+var sRuntimeVersionInfo_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eRuntimeVersionInfo_LastModified})
+var s_RuntimeVersionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeVersionList, Members: &m_RuntimeVersionList, Type: smithy.ShapeTypeList, Ext: &e_RuntimeVersionList})
+var s_RuntimeVersionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRuntimeVersionInfo, Members: &mRuntimeVersionInfo, Type: smithy.ShapeTypeStructure, Ext: &e_RuntimeVersionList_member})
+var s_RuntimeVersionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RuntimeVersionName, Type: smithy.ShapeTypeString, Ext: &e_RuntimeVersionName})
+var sRuntimeVersionState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRuntimeVersionState, Members: &mRuntimeVersionState, Type: smithy.ShapeTypeEnum, Ext: &eRuntimeVersionState})
+var sRuntimeVersionState_CREATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeVersionState_CREATING})
+var sRuntimeVersionState_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeVersionState_ACTIVE})
+var sRuntimeVersionState_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeVersionState_FAILED})
+var sRuntimeVersionState_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeVersionState_DELETING})
+var sRuntimeVersionState_PENDING_DELETION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_DELETION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRuntimeVersionState_PENDING_DELETION})
+var sServiceException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceException, Members: &mServiceException, Traits: &t27, Type: smithy.ShapeTypeStructure, Ext: &eServiceException})
+var sServiceException_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eServiceException_Type})
+var sServiceException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eServiceException_Message})
+var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t28, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
+var sServiceQuotaExceededException_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Type})
+var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
+var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
+var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
+var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
+var sThrottleReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottleReason, Members: &mThrottleReason, Type: smithy.ShapeTypeEnum, Ext: &eThrottleReason})
+var sThrottleReason_ConcurrentInvocationLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConcurrentInvocationLimitExceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eThrottleReason_ConcurrentInvocationLimitExceeded})
+var sThrottleReason_FunctionInvocationRateLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FunctionInvocationRateLimitExceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eThrottleReason_FunctionInvocationRateLimitExceeded})
+var sThrottleReason_ReservedFunctionConcurrentInvocationLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReservedFunctionConcurrentInvocationLimitExceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eThrottleReason_ReservedFunctionConcurrentInvocationLimitExceeded})
+var sThrottleReason_ReservedFunctionInvocationRateLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReservedFunctionInvocationRateLimitExceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eThrottleReason_ReservedFunctionInvocationRateLimitExceeded})
+var sThrottleReason_CallerRateLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CallerRateLimitExceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eThrottleReason_CallerRateLimitExceeded})
+var sThrottleReason_ConcurrentSnapshotCreateLimitExceeded = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ConcurrentSnapshotCreateLimitExceeded", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eThrottleReason_ConcurrentSnapshotCreateLimitExceeded})
+var sTooManyRequestsException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTooManyRequestsException, Members: &mTooManyRequestsException, Traits: &t29, Type: smithy.ShapeTypeStructure, Ext: &eTooManyRequestsException})
+var sTooManyRequestsException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &i_AwsGirApiString, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_retryAfterSeconds})
+var sTooManyRequestsException_Type = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Type", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_Type})
+var sTooManyRequestsException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eTooManyRequestsException_message})
+var sTooManyRequestsException_Reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Reason", ID: &iThrottleReason, Members: &mThrottleReason, Type: smithy.ShapeTypeEnum, Ext: &eTooManyRequestsException_Reason})
+var sCreateNetworkConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNetworkConnectorRequest, Members: &mCreateNetworkConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateNetworkConnectorRequest})
+var sCreateNetworkConnectorRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NetworkConnectorName, Type: smithy.ShapeTypeString, Ext: &eCreateNetworkConnectorRequest_Name})
+var sCreateNetworkConnectorRequest_Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Configuration", ID: &iNetworkConnectorConfiguration, Members: &mNetworkConnectorConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateNetworkConnectorRequest_Configuration})
+var sCreateNetworkConnectorRequest_OperatorRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperatorRole", ID: &i_NetworkConnectorRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateNetworkConnectorRequest_OperatorRole})
+var sCreateNetworkConnectorRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientTokenString, Type: smithy.ShapeTypeString, Ext: &eCreateNetworkConnectorRequest_ClientToken})
+var sCreateNetworkConnectorRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_NetworkConnectorTags, Members: &m_NetworkConnectorTags, Type: smithy.ShapeTypeMap, Ext: &eCreateNetworkConnectorRequest_Tags})
+var sCreateNetworkConnectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateNetworkConnectorResponse, Members: &mCreateNetworkConnectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateNetworkConnectorResponse})
+var sCreateNetworkConnectorResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NetworkConnectorArn, Type: smithy.ShapeTypeString, Ext: &eCreateNetworkConnectorResponse_Arn})
+var sCreateNetworkConnectorResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NetworkConnectorName, Type: smithy.ShapeTypeString, Ext: &eCreateNetworkConnectorResponse_Name})
+var sCreateNetworkConnectorResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_NetworkConnectorId, Type: smithy.ShapeTypeString, Ext: &eCreateNetworkConnectorResponse_Id})
+var sCreateNetworkConnectorResponse_VersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionArn", ID: &i_NetworkConnectorArn, Type: smithy.ShapeTypeString, Ext: &eCreateNetworkConnectorResponse_VersionArn})
+var sCreateNetworkConnectorResponse_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_NetworkConnectorVersion, Type: smithy.ShapeTypeLong, Ext: &eCreateNetworkConnectorResponse_Version})
+var sCreateNetworkConnectorResponse_Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Configuration", ID: &iNetworkConnectorConfiguration, Members: &mNetworkConnectorConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateNetworkConnectorResponse_Configuration})
+var sCreateNetworkConnectorResponse_OperatorRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperatorRole", ID: &i_NetworkConnectorRoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateNetworkConnectorResponse_OperatorRole})
+var sCreateNetworkConnectorResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iNetworkConnectorState, Members: &mNetworkConnectorState, Type: smithy.ShapeTypeEnum, Ext: &eCreateNetworkConnectorResponse_State})
+var sCreateRuntimeAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuntimeAliasRequest, Members: &mCreateRuntimeAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuntimeAliasRequest})
+var sCreateRuntimeAliasRequest_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeName", ID: &i_RuntimeIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeAliasRequest_RuntimeName})
+var sCreateRuntimeAliasRequest_RuntimeVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeVersion", ID: &i_RuntimeVersionName, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeAliasRequest_RuntimeVersion})
+var sCreateRuntimeAliasRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeAliasName, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeAliasRequest_Name})
+var sCreateRuntimeAliasRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_RuntimeAliasDescription, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeAliasRequest_Description})
+var sCreateRuntimeAliasRequest_ReleaseLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseLifecycle", ID: &iRuntimeReleaseLifecycle, Members: &mRuntimeReleaseLifecycle, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuntimeAliasRequest_ReleaseLifecycle})
+var sCreateRuntimeAliasResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuntimeAliasResponse, Members: &mCreateRuntimeAliasResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuntimeAliasResponse})
+var sCreateRuntimeAliasResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeAliasName, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeAliasResponse_Name})
+var sCreateRuntimeAliasResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeAliasResponse_Arn})
+var sCreateRuntimeAliasResponse_RuntimeVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeVersion", ID: &i_RuntimeVersionName, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeAliasResponse_RuntimeVersion})
+var sCreateRuntimeAliasResponse_RuntimeVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeVersionArn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeAliasResponse_RuntimeVersionArn})
+var sCreateRuntimeAliasResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iRuntimeAliasState, Members: &mRuntimeAliasState, Type: smithy.ShapeTypeEnum, Ext: &eCreateRuntimeAliasResponse_State})
+var sCreateRuntimeAliasResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_RuntimeAliasDescription, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeAliasResponse_Description})
+var sCreateRuntimeAliasResponse_ReleaseLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseLifecycle", ID: &iRuntimeReleaseLifecycle, Members: &mRuntimeReleaseLifecycle, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuntimeAliasResponse_ReleaseLifecycle})
+var sCreateRuntimeAliasResponse_Created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Created", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeAliasResponse_Created})
+var sCreateRuntimeAliasResponse_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeAliasResponse_LastModified})
+var sCreateRuntimeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuntimeRequest, Members: &mCreateRuntimeRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuntimeRequest})
+var sCreateRuntimeRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeName, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeRequest_Name})
+var sCreateRuntimeRequest_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateRuntimeRequest_Tags})
+var sCreateRuntimeRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_RuntimeDescription, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeRequest_Description})
+var sCreateRuntimeRequest_LicenseInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseInfo", ID: &i_RuntimeLicenseInfo, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeRequest_LicenseInfo})
+var sCreateRuntimeRequest_ReleaseLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseLifecycle", ID: &iRuntimeReleaseLifecycle, Members: &mRuntimeReleaseLifecycle, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuntimeRequest_ReleaseLifecycle})
+var sCreateRuntimeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuntimeResponse, Members: &mCreateRuntimeResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuntimeResponse})
+var sCreateRuntimeResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeResponse_Arn})
+var sCreateRuntimeResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeName, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeResponse_Name})
+var sCreateRuntimeResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_RuntimeDescription, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeResponse_Description})
+var sCreateRuntimeResponse_LicenseInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseInfo", ID: &i_RuntimeLicenseInfo, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeResponse_LicenseInfo})
+var sCreateRuntimeResponse_ReleaseLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseLifecycle", ID: &iRuntimeReleaseLifecycle, Members: &mRuntimeReleaseLifecycle, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuntimeResponse_ReleaseLifecycle})
+var sCreateRuntimeResponse_Created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Created", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeResponse_Created})
+var sCreateRuntimeResponse_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeResponse_LastModified})
+var sCreateRuntimeVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuntimeVersionRequest, Members: &mCreateRuntimeVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuntimeVersionRequest})
+var sCreateRuntimeVersionRequest_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeName", ID: &i_RuntimeIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeVersionRequest_RuntimeName})
+var sCreateRuntimeVersionRequest_ImageUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ImageUri", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeVersionRequest_ImageUri})
+var sCreateRuntimeVersionRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeVersionName, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeVersionRequest_Name})
+var sCreateRuntimeVersionRequest_ReleaseNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseNotes", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeVersionRequest_ReleaseNotes})
+var sCreateRuntimeVersionRequest_DryRun = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DryRun", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eCreateRuntimeVersionRequest_DryRun})
+var sCreateRuntimeVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateRuntimeVersionResponse, Members: &mCreateRuntimeVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuntimeVersionResponse})
+var sCreateRuntimeVersionResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeVersionName, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeVersionResponse_Name})
+var sCreateRuntimeVersionResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeVersionResponse_Arn})
+var sCreateRuntimeVersionResponse_ResolvedUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResolvedUri", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeVersionResponse_ResolvedUri})
+var sCreateRuntimeVersionResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iRuntimeVersionState, Members: &mRuntimeVersionState, Type: smithy.ShapeTypeEnum, Ext: &eCreateRuntimeVersionResponse_State})
+var sCreateRuntimeVersionResponse_ReleaseNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseNotes", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeVersionResponse_ReleaseNotes})
+var sCreateRuntimeVersionResponse_Platforms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platforms", ID: &i_PlatformList, Members: &m_PlatformList, Type: smithy.ShapeTypeList, Ext: &eCreateRuntimeVersionResponse_Platforms})
+var sCreateRuntimeVersionResponse_Compatibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Compatibility", ID: &iCompatibility, Members: &mCompatibility, Type: smithy.ShapeTypeStructure, Ext: &eCreateRuntimeVersionResponse_Compatibility})
+var sCreateRuntimeVersionResponse_Created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Created", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeVersionResponse_Created})
+var sCreateRuntimeVersionResponse_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eCreateRuntimeVersionResponse_LastModified})
+var sDeleteNetworkConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNetworkConnectorRequest, Members: &mDeleteNetworkConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNetworkConnectorRequest})
+var sDeleteNetworkConnectorRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_NetworkConnectorIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eDeleteNetworkConnectorRequest_Identifier})
+var sDeleteNetworkConnectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNetworkConnectorResponse, Members: &mDeleteNetworkConnectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNetworkConnectorResponse})
+var sDeleteNetworkConnectorResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NetworkConnectorArn, Type: smithy.ShapeTypeString, Ext: &eDeleteNetworkConnectorResponse_Arn})
+var sDeleteNetworkConnectorResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NetworkConnectorName, Type: smithy.ShapeTypeString, Ext: &eDeleteNetworkConnectorResponse_Name})
+var sDeleteNetworkConnectorResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_NetworkConnectorId, Type: smithy.ShapeTypeString, Ext: &eDeleteNetworkConnectorResponse_Id})
+var sDeleteNetworkConnectorResponse_VersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionArn", ID: &i_NetworkConnectorArn, Type: smithy.ShapeTypeString, Ext: &eDeleteNetworkConnectorResponse_VersionArn})
+var sDeleteNetworkConnectorResponse_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_NetworkConnectorVersion, Type: smithy.ShapeTypeLong, Ext: &eDeleteNetworkConnectorResponse_Version})
+var sDeleteNetworkConnectorResponse_Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Configuration", ID: &iNetworkConnectorConfiguration, Members: &mNetworkConnectorConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eDeleteNetworkConnectorResponse_Configuration})
+var sDeleteNetworkConnectorResponse_OperatorRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperatorRole", ID: &i_NetworkConnectorRoleArn, Type: smithy.ShapeTypeString, Ext: &eDeleteNetworkConnectorResponse_OperatorRole})
+var sDeleteNetworkConnectorResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iNetworkConnectorState, Members: &mNetworkConnectorState, Type: smithy.ShapeTypeEnum, Ext: &eDeleteNetworkConnectorResponse_State})
+var sDeleteRuntimeAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuntimeAliasRequest, Members: &mDeleteRuntimeAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRuntimeAliasRequest})
+var sDeleteRuntimeAliasRequest_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeName", ID: &i_RuntimeIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eDeleteRuntimeAliasRequest_RuntimeName})
+var sDeleteRuntimeAliasRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeAliasName, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eDeleteRuntimeAliasRequest_Name})
+var sDeleteRuntimeAliasRequest_RecoveryWindowInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryWindowInDays", ID: &pInteger, Traits: &t32, Type: smithy.ShapeTypeInteger, Ext: &eDeleteRuntimeAliasRequest_RecoveryWindowInDays})
+var sDeleteRuntimeAliasResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuntimeAliasResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRuntimeAliasResponse})
+var sDeleteRuntimeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuntimeRequest, Members: &mDeleteRuntimeRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRuntimeRequest})
+var sDeleteRuntimeRequest_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeName", ID: &i_RuntimeIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eDeleteRuntimeRequest_RuntimeName})
+var sDeleteRuntimeRequest_RecoveryWindowInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryWindowInDays", ID: &pInteger, Traits: &t32, Type: smithy.ShapeTypeInteger, Ext: &eDeleteRuntimeRequest_RecoveryWindowInDays})
+var sDeleteRuntimeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuntimeResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRuntimeResponse})
+var sDeleteRuntimeVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuntimeVersionRequest, Members: &mDeleteRuntimeVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRuntimeVersionRequest})
+var sDeleteRuntimeVersionRequest_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeName", ID: &i_RuntimeIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eDeleteRuntimeVersionRequest_RuntimeName})
+var sDeleteRuntimeVersionRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeVersionName, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eDeleteRuntimeVersionRequest_Name})
+var sDeleteRuntimeVersionRequest_RecoveryWindowInDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryWindowInDays", ID: &pInteger, Traits: &t32, Type: smithy.ShapeTypeInteger, Ext: &eDeleteRuntimeVersionRequest_RecoveryWindowInDays})
+var sDeleteRuntimeVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteRuntimeVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteRuntimeVersionResponse})
+var sGetNetworkConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNetworkConnectorRequest, Members: &mGetNetworkConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetNetworkConnectorRequest})
+var sGetNetworkConnectorRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_NetworkConnectorIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eGetNetworkConnectorRequest_Identifier})
+var sGetNetworkConnectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNetworkConnectorResponse, Members: &mGetNetworkConnectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetNetworkConnectorResponse})
+var sGetNetworkConnectorResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NetworkConnectorArn, Type: smithy.ShapeTypeString, Ext: &eGetNetworkConnectorResponse_Arn})
+var sGetNetworkConnectorResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NetworkConnectorName, Type: smithy.ShapeTypeString, Ext: &eGetNetworkConnectorResponse_Name})
+var sGetNetworkConnectorResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_NetworkConnectorId, Type: smithy.ShapeTypeString, Ext: &eGetNetworkConnectorResponse_Id})
+var sGetNetworkConnectorResponse_VersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionArn", ID: &i_NetworkConnectorArn, Type: smithy.ShapeTypeString, Ext: &eGetNetworkConnectorResponse_VersionArn})
+var sGetNetworkConnectorResponse_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_NetworkConnectorVersion, Type: smithy.ShapeTypeLong, Ext: &eGetNetworkConnectorResponse_Version})
+var sGetNetworkConnectorResponse_LatestVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestVersionArn", ID: &i_NetworkConnectorArn, Type: smithy.ShapeTypeString, Ext: &eGetNetworkConnectorResponse_LatestVersionArn})
+var sGetNetworkConnectorResponse_LatestVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LatestVersion", ID: &i_NetworkConnectorVersion, Type: smithy.ShapeTypeLong, Ext: &eGetNetworkConnectorResponse_LatestVersion})
+var sGetNetworkConnectorResponse_Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Configuration", ID: &iNetworkConnectorConfiguration, Members: &mNetworkConnectorConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eGetNetworkConnectorResponse_Configuration})
+var sGetNetworkConnectorResponse_OperatorRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperatorRole", ID: &i_NetworkConnectorRoleArn, Type: smithy.ShapeTypeString, Ext: &eGetNetworkConnectorResponse_OperatorRole})
+var sGetNetworkConnectorResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iNetworkConnectorState, Members: &mNetworkConnectorState, Type: smithy.ShapeTypeEnum, Ext: &eGetNetworkConnectorResponse_State})
+var sGetNetworkConnectorResponse_StateReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReason", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eGetNetworkConnectorResponse_StateReason})
+var sGetNetworkConnectorResponse_StateReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StateReasonCode", ID: &iNetworkConnectorStateReasonCode, Members: &mNetworkConnectorStateReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eGetNetworkConnectorResponse_StateReasonCode})
+var sGetNetworkConnectorResponse_LastUpdateStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdateStatus", ID: &iNetworkConnectorLastUpdateStatus, Members: &mNetworkConnectorLastUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetNetworkConnectorResponse_LastUpdateStatus})
+var sGetNetworkConnectorResponse_LastUpdateStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdateStatusReason", ID: &i_NetworkConnectorLastUpdateStatusReason, Type: smithy.ShapeTypeString, Ext: &eGetNetworkConnectorResponse_LastUpdateStatusReason})
+var sGetNetworkConnectorResponse_LastUpdateStatusReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdateStatusReasonCode", ID: &iNetworkConnectorLastUpdateStatusReasonCode, Members: &mNetworkConnectorLastUpdateStatusReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eGetNetworkConnectorResponse_LastUpdateStatusReasonCode})
+var sGetNetworkConnectorResponse_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_CoreTimestamp, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eGetNetworkConnectorResponse_LastModified})
+var sGetRuntimeAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuntimeAliasRequest, Members: &mGetRuntimeAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRuntimeAliasRequest})
+var sGetRuntimeAliasRequest_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeName", ID: &i_RuntimeIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeAliasRequest_RuntimeName})
+var sGetRuntimeAliasRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeAliasName, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeAliasRequest_Name})
+var sGetRuntimeAliasResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuntimeAliasResponse, Members: &mGetRuntimeAliasResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRuntimeAliasResponse})
+var sGetRuntimeAliasResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeAliasName, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeAliasResponse_Name})
+var sGetRuntimeAliasResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeAliasResponse_Arn})
+var sGetRuntimeAliasResponse_RuntimeVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeVersion", ID: &i_RuntimeVersionName, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeAliasResponse_RuntimeVersion})
+var sGetRuntimeAliasResponse_RuntimeVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeVersionArn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeAliasResponse_RuntimeVersionArn})
+var sGetRuntimeAliasResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iRuntimeAliasState, Members: &mRuntimeAliasState, Type: smithy.ShapeTypeEnum, Ext: &eGetRuntimeAliasResponse_State})
+var sGetRuntimeAliasResponse_PendingDeletionAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingDeletionAt", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeAliasResponse_PendingDeletionAt})
+var sGetRuntimeAliasResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_RuntimeAliasDescription, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeAliasResponse_Description})
+var sGetRuntimeAliasResponse_Compatibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Compatibility", ID: &iCompatibility, Members: &mCompatibility, Type: smithy.ShapeTypeStructure, Ext: &eGetRuntimeAliasResponse_Compatibility})
+var sGetRuntimeAliasResponse_ReleaseLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseLifecycle", ID: &iRuntimeReleaseLifecycle, Members: &mRuntimeReleaseLifecycle, Type: smithy.ShapeTypeStructure, Ext: &eGetRuntimeAliasResponse_ReleaseLifecycle})
+var sGetRuntimeAliasResponse_Created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Created", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeAliasResponse_Created})
+var sGetRuntimeAliasResponse_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeAliasResponse_LastModified})
+var sGetRuntimeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuntimeRequest, Members: &mGetRuntimeRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRuntimeRequest})
+var sGetRuntimeRequest_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeName", ID: &i_RuntimeIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeRequest_RuntimeName})
+var sGetRuntimeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuntimeResponse, Members: &mGetRuntimeResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRuntimeResponse})
+var sGetRuntimeResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeResponse_Arn})
+var sGetRuntimeResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeName, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeResponse_Name})
+var sGetRuntimeResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_RuntimeDescription, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeResponse_Description})
+var sGetRuntimeResponse_LicenseInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseInfo", ID: &i_RuntimeLicenseInfo, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeResponse_LicenseInfo})
+var sGetRuntimeResponse_ReleaseLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseLifecycle", ID: &iRuntimeReleaseLifecycle, Members: &mRuntimeReleaseLifecycle, Type: smithy.ShapeTypeStructure, Ext: &eGetRuntimeResponse_ReleaseLifecycle})
+var sGetRuntimeResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iRuntimeState, Members: &mRuntimeState, Type: smithy.ShapeTypeEnum, Ext: &eGetRuntimeResponse_State})
+var sGetRuntimeResponse_PendingDeletionAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingDeletionAt", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeResponse_PendingDeletionAt})
+var sGetRuntimeResponse_Created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Created", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeResponse_Created})
+var sGetRuntimeResponse_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeResponse_LastModified})
+var sGetRuntimeResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeResponse_Id})
+var sGetRuntimeVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuntimeVersionRequest, Members: &mGetRuntimeVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetRuntimeVersionRequest})
+var sGetRuntimeVersionRequest_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeName", ID: &i_RuntimeIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeVersionRequest_RuntimeName})
+var sGetRuntimeVersionRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeVersionName, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeVersionRequest_Name})
+var sGetRuntimeVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetRuntimeVersionResponse, Members: &mGetRuntimeVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetRuntimeVersionResponse})
+var sGetRuntimeVersionResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeVersionName, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeVersionResponse_Name})
+var sGetRuntimeVersionResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeVersionResponse_Arn})
+var sGetRuntimeVersionResponse_ResolvedUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResolvedUri", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeVersionResponse_ResolvedUri})
+var sGetRuntimeVersionResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iRuntimeVersionState, Members: &mRuntimeVersionState, Type: smithy.ShapeTypeEnum, Ext: &eGetRuntimeVersionResponse_State})
+var sGetRuntimeVersionResponse_PendingDeletionAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PendingDeletionAt", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeVersionResponse_PendingDeletionAt})
+var sGetRuntimeVersionResponse_ReleaseNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseNotes", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeVersionResponse_ReleaseNotes})
+var sGetRuntimeVersionResponse_Platforms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platforms", ID: &i_PlatformList, Members: &m_PlatformList, Type: smithy.ShapeTypeList, Ext: &eGetRuntimeVersionResponse_Platforms})
+var sGetRuntimeVersionResponse_Compatibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Compatibility", ID: &iCompatibility, Members: &mCompatibility, Type: smithy.ShapeTypeStructure, Ext: &eGetRuntimeVersionResponse_Compatibility})
+var sGetRuntimeVersionResponse_Created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Created", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeVersionResponse_Created})
+var sGetRuntimeVersionResponse_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eGetRuntimeVersionResponse_LastModified})
+var sListNetworkConnectorsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNetworkConnectorsRequest, Members: &mListNetworkConnectorsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListNetworkConnectorsRequest})
+var sListNetworkConnectorsRequest_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iNetworkConnectorState, Members: &mNetworkConnectorState, Traits: &t33, Type: smithy.ShapeTypeEnum, Ext: &eListNetworkConnectorsRequest_State})
+var sListNetworkConnectorsRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_AwsGirApiString, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eListNetworkConnectorsRequest_Marker})
+var sListNetworkConnectorsRequest_MaxItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxItems", ID: &i_MaxHundredListItems, Traits: &t35, Type: smithy.ShapeTypeInteger, Ext: &eListNetworkConnectorsRequest_MaxItems})
+var sListNetworkConnectorsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNetworkConnectorsResponse, Members: &mListNetworkConnectorsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListNetworkConnectorsResponse})
+var sListNetworkConnectorsResponse_NetworkConnectors = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConnectors", ID: &i_NetworkConnectorsList, Members: &m_NetworkConnectorsList, Type: smithy.ShapeTypeList, Ext: &eListNetworkConnectorsResponse_NetworkConnectors})
+var sListNetworkConnectorsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eListNetworkConnectorsResponse_NextMarker})
+var sListNetworkConnectorVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNetworkConnectorVersionsRequest, Members: &mListNetworkConnectorVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListNetworkConnectorVersionsRequest})
+var sListNetworkConnectorVersionsRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_NetworkConnectorIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eListNetworkConnectorVersionsRequest_Identifier})
+var sListNetworkConnectorVersionsRequest_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iNetworkConnectorState, Members: &mNetworkConnectorState, Traits: &t33, Type: smithy.ShapeTypeEnum, Ext: &eListNetworkConnectorVersionsRequest_State})
+var sListNetworkConnectorVersionsRequest_Marker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Marker", ID: &i_AwsGirApiString, Traits: &t34, Type: smithy.ShapeTypeString, Ext: &eListNetworkConnectorVersionsRequest_Marker})
+var sListNetworkConnectorVersionsRequest_MaxItems = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxItems", ID: &i_MaxHundredListItems, Traits: &t35, Type: smithy.ShapeTypeInteger, Ext: &eListNetworkConnectorVersionsRequest_MaxItems})
+var sListNetworkConnectorVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNetworkConnectorVersionsResponse, Members: &mListNetworkConnectorVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListNetworkConnectorVersionsResponse})
+var sListNetworkConnectorVersionsResponse_NetworkConnectorVersions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConnectorVersions", ID: &i_NetworkConnectorVersionsList, Members: &m_NetworkConnectorVersionsList, Type: smithy.ShapeTypeList, Ext: &eListNetworkConnectorVersionsResponse_NetworkConnectorVersions})
+var sListNetworkConnectorVersionsResponse_NextMarker = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextMarker", ID: &i_AwsGirApiString, Type: smithy.ShapeTypeString, Ext: &eListNetworkConnectorVersionsResponse_NextMarker})
+var sListRuntimeAliasesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuntimeAliasesRequest, Members: &mListRuntimeAliasesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRuntimeAliasesRequest})
+var sListRuntimeAliasesRequest_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeName", ID: &i_RuntimeIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eListRuntimeAliasesRequest_RuntimeName})
+var sListRuntimeAliasesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListRuntimeAliasesRequest_NextToken})
+var sListRuntimeAliasesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Traits: &t37, Type: smithy.ShapeTypeInteger, Ext: &eListRuntimeAliasesRequest_MaxResults})
+var sListRuntimeAliasesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuntimeAliasesResponse, Members: &mListRuntimeAliasesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRuntimeAliasesResponse})
+var sListRuntimeAliasesResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_RuntimeAliasList, Members: &m_RuntimeAliasList, Type: smithy.ShapeTypeList, Ext: &eListRuntimeAliasesResponse_Items})
+var sListRuntimeAliasesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRuntimeAliasesResponse_NextToken})
+var sListRuntimesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuntimesRequest, Members: &mListRuntimesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRuntimesRequest})
+var sListRuntimesRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListRuntimesRequest_NextToken})
+var sListRuntimesRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Traits: &t37, Type: smithy.ShapeTypeInteger, Ext: &eListRuntimesRequest_MaxResults})
+var sListRuntimesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuntimesResponse, Members: &mListRuntimesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRuntimesResponse})
+var sListRuntimesResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRuntimesResponse_NextToken})
+var sListRuntimesResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_RuntimeList, Members: &m_RuntimeList, Type: smithy.ShapeTypeList, Ext: &eListRuntimesResponse_Items})
+var sListRuntimeVersionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuntimeVersionsRequest, Members: &mListRuntimeVersionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListRuntimeVersionsRequest})
+var sListRuntimeVersionsRequest_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeName", ID: &i_RuntimeIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eListRuntimeVersionsRequest_RuntimeName})
+var sListRuntimeVersionsRequest_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &eListRuntimeVersionsRequest_NextToken})
+var sListRuntimeVersionsRequest_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Traits: &t37, Type: smithy.ShapeTypeInteger, Ext: &eListRuntimeVersionsRequest_MaxResults})
+var sListRuntimeVersionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListRuntimeVersionsResponse, Members: &mListRuntimeVersionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListRuntimeVersionsResponse})
+var sListRuntimeVersionsResponse_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_RuntimeVersionList, Members: &m_RuntimeVersionList, Type: smithy.ShapeTypeList, Ext: &eListRuntimeVersionsResponse_Items})
+var sListRuntimeVersionsResponse_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListRuntimeVersionsResponse_NextToken})
+var sRestoreRuntimeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreRuntimeRequest, Members: &mRestoreRuntimeRequest, Type: smithy.ShapeTypeStructure, Ext: &eRestoreRuntimeRequest})
+var sRestoreRuntimeRequest_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeName", ID: &i_RuntimeIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eRestoreRuntimeRequest_RuntimeName})
+var sRestoreRuntimeRequest_RuntimeVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeVersion", ID: &i_RuntimeVersionName, Traits: &t38, Type: smithy.ShapeTypeString, Ext: &eRestoreRuntimeRequest_RuntimeVersion})
+var sRestoreRuntimeRequest_RuntimeAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeAlias", ID: &i_RuntimeAliasName, Traits: &t39, Type: smithy.ShapeTypeString, Ext: &eRestoreRuntimeRequest_RuntimeAlias})
+var sRestoreRuntimeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRestoreRuntimeResponse, Members: &mRestoreRuntimeResponse, Type: smithy.ShapeTypeStructure, Ext: &eRestoreRuntimeResponse})
+var sRestoreRuntimeResponse_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeName", ID: &i_RuntimeIdentifier, Type: smithy.ShapeTypeString, Ext: &eRestoreRuntimeResponse_RuntimeName})
+var sRestoreRuntimeResponse_RuntimeVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeVersion", ID: &i_RuntimeVersionName, Type: smithy.ShapeTypeString, Ext: &eRestoreRuntimeResponse_RuntimeVersion})
+var sRestoreRuntimeResponse_RuntimeAlias = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeAlias", ID: &i_RuntimeAliasName, Type: smithy.ShapeTypeString, Ext: &eRestoreRuntimeResponse_RuntimeAlias})
+var sRestoreRuntimeResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eRestoreRuntimeResponse_Arn})
+var sRestoreRuntimeResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iRuntimeState, Members: &mRuntimeState, Type: smithy.ShapeTypeEnum, Ext: &eRestoreRuntimeResponse_State})
+var sRestoreRuntimeResponse_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eRestoreRuntimeResponse_LastModified})
+var sUpdateNetworkConnectorRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNetworkConnectorRequest, Members: &mUpdateNetworkConnectorRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNetworkConnectorRequest})
+var sUpdateNetworkConnectorRequest_Identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Identifier", ID: &i_NetworkConnectorIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eUpdateNetworkConnectorRequest_Identifier})
+var sUpdateNetworkConnectorRequest_Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Configuration", ID: &iNetworkConnectorConfiguration, Members: &mNetworkConnectorConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateNetworkConnectorRequest_Configuration})
+var sUpdateNetworkConnectorRequest_OperatorRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperatorRole", ID: &i_NetworkConnectorRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateNetworkConnectorRequest_OperatorRole})
+var sUpdateNetworkConnectorRequest_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientTokenString, Type: smithy.ShapeTypeString, Ext: &eUpdateNetworkConnectorRequest_ClientToken})
+var sUpdateNetworkConnectorResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateNetworkConnectorResponse, Members: &mUpdateNetworkConnectorResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateNetworkConnectorResponse})
+var sUpdateNetworkConnectorResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_NetworkConnectorArn, Type: smithy.ShapeTypeString, Ext: &eUpdateNetworkConnectorResponse_Arn})
+var sUpdateNetworkConnectorResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_NetworkConnectorName, Type: smithy.ShapeTypeString, Ext: &eUpdateNetworkConnectorResponse_Name})
+var sUpdateNetworkConnectorResponse_Id = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Id", ID: &i_NetworkConnectorId, Type: smithy.ShapeTypeString, Ext: &eUpdateNetworkConnectorResponse_Id})
+var sUpdateNetworkConnectorResponse_VersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VersionArn", ID: &i_NetworkConnectorArn, Type: smithy.ShapeTypeString, Ext: &eUpdateNetworkConnectorResponse_VersionArn})
+var sUpdateNetworkConnectorResponse_Version = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Version", ID: &i_NetworkConnectorVersion, Type: smithy.ShapeTypeLong, Ext: &eUpdateNetworkConnectorResponse_Version})
+var sUpdateNetworkConnectorResponse_OperatorRole = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OperatorRole", ID: &i_NetworkConnectorRoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateNetworkConnectorResponse_OperatorRole})
+var sUpdateNetworkConnectorResponse_Configuration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Configuration", ID: &iNetworkConnectorConfiguration, Members: &mNetworkConnectorConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateNetworkConnectorResponse_Configuration})
+var sUpdateNetworkConnectorResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iNetworkConnectorState, Members: &mNetworkConnectorState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateNetworkConnectorResponse_State})
+var sUpdateNetworkConnectorResponse_LastUpdateStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdateStatus", ID: &iNetworkConnectorLastUpdateStatus, Members: &mNetworkConnectorLastUpdateStatus, Type: smithy.ShapeTypeEnum, Ext: &eUpdateNetworkConnectorResponse_LastUpdateStatus})
+var sUpdateNetworkConnectorResponse_LastUpdateStatusReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastUpdateStatusReason", ID: &i_NetworkConnectorLastUpdateStatusReason, Type: smithy.ShapeTypeString, Ext: &eUpdateNetworkConnectorResponse_LastUpdateStatusReason})
+var sUpdateNetworkConnectorResponse_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_CoreTimestamp, Traits: &t24, Type: smithy.ShapeTypeTimestamp, Ext: &eUpdateNetworkConnectorResponse_LastModified})
+var sUpdateRuntimeAliasRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuntimeAliasRequest, Members: &mUpdateRuntimeAliasRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuntimeAliasRequest})
+var sUpdateRuntimeAliasRequest_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeName", ID: &i_RuntimeIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeAliasRequest_RuntimeName})
+var sUpdateRuntimeAliasRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeAliasName, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeAliasRequest_Name})
+var sUpdateRuntimeAliasRequest_RuntimeVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeVersion", ID: &i_RuntimeVersionName, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeAliasRequest_RuntimeVersion})
+var sUpdateRuntimeAliasRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_RuntimeAliasDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeAliasRequest_Description})
+var sUpdateRuntimeAliasRequest_ReleaseLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseLifecycle", ID: &iRuntimeReleaseLifecycle, Members: &mRuntimeReleaseLifecycle, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuntimeAliasRequest_ReleaseLifecycle})
+var sUpdateRuntimeAliasResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuntimeAliasResponse, Members: &mUpdateRuntimeAliasResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuntimeAliasResponse})
+var sUpdateRuntimeAliasResponse_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeName", ID: &i_RuntimeIdentifier, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeAliasResponse_RuntimeName})
+var sUpdateRuntimeAliasResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeAliasName, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeAliasResponse_Name})
+var sUpdateRuntimeAliasResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeAliasResponse_Arn})
+var sUpdateRuntimeAliasResponse_RuntimeVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeVersion", ID: &i_RuntimeVersionName, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeAliasResponse_RuntimeVersion})
+var sUpdateRuntimeAliasResponse_RuntimeVersionArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeVersionArn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeAliasResponse_RuntimeVersionArn})
+var sUpdateRuntimeAliasResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iRuntimeAliasState, Members: &mRuntimeAliasState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRuntimeAliasResponse_State})
+var sUpdateRuntimeAliasResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_RuntimeAliasDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeAliasResponse_Description})
+var sUpdateRuntimeAliasResponse_Compatibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Compatibility", ID: &iCompatibility, Members: &mCompatibility, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuntimeAliasResponse_Compatibility})
+var sUpdateRuntimeAliasResponse_ReleaseLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseLifecycle", ID: &iRuntimeReleaseLifecycle, Members: &mRuntimeReleaseLifecycle, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuntimeAliasResponse_ReleaseLifecycle})
+var sUpdateRuntimeAliasResponse_Created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Created", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeAliasResponse_Created})
+var sUpdateRuntimeAliasResponse_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeAliasResponse_LastModified})
+var sUpdateRuntimeRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuntimeRequest, Members: &mUpdateRuntimeRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuntimeRequest})
+var sUpdateRuntimeRequest_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeName", ID: &i_RuntimeIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeRequest_RuntimeName})
+var sUpdateRuntimeRequest_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_RuntimeDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeRequest_Description})
+var sUpdateRuntimeRequest_LicenseInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseInfo", ID: &i_RuntimeLicenseInfo, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeRequest_LicenseInfo})
+var sUpdateRuntimeRequest_ReleaseLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseLifecycle", ID: &iRuntimeReleaseLifecycle, Members: &mRuntimeReleaseLifecycle, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuntimeRequest_ReleaseLifecycle})
+var sUpdateRuntimeResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuntimeResponse, Members: &mUpdateRuntimeResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuntimeResponse})
+var sUpdateRuntimeResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeResponse_Arn})
+var sUpdateRuntimeResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeName, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeResponse_Name})
+var sUpdateRuntimeResponse_Description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Description", ID: &i_RuntimeDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeResponse_Description})
+var sUpdateRuntimeResponse_LicenseInfo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LicenseInfo", ID: &i_RuntimeLicenseInfo, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeResponse_LicenseInfo})
+var sUpdateRuntimeResponse_ReleaseLifecycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseLifecycle", ID: &iRuntimeReleaseLifecycle, Members: &mRuntimeReleaseLifecycle, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuntimeResponse_ReleaseLifecycle})
+var sUpdateRuntimeResponse_Created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Created", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeResponse_Created})
+var sUpdateRuntimeResponse_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeResponse_LastModified})
+var sUpdateRuntimeVersionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuntimeVersionRequest, Members: &mUpdateRuntimeVersionRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuntimeVersionRequest})
+var sUpdateRuntimeVersionRequest_RuntimeName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RuntimeName", ID: &i_RuntimeIdentifier, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeVersionRequest_RuntimeName})
+var sUpdateRuntimeVersionRequest_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeVersionName, Traits: &t31, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeVersionRequest_Name})
+var sUpdateRuntimeVersionRequest_ReleaseNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseNotes", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeVersionRequest_ReleaseNotes})
+var sUpdateRuntimeVersionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateRuntimeVersionResponse, Members: &mUpdateRuntimeVersionResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuntimeVersionResponse})
+var sUpdateRuntimeVersionResponse_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_RuntimeVersionName, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeVersionResponse_Name})
+var sUpdateRuntimeVersionResponse_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_RuntimeArn, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeVersionResponse_Arn})
+var sUpdateRuntimeVersionResponse_ResolvedUri = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResolvedUri", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeVersionResponse_ResolvedUri})
+var sUpdateRuntimeVersionResponse_State = smithy.NewStaticSchema(smithy.StaticSchema{Member: "State", ID: &iRuntimeVersionState, Members: &mRuntimeVersionState, Type: smithy.ShapeTypeEnum, Ext: &eUpdateRuntimeVersionResponse_State})
+var sUpdateRuntimeVersionResponse_ReleaseNotes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ReleaseNotes", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeVersionResponse_ReleaseNotes})
+var sUpdateRuntimeVersionResponse_Platforms = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platforms", ID: &i_PlatformList, Members: &m_PlatformList, Type: smithy.ShapeTypeList, Ext: &eUpdateRuntimeVersionResponse_Platforms})
+var sUpdateRuntimeVersionResponse_Compatibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Compatibility", ID: &iCompatibility, Members: &mCompatibility, Type: smithy.ShapeTypeStructure, Ext: &eUpdateRuntimeVersionResponse_Compatibility})
+var sUpdateRuntimeVersionResponse_Created = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Created", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeVersionResponse_Created})
+var sUpdateRuntimeVersionResponse_LastModified = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastModified", ID: &i_RuntimeTimestamp, Type: smithy.ShapeTypeString, Ext: &eUpdateRuntimeVersionResponse_LastModified})
+
+var CreateNetworkConnector = &sCreateNetworkConnector
+
+var CreateRuntime = &sCreateRuntime
+
+var CreateRuntimeAlias = &sCreateRuntimeAlias
+
+var CreateRuntimeVersion = &sCreateRuntimeVersion
+
+var DeleteNetworkConnector = &sDeleteNetworkConnector
+
+var DeleteRuntime = &sDeleteRuntime
+
+var DeleteRuntimeAlias = &sDeleteRuntimeAlias
+
+var DeleteRuntimeVersion = &sDeleteRuntimeVersion
+
+var GetNetworkConnector = &sGetNetworkConnector
+
+var GetRuntime = &sGetRuntime
+
+var GetRuntimeAlias = &sGetRuntimeAlias
+
+var GetRuntimeVersion = &sGetRuntimeVersion
+
+var ListNetworkConnectors = &sListNetworkConnectors
+
+var ListNetworkConnectorVersions = &sListNetworkConnectorVersions
+
+var ListRuntimeAliases = &sListRuntimeAliases
+
+var ListRuntimes = &sListRuntimes
+
+var ListRuntimeVersions = &sListRuntimeVersions
+
+var RestoreRuntime = &sRestoreRuntime
+
+var UpdateNetworkConnector = &sUpdateNetworkConnector
+
+var UpdateRuntime = &sUpdateRuntime
+
+var UpdateRuntimeAlias = &sUpdateRuntimeAlias
+
+var UpdateRuntimeVersion = &sUpdateRuntimeVersion
+
+var _LambdaCoreApiService = &s_LambdaCoreApiService
+
+var _AssociatedComputeResourceTypesList = &s_AssociatedComputeResourceTypesList
+var _AssociatedComputeResourceTypesList_member = &s_AssociatedComputeResourceTypesList_member
+
+var _AwsGirApiString = &s_AwsGirApiString
+
+var _ClientTokenString = &s_ClientTokenString
+
+var Compatibility = &sCompatibility
+var Compatibility_IntegrationModels = &sCompatibility_IntegrationModels
+var Compatibility_Architectures = &sCompatibility_Architectures
+var Compatibility_ManagedInstances = &sCompatibility_ManagedInstances
+
+var CompatibilityPolicy = &sCompatibilityPolicy
+var CompatibilityPolicy_SUPPORTED = &sCompatibilityPolicy_SUPPORTED
+var CompatibilityPolicy_NOT_SUPPORTED = &sCompatibilityPolicy_NOT_SUPPORTED
+
+var ComputeResourceType = &sComputeResourceType
+var ComputeResourceType_MicroVm = &sComputeResourceType_MicroVm
+var ComputeResourceType_WebFunction = &sComputeResourceType_WebFunction
+
+var _CoreTimestamp = &s_CoreTimestamp
+
+var ElasticIpConfiguration = &sElasticIpConfiguration
+var ElasticIpConfiguration_Type = &sElasticIpConfiguration_Type
+
+var ElasticIpType = &sElasticIpType
+var ElasticIpType_None = &sElasticIpType_None
+var ElasticIpType_ServiceManaged = &sElasticIpType_ServiceManaged
+
+var IntegrationModel = &sIntegrationModel
+var IntegrationModel_RUNTIME_API = &sIntegrationModel_RUNTIME_API
+
+var _IntegrationModelList = &s_IntegrationModelList
+var _IntegrationModelList_member = &s_IntegrationModelList_member
+
+var InvalidParameterValueException = &sInvalidParameterValueException
+var InvalidParameterValueException_Type = &sInvalidParameterValueException_Type
+var InvalidParameterValueException_message = &sInvalidParameterValueException_message
+
+var _MaxHundredListItems = &s_MaxHundredListItems
+
+var _NetworkConnectorArn = &s_NetworkConnectorArn
+
+var NetworkConnectorConfiguration = &sNetworkConnectorConfiguration
+var NetworkConnectorConfiguration_VpcEgressConfiguration = &sNetworkConnectorConfiguration_VpcEgressConfiguration
+
+var _NetworkConnectorId = &s_NetworkConnectorId
+
+var _NetworkConnectorIdentifier = &s_NetworkConnectorIdentifier
+
+var NetworkConnectorLastUpdateStatus = &sNetworkConnectorLastUpdateStatus
+var NetworkConnectorLastUpdateStatus_Successful = &sNetworkConnectorLastUpdateStatus_Successful
+var NetworkConnectorLastUpdateStatus_Failed = &sNetworkConnectorLastUpdateStatus_Failed
+var NetworkConnectorLastUpdateStatus_InProgress = &sNetworkConnectorLastUpdateStatus_InProgress
+
+var _NetworkConnectorLastUpdateStatusReason = &s_NetworkConnectorLastUpdateStatusReason
+
+var NetworkConnectorLastUpdateStatusReasonCode = &sNetworkConnectorLastUpdateStatusReasonCode
+var NetworkConnectorLastUpdateStatusReasonCode_DisallowedByVpcEncryptionControl = &sNetworkConnectorLastUpdateStatusReasonCode_DisallowedByVpcEncryptionControl
+var NetworkConnectorLastUpdateStatusReasonCode_Ec2RequestLimitExceeded = &sNetworkConnectorLastUpdateStatusReasonCode_Ec2RequestLimitExceeded
+var NetworkConnectorLastUpdateStatusReasonCode_InsufficientRolePermissions = &sNetworkConnectorLastUpdateStatusReasonCode_InsufficientRolePermissions
+var NetworkConnectorLastUpdateStatusReasonCode_InternalError = &sNetworkConnectorLastUpdateStatusReasonCode_InternalError
+var NetworkConnectorLastUpdateStatusReasonCode_InternetGatewayNotAttached = &sNetworkConnectorLastUpdateStatusReasonCode_InternetGatewayNotAttached
+var NetworkConnectorLastUpdateStatusReasonCode_InvalidSecurityGroup = &sNetworkConnectorLastUpdateStatusReasonCode_InvalidSecurityGroup
+var NetworkConnectorLastUpdateStatusReasonCode_InvalidSubnet = &sNetworkConnectorLastUpdateStatusReasonCode_InvalidSubnet
+var NetworkConnectorLastUpdateStatusReasonCode_SecurityGroupsPerInterfaceLimitExceeded = &sNetworkConnectorLastUpdateStatusReasonCode_SecurityGroupsPerInterfaceLimitExceeded
+var NetworkConnectorLastUpdateStatusReasonCode_SubnetOutOfIPAddresses = &sNetworkConnectorLastUpdateStatusReasonCode_SubnetOutOfIPAddresses
+
+var NetworkConnectorLimitExceededException = &sNetworkConnectorLimitExceededException
+var NetworkConnectorLimitExceededException_Type = &sNetworkConnectorLimitExceededException_Type
+var NetworkConnectorLimitExceededException_message = &sNetworkConnectorLimitExceededException_message
+
+var _NetworkConnectorName = &s_NetworkConnectorName
+
+var _NetworkConnectorRoleArn = &s_NetworkConnectorRoleArn
+
+var _NetworkConnectorSecurityGroupId = &s_NetworkConnectorSecurityGroupId
+
+var _NetworkConnectorSecurityGroupIds = &s_NetworkConnectorSecurityGroupIds
+var _NetworkConnectorSecurityGroupIds_member = &s_NetworkConnectorSecurityGroupIds_member
+
+var _NetworkConnectorsList = &s_NetworkConnectorsList
+var _NetworkConnectorsList_member = &s_NetworkConnectorsList_member
+
+var NetworkConnectorState = &sNetworkConnectorState
+var NetworkConnectorState_PENDING = &sNetworkConnectorState_PENDING
+var NetworkConnectorState_ACTIVE = &sNetworkConnectorState_ACTIVE
+var NetworkConnectorState_INACTIVE = &sNetworkConnectorState_INACTIVE
+var NetworkConnectorState_FAILED = &sNetworkConnectorState_FAILED
+var NetworkConnectorState_DELETING = &sNetworkConnectorState_DELETING
+var NetworkConnectorState_DELETE_FAILED = &sNetworkConnectorState_DELETE_FAILED
+
+var NetworkConnectorStateReasonCode = &sNetworkConnectorStateReasonCode
+var NetworkConnectorStateReasonCode_DisallowedByVpcEncryptionControl = &sNetworkConnectorStateReasonCode_DisallowedByVpcEncryptionControl
+var NetworkConnectorStateReasonCode_Ec2RequestLimitExceeded = &sNetworkConnectorStateReasonCode_Ec2RequestLimitExceeded
+var NetworkConnectorStateReasonCode_InsufficientRolePermissions = &sNetworkConnectorStateReasonCode_InsufficientRolePermissions
+var NetworkConnectorStateReasonCode_InternalError = &sNetworkConnectorStateReasonCode_InternalError
+var NetworkConnectorStateReasonCode_InternetGatewayNotAttached = &sNetworkConnectorStateReasonCode_InternetGatewayNotAttached
+var NetworkConnectorStateReasonCode_InvalidSecurityGroup = &sNetworkConnectorStateReasonCode_InvalidSecurityGroup
+var NetworkConnectorStateReasonCode_InvalidSubnet = &sNetworkConnectorStateReasonCode_InvalidSubnet
+var NetworkConnectorStateReasonCode_SecurityGroupsPerInterfaceLimitExceeded = &sNetworkConnectorStateReasonCode_SecurityGroupsPerInterfaceLimitExceeded
+var NetworkConnectorStateReasonCode_SubnetOutOfIPAddresses = &sNetworkConnectorStateReasonCode_SubnetOutOfIPAddresses
+
+var _NetworkConnectorSubnetId = &s_NetworkConnectorSubnetId
+
+var _NetworkConnectorSubnetIds = &s_NetworkConnectorSubnetIds
+var _NetworkConnectorSubnetIds_member = &s_NetworkConnectorSubnetIds_member
+
+var NetworkConnectorSummary = &sNetworkConnectorSummary
+var NetworkConnectorSummary_Arn = &sNetworkConnectorSummary_Arn
+var NetworkConnectorSummary_Name = &sNetworkConnectorSummary_Name
+var NetworkConnectorSummary_Id = &sNetworkConnectorSummary_Id
+var NetworkConnectorSummary_Type = &sNetworkConnectorSummary_Type
+var NetworkConnectorSummary_State = &sNetworkConnectorSummary_State
+var NetworkConnectorSummary_LastModified = &sNetworkConnectorSummary_LastModified
+var NetworkConnectorSummary_LatestVersionArn = &sNetworkConnectorSummary_LatestVersionArn
+var NetworkConnectorSummary_LatestVersion = &sNetworkConnectorSummary_LatestVersion
+
+var _NetworkConnectorTagKey = &s_NetworkConnectorTagKey
+
+var _NetworkConnectorTags = &s_NetworkConnectorTags
+var _NetworkConnectorTags_key = &s_NetworkConnectorTags_key
+var _NetworkConnectorTags_value = &s_NetworkConnectorTags_value
+
+var _NetworkConnectorTagValue = &s_NetworkConnectorTagValue
+
+var NetworkConnectorType = &sNetworkConnectorType
+var NetworkConnectorType_VPC_EGRESS = &sNetworkConnectorType_VPC_EGRESS
+
+var _NetworkConnectorVersion = &s_NetworkConnectorVersion
+
+var _NetworkConnectorVersionsList = &s_NetworkConnectorVersionsList
+var _NetworkConnectorVersionsList_member = &s_NetworkConnectorVersionsList_member
+
+var NetworkConnectorVersionSummary = &sNetworkConnectorVersionSummary
+var NetworkConnectorVersionSummary_Arn = &sNetworkConnectorVersionSummary_Arn
+var NetworkConnectorVersionSummary_VersionArn = &sNetworkConnectorVersionSummary_VersionArn
+var NetworkConnectorVersionSummary_Name = &sNetworkConnectorVersionSummary_Name
+var NetworkConnectorVersionSummary_Id = &sNetworkConnectorVersionSummary_Id
+var NetworkConnectorVersionSummary_Version = &sNetworkConnectorVersionSummary_Version
+var NetworkConnectorVersionSummary_State = &sNetworkConnectorVersionSummary_State
+var NetworkConnectorVersionSummary_StateReason = &sNetworkConnectorVersionSummary_StateReason
+var NetworkConnectorVersionSummary_StateReasonCode = &sNetworkConnectorVersionSummary_StateReasonCode
+var NetworkConnectorVersionSummary_LastModified = &sNetworkConnectorVersionSummary_LastModified
+
+var NetworkConnectorVpcEgressConfiguration = &sNetworkConnectorVpcEgressConfiguration
+var NetworkConnectorVpcEgressConfiguration_SubnetIds = &sNetworkConnectorVpcEgressConfiguration_SubnetIds
+var NetworkConnectorVpcEgressConfiguration_SecurityGroupIds = &sNetworkConnectorVpcEgressConfiguration_SecurityGroupIds
+var NetworkConnectorVpcEgressConfiguration_NetworkProtocol = &sNetworkConnectorVpcEgressConfiguration_NetworkProtocol
+var NetworkConnectorVpcEgressConfiguration_AssociatedComputeResourceTypes = &sNetworkConnectorVpcEgressConfiguration_AssociatedComputeResourceTypes
+var NetworkConnectorVpcEgressConfiguration_ElasticIpConfiguration = &sNetworkConnectorVpcEgressConfiguration_ElasticIpConfiguration
+
+var NetworkProtocol = &sNetworkProtocol
+var NetworkProtocol_IPv4 = &sNetworkProtocol_IPv4
+var NetworkProtocol_DualStack = &sNetworkProtocol_DualStack
+
+var Platform = &sPlatform
+var Platform_Architecture = &sPlatform_Architecture
+var Platform_Os = &sPlatform_Os
+var Platform_Digest = &sPlatform_Digest
+
+var _PlatformList = &s_PlatformList
+var _PlatformList_member = &s_PlatformList_member
+
+var ResourceConflictException = &sResourceConflictException
+var ResourceConflictException_Type = &sResourceConflictException_Type
+var ResourceConflictException_message = &sResourceConflictException_message
+
+var ResourceNotFoundException = &sResourceNotFoundException
+var ResourceNotFoundException_Type = &sResourceNotFoundException_Type
+var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
+
+var _RuntimeAliasDescription = &s_RuntimeAliasDescription
+
+var RuntimeAliasInfo = &sRuntimeAliasInfo
+var RuntimeAliasInfo_Name = &sRuntimeAliasInfo_Name
+var RuntimeAliasInfo_Arn = &sRuntimeAliasInfo_Arn
+var RuntimeAliasInfo_RuntimeVersion = &sRuntimeAliasInfo_RuntimeVersion
+var RuntimeAliasInfo_RuntimeVersionArn = &sRuntimeAliasInfo_RuntimeVersionArn
+var RuntimeAliasInfo_State = &sRuntimeAliasInfo_State
+var RuntimeAliasInfo_PendingDeletionAt = &sRuntimeAliasInfo_PendingDeletionAt
+var RuntimeAliasInfo_Description = &sRuntimeAliasInfo_Description
+var RuntimeAliasInfo_Compatibility = &sRuntimeAliasInfo_Compatibility
+var RuntimeAliasInfo_ReleaseLifecycle = &sRuntimeAliasInfo_ReleaseLifecycle
+var RuntimeAliasInfo_Created = &sRuntimeAliasInfo_Created
+var RuntimeAliasInfo_LastModified = &sRuntimeAliasInfo_LastModified
+
+var _RuntimeAliasList = &s_RuntimeAliasList
+var _RuntimeAliasList_member = &s_RuntimeAliasList_member
+
+var _RuntimeAliasName = &s_RuntimeAliasName
+
+var RuntimeAliasState = &sRuntimeAliasState
+var RuntimeAliasState_CREATING = &sRuntimeAliasState_CREATING
+var RuntimeAliasState_ACTIVE = &sRuntimeAliasState_ACTIVE
+var RuntimeAliasState_UPDATING = &sRuntimeAliasState_UPDATING
+var RuntimeAliasState_DELETING = &sRuntimeAliasState_DELETING
+var RuntimeAliasState_PENDING_DELETION = &sRuntimeAliasState_PENDING_DELETION
+
+var RuntimeArchitecture = &sRuntimeArchitecture
+var RuntimeArchitecture_x86_64 = &sRuntimeArchitecture_x86_64
+var RuntimeArchitecture_arm64 = &sRuntimeArchitecture_arm64
+
+var _RuntimeArchitectureList = &s_RuntimeArchitectureList
+var _RuntimeArchitectureList_member = &s_RuntimeArchitectureList_member
+
+var _RuntimeArn = &s_RuntimeArn
+
+var _RuntimeDescription = &s_RuntimeDescription
+
+var _RuntimeIdentifier = &s_RuntimeIdentifier
+
+var RuntimeInfo = &sRuntimeInfo
+var RuntimeInfo_Arn = &sRuntimeInfo_Arn
+var RuntimeInfo_Name = &sRuntimeInfo_Name
+var RuntimeInfo_Description = &sRuntimeInfo_Description
+var RuntimeInfo_LicenseInfo = &sRuntimeInfo_LicenseInfo
+var RuntimeInfo_ReleaseLifecycle = &sRuntimeInfo_ReleaseLifecycle
+var RuntimeInfo_State = &sRuntimeInfo_State
+var RuntimeInfo_PendingDeletionAt = &sRuntimeInfo_PendingDeletionAt
+var RuntimeInfo_Created = &sRuntimeInfo_Created
+var RuntimeInfo_LastModified = &sRuntimeInfo_LastModified
+
+var _RuntimeLicenseInfo = &s_RuntimeLicenseInfo
+
+var _RuntimeLifecycleDate = &s_RuntimeLifecycleDate
+
+var _RuntimeList = &s_RuntimeList
+var _RuntimeList_member = &s_RuntimeList_member
+
+var _RuntimeName = &s_RuntimeName
+
+var RuntimeReleaseLifecycle = &sRuntimeReleaseLifecycle
+var RuntimeReleaseLifecycle_ReleaseState = &sRuntimeReleaseLifecycle_ReleaseState
+var RuntimeReleaseLifecycle_DeprecationDate = &sRuntimeReleaseLifecycle_DeprecationDate
+var RuntimeReleaseLifecycle_FunctionCreateBlockDate = &sRuntimeReleaseLifecycle_FunctionCreateBlockDate
+var RuntimeReleaseLifecycle_FunctionUpdateBlockDate = &sRuntimeReleaseLifecycle_FunctionUpdateBlockDate
+
+var RuntimeReleaseState = &sRuntimeReleaseState
+var RuntimeReleaseState_PREVIEW = &sRuntimeReleaseState_PREVIEW
+var RuntimeReleaseState_GA = &sRuntimeReleaseState_GA
+var RuntimeReleaseState_DEPRECATED = &sRuntimeReleaseState_DEPRECATED
+
+var RuntimeState = &sRuntimeState
+var RuntimeState_ACTIVE = &sRuntimeState_ACTIVE
+var RuntimeState_PENDING_DELETION = &sRuntimeState_PENDING_DELETION
+var RuntimeState_DELETING = &sRuntimeState_DELETING
+var RuntimeState_FAILED = &sRuntimeState_FAILED
+
+var _RuntimeTimestamp = &s_RuntimeTimestamp
+
+var RuntimeVersionInfo = &sRuntimeVersionInfo
+var RuntimeVersionInfo_Name = &sRuntimeVersionInfo_Name
+var RuntimeVersionInfo_Arn = &sRuntimeVersionInfo_Arn
+var RuntimeVersionInfo_ResolvedUri = &sRuntimeVersionInfo_ResolvedUri
+var RuntimeVersionInfo_State = &sRuntimeVersionInfo_State
+var RuntimeVersionInfo_PendingDeletionAt = &sRuntimeVersionInfo_PendingDeletionAt
+var RuntimeVersionInfo_ReleaseNotes = &sRuntimeVersionInfo_ReleaseNotes
+var RuntimeVersionInfo_Compatibility = &sRuntimeVersionInfo_Compatibility
+var RuntimeVersionInfo_Created = &sRuntimeVersionInfo_Created
+var RuntimeVersionInfo_LastModified = &sRuntimeVersionInfo_LastModified
+
+var _RuntimeVersionList = &s_RuntimeVersionList
+var _RuntimeVersionList_member = &s_RuntimeVersionList_member
+
+var _RuntimeVersionName = &s_RuntimeVersionName
+
+var RuntimeVersionState = &sRuntimeVersionState
+var RuntimeVersionState_CREATING = &sRuntimeVersionState_CREATING
+var RuntimeVersionState_ACTIVE = &sRuntimeVersionState_ACTIVE
+var RuntimeVersionState_FAILED = &sRuntimeVersionState_FAILED
+var RuntimeVersionState_DELETING = &sRuntimeVersionState_DELETING
+var RuntimeVersionState_PENDING_DELETION = &sRuntimeVersionState_PENDING_DELETION
+
+var ServiceException = &sServiceException
+var ServiceException_Type = &sServiceException_Type
+var ServiceException_Message = &sServiceException_Message
+
+var ServiceQuotaExceededException = &sServiceQuotaExceededException
+var ServiceQuotaExceededException_Type = &sServiceQuotaExceededException_Type
+var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
+
+var _TagMap = &s_TagMap
+var _TagMap_key = &s_TagMap_key
+var _TagMap_value = &s_TagMap_value
+
+var ThrottleReason = &sThrottleReason
+var ThrottleReason_ConcurrentInvocationLimitExceeded = &sThrottleReason_ConcurrentInvocationLimitExceeded
+var ThrottleReason_FunctionInvocationRateLimitExceeded = &sThrottleReason_FunctionInvocationRateLimitExceeded
+var ThrottleReason_ReservedFunctionConcurrentInvocationLimitExceeded = &sThrottleReason_ReservedFunctionConcurrentInvocationLimitExceeded
+var ThrottleReason_ReservedFunctionInvocationRateLimitExceeded = &sThrottleReason_ReservedFunctionInvocationRateLimitExceeded
+var ThrottleReason_CallerRateLimitExceeded = &sThrottleReason_CallerRateLimitExceeded
+var ThrottleReason_ConcurrentSnapshotCreateLimitExceeded = &sThrottleReason_ConcurrentSnapshotCreateLimitExceeded
+
+var TooManyRequestsException = &sTooManyRequestsException
+var TooManyRequestsException_retryAfterSeconds = &sTooManyRequestsException_retryAfterSeconds
+var TooManyRequestsException_Type = &sTooManyRequestsException_Type
+var TooManyRequestsException_message = &sTooManyRequestsException_message
+var TooManyRequestsException_Reason = &sTooManyRequestsException_Reason
+
+var CreateNetworkConnectorRequest = &sCreateNetworkConnectorRequest
+var CreateNetworkConnectorRequest_Name = &sCreateNetworkConnectorRequest_Name
+var CreateNetworkConnectorRequest_Configuration = &sCreateNetworkConnectorRequest_Configuration
+var CreateNetworkConnectorRequest_OperatorRole = &sCreateNetworkConnectorRequest_OperatorRole
+var CreateNetworkConnectorRequest_ClientToken = &sCreateNetworkConnectorRequest_ClientToken
+var CreateNetworkConnectorRequest_Tags = &sCreateNetworkConnectorRequest_Tags
+
+var CreateNetworkConnectorResponse = &sCreateNetworkConnectorResponse
+var CreateNetworkConnectorResponse_Arn = &sCreateNetworkConnectorResponse_Arn
+var CreateNetworkConnectorResponse_Name = &sCreateNetworkConnectorResponse_Name
+var CreateNetworkConnectorResponse_Id = &sCreateNetworkConnectorResponse_Id
+var CreateNetworkConnectorResponse_VersionArn = &sCreateNetworkConnectorResponse_VersionArn
+var CreateNetworkConnectorResponse_Version = &sCreateNetworkConnectorResponse_Version
+var CreateNetworkConnectorResponse_Configuration = &sCreateNetworkConnectorResponse_Configuration
+var CreateNetworkConnectorResponse_OperatorRole = &sCreateNetworkConnectorResponse_OperatorRole
+var CreateNetworkConnectorResponse_State = &sCreateNetworkConnectorResponse_State
+
+var CreateRuntimeAliasRequest = &sCreateRuntimeAliasRequest
+var CreateRuntimeAliasRequest_RuntimeName = &sCreateRuntimeAliasRequest_RuntimeName
+var CreateRuntimeAliasRequest_RuntimeVersion = &sCreateRuntimeAliasRequest_RuntimeVersion
+var CreateRuntimeAliasRequest_Name = &sCreateRuntimeAliasRequest_Name
+var CreateRuntimeAliasRequest_Description = &sCreateRuntimeAliasRequest_Description
+var CreateRuntimeAliasRequest_ReleaseLifecycle = &sCreateRuntimeAliasRequest_ReleaseLifecycle
+
+var CreateRuntimeAliasResponse = &sCreateRuntimeAliasResponse
+var CreateRuntimeAliasResponse_Name = &sCreateRuntimeAliasResponse_Name
+var CreateRuntimeAliasResponse_Arn = &sCreateRuntimeAliasResponse_Arn
+var CreateRuntimeAliasResponse_RuntimeVersion = &sCreateRuntimeAliasResponse_RuntimeVersion
+var CreateRuntimeAliasResponse_RuntimeVersionArn = &sCreateRuntimeAliasResponse_RuntimeVersionArn
+var CreateRuntimeAliasResponse_State = &sCreateRuntimeAliasResponse_State
+var CreateRuntimeAliasResponse_Description = &sCreateRuntimeAliasResponse_Description
+var CreateRuntimeAliasResponse_ReleaseLifecycle = &sCreateRuntimeAliasResponse_ReleaseLifecycle
+var CreateRuntimeAliasResponse_Created = &sCreateRuntimeAliasResponse_Created
+var CreateRuntimeAliasResponse_LastModified = &sCreateRuntimeAliasResponse_LastModified
+
+var CreateRuntimeRequest = &sCreateRuntimeRequest
+var CreateRuntimeRequest_Name = &sCreateRuntimeRequest_Name
+var CreateRuntimeRequest_Tags = &sCreateRuntimeRequest_Tags
+var CreateRuntimeRequest_Description = &sCreateRuntimeRequest_Description
+var CreateRuntimeRequest_LicenseInfo = &sCreateRuntimeRequest_LicenseInfo
+var CreateRuntimeRequest_ReleaseLifecycle = &sCreateRuntimeRequest_ReleaseLifecycle
+
+var CreateRuntimeResponse = &sCreateRuntimeResponse
+var CreateRuntimeResponse_Arn = &sCreateRuntimeResponse_Arn
+var CreateRuntimeResponse_Name = &sCreateRuntimeResponse_Name
+var CreateRuntimeResponse_Description = &sCreateRuntimeResponse_Description
+var CreateRuntimeResponse_LicenseInfo = &sCreateRuntimeResponse_LicenseInfo
+var CreateRuntimeResponse_ReleaseLifecycle = &sCreateRuntimeResponse_ReleaseLifecycle
+var CreateRuntimeResponse_Created = &sCreateRuntimeResponse_Created
+var CreateRuntimeResponse_LastModified = &sCreateRuntimeResponse_LastModified
+
+var CreateRuntimeVersionRequest = &sCreateRuntimeVersionRequest
+var CreateRuntimeVersionRequest_RuntimeName = &sCreateRuntimeVersionRequest_RuntimeName
+var CreateRuntimeVersionRequest_ImageUri = &sCreateRuntimeVersionRequest_ImageUri
+var CreateRuntimeVersionRequest_Name = &sCreateRuntimeVersionRequest_Name
+var CreateRuntimeVersionRequest_ReleaseNotes = &sCreateRuntimeVersionRequest_ReleaseNotes
+var CreateRuntimeVersionRequest_DryRun = &sCreateRuntimeVersionRequest_DryRun
+
+var CreateRuntimeVersionResponse = &sCreateRuntimeVersionResponse
+var CreateRuntimeVersionResponse_Name = &sCreateRuntimeVersionResponse_Name
+var CreateRuntimeVersionResponse_Arn = &sCreateRuntimeVersionResponse_Arn
+var CreateRuntimeVersionResponse_ResolvedUri = &sCreateRuntimeVersionResponse_ResolvedUri
+var CreateRuntimeVersionResponse_State = &sCreateRuntimeVersionResponse_State
+var CreateRuntimeVersionResponse_ReleaseNotes = &sCreateRuntimeVersionResponse_ReleaseNotes
+var CreateRuntimeVersionResponse_Platforms = &sCreateRuntimeVersionResponse_Platforms
+var CreateRuntimeVersionResponse_Compatibility = &sCreateRuntimeVersionResponse_Compatibility
+var CreateRuntimeVersionResponse_Created = &sCreateRuntimeVersionResponse_Created
+var CreateRuntimeVersionResponse_LastModified = &sCreateRuntimeVersionResponse_LastModified
+
+var DeleteNetworkConnectorRequest = &sDeleteNetworkConnectorRequest
+var DeleteNetworkConnectorRequest_Identifier = &sDeleteNetworkConnectorRequest_Identifier
+
+var DeleteNetworkConnectorResponse = &sDeleteNetworkConnectorResponse
+var DeleteNetworkConnectorResponse_Arn = &sDeleteNetworkConnectorResponse_Arn
+var DeleteNetworkConnectorResponse_Name = &sDeleteNetworkConnectorResponse_Name
+var DeleteNetworkConnectorResponse_Id = &sDeleteNetworkConnectorResponse_Id
+var DeleteNetworkConnectorResponse_VersionArn = &sDeleteNetworkConnectorResponse_VersionArn
+var DeleteNetworkConnectorResponse_Version = &sDeleteNetworkConnectorResponse_Version
+var DeleteNetworkConnectorResponse_Configuration = &sDeleteNetworkConnectorResponse_Configuration
+var DeleteNetworkConnectorResponse_OperatorRole = &sDeleteNetworkConnectorResponse_OperatorRole
+var DeleteNetworkConnectorResponse_State = &sDeleteNetworkConnectorResponse_State
+
+var DeleteRuntimeAliasRequest = &sDeleteRuntimeAliasRequest
+var DeleteRuntimeAliasRequest_RuntimeName = &sDeleteRuntimeAliasRequest_RuntimeName
+var DeleteRuntimeAliasRequest_Name = &sDeleteRuntimeAliasRequest_Name
+var DeleteRuntimeAliasRequest_RecoveryWindowInDays = &sDeleteRuntimeAliasRequest_RecoveryWindowInDays
+
+var DeleteRuntimeAliasResponse = &sDeleteRuntimeAliasResponse
+
+var DeleteRuntimeRequest = &sDeleteRuntimeRequest
+var DeleteRuntimeRequest_RuntimeName = &sDeleteRuntimeRequest_RuntimeName
+var DeleteRuntimeRequest_RecoveryWindowInDays = &sDeleteRuntimeRequest_RecoveryWindowInDays
+
+var DeleteRuntimeResponse = &sDeleteRuntimeResponse
+
+var DeleteRuntimeVersionRequest = &sDeleteRuntimeVersionRequest
+var DeleteRuntimeVersionRequest_RuntimeName = &sDeleteRuntimeVersionRequest_RuntimeName
+var DeleteRuntimeVersionRequest_Name = &sDeleteRuntimeVersionRequest_Name
+var DeleteRuntimeVersionRequest_RecoveryWindowInDays = &sDeleteRuntimeVersionRequest_RecoveryWindowInDays
+
+var DeleteRuntimeVersionResponse = &sDeleteRuntimeVersionResponse
+
+var GetNetworkConnectorRequest = &sGetNetworkConnectorRequest
+var GetNetworkConnectorRequest_Identifier = &sGetNetworkConnectorRequest_Identifier
+
+var GetNetworkConnectorResponse = &sGetNetworkConnectorResponse
+var GetNetworkConnectorResponse_Arn = &sGetNetworkConnectorResponse_Arn
+var GetNetworkConnectorResponse_Name = &sGetNetworkConnectorResponse_Name
+var GetNetworkConnectorResponse_Id = &sGetNetworkConnectorResponse_Id
+var GetNetworkConnectorResponse_VersionArn = &sGetNetworkConnectorResponse_VersionArn
+var GetNetworkConnectorResponse_Version = &sGetNetworkConnectorResponse_Version
+var GetNetworkConnectorResponse_LatestVersionArn = &sGetNetworkConnectorResponse_LatestVersionArn
+var GetNetworkConnectorResponse_LatestVersion = &sGetNetworkConnectorResponse_LatestVersion
+var GetNetworkConnectorResponse_Configuration = &sGetNetworkConnectorResponse_Configuration
+var GetNetworkConnectorResponse_OperatorRole = &sGetNetworkConnectorResponse_OperatorRole
+var GetNetworkConnectorResponse_State = &sGetNetworkConnectorResponse_State
+var GetNetworkConnectorResponse_StateReason = &sGetNetworkConnectorResponse_StateReason
+var GetNetworkConnectorResponse_StateReasonCode = &sGetNetworkConnectorResponse_StateReasonCode
+var GetNetworkConnectorResponse_LastUpdateStatus = &sGetNetworkConnectorResponse_LastUpdateStatus
+var GetNetworkConnectorResponse_LastUpdateStatusReason = &sGetNetworkConnectorResponse_LastUpdateStatusReason
+var GetNetworkConnectorResponse_LastUpdateStatusReasonCode = &sGetNetworkConnectorResponse_LastUpdateStatusReasonCode
+var GetNetworkConnectorResponse_LastModified = &sGetNetworkConnectorResponse_LastModified
+
+var GetRuntimeAliasRequest = &sGetRuntimeAliasRequest
+var GetRuntimeAliasRequest_RuntimeName = &sGetRuntimeAliasRequest_RuntimeName
+var GetRuntimeAliasRequest_Name = &sGetRuntimeAliasRequest_Name
+
+var GetRuntimeAliasResponse = &sGetRuntimeAliasResponse
+var GetRuntimeAliasResponse_Name = &sGetRuntimeAliasResponse_Name
+var GetRuntimeAliasResponse_Arn = &sGetRuntimeAliasResponse_Arn
+var GetRuntimeAliasResponse_RuntimeVersion = &sGetRuntimeAliasResponse_RuntimeVersion
+var GetRuntimeAliasResponse_RuntimeVersionArn = &sGetRuntimeAliasResponse_RuntimeVersionArn
+var GetRuntimeAliasResponse_State = &sGetRuntimeAliasResponse_State
+var GetRuntimeAliasResponse_PendingDeletionAt = &sGetRuntimeAliasResponse_PendingDeletionAt
+var GetRuntimeAliasResponse_Description = &sGetRuntimeAliasResponse_Description
+var GetRuntimeAliasResponse_Compatibility = &sGetRuntimeAliasResponse_Compatibility
+var GetRuntimeAliasResponse_ReleaseLifecycle = &sGetRuntimeAliasResponse_ReleaseLifecycle
+var GetRuntimeAliasResponse_Created = &sGetRuntimeAliasResponse_Created
+var GetRuntimeAliasResponse_LastModified = &sGetRuntimeAliasResponse_LastModified
+
+var GetRuntimeRequest = &sGetRuntimeRequest
+var GetRuntimeRequest_RuntimeName = &sGetRuntimeRequest_RuntimeName
+
+var GetRuntimeResponse = &sGetRuntimeResponse
+var GetRuntimeResponse_Arn = &sGetRuntimeResponse_Arn
+var GetRuntimeResponse_Name = &sGetRuntimeResponse_Name
+var GetRuntimeResponse_Description = &sGetRuntimeResponse_Description
+var GetRuntimeResponse_LicenseInfo = &sGetRuntimeResponse_LicenseInfo
+var GetRuntimeResponse_ReleaseLifecycle = &sGetRuntimeResponse_ReleaseLifecycle
+var GetRuntimeResponse_State = &sGetRuntimeResponse_State
+var GetRuntimeResponse_PendingDeletionAt = &sGetRuntimeResponse_PendingDeletionAt
+var GetRuntimeResponse_Created = &sGetRuntimeResponse_Created
+var GetRuntimeResponse_LastModified = &sGetRuntimeResponse_LastModified
+var GetRuntimeResponse_Id = &sGetRuntimeResponse_Id
+
+var GetRuntimeVersionRequest = &sGetRuntimeVersionRequest
+var GetRuntimeVersionRequest_RuntimeName = &sGetRuntimeVersionRequest_RuntimeName
+var GetRuntimeVersionRequest_Name = &sGetRuntimeVersionRequest_Name
+
+var GetRuntimeVersionResponse = &sGetRuntimeVersionResponse
+var GetRuntimeVersionResponse_Name = &sGetRuntimeVersionResponse_Name
+var GetRuntimeVersionResponse_Arn = &sGetRuntimeVersionResponse_Arn
+var GetRuntimeVersionResponse_ResolvedUri = &sGetRuntimeVersionResponse_ResolvedUri
+var GetRuntimeVersionResponse_State = &sGetRuntimeVersionResponse_State
+var GetRuntimeVersionResponse_PendingDeletionAt = &sGetRuntimeVersionResponse_PendingDeletionAt
+var GetRuntimeVersionResponse_ReleaseNotes = &sGetRuntimeVersionResponse_ReleaseNotes
+var GetRuntimeVersionResponse_Platforms = &sGetRuntimeVersionResponse_Platforms
+var GetRuntimeVersionResponse_Compatibility = &sGetRuntimeVersionResponse_Compatibility
+var GetRuntimeVersionResponse_Created = &sGetRuntimeVersionResponse_Created
+var GetRuntimeVersionResponse_LastModified = &sGetRuntimeVersionResponse_LastModified
+
+var ListNetworkConnectorsRequest = &sListNetworkConnectorsRequest
+var ListNetworkConnectorsRequest_State = &sListNetworkConnectorsRequest_State
+var ListNetworkConnectorsRequest_Marker = &sListNetworkConnectorsRequest_Marker
+var ListNetworkConnectorsRequest_MaxItems = &sListNetworkConnectorsRequest_MaxItems
+
+var ListNetworkConnectorsResponse = &sListNetworkConnectorsResponse
+var ListNetworkConnectorsResponse_NetworkConnectors = &sListNetworkConnectorsResponse_NetworkConnectors
+var ListNetworkConnectorsResponse_NextMarker = &sListNetworkConnectorsResponse_NextMarker
+
+var ListNetworkConnectorVersionsRequest = &sListNetworkConnectorVersionsRequest
+var ListNetworkConnectorVersionsRequest_Identifier = &sListNetworkConnectorVersionsRequest_Identifier
+var ListNetworkConnectorVersionsRequest_State = &sListNetworkConnectorVersionsRequest_State
+var ListNetworkConnectorVersionsRequest_Marker = &sListNetworkConnectorVersionsRequest_Marker
+var ListNetworkConnectorVersionsRequest_MaxItems = &sListNetworkConnectorVersionsRequest_MaxItems
+
+var ListNetworkConnectorVersionsResponse = &sListNetworkConnectorVersionsResponse
+var ListNetworkConnectorVersionsResponse_NetworkConnectorVersions = &sListNetworkConnectorVersionsResponse_NetworkConnectorVersions
+var ListNetworkConnectorVersionsResponse_NextMarker = &sListNetworkConnectorVersionsResponse_NextMarker
+
+var ListRuntimeAliasesRequest = &sListRuntimeAliasesRequest
+var ListRuntimeAliasesRequest_RuntimeName = &sListRuntimeAliasesRequest_RuntimeName
+var ListRuntimeAliasesRequest_NextToken = &sListRuntimeAliasesRequest_NextToken
+var ListRuntimeAliasesRequest_MaxResults = &sListRuntimeAliasesRequest_MaxResults
+
+var ListRuntimeAliasesResponse = &sListRuntimeAliasesResponse
+var ListRuntimeAliasesResponse_Items = &sListRuntimeAliasesResponse_Items
+var ListRuntimeAliasesResponse_NextToken = &sListRuntimeAliasesResponse_NextToken
+
+var ListRuntimesRequest = &sListRuntimesRequest
+var ListRuntimesRequest_NextToken = &sListRuntimesRequest_NextToken
+var ListRuntimesRequest_MaxResults = &sListRuntimesRequest_MaxResults
+
+var ListRuntimesResponse = &sListRuntimesResponse
+var ListRuntimesResponse_NextToken = &sListRuntimesResponse_NextToken
+var ListRuntimesResponse_Items = &sListRuntimesResponse_Items
+
+var ListRuntimeVersionsRequest = &sListRuntimeVersionsRequest
+var ListRuntimeVersionsRequest_RuntimeName = &sListRuntimeVersionsRequest_RuntimeName
+var ListRuntimeVersionsRequest_NextToken = &sListRuntimeVersionsRequest_NextToken
+var ListRuntimeVersionsRequest_MaxResults = &sListRuntimeVersionsRequest_MaxResults
+
+var ListRuntimeVersionsResponse = &sListRuntimeVersionsResponse
+var ListRuntimeVersionsResponse_Items = &sListRuntimeVersionsResponse_Items
+var ListRuntimeVersionsResponse_NextToken = &sListRuntimeVersionsResponse_NextToken
+
+var RestoreRuntimeRequest = &sRestoreRuntimeRequest
+var RestoreRuntimeRequest_RuntimeName = &sRestoreRuntimeRequest_RuntimeName
+var RestoreRuntimeRequest_RuntimeVersion = &sRestoreRuntimeRequest_RuntimeVersion
+var RestoreRuntimeRequest_RuntimeAlias = &sRestoreRuntimeRequest_RuntimeAlias
+
+var RestoreRuntimeResponse = &sRestoreRuntimeResponse
+var RestoreRuntimeResponse_RuntimeName = &sRestoreRuntimeResponse_RuntimeName
+var RestoreRuntimeResponse_RuntimeVersion = &sRestoreRuntimeResponse_RuntimeVersion
+var RestoreRuntimeResponse_RuntimeAlias = &sRestoreRuntimeResponse_RuntimeAlias
+var RestoreRuntimeResponse_Arn = &sRestoreRuntimeResponse_Arn
+var RestoreRuntimeResponse_State = &sRestoreRuntimeResponse_State
+var RestoreRuntimeResponse_LastModified = &sRestoreRuntimeResponse_LastModified
+
+var UpdateNetworkConnectorRequest = &sUpdateNetworkConnectorRequest
+var UpdateNetworkConnectorRequest_Identifier = &sUpdateNetworkConnectorRequest_Identifier
+var UpdateNetworkConnectorRequest_Configuration = &sUpdateNetworkConnectorRequest_Configuration
+var UpdateNetworkConnectorRequest_OperatorRole = &sUpdateNetworkConnectorRequest_OperatorRole
+var UpdateNetworkConnectorRequest_ClientToken = &sUpdateNetworkConnectorRequest_ClientToken
+
+var UpdateNetworkConnectorResponse = &sUpdateNetworkConnectorResponse
+var UpdateNetworkConnectorResponse_Arn = &sUpdateNetworkConnectorResponse_Arn
+var UpdateNetworkConnectorResponse_Name = &sUpdateNetworkConnectorResponse_Name
+var UpdateNetworkConnectorResponse_Id = &sUpdateNetworkConnectorResponse_Id
+var UpdateNetworkConnectorResponse_VersionArn = &sUpdateNetworkConnectorResponse_VersionArn
+var UpdateNetworkConnectorResponse_Version = &sUpdateNetworkConnectorResponse_Version
+var UpdateNetworkConnectorResponse_OperatorRole = &sUpdateNetworkConnectorResponse_OperatorRole
+var UpdateNetworkConnectorResponse_Configuration = &sUpdateNetworkConnectorResponse_Configuration
+var UpdateNetworkConnectorResponse_State = &sUpdateNetworkConnectorResponse_State
+var UpdateNetworkConnectorResponse_LastUpdateStatus = &sUpdateNetworkConnectorResponse_LastUpdateStatus
+var UpdateNetworkConnectorResponse_LastUpdateStatusReason = &sUpdateNetworkConnectorResponse_LastUpdateStatusReason
+var UpdateNetworkConnectorResponse_LastModified = &sUpdateNetworkConnectorResponse_LastModified
+
+var UpdateRuntimeAliasRequest = &sUpdateRuntimeAliasRequest
+var UpdateRuntimeAliasRequest_RuntimeName = &sUpdateRuntimeAliasRequest_RuntimeName
+var UpdateRuntimeAliasRequest_Name = &sUpdateRuntimeAliasRequest_Name
+var UpdateRuntimeAliasRequest_RuntimeVersion = &sUpdateRuntimeAliasRequest_RuntimeVersion
+var UpdateRuntimeAliasRequest_Description = &sUpdateRuntimeAliasRequest_Description
+var UpdateRuntimeAliasRequest_ReleaseLifecycle = &sUpdateRuntimeAliasRequest_ReleaseLifecycle
+
+var UpdateRuntimeAliasResponse = &sUpdateRuntimeAliasResponse
+var UpdateRuntimeAliasResponse_RuntimeName = &sUpdateRuntimeAliasResponse_RuntimeName
+var UpdateRuntimeAliasResponse_Name = &sUpdateRuntimeAliasResponse_Name
+var UpdateRuntimeAliasResponse_Arn = &sUpdateRuntimeAliasResponse_Arn
+var UpdateRuntimeAliasResponse_RuntimeVersion = &sUpdateRuntimeAliasResponse_RuntimeVersion
+var UpdateRuntimeAliasResponse_RuntimeVersionArn = &sUpdateRuntimeAliasResponse_RuntimeVersionArn
+var UpdateRuntimeAliasResponse_State = &sUpdateRuntimeAliasResponse_State
+var UpdateRuntimeAliasResponse_Description = &sUpdateRuntimeAliasResponse_Description
+var UpdateRuntimeAliasResponse_Compatibility = &sUpdateRuntimeAliasResponse_Compatibility
+var UpdateRuntimeAliasResponse_ReleaseLifecycle = &sUpdateRuntimeAliasResponse_ReleaseLifecycle
+var UpdateRuntimeAliasResponse_Created = &sUpdateRuntimeAliasResponse_Created
+var UpdateRuntimeAliasResponse_LastModified = &sUpdateRuntimeAliasResponse_LastModified
+
+var UpdateRuntimeRequest = &sUpdateRuntimeRequest
+var UpdateRuntimeRequest_RuntimeName = &sUpdateRuntimeRequest_RuntimeName
+var UpdateRuntimeRequest_Description = &sUpdateRuntimeRequest_Description
+var UpdateRuntimeRequest_LicenseInfo = &sUpdateRuntimeRequest_LicenseInfo
+var UpdateRuntimeRequest_ReleaseLifecycle = &sUpdateRuntimeRequest_ReleaseLifecycle
+
+var UpdateRuntimeResponse = &sUpdateRuntimeResponse
+var UpdateRuntimeResponse_Arn = &sUpdateRuntimeResponse_Arn
+var UpdateRuntimeResponse_Name = &sUpdateRuntimeResponse_Name
+var UpdateRuntimeResponse_Description = &sUpdateRuntimeResponse_Description
+var UpdateRuntimeResponse_LicenseInfo = &sUpdateRuntimeResponse_LicenseInfo
+var UpdateRuntimeResponse_ReleaseLifecycle = &sUpdateRuntimeResponse_ReleaseLifecycle
+var UpdateRuntimeResponse_Created = &sUpdateRuntimeResponse_Created
+var UpdateRuntimeResponse_LastModified = &sUpdateRuntimeResponse_LastModified
+
+var UpdateRuntimeVersionRequest = &sUpdateRuntimeVersionRequest
+var UpdateRuntimeVersionRequest_RuntimeName = &sUpdateRuntimeVersionRequest_RuntimeName
+var UpdateRuntimeVersionRequest_Name = &sUpdateRuntimeVersionRequest_Name
+var UpdateRuntimeVersionRequest_ReleaseNotes = &sUpdateRuntimeVersionRequest_ReleaseNotes
+
+var UpdateRuntimeVersionResponse = &sUpdateRuntimeVersionResponse
+var UpdateRuntimeVersionResponse_Name = &sUpdateRuntimeVersionResponse_Name
+var UpdateRuntimeVersionResponse_Arn = &sUpdateRuntimeVersionResponse_Arn
+var UpdateRuntimeVersionResponse_ResolvedUri = &sUpdateRuntimeVersionResponse_ResolvedUri
+var UpdateRuntimeVersionResponse_State = &sUpdateRuntimeVersionResponse_State
+var UpdateRuntimeVersionResponse_ReleaseNotes = &sUpdateRuntimeVersionResponse_ReleaseNotes
+var UpdateRuntimeVersionResponse_Platforms = &sUpdateRuntimeVersionResponse_Platforms
+var UpdateRuntimeVersionResponse_Compatibility = &sUpdateRuntimeVersionResponse_Compatibility
+var UpdateRuntimeVersionResponse_Created = &sUpdateRuntimeVersionResponse_Created
+var UpdateRuntimeVersionResponse_LastModified = &sUpdateRuntimeVersionResponse_LastModified
+
+var LambdaCoreApiService = &smithy.ServiceSchema{Schema: &s_LambdaCoreApiService, Version: "2026-04-30"}

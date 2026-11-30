@@ -4,5497 +4,5283 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var ArchiveMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ArchiveMetric",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+var (
+	eArchiveMetric                                                   smithy.SchemaExtensions
+	eArchivePlan                                                     smithy.SchemaExtensions
+	eCancelSubscription                                              smithy.SchemaExtensions
+	eCreateApp                                                       smithy.SchemaExtensions
+	eCreateAppPaymentRegistration                                    smithy.SchemaExtensions
+	eCreateBillingPortalSession                                      smithy.SchemaExtensions
+	eCreateMetric                                                    smithy.SchemaExtensions
+	eCreateOneTimeCheckoutSession                                    smithy.SchemaExtensions
+	eCreateOneTimePrice                                              smithy.SchemaExtensions
+	eCreatePlan                                                      smithy.SchemaExtensions
+	eCreateSubscriptionCheckoutSession                               smithy.SchemaExtensions
+	eDeleteApp                                                       smithy.SchemaExtensions
+	eDeleteOneTimePrice                                              smithy.SchemaExtensions
+	eDeleteThirdPartyCost                                            smithy.SchemaExtensions
+	eGetApp                                                          smithy.SchemaExtensions
+	eGetAppInfraCostSummary                                          smithy.SchemaExtensions
+	eGetAppPaymentRegistration                                       smithy.SchemaExtensions
+	eGetAppRevenueSummary                                            smithy.SchemaExtensions
+	eGetAppSubscriptionSummary                                       smithy.SchemaExtensions
+	eGetAppUsageSummary                                              smithy.SchemaExtensions
+	eGetEntitlementDecision                                          smithy.SchemaExtensions
+	eGetMetric                                                       smithy.SchemaExtensions
+	eGetMetricUsage                                                  smithy.SchemaExtensions
+	eGetOneTimePrice                                                 smithy.SchemaExtensions
+	eGetPlan                                                         smithy.SchemaExtensions
+	eGetPlanRecommendation                                           smithy.SchemaExtensions
+	eGetSubscription                                                 smithy.SchemaExtensions
+	eGetSubscriptionHistory                                          smithy.SchemaExtensions
+	eGetThirdPartyCost                                               smithy.SchemaExtensions
+	eListApps                                                        smithy.SchemaExtensions
+	eListMetrics                                                     smithy.SchemaExtensions
+	eListOneTimePrices                                               smithy.SchemaExtensions
+	eListPlans                                                       smithy.SchemaExtensions
+	eListSubscriptions                                               smithy.SchemaExtensions
+	eListTagsForResource                                             smithy.SchemaExtensions
+	eListThirdPartyCosts                                             smithy.SchemaExtensions
+	ePublishDraft                                                    smithy.SchemaExtensions
+	ePutAwsServiceEvent                                              smithy.SchemaExtensions
+	ePutCustomCharges                                                smithy.SchemaExtensions
+	ePutEvent                                                        smithy.SchemaExtensions
+	ePutThirdPartyCost                                               smithy.SchemaExtensions
+	eTagResource                                                     smithy.SchemaExtensions
+	eUntagResource                                                   smithy.SchemaExtensions
+	eUpdateApp                                                       smithy.SchemaExtensions
+	eUpdateAppPaymentRegistration                                    smithy.SchemaExtensions
+	eUpdateMetric                                                    smithy.SchemaExtensions
+	eUpdateOneTimePrice                                              smithy.SchemaExtensions
+	eUpdatePlan                                                      smithy.SchemaExtensions
+	e_AWSMonetizationAIFrontEnd                                      smithy.SchemaExtensions
+	eAccessDeniedException                                           smithy.SchemaExtensions
+	eAccessDeniedException_message                                   smithy.SchemaExtensions
+	e_ActionName                                                     smithy.SchemaExtensions
+	eAdditionalAppEligibility                                        smithy.SchemaExtensions
+	eAdditionalAppEligibility_ELIGIBLE                               smithy.SchemaExtensions
+	eAdditionalAppEligibility_ONBOARDING_INCOMPLETE                  smithy.SchemaExtensions
+	eAdditionalAppEligibility_IDENTITY_PENDING                       smithy.SchemaExtensions
+	eAdditionalAppEligibility_REGISTRATION_FAILED                    smithy.SchemaExtensions
+	e_AddressCity                                                    smithy.SchemaExtensions
+	e_AddressLine                                                    smithy.SchemaExtensions
+	e_AddressState                                                   smithy.SchemaExtensions
+	eAggregationFunction                                             smithy.SchemaExtensions
+	eAggregationFunction_SUM                                         smithy.SchemaExtensions
+	eAggregationFunction_COUNT                                       smithy.SchemaExtensions
+	eAggregationFunction_MAX                                         smithy.SchemaExtensions
+	eAlternativeInputs                                               smithy.SchemaExtensions
+	eAlternativeInputs_comparablesOptIn                              smithy.SchemaExtensions
+	eAlternativeInputs_comparables                                   smithy.SchemaExtensions
+	eAlternativeInputs_outsideOptions                                smithy.SchemaExtensions
+	e_AlternativeQuality                                             smithy.SchemaExtensions
+	eAlternativesOutcome                                             smithy.SchemaExtensions
+	eAlternativesOutcome_comparablesUsed                             smithy.SchemaExtensions
+	eAlternativesOutcome_comparablesDropped                          smithy.SchemaExtensions
+	eApp                                                             smithy.SchemaExtensions
+	eApp_appId                                                       smithy.SchemaExtensions
+	eApp_name                                                        smithy.SchemaExtensions
+	eApp_description                                                 smithy.SchemaExtensions
+	eApp_status                                                      smithy.SchemaExtensions
+	eApp_createdAt                                                   smithy.SchemaExtensions
+	eApp_arn                                                         smithy.SchemaExtensions
+	e_AppDescription                                                 smithy.SchemaExtensions
+	e_AppId                                                          smithy.SchemaExtensions
+	e_AppList                                                        smithy.SchemaExtensions
+	e_AppList_member                                                 smithy.SchemaExtensions
+	e_AppName                                                        smithy.SchemaExtensions
+	eAppPaymentRegistration                                          smithy.SchemaExtensions
+	eAppPaymentRegistration_appId                                    smithy.SchemaExtensions
+	eAppPaymentRegistration_status                                   smithy.SchemaExtensions
+	eAppPaymentRegistration_paymentRegistrationId                    smithy.SchemaExtensions
+	eAppPaymentRegistration_paymentRegistrationStatus                smithy.SchemaExtensions
+	eAppPaymentRegistration_additionalAppEligibility                 smithy.SchemaExtensions
+	eAppPaymentRegistration_legalName                                smithy.SchemaExtensions
+	eAppPaymentRegistration_developerAddress                         smithy.SchemaExtensions
+	eAppPaymentRegistration_taxRegistrationNumber                    smithy.SchemaExtensions
+	eAppPaymentRegistration_businessType                             smithy.SchemaExtensions
+	eAppPaymentRegistration_email                                    smithy.SchemaExtensions
+	eAppPaymentRegistration_supportEmail                             smithy.SchemaExtensions
+	eAppPaymentRegistration_displayName                              smithy.SchemaExtensions
+	eAppPaymentRegistration_supportPhone                             smithy.SchemaExtensions
+	eAppPaymentRegistration_taxRegistrations                         smithy.SchemaExtensions
+	eAppPaymentRegistration_createdAt                                smithy.SchemaExtensions
+	eAppPaymentRegistration_updatedAt                                smithy.SchemaExtensions
+	eAppPaymentRegistrationStatus                                    smithy.SchemaExtensions
+	eAppPaymentRegistrationStatus_ACTIVE                             smithy.SchemaExtensions
+	eAppPaymentRegistrationStatus_PENDING                            smithy.SchemaExtensions
+	eAppPaymentRegistrationStatus_FAILED                             smithy.SchemaExtensions
+	eAppQuota                                                        smithy.SchemaExtensions
+	eAppQuota_includedQuantity                                       smithy.SchemaExtensions
+	eAppQuota_overagePolicy                                          smithy.SchemaExtensions
+	eAppQuota_overagePrice                                           smithy.SchemaExtensions
+	eAppQuota_tieredOverage                                          smithy.SchemaExtensions
+	eAppQuota_maxQuantity                                            smithy.SchemaExtensions
+	eAppQuotaConfig                                                  smithy.SchemaExtensions
+	eAppQuotaConfig_flat                                             smithy.SchemaExtensions
+	eAppQuotaConfig_tiered                                           smithy.SchemaExtensions
+	e_AppQuotaMap                                                    smithy.SchemaExtensions
+	e_AppQuotaMap_key                                                smithy.SchemaExtensions
+	e_AppQuotaMap_value                                              smithy.SchemaExtensions
+	eAppStatus                                                       smithy.SchemaExtensions
+	eAppStatus_ACTIVE                                                smithy.SchemaExtensions
+	eAppStatus_DELETED                                               smithy.SchemaExtensions
+	eAppTieredQuota                                                  smithy.SchemaExtensions
+	eAppTieredQuota_includedQuantity                                 smithy.SchemaExtensions
+	eAppTieredQuota_tieredPrice                                      smithy.SchemaExtensions
+	eAppTieredQuota_maxQuantity                                      smithy.SchemaExtensions
+	eBillableAction                                                  smithy.SchemaExtensions
+	eBillableAction_name                                             smithy.SchemaExtensions
+	eBillableAction_unit                                             smithy.SchemaExtensions
+	eBillableAction_unitCost                                         smithy.SchemaExtensions
+	eBillableAction_typicalMonthlyUsage                              smithy.SchemaExtensions
+	eBillableAction_minutesSaved                                     smithy.SchemaExtensions
+	eBillableAction_moneySaved                                       smithy.SchemaExtensions
+	eBillableAction_valuePerUse                                      smithy.SchemaExtensions
+	e_BillableActionList                                             smithy.SchemaExtensions
+	e_BillableActionList_member                                      smithy.SchemaExtensions
+	e_BillableActionName                                             smithy.SchemaExtensions
+	e_BillableUnit                                                   smithy.SchemaExtensions
+	eBillingCycle                                                    smithy.SchemaExtensions
+	eBillingCycle_MONTHLY                                            smithy.SchemaExtensions
+	eBillingCycle_ANNUAL                                             smithy.SchemaExtensions
+	eBillingCycle_ONE_TIME                                           smithy.SchemaExtensions
+	e_BillingPeriod                                                  smithy.SchemaExtensions
+	eBreakEvenPoint                                                  smithy.SchemaExtensions
+	eBreakEvenPoint_costPerPayer                                     smithy.SchemaExtensions
+	eBreakEvenPoint_payers                                           smithy.SchemaExtensions
+	eBreakEvenRange                                                  smithy.SchemaExtensions
+	eBreakEvenRange_expected                                         smithy.SchemaExtensions
+	eBreakEvenRange_low                                              smithy.SchemaExtensions
+	eBreakEvenRange_high                                             smithy.SchemaExtensions
+	eBusinessType                                                    smithy.SchemaExtensions
+	eBusinessType_INDIVIDUAL                                         smithy.SchemaExtensions
+	eBusinessType_REGISTERED_BUSINESS                                smithy.SchemaExtensions
+	e_ChargeId                                                       smithy.SchemaExtensions
+	eCheckoutDropOff                                                 smithy.SchemaExtensions
+	eCheckoutDropOff_freePlan                                        smithy.SchemaExtensions
+	eCheckoutDropOff_flat                                            smithy.SchemaExtensions
+	eCheckoutDropOff_perUse                                          smithy.SchemaExtensions
+	eCheckoutDropOff_tiered                                          smithy.SchemaExtensions
+	e_CheckoutDropOffShare                                           smithy.SchemaExtensions
+	eCheckoutItem                                                    smithy.SchemaExtensions
+	eCheckoutItem_oneTimePriceId                                     smithy.SchemaExtensions
+	eCheckoutItem_quantity                                           smithy.SchemaExtensions
+	e_CheckoutItemList                                               smithy.SchemaExtensions
+	e_CheckoutItemList_member                                        smithy.SchemaExtensions
+	eCheckoutOutcome                                                 smithy.SchemaExtensions
+	eCheckoutOutcome_paymentRequired                                 smithy.SchemaExtensions
+	eCheckoutOutcome_paymentNotRequired                              smithy.SchemaExtensions
+	eCheckoutOutcome_planSelectionRequired                           smithy.SchemaExtensions
+	eCheckoutRedirect                                                smithy.SchemaExtensions
+	eCheckoutRedirect_checkoutUrl                                    smithy.SchemaExtensions
+	eCheckoutRedirect_expiresAt                                      smithy.SchemaExtensions
+	e_CheckoutSessionId                                              smithy.SchemaExtensions
+	e_ClientToken                                                    smithy.SchemaExtensions
+	eComparable                                                      smithy.SchemaExtensions
+	eComparable_name                                                 smithy.SchemaExtensions
+	eComparable_url                                                  smithy.SchemaExtensions
+	eComparable_mechanism                                            smithy.SchemaExtensions
+	eComparable_price                                                smithy.SchemaExtensions
+	eComparable_cap                                                  smithy.SchemaExtensions
+	eComparable_includedUnits                                        smithy.SchemaExtensions
+	eComparable_overageRate                                          smithy.SchemaExtensions
+	eComparable_quality                                              smithy.SchemaExtensions
+	eComparable_features                                             smithy.SchemaExtensions
+	e_ComparableList                                                 smithy.SchemaExtensions
+	e_ComparableList_member                                          smithy.SchemaExtensions
+	eComparableMechanism                                             smithy.SchemaExtensions
+	eComparableMechanism_PAID_SUB                                    smithy.SchemaExtensions
+	eComparableMechanism_PER_REQUEST                                 smithy.SchemaExtensions
+	eComparableMechanism_FREE_CAPPED                                 smithy.SchemaExtensions
+	eComparableMechanism_FREEMIUM                                    smithy.SchemaExtensions
+	eComparableMechanism_ONE_TIME                                    smithy.SchemaExtensions
+	e_ComparableName                                                 smithy.SchemaExtensions
+	e_ComparableNameList                                             smithy.SchemaExtensions
+	e_ComparableNameList_member                                      smithy.SchemaExtensions
+	eComparablesOptIn                                                smithy.SchemaExtensions
+	eComparablesOptIn_OPTED_IN                                       smithy.SchemaExtensions
+	eComparablesOptIn_OPTED_OUT                                      smithy.SchemaExtensions
+	e_ComparableUrl                                                  smithy.SchemaExtensions
+	eConflictException                                               smithy.SchemaExtensions
+	eConflictException_message                                       smithy.SchemaExtensions
+	eConflictException_resourceId                                    smithy.SchemaExtensions
+	eConflictException_resourceType                                  smithy.SchemaExtensions
+	e_CostAmount                                                     smithy.SchemaExtensions
+	eCostCover                                                       smithy.SchemaExtensions
+	eCostCover_margin                                                smithy.SchemaExtensions
+	eCostCover_price                                                 smithy.SchemaExtensions
+	e_CostCoverList                                                  smithy.SchemaExtensions
+	e_CostCoverList_member                                           smithy.SchemaExtensions
+	eCostCoverStatus                                                 smithy.SchemaExtensions
+	eCostCoverStatus_MODELED                                         smithy.SchemaExtensions
+	eCostCoverStatus_COVERED                                         smithy.SchemaExtensions
+	eCostCoverStatus_ARITHMETIC                                      smithy.SchemaExtensions
+	eCostCoverStatus_NOT_CHECKED                                     smithy.SchemaExtensions
+	eCostGroup                                                       smithy.SchemaExtensions
+	eCostGroup_key                                                   smithy.SchemaExtensions
+	eCostGroup_cost                                                  smithy.SchemaExtensions
+	e_CostGroupList                                                  smithy.SchemaExtensions
+	e_CostGroupList_member                                           smithy.SchemaExtensions
+	eCostInputs                                                      smithy.SchemaExtensions
+	eCostInputs_source                                               smithy.SchemaExtensions
+	eCostInputs_unknown                                              smithy.SchemaExtensions
+	eCostInputs_fixedMonthlyCost                                     smithy.SchemaExtensions
+	eCostInputs_margins                                              smithy.SchemaExtensions
+	eCostOutcome                                                     smithy.SchemaExtensions
+	eCostOutcome_status                                              smithy.SchemaExtensions
+	eCostOutcome_coverStatus                                         smithy.SchemaExtensions
+	eCostOutcome_coverPrices                                         smithy.SchemaExtensions
+	eCostOutcome_breakEven                                           smithy.SchemaExtensions
+	eCostOutcome_impliedMargin                                       smithy.SchemaExtensions
+	eCostSource                                                      smithy.SchemaExtensions
+	eCostSource_ACTUALS                                              smithy.SchemaExtensions
+	eCostSource_LIVE                                                 smithy.SchemaExtensions
+	eCostSource_ESTIMATE                                             smithy.SchemaExtensions
+	eCostSource_NONE                                                 smithy.SchemaExtensions
+	eCostTrackingConfiguration                                       smithy.SchemaExtensions
+	eCostTrackingConfiguration_roleArn                               smithy.SchemaExtensions
+	e_CostTrackingRoleArn                                            smithy.SchemaExtensions
+	eCostType                                                        smithy.SchemaExtensions
+	eCostType_ESTIMATE                                               smithy.SchemaExtensions
+	eCostType_ACTUAL                                                 smithy.SchemaExtensions
+	e_CostValue                                                      smithy.SchemaExtensions
+	e_Count                                                          smithy.SchemaExtensions
+	e_CountryCode                                                    smithy.SchemaExtensions
+	eCurrency                                                        smithy.SchemaExtensions
+	eCurrency_USD                                                    smithy.SchemaExtensions
+	e_CurrencyCode                                                   smithy.SchemaExtensions
+	eCustomCharge                                                    smithy.SchemaExtensions
+	eCustomCharge_chargeId                                           smithy.SchemaExtensions
+	eCustomCharge_description                                        smithy.SchemaExtensions
+	eCustomCharge_amount                                             smithy.SchemaExtensions
+	eCustomCharge_currency                                           smithy.SchemaExtensions
+	eCustomCharge_metricId                                           smithy.SchemaExtensions
+	eCustomCharge_taxCode                                            smithy.SchemaExtensions
+	e_CustomChargeDescription                                        smithy.SchemaExtensions
+	e_CustomChargeList                                               smithy.SchemaExtensions
+	e_CustomChargeList_member                                        smithy.SchemaExtensions
+	eCustomerSegment                                                 smithy.SchemaExtensions
+	eCustomerSegment_CONSUMER                                        smithy.SchemaExtensions
+	eCustomerSegment_PROSUMER                                        smithy.SchemaExtensions
+	eCustomerSegment_ENTERPRISE                                      smithy.SchemaExtensions
+	e_CustomerSegmentShare                                           smithy.SchemaExtensions
+	eCustomerType                                                    smithy.SchemaExtensions
+	eCustomerType_name                                               smithy.SchemaExtensions
+	eCustomerType_share                                              smithy.SchemaExtensions
+	eCustomerType_usageMultiplier                                    smithy.SchemaExtensions
+	eCustomerType_valuePerUseMultiplier                              smithy.SchemaExtensions
+	eCustomerType_usageSpread                                        smithy.SchemaExtensions
+	eCustomerType_featureWeights                                     smithy.SchemaExtensions
+	e_CustomerTypeDescriptionMap                                     smithy.SchemaExtensions
+	e_CustomerTypeDescriptionMap_key                                 smithy.SchemaExtensions
+	e_CustomerTypeDescriptionMap_value                               smithy.SchemaExtensions
+	e_CustomerTypeList                                               smithy.SchemaExtensions
+	e_CustomerTypeList_member                                        smithy.SchemaExtensions
+	e_CustomerTypeName                                               smithy.SchemaExtensions
+	e_Description                                                    smithy.SchemaExtensions
+	eDeveloperAddress                                                smithy.SchemaExtensions
+	eDeveloperAddress_street1                                        smithy.SchemaExtensions
+	eDeveloperAddress_street2                                        smithy.SchemaExtensions
+	eDeveloperAddress_city                                           smithy.SchemaExtensions
+	eDeveloperAddress_state                                          smithy.SchemaExtensions
+	eDeveloperAddress_postalCode                                     smithy.SchemaExtensions
+	eDeveloperAddress_country                                        smithy.SchemaExtensions
+	e_DisplayName                                                    smithy.SchemaExtensions
+	eDroppedComparable                                               smithy.SchemaExtensions
+	eDroppedComparable_name                                          smithy.SchemaExtensions
+	eDroppedComparable_price                                         smithy.SchemaExtensions
+	eDroppedComparable_reason                                        smithy.SchemaExtensions
+	e_DroppedComparableList                                          smithy.SchemaExtensions
+	e_DroppedComparableList_member                                   smithy.SchemaExtensions
+	e_Email                                                          smithy.SchemaExtensions
+	e_EndUserPricingUrl                                              smithy.SchemaExtensions
+	eEntitlementDecision                                             smithy.SchemaExtensions
+	eEntitlementDecision_ALLOW                                       smithy.SchemaExtensions
+	eEntitlementDecision_DENY                                        smithy.SchemaExtensions
+	e_EntitlementMetricsList                                         smithy.SchemaExtensions
+	e_EntitlementMetricsList_member                                  smithy.SchemaExtensions
+	eEntitlementMetricStatus                                         smithy.SchemaExtensions
+	eEntitlementMetricStatus_metricId                                smithy.SchemaExtensions
+	eEntitlementMetricStatus_usedQuantity                            smithy.SchemaExtensions
+	eEntitlementMetricStatus_includedQuantity                        smithy.SchemaExtensions
+	eEntitlementMetricStatus_remainingQuantity                       smithy.SchemaExtensions
+	eEntitlementReason                                               smithy.SchemaExtensions
+	eEntitlementReason_category                                      smithy.SchemaExtensions
+	eEntitlementReason_code                                          smithy.SchemaExtensions
+	eEntitlementReasonCategory                                       smithy.SchemaExtensions
+	eEntitlementReasonCategory_CAPABILITY                            smithy.SchemaExtensions
+	eEntitlementReasonCategory_USAGE                                 smithy.SchemaExtensions
+	eEntitlementReasonCategory_SYSTEM                                smithy.SchemaExtensions
+	eEntitlementReasonCode                                           smithy.SchemaExtensions
+	eEntitlementReasonCode_ALLOWED                                   smithy.SchemaExtensions
+	eEntitlementReasonCode_WITHIN_QUOTA                              smithy.SchemaExtensions
+	eEntitlementReasonCode_NO_QUOTA_RESTRICTION                      smithy.SchemaExtensions
+	eEntitlementReasonCode_OVERAGE_ACCRUING                          smithy.SchemaExtensions
+	eEntitlementReasonCode_SERVICE_DEGRADED                          smithy.SchemaExtensions
+	eEntitlementReasonCode_PAYMENT_PAST_DUE                          smithy.SchemaExtensions
+	eEntitlementReasonCode_COVERED_BY_PURCHASED_UNITS                smithy.SchemaExtensions
+	eEntitlementReasonCode_NO_SUBSCRIPTION                           smithy.SchemaExtensions
+	eEntitlementReasonCode_SUBSCRIPTION_INACTIVE                     smithy.SchemaExtensions
+	eEntitlementReasonCode_CAPABILITY_NOT_INCLUDED                   smithy.SchemaExtensions
+	eEntitlementReasonCode_QUOTA_EXCEEDED                            smithy.SchemaExtensions
+	eEntitlementReasonCode_SUBSCRIPTION_SUSPENDED                    smithy.SchemaExtensions
+	eEntitlementReasonCode_OUT_OF_UNITS                              smithy.SchemaExtensions
+	e_ErrorMessage                                                   smithy.SchemaExtensions
+	eEvaluatedPlanPrice                                              smithy.SchemaExtensions
+	eEvaluatedPlanPrice_planCode                                     smithy.SchemaExtensions
+	eEvaluatedPlanPrice_price                                        smithy.SchemaExtensions
+	eEvaluatedPlanPrice_monthlyProfit                                smithy.SchemaExtensions
+	eEvaluatedPlanPrice_paidShare                                    smithy.SchemaExtensions
+	eEvaluatedPlanPrice_verdict                                      smithy.SchemaExtensions
+	eEvaluatedPlanPrice_plans                                        smithy.SchemaExtensions
+	eEvaluatedPlanPrice_creditPacks                                  smithy.SchemaExtensions
+	e_EvaluatedPlanPriceList                                         smithy.SchemaExtensions
+	e_EvaluatedPlanPriceList_member                                  smithy.SchemaExtensions
+	e_EventProperties                                                smithy.SchemaExtensions
+	e_EventProperties_key                                            smithy.SchemaExtensions
+	e_EventProperties_value                                          smithy.SchemaExtensions
+	e_ExpectedUsers                                                  smithy.SchemaExtensions
+	e_FeatureName                                                    smithy.SchemaExtensions
+	e_FeatureScore                                                   smithy.SchemaExtensions
+	e_FeatureScoreMap                                                smithy.SchemaExtensions
+	e_FeatureScoreMap_key                                            smithy.SchemaExtensions
+	e_FeatureScoreMap_value                                          smithy.SchemaExtensions
+	eFeatureScores                                                   smithy.SchemaExtensions
+	eFeatureScores_appScores                                         smithy.SchemaExtensions
+	eFeatureScores_weights                                           smithy.SchemaExtensions
+	e_FeatureWeight                                                  smithy.SchemaExtensions
+	e_FeatureWeightMap                                               smithy.SchemaExtensions
+	e_FeatureWeightMap_key                                           smithy.SchemaExtensions
+	e_FeatureWeightMap_value                                         smithy.SchemaExtensions
+	eFilterOperator                                                  smithy.SchemaExtensions
+	eFilterOperator_EQUALS                                           smithy.SchemaExtensions
+	eFilterOperator_NOT_EQUALS                                       smithy.SchemaExtensions
+	eFilterOperator_IN                                               smithy.SchemaExtensions
+	eFilterOperator_NOT_IN                                           smithy.SchemaExtensions
+	e_FilterValue                                                    smithy.SchemaExtensions
+	e_FilterValueList                                                smithy.SchemaExtensions
+	e_FilterValueList_member                                         smithy.SchemaExtensions
+	e_FilterValues                                                   smithy.SchemaExtensions
+	e_FilterValues_member                                            smithy.SchemaExtensions
+	e_Fraction                                                       smithy.SchemaExtensions
+	eFreeTierOutcome                                                 smithy.SchemaExtensions
+	eFreeTierOutcome_status                                          smithy.SchemaExtensions
+	eFreeTierOutcome_statusSource                                    smithy.SchemaExtensions
+	eFreeTierOutcome_trialDays                                       smithy.SchemaExtensions
+	eFreeTierOutcome_freeUsers                                       smithy.SchemaExtensions
+	eFreeTierOutcome_conversion                                      smithy.SchemaExtensions
+	eFreeTierOutcome_monthlyCost                                     smithy.SchemaExtensions
+	eFreeTierStatus                                                  smithy.SchemaExtensions
+	eFreeTierStatus_INCLUDED                                         smithy.SchemaExtensions
+	eFreeTierStatus_TRIAL_SUGGESTED                                  smithy.SchemaExtensions
+	eFreeTierStatus_NOT_INCLUDED                                     smithy.SchemaExtensions
+	eFreeTierStatusSource                                            smithy.SchemaExtensions
+	eFreeTierStatusSource_REQUESTED                                  smithy.SchemaExtensions
+	eFreeTierStatusSource_SEGMENT_DEFAULT                            smithy.SchemaExtensions
+	e_GetMetricUsageMaxResults                                       smithy.SchemaExtensions
+	e_GroupByFieldList                                               smithy.SchemaExtensions
+	e_GroupByFieldList_member                                        smithy.SchemaExtensions
+	e_GroupKey                                                       smithy.SchemaExtensions
+	e_HourlyRate                                                     smithy.SchemaExtensions
+	eIdempotencyConflictException                                    smithy.SchemaExtensions
+	eIdempotencyConflictException_message                            smithy.SchemaExtensions
+	e_IdentifierField                                                smithy.SchemaExtensions
+	eInfraCostSummaryDimension                                       smithy.SchemaExtensions
+	eInfraCostSummaryDimension_SERVICE                               smithy.SchemaExtensions
+	eInfraCostSummaryDimension_USER                                  smithy.SchemaExtensions
+	eInfraCostSummaryDimension_TIME                                  smithy.SchemaExtensions
+	e_InfraCostSummaryFilterBy                                       smithy.SchemaExtensions
+	e_InfraCostSummaryFilterBy_key                                   smithy.SchemaExtensions
+	e_InfraCostSummaryFilterBy_value                                 smithy.SchemaExtensions
+	eInternalServerException                                         smithy.SchemaExtensions
+	eInternalServerException_message                                 smithy.SchemaExtensions
+	eInternalServerException_retryAfterSeconds                       smithy.SchemaExtensions
+	eInvalidConfigurationException                                   smithy.SchemaExtensions
+	eInvalidConfigurationException_message                           smithy.SchemaExtensions
+	e_InvoiceLogo                                                    smithy.SchemaExtensions
+	e_LegalName                                                      smithy.SchemaExtensions
+	e_MarginFraction                                                 smithy.SchemaExtensions
+	e_MarginList                                                     smithy.SchemaExtensions
+	e_MarginList_member                                              smithy.SchemaExtensions
+	eMarketInputs                                                    smithy.SchemaExtensions
+	eMarketInputs_expectedUsers                                      smithy.SchemaExtensions
+	eMarketInputs_measuredConversion                                 smithy.SchemaExtensions
+	eMarketInputs_customerTypes                                      smithy.SchemaExtensions
+	eMarketInputs_checkoutDropOff                                    smithy.SchemaExtensions
+	e_MaxResults                                                     smithy.SchemaExtensions
+	eMaxTierOutcome                                                  smithy.SchemaExtensions
+	eMaxTierOutcome_status                                           smithy.SchemaExtensions
+	eMaxTierOutcome_price                                            smithy.SchemaExtensions
+	eMaxTierStatus                                                   smithy.SchemaExtensions
+	eMaxTierStatus_INCLUDED                                          smithy.SchemaExtensions
+	eMaxTierStatus_INCLUDED_AS_REQUESTED                             smithy.SchemaExtensions
+	eMaxTierStatus_NOT_INCLUDED                                      smithy.SchemaExtensions
+	eMeasuredConversion                                              smithy.SchemaExtensions
+	eMeasuredConversion_payingUsers                                  smithy.SchemaExtensions
+	eMeasuredConversion_users                                        smithy.SchemaExtensions
+	eMetric                                                          smithy.SchemaExtensions
+	eMetric_appId                                                    smithy.SchemaExtensions
+	eMetric_metricId                                                 smithy.SchemaExtensions
+	eMetric_name                                                     smithy.SchemaExtensions
+	eMetric_description                                              smithy.SchemaExtensions
+	eMetric_eventType                                                smithy.SchemaExtensions
+	eMetric_unitName                                                 smithy.SchemaExtensions
+	eMetric_definition                                               smithy.SchemaExtensions
+	eMetric_arn                                                      smithy.SchemaExtensions
+	eMetric_stage                                                    smithy.SchemaExtensions
+	eMetricDefinition                                                smithy.SchemaExtensions
+	eMetricDefinition_filters                                        smithy.SchemaExtensions
+	eMetricDefinition_function                                       smithy.SchemaExtensions
+	eMetricDefinition_functionField                                  smithy.SchemaExtensions
+	eMetricDefinition_groupBy                                        smithy.SchemaExtensions
+	eMetricDefinition_period                                         smithy.SchemaExtensions
+	e_MetricDescription                                              smithy.SchemaExtensions
+	e_MetricDisplayName                                              smithy.SchemaExtensions
+	eMetricFilter                                                    smithy.SchemaExtensions
+	eMetricFilter_field                                              smithy.SchemaExtensions
+	eMetricFilter_operator                                           smithy.SchemaExtensions
+	eMetricFilter_values                                             smithy.SchemaExtensions
+	e_MetricFilterList                                               smithy.SchemaExtensions
+	e_MetricFilterList_member                                        smithy.SchemaExtensions
+	e_MetricId                                                       smithy.SchemaExtensions
+	e_MetricList                                                     smithy.SchemaExtensions
+	e_MetricList_member                                              smithy.SchemaExtensions
+	e_MetricName                                                     smithy.SchemaExtensions
+	eMetricUsage                                                     smithy.SchemaExtensions
+	eMetricUsage_metricId                                            smithy.SchemaExtensions
+	eMetricUsage_quantity                                            smithy.SchemaExtensions
+	e_MetricUsageList                                                smithy.SchemaExtensions
+	e_MetricUsageList_member                                         smithy.SchemaExtensions
+	eModelComparison                                                 smithy.SchemaExtensions
+	eModelComparison_pricingModel                                    smithy.SchemaExtensions
+	eModelComparison_monthlyProfit                                   smithy.SchemaExtensions
+	eModelComparison_monthlyRevenue                                  smithy.SchemaExtensions
+	eModelComparison_margin                                          smithy.SchemaExtensions
+	eModelComparison_paidShare                                       smithy.SchemaExtensions
+	e_ModelComparisonList                                            smithy.SchemaExtensions
+	e_ModelComparisonList_member                                     smithy.SchemaExtensions
+	e_ModeledCount                                                   smithy.SchemaExtensions
+	e_NextToken                                                      smithy.SchemaExtensions
+	e_NonNegativeQuantity                                            smithy.SchemaExtensions
+	eOneTimePrice                                                    smithy.SchemaExtensions
+	eOneTimePrice_arn                                                smithy.SchemaExtensions
+	eOneTimePrice_appId                                              smithy.SchemaExtensions
+	eOneTimePrice_oneTimePriceId                                     smithy.SchemaExtensions
+	eOneTimePrice_definition                                         smithy.SchemaExtensions
+	eOneTimePrice_stage                                              smithy.SchemaExtensions
+	eOneTimePriceDefinition                                          smithy.SchemaExtensions
+	eOneTimePriceDefinition_name                                     smithy.SchemaExtensions
+	eOneTimePriceDefinition_price                                    smithy.SchemaExtensions
+	eOneTimePriceDefinition_metricId                                 smithy.SchemaExtensions
+	eOneTimePriceDefinition_capacity                                 smithy.SchemaExtensions
+	e_OneTimePriceId                                                 smithy.SchemaExtensions
+	e_OneTimePriceList                                               smithy.SchemaExtensions
+	e_OneTimePriceList_member                                        smithy.SchemaExtensions
+	e_OperationName                                                  smithy.SchemaExtensions
+	eOutsideOption                                                   smithy.SchemaExtensions
+	eOutsideOption_name                                              smithy.SchemaExtensions
+	eOutsideOption_monthlyCost                                       smithy.SchemaExtensions
+	eOutsideOption_quality                                           smithy.SchemaExtensions
+	eOutsideOption_features                                          smithy.SchemaExtensions
+	e_OutsideOptionList                                              smithy.SchemaExtensions
+	e_OutsideOptionList_member                                       smithy.SchemaExtensions
+	eOveragePolicy                                                   smithy.SchemaExtensions
+	eOveragePolicy_NO_OVERAGE_THROTTLE                               smithy.SchemaExtensions
+	eOveragePolicy_APPLY_FIXED_OVERAGE                               smithy.SchemaExtensions
+	eOveragePolicy_APPLY_TIERED_OVERAGE                              smithy.SchemaExtensions
+	e_PayingUserCount                                                smithy.SchemaExtensions
+	ePaymentFailurePolicy                                            smithy.SchemaExtensions
+	ePaymentFailurePolicy_retryAttempts                              smithy.SchemaExtensions
+	ePaymentFailurePolicy_retryWindowDays                            smithy.SchemaExtensions
+	ePaymentFailurePolicy_downgradeToPlanId                          smithy.SchemaExtensions
+	e_PaymentRegistrationId                                          smithy.SchemaExtensions
+	ePaymentRegistrationStatus                                       smithy.SchemaExtensions
+	ePaymentRegistrationStatus_ACTIVE                                smithy.SchemaExtensions
+	ePaymentRegistrationStatus_PENDING                               smithy.SchemaExtensions
+	ePaymentRegistrationStatus_FAILED                                smithy.SchemaExtensions
+	ePendingChange                                                   smithy.SchemaExtensions
+	ePendingChange_planId                                            smithy.SchemaExtensions
+	ePendingChange_planName                                          smithy.SchemaExtensions
+	ePendingChange_effectiveAt                                       smithy.SchemaExtensions
+	ePeriodType                                                      smithy.SchemaExtensions
+	ePeriodType_MONTHLY                                              smithy.SchemaExtensions
+	ePlan                                                            smithy.SchemaExtensions
+	ePlan_appId                                                      smithy.SchemaExtensions
+	ePlan_planId                                                     smithy.SchemaExtensions
+	ePlan_definition                                                 smithy.SchemaExtensions
+	ePlan_stage                                                      smithy.SchemaExtensions
+	ePlan_createdAt                                                  smithy.SchemaExtensions
+	ePlan_updatedAt                                                  smithy.SchemaExtensions
+	ePlan_arn                                                        smithy.SchemaExtensions
+	ePlanDefinition                                                  smithy.SchemaExtensions
+	ePlanDefinition_name                                             smithy.SchemaExtensions
+	ePlanDefinition_description                                      smithy.SchemaExtensions
+	ePlanDefinition_billingCycle                                     smithy.SchemaExtensions
+	ePlanDefinition_subscriptionPrice                                smithy.SchemaExtensions
+	ePlanDefinition_includedQuotas                                   smithy.SchemaExtensions
+	ePlanDefinition_taxCode                                          smithy.SchemaExtensions
+	ePlanDefinition_paymentFailurePolicy                             smithy.SchemaExtensions
+	e_PlanId                                                         smithy.SchemaExtensions
+	ePlanInclusion                                                   smithy.SchemaExtensions
+	ePlanInclusion_INCLUDE                                           smithy.SchemaExtensions
+	ePlanInclusion_EXCLUDE                                           smithy.SchemaExtensions
+	e_PlanList                                                       smithy.SchemaExtensions
+	e_PlanList_member                                                smithy.SchemaExtensions
+	e_PlanName                                                       smithy.SchemaExtensions
+	ePlanOptions                                                     smithy.SchemaExtensions
+	ePlanOptions_pricingModelPreference                              smithy.SchemaExtensions
+	ePlanOptions_freeTierInclusion                                   smithy.SchemaExtensions
+	ePlanOptions_maxTierInclusion                                    smithy.SchemaExtensions
+	ePlanOptions_annualPlanInclusion                                 smithy.SchemaExtensions
+	ePlanOptions_creditPackInclusion                                 smithy.SchemaExtensions
+	ePlanOptions_planPrices                                          smithy.SchemaExtensions
+	ePlanOptions_publishedPrice                                      smithy.SchemaExtensions
+	ePlanOptionsOutcome                                              smithy.SchemaExtensions
+	ePlanOptionsOutcome_preferenceOutcome                            smithy.SchemaExtensions
+	ePlanOptionsOutcome_freeTier                                     smithy.SchemaExtensions
+	ePlanOptionsOutcome_maxTier                                      smithy.SchemaExtensions
+	ePlanOptionsOutcome_evaluatedPlanPrices                          smithy.SchemaExtensions
+	ePlanPrice                                                       smithy.SchemaExtensions
+	ePlanPrice_planCode                                              smithy.SchemaExtensions
+	ePlanPrice_actionName                                            smithy.SchemaExtensions
+	ePlanPrice_price                                                 smithy.SchemaExtensions
+	e_PlanPriceList                                                  smithy.SchemaExtensions
+	e_PlanPriceList_member                                           smithy.SchemaExtensions
+	e_PlanRecommendationAppName                                      smithy.SchemaExtensions
+	ePlanRecommendationAppType                                       smithy.SchemaExtensions
+	ePlanRecommendationAppType_INFRASTRUCTURE                        smithy.SchemaExtensions
+	ePlanRecommendationAppType_DAILY_WORKFLOW                        smithy.SchemaExtensions
+	ePlanRecommendationAppType_PERIODIC_WORKFLOW                     smithy.SchemaExtensions
+	ePlanRecommendationAppType_POINT_UTILITY                         smithy.SchemaExtensions
+	ePlanRecommendationAppType_CREATIVE                              smithy.SchemaExtensions
+	ePlanRecommendationAppType_API_WRAPPER                           smithy.SchemaExtensions
+	ePlanRecommendationCostStatus                                    smithy.SchemaExtensions
+	ePlanRecommendationCostStatus_COMPLETE                           smithy.SchemaExtensions
+	ePlanRecommendationCostStatus_INCOMPLETE                         smithy.SchemaExtensions
+	ePlanRecommendationCostStatus_NOT_CHECKED                        smithy.SchemaExtensions
+	ePlanSelectionRedirect                                           smithy.SchemaExtensions
+	ePlanSelectionRedirect_pricingUrl                                smithy.SchemaExtensions
+	ePlanSelectionRedirect_sessionToken                              smithy.SchemaExtensions
+	ePlanSelectionRedirect_expiresAt                                 smithy.SchemaExtensions
+	ePlanStage                                                       smithy.SchemaExtensions
+	ePlanStage_DRAFT                                                 smithy.SchemaExtensions
+	ePlanStage_PUBLISHED                                             smithy.SchemaExtensions
+	e_PositiveQuantity                                               smithy.SchemaExtensions
+	e_PostalCode                                                     smithy.SchemaExtensions
+	ePrice                                                           smithy.SchemaExtensions
+	ePrice_currencyCode                                              smithy.SchemaExtensions
+	ePrice_amount                                                    smithy.SchemaExtensions
+	e_PriceAmount                                                    smithy.SchemaExtensions
+	ePriceRange                                                      smithy.SchemaExtensions
+	ePriceRange_low                                                  smithy.SchemaExtensions
+	ePriceRange_high                                                 smithy.SchemaExtensions
+	ePricingAnalysis                                                 smithy.SchemaExtensions
+	ePricingAnalysis_modelComparison                                 smithy.SchemaExtensions
+	ePricingAnalysis_pricingModelCaveats                             smithy.SchemaExtensions
+	ePricingAnalysis_frictionAlternative                             smithy.SchemaExtensions
+	ePricingModel                                                    smithy.SchemaExtensions
+	ePricingModel_FLAT                                               smithy.SchemaExtensions
+	ePricingModel_TIERED                                             smithy.SchemaExtensions
+	ePricingModel_PER_USE                                            smithy.SchemaExtensions
+	ePricingModel_PER_USE_SPLIT                                      smithy.SchemaExtensions
+	ePricingModelCaveat                                              smithy.SchemaExtensions
+	ePricingModelCaveat_CLOSE_CALL                                   smithy.SchemaExtensions
+	ePricingModelCaveat_CHECKOUT_DROP_OFF                            smithy.SchemaExtensions
+	e_PricingModelCaveatList                                         smithy.SchemaExtensions
+	e_PricingModelCaveatList_member                                  smithy.SchemaExtensions
+	ePricingPreferenceOutcome                                        smithy.SchemaExtensions
+	ePricingPreferenceOutcome_HONORED                                smithy.SchemaExtensions
+	ePricingPreferenceOutcome_NOT_HONORED                            smithy.SchemaExtensions
+	ePricingPreferenceOutcome_NOT_REQUESTED                          smithy.SchemaExtensions
+	e_ProductTaxCode                                                 smithy.SchemaExtensions
+	e_PropertyKey                                                    smithy.SchemaExtensions
+	e_PropertyValue                                                  smithy.SchemaExtensions
+	ePublishedPrice                                                  smithy.SchemaExtensions
+	ePublishedPrice_currencyCode                                     smithy.SchemaExtensions
+	ePublishedPrice_amount                                           smithy.SchemaExtensions
+	e_Quantity                                                       smithy.SchemaExtensions
+	e_QuotaAmount                                                    smithy.SchemaExtensions
+	eRecommendationConfidence                                        smithy.SchemaExtensions
+	eRecommendationConfidence_HIGH                                   smithy.SchemaExtensions
+	eRecommendationConfidence_MEDIUM                                 smithy.SchemaExtensions
+	eRecommendationConfidence_LOW                                    smithy.SchemaExtensions
+	e_RecommendationText                                             smithy.SchemaExtensions
+	eRecommendationVerdict                                           smithy.SchemaExtensions
+	eRecommendationVerdict_HEALTHY                                   smithy.SchemaExtensions
+	eRecommendationVerdict_THIN_MARGIN                               smithy.SchemaExtensions
+	eRecommendationVerdict_NOT_MONETIZABLE                           smithy.SchemaExtensions
+	eRecommendationVerdict_COST_ONLY                                 smithy.SchemaExtensions
+	eRecommendationVerdict_COST_NOT_CHECKED                          smithy.SchemaExtensions
+	e_RecommendationVersion                                          smithy.SchemaExtensions
+	eRecommendedCreditPack                                           smithy.SchemaExtensions
+	eRecommendedCreditPack_name                                      smithy.SchemaExtensions
+	eRecommendedCreditPack_actionName                                smithy.SchemaExtensions
+	eRecommendedCreditPack_quantity                                  smithy.SchemaExtensions
+	eRecommendedCreditPack_price                                     smithy.SchemaExtensions
+	e_RecommendedCreditPackList                                      smithy.SchemaExtensions
+	e_RecommendedCreditPackList_member                               smithy.SchemaExtensions
+	eRecommendedPlan                                                 smithy.SchemaExtensions
+	eRecommendedPlan_planCode                                        smithy.SchemaExtensions
+	eRecommendedPlan_name                                            smithy.SchemaExtensions
+	eRecommendedPlan_billingCycle                                    smithy.SchemaExtensions
+	eRecommendedPlan_price                                           smithy.SchemaExtensions
+	eRecommendedPlan_includedQuotas                                  smithy.SchemaExtensions
+	eRecommendedPlan_upgradePlanCodes                                smithy.SchemaExtensions
+	eRecommendedPlan_downgradePlanCodes                              smithy.SchemaExtensions
+	e_RecommendedPlanCode                                            smithy.SchemaExtensions
+	e_RecommendedPlanCodeList                                        smithy.SchemaExtensions
+	e_RecommendedPlanCodeList_member                                 smithy.SchemaExtensions
+	e_RecommendedPlanList                                            smithy.SchemaExtensions
+	e_RecommendedPlanList_member                                     smithy.SchemaExtensions
+	e_RecommendedPlanName                                            smithy.SchemaExtensions
+	eRecommendedQuota                                                smithy.SchemaExtensions
+	eRecommendedQuota_actionName                                     smithy.SchemaExtensions
+	eRecommendedQuota_includedQuantity                               smithy.SchemaExtensions
+	eRecommendedQuota_overagePolicy                                  smithy.SchemaExtensions
+	eRecommendedQuota_overagePrice                                   smithy.SchemaExtensions
+	e_RecommendedQuotaList                                           smithy.SchemaExtensions
+	e_RecommendedQuotaList_member                                    smithy.SchemaExtensions
+	e_Region                                                         smithy.SchemaExtensions
+	e_RenderedText                                                   smithy.SchemaExtensions
+	eRequestContext                                                  smithy.SchemaExtensions
+	eRequestContext_nonAwsCostsNote                                  smithy.SchemaExtensions
+	eRequestContext_valueBasis                                       smithy.SchemaExtensions
+	eRequestContext_expectedUsersBasis                               smithy.SchemaExtensions
+	eRequestContext_usageSources                                     smithy.SchemaExtensions
+	eRequestContext_customerTypeDescriptions                         smithy.SchemaExtensions
+	eRequestScope                                                    smithy.SchemaExtensions
+	eRequestScope_SANDBOX                                            smithy.SchemaExtensions
+	eRequestScope_LIVE                                               smithy.SchemaExtensions
+	e_ResourceArn                                                    smithy.SchemaExtensions
+	eResourceNotFoundException                                       smithy.SchemaExtensions
+	eResourceNotFoundException_message                               smithy.SchemaExtensions
+	eResourceNotFoundException_resourceId                            smithy.SchemaExtensions
+	eResourceNotFoundException_resourceType                          smithy.SchemaExtensions
+	eRevenueGroup                                                    smithy.SchemaExtensions
+	eRevenueGroup_key                                                smithy.SchemaExtensions
+	eRevenueGroup_users                                              smithy.SchemaExtensions
+	eRevenueGroup_subscriptionRevenue                                smithy.SchemaExtensions
+	eRevenueGroup_usageRevenue                                       smithy.SchemaExtensions
+	eRevenueGroup_totalRevenue                                       smithy.SchemaExtensions
+	e_RevenueGroupList                                               smithy.SchemaExtensions
+	e_RevenueGroupList_member                                        smithy.SchemaExtensions
+	eRevenueSummaryDimension                                         smithy.SchemaExtensions
+	eRevenueSummaryDimension_PLAN                                    smithy.SchemaExtensions
+	e_RevenueSummaryFilterBy                                         smithy.SchemaExtensions
+	e_RevenueSummaryFilterBy_key                                     smithy.SchemaExtensions
+	e_RevenueSummaryFilterBy_value                                   smithy.SchemaExtensions
+	e_Revision                                                       smithy.SchemaExtensions
+	eRevisionConflictException                                       smithy.SchemaExtensions
+	eRevisionConflictException_message                               smithy.SchemaExtensions
+	eRevisionConflictException_currentRevision                       smithy.SchemaExtensions
+	e_SegmentMultiplier                                              smithy.SchemaExtensions
+	e_SellerDisplayName                                              smithy.SchemaExtensions
+	e_SensitiveAssumptionText                                        smithy.SchemaExtensions
+	eServiceEventStatus                                              smithy.SchemaExtensions
+	eServiceEventStatus_ACCEPTED                                     smithy.SchemaExtensions
+	e_ServiceName                                                    smithy.SchemaExtensions
+	eServiceQuotaExceededException                                   smithy.SchemaExtensions
+	eServiceQuotaExceededException_message                           smithy.SchemaExtensions
+	eServiceQuotaExceededException_resourceId                        smithy.SchemaExtensions
+	eServiceQuotaExceededException_resourceType                      smithy.SchemaExtensions
+	eServiceQuotaExceededException_serviceCode                       smithy.SchemaExtensions
+	eServiceQuotaExceededException_quotaCode                         smithy.SchemaExtensions
+	eServiceUnavailableException                                     smithy.SchemaExtensions
+	eServiceUnavailableException_message                             smithy.SchemaExtensions
+	eServiceUnavailableException_retryAfterSeconds                   smithy.SchemaExtensions
+	e_SessionDurationSeconds                                         smithy.SchemaExtensions
+	e_SessionToken                                                   smithy.SchemaExtensions
+	e_SignedUsdAmount                                                smithy.SchemaExtensions
+	e_SourceEventType                                                smithy.SchemaExtensions
+	eSubscription                                                    smithy.SchemaExtensions
+	eSubscription_appId                                              smithy.SchemaExtensions
+	eSubscription_userId                                             smithy.SchemaExtensions
+	eSubscription_planId                                             smithy.SchemaExtensions
+	eSubscription_effectiveAt                                        smithy.SchemaExtensions
+	eSubscription_billingAnchorDate                                  smithy.SchemaExtensions
+	eSubscription_billingCycle                                       smithy.SchemaExtensions
+	eSubscriptionChange                                              smithy.SchemaExtensions
+	eSubscriptionChange_effectiveAt                                  smithy.SchemaExtensions
+	eSubscriptionGroup                                               smithy.SchemaExtensions
+	eSubscriptionGroup_key                                           smithy.SchemaExtensions
+	eSubscriptionGroup_count                                         smithy.SchemaExtensions
+	e_SubscriptionGroupList                                          smithy.SchemaExtensions
+	e_SubscriptionGroupList_member                                   smithy.SchemaExtensions
+	e_SubscriptionRecordList                                         smithy.SchemaExtensions
+	e_SubscriptionRecordList_member                                  smithy.SchemaExtensions
+	eSubscriptionSummary                                             smithy.SchemaExtensions
+	eSubscriptionSummary_appId                                       smithy.SchemaExtensions
+	eSubscriptionSummary_userId                                      smithy.SchemaExtensions
+	eSubscriptionSummary_planId                                      smithy.SchemaExtensions
+	eSubscriptionSummary_effectiveAt                                 smithy.SchemaExtensions
+	eSubscriptionSummary_billingAnchorDate                           smithy.SchemaExtensions
+	eSubscriptionSummary_billingCycle                                smithy.SchemaExtensions
+	eSubscriptionSummaryDimension                                    smithy.SchemaExtensions
+	eSubscriptionSummaryDimension_STATUS                             smithy.SchemaExtensions
+	eSubscriptionSummaryDimension_PLAN                               smithy.SchemaExtensions
+	e_SubscriptionSummaryFilterBy                                    smithy.SchemaExtensions
+	e_SubscriptionSummaryFilterBy_key                                smithy.SchemaExtensions
+	e_SubscriptionSummaryFilterBy_value                              smithy.SchemaExtensions
+	e_SubscriptionSummaryList                                        smithy.SchemaExtensions
+	e_SubscriptionSummaryList_member                                 smithy.SchemaExtensions
+	e_SupportPhone                                                   smithy.SchemaExtensions
+	e_TaggableResourceArn                                            smithy.SchemaExtensions
+	e_TagKey                                                         smithy.SchemaExtensions
+	e_TagKeyList                                                     smithy.SchemaExtensions
+	e_TagKeyList_member                                              smithy.SchemaExtensions
+	e_TagMap                                                         smithy.SchemaExtensions
+	e_TagMap_key                                                     smithy.SchemaExtensions
+	e_TagMap_value                                                   smithy.SchemaExtensions
+	e_TagValue                                                       smithy.SchemaExtensions
+	e_TaxCollectionType                                              smithy.SchemaExtensions
+	e_TaxLocalityCode                                                smithy.SchemaExtensions
+	eTaxRegistration                                                 smithy.SchemaExtensions
+	eTaxRegistration_countryCode                                     smithy.SchemaExtensions
+	eTaxRegistration_state                                           smithy.SchemaExtensions
+	eTaxRegistration_collectionType                                  smithy.SchemaExtensions
+	eTaxRegistration_registrationType                                smithy.SchemaExtensions
+	eTaxRegistration_registrationId                                  smithy.SchemaExtensions
+	eTaxRegistration_locality                                        smithy.SchemaExtensions
+	e_TaxRegistrationId                                              smithy.SchemaExtensions
+	e_TaxRegistrationList                                            smithy.SchemaExtensions
+	e_TaxRegistrationList_member                                     smithy.SchemaExtensions
+	e_TaxRegistrationNumber                                          smithy.SchemaExtensions
+	eTaxRegistrationType                                             smithy.SchemaExtensions
+	eTaxRegistrationType_SALES_USE                                   smithy.SchemaExtensions
+	eTaxRegistrationType_RETAIL_DELIVERY_FEE                         smithy.SchemaExtensions
+	eTaxRegistrationType_VAT                                         smithy.SchemaExtensions
+	eTaxRegistrationType_VAT_OSS                                     smithy.SchemaExtensions
+	eTaxRegistrationType_VAT_IOSS                                    smithy.SchemaExtensions
+	eTaxRegistrationType_GST                                         smithy.SchemaExtensions
+	eTaxRegistrationType_FEDERAL_EIN                                 smithy.SchemaExtensions
+	eTaxRegistrationType_CPF                                         smithy.SchemaExtensions
+	eTaxRegistrationType_CNPJ                                        smithy.SchemaExtensions
+	eTaxRegistrationType_SST                                         smithy.SchemaExtensions
+	eTaxRegistrationType_TIN                                         smithy.SchemaExtensions
+	eTaxRegistrationType_NIP                                         smithy.SchemaExtensions
+	eTaxRegistrationType_NPWP                                        smithy.SchemaExtensions
+	eTaxRegistrationType_NCID                                        smithy.SchemaExtensions
+	e_ThirdPartyCostDescription                                      smithy.SchemaExtensions
+	eThirdPartyCostFrequency                                         smithy.SchemaExtensions
+	eThirdPartyCostFrequency_MONTHLY                                 smithy.SchemaExtensions
+	e_ThirdPartyCostId                                               smithy.SchemaExtensions
+	eThirdPartyCostItem                                              smithy.SchemaExtensions
+	eThirdPartyCostItem_appId                                        smithy.SchemaExtensions
+	eThirdPartyCostItem_costId                                       smithy.SchemaExtensions
+	eThirdPartyCostItem_label                                        smithy.SchemaExtensions
+	eThirdPartyCostItem_amount                                       smithy.SchemaExtensions
+	eThirdPartyCostItem_frequency                                    smithy.SchemaExtensions
+	eThirdPartyCostItem_currency                                     smithy.SchemaExtensions
+	eThirdPartyCostItem_description                                  smithy.SchemaExtensions
+	eThirdPartyCostItem_effectiveFrom                                smithy.SchemaExtensions
+	eThirdPartyCostItem_effectiveTo                                  smithy.SchemaExtensions
+	eThirdPartyCostItem_createdAt                                    smithy.SchemaExtensions
+	eThirdPartyCostItem_updatedAt                                    smithy.SchemaExtensions
+	e_ThirdPartyCostItemList                                         smithy.SchemaExtensions
+	e_ThirdPartyCostItemList_member                                  smithy.SchemaExtensions
+	e_ThirdPartyCostLabel                                            smithy.SchemaExtensions
+	e_ThirdPartyCostMonth                                            smithy.SchemaExtensions
+	eThrottlingException                                             smithy.SchemaExtensions
+	eThrottlingException_message                                     smithy.SchemaExtensions
+	eThrottlingException_serviceCode                                 smithy.SchemaExtensions
+	eThrottlingException_quotaCode                                   smithy.SchemaExtensions
+	eThrottlingException_retryAfterSeconds                           smithy.SchemaExtensions
+	eTierBand                                                        smithy.SchemaExtensions
+	eTierBand_firstUnit                                              smithy.SchemaExtensions
+	eTierBand_lastUnit                                               smithy.SchemaExtensions
+	eTierBand_unitPrice                                              smithy.SchemaExtensions
+	e_TierBandList                                                   smithy.SchemaExtensions
+	e_TierBandList_member                                            smithy.SchemaExtensions
+	eTieredOverage                                                   smithy.SchemaExtensions
+	eTieredOverage_semantics                                         smithy.SchemaExtensions
+	eTieredOverage_tiers                                             smithy.SchemaExtensions
+	eTieredPrice                                                     smithy.SchemaExtensions
+	eTieredPrice_semantics                                           smithy.SchemaExtensions
+	eTieredPrice_tiers                                               smithy.SchemaExtensions
+	eTierSemantics                                                   smithy.SchemaExtensions
+	eTierSemantics_GRADUATED                                         smithy.SchemaExtensions
+	eTierSemantics_VOLUME                                            smithy.SchemaExtensions
+	e_TierUnit                                                       smithy.SchemaExtensions
+	e_Timestamp                                                      smithy.SchemaExtensions
+	e_TrialDays                                                      smithy.SchemaExtensions
+	e_UnitName                                                       smithy.SchemaExtensions
+	eUnitPrice                                                       smithy.SchemaExtensions
+	eUnitPrice_actionName                                            smithy.SchemaExtensions
+	eUnitPrice_price                                                 smithy.SchemaExtensions
+	e_UnitPriceList                                                  smithy.SchemaExtensions
+	e_UnitPriceList_member                                           smithy.SchemaExtensions
+	e_UnknownCostList                                                smithy.SchemaExtensions
+	e_UnknownCostList_member                                         smithy.SchemaExtensions
+	e_UnknownCostName                                                smithy.SchemaExtensions
+	e_Url                                                            smithy.SchemaExtensions
+	eUsageGroup                                                      smithy.SchemaExtensions
+	eUsageGroup_key                                                  smithy.SchemaExtensions
+	eUsageGroup_metricName                                           smithy.SchemaExtensions
+	eUsageGroup_usage                                                smithy.SchemaExtensions
+	e_UsageGroupList                                                 smithy.SchemaExtensions
+	e_UsageGroupList_member                                          smithy.SchemaExtensions
+	eUsageSource                                                     smithy.SchemaExtensions
+	eUsageSource_ESTIMATE                                            smithy.SchemaExtensions
+	eUsageSource_MEASURED                                            smithy.SchemaExtensions
+	e_UsageSourceMap                                                 smithy.SchemaExtensions
+	e_UsageSourceMap_key                                             smithy.SchemaExtensions
+	e_UsageSourceMap_value                                           smithy.SchemaExtensions
+	eUsageSpread                                                     smithy.SchemaExtensions
+	eUsageSpread_SIMILAR                                             smithy.SchemaExtensions
+	eUsageSpread_NORMAL                                              smithy.SchemaExtensions
+	eUsageSpread_VARIED                                              smithy.SchemaExtensions
+	eUsageSpread_EXTREME                                             smithy.SchemaExtensions
+	eUsageSummaryDimension                                           smithy.SchemaExtensions
+	eUsageSummaryDimension_METRIC                                    smithy.SchemaExtensions
+	eUsageSummaryDimension_USER                                      smithy.SchemaExtensions
+	eUsageSummaryDimension_TIME                                      smithy.SchemaExtensions
+	e_UsageSummaryFilterBy                                           smithy.SchemaExtensions
+	e_UsageSummaryFilterBy_key                                       smithy.SchemaExtensions
+	e_UsageSummaryFilterBy_value                                     smithy.SchemaExtensions
+	e_UserCount                                                      smithy.SchemaExtensions
+	e_UserId                                                         smithy.SchemaExtensions
+	eValidationException                                             smithy.SchemaExtensions
+	eValidationException_message                                     smithy.SchemaExtensions
+	eValidationException_reason                                      smithy.SchemaExtensions
+	eValidationException_fieldList                                   smithy.SchemaExtensions
+	eValidationExceptionField                                        smithy.SchemaExtensions
+	eValidationExceptionField_name                                   smithy.SchemaExtensions
+	eValidationExceptionField_message                                smithy.SchemaExtensions
+	e_ValidationExceptionFieldList                                   smithy.SchemaExtensions
+	e_ValidationExceptionFieldList_member                            smithy.SchemaExtensions
+	eValidationExceptionReason                                       smithy.SchemaExtensions
+	eValidationExceptionReason_UNKNOWN_OPERATION                     smithy.SchemaExtensions
+	eValidationExceptionReason_CANNOT_PARSE                          smithy.SchemaExtensions
+	eValidationExceptionReason_FIELD_VALIDATION_FAILED               smithy.SchemaExtensions
+	eValidationExceptionReason_OTHER                                 smithy.SchemaExtensions
+	eValueKind                                                       smithy.SchemaExtensions
+	eValueKind_PRODUCTIVITY                                          smithy.SchemaExtensions
+	eValueKind_EXPERIENTIAL                                          smithy.SchemaExtensions
+	e_ValueShare                                                     smithy.SchemaExtensions
+	eArchiveMetricRequest                                            smithy.SchemaExtensions
+	eArchiveMetricRequest_appId                                      smithy.SchemaExtensions
+	eArchiveMetricRequest_metricId                                   smithy.SchemaExtensions
+	eArchiveMetricResponse                                           smithy.SchemaExtensions
+	eArchiveMetricResponse_appId                                     smithy.SchemaExtensions
+	eArchiveMetricResponse_metricId                                  smithy.SchemaExtensions
+	eArchivePlanRequest                                              smithy.SchemaExtensions
+	eArchivePlanRequest_appId                                        smithy.SchemaExtensions
+	eArchivePlanRequest_planId                                       smithy.SchemaExtensions
+	eArchivePlanResponse                                             smithy.SchemaExtensions
+	eArchivePlanResponse_appId                                       smithy.SchemaExtensions
+	eArchivePlanResponse_planId                                      smithy.SchemaExtensions
+	eCancelSubscriptionRequest                                       smithy.SchemaExtensions
+	eCancelSubscriptionRequest_appId                                 smithy.SchemaExtensions
+	eCancelSubscriptionRequest_userId                                smithy.SchemaExtensions
+	eCancelSubscriptionRequest_effectiveAt                           smithy.SchemaExtensions
+	eCancelSubscriptionRequest_scope                                 smithy.SchemaExtensions
+	eCancelSubscriptionResponse                                      smithy.SchemaExtensions
+	eCancelSubscriptionResponse_subscription                         smithy.SchemaExtensions
+	eCancelSubscriptionResponse_cancellationEffectiveAt              smithy.SchemaExtensions
+	eCreateAppRequest                                                smithy.SchemaExtensions
+	eCreateAppRequest_name                                           smithy.SchemaExtensions
+	eCreateAppRequest_description                                    smithy.SchemaExtensions
+	eCreateAppRequest_clientToken                                    smithy.SchemaExtensions
+	eCreateAppRequest_tags                                           smithy.SchemaExtensions
+	eCreateAppRequest_costTracking                                   smithy.SchemaExtensions
+	eCreateAppResponse                                               smithy.SchemaExtensions
+	eCreateAppResponse_app                                           smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationRequest                             smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationRequest_appId                       smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationRequest_legalName                   smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationRequest_developerAddress            smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationRequest_taxRegistrationNumber       smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationRequest_businessType                smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationRequest_email                       smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationRequest_supportEmail                smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationRequest_displayName                 smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationRequest_supportPhone                smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationRequest_invoiceLogo                 smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationRequest_taxRegistrations            smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationRequest_returnUrl                   smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationRequest_refreshUrl                  smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationRequest_clientToken                 smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationRequest_scope                       smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationResponse                            smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationResponse_registrationUrl            smithy.SchemaExtensions
+	eCreateAppPaymentRegistrationResponse_expiresAt                  smithy.SchemaExtensions
+	eCreateBillingPortalSessionRequest                               smithy.SchemaExtensions
+	eCreateBillingPortalSessionRequest_appId                         smithy.SchemaExtensions
+	eCreateBillingPortalSessionRequest_userId                        smithy.SchemaExtensions
+	eCreateBillingPortalSessionRequest_returnUrl                     smithy.SchemaExtensions
+	eCreateBillingPortalSessionRequest_refreshUrl                    smithy.SchemaExtensions
+	eCreateBillingPortalSessionRequest_sessionDurationSeconds        smithy.SchemaExtensions
+	eCreateBillingPortalSessionRequest_clientToken                   smithy.SchemaExtensions
+	eCreateBillingPortalSessionRequest_scope                         smithy.SchemaExtensions
+	eCreateBillingPortalSessionResponse                              smithy.SchemaExtensions
+	eCreateBillingPortalSessionResponse_billingPortalUrl             smithy.SchemaExtensions
+	eCreateBillingPortalSessionResponse_sessionToken                 smithy.SchemaExtensions
+	eCreateBillingPortalSessionResponse_expiresAt                    smithy.SchemaExtensions
+	eCreateBillingPortalSessionResponse_manageToken                  smithy.SchemaExtensions
+	eCreateMetricRequest                                             smithy.SchemaExtensions
+	eCreateMetricRequest_appId                                       smithy.SchemaExtensions
+	eCreateMetricRequest_name                                        smithy.SchemaExtensions
+	eCreateMetricRequest_description                                 smithy.SchemaExtensions
+	eCreateMetricRequest_eventType                                   smithy.SchemaExtensions
+	eCreateMetricRequest_unitName                                    smithy.SchemaExtensions
+	eCreateMetricRequest_definition                                  smithy.SchemaExtensions
+	eCreateMetricRequest_clientToken                                 smithy.SchemaExtensions
+	eCreateMetricRequest_tags                                        smithy.SchemaExtensions
+	eCreateMetricResponse                                            smithy.SchemaExtensions
+	eCreateMetricResponse_metric                                     smithy.SchemaExtensions
+	eCreateOneTimeCheckoutSessionRequest                             smithy.SchemaExtensions
+	eCreateOneTimeCheckoutSessionRequest_appId                       smithy.SchemaExtensions
+	eCreateOneTimeCheckoutSessionRequest_userId                      smithy.SchemaExtensions
+	eCreateOneTimeCheckoutSessionRequest_items                       smithy.SchemaExtensions
+	eCreateOneTimeCheckoutSessionRequest_returnUrl                   smithy.SchemaExtensions
+	eCreateOneTimeCheckoutSessionRequest_clientToken                 smithy.SchemaExtensions
+	eCreateOneTimeCheckoutSessionRequest_scope                       smithy.SchemaExtensions
+	eCreateOneTimeCheckoutSessionResponse                            smithy.SchemaExtensions
+	eCreateOneTimeCheckoutSessionResponse_checkoutUrl                smithy.SchemaExtensions
+	eCreateOneTimeCheckoutSessionResponse_expiresAt                  smithy.SchemaExtensions
+	eCreateOneTimeCheckoutSessionResponse_checkoutSessionId          smithy.SchemaExtensions
+	eCreateOneTimePriceRequest                                       smithy.SchemaExtensions
+	eCreateOneTimePriceRequest_appId                                 smithy.SchemaExtensions
+	eCreateOneTimePriceRequest_definition                            smithy.SchemaExtensions
+	eCreateOneTimePriceRequest_clientToken                           smithy.SchemaExtensions
+	eCreateOneTimePriceRequest_tags                                  smithy.SchemaExtensions
+	eCreateOneTimePriceResponse                                      smithy.SchemaExtensions
+	eCreateOneTimePriceResponse_oneTimePrice                         smithy.SchemaExtensions
+	eCreatePlanRequest                                               smithy.SchemaExtensions
+	eCreatePlanRequest_appId                                         smithy.SchemaExtensions
+	eCreatePlanRequest_definition                                    smithy.SchemaExtensions
+	eCreatePlanRequest_clientToken                                   smithy.SchemaExtensions
+	eCreatePlanRequest_tags                                          smithy.SchemaExtensions
+	eCreatePlanResponse                                              smithy.SchemaExtensions
+	eCreatePlanResponse_plan                                         smithy.SchemaExtensions
+	eCreateSubscriptionCheckoutSessionRequest                        smithy.SchemaExtensions
+	eCreateSubscriptionCheckoutSessionRequest_appId                  smithy.SchemaExtensions
+	eCreateSubscriptionCheckoutSessionRequest_userId                 smithy.SchemaExtensions
+	eCreateSubscriptionCheckoutSessionRequest_planId                 smithy.SchemaExtensions
+	eCreateSubscriptionCheckoutSessionRequest_returnUrl              smithy.SchemaExtensions
+	eCreateSubscriptionCheckoutSessionRequest_refreshUrl             smithy.SchemaExtensions
+	eCreateSubscriptionCheckoutSessionRequest_sessionDurationSeconds smithy.SchemaExtensions
+	eCreateSubscriptionCheckoutSessionRequest_clientToken            smithy.SchemaExtensions
+	eCreateSubscriptionCheckoutSessionRequest_scope                  smithy.SchemaExtensions
+	eCreateSubscriptionCheckoutSessionResponse                       smithy.SchemaExtensions
+	eCreateSubscriptionCheckoutSessionResponse_outcome               smithy.SchemaExtensions
+	eDeleteAppRequest                                                smithy.SchemaExtensions
+	eDeleteAppRequest_appId                                          smithy.SchemaExtensions
+	eDeleteAppRequest_identifier                                     smithy.SchemaExtensions
+	eDeleteAppRequest_scope                                          smithy.SchemaExtensions
+	eDeleteAppResponse                                               smithy.SchemaExtensions
+	eDeleteAppResponse_appId                                         smithy.SchemaExtensions
+	eDeleteAppResponse_status                                        smithy.SchemaExtensions
+	eDeleteAppResponse_arn                                           smithy.SchemaExtensions
+	eDeleteOneTimePriceRequest                                       smithy.SchemaExtensions
+	eDeleteOneTimePriceRequest_appId                                 smithy.SchemaExtensions
+	eDeleteOneTimePriceRequest_oneTimePriceId                        smithy.SchemaExtensions
+	eDeleteOneTimePriceRequest_clientToken                           smithy.SchemaExtensions
+	eDeleteOneTimePriceResponse                                      smithy.SchemaExtensions
+	eDeleteThirdPartyCostRequest                                     smithy.SchemaExtensions
+	eDeleteThirdPartyCostRequest_appId                               smithy.SchemaExtensions
+	eDeleteThirdPartyCostRequest_costId                              smithy.SchemaExtensions
+	eDeleteThirdPartyCostResponse                                    smithy.SchemaExtensions
+	eGetAppInfraCostSummaryRequest                                   smithy.SchemaExtensions
+	eGetAppInfraCostSummaryRequest_appId                             smithy.SchemaExtensions
+	eGetAppInfraCostSummaryRequest_startedAt                         smithy.SchemaExtensions
+	eGetAppInfraCostSummaryRequest_endedAt                           smithy.SchemaExtensions
+	eGetAppInfraCostSummaryRequest_costType                          smithy.SchemaExtensions
+	eGetAppInfraCostSummaryRequest_groupBy                           smithy.SchemaExtensions
+	eGetAppInfraCostSummaryRequest_filterBy                          smithy.SchemaExtensions
+	eGetAppInfraCostSummaryRequest_scope                             smithy.SchemaExtensions
+	eGetAppInfraCostSummaryResponse                                  smithy.SchemaExtensions
+	eGetAppInfraCostSummaryResponse_appId                            smithy.SchemaExtensions
+	eGetAppInfraCostSummaryResponse_costType                         smithy.SchemaExtensions
+	eGetAppInfraCostSummaryResponse_currency                         smithy.SchemaExtensions
+	eGetAppInfraCostSummaryResponse_groupBy                          smithy.SchemaExtensions
+	eGetAppInfraCostSummaryResponse_total                            smithy.SchemaExtensions
+	eGetAppInfraCostSummaryResponse_groups                           smithy.SchemaExtensions
+	eGetAppInfraCostSummaryResponse_startedAt                        smithy.SchemaExtensions
+	eGetAppInfraCostSummaryResponse_endedAt                          smithy.SchemaExtensions
+	eGetAppInfraCostSummaryResponse_updatedAt                        smithy.SchemaExtensions
+	eGetAppRequest                                                   smithy.SchemaExtensions
+	eGetAppRequest_appId                                             smithy.SchemaExtensions
+	eGetAppRequest_identifier                                        smithy.SchemaExtensions
+	eGetAppRequest_scope                                             smithy.SchemaExtensions
+	eGetAppResponse                                                  smithy.SchemaExtensions
+	eGetAppResponse_app                                              smithy.SchemaExtensions
+	eGetAppPaymentRegistrationRequest                                smithy.SchemaExtensions
+	eGetAppPaymentRegistrationRequest_appId                          smithy.SchemaExtensions
+	eGetAppPaymentRegistrationRequest_scope                          smithy.SchemaExtensions
+	eGetAppPaymentRegistrationResponse                               smithy.SchemaExtensions
+	eGetAppPaymentRegistrationResponse_appPaymentRegistration        smithy.SchemaExtensions
+	eGetAppRevenueSummaryRequest                                     smithy.SchemaExtensions
+	eGetAppRevenueSummaryRequest_appId                               smithy.SchemaExtensions
+	eGetAppRevenueSummaryRequest_period                              smithy.SchemaExtensions
+	eGetAppRevenueSummaryRequest_groupBy                             smithy.SchemaExtensions
+	eGetAppRevenueSummaryRequest_filterBy                            smithy.SchemaExtensions
+	eGetAppRevenueSummaryRequest_scope                               smithy.SchemaExtensions
+	eGetAppRevenueSummaryResponse                                    smithy.SchemaExtensions
+	eGetAppRevenueSummaryResponse_appId                              smithy.SchemaExtensions
+	eGetAppRevenueSummaryResponse_period                             smithy.SchemaExtensions
+	eGetAppRevenueSummaryResponse_currency                           smithy.SchemaExtensions
+	eGetAppRevenueSummaryResponse_groupBy                            smithy.SchemaExtensions
+	eGetAppRevenueSummaryResponse_totalRevenue                       smithy.SchemaExtensions
+	eGetAppRevenueSummaryResponse_subscriptionRevenue                smithy.SchemaExtensions
+	eGetAppRevenueSummaryResponse_usageRevenue                       smithy.SchemaExtensions
+	eGetAppRevenueSummaryResponse_groups                             smithy.SchemaExtensions
+	eGetAppRevenueSummaryResponse_updatedAt                          smithy.SchemaExtensions
+	eGetAppSubscriptionSummaryRequest                                smithy.SchemaExtensions
+	eGetAppSubscriptionSummaryRequest_appId                          smithy.SchemaExtensions
+	eGetAppSubscriptionSummaryRequest_groupBy                        smithy.SchemaExtensions
+	eGetAppSubscriptionSummaryRequest_filterBy                       smithy.SchemaExtensions
+	eGetAppSubscriptionSummaryRequest_scope                          smithy.SchemaExtensions
+	eGetAppSubscriptionSummaryResponse                               smithy.SchemaExtensions
+	eGetAppSubscriptionSummaryResponse_appId                         smithy.SchemaExtensions
+	eGetAppSubscriptionSummaryResponse_groupBy                       smithy.SchemaExtensions
+	eGetAppSubscriptionSummaryResponse_totalSubscribers              smithy.SchemaExtensions
+	eGetAppSubscriptionSummaryResponse_groups                        smithy.SchemaExtensions
+	eGetAppSubscriptionSummaryResponse_updatedAt                     smithy.SchemaExtensions
+	eGetAppUsageSummaryRequest                                       smithy.SchemaExtensions
+	eGetAppUsageSummaryRequest_appId                                 smithy.SchemaExtensions
+	eGetAppUsageSummaryRequest_startedAt                             smithy.SchemaExtensions
+	eGetAppUsageSummaryRequest_endedAt                               smithy.SchemaExtensions
+	eGetAppUsageSummaryRequest_groupBy                               smithy.SchemaExtensions
+	eGetAppUsageSummaryRequest_filterBy                              smithy.SchemaExtensions
+	eGetAppUsageSummaryRequest_scope                                 smithy.SchemaExtensions
+	eGetAppUsageSummaryResponse                                      smithy.SchemaExtensions
+	eGetAppUsageSummaryResponse_appId                                smithy.SchemaExtensions
+	eGetAppUsageSummaryResponse_groupBy                              smithy.SchemaExtensions
+	eGetAppUsageSummaryResponse_totalEvents                          smithy.SchemaExtensions
+	eGetAppUsageSummaryResponse_groups                               smithy.SchemaExtensions
+	eGetAppUsageSummaryResponse_startedAt                            smithy.SchemaExtensions
+	eGetAppUsageSummaryResponse_endedAt                              smithy.SchemaExtensions
+	eGetAppUsageSummaryResponse_updatedAt                            smithy.SchemaExtensions
+	eGetEntitlementDecisionRequest                                   smithy.SchemaExtensions
+	eGetEntitlementDecisionRequest_appId                             smithy.SchemaExtensions
+	eGetEntitlementDecisionRequest_userId                            smithy.SchemaExtensions
+	eGetEntitlementDecisionRequest_eventType                         smithy.SchemaExtensions
+	eGetEntitlementDecisionRequest_scope                             smithy.SchemaExtensions
+	eGetEntitlementDecisionRequest_quantity                          smithy.SchemaExtensions
+	eGetEntitlementDecisionRequest_properties                        smithy.SchemaExtensions
+	eGetEntitlementDecisionResponse                                  smithy.SchemaExtensions
+	eGetEntitlementDecisionResponse_decision                         smithy.SchemaExtensions
+	eGetEntitlementDecisionResponse_reason                           smithy.SchemaExtensions
+	eGetEntitlementDecisionResponse_planId                           smithy.SchemaExtensions
+	eGetEntitlementDecisionResponse_metrics                          smithy.SchemaExtensions
+	eGetMetricRequest                                                smithy.SchemaExtensions
+	eGetMetricRequest_appId                                          smithy.SchemaExtensions
+	eGetMetricRequest_metricId                                       smithy.SchemaExtensions
+	eGetMetricRequest_stage                                          smithy.SchemaExtensions
+	eGetMetricRequest_scope                                          smithy.SchemaExtensions
+	eGetMetricResponse                                               smithy.SchemaExtensions
+	eGetMetricResponse_metric                                        smithy.SchemaExtensions
+	eGetMetricUsageRequest                                           smithy.SchemaExtensions
+	eGetMetricUsageRequest_appId                                     smithy.SchemaExtensions
+	eGetMetricUsageRequest_userId                                    smithy.SchemaExtensions
+	eGetMetricUsageRequest_startedAt                                 smithy.SchemaExtensions
+	eGetMetricUsageRequest_endedAt                                   smithy.SchemaExtensions
+	eGetMetricUsageRequest_scope                                     smithy.SchemaExtensions
+	eGetMetricUsageRequest_maxResults                                smithy.SchemaExtensions
+	eGetMetricUsageRequest_nextToken                                 smithy.SchemaExtensions
+	eGetMetricUsageResponse                                          smithy.SchemaExtensions
+	eGetMetricUsageResponse_usage                                    smithy.SchemaExtensions
+	eGetMetricUsageResponse_nextToken                                smithy.SchemaExtensions
+	eGetOneTimePriceRequest                                          smithy.SchemaExtensions
+	eGetOneTimePriceRequest_appId                                    smithy.SchemaExtensions
+	eGetOneTimePriceRequest_oneTimePriceId                           smithy.SchemaExtensions
+	eGetOneTimePriceRequest_scope                                    smithy.SchemaExtensions
+	eGetOneTimePriceResponse                                         smithy.SchemaExtensions
+	eGetOneTimePriceResponse_oneTimePrice                            smithy.SchemaExtensions
+	eGetPlanRequest                                                  smithy.SchemaExtensions
+	eGetPlanRequest_appId                                            smithy.SchemaExtensions
+	eGetPlanRequest_planId                                           smithy.SchemaExtensions
+	eGetPlanRequest_stage                                            smithy.SchemaExtensions
+	eGetPlanRequest_scope                                            smithy.SchemaExtensions
+	eGetPlanResponse                                                 smithy.SchemaExtensions
+	eGetPlanResponse_plan                                            smithy.SchemaExtensions
+	eGetPlanRecommendationRequest                                    smithy.SchemaExtensions
+	eGetPlanRecommendationRequest_appName                            smithy.SchemaExtensions
+	eGetPlanRecommendationRequest_segment                            smithy.SchemaExtensions
+	eGetPlanRecommendationRequest_appType                            smithy.SchemaExtensions
+	eGetPlanRecommendationRequest_valueKind                          smithy.SchemaExtensions
+	eGetPlanRecommendationRequest_actions                            smithy.SchemaExtensions
+	eGetPlanRecommendationRequest_hourlyRate                         smithy.SchemaExtensions
+	eGetPlanRecommendationRequest_valueShare                         smithy.SchemaExtensions
+	eGetPlanRecommendationRequest_features                           smithy.SchemaExtensions
+	eGetPlanRecommendationRequest_costs                              smithy.SchemaExtensions
+	eGetPlanRecommendationRequest_alternatives                       smithy.SchemaExtensions
+	eGetPlanRecommendationRequest_market                             smithy.SchemaExtensions
+	eGetPlanRecommendationRequest_planOptions                        smithy.SchemaExtensions
+	eGetPlanRecommendationRequest_context                            smithy.SchemaExtensions
+	eGetPlanRecommendationResponse                                   smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_pricingModel                      smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_recommendedPrice                  smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_recommendedPriceRange             smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_unitPrices                        smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_plans                             smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_creditPacks                       smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_verdict                           smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_confidence                        smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_confidenceReason                  smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_basis                             smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_costs                             smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_alternatives                      smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_planOptions                       smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_analysis                          smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_recommendationVersion             smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_summary                           smithy.SchemaExtensions
+	eGetPlanRecommendationResponse_details                           smithy.SchemaExtensions
+	eGetSubscriptionHistoryRequest                                   smithy.SchemaExtensions
+	eGetSubscriptionHistoryRequest_appId                             smithy.SchemaExtensions
+	eGetSubscriptionHistoryRequest_userId                            smithy.SchemaExtensions
+	eGetSubscriptionHistoryRequest_effectiveAfter                    smithy.SchemaExtensions
+	eGetSubscriptionHistoryRequest_effectiveBefore                   smithy.SchemaExtensions
+	eGetSubscriptionHistoryRequest_maxResults                        smithy.SchemaExtensions
+	eGetSubscriptionHistoryRequest_nextToken                         smithy.SchemaExtensions
+	eGetSubscriptionHistoryRequest_scope                             smithy.SchemaExtensions
+	eGetSubscriptionHistoryResponse                                  smithy.SchemaExtensions
+	eGetSubscriptionHistoryResponse_items                            smithy.SchemaExtensions
+	eGetSubscriptionHistoryResponse_nextToken                        smithy.SchemaExtensions
+	eGetSubscriptionRequest                                          smithy.SchemaExtensions
+	eGetSubscriptionRequest_appId                                    smithy.SchemaExtensions
+	eGetSubscriptionRequest_userId                                   smithy.SchemaExtensions
+	eGetSubscriptionRequest_scope                                    smithy.SchemaExtensions
+	eGetSubscriptionResponse                                         smithy.SchemaExtensions
+	eGetSubscriptionResponse_subscription                            smithy.SchemaExtensions
+	eGetSubscriptionResponse_pendingChange                           smithy.SchemaExtensions
+	eGetSubscriptionResponse_currentPeriodEndsAt                     smithy.SchemaExtensions
+	eGetThirdPartyCostRequest                                        smithy.SchemaExtensions
+	eGetThirdPartyCostRequest_appId                                  smithy.SchemaExtensions
+	eGetThirdPartyCostRequest_costId                                 smithy.SchemaExtensions
+	eGetThirdPartyCostResponse                                       smithy.SchemaExtensions
+	eGetThirdPartyCostResponse_item                                  smithy.SchemaExtensions
+	eListAppsRequest                                                 smithy.SchemaExtensions
+	eListAppsRequest_maxResults                                      smithy.SchemaExtensions
+	eListAppsRequest_nextToken                                       smithy.SchemaExtensions
+	eListAppsResponse                                                smithy.SchemaExtensions
+	eListAppsResponse_apps                                           smithy.SchemaExtensions
+	eListAppsResponse_nextToken                                      smithy.SchemaExtensions
+	eListMetricsRequest                                              smithy.SchemaExtensions
+	eListMetricsRequest_appId                                        smithy.SchemaExtensions
+	eListMetricsRequest_stage                                        smithy.SchemaExtensions
+	eListMetricsRequest_maxResults                                   smithy.SchemaExtensions
+	eListMetricsRequest_nextToken                                    smithy.SchemaExtensions
+	eListMetricsRequest_scope                                        smithy.SchemaExtensions
+	eListMetricsResponse                                             smithy.SchemaExtensions
+	eListMetricsResponse_metrics                                     smithy.SchemaExtensions
+	eListMetricsResponse_nextToken                                   smithy.SchemaExtensions
+	eListOneTimePricesRequest                                        smithy.SchemaExtensions
+	eListOneTimePricesRequest_appId                                  smithy.SchemaExtensions
+	eListOneTimePricesRequest_stage                                  smithy.SchemaExtensions
+	eListOneTimePricesRequest_maxResults                             smithy.SchemaExtensions
+	eListOneTimePricesRequest_nextToken                              smithy.SchemaExtensions
+	eListOneTimePricesRequest_scope                                  smithy.SchemaExtensions
+	eListOneTimePricesResponse                                       smithy.SchemaExtensions
+	eListOneTimePricesResponse_oneTimePrices                         smithy.SchemaExtensions
+	eListOneTimePricesResponse_nextToken                             smithy.SchemaExtensions
+	eListPlansRequest                                                smithy.SchemaExtensions
+	eListPlansRequest_appId                                          smithy.SchemaExtensions
+	eListPlansRequest_stage                                          smithy.SchemaExtensions
+	eListPlansRequest_maxResults                                     smithy.SchemaExtensions
+	eListPlansRequest_nextToken                                      smithy.SchemaExtensions
+	eListPlansRequest_scope                                          smithy.SchemaExtensions
+	eListPlansResponse                                               smithy.SchemaExtensions
+	eListPlansResponse_plans                                         smithy.SchemaExtensions
+	eListPlansResponse_nextToken                                     smithy.SchemaExtensions
+	eListSubscriptionsRequest                                        smithy.SchemaExtensions
+	eListSubscriptionsRequest_appId                                  smithy.SchemaExtensions
+	eListSubscriptionsRequest_maxResults                             smithy.SchemaExtensions
+	eListSubscriptionsRequest_nextToken                              smithy.SchemaExtensions
+	eListSubscriptionsRequest_scope                                  smithy.SchemaExtensions
+	eListSubscriptionsResponse                                       smithy.SchemaExtensions
+	eListSubscriptionsResponse_items                                 smithy.SchemaExtensions
+	eListSubscriptionsResponse_nextToken                             smithy.SchemaExtensions
+	eListTagsForResourceRequest                                      smithy.SchemaExtensions
+	eListTagsForResourceRequest_resourceArn                          smithy.SchemaExtensions
+	eListTagsForResourceResponse                                     smithy.SchemaExtensions
+	eListTagsForResourceResponse_tags                                smithy.SchemaExtensions
+	eListThirdPartyCostsRequest                                      smithy.SchemaExtensions
+	eListThirdPartyCostsRequest_appId                                smithy.SchemaExtensions
+	eListThirdPartyCostsRequest_maxResults                           smithy.SchemaExtensions
+	eListThirdPartyCostsRequest_nextToken                            smithy.SchemaExtensions
+	eListThirdPartyCostsResponse                                     smithy.SchemaExtensions
+	eListThirdPartyCostsResponse_items                               smithy.SchemaExtensions
+	eListThirdPartyCostsResponse_nextToken                           smithy.SchemaExtensions
+	ePublishDraftRequest                                             smithy.SchemaExtensions
+	ePublishDraftRequest_appId                                       smithy.SchemaExtensions
+	ePublishDraftResponse                                            smithy.SchemaExtensions
+	ePublishDraftResponse_app                                        smithy.SchemaExtensions
+	ePutAwsServiceEventRequest                                       smithy.SchemaExtensions
+	ePutAwsServiceEventRequest_appId                                 smithy.SchemaExtensions
+	ePutAwsServiceEventRequest_clientToken                           smithy.SchemaExtensions
+	ePutAwsServiceEventRequest_userId                                smithy.SchemaExtensions
+	ePutAwsServiceEventRequest_service                               smithy.SchemaExtensions
+	ePutAwsServiceEventRequest_operation                             smithy.SchemaExtensions
+	ePutAwsServiceEventRequest_quantity                              smithy.SchemaExtensions
+	ePutAwsServiceEventRequest_timestamp                             smithy.SchemaExtensions
+	ePutAwsServiceEventRequest_awsRegion                             smithy.SchemaExtensions
+	ePutAwsServiceEventRequest_properties                            smithy.SchemaExtensions
+	ePutAwsServiceEventRequest_scope                                 smithy.SchemaExtensions
+	ePutAwsServiceEventResponse                                      smithy.SchemaExtensions
+	ePutAwsServiceEventResponse_eventId                              smithy.SchemaExtensions
+	ePutAwsServiceEventResponse_status                               smithy.SchemaExtensions
+	ePutCustomChargesRequest                                         smithy.SchemaExtensions
+	ePutCustomChargesRequest_appId                                   smithy.SchemaExtensions
+	ePutCustomChargesRequest_userId                                  smithy.SchemaExtensions
+	ePutCustomChargesRequest_charges                                 smithy.SchemaExtensions
+	ePutCustomChargesRequest_scope                                   smithy.SchemaExtensions
+	ePutCustomChargesResponse                                        smithy.SchemaExtensions
+	ePutCustomChargesResponse_billingPeriodStartAt                   smithy.SchemaExtensions
+	ePutCustomChargesResponse_billingPeriodEndAt                     smithy.SchemaExtensions
+	ePutEventRequest                                                 smithy.SchemaExtensions
+	ePutEventRequest_appId                                           smithy.SchemaExtensions
+	ePutEventRequest_clientToken                                     smithy.SchemaExtensions
+	ePutEventRequest_userId                                          smithy.SchemaExtensions
+	ePutEventRequest_eventType                                       smithy.SchemaExtensions
+	ePutEventRequest_quantity                                        smithy.SchemaExtensions
+	ePutEventRequest_timestamp                                       smithy.SchemaExtensions
+	ePutEventRequest_properties                                      smithy.SchemaExtensions
+	ePutEventRequest_scope                                           smithy.SchemaExtensions
+	ePutEventResponse                                                smithy.SchemaExtensions
+	ePutEventResponse_eventId                                        smithy.SchemaExtensions
+	ePutEventResponse_status                                         smithy.SchemaExtensions
+	ePutThirdPartyCostRequest                                        smithy.SchemaExtensions
+	ePutThirdPartyCostRequest_appId                                  smithy.SchemaExtensions
+	ePutThirdPartyCostRequest_costId                                 smithy.SchemaExtensions
+	ePutThirdPartyCostRequest_label                                  smithy.SchemaExtensions
+	ePutThirdPartyCostRequest_amount                                 smithy.SchemaExtensions
+	ePutThirdPartyCostRequest_frequency                              smithy.SchemaExtensions
+	ePutThirdPartyCostRequest_currency                               smithy.SchemaExtensions
+	ePutThirdPartyCostRequest_description                            smithy.SchemaExtensions
+	ePutThirdPartyCostRequest_effectiveFrom                          smithy.SchemaExtensions
+	ePutThirdPartyCostRequest_effectiveTo                            smithy.SchemaExtensions
+	ePutThirdPartyCostRequest_clientToken                            smithy.SchemaExtensions
+	ePutThirdPartyCostResponse                                       smithy.SchemaExtensions
+	ePutThirdPartyCostResponse_item                                  smithy.SchemaExtensions
+	eTagResourceRequest                                              smithy.SchemaExtensions
+	eTagResourceRequest_resourceArn                                  smithy.SchemaExtensions
+	eTagResourceRequest_tags                                         smithy.SchemaExtensions
+	eTagResourceResponse                                             smithy.SchemaExtensions
+	eUntagResourceRequest                                            smithy.SchemaExtensions
+	eUntagResourceRequest_resourceArn                                smithy.SchemaExtensions
+	eUntagResourceRequest_tagKeys                                    smithy.SchemaExtensions
+	eUntagResourceResponse                                           smithy.SchemaExtensions
+	eUpdateAppRequest                                                smithy.SchemaExtensions
+	eUpdateAppRequest_appId                                          smithy.SchemaExtensions
+	eUpdateAppRequest_name                                           smithy.SchemaExtensions
+	eUpdateAppRequest_description                                    smithy.SchemaExtensions
+	eUpdateAppRequest_identifier                                     smithy.SchemaExtensions
+	eUpdateAppRequest_scope                                          smithy.SchemaExtensions
+	eUpdateAppRequest_costTracking                                   smithy.SchemaExtensions
+	eUpdateAppResponse                                               smithy.SchemaExtensions
+	eUpdateAppResponse_app                                           smithy.SchemaExtensions
+	eUpdateAppPaymentRegistrationRequest                             smithy.SchemaExtensions
+	eUpdateAppPaymentRegistrationRequest_appId                       smithy.SchemaExtensions
+	eUpdateAppPaymentRegistrationRequest_paymentRegistrationId       smithy.SchemaExtensions
+	eUpdateAppPaymentRegistrationRequest_legalName                   smithy.SchemaExtensions
+	eUpdateAppPaymentRegistrationRequest_developerAddress            smithy.SchemaExtensions
+	eUpdateAppPaymentRegistrationRequest_taxRegistrationNumber       smithy.SchemaExtensions
+	eUpdateAppPaymentRegistrationRequest_email                       smithy.SchemaExtensions
+	eUpdateAppPaymentRegistrationRequest_supportEmail                smithy.SchemaExtensions
+	eUpdateAppPaymentRegistrationRequest_displayName                 smithy.SchemaExtensions
+	eUpdateAppPaymentRegistrationRequest_supportPhone                smithy.SchemaExtensions
+	eUpdateAppPaymentRegistrationRequest_invoiceLogo                 smithy.SchemaExtensions
+	eUpdateAppPaymentRegistrationRequest_taxRegistrations            smithy.SchemaExtensions
+	eUpdateAppPaymentRegistrationRequest_scope                       smithy.SchemaExtensions
+	eUpdateAppPaymentRegistrationResponse                            smithy.SchemaExtensions
+	eUpdateAppPaymentRegistrationResponse_appPaymentRegistration     smithy.SchemaExtensions
+	eUpdateMetricRequest                                             smithy.SchemaExtensions
+	eUpdateMetricRequest_appId                                       smithy.SchemaExtensions
+	eUpdateMetricRequest_metricId                                    smithy.SchemaExtensions
+	eUpdateMetricRequest_name                                        smithy.SchemaExtensions
+	eUpdateMetricRequest_description                                 smithy.SchemaExtensions
+	eUpdateMetricRequest_eventType                                   smithy.SchemaExtensions
+	eUpdateMetricRequest_unitName                                    smithy.SchemaExtensions
+	eUpdateMetricRequest_definition                                  smithy.SchemaExtensions
+	eUpdateMetricResponse                                            smithy.SchemaExtensions
+	eUpdateMetricResponse_metric                                     smithy.SchemaExtensions
+	eUpdateOneTimePriceRequest                                       smithy.SchemaExtensions
+	eUpdateOneTimePriceRequest_appId                                 smithy.SchemaExtensions
+	eUpdateOneTimePriceRequest_oneTimePriceId                        smithy.SchemaExtensions
+	eUpdateOneTimePriceRequest_definition                            smithy.SchemaExtensions
+	eUpdateOneTimePriceRequest_clientToken                           smithy.SchemaExtensions
+	eUpdateOneTimePriceResponse                                      smithy.SchemaExtensions
+	eUpdateOneTimePriceResponse_oneTimePrice                         smithy.SchemaExtensions
+	eUpdatePlanRequest                                               smithy.SchemaExtensions
+	eUpdatePlanRequest_appId                                         smithy.SchemaExtensions
+	eUpdatePlanRequest_planId                                        smithy.SchemaExtensions
+	eUpdatePlanRequest_definition                                    smithy.SchemaExtensions
+	eUpdatePlanResponse                                              smithy.SchemaExtensions
+	eUpdatePlanResponse_plan                                         smithy.SchemaExtensions
+)
+
+var (
+	iArchiveMetric                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ArchiveMetric"}
+	iArchivePlan                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ArchivePlan"}
+	iCancelSubscription                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CancelSubscription"}
+	iCreateApp                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateApp"}
+	iCreateAppPaymentRegistration              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateAppPaymentRegistration"}
+	iCreateBillingPortalSession                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateBillingPortalSession"}
+	iCreateMetric                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateMetric"}
+	iCreateOneTimeCheckoutSession              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateOneTimeCheckoutSession"}
+	iCreateOneTimePrice                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateOneTimePrice"}
+	iCreatePlan                                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreatePlan"}
+	iCreateSubscriptionCheckoutSession         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateSubscriptionCheckoutSession"}
+	iDeleteApp                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "DeleteApp"}
+	iDeleteOneTimePrice                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "DeleteOneTimePrice"}
+	iDeleteThirdPartyCost                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "DeleteThirdPartyCost"}
+	iGetApp                                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetApp"}
+	iGetAppInfraCostSummary                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppInfraCostSummary"}
+	iGetAppPaymentRegistration                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppPaymentRegistration"}
+	iGetAppRevenueSummary                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppRevenueSummary"}
+	iGetAppSubscriptionSummary                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppSubscriptionSummary"}
+	iGetAppUsageSummary                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppUsageSummary"}
+	iGetEntitlementDecision                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetEntitlementDecision"}
+	iGetMetric                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetMetric"}
+	iGetMetricUsage                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetMetricUsage"}
+	iGetOneTimePrice                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetOneTimePrice"}
+	iGetPlan                                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetPlan"}
+	iGetPlanRecommendation                     = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetPlanRecommendation"}
+	iGetSubscription                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetSubscription"}
+	iGetSubscriptionHistory                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetSubscriptionHistory"}
+	iGetThirdPartyCost                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetThirdPartyCost"}
+	iListApps                                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListApps"}
+	iListMetrics                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListMetrics"}
+	iListOneTimePrices                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListOneTimePrices"}
+	iListPlans                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListPlans"}
+	iListSubscriptions                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListSubscriptions"}
+	iListTagsForResource                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListTagsForResource"}
+	iListThirdPartyCosts                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListThirdPartyCosts"}
+	iPublishDraft                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PublishDraft"}
+	iPutAwsServiceEvent                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PutAwsServiceEvent"}
+	iPutCustomCharges                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PutCustomCharges"}
+	iPutEvent                                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PutEvent"}
+	iPutThirdPartyCost                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PutThirdPartyCost"}
+	iTagResource                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TagResource"}
+	iUntagResource                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UntagResource"}
+	iUpdateApp                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UpdateApp"}
+	iUpdateAppPaymentRegistration              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UpdateAppPaymentRegistration"}
+	iUpdateMetric                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UpdateMetric"}
+	iUpdateOneTimePrice                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UpdateOneTimePrice"}
+	iUpdatePlan                                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UpdatePlan"}
+	i_AWSMonetizationAIFrontEnd                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AWSMonetizationAIFrontEnd"}
+	iAccessDeniedException                     = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AccessDeniedException"}
+	i_ActionName                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ActionName"}
+	iAdditionalAppEligibility                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AdditionalAppEligibility"}
+	i_AddressCity                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AddressCity"}
+	i_AddressLine                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AddressLine"}
+	i_AddressState                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AddressState"}
+	iAggregationFunction                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AggregationFunction"}
+	iAlternativeInputs                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AlternativeInputs"}
+	i_AlternativeQuality                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AlternativeQuality"}
+	iAlternativesOutcome                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AlternativesOutcome"}
+	iApp                                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "App"}
+	i_AppDescription                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AppDescription"}
+	i_AppId                                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AppId"}
+	i_AppList                                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AppList"}
+	i_AppName                                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AppName"}
+	iAppPaymentRegistration                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AppPaymentRegistration"}
+	iAppPaymentRegistrationStatus              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AppPaymentRegistrationStatus"}
+	iAppQuota                                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AppQuota"}
+	iAppQuotaConfig                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AppQuotaConfig"}
+	i_AppQuotaMap                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AppQuotaMap"}
+	iAppStatus                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AppStatus"}
+	iAppTieredQuota                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "AppTieredQuota"}
+	iBillableAction                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "BillableAction"}
+	i_BillableActionList                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "BillableActionList"}
+	i_BillableActionName                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "BillableActionName"}
+	i_BillableUnit                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "BillableUnit"}
+	iBillingCycle                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "BillingCycle"}
+	i_BillingPeriod                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "BillingPeriod"}
+	iBreakEvenPoint                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "BreakEvenPoint"}
+	iBreakEvenRange                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "BreakEvenRange"}
+	iBusinessType                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "BusinessType"}
+	i_ChargeId                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ChargeId"}
+	iCheckoutDropOff                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CheckoutDropOff"}
+	i_CheckoutDropOffShare                     = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CheckoutDropOffShare"}
+	iCheckoutItem                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CheckoutItem"}
+	i_CheckoutItemList                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CheckoutItemList"}
+	iCheckoutOutcome                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CheckoutOutcome"}
+	iCheckoutRedirect                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CheckoutRedirect"}
+	i_CheckoutSessionId                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CheckoutSessionId"}
+	i_ClientToken                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ClientToken"}
+	iComparable                                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "Comparable"}
+	i_ComparableList                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ComparableList"}
+	iComparableMechanism                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ComparableMechanism"}
+	i_ComparableName                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ComparableName"}
+	i_ComparableNameList                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ComparableNameList"}
+	iComparablesOptIn                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ComparablesOptIn"}
+	i_ComparableUrl                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ComparableUrl"}
+	iConflictException                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ConflictException"}
+	i_CostAmount                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CostAmount"}
+	iCostCover                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CostCover"}
+	i_CostCoverList                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CostCoverList"}
+	iCostCoverStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CostCoverStatus"}
+	iCostGroup                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CostGroup"}
+	i_CostGroupList                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CostGroupList"}
+	iCostInputs                                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CostInputs"}
+	iCostOutcome                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CostOutcome"}
+	iCostSource                                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CostSource"}
+	iCostTrackingConfiguration                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CostTrackingConfiguration"}
+	i_CostTrackingRoleArn                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CostTrackingRoleArn"}
+	iCostType                                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CostType"}
+	i_CostValue                                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CostValue"}
+	i_Count                                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "Count"}
+	i_CountryCode                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CountryCode"}
+	iCurrency                                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "Currency"}
+	i_CurrencyCode                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CurrencyCode"}
+	iCustomCharge                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CustomCharge"}
+	i_CustomChargeDescription                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CustomChargeDescription"}
+	i_CustomChargeList                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CustomChargeList"}
+	iCustomerSegment                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CustomerSegment"}
+	i_CustomerSegmentShare                     = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CustomerSegmentShare"}
+	iCustomerType                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CustomerType"}
+	i_CustomerTypeDescriptionMap               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CustomerTypeDescriptionMap"}
+	i_CustomerTypeList                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CustomerTypeList"}
+	i_CustomerTypeName                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CustomerTypeName"}
+	i_Description                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "Description"}
+	iDeveloperAddress                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "DeveloperAddress"}
+	i_DisplayName                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "DisplayName"}
+	iDroppedComparable                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "DroppedComparable"}
+	i_DroppedComparableList                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "DroppedComparableList"}
+	i_Email                                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "Email"}
+	i_EndUserPricingUrl                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "EndUserPricingUrl"}
+	iEntitlementDecision                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "EntitlementDecision"}
+	i_EntitlementMetricsList                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "EntitlementMetricsList"}
+	iEntitlementMetricStatus                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "EntitlementMetricStatus"}
+	iEntitlementReason                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "EntitlementReason"}
+	iEntitlementReasonCategory                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "EntitlementReasonCategory"}
+	iEntitlementReasonCode                     = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "EntitlementReasonCode"}
+	i_ErrorMessage                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ErrorMessage"}
+	iEvaluatedPlanPrice                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "EvaluatedPlanPrice"}
+	i_EvaluatedPlanPriceList                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "EvaluatedPlanPriceList"}
+	i_EventProperties                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "EventProperties"}
+	i_ExpectedUsers                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ExpectedUsers"}
+	i_FeatureName                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "FeatureName"}
+	i_FeatureScore                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "FeatureScore"}
+	i_FeatureScoreMap                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "FeatureScoreMap"}
+	iFeatureScores                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "FeatureScores"}
+	i_FeatureWeight                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "FeatureWeight"}
+	i_FeatureWeightMap                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "FeatureWeightMap"}
+	iFilterOperator                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "FilterOperator"}
+	i_FilterValue                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "FilterValue"}
+	i_FilterValueList                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "FilterValueList"}
+	i_FilterValues                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "FilterValues"}
+	i_Fraction                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "Fraction"}
+	iFreeTierOutcome                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "FreeTierOutcome"}
+	iFreeTierStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "FreeTierStatus"}
+	iFreeTierStatusSource                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "FreeTierStatusSource"}
+	i_GetMetricUsageMaxResults                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetMetricUsageMaxResults"}
+	i_GroupByFieldList                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GroupByFieldList"}
+	i_GroupKey                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GroupKey"}
+	i_HourlyRate                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "HourlyRate"}
+	iIdempotencyConflictException              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "IdempotencyConflictException"}
+	i_IdentifierField                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "IdentifierField"}
+	iInfraCostSummaryDimension                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "InfraCostSummaryDimension"}
+	i_InfraCostSummaryFilterBy                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "InfraCostSummaryFilterBy"}
+	iInternalServerException                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "InternalServerException"}
+	iInvalidConfigurationException             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "InvalidConfigurationException"}
+	i_InvoiceLogo                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "InvoiceLogo"}
+	i_LegalName                                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "LegalName"}
+	i_MarginFraction                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MarginFraction"}
+	i_MarginList                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MarginList"}
+	iMarketInputs                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MarketInputs"}
+	i_MaxResults                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MaxResults"}
+	iMaxTierOutcome                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MaxTierOutcome"}
+	iMaxTierStatus                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MaxTierStatus"}
+	iMeasuredConversion                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MeasuredConversion"}
+	iMetric                                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "Metric"}
+	iMetricDefinition                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MetricDefinition"}
+	i_MetricDescription                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MetricDescription"}
+	i_MetricDisplayName                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MetricDisplayName"}
+	iMetricFilter                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MetricFilter"}
+	i_MetricFilterList                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MetricFilterList"}
+	i_MetricId                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MetricId"}
+	i_MetricList                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MetricList"}
+	i_MetricName                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MetricName"}
+	iMetricUsage                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MetricUsage"}
+	i_MetricUsageList                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "MetricUsageList"}
+	iModelComparison                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ModelComparison"}
+	i_ModelComparisonList                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ModelComparisonList"}
+	i_ModeledCount                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ModeledCount"}
+	i_NextToken                                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "NextToken"}
+	i_NonNegativeQuantity                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "NonNegativeQuantity"}
+	iOneTimePrice                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "OneTimePrice"}
+	iOneTimePriceDefinition                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "OneTimePriceDefinition"}
+	i_OneTimePriceId                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "OneTimePriceId"}
+	i_OneTimePriceList                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "OneTimePriceList"}
+	i_OperationName                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "OperationName"}
+	iOutsideOption                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "OutsideOption"}
+	i_OutsideOptionList                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "OutsideOptionList"}
+	iOveragePolicy                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "OveragePolicy"}
+	i_PayingUserCount                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PayingUserCount"}
+	iPaymentFailurePolicy                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PaymentFailurePolicy"}
+	i_PaymentRegistrationId                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PaymentRegistrationId"}
+	iPaymentRegistrationStatus                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PaymentRegistrationStatus"}
+	iPendingChange                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PendingChange"}
+	iPeriodType                                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PeriodType"}
+	iPlan                                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "Plan"}
+	iPlanDefinition                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PlanDefinition"}
+	i_PlanId                                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PlanId"}
+	iPlanInclusion                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PlanInclusion"}
+	i_PlanList                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PlanList"}
+	i_PlanName                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PlanName"}
+	iPlanOptions                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PlanOptions"}
+	iPlanOptionsOutcome                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PlanOptionsOutcome"}
+	iPlanPrice                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PlanPrice"}
+	i_PlanPriceList                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PlanPriceList"}
+	i_PlanRecommendationAppName                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PlanRecommendationAppName"}
+	iPlanRecommendationAppType                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PlanRecommendationAppType"}
+	iPlanRecommendationCostStatus              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PlanRecommendationCostStatus"}
+	iPlanSelectionRedirect                     = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PlanSelectionRedirect"}
+	iPlanStage                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PlanStage"}
+	i_PositiveQuantity                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PositiveQuantity"}
+	i_PostalCode                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PostalCode"}
+	iPrice                                     = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "Price"}
+	i_PriceAmount                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PriceAmount"}
+	iPriceRange                                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PriceRange"}
+	iPricingAnalysis                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PricingAnalysis"}
+	iPricingModel                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PricingModel"}
+	iPricingModelCaveat                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PricingModelCaveat"}
+	i_PricingModelCaveatList                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PricingModelCaveatList"}
+	iPricingPreferenceOutcome                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PricingPreferenceOutcome"}
+	i_ProductTaxCode                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ProductTaxCode"}
+	i_PropertyKey                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PropertyKey"}
+	i_PropertyValue                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PropertyValue"}
+	iPublishedPrice                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PublishedPrice"}
+	i_Quantity                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "Quantity"}
+	i_QuotaAmount                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "QuotaAmount"}
+	iRecommendationConfidence                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RecommendationConfidence"}
+	i_RecommendationText                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RecommendationText"}
+	iRecommendationVerdict                     = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RecommendationVerdict"}
+	i_RecommendationVersion                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RecommendationVersion"}
+	iRecommendedCreditPack                     = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RecommendedCreditPack"}
+	i_RecommendedCreditPackList                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RecommendedCreditPackList"}
+	iRecommendedPlan                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RecommendedPlan"}
+	i_RecommendedPlanCode                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RecommendedPlanCode"}
+	i_RecommendedPlanCodeList                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RecommendedPlanCodeList"}
+	i_RecommendedPlanList                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RecommendedPlanList"}
+	i_RecommendedPlanName                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RecommendedPlanName"}
+	iRecommendedQuota                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RecommendedQuota"}
+	i_RecommendedQuotaList                     = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RecommendedQuotaList"}
+	i_Region                                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "Region"}
+	i_RenderedText                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RenderedText"}
+	iRequestContext                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RequestContext"}
+	iRequestScope                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RequestScope"}
+	i_ResourceArn                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ResourceArn"}
+	iResourceNotFoundException                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ResourceNotFoundException"}
+	iRevenueGroup                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RevenueGroup"}
+	i_RevenueGroupList                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RevenueGroupList"}
+	iRevenueSummaryDimension                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RevenueSummaryDimension"}
+	i_RevenueSummaryFilterBy                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RevenueSummaryFilterBy"}
+	i_Revision                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "Revision"}
+	iRevisionConflictException                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "RevisionConflictException"}
+	i_SegmentMultiplier                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "SegmentMultiplier"}
+	i_SellerDisplayName                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "SellerDisplayName"}
+	i_SensitiveAssumptionText                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "SensitiveAssumptionText"}
+	iServiceEventStatus                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ServiceEventStatus"}
+	i_ServiceName                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ServiceName"}
+	iServiceQuotaExceededException             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ServiceQuotaExceededException"}
+	iServiceUnavailableException               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ServiceUnavailableException"}
+	i_SessionDurationSeconds                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "SessionDurationSeconds"}
+	i_SessionToken                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "SessionToken"}
+	i_SignedUsdAmount                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "SignedUsdAmount"}
+	i_SourceEventType                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "SourceEventType"}
+	iSubscription                              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "Subscription"}
+	iSubscriptionChange                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "SubscriptionChange"}
+	iSubscriptionGroup                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "SubscriptionGroup"}
+	i_SubscriptionGroupList                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "SubscriptionGroupList"}
+	i_SubscriptionRecordList                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "SubscriptionRecordList"}
+	iSubscriptionSummary                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "SubscriptionSummary"}
+	iSubscriptionSummaryDimension              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "SubscriptionSummaryDimension"}
+	i_SubscriptionSummaryFilterBy              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "SubscriptionSummaryFilterBy"}
+	i_SubscriptionSummaryList                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "SubscriptionSummaryList"}
+	i_SupportPhone                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "SupportPhone"}
+	i_TaggableResourceArn                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TaggableResourceArn"}
+	i_TagKey                                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TagKey"}
+	i_TagKeyList                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TagKeyList"}
+	i_TagMap                                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TagMap"}
+	i_TagValue                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TagValue"}
+	i_TaxCollectionType                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TaxCollectionType"}
+	i_TaxLocalityCode                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TaxLocalityCode"}
+	iTaxRegistration                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TaxRegistration"}
+	i_TaxRegistrationId                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TaxRegistrationId"}
+	i_TaxRegistrationList                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TaxRegistrationList"}
+	i_TaxRegistrationNumber                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TaxRegistrationNumber"}
+	iTaxRegistrationType                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TaxRegistrationType"}
+	i_ThirdPartyCostDescription                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ThirdPartyCostDescription"}
+	iThirdPartyCostFrequency                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ThirdPartyCostFrequency"}
+	i_ThirdPartyCostId                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ThirdPartyCostId"}
+	iThirdPartyCostItem                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ThirdPartyCostItem"}
+	i_ThirdPartyCostItemList                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ThirdPartyCostItemList"}
+	i_ThirdPartyCostLabel                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ThirdPartyCostLabel"}
+	i_ThirdPartyCostMonth                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ThirdPartyCostMonth"}
+	iThrottlingException                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ThrottlingException"}
+	iTierBand                                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TierBand"}
+	i_TierBandList                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TierBandList"}
+	iTieredOverage                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TieredOverage"}
+	iTieredPrice                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TieredPrice"}
+	iTierSemantics                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TierSemantics"}
+	i_TierUnit                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TierUnit"}
+	i_Timestamp                                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "Timestamp"}
+	i_TrialDays                                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TrialDays"}
+	i_UnitName                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UnitName"}
+	iUnitPrice                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UnitPrice"}
+	i_UnitPriceList                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UnitPriceList"}
+	i_UnknownCostList                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UnknownCostList"}
+	i_UnknownCostName                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UnknownCostName"}
+	i_Url                                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "Url"}
+	iUsageGroup                                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UsageGroup"}
+	i_UsageGroupList                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UsageGroupList"}
+	iUsageSource                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UsageSource"}
+	i_UsageSourceMap                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UsageSourceMap"}
+	iUsageSpread                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UsageSpread"}
+	iUsageSummaryDimension                     = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UsageSummaryDimension"}
+	i_UsageSummaryFilterBy                     = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UsageSummaryFilterBy"}
+	i_UserCount                                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UserCount"}
+	i_UserId                                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UserId"}
+	iValidationException                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ValidationException"}
+	iValidationExceptionField                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ValidationExceptionField"}
+	i_ValidationExceptionFieldList             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ValidationExceptionFieldList"}
+	iValidationExceptionReason                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ValidationExceptionReason"}
+	iValueKind                                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ValueKind"}
+	i_ValueShare                               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ValueShare"}
+	iArchiveMetricRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ArchiveMetricRequest"}
+	iArchiveMetricResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ArchiveMetricResponse"}
+	iArchivePlanRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ArchivePlanRequest"}
+	iArchivePlanResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ArchivePlanResponse"}
+	iCancelSubscriptionRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CancelSubscriptionRequest"}
+	iCancelSubscriptionResponse                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CancelSubscriptionResponse"}
+	iCreateAppRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateAppRequest"}
+	iCreateAppResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateAppResponse"}
+	iCreateAppPaymentRegistrationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateAppPaymentRegistrationRequest"}
+	iCreateAppPaymentRegistrationResponse      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateAppPaymentRegistrationResponse"}
+	iCreateBillingPortalSessionRequest         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateBillingPortalSessionRequest"}
+	iCreateBillingPortalSessionResponse        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateBillingPortalSessionResponse"}
+	iCreateMetricRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateMetricRequest"}
+	iCreateMetricResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateMetricResponse"}
+	iCreateOneTimeCheckoutSessionRequest       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateOneTimeCheckoutSessionRequest"}
+	iCreateOneTimeCheckoutSessionResponse      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateOneTimeCheckoutSessionResponse"}
+	iCreateOneTimePriceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateOneTimePriceRequest"}
+	iCreateOneTimePriceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateOneTimePriceResponse"}
+	iCreatePlanRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreatePlanRequest"}
+	iCreatePlanResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreatePlanResponse"}
+	iCreateSubscriptionCheckoutSessionRequest  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateSubscriptionCheckoutSessionRequest"}
+	iCreateSubscriptionCheckoutSessionResponse = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "CreateSubscriptionCheckoutSessionResponse"}
+	iDeleteAppRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "DeleteAppRequest"}
+	iDeleteAppResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "DeleteAppResponse"}
+	iDeleteOneTimePriceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "DeleteOneTimePriceRequest"}
+	iDeleteOneTimePriceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "DeleteOneTimePriceResponse"}
+	iDeleteThirdPartyCostRequest               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "DeleteThirdPartyCostRequest"}
+	iDeleteThirdPartyCostResponse              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "DeleteThirdPartyCostResponse"}
+	iGetAppInfraCostSummaryRequest             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppInfraCostSummaryRequest"}
+	iGetAppInfraCostSummaryResponse            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppInfraCostSummaryResponse"}
+	iGetAppRequest                             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppRequest"}
+	iGetAppResponse                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppResponse"}
+	iGetAppPaymentRegistrationRequest          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppPaymentRegistrationRequest"}
+	iGetAppPaymentRegistrationResponse         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppPaymentRegistrationResponse"}
+	iGetAppRevenueSummaryRequest               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppRevenueSummaryRequest"}
+	iGetAppRevenueSummaryResponse              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppRevenueSummaryResponse"}
+	iGetAppSubscriptionSummaryRequest          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppSubscriptionSummaryRequest"}
+	iGetAppSubscriptionSummaryResponse         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppSubscriptionSummaryResponse"}
+	iGetAppUsageSummaryRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppUsageSummaryRequest"}
+	iGetAppUsageSummaryResponse                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetAppUsageSummaryResponse"}
+	iGetEntitlementDecisionRequest             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetEntitlementDecisionRequest"}
+	iGetEntitlementDecisionResponse            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetEntitlementDecisionResponse"}
+	iGetMetricRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetMetricRequest"}
+	iGetMetricResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetMetricResponse"}
+	iGetMetricUsageRequest                     = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetMetricUsageRequest"}
+	iGetMetricUsageResponse                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetMetricUsageResponse"}
+	iGetOneTimePriceRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetOneTimePriceRequest"}
+	iGetOneTimePriceResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetOneTimePriceResponse"}
+	iGetPlanRequest                            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetPlanRequest"}
+	iGetPlanResponse                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetPlanResponse"}
+	iGetPlanRecommendationRequest              = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetPlanRecommendationRequest"}
+	iGetPlanRecommendationResponse             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetPlanRecommendationResponse"}
+	iGetSubscriptionHistoryRequest             = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetSubscriptionHistoryRequest"}
+	iGetSubscriptionHistoryResponse            = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetSubscriptionHistoryResponse"}
+	iGetSubscriptionRequest                    = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetSubscriptionRequest"}
+	iGetSubscriptionResponse                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetSubscriptionResponse"}
+	iGetThirdPartyCostRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetThirdPartyCostRequest"}
+	iGetThirdPartyCostResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "GetThirdPartyCostResponse"}
+	iListAppsRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListAppsRequest"}
+	iListAppsResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListAppsResponse"}
+	iListMetricsRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListMetricsRequest"}
+	iListMetricsResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListMetricsResponse"}
+	iListOneTimePricesRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListOneTimePricesRequest"}
+	iListOneTimePricesResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListOneTimePricesResponse"}
+	iListPlansRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListPlansRequest"}
+	iListPlansResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListPlansResponse"}
+	iListSubscriptionsRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListSubscriptionsRequest"}
+	iListSubscriptionsResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListSubscriptionsResponse"}
+	iListTagsForResourceRequest                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListTagsForResourceRequest"}
+	iListTagsForResourceResponse               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListTagsForResourceResponse"}
+	iListThirdPartyCostsRequest                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListThirdPartyCostsRequest"}
+	iListThirdPartyCostsResponse               = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "ListThirdPartyCostsResponse"}
+	iPublishDraftRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PublishDraftRequest"}
+	iPublishDraftResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PublishDraftResponse"}
+	iPutAwsServiceEventRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PutAwsServiceEventRequest"}
+	iPutAwsServiceEventResponse                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PutAwsServiceEventResponse"}
+	iPutCustomChargesRequest                   = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PutCustomChargesRequest"}
+	iPutCustomChargesResponse                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PutCustomChargesResponse"}
+	iPutEventRequest                           = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PutEventRequest"}
+	iPutEventResponse                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PutEventResponse"}
+	iPutThirdPartyCostRequest                  = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PutThirdPartyCostRequest"}
+	iPutThirdPartyCostResponse                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "PutThirdPartyCostResponse"}
+	iTagResourceRequest                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TagResourceRequest"}
+	iTagResourceResponse                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "TagResourceResponse"}
+	iUntagResourceRequest                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UntagResourceRequest"}
+	iUntagResourceResponse                     = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UntagResourceResponse"}
+	iUpdateAppRequest                          = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UpdateAppRequest"}
+	iUpdateAppResponse                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UpdateAppResponse"}
+	iUpdateAppPaymentRegistrationRequest       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UpdateAppPaymentRegistrationRequest"}
+	iUpdateAppPaymentRegistrationResponse      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UpdateAppPaymentRegistrationResponse"}
+	iUpdateMetricRequest                       = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UpdateMetricRequest"}
+	iUpdateMetricResponse                      = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UpdateMetricResponse"}
+	iUpdateOneTimePriceRequest                 = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UpdateOneTimePriceRequest"}
+	iUpdateOneTimePriceResponse                = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UpdateOneTimePriceResponse"}
+	iUpdatePlanRequest                         = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UpdatePlanRequest"}
+	iUpdatePlanResponse                        = smithy.ShapeName{Namespace: "com.amazonaws.appmonetization", Name: "UpdatePlanResponse"}
+	pUnit                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
+	pInteger                                   = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
+	pString                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
+	pDouble                                    = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
+	pLong                                      = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
+)
+
+var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/metrics/{metricId}/archive",
-	Code: 200})
-
-var ArchivePlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ArchivePlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/plans/{planId}/archive",
-	Code: 200})
-
-var CancelSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CancelSubscription",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/subscriptions/{userId}/cancel",
-	Code: 200})
-
-var CreateApp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateApp",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps",
-	Code: 200})
-
-var CreateAppPaymentRegistration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateAppPaymentRegistration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/payment",
-	Code: 201})
-
-var CreateBillingPortalSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateBillingPortalSession",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 201}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/users/{userId}/billing-portal-sessions",
-	Code: 201})
-
-var CreateMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateMetric",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 201}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/metrics",
-	Code: 200})
-
-var CreateOneTimeCheckoutSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateOneTimeCheckoutSession",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/users/{userId}/one-time-checkout-sessions",
-	Code: 201})
-
-var CreateOneTimePrice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateOneTimePrice",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 201}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/one-time-price",
-	Code: 200})
-
-var CreatePlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreatePlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/plans",
-	Code: 200})
-
-var CreateSubscriptionCheckoutSession = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateSubscriptionCheckoutSession",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/users/{userId}/checkout-sessions",
-	Code: 201})
-
-var DeleteApp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "DeleteApp",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 201}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/apps/{appId}",
-	Code: 200})
-
-var DeleteOneTimePrice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "DeleteOneTimePrice",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/apps/{appId}/one-time-price/{oneTimePriceId}",
-	Code: 200})
-
-var DeleteThirdPartyCost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "DeleteThirdPartyCost",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/apps/{appId}/third-party-cost/{costId}",
-	Code: 204})
-
-var GetApp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetApp",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 204}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps/{appId}",
-	Code: 200})
-
-var GetAppInfraCostSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppInfraCostSummary",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/analytics/infra-cost",
-	Code: 200})
-
-var GetAppPaymentRegistration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppPaymentRegistration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps/{appId}/payment",
-	Code: 200})
-
-var GetAppRevenueSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppRevenueSummary",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/analytics/revenue",
-	Code: 200})
-
-var GetAppSubscriptionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppSubscriptionSummary",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/analytics/subscription",
-	Code: 200})
-
-var GetAppUsageSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppUsageSummary",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/analytics/usage",
-	Code: 200})
-
-var GetEntitlementDecision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetEntitlementDecision",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/entitlements/check",
-	Code: 200})
-
-var GetMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetMetric",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps/{appId}/metrics/{metricId}",
-	Code: 200})
-
-var GetMetricUsage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetMetricUsage",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps/{appId}/users/{userId}/usage",
-	Code: 200})
-
-var GetOneTimePrice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetOneTimePrice",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps/{appId}/one-time-price/{oneTimePriceId}",
-	Code: 200})
-
-var GetPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetPlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps/{appId}/plans/{planId}",
-	Code: 200})
-
-var GetPlanRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetPlanRecommendation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/plan-recommendation",
-	Code: 200})
-
-var GetSubscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetSubscription",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps/{appId}/subscriptions/{userId}",
-	Code: 200})
-
-var GetSubscriptionHistory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetSubscriptionHistory",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps/{appId}/subscriptions/{userId}/history",
-	Code: 200})
-
-var GetThirdPartyCost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetThirdPartyCost",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps/{appId}/third-party-cost/{costId}",
-	Code: 200})
-
-var ListApps = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListApps",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps",
-	Code: 200})
-
-var ListMetrics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListMetrics",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps/{appId}/metrics",
-	Code: 200})
-
-var ListOneTimePrices = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListOneTimePrices",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps/{appId}/one-time-price",
-	Code: 200})
-
-var ListPlans = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListPlans",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps/{appId}/plans",
-	Code: 200})
-
-var ListSubscriptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListSubscriptions",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps/{appId}/subscriptions",
-	Code: 200})
-
-var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{resourceArn}",
-	Code: 200})
-
-var ListThirdPartyCosts = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListThirdPartyCosts",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/apps/{appId}/third-party-cost",
-	Code: 200})
-
-var PublishDraft = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PublishDraft",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/publish",
-	Code: 200})
-
-var PutAwsServiceEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PutAwsServiceEvent",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/service-events",
-	Code: 202})
-
-var PutCustomCharges = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PutCustomCharges",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	Code: 202}}, DirectMask: 0x2}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/apps/{appId}/users/{userId}/custom-charges",
-	Code: 200})
-
-var PutEvent = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PutEvent",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/events",
-	Code: 200})
-
-var PutThirdPartyCost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PutThirdPartyCost",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/apps/{appId}/third-party-cost",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn}",
-	Code: 204})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 204}}, DirectMask: 0x2}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/tags/{resourceArn}",
-	Code: 204})
-
-var UpdateApp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UpdateApp",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	Code: 204}}, DirectMask: 0x2}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/apps/{appId}",
-	Code: 200})
-
-var UpdateAppPaymentRegistration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UpdateAppPaymentRegistration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	Code: 200}}, DirectMask: 0x2}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/apps/{appId}/payment",
-	Code: 200})
-
-var UpdateMetric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UpdateMetric",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/apps/{appId}/metrics/{metricId}",
-	Code: 200})
-
-var UpdateOneTimePrice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UpdateOneTimePrice",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/apps/{appId}/one-time-price/{oneTimePriceId}",
-	Code: 200})
-
-var UpdatePlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UpdatePlan",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/apps/{appId}/plans/{planId}",
-	Code: 200})
-
-var _AWSMonetizationAIFrontEnd = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AWSMonetizationAIFrontEnd",
-}, smithy.ShapeTypeService, 0)
-
-var AWSMonetizationAIFrontEnd = smithy.NewServiceSchema(_AWSMonetizationAIFrontEnd, "2022-07-26")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_message *smithy.Schema
-
-var _ActionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ActionName",
-}, smithy.ShapeTypeString, 0)
-
-var AdditionalAppEligibility = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AdditionalAppEligibility",
-}, smithy.ShapeTypeEnum, 4)
-var AdditionalAppEligibility_ELIGIBLE *smithy.Schema
-
-var AdditionalAppEligibility_ONBOARDING_INCOMPLETE *smithy.Schema
-
-var AdditionalAppEligibility_IDENTITY_PENDING *smithy.Schema
-
-var AdditionalAppEligibility_REGISTRATION_FAILED *smithy.Schema
-
-var _AddressCity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AddressCity",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _AddressLine = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AddressLine",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _AddressState = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AddressState",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var AggregationFunction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AggregationFunction",
-}, smithy.ShapeTypeEnum, 3)
-var AggregationFunction_SUM *smithy.Schema
-
-var AggregationFunction_COUNT *smithy.Schema
-
-var AggregationFunction_MAX *smithy.Schema
-
-var AlternativeInputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AlternativeInputs",
-}, smithy.ShapeTypeStructure, 3)
-var AlternativeInputs_comparablesOptIn *smithy.Schema
-
-var AlternativeInputs_comparables *smithy.Schema
-
-var AlternativeInputs_outsideOptions *smithy.Schema
-
-var _AlternativeQuality = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AlternativeQuality",
-}, smithy.ShapeTypeDouble, 0)
-
-var AlternativesOutcome = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AlternativesOutcome",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var AlternativesOutcome_comparablesUsed *smithy.Schema
-
-var AlternativesOutcome_comparablesDropped *smithy.Schema
-
-var App = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "App",
-}, smithy.ShapeTypeStructure, 6)
-var App_appId *smithy.Schema
-
-var App_name *smithy.Schema
-
-var App_description *smithy.Schema
-
-var App_status *smithy.Schema
-
-var App_createdAt *smithy.Schema
-
-var App_arn *smithy.Schema
-
-var _AppDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AppDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _AppId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AppId",
-}, smithy.ShapeTypeString, 0)
-
-var _AppList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AppList",
-}, smithy.ShapeTypeList, 1)
-var _AppList_member *smithy.Schema
-
-var _AppName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AppName",
-}, smithy.ShapeTypeString, 0)
-
-var AppPaymentRegistration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AppPaymentRegistration",
-}, smithy.ShapeTypeStructure, 16)
-var AppPaymentRegistration_appId *smithy.Schema
-
-var AppPaymentRegistration_status *smithy.Schema
-
-var AppPaymentRegistration_paymentRegistrationId *smithy.Schema
-
-var AppPaymentRegistration_paymentRegistrationStatus *smithy.Schema
-
-var AppPaymentRegistration_additionalAppEligibility *smithy.Schema
-
-var AppPaymentRegistration_legalName *smithy.Schema
-
-var AppPaymentRegistration_developerAddress *smithy.Schema
-
-var AppPaymentRegistration_taxRegistrationNumber *smithy.Schema
-
-var AppPaymentRegistration_businessType *smithy.Schema
-
-var AppPaymentRegistration_email *smithy.Schema
-
-var AppPaymentRegistration_supportEmail *smithy.Schema
-
-var AppPaymentRegistration_displayName *smithy.Schema
-
-var AppPaymentRegistration_supportPhone *smithy.Schema
-
-var AppPaymentRegistration_taxRegistrations *smithy.Schema
-
-var AppPaymentRegistration_createdAt *smithy.Schema
-
-var AppPaymentRegistration_updatedAt *smithy.Schema
-
-var AppPaymentRegistrationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AppPaymentRegistrationStatus",
-}, smithy.ShapeTypeEnum, 3)
-var AppPaymentRegistrationStatus_ACTIVE *smithy.Schema
-
-var AppPaymentRegistrationStatus_PENDING *smithy.Schema
-
-var AppPaymentRegistrationStatus_FAILED *smithy.Schema
-
-var AppQuota = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AppQuota",
-}, smithy.ShapeTypeStructure, 5)
-var AppQuota_includedQuantity *smithy.Schema
-
-var AppQuota_overagePolicy *smithy.Schema
-
-var AppQuota_overagePrice *smithy.Schema
-
-var AppQuota_tieredOverage *smithy.Schema
-
-var AppQuota_maxQuantity *smithy.Schema
-
-var AppQuotaConfig = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AppQuotaConfig",
-}, smithy.ShapeTypeUnion, 2)
-var AppQuotaConfig_flat *smithy.Schema
-
-var AppQuotaConfig_tiered *smithy.Schema
-
-var _AppQuotaMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AppQuotaMap",
-}, smithy.ShapeTypeMap, 2)
-var _AppQuotaMap_key *smithy.Schema
-
-var _AppQuotaMap_value *smithy.Schema
-
-var AppStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AppStatus",
-}, smithy.ShapeTypeEnum, 2)
-var AppStatus_ACTIVE *smithy.Schema
-
-var AppStatus_DELETED *smithy.Schema
-
-var AppTieredQuota = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "AppTieredQuota",
-}, smithy.ShapeTypeStructure, 3)
-var AppTieredQuota_includedQuantity *smithy.Schema
-
-var AppTieredQuota_tieredPrice *smithy.Schema
-
-var AppTieredQuota_maxQuantity *smithy.Schema
-
-var BillableAction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "BillableAction",
-}, smithy.ShapeTypeStructure, 7, &smithytraits.Sensitive{})
-var BillableAction_name *smithy.Schema
-
-var BillableAction_unit *smithy.Schema
-
-var BillableAction_unitCost *smithy.Schema
-
-var BillableAction_typicalMonthlyUsage *smithy.Schema
-
-var BillableAction_minutesSaved *smithy.Schema
-
-var BillableAction_moneySaved *smithy.Schema
-
-var BillableAction_valuePerUse *smithy.Schema
-
-var _BillableActionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "BillableActionList",
-}, smithy.ShapeTypeList, 1)
-var _BillableActionList_member *smithy.Schema
-
-var _BillableActionName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "BillableActionName",
-}, smithy.ShapeTypeString, 0)
-
-var _BillableUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "BillableUnit",
-}, smithy.ShapeTypeString, 0)
-
-var BillingCycle = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "BillingCycle",
-}, smithy.ShapeTypeEnum, 3)
-var BillingCycle_MONTHLY *smithy.Schema
-
-var BillingCycle_ANNUAL *smithy.Schema
-
-var BillingCycle_ONE_TIME *smithy.Schema
-
-var _BillingPeriod = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "BillingPeriod",
-}, smithy.ShapeTypeString, 0)
-
-var BreakEvenPoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "BreakEvenPoint",
-}, smithy.ShapeTypeStructure, 2)
-var BreakEvenPoint_costPerPayer *smithy.Schema
-
-var BreakEvenPoint_payers *smithy.Schema
-
-var BreakEvenRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "BreakEvenRange",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var BreakEvenRange_expected *smithy.Schema
-
-var BreakEvenRange_low *smithy.Schema
-
-var BreakEvenRange_high *smithy.Schema
-
-var BusinessType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "BusinessType",
-}, smithy.ShapeTypeEnum, 2)
-var BusinessType_INDIVIDUAL *smithy.Schema
-
-var BusinessType_REGISTERED_BUSINESS *smithy.Schema
-
-var _ChargeId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ChargeId",
-}, smithy.ShapeTypeString, 0)
-
-var CheckoutDropOff = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CheckoutDropOff",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Sensitive{})
-var CheckoutDropOff_freePlan *smithy.Schema
-
-var CheckoutDropOff_flat *smithy.Schema
-
-var CheckoutDropOff_perUse *smithy.Schema
-
-var CheckoutDropOff_tiered *smithy.Schema
-
-var _CheckoutDropOffShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CheckoutDropOffShare",
-}, smithy.ShapeTypeDouble, 0)
-
-var CheckoutItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CheckoutItem",
-}, smithy.ShapeTypeStructure, 2)
-var CheckoutItem_oneTimePriceId *smithy.Schema
-
-var CheckoutItem_quantity *smithy.Schema
-
-var _CheckoutItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CheckoutItemList",
-}, smithy.ShapeTypeList, 1)
-var _CheckoutItemList_member *smithy.Schema
-
-var CheckoutOutcome = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CheckoutOutcome",
-}, smithy.ShapeTypeUnion, 3)
-var CheckoutOutcome_paymentRequired *smithy.Schema
-
-var CheckoutOutcome_paymentNotRequired *smithy.Schema
-
-var CheckoutOutcome_planSelectionRequired *smithy.Schema
-
-var CheckoutRedirect = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CheckoutRedirect",
-}, smithy.ShapeTypeStructure, 2)
-var CheckoutRedirect_checkoutUrl *smithy.Schema
-
-var CheckoutRedirect_expiresAt *smithy.Schema
-
-var _CheckoutSessionId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CheckoutSessionId",
-}, smithy.ShapeTypeString, 0)
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var Comparable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "Comparable",
-}, smithy.ShapeTypeStructure, 9, &smithytraits.Sensitive{})
-var Comparable_name *smithy.Schema
-
-var Comparable_url *smithy.Schema
-
-var Comparable_mechanism *smithy.Schema
-
-var Comparable_price *smithy.Schema
-
-var Comparable_cap *smithy.Schema
-
-var Comparable_includedUnits *smithy.Schema
-
-var Comparable_overageRate *smithy.Schema
-
-var Comparable_quality *smithy.Schema
-
-var Comparable_features *smithy.Schema
-
-var _ComparableList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ComparableList",
-}, smithy.ShapeTypeList, 1)
-var _ComparableList_member *smithy.Schema
-
-var ComparableMechanism = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ComparableMechanism",
-}, smithy.ShapeTypeEnum, 5)
-var ComparableMechanism_PAID_SUB *smithy.Schema
-
-var ComparableMechanism_PER_REQUEST *smithy.Schema
-
-var ComparableMechanism_FREE_CAPPED *smithy.Schema
-
-var ComparableMechanism_FREEMIUM *smithy.Schema
-
-var ComparableMechanism_ONE_TIME *smithy.Schema
-
-var _ComparableName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ComparableName",
-}, smithy.ShapeTypeString, 0)
-
-var _ComparableNameList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ComparableNameList",
-}, smithy.ShapeTypeList, 1)
-var _ComparableNameList_member *smithy.Schema
-
-var ComparablesOptIn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ComparablesOptIn",
-}, smithy.ShapeTypeEnum, 2)
-var ComparablesOptIn_OPTED_IN *smithy.Schema
-
-var ComparablesOptIn_OPTED_OUT *smithy.Schema
-
-var _ComparableUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ComparableUrl",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 409})
-var ConflictException_message *smithy.Schema
-
-var ConflictException_resourceId *smithy.Schema
-
-var ConflictException_resourceType *smithy.Schema
-
-var _CostAmount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CostAmount",
-}, smithy.ShapeTypeDouble, 0, &smithytraits.Sensitive{})
-
-var CostCover = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CostCover",
-}, smithy.ShapeTypeStructure, 2)
-var CostCover_margin *smithy.Schema
-
-var CostCover_price *smithy.Schema
-
-var _CostCoverList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CostCoverList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _CostCoverList_member *smithy.Schema
-
-var CostCoverStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CostCoverStatus",
-}, smithy.ShapeTypeEnum, 4)
-var CostCoverStatus_MODELED *smithy.Schema
-
-var CostCoverStatus_COVERED *smithy.Schema
-
-var CostCoverStatus_ARITHMETIC *smithy.Schema
-
-var CostCoverStatus_NOT_CHECKED *smithy.Schema
-
-var CostGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CostGroup",
-}, smithy.ShapeTypeStructure, 2)
-var CostGroup_key *smithy.Schema
-
-var CostGroup_cost *smithy.Schema
-
-var _CostGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CostGroupList",
-}, smithy.ShapeTypeList, 1)
-var _CostGroupList_member *smithy.Schema
-
-var CostInputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CostInputs",
-}, smithy.ShapeTypeStructure, 4)
-var CostInputs_source *smithy.Schema
-
-var CostInputs_unknown *smithy.Schema
-
-var CostInputs_fixedMonthlyCost *smithy.Schema
-
-var CostInputs_margins *smithy.Schema
-
-var CostOutcome = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CostOutcome",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.Sensitive{})
-var CostOutcome_status *smithy.Schema
-
-var CostOutcome_coverStatus *smithy.Schema
-
-var CostOutcome_coverPrices *smithy.Schema
-
-var CostOutcome_breakEven *smithy.Schema
-
-var CostOutcome_impliedMargin *smithy.Schema
-
-var CostSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CostSource",
-}, smithy.ShapeTypeEnum, 4)
-var CostSource_ACTUALS *smithy.Schema
-
-var CostSource_LIVE *smithy.Schema
-
-var CostSource_ESTIMATE *smithy.Schema
-
-var CostSource_NONE *smithy.Schema
-
-var CostTrackingConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CostTrackingConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var CostTrackingConfiguration_roleArn *smithy.Schema
-
-var _CostTrackingRoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CostTrackingRoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var CostType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CostType",
-}, smithy.ShapeTypeEnum, 2)
-var CostType_ESTIMATE *smithy.Schema
-
-var CostType_ACTUAL *smithy.Schema
-
-var _CostValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CostValue",
-}, smithy.ShapeTypeString, 0)
-
-var _Count = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "Count",
-}, smithy.ShapeTypeInteger, 0)
-
-var _CountryCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CountryCode",
-}, smithy.ShapeTypeString, 0)
-
-var Currency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "Currency",
-}, smithy.ShapeTypeEnum, 1)
-var Currency_USD *smithy.Schema
-
-var _CurrencyCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CurrencyCode",
-}, smithy.ShapeTypeString, 0)
-
-var CustomCharge = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CustomCharge",
-}, smithy.ShapeTypeStructure, 6)
-var CustomCharge_chargeId *smithy.Schema
-
-var CustomCharge_description *smithy.Schema
-
-var CustomCharge_amount *smithy.Schema
-
-var CustomCharge_currency *smithy.Schema
-
-var CustomCharge_metricId *smithy.Schema
-
-var CustomCharge_taxCode *smithy.Schema
-
-var _CustomChargeDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CustomChargeDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _CustomChargeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CustomChargeList",
-}, smithy.ShapeTypeList, 1)
-var _CustomChargeList_member *smithy.Schema
-
-var CustomerSegment = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CustomerSegment",
-}, smithy.ShapeTypeEnum, 3)
-var CustomerSegment_CONSUMER *smithy.Schema
-
-var CustomerSegment_PROSUMER *smithy.Schema
-
-var CustomerSegment_ENTERPRISE *smithy.Schema
-
-var _CustomerSegmentShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CustomerSegmentShare",
-}, smithy.ShapeTypeDouble, 0)
-
-var CustomerType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CustomerType",
-}, smithy.ShapeTypeStructure, 6, &smithytraits.Sensitive{})
-var CustomerType_name *smithy.Schema
-
-var CustomerType_share *smithy.Schema
-
-var CustomerType_usageMultiplier *smithy.Schema
-
-var CustomerType_valuePerUseMultiplier *smithy.Schema
-
-var CustomerType_usageSpread *smithy.Schema
-
-var CustomerType_featureWeights *smithy.Schema
-
-var _CustomerTypeDescriptionMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CustomerTypeDescriptionMap",
-}, smithy.ShapeTypeMap, 2)
-var _CustomerTypeDescriptionMap_key *smithy.Schema
-
-var _CustomerTypeDescriptionMap_value *smithy.Schema
-
-var _CustomerTypeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CustomerTypeList",
-}, smithy.ShapeTypeList, 1)
-var _CustomerTypeList_member *smithy.Schema
-
-var _CustomerTypeName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CustomerTypeName",
-}, smithy.ShapeTypeString, 0)
-
-var _Description = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "Description",
-}, smithy.ShapeTypeString, 0)
-
-var DeveloperAddress = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "DeveloperAddress",
-}, smithy.ShapeTypeStructure, 6)
-var DeveloperAddress_street1 *smithy.Schema
-
-var DeveloperAddress_street2 *smithy.Schema
-
-var DeveloperAddress_city *smithy.Schema
-
-var DeveloperAddress_state *smithy.Schema
-
-var DeveloperAddress_postalCode *smithy.Schema
-
-var DeveloperAddress_country *smithy.Schema
-
-var _DisplayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "DisplayName",
-}, smithy.ShapeTypeString, 0)
-
-var DroppedComparable = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "DroppedComparable",
-}, smithy.ShapeTypeStructure, 3)
-var DroppedComparable_name *smithy.Schema
-
-var DroppedComparable_price *smithy.Schema
-
-var DroppedComparable_reason *smithy.Schema
-
-var _DroppedComparableList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "DroppedComparableList",
-}, smithy.ShapeTypeList, 1)
-var _DroppedComparableList_member *smithy.Schema
-
-var _Email = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "Email",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _EndUserPricingUrl = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "EndUserPricingUrl",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var EntitlementDecision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "EntitlementDecision",
-}, smithy.ShapeTypeEnum, 2)
-var EntitlementDecision_ALLOW *smithy.Schema
-
-var EntitlementDecision_DENY *smithy.Schema
-
-var _EntitlementMetricsList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "EntitlementMetricsList",
-}, smithy.ShapeTypeList, 1)
-var _EntitlementMetricsList_member *smithy.Schema
-
-var EntitlementMetricStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "EntitlementMetricStatus",
-}, smithy.ShapeTypeStructure, 4)
-var EntitlementMetricStatus_metricId *smithy.Schema
-
-var EntitlementMetricStatus_usedQuantity *smithy.Schema
-
-var EntitlementMetricStatus_includedQuantity *smithy.Schema
-
-var EntitlementMetricStatus_remainingQuantity *smithy.Schema
-
-var EntitlementReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "EntitlementReason",
-}, smithy.ShapeTypeStructure, 2)
-var EntitlementReason_category *smithy.Schema
-
-var EntitlementReason_code *smithy.Schema
-
-var EntitlementReasonCategory = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "EntitlementReasonCategory",
-}, smithy.ShapeTypeEnum, 3)
-var EntitlementReasonCategory_CAPABILITY *smithy.Schema
-
-var EntitlementReasonCategory_USAGE *smithy.Schema
-
-var EntitlementReasonCategory_SYSTEM *smithy.Schema
-
-var EntitlementReasonCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "EntitlementReasonCode",
-}, smithy.ShapeTypeEnum, 13)
-var EntitlementReasonCode_ALLOWED *smithy.Schema
-
-var EntitlementReasonCode_WITHIN_QUOTA *smithy.Schema
-
-var EntitlementReasonCode_NO_QUOTA_RESTRICTION *smithy.Schema
-
-var EntitlementReasonCode_OVERAGE_ACCRUING *smithy.Schema
-
-var EntitlementReasonCode_SERVICE_DEGRADED *smithy.Schema
-
-var EntitlementReasonCode_PAYMENT_PAST_DUE *smithy.Schema
-
-var EntitlementReasonCode_COVERED_BY_PURCHASED_UNITS *smithy.Schema
-
-var EntitlementReasonCode_NO_SUBSCRIPTION *smithy.Schema
-
-var EntitlementReasonCode_SUBSCRIPTION_INACTIVE *smithy.Schema
-
-var EntitlementReasonCode_CAPABILITY_NOT_INCLUDED *smithy.Schema
-
-var EntitlementReasonCode_QUOTA_EXCEEDED *smithy.Schema
-
-var EntitlementReasonCode_SUBSCRIPTION_SUSPENDED *smithy.Schema
-
-var EntitlementReasonCode_OUT_OF_UNITS *smithy.Schema
-
-var _ErrorMessage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ErrorMessage",
-}, smithy.ShapeTypeString, 0)
-
-var EvaluatedPlanPrice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "EvaluatedPlanPrice",
-}, smithy.ShapeTypeStructure, 7)
-var EvaluatedPlanPrice_planCode *smithy.Schema
-
-var EvaluatedPlanPrice_price *smithy.Schema
-
-var EvaluatedPlanPrice_monthlyProfit *smithy.Schema
-
-var EvaluatedPlanPrice_paidShare *smithy.Schema
-
-var EvaluatedPlanPrice_verdict *smithy.Schema
-
-var EvaluatedPlanPrice_plans *smithy.Schema
-
-var EvaluatedPlanPrice_creditPacks *smithy.Schema
-
-var _EvaluatedPlanPriceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "EvaluatedPlanPriceList",
-}, smithy.ShapeTypeList, 1)
-var _EvaluatedPlanPriceList_member *smithy.Schema
-
-var _EventProperties = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "EventProperties",
-}, smithy.ShapeTypeMap, 2)
-var _EventProperties_key *smithy.Schema
-
-var _EventProperties_value *smithy.Schema
-
-var _ExpectedUsers = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ExpectedUsers",
-}, smithy.ShapeTypeLong, 0, &smithytraits.Sensitive{})
-
-var _FeatureName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "FeatureName",
-}, smithy.ShapeTypeString, 0)
-
-var _FeatureScore = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "FeatureScore",
-}, smithy.ShapeTypeDouble, 0)
-
-var _FeatureScoreMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "FeatureScoreMap",
-}, smithy.ShapeTypeMap, 2)
-var _FeatureScoreMap_key *smithy.Schema
-
-var _FeatureScoreMap_value *smithy.Schema
-
-var FeatureScores = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "FeatureScores",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var FeatureScores_appScores *smithy.Schema
-
-var FeatureScores_weights *smithy.Schema
-
-var _FeatureWeight = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "FeatureWeight",
-}, smithy.ShapeTypeDouble, 0)
-
-var _FeatureWeightMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "FeatureWeightMap",
-}, smithy.ShapeTypeMap, 2)
-var _FeatureWeightMap_key *smithy.Schema
-
-var _FeatureWeightMap_value *smithy.Schema
-
-var FilterOperator = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "FilterOperator",
-}, smithy.ShapeTypeEnum, 4)
-var FilterOperator_EQUALS *smithy.Schema
-
-var FilterOperator_NOT_EQUALS *smithy.Schema
-
-var FilterOperator_IN *smithy.Schema
-
-var FilterOperator_NOT_IN *smithy.Schema
-
-var _FilterValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "FilterValue",
-}, smithy.ShapeTypeString, 0)
-
-var _FilterValueList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "FilterValueList",
-}, smithy.ShapeTypeList, 1)
-var _FilterValueList_member *smithy.Schema
-
-var _FilterValues = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "FilterValues",
-}, smithy.ShapeTypeList, 1)
-var _FilterValues_member *smithy.Schema
-
-var _Fraction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "Fraction",
-}, smithy.ShapeTypeDouble, 0)
-
-var FreeTierOutcome = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "FreeTierOutcome",
-}, smithy.ShapeTypeStructure, 6)
-var FreeTierOutcome_status *smithy.Schema
-
-var FreeTierOutcome_statusSource *smithy.Schema
-
-var FreeTierOutcome_trialDays *smithy.Schema
-
-var FreeTierOutcome_freeUsers *smithy.Schema
-
-var FreeTierOutcome_conversion *smithy.Schema
-
-var FreeTierOutcome_monthlyCost *smithy.Schema
-
-var FreeTierStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "FreeTierStatus",
-}, smithy.ShapeTypeEnum, 3)
-var FreeTierStatus_INCLUDED *smithy.Schema
-
-var FreeTierStatus_TRIAL_SUGGESTED *smithy.Schema
-
-var FreeTierStatus_NOT_INCLUDED *smithy.Schema
-
-var FreeTierStatusSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "FreeTierStatusSource",
-}, smithy.ShapeTypeEnum, 2)
-var FreeTierStatusSource_REQUESTED *smithy.Schema
-
-var FreeTierStatusSource_SEGMENT_DEFAULT *smithy.Schema
-
-var _GetMetricUsageMaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetMetricUsageMaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var _GroupByFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GroupByFieldList",
-}, smithy.ShapeTypeList, 1)
-var _GroupByFieldList_member *smithy.Schema
-
-var _GroupKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GroupKey",
-}, smithy.ShapeTypeString, 0)
-
-var _HourlyRate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "HourlyRate",
-}, smithy.ShapeTypeDouble, 0, &smithytraits.Sensitive{})
-
-var IdempotencyConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "IdempotencyConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 409})
-var IdempotencyConflictException_message *smithy.Schema
-
-var _IdentifierField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "IdentifierField",
-}, smithy.ShapeTypeString, 0)
-
-var InfraCostSummaryDimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "InfraCostSummaryDimension",
-}, smithy.ShapeTypeEnum, 3)
-var InfraCostSummaryDimension_SERVICE *smithy.Schema
-
-var InfraCostSummaryDimension_USER *smithy.Schema
-
-var InfraCostSummaryDimension_TIME *smithy.Schema
-
-var _InfraCostSummaryFilterBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "InfraCostSummaryFilterBy",
-}, smithy.ShapeTypeMap, 2)
-var _InfraCostSummaryFilterBy_key *smithy.Schema
-
-var _InfraCostSummaryFilterBy_value *smithy.Schema
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
-var InternalServerException_message *smithy.Schema
-
-var InternalServerException_retryAfterSeconds *smithy.Schema
-
-var InvalidConfigurationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "InvalidConfigurationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 422})
-var InvalidConfigurationException_message *smithy.Schema
-
-var _InvoiceLogo = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "InvoiceLogo",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.Sensitive{})
-
-var _LegalName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "LegalName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _MarginFraction = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MarginFraction",
-}, smithy.ShapeTypeDouble, 0)
-
-var _MarginList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MarginList",
-}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
-var _MarginList_member *smithy.Schema
-
-var MarketInputs = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MarketInputs",
-}, smithy.ShapeTypeStructure, 4)
-var MarketInputs_expectedUsers *smithy.Schema
-
-var MarketInputs_measuredConversion *smithy.Schema
-
-var MarketInputs_customerTypes *smithy.Schema
-
-var MarketInputs_checkoutDropOff *smithy.Schema
-
-var _MaxResults = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MaxResults",
-}, smithy.ShapeTypeInteger, 0)
-
-var MaxTierOutcome = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MaxTierOutcome",
-}, smithy.ShapeTypeStructure, 2)
-var MaxTierOutcome_status *smithy.Schema
-
-var MaxTierOutcome_price *smithy.Schema
-
-var MaxTierStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MaxTierStatus",
-}, smithy.ShapeTypeEnum, 3)
-var MaxTierStatus_INCLUDED *smithy.Schema
-
-var MaxTierStatus_INCLUDED_AS_REQUESTED *smithy.Schema
-
-var MaxTierStatus_NOT_INCLUDED *smithy.Schema
-
-var MeasuredConversion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MeasuredConversion",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var MeasuredConversion_payingUsers *smithy.Schema
-
-var MeasuredConversion_users *smithy.Schema
-
-var Metric = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "Metric",
-}, smithy.ShapeTypeStructure, 9)
-var Metric_appId *smithy.Schema
-
-var Metric_metricId *smithy.Schema
-
-var Metric_name *smithy.Schema
-
-var Metric_description *smithy.Schema
-
-var Metric_eventType *smithy.Schema
-
-var Metric_unitName *smithy.Schema
-
-var Metric_definition *smithy.Schema
-
-var Metric_arn *smithy.Schema
-
-var Metric_stage *smithy.Schema
-
-var MetricDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MetricDefinition",
-}, smithy.ShapeTypeStructure, 5)
-var MetricDefinition_filters *smithy.Schema
-
-var MetricDefinition_function *smithy.Schema
-
-var MetricDefinition_functionField *smithy.Schema
-
-var MetricDefinition_groupBy *smithy.Schema
-
-var MetricDefinition_period *smithy.Schema
-
-var _MetricDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MetricDescription",
-}, smithy.ShapeTypeString, 0)
-
-var _MetricDisplayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MetricDisplayName",
-}, smithy.ShapeTypeString, 0)
-
-var MetricFilter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MetricFilter",
-}, smithy.ShapeTypeStructure, 3)
-var MetricFilter_field *smithy.Schema
-
-var MetricFilter_operator *smithy.Schema
-
-var MetricFilter_values *smithy.Schema
-
-var _MetricFilterList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MetricFilterList",
-}, smithy.ShapeTypeList, 1)
-var _MetricFilterList_member *smithy.Schema
-
-var _MetricId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MetricId",
-}, smithy.ShapeTypeString, 0)
-
-var _MetricList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MetricList",
-}, smithy.ShapeTypeList, 1)
-var _MetricList_member *smithy.Schema
-
-var _MetricName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MetricName",
-}, smithy.ShapeTypeString, 0)
-
-var MetricUsage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MetricUsage",
-}, smithy.ShapeTypeStructure, 2)
-var MetricUsage_metricId *smithy.Schema
-
-var MetricUsage_quantity *smithy.Schema
-
-var _MetricUsageList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "MetricUsageList",
-}, smithy.ShapeTypeList, 1)
-var _MetricUsageList_member *smithy.Schema
-
-var ModelComparison = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ModelComparison",
-}, smithy.ShapeTypeStructure, 5)
-var ModelComparison_pricingModel *smithy.Schema
-
-var ModelComparison_monthlyProfit *smithy.Schema
-
-var ModelComparison_monthlyRevenue *smithy.Schema
-
-var ModelComparison_margin *smithy.Schema
-
-var ModelComparison_paidShare *smithy.Schema
-
-var _ModelComparisonList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ModelComparisonList",
-}, smithy.ShapeTypeList, 1)
-var _ModelComparisonList_member *smithy.Schema
-
-var _ModeledCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ModeledCount",
-}, smithy.ShapeTypeDouble, 0)
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _NonNegativeQuantity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "NonNegativeQuantity",
-}, smithy.ShapeTypeDouble, 0)
-
-var OneTimePrice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "OneTimePrice",
-}, smithy.ShapeTypeStructure, 5)
-var OneTimePrice_arn *smithy.Schema
-
-var OneTimePrice_appId *smithy.Schema
-
-var OneTimePrice_oneTimePriceId *smithy.Schema
-
-var OneTimePrice_definition *smithy.Schema
-
-var OneTimePrice_stage *smithy.Schema
-
-var OneTimePriceDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "OneTimePriceDefinition",
-}, smithy.ShapeTypeStructure, 4)
-var OneTimePriceDefinition_name *smithy.Schema
-
-var OneTimePriceDefinition_price *smithy.Schema
-
-var OneTimePriceDefinition_metricId *smithy.Schema
-
-var OneTimePriceDefinition_capacity *smithy.Schema
-
-var _OneTimePriceId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "OneTimePriceId",
-}, smithy.ShapeTypeString, 0)
-
-var _OneTimePriceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "OneTimePriceList",
-}, smithy.ShapeTypeList, 1)
-var _OneTimePriceList_member *smithy.Schema
-
-var _OperationName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "OperationName",
-}, smithy.ShapeTypeString, 0)
-
-var OutsideOption = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "OutsideOption",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Sensitive{})
-var OutsideOption_name *smithy.Schema
-
-var OutsideOption_monthlyCost *smithy.Schema
-
-var OutsideOption_quality *smithy.Schema
-
-var OutsideOption_features *smithy.Schema
-
-var _OutsideOptionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "OutsideOptionList",
-}, smithy.ShapeTypeList, 1)
-var _OutsideOptionList_member *smithy.Schema
-
-var OveragePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "OveragePolicy",
-}, smithy.ShapeTypeEnum, 3)
-var OveragePolicy_NO_OVERAGE_THROTTLE *smithy.Schema
-
-var OveragePolicy_APPLY_FIXED_OVERAGE *smithy.Schema
-
-var OveragePolicy_APPLY_TIERED_OVERAGE *smithy.Schema
-
-var _PayingUserCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PayingUserCount",
-}, smithy.ShapeTypeLong, 0)
-
-var PaymentFailurePolicy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PaymentFailurePolicy",
-}, smithy.ShapeTypeStructure, 3)
-var PaymentFailurePolicy_retryAttempts *smithy.Schema
-
-var PaymentFailurePolicy_retryWindowDays *smithy.Schema
-
-var PaymentFailurePolicy_downgradeToPlanId *smithy.Schema
-
-var _PaymentRegistrationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PaymentRegistrationId",
-}, smithy.ShapeTypeString, 0)
-
-var PaymentRegistrationStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PaymentRegistrationStatus",
-}, smithy.ShapeTypeEnum, 3)
-var PaymentRegistrationStatus_ACTIVE *smithy.Schema
-
-var PaymentRegistrationStatus_PENDING *smithy.Schema
-
-var PaymentRegistrationStatus_FAILED *smithy.Schema
-
-var PendingChange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PendingChange",
-}, smithy.ShapeTypeStructure, 3)
-var PendingChange_planId *smithy.Schema
-
-var PendingChange_planName *smithy.Schema
-
-var PendingChange_effectiveAt *smithy.Schema
-
-var PeriodType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PeriodType",
-}, smithy.ShapeTypeEnum, 1)
-var PeriodType_MONTHLY *smithy.Schema
-
-var Plan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "Plan",
-}, smithy.ShapeTypeStructure, 7)
-var Plan_appId *smithy.Schema
-
-var Plan_planId *smithy.Schema
-
-var Plan_definition *smithy.Schema
-
-var Plan_stage *smithy.Schema
-
-var Plan_createdAt *smithy.Schema
-
-var Plan_updatedAt *smithy.Schema
-
-var Plan_arn *smithy.Schema
-
-var PlanDefinition = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PlanDefinition",
-}, smithy.ShapeTypeStructure, 7)
-var PlanDefinition_name *smithy.Schema
-
-var PlanDefinition_description *smithy.Schema
-
-var PlanDefinition_billingCycle *smithy.Schema
-
-var PlanDefinition_subscriptionPrice *smithy.Schema
-
-var PlanDefinition_includedQuotas *smithy.Schema
-
-var PlanDefinition_taxCode *smithy.Schema
-
-var PlanDefinition_paymentFailurePolicy *smithy.Schema
-
-var _PlanId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PlanId",
-}, smithy.ShapeTypeString, 0)
-
-var PlanInclusion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PlanInclusion",
-}, smithy.ShapeTypeEnum, 2)
-var PlanInclusion_INCLUDE *smithy.Schema
-
-var PlanInclusion_EXCLUDE *smithy.Schema
-
-var _PlanList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PlanList",
-}, smithy.ShapeTypeList, 1)
-var _PlanList_member *smithy.Schema
-
-var _PlanName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PlanName",
-}, smithy.ShapeTypeString, 0)
-
-var PlanOptions = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PlanOptions",
-}, smithy.ShapeTypeStructure, 7)
-var PlanOptions_pricingModelPreference *smithy.Schema
-
-var PlanOptions_freeTierInclusion *smithy.Schema
-
-var PlanOptions_maxTierInclusion *smithy.Schema
-
-var PlanOptions_annualPlanInclusion *smithy.Schema
-
-var PlanOptions_creditPackInclusion *smithy.Schema
-
-var PlanOptions_planPrices *smithy.Schema
-
-var PlanOptions_publishedPrice *smithy.Schema
-
-var PlanOptionsOutcome = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PlanOptionsOutcome",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Sensitive{})
-var PlanOptionsOutcome_preferenceOutcome *smithy.Schema
-
-var PlanOptionsOutcome_freeTier *smithy.Schema
-
-var PlanOptionsOutcome_maxTier *smithy.Schema
-
-var PlanOptionsOutcome_evaluatedPlanPrices *smithy.Schema
-
-var PlanPrice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PlanPrice",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var PlanPrice_planCode *smithy.Schema
-
-var PlanPrice_actionName *smithy.Schema
-
-var PlanPrice_price *smithy.Schema
-
-var _PlanPriceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PlanPriceList",
-}, smithy.ShapeTypeList, 1)
-var _PlanPriceList_member *smithy.Schema
-
-var _PlanRecommendationAppName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PlanRecommendationAppName",
-}, smithy.ShapeTypeString, 0)
-
-var PlanRecommendationAppType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PlanRecommendationAppType",
-}, smithy.ShapeTypeEnum, 6)
-var PlanRecommendationAppType_INFRASTRUCTURE *smithy.Schema
-
-var PlanRecommendationAppType_DAILY_WORKFLOW *smithy.Schema
-
-var PlanRecommendationAppType_PERIODIC_WORKFLOW *smithy.Schema
-
-var PlanRecommendationAppType_POINT_UTILITY *smithy.Schema
-
-var PlanRecommendationAppType_CREATIVE *smithy.Schema
-
-var PlanRecommendationAppType_API_WRAPPER *smithy.Schema
-
-var PlanRecommendationCostStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PlanRecommendationCostStatus",
-}, smithy.ShapeTypeEnum, 3)
-var PlanRecommendationCostStatus_COMPLETE *smithy.Schema
-
-var PlanRecommendationCostStatus_INCOMPLETE *smithy.Schema
-
-var PlanRecommendationCostStatus_NOT_CHECKED *smithy.Schema
-
-var PlanSelectionRedirect = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PlanSelectionRedirect",
-}, smithy.ShapeTypeStructure, 3)
-var PlanSelectionRedirect_pricingUrl *smithy.Schema
-
-var PlanSelectionRedirect_sessionToken *smithy.Schema
-
-var PlanSelectionRedirect_expiresAt *smithy.Schema
-
-var PlanStage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PlanStage",
-}, smithy.ShapeTypeEnum, 2)
-var PlanStage_DRAFT *smithy.Schema
-
-var PlanStage_PUBLISHED *smithy.Schema
-
-var _PositiveQuantity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PositiveQuantity",
-}, smithy.ShapeTypeDouble, 0)
-
-var _PostalCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PostalCode",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var Price = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "Price",
-}, smithy.ShapeTypeStructure, 2)
-var Price_currencyCode *smithy.Schema
-
-var Price_amount *smithy.Schema
-
-var _PriceAmount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PriceAmount",
-}, smithy.ShapeTypeString, 0)
-
-var PriceRange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PriceRange",
-}, smithy.ShapeTypeStructure, 2)
-var PriceRange_low *smithy.Schema
-
-var PriceRange_high *smithy.Schema
-
-var PricingAnalysis = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PricingAnalysis",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var PricingAnalysis_modelComparison *smithy.Schema
-
-var PricingAnalysis_pricingModelCaveats *smithy.Schema
-
-var PricingAnalysis_frictionAlternative *smithy.Schema
-
-var PricingModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PricingModel",
-}, smithy.ShapeTypeEnum, 4)
-var PricingModel_FLAT *smithy.Schema
-
-var PricingModel_TIERED *smithy.Schema
-
-var PricingModel_PER_USE *smithy.Schema
-
-var PricingModel_PER_USE_SPLIT *smithy.Schema
-
-var PricingModelCaveat = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PricingModelCaveat",
-}, smithy.ShapeTypeEnum, 2)
-var PricingModelCaveat_CLOSE_CALL *smithy.Schema
-
-var PricingModelCaveat_CHECKOUT_DROP_OFF *smithy.Schema
-
-var _PricingModelCaveatList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PricingModelCaveatList",
-}, smithy.ShapeTypeList, 1)
-var _PricingModelCaveatList_member *smithy.Schema
-
-var PricingPreferenceOutcome = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PricingPreferenceOutcome",
-}, smithy.ShapeTypeEnum, 3)
-var PricingPreferenceOutcome_HONORED *smithy.Schema
-
-var PricingPreferenceOutcome_NOT_HONORED *smithy.Schema
-
-var PricingPreferenceOutcome_NOT_REQUESTED *smithy.Schema
-
-var _ProductTaxCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ProductTaxCode",
-}, smithy.ShapeTypeString, 0)
-
-var _PropertyKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PropertyKey",
-}, smithy.ShapeTypeString, 0)
-
-var _PropertyValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PropertyValue",
-}, smithy.ShapeTypeString, 0)
-
-var PublishedPrice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PublishedPrice",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Sensitive{})
-var PublishedPrice_currencyCode *smithy.Schema
-
-var PublishedPrice_amount *smithy.Schema
-
-var _Quantity = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "Quantity",
-}, smithy.ShapeTypeString, 0)
-
-var _QuotaAmount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "QuotaAmount",
-}, smithy.ShapeTypeLong, 0)
-
-var RecommendationConfidence = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RecommendationConfidence",
-}, smithy.ShapeTypeEnum, 3)
-var RecommendationConfidence_HIGH *smithy.Schema
-
-var RecommendationConfidence_MEDIUM *smithy.Schema
-
-var RecommendationConfidence_LOW *smithy.Schema
-
-var _RecommendationText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RecommendationText",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var RecommendationVerdict = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RecommendationVerdict",
-}, smithy.ShapeTypeEnum, 5)
-var RecommendationVerdict_HEALTHY *smithy.Schema
-
-var RecommendationVerdict_THIN_MARGIN *smithy.Schema
-
-var RecommendationVerdict_NOT_MONETIZABLE *smithy.Schema
-
-var RecommendationVerdict_COST_ONLY *smithy.Schema
-
-var RecommendationVerdict_COST_NOT_CHECKED *smithy.Schema
-
-var _RecommendationVersion = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RecommendationVersion",
-}, smithy.ShapeTypeString, 0)
-
-var RecommendedCreditPack = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RecommendedCreditPack",
-}, smithy.ShapeTypeStructure, 4)
-var RecommendedCreditPack_name *smithy.Schema
-
-var RecommendedCreditPack_actionName *smithy.Schema
-
-var RecommendedCreditPack_quantity *smithy.Schema
-
-var RecommendedCreditPack_price *smithy.Schema
-
-var _RecommendedCreditPackList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RecommendedCreditPackList",
-}, smithy.ShapeTypeList, 1)
-var _RecommendedCreditPackList_member *smithy.Schema
-
-var RecommendedPlan = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RecommendedPlan",
-}, smithy.ShapeTypeStructure, 7)
-var RecommendedPlan_planCode *smithy.Schema
-
-var RecommendedPlan_name *smithy.Schema
-
-var RecommendedPlan_billingCycle *smithy.Schema
-
-var RecommendedPlan_price *smithy.Schema
-
-var RecommendedPlan_includedQuotas *smithy.Schema
-
-var RecommendedPlan_upgradePlanCodes *smithy.Schema
-
-var RecommendedPlan_downgradePlanCodes *smithy.Schema
-
-var _RecommendedPlanCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RecommendedPlanCode",
-}, smithy.ShapeTypeString, 0)
-
-var _RecommendedPlanCodeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RecommendedPlanCodeList",
-}, smithy.ShapeTypeList, 1)
-var _RecommendedPlanCodeList_member *smithy.Schema
-
-var _RecommendedPlanList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RecommendedPlanList",
-}, smithy.ShapeTypeList, 1)
-var _RecommendedPlanList_member *smithy.Schema
-
-var _RecommendedPlanName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RecommendedPlanName",
-}, smithy.ShapeTypeString, 0)
-
-var RecommendedQuota = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RecommendedQuota",
-}, smithy.ShapeTypeStructure, 4)
-var RecommendedQuota_actionName *smithy.Schema
-
-var RecommendedQuota_includedQuantity *smithy.Schema
-
-var RecommendedQuota_overagePolicy *smithy.Schema
-
-var RecommendedQuota_overagePrice *smithy.Schema
-
-var _RecommendedQuotaList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RecommendedQuotaList",
-}, smithy.ShapeTypeList, 1)
-var _RecommendedQuotaList_member *smithy.Schema
-
-var _Region = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "Region",
-}, smithy.ShapeTypeString, 0)
-
-var _RenderedText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RenderedText",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var RequestContext = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RequestContext",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.Sensitive{})
-var RequestContext_nonAwsCostsNote *smithy.Schema
-
-var RequestContext_valueBasis *smithy.Schema
-
-var RequestContext_expectedUsersBasis *smithy.Schema
-
-var RequestContext_usageSources *smithy.Schema
-
-var RequestContext_customerTypeDescriptions *smithy.Schema
-
-var RequestScope = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RequestScope",
-}, smithy.ShapeTypeEnum, 2)
-var RequestScope_SANDBOX *smithy.Schema
-
-var RequestScope_LIVE *smithy.Schema
-
-var _ResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_message *smithy.Schema
-
-var ResourceNotFoundException_resourceId *smithy.Schema
-
-var ResourceNotFoundException_resourceType *smithy.Schema
-
-var RevenueGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RevenueGroup",
-}, smithy.ShapeTypeStructure, 5)
-var RevenueGroup_key *smithy.Schema
-
-var RevenueGroup_users *smithy.Schema
-
-var RevenueGroup_subscriptionRevenue *smithy.Schema
-
-var RevenueGroup_usageRevenue *smithy.Schema
-
-var RevenueGroup_totalRevenue *smithy.Schema
-
-var _RevenueGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RevenueGroupList",
-}, smithy.ShapeTypeList, 1)
-var _RevenueGroupList_member *smithy.Schema
-
-var RevenueSummaryDimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RevenueSummaryDimension",
-}, smithy.ShapeTypeEnum, 1)
-var RevenueSummaryDimension_PLAN *smithy.Schema
-
-var _RevenueSummaryFilterBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RevenueSummaryFilterBy",
-}, smithy.ShapeTypeMap, 2)
-var _RevenueSummaryFilterBy_key *smithy.Schema
-
-var _RevenueSummaryFilterBy_value *smithy.Schema
-
-var _Revision = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "Revision",
-}, smithy.ShapeTypeInteger, 0)
-
-var RevisionConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "RevisionConflictException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 409})
-var RevisionConflictException_message *smithy.Schema
-
-var RevisionConflictException_currentRevision *smithy.Schema
-
-var _SegmentMultiplier = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "SegmentMultiplier",
-}, smithy.ShapeTypeDouble, 0)
-
-var _SellerDisplayName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "SellerDisplayName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SensitiveAssumptionText = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "SensitiveAssumptionText",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ServiceEventStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ServiceEventStatus",
-}, smithy.ShapeTypeEnum, 1)
-var ServiceEventStatus_ACCEPTED *smithy.Schema
-
-var _ServiceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ServiceName",
-}, smithy.ShapeTypeString, 0)
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 5, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_message *smithy.Schema
-
-var ServiceQuotaExceededException_resourceId *smithy.Schema
-
-var ServiceQuotaExceededException_resourceType *smithy.Schema
-
-var ServiceQuotaExceededException_serviceCode *smithy.Schema
-
-var ServiceQuotaExceededException_quotaCode *smithy.Schema
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 503})
-var ServiceUnavailableException_message *smithy.Schema
-
-var ServiceUnavailableException_retryAfterSeconds *smithy.Schema
-
-var _SessionDurationSeconds = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "SessionDurationSeconds",
-}, smithy.ShapeTypeInteger, 0)
-
-var _SessionToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "SessionToken",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _SignedUsdAmount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "SignedUsdAmount",
-}, smithy.ShapeTypeString, 0)
-
-var _SourceEventType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "SourceEventType",
-}, smithy.ShapeTypeString, 0)
-
-var Subscription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "Subscription",
-}, smithy.ShapeTypeStructure, 6)
-var Subscription_appId *smithy.Schema
-
-var Subscription_userId *smithy.Schema
-
-var Subscription_planId *smithy.Schema
-
-var Subscription_effectiveAt *smithy.Schema
-
-var Subscription_billingAnchorDate *smithy.Schema
-
-var Subscription_billingCycle *smithy.Schema
-
-var SubscriptionChange = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "SubscriptionChange",
-}, smithy.ShapeTypeStructure, 1)
-var SubscriptionChange_effectiveAt *smithy.Schema
-
-var SubscriptionGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "SubscriptionGroup",
-}, smithy.ShapeTypeStructure, 2)
-var SubscriptionGroup_key *smithy.Schema
-
-var SubscriptionGroup_count *smithy.Schema
-
-var _SubscriptionGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "SubscriptionGroupList",
-}, smithy.ShapeTypeList, 1)
-var _SubscriptionGroupList_member *smithy.Schema
-
-var _SubscriptionRecordList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "SubscriptionRecordList",
-}, smithy.ShapeTypeList, 1)
-var _SubscriptionRecordList_member *smithy.Schema
-
-var SubscriptionSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "SubscriptionSummary",
-}, smithy.ShapeTypeStructure, 6)
-var SubscriptionSummary_appId *smithy.Schema
-
-var SubscriptionSummary_userId *smithy.Schema
-
-var SubscriptionSummary_planId *smithy.Schema
-
-var SubscriptionSummary_effectiveAt *smithy.Schema
-
-var SubscriptionSummary_billingAnchorDate *smithy.Schema
-
-var SubscriptionSummary_billingCycle *smithy.Schema
-
-var SubscriptionSummaryDimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "SubscriptionSummaryDimension",
-}, smithy.ShapeTypeEnum, 2)
-var SubscriptionSummaryDimension_STATUS *smithy.Schema
-
-var SubscriptionSummaryDimension_PLAN *smithy.Schema
-
-var _SubscriptionSummaryFilterBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "SubscriptionSummaryFilterBy",
-}, smithy.ShapeTypeMap, 2)
-var _SubscriptionSummaryFilterBy_key *smithy.Schema
-
-var _SubscriptionSummaryFilterBy_value *smithy.Schema
-
-var _SubscriptionSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "SubscriptionSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _SubscriptionSummaryList_member *smithy.Schema
-
-var _SupportPhone = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "SupportPhone",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _TaggableResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TaggableResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TagMap",
-}, smithy.ShapeTypeMap, 2)
-var _TagMap_key *smithy.Schema
-
-var _TagMap_value *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var _TaxCollectionType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TaxCollectionType",
-}, smithy.ShapeTypeString, 0)
-
-var _TaxLocalityCode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TaxLocalityCode",
-}, smithy.ShapeTypeString, 0)
-
-var TaxRegistration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TaxRegistration",
-}, smithy.ShapeTypeStructure, 6)
-var TaxRegistration_countryCode *smithy.Schema
-
-var TaxRegistration_state *smithy.Schema
-
-var TaxRegistration_collectionType *smithy.Schema
-
-var TaxRegistration_registrationType *smithy.Schema
-
-var TaxRegistration_registrationId *smithy.Schema
-
-var TaxRegistration_locality *smithy.Schema
-
-var _TaxRegistrationId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TaxRegistrationId",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _TaxRegistrationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TaxRegistrationList",
-}, smithy.ShapeTypeList, 1)
-var _TaxRegistrationList_member *smithy.Schema
-
-var _TaxRegistrationNumber = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TaxRegistrationNumber",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var TaxRegistrationType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TaxRegistrationType",
-}, smithy.ShapeTypeEnum, 14)
-var TaxRegistrationType_SALES_USE *smithy.Schema
-
-var TaxRegistrationType_RETAIL_DELIVERY_FEE *smithy.Schema
-
-var TaxRegistrationType_VAT *smithy.Schema
-
-var TaxRegistrationType_VAT_OSS *smithy.Schema
-
-var TaxRegistrationType_VAT_IOSS *smithy.Schema
-
-var TaxRegistrationType_GST *smithy.Schema
-
-var TaxRegistrationType_FEDERAL_EIN *smithy.Schema
-
-var TaxRegistrationType_CPF *smithy.Schema
-
-var TaxRegistrationType_CNPJ *smithy.Schema
-
-var TaxRegistrationType_SST *smithy.Schema
-
-var TaxRegistrationType_TIN *smithy.Schema
-
-var TaxRegistrationType_NIP *smithy.Schema
-
-var TaxRegistrationType_NPWP *smithy.Schema
-
-var TaxRegistrationType_NCID *smithy.Schema
-
-var _ThirdPartyCostDescription = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ThirdPartyCostDescription",
-}, smithy.ShapeTypeString, 0)
-
-var ThirdPartyCostFrequency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ThirdPartyCostFrequency",
-}, smithy.ShapeTypeEnum, 1)
-var ThirdPartyCostFrequency_MONTHLY *smithy.Schema
-
-var _ThirdPartyCostId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ThirdPartyCostId",
-}, smithy.ShapeTypeString, 0)
-
-var ThirdPartyCostItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ThirdPartyCostItem",
-}, smithy.ShapeTypeStructure, 11)
-var ThirdPartyCostItem_appId *smithy.Schema
-
-var ThirdPartyCostItem_costId *smithy.Schema
-
-var ThirdPartyCostItem_label *smithy.Schema
-
-var ThirdPartyCostItem_amount *smithy.Schema
-
-var ThirdPartyCostItem_frequency *smithy.Schema
-
-var ThirdPartyCostItem_currency *smithy.Schema
-
-var ThirdPartyCostItem_description *smithy.Schema
-
-var ThirdPartyCostItem_effectiveFrom *smithy.Schema
-
-var ThirdPartyCostItem_effectiveTo *smithy.Schema
-
-var ThirdPartyCostItem_createdAt *smithy.Schema
-
-var ThirdPartyCostItem_updatedAt *smithy.Schema
-
-var _ThirdPartyCostItemList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ThirdPartyCostItemList",
-}, smithy.ShapeTypeList, 1)
-var _ThirdPartyCostItemList_member *smithy.Schema
-
-var _ThirdPartyCostLabel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ThirdPartyCostLabel",
-}, smithy.ShapeTypeString, 0)
-
-var _ThirdPartyCostMonth = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ThirdPartyCostMonth",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
-var ThrottlingException_message *smithy.Schema
-
-var ThrottlingException_serviceCode *smithy.Schema
-
-var ThrottlingException_quotaCode *smithy.Schema
-
-var ThrottlingException_retryAfterSeconds *smithy.Schema
-
-var TierBand = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TierBand",
-}, smithy.ShapeTypeStructure, 3)
-var TierBand_firstUnit *smithy.Schema
-
-var TierBand_lastUnit *smithy.Schema
-
-var TierBand_unitPrice *smithy.Schema
-
-var _TierBandList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TierBandList",
-}, smithy.ShapeTypeList, 1)
-var _TierBandList_member *smithy.Schema
-
-var TieredOverage = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TieredOverage",
-}, smithy.ShapeTypeStructure, 2)
-var TieredOverage_semantics *smithy.Schema
-
-var TieredOverage_tiers *smithy.Schema
-
-var TieredPrice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TieredPrice",
-}, smithy.ShapeTypeStructure, 2)
-var TieredPrice_semantics *smithy.Schema
-
-var TieredPrice_tiers *smithy.Schema
-
-var TierSemantics = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TierSemantics",
-}, smithy.ShapeTypeEnum, 2)
-var TierSemantics_GRADUATED *smithy.Schema
-
-var TierSemantics_VOLUME *smithy.Schema
-
-var _TierUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TierUnit",
-}, smithy.ShapeTypeLong, 0)
-
-var _Timestamp = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "Timestamp",
-}, smithy.ShapeTypeTimestamp, 0)
-
-var _TrialDays = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TrialDays",
-}, smithy.ShapeTypeInteger, 0)
-
-var _UnitName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UnitName",
-}, smithy.ShapeTypeString, 0)
-
-var UnitPrice = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UnitPrice",
-}, smithy.ShapeTypeStructure, 2)
-var UnitPrice_actionName *smithy.Schema
-
-var UnitPrice_price *smithy.Schema
-
-var _UnitPriceList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UnitPriceList",
-}, smithy.ShapeTypeList, 1)
-var _UnitPriceList_member *smithy.Schema
-
-var _UnknownCostList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UnknownCostList",
-}, smithy.ShapeTypeList, 1)
-var _UnknownCostList_member *smithy.Schema
-
-var _UnknownCostName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UnknownCostName",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _Url = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "Url",
-}, smithy.ShapeTypeString, 0)
-
-var UsageGroup = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UsageGroup",
-}, smithy.ShapeTypeStructure, 3)
-var UsageGroup_key *smithy.Schema
-
-var UsageGroup_metricName *smithy.Schema
-
-var UsageGroup_usage *smithy.Schema
-
-var _UsageGroupList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UsageGroupList",
-}, smithy.ShapeTypeList, 1)
-var _UsageGroupList_member *smithy.Schema
-
-var UsageSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UsageSource",
-}, smithy.ShapeTypeEnum, 2)
-var UsageSource_ESTIMATE *smithy.Schema
-
-var UsageSource_MEASURED *smithy.Schema
-
-var _UsageSourceMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UsageSourceMap",
-}, smithy.ShapeTypeMap, 2)
-var _UsageSourceMap_key *smithy.Schema
-
-var _UsageSourceMap_value *smithy.Schema
-
-var UsageSpread = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UsageSpread",
-}, smithy.ShapeTypeEnum, 4)
-var UsageSpread_SIMILAR *smithy.Schema
-
-var UsageSpread_NORMAL *smithy.Schema
-
-var UsageSpread_VARIED *smithy.Schema
-
-var UsageSpread_EXTREME *smithy.Schema
-
-var UsageSummaryDimension = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UsageSummaryDimension",
-}, smithy.ShapeTypeEnum, 3)
-var UsageSummaryDimension_METRIC *smithy.Schema
-
-var UsageSummaryDimension_USER *smithy.Schema
-
-var UsageSummaryDimension_TIME *smithy.Schema
-
-var _UsageSummaryFilterBy = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UsageSummaryFilterBy",
-}, smithy.ShapeTypeMap, 2)
-var _UsageSummaryFilterBy_key *smithy.Schema
-
-var _UsageSummaryFilterBy_value *smithy.Schema
-
-var _UserCount = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UserCount",
-}, smithy.ShapeTypeLong, 0)
-
-var _UserId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UserId",
-}, smithy.ShapeTypeString, 0)
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
-var ValidationException_message *smithy.Schema
-
-var ValidationException_reason *smithy.Schema
-
-var ValidationException_fieldList *smithy.Schema
-
-var ValidationExceptionField = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ValidationExceptionField",
-}, smithy.ShapeTypeStructure, 2)
-var ValidationExceptionField_name *smithy.Schema
-
-var ValidationExceptionField_message *smithy.Schema
-
-var _ValidationExceptionFieldList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ValidationExceptionFieldList",
-}, smithy.ShapeTypeList, 1)
-var _ValidationExceptionFieldList_member *smithy.Schema
-
-var ValidationExceptionReason = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ValidationExceptionReason",
-}, smithy.ShapeTypeEnum, 4)
-var ValidationExceptionReason_UNKNOWN_OPERATION *smithy.Schema
-
-var ValidationExceptionReason_CANNOT_PARSE *smithy.Schema
-
-var ValidationExceptionReason_FIELD_VALIDATION_FAILED *smithy.Schema
-
-var ValidationExceptionReason_OTHER *smithy.Schema
-
-var ValueKind = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ValueKind",
-}, smithy.ShapeTypeEnum, 2)
-var ValueKind_PRODUCTIVITY *smithy.Schema
-
-var ValueKind_EXPERIENTIAL *smithy.Schema
-
-var _ValueShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ValueShare",
-}, smithy.ShapeTypeDouble, 0, &smithytraits.Sensitive{})
-
-var ArchiveMetricRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ArchiveMetricRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ArchiveMetricRequest_appId *smithy.Schema
-
-var ArchiveMetricRequest_metricId *smithy.Schema
-
-var ArchiveMetricResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ArchiveMetricResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ArchiveMetricResponse_appId *smithy.Schema
-
-var ArchiveMetricResponse_metricId *smithy.Schema
-
-var ArchivePlanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ArchivePlanRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ArchivePlanRequest_appId *smithy.Schema
-
-var ArchivePlanRequest_planId *smithy.Schema
-
-var ArchivePlanResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ArchivePlanResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ArchivePlanResponse_appId *smithy.Schema
-
-var ArchivePlanResponse_planId *smithy.Schema
-
-var CancelSubscriptionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CancelSubscriptionRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CancelSubscriptionRequest_appId *smithy.Schema
-
-var CancelSubscriptionRequest_userId *smithy.Schema
-
-var CancelSubscriptionRequest_effectiveAt *smithy.Schema
-
-var CancelSubscriptionRequest_scope *smithy.Schema
-
-var CancelSubscriptionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CancelSubscriptionResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CancelSubscriptionResponse_subscription *smithy.Schema
-
-var CancelSubscriptionResponse_cancellationEffectiveAt *smithy.Schema
-
-var CreateAppRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateAppRequest",
-}, smithy.ShapeTypeStructure, 5)
-var CreateAppRequest_name *smithy.Schema
-
-var CreateAppRequest_description *smithy.Schema
-
-var CreateAppRequest_clientToken *smithy.Schema
-
-var CreateAppRequest_tags *smithy.Schema
-
-var CreateAppRequest_costTracking *smithy.Schema
-
-var CreateAppResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateAppResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateAppResponse_app *smithy.Schema
-
-var CreateAppPaymentRegistrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateAppPaymentRegistrationRequest",
-}, smithy.ShapeTypeStructure, 15)
-var CreateAppPaymentRegistrationRequest_appId *smithy.Schema
-
-var CreateAppPaymentRegistrationRequest_legalName *smithy.Schema
-
-var CreateAppPaymentRegistrationRequest_developerAddress *smithy.Schema
-
-var CreateAppPaymentRegistrationRequest_taxRegistrationNumber *smithy.Schema
-
-var CreateAppPaymentRegistrationRequest_businessType *smithy.Schema
-
-var CreateAppPaymentRegistrationRequest_email *smithy.Schema
-
-var CreateAppPaymentRegistrationRequest_supportEmail *smithy.Schema
-
-var CreateAppPaymentRegistrationRequest_displayName *smithy.Schema
-
-var CreateAppPaymentRegistrationRequest_supportPhone *smithy.Schema
-
-var CreateAppPaymentRegistrationRequest_invoiceLogo *smithy.Schema
-
-var CreateAppPaymentRegistrationRequest_taxRegistrations *smithy.Schema
-
-var CreateAppPaymentRegistrationRequest_returnUrl *smithy.Schema
-
-var CreateAppPaymentRegistrationRequest_refreshUrl *smithy.Schema
-
-var CreateAppPaymentRegistrationRequest_clientToken *smithy.Schema
-
-var CreateAppPaymentRegistrationRequest_scope *smithy.Schema
-
-var CreateAppPaymentRegistrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateAppPaymentRegistrationResponse",
-}, smithy.ShapeTypeStructure, 2)
-var CreateAppPaymentRegistrationResponse_registrationUrl *smithy.Schema
-
-var CreateAppPaymentRegistrationResponse_expiresAt *smithy.Schema
-
-var CreateBillingPortalSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateBillingPortalSessionRequest",
-}, smithy.ShapeTypeStructure, 7)
-var CreateBillingPortalSessionRequest_appId *smithy.Schema
-
-var CreateBillingPortalSessionRequest_userId *smithy.Schema
-
-var CreateBillingPortalSessionRequest_returnUrl *smithy.Schema
-
-var CreateBillingPortalSessionRequest_refreshUrl *smithy.Schema
-
-var CreateBillingPortalSessionRequest_sessionDurationSeconds *smithy.Schema
-
-var CreateBillingPortalSessionRequest_clientToken *smithy.Schema
-
-var CreateBillingPortalSessionRequest_scope *smithy.Schema
-
-var CreateBillingPortalSessionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateBillingPortalSessionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var CreateBillingPortalSessionResponse_billingPortalUrl *smithy.Schema
-
-var CreateBillingPortalSessionResponse_sessionToken *smithy.Schema
-
-var CreateBillingPortalSessionResponse_expiresAt *smithy.Schema
-
-var CreateBillingPortalSessionResponse_manageToken *smithy.Schema
-
-var CreateMetricRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateMetricRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateMetricRequest_appId *smithy.Schema
-
-var CreateMetricRequest_name *smithy.Schema
-
-var CreateMetricRequest_description *smithy.Schema
-
-var CreateMetricRequest_eventType *smithy.Schema
-
-var CreateMetricRequest_unitName *smithy.Schema
-
-var CreateMetricRequest_definition *smithy.Schema
-
-var CreateMetricRequest_clientToken *smithy.Schema
-
-var CreateMetricRequest_tags *smithy.Schema
-
-var CreateMetricResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateMetricResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateMetricResponse_metric *smithy.Schema
-
-var CreateOneTimeCheckoutSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateOneTimeCheckoutSessionRequest",
-}, smithy.ShapeTypeStructure, 6)
-var CreateOneTimeCheckoutSessionRequest_appId *smithy.Schema
-
-var CreateOneTimeCheckoutSessionRequest_userId *smithy.Schema
-
-var CreateOneTimeCheckoutSessionRequest_items *smithy.Schema
-
-var CreateOneTimeCheckoutSessionRequest_returnUrl *smithy.Schema
-
-var CreateOneTimeCheckoutSessionRequest_clientToken *smithy.Schema
-
-var CreateOneTimeCheckoutSessionRequest_scope *smithy.Schema
-
-var CreateOneTimeCheckoutSessionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateOneTimeCheckoutSessionResponse",
-}, smithy.ShapeTypeStructure, 3)
-var CreateOneTimeCheckoutSessionResponse_checkoutUrl *smithy.Schema
-
-var CreateOneTimeCheckoutSessionResponse_expiresAt *smithy.Schema
-
-var CreateOneTimeCheckoutSessionResponse_checkoutSessionId *smithy.Schema
-
-var CreateOneTimePriceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateOneTimePriceRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreateOneTimePriceRequest_appId *smithy.Schema
-
-var CreateOneTimePriceRequest_definition *smithy.Schema
-
-var CreateOneTimePriceRequest_clientToken *smithy.Schema
-
-var CreateOneTimePriceRequest_tags *smithy.Schema
-
-var CreateOneTimePriceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateOneTimePriceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateOneTimePriceResponse_oneTimePrice *smithy.Schema
-
-var CreatePlanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreatePlanRequest",
-}, smithy.ShapeTypeStructure, 4)
-var CreatePlanRequest_appId *smithy.Schema
-
-var CreatePlanRequest_definition *smithy.Schema
-
-var CreatePlanRequest_clientToken *smithy.Schema
-
-var CreatePlanRequest_tags *smithy.Schema
-
-var CreatePlanResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreatePlanResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreatePlanResponse_plan *smithy.Schema
-
-var CreateSubscriptionCheckoutSessionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateSubscriptionCheckoutSessionRequest",
-}, smithy.ShapeTypeStructure, 8)
-var CreateSubscriptionCheckoutSessionRequest_appId *smithy.Schema
-
-var CreateSubscriptionCheckoutSessionRequest_userId *smithy.Schema
-
-var CreateSubscriptionCheckoutSessionRequest_planId *smithy.Schema
-
-var CreateSubscriptionCheckoutSessionRequest_returnUrl *smithy.Schema
-
-var CreateSubscriptionCheckoutSessionRequest_refreshUrl *smithy.Schema
-
-var CreateSubscriptionCheckoutSessionRequest_sessionDurationSeconds *smithy.Schema
-
-var CreateSubscriptionCheckoutSessionRequest_clientToken *smithy.Schema
-
-var CreateSubscriptionCheckoutSessionRequest_scope *smithy.Schema
-
-var CreateSubscriptionCheckoutSessionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "CreateSubscriptionCheckoutSessionResponse",
-}, smithy.ShapeTypeStructure, 1)
-var CreateSubscriptionCheckoutSessionResponse_outcome *smithy.Schema
-
-var DeleteAppRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "DeleteAppRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteAppRequest_appId *smithy.Schema
-
-var DeleteAppRequest_identifier *smithy.Schema
-
-var DeleteAppRequest_scope *smithy.Schema
-
-var DeleteAppResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "DeleteAppResponse",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteAppResponse_appId *smithy.Schema
-
-var DeleteAppResponse_status *smithy.Schema
-
-var DeleteAppResponse_arn *smithy.Schema
-
-var DeleteOneTimePriceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "DeleteOneTimePriceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteOneTimePriceRequest_appId *smithy.Schema
-
-var DeleteOneTimePriceRequest_oneTimePriceId *smithy.Schema
-
-var DeleteOneTimePriceRequest_clientToken *smithy.Schema
-
-var DeleteOneTimePriceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "DeleteOneTimePriceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteThirdPartyCostRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "DeleteThirdPartyCostRequest",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteThirdPartyCostRequest_appId *smithy.Schema
-
-var DeleteThirdPartyCostRequest_costId *smithy.Schema
-
-var DeleteThirdPartyCostResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "DeleteThirdPartyCostResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetAppInfraCostSummaryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppInfraCostSummaryRequest",
-}, smithy.ShapeTypeStructure, 7)
-var GetAppInfraCostSummaryRequest_appId *smithy.Schema
-
-var GetAppInfraCostSummaryRequest_startedAt *smithy.Schema
-
-var GetAppInfraCostSummaryRequest_endedAt *smithy.Schema
-
-var GetAppInfraCostSummaryRequest_costType *smithy.Schema
-
-var GetAppInfraCostSummaryRequest_groupBy *smithy.Schema
-
-var GetAppInfraCostSummaryRequest_filterBy *smithy.Schema
-
-var GetAppInfraCostSummaryRequest_scope *smithy.Schema
-
-var GetAppInfraCostSummaryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppInfraCostSummaryResponse",
-}, smithy.ShapeTypeStructure, 9)
-var GetAppInfraCostSummaryResponse_appId *smithy.Schema
-
-var GetAppInfraCostSummaryResponse_costType *smithy.Schema
-
-var GetAppInfraCostSummaryResponse_currency *smithy.Schema
-
-var GetAppInfraCostSummaryResponse_groupBy *smithy.Schema
-
-var GetAppInfraCostSummaryResponse_total *smithy.Schema
-
-var GetAppInfraCostSummaryResponse_groups *smithy.Schema
-
-var GetAppInfraCostSummaryResponse_startedAt *smithy.Schema
-
-var GetAppInfraCostSummaryResponse_endedAt *smithy.Schema
-
-var GetAppInfraCostSummaryResponse_updatedAt *smithy.Schema
-
-var GetAppRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetAppRequest_appId *smithy.Schema
-
-var GetAppRequest_identifier *smithy.Schema
-
-var GetAppRequest_scope *smithy.Schema
-
-var GetAppResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetAppResponse_app *smithy.Schema
-
-var GetAppPaymentRegistrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppPaymentRegistrationRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetAppPaymentRegistrationRequest_appId *smithy.Schema
-
-var GetAppPaymentRegistrationRequest_scope *smithy.Schema
-
-var GetAppPaymentRegistrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppPaymentRegistrationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetAppPaymentRegistrationResponse_appPaymentRegistration *smithy.Schema
-
-var GetAppRevenueSummaryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppRevenueSummaryRequest",
-}, smithy.ShapeTypeStructure, 5)
-var GetAppRevenueSummaryRequest_appId *smithy.Schema
-
-var GetAppRevenueSummaryRequest_period *smithy.Schema
-
-var GetAppRevenueSummaryRequest_groupBy *smithy.Schema
-
-var GetAppRevenueSummaryRequest_filterBy *smithy.Schema
-
-var GetAppRevenueSummaryRequest_scope *smithy.Schema
-
-var GetAppRevenueSummaryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppRevenueSummaryResponse",
-}, smithy.ShapeTypeStructure, 9)
-var GetAppRevenueSummaryResponse_appId *smithy.Schema
-
-var GetAppRevenueSummaryResponse_period *smithy.Schema
-
-var GetAppRevenueSummaryResponse_currency *smithy.Schema
-
-var GetAppRevenueSummaryResponse_groupBy *smithy.Schema
-
-var GetAppRevenueSummaryResponse_totalRevenue *smithy.Schema
-
-var GetAppRevenueSummaryResponse_subscriptionRevenue *smithy.Schema
-
-var GetAppRevenueSummaryResponse_usageRevenue *smithy.Schema
-
-var GetAppRevenueSummaryResponse_groups *smithy.Schema
-
-var GetAppRevenueSummaryResponse_updatedAt *smithy.Schema
-
-var GetAppSubscriptionSummaryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppSubscriptionSummaryRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetAppSubscriptionSummaryRequest_appId *smithy.Schema
-
-var GetAppSubscriptionSummaryRequest_groupBy *smithy.Schema
-
-var GetAppSubscriptionSummaryRequest_filterBy *smithy.Schema
-
-var GetAppSubscriptionSummaryRequest_scope *smithy.Schema
-
-var GetAppSubscriptionSummaryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppSubscriptionSummaryResponse",
-}, smithy.ShapeTypeStructure, 5)
-var GetAppSubscriptionSummaryResponse_appId *smithy.Schema
-
-var GetAppSubscriptionSummaryResponse_groupBy *smithy.Schema
-
-var GetAppSubscriptionSummaryResponse_totalSubscribers *smithy.Schema
-
-var GetAppSubscriptionSummaryResponse_groups *smithy.Schema
-
-var GetAppSubscriptionSummaryResponse_updatedAt *smithy.Schema
-
-var GetAppUsageSummaryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppUsageSummaryRequest",
-}, smithy.ShapeTypeStructure, 6)
-var GetAppUsageSummaryRequest_appId *smithy.Schema
-
-var GetAppUsageSummaryRequest_startedAt *smithy.Schema
-
-var GetAppUsageSummaryRequest_endedAt *smithy.Schema
-
-var GetAppUsageSummaryRequest_groupBy *smithy.Schema
-
-var GetAppUsageSummaryRequest_filterBy *smithy.Schema
-
-var GetAppUsageSummaryRequest_scope *smithy.Schema
-
-var GetAppUsageSummaryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetAppUsageSummaryResponse",
-}, smithy.ShapeTypeStructure, 7)
-var GetAppUsageSummaryResponse_appId *smithy.Schema
-
-var GetAppUsageSummaryResponse_groupBy *smithy.Schema
-
-var GetAppUsageSummaryResponse_totalEvents *smithy.Schema
-
-var GetAppUsageSummaryResponse_groups *smithy.Schema
-
-var GetAppUsageSummaryResponse_startedAt *smithy.Schema
-
-var GetAppUsageSummaryResponse_endedAt *smithy.Schema
-
-var GetAppUsageSummaryResponse_updatedAt *smithy.Schema
-
-var GetEntitlementDecisionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetEntitlementDecisionRequest",
-}, smithy.ShapeTypeStructure, 6)
-var GetEntitlementDecisionRequest_appId *smithy.Schema
-
-var GetEntitlementDecisionRequest_userId *smithy.Schema
-
-var GetEntitlementDecisionRequest_eventType *smithy.Schema
-
-var GetEntitlementDecisionRequest_scope *smithy.Schema
-
-var GetEntitlementDecisionRequest_quantity *smithy.Schema
-
-var GetEntitlementDecisionRequest_properties *smithy.Schema
-
-var GetEntitlementDecisionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetEntitlementDecisionResponse",
-}, smithy.ShapeTypeStructure, 4)
-var GetEntitlementDecisionResponse_decision *smithy.Schema
-
-var GetEntitlementDecisionResponse_reason *smithy.Schema
-
-var GetEntitlementDecisionResponse_planId *smithy.Schema
-
-var GetEntitlementDecisionResponse_metrics *smithy.Schema
-
-var GetMetricRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetMetricRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetMetricRequest_appId *smithy.Schema
-
-var GetMetricRequest_metricId *smithy.Schema
-
-var GetMetricRequest_stage *smithy.Schema
-
-var GetMetricRequest_scope *smithy.Schema
-
-var GetMetricResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetMetricResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetMetricResponse_metric *smithy.Schema
-
-var GetMetricUsageRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetMetricUsageRequest",
-}, smithy.ShapeTypeStructure, 7)
-var GetMetricUsageRequest_appId *smithy.Schema
-
-var GetMetricUsageRequest_userId *smithy.Schema
-
-var GetMetricUsageRequest_startedAt *smithy.Schema
-
-var GetMetricUsageRequest_endedAt *smithy.Schema
-
-var GetMetricUsageRequest_scope *smithy.Schema
-
-var GetMetricUsageRequest_maxResults *smithy.Schema
-
-var GetMetricUsageRequest_nextToken *smithy.Schema
-
-var GetMetricUsageResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetMetricUsageResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetMetricUsageResponse_usage *smithy.Schema
-
-var GetMetricUsageResponse_nextToken *smithy.Schema
-
-var GetOneTimePriceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetOneTimePriceRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetOneTimePriceRequest_appId *smithy.Schema
-
-var GetOneTimePriceRequest_oneTimePriceId *smithy.Schema
-
-var GetOneTimePriceRequest_scope *smithy.Schema
-
-var GetOneTimePriceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetOneTimePriceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetOneTimePriceResponse_oneTimePrice *smithy.Schema
-
-var GetPlanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetPlanRequest",
-}, smithy.ShapeTypeStructure, 4)
-var GetPlanRequest_appId *smithy.Schema
-
-var GetPlanRequest_planId *smithy.Schema
-
-var GetPlanRequest_stage *smithy.Schema
-
-var GetPlanRequest_scope *smithy.Schema
-
-var GetPlanResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetPlanResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetPlanResponse_plan *smithy.Schema
-
-var GetPlanRecommendationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetPlanRecommendationRequest",
-}, smithy.ShapeTypeStructure, 13)
-var GetPlanRecommendationRequest_appName *smithy.Schema
-
-var GetPlanRecommendationRequest_segment *smithy.Schema
-
-var GetPlanRecommendationRequest_appType *smithy.Schema
-
-var GetPlanRecommendationRequest_valueKind *smithy.Schema
-
-var GetPlanRecommendationRequest_actions *smithy.Schema
-
-var GetPlanRecommendationRequest_hourlyRate *smithy.Schema
-
-var GetPlanRecommendationRequest_valueShare *smithy.Schema
-
-var GetPlanRecommendationRequest_features *smithy.Schema
-
-var GetPlanRecommendationRequest_costs *smithy.Schema
-
-var GetPlanRecommendationRequest_alternatives *smithy.Schema
-
-var GetPlanRecommendationRequest_market *smithy.Schema
-
-var GetPlanRecommendationRequest_planOptions *smithy.Schema
-
-var GetPlanRecommendationRequest_context *smithy.Schema
-
-var GetPlanRecommendationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetPlanRecommendationResponse",
-}, smithy.ShapeTypeStructure, 17)
-var GetPlanRecommendationResponse_pricingModel *smithy.Schema
-
-var GetPlanRecommendationResponse_recommendedPrice *smithy.Schema
-
-var GetPlanRecommendationResponse_recommendedPriceRange *smithy.Schema
-
-var GetPlanRecommendationResponse_unitPrices *smithy.Schema
-
-var GetPlanRecommendationResponse_plans *smithy.Schema
-
-var GetPlanRecommendationResponse_creditPacks *smithy.Schema
-
-var GetPlanRecommendationResponse_verdict *smithy.Schema
-
-var GetPlanRecommendationResponse_confidence *smithy.Schema
-
-var GetPlanRecommendationResponse_confidenceReason *smithy.Schema
-
-var GetPlanRecommendationResponse_basis *smithy.Schema
-
-var GetPlanRecommendationResponse_costs *smithy.Schema
-
-var GetPlanRecommendationResponse_alternatives *smithy.Schema
-
-var GetPlanRecommendationResponse_planOptions *smithy.Schema
-
-var GetPlanRecommendationResponse_analysis *smithy.Schema
-
-var GetPlanRecommendationResponse_recommendationVersion *smithy.Schema
-
-var GetPlanRecommendationResponse_summary *smithy.Schema
-
-var GetPlanRecommendationResponse_details *smithy.Schema
-
-var GetSubscriptionHistoryRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetSubscriptionHistoryRequest",
-}, smithy.ShapeTypeStructure, 7)
-var GetSubscriptionHistoryRequest_appId *smithy.Schema
-
-var GetSubscriptionHistoryRequest_userId *smithy.Schema
-
-var GetSubscriptionHistoryRequest_effectiveAfter *smithy.Schema
-
-var GetSubscriptionHistoryRequest_effectiveBefore *smithy.Schema
-
-var GetSubscriptionHistoryRequest_maxResults *smithy.Schema
-
-var GetSubscriptionHistoryRequest_nextToken *smithy.Schema
-
-var GetSubscriptionHistoryRequest_scope *smithy.Schema
-
-var GetSubscriptionHistoryResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetSubscriptionHistoryResponse",
-}, smithy.ShapeTypeStructure, 2)
-var GetSubscriptionHistoryResponse_items *smithy.Schema
-
-var GetSubscriptionHistoryResponse_nextToken *smithy.Schema
-
-var GetSubscriptionRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetSubscriptionRequest",
-}, smithy.ShapeTypeStructure, 3)
-var GetSubscriptionRequest_appId *smithy.Schema
-
-var GetSubscriptionRequest_userId *smithy.Schema
-
-var GetSubscriptionRequest_scope *smithy.Schema
-
-var GetSubscriptionResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetSubscriptionResponse",
-}, smithy.ShapeTypeStructure, 3)
-var GetSubscriptionResponse_subscription *smithy.Schema
-
-var GetSubscriptionResponse_pendingChange *smithy.Schema
-
-var GetSubscriptionResponse_currentPeriodEndsAt *smithy.Schema
-
-var GetThirdPartyCostRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetThirdPartyCostRequest",
-}, smithy.ShapeTypeStructure, 2)
-var GetThirdPartyCostRequest_appId *smithy.Schema
-
-var GetThirdPartyCostRequest_costId *smithy.Schema
-
-var GetThirdPartyCostResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "GetThirdPartyCostResponse",
-}, smithy.ShapeTypeStructure, 1)
-var GetThirdPartyCostResponse_item *smithy.Schema
-
-var ListAppsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListAppsRequest",
-}, smithy.ShapeTypeStructure, 2)
-var ListAppsRequest_maxResults *smithy.Schema
-
-var ListAppsRequest_nextToken *smithy.Schema
-
-var ListAppsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListAppsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListAppsResponse_apps *smithy.Schema
-
-var ListAppsResponse_nextToken *smithy.Schema
-
-var ListMetricsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListMetricsRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListMetricsRequest_appId *smithy.Schema
-
-var ListMetricsRequest_stage *smithy.Schema
-
-var ListMetricsRequest_maxResults *smithy.Schema
-
-var ListMetricsRequest_nextToken *smithy.Schema
-
-var ListMetricsRequest_scope *smithy.Schema
-
-var ListMetricsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListMetricsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListMetricsResponse_metrics *smithy.Schema
-
-var ListMetricsResponse_nextToken *smithy.Schema
-
-var ListOneTimePricesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListOneTimePricesRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListOneTimePricesRequest_appId *smithy.Schema
-
-var ListOneTimePricesRequest_stage *smithy.Schema
-
-var ListOneTimePricesRequest_maxResults *smithy.Schema
-
-var ListOneTimePricesRequest_nextToken *smithy.Schema
-
-var ListOneTimePricesRequest_scope *smithy.Schema
-
-var ListOneTimePricesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListOneTimePricesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListOneTimePricesResponse_oneTimePrices *smithy.Schema
-
-var ListOneTimePricesResponse_nextToken *smithy.Schema
-
-var ListPlansRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListPlansRequest",
-}, smithy.ShapeTypeStructure, 5)
-var ListPlansRequest_appId *smithy.Schema
-
-var ListPlansRequest_stage *smithy.Schema
-
-var ListPlansRequest_maxResults *smithy.Schema
-
-var ListPlansRequest_nextToken *smithy.Schema
-
-var ListPlansRequest_scope *smithy.Schema
-
-var ListPlansResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListPlansResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListPlansResponse_plans *smithy.Schema
-
-var ListPlansResponse_nextToken *smithy.Schema
-
-var ListSubscriptionsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListSubscriptionsRequest",
-}, smithy.ShapeTypeStructure, 4)
-var ListSubscriptionsRequest_appId *smithy.Schema
-
-var ListSubscriptionsRequest_maxResults *smithy.Schema
-
-var ListSubscriptionsRequest_nextToken *smithy.Schema
-
-var ListSubscriptionsRequest_scope *smithy.Schema
-
-var ListSubscriptionsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListSubscriptionsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListSubscriptionsResponse_items *smithy.Schema
-
-var ListSubscriptionsResponse_nextToken *smithy.Schema
-
-var ListTagsForResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListTagsForResourceRequest",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceRequest_resourceArn *smithy.Schema
-
-var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListTagsForResourceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsForResourceResponse_tags *smithy.Schema
-
-var ListThirdPartyCostsRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListThirdPartyCostsRequest",
-}, smithy.ShapeTypeStructure, 3)
-var ListThirdPartyCostsRequest_appId *smithy.Schema
-
-var ListThirdPartyCostsRequest_maxResults *smithy.Schema
-
-var ListThirdPartyCostsRequest_nextToken *smithy.Schema
-
-var ListThirdPartyCostsResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "ListThirdPartyCostsResponse",
-}, smithy.ShapeTypeStructure, 2)
-var ListThirdPartyCostsResponse_items *smithy.Schema
-
-var ListThirdPartyCostsResponse_nextToken *smithy.Schema
-
-var PublishDraftRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PublishDraftRequest",
-}, smithy.ShapeTypeStructure, 1)
-var PublishDraftRequest_appId *smithy.Schema
-
-var PublishDraftResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PublishDraftResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PublishDraftResponse_app *smithy.Schema
-
-var PutAwsServiceEventRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PutAwsServiceEventRequest",
-}, smithy.ShapeTypeStructure, 10)
-var PutAwsServiceEventRequest_appId *smithy.Schema
-
-var PutAwsServiceEventRequest_clientToken *smithy.Schema
-
-var PutAwsServiceEventRequest_userId *smithy.Schema
-
-var PutAwsServiceEventRequest_service *smithy.Schema
-
-var PutAwsServiceEventRequest_operation *smithy.Schema
-
-var PutAwsServiceEventRequest_quantity *smithy.Schema
-
-var PutAwsServiceEventRequest_timestamp *smithy.Schema
-
-var PutAwsServiceEventRequest_awsRegion *smithy.Schema
-
-var PutAwsServiceEventRequest_properties *smithy.Schema
-
-var PutAwsServiceEventRequest_scope *smithy.Schema
-
-var PutAwsServiceEventResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PutAwsServiceEventResponse",
-}, smithy.ShapeTypeStructure, 2)
-var PutAwsServiceEventResponse_eventId *smithy.Schema
-
-var PutAwsServiceEventResponse_status *smithy.Schema
-
-var PutCustomChargesRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PutCustomChargesRequest",
-}, smithy.ShapeTypeStructure, 4)
-var PutCustomChargesRequest_appId *smithy.Schema
-
-var PutCustomChargesRequest_userId *smithy.Schema
-
-var PutCustomChargesRequest_charges *smithy.Schema
-
-var PutCustomChargesRequest_scope *smithy.Schema
-
-var PutCustomChargesResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PutCustomChargesResponse",
-}, smithy.ShapeTypeStructure, 2)
-var PutCustomChargesResponse_billingPeriodStartAt *smithy.Schema
-
-var PutCustomChargesResponse_billingPeriodEndAt *smithy.Schema
-
-var PutEventRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PutEventRequest",
-}, smithy.ShapeTypeStructure, 8)
-var PutEventRequest_appId *smithy.Schema
-
-var PutEventRequest_clientToken *smithy.Schema
-
-var PutEventRequest_userId *smithy.Schema
-
-var PutEventRequest_eventType *smithy.Schema
-
-var PutEventRequest_quantity *smithy.Schema
-
-var PutEventRequest_timestamp *smithy.Schema
-
-var PutEventRequest_properties *smithy.Schema
-
-var PutEventRequest_scope *smithy.Schema
-
-var PutEventResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PutEventResponse",
-}, smithy.ShapeTypeStructure, 2)
-var PutEventResponse_eventId *smithy.Schema
-
-var PutEventResponse_status *smithy.Schema
-
-var PutThirdPartyCostRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PutThirdPartyCostRequest",
-}, smithy.ShapeTypeStructure, 10)
-var PutThirdPartyCostRequest_appId *smithy.Schema
-
-var PutThirdPartyCostRequest_costId *smithy.Schema
-
-var PutThirdPartyCostRequest_label *smithy.Schema
-
-var PutThirdPartyCostRequest_amount *smithy.Schema
-
-var PutThirdPartyCostRequest_frequency *smithy.Schema
-
-var PutThirdPartyCostRequest_currency *smithy.Schema
-
-var PutThirdPartyCostRequest_description *smithy.Schema
-
-var PutThirdPartyCostRequest_effectiveFrom *smithy.Schema
-
-var PutThirdPartyCostRequest_effectiveTo *smithy.Schema
-
-var PutThirdPartyCostRequest_clientToken *smithy.Schema
-
-var PutThirdPartyCostResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "PutThirdPartyCostResponse",
-}, smithy.ShapeTypeStructure, 1)
-var PutThirdPartyCostResponse_item *smithy.Schema
-
-var TagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceRequest_resourceArn *smithy.Schema
-
-var TagResourceRequest_tags *smithy.Schema
-
-var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "TagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UntagResourceRequest",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceRequest_resourceArn *smithy.Schema
-
-var UntagResourceRequest_tagKeys *smithy.Schema
-
-var UntagResourceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UntagResourceResponse",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateAppRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UpdateAppRequest",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateAppRequest_appId *smithy.Schema
-
-var UpdateAppRequest_name *smithy.Schema
-
-var UpdateAppRequest_description *smithy.Schema
-
-var UpdateAppRequest_identifier *smithy.Schema
-
-var UpdateAppRequest_scope *smithy.Schema
-
-var UpdateAppRequest_costTracking *smithy.Schema
-
-var UpdateAppResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UpdateAppResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAppResponse_app *smithy.Schema
-
-var UpdateAppPaymentRegistrationRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UpdateAppPaymentRegistrationRequest",
-}, smithy.ShapeTypeStructure, 12)
-var UpdateAppPaymentRegistrationRequest_appId *smithy.Schema
-
-var UpdateAppPaymentRegistrationRequest_paymentRegistrationId *smithy.Schema
-
-var UpdateAppPaymentRegistrationRequest_legalName *smithy.Schema
-
-var UpdateAppPaymentRegistrationRequest_developerAddress *smithy.Schema
-
-var UpdateAppPaymentRegistrationRequest_taxRegistrationNumber *smithy.Schema
-
-var UpdateAppPaymentRegistrationRequest_email *smithy.Schema
-
-var UpdateAppPaymentRegistrationRequest_supportEmail *smithy.Schema
-
-var UpdateAppPaymentRegistrationRequest_displayName *smithy.Schema
-
-var UpdateAppPaymentRegistrationRequest_supportPhone *smithy.Schema
-
-var UpdateAppPaymentRegistrationRequest_invoiceLogo *smithy.Schema
-
-var UpdateAppPaymentRegistrationRequest_taxRegistrations *smithy.Schema
-
-var UpdateAppPaymentRegistrationRequest_scope *smithy.Schema
-
-var UpdateAppPaymentRegistrationResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UpdateAppPaymentRegistrationResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateAppPaymentRegistrationResponse_appPaymentRegistration *smithy.Schema
-
-var UpdateMetricRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UpdateMetricRequest",
-}, smithy.ShapeTypeStructure, 7)
-var UpdateMetricRequest_appId *smithy.Schema
-
-var UpdateMetricRequest_metricId *smithy.Schema
-
-var UpdateMetricRequest_name *smithy.Schema
-
-var UpdateMetricRequest_description *smithy.Schema
-
-var UpdateMetricRequest_eventType *smithy.Schema
-
-var UpdateMetricRequest_unitName *smithy.Schema
-
-var UpdateMetricRequest_definition *smithy.Schema
-
-var UpdateMetricResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UpdateMetricResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateMetricResponse_metric *smithy.Schema
-
-var UpdateOneTimePriceRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UpdateOneTimePriceRequest",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateOneTimePriceRequest_appId *smithy.Schema
-
-var UpdateOneTimePriceRequest_oneTimePriceId *smithy.Schema
-
-var UpdateOneTimePriceRequest_definition *smithy.Schema
-
-var UpdateOneTimePriceRequest_clientToken *smithy.Schema
-
-var UpdateOneTimePriceResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UpdateOneTimePriceResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdateOneTimePriceResponse_oneTimePrice *smithy.Schema
-
-var UpdatePlanRequest = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UpdatePlanRequest",
-}, smithy.ShapeTypeStructure, 3)
-var UpdatePlanRequest_appId *smithy.Schema
-
-var UpdatePlanRequest_planId *smithy.Schema
-
-var UpdatePlanRequest_definition *smithy.Schema
-
-var UpdatePlanResponse = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.appmonetization",
-	Name:      "UpdatePlanResponse",
-}, smithy.ShapeTypeStructure, 1)
-var UpdatePlanResponse_plan *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_message = AccessDeniedException.AddMember("message", _ErrorMessage)
-
-	AdditionalAppEligibility_ELIGIBLE = AdditionalAppEligibility.AddMember("ELIGIBLE", smithyprelude.Unit)
-
-	AdditionalAppEligibility_ONBOARDING_INCOMPLETE = AdditionalAppEligibility.AddMember("ONBOARDING_INCOMPLETE", smithyprelude.Unit)
-
-	AdditionalAppEligibility_IDENTITY_PENDING = AdditionalAppEligibility.AddMember("IDENTITY_PENDING", smithyprelude.Unit)
-
-	AdditionalAppEligibility_REGISTRATION_FAILED = AdditionalAppEligibility.AddMember("REGISTRATION_FAILED", smithyprelude.Unit)
-
-	AggregationFunction_SUM = AggregationFunction.AddMember("SUM", smithyprelude.Unit)
-
-	AggregationFunction_COUNT = AggregationFunction.AddMember("COUNT", smithyprelude.Unit)
-
-	AggregationFunction_MAX = AggregationFunction.AddMember("MAX", smithyprelude.Unit)
-
-	ComparablesOptIn_OPTED_IN = ComparablesOptIn.AddMember("OPTED_IN", smithyprelude.Unit)
-
-	ComparablesOptIn_OPTED_OUT = ComparablesOptIn.AddMember("OPTED_OUT", smithyprelude.Unit)
-
-	ComparableMechanism_PAID_SUB = ComparableMechanism.AddMember("PAID_SUB", smithyprelude.Unit)
-
-	ComparableMechanism_PER_REQUEST = ComparableMechanism.AddMember("PER_REQUEST", smithyprelude.Unit)
-
-	ComparableMechanism_FREE_CAPPED = ComparableMechanism.AddMember("FREE_CAPPED", smithyprelude.Unit)
-
-	ComparableMechanism_FREEMIUM = ComparableMechanism.AddMember("FREEMIUM", smithyprelude.Unit)
-
-	ComparableMechanism_ONE_TIME = ComparableMechanism.AddMember("ONE_TIME", smithyprelude.Unit)
-
-	Price_currencyCode = Price.AddMember("currencyCode", _CurrencyCode)
-
-	Price_amount = Price.AddMember("amount", _PriceAmount)
-
-	_FeatureScoreMap_key = _FeatureScoreMap.AddMember("key", _FeatureName)
-
-	_FeatureScoreMap_value = _FeatureScoreMap.AddMember("value", _FeatureScore)
-
-	Comparable_name = Comparable.AddMember("name", _ComparableName)
-
-	Comparable_url = Comparable.AddMember("url", _ComparableUrl)
-
-	Comparable_mechanism = Comparable.AddMember("mechanism", ComparableMechanism)
-
-	Comparable_price = Comparable.AddMember("price", Price)
-
-	Comparable_cap = Comparable.AddMember("cap", _NonNegativeQuantity)
-
-	Comparable_includedUnits = Comparable.AddMember("includedUnits", _NonNegativeQuantity)
-
-	Comparable_overageRate = Comparable.AddMember("overageRate", _CostAmount)
-
-	Comparable_quality = Comparable.AddMember("quality", _AlternativeQuality)
-
-	Comparable_features = Comparable.AddMember("features", _FeatureScoreMap)
-
-	_ComparableList_member = _ComparableList.AddMember("member", Comparable)
-
-	OutsideOption_name = OutsideOption.AddMember("name", _ComparableName)
-
-	OutsideOption_monthlyCost = OutsideOption.AddMember("monthlyCost", _CostAmount)
-
-	OutsideOption_quality = OutsideOption.AddMember("quality", _AlternativeQuality)
-
-	OutsideOption_features = OutsideOption.AddMember("features", _FeatureScoreMap)
-
-	_OutsideOptionList_member = _OutsideOptionList.AddMember("member", OutsideOption)
-
-	AlternativeInputs_comparablesOptIn = AlternativeInputs.AddMember("comparablesOptIn", ComparablesOptIn)
-
-	AlternativeInputs_comparables = AlternativeInputs.AddMember("comparables", _ComparableList)
-
-	AlternativeInputs_outsideOptions = AlternativeInputs.AddMember("outsideOptions", _OutsideOptionList)
-
-	_ComparableNameList_member = _ComparableNameList.AddMember("member", _ComparableName)
-
-	DroppedComparable_name = DroppedComparable.AddMember("name", _ComparableName)
-
-	DroppedComparable_price = DroppedComparable.AddMember("price", Price)
-
-	DroppedComparable_reason = DroppedComparable.AddMember("reason", _RecommendationText)
-
-	_DroppedComparableList_member = _DroppedComparableList.AddMember("member", DroppedComparable)
-
-	AlternativesOutcome_comparablesUsed = AlternativesOutcome.AddMember("comparablesUsed", _ComparableNameList)
-
-	AlternativesOutcome_comparablesDropped = AlternativesOutcome.AddMember("comparablesDropped", _DroppedComparableList)
-
-	AppStatus_ACTIVE = AppStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	AppStatus_DELETED = AppStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	App_appId = App.AddMember("appId", _AppId)
-
-	App_name = App.AddMember("name", _AppName)
-
-	App_description = App.AddMember("description", _AppDescription)
-
-	App_status = App.AddMember("status", AppStatus)
-
-	App_createdAt = App.AddMember("createdAt", _Timestamp)
-
-	App_arn = App.AddMember("arn", _ResourceArn)
-
-	_AppList_member = _AppList.AddMember("member", App)
-
-	AppPaymentRegistrationStatus_ACTIVE = AppPaymentRegistrationStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	AppPaymentRegistrationStatus_PENDING = AppPaymentRegistrationStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	AppPaymentRegistrationStatus_FAILED = AppPaymentRegistrationStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	PaymentRegistrationStatus_ACTIVE = PaymentRegistrationStatus.AddMember("ACTIVE", smithyprelude.Unit)
-
-	PaymentRegistrationStatus_PENDING = PaymentRegistrationStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	PaymentRegistrationStatus_FAILED = PaymentRegistrationStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	DeveloperAddress_street1 = DeveloperAddress.AddMember("street1", _AddressLine)
-
-	DeveloperAddress_street2 = DeveloperAddress.AddMember("street2", _AddressLine)
-
-	DeveloperAddress_city = DeveloperAddress.AddMember("city", _AddressCity)
-
-	DeveloperAddress_state = DeveloperAddress.AddMember("state", _AddressState)
-
-	DeveloperAddress_postalCode = DeveloperAddress.AddMember("postalCode", _PostalCode)
-
-	DeveloperAddress_country = DeveloperAddress.AddMember("country", _CountryCode)
-
-	BusinessType_INDIVIDUAL = BusinessType.AddMember("INDIVIDUAL", smithyprelude.Unit)
-
-	BusinessType_REGISTERED_BUSINESS = BusinessType.AddMember("REGISTERED_BUSINESS", smithyprelude.Unit)
-
-	TaxRegistrationType_SALES_USE = TaxRegistrationType.AddMember("SALES_USE", smithyprelude.Unit)
-
-	TaxRegistrationType_RETAIL_DELIVERY_FEE = TaxRegistrationType.AddMember("RETAIL_DELIVERY_FEE", smithyprelude.Unit)
-
-	TaxRegistrationType_VAT = TaxRegistrationType.AddMember("VAT", smithyprelude.Unit)
-
-	TaxRegistrationType_VAT_OSS = TaxRegistrationType.AddMember("VAT_OSS", smithyprelude.Unit)
-
-	TaxRegistrationType_VAT_IOSS = TaxRegistrationType.AddMember("VAT_IOSS", smithyprelude.Unit)
-
-	TaxRegistrationType_GST = TaxRegistrationType.AddMember("GST", smithyprelude.Unit)
-
-	TaxRegistrationType_FEDERAL_EIN = TaxRegistrationType.AddMember("FEDERAL_EIN", smithyprelude.Unit)
-
-	TaxRegistrationType_CPF = TaxRegistrationType.AddMember("CPF", smithyprelude.Unit)
-
-	TaxRegistrationType_CNPJ = TaxRegistrationType.AddMember("CNPJ", smithyprelude.Unit)
-
-	TaxRegistrationType_SST = TaxRegistrationType.AddMember("SST", smithyprelude.Unit)
-
-	TaxRegistrationType_TIN = TaxRegistrationType.AddMember("TIN", smithyprelude.Unit)
-
-	TaxRegistrationType_NIP = TaxRegistrationType.AddMember("NIP", smithyprelude.Unit)
-
-	TaxRegistrationType_NPWP = TaxRegistrationType.AddMember("NPWP", smithyprelude.Unit)
-
-	TaxRegistrationType_NCID = TaxRegistrationType.AddMember("NCID", smithyprelude.Unit)
-
-	TaxRegistration_countryCode = TaxRegistration.AddMember("countryCode", _CountryCode)
-
-	TaxRegistration_state = TaxRegistration.AddMember("state", _AddressState)
-
-	TaxRegistration_collectionType = TaxRegistration.AddMember("collectionType", _TaxCollectionType)
-
-	TaxRegistration_registrationType = TaxRegistration.AddMember("registrationType", TaxRegistrationType)
-
-	TaxRegistration_registrationId = TaxRegistration.AddMember("registrationId", _TaxRegistrationId)
-
-	TaxRegistration_locality = TaxRegistration.AddMember("locality", _TaxLocalityCode)
-
-	_TaxRegistrationList_member = _TaxRegistrationList.AddMember("member", TaxRegistration)
-
-	AppPaymentRegistration_appId = AppPaymentRegistration.AddMember("appId", _AppId)
-
-	AppPaymentRegistration_status = AppPaymentRegistration.AddMember("status", AppPaymentRegistrationStatus)
-
-	AppPaymentRegistration_paymentRegistrationId = AppPaymentRegistration.AddMember("paymentRegistrationId", _PaymentRegistrationId)
-
-	AppPaymentRegistration_paymentRegistrationStatus = AppPaymentRegistration.AddMember("paymentRegistrationStatus", PaymentRegistrationStatus)
-
-	AppPaymentRegistration_additionalAppEligibility = AppPaymentRegistration.AddMember("additionalAppEligibility", AdditionalAppEligibility)
-
-	AppPaymentRegistration_legalName = AppPaymentRegistration.AddMember("legalName", _LegalName)
-
-	AppPaymentRegistration_developerAddress = AppPaymentRegistration.AddMember("developerAddress", DeveloperAddress)
-
-	AppPaymentRegistration_taxRegistrationNumber = AppPaymentRegistration.AddMember("taxRegistrationNumber", _TaxRegistrationNumber)
-
-	AppPaymentRegistration_businessType = AppPaymentRegistration.AddMember("businessType", BusinessType)
-
-	AppPaymentRegistration_email = AppPaymentRegistration.AddMember("email", _Email)
-
-	AppPaymentRegistration_supportEmail = AppPaymentRegistration.AddMember("supportEmail", _Email)
-
-	AppPaymentRegistration_displayName = AppPaymentRegistration.AddMember("displayName", _SellerDisplayName)
-
-	AppPaymentRegistration_supportPhone = AppPaymentRegistration.AddMember("supportPhone", _SupportPhone)
-
-	AppPaymentRegistration_taxRegistrations = AppPaymentRegistration.AddMember("taxRegistrations", _TaxRegistrationList)
-
-	AppPaymentRegistration_createdAt = AppPaymentRegistration.AddMember("createdAt", _Timestamp)
-
-	AppPaymentRegistration_updatedAt = AppPaymentRegistration.AddMember("updatedAt", _Timestamp)
-
-	OveragePolicy_NO_OVERAGE_THROTTLE = OveragePolicy.AddMember("NO_OVERAGE_THROTTLE", smithyprelude.Unit)
-
-	OveragePolicy_APPLY_FIXED_OVERAGE = OveragePolicy.AddMember("APPLY_FIXED_OVERAGE", smithyprelude.Unit)
-
-	OveragePolicy_APPLY_TIERED_OVERAGE = OveragePolicy.AddMember("APPLY_TIERED_OVERAGE", smithyprelude.Unit)
-
-	TierSemantics_GRADUATED = TierSemantics.AddMember("GRADUATED", smithyprelude.Unit)
-
-	TierSemantics_VOLUME = TierSemantics.AddMember("VOLUME", smithyprelude.Unit)
-
-	TierBand_firstUnit = TierBand.AddMember("firstUnit", _TierUnit)
-
-	TierBand_lastUnit = TierBand.AddMember("lastUnit", _TierUnit)
-
-	TierBand_unitPrice = TierBand.AddMember("unitPrice", Price)
-
-	_TierBandList_member = _TierBandList.AddMember("member", TierBand)
-
-	TieredOverage_semantics = TieredOverage.AddMember("semantics", TierSemantics)
-
-	TieredOverage_tiers = TieredOverage.AddMember("tiers", _TierBandList)
-
-	AppQuota_includedQuantity = AppQuota.AddMember("includedQuantity", _QuotaAmount)
-
-	AppQuota_overagePolicy = AppQuota.AddMember("overagePolicy", OveragePolicy)
-
-	AppQuota_overagePrice = AppQuota.AddMember("overagePrice", Price)
-
-	AppQuota_tieredOverage = AppQuota.AddMember("tieredOverage", TieredOverage)
-
-	AppQuota_maxQuantity = AppQuota.AddMember("maxQuantity", _QuotaAmount)
-
-	TieredPrice_semantics = TieredPrice.AddMember("semantics", TierSemantics)
-
-	TieredPrice_tiers = TieredPrice.AddMember("tiers", _TierBandList)
-
-	AppTieredQuota_includedQuantity = AppTieredQuota.AddMember("includedQuantity", _QuotaAmount)
-
-	AppTieredQuota_tieredPrice = AppTieredQuota.AddMember("tieredPrice", TieredPrice)
-
-	AppTieredQuota_maxQuantity = AppTieredQuota.AddMember("maxQuantity", _QuotaAmount)
-
-	AppQuotaConfig_flat = AppQuotaConfig.AddMember("flat", AppQuota)
-
-	AppQuotaConfig_tiered = AppQuotaConfig.AddMember("tiered", AppTieredQuota)
-
-	_AppQuotaMap_key = _AppQuotaMap.AddMember("key", _MetricId)
-
-	_AppQuotaMap_value = _AppQuotaMap.AddMember("value", AppQuotaConfig)
-
-	BillableAction_name = BillableAction.AddMember("name", _ActionName)
-
-	BillableAction_unit = BillableAction.AddMember("unit", _BillableUnit)
-
-	BillableAction_unitCost = BillableAction.AddMember("unitCost", _CostAmount)
-
-	BillableAction_typicalMonthlyUsage = BillableAction.AddMember("typicalMonthlyUsage", _PositiveQuantity)
-
-	BillableAction_minutesSaved = BillableAction.AddMember("minutesSaved", _NonNegativeQuantity)
-
-	BillableAction_moneySaved = BillableAction.AddMember("moneySaved", _CostAmount)
-
-	BillableAction_valuePerUse = BillableAction.AddMember("valuePerUse", _CostAmount)
-
-	_BillableActionList_member = _BillableActionList.AddMember("member", BillableAction)
-
-	BillingCycle_MONTHLY = BillingCycle.AddMember("MONTHLY", smithyprelude.Unit)
-
-	BillingCycle_ANNUAL = BillingCycle.AddMember("ANNUAL", smithyprelude.Unit)
-
-	BillingCycle_ONE_TIME = BillingCycle.AddMember("ONE_TIME", smithyprelude.Unit)
-
-	BreakEvenPoint_costPerPayer = BreakEvenPoint.AddMember("costPerPayer", Price)
-
-	BreakEvenPoint_payers = BreakEvenPoint.AddMember("payers", _ModeledCount)
-
-	BreakEvenRange_expected = BreakEvenRange.AddMember("expected", BreakEvenPoint)
-
-	BreakEvenRange_low = BreakEvenRange.AddMember("low", BreakEvenPoint)
-
-	BreakEvenRange_high = BreakEvenRange.AddMember("high", BreakEvenPoint)
-
-	CheckoutDropOff_freePlan = CheckoutDropOff.AddMember("freePlan", _CheckoutDropOffShare)
-
-	CheckoutDropOff_flat = CheckoutDropOff.AddMember("flat", _CheckoutDropOffShare)
-
-	CheckoutDropOff_perUse = CheckoutDropOff.AddMember("perUse", _CheckoutDropOffShare)
-
-	CheckoutDropOff_tiered = CheckoutDropOff.AddMember("tiered", _CheckoutDropOffShare)
-
-	CheckoutItem_oneTimePriceId = CheckoutItem.AddMember("oneTimePriceId", _OneTimePriceId)
-
-	CheckoutItem_quantity = CheckoutItem.AddMember("quantity", smithyprelude.Integer)
-
-	_CheckoutItemList_member = _CheckoutItemList.AddMember("member", CheckoutItem)
-
-	CheckoutRedirect_checkoutUrl = CheckoutRedirect.AddMember("checkoutUrl", _Url)
-
-	CheckoutRedirect_expiresAt = CheckoutRedirect.AddMember("expiresAt", _Timestamp)
-
-	SubscriptionChange_effectiveAt = SubscriptionChange.AddMember("effectiveAt", _Timestamp)
-
-	PlanSelectionRedirect_pricingUrl = PlanSelectionRedirect.AddMember("pricingUrl", _EndUserPricingUrl)
-
-	PlanSelectionRedirect_sessionToken = PlanSelectionRedirect.AddMember("sessionToken", _SessionToken)
-
-	PlanSelectionRedirect_expiresAt = PlanSelectionRedirect.AddMember("expiresAt", _Timestamp)
-
-	CheckoutOutcome_paymentRequired = CheckoutOutcome.AddMember("paymentRequired", CheckoutRedirect)
-
-	CheckoutOutcome_paymentNotRequired = CheckoutOutcome.AddMember("paymentNotRequired", SubscriptionChange)
-
-	CheckoutOutcome_planSelectionRequired = CheckoutOutcome.AddMember("planSelectionRequired", PlanSelectionRedirect)
-
-	ConflictException_message = ConflictException.AddMember("message", _ErrorMessage)
-
-	ConflictException_resourceId = ConflictException.AddMember("resourceId", smithyprelude.String)
-
-	ConflictException_resourceType = ConflictException.AddMember("resourceType", smithyprelude.String)
-
-	CostCover_margin = CostCover.AddMember("margin", _MarginFraction)
-
-	CostCover_price = CostCover.AddMember("price", Price)
-
-	_CostCoverList_member = _CostCoverList.AddMember("member", CostCover)
-
-	CostCoverStatus_MODELED = CostCoverStatus.AddMember("MODELED", smithyprelude.Unit)
-
-	CostCoverStatus_COVERED = CostCoverStatus.AddMember("COVERED", smithyprelude.Unit)
-
-	CostCoverStatus_ARITHMETIC = CostCoverStatus.AddMember("ARITHMETIC", smithyprelude.Unit)
-
-	CostCoverStatus_NOT_CHECKED = CostCoverStatus.AddMember("NOT_CHECKED", smithyprelude.Unit)
-
-	CostGroup_key = CostGroup.AddMember("key", _GroupKey)
-
-	CostGroup_cost = CostGroup.AddMember("cost", _CostValue)
-
-	_CostGroupList_member = _CostGroupList.AddMember("member", CostGroup)
-
-	CostSource_ACTUALS = CostSource.AddMember("ACTUALS", smithyprelude.Unit)
-
-	CostSource_LIVE = CostSource.AddMember("LIVE", smithyprelude.Unit)
-
-	CostSource_ESTIMATE = CostSource.AddMember("ESTIMATE", smithyprelude.Unit)
-
-	CostSource_NONE = CostSource.AddMember("NONE", smithyprelude.Unit)
-
-	_UnknownCostList_member = _UnknownCostList.AddMember("member", _UnknownCostName)
-
-	_MarginList_member = _MarginList.AddMember("member", _MarginFraction)
-
-	CostInputs_source = CostInputs.AddMember("source", CostSource)
-
-	CostInputs_unknown = CostInputs.AddMember("unknown", _UnknownCostList)
-
-	CostInputs_fixedMonthlyCost = CostInputs.AddMember("fixedMonthlyCost", _CostAmount)
-
-	CostInputs_margins = CostInputs.AddMember("margins", _MarginList)
-
-	PlanRecommendationCostStatus_COMPLETE = PlanRecommendationCostStatus.AddMember("COMPLETE", smithyprelude.Unit)
-
-	PlanRecommendationCostStatus_INCOMPLETE = PlanRecommendationCostStatus.AddMember("INCOMPLETE", smithyprelude.Unit)
-
-	PlanRecommendationCostStatus_NOT_CHECKED = PlanRecommendationCostStatus.AddMember("NOT_CHECKED", smithyprelude.Unit)
-
-	CostOutcome_status = CostOutcome.AddMember("status", PlanRecommendationCostStatus)
-
-	CostOutcome_coverStatus = CostOutcome.AddMember("coverStatus", CostCoverStatus)
-
-	CostOutcome_coverPrices = CostOutcome.AddMember("coverPrices", _CostCoverList)
-
-	CostOutcome_breakEven = CostOutcome.AddMember("breakEven", BreakEvenRange)
-
-	CostOutcome_impliedMargin = CostOutcome.AddMember("impliedMargin", smithyprelude.Double)
-
-	CostTrackingConfiguration_roleArn = CostTrackingConfiguration.AddMember("roleArn", _CostTrackingRoleArn)
-
-	CostType_ESTIMATE = CostType.AddMember("ESTIMATE", smithyprelude.Unit)
-
-	CostType_ACTUAL = CostType.AddMember("ACTUAL", smithyprelude.Unit)
-
-	Currency_USD = Currency.AddMember("USD", smithyprelude.Unit)
-
-	CustomCharge_chargeId = CustomCharge.AddMember("chargeId", _ChargeId)
-
-	CustomCharge_description = CustomCharge.AddMember("description", _CustomChargeDescription)
-
-	CustomCharge_amount = CustomCharge.AddMember("amount", _PriceAmount)
-
-	CustomCharge_currency = CustomCharge.AddMember("currency", _CurrencyCode)
-
-	CustomCharge_metricId = CustomCharge.AddMember("metricId", _MetricId)
-
-	CustomCharge_taxCode = CustomCharge.AddMember("taxCode", _ProductTaxCode)
-
-	_CustomChargeList_member = _CustomChargeList.AddMember("member", CustomCharge)
-
-	CustomerSegment_CONSUMER = CustomerSegment.AddMember("CONSUMER", smithyprelude.Unit)
-
-	CustomerSegment_PROSUMER = CustomerSegment.AddMember("PROSUMER", smithyprelude.Unit)
-
-	CustomerSegment_ENTERPRISE = CustomerSegment.AddMember("ENTERPRISE", smithyprelude.Unit)
-
-	UsageSpread_SIMILAR = UsageSpread.AddMember("SIMILAR", smithyprelude.Unit)
-
-	UsageSpread_NORMAL = UsageSpread.AddMember("NORMAL", smithyprelude.Unit)
-
-	UsageSpread_VARIED = UsageSpread.AddMember("VARIED", smithyprelude.Unit)
-
-	UsageSpread_EXTREME = UsageSpread.AddMember("EXTREME", smithyprelude.Unit)
-
-	_FeatureWeightMap_key = _FeatureWeightMap.AddMember("key", _FeatureName)
-
-	_FeatureWeightMap_value = _FeatureWeightMap.AddMember("value", _FeatureWeight)
-
-	CustomerType_name = CustomerType.AddMember("name", _CustomerTypeName)
-
-	CustomerType_share = CustomerType.AddMember("share", _CustomerSegmentShare)
-
-	CustomerType_usageMultiplier = CustomerType.AddMember("usageMultiplier", _SegmentMultiplier)
-
-	CustomerType_valuePerUseMultiplier = CustomerType.AddMember("valuePerUseMultiplier", _SegmentMultiplier)
-
-	CustomerType_usageSpread = CustomerType.AddMember("usageSpread", UsageSpread)
-
-	CustomerType_featureWeights = CustomerType.AddMember("featureWeights", _FeatureWeightMap)
-
-	_CustomerTypeDescriptionMap_key = _CustomerTypeDescriptionMap.AddMember("key", _CustomerTypeName)
-
-	_CustomerTypeDescriptionMap_value = _CustomerTypeDescriptionMap.AddMember("value", _SensitiveAssumptionText)
-
-	_CustomerTypeList_member = _CustomerTypeList.AddMember("member", CustomerType)
-
-	EntitlementDecision_ALLOW = EntitlementDecision.AddMember("ALLOW", smithyprelude.Unit)
-
-	EntitlementDecision_DENY = EntitlementDecision.AddMember("DENY", smithyprelude.Unit)
-
-	EntitlementMetricStatus_metricId = EntitlementMetricStatus.AddMember("metricId", _MetricId)
-
-	EntitlementMetricStatus_usedQuantity = EntitlementMetricStatus.AddMember("usedQuantity", smithyprelude.Long)
-
-	EntitlementMetricStatus_includedQuantity = EntitlementMetricStatus.AddMember("includedQuantity", smithyprelude.Long)
-
-	EntitlementMetricStatus_remainingQuantity = EntitlementMetricStatus.AddMember("remainingQuantity", smithyprelude.Long)
-
-	_EntitlementMetricsList_member = _EntitlementMetricsList.AddMember("member", EntitlementMetricStatus)
-
-	EntitlementReasonCategory_CAPABILITY = EntitlementReasonCategory.AddMember("CAPABILITY", smithyprelude.Unit)
-
-	EntitlementReasonCategory_USAGE = EntitlementReasonCategory.AddMember("USAGE", smithyprelude.Unit)
-
-	EntitlementReasonCategory_SYSTEM = EntitlementReasonCategory.AddMember("SYSTEM", smithyprelude.Unit)
-
-	EntitlementReasonCode_ALLOWED = EntitlementReasonCode.AddMember("ALLOWED", smithyprelude.Unit)
-
-	EntitlementReasonCode_WITHIN_QUOTA = EntitlementReasonCode.AddMember("WITHIN_QUOTA", smithyprelude.Unit)
-
-	EntitlementReasonCode_NO_QUOTA_RESTRICTION = EntitlementReasonCode.AddMember("NO_QUOTA_RESTRICTION", smithyprelude.Unit)
-
-	EntitlementReasonCode_OVERAGE_ACCRUING = EntitlementReasonCode.AddMember("OVERAGE_ACCRUING", smithyprelude.Unit)
-
-	EntitlementReasonCode_SERVICE_DEGRADED = EntitlementReasonCode.AddMember("SERVICE_DEGRADED", smithyprelude.Unit)
-
-	EntitlementReasonCode_PAYMENT_PAST_DUE = EntitlementReasonCode.AddMember("PAYMENT_PAST_DUE", smithyprelude.Unit)
-
-	EntitlementReasonCode_COVERED_BY_PURCHASED_UNITS = EntitlementReasonCode.AddMember("COVERED_BY_PURCHASED_UNITS", smithyprelude.Unit)
-
-	EntitlementReasonCode_NO_SUBSCRIPTION = EntitlementReasonCode.AddMember("NO_SUBSCRIPTION", smithyprelude.Unit)
-
-	EntitlementReasonCode_SUBSCRIPTION_INACTIVE = EntitlementReasonCode.AddMember("SUBSCRIPTION_INACTIVE", smithyprelude.Unit)
-
-	EntitlementReasonCode_CAPABILITY_NOT_INCLUDED = EntitlementReasonCode.AddMember("CAPABILITY_NOT_INCLUDED", smithyprelude.Unit)
-
-	EntitlementReasonCode_QUOTA_EXCEEDED = EntitlementReasonCode.AddMember("QUOTA_EXCEEDED", smithyprelude.Unit)
-
-	EntitlementReasonCode_SUBSCRIPTION_SUSPENDED = EntitlementReasonCode.AddMember("SUBSCRIPTION_SUSPENDED", smithyprelude.Unit)
-
-	EntitlementReasonCode_OUT_OF_UNITS = EntitlementReasonCode.AddMember("OUT_OF_UNITS", smithyprelude.Unit)
-
-	EntitlementReason_category = EntitlementReason.AddMember("category", EntitlementReasonCategory)
-
-	EntitlementReason_code = EntitlementReason.AddMember("code", EntitlementReasonCode)
-
-	RecommendationVerdict_HEALTHY = RecommendationVerdict.AddMember("HEALTHY", smithyprelude.Unit)
-
-	RecommendationVerdict_THIN_MARGIN = RecommendationVerdict.AddMember("THIN_MARGIN", smithyprelude.Unit)
-
-	RecommendationVerdict_NOT_MONETIZABLE = RecommendationVerdict.AddMember("NOT_MONETIZABLE", smithyprelude.Unit)
-
-	RecommendationVerdict_COST_ONLY = RecommendationVerdict.AddMember("COST_ONLY", smithyprelude.Unit)
-
-	RecommendationVerdict_COST_NOT_CHECKED = RecommendationVerdict.AddMember("COST_NOT_CHECKED", smithyprelude.Unit)
-
-	RecommendedQuota_actionName = RecommendedQuota.AddMember("actionName", _ActionName)
-
-	RecommendedQuota_includedQuantity = RecommendedQuota.AddMember("includedQuantity", _QuotaAmount)
-
-	RecommendedQuota_overagePolicy = RecommendedQuota.AddMember("overagePolicy", OveragePolicy)
-
-	RecommendedQuota_overagePrice = RecommendedQuota.AddMember("overagePrice", Price)
-
-	_RecommendedQuotaList_member = _RecommendedQuotaList.AddMember("member", RecommendedQuota)
-
-	_RecommendedPlanCodeList_member = _RecommendedPlanCodeList.AddMember("member", _RecommendedPlanCode)
-
-	RecommendedPlan_planCode = RecommendedPlan.AddMember("planCode", _RecommendedPlanCode)
-
-	RecommendedPlan_name = RecommendedPlan.AddMember("name", _RecommendedPlanName)
-
-	RecommendedPlan_billingCycle = RecommendedPlan.AddMember("billingCycle", BillingCycle)
-
-	RecommendedPlan_price = RecommendedPlan.AddMember("price", Price)
-
-	RecommendedPlan_includedQuotas = RecommendedPlan.AddMember("includedQuotas", _RecommendedQuotaList)
-
-	RecommendedPlan_upgradePlanCodes = RecommendedPlan.AddMember("upgradePlanCodes", _RecommendedPlanCodeList)
-
-	RecommendedPlan_downgradePlanCodes = RecommendedPlan.AddMember("downgradePlanCodes", _RecommendedPlanCodeList)
-
-	_RecommendedPlanList_member = _RecommendedPlanList.AddMember("member", RecommendedPlan)
-
-	RecommendedCreditPack_name = RecommendedCreditPack.AddMember("name", _RecommendedPlanName)
-
-	RecommendedCreditPack_actionName = RecommendedCreditPack.AddMember("actionName", _ActionName)
-
-	RecommendedCreditPack_quantity = RecommendedCreditPack.AddMember("quantity", _QuotaAmount)
-
-	RecommendedCreditPack_price = RecommendedCreditPack.AddMember("price", Price)
-
-	_RecommendedCreditPackList_member = _RecommendedCreditPackList.AddMember("member", RecommendedCreditPack)
-
-	EvaluatedPlanPrice_planCode = EvaluatedPlanPrice.AddMember("planCode", _RecommendedPlanCode)
-
-	EvaluatedPlanPrice_price = EvaluatedPlanPrice.AddMember("price", Price)
-
-	EvaluatedPlanPrice_monthlyProfit = EvaluatedPlanPrice.AddMember("monthlyProfit", _SignedUsdAmount)
-
-	EvaluatedPlanPrice_paidShare = EvaluatedPlanPrice.AddMember("paidShare", _Fraction)
-
-	EvaluatedPlanPrice_verdict = EvaluatedPlanPrice.AddMember("verdict", RecommendationVerdict)
-
-	EvaluatedPlanPrice_plans = EvaluatedPlanPrice.AddMember("plans", _RecommendedPlanList)
-
-	EvaluatedPlanPrice_creditPacks = EvaluatedPlanPrice.AddMember("creditPacks", _RecommendedCreditPackList)
-
-	_EvaluatedPlanPriceList_member = _EvaluatedPlanPriceList.AddMember("member", EvaluatedPlanPrice)
-
-	_EventProperties_key = _EventProperties.AddMember("key", _PropertyKey)
-
-	_EventProperties_value = _EventProperties.AddMember("value", _PropertyValue)
-
-	FeatureScores_appScores = FeatureScores.AddMember("appScores", _FeatureScoreMap)
-
-	FeatureScores_weights = FeatureScores.AddMember("weights", _FeatureWeightMap)
-
-	FilterOperator_EQUALS = FilterOperator.AddMember("EQUALS", smithyprelude.Unit)
-
-	FilterOperator_NOT_EQUALS = FilterOperator.AddMember("NOT_EQUALS", smithyprelude.Unit)
-
-	FilterOperator_IN = FilterOperator.AddMember("IN", smithyprelude.Unit)
-
-	FilterOperator_NOT_IN = FilterOperator.AddMember("NOT_IN", smithyprelude.Unit)
-
-	_FilterValueList_member = _FilterValueList.AddMember("member", _FilterValue)
-
-	_FilterValues_member = _FilterValues.AddMember("member", _FilterValue)
-
-	FreeTierStatus_INCLUDED = FreeTierStatus.AddMember("INCLUDED", smithyprelude.Unit)
-
-	FreeTierStatus_TRIAL_SUGGESTED = FreeTierStatus.AddMember("TRIAL_SUGGESTED", smithyprelude.Unit)
-
-	FreeTierStatus_NOT_INCLUDED = FreeTierStatus.AddMember("NOT_INCLUDED", smithyprelude.Unit)
-
-	FreeTierStatusSource_REQUESTED = FreeTierStatusSource.AddMember("REQUESTED", smithyprelude.Unit)
-
-	FreeTierStatusSource_SEGMENT_DEFAULT = FreeTierStatusSource.AddMember("SEGMENT_DEFAULT", smithyprelude.Unit)
-
-	FreeTierOutcome_status = FreeTierOutcome.AddMember("status", FreeTierStatus)
-
-	FreeTierOutcome_statusSource = FreeTierOutcome.AddMember("statusSource", FreeTierStatusSource)
-
-	FreeTierOutcome_trialDays = FreeTierOutcome.AddMember("trialDays", _TrialDays)
-
-	FreeTierOutcome_freeUsers = FreeTierOutcome.AddMember("freeUsers", _ModeledCount)
-
-	FreeTierOutcome_conversion = FreeTierOutcome.AddMember("conversion", _Fraction)
-
-	FreeTierOutcome_monthlyCost = FreeTierOutcome.AddMember("monthlyCost", Price)
-
-	_GroupByFieldList_member = _GroupByFieldList.AddMember("member", _IdentifierField)
-
-	IdempotencyConflictException_message = IdempotencyConflictException.AddMember("message", _ErrorMessage)
-
-	InfraCostSummaryDimension_SERVICE = InfraCostSummaryDimension.AddMember("SERVICE", smithyprelude.Unit)
-
-	InfraCostSummaryDimension_USER = InfraCostSummaryDimension.AddMember("USER", smithyprelude.Unit)
-
-	InfraCostSummaryDimension_TIME = InfraCostSummaryDimension.AddMember("TIME", smithyprelude.Unit)
-
-	_InfraCostSummaryFilterBy_key = _InfraCostSummaryFilterBy.AddMember("key", InfraCostSummaryDimension)
-
-	_InfraCostSummaryFilterBy_value = _InfraCostSummaryFilterBy.AddMember("value", _FilterValues)
-
-	InternalServerException_message = InternalServerException.AddMember("message", _ErrorMessage)
-
-	InternalServerException_retryAfterSeconds = InternalServerException.AddMember("retryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	InvalidConfigurationException_message = InvalidConfigurationException.AddMember("message", _ErrorMessage)
-
-	MeasuredConversion_payingUsers = MeasuredConversion.AddMember("payingUsers", _PayingUserCount)
-
-	MeasuredConversion_users = MeasuredConversion.AddMember("users", _UserCount)
-
-	MarketInputs_expectedUsers = MarketInputs.AddMember("expectedUsers", _ExpectedUsers)
-
-	MarketInputs_measuredConversion = MarketInputs.AddMember("measuredConversion", MeasuredConversion)
-
-	MarketInputs_customerTypes = MarketInputs.AddMember("customerTypes", _CustomerTypeList)
-
-	MarketInputs_checkoutDropOff = MarketInputs.AddMember("checkoutDropOff", CheckoutDropOff)
-
-	MaxTierStatus_INCLUDED = MaxTierStatus.AddMember("INCLUDED", smithyprelude.Unit)
-
-	MaxTierStatus_INCLUDED_AS_REQUESTED = MaxTierStatus.AddMember("INCLUDED_AS_REQUESTED", smithyprelude.Unit)
-
-	MaxTierStatus_NOT_INCLUDED = MaxTierStatus.AddMember("NOT_INCLUDED", smithyprelude.Unit)
-
-	MaxTierOutcome_status = MaxTierOutcome.AddMember("status", MaxTierStatus)
-
-	MaxTierOutcome_price = MaxTierOutcome.AddMember("price", Price)
-
-	MetricFilter_field = MetricFilter.AddMember("field", _IdentifierField)
-
-	MetricFilter_operator = MetricFilter.AddMember("operator", FilterOperator)
-
-	MetricFilter_values = MetricFilter.AddMember("values", _FilterValueList)
-
-	_MetricFilterList_member = _MetricFilterList.AddMember("member", MetricFilter)
-
-	PeriodType_MONTHLY = PeriodType.AddMember("MONTHLY", smithyprelude.Unit)
-
-	MetricDefinition_filters = MetricDefinition.AddMember("filters", _MetricFilterList)
-
-	MetricDefinition_function = MetricDefinition.AddMember("function", AggregationFunction)
-
-	MetricDefinition_functionField = MetricDefinition.AddMember("functionField", _IdentifierField)
-
-	MetricDefinition_groupBy = MetricDefinition.AddMember("groupBy", _GroupByFieldList)
-
-	MetricDefinition_period = MetricDefinition.AddMember("period", PeriodType)
-
-	PlanStage_DRAFT = PlanStage.AddMember("DRAFT", smithyprelude.Unit)
-
-	PlanStage_PUBLISHED = PlanStage.AddMember("PUBLISHED", smithyprelude.Unit)
-
-	Metric_appId = Metric.AddMember("appId", _AppId)
-
-	Metric_metricId = Metric.AddMember("metricId", _MetricId)
-
-	Metric_name = Metric.AddMember("name", _MetricDisplayName)
-
-	Metric_description = Metric.AddMember("description", _MetricDescription)
-
-	Metric_eventType = Metric.AddMember("eventType", _SourceEventType)
-
-	Metric_unitName = Metric.AddMember("unitName", _UnitName)
-
-	Metric_definition = Metric.AddMember("definition", MetricDefinition)
-
-	Metric_arn = Metric.AddMember("arn", _ResourceArn)
-
-	Metric_stage = Metric.AddMember("stage", PlanStage)
-
-	_MetricList_member = _MetricList.AddMember("member", Metric)
-
-	MetricUsage_metricId = MetricUsage.AddMember("metricId", _MetricId)
-
-	MetricUsage_quantity = MetricUsage.AddMember("quantity", _Quantity)
-
-	_MetricUsageList_member = _MetricUsageList.AddMember("member", MetricUsage)
-
-	PricingModel_FLAT = PricingModel.AddMember("FLAT", smithyprelude.Unit)
-
-	PricingModel_TIERED = PricingModel.AddMember("TIERED", smithyprelude.Unit)
-
-	PricingModel_PER_USE = PricingModel.AddMember("PER_USE", smithyprelude.Unit)
-
-	PricingModel_PER_USE_SPLIT = PricingModel.AddMember("PER_USE_SPLIT", smithyprelude.Unit)
-
-	ModelComparison_pricingModel = ModelComparison.AddMember("pricingModel", PricingModel)
-
-	ModelComparison_monthlyProfit = ModelComparison.AddMember("monthlyProfit", _SignedUsdAmount)
-
-	ModelComparison_monthlyRevenue = ModelComparison.AddMember("monthlyRevenue", Price)
-
-	ModelComparison_margin = ModelComparison.AddMember("margin", smithyprelude.Double)
-
-	ModelComparison_paidShare = ModelComparison.AddMember("paidShare", _Fraction)
-
-	_ModelComparisonList_member = _ModelComparisonList.AddMember("member", ModelComparison)
-
-	OneTimePriceDefinition_name = OneTimePriceDefinition.AddMember("name", _DisplayName)
-
-	OneTimePriceDefinition_price = OneTimePriceDefinition.AddMember("price", Price)
-
-	OneTimePriceDefinition_metricId = OneTimePriceDefinition.AddMember("metricId", _MetricId)
-
-	OneTimePriceDefinition_capacity = OneTimePriceDefinition.AddMember("capacity", _QuotaAmount)
-
-	OneTimePrice_arn = OneTimePrice.AddMember("arn", _ResourceArn)
-
-	OneTimePrice_appId = OneTimePrice.AddMember("appId", _AppId)
-
-	OneTimePrice_oneTimePriceId = OneTimePrice.AddMember("oneTimePriceId", _OneTimePriceId)
-
-	OneTimePrice_definition = OneTimePrice.AddMember("definition", OneTimePriceDefinition)
-
-	OneTimePrice_stage = OneTimePrice.AddMember("stage", PlanStage)
-
-	_OneTimePriceList_member = _OneTimePriceList.AddMember("member", OneTimePrice)
-
-	PaymentFailurePolicy_retryAttempts = PaymentFailurePolicy.AddMember("retryAttempts", smithyprelude.Integer)
-
-	PaymentFailurePolicy_retryWindowDays = PaymentFailurePolicy.AddMember("retryWindowDays", smithyprelude.Integer)
-
-	PaymentFailurePolicy_downgradeToPlanId = PaymentFailurePolicy.AddMember("downgradeToPlanId", _PlanId)
-
-	PendingChange_planId = PendingChange.AddMember("planId", _PlanId)
-
-	PendingChange_planName = PendingChange.AddMember("planName", _PlanName)
-
-	PendingChange_effectiveAt = PendingChange.AddMember("effectiveAt", _Timestamp)
-
-	PlanDefinition_name = PlanDefinition.AddMember("name", _DisplayName)
-
-	PlanDefinition_description = PlanDefinition.AddMember("description", _Description)
-
-	PlanDefinition_billingCycle = PlanDefinition.AddMember("billingCycle", BillingCycle)
-
-	PlanDefinition_subscriptionPrice = PlanDefinition.AddMember("subscriptionPrice", Price)
-
-	PlanDefinition_includedQuotas = PlanDefinition.AddMember("includedQuotas", _AppQuotaMap)
-
-	PlanDefinition_taxCode = PlanDefinition.AddMember("taxCode", _ProductTaxCode)
-
-	PlanDefinition_paymentFailurePolicy = PlanDefinition.AddMember("paymentFailurePolicy", PaymentFailurePolicy)
-
-	Plan_appId = Plan.AddMember("appId", _AppId)
-
-	Plan_planId = Plan.AddMember("planId", _PlanId)
-
-	Plan_definition = Plan.AddMember("definition", PlanDefinition)
-
-	Plan_stage = Plan.AddMember("stage", PlanStage)
-
-	Plan_createdAt = Plan.AddMember("createdAt", _Timestamp)
-
-	Plan_updatedAt = Plan.AddMember("updatedAt", _Timestamp)
-
-	Plan_arn = Plan.AddMember("arn", _ResourceArn)
-
-	PlanInclusion_INCLUDE = PlanInclusion.AddMember("INCLUDE", smithyprelude.Unit)
-
-	PlanInclusion_EXCLUDE = PlanInclusion.AddMember("EXCLUDE", smithyprelude.Unit)
-
-	_PlanList_member = _PlanList.AddMember("member", Plan)
-
-	PlanPrice_planCode = PlanPrice.AddMember("planCode", _RecommendedPlanCode)
-
-	PlanPrice_actionName = PlanPrice.AddMember("actionName", _ActionName)
-
-	PlanPrice_price = PlanPrice.AddMember("price", Price)
-
-	_PlanPriceList_member = _PlanPriceList.AddMember("member", PlanPrice)
-
-	PublishedPrice_currencyCode = PublishedPrice.AddMember("currencyCode", _CurrencyCode)
-
-	PublishedPrice_amount = PublishedPrice.AddMember("amount", _PriceAmount)
-
-	PlanOptions_pricingModelPreference = PlanOptions.AddMember("pricingModelPreference", PricingModel)
-
-	PlanOptions_freeTierInclusion = PlanOptions.AddMember("freeTierInclusion", PlanInclusion)
-
-	PlanOptions_maxTierInclusion = PlanOptions.AddMember("maxTierInclusion", PlanInclusion)
-
-	PlanOptions_annualPlanInclusion = PlanOptions.AddMember("annualPlanInclusion", PlanInclusion)
-
-	PlanOptions_creditPackInclusion = PlanOptions.AddMember("creditPackInclusion", PlanInclusion)
-
-	PlanOptions_planPrices = PlanOptions.AddMember("planPrices", _PlanPriceList)
-
-	PlanOptions_publishedPrice = PlanOptions.AddMember("publishedPrice", PublishedPrice)
-
-	PricingPreferenceOutcome_HONORED = PricingPreferenceOutcome.AddMember("HONORED", smithyprelude.Unit)
-
-	PricingPreferenceOutcome_NOT_HONORED = PricingPreferenceOutcome.AddMember("NOT_HONORED", smithyprelude.Unit)
-
-	PricingPreferenceOutcome_NOT_REQUESTED = PricingPreferenceOutcome.AddMember("NOT_REQUESTED", smithyprelude.Unit)
-
-	PlanOptionsOutcome_preferenceOutcome = PlanOptionsOutcome.AddMember("preferenceOutcome", PricingPreferenceOutcome)
-
-	PlanOptionsOutcome_freeTier = PlanOptionsOutcome.AddMember("freeTier", FreeTierOutcome)
-
-	PlanOptionsOutcome_maxTier = PlanOptionsOutcome.AddMember("maxTier", MaxTierOutcome)
-
-	PlanOptionsOutcome_evaluatedPlanPrices = PlanOptionsOutcome.AddMember("evaluatedPlanPrices", _EvaluatedPlanPriceList)
-
-	PlanRecommendationAppType_INFRASTRUCTURE = PlanRecommendationAppType.AddMember("INFRASTRUCTURE", smithyprelude.Unit)
-
-	PlanRecommendationAppType_DAILY_WORKFLOW = PlanRecommendationAppType.AddMember("DAILY_WORKFLOW", smithyprelude.Unit)
-
-	PlanRecommendationAppType_PERIODIC_WORKFLOW = PlanRecommendationAppType.AddMember("PERIODIC_WORKFLOW", smithyprelude.Unit)
-
-	PlanRecommendationAppType_POINT_UTILITY = PlanRecommendationAppType.AddMember("POINT_UTILITY", smithyprelude.Unit)
-
-	PlanRecommendationAppType_CREATIVE = PlanRecommendationAppType.AddMember("CREATIVE", smithyprelude.Unit)
-
-	PlanRecommendationAppType_API_WRAPPER = PlanRecommendationAppType.AddMember("API_WRAPPER", smithyprelude.Unit)
-
-	PriceRange_low = PriceRange.AddMember("low", Price)
-
-	PriceRange_high = PriceRange.AddMember("high", Price)
-
-	PricingModelCaveat_CLOSE_CALL = PricingModelCaveat.AddMember("CLOSE_CALL", smithyprelude.Unit)
-
-	PricingModelCaveat_CHECKOUT_DROP_OFF = PricingModelCaveat.AddMember("CHECKOUT_DROP_OFF", smithyprelude.Unit)
-
-	_PricingModelCaveatList_member = _PricingModelCaveatList.AddMember("member", PricingModelCaveat)
-
-	PricingAnalysis_modelComparison = PricingAnalysis.AddMember("modelComparison", _ModelComparisonList)
-
-	PricingAnalysis_pricingModelCaveats = PricingAnalysis.AddMember("pricingModelCaveats", _PricingModelCaveatList)
-
-	PricingAnalysis_frictionAlternative = PricingAnalysis.AddMember("frictionAlternative", PricingModel)
-
-	RecommendationConfidence_HIGH = RecommendationConfidence.AddMember("HIGH", smithyprelude.Unit)
-
-	RecommendationConfidence_MEDIUM = RecommendationConfidence.AddMember("MEDIUM", smithyprelude.Unit)
-
-	RecommendationConfidence_LOW = RecommendationConfidence.AddMember("LOW", smithyprelude.Unit)
-
-	UsageSource_ESTIMATE = UsageSource.AddMember("ESTIMATE", smithyprelude.Unit)
-
-	UsageSource_MEASURED = UsageSource.AddMember("MEASURED", smithyprelude.Unit)
-
-	_UsageSourceMap_key = _UsageSourceMap.AddMember("key", _BillableActionName)
-
-	_UsageSourceMap_value = _UsageSourceMap.AddMember("value", UsageSource)
-
-	RequestContext_nonAwsCostsNote = RequestContext.AddMember("nonAwsCostsNote", _SensitiveAssumptionText)
-
-	RequestContext_valueBasis = RequestContext.AddMember("valueBasis", _SensitiveAssumptionText)
-
-	RequestContext_expectedUsersBasis = RequestContext.AddMember("expectedUsersBasis", _SensitiveAssumptionText)
-
-	RequestContext_usageSources = RequestContext.AddMember("usageSources", _UsageSourceMap)
-
-	RequestContext_customerTypeDescriptions = RequestContext.AddMember("customerTypeDescriptions", _CustomerTypeDescriptionMap)
-
-	RequestScope_SANDBOX = RequestScope.AddMember("SANDBOX", smithyprelude.Unit)
-
-	RequestScope_LIVE = RequestScope.AddMember("LIVE", smithyprelude.Unit)
-
-	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _ErrorMessage)
-
-	ResourceNotFoundException_resourceId = ResourceNotFoundException.AddMember("resourceId", smithyprelude.String)
-
-	ResourceNotFoundException_resourceType = ResourceNotFoundException.AddMember("resourceType", smithyprelude.String)
-
-	RevenueGroup_key = RevenueGroup.AddMember("key", _GroupKey)
-
-	RevenueGroup_users = RevenueGroup.AddMember("users", _Count)
-
-	RevenueGroup_subscriptionRevenue = RevenueGroup.AddMember("subscriptionRevenue", _CostValue)
-
-	RevenueGroup_usageRevenue = RevenueGroup.AddMember("usageRevenue", _CostValue)
-
-	RevenueGroup_totalRevenue = RevenueGroup.AddMember("totalRevenue", _CostValue)
-
-	_RevenueGroupList_member = _RevenueGroupList.AddMember("member", RevenueGroup)
-
-	RevenueSummaryDimension_PLAN = RevenueSummaryDimension.AddMember("PLAN", smithyprelude.Unit)
-
-	_RevenueSummaryFilterBy_key = _RevenueSummaryFilterBy.AddMember("key", RevenueSummaryDimension)
-
-	_RevenueSummaryFilterBy_value = _RevenueSummaryFilterBy.AddMember("value", _FilterValues)
-
-	RevisionConflictException_message = RevisionConflictException.AddMember("message", _ErrorMessage)
-
-	RevisionConflictException_currentRevision = RevisionConflictException.AddMember("currentRevision", _Revision)
-
-	ServiceEventStatus_ACCEPTED = ServiceEventStatus.AddMember("ACCEPTED", smithyprelude.Unit)
-
-	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", _ErrorMessage)
-
-	ServiceQuotaExceededException_resourceId = ServiceQuotaExceededException.AddMember("resourceId", smithyprelude.String)
-
-	ServiceQuotaExceededException_resourceType = ServiceQuotaExceededException.AddMember("resourceType", smithyprelude.String)
-
-	ServiceQuotaExceededException_serviceCode = ServiceQuotaExceededException.AddMember("serviceCode", smithyprelude.String)
-
-	ServiceQuotaExceededException_quotaCode = ServiceQuotaExceededException.AddMember("quotaCode", smithyprelude.String)
-
-	ServiceUnavailableException_message = ServiceUnavailableException.AddMember("message", _ErrorMessage)
-
-	ServiceUnavailableException_retryAfterSeconds = ServiceUnavailableException.AddMember("retryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	Subscription_appId = Subscription.AddMember("appId", _AppId)
-
-	Subscription_userId = Subscription.AddMember("userId", _UserId)
-
-	Subscription_planId = Subscription.AddMember("planId", _PlanId)
-
-	Subscription_effectiveAt = Subscription.AddMember("effectiveAt", _Timestamp)
-
-	Subscription_billingAnchorDate = Subscription.AddMember("billingAnchorDate", _Timestamp)
-
-	Subscription_billingCycle = Subscription.AddMember("billingCycle", BillingCycle)
-
-	SubscriptionGroup_key = SubscriptionGroup.AddMember("key", _GroupKey)
-
-	SubscriptionGroup_count = SubscriptionGroup.AddMember("count", _Count)
-
-	_SubscriptionGroupList_member = _SubscriptionGroupList.AddMember("member", SubscriptionGroup)
-
-	_SubscriptionRecordList_member = _SubscriptionRecordList.AddMember("member", Subscription)
-
-	SubscriptionSummary_appId = SubscriptionSummary.AddMember("appId", _AppId)
-
-	SubscriptionSummary_userId = SubscriptionSummary.AddMember("userId", _UserId)
-
-	SubscriptionSummary_planId = SubscriptionSummary.AddMember("planId", _PlanId)
-
-	SubscriptionSummary_effectiveAt = SubscriptionSummary.AddMember("effectiveAt", _Timestamp)
-
-	SubscriptionSummary_billingAnchorDate = SubscriptionSummary.AddMember("billingAnchorDate", _Timestamp)
-
-	SubscriptionSummary_billingCycle = SubscriptionSummary.AddMember("billingCycle", BillingCycle)
-
-	SubscriptionSummaryDimension_STATUS = SubscriptionSummaryDimension.AddMember("STATUS", smithyprelude.Unit)
-
-	SubscriptionSummaryDimension_PLAN = SubscriptionSummaryDimension.AddMember("PLAN", smithyprelude.Unit)
-
-	_SubscriptionSummaryFilterBy_key = _SubscriptionSummaryFilterBy.AddMember("key", SubscriptionSummaryDimension)
-
-	_SubscriptionSummaryFilterBy_value = _SubscriptionSummaryFilterBy.AddMember("value", _FilterValues)
-
-	_SubscriptionSummaryList_member = _SubscriptionSummaryList.AddMember("member", SubscriptionSummary)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	_TagMap_key = _TagMap.AddMember("key", _TagKey)
-
-	_TagMap_value = _TagMap.AddMember("value", _TagValue)
-
-	ThirdPartyCostFrequency_MONTHLY = ThirdPartyCostFrequency.AddMember("MONTHLY", smithyprelude.Unit)
-
-	ThirdPartyCostItem_appId = ThirdPartyCostItem.AddMember("appId", _AppId)
-
-	ThirdPartyCostItem_costId = ThirdPartyCostItem.AddMember("costId", _ThirdPartyCostId)
-
-	ThirdPartyCostItem_label = ThirdPartyCostItem.AddMember("label", _ThirdPartyCostLabel)
-
-	ThirdPartyCostItem_amount = ThirdPartyCostItem.AddMember("amount", _CostValue)
-
-	ThirdPartyCostItem_frequency = ThirdPartyCostItem.AddMember("frequency", ThirdPartyCostFrequency)
-
-	ThirdPartyCostItem_currency = ThirdPartyCostItem.AddMember("currency", Currency)
-
-	ThirdPartyCostItem_description = ThirdPartyCostItem.AddMember("description", _ThirdPartyCostDescription)
-
-	ThirdPartyCostItem_effectiveFrom = ThirdPartyCostItem.AddMember("effectiveFrom", _ThirdPartyCostMonth)
-
-	ThirdPartyCostItem_effectiveTo = ThirdPartyCostItem.AddMember("effectiveTo", _ThirdPartyCostMonth)
-
-	ThirdPartyCostItem_createdAt = ThirdPartyCostItem.AddMember("createdAt", _Timestamp)
-
-	ThirdPartyCostItem_updatedAt = ThirdPartyCostItem.AddMember("updatedAt", _Timestamp)
-
-	_ThirdPartyCostItemList_member = _ThirdPartyCostItemList.AddMember("member", ThirdPartyCostItem)
-
-	ThrottlingException_message = ThrottlingException.AddMember("message", _ErrorMessage)
-
-	ThrottlingException_serviceCode = ThrottlingException.AddMember("serviceCode", smithyprelude.String)
-
-	ThrottlingException_quotaCode = ThrottlingException.AddMember("quotaCode", smithyprelude.String)
-
-	ThrottlingException_retryAfterSeconds = ThrottlingException.AddMember("retryAfterSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "Retry-After"})
-
-	UnitPrice_actionName = UnitPrice.AddMember("actionName", _ActionName)
-
-	UnitPrice_price = UnitPrice.AddMember("price", Price)
-
-	_UnitPriceList_member = _UnitPriceList.AddMember("member", UnitPrice)
-
-	UsageGroup_key = UsageGroup.AddMember("key", _GroupKey)
-
-	UsageGroup_metricName = UsageGroup.AddMember("metricName", _MetricName)
-
-	UsageGroup_usage = UsageGroup.AddMember("usage", smithyprelude.Long)
-
-	_UsageGroupList_member = _UsageGroupList.AddMember("member", UsageGroup)
-
-	UsageSummaryDimension_METRIC = UsageSummaryDimension.AddMember("METRIC", smithyprelude.Unit)
-
-	UsageSummaryDimension_USER = UsageSummaryDimension.AddMember("USER", smithyprelude.Unit)
-
-	UsageSummaryDimension_TIME = UsageSummaryDimension.AddMember("TIME", smithyprelude.Unit)
-
-	_UsageSummaryFilterBy_key = _UsageSummaryFilterBy.AddMember("key", UsageSummaryDimension)
-
-	_UsageSummaryFilterBy_value = _UsageSummaryFilterBy.AddMember("value", _FilterValues)
-
-	ValidationExceptionReason_UNKNOWN_OPERATION = ValidationExceptionReason.AddMember("UNKNOWN_OPERATION", smithyprelude.Unit)
-
-	ValidationExceptionReason_CANNOT_PARSE = ValidationExceptionReason.AddMember("CANNOT_PARSE", smithyprelude.Unit)
-
-	ValidationExceptionReason_FIELD_VALIDATION_FAILED = ValidationExceptionReason.AddMember("FIELD_VALIDATION_FAILED", smithyprelude.Unit)
-
-	ValidationExceptionReason_OTHER = ValidationExceptionReason.AddMember("OTHER", smithyprelude.Unit)
-
-	ValidationExceptionField_name = ValidationExceptionField.AddMember("name", smithyprelude.String)
-
-	ValidationExceptionField_message = ValidationExceptionField.AddMember("message", _ErrorMessage)
-
-	_ValidationExceptionFieldList_member = _ValidationExceptionFieldList.AddMember("member", ValidationExceptionField)
-
-	ValidationException_message = ValidationException.AddMember("message", _ErrorMessage)
-
-	ValidationException_reason = ValidationException.AddMember("reason", ValidationExceptionReason)
-
-	ValidationException_fieldList = ValidationException.AddMember("fieldList", _ValidationExceptionFieldList)
-
-	ValueKind_PRODUCTIVITY = ValueKind.AddMember("PRODUCTIVITY", smithyprelude.Unit)
-
-	ValueKind_EXPERIENTIAL = ValueKind.AddMember("EXPERIENTIAL", smithyprelude.Unit)
-
-	ArchiveMetricRequest_appId = ArchiveMetricRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	ArchiveMetricRequest_metricId = ArchiveMetricRequest.AddMember("metricId", _MetricId, &smithytraits.HTTPLabel{})
-
-	ArchiveMetricResponse_appId = ArchiveMetricResponse.AddMember("appId", _AppId)
-
-	ArchiveMetricResponse_metricId = ArchiveMetricResponse.AddMember("metricId", _MetricId)
-
-	ArchivePlanRequest_appId = ArchivePlanRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	ArchivePlanRequest_planId = ArchivePlanRequest.AddMember("planId", _PlanId, &smithytraits.HTTPLabel{})
-
-	ArchivePlanResponse_appId = ArchivePlanResponse.AddMember("appId", _AppId)
-
-	ArchivePlanResponse_planId = ArchivePlanResponse.AddMember("planId", _PlanId)
-
-	CancelSubscriptionRequest_appId = CancelSubscriptionRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	CancelSubscriptionRequest_userId = CancelSubscriptionRequest.AddMember("userId", _UserId, &smithytraits.HTTPLabel{})
-
-	CancelSubscriptionRequest_effectiveAt = CancelSubscriptionRequest.AddMember("effectiveAt", _Timestamp)
-
-	CancelSubscriptionRequest_scope = CancelSubscriptionRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	CancelSubscriptionResponse_subscription = CancelSubscriptionResponse.AddMember("subscription", Subscription)
-
-	CancelSubscriptionResponse_cancellationEffectiveAt = CancelSubscriptionResponse.AddMember("cancellationEffectiveAt", _Timestamp)
-
-	CreateAppRequest_name = CreateAppRequest.AddMember("name", _AppName)
-
-	CreateAppRequest_description = CreateAppRequest.AddMember("description", _AppDescription)
-
-	CreateAppRequest_clientToken = CreateAppRequest.AddMember("clientToken", _ClientToken)
-
-	CreateAppRequest_tags = CreateAppRequest.AddMember("tags", _TagMap)
-
-	CreateAppRequest_costTracking = CreateAppRequest.AddMember("costTracking", CostTrackingConfiguration)
-
-	CreateAppResponse_app = CreateAppResponse.AddMember("app", App)
-
-	CreateAppPaymentRegistrationRequest_appId = CreateAppPaymentRegistrationRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	CreateAppPaymentRegistrationRequest_legalName = CreateAppPaymentRegistrationRequest.AddMember("legalName", _LegalName)
-
-	CreateAppPaymentRegistrationRequest_developerAddress = CreateAppPaymentRegistrationRequest.AddMember("developerAddress", DeveloperAddress)
-
-	CreateAppPaymentRegistrationRequest_taxRegistrationNumber = CreateAppPaymentRegistrationRequest.AddMember("taxRegistrationNumber", _TaxRegistrationNumber)
-
-	CreateAppPaymentRegistrationRequest_businessType = CreateAppPaymentRegistrationRequest.AddMember("businessType", BusinessType)
-
-	CreateAppPaymentRegistrationRequest_email = CreateAppPaymentRegistrationRequest.AddMember("email", _Email)
-
-	CreateAppPaymentRegistrationRequest_supportEmail = CreateAppPaymentRegistrationRequest.AddMember("supportEmail", _Email)
-
-	CreateAppPaymentRegistrationRequest_displayName = CreateAppPaymentRegistrationRequest.AddMember("displayName", _SellerDisplayName)
-
-	CreateAppPaymentRegistrationRequest_supportPhone = CreateAppPaymentRegistrationRequest.AddMember("supportPhone", _SupportPhone)
-
-	CreateAppPaymentRegistrationRequest_invoiceLogo = CreateAppPaymentRegistrationRequest.AddMember("invoiceLogo", _InvoiceLogo)
-
-	CreateAppPaymentRegistrationRequest_taxRegistrations = CreateAppPaymentRegistrationRequest.AddMember("taxRegistrations", _TaxRegistrationList)
-
-	CreateAppPaymentRegistrationRequest_returnUrl = CreateAppPaymentRegistrationRequest.AddMember("returnUrl", _Url)
-
-	CreateAppPaymentRegistrationRequest_refreshUrl = CreateAppPaymentRegistrationRequest.AddMember("refreshUrl", _Url)
-
-	CreateAppPaymentRegistrationRequest_clientToken = CreateAppPaymentRegistrationRequest.AddMember("clientToken", _ClientToken)
-
-	CreateAppPaymentRegistrationRequest_scope = CreateAppPaymentRegistrationRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	CreateAppPaymentRegistrationResponse_registrationUrl = CreateAppPaymentRegistrationResponse.AddMember("registrationUrl", _Url)
-
-	CreateAppPaymentRegistrationResponse_expiresAt = CreateAppPaymentRegistrationResponse.AddMember("expiresAt", _Timestamp)
-
-	CreateBillingPortalSessionRequest_appId = CreateBillingPortalSessionRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	CreateBillingPortalSessionRequest_userId = CreateBillingPortalSessionRequest.AddMember("userId", _UserId, &smithytraits.HTTPLabel{})
-
-	CreateBillingPortalSessionRequest_returnUrl = CreateBillingPortalSessionRequest.AddMember("returnUrl", _Url)
-
-	CreateBillingPortalSessionRequest_refreshUrl = CreateBillingPortalSessionRequest.AddMember("refreshUrl", _Url)
-
-	CreateBillingPortalSessionRequest_sessionDurationSeconds = CreateBillingPortalSessionRequest.AddMember("sessionDurationSeconds", _SessionDurationSeconds)
-
-	CreateBillingPortalSessionRequest_clientToken = CreateBillingPortalSessionRequest.AddMember("clientToken", _ClientToken)
-
-	CreateBillingPortalSessionRequest_scope = CreateBillingPortalSessionRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	CreateBillingPortalSessionResponse_billingPortalUrl = CreateBillingPortalSessionResponse.AddMember("billingPortalUrl", _EndUserPricingUrl)
-
-	CreateBillingPortalSessionResponse_sessionToken = CreateBillingPortalSessionResponse.AddMember("sessionToken", _SessionToken)
-
-	CreateBillingPortalSessionResponse_expiresAt = CreateBillingPortalSessionResponse.AddMember("expiresAt", _Timestamp)
-
-	CreateBillingPortalSessionResponse_manageToken = CreateBillingPortalSessionResponse.AddMember("manageToken", _SessionToken)
-
-	CreateMetricRequest_appId = CreateMetricRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	CreateMetricRequest_name = CreateMetricRequest.AddMember("name", _MetricDisplayName)
-
-	CreateMetricRequest_description = CreateMetricRequest.AddMember("description", _MetricDescription)
-
-	CreateMetricRequest_eventType = CreateMetricRequest.AddMember("eventType", _SourceEventType)
-
-	CreateMetricRequest_unitName = CreateMetricRequest.AddMember("unitName", _UnitName)
-
-	CreateMetricRequest_definition = CreateMetricRequest.AddMember("definition", MetricDefinition)
-
-	CreateMetricRequest_clientToken = CreateMetricRequest.AddMember("clientToken", _ClientToken)
-
-	CreateMetricRequest_tags = CreateMetricRequest.AddMember("tags", _TagMap)
-
-	CreateMetricResponse_metric = CreateMetricResponse.AddMember("metric", Metric)
-
-	CreateOneTimeCheckoutSessionRequest_appId = CreateOneTimeCheckoutSessionRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	CreateOneTimeCheckoutSessionRequest_userId = CreateOneTimeCheckoutSessionRequest.AddMember("userId", _UserId, &smithytraits.HTTPLabel{})
-
-	CreateOneTimeCheckoutSessionRequest_items = CreateOneTimeCheckoutSessionRequest.AddMember("items", _CheckoutItemList)
-
-	CreateOneTimeCheckoutSessionRequest_returnUrl = CreateOneTimeCheckoutSessionRequest.AddMember("returnUrl", _Url)
-
-	CreateOneTimeCheckoutSessionRequest_clientToken = CreateOneTimeCheckoutSessionRequest.AddMember("clientToken", _ClientToken)
-
-	CreateOneTimeCheckoutSessionRequest_scope = CreateOneTimeCheckoutSessionRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	CreateOneTimeCheckoutSessionResponse_checkoutUrl = CreateOneTimeCheckoutSessionResponse.AddMember("checkoutUrl", _Url)
-
-	CreateOneTimeCheckoutSessionResponse_expiresAt = CreateOneTimeCheckoutSessionResponse.AddMember("expiresAt", _Timestamp)
-
-	CreateOneTimeCheckoutSessionResponse_checkoutSessionId = CreateOneTimeCheckoutSessionResponse.AddMember("checkoutSessionId", _CheckoutSessionId)
-
-	CreateOneTimePriceRequest_appId = CreateOneTimePriceRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	CreateOneTimePriceRequest_definition = CreateOneTimePriceRequest.AddMember("definition", OneTimePriceDefinition)
-
-	CreateOneTimePriceRequest_clientToken = CreateOneTimePriceRequest.AddMember("clientToken", _ClientToken)
-
-	CreateOneTimePriceRequest_tags = CreateOneTimePriceRequest.AddMember("tags", _TagMap)
-
-	CreateOneTimePriceResponse_oneTimePrice = CreateOneTimePriceResponse.AddMember("oneTimePrice", OneTimePrice)
-
-	CreatePlanRequest_appId = CreatePlanRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	CreatePlanRequest_definition = CreatePlanRequest.AddMember("definition", PlanDefinition)
-
-	CreatePlanRequest_clientToken = CreatePlanRequest.AddMember("clientToken", _ClientToken)
-
-	CreatePlanRequest_tags = CreatePlanRequest.AddMember("tags", _TagMap)
-
-	CreatePlanResponse_plan = CreatePlanResponse.AddMember("plan", Plan)
-
-	CreateSubscriptionCheckoutSessionRequest_appId = CreateSubscriptionCheckoutSessionRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	CreateSubscriptionCheckoutSessionRequest_userId = CreateSubscriptionCheckoutSessionRequest.AddMember("userId", _UserId, &smithytraits.HTTPLabel{})
-
-	CreateSubscriptionCheckoutSessionRequest_planId = CreateSubscriptionCheckoutSessionRequest.AddMember("planId", _PlanId)
-
-	CreateSubscriptionCheckoutSessionRequest_returnUrl = CreateSubscriptionCheckoutSessionRequest.AddMember("returnUrl", _Url)
-
-	CreateSubscriptionCheckoutSessionRequest_refreshUrl = CreateSubscriptionCheckoutSessionRequest.AddMember("refreshUrl", _Url)
-
-	CreateSubscriptionCheckoutSessionRequest_sessionDurationSeconds = CreateSubscriptionCheckoutSessionRequest.AddMember("sessionDurationSeconds", _SessionDurationSeconds)
-
-	CreateSubscriptionCheckoutSessionRequest_clientToken = CreateSubscriptionCheckoutSessionRequest.AddMember("clientToken", _ClientToken)
-
-	CreateSubscriptionCheckoutSessionRequest_scope = CreateSubscriptionCheckoutSessionRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	CreateSubscriptionCheckoutSessionResponse_outcome = CreateSubscriptionCheckoutSessionResponse.AddMember("outcome", CheckoutOutcome)
-
-	DeleteAppRequest_appId = DeleteAppRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	DeleteAppRequest_identifier = DeleteAppRequest.AddMember("identifier", _ResourceArn, &smithytraits.HTTPHeader{Name: "x-amz-monetization-resource-arn"})
-
-	DeleteAppRequest_scope = DeleteAppRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	DeleteAppResponse_appId = DeleteAppResponse.AddMember("appId", _AppId)
-
-	DeleteAppResponse_status = DeleteAppResponse.AddMember("status", AppStatus)
-
-	DeleteAppResponse_arn = DeleteAppResponse.AddMember("arn", _ResourceArn)
-
-	DeleteOneTimePriceRequest_appId = DeleteOneTimePriceRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	DeleteOneTimePriceRequest_oneTimePriceId = DeleteOneTimePriceRequest.AddMember("oneTimePriceId", _OneTimePriceId, &smithytraits.HTTPLabel{})
-
-	DeleteOneTimePriceRequest_clientToken = DeleteOneTimePriceRequest.AddMember("clientToken", _ClientToken, &smithytraits.HTTPQuery{Name: "clientToken"})
-
-	DeleteThirdPartyCostRequest_appId = DeleteThirdPartyCostRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	DeleteThirdPartyCostRequest_costId = DeleteThirdPartyCostRequest.AddMember("costId", _ThirdPartyCostId, &smithytraits.HTTPLabel{})
-
-	GetAppInfraCostSummaryRequest_appId = GetAppInfraCostSummaryRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	GetAppInfraCostSummaryRequest_startedAt = GetAppInfraCostSummaryRequest.AddMember("startedAt", _Timestamp)
-
-	GetAppInfraCostSummaryRequest_endedAt = GetAppInfraCostSummaryRequest.AddMember("endedAt", _Timestamp)
-
-	GetAppInfraCostSummaryRequest_costType = GetAppInfraCostSummaryRequest.AddMember("costType", CostType)
-
-	GetAppInfraCostSummaryRequest_groupBy = GetAppInfraCostSummaryRequest.AddMember("groupBy", InfraCostSummaryDimension)
-
-	GetAppInfraCostSummaryRequest_filterBy = GetAppInfraCostSummaryRequest.AddMember("filterBy", _InfraCostSummaryFilterBy)
-
-	GetAppInfraCostSummaryRequest_scope = GetAppInfraCostSummaryRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	GetAppInfraCostSummaryResponse_appId = GetAppInfraCostSummaryResponse.AddMember("appId", _AppId)
-
-	GetAppInfraCostSummaryResponse_costType = GetAppInfraCostSummaryResponse.AddMember("costType", CostType)
-
-	GetAppInfraCostSummaryResponse_currency = GetAppInfraCostSummaryResponse.AddMember("currency", Currency)
-
-	GetAppInfraCostSummaryResponse_groupBy = GetAppInfraCostSummaryResponse.AddMember("groupBy", InfraCostSummaryDimension)
-
-	GetAppInfraCostSummaryResponse_total = GetAppInfraCostSummaryResponse.AddMember("total", _CostValue)
-
-	GetAppInfraCostSummaryResponse_groups = GetAppInfraCostSummaryResponse.AddMember("groups", _CostGroupList)
-
-	GetAppInfraCostSummaryResponse_startedAt = GetAppInfraCostSummaryResponse.AddMember("startedAt", _Timestamp)
-
-	GetAppInfraCostSummaryResponse_endedAt = GetAppInfraCostSummaryResponse.AddMember("endedAt", _Timestamp)
-
-	GetAppInfraCostSummaryResponse_updatedAt = GetAppInfraCostSummaryResponse.AddMember("updatedAt", _Timestamp)
-
-	GetAppRequest_appId = GetAppRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	GetAppRequest_identifier = GetAppRequest.AddMember("identifier", _ResourceArn, &smithytraits.HTTPHeader{Name: "x-amz-monetization-resource-arn"})
-
-	GetAppRequest_scope = GetAppRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	GetAppResponse_app = GetAppResponse.AddMember("app", App)
-
-	GetAppPaymentRegistrationRequest_appId = GetAppPaymentRegistrationRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	GetAppPaymentRegistrationRequest_scope = GetAppPaymentRegistrationRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	GetAppPaymentRegistrationResponse_appPaymentRegistration = GetAppPaymentRegistrationResponse.AddMember("appPaymentRegistration", AppPaymentRegistration)
-
-	GetAppRevenueSummaryRequest_appId = GetAppRevenueSummaryRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	GetAppRevenueSummaryRequest_period = GetAppRevenueSummaryRequest.AddMember("period", _BillingPeriod)
-
-	GetAppRevenueSummaryRequest_groupBy = GetAppRevenueSummaryRequest.AddMember("groupBy", RevenueSummaryDimension)
-
-	GetAppRevenueSummaryRequest_filterBy = GetAppRevenueSummaryRequest.AddMember("filterBy", _RevenueSummaryFilterBy)
-
-	GetAppRevenueSummaryRequest_scope = GetAppRevenueSummaryRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	GetAppRevenueSummaryResponse_appId = GetAppRevenueSummaryResponse.AddMember("appId", _AppId)
-
-	GetAppRevenueSummaryResponse_period = GetAppRevenueSummaryResponse.AddMember("period", _BillingPeriod)
-
-	GetAppRevenueSummaryResponse_currency = GetAppRevenueSummaryResponse.AddMember("currency", Currency)
-
-	GetAppRevenueSummaryResponse_groupBy = GetAppRevenueSummaryResponse.AddMember("groupBy", RevenueSummaryDimension)
-
-	GetAppRevenueSummaryResponse_totalRevenue = GetAppRevenueSummaryResponse.AddMember("totalRevenue", _CostValue)
-
-	GetAppRevenueSummaryResponse_subscriptionRevenue = GetAppRevenueSummaryResponse.AddMember("subscriptionRevenue", _CostValue)
-
-	GetAppRevenueSummaryResponse_usageRevenue = GetAppRevenueSummaryResponse.AddMember("usageRevenue", _CostValue)
-
-	GetAppRevenueSummaryResponse_groups = GetAppRevenueSummaryResponse.AddMember("groups", _RevenueGroupList)
-
-	GetAppRevenueSummaryResponse_updatedAt = GetAppRevenueSummaryResponse.AddMember("updatedAt", _Timestamp)
-
-	GetAppSubscriptionSummaryRequest_appId = GetAppSubscriptionSummaryRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	GetAppSubscriptionSummaryRequest_groupBy = GetAppSubscriptionSummaryRequest.AddMember("groupBy", SubscriptionSummaryDimension)
-
-	GetAppSubscriptionSummaryRequest_filterBy = GetAppSubscriptionSummaryRequest.AddMember("filterBy", _SubscriptionSummaryFilterBy)
-
-	GetAppSubscriptionSummaryRequest_scope = GetAppSubscriptionSummaryRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	GetAppSubscriptionSummaryResponse_appId = GetAppSubscriptionSummaryResponse.AddMember("appId", _AppId)
-
-	GetAppSubscriptionSummaryResponse_groupBy = GetAppSubscriptionSummaryResponse.AddMember("groupBy", SubscriptionSummaryDimension)
-
-	GetAppSubscriptionSummaryResponse_totalSubscribers = GetAppSubscriptionSummaryResponse.AddMember("totalSubscribers", _Count)
-
-	GetAppSubscriptionSummaryResponse_groups = GetAppSubscriptionSummaryResponse.AddMember("groups", _SubscriptionGroupList)
-
-	GetAppSubscriptionSummaryResponse_updatedAt = GetAppSubscriptionSummaryResponse.AddMember("updatedAt", _Timestamp)
-
-	GetAppUsageSummaryRequest_appId = GetAppUsageSummaryRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	GetAppUsageSummaryRequest_startedAt = GetAppUsageSummaryRequest.AddMember("startedAt", _Timestamp)
-
-	GetAppUsageSummaryRequest_endedAt = GetAppUsageSummaryRequest.AddMember("endedAt", _Timestamp)
-
-	GetAppUsageSummaryRequest_groupBy = GetAppUsageSummaryRequest.AddMember("groupBy", UsageSummaryDimension)
-
-	GetAppUsageSummaryRequest_filterBy = GetAppUsageSummaryRequest.AddMember("filterBy", _UsageSummaryFilterBy)
-
-	GetAppUsageSummaryRequest_scope = GetAppUsageSummaryRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	GetAppUsageSummaryResponse_appId = GetAppUsageSummaryResponse.AddMember("appId", _AppId)
-
-	GetAppUsageSummaryResponse_groupBy = GetAppUsageSummaryResponse.AddMember("groupBy", UsageSummaryDimension)
-
-	GetAppUsageSummaryResponse_totalEvents = GetAppUsageSummaryResponse.AddMember("totalEvents", smithyprelude.Long)
-
-	GetAppUsageSummaryResponse_groups = GetAppUsageSummaryResponse.AddMember("groups", _UsageGroupList)
-
-	GetAppUsageSummaryResponse_startedAt = GetAppUsageSummaryResponse.AddMember("startedAt", _Timestamp)
-
-	GetAppUsageSummaryResponse_endedAt = GetAppUsageSummaryResponse.AddMember("endedAt", _Timestamp)
-
-	GetAppUsageSummaryResponse_updatedAt = GetAppUsageSummaryResponse.AddMember("updatedAt", _Timestamp)
-
-	GetEntitlementDecisionRequest_appId = GetEntitlementDecisionRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	GetEntitlementDecisionRequest_userId = GetEntitlementDecisionRequest.AddMember("userId", _UserId)
-
-	GetEntitlementDecisionRequest_eventType = GetEntitlementDecisionRequest.AddMember("eventType", _SourceEventType)
-
-	GetEntitlementDecisionRequest_scope = GetEntitlementDecisionRequest.AddMember("scope", RequestScope)
-
-	GetEntitlementDecisionRequest_quantity = GetEntitlementDecisionRequest.AddMember("quantity", _Quantity)
-
-	GetEntitlementDecisionRequest_properties = GetEntitlementDecisionRequest.AddMember("properties", _EventProperties)
-
-	GetEntitlementDecisionResponse_decision = GetEntitlementDecisionResponse.AddMember("decision", EntitlementDecision)
-
-	GetEntitlementDecisionResponse_reason = GetEntitlementDecisionResponse.AddMember("reason", EntitlementReason)
-
-	GetEntitlementDecisionResponse_planId = GetEntitlementDecisionResponse.AddMember("planId", _PlanId)
-
-	GetEntitlementDecisionResponse_metrics = GetEntitlementDecisionResponse.AddMember("metrics", _EntitlementMetricsList)
-
-	GetMetricRequest_appId = GetMetricRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	GetMetricRequest_metricId = GetMetricRequest.AddMember("metricId", _MetricId, &smithytraits.HTTPLabel{})
-
-	GetMetricRequest_stage = GetMetricRequest.AddMember("stage", PlanStage, &smithytraits.HTTPQuery{Name: "stage"})
-
-	GetMetricRequest_scope = GetMetricRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	GetMetricResponse_metric = GetMetricResponse.AddMember("metric", Metric)
-
-	GetMetricUsageRequest_appId = GetMetricUsageRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	GetMetricUsageRequest_userId = GetMetricUsageRequest.AddMember("userId", _UserId, &smithytraits.HTTPLabel{})
-
-	GetMetricUsageRequest_startedAt = GetMetricUsageRequest.AddMember("startedAt", _Timestamp, &smithytraits.HTTPQuery{Name: "startedAt"})
-
-	GetMetricUsageRequest_endedAt = GetMetricUsageRequest.AddMember("endedAt", _Timestamp, &smithytraits.HTTPQuery{Name: "endedAt"})
-
-	GetMetricUsageRequest_scope = GetMetricUsageRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	GetMetricUsageRequest_maxResults = GetMetricUsageRequest.AddMember("maxResults", _GetMetricUsageMaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetMetricUsageRequest_nextToken = GetMetricUsageRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetMetricUsageResponse_usage = GetMetricUsageResponse.AddMember("usage", _MetricUsageList)
-
-	GetMetricUsageResponse_nextToken = GetMetricUsageResponse.AddMember("nextToken", _NextToken)
-
-	GetOneTimePriceRequest_appId = GetOneTimePriceRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	GetOneTimePriceRequest_oneTimePriceId = GetOneTimePriceRequest.AddMember("oneTimePriceId", _OneTimePriceId, &smithytraits.HTTPLabel{})
-
-	GetOneTimePriceRequest_scope = GetOneTimePriceRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	GetOneTimePriceResponse_oneTimePrice = GetOneTimePriceResponse.AddMember("oneTimePrice", OneTimePrice)
-
-	GetPlanRequest_appId = GetPlanRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	GetPlanRequest_planId = GetPlanRequest.AddMember("planId", _PlanId, &smithytraits.HTTPLabel{})
-
-	GetPlanRequest_stage = GetPlanRequest.AddMember("stage", PlanStage, &smithytraits.HTTPQuery{Name: "stage"})
-
-	GetPlanRequest_scope = GetPlanRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	GetPlanResponse_plan = GetPlanResponse.AddMember("plan", Plan)
-
-	GetPlanRecommendationRequest_appName = GetPlanRecommendationRequest.AddMember("appName", _PlanRecommendationAppName)
-
-	GetPlanRecommendationRequest_segment = GetPlanRecommendationRequest.AddMember("segment", CustomerSegment)
-
-	GetPlanRecommendationRequest_appType = GetPlanRecommendationRequest.AddMember("appType", PlanRecommendationAppType)
-
-	GetPlanRecommendationRequest_valueKind = GetPlanRecommendationRequest.AddMember("valueKind", ValueKind)
-
-	GetPlanRecommendationRequest_actions = GetPlanRecommendationRequest.AddMember("actions", _BillableActionList)
-
-	GetPlanRecommendationRequest_hourlyRate = GetPlanRecommendationRequest.AddMember("hourlyRate", _HourlyRate)
-
-	GetPlanRecommendationRequest_valueShare = GetPlanRecommendationRequest.AddMember("valueShare", _ValueShare)
-
-	GetPlanRecommendationRequest_features = GetPlanRecommendationRequest.AddMember("features", FeatureScores)
-
-	GetPlanRecommendationRequest_costs = GetPlanRecommendationRequest.AddMember("costs", CostInputs)
-
-	GetPlanRecommendationRequest_alternatives = GetPlanRecommendationRequest.AddMember("alternatives", AlternativeInputs)
-
-	GetPlanRecommendationRequest_market = GetPlanRecommendationRequest.AddMember("market", MarketInputs)
-
-	GetPlanRecommendationRequest_planOptions = GetPlanRecommendationRequest.AddMember("planOptions", PlanOptions)
-
-	GetPlanRecommendationRequest_context = GetPlanRecommendationRequest.AddMember("context", RequestContext)
-
-	GetPlanRecommendationResponse_pricingModel = GetPlanRecommendationResponse.AddMember("pricingModel", PricingModel)
-
-	GetPlanRecommendationResponse_recommendedPrice = GetPlanRecommendationResponse.AddMember("recommendedPrice", Price)
-
-	GetPlanRecommendationResponse_recommendedPriceRange = GetPlanRecommendationResponse.AddMember("recommendedPriceRange", PriceRange)
-
-	GetPlanRecommendationResponse_unitPrices = GetPlanRecommendationResponse.AddMember("unitPrices", _UnitPriceList)
-
-	GetPlanRecommendationResponse_plans = GetPlanRecommendationResponse.AddMember("plans", _RecommendedPlanList)
-
-	GetPlanRecommendationResponse_creditPacks = GetPlanRecommendationResponse.AddMember("creditPacks", _RecommendedCreditPackList)
-
-	GetPlanRecommendationResponse_verdict = GetPlanRecommendationResponse.AddMember("verdict", RecommendationVerdict)
-
-	GetPlanRecommendationResponse_confidence = GetPlanRecommendationResponse.AddMember("confidence", RecommendationConfidence)
-
-	GetPlanRecommendationResponse_confidenceReason = GetPlanRecommendationResponse.AddMember("confidenceReason", _RecommendationText)
-
-	GetPlanRecommendationResponse_basis = GetPlanRecommendationResponse.AddMember("basis", _RecommendationText)
-
-	GetPlanRecommendationResponse_costs = GetPlanRecommendationResponse.AddMember("costs", CostOutcome)
-
-	GetPlanRecommendationResponse_alternatives = GetPlanRecommendationResponse.AddMember("alternatives", AlternativesOutcome)
-
-	GetPlanRecommendationResponse_planOptions = GetPlanRecommendationResponse.AddMember("planOptions", PlanOptionsOutcome)
-
-	GetPlanRecommendationResponse_analysis = GetPlanRecommendationResponse.AddMember("analysis", PricingAnalysis)
-
-	GetPlanRecommendationResponse_recommendationVersion = GetPlanRecommendationResponse.AddMember("recommendationVersion", _RecommendationVersion)
-
-	GetPlanRecommendationResponse_summary = GetPlanRecommendationResponse.AddMember("summary", _RenderedText)
-
-	GetPlanRecommendationResponse_details = GetPlanRecommendationResponse.AddMember("details", _RenderedText)
-
-	GetSubscriptionHistoryRequest_appId = GetSubscriptionHistoryRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	GetSubscriptionHistoryRequest_userId = GetSubscriptionHistoryRequest.AddMember("userId", _UserId, &smithytraits.HTTPLabel{})
-
-	GetSubscriptionHistoryRequest_effectiveAfter = GetSubscriptionHistoryRequest.AddMember("effectiveAfter", _Timestamp, &smithytraits.HTTPQuery{Name: "effectiveAfter"})
-
-	GetSubscriptionHistoryRequest_effectiveBefore = GetSubscriptionHistoryRequest.AddMember("effectiveBefore", _Timestamp, &smithytraits.HTTPQuery{Name: "effectiveBefore"})
-
-	GetSubscriptionHistoryRequest_maxResults = GetSubscriptionHistoryRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	GetSubscriptionHistoryRequest_nextToken = GetSubscriptionHistoryRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	GetSubscriptionHistoryRequest_scope = GetSubscriptionHistoryRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	GetSubscriptionHistoryResponse_items = GetSubscriptionHistoryResponse.AddMember("items", _SubscriptionRecordList)
-
-	GetSubscriptionHistoryResponse_nextToken = GetSubscriptionHistoryResponse.AddMember("nextToken", _NextToken)
-
-	GetSubscriptionRequest_appId = GetSubscriptionRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	GetSubscriptionRequest_userId = GetSubscriptionRequest.AddMember("userId", _UserId, &smithytraits.HTTPLabel{})
-
-	GetSubscriptionRequest_scope = GetSubscriptionRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	GetSubscriptionResponse_subscription = GetSubscriptionResponse.AddMember("subscription", Subscription)
-
-	GetSubscriptionResponse_pendingChange = GetSubscriptionResponse.AddMember("pendingChange", PendingChange)
-
-	GetSubscriptionResponse_currentPeriodEndsAt = GetSubscriptionResponse.AddMember("currentPeriodEndsAt", _Timestamp)
-
-	GetThirdPartyCostRequest_appId = GetThirdPartyCostRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	GetThirdPartyCostRequest_costId = GetThirdPartyCostRequest.AddMember("costId", _ThirdPartyCostId, &smithytraits.HTTPLabel{})
-
-	GetThirdPartyCostResponse_item = GetThirdPartyCostResponse.AddMember("item", ThirdPartyCostItem)
-
-	ListAppsRequest_maxResults = ListAppsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAppsRequest_nextToken = ListAppsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAppsResponse_apps = ListAppsResponse.AddMember("apps", _AppList)
-
-	ListAppsResponse_nextToken = ListAppsResponse.AddMember("nextToken", _NextToken)
-
-	ListMetricsRequest_appId = ListMetricsRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	ListMetricsRequest_stage = ListMetricsRequest.AddMember("stage", PlanStage, &smithytraits.HTTPQuery{Name: "stage"})
-
-	ListMetricsRequest_maxResults = ListMetricsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListMetricsRequest_nextToken = ListMetricsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListMetricsRequest_scope = ListMetricsRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	ListMetricsResponse_metrics = ListMetricsResponse.AddMember("metrics", _MetricList)
-
-	ListMetricsResponse_nextToken = ListMetricsResponse.AddMember("nextToken", _NextToken)
-
-	ListOneTimePricesRequest_appId = ListOneTimePricesRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	ListOneTimePricesRequest_stage = ListOneTimePricesRequest.AddMember("stage", PlanStage, &smithytraits.HTTPQuery{Name: "stage"})
-
-	ListOneTimePricesRequest_maxResults = ListOneTimePricesRequest.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListOneTimePricesRequest_nextToken = ListOneTimePricesRequest.AddMember("nextToken", smithyprelude.String, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListOneTimePricesRequest_scope = ListOneTimePricesRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	ListOneTimePricesResponse_oneTimePrices = ListOneTimePricesResponse.AddMember("oneTimePrices", _OneTimePriceList)
-
-	ListOneTimePricesResponse_nextToken = ListOneTimePricesResponse.AddMember("nextToken", smithyprelude.String)
-
-	ListPlansRequest_appId = ListPlansRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	ListPlansRequest_stage = ListPlansRequest.AddMember("stage", PlanStage, &smithytraits.HTTPQuery{Name: "stage"})
-
-	ListPlansRequest_maxResults = ListPlansRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListPlansRequest_nextToken = ListPlansRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListPlansRequest_scope = ListPlansRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	ListPlansResponse_plans = ListPlansResponse.AddMember("plans", _PlanList)
-
-	ListPlansResponse_nextToken = ListPlansResponse.AddMember("nextToken", _NextToken)
-
-	ListSubscriptionsRequest_appId = ListSubscriptionsRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	ListSubscriptionsRequest_maxResults = ListSubscriptionsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListSubscriptionsRequest_nextToken = ListSubscriptionsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListSubscriptionsRequest_scope = ListSubscriptionsRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	ListSubscriptionsResponse_items = ListSubscriptionsResponse.AddMember("items", _SubscriptionSummaryList)
-
-	ListSubscriptionsResponse_nextToken = ListSubscriptionsResponse.AddMember("nextToken", _NextToken)
-
-	ListTagsForResourceRequest_resourceArn = ListTagsForResourceRequest.AddMember("resourceArn", _TaggableResourceArn, &smithytraits.HTTPLabel{})
-
-	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _TagMap)
-
-	ListThirdPartyCostsRequest_appId = ListThirdPartyCostsRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	ListThirdPartyCostsRequest_maxResults = ListThirdPartyCostsRequest.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListThirdPartyCostsRequest_nextToken = ListThirdPartyCostsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListThirdPartyCostsResponse_items = ListThirdPartyCostsResponse.AddMember("items", _ThirdPartyCostItemList)
-
-	ListThirdPartyCostsResponse_nextToken = ListThirdPartyCostsResponse.AddMember("nextToken", _NextToken)
-
-	PublishDraftRequest_appId = PublishDraftRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	PublishDraftResponse_app = PublishDraftResponse.AddMember("app", App)
-
-	PutAwsServiceEventRequest_appId = PutAwsServiceEventRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	PutAwsServiceEventRequest_clientToken = PutAwsServiceEventRequest.AddMember("clientToken", _ClientToken)
-
-	PutAwsServiceEventRequest_userId = PutAwsServiceEventRequest.AddMember("userId", _UserId)
-
-	PutAwsServiceEventRequest_service = PutAwsServiceEventRequest.AddMember("service", _ServiceName)
-
-	PutAwsServiceEventRequest_operation = PutAwsServiceEventRequest.AddMember("operation", _OperationName)
-
-	PutAwsServiceEventRequest_quantity = PutAwsServiceEventRequest.AddMember("quantity", _Quantity)
-
-	PutAwsServiceEventRequest_timestamp = PutAwsServiceEventRequest.AddMember("timestamp", _Timestamp)
-
-	PutAwsServiceEventRequest_awsRegion = PutAwsServiceEventRequest.AddMember("awsRegion", _Region)
-
-	PutAwsServiceEventRequest_properties = PutAwsServiceEventRequest.AddMember("properties", _EventProperties)
-
-	PutAwsServiceEventRequest_scope = PutAwsServiceEventRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	PutAwsServiceEventResponse_eventId = PutAwsServiceEventResponse.AddMember("eventId", smithyprelude.String)
-
-	PutAwsServiceEventResponse_status = PutAwsServiceEventResponse.AddMember("status", ServiceEventStatus)
-
-	PutCustomChargesRequest_appId = PutCustomChargesRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	PutCustomChargesRequest_userId = PutCustomChargesRequest.AddMember("userId", _UserId, &smithytraits.HTTPLabel{})
-
-	PutCustomChargesRequest_charges = PutCustomChargesRequest.AddMember("charges", _CustomChargeList)
-
-	PutCustomChargesRequest_scope = PutCustomChargesRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	PutCustomChargesResponse_billingPeriodStartAt = PutCustomChargesResponse.AddMember("billingPeriodStartAt", _Timestamp)
-
-	PutCustomChargesResponse_billingPeriodEndAt = PutCustomChargesResponse.AddMember("billingPeriodEndAt", _Timestamp)
-
-	PutEventRequest_appId = PutEventRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	PutEventRequest_clientToken = PutEventRequest.AddMember("clientToken", _ClientToken)
-
-	PutEventRequest_userId = PutEventRequest.AddMember("userId", _UserId)
-
-	PutEventRequest_eventType = PutEventRequest.AddMember("eventType", _SourceEventType)
-
-	PutEventRequest_quantity = PutEventRequest.AddMember("quantity", _Quantity)
-
-	PutEventRequest_timestamp = PutEventRequest.AddMember("timestamp", _Timestamp)
-
-	PutEventRequest_properties = PutEventRequest.AddMember("properties", _EventProperties)
-
-	PutEventRequest_scope = PutEventRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	PutEventResponse_eventId = PutEventResponse.AddMember("eventId", smithyprelude.String)
-
-	PutEventResponse_status = PutEventResponse.AddMember("status", smithyprelude.String)
-
-	PutThirdPartyCostRequest_appId = PutThirdPartyCostRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	PutThirdPartyCostRequest_costId = PutThirdPartyCostRequest.AddMember("costId", _ThirdPartyCostId)
-
-	PutThirdPartyCostRequest_label = PutThirdPartyCostRequest.AddMember("label", _ThirdPartyCostLabel)
-
-	PutThirdPartyCostRequest_amount = PutThirdPartyCostRequest.AddMember("amount", _CostValue)
-
-	PutThirdPartyCostRequest_frequency = PutThirdPartyCostRequest.AddMember("frequency", ThirdPartyCostFrequency)
-
-	PutThirdPartyCostRequest_currency = PutThirdPartyCostRequest.AddMember("currency", Currency)
-
-	PutThirdPartyCostRequest_description = PutThirdPartyCostRequest.AddMember("description", _ThirdPartyCostDescription)
-
-	PutThirdPartyCostRequest_effectiveFrom = PutThirdPartyCostRequest.AddMember("effectiveFrom", _ThirdPartyCostMonth)
-
-	PutThirdPartyCostRequest_effectiveTo = PutThirdPartyCostRequest.AddMember("effectiveTo", _ThirdPartyCostMonth)
-
-	PutThirdPartyCostRequest_clientToken = PutThirdPartyCostRequest.AddMember("clientToken", _ClientToken)
-
-	PutThirdPartyCostResponse_item = PutThirdPartyCostResponse.AddMember("item", ThirdPartyCostItem)
-
-	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _TaggableResourceArn, &smithytraits.HTTPLabel{})
-
-	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _TagMap)
-
-	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _TaggableResourceArn, &smithytraits.HTTPLabel{})
-
-	UntagResourceRequest_tagKeys = UntagResourceRequest.AddMember("tagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
-
-	UpdateAppRequest_appId = UpdateAppRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	UpdateAppRequest_name = UpdateAppRequest.AddMember("name", _AppName)
-
-	UpdateAppRequest_description = UpdateAppRequest.AddMember("description", _AppDescription)
-
-	UpdateAppRequest_identifier = UpdateAppRequest.AddMember("identifier", _ResourceArn, &smithytraits.HTTPHeader{Name: "x-amz-monetization-resource-arn"})
-
-	UpdateAppRequest_scope = UpdateAppRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	UpdateAppRequest_costTracking = UpdateAppRequest.AddMember("costTracking", CostTrackingConfiguration)
-
-	UpdateAppResponse_app = UpdateAppResponse.AddMember("app", App)
-
-	UpdateAppPaymentRegistrationRequest_appId = UpdateAppPaymentRegistrationRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	UpdateAppPaymentRegistrationRequest_paymentRegistrationId = UpdateAppPaymentRegistrationRequest.AddMember("paymentRegistrationId", _PaymentRegistrationId)
-
-	UpdateAppPaymentRegistrationRequest_legalName = UpdateAppPaymentRegistrationRequest.AddMember("legalName", _LegalName)
-
-	UpdateAppPaymentRegistrationRequest_developerAddress = UpdateAppPaymentRegistrationRequest.AddMember("developerAddress", DeveloperAddress)
-
-	UpdateAppPaymentRegistrationRequest_taxRegistrationNumber = UpdateAppPaymentRegistrationRequest.AddMember("taxRegistrationNumber", _TaxRegistrationNumber)
-
-	UpdateAppPaymentRegistrationRequest_email = UpdateAppPaymentRegistrationRequest.AddMember("email", _Email)
-
-	UpdateAppPaymentRegistrationRequest_supportEmail = UpdateAppPaymentRegistrationRequest.AddMember("supportEmail", _Email)
-
-	UpdateAppPaymentRegistrationRequest_displayName = UpdateAppPaymentRegistrationRequest.AddMember("displayName", _SellerDisplayName)
-
-	UpdateAppPaymentRegistrationRequest_supportPhone = UpdateAppPaymentRegistrationRequest.AddMember("supportPhone", _SupportPhone)
-
-	UpdateAppPaymentRegistrationRequest_invoiceLogo = UpdateAppPaymentRegistrationRequest.AddMember("invoiceLogo", _InvoiceLogo)
-
-	UpdateAppPaymentRegistrationRequest_taxRegistrations = UpdateAppPaymentRegistrationRequest.AddMember("taxRegistrations", _TaxRegistrationList)
-
-	UpdateAppPaymentRegistrationRequest_scope = UpdateAppPaymentRegistrationRequest.AddMember("scope", RequestScope, &smithytraits.HTTPQuery{Name: "scope"})
-
-	UpdateAppPaymentRegistrationResponse_appPaymentRegistration = UpdateAppPaymentRegistrationResponse.AddMember("appPaymentRegistration", AppPaymentRegistration)
-
-	UpdateMetricRequest_appId = UpdateMetricRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	UpdateMetricRequest_metricId = UpdateMetricRequest.AddMember("metricId", _MetricId, &smithytraits.HTTPLabel{})
-
-	UpdateMetricRequest_name = UpdateMetricRequest.AddMember("name", _MetricDisplayName)
-
-	UpdateMetricRequest_description = UpdateMetricRequest.AddMember("description", _MetricDescription)
-
-	UpdateMetricRequest_eventType = UpdateMetricRequest.AddMember("eventType", _SourceEventType)
-
-	UpdateMetricRequest_unitName = UpdateMetricRequest.AddMember("unitName", _UnitName)
-
-	UpdateMetricRequest_definition = UpdateMetricRequest.AddMember("definition", MetricDefinition)
-
-	UpdateMetricResponse_metric = UpdateMetricResponse.AddMember("metric", Metric)
-
-	UpdateOneTimePriceRequest_appId = UpdateOneTimePriceRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	UpdateOneTimePriceRequest_oneTimePriceId = UpdateOneTimePriceRequest.AddMember("oneTimePriceId", _OneTimePriceId, &smithytraits.HTTPLabel{})
-
-	UpdateOneTimePriceRequest_definition = UpdateOneTimePriceRequest.AddMember("definition", OneTimePriceDefinition)
-
-	UpdateOneTimePriceRequest_clientToken = UpdateOneTimePriceRequest.AddMember("clientToken", _ClientToken)
-
-	UpdateOneTimePriceResponse_oneTimePrice = UpdateOneTimePriceResponse.AddMember("oneTimePrice", OneTimePrice)
-
-	UpdatePlanRequest_appId = UpdatePlanRequest.AddMember("appId", _AppId, &smithytraits.HTTPLabel{})
-
-	UpdatePlanRequest_planId = UpdatePlanRequest.AddMember("planId", _PlanId, &smithytraits.HTTPLabel{})
-
-	UpdatePlanRequest_definition = UpdatePlanRequest.AddMember("definition", PlanDefinition)
-
-	UpdatePlanResponse_plan = UpdatePlanResponse.AddMember("plan", Plan)
-
-}
+	Code: 200}}, DirectMask: 0x2}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t49 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t50 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t51 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t52 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t53 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Retry-After"}}, DirectMask: 0x80}
+var t54 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 422}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t55 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t56 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t57 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t58 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t59 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t60 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t61 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "scope"}}, DirectMask: 0x10}
+var t62 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "x-amz-monetization-resource-arn"}}, DirectMask: 0x80}
+var t63 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "clientToken"}}, DirectMask: 0x10}
+var t64 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "stage"}}, DirectMask: 0x10}
+var t65 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "startedAt"}}, DirectMask: 0x10}
+var t66 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "endedAt"}}, DirectMask: 0x10}
+var t67 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t68 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t69 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "effectiveAfter"}}, DirectMask: 0x10}
+var t70 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "effectiveBefore"}}, DirectMask: 0x10}
+var t71 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "tagKeys"}}, DirectMask: 0x10}
+
+var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_message}}
+var mAdditionalAppEligibility = smithy.SchemaMembers{List: []*smithy.Schema{&sAdditionalAppEligibility_ELIGIBLE, &sAdditionalAppEligibility_ONBOARDING_INCOMPLETE, &sAdditionalAppEligibility_IDENTITY_PENDING, &sAdditionalAppEligibility_REGISTRATION_FAILED}}
+var mAggregationFunction = smithy.SchemaMembers{List: []*smithy.Schema{&sAggregationFunction_SUM, &sAggregationFunction_COUNT, &sAggregationFunction_MAX}}
+var mAlternativeInputs = smithy.SchemaMembers{List: []*smithy.Schema{&sAlternativeInputs_comparablesOptIn, &sAlternativeInputs_comparables, &sAlternativeInputs_outsideOptions}}
+var mAlternativesOutcome = smithy.SchemaMembers{List: []*smithy.Schema{&sAlternativesOutcome_comparablesUsed, &sAlternativesOutcome_comparablesDropped}}
+var mApp = smithy.SchemaMembers{List: []*smithy.Schema{&sApp_appId, &sApp_name, &sApp_description, &sApp_status, &sApp_createdAt, &sApp_arn}}
+var m_AppList = smithy.SchemaMembers{List: []*smithy.Schema{&s_AppList_member}}
+var mAppPaymentRegistration = smithy.SchemaMembers{List: []*smithy.Schema{&sAppPaymentRegistration_appId, &sAppPaymentRegistration_status, &sAppPaymentRegistration_paymentRegistrationId, &sAppPaymentRegistration_paymentRegistrationStatus, &sAppPaymentRegistration_additionalAppEligibility, &sAppPaymentRegistration_legalName, &sAppPaymentRegistration_developerAddress, &sAppPaymentRegistration_taxRegistrationNumber, &sAppPaymentRegistration_businessType, &sAppPaymentRegistration_email, &sAppPaymentRegistration_supportEmail, &sAppPaymentRegistration_displayName, &sAppPaymentRegistration_supportPhone, &sAppPaymentRegistration_taxRegistrations, &sAppPaymentRegistration_createdAt, &sAppPaymentRegistration_updatedAt}, Hash: &hAppPaymentRegistration}
+var mAppPaymentRegistrationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAppPaymentRegistrationStatus_ACTIVE, &sAppPaymentRegistrationStatus_PENDING, &sAppPaymentRegistrationStatus_FAILED}}
+var mAppQuota = smithy.SchemaMembers{List: []*smithy.Schema{&sAppQuota_includedQuantity, &sAppQuota_overagePolicy, &sAppQuota_overagePrice, &sAppQuota_tieredOverage, &sAppQuota_maxQuantity}}
+var mAppQuotaConfig = smithy.SchemaMembers{List: []*smithy.Schema{&sAppQuotaConfig_flat, &sAppQuotaConfig_tiered}}
+var m_AppQuotaMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_AppQuotaMap_key, &s_AppQuotaMap_value}}
+var mAppStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sAppStatus_ACTIVE, &sAppStatus_DELETED}}
+var mAppTieredQuota = smithy.SchemaMembers{List: []*smithy.Schema{&sAppTieredQuota_includedQuantity, &sAppTieredQuota_tieredPrice, &sAppTieredQuota_maxQuantity}}
+var mBillableAction = smithy.SchemaMembers{List: []*smithy.Schema{&sBillableAction_name, &sBillableAction_unit, &sBillableAction_unitCost, &sBillableAction_typicalMonthlyUsage, &sBillableAction_minutesSaved, &sBillableAction_moneySaved, &sBillableAction_valuePerUse}}
+var m_BillableActionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_BillableActionList_member}}
+var mBillingCycle = smithy.SchemaMembers{List: []*smithy.Schema{&sBillingCycle_MONTHLY, &sBillingCycle_ANNUAL, &sBillingCycle_ONE_TIME}}
+var mBreakEvenPoint = smithy.SchemaMembers{List: []*smithy.Schema{&sBreakEvenPoint_costPerPayer, &sBreakEvenPoint_payers}}
+var mBreakEvenRange = smithy.SchemaMembers{List: []*smithy.Schema{&sBreakEvenRange_expected, &sBreakEvenRange_low, &sBreakEvenRange_high}}
+var mBusinessType = smithy.SchemaMembers{List: []*smithy.Schema{&sBusinessType_INDIVIDUAL, &sBusinessType_REGISTERED_BUSINESS}}
+var mCheckoutDropOff = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckoutDropOff_freePlan, &sCheckoutDropOff_flat, &sCheckoutDropOff_perUse, &sCheckoutDropOff_tiered}}
+var mCheckoutItem = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckoutItem_oneTimePriceId, &sCheckoutItem_quantity}}
+var m_CheckoutItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CheckoutItemList_member}}
+var mCheckoutOutcome = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckoutOutcome_paymentRequired, &sCheckoutOutcome_paymentNotRequired, &sCheckoutOutcome_planSelectionRequired}}
+var mCheckoutRedirect = smithy.SchemaMembers{List: []*smithy.Schema{&sCheckoutRedirect_checkoutUrl, &sCheckoutRedirect_expiresAt}}
+var mComparable = smithy.SchemaMembers{List: []*smithy.Schema{&sComparable_name, &sComparable_url, &sComparable_mechanism, &sComparable_price, &sComparable_cap, &sComparable_includedUnits, &sComparable_overageRate, &sComparable_quality, &sComparable_features}, Hash: &hComparable}
+var m_ComparableList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComparableList_member}}
+var mComparableMechanism = smithy.SchemaMembers{List: []*smithy.Schema{&sComparableMechanism_PAID_SUB, &sComparableMechanism_PER_REQUEST, &sComparableMechanism_FREE_CAPPED, &sComparableMechanism_FREEMIUM, &sComparableMechanism_ONE_TIME}}
+var m_ComparableNameList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ComparableNameList_member}}
+var mComparablesOptIn = smithy.SchemaMembers{List: []*smithy.Schema{&sComparablesOptIn_OPTED_IN, &sComparablesOptIn_OPTED_OUT}}
+var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_message, &sConflictException_resourceId, &sConflictException_resourceType}}
+var mCostCover = smithy.SchemaMembers{List: []*smithy.Schema{&sCostCover_margin, &sCostCover_price}}
+var m_CostCoverList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CostCoverList_member}}
+var mCostCoverStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sCostCoverStatus_MODELED, &sCostCoverStatus_COVERED, &sCostCoverStatus_ARITHMETIC, &sCostCoverStatus_NOT_CHECKED}}
+var mCostGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sCostGroup_key, &sCostGroup_cost}}
+var m_CostGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CostGroupList_member}}
+var mCostInputs = smithy.SchemaMembers{List: []*smithy.Schema{&sCostInputs_source, &sCostInputs_unknown, &sCostInputs_fixedMonthlyCost, &sCostInputs_margins}}
+var mCostOutcome = smithy.SchemaMembers{List: []*smithy.Schema{&sCostOutcome_status, &sCostOutcome_coverStatus, &sCostOutcome_coverPrices, &sCostOutcome_breakEven, &sCostOutcome_impliedMargin}}
+var mCostSource = smithy.SchemaMembers{List: []*smithy.Schema{&sCostSource_ACTUALS, &sCostSource_LIVE, &sCostSource_ESTIMATE, &sCostSource_NONE}}
+var mCostTrackingConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sCostTrackingConfiguration_roleArn}}
+var mCostType = smithy.SchemaMembers{List: []*smithy.Schema{&sCostType_ESTIMATE, &sCostType_ACTUAL}}
+var mCurrency = smithy.SchemaMembers{List: []*smithy.Schema{&sCurrency_USD}}
+var mCustomCharge = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomCharge_chargeId, &sCustomCharge_description, &sCustomCharge_amount, &sCustomCharge_currency, &sCustomCharge_metricId, &sCustomCharge_taxCode}}
+var m_CustomChargeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomChargeList_member}}
+var mCustomerSegment = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomerSegment_CONSUMER, &sCustomerSegment_PROSUMER, &sCustomerSegment_ENTERPRISE}}
+var mCustomerType = smithy.SchemaMembers{List: []*smithy.Schema{&sCustomerType_name, &sCustomerType_share, &sCustomerType_usageMultiplier, &sCustomerType_valuePerUseMultiplier, &sCustomerType_usageSpread, &sCustomerType_featureWeights}}
+var m_CustomerTypeDescriptionMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomerTypeDescriptionMap_key, &s_CustomerTypeDescriptionMap_value}}
+var m_CustomerTypeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_CustomerTypeList_member}}
+var mDeveloperAddress = smithy.SchemaMembers{List: []*smithy.Schema{&sDeveloperAddress_street1, &sDeveloperAddress_street2, &sDeveloperAddress_city, &sDeveloperAddress_state, &sDeveloperAddress_postalCode, &sDeveloperAddress_country}}
+var mDroppedComparable = smithy.SchemaMembers{List: []*smithy.Schema{&sDroppedComparable_name, &sDroppedComparable_price, &sDroppedComparable_reason}}
+var m_DroppedComparableList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DroppedComparableList_member}}
+var mEntitlementDecision = smithy.SchemaMembers{List: []*smithy.Schema{&sEntitlementDecision_ALLOW, &sEntitlementDecision_DENY}}
+var m_EntitlementMetricsList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EntitlementMetricsList_member}}
+var mEntitlementMetricStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sEntitlementMetricStatus_metricId, &sEntitlementMetricStatus_usedQuantity, &sEntitlementMetricStatus_includedQuantity, &sEntitlementMetricStatus_remainingQuantity}}
+var mEntitlementReason = smithy.SchemaMembers{List: []*smithy.Schema{&sEntitlementReason_category, &sEntitlementReason_code}}
+var mEntitlementReasonCategory = smithy.SchemaMembers{List: []*smithy.Schema{&sEntitlementReasonCategory_CAPABILITY, &sEntitlementReasonCategory_USAGE, &sEntitlementReasonCategory_SYSTEM}}
+var mEntitlementReasonCode = smithy.SchemaMembers{List: []*smithy.Schema{&sEntitlementReasonCode_ALLOWED, &sEntitlementReasonCode_WITHIN_QUOTA, &sEntitlementReasonCode_NO_QUOTA_RESTRICTION, &sEntitlementReasonCode_OVERAGE_ACCRUING, &sEntitlementReasonCode_SERVICE_DEGRADED, &sEntitlementReasonCode_PAYMENT_PAST_DUE, &sEntitlementReasonCode_COVERED_BY_PURCHASED_UNITS, &sEntitlementReasonCode_NO_SUBSCRIPTION, &sEntitlementReasonCode_SUBSCRIPTION_INACTIVE, &sEntitlementReasonCode_CAPABILITY_NOT_INCLUDED, &sEntitlementReasonCode_QUOTA_EXCEEDED, &sEntitlementReasonCode_SUBSCRIPTION_SUSPENDED, &sEntitlementReasonCode_OUT_OF_UNITS}, Hash: &hEntitlementReasonCode}
+var mEvaluatedPlanPrice = smithy.SchemaMembers{List: []*smithy.Schema{&sEvaluatedPlanPrice_planCode, &sEvaluatedPlanPrice_price, &sEvaluatedPlanPrice_monthlyProfit, &sEvaluatedPlanPrice_paidShare, &sEvaluatedPlanPrice_verdict, &sEvaluatedPlanPrice_plans, &sEvaluatedPlanPrice_creditPacks}}
+var m_EvaluatedPlanPriceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_EvaluatedPlanPriceList_member}}
+var m_EventProperties = smithy.SchemaMembers{List: []*smithy.Schema{&s_EventProperties_key, &s_EventProperties_value}}
+var m_FeatureScoreMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_FeatureScoreMap_key, &s_FeatureScoreMap_value}}
+var mFeatureScores = smithy.SchemaMembers{List: []*smithy.Schema{&sFeatureScores_appScores, &sFeatureScores_weights}}
+var m_FeatureWeightMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_FeatureWeightMap_key, &s_FeatureWeightMap_value}}
+var mFilterOperator = smithy.SchemaMembers{List: []*smithy.Schema{&sFilterOperator_EQUALS, &sFilterOperator_NOT_EQUALS, &sFilterOperator_IN, &sFilterOperator_NOT_IN}}
+var m_FilterValueList = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterValueList_member}}
+var m_FilterValues = smithy.SchemaMembers{List: []*smithy.Schema{&s_FilterValues_member}}
+var mFreeTierOutcome = smithy.SchemaMembers{List: []*smithy.Schema{&sFreeTierOutcome_status, &sFreeTierOutcome_statusSource, &sFreeTierOutcome_trialDays, &sFreeTierOutcome_freeUsers, &sFreeTierOutcome_conversion, &sFreeTierOutcome_monthlyCost}}
+var mFreeTierStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sFreeTierStatus_INCLUDED, &sFreeTierStatus_TRIAL_SUGGESTED, &sFreeTierStatus_NOT_INCLUDED}}
+var mFreeTierStatusSource = smithy.SchemaMembers{List: []*smithy.Schema{&sFreeTierStatusSource_REQUESTED, &sFreeTierStatusSource_SEGMENT_DEFAULT}}
+var m_GroupByFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_GroupByFieldList_member}}
+var mIdempotencyConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sIdempotencyConflictException_message}}
+var mInfraCostSummaryDimension = smithy.SchemaMembers{List: []*smithy.Schema{&sInfraCostSummaryDimension_SERVICE, &sInfraCostSummaryDimension_USER, &sInfraCostSummaryDimension_TIME}}
+var m_InfraCostSummaryFilterBy = smithy.SchemaMembers{List: []*smithy.Schema{&s_InfraCostSummaryFilterBy_key, &s_InfraCostSummaryFilterBy_value}}
+var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_message, &sInternalServerException_retryAfterSeconds}}
+var mInvalidConfigurationException = smithy.SchemaMembers{List: []*smithy.Schema{&sInvalidConfigurationException_message}}
+var m_MarginList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MarginList_member}}
+var mMarketInputs = smithy.SchemaMembers{List: []*smithy.Schema{&sMarketInputs_expectedUsers, &sMarketInputs_measuredConversion, &sMarketInputs_customerTypes, &sMarketInputs_checkoutDropOff}}
+var mMaxTierOutcome = smithy.SchemaMembers{List: []*smithy.Schema{&sMaxTierOutcome_status, &sMaxTierOutcome_price}}
+var mMaxTierStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sMaxTierStatus_INCLUDED, &sMaxTierStatus_INCLUDED_AS_REQUESTED, &sMaxTierStatus_NOT_INCLUDED}}
+var mMeasuredConversion = smithy.SchemaMembers{List: []*smithy.Schema{&sMeasuredConversion_payingUsers, &sMeasuredConversion_users}}
+var mMetric = smithy.SchemaMembers{List: []*smithy.Schema{&sMetric_appId, &sMetric_metricId, &sMetric_name, &sMetric_description, &sMetric_eventType, &sMetric_unitName, &sMetric_definition, &sMetric_arn, &sMetric_stage}, Hash: &hMetric}
+var mMetricDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricDefinition_filters, &sMetricDefinition_function, &sMetricDefinition_functionField, &sMetricDefinition_groupBy, &sMetricDefinition_period}}
+var mMetricFilter = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricFilter_field, &sMetricFilter_operator, &sMetricFilter_values}}
+var m_MetricFilterList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricFilterList_member}}
+var m_MetricList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricList_member}}
+var mMetricUsage = smithy.SchemaMembers{List: []*smithy.Schema{&sMetricUsage_metricId, &sMetricUsage_quantity}}
+var m_MetricUsageList = smithy.SchemaMembers{List: []*smithy.Schema{&s_MetricUsageList_member}}
+var mModelComparison = smithy.SchemaMembers{List: []*smithy.Schema{&sModelComparison_pricingModel, &sModelComparison_monthlyProfit, &sModelComparison_monthlyRevenue, &sModelComparison_margin, &sModelComparison_paidShare}}
+var m_ModelComparisonList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ModelComparisonList_member}}
+var mOneTimePrice = smithy.SchemaMembers{List: []*smithy.Schema{&sOneTimePrice_arn, &sOneTimePrice_appId, &sOneTimePrice_oneTimePriceId, &sOneTimePrice_definition, &sOneTimePrice_stage}}
+var mOneTimePriceDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sOneTimePriceDefinition_name, &sOneTimePriceDefinition_price, &sOneTimePriceDefinition_metricId, &sOneTimePriceDefinition_capacity}}
+var m_OneTimePriceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OneTimePriceList_member}}
+var mOutsideOption = smithy.SchemaMembers{List: []*smithy.Schema{&sOutsideOption_name, &sOutsideOption_monthlyCost, &sOutsideOption_quality, &sOutsideOption_features}}
+var m_OutsideOptionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_OutsideOptionList_member}}
+var mOveragePolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sOveragePolicy_NO_OVERAGE_THROTTLE, &sOveragePolicy_APPLY_FIXED_OVERAGE, &sOveragePolicy_APPLY_TIERED_OVERAGE}}
+var mPaymentFailurePolicy = smithy.SchemaMembers{List: []*smithy.Schema{&sPaymentFailurePolicy_retryAttempts, &sPaymentFailurePolicy_retryWindowDays, &sPaymentFailurePolicy_downgradeToPlanId}}
+var mPaymentRegistrationStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPaymentRegistrationStatus_ACTIVE, &sPaymentRegistrationStatus_PENDING, &sPaymentRegistrationStatus_FAILED}}
+var mPendingChange = smithy.SchemaMembers{List: []*smithy.Schema{&sPendingChange_planId, &sPendingChange_planName, &sPendingChange_effectiveAt}}
+var mPeriodType = smithy.SchemaMembers{List: []*smithy.Schema{&sPeriodType_MONTHLY}}
+var mPlan = smithy.SchemaMembers{List: []*smithy.Schema{&sPlan_appId, &sPlan_planId, &sPlan_definition, &sPlan_stage, &sPlan_createdAt, &sPlan_updatedAt, &sPlan_arn}}
+var mPlanDefinition = smithy.SchemaMembers{List: []*smithy.Schema{&sPlanDefinition_name, &sPlanDefinition_description, &sPlanDefinition_billingCycle, &sPlanDefinition_subscriptionPrice, &sPlanDefinition_includedQuotas, &sPlanDefinition_taxCode, &sPlanDefinition_paymentFailurePolicy}}
+var mPlanInclusion = smithy.SchemaMembers{List: []*smithy.Schema{&sPlanInclusion_INCLUDE, &sPlanInclusion_EXCLUDE}}
+var m_PlanList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PlanList_member}}
+var mPlanOptions = smithy.SchemaMembers{List: []*smithy.Schema{&sPlanOptions_pricingModelPreference, &sPlanOptions_freeTierInclusion, &sPlanOptions_maxTierInclusion, &sPlanOptions_annualPlanInclusion, &sPlanOptions_creditPackInclusion, &sPlanOptions_planPrices, &sPlanOptions_publishedPrice}}
+var mPlanOptionsOutcome = smithy.SchemaMembers{List: []*smithy.Schema{&sPlanOptionsOutcome_preferenceOutcome, &sPlanOptionsOutcome_freeTier, &sPlanOptionsOutcome_maxTier, &sPlanOptionsOutcome_evaluatedPlanPrices}}
+var mPlanPrice = smithy.SchemaMembers{List: []*smithy.Schema{&sPlanPrice_planCode, &sPlanPrice_actionName, &sPlanPrice_price}}
+var m_PlanPriceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PlanPriceList_member}}
+var mPlanRecommendationAppType = smithy.SchemaMembers{List: []*smithy.Schema{&sPlanRecommendationAppType_INFRASTRUCTURE, &sPlanRecommendationAppType_DAILY_WORKFLOW, &sPlanRecommendationAppType_PERIODIC_WORKFLOW, &sPlanRecommendationAppType_POINT_UTILITY, &sPlanRecommendationAppType_CREATIVE, &sPlanRecommendationAppType_API_WRAPPER}}
+var mPlanRecommendationCostStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sPlanRecommendationCostStatus_COMPLETE, &sPlanRecommendationCostStatus_INCOMPLETE, &sPlanRecommendationCostStatus_NOT_CHECKED}}
+var mPlanSelectionRedirect = smithy.SchemaMembers{List: []*smithy.Schema{&sPlanSelectionRedirect_pricingUrl, &sPlanSelectionRedirect_sessionToken, &sPlanSelectionRedirect_expiresAt}}
+var mPlanStage = smithy.SchemaMembers{List: []*smithy.Schema{&sPlanStage_DRAFT, &sPlanStage_PUBLISHED}}
+var mPrice = smithy.SchemaMembers{List: []*smithy.Schema{&sPrice_currencyCode, &sPrice_amount}}
+var mPriceRange = smithy.SchemaMembers{List: []*smithy.Schema{&sPriceRange_low, &sPriceRange_high}}
+var mPricingAnalysis = smithy.SchemaMembers{List: []*smithy.Schema{&sPricingAnalysis_modelComparison, &sPricingAnalysis_pricingModelCaveats, &sPricingAnalysis_frictionAlternative}}
+var mPricingModel = smithy.SchemaMembers{List: []*smithy.Schema{&sPricingModel_FLAT, &sPricingModel_TIERED, &sPricingModel_PER_USE, &sPricingModel_PER_USE_SPLIT}}
+var mPricingModelCaveat = smithy.SchemaMembers{List: []*smithy.Schema{&sPricingModelCaveat_CLOSE_CALL, &sPricingModelCaveat_CHECKOUT_DROP_OFF}}
+var m_PricingModelCaveatList = smithy.SchemaMembers{List: []*smithy.Schema{&s_PricingModelCaveatList_member}}
+var mPricingPreferenceOutcome = smithy.SchemaMembers{List: []*smithy.Schema{&sPricingPreferenceOutcome_HONORED, &sPricingPreferenceOutcome_NOT_HONORED, &sPricingPreferenceOutcome_NOT_REQUESTED}}
+var mPublishedPrice = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishedPrice_currencyCode, &sPublishedPrice_amount}}
+var mRecommendationConfidence = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationConfidence_HIGH, &sRecommendationConfidence_MEDIUM, &sRecommendationConfidence_LOW}}
+var mRecommendationVerdict = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendationVerdict_HEALTHY, &sRecommendationVerdict_THIN_MARGIN, &sRecommendationVerdict_NOT_MONETIZABLE, &sRecommendationVerdict_COST_ONLY, &sRecommendationVerdict_COST_NOT_CHECKED}}
+var mRecommendedCreditPack = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendedCreditPack_name, &sRecommendedCreditPack_actionName, &sRecommendedCreditPack_quantity, &sRecommendedCreditPack_price}}
+var m_RecommendedCreditPackList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendedCreditPackList_member}}
+var mRecommendedPlan = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendedPlan_planCode, &sRecommendedPlan_name, &sRecommendedPlan_billingCycle, &sRecommendedPlan_price, &sRecommendedPlan_includedQuotas, &sRecommendedPlan_upgradePlanCodes, &sRecommendedPlan_downgradePlanCodes}}
+var m_RecommendedPlanCodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendedPlanCodeList_member}}
+var m_RecommendedPlanList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendedPlanList_member}}
+var mRecommendedQuota = smithy.SchemaMembers{List: []*smithy.Schema{&sRecommendedQuota_actionName, &sRecommendedQuota_includedQuantity, &sRecommendedQuota_overagePolicy, &sRecommendedQuota_overagePrice}}
+var m_RecommendedQuotaList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RecommendedQuotaList_member}}
+var mRequestContext = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestContext_nonAwsCostsNote, &sRequestContext_valueBasis, &sRequestContext_expectedUsersBasis, &sRequestContext_usageSources, &sRequestContext_customerTypeDescriptions}}
+var mRequestScope = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestScope_SANDBOX, &sRequestScope_LIVE}}
+var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_message, &sResourceNotFoundException_resourceId, &sResourceNotFoundException_resourceType}}
+var mRevenueGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sRevenueGroup_key, &sRevenueGroup_users, &sRevenueGroup_subscriptionRevenue, &sRevenueGroup_usageRevenue, &sRevenueGroup_totalRevenue}}
+var m_RevenueGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_RevenueGroupList_member}}
+var mRevenueSummaryDimension = smithy.SchemaMembers{List: []*smithy.Schema{&sRevenueSummaryDimension_PLAN}}
+var m_RevenueSummaryFilterBy = smithy.SchemaMembers{List: []*smithy.Schema{&s_RevenueSummaryFilterBy_key, &s_RevenueSummaryFilterBy_value}}
+var mRevisionConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sRevisionConflictException_message, &sRevisionConflictException_currentRevision}}
+var mServiceEventStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceEventStatus_ACCEPTED}}
+var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_message, &sServiceQuotaExceededException_resourceId, &sServiceQuotaExceededException_resourceType, &sServiceQuotaExceededException_serviceCode, &sServiceQuotaExceededException_quotaCode}}
+var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_message, &sServiceUnavailableException_retryAfterSeconds}}
+var mSubscription = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscription_appId, &sSubscription_userId, &sSubscription_planId, &sSubscription_effectiveAt, &sSubscription_billingAnchorDate, &sSubscription_billingCycle}}
+var mSubscriptionChange = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscriptionChange_effectiveAt}}
+var mSubscriptionGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscriptionGroup_key, &sSubscriptionGroup_count}}
+var m_SubscriptionGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubscriptionGroupList_member}}
+var m_SubscriptionRecordList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubscriptionRecordList_member}}
+var mSubscriptionSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscriptionSummary_appId, &sSubscriptionSummary_userId, &sSubscriptionSummary_planId, &sSubscriptionSummary_effectiveAt, &sSubscriptionSummary_billingAnchorDate, &sSubscriptionSummary_billingCycle}}
+var mSubscriptionSummaryDimension = smithy.SchemaMembers{List: []*smithy.Schema{&sSubscriptionSummaryDimension_STATUS, &sSubscriptionSummaryDimension_PLAN}}
+var m_SubscriptionSummaryFilterBy = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubscriptionSummaryFilterBy_key, &s_SubscriptionSummaryFilterBy_value}}
+var m_SubscriptionSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SubscriptionSummaryList_member}}
+var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
+var m_TagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagMap_key, &s_TagMap_value}}
+var mTaxRegistration = smithy.SchemaMembers{List: []*smithy.Schema{&sTaxRegistration_countryCode, &sTaxRegistration_state, &sTaxRegistration_collectionType, &sTaxRegistration_registrationType, &sTaxRegistration_registrationId, &sTaxRegistration_locality}}
+var m_TaxRegistrationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TaxRegistrationList_member}}
+var mTaxRegistrationType = smithy.SchemaMembers{List: []*smithy.Schema{&sTaxRegistrationType_SALES_USE, &sTaxRegistrationType_RETAIL_DELIVERY_FEE, &sTaxRegistrationType_VAT, &sTaxRegistrationType_VAT_OSS, &sTaxRegistrationType_VAT_IOSS, &sTaxRegistrationType_GST, &sTaxRegistrationType_FEDERAL_EIN, &sTaxRegistrationType_CPF, &sTaxRegistrationType_CNPJ, &sTaxRegistrationType_SST, &sTaxRegistrationType_TIN, &sTaxRegistrationType_NIP, &sTaxRegistrationType_NPWP, &sTaxRegistrationType_NCID}, Hash: &hTaxRegistrationType}
+var mThirdPartyCostFrequency = smithy.SchemaMembers{List: []*smithy.Schema{&sThirdPartyCostFrequency_MONTHLY}}
+var mThirdPartyCostItem = smithy.SchemaMembers{List: []*smithy.Schema{&sThirdPartyCostItem_appId, &sThirdPartyCostItem_costId, &sThirdPartyCostItem_label, &sThirdPartyCostItem_amount, &sThirdPartyCostItem_frequency, &sThirdPartyCostItem_currency, &sThirdPartyCostItem_description, &sThirdPartyCostItem_effectiveFrom, &sThirdPartyCostItem_effectiveTo, &sThirdPartyCostItem_createdAt, &sThirdPartyCostItem_updatedAt}, Hash: &hThirdPartyCostItem}
+var m_ThirdPartyCostItemList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ThirdPartyCostItemList_member}}
+var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_message, &sThrottlingException_serviceCode, &sThrottlingException_quotaCode, &sThrottlingException_retryAfterSeconds}}
+var mTierBand = smithy.SchemaMembers{List: []*smithy.Schema{&sTierBand_firstUnit, &sTierBand_lastUnit, &sTierBand_unitPrice}}
+var m_TierBandList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TierBandList_member}}
+var mTieredOverage = smithy.SchemaMembers{List: []*smithy.Schema{&sTieredOverage_semantics, &sTieredOverage_tiers}}
+var mTieredPrice = smithy.SchemaMembers{List: []*smithy.Schema{&sTieredPrice_semantics, &sTieredPrice_tiers}}
+var mTierSemantics = smithy.SchemaMembers{List: []*smithy.Schema{&sTierSemantics_GRADUATED, &sTierSemantics_VOLUME}}
+var mUnitPrice = smithy.SchemaMembers{List: []*smithy.Schema{&sUnitPrice_actionName, &sUnitPrice_price}}
+var m_UnitPriceList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UnitPriceList_member}}
+var m_UnknownCostList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UnknownCostList_member}}
+var mUsageGroup = smithy.SchemaMembers{List: []*smithy.Schema{&sUsageGroup_key, &sUsageGroup_metricName, &sUsageGroup_usage}}
+var m_UsageGroupList = smithy.SchemaMembers{List: []*smithy.Schema{&s_UsageGroupList_member}}
+var mUsageSource = smithy.SchemaMembers{List: []*smithy.Schema{&sUsageSource_ESTIMATE, &sUsageSource_MEASURED}}
+var m_UsageSourceMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_UsageSourceMap_key, &s_UsageSourceMap_value}}
+var mUsageSpread = smithy.SchemaMembers{List: []*smithy.Schema{&sUsageSpread_SIMILAR, &sUsageSpread_NORMAL, &sUsageSpread_VARIED, &sUsageSpread_EXTREME}}
+var mUsageSummaryDimension = smithy.SchemaMembers{List: []*smithy.Schema{&sUsageSummaryDimension_METRIC, &sUsageSummaryDimension_USER, &sUsageSummaryDimension_TIME}}
+var m_UsageSummaryFilterBy = smithy.SchemaMembers{List: []*smithy.Schema{&s_UsageSummaryFilterBy_key, &s_UsageSummaryFilterBy_value}}
+var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_message, &sValidationException_reason, &sValidationException_fieldList}}
+var mValidationExceptionField = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionField_name, &sValidationExceptionField_message}}
+var m_ValidationExceptionFieldList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ValidationExceptionFieldList_member}}
+var mValidationExceptionReason = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationExceptionReason_UNKNOWN_OPERATION, &sValidationExceptionReason_CANNOT_PARSE, &sValidationExceptionReason_FIELD_VALIDATION_FAILED, &sValidationExceptionReason_OTHER}}
+var mValueKind = smithy.SchemaMembers{List: []*smithy.Schema{&sValueKind_PRODUCTIVITY, &sValueKind_EXPERIENTIAL}}
+var mArchiveMetricRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveMetricRequest_appId, &sArchiveMetricRequest_metricId}}
+var mArchiveMetricResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sArchiveMetricResponse_appId, &sArchiveMetricResponse_metricId}}
+var mArchivePlanRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sArchivePlanRequest_appId, &sArchivePlanRequest_planId}}
+var mArchivePlanResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sArchivePlanResponse_appId, &sArchivePlanResponse_planId}}
+var mCancelSubscriptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelSubscriptionRequest_appId, &sCancelSubscriptionRequest_userId, &sCancelSubscriptionRequest_effectiveAt, &sCancelSubscriptionRequest_scope}}
+var mCancelSubscriptionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCancelSubscriptionResponse_subscription, &sCancelSubscriptionResponse_cancellationEffectiveAt}}
+var mCreateAppRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAppRequest_name, &sCreateAppRequest_description, &sCreateAppRequest_clientToken, &sCreateAppRequest_tags, &sCreateAppRequest_costTracking}}
+var mCreateAppResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAppResponse_app}}
+var mCreateAppPaymentRegistrationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAppPaymentRegistrationRequest_appId, &sCreateAppPaymentRegistrationRequest_legalName, &sCreateAppPaymentRegistrationRequest_developerAddress, &sCreateAppPaymentRegistrationRequest_taxRegistrationNumber, &sCreateAppPaymentRegistrationRequest_businessType, &sCreateAppPaymentRegistrationRequest_email, &sCreateAppPaymentRegistrationRequest_supportEmail, &sCreateAppPaymentRegistrationRequest_displayName, &sCreateAppPaymentRegistrationRequest_supportPhone, &sCreateAppPaymentRegistrationRequest_invoiceLogo, &sCreateAppPaymentRegistrationRequest_taxRegistrations, &sCreateAppPaymentRegistrationRequest_returnUrl, &sCreateAppPaymentRegistrationRequest_refreshUrl, &sCreateAppPaymentRegistrationRequest_clientToken, &sCreateAppPaymentRegistrationRequest_scope}, Hash: &hCreateAppPaymentRegistrationRequest}
+var mCreateAppPaymentRegistrationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateAppPaymentRegistrationResponse_registrationUrl, &sCreateAppPaymentRegistrationResponse_expiresAt}}
+var mCreateBillingPortalSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBillingPortalSessionRequest_appId, &sCreateBillingPortalSessionRequest_userId, &sCreateBillingPortalSessionRequest_returnUrl, &sCreateBillingPortalSessionRequest_refreshUrl, &sCreateBillingPortalSessionRequest_sessionDurationSeconds, &sCreateBillingPortalSessionRequest_clientToken, &sCreateBillingPortalSessionRequest_scope}}
+var mCreateBillingPortalSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateBillingPortalSessionResponse_billingPortalUrl, &sCreateBillingPortalSessionResponse_sessionToken, &sCreateBillingPortalSessionResponse_expiresAt, &sCreateBillingPortalSessionResponse_manageToken}}
+var mCreateMetricRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMetricRequest_appId, &sCreateMetricRequest_name, &sCreateMetricRequest_description, &sCreateMetricRequest_eventType, &sCreateMetricRequest_unitName, &sCreateMetricRequest_definition, &sCreateMetricRequest_clientToken, &sCreateMetricRequest_tags}}
+var mCreateMetricResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateMetricResponse_metric}}
+var mCreateOneTimeCheckoutSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOneTimeCheckoutSessionRequest_appId, &sCreateOneTimeCheckoutSessionRequest_userId, &sCreateOneTimeCheckoutSessionRequest_items, &sCreateOneTimeCheckoutSessionRequest_returnUrl, &sCreateOneTimeCheckoutSessionRequest_clientToken, &sCreateOneTimeCheckoutSessionRequest_scope}}
+var mCreateOneTimeCheckoutSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOneTimeCheckoutSessionResponse_checkoutUrl, &sCreateOneTimeCheckoutSessionResponse_expiresAt, &sCreateOneTimeCheckoutSessionResponse_checkoutSessionId}}
+var mCreateOneTimePriceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOneTimePriceRequest_appId, &sCreateOneTimePriceRequest_definition, &sCreateOneTimePriceRequest_clientToken, &sCreateOneTimePriceRequest_tags}}
+var mCreateOneTimePriceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateOneTimePriceResponse_oneTimePrice}}
+var mCreatePlanRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePlanRequest_appId, &sCreatePlanRequest_definition, &sCreatePlanRequest_clientToken, &sCreatePlanRequest_tags}}
+var mCreatePlanResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreatePlanResponse_plan}}
+var mCreateSubscriptionCheckoutSessionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSubscriptionCheckoutSessionRequest_appId, &sCreateSubscriptionCheckoutSessionRequest_userId, &sCreateSubscriptionCheckoutSessionRequest_planId, &sCreateSubscriptionCheckoutSessionRequest_returnUrl, &sCreateSubscriptionCheckoutSessionRequest_refreshUrl, &sCreateSubscriptionCheckoutSessionRequest_sessionDurationSeconds, &sCreateSubscriptionCheckoutSessionRequest_clientToken, &sCreateSubscriptionCheckoutSessionRequest_scope}}
+var mCreateSubscriptionCheckoutSessionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateSubscriptionCheckoutSessionResponse_outcome}}
+var mDeleteAppRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAppRequest_appId, &sDeleteAppRequest_identifier, &sDeleteAppRequest_scope}}
+var mDeleteAppResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteAppResponse_appId, &sDeleteAppResponse_status, &sDeleteAppResponse_arn}}
+var mDeleteOneTimePriceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteOneTimePriceRequest_appId, &sDeleteOneTimePriceRequest_oneTimePriceId, &sDeleteOneTimePriceRequest_clientToken}}
+var mDeleteThirdPartyCostRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteThirdPartyCostRequest_appId, &sDeleteThirdPartyCostRequest_costId}}
+var mGetAppInfraCostSummaryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppInfraCostSummaryRequest_appId, &sGetAppInfraCostSummaryRequest_startedAt, &sGetAppInfraCostSummaryRequest_endedAt, &sGetAppInfraCostSummaryRequest_costType, &sGetAppInfraCostSummaryRequest_groupBy, &sGetAppInfraCostSummaryRequest_filterBy, &sGetAppInfraCostSummaryRequest_scope}}
+var mGetAppInfraCostSummaryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppInfraCostSummaryResponse_appId, &sGetAppInfraCostSummaryResponse_costType, &sGetAppInfraCostSummaryResponse_currency, &sGetAppInfraCostSummaryResponse_groupBy, &sGetAppInfraCostSummaryResponse_total, &sGetAppInfraCostSummaryResponse_groups, &sGetAppInfraCostSummaryResponse_startedAt, &sGetAppInfraCostSummaryResponse_endedAt, &sGetAppInfraCostSummaryResponse_updatedAt}, Hash: &hGetAppInfraCostSummaryResponse}
+var mGetAppRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppRequest_appId, &sGetAppRequest_identifier, &sGetAppRequest_scope}}
+var mGetAppResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppResponse_app}}
+var mGetAppPaymentRegistrationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppPaymentRegistrationRequest_appId, &sGetAppPaymentRegistrationRequest_scope}}
+var mGetAppPaymentRegistrationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppPaymentRegistrationResponse_appPaymentRegistration}}
+var mGetAppRevenueSummaryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppRevenueSummaryRequest_appId, &sGetAppRevenueSummaryRequest_period, &sGetAppRevenueSummaryRequest_groupBy, &sGetAppRevenueSummaryRequest_filterBy, &sGetAppRevenueSummaryRequest_scope}}
+var mGetAppRevenueSummaryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppRevenueSummaryResponse_appId, &sGetAppRevenueSummaryResponse_period, &sGetAppRevenueSummaryResponse_currency, &sGetAppRevenueSummaryResponse_groupBy, &sGetAppRevenueSummaryResponse_totalRevenue, &sGetAppRevenueSummaryResponse_subscriptionRevenue, &sGetAppRevenueSummaryResponse_usageRevenue, &sGetAppRevenueSummaryResponse_groups, &sGetAppRevenueSummaryResponse_updatedAt}, Hash: &hGetAppRevenueSummaryResponse}
+var mGetAppSubscriptionSummaryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppSubscriptionSummaryRequest_appId, &sGetAppSubscriptionSummaryRequest_groupBy, &sGetAppSubscriptionSummaryRequest_filterBy, &sGetAppSubscriptionSummaryRequest_scope}}
+var mGetAppSubscriptionSummaryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppSubscriptionSummaryResponse_appId, &sGetAppSubscriptionSummaryResponse_groupBy, &sGetAppSubscriptionSummaryResponse_totalSubscribers, &sGetAppSubscriptionSummaryResponse_groups, &sGetAppSubscriptionSummaryResponse_updatedAt}}
+var mGetAppUsageSummaryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppUsageSummaryRequest_appId, &sGetAppUsageSummaryRequest_startedAt, &sGetAppUsageSummaryRequest_endedAt, &sGetAppUsageSummaryRequest_groupBy, &sGetAppUsageSummaryRequest_filterBy, &sGetAppUsageSummaryRequest_scope}}
+var mGetAppUsageSummaryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAppUsageSummaryResponse_appId, &sGetAppUsageSummaryResponse_groupBy, &sGetAppUsageSummaryResponse_totalEvents, &sGetAppUsageSummaryResponse_groups, &sGetAppUsageSummaryResponse_startedAt, &sGetAppUsageSummaryResponse_endedAt, &sGetAppUsageSummaryResponse_updatedAt}}
+var mGetEntitlementDecisionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEntitlementDecisionRequest_appId, &sGetEntitlementDecisionRequest_userId, &sGetEntitlementDecisionRequest_eventType, &sGetEntitlementDecisionRequest_scope, &sGetEntitlementDecisionRequest_quantity, &sGetEntitlementDecisionRequest_properties}}
+var mGetEntitlementDecisionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetEntitlementDecisionResponse_decision, &sGetEntitlementDecisionResponse_reason, &sGetEntitlementDecisionResponse_planId, &sGetEntitlementDecisionResponse_metrics}}
+var mGetMetricRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricRequest_appId, &sGetMetricRequest_metricId, &sGetMetricRequest_stage, &sGetMetricRequest_scope}}
+var mGetMetricResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricResponse_metric}}
+var mGetMetricUsageRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricUsageRequest_appId, &sGetMetricUsageRequest_userId, &sGetMetricUsageRequest_startedAt, &sGetMetricUsageRequest_endedAt, &sGetMetricUsageRequest_scope, &sGetMetricUsageRequest_maxResults, &sGetMetricUsageRequest_nextToken}}
+var mGetMetricUsageResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetMetricUsageResponse_usage, &sGetMetricUsageResponse_nextToken}}
+var mGetOneTimePriceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOneTimePriceRequest_appId, &sGetOneTimePriceRequest_oneTimePriceId, &sGetOneTimePriceRequest_scope}}
+var mGetOneTimePriceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetOneTimePriceResponse_oneTimePrice}}
+var mGetPlanRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlanRequest_appId, &sGetPlanRequest_planId, &sGetPlanRequest_stage, &sGetPlanRequest_scope}}
+var mGetPlanResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlanResponse_plan}}
+var mGetPlanRecommendationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlanRecommendationRequest_appName, &sGetPlanRecommendationRequest_segment, &sGetPlanRecommendationRequest_appType, &sGetPlanRecommendationRequest_valueKind, &sGetPlanRecommendationRequest_actions, &sGetPlanRecommendationRequest_hourlyRate, &sGetPlanRecommendationRequest_valueShare, &sGetPlanRecommendationRequest_features, &sGetPlanRecommendationRequest_costs, &sGetPlanRecommendationRequest_alternatives, &sGetPlanRecommendationRequest_market, &sGetPlanRecommendationRequest_planOptions, &sGetPlanRecommendationRequest_context}, Hash: &hGetPlanRecommendationRequest}
+var mGetPlanRecommendationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetPlanRecommendationResponse_pricingModel, &sGetPlanRecommendationResponse_recommendedPrice, &sGetPlanRecommendationResponse_recommendedPriceRange, &sGetPlanRecommendationResponse_unitPrices, &sGetPlanRecommendationResponse_plans, &sGetPlanRecommendationResponse_creditPacks, &sGetPlanRecommendationResponse_verdict, &sGetPlanRecommendationResponse_confidence, &sGetPlanRecommendationResponse_confidenceReason, &sGetPlanRecommendationResponse_basis, &sGetPlanRecommendationResponse_costs, &sGetPlanRecommendationResponse_alternatives, &sGetPlanRecommendationResponse_planOptions, &sGetPlanRecommendationResponse_analysis, &sGetPlanRecommendationResponse_recommendationVersion, &sGetPlanRecommendationResponse_summary, &sGetPlanRecommendationResponse_details}, Hash: &hGetPlanRecommendationResponse}
+var mGetSubscriptionHistoryRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSubscriptionHistoryRequest_appId, &sGetSubscriptionHistoryRequest_userId, &sGetSubscriptionHistoryRequest_effectiveAfter, &sGetSubscriptionHistoryRequest_effectiveBefore, &sGetSubscriptionHistoryRequest_maxResults, &sGetSubscriptionHistoryRequest_nextToken, &sGetSubscriptionHistoryRequest_scope}}
+var mGetSubscriptionHistoryResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSubscriptionHistoryResponse_items, &sGetSubscriptionHistoryResponse_nextToken}}
+var mGetSubscriptionRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSubscriptionRequest_appId, &sGetSubscriptionRequest_userId, &sGetSubscriptionRequest_scope}}
+var mGetSubscriptionResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetSubscriptionResponse_subscription, &sGetSubscriptionResponse_pendingChange, &sGetSubscriptionResponse_currentPeriodEndsAt}}
+var mGetThirdPartyCostRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sGetThirdPartyCostRequest_appId, &sGetThirdPartyCostRequest_costId}}
+var mGetThirdPartyCostResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sGetThirdPartyCostResponse_item}}
+var mListAppsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListAppsRequest_maxResults, &sListAppsRequest_nextToken}}
+var mListAppsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListAppsResponse_apps, &sListAppsResponse_nextToken}}
+var mListMetricsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListMetricsRequest_appId, &sListMetricsRequest_stage, &sListMetricsRequest_maxResults, &sListMetricsRequest_nextToken, &sListMetricsRequest_scope}}
+var mListMetricsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListMetricsResponse_metrics, &sListMetricsResponse_nextToken}}
+var mListOneTimePricesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListOneTimePricesRequest_appId, &sListOneTimePricesRequest_stage, &sListOneTimePricesRequest_maxResults, &sListOneTimePricesRequest_nextToken, &sListOneTimePricesRequest_scope}}
+var mListOneTimePricesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListOneTimePricesResponse_oneTimePrices, &sListOneTimePricesResponse_nextToken}}
+var mListPlansRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListPlansRequest_appId, &sListPlansRequest_stage, &sListPlansRequest_maxResults, &sListPlansRequest_nextToken, &sListPlansRequest_scope}}
+var mListPlansResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListPlansResponse_plans, &sListPlansResponse_nextToken}}
+var mListSubscriptionsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubscriptionsRequest_appId, &sListSubscriptionsRequest_maxResults, &sListSubscriptionsRequest_nextToken, &sListSubscriptionsRequest_scope}}
+var mListSubscriptionsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListSubscriptionsResponse_items, &sListSubscriptionsResponse_nextToken}}
+var mListTagsForResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceRequest_resourceArn}}
+var mListTagsForResourceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsForResourceResponse_tags}}
+var mListThirdPartyCostsRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sListThirdPartyCostsRequest_appId, &sListThirdPartyCostsRequest_maxResults, &sListThirdPartyCostsRequest_nextToken}}
+var mListThirdPartyCostsResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sListThirdPartyCostsResponse_items, &sListThirdPartyCostsResponse_nextToken}}
+var mPublishDraftRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishDraftRequest_appId}}
+var mPublishDraftResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPublishDraftResponse_app}}
+var mPutAwsServiceEventRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAwsServiceEventRequest_appId, &sPutAwsServiceEventRequest_clientToken, &sPutAwsServiceEventRequest_userId, &sPutAwsServiceEventRequest_service, &sPutAwsServiceEventRequest_operation, &sPutAwsServiceEventRequest_quantity, &sPutAwsServiceEventRequest_timestamp, &sPutAwsServiceEventRequest_awsRegion, &sPutAwsServiceEventRequest_properties, &sPutAwsServiceEventRequest_scope}, Hash: &hPutAwsServiceEventRequest}
+var mPutAwsServiceEventResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAwsServiceEventResponse_eventId, &sPutAwsServiceEventResponse_status}}
+var mPutCustomChargesRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutCustomChargesRequest_appId, &sPutCustomChargesRequest_userId, &sPutCustomChargesRequest_charges, &sPutCustomChargesRequest_scope}}
+var mPutCustomChargesResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutCustomChargesResponse_billingPeriodStartAt, &sPutCustomChargesResponse_billingPeriodEndAt}}
+var mPutEventRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutEventRequest_appId, &sPutEventRequest_clientToken, &sPutEventRequest_userId, &sPutEventRequest_eventType, &sPutEventRequest_quantity, &sPutEventRequest_timestamp, &sPutEventRequest_properties, &sPutEventRequest_scope}}
+var mPutEventResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutEventResponse_eventId, &sPutEventResponse_status}}
+var mPutThirdPartyCostRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sPutThirdPartyCostRequest_appId, &sPutThirdPartyCostRequest_costId, &sPutThirdPartyCostRequest_label, &sPutThirdPartyCostRequest_amount, &sPutThirdPartyCostRequest_frequency, &sPutThirdPartyCostRequest_currency, &sPutThirdPartyCostRequest_description, &sPutThirdPartyCostRequest_effectiveFrom, &sPutThirdPartyCostRequest_effectiveTo, &sPutThirdPartyCostRequest_clientToken}, Hash: &hPutThirdPartyCostRequest}
+var mPutThirdPartyCostResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sPutThirdPartyCostResponse_item}}
+var mTagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceRequest_resourceArn, &sTagResourceRequest_tags}}
+var mUntagResourceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceRequest_resourceArn, &sUntagResourceRequest_tagKeys}}
+var mUpdateAppRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAppRequest_appId, &sUpdateAppRequest_name, &sUpdateAppRequest_description, &sUpdateAppRequest_identifier, &sUpdateAppRequest_scope, &sUpdateAppRequest_costTracking}}
+var mUpdateAppResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAppResponse_app}}
+var mUpdateAppPaymentRegistrationRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAppPaymentRegistrationRequest_appId, &sUpdateAppPaymentRegistrationRequest_paymentRegistrationId, &sUpdateAppPaymentRegistrationRequest_legalName, &sUpdateAppPaymentRegistrationRequest_developerAddress, &sUpdateAppPaymentRegistrationRequest_taxRegistrationNumber, &sUpdateAppPaymentRegistrationRequest_email, &sUpdateAppPaymentRegistrationRequest_supportEmail, &sUpdateAppPaymentRegistrationRequest_displayName, &sUpdateAppPaymentRegistrationRequest_supportPhone, &sUpdateAppPaymentRegistrationRequest_invoiceLogo, &sUpdateAppPaymentRegistrationRequest_taxRegistrations, &sUpdateAppPaymentRegistrationRequest_scope}, Hash: &hUpdateAppPaymentRegistrationRequest}
+var mUpdateAppPaymentRegistrationResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateAppPaymentRegistrationResponse_appPaymentRegistration}}
+var mUpdateMetricRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMetricRequest_appId, &sUpdateMetricRequest_metricId, &sUpdateMetricRequest_name, &sUpdateMetricRequest_description, &sUpdateMetricRequest_eventType, &sUpdateMetricRequest_unitName, &sUpdateMetricRequest_definition}}
+var mUpdateMetricResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateMetricResponse_metric}}
+var mUpdateOneTimePriceRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateOneTimePriceRequest_appId, &sUpdateOneTimePriceRequest_oneTimePriceId, &sUpdateOneTimePriceRequest_definition, &sUpdateOneTimePriceRequest_clientToken}}
+var mUpdateOneTimePriceResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateOneTimePriceResponse_oneTimePrice}}
+var mUpdatePlanRequest = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePlanRequest_appId, &sUpdatePlanRequest_planId, &sUpdatePlanRequest_definition}}
+var mUpdatePlanResponse = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdatePlanResponse_plan}}
+
+var hAppPaymentRegistration = smithy.MemberHash{Seed: 104, Slots: []uint16{
+	13, 0, 0, 6, 0, 10, 0, 14, 5, 1, 0, 0, 0, 16, 0, 7, 0, 0, 2, 0, 8, 9, 12, 0,
+	4, 0, 11, 3, 0, 15, 0, 0,
+}}
+var hComparable = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 3, 0, 0, 0, 2, 1, 0, 0, 0, 0, 0, 8, 9, 0, 0, 0, 6, 7, 0, 0, 4, 0, 0,
+	0, 0, 0, 0, 0, 5, 0, 0,
+}}
+var hEntitlementReasonCode = smithy.MemberHash{Seed: 14, Slots: []uint16{
+	0, 12, 0, 0, 0, 0, 0, 8, 3, 0, 10, 0, 2, 0, 0, 0, 5, 11, 0, 13, 0, 0, 9, 0,
+	0, 0, 4, 0, 0, 7, 6, 1,
+}}
+var hMetric = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	8, 7, 0, 0, 0, 0, 3, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 5, 9, 6, 0, 0, 0, 0,
+	4, 0, 0, 0, 0, 0, 0, 1,
+}}
+var hTaxRegistrationType = smithy.MemberHash{Seed: 33, Slots: []uint16{
+	11, 3, 4, 0, 0, 0, 6, 0, 8, 0, 5, 0, 0, 0, 0, 0, 0, 2, 14, 0, 10, 12, 0, 1,
+	0, 0, 9, 0, 7, 0, 13, 0,
+}}
+var hThirdPartyCostItem = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	7, 0, 0, 0, 3, 0, 0, 0, 4, 9, 6, 0, 5, 0, 0, 0, 10, 0, 0, 0, 0, 0, 8, 0,
+	2, 0, 1, 0, 0, 11, 0, 0,
+}}
+var hCreateAppPaymentRegistrationRequest = smithy.MemberHash{Seed: 295, Slots: []uint16{
+	13, 0, 0, 7, 15, 11, 3, 0, 12, 0, 0, 10, 1, 5, 0, 0, 0, 6, 9, 14, 0, 4, 0, 8,
+	2, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hGetAppInfraCostSummaryResponse = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 0, 0, 7, 6, 0, 8, 3, 0, 9, 0, 0, 0, 5, 0, 0, 0, 0, 0, 0, 2, 0, 4, 0,
+	0, 0, 0, 0, 0, 0, 0, 1,
+}}
+var hGetAppRevenueSummaryResponse = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 5, 9, 1, 0, 6, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 2, 0, 0, 3,
+	0, 7, 0, 4, 0, 0, 0, 0,
+}}
+var hGetPlanRecommendationRequest = smithy.MemberHash{Seed: 26, Slots: []uint16{
+	0, 0, 0, 0, 9, 0, 0, 5, 13, 4, 0, 0, 2, 1, 0, 0, 10, 0, 0, 0, 6, 7, 0, 0,
+	12, 3, 8, 0, 0, 0, 11, 0,
+}}
+var hGetPlanRecommendationResponse = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 6, 0, 0, 0, 17, 0, 0, 0, 0, 0, 0, 16, 0, 0, 0, 0, 1, 4, 0, 0, 0, 3,
+	10, 0, 0, 0, 11, 0, 0, 0, 0, 0, 0, 13, 9, 0, 0, 0, 0, 0, 14, 0, 0, 0, 15, 0,
+	2, 0, 7, 12, 8, 0, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0,
+}}
+var hPutAwsServiceEventRequest = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	2, 0, 0, 0, 0, 0, 8, 10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 9, 0, 0, 0, 0, 7,
+	0, 0, 5, 6, 3, 0, 0, 1,
+}}
+var hPutThirdPartyCostRequest = smithy.MemberHash{Seed: 5, Slots: []uint16{
+	7, 0, 0, 0, 3, 0, 0, 0, 4, 9, 6, 0, 5, 0, 0, 0, 0, 0, 0, 10, 0, 0, 8, 0,
+	2, 0, 1, 0, 0, 0, 0, 0,
+}}
+var hUpdateAppPaymentRegistrationRequest = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 3, 2, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 7, 0, 0, 9, 0, 10, 0, 0,
+	0, 6, 0, 0, 0, 12, 5, 11,
+}}
+
+var sArchiveMetric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveMetric, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eArchiveMetric})
+var sArchivePlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchivePlan, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eArchivePlan})
+var sCancelSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelSubscription, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCancelSubscription})
+var sCreateApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApp, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eCreateApp})
+var sCreateAppPaymentRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppPaymentRegistration, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eCreateAppPaymentRegistration})
+var sCreateBillingPortalSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBillingPortalSession, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eCreateBillingPortalSession})
+var sCreateMetric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMetric, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eCreateMetric})
+var sCreateOneTimeCheckoutSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOneTimeCheckoutSession, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eCreateOneTimeCheckoutSession})
+var sCreateOneTimePrice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOneTimePrice, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eCreateOneTimePrice})
+var sCreatePlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePlan, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eCreatePlan})
+var sCreateSubscriptionCheckoutSession = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubscriptionCheckoutSession, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eCreateSubscriptionCheckoutSession})
+var sDeleteApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApp, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eDeleteApp})
+var sDeleteOneTimePrice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOneTimePrice, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eDeleteOneTimePrice})
+var sDeleteThirdPartyCost = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteThirdPartyCost, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eDeleteThirdPartyCost})
+var sGetApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApp, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetApp})
+var sGetAppInfraCostSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppInfraCostSummary, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eGetAppInfraCostSummary})
+var sGetAppPaymentRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppPaymentRegistration, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eGetAppPaymentRegistration})
+var sGetAppRevenueSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppRevenueSummary, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eGetAppRevenueSummary})
+var sGetAppSubscriptionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppSubscriptionSummary, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eGetAppSubscriptionSummary})
+var sGetAppUsageSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppUsageSummary, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eGetAppUsageSummary})
+var sGetEntitlementDecision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEntitlementDecision, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eGetEntitlementDecision})
+var sGetMetric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetric, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &eGetMetric})
+var sGetMetricUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricUsage, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eGetMetricUsage})
+var sGetOneTimePrice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOneTimePrice, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eGetOneTimePrice})
+var sGetPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlan, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eGetPlan})
+var sGetPlanRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlanRecommendation, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eGetPlanRecommendation})
+var sGetSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscription, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eGetSubscription})
+var sGetSubscriptionHistory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscriptionHistory, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eGetSubscriptionHistory})
+var sGetThirdPartyCost = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetThirdPartyCost, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eGetThirdPartyCost})
+var sListApps = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListApps, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eListApps})
+var sListMetrics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetrics, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eListMetrics})
+var sListOneTimePrices = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOneTimePrices, Traits: &t31, Type: smithy.ShapeTypeOperation, Ext: &eListOneTimePrices})
+var sListPlans = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPlans, Traits: &t32, Type: smithy.ShapeTypeOperation, Ext: &eListPlans})
+var sListSubscriptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscriptions, Traits: &t33, Type: smithy.ShapeTypeOperation, Ext: &eListSubscriptions})
+var sListTagsForResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResource, Traits: &t34, Type: smithy.ShapeTypeOperation, Ext: &eListTagsForResource})
+var sListThirdPartyCosts = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListThirdPartyCosts, Traits: &t35, Type: smithy.ShapeTypeOperation, Ext: &eListThirdPartyCosts})
+var sPublishDraft = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishDraft, Traits: &t36, Type: smithy.ShapeTypeOperation, Ext: &ePublishDraft})
+var sPutAwsServiceEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAwsServiceEvent, Traits: &t37, Type: smithy.ShapeTypeOperation, Ext: &ePutAwsServiceEvent})
+var sPutCustomCharges = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCustomCharges, Traits: &t38, Type: smithy.ShapeTypeOperation, Ext: &ePutCustomCharges})
+var sPutEvent = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEvent, Traits: &t39, Type: smithy.ShapeTypeOperation, Ext: &ePutEvent})
+var sPutThirdPartyCost = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutThirdPartyCost, Traits: &t40, Type: smithy.ShapeTypeOperation, Ext: &ePutThirdPartyCost})
+var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t41, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
+var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t42, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
+var sUpdateApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApp, Traits: &t43, Type: smithy.ShapeTypeOperation, Ext: &eUpdateApp})
+var sUpdateAppPaymentRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAppPaymentRegistration, Traits: &t44, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAppPaymentRegistration})
+var sUpdateMetric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMetric, Traits: &t45, Type: smithy.ShapeTypeOperation, Ext: &eUpdateMetric})
+var sUpdateOneTimePrice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateOneTimePrice, Traits: &t46, Type: smithy.ShapeTypeOperation, Ext: &eUpdateOneTimePrice})
+var sUpdatePlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePlan, Traits: &t47, Type: smithy.ShapeTypeOperation, Ext: &eUpdatePlan})
+var s_AWSMonetizationAIFrontEnd = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AWSMonetizationAIFrontEnd, Type: smithy.ShapeTypeService, Ext: &e_AWSMonetizationAIFrontEnd})
+var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t48, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
+var sAccessDeniedException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_message})
+var s_ActionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ActionName, Type: smithy.ShapeTypeString, Ext: &e_ActionName})
+var sAdditionalAppEligibility = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAdditionalAppEligibility, Members: &mAdditionalAppEligibility, Type: smithy.ShapeTypeEnum, Ext: &eAdditionalAppEligibility})
+var sAdditionalAppEligibility_ELIGIBLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ELIGIBLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalAppEligibility_ELIGIBLE})
+var sAdditionalAppEligibility_ONBOARDING_INCOMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONBOARDING_INCOMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalAppEligibility_ONBOARDING_INCOMPLETE})
+var sAdditionalAppEligibility_IDENTITY_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IDENTITY_PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalAppEligibility_IDENTITY_PENDING})
+var sAdditionalAppEligibility_REGISTRATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGISTRATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAdditionalAppEligibility_REGISTRATION_FAILED})
+var s_AddressCity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressCity, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &e_AddressCity})
+var s_AddressLine = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressLine, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &e_AddressLine})
+var s_AddressState = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AddressState, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &e_AddressState})
+var sAggregationFunction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAggregationFunction, Members: &mAggregationFunction, Type: smithy.ShapeTypeEnum, Ext: &eAggregationFunction})
+var sAggregationFunction_SUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAggregationFunction_SUM})
+var sAggregationFunction_COUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAggregationFunction_COUNT})
+var sAggregationFunction_MAX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MAX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAggregationFunction_MAX})
+var sAlternativeInputs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlternativeInputs, Members: &mAlternativeInputs, Type: smithy.ShapeTypeStructure, Ext: &eAlternativeInputs})
+var sAlternativeInputs_comparablesOptIn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "comparablesOptIn", ID: &iComparablesOptIn, Members: &mComparablesOptIn, Type: smithy.ShapeTypeEnum, Ext: &eAlternativeInputs_comparablesOptIn})
+var sAlternativeInputs_comparables = smithy.NewStaticSchema(smithy.StaticSchema{Member: "comparables", ID: &i_ComparableList, Members: &m_ComparableList, Type: smithy.ShapeTypeList, Ext: &eAlternativeInputs_comparables})
+var sAlternativeInputs_outsideOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outsideOptions", ID: &i_OutsideOptionList, Members: &m_OutsideOptionList, Type: smithy.ShapeTypeList, Ext: &eAlternativeInputs_outsideOptions})
+var s_AlternativeQuality = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AlternativeQuality, Type: smithy.ShapeTypeDouble, Ext: &e_AlternativeQuality})
+var sAlternativesOutcome = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAlternativesOutcome, Members: &mAlternativesOutcome, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eAlternativesOutcome})
+var sAlternativesOutcome_comparablesUsed = smithy.NewStaticSchema(smithy.StaticSchema{Member: "comparablesUsed", ID: &i_ComparableNameList, Members: &m_ComparableNameList, Type: smithy.ShapeTypeList, Ext: &eAlternativesOutcome_comparablesUsed})
+var sAlternativesOutcome_comparablesDropped = smithy.NewStaticSchema(smithy.StaticSchema{Member: "comparablesDropped", ID: &i_DroppedComparableList, Members: &m_DroppedComparableList, Type: smithy.ShapeTypeList, Ext: &eAlternativesOutcome_comparablesDropped})
+var sApp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApp, Members: &mApp, Type: smithy.ShapeTypeStructure, Ext: &eApp})
+var sApp_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eApp_appId})
+var sApp_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AppName, Type: smithy.ShapeTypeString, Ext: &eApp_name})
+var sApp_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_AppDescription, Type: smithy.ShapeTypeString, Ext: &eApp_description})
+var sApp_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAppStatus, Members: &mAppStatus, Type: smithy.ShapeTypeEnum, Ext: &eApp_status})
+var sApp_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eApp_createdAt})
+var sApp_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eApp_arn})
+var s_AppDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppDescription, Type: smithy.ShapeTypeString, Ext: &e_AppDescription})
+var s_AppId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &e_AppId})
+var s_AppList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppList, Members: &m_AppList, Type: smithy.ShapeTypeList, Ext: &e_AppList})
+var s_AppList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApp, Members: &mApp, Type: smithy.ShapeTypeStructure, Ext: &e_AppList_member})
+var s_AppName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppName, Type: smithy.ShapeTypeString, Ext: &e_AppName})
+var sAppPaymentRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppPaymentRegistration, Members: &mAppPaymentRegistration, Type: smithy.ShapeTypeStructure, Ext: &eAppPaymentRegistration})
+var sAppPaymentRegistration_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eAppPaymentRegistration_appId})
+var sAppPaymentRegistration_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAppPaymentRegistrationStatus, Members: &mAppPaymentRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eAppPaymentRegistration_status})
+var sAppPaymentRegistration_paymentRegistrationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentRegistrationId", ID: &i_PaymentRegistrationId, Type: smithy.ShapeTypeString, Ext: &eAppPaymentRegistration_paymentRegistrationId})
+var sAppPaymentRegistration_paymentRegistrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentRegistrationStatus", ID: &iPaymentRegistrationStatus, Members: &mPaymentRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eAppPaymentRegistration_paymentRegistrationStatus})
+var sAppPaymentRegistration_additionalAppEligibility = smithy.NewStaticSchema(smithy.StaticSchema{Member: "additionalAppEligibility", ID: &iAdditionalAppEligibility, Members: &mAdditionalAppEligibility, Type: smithy.ShapeTypeEnum, Ext: &eAppPaymentRegistration_additionalAppEligibility})
+var sAppPaymentRegistration_legalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalName", ID: &i_LegalName, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eAppPaymentRegistration_legalName})
+var sAppPaymentRegistration_developerAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "developerAddress", ID: &iDeveloperAddress, Members: &mDeveloperAddress, Type: smithy.ShapeTypeStructure, Ext: &eAppPaymentRegistration_developerAddress})
+var sAppPaymentRegistration_taxRegistrationNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrationNumber", ID: &i_TaxRegistrationNumber, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eAppPaymentRegistration_taxRegistrationNumber})
+var sAppPaymentRegistration_businessType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessType", ID: &iBusinessType, Members: &mBusinessType, Type: smithy.ShapeTypeEnum, Ext: &eAppPaymentRegistration_businessType})
+var sAppPaymentRegistration_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_Email, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eAppPaymentRegistration_email})
+var sAppPaymentRegistration_supportEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportEmail", ID: &i_Email, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eAppPaymentRegistration_supportEmail})
+var sAppPaymentRegistration_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_SellerDisplayName, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eAppPaymentRegistration_displayName})
+var sAppPaymentRegistration_supportPhone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportPhone", ID: &i_SupportPhone, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eAppPaymentRegistration_supportPhone})
+var sAppPaymentRegistration_taxRegistrations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrations", ID: &i_TaxRegistrationList, Members: &m_TaxRegistrationList, Type: smithy.ShapeTypeList, Ext: &eAppPaymentRegistration_taxRegistrations})
+var sAppPaymentRegistration_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAppPaymentRegistration_createdAt})
+var sAppPaymentRegistration_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eAppPaymentRegistration_updatedAt})
+var sAppPaymentRegistrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppPaymentRegistrationStatus, Members: &mAppPaymentRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &eAppPaymentRegistrationStatus})
+var sAppPaymentRegistrationStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppPaymentRegistrationStatus_ACTIVE})
+var sAppPaymentRegistrationStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppPaymentRegistrationStatus_PENDING})
+var sAppPaymentRegistrationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppPaymentRegistrationStatus_FAILED})
+var sAppQuota = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppQuota, Members: &mAppQuota, Type: smithy.ShapeTypeStructure, Ext: &eAppQuota})
+var sAppQuota_includedQuantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includedQuantity", ID: &i_QuotaAmount, Type: smithy.ShapeTypeLong, Ext: &eAppQuota_includedQuantity})
+var sAppQuota_overagePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overagePolicy", ID: &iOveragePolicy, Members: &mOveragePolicy, Type: smithy.ShapeTypeEnum, Ext: &eAppQuota_overagePolicy})
+var sAppQuota_overagePrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overagePrice", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &eAppQuota_overagePrice})
+var sAppQuota_tieredOverage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tieredOverage", ID: &iTieredOverage, Members: &mTieredOverage, Type: smithy.ShapeTypeStructure, Ext: &eAppQuota_tieredOverage})
+var sAppQuota_maxQuantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxQuantity", ID: &i_QuotaAmount, Type: smithy.ShapeTypeLong, Ext: &eAppQuota_maxQuantity})
+var sAppQuotaConfig = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppQuotaConfig, Members: &mAppQuotaConfig, Type: smithy.ShapeTypeUnion, Ext: &eAppQuotaConfig})
+var sAppQuotaConfig_flat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flat", ID: &iAppQuota, Members: &mAppQuota, Type: smithy.ShapeTypeStructure, Ext: &eAppQuotaConfig_flat})
+var sAppQuotaConfig_tiered = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tiered", ID: &iAppTieredQuota, Members: &mAppTieredQuota, Type: smithy.ShapeTypeStructure, Ext: &eAppQuotaConfig_tiered})
+var s_AppQuotaMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AppQuotaMap, Members: &m_AppQuotaMap, Type: smithy.ShapeTypeMap, Ext: &e_AppQuotaMap})
+var s_AppQuotaMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_MetricId, Type: smithy.ShapeTypeString, Ext: &e_AppQuotaMap_key})
+var s_AppQuotaMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iAppQuotaConfig, Members: &mAppQuotaConfig, Type: smithy.ShapeTypeUnion, Ext: &e_AppQuotaMap_value})
+var sAppStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppStatus, Members: &mAppStatus, Type: smithy.ShapeTypeEnum, Ext: &eAppStatus})
+var sAppStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppStatus_ACTIVE})
+var sAppStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAppStatus_DELETED})
+var sAppTieredQuota = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAppTieredQuota, Members: &mAppTieredQuota, Type: smithy.ShapeTypeStructure, Ext: &eAppTieredQuota})
+var sAppTieredQuota_includedQuantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includedQuantity", ID: &i_QuotaAmount, Type: smithy.ShapeTypeLong, Ext: &eAppTieredQuota_includedQuantity})
+var sAppTieredQuota_tieredPrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tieredPrice", ID: &iTieredPrice, Members: &mTieredPrice, Type: smithy.ShapeTypeStructure, Ext: &eAppTieredQuota_tieredPrice})
+var sAppTieredQuota_maxQuantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxQuantity", ID: &i_QuotaAmount, Type: smithy.ShapeTypeLong, Ext: &eAppTieredQuota_maxQuantity})
+var sBillableAction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBillableAction, Members: &mBillableAction, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eBillableAction})
+var sBillableAction_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ActionName, Type: smithy.ShapeTypeString, Ext: &eBillableAction_name})
+var sBillableAction_unit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unit", ID: &i_BillableUnit, Type: smithy.ShapeTypeString, Ext: &eBillableAction_unit})
+var sBillableAction_unitCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unitCost", ID: &i_CostAmount, Traits: &t50, Type: smithy.ShapeTypeDouble, Ext: &eBillableAction_unitCost})
+var sBillableAction_typicalMonthlyUsage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "typicalMonthlyUsage", ID: &i_PositiveQuantity, Type: smithy.ShapeTypeDouble, Ext: &eBillableAction_typicalMonthlyUsage})
+var sBillableAction_minutesSaved = smithy.NewStaticSchema(smithy.StaticSchema{Member: "minutesSaved", ID: &i_NonNegativeQuantity, Type: smithy.ShapeTypeDouble, Ext: &eBillableAction_minutesSaved})
+var sBillableAction_moneySaved = smithy.NewStaticSchema(smithy.StaticSchema{Member: "moneySaved", ID: &i_CostAmount, Traits: &t50, Type: smithy.ShapeTypeDouble, Ext: &eBillableAction_moneySaved})
+var sBillableAction_valuePerUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "valuePerUse", ID: &i_CostAmount, Traits: &t50, Type: smithy.ShapeTypeDouble, Ext: &eBillableAction_valuePerUse})
+var s_BillableActionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BillableActionList, Members: &m_BillableActionList, Type: smithy.ShapeTypeList, Ext: &e_BillableActionList})
+var s_BillableActionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iBillableAction, Members: &mBillableAction, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &e_BillableActionList_member})
+var s_BillableActionName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BillableActionName, Type: smithy.ShapeTypeString, Ext: &e_BillableActionName})
+var s_BillableUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BillableUnit, Type: smithy.ShapeTypeString, Ext: &e_BillableUnit})
+var sBillingCycle = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBillingCycle, Members: &mBillingCycle, Type: smithy.ShapeTypeEnum, Ext: &eBillingCycle})
+var sBillingCycle_MONTHLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBillingCycle_MONTHLY})
+var sBillingCycle_ANNUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ANNUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBillingCycle_ANNUAL})
+var sBillingCycle_ONE_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBillingCycle_ONE_TIME})
+var s_BillingPeriod = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BillingPeriod, Type: smithy.ShapeTypeString, Ext: &e_BillingPeriod})
+var sBreakEvenPoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBreakEvenPoint, Members: &mBreakEvenPoint, Type: smithy.ShapeTypeStructure, Ext: &eBreakEvenPoint})
+var sBreakEvenPoint_costPerPayer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costPerPayer", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &eBreakEvenPoint_costPerPayer})
+var sBreakEvenPoint_payers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payers", ID: &i_ModeledCount, Type: smithy.ShapeTypeDouble, Ext: &eBreakEvenPoint_payers})
+var sBreakEvenRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBreakEvenRange, Members: &mBreakEvenRange, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eBreakEvenRange})
+var sBreakEvenRange_expected = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expected", ID: &iBreakEvenPoint, Members: &mBreakEvenPoint, Type: smithy.ShapeTypeStructure, Ext: &eBreakEvenRange_expected})
+var sBreakEvenRange_low = smithy.NewStaticSchema(smithy.StaticSchema{Member: "low", ID: &iBreakEvenPoint, Members: &mBreakEvenPoint, Type: smithy.ShapeTypeStructure, Ext: &eBreakEvenRange_low})
+var sBreakEvenRange_high = smithy.NewStaticSchema(smithy.StaticSchema{Member: "high", ID: &iBreakEvenPoint, Members: &mBreakEvenPoint, Type: smithy.ShapeTypeStructure, Ext: &eBreakEvenRange_high})
+var sBusinessType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iBusinessType, Members: &mBusinessType, Type: smithy.ShapeTypeEnum, Ext: &eBusinessType})
+var sBusinessType_INDIVIDUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INDIVIDUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBusinessType_INDIVIDUAL})
+var sBusinessType_REGISTERED_BUSINESS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REGISTERED_BUSINESS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eBusinessType_REGISTERED_BUSINESS})
+var s_ChargeId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ChargeId, Type: smithy.ShapeTypeString, Ext: &e_ChargeId})
+var sCheckoutDropOff = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckoutDropOff, Members: &mCheckoutDropOff, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eCheckoutDropOff})
+var sCheckoutDropOff_freePlan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "freePlan", ID: &i_CheckoutDropOffShare, Type: smithy.ShapeTypeDouble, Ext: &eCheckoutDropOff_freePlan})
+var sCheckoutDropOff_flat = smithy.NewStaticSchema(smithy.StaticSchema{Member: "flat", ID: &i_CheckoutDropOffShare, Type: smithy.ShapeTypeDouble, Ext: &eCheckoutDropOff_flat})
+var sCheckoutDropOff_perUse = smithy.NewStaticSchema(smithy.StaticSchema{Member: "perUse", ID: &i_CheckoutDropOffShare, Type: smithy.ShapeTypeDouble, Ext: &eCheckoutDropOff_perUse})
+var sCheckoutDropOff_tiered = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tiered", ID: &i_CheckoutDropOffShare, Type: smithy.ShapeTypeDouble, Ext: &eCheckoutDropOff_tiered})
+var s_CheckoutDropOffShare = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CheckoutDropOffShare, Type: smithy.ShapeTypeDouble, Ext: &e_CheckoutDropOffShare})
+var sCheckoutItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckoutItem, Members: &mCheckoutItem, Type: smithy.ShapeTypeStructure, Ext: &eCheckoutItem})
+var sCheckoutItem_oneTimePriceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oneTimePriceId", ID: &i_OneTimePriceId, Type: smithy.ShapeTypeString, Ext: &eCheckoutItem_oneTimePriceId})
+var sCheckoutItem_quantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quantity", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCheckoutItem_quantity})
+var s_CheckoutItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CheckoutItemList, Members: &m_CheckoutItemList, Type: smithy.ShapeTypeList, Ext: &e_CheckoutItemList})
+var s_CheckoutItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCheckoutItem, Members: &mCheckoutItem, Type: smithy.ShapeTypeStructure, Ext: &e_CheckoutItemList_member})
+var sCheckoutOutcome = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckoutOutcome, Members: &mCheckoutOutcome, Type: smithy.ShapeTypeUnion, Ext: &eCheckoutOutcome})
+var sCheckoutOutcome_paymentRequired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentRequired", ID: &iCheckoutRedirect, Members: &mCheckoutRedirect, Type: smithy.ShapeTypeStructure, Ext: &eCheckoutOutcome_paymentRequired})
+var sCheckoutOutcome_paymentNotRequired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentNotRequired", ID: &iSubscriptionChange, Members: &mSubscriptionChange, Type: smithy.ShapeTypeStructure, Ext: &eCheckoutOutcome_paymentNotRequired})
+var sCheckoutOutcome_planSelectionRequired = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planSelectionRequired", ID: &iPlanSelectionRedirect, Members: &mPlanSelectionRedirect, Type: smithy.ShapeTypeStructure, Ext: &eCheckoutOutcome_planSelectionRequired})
+var sCheckoutRedirect = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCheckoutRedirect, Members: &mCheckoutRedirect, Type: smithy.ShapeTypeStructure, Ext: &eCheckoutRedirect})
+var sCheckoutRedirect_checkoutUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkoutUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eCheckoutRedirect_checkoutUrl})
+var sCheckoutRedirect_expiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCheckoutRedirect_expiresAt})
+var s_CheckoutSessionId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CheckoutSessionId, Type: smithy.ShapeTypeString, Ext: &e_CheckoutSessionId})
+var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
+var sComparable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComparable, Members: &mComparable, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eComparable})
+var sComparable_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ComparableName, Type: smithy.ShapeTypeString, Ext: &eComparable_name})
+var sComparable_url = smithy.NewStaticSchema(smithy.StaticSchema{Member: "url", ID: &i_ComparableUrl, Type: smithy.ShapeTypeString, Ext: &eComparable_url})
+var sComparable_mechanism = smithy.NewStaticSchema(smithy.StaticSchema{Member: "mechanism", ID: &iComparableMechanism, Members: &mComparableMechanism, Type: smithy.ShapeTypeEnum, Ext: &eComparable_mechanism})
+var sComparable_price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "price", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &eComparable_price})
+var sComparable_cap = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cap", ID: &i_NonNegativeQuantity, Type: smithy.ShapeTypeDouble, Ext: &eComparable_cap})
+var sComparable_includedUnits = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includedUnits", ID: &i_NonNegativeQuantity, Type: smithy.ShapeTypeDouble, Ext: &eComparable_includedUnits})
+var sComparable_overageRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overageRate", ID: &i_CostAmount, Traits: &t50, Type: smithy.ShapeTypeDouble, Ext: &eComparable_overageRate})
+var sComparable_quality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quality", ID: &i_AlternativeQuality, Type: smithy.ShapeTypeDouble, Ext: &eComparable_quality})
+var sComparable_features = smithy.NewStaticSchema(smithy.StaticSchema{Member: "features", ID: &i_FeatureScoreMap, Members: &m_FeatureScoreMap, Type: smithy.ShapeTypeMap, Ext: &eComparable_features})
+var s_ComparableList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComparableList, Members: &m_ComparableList, Type: smithy.ShapeTypeList, Ext: &e_ComparableList})
+var s_ComparableList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iComparable, Members: &mComparable, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &e_ComparableList_member})
+var sComparableMechanism = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComparableMechanism, Members: &mComparableMechanism, Type: smithy.ShapeTypeEnum, Ext: &eComparableMechanism})
+var sComparableMechanism_PAID_SUB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAID_SUB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparableMechanism_PAID_SUB})
+var sComparableMechanism_PER_REQUEST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PER_REQUEST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparableMechanism_PER_REQUEST})
+var sComparableMechanism_FREE_CAPPED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FREE_CAPPED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparableMechanism_FREE_CAPPED})
+var sComparableMechanism_FREEMIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FREEMIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparableMechanism_FREEMIUM})
+var sComparableMechanism_ONE_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ONE_TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparableMechanism_ONE_TIME})
+var s_ComparableName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComparableName, Type: smithy.ShapeTypeString, Ext: &e_ComparableName})
+var s_ComparableNameList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComparableNameList, Members: &m_ComparableNameList, Type: smithy.ShapeTypeList, Ext: &e_ComparableNameList})
+var s_ComparableNameList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ComparableName, Type: smithy.ShapeTypeString, Ext: &e_ComparableNameList_member})
+var sComparablesOptIn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iComparablesOptIn, Members: &mComparablesOptIn, Type: smithy.ShapeTypeEnum, Ext: &eComparablesOptIn})
+var sComparablesOptIn_OPTED_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPTED_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparablesOptIn_OPTED_IN})
+var sComparablesOptIn_OPTED_OUT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OPTED_OUT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eComparablesOptIn_OPTED_OUT})
+var s_ComparableUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ComparableUrl, Type: smithy.ShapeTypeString, Ext: &e_ComparableUrl})
+var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
+var sConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eConflictException_message})
+var sConflictException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceId})
+var sConflictException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_resourceType})
+var s_CostAmount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CostAmount, Traits: &t49, Type: smithy.ShapeTypeDouble, Ext: &e_CostAmount})
+var sCostCover = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCostCover, Members: &mCostCover, Type: smithy.ShapeTypeStructure, Ext: &eCostCover})
+var sCostCover_margin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "margin", ID: &i_MarginFraction, Type: smithy.ShapeTypeDouble, Ext: &eCostCover_margin})
+var sCostCover_price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "price", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &eCostCover_price})
+var s_CostCoverList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CostCoverList, Members: &m_CostCoverList, Traits: &t49, Type: smithy.ShapeTypeList, Ext: &e_CostCoverList})
+var s_CostCoverList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCostCover, Members: &mCostCover, Type: smithy.ShapeTypeStructure, Ext: &e_CostCoverList_member})
+var sCostCoverStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCostCoverStatus, Members: &mCostCoverStatus, Type: smithy.ShapeTypeEnum, Ext: &eCostCoverStatus})
+var sCostCoverStatus_MODELED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MODELED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCostCoverStatus_MODELED})
+var sCostCoverStatus_COVERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COVERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCostCoverStatus_COVERED})
+var sCostCoverStatus_ARITHMETIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ARITHMETIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCostCoverStatus_ARITHMETIC})
+var sCostCoverStatus_NOT_CHECKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_CHECKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCostCoverStatus_NOT_CHECKED})
+var sCostGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCostGroup, Members: &mCostGroup, Type: smithy.ShapeTypeStructure, Ext: &eCostGroup})
+var sCostGroup_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_GroupKey, Type: smithy.ShapeTypeString, Ext: &eCostGroup_key})
+var sCostGroup_cost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cost", ID: &i_CostValue, Type: smithy.ShapeTypeString, Ext: &eCostGroup_cost})
+var s_CostGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CostGroupList, Members: &m_CostGroupList, Type: smithy.ShapeTypeList, Ext: &e_CostGroupList})
+var s_CostGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCostGroup, Members: &mCostGroup, Type: smithy.ShapeTypeStructure, Ext: &e_CostGroupList_member})
+var sCostInputs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCostInputs, Members: &mCostInputs, Type: smithy.ShapeTypeStructure, Ext: &eCostInputs})
+var sCostInputs_source = smithy.NewStaticSchema(smithy.StaticSchema{Member: "source", ID: &iCostSource, Members: &mCostSource, Type: smithy.ShapeTypeEnum, Ext: &eCostInputs_source})
+var sCostInputs_unknown = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unknown", ID: &i_UnknownCostList, Members: &m_UnknownCostList, Type: smithy.ShapeTypeList, Ext: &eCostInputs_unknown})
+var sCostInputs_fixedMonthlyCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fixedMonthlyCost", ID: &i_CostAmount, Traits: &t50, Type: smithy.ShapeTypeDouble, Ext: &eCostInputs_fixedMonthlyCost})
+var sCostInputs_margins = smithy.NewStaticSchema(smithy.StaticSchema{Member: "margins", ID: &i_MarginList, Members: &m_MarginList, Traits: &t50, Type: smithy.ShapeTypeList, Ext: &eCostInputs_margins})
+var sCostOutcome = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCostOutcome, Members: &mCostOutcome, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eCostOutcome})
+var sCostOutcome_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iPlanRecommendationCostStatus, Members: &mPlanRecommendationCostStatus, Type: smithy.ShapeTypeEnum, Ext: &eCostOutcome_status})
+var sCostOutcome_coverStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "coverStatus", ID: &iCostCoverStatus, Members: &mCostCoverStatus, Type: smithy.ShapeTypeEnum, Ext: &eCostOutcome_coverStatus})
+var sCostOutcome_coverPrices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "coverPrices", ID: &i_CostCoverList, Members: &m_CostCoverList, Traits: &t50, Type: smithy.ShapeTypeList, Ext: &eCostOutcome_coverPrices})
+var sCostOutcome_breakEven = smithy.NewStaticSchema(smithy.StaticSchema{Member: "breakEven", ID: &iBreakEvenRange, Members: &mBreakEvenRange, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eCostOutcome_breakEven})
+var sCostOutcome_impliedMargin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "impliedMargin", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eCostOutcome_impliedMargin})
+var sCostSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCostSource, Members: &mCostSource, Type: smithy.ShapeTypeEnum, Ext: &eCostSource})
+var sCostSource_ACTUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCostSource_ACTUALS})
+var sCostSource_LIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCostSource_LIVE})
+var sCostSource_ESTIMATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ESTIMATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCostSource_ESTIMATE})
+var sCostSource_NONE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NONE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCostSource_NONE})
+var sCostTrackingConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCostTrackingConfiguration, Members: &mCostTrackingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCostTrackingConfiguration})
+var sCostTrackingConfiguration_roleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "roleArn", ID: &i_CostTrackingRoleArn, Type: smithy.ShapeTypeString, Ext: &eCostTrackingConfiguration_roleArn})
+var s_CostTrackingRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CostTrackingRoleArn, Type: smithy.ShapeTypeString, Ext: &e_CostTrackingRoleArn})
+var sCostType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCostType, Members: &mCostType, Type: smithy.ShapeTypeEnum, Ext: &eCostType})
+var sCostType_ESTIMATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ESTIMATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCostType_ESTIMATE})
+var sCostType_ACTUAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTUAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCostType_ACTUAL})
+var s_CostValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CostValue, Type: smithy.ShapeTypeString, Ext: &e_CostValue})
+var s_Count = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &e_Count})
+var s_CountryCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CountryCode, Type: smithy.ShapeTypeString, Ext: &e_CountryCode})
+var sCurrency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCurrency, Members: &mCurrency, Type: smithy.ShapeTypeEnum, Ext: &eCurrency})
+var sCurrency_USD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCurrency_USD})
+var s_CurrencyCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &e_CurrencyCode})
+var sCustomCharge = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomCharge, Members: &mCustomCharge, Type: smithy.ShapeTypeStructure, Ext: &eCustomCharge})
+var sCustomCharge_chargeId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "chargeId", ID: &i_ChargeId, Type: smithy.ShapeTypeString, Ext: &eCustomCharge_chargeId})
+var sCustomCharge_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_CustomChargeDescription, Type: smithy.ShapeTypeString, Ext: &eCustomCharge_description})
+var sCustomCharge_amount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amount", ID: &i_PriceAmount, Type: smithy.ShapeTypeString, Ext: &eCustomCharge_amount})
+var sCustomCharge_currency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currency", ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &eCustomCharge_currency})
+var sCustomCharge_metricId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricId", ID: &i_MetricId, Type: smithy.ShapeTypeString, Ext: &eCustomCharge_metricId})
+var sCustomCharge_taxCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxCode", ID: &i_ProductTaxCode, Type: smithy.ShapeTypeString, Ext: &eCustomCharge_taxCode})
+var s_CustomChargeDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomChargeDescription, Type: smithy.ShapeTypeString, Ext: &e_CustomChargeDescription})
+var s_CustomChargeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomChargeList, Members: &m_CustomChargeList, Type: smithy.ShapeTypeList, Ext: &e_CustomChargeList})
+var s_CustomChargeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCustomCharge, Members: &mCustomCharge, Type: smithy.ShapeTypeStructure, Ext: &e_CustomChargeList_member})
+var sCustomerSegment = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomerSegment, Members: &mCustomerSegment, Type: smithy.ShapeTypeEnum, Ext: &eCustomerSegment})
+var sCustomerSegment_CONSUMER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CONSUMER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerSegment_CONSUMER})
+var sCustomerSegment_PROSUMER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROSUMER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerSegment_PROSUMER})
+var sCustomerSegment_ENTERPRISE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ENTERPRISE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eCustomerSegment_ENTERPRISE})
+var s_CustomerSegmentShare = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerSegmentShare, Type: smithy.ShapeTypeDouble, Ext: &e_CustomerSegmentShare})
+var sCustomerType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCustomerType, Members: &mCustomerType, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eCustomerType})
+var sCustomerType_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_CustomerTypeName, Type: smithy.ShapeTypeString, Ext: &eCustomerType_name})
+var sCustomerType_share = smithy.NewStaticSchema(smithy.StaticSchema{Member: "share", ID: &i_CustomerSegmentShare, Type: smithy.ShapeTypeDouble, Ext: &eCustomerType_share})
+var sCustomerType_usageMultiplier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageMultiplier", ID: &i_SegmentMultiplier, Type: smithy.ShapeTypeDouble, Ext: &eCustomerType_usageMultiplier})
+var sCustomerType_valuePerUseMultiplier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "valuePerUseMultiplier", ID: &i_SegmentMultiplier, Type: smithy.ShapeTypeDouble, Ext: &eCustomerType_valuePerUseMultiplier})
+var sCustomerType_usageSpread = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageSpread", ID: &iUsageSpread, Members: &mUsageSpread, Type: smithy.ShapeTypeEnum, Ext: &eCustomerType_usageSpread})
+var sCustomerType_featureWeights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "featureWeights", ID: &i_FeatureWeightMap, Members: &m_FeatureWeightMap, Type: smithy.ShapeTypeMap, Ext: &eCustomerType_featureWeights})
+var s_CustomerTypeDescriptionMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerTypeDescriptionMap, Members: &m_CustomerTypeDescriptionMap, Type: smithy.ShapeTypeMap, Ext: &e_CustomerTypeDescriptionMap})
+var s_CustomerTypeDescriptionMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_CustomerTypeName, Type: smithy.ShapeTypeString, Ext: &e_CustomerTypeDescriptionMap_key})
+var s_CustomerTypeDescriptionMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_SensitiveAssumptionText, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &e_CustomerTypeDescriptionMap_value})
+var s_CustomerTypeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerTypeList, Members: &m_CustomerTypeList, Type: smithy.ShapeTypeList, Ext: &e_CustomerTypeList})
+var s_CustomerTypeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iCustomerType, Members: &mCustomerType, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &e_CustomerTypeList_member})
+var s_CustomerTypeName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomerTypeName, Type: smithy.ShapeTypeString, Ext: &e_CustomerTypeName})
+var s_Description = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &e_Description})
+var sDeveloperAddress = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeveloperAddress, Members: &mDeveloperAddress, Type: smithy.ShapeTypeStructure, Ext: &eDeveloperAddress})
+var sDeveloperAddress_street1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "street1", ID: &i_AddressLine, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eDeveloperAddress_street1})
+var sDeveloperAddress_street2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "street2", ID: &i_AddressLine, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eDeveloperAddress_street2})
+var sDeveloperAddress_city = smithy.NewStaticSchema(smithy.StaticSchema{Member: "city", ID: &i_AddressCity, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eDeveloperAddress_city})
+var sDeveloperAddress_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_AddressState, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eDeveloperAddress_state})
+var sDeveloperAddress_postalCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "postalCode", ID: &i_PostalCode, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eDeveloperAddress_postalCode})
+var sDeveloperAddress_country = smithy.NewStaticSchema(smithy.StaticSchema{Member: "country", ID: &i_CountryCode, Type: smithy.ShapeTypeString, Ext: &eDeveloperAddress_country})
+var s_DisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &e_DisplayName})
+var sDroppedComparable = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDroppedComparable, Members: &mDroppedComparable, Type: smithy.ShapeTypeStructure, Ext: &eDroppedComparable})
+var sDroppedComparable_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ComparableName, Type: smithy.ShapeTypeString, Ext: &eDroppedComparable_name})
+var sDroppedComparable_price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "price", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &eDroppedComparable_price})
+var sDroppedComparable_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &i_RecommendationText, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eDroppedComparable_reason})
+var s_DroppedComparableList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DroppedComparableList, Members: &m_DroppedComparableList, Type: smithy.ShapeTypeList, Ext: &e_DroppedComparableList})
+var s_DroppedComparableList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iDroppedComparable, Members: &mDroppedComparable, Type: smithy.ShapeTypeStructure, Ext: &e_DroppedComparableList_member})
+var s_Email = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Email, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &e_Email})
+var s_EndUserPricingUrl = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EndUserPricingUrl, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &e_EndUserPricingUrl})
+var sEntitlementDecision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntitlementDecision, Members: &mEntitlementDecision, Type: smithy.ShapeTypeEnum, Ext: &eEntitlementDecision})
+var sEntitlementDecision_ALLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementDecision_ALLOW})
+var sEntitlementDecision_DENY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DENY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementDecision_DENY})
+var s_EntitlementMetricsList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EntitlementMetricsList, Members: &m_EntitlementMetricsList, Type: smithy.ShapeTypeList, Ext: &e_EntitlementMetricsList})
+var s_EntitlementMetricsList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEntitlementMetricStatus, Members: &mEntitlementMetricStatus, Type: smithy.ShapeTypeStructure, Ext: &e_EntitlementMetricsList_member})
+var sEntitlementMetricStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntitlementMetricStatus, Members: &mEntitlementMetricStatus, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementMetricStatus})
+var sEntitlementMetricStatus_metricId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricId", ID: &i_MetricId, Type: smithy.ShapeTypeString, Ext: &eEntitlementMetricStatus_metricId})
+var sEntitlementMetricStatus_usedQuantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usedQuantity", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eEntitlementMetricStatus_usedQuantity})
+var sEntitlementMetricStatus_includedQuantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includedQuantity", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eEntitlementMetricStatus_includedQuantity})
+var sEntitlementMetricStatus_remainingQuantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "remainingQuantity", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eEntitlementMetricStatus_remainingQuantity})
+var sEntitlementReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntitlementReason, Members: &mEntitlementReason, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReason})
+var sEntitlementReason_category = smithy.NewStaticSchema(smithy.StaticSchema{Member: "category", ID: &iEntitlementReasonCategory, Members: &mEntitlementReasonCategory, Type: smithy.ShapeTypeEnum, Ext: &eEntitlementReason_category})
+var sEntitlementReason_code = smithy.NewStaticSchema(smithy.StaticSchema{Member: "code", ID: &iEntitlementReasonCode, Members: &mEntitlementReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eEntitlementReason_code})
+var sEntitlementReasonCategory = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntitlementReasonCategory, Members: &mEntitlementReasonCategory, Type: smithy.ShapeTypeEnum, Ext: &eEntitlementReasonCategory})
+var sEntitlementReasonCategory_CAPABILITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAPABILITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReasonCategory_CAPABILITY})
+var sEntitlementReasonCategory_USAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReasonCategory_USAGE})
+var sEntitlementReasonCategory_SYSTEM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYSTEM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReasonCategory_SYSTEM})
+var sEntitlementReasonCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEntitlementReasonCode, Members: &mEntitlementReasonCode, Type: smithy.ShapeTypeEnum, Ext: &eEntitlementReasonCode})
+var sEntitlementReasonCode_ALLOWED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ALLOWED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReasonCode_ALLOWED})
+var sEntitlementReasonCode_WITHIN_QUOTA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WITHIN_QUOTA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReasonCode_WITHIN_QUOTA})
+var sEntitlementReasonCode_NO_QUOTA_RESTRICTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_QUOTA_RESTRICTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReasonCode_NO_QUOTA_RESTRICTION})
+var sEntitlementReasonCode_OVERAGE_ACCRUING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OVERAGE_ACCRUING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReasonCode_OVERAGE_ACCRUING})
+var sEntitlementReasonCode_SERVICE_DEGRADED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE_DEGRADED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReasonCode_SERVICE_DEGRADED})
+var sEntitlementReasonCode_PAYMENT_PAST_DUE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAYMENT_PAST_DUE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReasonCode_PAYMENT_PAST_DUE})
+var sEntitlementReasonCode_COVERED_BY_PURCHASED_UNITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COVERED_BY_PURCHASED_UNITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReasonCode_COVERED_BY_PURCHASED_UNITS})
+var sEntitlementReasonCode_NO_SUBSCRIPTION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_SUBSCRIPTION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReasonCode_NO_SUBSCRIPTION})
+var sEntitlementReasonCode_SUBSCRIPTION_INACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBSCRIPTION_INACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReasonCode_SUBSCRIPTION_INACTIVE})
+var sEntitlementReasonCode_CAPABILITY_NOT_INCLUDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CAPABILITY_NOT_INCLUDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReasonCode_CAPABILITY_NOT_INCLUDED})
+var sEntitlementReasonCode_QUOTA_EXCEEDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "QUOTA_EXCEEDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReasonCode_QUOTA_EXCEEDED})
+var sEntitlementReasonCode_SUBSCRIPTION_SUSPENDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUBSCRIPTION_SUSPENDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReasonCode_SUBSCRIPTION_SUSPENDED})
+var sEntitlementReasonCode_OUT_OF_UNITS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OUT_OF_UNITS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eEntitlementReasonCode_OUT_OF_UNITS})
+var s_ErrorMessage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &e_ErrorMessage})
+var sEvaluatedPlanPrice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iEvaluatedPlanPrice, Members: &mEvaluatedPlanPrice, Type: smithy.ShapeTypeStructure, Ext: &eEvaluatedPlanPrice})
+var sEvaluatedPlanPrice_planCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planCode", ID: &i_RecommendedPlanCode, Type: smithy.ShapeTypeString, Ext: &eEvaluatedPlanPrice_planCode})
+var sEvaluatedPlanPrice_price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "price", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &eEvaluatedPlanPrice_price})
+var sEvaluatedPlanPrice_monthlyProfit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monthlyProfit", ID: &i_SignedUsdAmount, Type: smithy.ShapeTypeString, Ext: &eEvaluatedPlanPrice_monthlyProfit})
+var sEvaluatedPlanPrice_paidShare = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paidShare", ID: &i_Fraction, Type: smithy.ShapeTypeDouble, Ext: &eEvaluatedPlanPrice_paidShare})
+var sEvaluatedPlanPrice_verdict = smithy.NewStaticSchema(smithy.StaticSchema{Member: "verdict", ID: &iRecommendationVerdict, Members: &mRecommendationVerdict, Type: smithy.ShapeTypeEnum, Ext: &eEvaluatedPlanPrice_verdict})
+var sEvaluatedPlanPrice_plans = smithy.NewStaticSchema(smithy.StaticSchema{Member: "plans", ID: &i_RecommendedPlanList, Members: &m_RecommendedPlanList, Type: smithy.ShapeTypeList, Ext: &eEvaluatedPlanPrice_plans})
+var sEvaluatedPlanPrice_creditPacks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creditPacks", ID: &i_RecommendedCreditPackList, Members: &m_RecommendedCreditPackList, Type: smithy.ShapeTypeList, Ext: &eEvaluatedPlanPrice_creditPacks})
+var s_EvaluatedPlanPriceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EvaluatedPlanPriceList, Members: &m_EvaluatedPlanPriceList, Type: smithy.ShapeTypeList, Ext: &e_EvaluatedPlanPriceList})
+var s_EvaluatedPlanPriceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iEvaluatedPlanPrice, Members: &mEvaluatedPlanPrice, Type: smithy.ShapeTypeStructure, Ext: &e_EvaluatedPlanPriceList_member})
+var s_EventProperties = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_EventProperties, Members: &m_EventProperties, Type: smithy.ShapeTypeMap, Ext: &e_EventProperties})
+var s_EventProperties_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_PropertyKey, Type: smithy.ShapeTypeString, Ext: &e_EventProperties_key})
+var s_EventProperties_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_PropertyValue, Type: smithy.ShapeTypeString, Ext: &e_EventProperties_value})
+var s_ExpectedUsers = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ExpectedUsers, Traits: &t49, Type: smithy.ShapeTypeLong, Ext: &e_ExpectedUsers})
+var s_FeatureName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FeatureName, Type: smithy.ShapeTypeString, Ext: &e_FeatureName})
+var s_FeatureScore = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FeatureScore, Type: smithy.ShapeTypeDouble, Ext: &e_FeatureScore})
+var s_FeatureScoreMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FeatureScoreMap, Members: &m_FeatureScoreMap, Type: smithy.ShapeTypeMap, Ext: &e_FeatureScoreMap})
+var s_FeatureScoreMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_FeatureName, Type: smithy.ShapeTypeString, Ext: &e_FeatureScoreMap_key})
+var s_FeatureScoreMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_FeatureScore, Type: smithy.ShapeTypeDouble, Ext: &e_FeatureScoreMap_value})
+var sFeatureScores = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFeatureScores, Members: &mFeatureScores, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eFeatureScores})
+var sFeatureScores_appScores = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appScores", ID: &i_FeatureScoreMap, Members: &m_FeatureScoreMap, Type: smithy.ShapeTypeMap, Ext: &eFeatureScores_appScores})
+var sFeatureScores_weights = smithy.NewStaticSchema(smithy.StaticSchema{Member: "weights", ID: &i_FeatureWeightMap, Members: &m_FeatureWeightMap, Type: smithy.ShapeTypeMap, Ext: &eFeatureScores_weights})
+var s_FeatureWeight = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FeatureWeight, Type: smithy.ShapeTypeDouble, Ext: &e_FeatureWeight})
+var s_FeatureWeightMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FeatureWeightMap, Members: &m_FeatureWeightMap, Type: smithy.ShapeTypeMap, Ext: &e_FeatureWeightMap})
+var s_FeatureWeightMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_FeatureName, Type: smithy.ShapeTypeString, Ext: &e_FeatureWeightMap_key})
+var s_FeatureWeightMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_FeatureWeight, Type: smithy.ShapeTypeDouble, Ext: &e_FeatureWeightMap_value})
+var sFilterOperator = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFilterOperator, Members: &mFilterOperator, Type: smithy.ShapeTypeEnum, Ext: &eFilterOperator})
+var sFilterOperator_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterOperator_EQUALS})
+var sFilterOperator_NOT_EQUALS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_EQUALS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterOperator_NOT_EQUALS})
+var sFilterOperator_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterOperator_IN})
+var sFilterOperator_NOT_IN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_IN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFilterOperator_NOT_IN})
+var s_FilterValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValue, Type: smithy.ShapeTypeString, Ext: &e_FilterValue})
+var s_FilterValueList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValueList, Members: &m_FilterValueList, Type: smithy.ShapeTypeList, Ext: &e_FilterValueList})
+var s_FilterValueList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FilterValue, Type: smithy.ShapeTypeString, Ext: &e_FilterValueList_member})
+var s_FilterValues = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &e_FilterValues})
+var s_FilterValues_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_FilterValue, Type: smithy.ShapeTypeString, Ext: &e_FilterValues_member})
+var s_Fraction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Fraction, Type: smithy.ShapeTypeDouble, Ext: &e_Fraction})
+var sFreeTierOutcome = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFreeTierOutcome, Members: &mFreeTierOutcome, Type: smithy.ShapeTypeStructure, Ext: &eFreeTierOutcome})
+var sFreeTierOutcome_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iFreeTierStatus, Members: &mFreeTierStatus, Type: smithy.ShapeTypeEnum, Ext: &eFreeTierOutcome_status})
+var sFreeTierOutcome_statusSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "statusSource", ID: &iFreeTierStatusSource, Members: &mFreeTierStatusSource, Type: smithy.ShapeTypeEnum, Ext: &eFreeTierOutcome_statusSource})
+var sFreeTierOutcome_trialDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "trialDays", ID: &i_TrialDays, Type: smithy.ShapeTypeInteger, Ext: &eFreeTierOutcome_trialDays})
+var sFreeTierOutcome_freeUsers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "freeUsers", ID: &i_ModeledCount, Type: smithy.ShapeTypeDouble, Ext: &eFreeTierOutcome_freeUsers})
+var sFreeTierOutcome_conversion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "conversion", ID: &i_Fraction, Type: smithy.ShapeTypeDouble, Ext: &eFreeTierOutcome_conversion})
+var sFreeTierOutcome_monthlyCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monthlyCost", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &eFreeTierOutcome_monthlyCost})
+var sFreeTierStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFreeTierStatus, Members: &mFreeTierStatus, Type: smithy.ShapeTypeEnum, Ext: &eFreeTierStatus})
+var sFreeTierStatus_INCLUDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCLUDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFreeTierStatus_INCLUDED})
+var sFreeTierStatus_TRIAL_SUGGESTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TRIAL_SUGGESTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFreeTierStatus_TRIAL_SUGGESTED})
+var sFreeTierStatus_NOT_INCLUDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_INCLUDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFreeTierStatus_NOT_INCLUDED})
+var sFreeTierStatusSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iFreeTierStatusSource, Members: &mFreeTierStatusSource, Type: smithy.ShapeTypeEnum, Ext: &eFreeTierStatusSource})
+var sFreeTierStatusSource_REQUESTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "REQUESTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFreeTierStatusSource_REQUESTED})
+var sFreeTierStatusSource_SEGMENT_DEFAULT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SEGMENT_DEFAULT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eFreeTierStatusSource_SEGMENT_DEFAULT})
+var s_GetMetricUsageMaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GetMetricUsageMaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_GetMetricUsageMaxResults})
+var s_GroupByFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupByFieldList, Members: &m_GroupByFieldList, Type: smithy.ShapeTypeList, Ext: &e_GroupByFieldList})
+var s_GroupByFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_IdentifierField, Type: smithy.ShapeTypeString, Ext: &e_GroupByFieldList_member})
+var s_GroupKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_GroupKey, Type: smithy.ShapeTypeString, Ext: &e_GroupKey})
+var s_HourlyRate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HourlyRate, Traits: &t49, Type: smithy.ShapeTypeDouble, Ext: &e_HourlyRate})
+var sIdempotencyConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iIdempotencyConflictException, Members: &mIdempotencyConflictException, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &eIdempotencyConflictException})
+var sIdempotencyConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eIdempotencyConflictException_message})
+var s_IdentifierField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_IdentifierField, Type: smithy.ShapeTypeString, Ext: &e_IdentifierField})
+var sInfraCostSummaryDimension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInfraCostSummaryDimension, Members: &mInfraCostSummaryDimension, Type: smithy.ShapeTypeEnum, Ext: &eInfraCostSummaryDimension})
+var sInfraCostSummaryDimension_SERVICE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVICE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInfraCostSummaryDimension_SERVICE})
+var sInfraCostSummaryDimension_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInfraCostSummaryDimension_USER})
+var sInfraCostSummaryDimension_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eInfraCostSummaryDimension_TIME})
+var s_InfraCostSummaryFilterBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InfraCostSummaryFilterBy, Members: &m_InfraCostSummaryFilterBy, Type: smithy.ShapeTypeMap, Ext: &e_InfraCostSummaryFilterBy})
+var s_InfraCostSummaryFilterBy_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iInfraCostSummaryDimension, Members: &mInfraCostSummaryDimension, Type: smithy.ShapeTypeEnum, Ext: &e_InfraCostSummaryFilterBy_key})
+var s_InfraCostSummaryFilterBy_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &e_InfraCostSummaryFilterBy_value})
+var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t52, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
+var sInternalServerException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_message})
+var sInternalServerException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t53, Type: smithy.ShapeTypeInteger, Ext: &eInternalServerException_retryAfterSeconds})
+var sInvalidConfigurationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvalidConfigurationException, Members: &mInvalidConfigurationException, Traits: &t54, Type: smithy.ShapeTypeStructure, Ext: &eInvalidConfigurationException})
+var sInvalidConfigurationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eInvalidConfigurationException_message})
+var s_InvoiceLogo = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InvoiceLogo, Traits: &t49, Type: smithy.ShapeTypeBlob, Ext: &e_InvoiceLogo})
+var s_LegalName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_LegalName, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &e_LegalName})
+var s_MarginFraction = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarginFraction, Type: smithy.ShapeTypeDouble, Ext: &e_MarginFraction})
+var s_MarginList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MarginList, Members: &m_MarginList, Traits: &t49, Type: smithy.ShapeTypeList, Ext: &e_MarginList})
+var s_MarginList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_MarginFraction, Type: smithy.ShapeTypeDouble, Ext: &e_MarginList_member})
+var sMarketInputs = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMarketInputs, Members: &mMarketInputs, Type: smithy.ShapeTypeStructure, Ext: &eMarketInputs})
+var sMarketInputs_expectedUsers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expectedUsers", ID: &i_ExpectedUsers, Traits: &t50, Type: smithy.ShapeTypeLong, Ext: &eMarketInputs_expectedUsers})
+var sMarketInputs_measuredConversion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "measuredConversion", ID: &iMeasuredConversion, Members: &mMeasuredConversion, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eMarketInputs_measuredConversion})
+var sMarketInputs_customerTypes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerTypes", ID: &i_CustomerTypeList, Members: &m_CustomerTypeList, Type: smithy.ShapeTypeList, Ext: &eMarketInputs_customerTypes})
+var sMarketInputs_checkoutDropOff = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkoutDropOff", ID: &iCheckoutDropOff, Members: &mCheckoutDropOff, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eMarketInputs_checkoutDropOff})
+var s_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MaxResults, Type: smithy.ShapeTypeInteger, Ext: &e_MaxResults})
+var sMaxTierOutcome = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMaxTierOutcome, Members: &mMaxTierOutcome, Type: smithy.ShapeTypeStructure, Ext: &eMaxTierOutcome})
+var sMaxTierOutcome_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iMaxTierStatus, Members: &mMaxTierStatus, Type: smithy.ShapeTypeEnum, Ext: &eMaxTierOutcome_status})
+var sMaxTierOutcome_price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "price", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &eMaxTierOutcome_price})
+var sMaxTierStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMaxTierStatus, Members: &mMaxTierStatus, Type: smithy.ShapeTypeEnum, Ext: &eMaxTierStatus})
+var sMaxTierStatus_INCLUDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCLUDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMaxTierStatus_INCLUDED})
+var sMaxTierStatus_INCLUDED_AS_REQUESTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCLUDED_AS_REQUESTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMaxTierStatus_INCLUDED_AS_REQUESTED})
+var sMaxTierStatus_NOT_INCLUDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_INCLUDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMaxTierStatus_NOT_INCLUDED})
+var sMeasuredConversion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMeasuredConversion, Members: &mMeasuredConversion, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eMeasuredConversion})
+var sMeasuredConversion_payingUsers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "payingUsers", ID: &i_PayingUserCount, Type: smithy.ShapeTypeLong, Ext: &eMeasuredConversion_payingUsers})
+var sMeasuredConversion_users = smithy.NewStaticSchema(smithy.StaticSchema{Member: "users", ID: &i_UserCount, Type: smithy.ShapeTypeLong, Ext: &eMeasuredConversion_users})
+var sMetric = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetric, Members: &mMetric, Type: smithy.ShapeTypeStructure, Ext: &eMetric})
+var sMetric_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eMetric_appId})
+var sMetric_metricId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricId", ID: &i_MetricId, Type: smithy.ShapeTypeString, Ext: &eMetric_metricId})
+var sMetric_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_MetricDisplayName, Type: smithy.ShapeTypeString, Ext: &eMetric_name})
+var sMetric_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_MetricDescription, Type: smithy.ShapeTypeString, Ext: &eMetric_description})
+var sMetric_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_SourceEventType, Type: smithy.ShapeTypeString, Ext: &eMetric_eventType})
+var sMetric_unitName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unitName", ID: &i_UnitName, Type: smithy.ShapeTypeString, Ext: &eMetric_unitName})
+var sMetric_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iMetricDefinition, Members: &mMetricDefinition, Type: smithy.ShapeTypeStructure, Ext: &eMetric_definition})
+var sMetric_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eMetric_arn})
+var sMetric_stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stage", ID: &iPlanStage, Members: &mPlanStage, Type: smithy.ShapeTypeEnum, Ext: &eMetric_stage})
+var sMetricDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricDefinition, Members: &mMetricDefinition, Type: smithy.ShapeTypeStructure, Ext: &eMetricDefinition})
+var sMetricDefinition_filters = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filters", ID: &i_MetricFilterList, Members: &m_MetricFilterList, Type: smithy.ShapeTypeList, Ext: &eMetricDefinition_filters})
+var sMetricDefinition_function = smithy.NewStaticSchema(smithy.StaticSchema{Member: "function", ID: &iAggregationFunction, Members: &mAggregationFunction, Type: smithy.ShapeTypeEnum, Ext: &eMetricDefinition_function})
+var sMetricDefinition_functionField = smithy.NewStaticSchema(smithy.StaticSchema{Member: "functionField", ID: &i_IdentifierField, Type: smithy.ShapeTypeString, Ext: &eMetricDefinition_functionField})
+var sMetricDefinition_groupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupBy", ID: &i_GroupByFieldList, Members: &m_GroupByFieldList, Type: smithy.ShapeTypeList, Ext: &eMetricDefinition_groupBy})
+var sMetricDefinition_period = smithy.NewStaticSchema(smithy.StaticSchema{Member: "period", ID: &iPeriodType, Members: &mPeriodType, Type: smithy.ShapeTypeEnum, Ext: &eMetricDefinition_period})
+var s_MetricDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDescription, Type: smithy.ShapeTypeString, Ext: &e_MetricDescription})
+var s_MetricDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricDisplayName, Type: smithy.ShapeTypeString, Ext: &e_MetricDisplayName})
+var sMetricFilter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricFilter, Members: &mMetricFilter, Type: smithy.ShapeTypeStructure, Ext: &eMetricFilter})
+var sMetricFilter_field = smithy.NewStaticSchema(smithy.StaticSchema{Member: "field", ID: &i_IdentifierField, Type: smithy.ShapeTypeString, Ext: &eMetricFilter_field})
+var sMetricFilter_operator = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operator", ID: &iFilterOperator, Members: &mFilterOperator, Type: smithy.ShapeTypeEnum, Ext: &eMetricFilter_operator})
+var sMetricFilter_values = smithy.NewStaticSchema(smithy.StaticSchema{Member: "values", ID: &i_FilterValueList, Members: &m_FilterValueList, Type: smithy.ShapeTypeList, Ext: &eMetricFilter_values})
+var s_MetricFilterList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricFilterList, Members: &m_MetricFilterList, Type: smithy.ShapeTypeList, Ext: &e_MetricFilterList})
+var s_MetricFilterList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricFilter, Members: &mMetricFilter, Type: smithy.ShapeTypeStructure, Ext: &e_MetricFilterList_member})
+var s_MetricId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricId, Type: smithy.ShapeTypeString, Ext: &e_MetricId})
+var s_MetricList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricList, Members: &m_MetricList, Type: smithy.ShapeTypeList, Ext: &e_MetricList})
+var s_MetricList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetric, Members: &mMetric, Type: smithy.ShapeTypeStructure, Ext: &e_MetricList_member})
+var s_MetricName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &e_MetricName})
+var sMetricUsage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMetricUsage, Members: &mMetricUsage, Type: smithy.ShapeTypeStructure, Ext: &eMetricUsage})
+var sMetricUsage_metricId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricId", ID: &i_MetricId, Type: smithy.ShapeTypeString, Ext: &eMetricUsage_metricId})
+var sMetricUsage_quantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quantity", ID: &i_Quantity, Type: smithy.ShapeTypeString, Ext: &eMetricUsage_quantity})
+var s_MetricUsageList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MetricUsageList, Members: &m_MetricUsageList, Type: smithy.ShapeTypeList, Ext: &e_MetricUsageList})
+var s_MetricUsageList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iMetricUsage, Members: &mMetricUsage, Type: smithy.ShapeTypeStructure, Ext: &e_MetricUsageList_member})
+var sModelComparison = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelComparison, Members: &mModelComparison, Type: smithy.ShapeTypeStructure, Ext: &eModelComparison})
+var sModelComparison_pricingModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pricingModel", ID: &iPricingModel, Members: &mPricingModel, Type: smithy.ShapeTypeEnum, Ext: &eModelComparison_pricingModel})
+var sModelComparison_monthlyProfit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monthlyProfit", ID: &i_SignedUsdAmount, Type: smithy.ShapeTypeString, Ext: &eModelComparison_monthlyProfit})
+var sModelComparison_monthlyRevenue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monthlyRevenue", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &eModelComparison_monthlyRevenue})
+var sModelComparison_margin = smithy.NewStaticSchema(smithy.StaticSchema{Member: "margin", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eModelComparison_margin})
+var sModelComparison_paidShare = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paidShare", ID: &i_Fraction, Type: smithy.ShapeTypeDouble, Ext: &eModelComparison_paidShare})
+var s_ModelComparisonList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModelComparisonList, Members: &m_ModelComparisonList, Type: smithy.ShapeTypeList, Ext: &e_ModelComparisonList})
+var s_ModelComparisonList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iModelComparison, Members: &mModelComparison, Type: smithy.ShapeTypeStructure, Ext: &e_ModelComparisonList_member})
+var s_ModeledCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ModeledCount, Type: smithy.ShapeTypeDouble, Ext: &e_ModeledCount})
+var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
+var s_NonNegativeQuantity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NonNegativeQuantity, Type: smithy.ShapeTypeDouble, Ext: &e_NonNegativeQuantity})
+var sOneTimePrice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOneTimePrice, Members: &mOneTimePrice, Type: smithy.ShapeTypeStructure, Ext: &eOneTimePrice})
+var sOneTimePrice_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eOneTimePrice_arn})
+var sOneTimePrice_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eOneTimePrice_appId})
+var sOneTimePrice_oneTimePriceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oneTimePriceId", ID: &i_OneTimePriceId, Type: smithy.ShapeTypeString, Ext: &eOneTimePrice_oneTimePriceId})
+var sOneTimePrice_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iOneTimePriceDefinition, Members: &mOneTimePriceDefinition, Type: smithy.ShapeTypeStructure, Ext: &eOneTimePrice_definition})
+var sOneTimePrice_stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stage", ID: &iPlanStage, Members: &mPlanStage, Type: smithy.ShapeTypeEnum, Ext: &eOneTimePrice_stage})
+var sOneTimePriceDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOneTimePriceDefinition, Members: &mOneTimePriceDefinition, Type: smithy.ShapeTypeStructure, Ext: &eOneTimePriceDefinition})
+var sOneTimePriceDefinition_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &eOneTimePriceDefinition_name})
+var sOneTimePriceDefinition_price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "price", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &eOneTimePriceDefinition_price})
+var sOneTimePriceDefinition_metricId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricId", ID: &i_MetricId, Type: smithy.ShapeTypeString, Ext: &eOneTimePriceDefinition_metricId})
+var sOneTimePriceDefinition_capacity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "capacity", ID: &i_QuotaAmount, Type: smithy.ShapeTypeLong, Ext: &eOneTimePriceDefinition_capacity})
+var s_OneTimePriceId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OneTimePriceId, Type: smithy.ShapeTypeString, Ext: &e_OneTimePriceId})
+var s_OneTimePriceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OneTimePriceList, Members: &m_OneTimePriceList, Type: smithy.ShapeTypeList, Ext: &e_OneTimePriceList})
+var s_OneTimePriceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOneTimePrice, Members: &mOneTimePrice, Type: smithy.ShapeTypeStructure, Ext: &e_OneTimePriceList_member})
+var s_OperationName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OperationName, Type: smithy.ShapeTypeString, Ext: &e_OperationName})
+var sOutsideOption = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOutsideOption, Members: &mOutsideOption, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eOutsideOption})
+var sOutsideOption_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_ComparableName, Type: smithy.ShapeTypeString, Ext: &eOutsideOption_name})
+var sOutsideOption_monthlyCost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "monthlyCost", ID: &i_CostAmount, Traits: &t50, Type: smithy.ShapeTypeDouble, Ext: &eOutsideOption_monthlyCost})
+var sOutsideOption_quality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quality", ID: &i_AlternativeQuality, Type: smithy.ShapeTypeDouble, Ext: &eOutsideOption_quality})
+var sOutsideOption_features = smithy.NewStaticSchema(smithy.StaticSchema{Member: "features", ID: &i_FeatureScoreMap, Members: &m_FeatureScoreMap, Type: smithy.ShapeTypeMap, Ext: &eOutsideOption_features})
+var s_OutsideOptionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_OutsideOptionList, Members: &m_OutsideOptionList, Type: smithy.ShapeTypeList, Ext: &e_OutsideOptionList})
+var s_OutsideOptionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iOutsideOption, Members: &mOutsideOption, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &e_OutsideOptionList_member})
+var sOveragePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iOveragePolicy, Members: &mOveragePolicy, Type: smithy.ShapeTypeEnum, Ext: &eOveragePolicy})
+var sOveragePolicy_NO_OVERAGE_THROTTLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NO_OVERAGE_THROTTLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOveragePolicy_NO_OVERAGE_THROTTLE})
+var sOveragePolicy_APPLY_FIXED_OVERAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPLY_FIXED_OVERAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOveragePolicy_APPLY_FIXED_OVERAGE})
+var sOveragePolicy_APPLY_TIERED_OVERAGE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APPLY_TIERED_OVERAGE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eOveragePolicy_APPLY_TIERED_OVERAGE})
+var s_PayingUserCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PayingUserCount, Type: smithy.ShapeTypeLong, Ext: &e_PayingUserCount})
+var sPaymentFailurePolicy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPaymentFailurePolicy, Members: &mPaymentFailurePolicy, Type: smithy.ShapeTypeStructure, Ext: &ePaymentFailurePolicy})
+var sPaymentFailurePolicy_retryAttempts = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAttempts", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &ePaymentFailurePolicy_retryAttempts})
+var sPaymentFailurePolicy_retryWindowDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryWindowDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &ePaymentFailurePolicy_retryWindowDays})
+var sPaymentFailurePolicy_downgradeToPlanId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "downgradeToPlanId", ID: &i_PlanId, Type: smithy.ShapeTypeString, Ext: &ePaymentFailurePolicy_downgradeToPlanId})
+var s_PaymentRegistrationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PaymentRegistrationId, Type: smithy.ShapeTypeString, Ext: &e_PaymentRegistrationId})
+var sPaymentRegistrationStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPaymentRegistrationStatus, Members: &mPaymentRegistrationStatus, Type: smithy.ShapeTypeEnum, Ext: &ePaymentRegistrationStatus})
+var sPaymentRegistrationStatus_ACTIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACTIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentRegistrationStatus_ACTIVE})
+var sPaymentRegistrationStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentRegistrationStatus_PENDING})
+var sPaymentRegistrationStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePaymentRegistrationStatus_FAILED})
+var sPendingChange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPendingChange, Members: &mPendingChange, Type: smithy.ShapeTypeStructure, Ext: &ePendingChange})
+var sPendingChange_planId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planId", ID: &i_PlanId, Type: smithy.ShapeTypeString, Ext: &ePendingChange_planId})
+var sPendingChange_planName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planName", ID: &i_PlanName, Type: smithy.ShapeTypeString, Ext: &ePendingChange_planName})
+var sPendingChange_effectiveAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePendingChange_effectiveAt})
+var sPeriodType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPeriodType, Members: &mPeriodType, Type: smithy.ShapeTypeEnum, Ext: &ePeriodType})
+var sPeriodType_MONTHLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePeriodType_MONTHLY})
+var sPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlan, Members: &mPlan, Type: smithy.ShapeTypeStructure, Ext: &ePlan})
+var sPlan_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &ePlan_appId})
+var sPlan_planId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planId", ID: &i_PlanId, Type: smithy.ShapeTypeString, Ext: &ePlan_planId})
+var sPlan_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iPlanDefinition, Members: &mPlanDefinition, Type: smithy.ShapeTypeStructure, Ext: &ePlan_definition})
+var sPlan_stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stage", ID: &iPlanStage, Members: &mPlanStage, Type: smithy.ShapeTypeEnum, Ext: &ePlan_stage})
+var sPlan_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePlan_createdAt})
+var sPlan_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePlan_updatedAt})
+var sPlan_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &ePlan_arn})
+var sPlanDefinition = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlanDefinition, Members: &mPlanDefinition, Type: smithy.ShapeTypeStructure, Ext: &ePlanDefinition})
+var sPlanDefinition_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_DisplayName, Type: smithy.ShapeTypeString, Ext: &ePlanDefinition_name})
+var sPlanDefinition_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_Description, Type: smithy.ShapeTypeString, Ext: &ePlanDefinition_description})
+var sPlanDefinition_billingCycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billingCycle", ID: &iBillingCycle, Members: &mBillingCycle, Type: smithy.ShapeTypeEnum, Ext: &ePlanDefinition_billingCycle})
+var sPlanDefinition_subscriptionPrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionPrice", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &ePlanDefinition_subscriptionPrice})
+var sPlanDefinition_includedQuotas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includedQuotas", ID: &i_AppQuotaMap, Members: &m_AppQuotaMap, Type: smithy.ShapeTypeMap, Ext: &ePlanDefinition_includedQuotas})
+var sPlanDefinition_taxCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxCode", ID: &i_ProductTaxCode, Type: smithy.ShapeTypeString, Ext: &ePlanDefinition_taxCode})
+var sPlanDefinition_paymentFailurePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentFailurePolicy", ID: &iPaymentFailurePolicy, Members: &mPaymentFailurePolicy, Type: smithy.ShapeTypeStructure, Ext: &ePlanDefinition_paymentFailurePolicy})
+var s_PlanId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlanId, Type: smithy.ShapeTypeString, Ext: &e_PlanId})
+var sPlanInclusion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlanInclusion, Members: &mPlanInclusion, Type: smithy.ShapeTypeEnum, Ext: &ePlanInclusion})
+var sPlanInclusion_INCLUDE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCLUDE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlanInclusion_INCLUDE})
+var sPlanInclusion_EXCLUDE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXCLUDE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlanInclusion_EXCLUDE})
+var s_PlanList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlanList, Members: &m_PlanList, Type: smithy.ShapeTypeList, Ext: &e_PlanList})
+var s_PlanList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPlan, Members: &mPlan, Type: smithy.ShapeTypeStructure, Ext: &e_PlanList_member})
+var s_PlanName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlanName, Type: smithy.ShapeTypeString, Ext: &e_PlanName})
+var sPlanOptions = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlanOptions, Members: &mPlanOptions, Type: smithy.ShapeTypeStructure, Ext: &ePlanOptions})
+var sPlanOptions_pricingModelPreference = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pricingModelPreference", ID: &iPricingModel, Members: &mPricingModel, Type: smithy.ShapeTypeEnum, Ext: &ePlanOptions_pricingModelPreference})
+var sPlanOptions_freeTierInclusion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "freeTierInclusion", ID: &iPlanInclusion, Members: &mPlanInclusion, Type: smithy.ShapeTypeEnum, Ext: &ePlanOptions_freeTierInclusion})
+var sPlanOptions_maxTierInclusion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxTierInclusion", ID: &iPlanInclusion, Members: &mPlanInclusion, Type: smithy.ShapeTypeEnum, Ext: &ePlanOptions_maxTierInclusion})
+var sPlanOptions_annualPlanInclusion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "annualPlanInclusion", ID: &iPlanInclusion, Members: &mPlanInclusion, Type: smithy.ShapeTypeEnum, Ext: &ePlanOptions_annualPlanInclusion})
+var sPlanOptions_creditPackInclusion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creditPackInclusion", ID: &iPlanInclusion, Members: &mPlanInclusion, Type: smithy.ShapeTypeEnum, Ext: &ePlanOptions_creditPackInclusion})
+var sPlanOptions_planPrices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planPrices", ID: &i_PlanPriceList, Members: &m_PlanPriceList, Type: smithy.ShapeTypeList, Ext: &ePlanOptions_planPrices})
+var sPlanOptions_publishedPrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "publishedPrice", ID: &iPublishedPrice, Members: &mPublishedPrice, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &ePlanOptions_publishedPrice})
+var sPlanOptionsOutcome = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlanOptionsOutcome, Members: &mPlanOptionsOutcome, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &ePlanOptionsOutcome})
+var sPlanOptionsOutcome_preferenceOutcome = smithy.NewStaticSchema(smithy.StaticSchema{Member: "preferenceOutcome", ID: &iPricingPreferenceOutcome, Members: &mPricingPreferenceOutcome, Type: smithy.ShapeTypeEnum, Ext: &ePlanOptionsOutcome_preferenceOutcome})
+var sPlanOptionsOutcome_freeTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "freeTier", ID: &iFreeTierOutcome, Members: &mFreeTierOutcome, Type: smithy.ShapeTypeStructure, Ext: &ePlanOptionsOutcome_freeTier})
+var sPlanOptionsOutcome_maxTier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxTier", ID: &iMaxTierOutcome, Members: &mMaxTierOutcome, Type: smithy.ShapeTypeStructure, Ext: &ePlanOptionsOutcome_maxTier})
+var sPlanOptionsOutcome_evaluatedPlanPrices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "evaluatedPlanPrices", ID: &i_EvaluatedPlanPriceList, Members: &m_EvaluatedPlanPriceList, Type: smithy.ShapeTypeList, Ext: &ePlanOptionsOutcome_evaluatedPlanPrices})
+var sPlanPrice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlanPrice, Members: &mPlanPrice, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &ePlanPrice})
+var sPlanPrice_planCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planCode", ID: &i_RecommendedPlanCode, Type: smithy.ShapeTypeString, Ext: &ePlanPrice_planCode})
+var sPlanPrice_actionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionName", ID: &i_ActionName, Type: smithy.ShapeTypeString, Ext: &ePlanPrice_actionName})
+var sPlanPrice_price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "price", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &ePlanPrice_price})
+var s_PlanPriceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlanPriceList, Members: &m_PlanPriceList, Type: smithy.ShapeTypeList, Ext: &e_PlanPriceList})
+var s_PlanPriceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPlanPrice, Members: &mPlanPrice, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &e_PlanPriceList_member})
+var s_PlanRecommendationAppName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PlanRecommendationAppName, Type: smithy.ShapeTypeString, Ext: &e_PlanRecommendationAppName})
+var sPlanRecommendationAppType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlanRecommendationAppType, Members: &mPlanRecommendationAppType, Type: smithy.ShapeTypeEnum, Ext: &ePlanRecommendationAppType})
+var sPlanRecommendationAppType_INFRASTRUCTURE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INFRASTRUCTURE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlanRecommendationAppType_INFRASTRUCTURE})
+var sPlanRecommendationAppType_DAILY_WORKFLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAILY_WORKFLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlanRecommendationAppType_DAILY_WORKFLOW})
+var sPlanRecommendationAppType_PERIODIC_WORKFLOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PERIODIC_WORKFLOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlanRecommendationAppType_PERIODIC_WORKFLOW})
+var sPlanRecommendationAppType_POINT_UTILITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "POINT_UTILITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlanRecommendationAppType_POINT_UTILITY})
+var sPlanRecommendationAppType_CREATIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CREATIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlanRecommendationAppType_CREATIVE})
+var sPlanRecommendationAppType_API_WRAPPER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "API_WRAPPER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlanRecommendationAppType_API_WRAPPER})
+var sPlanRecommendationCostStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlanRecommendationCostStatus, Members: &mPlanRecommendationCostStatus, Type: smithy.ShapeTypeEnum, Ext: &ePlanRecommendationCostStatus})
+var sPlanRecommendationCostStatus_COMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlanRecommendationCostStatus_COMPLETE})
+var sPlanRecommendationCostStatus_INCOMPLETE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "INCOMPLETE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlanRecommendationCostStatus_INCOMPLETE})
+var sPlanRecommendationCostStatus_NOT_CHECKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_CHECKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlanRecommendationCostStatus_NOT_CHECKED})
+var sPlanSelectionRedirect = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlanSelectionRedirect, Members: &mPlanSelectionRedirect, Type: smithy.ShapeTypeStructure, Ext: &ePlanSelectionRedirect})
+var sPlanSelectionRedirect_pricingUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pricingUrl", ID: &i_EndUserPricingUrl, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &ePlanSelectionRedirect_pricingUrl})
+var sPlanSelectionRedirect_sessionToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionToken", ID: &i_SessionToken, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &ePlanSelectionRedirect_sessionToken})
+var sPlanSelectionRedirect_expiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePlanSelectionRedirect_expiresAt})
+var sPlanStage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPlanStage, Members: &mPlanStage, Type: smithy.ShapeTypeEnum, Ext: &ePlanStage})
+var sPlanStage_DRAFT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DRAFT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlanStage_DRAFT})
+var sPlanStage_PUBLISHED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PUBLISHED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePlanStage_PUBLISHED})
+var s_PositiveQuantity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PositiveQuantity, Type: smithy.ShapeTypeDouble, Ext: &e_PositiveQuantity})
+var s_PostalCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PostalCode, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &e_PostalCode})
+var sPrice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &ePrice})
+var sPrice_currencyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currencyCode", ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &ePrice_currencyCode})
+var sPrice_amount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amount", ID: &i_PriceAmount, Type: smithy.ShapeTypeString, Ext: &ePrice_amount})
+var s_PriceAmount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PriceAmount, Type: smithy.ShapeTypeString, Ext: &e_PriceAmount})
+var sPriceRange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPriceRange, Members: &mPriceRange, Type: smithy.ShapeTypeStructure, Ext: &ePriceRange})
+var sPriceRange_low = smithy.NewStaticSchema(smithy.StaticSchema{Member: "low", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &ePriceRange_low})
+var sPriceRange_high = smithy.NewStaticSchema(smithy.StaticSchema{Member: "high", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &ePriceRange_high})
+var sPricingAnalysis = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPricingAnalysis, Members: &mPricingAnalysis, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &ePricingAnalysis})
+var sPricingAnalysis_modelComparison = smithy.NewStaticSchema(smithy.StaticSchema{Member: "modelComparison", ID: &i_ModelComparisonList, Members: &m_ModelComparisonList, Type: smithy.ShapeTypeList, Ext: &ePricingAnalysis_modelComparison})
+var sPricingAnalysis_pricingModelCaveats = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pricingModelCaveats", ID: &i_PricingModelCaveatList, Members: &m_PricingModelCaveatList, Type: smithy.ShapeTypeList, Ext: &ePricingAnalysis_pricingModelCaveats})
+var sPricingAnalysis_frictionAlternative = smithy.NewStaticSchema(smithy.StaticSchema{Member: "frictionAlternative", ID: &iPricingModel, Members: &mPricingModel, Type: smithy.ShapeTypeEnum, Ext: &ePricingAnalysis_frictionAlternative})
+var sPricingModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPricingModel, Members: &mPricingModel, Type: smithy.ShapeTypeEnum, Ext: &ePricingModel})
+var sPricingModel_FLAT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FLAT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingModel_FLAT})
+var sPricingModel_TIERED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIERED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingModel_TIERED})
+var sPricingModel_PER_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PER_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingModel_PER_USE})
+var sPricingModel_PER_USE_SPLIT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PER_USE_SPLIT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingModel_PER_USE_SPLIT})
+var sPricingModelCaveat = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPricingModelCaveat, Members: &mPricingModelCaveat, Type: smithy.ShapeTypeEnum, Ext: &ePricingModelCaveat})
+var sPricingModelCaveat_CLOSE_CALL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CLOSE_CALL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingModelCaveat_CLOSE_CALL})
+var sPricingModelCaveat_CHECKOUT_DROP_OFF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CHECKOUT_DROP_OFF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingModelCaveat_CHECKOUT_DROP_OFF})
+var s_PricingModelCaveatList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PricingModelCaveatList, Members: &m_PricingModelCaveatList, Type: smithy.ShapeTypeList, Ext: &e_PricingModelCaveatList})
+var s_PricingModelCaveatList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iPricingModelCaveat, Members: &mPricingModelCaveat, Type: smithy.ShapeTypeEnum, Ext: &e_PricingModelCaveatList_member})
+var sPricingPreferenceOutcome = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPricingPreferenceOutcome, Members: &mPricingPreferenceOutcome, Type: smithy.ShapeTypeEnum, Ext: &ePricingPreferenceOutcome})
+var sPricingPreferenceOutcome_HONORED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HONORED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingPreferenceOutcome_HONORED})
+var sPricingPreferenceOutcome_NOT_HONORED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_HONORED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingPreferenceOutcome_NOT_HONORED})
+var sPricingPreferenceOutcome_NOT_REQUESTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_REQUESTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &ePricingPreferenceOutcome_NOT_REQUESTED})
+var s_ProductTaxCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ProductTaxCode, Type: smithy.ShapeTypeString, Ext: &e_ProductTaxCode})
+var s_PropertyKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PropertyKey, Type: smithy.ShapeTypeString, Ext: &e_PropertyKey})
+var s_PropertyValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_PropertyValue, Type: smithy.ShapeTypeString, Ext: &e_PropertyValue})
+var sPublishedPrice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishedPrice, Members: &mPublishedPrice, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &ePublishedPrice})
+var sPublishedPrice_currencyCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currencyCode", ID: &i_CurrencyCode, Type: smithy.ShapeTypeString, Ext: &ePublishedPrice_currencyCode})
+var sPublishedPrice_amount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amount", ID: &i_PriceAmount, Type: smithy.ShapeTypeString, Ext: &ePublishedPrice_amount})
+var s_Quantity = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Quantity, Type: smithy.ShapeTypeString, Ext: &e_Quantity})
+var s_QuotaAmount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_QuotaAmount, Type: smithy.ShapeTypeLong, Ext: &e_QuotaAmount})
+var sRecommendationConfidence = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationConfidence, Members: &mRecommendationConfidence, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationConfidence})
+var sRecommendationConfidence_HIGH = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HIGH", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationConfidence_HIGH})
+var sRecommendationConfidence_MEDIUM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEDIUM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationConfidence_MEDIUM})
+var sRecommendationConfidence_LOW = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LOW", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationConfidence_LOW})
+var s_RecommendationText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationText, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &e_RecommendationText})
+var sRecommendationVerdict = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendationVerdict, Members: &mRecommendationVerdict, Type: smithy.ShapeTypeEnum, Ext: &eRecommendationVerdict})
+var sRecommendationVerdict_HEALTHY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HEALTHY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationVerdict_HEALTHY})
+var sRecommendationVerdict_THIN_MARGIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "THIN_MARGIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationVerdict_THIN_MARGIN})
+var sRecommendationVerdict_NOT_MONETIZABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_MONETIZABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationVerdict_NOT_MONETIZABLE})
+var sRecommendationVerdict_COST_ONLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COST_ONLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationVerdict_COST_ONLY})
+var sRecommendationVerdict_COST_NOT_CHECKED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COST_NOT_CHECKED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRecommendationVerdict_COST_NOT_CHECKED})
+var s_RecommendationVersion = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendationVersion, Type: smithy.ShapeTypeString, Ext: &e_RecommendationVersion})
+var sRecommendedCreditPack = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendedCreditPack, Members: &mRecommendedCreditPack, Type: smithy.ShapeTypeStructure, Ext: &eRecommendedCreditPack})
+var sRecommendedCreditPack_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RecommendedPlanName, Type: smithy.ShapeTypeString, Ext: &eRecommendedCreditPack_name})
+var sRecommendedCreditPack_actionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionName", ID: &i_ActionName, Type: smithy.ShapeTypeString, Ext: &eRecommendedCreditPack_actionName})
+var sRecommendedCreditPack_quantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quantity", ID: &i_QuotaAmount, Type: smithy.ShapeTypeLong, Ext: &eRecommendedCreditPack_quantity})
+var sRecommendedCreditPack_price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "price", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &eRecommendedCreditPack_price})
+var s_RecommendedCreditPackList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendedCreditPackList, Members: &m_RecommendedCreditPackList, Type: smithy.ShapeTypeList, Ext: &e_RecommendedCreditPackList})
+var s_RecommendedCreditPackList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendedCreditPack, Members: &mRecommendedCreditPack, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendedCreditPackList_member})
+var sRecommendedPlan = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendedPlan, Members: &mRecommendedPlan, Type: smithy.ShapeTypeStructure, Ext: &eRecommendedPlan})
+var sRecommendedPlan_planCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planCode", ID: &i_RecommendedPlanCode, Type: smithy.ShapeTypeString, Ext: &eRecommendedPlan_planCode})
+var sRecommendedPlan_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_RecommendedPlanName, Type: smithy.ShapeTypeString, Ext: &eRecommendedPlan_name})
+var sRecommendedPlan_billingCycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billingCycle", ID: &iBillingCycle, Members: &mBillingCycle, Type: smithy.ShapeTypeEnum, Ext: &eRecommendedPlan_billingCycle})
+var sRecommendedPlan_price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "price", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &eRecommendedPlan_price})
+var sRecommendedPlan_includedQuotas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includedQuotas", ID: &i_RecommendedQuotaList, Members: &m_RecommendedQuotaList, Type: smithy.ShapeTypeList, Ext: &eRecommendedPlan_includedQuotas})
+var sRecommendedPlan_upgradePlanCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "upgradePlanCodes", ID: &i_RecommendedPlanCodeList, Members: &m_RecommendedPlanCodeList, Type: smithy.ShapeTypeList, Ext: &eRecommendedPlan_upgradePlanCodes})
+var sRecommendedPlan_downgradePlanCodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "downgradePlanCodes", ID: &i_RecommendedPlanCodeList, Members: &m_RecommendedPlanCodeList, Type: smithy.ShapeTypeList, Ext: &eRecommendedPlan_downgradePlanCodes})
+var s_RecommendedPlanCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendedPlanCode, Type: smithy.ShapeTypeString, Ext: &e_RecommendedPlanCode})
+var s_RecommendedPlanCodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendedPlanCodeList, Members: &m_RecommendedPlanCodeList, Type: smithy.ShapeTypeList, Ext: &e_RecommendedPlanCodeList})
+var s_RecommendedPlanCodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_RecommendedPlanCode, Type: smithy.ShapeTypeString, Ext: &e_RecommendedPlanCodeList_member})
+var s_RecommendedPlanList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendedPlanList, Members: &m_RecommendedPlanList, Type: smithy.ShapeTypeList, Ext: &e_RecommendedPlanList})
+var s_RecommendedPlanList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendedPlan, Members: &mRecommendedPlan, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendedPlanList_member})
+var s_RecommendedPlanName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendedPlanName, Type: smithy.ShapeTypeString, Ext: &e_RecommendedPlanName})
+var sRecommendedQuota = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRecommendedQuota, Members: &mRecommendedQuota, Type: smithy.ShapeTypeStructure, Ext: &eRecommendedQuota})
+var sRecommendedQuota_actionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionName", ID: &i_ActionName, Type: smithy.ShapeTypeString, Ext: &eRecommendedQuota_actionName})
+var sRecommendedQuota_includedQuantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "includedQuantity", ID: &i_QuotaAmount, Type: smithy.ShapeTypeLong, Ext: &eRecommendedQuota_includedQuantity})
+var sRecommendedQuota_overagePolicy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overagePolicy", ID: &iOveragePolicy, Members: &mOveragePolicy, Type: smithy.ShapeTypeEnum, Ext: &eRecommendedQuota_overagePolicy})
+var sRecommendedQuota_overagePrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "overagePrice", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &eRecommendedQuota_overagePrice})
+var s_RecommendedQuotaList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RecommendedQuotaList, Members: &m_RecommendedQuotaList, Type: smithy.ShapeTypeList, Ext: &e_RecommendedQuotaList})
+var s_RecommendedQuotaList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRecommendedQuota, Members: &mRecommendedQuota, Type: smithy.ShapeTypeStructure, Ext: &e_RecommendedQuotaList_member})
+var s_Region = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &e_Region})
+var s_RenderedText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RenderedText, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &e_RenderedText})
+var sRequestContext = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestContext, Members: &mRequestContext, Traits: &t49, Type: smithy.ShapeTypeStructure, Ext: &eRequestContext})
+var sRequestContext_nonAwsCostsNote = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nonAwsCostsNote", ID: &i_SensitiveAssumptionText, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eRequestContext_nonAwsCostsNote})
+var sRequestContext_valueBasis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "valueBasis", ID: &i_SensitiveAssumptionText, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eRequestContext_valueBasis})
+var sRequestContext_expectedUsersBasis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expectedUsersBasis", ID: &i_SensitiveAssumptionText, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eRequestContext_expectedUsersBasis})
+var sRequestContext_usageSources = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageSources", ID: &i_UsageSourceMap, Members: &m_UsageSourceMap, Type: smithy.ShapeTypeMap, Ext: &eRequestContext_usageSources})
+var sRequestContext_customerTypeDescriptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "customerTypeDescriptions", ID: &i_CustomerTypeDescriptionMap, Members: &m_CustomerTypeDescriptionMap, Type: smithy.ShapeTypeMap, Ext: &eRequestContext_customerTypeDescriptions})
+var sRequestScope = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestScope, Members: &mRequestScope, Type: smithy.ShapeTypeEnum, Ext: &eRequestScope})
+var sRequestScope_SANDBOX = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SANDBOX", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequestScope_SANDBOX})
+var sRequestScope_LIVE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LIVE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRequestScope_LIVE})
+var s_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceArn})
+var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t55, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
+var sResourceNotFoundException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_message})
+var sResourceNotFoundException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceId})
+var sResourceNotFoundException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_resourceType})
+var sRevenueGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevenueGroup, Members: &mRevenueGroup, Type: smithy.ShapeTypeStructure, Ext: &eRevenueGroup})
+var sRevenueGroup_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_GroupKey, Type: smithy.ShapeTypeString, Ext: &eRevenueGroup_key})
+var sRevenueGroup_users = smithy.NewStaticSchema(smithy.StaticSchema{Member: "users", ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &eRevenueGroup_users})
+var sRevenueGroup_subscriptionRevenue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionRevenue", ID: &i_CostValue, Type: smithy.ShapeTypeString, Ext: &eRevenueGroup_subscriptionRevenue})
+var sRevenueGroup_usageRevenue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageRevenue", ID: &i_CostValue, Type: smithy.ShapeTypeString, Ext: &eRevenueGroup_usageRevenue})
+var sRevenueGroup_totalRevenue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalRevenue", ID: &i_CostValue, Type: smithy.ShapeTypeString, Ext: &eRevenueGroup_totalRevenue})
+var s_RevenueGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueGroupList, Members: &m_RevenueGroupList, Type: smithy.ShapeTypeList, Ext: &e_RevenueGroupList})
+var s_RevenueGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iRevenueGroup, Members: &mRevenueGroup, Type: smithy.ShapeTypeStructure, Ext: &e_RevenueGroupList_member})
+var sRevenueSummaryDimension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevenueSummaryDimension, Members: &mRevenueSummaryDimension, Type: smithy.ShapeTypeEnum, Ext: &eRevenueSummaryDimension})
+var sRevenueSummaryDimension_PLAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PLAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eRevenueSummaryDimension_PLAN})
+var s_RevenueSummaryFilterBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RevenueSummaryFilterBy, Members: &m_RevenueSummaryFilterBy, Type: smithy.ShapeTypeMap, Ext: &e_RevenueSummaryFilterBy})
+var s_RevenueSummaryFilterBy_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iRevenueSummaryDimension, Members: &mRevenueSummaryDimension, Type: smithy.ShapeTypeEnum, Ext: &e_RevenueSummaryFilterBy_key})
+var s_RevenueSummaryFilterBy_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &e_RevenueSummaryFilterBy_value})
+var s_Revision = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Revision, Type: smithy.ShapeTypeInteger, Ext: &e_Revision})
+var sRevisionConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRevisionConflictException, Members: &mRevisionConflictException, Traits: &t51, Type: smithy.ShapeTypeStructure, Ext: &eRevisionConflictException})
+var sRevisionConflictException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eRevisionConflictException_message})
+var sRevisionConflictException_currentRevision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentRevision", ID: &i_Revision, Type: smithy.ShapeTypeInteger, Ext: &eRevisionConflictException_currentRevision})
+var s_SegmentMultiplier = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SegmentMultiplier, Type: smithy.ShapeTypeDouble, Ext: &e_SegmentMultiplier})
+var s_SellerDisplayName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SellerDisplayName, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &e_SellerDisplayName})
+var s_SensitiveAssumptionText = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveAssumptionText, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &e_SensitiveAssumptionText})
+var sServiceEventStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceEventStatus, Members: &mServiceEventStatus, Type: smithy.ShapeTypeEnum, Ext: &eServiceEventStatus})
+var sServiceEventStatus_ACCEPTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCEPTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceEventStatus_ACCEPTED})
+var s_ServiceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &e_ServiceName})
+var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t56, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
+var sServiceQuotaExceededException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_message})
+var sServiceQuotaExceededException_resourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceId})
+var sServiceQuotaExceededException_resourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_resourceType})
+var sServiceQuotaExceededException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_serviceCode})
+var sServiceQuotaExceededException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_quotaCode})
+var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t57, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
+var sServiceUnavailableException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_message})
+var sServiceUnavailableException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t53, Type: smithy.ShapeTypeInteger, Ext: &eServiceUnavailableException_retryAfterSeconds})
+var s_SessionDurationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionDurationSeconds, Type: smithy.ShapeTypeInteger, Ext: &e_SessionDurationSeconds})
+var s_SessionToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SessionToken, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &e_SessionToken})
+var s_SignedUsdAmount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SignedUsdAmount, Type: smithy.ShapeTypeString, Ext: &e_SignedUsdAmount})
+var s_SourceEventType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SourceEventType, Type: smithy.ShapeTypeString, Ext: &e_SourceEventType})
+var sSubscription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscription, Members: &mSubscription, Type: smithy.ShapeTypeStructure, Ext: &eSubscription})
+var sSubscription_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eSubscription_appId})
+var sSubscription_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &eSubscription_userId})
+var sSubscription_planId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planId", ID: &i_PlanId, Type: smithy.ShapeTypeString, Ext: &eSubscription_planId})
+var sSubscription_effectiveAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSubscription_effectiveAt})
+var sSubscription_billingAnchorDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billingAnchorDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSubscription_billingAnchorDate})
+var sSubscription_billingCycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billingCycle", ID: &iBillingCycle, Members: &mBillingCycle, Type: smithy.ShapeTypeEnum, Ext: &eSubscription_billingCycle})
+var sSubscriptionChange = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscriptionChange, Members: &mSubscriptionChange, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionChange})
+var sSubscriptionChange_effectiveAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSubscriptionChange_effectiveAt})
+var sSubscriptionGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscriptionGroup, Members: &mSubscriptionGroup, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionGroup})
+var sSubscriptionGroup_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_GroupKey, Type: smithy.ShapeTypeString, Ext: &eSubscriptionGroup_key})
+var sSubscriptionGroup_count = smithy.NewStaticSchema(smithy.StaticSchema{Member: "count", ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &eSubscriptionGroup_count})
+var s_SubscriptionGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionGroupList, Members: &m_SubscriptionGroupList, Type: smithy.ShapeTypeList, Ext: &e_SubscriptionGroupList})
+var s_SubscriptionGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubscriptionGroup, Members: &mSubscriptionGroup, Type: smithy.ShapeTypeStructure, Ext: &e_SubscriptionGroupList_member})
+var s_SubscriptionRecordList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionRecordList, Members: &m_SubscriptionRecordList, Type: smithy.ShapeTypeList, Ext: &e_SubscriptionRecordList})
+var s_SubscriptionRecordList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubscription, Members: &mSubscription, Type: smithy.ShapeTypeStructure, Ext: &e_SubscriptionRecordList_member})
+var sSubscriptionSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscriptionSummary, Members: &mSubscriptionSummary, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionSummary})
+var sSubscriptionSummary_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eSubscriptionSummary_appId})
+var sSubscriptionSummary_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &eSubscriptionSummary_userId})
+var sSubscriptionSummary_planId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planId", ID: &i_PlanId, Type: smithy.ShapeTypeString, Ext: &eSubscriptionSummary_planId})
+var sSubscriptionSummary_effectiveAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSubscriptionSummary_effectiveAt})
+var sSubscriptionSummary_billingAnchorDate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billingAnchorDate", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eSubscriptionSummary_billingAnchorDate})
+var sSubscriptionSummary_billingCycle = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billingCycle", ID: &iBillingCycle, Members: &mBillingCycle, Type: smithy.ShapeTypeEnum, Ext: &eSubscriptionSummary_billingCycle})
+var sSubscriptionSummaryDimension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSubscriptionSummaryDimension, Members: &mSubscriptionSummaryDimension, Type: smithy.ShapeTypeEnum, Ext: &eSubscriptionSummaryDimension})
+var sSubscriptionSummaryDimension_STATUS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STATUS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionSummaryDimension_STATUS})
+var sSubscriptionSummaryDimension_PLAN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PLAN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSubscriptionSummaryDimension_PLAN})
+var s_SubscriptionSummaryFilterBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionSummaryFilterBy, Members: &m_SubscriptionSummaryFilterBy, Type: smithy.ShapeTypeMap, Ext: &e_SubscriptionSummaryFilterBy})
+var s_SubscriptionSummaryFilterBy_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iSubscriptionSummaryDimension, Members: &mSubscriptionSummaryDimension, Type: smithy.ShapeTypeEnum, Ext: &e_SubscriptionSummaryFilterBy_key})
+var s_SubscriptionSummaryFilterBy_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &e_SubscriptionSummaryFilterBy_value})
+var s_SubscriptionSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SubscriptionSummaryList, Members: &m_SubscriptionSummaryList, Type: smithy.ShapeTypeList, Ext: &e_SubscriptionSummaryList})
+var s_SubscriptionSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSubscriptionSummary, Members: &mSubscriptionSummary, Type: smithy.ShapeTypeStructure, Ext: &e_SubscriptionSummaryList_member})
+var s_SupportPhone = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SupportPhone, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &e_SupportPhone})
+var s_TaggableResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &e_TaggableResourceArn})
+var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
+var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
+var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
+var s_TagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &e_TagMap})
+var s_TagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagMap_key})
+var s_TagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagMap_value})
+var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
+var s_TaxCollectionType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaxCollectionType, Type: smithy.ShapeTypeString, Ext: &e_TaxCollectionType})
+var s_TaxLocalityCode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaxLocalityCode, Type: smithy.ShapeTypeString, Ext: &e_TaxLocalityCode})
+var sTaxRegistration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaxRegistration, Members: &mTaxRegistration, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistration})
+var sTaxRegistration_countryCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "countryCode", ID: &i_CountryCode, Type: smithy.ShapeTypeString, Ext: &eTaxRegistration_countryCode})
+var sTaxRegistration_state = smithy.NewStaticSchema(smithy.StaticSchema{Member: "state", ID: &i_AddressState, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eTaxRegistration_state})
+var sTaxRegistration_collectionType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "collectionType", ID: &i_TaxCollectionType, Type: smithy.ShapeTypeString, Ext: &eTaxRegistration_collectionType})
+var sTaxRegistration_registrationType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationType", ID: &iTaxRegistrationType, Members: &mTaxRegistrationType, Type: smithy.ShapeTypeEnum, Ext: &eTaxRegistration_registrationType})
+var sTaxRegistration_registrationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationId", ID: &i_TaxRegistrationId, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eTaxRegistration_registrationId})
+var sTaxRegistration_locality = smithy.NewStaticSchema(smithy.StaticSchema{Member: "locality", ID: &i_TaxLocalityCode, Type: smithy.ShapeTypeString, Ext: &eTaxRegistration_locality})
+var s_TaxRegistrationId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaxRegistrationId, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &e_TaxRegistrationId})
+var s_TaxRegistrationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaxRegistrationList, Members: &m_TaxRegistrationList, Type: smithy.ShapeTypeList, Ext: &e_TaxRegistrationList})
+var s_TaxRegistrationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTaxRegistration, Members: &mTaxRegistration, Type: smithy.ShapeTypeStructure, Ext: &e_TaxRegistrationList_member})
+var s_TaxRegistrationNumber = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaxRegistrationNumber, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &e_TaxRegistrationNumber})
+var sTaxRegistrationType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTaxRegistrationType, Members: &mTaxRegistrationType, Type: smithy.ShapeTypeEnum, Ext: &eTaxRegistrationType})
+var sTaxRegistrationType_SALES_USE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SALES_USE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_SALES_USE})
+var sTaxRegistrationType_RETAIL_DELIVERY_FEE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RETAIL_DELIVERY_FEE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_RETAIL_DELIVERY_FEE})
+var sTaxRegistrationType_VAT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VAT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_VAT})
+var sTaxRegistrationType_VAT_OSS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VAT_OSS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_VAT_OSS})
+var sTaxRegistrationType_VAT_IOSS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VAT_IOSS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_VAT_IOSS})
+var sTaxRegistrationType_GST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_GST})
+var sTaxRegistrationType_FEDERAL_EIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FEDERAL_EIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_FEDERAL_EIN})
+var sTaxRegistrationType_CPF = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CPF", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_CPF})
+var sTaxRegistrationType_CNPJ = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CNPJ", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_CNPJ})
+var sTaxRegistrationType_SST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_SST})
+var sTaxRegistrationType_TIN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_TIN})
+var sTaxRegistrationType_NIP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NIP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_NIP})
+var sTaxRegistrationType_NPWP = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NPWP", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_NPWP})
+var sTaxRegistrationType_NCID = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NCID", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTaxRegistrationType_NCID})
+var s_ThirdPartyCostDescription = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThirdPartyCostDescription, Type: smithy.ShapeTypeString, Ext: &e_ThirdPartyCostDescription})
+var sThirdPartyCostFrequency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThirdPartyCostFrequency, Members: &mThirdPartyCostFrequency, Type: smithy.ShapeTypeEnum, Ext: &eThirdPartyCostFrequency})
+var sThirdPartyCostFrequency_MONTHLY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHLY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eThirdPartyCostFrequency_MONTHLY})
+var s_ThirdPartyCostId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThirdPartyCostId, Type: smithy.ShapeTypeString, Ext: &e_ThirdPartyCostId})
+var sThirdPartyCostItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThirdPartyCostItem, Members: &mThirdPartyCostItem, Type: smithy.ShapeTypeStructure, Ext: &eThirdPartyCostItem})
+var sThirdPartyCostItem_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eThirdPartyCostItem_appId})
+var sThirdPartyCostItem_costId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costId", ID: &i_ThirdPartyCostId, Type: smithy.ShapeTypeString, Ext: &eThirdPartyCostItem_costId})
+var sThirdPartyCostItem_label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "label", ID: &i_ThirdPartyCostLabel, Type: smithy.ShapeTypeString, Ext: &eThirdPartyCostItem_label})
+var sThirdPartyCostItem_amount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amount", ID: &i_CostValue, Type: smithy.ShapeTypeString, Ext: &eThirdPartyCostItem_amount})
+var sThirdPartyCostItem_frequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "frequency", ID: &iThirdPartyCostFrequency, Members: &mThirdPartyCostFrequency, Type: smithy.ShapeTypeEnum, Ext: &eThirdPartyCostItem_frequency})
+var sThirdPartyCostItem_currency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currency", ID: &iCurrency, Members: &mCurrency, Type: smithy.ShapeTypeEnum, Ext: &eThirdPartyCostItem_currency})
+var sThirdPartyCostItem_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ThirdPartyCostDescription, Type: smithy.ShapeTypeString, Ext: &eThirdPartyCostItem_description})
+var sThirdPartyCostItem_effectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveFrom", ID: &i_ThirdPartyCostMonth, Type: smithy.ShapeTypeString, Ext: &eThirdPartyCostItem_effectiveFrom})
+var sThirdPartyCostItem_effectiveTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveTo", ID: &i_ThirdPartyCostMonth, Type: smithy.ShapeTypeString, Ext: &eThirdPartyCostItem_effectiveTo})
+var sThirdPartyCostItem_createdAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "createdAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eThirdPartyCostItem_createdAt})
+var sThirdPartyCostItem_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eThirdPartyCostItem_updatedAt})
+var s_ThirdPartyCostItemList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThirdPartyCostItemList, Members: &m_ThirdPartyCostItemList, Type: smithy.ShapeTypeList, Ext: &e_ThirdPartyCostItemList})
+var s_ThirdPartyCostItemList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iThirdPartyCostItem, Members: &mThirdPartyCostItem, Type: smithy.ShapeTypeStructure, Ext: &e_ThirdPartyCostItemList_member})
+var s_ThirdPartyCostLabel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThirdPartyCostLabel, Type: smithy.ShapeTypeString, Ext: &e_ThirdPartyCostLabel})
+var s_ThirdPartyCostMonth = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ThirdPartyCostMonth, Type: smithy.ShapeTypeString, Ext: &e_ThirdPartyCostMonth})
+var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t58, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
+var sThrottlingException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_message})
+var sThrottlingException_serviceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "serviceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_serviceCode})
+var sThrottlingException_quotaCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quotaCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_quotaCode})
+var sThrottlingException_retryAfterSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "retryAfterSeconds", ID: &pInteger, Traits: &t53, Type: smithy.ShapeTypeInteger, Ext: &eThrottlingException_retryAfterSeconds})
+var sTierBand = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTierBand, Members: &mTierBand, Type: smithy.ShapeTypeStructure, Ext: &eTierBand})
+var sTierBand_firstUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "firstUnit", ID: &i_TierUnit, Type: smithy.ShapeTypeLong, Ext: &eTierBand_firstUnit})
+var sTierBand_lastUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "lastUnit", ID: &i_TierUnit, Type: smithy.ShapeTypeLong, Ext: &eTierBand_lastUnit})
+var sTierBand_unitPrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unitPrice", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &eTierBand_unitPrice})
+var s_TierBandList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TierBandList, Members: &m_TierBandList, Type: smithy.ShapeTypeList, Ext: &e_TierBandList})
+var s_TierBandList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iTierBand, Members: &mTierBand, Type: smithy.ShapeTypeStructure, Ext: &e_TierBandList_member})
+var sTieredOverage = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTieredOverage, Members: &mTieredOverage, Type: smithy.ShapeTypeStructure, Ext: &eTieredOverage})
+var sTieredOverage_semantics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "semantics", ID: &iTierSemantics, Members: &mTierSemantics, Type: smithy.ShapeTypeEnum, Ext: &eTieredOverage_semantics})
+var sTieredOverage_tiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tiers", ID: &i_TierBandList, Members: &m_TierBandList, Type: smithy.ShapeTypeList, Ext: &eTieredOverage_tiers})
+var sTieredPrice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTieredPrice, Members: &mTieredPrice, Type: smithy.ShapeTypeStructure, Ext: &eTieredPrice})
+var sTieredPrice_semantics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "semantics", ID: &iTierSemantics, Members: &mTierSemantics, Type: smithy.ShapeTypeEnum, Ext: &eTieredPrice_semantics})
+var sTieredPrice_tiers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tiers", ID: &i_TierBandList, Members: &m_TierBandList, Type: smithy.ShapeTypeList, Ext: &eTieredPrice_tiers})
+var sTierSemantics = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTierSemantics, Members: &mTierSemantics, Type: smithy.ShapeTypeEnum, Ext: &eTierSemantics})
+var sTierSemantics_GRADUATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GRADUATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTierSemantics_GRADUATED})
+var sTierSemantics_VOLUME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VOLUME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eTierSemantics_VOLUME})
+var s_TierUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TierUnit, Type: smithy.ShapeTypeLong, Ext: &e_TierUnit})
+var s_Timestamp = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &e_Timestamp})
+var s_TrialDays = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TrialDays, Type: smithy.ShapeTypeInteger, Ext: &e_TrialDays})
+var s_UnitName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UnitName, Type: smithy.ShapeTypeString, Ext: &e_UnitName})
+var sUnitPrice = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUnitPrice, Members: &mUnitPrice, Type: smithy.ShapeTypeStructure, Ext: &eUnitPrice})
+var sUnitPrice_actionName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actionName", ID: &i_ActionName, Type: smithy.ShapeTypeString, Ext: &eUnitPrice_actionName})
+var sUnitPrice_price = smithy.NewStaticSchema(smithy.StaticSchema{Member: "price", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &eUnitPrice_price})
+var s_UnitPriceList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UnitPriceList, Members: &m_UnitPriceList, Type: smithy.ShapeTypeList, Ext: &e_UnitPriceList})
+var s_UnitPriceList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUnitPrice, Members: &mUnitPrice, Type: smithy.ShapeTypeStructure, Ext: &e_UnitPriceList_member})
+var s_UnknownCostList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UnknownCostList, Members: &m_UnknownCostList, Type: smithy.ShapeTypeList, Ext: &e_UnknownCostList})
+var s_UnknownCostList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_UnknownCostName, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &e_UnknownCostList_member})
+var s_UnknownCostName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UnknownCostName, Traits: &t49, Type: smithy.ShapeTypeString, Ext: &e_UnknownCostName})
+var s_Url = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &e_Url})
+var sUsageGroup = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUsageGroup, Members: &mUsageGroup, Type: smithy.ShapeTypeStructure, Ext: &eUsageGroup})
+var sUsageGroup_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_GroupKey, Type: smithy.ShapeTypeString, Ext: &eUsageGroup_key})
+var sUsageGroup_metricName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricName", ID: &i_MetricName, Type: smithy.ShapeTypeString, Ext: &eUsageGroup_metricName})
+var sUsageGroup_usage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usage", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eUsageGroup_usage})
+var s_UsageGroupList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UsageGroupList, Members: &m_UsageGroupList, Type: smithy.ShapeTypeList, Ext: &e_UsageGroupList})
+var s_UsageGroupList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iUsageGroup, Members: &mUsageGroup, Type: smithy.ShapeTypeStructure, Ext: &e_UsageGroupList_member})
+var sUsageSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUsageSource, Members: &mUsageSource, Type: smithy.ShapeTypeEnum, Ext: &eUsageSource})
+var sUsageSource_ESTIMATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ESTIMATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUsageSource_ESTIMATE})
+var sUsageSource_MEASURED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MEASURED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUsageSource_MEASURED})
+var s_UsageSourceMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UsageSourceMap, Members: &m_UsageSourceMap, Type: smithy.ShapeTypeMap, Ext: &e_UsageSourceMap})
+var s_UsageSourceMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_BillableActionName, Type: smithy.ShapeTypeString, Ext: &e_UsageSourceMap_key})
+var s_UsageSourceMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &iUsageSource, Members: &mUsageSource, Type: smithy.ShapeTypeEnum, Ext: &e_UsageSourceMap_value})
+var sUsageSpread = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUsageSpread, Members: &mUsageSpread, Type: smithy.ShapeTypeEnum, Ext: &eUsageSpread})
+var sUsageSpread_SIMILAR = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIMILAR", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUsageSpread_SIMILAR})
+var sUsageSpread_NORMAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NORMAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUsageSpread_NORMAL})
+var sUsageSpread_VARIED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VARIED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUsageSpread_VARIED})
+var sUsageSpread_EXTREME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXTREME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUsageSpread_EXTREME})
+var sUsageSummaryDimension = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUsageSummaryDimension, Members: &mUsageSummaryDimension, Type: smithy.ShapeTypeEnum, Ext: &eUsageSummaryDimension})
+var sUsageSummaryDimension_METRIC = smithy.NewStaticSchema(smithy.StaticSchema{Member: "METRIC", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUsageSummaryDimension_METRIC})
+var sUsageSummaryDimension_USER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "USER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUsageSummaryDimension_USER})
+var sUsageSummaryDimension_TIME = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TIME", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eUsageSummaryDimension_TIME})
+var s_UsageSummaryFilterBy = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UsageSummaryFilterBy, Members: &m_UsageSummaryFilterBy, Type: smithy.ShapeTypeMap, Ext: &e_UsageSummaryFilterBy})
+var s_UsageSummaryFilterBy_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &iUsageSummaryDimension, Members: &mUsageSummaryDimension, Type: smithy.ShapeTypeEnum, Ext: &e_UsageSummaryFilterBy_key})
+var s_UsageSummaryFilterBy_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_FilterValues, Members: &m_FilterValues, Type: smithy.ShapeTypeList, Ext: &e_UsageSummaryFilterBy_value})
+var s_UserCount = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserCount, Type: smithy.ShapeTypeLong, Ext: &e_UserCount})
+var s_UserId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &e_UserId})
+var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t59, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
+var sValidationException_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationException_message})
+var sValidationException_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationException_reason})
+var sValidationException_fieldList = smithy.NewStaticSchema(smithy.StaticSchema{Member: "fieldList", ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &eValidationException_fieldList})
+var sValidationExceptionField = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionField})
+var sValidationExceptionField_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_name})
+var sValidationExceptionField_message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "message", ID: &i_ErrorMessage, Type: smithy.ShapeTypeString, Ext: &eValidationExceptionField_message})
+var s_ValidationExceptionFieldList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValidationExceptionFieldList, Members: &m_ValidationExceptionFieldList, Type: smithy.ShapeTypeList, Ext: &e_ValidationExceptionFieldList})
+var s_ValidationExceptionFieldList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iValidationExceptionField, Members: &mValidationExceptionField, Type: smithy.ShapeTypeStructure, Ext: &e_ValidationExceptionFieldList_member})
+var sValidationExceptionReason = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationExceptionReason, Members: &mValidationExceptionReason, Type: smithy.ShapeTypeEnum, Ext: &eValidationExceptionReason})
+var sValidationExceptionReason_UNKNOWN_OPERATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN_OPERATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_UNKNOWN_OPERATION})
+var sValidationExceptionReason_CANNOT_PARSE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CANNOT_PARSE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_CANNOT_PARSE})
+var sValidationExceptionReason_FIELD_VALIDATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FIELD_VALIDATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_FIELD_VALIDATION_FAILED})
+var sValidationExceptionReason_OTHER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OTHER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValidationExceptionReason_OTHER})
+var sValueKind = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValueKind, Members: &mValueKind, Type: smithy.ShapeTypeEnum, Ext: &eValueKind})
+var sValueKind_PRODUCTIVITY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PRODUCTIVITY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValueKind_PRODUCTIVITY})
+var sValueKind_EXPERIENTIAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EXPERIENTIAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eValueKind_EXPERIENTIAL})
+var s_ValueShare = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ValueShare, Traits: &t49, Type: smithy.ShapeTypeDouble, Ext: &e_ValueShare})
+var sArchiveMetricRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveMetricRequest, Members: &mArchiveMetricRequest, Type: smithy.ShapeTypeStructure, Ext: &eArchiveMetricRequest})
+var sArchiveMetricRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eArchiveMetricRequest_appId})
+var sArchiveMetricRequest_metricId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricId", ID: &i_MetricId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eArchiveMetricRequest_metricId})
+var sArchiveMetricResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchiveMetricResponse, Members: &mArchiveMetricResponse, Type: smithy.ShapeTypeStructure, Ext: &eArchiveMetricResponse})
+var sArchiveMetricResponse_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eArchiveMetricResponse_appId})
+var sArchiveMetricResponse_metricId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricId", ID: &i_MetricId, Type: smithy.ShapeTypeString, Ext: &eArchiveMetricResponse_metricId})
+var sArchivePlanRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchivePlanRequest, Members: &mArchivePlanRequest, Type: smithy.ShapeTypeStructure, Ext: &eArchivePlanRequest})
+var sArchivePlanRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eArchivePlanRequest_appId})
+var sArchivePlanRequest_planId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planId", ID: &i_PlanId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eArchivePlanRequest_planId})
+var sArchivePlanResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iArchivePlanResponse, Members: &mArchivePlanResponse, Type: smithy.ShapeTypeStructure, Ext: &eArchivePlanResponse})
+var sArchivePlanResponse_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eArchivePlanResponse_appId})
+var sArchivePlanResponse_planId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planId", ID: &i_PlanId, Type: smithy.ShapeTypeString, Ext: &eArchivePlanResponse_planId})
+var sCancelSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelSubscriptionRequest, Members: &mCancelSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCancelSubscriptionRequest})
+var sCancelSubscriptionRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCancelSubscriptionRequest_appId})
+var sCancelSubscriptionRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCancelSubscriptionRequest_userId})
+var sCancelSubscriptionRequest_effectiveAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCancelSubscriptionRequest_effectiveAt})
+var sCancelSubscriptionRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eCancelSubscriptionRequest_scope})
+var sCancelSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCancelSubscriptionResponse, Members: &mCancelSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCancelSubscriptionResponse})
+var sCancelSubscriptionResponse_subscription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscription", ID: &iSubscription, Members: &mSubscription, Type: smithy.ShapeTypeStructure, Ext: &eCancelSubscriptionResponse_subscription})
+var sCancelSubscriptionResponse_cancellationEffectiveAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "cancellationEffectiveAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCancelSubscriptionResponse_cancellationEffectiveAt})
+var sCreateAppRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppRequest, Members: &mCreateAppRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppRequest})
+var sCreateAppRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AppName, Type: smithy.ShapeTypeString, Ext: &eCreateAppRequest_name})
+var sCreateAppRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_AppDescription, Type: smithy.ShapeTypeString, Ext: &eCreateAppRequest_description})
+var sCreateAppRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateAppRequest_clientToken})
+var sCreateAppRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateAppRequest_tags})
+var sCreateAppRequest_costTracking = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costTracking", ID: &iCostTrackingConfiguration, Members: &mCostTrackingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppRequest_costTracking})
+var sCreateAppResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppResponse, Members: &mCreateAppResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppResponse})
+var sCreateAppResponse_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &iApp, Members: &mApp, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppResponse_app})
+var sCreateAppPaymentRegistrationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppPaymentRegistrationRequest, Members: &mCreateAppPaymentRegistrationRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppPaymentRegistrationRequest})
+var sCreateAppPaymentRegistrationRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateAppPaymentRegistrationRequest_appId})
+var sCreateAppPaymentRegistrationRequest_legalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalName", ID: &i_LegalName, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eCreateAppPaymentRegistrationRequest_legalName})
+var sCreateAppPaymentRegistrationRequest_developerAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "developerAddress", ID: &iDeveloperAddress, Members: &mDeveloperAddress, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppPaymentRegistrationRequest_developerAddress})
+var sCreateAppPaymentRegistrationRequest_taxRegistrationNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrationNumber", ID: &i_TaxRegistrationNumber, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eCreateAppPaymentRegistrationRequest_taxRegistrationNumber})
+var sCreateAppPaymentRegistrationRequest_businessType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "businessType", ID: &iBusinessType, Members: &mBusinessType, Type: smithy.ShapeTypeEnum, Ext: &eCreateAppPaymentRegistrationRequest_businessType})
+var sCreateAppPaymentRegistrationRequest_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_Email, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eCreateAppPaymentRegistrationRequest_email})
+var sCreateAppPaymentRegistrationRequest_supportEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportEmail", ID: &i_Email, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eCreateAppPaymentRegistrationRequest_supportEmail})
+var sCreateAppPaymentRegistrationRequest_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_SellerDisplayName, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eCreateAppPaymentRegistrationRequest_displayName})
+var sCreateAppPaymentRegistrationRequest_supportPhone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportPhone", ID: &i_SupportPhone, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eCreateAppPaymentRegistrationRequest_supportPhone})
+var sCreateAppPaymentRegistrationRequest_invoiceLogo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invoiceLogo", ID: &i_InvoiceLogo, Traits: &t50, Type: smithy.ShapeTypeBlob, Ext: &eCreateAppPaymentRegistrationRequest_invoiceLogo})
+var sCreateAppPaymentRegistrationRequest_taxRegistrations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrations", ID: &i_TaxRegistrationList, Members: &m_TaxRegistrationList, Type: smithy.ShapeTypeList, Ext: &eCreateAppPaymentRegistrationRequest_taxRegistrations})
+var sCreateAppPaymentRegistrationRequest_returnUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "returnUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eCreateAppPaymentRegistrationRequest_returnUrl})
+var sCreateAppPaymentRegistrationRequest_refreshUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "refreshUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eCreateAppPaymentRegistrationRequest_refreshUrl})
+var sCreateAppPaymentRegistrationRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateAppPaymentRegistrationRequest_clientToken})
+var sCreateAppPaymentRegistrationRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eCreateAppPaymentRegistrationRequest_scope})
+var sCreateAppPaymentRegistrationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppPaymentRegistrationResponse, Members: &mCreateAppPaymentRegistrationResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateAppPaymentRegistrationResponse})
+var sCreateAppPaymentRegistrationResponse_registrationUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "registrationUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eCreateAppPaymentRegistrationResponse_registrationUrl})
+var sCreateAppPaymentRegistrationResponse_expiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateAppPaymentRegistrationResponse_expiresAt})
+var sCreateBillingPortalSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBillingPortalSessionRequest, Members: &mCreateBillingPortalSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateBillingPortalSessionRequest})
+var sCreateBillingPortalSessionRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateBillingPortalSessionRequest_appId})
+var sCreateBillingPortalSessionRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateBillingPortalSessionRequest_userId})
+var sCreateBillingPortalSessionRequest_returnUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "returnUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eCreateBillingPortalSessionRequest_returnUrl})
+var sCreateBillingPortalSessionRequest_refreshUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "refreshUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eCreateBillingPortalSessionRequest_refreshUrl})
+var sCreateBillingPortalSessionRequest_sessionDurationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionDurationSeconds", ID: &i_SessionDurationSeconds, Type: smithy.ShapeTypeInteger, Ext: &eCreateBillingPortalSessionRequest_sessionDurationSeconds})
+var sCreateBillingPortalSessionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateBillingPortalSessionRequest_clientToken})
+var sCreateBillingPortalSessionRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eCreateBillingPortalSessionRequest_scope})
+var sCreateBillingPortalSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateBillingPortalSessionResponse, Members: &mCreateBillingPortalSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateBillingPortalSessionResponse})
+var sCreateBillingPortalSessionResponse_billingPortalUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billingPortalUrl", ID: &i_EndUserPricingUrl, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eCreateBillingPortalSessionResponse_billingPortalUrl})
+var sCreateBillingPortalSessionResponse_sessionToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionToken", ID: &i_SessionToken, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eCreateBillingPortalSessionResponse_sessionToken})
+var sCreateBillingPortalSessionResponse_expiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateBillingPortalSessionResponse_expiresAt})
+var sCreateBillingPortalSessionResponse_manageToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "manageToken", ID: &i_SessionToken, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eCreateBillingPortalSessionResponse_manageToken})
+var sCreateMetricRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMetricRequest, Members: &mCreateMetricRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateMetricRequest})
+var sCreateMetricRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateMetricRequest_appId})
+var sCreateMetricRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_MetricDisplayName, Type: smithy.ShapeTypeString, Ext: &eCreateMetricRequest_name})
+var sCreateMetricRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_MetricDescription, Type: smithy.ShapeTypeString, Ext: &eCreateMetricRequest_description})
+var sCreateMetricRequest_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_SourceEventType, Type: smithy.ShapeTypeString, Ext: &eCreateMetricRequest_eventType})
+var sCreateMetricRequest_unitName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unitName", ID: &i_UnitName, Type: smithy.ShapeTypeString, Ext: &eCreateMetricRequest_unitName})
+var sCreateMetricRequest_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iMetricDefinition, Members: &mMetricDefinition, Type: smithy.ShapeTypeStructure, Ext: &eCreateMetricRequest_definition})
+var sCreateMetricRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateMetricRequest_clientToken})
+var sCreateMetricRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateMetricRequest_tags})
+var sCreateMetricResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateMetricResponse, Members: &mCreateMetricResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateMetricResponse})
+var sCreateMetricResponse_metric = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metric", ID: &iMetric, Members: &mMetric, Type: smithy.ShapeTypeStructure, Ext: &eCreateMetricResponse_metric})
+var sCreateOneTimeCheckoutSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOneTimeCheckoutSessionRequest, Members: &mCreateOneTimeCheckoutSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateOneTimeCheckoutSessionRequest})
+var sCreateOneTimeCheckoutSessionRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateOneTimeCheckoutSessionRequest_appId})
+var sCreateOneTimeCheckoutSessionRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateOneTimeCheckoutSessionRequest_userId})
+var sCreateOneTimeCheckoutSessionRequest_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_CheckoutItemList, Members: &m_CheckoutItemList, Type: smithy.ShapeTypeList, Ext: &eCreateOneTimeCheckoutSessionRequest_items})
+var sCreateOneTimeCheckoutSessionRequest_returnUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "returnUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eCreateOneTimeCheckoutSessionRequest_returnUrl})
+var sCreateOneTimeCheckoutSessionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateOneTimeCheckoutSessionRequest_clientToken})
+var sCreateOneTimeCheckoutSessionRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eCreateOneTimeCheckoutSessionRequest_scope})
+var sCreateOneTimeCheckoutSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOneTimeCheckoutSessionResponse, Members: &mCreateOneTimeCheckoutSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateOneTimeCheckoutSessionResponse})
+var sCreateOneTimeCheckoutSessionResponse_checkoutUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkoutUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eCreateOneTimeCheckoutSessionResponse_checkoutUrl})
+var sCreateOneTimeCheckoutSessionResponse_expiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "expiresAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateOneTimeCheckoutSessionResponse_expiresAt})
+var sCreateOneTimeCheckoutSessionResponse_checkoutSessionId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "checkoutSessionId", ID: &i_CheckoutSessionId, Type: smithy.ShapeTypeString, Ext: &eCreateOneTimeCheckoutSessionResponse_checkoutSessionId})
+var sCreateOneTimePriceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOneTimePriceRequest, Members: &mCreateOneTimePriceRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateOneTimePriceRequest})
+var sCreateOneTimePriceRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateOneTimePriceRequest_appId})
+var sCreateOneTimePriceRequest_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iOneTimePriceDefinition, Members: &mOneTimePriceDefinition, Type: smithy.ShapeTypeStructure, Ext: &eCreateOneTimePriceRequest_definition})
+var sCreateOneTimePriceRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateOneTimePriceRequest_clientToken})
+var sCreateOneTimePriceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateOneTimePriceRequest_tags})
+var sCreateOneTimePriceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateOneTimePriceResponse, Members: &mCreateOneTimePriceResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateOneTimePriceResponse})
+var sCreateOneTimePriceResponse_oneTimePrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oneTimePrice", ID: &iOneTimePrice, Members: &mOneTimePrice, Type: smithy.ShapeTypeStructure, Ext: &eCreateOneTimePriceResponse_oneTimePrice})
+var sCreatePlanRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePlanRequest, Members: &mCreatePlanRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreatePlanRequest})
+var sCreatePlanRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreatePlanRequest_appId})
+var sCreatePlanRequest_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iPlanDefinition, Members: &mPlanDefinition, Type: smithy.ShapeTypeStructure, Ext: &eCreatePlanRequest_definition})
+var sCreatePlanRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreatePlanRequest_clientToken})
+var sCreatePlanRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eCreatePlanRequest_tags})
+var sCreatePlanResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreatePlanResponse, Members: &mCreatePlanResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreatePlanResponse})
+var sCreatePlanResponse_plan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "plan", ID: &iPlan, Members: &mPlan, Type: smithy.ShapeTypeStructure, Ext: &eCreatePlanResponse_plan})
+var sCreateSubscriptionCheckoutSessionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubscriptionCheckoutSessionRequest, Members: &mCreateSubscriptionCheckoutSessionRequest, Type: smithy.ShapeTypeStructure, Ext: &eCreateSubscriptionCheckoutSessionRequest})
+var sCreateSubscriptionCheckoutSessionRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateSubscriptionCheckoutSessionRequest_appId})
+var sCreateSubscriptionCheckoutSessionRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eCreateSubscriptionCheckoutSessionRequest_userId})
+var sCreateSubscriptionCheckoutSessionRequest_planId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planId", ID: &i_PlanId, Type: smithy.ShapeTypeString, Ext: &eCreateSubscriptionCheckoutSessionRequest_planId})
+var sCreateSubscriptionCheckoutSessionRequest_returnUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "returnUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eCreateSubscriptionCheckoutSessionRequest_returnUrl})
+var sCreateSubscriptionCheckoutSessionRequest_refreshUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "refreshUrl", ID: &i_Url, Type: smithy.ShapeTypeString, Ext: &eCreateSubscriptionCheckoutSessionRequest_refreshUrl})
+var sCreateSubscriptionCheckoutSessionRequest_sessionDurationSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "sessionDurationSeconds", ID: &i_SessionDurationSeconds, Type: smithy.ShapeTypeInteger, Ext: &eCreateSubscriptionCheckoutSessionRequest_sessionDurationSeconds})
+var sCreateSubscriptionCheckoutSessionRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateSubscriptionCheckoutSessionRequest_clientToken})
+var sCreateSubscriptionCheckoutSessionRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eCreateSubscriptionCheckoutSessionRequest_scope})
+var sCreateSubscriptionCheckoutSessionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateSubscriptionCheckoutSessionResponse, Members: &mCreateSubscriptionCheckoutSessionResponse, Type: smithy.ShapeTypeStructure, Ext: &eCreateSubscriptionCheckoutSessionResponse})
+var sCreateSubscriptionCheckoutSessionResponse_outcome = smithy.NewStaticSchema(smithy.StaticSchema{Member: "outcome", ID: &iCheckoutOutcome, Members: &mCheckoutOutcome, Type: smithy.ShapeTypeUnion, Ext: &eCreateSubscriptionCheckoutSessionResponse_outcome})
+var sDeleteAppRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAppRequest, Members: &mDeleteAppRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAppRequest})
+var sDeleteAppRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDeleteAppRequest_appId})
+var sDeleteAppRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_ResourceArn, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eDeleteAppRequest_identifier})
+var sDeleteAppRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eDeleteAppRequest_scope})
+var sDeleteAppResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAppResponse, Members: &mDeleteAppResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteAppResponse})
+var sDeleteAppResponse_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eDeleteAppResponse_appId})
+var sDeleteAppResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iAppStatus, Members: &mAppStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteAppResponse_status})
+var sDeleteAppResponse_arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "arn", ID: &i_ResourceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteAppResponse_arn})
+var sDeleteOneTimePriceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOneTimePriceRequest, Members: &mDeleteOneTimePriceRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteOneTimePriceRequest})
+var sDeleteOneTimePriceRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDeleteOneTimePriceRequest_appId})
+var sDeleteOneTimePriceRequest_oneTimePriceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oneTimePriceId", ID: &i_OneTimePriceId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDeleteOneTimePriceRequest_oneTimePriceId})
+var sDeleteOneTimePriceRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Traits: &t63, Type: smithy.ShapeTypeString, Ext: &eDeleteOneTimePriceRequest_clientToken})
+var sDeleteOneTimePriceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteOneTimePriceResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteOneTimePriceResponse})
+var sDeleteThirdPartyCostRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteThirdPartyCostRequest, Members: &mDeleteThirdPartyCostRequest, Type: smithy.ShapeTypeStructure, Ext: &eDeleteThirdPartyCostRequest})
+var sDeleteThirdPartyCostRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDeleteThirdPartyCostRequest_appId})
+var sDeleteThirdPartyCostRequest_costId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costId", ID: &i_ThirdPartyCostId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eDeleteThirdPartyCostRequest_costId})
+var sDeleteThirdPartyCostResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteThirdPartyCostResponse, Type: smithy.ShapeTypeStructure, Ext: &eDeleteThirdPartyCostResponse})
+var sGetAppInfraCostSummaryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppInfraCostSummaryRequest, Members: &mGetAppInfraCostSummaryRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAppInfraCostSummaryRequest})
+var sGetAppInfraCostSummaryRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetAppInfraCostSummaryRequest_appId})
+var sGetAppInfraCostSummaryRequest_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAppInfraCostSummaryRequest_startedAt})
+var sGetAppInfraCostSummaryRequest_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAppInfraCostSummaryRequest_endedAt})
+var sGetAppInfraCostSummaryRequest_costType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costType", ID: &iCostType, Members: &mCostType, Type: smithy.ShapeTypeEnum, Ext: &eGetAppInfraCostSummaryRequest_costType})
+var sGetAppInfraCostSummaryRequest_groupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupBy", ID: &iInfraCostSummaryDimension, Members: &mInfraCostSummaryDimension, Type: smithy.ShapeTypeEnum, Ext: &eGetAppInfraCostSummaryRequest_groupBy})
+var sGetAppInfraCostSummaryRequest_filterBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterBy", ID: &i_InfraCostSummaryFilterBy, Members: &m_InfraCostSummaryFilterBy, Type: smithy.ShapeTypeMap, Ext: &eGetAppInfraCostSummaryRequest_filterBy})
+var sGetAppInfraCostSummaryRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eGetAppInfraCostSummaryRequest_scope})
+var sGetAppInfraCostSummaryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppInfraCostSummaryResponse, Members: &mGetAppInfraCostSummaryResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAppInfraCostSummaryResponse})
+var sGetAppInfraCostSummaryResponse_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eGetAppInfraCostSummaryResponse_appId})
+var sGetAppInfraCostSummaryResponse_costType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costType", ID: &iCostType, Members: &mCostType, Type: smithy.ShapeTypeEnum, Ext: &eGetAppInfraCostSummaryResponse_costType})
+var sGetAppInfraCostSummaryResponse_currency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currency", ID: &iCurrency, Members: &mCurrency, Type: smithy.ShapeTypeEnum, Ext: &eGetAppInfraCostSummaryResponse_currency})
+var sGetAppInfraCostSummaryResponse_groupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupBy", ID: &iInfraCostSummaryDimension, Members: &mInfraCostSummaryDimension, Type: smithy.ShapeTypeEnum, Ext: &eGetAppInfraCostSummaryResponse_groupBy})
+var sGetAppInfraCostSummaryResponse_total = smithy.NewStaticSchema(smithy.StaticSchema{Member: "total", ID: &i_CostValue, Type: smithy.ShapeTypeString, Ext: &eGetAppInfraCostSummaryResponse_total})
+var sGetAppInfraCostSummaryResponse_groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groups", ID: &i_CostGroupList, Members: &m_CostGroupList, Type: smithy.ShapeTypeList, Ext: &eGetAppInfraCostSummaryResponse_groups})
+var sGetAppInfraCostSummaryResponse_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAppInfraCostSummaryResponse_startedAt})
+var sGetAppInfraCostSummaryResponse_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAppInfraCostSummaryResponse_endedAt})
+var sGetAppInfraCostSummaryResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAppInfraCostSummaryResponse_updatedAt})
+var sGetAppRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppRequest, Members: &mGetAppRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAppRequest})
+var sGetAppRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetAppRequest_appId})
+var sGetAppRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_ResourceArn, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eGetAppRequest_identifier})
+var sGetAppRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eGetAppRequest_scope})
+var sGetAppResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppResponse, Members: &mGetAppResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAppResponse})
+var sGetAppResponse_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &iApp, Members: &mApp, Type: smithy.ShapeTypeStructure, Ext: &eGetAppResponse_app})
+var sGetAppPaymentRegistrationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppPaymentRegistrationRequest, Members: &mGetAppPaymentRegistrationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAppPaymentRegistrationRequest})
+var sGetAppPaymentRegistrationRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetAppPaymentRegistrationRequest_appId})
+var sGetAppPaymentRegistrationRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eGetAppPaymentRegistrationRequest_scope})
+var sGetAppPaymentRegistrationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppPaymentRegistrationResponse, Members: &mGetAppPaymentRegistrationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAppPaymentRegistrationResponse})
+var sGetAppPaymentRegistrationResponse_appPaymentRegistration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appPaymentRegistration", ID: &iAppPaymentRegistration, Members: &mAppPaymentRegistration, Type: smithy.ShapeTypeStructure, Ext: &eGetAppPaymentRegistrationResponse_appPaymentRegistration})
+var sGetAppRevenueSummaryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppRevenueSummaryRequest, Members: &mGetAppRevenueSummaryRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAppRevenueSummaryRequest})
+var sGetAppRevenueSummaryRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetAppRevenueSummaryRequest_appId})
+var sGetAppRevenueSummaryRequest_period = smithy.NewStaticSchema(smithy.StaticSchema{Member: "period", ID: &i_BillingPeriod, Type: smithy.ShapeTypeString, Ext: &eGetAppRevenueSummaryRequest_period})
+var sGetAppRevenueSummaryRequest_groupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupBy", ID: &iRevenueSummaryDimension, Members: &mRevenueSummaryDimension, Type: smithy.ShapeTypeEnum, Ext: &eGetAppRevenueSummaryRequest_groupBy})
+var sGetAppRevenueSummaryRequest_filterBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterBy", ID: &i_RevenueSummaryFilterBy, Members: &m_RevenueSummaryFilterBy, Type: smithy.ShapeTypeMap, Ext: &eGetAppRevenueSummaryRequest_filterBy})
+var sGetAppRevenueSummaryRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eGetAppRevenueSummaryRequest_scope})
+var sGetAppRevenueSummaryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppRevenueSummaryResponse, Members: &mGetAppRevenueSummaryResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAppRevenueSummaryResponse})
+var sGetAppRevenueSummaryResponse_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eGetAppRevenueSummaryResponse_appId})
+var sGetAppRevenueSummaryResponse_period = smithy.NewStaticSchema(smithy.StaticSchema{Member: "period", ID: &i_BillingPeriod, Type: smithy.ShapeTypeString, Ext: &eGetAppRevenueSummaryResponse_period})
+var sGetAppRevenueSummaryResponse_currency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currency", ID: &iCurrency, Members: &mCurrency, Type: smithy.ShapeTypeEnum, Ext: &eGetAppRevenueSummaryResponse_currency})
+var sGetAppRevenueSummaryResponse_groupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupBy", ID: &iRevenueSummaryDimension, Members: &mRevenueSummaryDimension, Type: smithy.ShapeTypeEnum, Ext: &eGetAppRevenueSummaryResponse_groupBy})
+var sGetAppRevenueSummaryResponse_totalRevenue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalRevenue", ID: &i_CostValue, Type: smithy.ShapeTypeString, Ext: &eGetAppRevenueSummaryResponse_totalRevenue})
+var sGetAppRevenueSummaryResponse_subscriptionRevenue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscriptionRevenue", ID: &i_CostValue, Type: smithy.ShapeTypeString, Ext: &eGetAppRevenueSummaryResponse_subscriptionRevenue})
+var sGetAppRevenueSummaryResponse_usageRevenue = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usageRevenue", ID: &i_CostValue, Type: smithy.ShapeTypeString, Ext: &eGetAppRevenueSummaryResponse_usageRevenue})
+var sGetAppRevenueSummaryResponse_groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groups", ID: &i_RevenueGroupList, Members: &m_RevenueGroupList, Type: smithy.ShapeTypeList, Ext: &eGetAppRevenueSummaryResponse_groups})
+var sGetAppRevenueSummaryResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAppRevenueSummaryResponse_updatedAt})
+var sGetAppSubscriptionSummaryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppSubscriptionSummaryRequest, Members: &mGetAppSubscriptionSummaryRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAppSubscriptionSummaryRequest})
+var sGetAppSubscriptionSummaryRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetAppSubscriptionSummaryRequest_appId})
+var sGetAppSubscriptionSummaryRequest_groupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupBy", ID: &iSubscriptionSummaryDimension, Members: &mSubscriptionSummaryDimension, Type: smithy.ShapeTypeEnum, Ext: &eGetAppSubscriptionSummaryRequest_groupBy})
+var sGetAppSubscriptionSummaryRequest_filterBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterBy", ID: &i_SubscriptionSummaryFilterBy, Members: &m_SubscriptionSummaryFilterBy, Type: smithy.ShapeTypeMap, Ext: &eGetAppSubscriptionSummaryRequest_filterBy})
+var sGetAppSubscriptionSummaryRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eGetAppSubscriptionSummaryRequest_scope})
+var sGetAppSubscriptionSummaryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppSubscriptionSummaryResponse, Members: &mGetAppSubscriptionSummaryResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAppSubscriptionSummaryResponse})
+var sGetAppSubscriptionSummaryResponse_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eGetAppSubscriptionSummaryResponse_appId})
+var sGetAppSubscriptionSummaryResponse_groupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupBy", ID: &iSubscriptionSummaryDimension, Members: &mSubscriptionSummaryDimension, Type: smithy.ShapeTypeEnum, Ext: &eGetAppSubscriptionSummaryResponse_groupBy})
+var sGetAppSubscriptionSummaryResponse_totalSubscribers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalSubscribers", ID: &i_Count, Type: smithy.ShapeTypeInteger, Ext: &eGetAppSubscriptionSummaryResponse_totalSubscribers})
+var sGetAppSubscriptionSummaryResponse_groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groups", ID: &i_SubscriptionGroupList, Members: &m_SubscriptionGroupList, Type: smithy.ShapeTypeList, Ext: &eGetAppSubscriptionSummaryResponse_groups})
+var sGetAppSubscriptionSummaryResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAppSubscriptionSummaryResponse_updatedAt})
+var sGetAppUsageSummaryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppUsageSummaryRequest, Members: &mGetAppUsageSummaryRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetAppUsageSummaryRequest})
+var sGetAppUsageSummaryRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetAppUsageSummaryRequest_appId})
+var sGetAppUsageSummaryRequest_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAppUsageSummaryRequest_startedAt})
+var sGetAppUsageSummaryRequest_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAppUsageSummaryRequest_endedAt})
+var sGetAppUsageSummaryRequest_groupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupBy", ID: &iUsageSummaryDimension, Members: &mUsageSummaryDimension, Type: smithy.ShapeTypeEnum, Ext: &eGetAppUsageSummaryRequest_groupBy})
+var sGetAppUsageSummaryRequest_filterBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "filterBy", ID: &i_UsageSummaryFilterBy, Members: &m_UsageSummaryFilterBy, Type: smithy.ShapeTypeMap, Ext: &eGetAppUsageSummaryRequest_filterBy})
+var sGetAppUsageSummaryRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eGetAppUsageSummaryRequest_scope})
+var sGetAppUsageSummaryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppUsageSummaryResponse, Members: &mGetAppUsageSummaryResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetAppUsageSummaryResponse})
+var sGetAppUsageSummaryResponse_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Type: smithy.ShapeTypeString, Ext: &eGetAppUsageSummaryResponse_appId})
+var sGetAppUsageSummaryResponse_groupBy = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groupBy", ID: &iUsageSummaryDimension, Members: &mUsageSummaryDimension, Type: smithy.ShapeTypeEnum, Ext: &eGetAppUsageSummaryResponse_groupBy})
+var sGetAppUsageSummaryResponse_totalEvents = smithy.NewStaticSchema(smithy.StaticSchema{Member: "totalEvents", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eGetAppUsageSummaryResponse_totalEvents})
+var sGetAppUsageSummaryResponse_groups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "groups", ID: &i_UsageGroupList, Members: &m_UsageGroupList, Type: smithy.ShapeTypeList, Ext: &eGetAppUsageSummaryResponse_groups})
+var sGetAppUsageSummaryResponse_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAppUsageSummaryResponse_startedAt})
+var sGetAppUsageSummaryResponse_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAppUsageSummaryResponse_endedAt})
+var sGetAppUsageSummaryResponse_updatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "updatedAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetAppUsageSummaryResponse_updatedAt})
+var sGetEntitlementDecisionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEntitlementDecisionRequest, Members: &mGetEntitlementDecisionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetEntitlementDecisionRequest})
+var sGetEntitlementDecisionRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetEntitlementDecisionRequest_appId})
+var sGetEntitlementDecisionRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &eGetEntitlementDecisionRequest_userId})
+var sGetEntitlementDecisionRequest_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_SourceEventType, Type: smithy.ShapeTypeString, Ext: &eGetEntitlementDecisionRequest_eventType})
+var sGetEntitlementDecisionRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Type: smithy.ShapeTypeEnum, Ext: &eGetEntitlementDecisionRequest_scope})
+var sGetEntitlementDecisionRequest_quantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quantity", ID: &i_Quantity, Type: smithy.ShapeTypeString, Ext: &eGetEntitlementDecisionRequest_quantity})
+var sGetEntitlementDecisionRequest_properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "properties", ID: &i_EventProperties, Members: &m_EventProperties, Type: smithy.ShapeTypeMap, Ext: &eGetEntitlementDecisionRequest_properties})
+var sGetEntitlementDecisionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetEntitlementDecisionResponse, Members: &mGetEntitlementDecisionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetEntitlementDecisionResponse})
+var sGetEntitlementDecisionResponse_decision = smithy.NewStaticSchema(smithy.StaticSchema{Member: "decision", ID: &iEntitlementDecision, Members: &mEntitlementDecision, Type: smithy.ShapeTypeEnum, Ext: &eGetEntitlementDecisionResponse_decision})
+var sGetEntitlementDecisionResponse_reason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "reason", ID: &iEntitlementReason, Members: &mEntitlementReason, Type: smithy.ShapeTypeStructure, Ext: &eGetEntitlementDecisionResponse_reason})
+var sGetEntitlementDecisionResponse_planId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planId", ID: &i_PlanId, Type: smithy.ShapeTypeString, Ext: &eGetEntitlementDecisionResponse_planId})
+var sGetEntitlementDecisionResponse_metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metrics", ID: &i_EntitlementMetricsList, Members: &m_EntitlementMetricsList, Type: smithy.ShapeTypeList, Ext: &eGetEntitlementDecisionResponse_metrics})
+var sGetMetricRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricRequest, Members: &mGetMetricRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricRequest})
+var sGetMetricRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetMetricRequest_appId})
+var sGetMetricRequest_metricId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricId", ID: &i_MetricId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetMetricRequest_metricId})
+var sGetMetricRequest_stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stage", ID: &iPlanStage, Members: &mPlanStage, Traits: &t64, Type: smithy.ShapeTypeEnum, Ext: &eGetMetricRequest_stage})
+var sGetMetricRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eGetMetricRequest_scope})
+var sGetMetricResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricResponse, Members: &mGetMetricResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricResponse})
+var sGetMetricResponse_metric = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metric", ID: &iMetric, Members: &mMetric, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricResponse_metric})
+var sGetMetricUsageRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricUsageRequest, Members: &mGetMetricUsageRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricUsageRequest})
+var sGetMetricUsageRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetMetricUsageRequest_appId})
+var sGetMetricUsageRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetMetricUsageRequest_userId})
+var sGetMetricUsageRequest_startedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "startedAt", ID: &i_Timestamp, Traits: &t65, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMetricUsageRequest_startedAt})
+var sGetMetricUsageRequest_endedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "endedAt", ID: &i_Timestamp, Traits: &t66, Type: smithy.ShapeTypeTimestamp, Ext: &eGetMetricUsageRequest_endedAt})
+var sGetMetricUsageRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eGetMetricUsageRequest_scope})
+var sGetMetricUsageRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_GetMetricUsageMaxResults, Traits: &t67, Type: smithy.ShapeTypeInteger, Ext: &eGetMetricUsageRequest_maxResults})
+var sGetMetricUsageRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eGetMetricUsageRequest_nextToken})
+var sGetMetricUsageResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetMetricUsageResponse, Members: &mGetMetricUsageResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetMetricUsageResponse})
+var sGetMetricUsageResponse_usage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "usage", ID: &i_MetricUsageList, Members: &m_MetricUsageList, Type: smithy.ShapeTypeList, Ext: &eGetMetricUsageResponse_usage})
+var sGetMetricUsageResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetMetricUsageResponse_nextToken})
+var sGetOneTimePriceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOneTimePriceRequest, Members: &mGetOneTimePriceRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetOneTimePriceRequest})
+var sGetOneTimePriceRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetOneTimePriceRequest_appId})
+var sGetOneTimePriceRequest_oneTimePriceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oneTimePriceId", ID: &i_OneTimePriceId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetOneTimePriceRequest_oneTimePriceId})
+var sGetOneTimePriceRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eGetOneTimePriceRequest_scope})
+var sGetOneTimePriceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetOneTimePriceResponse, Members: &mGetOneTimePriceResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetOneTimePriceResponse})
+var sGetOneTimePriceResponse_oneTimePrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oneTimePrice", ID: &iOneTimePrice, Members: &mOneTimePrice, Type: smithy.ShapeTypeStructure, Ext: &eGetOneTimePriceResponse_oneTimePrice})
+var sGetPlanRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlanRequest, Members: &mGetPlanRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanRequest})
+var sGetPlanRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetPlanRequest_appId})
+var sGetPlanRequest_planId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planId", ID: &i_PlanId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetPlanRequest_planId})
+var sGetPlanRequest_stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stage", ID: &iPlanStage, Members: &mPlanStage, Traits: &t64, Type: smithy.ShapeTypeEnum, Ext: &eGetPlanRequest_stage})
+var sGetPlanRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eGetPlanRequest_scope})
+var sGetPlanResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlanResponse, Members: &mGetPlanResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanResponse})
+var sGetPlanResponse_plan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "plan", ID: &iPlan, Members: &mPlan, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanResponse_plan})
+var sGetPlanRecommendationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlanRecommendationRequest, Members: &mGetPlanRecommendationRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanRecommendationRequest})
+var sGetPlanRecommendationRequest_appName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appName", ID: &i_PlanRecommendationAppName, Type: smithy.ShapeTypeString, Ext: &eGetPlanRecommendationRequest_appName})
+var sGetPlanRecommendationRequest_segment = smithy.NewStaticSchema(smithy.StaticSchema{Member: "segment", ID: &iCustomerSegment, Members: &mCustomerSegment, Type: smithy.ShapeTypeEnum, Ext: &eGetPlanRecommendationRequest_segment})
+var sGetPlanRecommendationRequest_appType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appType", ID: &iPlanRecommendationAppType, Members: &mPlanRecommendationAppType, Type: smithy.ShapeTypeEnum, Ext: &eGetPlanRecommendationRequest_appType})
+var sGetPlanRecommendationRequest_valueKind = smithy.NewStaticSchema(smithy.StaticSchema{Member: "valueKind", ID: &iValueKind, Members: &mValueKind, Type: smithy.ShapeTypeEnum, Ext: &eGetPlanRecommendationRequest_valueKind})
+var sGetPlanRecommendationRequest_actions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "actions", ID: &i_BillableActionList, Members: &m_BillableActionList, Type: smithy.ShapeTypeList, Ext: &eGetPlanRecommendationRequest_actions})
+var sGetPlanRecommendationRequest_hourlyRate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "hourlyRate", ID: &i_HourlyRate, Traits: &t50, Type: smithy.ShapeTypeDouble, Ext: &eGetPlanRecommendationRequest_hourlyRate})
+var sGetPlanRecommendationRequest_valueShare = smithy.NewStaticSchema(smithy.StaticSchema{Member: "valueShare", ID: &i_ValueShare, Traits: &t50, Type: smithy.ShapeTypeDouble, Ext: &eGetPlanRecommendationRequest_valueShare})
+var sGetPlanRecommendationRequest_features = smithy.NewStaticSchema(smithy.StaticSchema{Member: "features", ID: &iFeatureScores, Members: &mFeatureScores, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanRecommendationRequest_features})
+var sGetPlanRecommendationRequest_costs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costs", ID: &iCostInputs, Members: &mCostInputs, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanRecommendationRequest_costs})
+var sGetPlanRecommendationRequest_alternatives = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alternatives", ID: &iAlternativeInputs, Members: &mAlternativeInputs, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanRecommendationRequest_alternatives})
+var sGetPlanRecommendationRequest_market = smithy.NewStaticSchema(smithy.StaticSchema{Member: "market", ID: &iMarketInputs, Members: &mMarketInputs, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanRecommendationRequest_market})
+var sGetPlanRecommendationRequest_planOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planOptions", ID: &iPlanOptions, Members: &mPlanOptions, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanRecommendationRequest_planOptions})
+var sGetPlanRecommendationRequest_context = smithy.NewStaticSchema(smithy.StaticSchema{Member: "context", ID: &iRequestContext, Members: &mRequestContext, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanRecommendationRequest_context})
+var sGetPlanRecommendationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetPlanRecommendationResponse, Members: &mGetPlanRecommendationResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanRecommendationResponse})
+var sGetPlanRecommendationResponse_pricingModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pricingModel", ID: &iPricingModel, Members: &mPricingModel, Type: smithy.ShapeTypeEnum, Ext: &eGetPlanRecommendationResponse_pricingModel})
+var sGetPlanRecommendationResponse_recommendedPrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedPrice", ID: &iPrice, Members: &mPrice, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanRecommendationResponse_recommendedPrice})
+var sGetPlanRecommendationResponse_recommendedPriceRange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendedPriceRange", ID: &iPriceRange, Members: &mPriceRange, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanRecommendationResponse_recommendedPriceRange})
+var sGetPlanRecommendationResponse_unitPrices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unitPrices", ID: &i_UnitPriceList, Members: &m_UnitPriceList, Type: smithy.ShapeTypeList, Ext: &eGetPlanRecommendationResponse_unitPrices})
+var sGetPlanRecommendationResponse_plans = smithy.NewStaticSchema(smithy.StaticSchema{Member: "plans", ID: &i_RecommendedPlanList, Members: &m_RecommendedPlanList, Type: smithy.ShapeTypeList, Ext: &eGetPlanRecommendationResponse_plans})
+var sGetPlanRecommendationResponse_creditPacks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "creditPacks", ID: &i_RecommendedCreditPackList, Members: &m_RecommendedCreditPackList, Type: smithy.ShapeTypeList, Ext: &eGetPlanRecommendationResponse_creditPacks})
+var sGetPlanRecommendationResponse_verdict = smithy.NewStaticSchema(smithy.StaticSchema{Member: "verdict", ID: &iRecommendationVerdict, Members: &mRecommendationVerdict, Type: smithy.ShapeTypeEnum, Ext: &eGetPlanRecommendationResponse_verdict})
+var sGetPlanRecommendationResponse_confidence = smithy.NewStaticSchema(smithy.StaticSchema{Member: "confidence", ID: &iRecommendationConfidence, Members: &mRecommendationConfidence, Type: smithy.ShapeTypeEnum, Ext: &eGetPlanRecommendationResponse_confidence})
+var sGetPlanRecommendationResponse_confidenceReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "confidenceReason", ID: &i_RecommendationText, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eGetPlanRecommendationResponse_confidenceReason})
+var sGetPlanRecommendationResponse_basis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "basis", ID: &i_RecommendationText, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eGetPlanRecommendationResponse_basis})
+var sGetPlanRecommendationResponse_costs = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costs", ID: &iCostOutcome, Members: &mCostOutcome, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanRecommendationResponse_costs})
+var sGetPlanRecommendationResponse_alternatives = smithy.NewStaticSchema(smithy.StaticSchema{Member: "alternatives", ID: &iAlternativesOutcome, Members: &mAlternativesOutcome, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanRecommendationResponse_alternatives})
+var sGetPlanRecommendationResponse_planOptions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planOptions", ID: &iPlanOptionsOutcome, Members: &mPlanOptionsOutcome, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanRecommendationResponse_planOptions})
+var sGetPlanRecommendationResponse_analysis = smithy.NewStaticSchema(smithy.StaticSchema{Member: "analysis", ID: &iPricingAnalysis, Members: &mPricingAnalysis, Traits: &t50, Type: smithy.ShapeTypeStructure, Ext: &eGetPlanRecommendationResponse_analysis})
+var sGetPlanRecommendationResponse_recommendationVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "recommendationVersion", ID: &i_RecommendationVersion, Type: smithy.ShapeTypeString, Ext: &eGetPlanRecommendationResponse_recommendationVersion})
+var sGetPlanRecommendationResponse_summary = smithy.NewStaticSchema(smithy.StaticSchema{Member: "summary", ID: &i_RenderedText, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eGetPlanRecommendationResponse_summary})
+var sGetPlanRecommendationResponse_details = smithy.NewStaticSchema(smithy.StaticSchema{Member: "details", ID: &i_RenderedText, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eGetPlanRecommendationResponse_details})
+var sGetSubscriptionHistoryRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscriptionHistoryRequest, Members: &mGetSubscriptionHistoryRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSubscriptionHistoryRequest})
+var sGetSubscriptionHistoryRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetSubscriptionHistoryRequest_appId})
+var sGetSubscriptionHistoryRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetSubscriptionHistoryRequest_userId})
+var sGetSubscriptionHistoryRequest_effectiveAfter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveAfter", ID: &i_Timestamp, Traits: &t69, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSubscriptionHistoryRequest_effectiveAfter})
+var sGetSubscriptionHistoryRequest_effectiveBefore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveBefore", ID: &i_Timestamp, Traits: &t70, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSubscriptionHistoryRequest_effectiveBefore})
+var sGetSubscriptionHistoryRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t67, Type: smithy.ShapeTypeInteger, Ext: &eGetSubscriptionHistoryRequest_maxResults})
+var sGetSubscriptionHistoryRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eGetSubscriptionHistoryRequest_nextToken})
+var sGetSubscriptionHistoryRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eGetSubscriptionHistoryRequest_scope})
+var sGetSubscriptionHistoryResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscriptionHistoryResponse, Members: &mGetSubscriptionHistoryResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSubscriptionHistoryResponse})
+var sGetSubscriptionHistoryResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_SubscriptionRecordList, Members: &m_SubscriptionRecordList, Type: smithy.ShapeTypeList, Ext: &eGetSubscriptionHistoryResponse_items})
+var sGetSubscriptionHistoryResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eGetSubscriptionHistoryResponse_nextToken})
+var sGetSubscriptionRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscriptionRequest, Members: &mGetSubscriptionRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetSubscriptionRequest})
+var sGetSubscriptionRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetSubscriptionRequest_appId})
+var sGetSubscriptionRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetSubscriptionRequest_userId})
+var sGetSubscriptionRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eGetSubscriptionRequest_scope})
+var sGetSubscriptionResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetSubscriptionResponse, Members: &mGetSubscriptionResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetSubscriptionResponse})
+var sGetSubscriptionResponse_subscription = smithy.NewStaticSchema(smithy.StaticSchema{Member: "subscription", ID: &iSubscription, Members: &mSubscription, Type: smithy.ShapeTypeStructure, Ext: &eGetSubscriptionResponse_subscription})
+var sGetSubscriptionResponse_pendingChange = smithy.NewStaticSchema(smithy.StaticSchema{Member: "pendingChange", ID: &iPendingChange, Members: &mPendingChange, Type: smithy.ShapeTypeStructure, Ext: &eGetSubscriptionResponse_pendingChange})
+var sGetSubscriptionResponse_currentPeriodEndsAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currentPeriodEndsAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetSubscriptionResponse_currentPeriodEndsAt})
+var sGetThirdPartyCostRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetThirdPartyCostRequest, Members: &mGetThirdPartyCostRequest, Type: smithy.ShapeTypeStructure, Ext: &eGetThirdPartyCostRequest})
+var sGetThirdPartyCostRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetThirdPartyCostRequest_appId})
+var sGetThirdPartyCostRequest_costId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costId", ID: &i_ThirdPartyCostId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eGetThirdPartyCostRequest_costId})
+var sGetThirdPartyCostResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetThirdPartyCostResponse, Members: &mGetThirdPartyCostResponse, Type: smithy.ShapeTypeStructure, Ext: &eGetThirdPartyCostResponse})
+var sGetThirdPartyCostResponse_item = smithy.NewStaticSchema(smithy.StaticSchema{Member: "item", ID: &iThirdPartyCostItem, Members: &mThirdPartyCostItem, Type: smithy.ShapeTypeStructure, Ext: &eGetThirdPartyCostResponse_item})
+var sListAppsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppsRequest, Members: &mListAppsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListAppsRequest})
+var sListAppsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t67, Type: smithy.ShapeTypeInteger, Ext: &eListAppsRequest_maxResults})
+var sListAppsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eListAppsRequest_nextToken})
+var sListAppsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppsResponse, Members: &mListAppsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListAppsResponse})
+var sListAppsResponse_apps = smithy.NewStaticSchema(smithy.StaticSchema{Member: "apps", ID: &i_AppList, Members: &m_AppList, Type: smithy.ShapeTypeList, Ext: &eListAppsResponse_apps})
+var sListAppsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListAppsResponse_nextToken})
+var sListMetricsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetricsRequest, Members: &mListMetricsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListMetricsRequest})
+var sListMetricsRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListMetricsRequest_appId})
+var sListMetricsRequest_stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stage", ID: &iPlanStage, Members: &mPlanStage, Traits: &t64, Type: smithy.ShapeTypeEnum, Ext: &eListMetricsRequest_stage})
+var sListMetricsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t67, Type: smithy.ShapeTypeInteger, Ext: &eListMetricsRequest_maxResults})
+var sListMetricsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eListMetricsRequest_nextToken})
+var sListMetricsRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eListMetricsRequest_scope})
+var sListMetricsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListMetricsResponse, Members: &mListMetricsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListMetricsResponse})
+var sListMetricsResponse_metrics = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metrics", ID: &i_MetricList, Members: &m_MetricList, Type: smithy.ShapeTypeList, Ext: &eListMetricsResponse_metrics})
+var sListMetricsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListMetricsResponse_nextToken})
+var sListOneTimePricesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOneTimePricesRequest, Members: &mListOneTimePricesRequest, Type: smithy.ShapeTypeStructure, Ext: &eListOneTimePricesRequest})
+var sListOneTimePricesRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListOneTimePricesRequest_appId})
+var sListOneTimePricesRequest_stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stage", ID: &iPlanStage, Members: &mPlanStage, Traits: &t64, Type: smithy.ShapeTypeEnum, Ext: &eListOneTimePricesRequest_stage})
+var sListOneTimePricesRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &pInteger, Traits: &t67, Type: smithy.ShapeTypeInteger, Ext: &eListOneTimePricesRequest_maxResults})
+var sListOneTimePricesRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eListOneTimePricesRequest_nextToken})
+var sListOneTimePricesRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eListOneTimePricesRequest_scope})
+var sListOneTimePricesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListOneTimePricesResponse, Members: &mListOneTimePricesResponse, Type: smithy.ShapeTypeStructure, Ext: &eListOneTimePricesResponse})
+var sListOneTimePricesResponse_oneTimePrices = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oneTimePrices", ID: &i_OneTimePriceList, Members: &m_OneTimePriceList, Type: smithy.ShapeTypeList, Ext: &eListOneTimePricesResponse_oneTimePrices})
+var sListOneTimePricesResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListOneTimePricesResponse_nextToken})
+var sListPlansRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPlansRequest, Members: &mListPlansRequest, Type: smithy.ShapeTypeStructure, Ext: &eListPlansRequest})
+var sListPlansRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListPlansRequest_appId})
+var sListPlansRequest_stage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "stage", ID: &iPlanStage, Members: &mPlanStage, Traits: &t64, Type: smithy.ShapeTypeEnum, Ext: &eListPlansRequest_stage})
+var sListPlansRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t67, Type: smithy.ShapeTypeInteger, Ext: &eListPlansRequest_maxResults})
+var sListPlansRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eListPlansRequest_nextToken})
+var sListPlansRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eListPlansRequest_scope})
+var sListPlansResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListPlansResponse, Members: &mListPlansResponse, Type: smithy.ShapeTypeStructure, Ext: &eListPlansResponse})
+var sListPlansResponse_plans = smithy.NewStaticSchema(smithy.StaticSchema{Member: "plans", ID: &i_PlanList, Members: &m_PlanList, Type: smithy.ShapeTypeList, Ext: &eListPlansResponse_plans})
+var sListPlansResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListPlansResponse_nextToken})
+var sListSubscriptionsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscriptionsRequest, Members: &mListSubscriptionsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListSubscriptionsRequest})
+var sListSubscriptionsRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListSubscriptionsRequest_appId})
+var sListSubscriptionsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t67, Type: smithy.ShapeTypeInteger, Ext: &eListSubscriptionsRequest_maxResults})
+var sListSubscriptionsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eListSubscriptionsRequest_nextToken})
+var sListSubscriptionsRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eListSubscriptionsRequest_scope})
+var sListSubscriptionsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListSubscriptionsResponse, Members: &mListSubscriptionsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListSubscriptionsResponse})
+var sListSubscriptionsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_SubscriptionSummaryList, Members: &m_SubscriptionSummaryList, Type: smithy.ShapeTypeList, Ext: &eListSubscriptionsResponse_items})
+var sListSubscriptionsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListSubscriptionsResponse_nextToken})
+var sListTagsForResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceRequest, Members: &mListTagsForResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceRequest})
+var sListTagsForResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_TaggableResourceArn, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListTagsForResourceRequest_resourceArn})
+var sListTagsForResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsForResourceResponse, Members: &mListTagsForResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eListTagsForResourceResponse})
+var sListTagsForResourceResponse_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsForResourceResponse_tags})
+var sListThirdPartyCostsRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListThirdPartyCostsRequest, Members: &mListThirdPartyCostsRequest, Type: smithy.ShapeTypeStructure, Ext: &eListThirdPartyCostsRequest})
+var sListThirdPartyCostsRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eListThirdPartyCostsRequest_appId})
+var sListThirdPartyCostsRequest_maxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "maxResults", ID: &i_MaxResults, Traits: &t67, Type: smithy.ShapeTypeInteger, Ext: &eListThirdPartyCostsRequest_maxResults})
+var sListThirdPartyCostsRequest_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Traits: &t68, Type: smithy.ShapeTypeString, Ext: &eListThirdPartyCostsRequest_nextToken})
+var sListThirdPartyCostsResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListThirdPartyCostsResponse, Members: &mListThirdPartyCostsResponse, Type: smithy.ShapeTypeStructure, Ext: &eListThirdPartyCostsResponse})
+var sListThirdPartyCostsResponse_items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "items", ID: &i_ThirdPartyCostItemList, Members: &m_ThirdPartyCostItemList, Type: smithy.ShapeTypeList, Ext: &eListThirdPartyCostsResponse_items})
+var sListThirdPartyCostsResponse_nextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "nextToken", ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &eListThirdPartyCostsResponse_nextToken})
+var sPublishDraftRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishDraftRequest, Members: &mPublishDraftRequest, Type: smithy.ShapeTypeStructure, Ext: &ePublishDraftRequest})
+var sPublishDraftRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &ePublishDraftRequest_appId})
+var sPublishDraftResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPublishDraftResponse, Members: &mPublishDraftResponse, Type: smithy.ShapeTypeStructure, Ext: &ePublishDraftResponse})
+var sPublishDraftResponse_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &iApp, Members: &mApp, Type: smithy.ShapeTypeStructure, Ext: &ePublishDraftResponse_app})
+var sPutAwsServiceEventRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAwsServiceEventRequest, Members: &mPutAwsServiceEventRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutAwsServiceEventRequest})
+var sPutAwsServiceEventRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &ePutAwsServiceEventRequest_appId})
+var sPutAwsServiceEventRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &ePutAwsServiceEventRequest_clientToken})
+var sPutAwsServiceEventRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &ePutAwsServiceEventRequest_userId})
+var sPutAwsServiceEventRequest_service = smithy.NewStaticSchema(smithy.StaticSchema{Member: "service", ID: &i_ServiceName, Type: smithy.ShapeTypeString, Ext: &ePutAwsServiceEventRequest_service})
+var sPutAwsServiceEventRequest_operation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "operation", ID: &i_OperationName, Type: smithy.ShapeTypeString, Ext: &ePutAwsServiceEventRequest_operation})
+var sPutAwsServiceEventRequest_quantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quantity", ID: &i_Quantity, Type: smithy.ShapeTypeString, Ext: &ePutAwsServiceEventRequest_quantity})
+var sPutAwsServiceEventRequest_timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePutAwsServiceEventRequest_timestamp})
+var sPutAwsServiceEventRequest_awsRegion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "awsRegion", ID: &i_Region, Type: smithy.ShapeTypeString, Ext: &ePutAwsServiceEventRequest_awsRegion})
+var sPutAwsServiceEventRequest_properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "properties", ID: &i_EventProperties, Members: &m_EventProperties, Type: smithy.ShapeTypeMap, Ext: &ePutAwsServiceEventRequest_properties})
+var sPutAwsServiceEventRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &ePutAwsServiceEventRequest_scope})
+var sPutAwsServiceEventResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAwsServiceEventResponse, Members: &mPutAwsServiceEventResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutAwsServiceEventResponse})
+var sPutAwsServiceEventResponse_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutAwsServiceEventResponse_eventId})
+var sPutAwsServiceEventResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &iServiceEventStatus, Members: &mServiceEventStatus, Type: smithy.ShapeTypeEnum, Ext: &ePutAwsServiceEventResponse_status})
+var sPutCustomChargesRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCustomChargesRequest, Members: &mPutCustomChargesRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutCustomChargesRequest})
+var sPutCustomChargesRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &ePutCustomChargesRequest_appId})
+var sPutCustomChargesRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &ePutCustomChargesRequest_userId})
+var sPutCustomChargesRequest_charges = smithy.NewStaticSchema(smithy.StaticSchema{Member: "charges", ID: &i_CustomChargeList, Members: &m_CustomChargeList, Type: smithy.ShapeTypeList, Ext: &ePutCustomChargesRequest_charges})
+var sPutCustomChargesRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &ePutCustomChargesRequest_scope})
+var sPutCustomChargesResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutCustomChargesResponse, Members: &mPutCustomChargesResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutCustomChargesResponse})
+var sPutCustomChargesResponse_billingPeriodStartAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billingPeriodStartAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePutCustomChargesResponse_billingPeriodStartAt})
+var sPutCustomChargesResponse_billingPeriodEndAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "billingPeriodEndAt", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePutCustomChargesResponse_billingPeriodEndAt})
+var sPutEventRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEventRequest, Members: &mPutEventRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutEventRequest})
+var sPutEventRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &ePutEventRequest_appId})
+var sPutEventRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &ePutEventRequest_clientToken})
+var sPutEventRequest_userId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "userId", ID: &i_UserId, Type: smithy.ShapeTypeString, Ext: &ePutEventRequest_userId})
+var sPutEventRequest_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_SourceEventType, Type: smithy.ShapeTypeString, Ext: &ePutEventRequest_eventType})
+var sPutEventRequest_quantity = smithy.NewStaticSchema(smithy.StaticSchema{Member: "quantity", ID: &i_Quantity, Type: smithy.ShapeTypeString, Ext: &ePutEventRequest_quantity})
+var sPutEventRequest_timestamp = smithy.NewStaticSchema(smithy.StaticSchema{Member: "timestamp", ID: &i_Timestamp, Type: smithy.ShapeTypeTimestamp, Ext: &ePutEventRequest_timestamp})
+var sPutEventRequest_properties = smithy.NewStaticSchema(smithy.StaticSchema{Member: "properties", ID: &i_EventProperties, Members: &m_EventProperties, Type: smithy.ShapeTypeMap, Ext: &ePutEventRequest_properties})
+var sPutEventRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &ePutEventRequest_scope})
+var sPutEventResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutEventResponse, Members: &mPutEventResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutEventResponse})
+var sPutEventResponse_eventId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutEventResponse_eventId})
+var sPutEventResponse_status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "status", ID: &pString, Type: smithy.ShapeTypeString, Ext: &ePutEventResponse_status})
+var sPutThirdPartyCostRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutThirdPartyCostRequest, Members: &mPutThirdPartyCostRequest, Type: smithy.ShapeTypeStructure, Ext: &ePutThirdPartyCostRequest})
+var sPutThirdPartyCostRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &ePutThirdPartyCostRequest_appId})
+var sPutThirdPartyCostRequest_costId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costId", ID: &i_ThirdPartyCostId, Type: smithy.ShapeTypeString, Ext: &ePutThirdPartyCostRequest_costId})
+var sPutThirdPartyCostRequest_label = smithy.NewStaticSchema(smithy.StaticSchema{Member: "label", ID: &i_ThirdPartyCostLabel, Type: smithy.ShapeTypeString, Ext: &ePutThirdPartyCostRequest_label})
+var sPutThirdPartyCostRequest_amount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "amount", ID: &i_CostValue, Type: smithy.ShapeTypeString, Ext: &ePutThirdPartyCostRequest_amount})
+var sPutThirdPartyCostRequest_frequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "frequency", ID: &iThirdPartyCostFrequency, Members: &mThirdPartyCostFrequency, Type: smithy.ShapeTypeEnum, Ext: &ePutThirdPartyCostRequest_frequency})
+var sPutThirdPartyCostRequest_currency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "currency", ID: &iCurrency, Members: &mCurrency, Type: smithy.ShapeTypeEnum, Ext: &ePutThirdPartyCostRequest_currency})
+var sPutThirdPartyCostRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_ThirdPartyCostDescription, Type: smithy.ShapeTypeString, Ext: &ePutThirdPartyCostRequest_description})
+var sPutThirdPartyCostRequest_effectiveFrom = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveFrom", ID: &i_ThirdPartyCostMonth, Type: smithy.ShapeTypeString, Ext: &ePutThirdPartyCostRequest_effectiveFrom})
+var sPutThirdPartyCostRequest_effectiveTo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "effectiveTo", ID: &i_ThirdPartyCostMonth, Type: smithy.ShapeTypeString, Ext: &ePutThirdPartyCostRequest_effectiveTo})
+var sPutThirdPartyCostRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &ePutThirdPartyCostRequest_clientToken})
+var sPutThirdPartyCostResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutThirdPartyCostResponse, Members: &mPutThirdPartyCostResponse, Type: smithy.ShapeTypeStructure, Ext: &ePutThirdPartyCostResponse})
+var sPutThirdPartyCostResponse_item = smithy.NewStaticSchema(smithy.StaticSchema{Member: "item", ID: &iThirdPartyCostItem, Members: &mThirdPartyCostItem, Type: smithy.ShapeTypeStructure, Ext: &ePutThirdPartyCostResponse_item})
+var sTagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceRequest, Members: &mTagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceRequest})
+var sTagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_TaggableResourceArn, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eTagResourceRequest_resourceArn})
+var sTagResourceRequest_tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tags", ID: &i_TagMap, Members: &m_TagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceRequest_tags})
+var sTagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceResponse})
+var sUntagResourceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceRequest, Members: &mUntagResourceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceRequest})
+var sUntagResourceRequest_resourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "resourceArn", ID: &i_TaggableResourceArn, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUntagResourceRequest_resourceArn})
+var sUntagResourceRequest_tagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "tagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Traits: &t71, Type: smithy.ShapeTypeList, Ext: &eUntagResourceRequest_tagKeys})
+var sUntagResourceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceResponse})
+var sUpdateAppRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAppRequest, Members: &mUpdateAppRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppRequest})
+var sUpdateAppRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdateAppRequest_appId})
+var sUpdateAppRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_AppName, Type: smithy.ShapeTypeString, Ext: &eUpdateAppRequest_name})
+var sUpdateAppRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_AppDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateAppRequest_description})
+var sUpdateAppRequest_identifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "identifier", ID: &i_ResourceArn, Traits: &t62, Type: smithy.ShapeTypeString, Ext: &eUpdateAppRequest_identifier})
+var sUpdateAppRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eUpdateAppRequest_scope})
+var sUpdateAppRequest_costTracking = smithy.NewStaticSchema(smithy.StaticSchema{Member: "costTracking", ID: &iCostTrackingConfiguration, Members: &mCostTrackingConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppRequest_costTracking})
+var sUpdateAppResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAppResponse, Members: &mUpdateAppResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppResponse})
+var sUpdateAppResponse_app = smithy.NewStaticSchema(smithy.StaticSchema{Member: "app", ID: &iApp, Members: &mApp, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppResponse_app})
+var sUpdateAppPaymentRegistrationRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAppPaymentRegistrationRequest, Members: &mUpdateAppPaymentRegistrationRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppPaymentRegistrationRequest})
+var sUpdateAppPaymentRegistrationRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdateAppPaymentRegistrationRequest_appId})
+var sUpdateAppPaymentRegistrationRequest_paymentRegistrationId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "paymentRegistrationId", ID: &i_PaymentRegistrationId, Type: smithy.ShapeTypeString, Ext: &eUpdateAppPaymentRegistrationRequest_paymentRegistrationId})
+var sUpdateAppPaymentRegistrationRequest_legalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "legalName", ID: &i_LegalName, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eUpdateAppPaymentRegistrationRequest_legalName})
+var sUpdateAppPaymentRegistrationRequest_developerAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "developerAddress", ID: &iDeveloperAddress, Members: &mDeveloperAddress, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppPaymentRegistrationRequest_developerAddress})
+var sUpdateAppPaymentRegistrationRequest_taxRegistrationNumber = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrationNumber", ID: &i_TaxRegistrationNumber, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eUpdateAppPaymentRegistrationRequest_taxRegistrationNumber})
+var sUpdateAppPaymentRegistrationRequest_email = smithy.NewStaticSchema(smithy.StaticSchema{Member: "email", ID: &i_Email, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eUpdateAppPaymentRegistrationRequest_email})
+var sUpdateAppPaymentRegistrationRequest_supportEmail = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportEmail", ID: &i_Email, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eUpdateAppPaymentRegistrationRequest_supportEmail})
+var sUpdateAppPaymentRegistrationRequest_displayName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "displayName", ID: &i_SellerDisplayName, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eUpdateAppPaymentRegistrationRequest_displayName})
+var sUpdateAppPaymentRegistrationRequest_supportPhone = smithy.NewStaticSchema(smithy.StaticSchema{Member: "supportPhone", ID: &i_SupportPhone, Traits: &t50, Type: smithy.ShapeTypeString, Ext: &eUpdateAppPaymentRegistrationRequest_supportPhone})
+var sUpdateAppPaymentRegistrationRequest_invoiceLogo = smithy.NewStaticSchema(smithy.StaticSchema{Member: "invoiceLogo", ID: &i_InvoiceLogo, Traits: &t50, Type: smithy.ShapeTypeBlob, Ext: &eUpdateAppPaymentRegistrationRequest_invoiceLogo})
+var sUpdateAppPaymentRegistrationRequest_taxRegistrations = smithy.NewStaticSchema(smithy.StaticSchema{Member: "taxRegistrations", ID: &i_TaxRegistrationList, Members: &m_TaxRegistrationList, Type: smithy.ShapeTypeList, Ext: &eUpdateAppPaymentRegistrationRequest_taxRegistrations})
+var sUpdateAppPaymentRegistrationRequest_scope = smithy.NewStaticSchema(smithy.StaticSchema{Member: "scope", ID: &iRequestScope, Members: &mRequestScope, Traits: &t61, Type: smithy.ShapeTypeEnum, Ext: &eUpdateAppPaymentRegistrationRequest_scope})
+var sUpdateAppPaymentRegistrationResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAppPaymentRegistrationResponse, Members: &mUpdateAppPaymentRegistrationResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppPaymentRegistrationResponse})
+var sUpdateAppPaymentRegistrationResponse_appPaymentRegistration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appPaymentRegistration", ID: &iAppPaymentRegistration, Members: &mAppPaymentRegistration, Type: smithy.ShapeTypeStructure, Ext: &eUpdateAppPaymentRegistrationResponse_appPaymentRegistration})
+var sUpdateMetricRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMetricRequest, Members: &mUpdateMetricRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMetricRequest})
+var sUpdateMetricRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdateMetricRequest_appId})
+var sUpdateMetricRequest_metricId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metricId", ID: &i_MetricId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdateMetricRequest_metricId})
+var sUpdateMetricRequest_name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "name", ID: &i_MetricDisplayName, Type: smithy.ShapeTypeString, Ext: &eUpdateMetricRequest_name})
+var sUpdateMetricRequest_description = smithy.NewStaticSchema(smithy.StaticSchema{Member: "description", ID: &i_MetricDescription, Type: smithy.ShapeTypeString, Ext: &eUpdateMetricRequest_description})
+var sUpdateMetricRequest_eventType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "eventType", ID: &i_SourceEventType, Type: smithy.ShapeTypeString, Ext: &eUpdateMetricRequest_eventType})
+var sUpdateMetricRequest_unitName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "unitName", ID: &i_UnitName, Type: smithy.ShapeTypeString, Ext: &eUpdateMetricRequest_unitName})
+var sUpdateMetricRequest_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iMetricDefinition, Members: &mMetricDefinition, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMetricRequest_definition})
+var sUpdateMetricResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateMetricResponse, Members: &mUpdateMetricResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMetricResponse})
+var sUpdateMetricResponse_metric = smithy.NewStaticSchema(smithy.StaticSchema{Member: "metric", ID: &iMetric, Members: &mMetric, Type: smithy.ShapeTypeStructure, Ext: &eUpdateMetricResponse_metric})
+var sUpdateOneTimePriceRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateOneTimePriceRequest, Members: &mUpdateOneTimePriceRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOneTimePriceRequest})
+var sUpdateOneTimePriceRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdateOneTimePriceRequest_appId})
+var sUpdateOneTimePriceRequest_oneTimePriceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oneTimePriceId", ID: &i_OneTimePriceId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdateOneTimePriceRequest_oneTimePriceId})
+var sUpdateOneTimePriceRequest_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iOneTimePriceDefinition, Members: &mOneTimePriceDefinition, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOneTimePriceRequest_definition})
+var sUpdateOneTimePriceRequest_clientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "clientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eUpdateOneTimePriceRequest_clientToken})
+var sUpdateOneTimePriceResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateOneTimePriceResponse, Members: &mUpdateOneTimePriceResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOneTimePriceResponse})
+var sUpdateOneTimePriceResponse_oneTimePrice = smithy.NewStaticSchema(smithy.StaticSchema{Member: "oneTimePrice", ID: &iOneTimePrice, Members: &mOneTimePrice, Type: smithy.ShapeTypeStructure, Ext: &eUpdateOneTimePriceResponse_oneTimePrice})
+var sUpdatePlanRequest = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePlanRequest, Members: &mUpdatePlanRequest, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePlanRequest})
+var sUpdatePlanRequest_appId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "appId", ID: &i_AppId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdatePlanRequest_appId})
+var sUpdatePlanRequest_planId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "planId", ID: &i_PlanId, Traits: &t60, Type: smithy.ShapeTypeString, Ext: &eUpdatePlanRequest_planId})
+var sUpdatePlanRequest_definition = smithy.NewStaticSchema(smithy.StaticSchema{Member: "definition", ID: &iPlanDefinition, Members: &mPlanDefinition, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePlanRequest_definition})
+var sUpdatePlanResponse = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdatePlanResponse, Members: &mUpdatePlanResponse, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePlanResponse})
+var sUpdatePlanResponse_plan = smithy.NewStaticSchema(smithy.StaticSchema{Member: "plan", ID: &iPlan, Members: &mPlan, Type: smithy.ShapeTypeStructure, Ext: &eUpdatePlanResponse_plan})
+
+var ArchiveMetric = &sArchiveMetric
+
+var ArchivePlan = &sArchivePlan
+
+var CancelSubscription = &sCancelSubscription
+
+var CreateApp = &sCreateApp
+
+var CreateAppPaymentRegistration = &sCreateAppPaymentRegistration
+
+var CreateBillingPortalSession = &sCreateBillingPortalSession
+
+var CreateMetric = &sCreateMetric
+
+var CreateOneTimeCheckoutSession = &sCreateOneTimeCheckoutSession
+
+var CreateOneTimePrice = &sCreateOneTimePrice
+
+var CreatePlan = &sCreatePlan
+
+var CreateSubscriptionCheckoutSession = &sCreateSubscriptionCheckoutSession
+
+var DeleteApp = &sDeleteApp
+
+var DeleteOneTimePrice = &sDeleteOneTimePrice
+
+var DeleteThirdPartyCost = &sDeleteThirdPartyCost
+
+var GetApp = &sGetApp
+
+var GetAppInfraCostSummary = &sGetAppInfraCostSummary
+
+var GetAppPaymentRegistration = &sGetAppPaymentRegistration
+
+var GetAppRevenueSummary = &sGetAppRevenueSummary
+
+var GetAppSubscriptionSummary = &sGetAppSubscriptionSummary
+
+var GetAppUsageSummary = &sGetAppUsageSummary
+
+var GetEntitlementDecision = &sGetEntitlementDecision
+
+var GetMetric = &sGetMetric
+
+var GetMetricUsage = &sGetMetricUsage
+
+var GetOneTimePrice = &sGetOneTimePrice
+
+var GetPlan = &sGetPlan
+
+var GetPlanRecommendation = &sGetPlanRecommendation
+
+var GetSubscription = &sGetSubscription
+
+var GetSubscriptionHistory = &sGetSubscriptionHistory
+
+var GetThirdPartyCost = &sGetThirdPartyCost
+
+var ListApps = &sListApps
+
+var ListMetrics = &sListMetrics
+
+var ListOneTimePrices = &sListOneTimePrices
+
+var ListPlans = &sListPlans
+
+var ListSubscriptions = &sListSubscriptions
+
+var ListTagsForResource = &sListTagsForResource
+
+var ListThirdPartyCosts = &sListThirdPartyCosts
+
+var PublishDraft = &sPublishDraft
+
+var PutAwsServiceEvent = &sPutAwsServiceEvent
+
+var PutCustomCharges = &sPutCustomCharges
+
+var PutEvent = &sPutEvent
+
+var PutThirdPartyCost = &sPutThirdPartyCost
+
+var TagResource = &sTagResource
+
+var UntagResource = &sUntagResource
+
+var UpdateApp = &sUpdateApp
+
+var UpdateAppPaymentRegistration = &sUpdateAppPaymentRegistration
+
+var UpdateMetric = &sUpdateMetric
+
+var UpdateOneTimePrice = &sUpdateOneTimePrice
+
+var UpdatePlan = &sUpdatePlan
+
+var _AWSMonetizationAIFrontEnd = &s_AWSMonetizationAIFrontEnd
+
+var AccessDeniedException = &sAccessDeniedException
+var AccessDeniedException_message = &sAccessDeniedException_message
+
+var _ActionName = &s_ActionName
+
+var AdditionalAppEligibility = &sAdditionalAppEligibility
+var AdditionalAppEligibility_ELIGIBLE = &sAdditionalAppEligibility_ELIGIBLE
+var AdditionalAppEligibility_ONBOARDING_INCOMPLETE = &sAdditionalAppEligibility_ONBOARDING_INCOMPLETE
+var AdditionalAppEligibility_IDENTITY_PENDING = &sAdditionalAppEligibility_IDENTITY_PENDING
+var AdditionalAppEligibility_REGISTRATION_FAILED = &sAdditionalAppEligibility_REGISTRATION_FAILED
+
+var _AddressCity = &s_AddressCity
+
+var _AddressLine = &s_AddressLine
+
+var _AddressState = &s_AddressState
+
+var AggregationFunction = &sAggregationFunction
+var AggregationFunction_SUM = &sAggregationFunction_SUM
+var AggregationFunction_COUNT = &sAggregationFunction_COUNT
+var AggregationFunction_MAX = &sAggregationFunction_MAX
+
+var AlternativeInputs = &sAlternativeInputs
+var AlternativeInputs_comparablesOptIn = &sAlternativeInputs_comparablesOptIn
+var AlternativeInputs_comparables = &sAlternativeInputs_comparables
+var AlternativeInputs_outsideOptions = &sAlternativeInputs_outsideOptions
+
+var _AlternativeQuality = &s_AlternativeQuality
+
+var AlternativesOutcome = &sAlternativesOutcome
+var AlternativesOutcome_comparablesUsed = &sAlternativesOutcome_comparablesUsed
+var AlternativesOutcome_comparablesDropped = &sAlternativesOutcome_comparablesDropped
+
+var App = &sApp
+var App_appId = &sApp_appId
+var App_name = &sApp_name
+var App_description = &sApp_description
+var App_status = &sApp_status
+var App_createdAt = &sApp_createdAt
+var App_arn = &sApp_arn
+
+var _AppDescription = &s_AppDescription
+
+var _AppId = &s_AppId
+
+var _AppList = &s_AppList
+var _AppList_member = &s_AppList_member
+
+var _AppName = &s_AppName
+
+var AppPaymentRegistration = &sAppPaymentRegistration
+var AppPaymentRegistration_appId = &sAppPaymentRegistration_appId
+var AppPaymentRegistration_status = &sAppPaymentRegistration_status
+var AppPaymentRegistration_paymentRegistrationId = &sAppPaymentRegistration_paymentRegistrationId
+var AppPaymentRegistration_paymentRegistrationStatus = &sAppPaymentRegistration_paymentRegistrationStatus
+var AppPaymentRegistration_additionalAppEligibility = &sAppPaymentRegistration_additionalAppEligibility
+var AppPaymentRegistration_legalName = &sAppPaymentRegistration_legalName
+var AppPaymentRegistration_developerAddress = &sAppPaymentRegistration_developerAddress
+var AppPaymentRegistration_taxRegistrationNumber = &sAppPaymentRegistration_taxRegistrationNumber
+var AppPaymentRegistration_businessType = &sAppPaymentRegistration_businessType
+var AppPaymentRegistration_email = &sAppPaymentRegistration_email
+var AppPaymentRegistration_supportEmail = &sAppPaymentRegistration_supportEmail
+var AppPaymentRegistration_displayName = &sAppPaymentRegistration_displayName
+var AppPaymentRegistration_supportPhone = &sAppPaymentRegistration_supportPhone
+var AppPaymentRegistration_taxRegistrations = &sAppPaymentRegistration_taxRegistrations
+var AppPaymentRegistration_createdAt = &sAppPaymentRegistration_createdAt
+var AppPaymentRegistration_updatedAt = &sAppPaymentRegistration_updatedAt
+
+var AppPaymentRegistrationStatus = &sAppPaymentRegistrationStatus
+var AppPaymentRegistrationStatus_ACTIVE = &sAppPaymentRegistrationStatus_ACTIVE
+var AppPaymentRegistrationStatus_PENDING = &sAppPaymentRegistrationStatus_PENDING
+var AppPaymentRegistrationStatus_FAILED = &sAppPaymentRegistrationStatus_FAILED
+
+var AppQuota = &sAppQuota
+var AppQuota_includedQuantity = &sAppQuota_includedQuantity
+var AppQuota_overagePolicy = &sAppQuota_overagePolicy
+var AppQuota_overagePrice = &sAppQuota_overagePrice
+var AppQuota_tieredOverage = &sAppQuota_tieredOverage
+var AppQuota_maxQuantity = &sAppQuota_maxQuantity
+
+var AppQuotaConfig = &sAppQuotaConfig
+var AppQuotaConfig_flat = &sAppQuotaConfig_flat
+var AppQuotaConfig_tiered = &sAppQuotaConfig_tiered
+
+var _AppQuotaMap = &s_AppQuotaMap
+var _AppQuotaMap_key = &s_AppQuotaMap_key
+var _AppQuotaMap_value = &s_AppQuotaMap_value
+
+var AppStatus = &sAppStatus
+var AppStatus_ACTIVE = &sAppStatus_ACTIVE
+var AppStatus_DELETED = &sAppStatus_DELETED
+
+var AppTieredQuota = &sAppTieredQuota
+var AppTieredQuota_includedQuantity = &sAppTieredQuota_includedQuantity
+var AppTieredQuota_tieredPrice = &sAppTieredQuota_tieredPrice
+var AppTieredQuota_maxQuantity = &sAppTieredQuota_maxQuantity
+
+var BillableAction = &sBillableAction
+var BillableAction_name = &sBillableAction_name
+var BillableAction_unit = &sBillableAction_unit
+var BillableAction_unitCost = &sBillableAction_unitCost
+var BillableAction_typicalMonthlyUsage = &sBillableAction_typicalMonthlyUsage
+var BillableAction_minutesSaved = &sBillableAction_minutesSaved
+var BillableAction_moneySaved = &sBillableAction_moneySaved
+var BillableAction_valuePerUse = &sBillableAction_valuePerUse
+
+var _BillableActionList = &s_BillableActionList
+var _BillableActionList_member = &s_BillableActionList_member
+
+var _BillableActionName = &s_BillableActionName
+
+var _BillableUnit = &s_BillableUnit
+
+var BillingCycle = &sBillingCycle
+var BillingCycle_MONTHLY = &sBillingCycle_MONTHLY
+var BillingCycle_ANNUAL = &sBillingCycle_ANNUAL
+var BillingCycle_ONE_TIME = &sBillingCycle_ONE_TIME
+
+var _BillingPeriod = &s_BillingPeriod
+
+var BreakEvenPoint = &sBreakEvenPoint
+var BreakEvenPoint_costPerPayer = &sBreakEvenPoint_costPerPayer
+var BreakEvenPoint_payers = &sBreakEvenPoint_payers
+
+var BreakEvenRange = &sBreakEvenRange
+var BreakEvenRange_expected = &sBreakEvenRange_expected
+var BreakEvenRange_low = &sBreakEvenRange_low
+var BreakEvenRange_high = &sBreakEvenRange_high
+
+var BusinessType = &sBusinessType
+var BusinessType_INDIVIDUAL = &sBusinessType_INDIVIDUAL
+var BusinessType_REGISTERED_BUSINESS = &sBusinessType_REGISTERED_BUSINESS
+
+var _ChargeId = &s_ChargeId
+
+var CheckoutDropOff = &sCheckoutDropOff
+var CheckoutDropOff_freePlan = &sCheckoutDropOff_freePlan
+var CheckoutDropOff_flat = &sCheckoutDropOff_flat
+var CheckoutDropOff_perUse = &sCheckoutDropOff_perUse
+var CheckoutDropOff_tiered = &sCheckoutDropOff_tiered
+
+var _CheckoutDropOffShare = &s_CheckoutDropOffShare
+
+var CheckoutItem = &sCheckoutItem
+var CheckoutItem_oneTimePriceId = &sCheckoutItem_oneTimePriceId
+var CheckoutItem_quantity = &sCheckoutItem_quantity
+
+var _CheckoutItemList = &s_CheckoutItemList
+var _CheckoutItemList_member = &s_CheckoutItemList_member
+
+var CheckoutOutcome = &sCheckoutOutcome
+var CheckoutOutcome_paymentRequired = &sCheckoutOutcome_paymentRequired
+var CheckoutOutcome_paymentNotRequired = &sCheckoutOutcome_paymentNotRequired
+var CheckoutOutcome_planSelectionRequired = &sCheckoutOutcome_planSelectionRequired
+
+var CheckoutRedirect = &sCheckoutRedirect
+var CheckoutRedirect_checkoutUrl = &sCheckoutRedirect_checkoutUrl
+var CheckoutRedirect_expiresAt = &sCheckoutRedirect_expiresAt
+
+var _CheckoutSessionId = &s_CheckoutSessionId
+
+var _ClientToken = &s_ClientToken
+
+var Comparable = &sComparable
+var Comparable_name = &sComparable_name
+var Comparable_url = &sComparable_url
+var Comparable_mechanism = &sComparable_mechanism
+var Comparable_price = &sComparable_price
+var Comparable_cap = &sComparable_cap
+var Comparable_includedUnits = &sComparable_includedUnits
+var Comparable_overageRate = &sComparable_overageRate
+var Comparable_quality = &sComparable_quality
+var Comparable_features = &sComparable_features
+
+var _ComparableList = &s_ComparableList
+var _ComparableList_member = &s_ComparableList_member
+
+var ComparableMechanism = &sComparableMechanism
+var ComparableMechanism_PAID_SUB = &sComparableMechanism_PAID_SUB
+var ComparableMechanism_PER_REQUEST = &sComparableMechanism_PER_REQUEST
+var ComparableMechanism_FREE_CAPPED = &sComparableMechanism_FREE_CAPPED
+var ComparableMechanism_FREEMIUM = &sComparableMechanism_FREEMIUM
+var ComparableMechanism_ONE_TIME = &sComparableMechanism_ONE_TIME
+
+var _ComparableName = &s_ComparableName
+
+var _ComparableNameList = &s_ComparableNameList
+var _ComparableNameList_member = &s_ComparableNameList_member
+
+var ComparablesOptIn = &sComparablesOptIn
+var ComparablesOptIn_OPTED_IN = &sComparablesOptIn_OPTED_IN
+var ComparablesOptIn_OPTED_OUT = &sComparablesOptIn_OPTED_OUT
+
+var _ComparableUrl = &s_ComparableUrl
+
+var ConflictException = &sConflictException
+var ConflictException_message = &sConflictException_message
+var ConflictException_resourceId = &sConflictException_resourceId
+var ConflictException_resourceType = &sConflictException_resourceType
+
+var _CostAmount = &s_CostAmount
+
+var CostCover = &sCostCover
+var CostCover_margin = &sCostCover_margin
+var CostCover_price = &sCostCover_price
+
+var _CostCoverList = &s_CostCoverList
+var _CostCoverList_member = &s_CostCoverList_member
+
+var CostCoverStatus = &sCostCoverStatus
+var CostCoverStatus_MODELED = &sCostCoverStatus_MODELED
+var CostCoverStatus_COVERED = &sCostCoverStatus_COVERED
+var CostCoverStatus_ARITHMETIC = &sCostCoverStatus_ARITHMETIC
+var CostCoverStatus_NOT_CHECKED = &sCostCoverStatus_NOT_CHECKED
+
+var CostGroup = &sCostGroup
+var CostGroup_key = &sCostGroup_key
+var CostGroup_cost = &sCostGroup_cost
+
+var _CostGroupList = &s_CostGroupList
+var _CostGroupList_member = &s_CostGroupList_member
+
+var CostInputs = &sCostInputs
+var CostInputs_source = &sCostInputs_source
+var CostInputs_unknown = &sCostInputs_unknown
+var CostInputs_fixedMonthlyCost = &sCostInputs_fixedMonthlyCost
+var CostInputs_margins = &sCostInputs_margins
+
+var CostOutcome = &sCostOutcome
+var CostOutcome_status = &sCostOutcome_status
+var CostOutcome_coverStatus = &sCostOutcome_coverStatus
+var CostOutcome_coverPrices = &sCostOutcome_coverPrices
+var CostOutcome_breakEven = &sCostOutcome_breakEven
+var CostOutcome_impliedMargin = &sCostOutcome_impliedMargin
+
+var CostSource = &sCostSource
+var CostSource_ACTUALS = &sCostSource_ACTUALS
+var CostSource_LIVE = &sCostSource_LIVE
+var CostSource_ESTIMATE = &sCostSource_ESTIMATE
+var CostSource_NONE = &sCostSource_NONE
+
+var CostTrackingConfiguration = &sCostTrackingConfiguration
+var CostTrackingConfiguration_roleArn = &sCostTrackingConfiguration_roleArn
+
+var _CostTrackingRoleArn = &s_CostTrackingRoleArn
+
+var CostType = &sCostType
+var CostType_ESTIMATE = &sCostType_ESTIMATE
+var CostType_ACTUAL = &sCostType_ACTUAL
+
+var _CostValue = &s_CostValue
+
+var _Count = &s_Count
+
+var _CountryCode = &s_CountryCode
+
+var Currency = &sCurrency
+var Currency_USD = &sCurrency_USD
+
+var _CurrencyCode = &s_CurrencyCode
+
+var CustomCharge = &sCustomCharge
+var CustomCharge_chargeId = &sCustomCharge_chargeId
+var CustomCharge_description = &sCustomCharge_description
+var CustomCharge_amount = &sCustomCharge_amount
+var CustomCharge_currency = &sCustomCharge_currency
+var CustomCharge_metricId = &sCustomCharge_metricId
+var CustomCharge_taxCode = &sCustomCharge_taxCode
+
+var _CustomChargeDescription = &s_CustomChargeDescription
+
+var _CustomChargeList = &s_CustomChargeList
+var _CustomChargeList_member = &s_CustomChargeList_member
+
+var CustomerSegment = &sCustomerSegment
+var CustomerSegment_CONSUMER = &sCustomerSegment_CONSUMER
+var CustomerSegment_PROSUMER = &sCustomerSegment_PROSUMER
+var CustomerSegment_ENTERPRISE = &sCustomerSegment_ENTERPRISE
+
+var _CustomerSegmentShare = &s_CustomerSegmentShare
+
+var CustomerType = &sCustomerType
+var CustomerType_name = &sCustomerType_name
+var CustomerType_share = &sCustomerType_share
+var CustomerType_usageMultiplier = &sCustomerType_usageMultiplier
+var CustomerType_valuePerUseMultiplier = &sCustomerType_valuePerUseMultiplier
+var CustomerType_usageSpread = &sCustomerType_usageSpread
+var CustomerType_featureWeights = &sCustomerType_featureWeights
+
+var _CustomerTypeDescriptionMap = &s_CustomerTypeDescriptionMap
+var _CustomerTypeDescriptionMap_key = &s_CustomerTypeDescriptionMap_key
+var _CustomerTypeDescriptionMap_value = &s_CustomerTypeDescriptionMap_value
+
+var _CustomerTypeList = &s_CustomerTypeList
+var _CustomerTypeList_member = &s_CustomerTypeList_member
+
+var _CustomerTypeName = &s_CustomerTypeName
+
+var _Description = &s_Description
+
+var DeveloperAddress = &sDeveloperAddress
+var DeveloperAddress_street1 = &sDeveloperAddress_street1
+var DeveloperAddress_street2 = &sDeveloperAddress_street2
+var DeveloperAddress_city = &sDeveloperAddress_city
+var DeveloperAddress_state = &sDeveloperAddress_state
+var DeveloperAddress_postalCode = &sDeveloperAddress_postalCode
+var DeveloperAddress_country = &sDeveloperAddress_country
+
+var _DisplayName = &s_DisplayName
+
+var DroppedComparable = &sDroppedComparable
+var DroppedComparable_name = &sDroppedComparable_name
+var DroppedComparable_price = &sDroppedComparable_price
+var DroppedComparable_reason = &sDroppedComparable_reason
+
+var _DroppedComparableList = &s_DroppedComparableList
+var _DroppedComparableList_member = &s_DroppedComparableList_member
+
+var _Email = &s_Email
+
+var _EndUserPricingUrl = &s_EndUserPricingUrl
+
+var EntitlementDecision = &sEntitlementDecision
+var EntitlementDecision_ALLOW = &sEntitlementDecision_ALLOW
+var EntitlementDecision_DENY = &sEntitlementDecision_DENY
+
+var _EntitlementMetricsList = &s_EntitlementMetricsList
+var _EntitlementMetricsList_member = &s_EntitlementMetricsList_member
+
+var EntitlementMetricStatus = &sEntitlementMetricStatus
+var EntitlementMetricStatus_metricId = &sEntitlementMetricStatus_metricId
+var EntitlementMetricStatus_usedQuantity = &sEntitlementMetricStatus_usedQuantity
+var EntitlementMetricStatus_includedQuantity = &sEntitlementMetricStatus_includedQuantity
+var EntitlementMetricStatus_remainingQuantity = &sEntitlementMetricStatus_remainingQuantity
+
+var EntitlementReason = &sEntitlementReason
+var EntitlementReason_category = &sEntitlementReason_category
+var EntitlementReason_code = &sEntitlementReason_code
+
+var EntitlementReasonCategory = &sEntitlementReasonCategory
+var EntitlementReasonCategory_CAPABILITY = &sEntitlementReasonCategory_CAPABILITY
+var EntitlementReasonCategory_USAGE = &sEntitlementReasonCategory_USAGE
+var EntitlementReasonCategory_SYSTEM = &sEntitlementReasonCategory_SYSTEM
+
+var EntitlementReasonCode = &sEntitlementReasonCode
+var EntitlementReasonCode_ALLOWED = &sEntitlementReasonCode_ALLOWED
+var EntitlementReasonCode_WITHIN_QUOTA = &sEntitlementReasonCode_WITHIN_QUOTA
+var EntitlementReasonCode_NO_QUOTA_RESTRICTION = &sEntitlementReasonCode_NO_QUOTA_RESTRICTION
+var EntitlementReasonCode_OVERAGE_ACCRUING = &sEntitlementReasonCode_OVERAGE_ACCRUING
+var EntitlementReasonCode_SERVICE_DEGRADED = &sEntitlementReasonCode_SERVICE_DEGRADED
+var EntitlementReasonCode_PAYMENT_PAST_DUE = &sEntitlementReasonCode_PAYMENT_PAST_DUE
+var EntitlementReasonCode_COVERED_BY_PURCHASED_UNITS = &sEntitlementReasonCode_COVERED_BY_PURCHASED_UNITS
+var EntitlementReasonCode_NO_SUBSCRIPTION = &sEntitlementReasonCode_NO_SUBSCRIPTION
+var EntitlementReasonCode_SUBSCRIPTION_INACTIVE = &sEntitlementReasonCode_SUBSCRIPTION_INACTIVE
+var EntitlementReasonCode_CAPABILITY_NOT_INCLUDED = &sEntitlementReasonCode_CAPABILITY_NOT_INCLUDED
+var EntitlementReasonCode_QUOTA_EXCEEDED = &sEntitlementReasonCode_QUOTA_EXCEEDED
+var EntitlementReasonCode_SUBSCRIPTION_SUSPENDED = &sEntitlementReasonCode_SUBSCRIPTION_SUSPENDED
+var EntitlementReasonCode_OUT_OF_UNITS = &sEntitlementReasonCode_OUT_OF_UNITS
+
+var _ErrorMessage = &s_ErrorMessage
+
+var EvaluatedPlanPrice = &sEvaluatedPlanPrice
+var EvaluatedPlanPrice_planCode = &sEvaluatedPlanPrice_planCode
+var EvaluatedPlanPrice_price = &sEvaluatedPlanPrice_price
+var EvaluatedPlanPrice_monthlyProfit = &sEvaluatedPlanPrice_monthlyProfit
+var EvaluatedPlanPrice_paidShare = &sEvaluatedPlanPrice_paidShare
+var EvaluatedPlanPrice_verdict = &sEvaluatedPlanPrice_verdict
+var EvaluatedPlanPrice_plans = &sEvaluatedPlanPrice_plans
+var EvaluatedPlanPrice_creditPacks = &sEvaluatedPlanPrice_creditPacks
+
+var _EvaluatedPlanPriceList = &s_EvaluatedPlanPriceList
+var _EvaluatedPlanPriceList_member = &s_EvaluatedPlanPriceList_member
+
+var _EventProperties = &s_EventProperties
+var _EventProperties_key = &s_EventProperties_key
+var _EventProperties_value = &s_EventProperties_value
+
+var _ExpectedUsers = &s_ExpectedUsers
+
+var _FeatureName = &s_FeatureName
+
+var _FeatureScore = &s_FeatureScore
+
+var _FeatureScoreMap = &s_FeatureScoreMap
+var _FeatureScoreMap_key = &s_FeatureScoreMap_key
+var _FeatureScoreMap_value = &s_FeatureScoreMap_value
+
+var FeatureScores = &sFeatureScores
+var FeatureScores_appScores = &sFeatureScores_appScores
+var FeatureScores_weights = &sFeatureScores_weights
+
+var _FeatureWeight = &s_FeatureWeight
+
+var _FeatureWeightMap = &s_FeatureWeightMap
+var _FeatureWeightMap_key = &s_FeatureWeightMap_key
+var _FeatureWeightMap_value = &s_FeatureWeightMap_value
+
+var FilterOperator = &sFilterOperator
+var FilterOperator_EQUALS = &sFilterOperator_EQUALS
+var FilterOperator_NOT_EQUALS = &sFilterOperator_NOT_EQUALS
+var FilterOperator_IN = &sFilterOperator_IN
+var FilterOperator_NOT_IN = &sFilterOperator_NOT_IN
+
+var _FilterValue = &s_FilterValue
+
+var _FilterValueList = &s_FilterValueList
+var _FilterValueList_member = &s_FilterValueList_member
+
+var _FilterValues = &s_FilterValues
+var _FilterValues_member = &s_FilterValues_member
+
+var _Fraction = &s_Fraction
+
+var FreeTierOutcome = &sFreeTierOutcome
+var FreeTierOutcome_status = &sFreeTierOutcome_status
+var FreeTierOutcome_statusSource = &sFreeTierOutcome_statusSource
+var FreeTierOutcome_trialDays = &sFreeTierOutcome_trialDays
+var FreeTierOutcome_freeUsers = &sFreeTierOutcome_freeUsers
+var FreeTierOutcome_conversion = &sFreeTierOutcome_conversion
+var FreeTierOutcome_monthlyCost = &sFreeTierOutcome_monthlyCost
+
+var FreeTierStatus = &sFreeTierStatus
+var FreeTierStatus_INCLUDED = &sFreeTierStatus_INCLUDED
+var FreeTierStatus_TRIAL_SUGGESTED = &sFreeTierStatus_TRIAL_SUGGESTED
+var FreeTierStatus_NOT_INCLUDED = &sFreeTierStatus_NOT_INCLUDED
+
+var FreeTierStatusSource = &sFreeTierStatusSource
+var FreeTierStatusSource_REQUESTED = &sFreeTierStatusSource_REQUESTED
+var FreeTierStatusSource_SEGMENT_DEFAULT = &sFreeTierStatusSource_SEGMENT_DEFAULT
+
+var _GetMetricUsageMaxResults = &s_GetMetricUsageMaxResults
+
+var _GroupByFieldList = &s_GroupByFieldList
+var _GroupByFieldList_member = &s_GroupByFieldList_member
+
+var _GroupKey = &s_GroupKey
+
+var _HourlyRate = &s_HourlyRate
+
+var IdempotencyConflictException = &sIdempotencyConflictException
+var IdempotencyConflictException_message = &sIdempotencyConflictException_message
+
+var _IdentifierField = &s_IdentifierField
+
+var InfraCostSummaryDimension = &sInfraCostSummaryDimension
+var InfraCostSummaryDimension_SERVICE = &sInfraCostSummaryDimension_SERVICE
+var InfraCostSummaryDimension_USER = &sInfraCostSummaryDimension_USER
+var InfraCostSummaryDimension_TIME = &sInfraCostSummaryDimension_TIME
+
+var _InfraCostSummaryFilterBy = &s_InfraCostSummaryFilterBy
+var _InfraCostSummaryFilterBy_key = &s_InfraCostSummaryFilterBy_key
+var _InfraCostSummaryFilterBy_value = &s_InfraCostSummaryFilterBy_value
+
+var InternalServerException = &sInternalServerException
+var InternalServerException_message = &sInternalServerException_message
+var InternalServerException_retryAfterSeconds = &sInternalServerException_retryAfterSeconds
+
+var InvalidConfigurationException = &sInvalidConfigurationException
+var InvalidConfigurationException_message = &sInvalidConfigurationException_message
+
+var _InvoiceLogo = &s_InvoiceLogo
+
+var _LegalName = &s_LegalName
+
+var _MarginFraction = &s_MarginFraction
+
+var _MarginList = &s_MarginList
+var _MarginList_member = &s_MarginList_member
+
+var MarketInputs = &sMarketInputs
+var MarketInputs_expectedUsers = &sMarketInputs_expectedUsers
+var MarketInputs_measuredConversion = &sMarketInputs_measuredConversion
+var MarketInputs_customerTypes = &sMarketInputs_customerTypes
+var MarketInputs_checkoutDropOff = &sMarketInputs_checkoutDropOff
+
+var _MaxResults = &s_MaxResults
+
+var MaxTierOutcome = &sMaxTierOutcome
+var MaxTierOutcome_status = &sMaxTierOutcome_status
+var MaxTierOutcome_price = &sMaxTierOutcome_price
+
+var MaxTierStatus = &sMaxTierStatus
+var MaxTierStatus_INCLUDED = &sMaxTierStatus_INCLUDED
+var MaxTierStatus_INCLUDED_AS_REQUESTED = &sMaxTierStatus_INCLUDED_AS_REQUESTED
+var MaxTierStatus_NOT_INCLUDED = &sMaxTierStatus_NOT_INCLUDED
+
+var MeasuredConversion = &sMeasuredConversion
+var MeasuredConversion_payingUsers = &sMeasuredConversion_payingUsers
+var MeasuredConversion_users = &sMeasuredConversion_users
+
+var Metric = &sMetric
+var Metric_appId = &sMetric_appId
+var Metric_metricId = &sMetric_metricId
+var Metric_name = &sMetric_name
+var Metric_description = &sMetric_description
+var Metric_eventType = &sMetric_eventType
+var Metric_unitName = &sMetric_unitName
+var Metric_definition = &sMetric_definition
+var Metric_arn = &sMetric_arn
+var Metric_stage = &sMetric_stage
+
+var MetricDefinition = &sMetricDefinition
+var MetricDefinition_filters = &sMetricDefinition_filters
+var MetricDefinition_function = &sMetricDefinition_function
+var MetricDefinition_functionField = &sMetricDefinition_functionField
+var MetricDefinition_groupBy = &sMetricDefinition_groupBy
+var MetricDefinition_period = &sMetricDefinition_period
+
+var _MetricDescription = &s_MetricDescription
+
+var _MetricDisplayName = &s_MetricDisplayName
+
+var MetricFilter = &sMetricFilter
+var MetricFilter_field = &sMetricFilter_field
+var MetricFilter_operator = &sMetricFilter_operator
+var MetricFilter_values = &sMetricFilter_values
+
+var _MetricFilterList = &s_MetricFilterList
+var _MetricFilterList_member = &s_MetricFilterList_member
+
+var _MetricId = &s_MetricId
+
+var _MetricList = &s_MetricList
+var _MetricList_member = &s_MetricList_member
+
+var _MetricName = &s_MetricName
+
+var MetricUsage = &sMetricUsage
+var MetricUsage_metricId = &sMetricUsage_metricId
+var MetricUsage_quantity = &sMetricUsage_quantity
+
+var _MetricUsageList = &s_MetricUsageList
+var _MetricUsageList_member = &s_MetricUsageList_member
+
+var ModelComparison = &sModelComparison
+var ModelComparison_pricingModel = &sModelComparison_pricingModel
+var ModelComparison_monthlyProfit = &sModelComparison_monthlyProfit
+var ModelComparison_monthlyRevenue = &sModelComparison_monthlyRevenue
+var ModelComparison_margin = &sModelComparison_margin
+var ModelComparison_paidShare = &sModelComparison_paidShare
+
+var _ModelComparisonList = &s_ModelComparisonList
+var _ModelComparisonList_member = &s_ModelComparisonList_member
+
+var _ModeledCount = &s_ModeledCount
+
+var _NextToken = &s_NextToken
+
+var _NonNegativeQuantity = &s_NonNegativeQuantity
+
+var OneTimePrice = &sOneTimePrice
+var OneTimePrice_arn = &sOneTimePrice_arn
+var OneTimePrice_appId = &sOneTimePrice_appId
+var OneTimePrice_oneTimePriceId = &sOneTimePrice_oneTimePriceId
+var OneTimePrice_definition = &sOneTimePrice_definition
+var OneTimePrice_stage = &sOneTimePrice_stage
+
+var OneTimePriceDefinition = &sOneTimePriceDefinition
+var OneTimePriceDefinition_name = &sOneTimePriceDefinition_name
+var OneTimePriceDefinition_price = &sOneTimePriceDefinition_price
+var OneTimePriceDefinition_metricId = &sOneTimePriceDefinition_metricId
+var OneTimePriceDefinition_capacity = &sOneTimePriceDefinition_capacity
+
+var _OneTimePriceId = &s_OneTimePriceId
+
+var _OneTimePriceList = &s_OneTimePriceList
+var _OneTimePriceList_member = &s_OneTimePriceList_member
+
+var _OperationName = &s_OperationName
+
+var OutsideOption = &sOutsideOption
+var OutsideOption_name = &sOutsideOption_name
+var OutsideOption_monthlyCost = &sOutsideOption_monthlyCost
+var OutsideOption_quality = &sOutsideOption_quality
+var OutsideOption_features = &sOutsideOption_features
+
+var _OutsideOptionList = &s_OutsideOptionList
+var _OutsideOptionList_member = &s_OutsideOptionList_member
+
+var OveragePolicy = &sOveragePolicy
+var OveragePolicy_NO_OVERAGE_THROTTLE = &sOveragePolicy_NO_OVERAGE_THROTTLE
+var OveragePolicy_APPLY_FIXED_OVERAGE = &sOveragePolicy_APPLY_FIXED_OVERAGE
+var OveragePolicy_APPLY_TIERED_OVERAGE = &sOveragePolicy_APPLY_TIERED_OVERAGE
+
+var _PayingUserCount = &s_PayingUserCount
+
+var PaymentFailurePolicy = &sPaymentFailurePolicy
+var PaymentFailurePolicy_retryAttempts = &sPaymentFailurePolicy_retryAttempts
+var PaymentFailurePolicy_retryWindowDays = &sPaymentFailurePolicy_retryWindowDays
+var PaymentFailurePolicy_downgradeToPlanId = &sPaymentFailurePolicy_downgradeToPlanId
+
+var _PaymentRegistrationId = &s_PaymentRegistrationId
+
+var PaymentRegistrationStatus = &sPaymentRegistrationStatus
+var PaymentRegistrationStatus_ACTIVE = &sPaymentRegistrationStatus_ACTIVE
+var PaymentRegistrationStatus_PENDING = &sPaymentRegistrationStatus_PENDING
+var PaymentRegistrationStatus_FAILED = &sPaymentRegistrationStatus_FAILED
+
+var PendingChange = &sPendingChange
+var PendingChange_planId = &sPendingChange_planId
+var PendingChange_planName = &sPendingChange_planName
+var PendingChange_effectiveAt = &sPendingChange_effectiveAt
+
+var PeriodType = &sPeriodType
+var PeriodType_MONTHLY = &sPeriodType_MONTHLY
+
+var Plan = &sPlan
+var Plan_appId = &sPlan_appId
+var Plan_planId = &sPlan_planId
+var Plan_definition = &sPlan_definition
+var Plan_stage = &sPlan_stage
+var Plan_createdAt = &sPlan_createdAt
+var Plan_updatedAt = &sPlan_updatedAt
+var Plan_arn = &sPlan_arn
+
+var PlanDefinition = &sPlanDefinition
+var PlanDefinition_name = &sPlanDefinition_name
+var PlanDefinition_description = &sPlanDefinition_description
+var PlanDefinition_billingCycle = &sPlanDefinition_billingCycle
+var PlanDefinition_subscriptionPrice = &sPlanDefinition_subscriptionPrice
+var PlanDefinition_includedQuotas = &sPlanDefinition_includedQuotas
+var PlanDefinition_taxCode = &sPlanDefinition_taxCode
+var PlanDefinition_paymentFailurePolicy = &sPlanDefinition_paymentFailurePolicy
+
+var _PlanId = &s_PlanId
+
+var PlanInclusion = &sPlanInclusion
+var PlanInclusion_INCLUDE = &sPlanInclusion_INCLUDE
+var PlanInclusion_EXCLUDE = &sPlanInclusion_EXCLUDE
+
+var _PlanList = &s_PlanList
+var _PlanList_member = &s_PlanList_member
+
+var _PlanName = &s_PlanName
+
+var PlanOptions = &sPlanOptions
+var PlanOptions_pricingModelPreference = &sPlanOptions_pricingModelPreference
+var PlanOptions_freeTierInclusion = &sPlanOptions_freeTierInclusion
+var PlanOptions_maxTierInclusion = &sPlanOptions_maxTierInclusion
+var PlanOptions_annualPlanInclusion = &sPlanOptions_annualPlanInclusion
+var PlanOptions_creditPackInclusion = &sPlanOptions_creditPackInclusion
+var PlanOptions_planPrices = &sPlanOptions_planPrices
+var PlanOptions_publishedPrice = &sPlanOptions_publishedPrice
+
+var PlanOptionsOutcome = &sPlanOptionsOutcome
+var PlanOptionsOutcome_preferenceOutcome = &sPlanOptionsOutcome_preferenceOutcome
+var PlanOptionsOutcome_freeTier = &sPlanOptionsOutcome_freeTier
+var PlanOptionsOutcome_maxTier = &sPlanOptionsOutcome_maxTier
+var PlanOptionsOutcome_evaluatedPlanPrices = &sPlanOptionsOutcome_evaluatedPlanPrices
+
+var PlanPrice = &sPlanPrice
+var PlanPrice_planCode = &sPlanPrice_planCode
+var PlanPrice_actionName = &sPlanPrice_actionName
+var PlanPrice_price = &sPlanPrice_price
+
+var _PlanPriceList = &s_PlanPriceList
+var _PlanPriceList_member = &s_PlanPriceList_member
+
+var _PlanRecommendationAppName = &s_PlanRecommendationAppName
+
+var PlanRecommendationAppType = &sPlanRecommendationAppType
+var PlanRecommendationAppType_INFRASTRUCTURE = &sPlanRecommendationAppType_INFRASTRUCTURE
+var PlanRecommendationAppType_DAILY_WORKFLOW = &sPlanRecommendationAppType_DAILY_WORKFLOW
+var PlanRecommendationAppType_PERIODIC_WORKFLOW = &sPlanRecommendationAppType_PERIODIC_WORKFLOW
+var PlanRecommendationAppType_POINT_UTILITY = &sPlanRecommendationAppType_POINT_UTILITY
+var PlanRecommendationAppType_CREATIVE = &sPlanRecommendationAppType_CREATIVE
+var PlanRecommendationAppType_API_WRAPPER = &sPlanRecommendationAppType_API_WRAPPER
+
+var PlanRecommendationCostStatus = &sPlanRecommendationCostStatus
+var PlanRecommendationCostStatus_COMPLETE = &sPlanRecommendationCostStatus_COMPLETE
+var PlanRecommendationCostStatus_INCOMPLETE = &sPlanRecommendationCostStatus_INCOMPLETE
+var PlanRecommendationCostStatus_NOT_CHECKED = &sPlanRecommendationCostStatus_NOT_CHECKED
+
+var PlanSelectionRedirect = &sPlanSelectionRedirect
+var PlanSelectionRedirect_pricingUrl = &sPlanSelectionRedirect_pricingUrl
+var PlanSelectionRedirect_sessionToken = &sPlanSelectionRedirect_sessionToken
+var PlanSelectionRedirect_expiresAt = &sPlanSelectionRedirect_expiresAt
+
+var PlanStage = &sPlanStage
+var PlanStage_DRAFT = &sPlanStage_DRAFT
+var PlanStage_PUBLISHED = &sPlanStage_PUBLISHED
+
+var _PositiveQuantity = &s_PositiveQuantity
+
+var _PostalCode = &s_PostalCode
+
+var Price = &sPrice
+var Price_currencyCode = &sPrice_currencyCode
+var Price_amount = &sPrice_amount
+
+var _PriceAmount = &s_PriceAmount
+
+var PriceRange = &sPriceRange
+var PriceRange_low = &sPriceRange_low
+var PriceRange_high = &sPriceRange_high
+
+var PricingAnalysis = &sPricingAnalysis
+var PricingAnalysis_modelComparison = &sPricingAnalysis_modelComparison
+var PricingAnalysis_pricingModelCaveats = &sPricingAnalysis_pricingModelCaveats
+var PricingAnalysis_frictionAlternative = &sPricingAnalysis_frictionAlternative
+
+var PricingModel = &sPricingModel
+var PricingModel_FLAT = &sPricingModel_FLAT
+var PricingModel_TIERED = &sPricingModel_TIERED
+var PricingModel_PER_USE = &sPricingModel_PER_USE
+var PricingModel_PER_USE_SPLIT = &sPricingModel_PER_USE_SPLIT
+
+var PricingModelCaveat = &sPricingModelCaveat
+var PricingModelCaveat_CLOSE_CALL = &sPricingModelCaveat_CLOSE_CALL
+var PricingModelCaveat_CHECKOUT_DROP_OFF = &sPricingModelCaveat_CHECKOUT_DROP_OFF
+
+var _PricingModelCaveatList = &s_PricingModelCaveatList
+var _PricingModelCaveatList_member = &s_PricingModelCaveatList_member
+
+var PricingPreferenceOutcome = &sPricingPreferenceOutcome
+var PricingPreferenceOutcome_HONORED = &sPricingPreferenceOutcome_HONORED
+var PricingPreferenceOutcome_NOT_HONORED = &sPricingPreferenceOutcome_NOT_HONORED
+var PricingPreferenceOutcome_NOT_REQUESTED = &sPricingPreferenceOutcome_NOT_REQUESTED
+
+var _ProductTaxCode = &s_ProductTaxCode
+
+var _PropertyKey = &s_PropertyKey
+
+var _PropertyValue = &s_PropertyValue
+
+var PublishedPrice = &sPublishedPrice
+var PublishedPrice_currencyCode = &sPublishedPrice_currencyCode
+var PublishedPrice_amount = &sPublishedPrice_amount
+
+var _Quantity = &s_Quantity
+
+var _QuotaAmount = &s_QuotaAmount
+
+var RecommendationConfidence = &sRecommendationConfidence
+var RecommendationConfidence_HIGH = &sRecommendationConfidence_HIGH
+var RecommendationConfidence_MEDIUM = &sRecommendationConfidence_MEDIUM
+var RecommendationConfidence_LOW = &sRecommendationConfidence_LOW
+
+var _RecommendationText = &s_RecommendationText
+
+var RecommendationVerdict = &sRecommendationVerdict
+var RecommendationVerdict_HEALTHY = &sRecommendationVerdict_HEALTHY
+var RecommendationVerdict_THIN_MARGIN = &sRecommendationVerdict_THIN_MARGIN
+var RecommendationVerdict_NOT_MONETIZABLE = &sRecommendationVerdict_NOT_MONETIZABLE
+var RecommendationVerdict_COST_ONLY = &sRecommendationVerdict_COST_ONLY
+var RecommendationVerdict_COST_NOT_CHECKED = &sRecommendationVerdict_COST_NOT_CHECKED
+
+var _RecommendationVersion = &s_RecommendationVersion
+
+var RecommendedCreditPack = &sRecommendedCreditPack
+var RecommendedCreditPack_name = &sRecommendedCreditPack_name
+var RecommendedCreditPack_actionName = &sRecommendedCreditPack_actionName
+var RecommendedCreditPack_quantity = &sRecommendedCreditPack_quantity
+var RecommendedCreditPack_price = &sRecommendedCreditPack_price
+
+var _RecommendedCreditPackList = &s_RecommendedCreditPackList
+var _RecommendedCreditPackList_member = &s_RecommendedCreditPackList_member
+
+var RecommendedPlan = &sRecommendedPlan
+var RecommendedPlan_planCode = &sRecommendedPlan_planCode
+var RecommendedPlan_name = &sRecommendedPlan_name
+var RecommendedPlan_billingCycle = &sRecommendedPlan_billingCycle
+var RecommendedPlan_price = &sRecommendedPlan_price
+var RecommendedPlan_includedQuotas = &sRecommendedPlan_includedQuotas
+var RecommendedPlan_upgradePlanCodes = &sRecommendedPlan_upgradePlanCodes
+var RecommendedPlan_downgradePlanCodes = &sRecommendedPlan_downgradePlanCodes
+
+var _RecommendedPlanCode = &s_RecommendedPlanCode
+
+var _RecommendedPlanCodeList = &s_RecommendedPlanCodeList
+var _RecommendedPlanCodeList_member = &s_RecommendedPlanCodeList_member
+
+var _RecommendedPlanList = &s_RecommendedPlanList
+var _RecommendedPlanList_member = &s_RecommendedPlanList_member
+
+var _RecommendedPlanName = &s_RecommendedPlanName
+
+var RecommendedQuota = &sRecommendedQuota
+var RecommendedQuota_actionName = &sRecommendedQuota_actionName
+var RecommendedQuota_includedQuantity = &sRecommendedQuota_includedQuantity
+var RecommendedQuota_overagePolicy = &sRecommendedQuota_overagePolicy
+var RecommendedQuota_overagePrice = &sRecommendedQuota_overagePrice
+
+var _RecommendedQuotaList = &s_RecommendedQuotaList
+var _RecommendedQuotaList_member = &s_RecommendedQuotaList_member
+
+var _Region = &s_Region
+
+var _RenderedText = &s_RenderedText
+
+var RequestContext = &sRequestContext
+var RequestContext_nonAwsCostsNote = &sRequestContext_nonAwsCostsNote
+var RequestContext_valueBasis = &sRequestContext_valueBasis
+var RequestContext_expectedUsersBasis = &sRequestContext_expectedUsersBasis
+var RequestContext_usageSources = &sRequestContext_usageSources
+var RequestContext_customerTypeDescriptions = &sRequestContext_customerTypeDescriptions
+
+var RequestScope = &sRequestScope
+var RequestScope_SANDBOX = &sRequestScope_SANDBOX
+var RequestScope_LIVE = &sRequestScope_LIVE
+
+var _ResourceArn = &s_ResourceArn
+
+var ResourceNotFoundException = &sResourceNotFoundException
+var ResourceNotFoundException_message = &sResourceNotFoundException_message
+var ResourceNotFoundException_resourceId = &sResourceNotFoundException_resourceId
+var ResourceNotFoundException_resourceType = &sResourceNotFoundException_resourceType
+
+var RevenueGroup = &sRevenueGroup
+var RevenueGroup_key = &sRevenueGroup_key
+var RevenueGroup_users = &sRevenueGroup_users
+var RevenueGroup_subscriptionRevenue = &sRevenueGroup_subscriptionRevenue
+var RevenueGroup_usageRevenue = &sRevenueGroup_usageRevenue
+var RevenueGroup_totalRevenue = &sRevenueGroup_totalRevenue
+
+var _RevenueGroupList = &s_RevenueGroupList
+var _RevenueGroupList_member = &s_RevenueGroupList_member
+
+var RevenueSummaryDimension = &sRevenueSummaryDimension
+var RevenueSummaryDimension_PLAN = &sRevenueSummaryDimension_PLAN
+
+var _RevenueSummaryFilterBy = &s_RevenueSummaryFilterBy
+var _RevenueSummaryFilterBy_key = &s_RevenueSummaryFilterBy_key
+var _RevenueSummaryFilterBy_value = &s_RevenueSummaryFilterBy_value
+
+var _Revision = &s_Revision
+
+var RevisionConflictException = &sRevisionConflictException
+var RevisionConflictException_message = &sRevisionConflictException_message
+var RevisionConflictException_currentRevision = &sRevisionConflictException_currentRevision
+
+var _SegmentMultiplier = &s_SegmentMultiplier
+
+var _SellerDisplayName = &s_SellerDisplayName
+
+var _SensitiveAssumptionText = &s_SensitiveAssumptionText
+
+var ServiceEventStatus = &sServiceEventStatus
+var ServiceEventStatus_ACCEPTED = &sServiceEventStatus_ACCEPTED
+
+var _ServiceName = &s_ServiceName
+
+var ServiceQuotaExceededException = &sServiceQuotaExceededException
+var ServiceQuotaExceededException_message = &sServiceQuotaExceededException_message
+var ServiceQuotaExceededException_resourceId = &sServiceQuotaExceededException_resourceId
+var ServiceQuotaExceededException_resourceType = &sServiceQuotaExceededException_resourceType
+var ServiceQuotaExceededException_serviceCode = &sServiceQuotaExceededException_serviceCode
+var ServiceQuotaExceededException_quotaCode = &sServiceQuotaExceededException_quotaCode
+
+var ServiceUnavailableException = &sServiceUnavailableException
+var ServiceUnavailableException_message = &sServiceUnavailableException_message
+var ServiceUnavailableException_retryAfterSeconds = &sServiceUnavailableException_retryAfterSeconds
+
+var _SessionDurationSeconds = &s_SessionDurationSeconds
+
+var _SessionToken = &s_SessionToken
+
+var _SignedUsdAmount = &s_SignedUsdAmount
+
+var _SourceEventType = &s_SourceEventType
+
+var Subscription = &sSubscription
+var Subscription_appId = &sSubscription_appId
+var Subscription_userId = &sSubscription_userId
+var Subscription_planId = &sSubscription_planId
+var Subscription_effectiveAt = &sSubscription_effectiveAt
+var Subscription_billingAnchorDate = &sSubscription_billingAnchorDate
+var Subscription_billingCycle = &sSubscription_billingCycle
+
+var SubscriptionChange = &sSubscriptionChange
+var SubscriptionChange_effectiveAt = &sSubscriptionChange_effectiveAt
+
+var SubscriptionGroup = &sSubscriptionGroup
+var SubscriptionGroup_key = &sSubscriptionGroup_key
+var SubscriptionGroup_count = &sSubscriptionGroup_count
+
+var _SubscriptionGroupList = &s_SubscriptionGroupList
+var _SubscriptionGroupList_member = &s_SubscriptionGroupList_member
+
+var _SubscriptionRecordList = &s_SubscriptionRecordList
+var _SubscriptionRecordList_member = &s_SubscriptionRecordList_member
+
+var SubscriptionSummary = &sSubscriptionSummary
+var SubscriptionSummary_appId = &sSubscriptionSummary_appId
+var SubscriptionSummary_userId = &sSubscriptionSummary_userId
+var SubscriptionSummary_planId = &sSubscriptionSummary_planId
+var SubscriptionSummary_effectiveAt = &sSubscriptionSummary_effectiveAt
+var SubscriptionSummary_billingAnchorDate = &sSubscriptionSummary_billingAnchorDate
+var SubscriptionSummary_billingCycle = &sSubscriptionSummary_billingCycle
+
+var SubscriptionSummaryDimension = &sSubscriptionSummaryDimension
+var SubscriptionSummaryDimension_STATUS = &sSubscriptionSummaryDimension_STATUS
+var SubscriptionSummaryDimension_PLAN = &sSubscriptionSummaryDimension_PLAN
+
+var _SubscriptionSummaryFilterBy = &s_SubscriptionSummaryFilterBy
+var _SubscriptionSummaryFilterBy_key = &s_SubscriptionSummaryFilterBy_key
+var _SubscriptionSummaryFilterBy_value = &s_SubscriptionSummaryFilterBy_value
+
+var _SubscriptionSummaryList = &s_SubscriptionSummaryList
+var _SubscriptionSummaryList_member = &s_SubscriptionSummaryList_member
+
+var _SupportPhone = &s_SupportPhone
+
+var _TaggableResourceArn = &s_TaggableResourceArn
+
+var _TagKey = &s_TagKey
+
+var _TagKeyList = &s_TagKeyList
+var _TagKeyList_member = &s_TagKeyList_member
+
+var _TagMap = &s_TagMap
+var _TagMap_key = &s_TagMap_key
+var _TagMap_value = &s_TagMap_value
+
+var _TagValue = &s_TagValue
+
+var _TaxCollectionType = &s_TaxCollectionType
+
+var _TaxLocalityCode = &s_TaxLocalityCode
+
+var TaxRegistration = &sTaxRegistration
+var TaxRegistration_countryCode = &sTaxRegistration_countryCode
+var TaxRegistration_state = &sTaxRegistration_state
+var TaxRegistration_collectionType = &sTaxRegistration_collectionType
+var TaxRegistration_registrationType = &sTaxRegistration_registrationType
+var TaxRegistration_registrationId = &sTaxRegistration_registrationId
+var TaxRegistration_locality = &sTaxRegistration_locality
+
+var _TaxRegistrationId = &s_TaxRegistrationId
+
+var _TaxRegistrationList = &s_TaxRegistrationList
+var _TaxRegistrationList_member = &s_TaxRegistrationList_member
+
+var _TaxRegistrationNumber = &s_TaxRegistrationNumber
+
+var TaxRegistrationType = &sTaxRegistrationType
+var TaxRegistrationType_SALES_USE = &sTaxRegistrationType_SALES_USE
+var TaxRegistrationType_RETAIL_DELIVERY_FEE = &sTaxRegistrationType_RETAIL_DELIVERY_FEE
+var TaxRegistrationType_VAT = &sTaxRegistrationType_VAT
+var TaxRegistrationType_VAT_OSS = &sTaxRegistrationType_VAT_OSS
+var TaxRegistrationType_VAT_IOSS = &sTaxRegistrationType_VAT_IOSS
+var TaxRegistrationType_GST = &sTaxRegistrationType_GST
+var TaxRegistrationType_FEDERAL_EIN = &sTaxRegistrationType_FEDERAL_EIN
+var TaxRegistrationType_CPF = &sTaxRegistrationType_CPF
+var TaxRegistrationType_CNPJ = &sTaxRegistrationType_CNPJ
+var TaxRegistrationType_SST = &sTaxRegistrationType_SST
+var TaxRegistrationType_TIN = &sTaxRegistrationType_TIN
+var TaxRegistrationType_NIP = &sTaxRegistrationType_NIP
+var TaxRegistrationType_NPWP = &sTaxRegistrationType_NPWP
+var TaxRegistrationType_NCID = &sTaxRegistrationType_NCID
+
+var _ThirdPartyCostDescription = &s_ThirdPartyCostDescription
+
+var ThirdPartyCostFrequency = &sThirdPartyCostFrequency
+var ThirdPartyCostFrequency_MONTHLY = &sThirdPartyCostFrequency_MONTHLY
+
+var _ThirdPartyCostId = &s_ThirdPartyCostId
+
+var ThirdPartyCostItem = &sThirdPartyCostItem
+var ThirdPartyCostItem_appId = &sThirdPartyCostItem_appId
+var ThirdPartyCostItem_costId = &sThirdPartyCostItem_costId
+var ThirdPartyCostItem_label = &sThirdPartyCostItem_label
+var ThirdPartyCostItem_amount = &sThirdPartyCostItem_amount
+var ThirdPartyCostItem_frequency = &sThirdPartyCostItem_frequency
+var ThirdPartyCostItem_currency = &sThirdPartyCostItem_currency
+var ThirdPartyCostItem_description = &sThirdPartyCostItem_description
+var ThirdPartyCostItem_effectiveFrom = &sThirdPartyCostItem_effectiveFrom
+var ThirdPartyCostItem_effectiveTo = &sThirdPartyCostItem_effectiveTo
+var ThirdPartyCostItem_createdAt = &sThirdPartyCostItem_createdAt
+var ThirdPartyCostItem_updatedAt = &sThirdPartyCostItem_updatedAt
+
+var _ThirdPartyCostItemList = &s_ThirdPartyCostItemList
+var _ThirdPartyCostItemList_member = &s_ThirdPartyCostItemList_member
+
+var _ThirdPartyCostLabel = &s_ThirdPartyCostLabel
+
+var _ThirdPartyCostMonth = &s_ThirdPartyCostMonth
+
+var ThrottlingException = &sThrottlingException
+var ThrottlingException_message = &sThrottlingException_message
+var ThrottlingException_serviceCode = &sThrottlingException_serviceCode
+var ThrottlingException_quotaCode = &sThrottlingException_quotaCode
+var ThrottlingException_retryAfterSeconds = &sThrottlingException_retryAfterSeconds
+
+var TierBand = &sTierBand
+var TierBand_firstUnit = &sTierBand_firstUnit
+var TierBand_lastUnit = &sTierBand_lastUnit
+var TierBand_unitPrice = &sTierBand_unitPrice
+
+var _TierBandList = &s_TierBandList
+var _TierBandList_member = &s_TierBandList_member
+
+var TieredOverage = &sTieredOverage
+var TieredOverage_semantics = &sTieredOverage_semantics
+var TieredOverage_tiers = &sTieredOverage_tiers
+
+var TieredPrice = &sTieredPrice
+var TieredPrice_semantics = &sTieredPrice_semantics
+var TieredPrice_tiers = &sTieredPrice_tiers
+
+var TierSemantics = &sTierSemantics
+var TierSemantics_GRADUATED = &sTierSemantics_GRADUATED
+var TierSemantics_VOLUME = &sTierSemantics_VOLUME
+
+var _TierUnit = &s_TierUnit
+
+var _Timestamp = &s_Timestamp
+
+var _TrialDays = &s_TrialDays
+
+var _UnitName = &s_UnitName
+
+var UnitPrice = &sUnitPrice
+var UnitPrice_actionName = &sUnitPrice_actionName
+var UnitPrice_price = &sUnitPrice_price
+
+var _UnitPriceList = &s_UnitPriceList
+var _UnitPriceList_member = &s_UnitPriceList_member
+
+var _UnknownCostList = &s_UnknownCostList
+var _UnknownCostList_member = &s_UnknownCostList_member
+
+var _UnknownCostName = &s_UnknownCostName
+
+var _Url = &s_Url
+
+var UsageGroup = &sUsageGroup
+var UsageGroup_key = &sUsageGroup_key
+var UsageGroup_metricName = &sUsageGroup_metricName
+var UsageGroup_usage = &sUsageGroup_usage
+
+var _UsageGroupList = &s_UsageGroupList
+var _UsageGroupList_member = &s_UsageGroupList_member
+
+var UsageSource = &sUsageSource
+var UsageSource_ESTIMATE = &sUsageSource_ESTIMATE
+var UsageSource_MEASURED = &sUsageSource_MEASURED
+
+var _UsageSourceMap = &s_UsageSourceMap
+var _UsageSourceMap_key = &s_UsageSourceMap_key
+var _UsageSourceMap_value = &s_UsageSourceMap_value
+
+var UsageSpread = &sUsageSpread
+var UsageSpread_SIMILAR = &sUsageSpread_SIMILAR
+var UsageSpread_NORMAL = &sUsageSpread_NORMAL
+var UsageSpread_VARIED = &sUsageSpread_VARIED
+var UsageSpread_EXTREME = &sUsageSpread_EXTREME
+
+var UsageSummaryDimension = &sUsageSummaryDimension
+var UsageSummaryDimension_METRIC = &sUsageSummaryDimension_METRIC
+var UsageSummaryDimension_USER = &sUsageSummaryDimension_USER
+var UsageSummaryDimension_TIME = &sUsageSummaryDimension_TIME
+
+var _UsageSummaryFilterBy = &s_UsageSummaryFilterBy
+var _UsageSummaryFilterBy_key = &s_UsageSummaryFilterBy_key
+var _UsageSummaryFilterBy_value = &s_UsageSummaryFilterBy_value
+
+var _UserCount = &s_UserCount
+
+var _UserId = &s_UserId
+
+var ValidationException = &sValidationException
+var ValidationException_message = &sValidationException_message
+var ValidationException_reason = &sValidationException_reason
+var ValidationException_fieldList = &sValidationException_fieldList
+
+var ValidationExceptionField = &sValidationExceptionField
+var ValidationExceptionField_name = &sValidationExceptionField_name
+var ValidationExceptionField_message = &sValidationExceptionField_message
+
+var _ValidationExceptionFieldList = &s_ValidationExceptionFieldList
+var _ValidationExceptionFieldList_member = &s_ValidationExceptionFieldList_member
+
+var ValidationExceptionReason = &sValidationExceptionReason
+var ValidationExceptionReason_UNKNOWN_OPERATION = &sValidationExceptionReason_UNKNOWN_OPERATION
+var ValidationExceptionReason_CANNOT_PARSE = &sValidationExceptionReason_CANNOT_PARSE
+var ValidationExceptionReason_FIELD_VALIDATION_FAILED = &sValidationExceptionReason_FIELD_VALIDATION_FAILED
+var ValidationExceptionReason_OTHER = &sValidationExceptionReason_OTHER
+
+var ValueKind = &sValueKind
+var ValueKind_PRODUCTIVITY = &sValueKind_PRODUCTIVITY
+var ValueKind_EXPERIENTIAL = &sValueKind_EXPERIENTIAL
+
+var _ValueShare = &s_ValueShare
+
+var ArchiveMetricRequest = &sArchiveMetricRequest
+var ArchiveMetricRequest_appId = &sArchiveMetricRequest_appId
+var ArchiveMetricRequest_metricId = &sArchiveMetricRequest_metricId
+
+var ArchiveMetricResponse = &sArchiveMetricResponse
+var ArchiveMetricResponse_appId = &sArchiveMetricResponse_appId
+var ArchiveMetricResponse_metricId = &sArchiveMetricResponse_metricId
+
+var ArchivePlanRequest = &sArchivePlanRequest
+var ArchivePlanRequest_appId = &sArchivePlanRequest_appId
+var ArchivePlanRequest_planId = &sArchivePlanRequest_planId
+
+var ArchivePlanResponse = &sArchivePlanResponse
+var ArchivePlanResponse_appId = &sArchivePlanResponse_appId
+var ArchivePlanResponse_planId = &sArchivePlanResponse_planId
+
+var CancelSubscriptionRequest = &sCancelSubscriptionRequest
+var CancelSubscriptionRequest_appId = &sCancelSubscriptionRequest_appId
+var CancelSubscriptionRequest_userId = &sCancelSubscriptionRequest_userId
+var CancelSubscriptionRequest_effectiveAt = &sCancelSubscriptionRequest_effectiveAt
+var CancelSubscriptionRequest_scope = &sCancelSubscriptionRequest_scope
+
+var CancelSubscriptionResponse = &sCancelSubscriptionResponse
+var CancelSubscriptionResponse_subscription = &sCancelSubscriptionResponse_subscription
+var CancelSubscriptionResponse_cancellationEffectiveAt = &sCancelSubscriptionResponse_cancellationEffectiveAt
+
+var CreateAppRequest = &sCreateAppRequest
+var CreateAppRequest_name = &sCreateAppRequest_name
+var CreateAppRequest_description = &sCreateAppRequest_description
+var CreateAppRequest_clientToken = &sCreateAppRequest_clientToken
+var CreateAppRequest_tags = &sCreateAppRequest_tags
+var CreateAppRequest_costTracking = &sCreateAppRequest_costTracking
+
+var CreateAppResponse = &sCreateAppResponse
+var CreateAppResponse_app = &sCreateAppResponse_app
+
+var CreateAppPaymentRegistrationRequest = &sCreateAppPaymentRegistrationRequest
+var CreateAppPaymentRegistrationRequest_appId = &sCreateAppPaymentRegistrationRequest_appId
+var CreateAppPaymentRegistrationRequest_legalName = &sCreateAppPaymentRegistrationRequest_legalName
+var CreateAppPaymentRegistrationRequest_developerAddress = &sCreateAppPaymentRegistrationRequest_developerAddress
+var CreateAppPaymentRegistrationRequest_taxRegistrationNumber = &sCreateAppPaymentRegistrationRequest_taxRegistrationNumber
+var CreateAppPaymentRegistrationRequest_businessType = &sCreateAppPaymentRegistrationRequest_businessType
+var CreateAppPaymentRegistrationRequest_email = &sCreateAppPaymentRegistrationRequest_email
+var CreateAppPaymentRegistrationRequest_supportEmail = &sCreateAppPaymentRegistrationRequest_supportEmail
+var CreateAppPaymentRegistrationRequest_displayName = &sCreateAppPaymentRegistrationRequest_displayName
+var CreateAppPaymentRegistrationRequest_supportPhone = &sCreateAppPaymentRegistrationRequest_supportPhone
+var CreateAppPaymentRegistrationRequest_invoiceLogo = &sCreateAppPaymentRegistrationRequest_invoiceLogo
+var CreateAppPaymentRegistrationRequest_taxRegistrations = &sCreateAppPaymentRegistrationRequest_taxRegistrations
+var CreateAppPaymentRegistrationRequest_returnUrl = &sCreateAppPaymentRegistrationRequest_returnUrl
+var CreateAppPaymentRegistrationRequest_refreshUrl = &sCreateAppPaymentRegistrationRequest_refreshUrl
+var CreateAppPaymentRegistrationRequest_clientToken = &sCreateAppPaymentRegistrationRequest_clientToken
+var CreateAppPaymentRegistrationRequest_scope = &sCreateAppPaymentRegistrationRequest_scope
+
+var CreateAppPaymentRegistrationResponse = &sCreateAppPaymentRegistrationResponse
+var CreateAppPaymentRegistrationResponse_registrationUrl = &sCreateAppPaymentRegistrationResponse_registrationUrl
+var CreateAppPaymentRegistrationResponse_expiresAt = &sCreateAppPaymentRegistrationResponse_expiresAt
+
+var CreateBillingPortalSessionRequest = &sCreateBillingPortalSessionRequest
+var CreateBillingPortalSessionRequest_appId = &sCreateBillingPortalSessionRequest_appId
+var CreateBillingPortalSessionRequest_userId = &sCreateBillingPortalSessionRequest_userId
+var CreateBillingPortalSessionRequest_returnUrl = &sCreateBillingPortalSessionRequest_returnUrl
+var CreateBillingPortalSessionRequest_refreshUrl = &sCreateBillingPortalSessionRequest_refreshUrl
+var CreateBillingPortalSessionRequest_sessionDurationSeconds = &sCreateBillingPortalSessionRequest_sessionDurationSeconds
+var CreateBillingPortalSessionRequest_clientToken = &sCreateBillingPortalSessionRequest_clientToken
+var CreateBillingPortalSessionRequest_scope = &sCreateBillingPortalSessionRequest_scope
+
+var CreateBillingPortalSessionResponse = &sCreateBillingPortalSessionResponse
+var CreateBillingPortalSessionResponse_billingPortalUrl = &sCreateBillingPortalSessionResponse_billingPortalUrl
+var CreateBillingPortalSessionResponse_sessionToken = &sCreateBillingPortalSessionResponse_sessionToken
+var CreateBillingPortalSessionResponse_expiresAt = &sCreateBillingPortalSessionResponse_expiresAt
+var CreateBillingPortalSessionResponse_manageToken = &sCreateBillingPortalSessionResponse_manageToken
+
+var CreateMetricRequest = &sCreateMetricRequest
+var CreateMetricRequest_appId = &sCreateMetricRequest_appId
+var CreateMetricRequest_name = &sCreateMetricRequest_name
+var CreateMetricRequest_description = &sCreateMetricRequest_description
+var CreateMetricRequest_eventType = &sCreateMetricRequest_eventType
+var CreateMetricRequest_unitName = &sCreateMetricRequest_unitName
+var CreateMetricRequest_definition = &sCreateMetricRequest_definition
+var CreateMetricRequest_clientToken = &sCreateMetricRequest_clientToken
+var CreateMetricRequest_tags = &sCreateMetricRequest_tags
+
+var CreateMetricResponse = &sCreateMetricResponse
+var CreateMetricResponse_metric = &sCreateMetricResponse_metric
+
+var CreateOneTimeCheckoutSessionRequest = &sCreateOneTimeCheckoutSessionRequest
+var CreateOneTimeCheckoutSessionRequest_appId = &sCreateOneTimeCheckoutSessionRequest_appId
+var CreateOneTimeCheckoutSessionRequest_userId = &sCreateOneTimeCheckoutSessionRequest_userId
+var CreateOneTimeCheckoutSessionRequest_items = &sCreateOneTimeCheckoutSessionRequest_items
+var CreateOneTimeCheckoutSessionRequest_returnUrl = &sCreateOneTimeCheckoutSessionRequest_returnUrl
+var CreateOneTimeCheckoutSessionRequest_clientToken = &sCreateOneTimeCheckoutSessionRequest_clientToken
+var CreateOneTimeCheckoutSessionRequest_scope = &sCreateOneTimeCheckoutSessionRequest_scope
+
+var CreateOneTimeCheckoutSessionResponse = &sCreateOneTimeCheckoutSessionResponse
+var CreateOneTimeCheckoutSessionResponse_checkoutUrl = &sCreateOneTimeCheckoutSessionResponse_checkoutUrl
+var CreateOneTimeCheckoutSessionResponse_expiresAt = &sCreateOneTimeCheckoutSessionResponse_expiresAt
+var CreateOneTimeCheckoutSessionResponse_checkoutSessionId = &sCreateOneTimeCheckoutSessionResponse_checkoutSessionId
+
+var CreateOneTimePriceRequest = &sCreateOneTimePriceRequest
+var CreateOneTimePriceRequest_appId = &sCreateOneTimePriceRequest_appId
+var CreateOneTimePriceRequest_definition = &sCreateOneTimePriceRequest_definition
+var CreateOneTimePriceRequest_clientToken = &sCreateOneTimePriceRequest_clientToken
+var CreateOneTimePriceRequest_tags = &sCreateOneTimePriceRequest_tags
+
+var CreateOneTimePriceResponse = &sCreateOneTimePriceResponse
+var CreateOneTimePriceResponse_oneTimePrice = &sCreateOneTimePriceResponse_oneTimePrice
+
+var CreatePlanRequest = &sCreatePlanRequest
+var CreatePlanRequest_appId = &sCreatePlanRequest_appId
+var CreatePlanRequest_definition = &sCreatePlanRequest_definition
+var CreatePlanRequest_clientToken = &sCreatePlanRequest_clientToken
+var CreatePlanRequest_tags = &sCreatePlanRequest_tags
+
+var CreatePlanResponse = &sCreatePlanResponse
+var CreatePlanResponse_plan = &sCreatePlanResponse_plan
+
+var CreateSubscriptionCheckoutSessionRequest = &sCreateSubscriptionCheckoutSessionRequest
+var CreateSubscriptionCheckoutSessionRequest_appId = &sCreateSubscriptionCheckoutSessionRequest_appId
+var CreateSubscriptionCheckoutSessionRequest_userId = &sCreateSubscriptionCheckoutSessionRequest_userId
+var CreateSubscriptionCheckoutSessionRequest_planId = &sCreateSubscriptionCheckoutSessionRequest_planId
+var CreateSubscriptionCheckoutSessionRequest_returnUrl = &sCreateSubscriptionCheckoutSessionRequest_returnUrl
+var CreateSubscriptionCheckoutSessionRequest_refreshUrl = &sCreateSubscriptionCheckoutSessionRequest_refreshUrl
+var CreateSubscriptionCheckoutSessionRequest_sessionDurationSeconds = &sCreateSubscriptionCheckoutSessionRequest_sessionDurationSeconds
+var CreateSubscriptionCheckoutSessionRequest_clientToken = &sCreateSubscriptionCheckoutSessionRequest_clientToken
+var CreateSubscriptionCheckoutSessionRequest_scope = &sCreateSubscriptionCheckoutSessionRequest_scope
+
+var CreateSubscriptionCheckoutSessionResponse = &sCreateSubscriptionCheckoutSessionResponse
+var CreateSubscriptionCheckoutSessionResponse_outcome = &sCreateSubscriptionCheckoutSessionResponse_outcome
+
+var DeleteAppRequest = &sDeleteAppRequest
+var DeleteAppRequest_appId = &sDeleteAppRequest_appId
+var DeleteAppRequest_identifier = &sDeleteAppRequest_identifier
+var DeleteAppRequest_scope = &sDeleteAppRequest_scope
+
+var DeleteAppResponse = &sDeleteAppResponse
+var DeleteAppResponse_appId = &sDeleteAppResponse_appId
+var DeleteAppResponse_status = &sDeleteAppResponse_status
+var DeleteAppResponse_arn = &sDeleteAppResponse_arn
+
+var DeleteOneTimePriceRequest = &sDeleteOneTimePriceRequest
+var DeleteOneTimePriceRequest_appId = &sDeleteOneTimePriceRequest_appId
+var DeleteOneTimePriceRequest_oneTimePriceId = &sDeleteOneTimePriceRequest_oneTimePriceId
+var DeleteOneTimePriceRequest_clientToken = &sDeleteOneTimePriceRequest_clientToken
+
+var DeleteOneTimePriceResponse = &sDeleteOneTimePriceResponse
+
+var DeleteThirdPartyCostRequest = &sDeleteThirdPartyCostRequest
+var DeleteThirdPartyCostRequest_appId = &sDeleteThirdPartyCostRequest_appId
+var DeleteThirdPartyCostRequest_costId = &sDeleteThirdPartyCostRequest_costId
+
+var DeleteThirdPartyCostResponse = &sDeleteThirdPartyCostResponse
+
+var GetAppInfraCostSummaryRequest = &sGetAppInfraCostSummaryRequest
+var GetAppInfraCostSummaryRequest_appId = &sGetAppInfraCostSummaryRequest_appId
+var GetAppInfraCostSummaryRequest_startedAt = &sGetAppInfraCostSummaryRequest_startedAt
+var GetAppInfraCostSummaryRequest_endedAt = &sGetAppInfraCostSummaryRequest_endedAt
+var GetAppInfraCostSummaryRequest_costType = &sGetAppInfraCostSummaryRequest_costType
+var GetAppInfraCostSummaryRequest_groupBy = &sGetAppInfraCostSummaryRequest_groupBy
+var GetAppInfraCostSummaryRequest_filterBy = &sGetAppInfraCostSummaryRequest_filterBy
+var GetAppInfraCostSummaryRequest_scope = &sGetAppInfraCostSummaryRequest_scope
+
+var GetAppInfraCostSummaryResponse = &sGetAppInfraCostSummaryResponse
+var GetAppInfraCostSummaryResponse_appId = &sGetAppInfraCostSummaryResponse_appId
+var GetAppInfraCostSummaryResponse_costType = &sGetAppInfraCostSummaryResponse_costType
+var GetAppInfraCostSummaryResponse_currency = &sGetAppInfraCostSummaryResponse_currency
+var GetAppInfraCostSummaryResponse_groupBy = &sGetAppInfraCostSummaryResponse_groupBy
+var GetAppInfraCostSummaryResponse_total = &sGetAppInfraCostSummaryResponse_total
+var GetAppInfraCostSummaryResponse_groups = &sGetAppInfraCostSummaryResponse_groups
+var GetAppInfraCostSummaryResponse_startedAt = &sGetAppInfraCostSummaryResponse_startedAt
+var GetAppInfraCostSummaryResponse_endedAt = &sGetAppInfraCostSummaryResponse_endedAt
+var GetAppInfraCostSummaryResponse_updatedAt = &sGetAppInfraCostSummaryResponse_updatedAt
+
+var GetAppRequest = &sGetAppRequest
+var GetAppRequest_appId = &sGetAppRequest_appId
+var GetAppRequest_identifier = &sGetAppRequest_identifier
+var GetAppRequest_scope = &sGetAppRequest_scope
+
+var GetAppResponse = &sGetAppResponse
+var GetAppResponse_app = &sGetAppResponse_app
+
+var GetAppPaymentRegistrationRequest = &sGetAppPaymentRegistrationRequest
+var GetAppPaymentRegistrationRequest_appId = &sGetAppPaymentRegistrationRequest_appId
+var GetAppPaymentRegistrationRequest_scope = &sGetAppPaymentRegistrationRequest_scope
+
+var GetAppPaymentRegistrationResponse = &sGetAppPaymentRegistrationResponse
+var GetAppPaymentRegistrationResponse_appPaymentRegistration = &sGetAppPaymentRegistrationResponse_appPaymentRegistration
+
+var GetAppRevenueSummaryRequest = &sGetAppRevenueSummaryRequest
+var GetAppRevenueSummaryRequest_appId = &sGetAppRevenueSummaryRequest_appId
+var GetAppRevenueSummaryRequest_period = &sGetAppRevenueSummaryRequest_period
+var GetAppRevenueSummaryRequest_groupBy = &sGetAppRevenueSummaryRequest_groupBy
+var GetAppRevenueSummaryRequest_filterBy = &sGetAppRevenueSummaryRequest_filterBy
+var GetAppRevenueSummaryRequest_scope = &sGetAppRevenueSummaryRequest_scope
+
+var GetAppRevenueSummaryResponse = &sGetAppRevenueSummaryResponse
+var GetAppRevenueSummaryResponse_appId = &sGetAppRevenueSummaryResponse_appId
+var GetAppRevenueSummaryResponse_period = &sGetAppRevenueSummaryResponse_period
+var GetAppRevenueSummaryResponse_currency = &sGetAppRevenueSummaryResponse_currency
+var GetAppRevenueSummaryResponse_groupBy = &sGetAppRevenueSummaryResponse_groupBy
+var GetAppRevenueSummaryResponse_totalRevenue = &sGetAppRevenueSummaryResponse_totalRevenue
+var GetAppRevenueSummaryResponse_subscriptionRevenue = &sGetAppRevenueSummaryResponse_subscriptionRevenue
+var GetAppRevenueSummaryResponse_usageRevenue = &sGetAppRevenueSummaryResponse_usageRevenue
+var GetAppRevenueSummaryResponse_groups = &sGetAppRevenueSummaryResponse_groups
+var GetAppRevenueSummaryResponse_updatedAt = &sGetAppRevenueSummaryResponse_updatedAt
+
+var GetAppSubscriptionSummaryRequest = &sGetAppSubscriptionSummaryRequest
+var GetAppSubscriptionSummaryRequest_appId = &sGetAppSubscriptionSummaryRequest_appId
+var GetAppSubscriptionSummaryRequest_groupBy = &sGetAppSubscriptionSummaryRequest_groupBy
+var GetAppSubscriptionSummaryRequest_filterBy = &sGetAppSubscriptionSummaryRequest_filterBy
+var GetAppSubscriptionSummaryRequest_scope = &sGetAppSubscriptionSummaryRequest_scope
+
+var GetAppSubscriptionSummaryResponse = &sGetAppSubscriptionSummaryResponse
+var GetAppSubscriptionSummaryResponse_appId = &sGetAppSubscriptionSummaryResponse_appId
+var GetAppSubscriptionSummaryResponse_groupBy = &sGetAppSubscriptionSummaryResponse_groupBy
+var GetAppSubscriptionSummaryResponse_totalSubscribers = &sGetAppSubscriptionSummaryResponse_totalSubscribers
+var GetAppSubscriptionSummaryResponse_groups = &sGetAppSubscriptionSummaryResponse_groups
+var GetAppSubscriptionSummaryResponse_updatedAt = &sGetAppSubscriptionSummaryResponse_updatedAt
+
+var GetAppUsageSummaryRequest = &sGetAppUsageSummaryRequest
+var GetAppUsageSummaryRequest_appId = &sGetAppUsageSummaryRequest_appId
+var GetAppUsageSummaryRequest_startedAt = &sGetAppUsageSummaryRequest_startedAt
+var GetAppUsageSummaryRequest_endedAt = &sGetAppUsageSummaryRequest_endedAt
+var GetAppUsageSummaryRequest_groupBy = &sGetAppUsageSummaryRequest_groupBy
+var GetAppUsageSummaryRequest_filterBy = &sGetAppUsageSummaryRequest_filterBy
+var GetAppUsageSummaryRequest_scope = &sGetAppUsageSummaryRequest_scope
+
+var GetAppUsageSummaryResponse = &sGetAppUsageSummaryResponse
+var GetAppUsageSummaryResponse_appId = &sGetAppUsageSummaryResponse_appId
+var GetAppUsageSummaryResponse_groupBy = &sGetAppUsageSummaryResponse_groupBy
+var GetAppUsageSummaryResponse_totalEvents = &sGetAppUsageSummaryResponse_totalEvents
+var GetAppUsageSummaryResponse_groups = &sGetAppUsageSummaryResponse_groups
+var GetAppUsageSummaryResponse_startedAt = &sGetAppUsageSummaryResponse_startedAt
+var GetAppUsageSummaryResponse_endedAt = &sGetAppUsageSummaryResponse_endedAt
+var GetAppUsageSummaryResponse_updatedAt = &sGetAppUsageSummaryResponse_updatedAt
+
+var GetEntitlementDecisionRequest = &sGetEntitlementDecisionRequest
+var GetEntitlementDecisionRequest_appId = &sGetEntitlementDecisionRequest_appId
+var GetEntitlementDecisionRequest_userId = &sGetEntitlementDecisionRequest_userId
+var GetEntitlementDecisionRequest_eventType = &sGetEntitlementDecisionRequest_eventType
+var GetEntitlementDecisionRequest_scope = &sGetEntitlementDecisionRequest_scope
+var GetEntitlementDecisionRequest_quantity = &sGetEntitlementDecisionRequest_quantity
+var GetEntitlementDecisionRequest_properties = &sGetEntitlementDecisionRequest_properties
+
+var GetEntitlementDecisionResponse = &sGetEntitlementDecisionResponse
+var GetEntitlementDecisionResponse_decision = &sGetEntitlementDecisionResponse_decision
+var GetEntitlementDecisionResponse_reason = &sGetEntitlementDecisionResponse_reason
+var GetEntitlementDecisionResponse_planId = &sGetEntitlementDecisionResponse_planId
+var GetEntitlementDecisionResponse_metrics = &sGetEntitlementDecisionResponse_metrics
+
+var GetMetricRequest = &sGetMetricRequest
+var GetMetricRequest_appId = &sGetMetricRequest_appId
+var GetMetricRequest_metricId = &sGetMetricRequest_metricId
+var GetMetricRequest_stage = &sGetMetricRequest_stage
+var GetMetricRequest_scope = &sGetMetricRequest_scope
+
+var GetMetricResponse = &sGetMetricResponse
+var GetMetricResponse_metric = &sGetMetricResponse_metric
+
+var GetMetricUsageRequest = &sGetMetricUsageRequest
+var GetMetricUsageRequest_appId = &sGetMetricUsageRequest_appId
+var GetMetricUsageRequest_userId = &sGetMetricUsageRequest_userId
+var GetMetricUsageRequest_startedAt = &sGetMetricUsageRequest_startedAt
+var GetMetricUsageRequest_endedAt = &sGetMetricUsageRequest_endedAt
+var GetMetricUsageRequest_scope = &sGetMetricUsageRequest_scope
+var GetMetricUsageRequest_maxResults = &sGetMetricUsageRequest_maxResults
+var GetMetricUsageRequest_nextToken = &sGetMetricUsageRequest_nextToken
+
+var GetMetricUsageResponse = &sGetMetricUsageResponse
+var GetMetricUsageResponse_usage = &sGetMetricUsageResponse_usage
+var GetMetricUsageResponse_nextToken = &sGetMetricUsageResponse_nextToken
+
+var GetOneTimePriceRequest = &sGetOneTimePriceRequest
+var GetOneTimePriceRequest_appId = &sGetOneTimePriceRequest_appId
+var GetOneTimePriceRequest_oneTimePriceId = &sGetOneTimePriceRequest_oneTimePriceId
+var GetOneTimePriceRequest_scope = &sGetOneTimePriceRequest_scope
+
+var GetOneTimePriceResponse = &sGetOneTimePriceResponse
+var GetOneTimePriceResponse_oneTimePrice = &sGetOneTimePriceResponse_oneTimePrice
+
+var GetPlanRequest = &sGetPlanRequest
+var GetPlanRequest_appId = &sGetPlanRequest_appId
+var GetPlanRequest_planId = &sGetPlanRequest_planId
+var GetPlanRequest_stage = &sGetPlanRequest_stage
+var GetPlanRequest_scope = &sGetPlanRequest_scope
+
+var GetPlanResponse = &sGetPlanResponse
+var GetPlanResponse_plan = &sGetPlanResponse_plan
+
+var GetPlanRecommendationRequest = &sGetPlanRecommendationRequest
+var GetPlanRecommendationRequest_appName = &sGetPlanRecommendationRequest_appName
+var GetPlanRecommendationRequest_segment = &sGetPlanRecommendationRequest_segment
+var GetPlanRecommendationRequest_appType = &sGetPlanRecommendationRequest_appType
+var GetPlanRecommendationRequest_valueKind = &sGetPlanRecommendationRequest_valueKind
+var GetPlanRecommendationRequest_actions = &sGetPlanRecommendationRequest_actions
+var GetPlanRecommendationRequest_hourlyRate = &sGetPlanRecommendationRequest_hourlyRate
+var GetPlanRecommendationRequest_valueShare = &sGetPlanRecommendationRequest_valueShare
+var GetPlanRecommendationRequest_features = &sGetPlanRecommendationRequest_features
+var GetPlanRecommendationRequest_costs = &sGetPlanRecommendationRequest_costs
+var GetPlanRecommendationRequest_alternatives = &sGetPlanRecommendationRequest_alternatives
+var GetPlanRecommendationRequest_market = &sGetPlanRecommendationRequest_market
+var GetPlanRecommendationRequest_planOptions = &sGetPlanRecommendationRequest_planOptions
+var GetPlanRecommendationRequest_context = &sGetPlanRecommendationRequest_context
+
+var GetPlanRecommendationResponse = &sGetPlanRecommendationResponse
+var GetPlanRecommendationResponse_pricingModel = &sGetPlanRecommendationResponse_pricingModel
+var GetPlanRecommendationResponse_recommendedPrice = &sGetPlanRecommendationResponse_recommendedPrice
+var GetPlanRecommendationResponse_recommendedPriceRange = &sGetPlanRecommendationResponse_recommendedPriceRange
+var GetPlanRecommendationResponse_unitPrices = &sGetPlanRecommendationResponse_unitPrices
+var GetPlanRecommendationResponse_plans = &sGetPlanRecommendationResponse_plans
+var GetPlanRecommendationResponse_creditPacks = &sGetPlanRecommendationResponse_creditPacks
+var GetPlanRecommendationResponse_verdict = &sGetPlanRecommendationResponse_verdict
+var GetPlanRecommendationResponse_confidence = &sGetPlanRecommendationResponse_confidence
+var GetPlanRecommendationResponse_confidenceReason = &sGetPlanRecommendationResponse_confidenceReason
+var GetPlanRecommendationResponse_basis = &sGetPlanRecommendationResponse_basis
+var GetPlanRecommendationResponse_costs = &sGetPlanRecommendationResponse_costs
+var GetPlanRecommendationResponse_alternatives = &sGetPlanRecommendationResponse_alternatives
+var GetPlanRecommendationResponse_planOptions = &sGetPlanRecommendationResponse_planOptions
+var GetPlanRecommendationResponse_analysis = &sGetPlanRecommendationResponse_analysis
+var GetPlanRecommendationResponse_recommendationVersion = &sGetPlanRecommendationResponse_recommendationVersion
+var GetPlanRecommendationResponse_summary = &sGetPlanRecommendationResponse_summary
+var GetPlanRecommendationResponse_details = &sGetPlanRecommendationResponse_details
+
+var GetSubscriptionHistoryRequest = &sGetSubscriptionHistoryRequest
+var GetSubscriptionHistoryRequest_appId = &sGetSubscriptionHistoryRequest_appId
+var GetSubscriptionHistoryRequest_userId = &sGetSubscriptionHistoryRequest_userId
+var GetSubscriptionHistoryRequest_effectiveAfter = &sGetSubscriptionHistoryRequest_effectiveAfter
+var GetSubscriptionHistoryRequest_effectiveBefore = &sGetSubscriptionHistoryRequest_effectiveBefore
+var GetSubscriptionHistoryRequest_maxResults = &sGetSubscriptionHistoryRequest_maxResults
+var GetSubscriptionHistoryRequest_nextToken = &sGetSubscriptionHistoryRequest_nextToken
+var GetSubscriptionHistoryRequest_scope = &sGetSubscriptionHistoryRequest_scope
+
+var GetSubscriptionHistoryResponse = &sGetSubscriptionHistoryResponse
+var GetSubscriptionHistoryResponse_items = &sGetSubscriptionHistoryResponse_items
+var GetSubscriptionHistoryResponse_nextToken = &sGetSubscriptionHistoryResponse_nextToken
+
+var GetSubscriptionRequest = &sGetSubscriptionRequest
+var GetSubscriptionRequest_appId = &sGetSubscriptionRequest_appId
+var GetSubscriptionRequest_userId = &sGetSubscriptionRequest_userId
+var GetSubscriptionRequest_scope = &sGetSubscriptionRequest_scope
+
+var GetSubscriptionResponse = &sGetSubscriptionResponse
+var GetSubscriptionResponse_subscription = &sGetSubscriptionResponse_subscription
+var GetSubscriptionResponse_pendingChange = &sGetSubscriptionResponse_pendingChange
+var GetSubscriptionResponse_currentPeriodEndsAt = &sGetSubscriptionResponse_currentPeriodEndsAt
+
+var GetThirdPartyCostRequest = &sGetThirdPartyCostRequest
+var GetThirdPartyCostRequest_appId = &sGetThirdPartyCostRequest_appId
+var GetThirdPartyCostRequest_costId = &sGetThirdPartyCostRequest_costId
+
+var GetThirdPartyCostResponse = &sGetThirdPartyCostResponse
+var GetThirdPartyCostResponse_item = &sGetThirdPartyCostResponse_item
+
+var ListAppsRequest = &sListAppsRequest
+var ListAppsRequest_maxResults = &sListAppsRequest_maxResults
+var ListAppsRequest_nextToken = &sListAppsRequest_nextToken
+
+var ListAppsResponse = &sListAppsResponse
+var ListAppsResponse_apps = &sListAppsResponse_apps
+var ListAppsResponse_nextToken = &sListAppsResponse_nextToken
+
+var ListMetricsRequest = &sListMetricsRequest
+var ListMetricsRequest_appId = &sListMetricsRequest_appId
+var ListMetricsRequest_stage = &sListMetricsRequest_stage
+var ListMetricsRequest_maxResults = &sListMetricsRequest_maxResults
+var ListMetricsRequest_nextToken = &sListMetricsRequest_nextToken
+var ListMetricsRequest_scope = &sListMetricsRequest_scope
+
+var ListMetricsResponse = &sListMetricsResponse
+var ListMetricsResponse_metrics = &sListMetricsResponse_metrics
+var ListMetricsResponse_nextToken = &sListMetricsResponse_nextToken
+
+var ListOneTimePricesRequest = &sListOneTimePricesRequest
+var ListOneTimePricesRequest_appId = &sListOneTimePricesRequest_appId
+var ListOneTimePricesRequest_stage = &sListOneTimePricesRequest_stage
+var ListOneTimePricesRequest_maxResults = &sListOneTimePricesRequest_maxResults
+var ListOneTimePricesRequest_nextToken = &sListOneTimePricesRequest_nextToken
+var ListOneTimePricesRequest_scope = &sListOneTimePricesRequest_scope
+
+var ListOneTimePricesResponse = &sListOneTimePricesResponse
+var ListOneTimePricesResponse_oneTimePrices = &sListOneTimePricesResponse_oneTimePrices
+var ListOneTimePricesResponse_nextToken = &sListOneTimePricesResponse_nextToken
+
+var ListPlansRequest = &sListPlansRequest
+var ListPlansRequest_appId = &sListPlansRequest_appId
+var ListPlansRequest_stage = &sListPlansRequest_stage
+var ListPlansRequest_maxResults = &sListPlansRequest_maxResults
+var ListPlansRequest_nextToken = &sListPlansRequest_nextToken
+var ListPlansRequest_scope = &sListPlansRequest_scope
+
+var ListPlansResponse = &sListPlansResponse
+var ListPlansResponse_plans = &sListPlansResponse_plans
+var ListPlansResponse_nextToken = &sListPlansResponse_nextToken
+
+var ListSubscriptionsRequest = &sListSubscriptionsRequest
+var ListSubscriptionsRequest_appId = &sListSubscriptionsRequest_appId
+var ListSubscriptionsRequest_maxResults = &sListSubscriptionsRequest_maxResults
+var ListSubscriptionsRequest_nextToken = &sListSubscriptionsRequest_nextToken
+var ListSubscriptionsRequest_scope = &sListSubscriptionsRequest_scope
+
+var ListSubscriptionsResponse = &sListSubscriptionsResponse
+var ListSubscriptionsResponse_items = &sListSubscriptionsResponse_items
+var ListSubscriptionsResponse_nextToken = &sListSubscriptionsResponse_nextToken
+
+var ListTagsForResourceRequest = &sListTagsForResourceRequest
+var ListTagsForResourceRequest_resourceArn = &sListTagsForResourceRequest_resourceArn
+
+var ListTagsForResourceResponse = &sListTagsForResourceResponse
+var ListTagsForResourceResponse_tags = &sListTagsForResourceResponse_tags
+
+var ListThirdPartyCostsRequest = &sListThirdPartyCostsRequest
+var ListThirdPartyCostsRequest_appId = &sListThirdPartyCostsRequest_appId
+var ListThirdPartyCostsRequest_maxResults = &sListThirdPartyCostsRequest_maxResults
+var ListThirdPartyCostsRequest_nextToken = &sListThirdPartyCostsRequest_nextToken
+
+var ListThirdPartyCostsResponse = &sListThirdPartyCostsResponse
+var ListThirdPartyCostsResponse_items = &sListThirdPartyCostsResponse_items
+var ListThirdPartyCostsResponse_nextToken = &sListThirdPartyCostsResponse_nextToken
+
+var PublishDraftRequest = &sPublishDraftRequest
+var PublishDraftRequest_appId = &sPublishDraftRequest_appId
+
+var PublishDraftResponse = &sPublishDraftResponse
+var PublishDraftResponse_app = &sPublishDraftResponse_app
+
+var PutAwsServiceEventRequest = &sPutAwsServiceEventRequest
+var PutAwsServiceEventRequest_appId = &sPutAwsServiceEventRequest_appId
+var PutAwsServiceEventRequest_clientToken = &sPutAwsServiceEventRequest_clientToken
+var PutAwsServiceEventRequest_userId = &sPutAwsServiceEventRequest_userId
+var PutAwsServiceEventRequest_service = &sPutAwsServiceEventRequest_service
+var PutAwsServiceEventRequest_operation = &sPutAwsServiceEventRequest_operation
+var PutAwsServiceEventRequest_quantity = &sPutAwsServiceEventRequest_quantity
+var PutAwsServiceEventRequest_timestamp = &sPutAwsServiceEventRequest_timestamp
+var PutAwsServiceEventRequest_awsRegion = &sPutAwsServiceEventRequest_awsRegion
+var PutAwsServiceEventRequest_properties = &sPutAwsServiceEventRequest_properties
+var PutAwsServiceEventRequest_scope = &sPutAwsServiceEventRequest_scope
+
+var PutAwsServiceEventResponse = &sPutAwsServiceEventResponse
+var PutAwsServiceEventResponse_eventId = &sPutAwsServiceEventResponse_eventId
+var PutAwsServiceEventResponse_status = &sPutAwsServiceEventResponse_status
+
+var PutCustomChargesRequest = &sPutCustomChargesRequest
+var PutCustomChargesRequest_appId = &sPutCustomChargesRequest_appId
+var PutCustomChargesRequest_userId = &sPutCustomChargesRequest_userId
+var PutCustomChargesRequest_charges = &sPutCustomChargesRequest_charges
+var PutCustomChargesRequest_scope = &sPutCustomChargesRequest_scope
+
+var PutCustomChargesResponse = &sPutCustomChargesResponse
+var PutCustomChargesResponse_billingPeriodStartAt = &sPutCustomChargesResponse_billingPeriodStartAt
+var PutCustomChargesResponse_billingPeriodEndAt = &sPutCustomChargesResponse_billingPeriodEndAt
+
+var PutEventRequest = &sPutEventRequest
+var PutEventRequest_appId = &sPutEventRequest_appId
+var PutEventRequest_clientToken = &sPutEventRequest_clientToken
+var PutEventRequest_userId = &sPutEventRequest_userId
+var PutEventRequest_eventType = &sPutEventRequest_eventType
+var PutEventRequest_quantity = &sPutEventRequest_quantity
+var PutEventRequest_timestamp = &sPutEventRequest_timestamp
+var PutEventRequest_properties = &sPutEventRequest_properties
+var PutEventRequest_scope = &sPutEventRequest_scope
+
+var PutEventResponse = &sPutEventResponse
+var PutEventResponse_eventId = &sPutEventResponse_eventId
+var PutEventResponse_status = &sPutEventResponse_status
+
+var PutThirdPartyCostRequest = &sPutThirdPartyCostRequest
+var PutThirdPartyCostRequest_appId = &sPutThirdPartyCostRequest_appId
+var PutThirdPartyCostRequest_costId = &sPutThirdPartyCostRequest_costId
+var PutThirdPartyCostRequest_label = &sPutThirdPartyCostRequest_label
+var PutThirdPartyCostRequest_amount = &sPutThirdPartyCostRequest_amount
+var PutThirdPartyCostRequest_frequency = &sPutThirdPartyCostRequest_frequency
+var PutThirdPartyCostRequest_currency = &sPutThirdPartyCostRequest_currency
+var PutThirdPartyCostRequest_description = &sPutThirdPartyCostRequest_description
+var PutThirdPartyCostRequest_effectiveFrom = &sPutThirdPartyCostRequest_effectiveFrom
+var PutThirdPartyCostRequest_effectiveTo = &sPutThirdPartyCostRequest_effectiveTo
+var PutThirdPartyCostRequest_clientToken = &sPutThirdPartyCostRequest_clientToken
+
+var PutThirdPartyCostResponse = &sPutThirdPartyCostResponse
+var PutThirdPartyCostResponse_item = &sPutThirdPartyCostResponse_item
+
+var TagResourceRequest = &sTagResourceRequest
+var TagResourceRequest_resourceArn = &sTagResourceRequest_resourceArn
+var TagResourceRequest_tags = &sTagResourceRequest_tags
+
+var TagResourceResponse = &sTagResourceResponse
+
+var UntagResourceRequest = &sUntagResourceRequest
+var UntagResourceRequest_resourceArn = &sUntagResourceRequest_resourceArn
+var UntagResourceRequest_tagKeys = &sUntagResourceRequest_tagKeys
+
+var UntagResourceResponse = &sUntagResourceResponse
+
+var UpdateAppRequest = &sUpdateAppRequest
+var UpdateAppRequest_appId = &sUpdateAppRequest_appId
+var UpdateAppRequest_name = &sUpdateAppRequest_name
+var UpdateAppRequest_description = &sUpdateAppRequest_description
+var UpdateAppRequest_identifier = &sUpdateAppRequest_identifier
+var UpdateAppRequest_scope = &sUpdateAppRequest_scope
+var UpdateAppRequest_costTracking = &sUpdateAppRequest_costTracking
+
+var UpdateAppResponse = &sUpdateAppResponse
+var UpdateAppResponse_app = &sUpdateAppResponse_app
+
+var UpdateAppPaymentRegistrationRequest = &sUpdateAppPaymentRegistrationRequest
+var UpdateAppPaymentRegistrationRequest_appId = &sUpdateAppPaymentRegistrationRequest_appId
+var UpdateAppPaymentRegistrationRequest_paymentRegistrationId = &sUpdateAppPaymentRegistrationRequest_paymentRegistrationId
+var UpdateAppPaymentRegistrationRequest_legalName = &sUpdateAppPaymentRegistrationRequest_legalName
+var UpdateAppPaymentRegistrationRequest_developerAddress = &sUpdateAppPaymentRegistrationRequest_developerAddress
+var UpdateAppPaymentRegistrationRequest_taxRegistrationNumber = &sUpdateAppPaymentRegistrationRequest_taxRegistrationNumber
+var UpdateAppPaymentRegistrationRequest_email = &sUpdateAppPaymentRegistrationRequest_email
+var UpdateAppPaymentRegistrationRequest_supportEmail = &sUpdateAppPaymentRegistrationRequest_supportEmail
+var UpdateAppPaymentRegistrationRequest_displayName = &sUpdateAppPaymentRegistrationRequest_displayName
+var UpdateAppPaymentRegistrationRequest_supportPhone = &sUpdateAppPaymentRegistrationRequest_supportPhone
+var UpdateAppPaymentRegistrationRequest_invoiceLogo = &sUpdateAppPaymentRegistrationRequest_invoiceLogo
+var UpdateAppPaymentRegistrationRequest_taxRegistrations = &sUpdateAppPaymentRegistrationRequest_taxRegistrations
+var UpdateAppPaymentRegistrationRequest_scope = &sUpdateAppPaymentRegistrationRequest_scope
+
+var UpdateAppPaymentRegistrationResponse = &sUpdateAppPaymentRegistrationResponse
+var UpdateAppPaymentRegistrationResponse_appPaymentRegistration = &sUpdateAppPaymentRegistrationResponse_appPaymentRegistration
+
+var UpdateMetricRequest = &sUpdateMetricRequest
+var UpdateMetricRequest_appId = &sUpdateMetricRequest_appId
+var UpdateMetricRequest_metricId = &sUpdateMetricRequest_metricId
+var UpdateMetricRequest_name = &sUpdateMetricRequest_name
+var UpdateMetricRequest_description = &sUpdateMetricRequest_description
+var UpdateMetricRequest_eventType = &sUpdateMetricRequest_eventType
+var UpdateMetricRequest_unitName = &sUpdateMetricRequest_unitName
+var UpdateMetricRequest_definition = &sUpdateMetricRequest_definition
+
+var UpdateMetricResponse = &sUpdateMetricResponse
+var UpdateMetricResponse_metric = &sUpdateMetricResponse_metric
+
+var UpdateOneTimePriceRequest = &sUpdateOneTimePriceRequest
+var UpdateOneTimePriceRequest_appId = &sUpdateOneTimePriceRequest_appId
+var UpdateOneTimePriceRequest_oneTimePriceId = &sUpdateOneTimePriceRequest_oneTimePriceId
+var UpdateOneTimePriceRequest_definition = &sUpdateOneTimePriceRequest_definition
+var UpdateOneTimePriceRequest_clientToken = &sUpdateOneTimePriceRequest_clientToken
+
+var UpdateOneTimePriceResponse = &sUpdateOneTimePriceResponse
+var UpdateOneTimePriceResponse_oneTimePrice = &sUpdateOneTimePriceResponse_oneTimePrice
+
+var UpdatePlanRequest = &sUpdatePlanRequest
+var UpdatePlanRequest_appId = &sUpdatePlanRequest_appId
+var UpdatePlanRequest_planId = &sUpdatePlanRequest_planId
+var UpdatePlanRequest_definition = &sUpdatePlanRequest_definition
+
+var UpdatePlanResponse = &sUpdatePlanResponse
+var UpdatePlanResponse_plan = &sUpdatePlanResponse_plan
+
+var AWSMonetizationAIFrontEnd = &smithy.ServiceSchema{Schema: &s_AWSMonetizationAIFrontEnd, Version: "2022-07-26"}

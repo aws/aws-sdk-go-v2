@@ -4,263 +4,281 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var InvokeInferenceRouter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "InvokeInferenceRouter",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+var (
+	eInvokeInferenceRouter                                    smithy.SchemaExtensions
+	eInvokeInferenceRouterAsync                               smithy.SchemaExtensions
+	e_SageMakerInferenceRouterRuntime                         smithy.SchemaExtensions
+	eAccessDeniedException                                    smithy.SchemaExtensions
+	eAccessDeniedException_Message                            smithy.SchemaExtensions
+	e_CustomAttributesHeader                                  smithy.SchemaExtensions
+	e_InferenceRouterBodyBlob                                 smithy.SchemaExtensions
+	eInternalDependencyException                              smithy.SchemaExtensions
+	eInternalDependencyException_Message                      smithy.SchemaExtensions
+	eInternalFailure                                          smithy.SchemaExtensions
+	eInternalFailure_Message                                  smithy.SchemaExtensions
+	eModelError                                               smithy.SchemaExtensions
+	eModelError_Message                                       smithy.SchemaExtensions
+	eModelError_OriginalStatusCode                            smithy.SchemaExtensions
+	eModelError_OriginalMessage                               smithy.SchemaExtensions
+	eModelError_LogStreamArn                                  smithy.SchemaExtensions
+	eModelNotReadyException                                   smithy.SchemaExtensions
+	eModelNotReadyException_Message                           smithy.SchemaExtensions
+	eRequestTimeoutException                                  smithy.SchemaExtensions
+	eRequestTimeoutException_Message                          smithy.SchemaExtensions
+	eServiceUnavailableException                              smithy.SchemaExtensions
+	eServiceUnavailableException_Message                      smithy.SchemaExtensions
+	eThrottlingException                                      smithy.SchemaExtensions
+	eThrottlingException_Message                              smithy.SchemaExtensions
+	eValidationException                                      smithy.SchemaExtensions
+	eValidationException_Message                              smithy.SchemaExtensions
+	eInvokeInferenceRouterAsyncInput                          smithy.SchemaExtensions
+	eInvokeInferenceRouterAsyncInput_InferenceRouterName      smithy.SchemaExtensions
+	eInvokeInferenceRouterAsyncInput_RoutingTargetName        smithy.SchemaExtensions
+	eInvokeInferenceRouterAsyncInput_ContentType              smithy.SchemaExtensions
+	eInvokeInferenceRouterAsyncInput_Accept                   smithy.SchemaExtensions
+	eInvokeInferenceRouterAsyncInput_CustomAttributes         smithy.SchemaExtensions
+	eInvokeInferenceRouterAsyncInput_InferenceId              smithy.SchemaExtensions
+	eInvokeInferenceRouterAsyncInput_InputLocation            smithy.SchemaExtensions
+	eInvokeInferenceRouterAsyncInput_S3OutputPathExtension    smithy.SchemaExtensions
+	eInvokeInferenceRouterAsyncInput_Filename                 smithy.SchemaExtensions
+	eInvokeInferenceRouterAsyncInput_RequestTTLSeconds        smithy.SchemaExtensions
+	eInvokeInferenceRouterAsyncInput_InvocationTimeoutSeconds smithy.SchemaExtensions
+	eInvokeInferenceRouterAsyncOutput                         smithy.SchemaExtensions
+	eInvokeInferenceRouterAsyncOutput_InferenceId             smithy.SchemaExtensions
+	eInvokeInferenceRouterAsyncOutput_OutputLocation          smithy.SchemaExtensions
+	eInvokeInferenceRouterAsyncOutput_FailureLocation         smithy.SchemaExtensions
+	eInvokeInferenceRouterInput                               smithy.SchemaExtensions
+	eInvokeInferenceRouterInput_InferenceRouterName           smithy.SchemaExtensions
+	eInvokeInferenceRouterInput_RoutingTargetName             smithy.SchemaExtensions
+	eInvokeInferenceRouterInput_ContentType                   smithy.SchemaExtensions
+	eInvokeInferenceRouterInput_Accept                        smithy.SchemaExtensions
+	eInvokeInferenceRouterInput_InferenceId                   smithy.SchemaExtensions
+	eInvokeInferenceRouterInput_PrefixAwareId                 smithy.SchemaExtensions
+	eInvokeInferenceRouterInput_CustomAttributes              smithy.SchemaExtensions
+	eInvokeInferenceRouterInput_Body                          smithy.SchemaExtensions
+	eInvokeInferenceRouterOutput                              smithy.SchemaExtensions
+	eInvokeInferenceRouterOutput_Body                         smithy.SchemaExtensions
+	eInvokeInferenceRouterOutput_ContentType                  smithy.SchemaExtensions
+	eInvokeInferenceRouterOutput_InvokedRoutedResourceArn     smithy.SchemaExtensions
+	eInvokeInferenceRouterOutput_RoutingReason                smithy.SchemaExtensions
+	eInvokeInferenceRouterOutput_InvokedProductionVariant     smithy.SchemaExtensions
+	eInvokeInferenceRouterOutput_CustomAttributes             smithy.SchemaExtensions
+)
+
+var (
+	iInvokeInferenceRouter            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "InvokeInferenceRouter"}
+	iInvokeInferenceRouterAsync       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "InvokeInferenceRouterAsync"}
+	i_SageMakerInferenceRouterRuntime = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "SageMakerInferenceRouterRuntime"}
+	iAccessDeniedException            = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "AccessDeniedException"}
+	i_CustomAttributesHeader          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "CustomAttributesHeader"}
+	i_InferenceRouterBodyBlob         = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "InferenceRouterBodyBlob"}
+	iInternalDependencyException      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "InternalDependencyException"}
+	iInternalFailure                  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "InternalFailure"}
+	iModelError                       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "ModelError"}
+	iModelNotReadyException           = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "ModelNotReadyException"}
+	iRequestTimeoutException          = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "RequestTimeoutException"}
+	iServiceUnavailableException      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "ServiceUnavailableException"}
+	iThrottlingException              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "ThrottlingException"}
+	iValidationException              = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "ValidationException"}
+	iInvokeInferenceRouterAsyncInput  = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "InvokeInferenceRouterAsyncInput"}
+	iInvokeInferenceRouterAsyncOutput = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "InvokeInferenceRouterAsyncOutput"}
+	iInvokeInferenceRouterInput       = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "InvokeInferenceRouterInput"}
+	iInvokeInferenceRouterOutput      = smithy.ShapeName{Namespace: "com.amazonaws.sagemakerinferencerouterruntime", Name: "InvokeInferenceRouterOutput"}
+	pString                           = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
+	pInteger                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
+)
+
+var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/inference-routers/{InferenceRouterName}/invocations",
-	Code: 200})
-
-var InvokeInferenceRouterAsync = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "InvokeInferenceRouterAsync",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/inference-routers/{InferenceRouterName}/async-invocations",
-	Code: 202})
-
-var _SageMakerInferenceRouterRuntime = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "SageMakerInferenceRouterRuntime",
-}, smithy.ShapeTypeService, 0)
-
-var SageMakerInferenceRouterRuntime = smithy.NewServiceSchema(_SageMakerInferenceRouterRuntime, "2026-01-01")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var _CustomAttributesHeader = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "CustomAttributesHeader",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var _InferenceRouterBodyBlob = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "InferenceRouterBodyBlob",
-}, smithy.ShapeTypeBlob, 0, &smithytraits.Sensitive{})
-
-var InternalDependencyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "InternalDependencyException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 530})
-var InternalDependencyException_Message *smithy.Schema
-
-var InternalFailure = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "InternalFailure",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
-var InternalFailure_Message *smithy.Schema
-
-var ModelError = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "ModelError",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 424})
-var ModelError_Message *smithy.Schema
-
-var ModelError_OriginalStatusCode *smithy.Schema
-
-var ModelError_OriginalMessage *smithy.Schema
-
-var ModelError_LogStreamArn *smithy.Schema
-
-var ModelNotReadyException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "ModelNotReadyException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
-var ModelNotReadyException_Message *smithy.Schema
-
-var RequestTimeoutException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "RequestTimeoutException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 408})
-var RequestTimeoutException_Message *smithy.Schema
-
-var ServiceUnavailableException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "ServiceUnavailableException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 503})
-var ServiceUnavailableException_Message *smithy.Schema
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var InvokeInferenceRouterAsyncInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "InvokeInferenceRouterAsyncInput",
-}, smithy.ShapeTypeStructure, 11)
-var InvokeInferenceRouterAsyncInput_InferenceRouterName *smithy.Schema
-
-var InvokeInferenceRouterAsyncInput_RoutingTargetName *smithy.Schema
-
-var InvokeInferenceRouterAsyncInput_ContentType *smithy.Schema
-
-var InvokeInferenceRouterAsyncInput_Accept *smithy.Schema
-
-var InvokeInferenceRouterAsyncInput_CustomAttributes *smithy.Schema
-
-var InvokeInferenceRouterAsyncInput_InferenceId *smithy.Schema
-
-var InvokeInferenceRouterAsyncInput_InputLocation *smithy.Schema
-
-var InvokeInferenceRouterAsyncInput_S3OutputPathExtension *smithy.Schema
-
-var InvokeInferenceRouterAsyncInput_Filename *smithy.Schema
-
-var InvokeInferenceRouterAsyncInput_RequestTTLSeconds *smithy.Schema
-
-var InvokeInferenceRouterAsyncInput_InvocationTimeoutSeconds *smithy.Schema
-
-var InvokeInferenceRouterAsyncOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "InvokeInferenceRouterAsyncOutput",
-}, smithy.ShapeTypeStructure, 3)
-var InvokeInferenceRouterAsyncOutput_InferenceId *smithy.Schema
-
-var InvokeInferenceRouterAsyncOutput_OutputLocation *smithy.Schema
-
-var InvokeInferenceRouterAsyncOutput_FailureLocation *smithy.Schema
-
-var InvokeInferenceRouterInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "InvokeInferenceRouterInput",
-}, smithy.ShapeTypeStructure, 8)
-var InvokeInferenceRouterInput_InferenceRouterName *smithy.Schema
-
-var InvokeInferenceRouterInput_RoutingTargetName *smithy.Schema
-
-var InvokeInferenceRouterInput_ContentType *smithy.Schema
-
-var InvokeInferenceRouterInput_Accept *smithy.Schema
-
-var InvokeInferenceRouterInput_InferenceId *smithy.Schema
-
-var InvokeInferenceRouterInput_PrefixAwareId *smithy.Schema
-
-var InvokeInferenceRouterInput_CustomAttributes *smithy.Schema
-
-var InvokeInferenceRouterInput_Body *smithy.Schema
-
-var InvokeInferenceRouterOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.sagemakerinferencerouterruntime",
-	Name:      "InvokeInferenceRouterOutput",
-}, smithy.ShapeTypeStructure, 6)
-var InvokeInferenceRouterOutput_Body *smithy.Schema
-
-var InvokeInferenceRouterOutput_ContentType *smithy.Schema
-
-var InvokeInferenceRouterOutput_InvokedRoutedResourceArn *smithy.Schema
-
-var InvokeInferenceRouterOutput_RoutingReason *smithy.Schema
-
-var InvokeInferenceRouterOutput_InvokedProductionVariant *smithy.Schema
-
-var InvokeInferenceRouterOutput_CustomAttributes *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", smithyprelude.String)
-
-	InternalDependencyException_Message = InternalDependencyException.AddMember("Message", smithyprelude.String)
-
-	InternalFailure_Message = InternalFailure.AddMember("Message", smithyprelude.String)
-
-	ModelError_Message = ModelError.AddMember("Message", smithyprelude.String)
-
-	ModelError_OriginalStatusCode = ModelError.AddMember("OriginalStatusCode", smithyprelude.Integer)
-
-	ModelError_OriginalMessage = ModelError.AddMember("OriginalMessage", smithyprelude.String)
-
-	ModelError_LogStreamArn = ModelError.AddMember("LogStreamArn", smithyprelude.String)
-
-	ModelNotReadyException_Message = ModelNotReadyException.AddMember("Message", smithyprelude.String)
-
-	RequestTimeoutException_Message = RequestTimeoutException.AddMember("Message", smithyprelude.String)
-
-	ServiceUnavailableException_Message = ServiceUnavailableException.AddMember("Message", smithyprelude.String)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", smithyprelude.String)
-
-	ValidationException_Message = ValidationException.AddMember("Message", smithyprelude.String)
-
-	InvokeInferenceRouterAsyncInput_InferenceRouterName = InvokeInferenceRouterAsyncInput.AddMember("InferenceRouterName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	InvokeInferenceRouterAsyncInput_RoutingTargetName = InvokeInferenceRouterAsyncInput.AddMember("RoutingTargetName", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Routing-Target-Name"})
-
-	InvokeInferenceRouterAsyncInput_ContentType = InvokeInferenceRouterAsyncInput.AddMember("ContentType", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Content-Type"})
-
-	InvokeInferenceRouterAsyncInput_Accept = InvokeInferenceRouterAsyncInput.AddMember("Accept", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Accept"})
-
-	InvokeInferenceRouterAsyncInput_CustomAttributes = InvokeInferenceRouterAsyncInput.AddMember("CustomAttributes", _CustomAttributesHeader, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Custom-Attributes"})
-
-	InvokeInferenceRouterAsyncInput_InferenceId = InvokeInferenceRouterAsyncInput.AddMember("InferenceId", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Inference-Id"})
-
-	InvokeInferenceRouterAsyncInput_InputLocation = InvokeInferenceRouterAsyncInput.AddMember("InputLocation", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-InputLocation"})
-
-	InvokeInferenceRouterAsyncInput_S3OutputPathExtension = InvokeInferenceRouterAsyncInput.AddMember("S3OutputPathExtension", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-S3OutputPathExtension"})
-
-	InvokeInferenceRouterAsyncInput_Filename = InvokeInferenceRouterAsyncInput.AddMember("Filename", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Filename"})
-
-	InvokeInferenceRouterAsyncInput_RequestTTLSeconds = InvokeInferenceRouterAsyncInput.AddMember("RequestTTLSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-RequestTTLSeconds"})
-
-	InvokeInferenceRouterAsyncInput_InvocationTimeoutSeconds = InvokeInferenceRouterAsyncInput.AddMember("InvocationTimeoutSeconds", smithyprelude.Integer, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-InvocationTimeoutSeconds"})
-
-	InvokeInferenceRouterAsyncOutput_InferenceId = InvokeInferenceRouterAsyncOutput.AddMember("InferenceId", smithyprelude.String)
-
-	InvokeInferenceRouterAsyncOutput_OutputLocation = InvokeInferenceRouterAsyncOutput.AddMember("OutputLocation", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-OutputLocation"})
-
-	InvokeInferenceRouterAsyncOutput_FailureLocation = InvokeInferenceRouterAsyncOutput.AddMember("FailureLocation", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-FailureLocation"})
-
-	InvokeInferenceRouterInput_InferenceRouterName = InvokeInferenceRouterInput.AddMember("InferenceRouterName", smithyprelude.String, &smithytraits.HTTPLabel{})
-
-	InvokeInferenceRouterInput_RoutingTargetName = InvokeInferenceRouterInput.AddMember("RoutingTargetName", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Routing-Target-Name"})
-
-	InvokeInferenceRouterInput_ContentType = InvokeInferenceRouterInput.AddMember("ContentType", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Type"})
-
-	InvokeInferenceRouterInput_Accept = InvokeInferenceRouterInput.AddMember("Accept", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Accept"})
-
-	InvokeInferenceRouterInput_InferenceId = InvokeInferenceRouterInput.AddMember("InferenceId", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Inference-Id"})
-
-	InvokeInferenceRouterInput_PrefixAwareId = InvokeInferenceRouterInput.AddMember("PrefixAwareId", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Prefix-Aware-Id"})
-
-	InvokeInferenceRouterInput_CustomAttributes = InvokeInferenceRouterInput.AddMember("CustomAttributes", _CustomAttributesHeader, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Custom-Attributes"})
-
-	InvokeInferenceRouterInput_Body = InvokeInferenceRouterInput.AddMember("Body", _InferenceRouterBodyBlob, &smithytraits.HTTPPayload{})
-
-	InvokeInferenceRouterOutput_Body = InvokeInferenceRouterOutput.AddMember("Body", _InferenceRouterBodyBlob, &smithytraits.HTTPPayload{})
-
-	InvokeInferenceRouterOutput_ContentType = InvokeInferenceRouterOutput.AddMember("ContentType", smithyprelude.String, &smithytraits.HTTPHeader{Name: "Content-Type"})
-
-	InvokeInferenceRouterOutput_InvokedRoutedResourceArn = InvokeInferenceRouterOutput.AddMember("InvokedRoutedResourceArn", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Invoked-Routed-Resource-Arn"})
-
-	InvokeInferenceRouterOutput_RoutingReason = InvokeInferenceRouterOutput.AddMember("RoutingReason", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Invoked-Routing-Reason"})
-
-	InvokeInferenceRouterOutput_InvokedProductionVariant = InvokeInferenceRouterOutput.AddMember("InvokedProductionVariant", smithyprelude.String, &smithytraits.HTTPHeader{Name: "X-Amzn-Invoked-Production-Variant"})
-
-	InvokeInferenceRouterOutput_CustomAttributes = InvokeInferenceRouterOutput.AddMember("CustomAttributes", _CustomAttributesHeader, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Custom-Attributes"})
-
-}
+	Code: 202}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 530}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 424}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 408}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 503}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Routing-Target-Name"}}, DirectMask: 0x80}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Content-Type"}}, DirectMask: 0x80}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Accept"}}, DirectMask: 0x80}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Custom-Attributes"}, &smithytraits.Sensitive{}}, DirectMask: 0x80}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Inference-Id"}}, DirectMask: 0x80}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-InputLocation"}}, DirectMask: 0x80}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-S3OutputPathExtension"}}, DirectMask: 0x80}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Filename"}}, DirectMask: 0x80}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-RequestTTLSeconds"}}, DirectMask: 0x80}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-InvocationTimeoutSeconds"}}, DirectMask: 0x80}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-OutputLocation"}}, DirectMask: 0x80}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-FailureLocation"}}, DirectMask: 0x80}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Content-Type"}}, DirectMask: 0x80}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "Accept"}}, DirectMask: 0x80}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Prefix-Aware-Id"}}, DirectMask: 0x80}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}, nil, nil, &smithytraits.HTTPPayload{}}, DirectMask: 0x800}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Invoked-Routed-Resource-Arn"}}, DirectMask: 0x80}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-SageMaker-Invoked-Routing-Reason"}}, DirectMask: 0x80}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, &smithytraits.HTTPHeader{Name: "X-Amzn-Invoked-Production-Variant"}}, DirectMask: 0x80}
+
+var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
+var mInternalDependencyException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalDependencyException_Message}}
+var mInternalFailure = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalFailure_Message}}
+var mModelError = smithy.SchemaMembers{List: []*smithy.Schema{&sModelError_Message, &sModelError_OriginalStatusCode, &sModelError_OriginalMessage, &sModelError_LogStreamArn}}
+var mModelNotReadyException = smithy.SchemaMembers{List: []*smithy.Schema{&sModelNotReadyException_Message}}
+var mRequestTimeoutException = smithy.SchemaMembers{List: []*smithy.Schema{&sRequestTimeoutException_Message}}
+var mServiceUnavailableException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceUnavailableException_Message}}
+var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
+var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
+var mInvokeInferenceRouterAsyncInput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeInferenceRouterAsyncInput_InferenceRouterName, &sInvokeInferenceRouterAsyncInput_RoutingTargetName, &sInvokeInferenceRouterAsyncInput_ContentType, &sInvokeInferenceRouterAsyncInput_Accept, &sInvokeInferenceRouterAsyncInput_CustomAttributes, &sInvokeInferenceRouterAsyncInput_InferenceId, &sInvokeInferenceRouterAsyncInput_InputLocation, &sInvokeInferenceRouterAsyncInput_S3OutputPathExtension, &sInvokeInferenceRouterAsyncInput_Filename, &sInvokeInferenceRouterAsyncInput_RequestTTLSeconds, &sInvokeInferenceRouterAsyncInput_InvocationTimeoutSeconds}, Hash: &hInvokeInferenceRouterAsyncInput}
+var mInvokeInferenceRouterAsyncOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeInferenceRouterAsyncOutput_InferenceId, &sInvokeInferenceRouterAsyncOutput_OutputLocation, &sInvokeInferenceRouterAsyncOutput_FailureLocation}}
+var mInvokeInferenceRouterInput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeInferenceRouterInput_InferenceRouterName, &sInvokeInferenceRouterInput_RoutingTargetName, &sInvokeInferenceRouterInput_ContentType, &sInvokeInferenceRouterInput_Accept, &sInvokeInferenceRouterInput_InferenceId, &sInvokeInferenceRouterInput_PrefixAwareId, &sInvokeInferenceRouterInput_CustomAttributes, &sInvokeInferenceRouterInput_Body}}
+var mInvokeInferenceRouterOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sInvokeInferenceRouterOutput_Body, &sInvokeInferenceRouterOutput_ContentType, &sInvokeInferenceRouterOutput_InvokedRoutedResourceArn, &sInvokeInferenceRouterOutput_RoutingReason, &sInvokeInferenceRouterOutput_InvokedProductionVariant, &sInvokeInferenceRouterOutput_CustomAttributes}}
+
+var hInvokeInferenceRouterAsyncInput = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	11, 7, 9, 8, 0, 2, 0, 0, 0, 0, 0, 10, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 6,
+	0, 0, 0, 3, 0, 4, 0, 0,
+}}
+
+var sInvokeInferenceRouter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeInferenceRouter, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eInvokeInferenceRouter})
+var sInvokeInferenceRouterAsync = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeInferenceRouterAsync, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eInvokeInferenceRouterAsync})
+var s_SageMakerInferenceRouterRuntime = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SageMakerInferenceRouterRuntime, Type: smithy.ShapeTypeService, Ext: &e_SageMakerInferenceRouterRuntime})
+var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t2, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
+var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
+var s_CustomAttributesHeader = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_CustomAttributesHeader, Traits: &t3, Type: smithy.ShapeTypeString, Ext: &e_CustomAttributesHeader})
+var s_InferenceRouterBodyBlob = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_InferenceRouterBodyBlob, Traits: &t3, Type: smithy.ShapeTypeBlob, Ext: &e_InferenceRouterBodyBlob})
+var sInternalDependencyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalDependencyException, Members: &mInternalDependencyException, Traits: &t4, Type: smithy.ShapeTypeStructure, Ext: &eInternalDependencyException})
+var sInternalDependencyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalDependencyException_Message})
+var sInternalFailure = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalFailure, Members: &mInternalFailure, Traits: &t5, Type: smithy.ShapeTypeStructure, Ext: &eInternalFailure})
+var sInternalFailure_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalFailure_Message})
+var sModelError = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelError, Members: &mModelError, Traits: &t6, Type: smithy.ShapeTypeStructure, Ext: &eModelError})
+var sModelError_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eModelError_Message})
+var sModelError_OriginalStatusCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginalStatusCode", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eModelError_OriginalStatusCode})
+var sModelError_OriginalMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OriginalMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eModelError_OriginalMessage})
+var sModelError_LogStreamArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogStreamArn", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eModelError_LogStreamArn})
+var sModelNotReadyException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iModelNotReadyException, Members: &mModelNotReadyException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eModelNotReadyException})
+var sModelNotReadyException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eModelNotReadyException_Message})
+var sRequestTimeoutException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iRequestTimeoutException, Members: &mRequestTimeoutException, Traits: &t8, Type: smithy.ShapeTypeStructure, Ext: &eRequestTimeoutException})
+var sRequestTimeoutException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eRequestTimeoutException_Message})
+var sServiceUnavailableException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceUnavailableException, Members: &mServiceUnavailableException, Traits: &t9, Type: smithy.ShapeTypeStructure, Ext: &eServiceUnavailableException})
+var sServiceUnavailableException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceUnavailableException_Message})
+var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t7, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
+var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
+var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t10, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
+var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
+var sInvokeInferenceRouterAsyncInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeInferenceRouterAsyncInput, Members: &mInvokeInferenceRouterAsyncInput, Type: smithy.ShapeTypeStructure, Ext: &eInvokeInferenceRouterAsyncInput})
+var sInvokeInferenceRouterAsyncInput_InferenceRouterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceRouterName", ID: &pString, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterAsyncInput_InferenceRouterName})
+var sInvokeInferenceRouterAsyncInput_RoutingTargetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingTargetName", ID: &pString, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterAsyncInput_RoutingTargetName})
+var sInvokeInferenceRouterAsyncInput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t13, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterAsyncInput_ContentType})
+var sInvokeInferenceRouterAsyncInput_Accept = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accept", ID: &pString, Traits: &t14, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterAsyncInput_Accept})
+var sInvokeInferenceRouterAsyncInput_CustomAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomAttributes", ID: &i_CustomAttributesHeader, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterAsyncInput_CustomAttributes})
+var sInvokeInferenceRouterAsyncInput_InferenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceId", ID: &pString, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterAsyncInput_InferenceId})
+var sInvokeInferenceRouterAsyncInput_InputLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InputLocation", ID: &pString, Traits: &t17, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterAsyncInput_InputLocation})
+var sInvokeInferenceRouterAsyncInput_S3OutputPathExtension = smithy.NewStaticSchema(smithy.StaticSchema{Member: "S3OutputPathExtension", ID: &pString, Traits: &t18, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterAsyncInput_S3OutputPathExtension})
+var sInvokeInferenceRouterAsyncInput_Filename = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Filename", ID: &pString, Traits: &t19, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterAsyncInput_Filename})
+var sInvokeInferenceRouterAsyncInput_RequestTTLSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequestTTLSeconds", ID: &pInteger, Traits: &t20, Type: smithy.ShapeTypeInteger, Ext: &eInvokeInferenceRouterAsyncInput_RequestTTLSeconds})
+var sInvokeInferenceRouterAsyncInput_InvocationTimeoutSeconds = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvocationTimeoutSeconds", ID: &pInteger, Traits: &t21, Type: smithy.ShapeTypeInteger, Ext: &eInvokeInferenceRouterAsyncInput_InvocationTimeoutSeconds})
+var sInvokeInferenceRouterAsyncOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeInferenceRouterAsyncOutput, Members: &mInvokeInferenceRouterAsyncOutput, Type: smithy.ShapeTypeStructure, Ext: &eInvokeInferenceRouterAsyncOutput})
+var sInvokeInferenceRouterAsyncOutput_InferenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterAsyncOutput_InferenceId})
+var sInvokeInferenceRouterAsyncOutput_OutputLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OutputLocation", ID: &pString, Traits: &t22, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterAsyncOutput_OutputLocation})
+var sInvokeInferenceRouterAsyncOutput_FailureLocation = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FailureLocation", ID: &pString, Traits: &t23, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterAsyncOutput_FailureLocation})
+var sInvokeInferenceRouterInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeInferenceRouterInput, Members: &mInvokeInferenceRouterInput, Type: smithy.ShapeTypeStructure, Ext: &eInvokeInferenceRouterInput})
+var sInvokeInferenceRouterInput_InferenceRouterName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceRouterName", ID: &pString, Traits: &t11, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterInput_InferenceRouterName})
+var sInvokeInferenceRouterInput_RoutingTargetName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingTargetName", ID: &pString, Traits: &t12, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterInput_RoutingTargetName})
+var sInvokeInferenceRouterInput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterInput_ContentType})
+var sInvokeInferenceRouterInput_Accept = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Accept", ID: &pString, Traits: &t25, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterInput_Accept})
+var sInvokeInferenceRouterInput_InferenceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InferenceId", ID: &pString, Traits: &t16, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterInput_InferenceId})
+var sInvokeInferenceRouterInput_PrefixAwareId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PrefixAwareId", ID: &pString, Traits: &t26, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterInput_PrefixAwareId})
+var sInvokeInferenceRouterInput_CustomAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomAttributes", ID: &i_CustomAttributesHeader, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterInput_CustomAttributes})
+var sInvokeInferenceRouterInput_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i_InferenceRouterBodyBlob, Traits: &t27, Type: smithy.ShapeTypeBlob, Ext: &eInvokeInferenceRouterInput_Body})
+var sInvokeInferenceRouterOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInvokeInferenceRouterOutput, Members: &mInvokeInferenceRouterOutput, Type: smithy.ShapeTypeStructure, Ext: &eInvokeInferenceRouterOutput})
+var sInvokeInferenceRouterOutput_Body = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Body", ID: &i_InferenceRouterBodyBlob, Traits: &t27, Type: smithy.ShapeTypeBlob, Ext: &eInvokeInferenceRouterOutput_Body})
+var sInvokeInferenceRouterOutput_ContentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContentType", ID: &pString, Traits: &t24, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterOutput_ContentType})
+var sInvokeInferenceRouterOutput_InvokedRoutedResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvokedRoutedResourceArn", ID: &pString, Traits: &t28, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterOutput_InvokedRoutedResourceArn})
+var sInvokeInferenceRouterOutput_RoutingReason = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RoutingReason", ID: &pString, Traits: &t29, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterOutput_RoutingReason})
+var sInvokeInferenceRouterOutput_InvokedProductionVariant = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InvokedProductionVariant", ID: &pString, Traits: &t30, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterOutput_InvokedProductionVariant})
+var sInvokeInferenceRouterOutput_CustomAttributes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CustomAttributes", ID: &i_CustomAttributesHeader, Traits: &t15, Type: smithy.ShapeTypeString, Ext: &eInvokeInferenceRouterOutput_CustomAttributes})
+
+var InvokeInferenceRouter = &sInvokeInferenceRouter
+
+var InvokeInferenceRouterAsync = &sInvokeInferenceRouterAsync
+
+var _SageMakerInferenceRouterRuntime = &s_SageMakerInferenceRouterRuntime
+
+var AccessDeniedException = &sAccessDeniedException
+var AccessDeniedException_Message = &sAccessDeniedException_Message
+
+var _CustomAttributesHeader = &s_CustomAttributesHeader
+
+var _InferenceRouterBodyBlob = &s_InferenceRouterBodyBlob
+
+var InternalDependencyException = &sInternalDependencyException
+var InternalDependencyException_Message = &sInternalDependencyException_Message
+
+var InternalFailure = &sInternalFailure
+var InternalFailure_Message = &sInternalFailure_Message
+
+var ModelError = &sModelError
+var ModelError_Message = &sModelError_Message
+var ModelError_OriginalStatusCode = &sModelError_OriginalStatusCode
+var ModelError_OriginalMessage = &sModelError_OriginalMessage
+var ModelError_LogStreamArn = &sModelError_LogStreamArn
+
+var ModelNotReadyException = &sModelNotReadyException
+var ModelNotReadyException_Message = &sModelNotReadyException_Message
+
+var RequestTimeoutException = &sRequestTimeoutException
+var RequestTimeoutException_Message = &sRequestTimeoutException_Message
+
+var ServiceUnavailableException = &sServiceUnavailableException
+var ServiceUnavailableException_Message = &sServiceUnavailableException_Message
+
+var ThrottlingException = &sThrottlingException
+var ThrottlingException_Message = &sThrottlingException_Message
+
+var ValidationException = &sValidationException
+var ValidationException_Message = &sValidationException_Message
+
+var InvokeInferenceRouterAsyncInput = &sInvokeInferenceRouterAsyncInput
+var InvokeInferenceRouterAsyncInput_InferenceRouterName = &sInvokeInferenceRouterAsyncInput_InferenceRouterName
+var InvokeInferenceRouterAsyncInput_RoutingTargetName = &sInvokeInferenceRouterAsyncInput_RoutingTargetName
+var InvokeInferenceRouterAsyncInput_ContentType = &sInvokeInferenceRouterAsyncInput_ContentType
+var InvokeInferenceRouterAsyncInput_Accept = &sInvokeInferenceRouterAsyncInput_Accept
+var InvokeInferenceRouterAsyncInput_CustomAttributes = &sInvokeInferenceRouterAsyncInput_CustomAttributes
+var InvokeInferenceRouterAsyncInput_InferenceId = &sInvokeInferenceRouterAsyncInput_InferenceId
+var InvokeInferenceRouterAsyncInput_InputLocation = &sInvokeInferenceRouterAsyncInput_InputLocation
+var InvokeInferenceRouterAsyncInput_S3OutputPathExtension = &sInvokeInferenceRouterAsyncInput_S3OutputPathExtension
+var InvokeInferenceRouterAsyncInput_Filename = &sInvokeInferenceRouterAsyncInput_Filename
+var InvokeInferenceRouterAsyncInput_RequestTTLSeconds = &sInvokeInferenceRouterAsyncInput_RequestTTLSeconds
+var InvokeInferenceRouterAsyncInput_InvocationTimeoutSeconds = &sInvokeInferenceRouterAsyncInput_InvocationTimeoutSeconds
+
+var InvokeInferenceRouterAsyncOutput = &sInvokeInferenceRouterAsyncOutput
+var InvokeInferenceRouterAsyncOutput_InferenceId = &sInvokeInferenceRouterAsyncOutput_InferenceId
+var InvokeInferenceRouterAsyncOutput_OutputLocation = &sInvokeInferenceRouterAsyncOutput_OutputLocation
+var InvokeInferenceRouterAsyncOutput_FailureLocation = &sInvokeInferenceRouterAsyncOutput_FailureLocation
+
+var InvokeInferenceRouterInput = &sInvokeInferenceRouterInput
+var InvokeInferenceRouterInput_InferenceRouterName = &sInvokeInferenceRouterInput_InferenceRouterName
+var InvokeInferenceRouterInput_RoutingTargetName = &sInvokeInferenceRouterInput_RoutingTargetName
+var InvokeInferenceRouterInput_ContentType = &sInvokeInferenceRouterInput_ContentType
+var InvokeInferenceRouterInput_Accept = &sInvokeInferenceRouterInput_Accept
+var InvokeInferenceRouterInput_InferenceId = &sInvokeInferenceRouterInput_InferenceId
+var InvokeInferenceRouterInput_PrefixAwareId = &sInvokeInferenceRouterInput_PrefixAwareId
+var InvokeInferenceRouterInput_CustomAttributes = &sInvokeInferenceRouterInput_CustomAttributes
+var InvokeInferenceRouterInput_Body = &sInvokeInferenceRouterInput_Body
+
+var InvokeInferenceRouterOutput = &sInvokeInferenceRouterOutput
+var InvokeInferenceRouterOutput_Body = &sInvokeInferenceRouterOutput_Body
+var InvokeInferenceRouterOutput_ContentType = &sInvokeInferenceRouterOutput_ContentType
+var InvokeInferenceRouterOutput_InvokedRoutedResourceArn = &sInvokeInferenceRouterOutput_InvokedRoutedResourceArn
+var InvokeInferenceRouterOutput_RoutingReason = &sInvokeInferenceRouterOutput_RoutingReason
+var InvokeInferenceRouterOutput_InvokedProductionVariant = &sInvokeInferenceRouterOutput_InvokedProductionVariant
+var InvokeInferenceRouterOutput_CustomAttributes = &sInvokeInferenceRouterOutput_CustomAttributes
+
+var SageMakerInferenceRouterRuntime = &smithy.ServiceSchema{Schema: &s_SageMakerInferenceRouterRuntime, Version: "2026-01-01"}

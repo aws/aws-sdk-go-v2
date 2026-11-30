@@ -4,3079 +4,2944 @@ package schemas
 
 import (
 	smithy "github.com/aws/smithy-go"
-	smithyprelude "github.com/aws/smithy-go/prelude"
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
-var AssociateDisk = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "AssociateDisk",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+var (
+	eAssociateDisk                                                                          smithy.SchemaExtensions
+	eCreateAppliance                                                                        smithy.SchemaExtensions
+	eCreateResourceProvider                                                                 smithy.SchemaExtensions
+	eDeleteAppliance                                                                        smithy.SchemaExtensions
+	eDeleteNode                                                                             smithy.SchemaExtensions
+	eDeleteResourceProvider                                                                 smithy.SchemaExtensions
+	eDeleteResourceTarget                                                                   smithy.SchemaExtensions
+	eGetActivationCredentials                                                               smithy.SchemaExtensions
+	eGetAgentDownload                                                                       smithy.SchemaExtensions
+	eGetAgentUpgradeSettings                                                                smithy.SchemaExtensions
+	eGetAppliance                                                                           smithy.SchemaExtensions
+	eGetApplianceSizingRecommendation                                                       smithy.SchemaExtensions
+	eGetNode                                                                                smithy.SchemaExtensions
+	eGetResourceProvider                                                                    smithy.SchemaExtensions
+	eGetResourceTarget                                                                      smithy.SchemaExtensions
+	eListAppliances                                                                         smithy.SchemaExtensions
+	eListDisks                                                                              smithy.SchemaExtensions
+	eListNodes                                                                              smithy.SchemaExtensions
+	eListResourceProviders                                                                  smithy.SchemaExtensions
+	eListResourceTargets                                                                    smithy.SchemaExtensions
+	eListTags                                                                               smithy.SchemaExtensions
+	ePutAgentUpgradeSettings                                                                smithy.SchemaExtensions
+	eStartResourceProviderAgentUpgrade                                                      smithy.SchemaExtensions
+	eStartResourceProviderMigration                                                         smithy.SchemaExtensions
+	eStartResourceProviderSync                                                              smithy.SchemaExtensions
+	eTagResource                                                                            smithy.SchemaExtensions
+	eUntagResource                                                                          smithy.SchemaExtensions
+	eUpdateAppliance                                                                        smithy.SchemaExtensions
+	eUpdateResourceProvider                                                                 smithy.SchemaExtensions
+	eUpdateResourceTarget                                                                   smithy.SchemaExtensions
+	eVerifyNodes                                                                            smithy.SchemaExtensions
+	e_BackupExternal                                                                        smithy.SchemaExtensions
+	eAccessDeniedException                                                                  smithy.SchemaExtensions
+	eAccessDeniedException_Message                                                          smithy.SchemaExtensions
+	eAgentPlatform                                                                          smithy.SchemaExtensions
+	eAgentPlatform_WINDOWS                                                                  smithy.SchemaExtensions
+	eAgentPlatform_LINUX_RPM                                                                smithy.SchemaExtensions
+	eAgentPlatform_LINUX_SUSE_RPM                                                           smithy.SchemaExtensions
+	eAgentPlatform_LINUX_DEB                                                                smithy.SchemaExtensions
+	eAgentPlatform_LINUX_SCRIPT                                                             smithy.SchemaExtensions
+	e_ApplianceArn                                                                          smithy.SchemaExtensions
+	eApplianceEnvironmentType                                                               smithy.SchemaExtensions
+	eApplianceEnvironmentType_EC2                                                           smithy.SchemaExtensions
+	eApplianceEnvironmentType_VMWARE                                                        smithy.SchemaExtensions
+	eApplianceHealthStatus                                                                  smithy.SchemaExtensions
+	eApplianceHealthStatus_UNKNOWN                                                          smithy.SchemaExtensions
+	eApplianceHealthStatus_HEALTHY                                                          smithy.SchemaExtensions
+	eApplianceHealthStatus_WARNING                                                          smithy.SchemaExtensions
+	eApplianceHealthStatus_CRITICAL                                                         smithy.SchemaExtensions
+	eApplianceListMember                                                                    smithy.SchemaExtensions
+	eApplianceListMember_ApplianceArn                                                       smithy.SchemaExtensions
+	eApplianceListMember_ApplianceName                                                      smithy.SchemaExtensions
+	eApplianceListMember_EnvironmentType                                                    smithy.SchemaExtensions
+	eApplianceListMember_ApplianceManagementStatus                                          smithy.SchemaExtensions
+	eApplianceListMember_ApplianceOperationMode                                             smithy.SchemaExtensions
+	eApplianceListMember_HealthStatus                                                       smithy.SchemaExtensions
+	eApplianceListMember_Notifications                                                      smithy.SchemaExtensions
+	eApplianceListMember_CreatedAt                                                          smithy.SchemaExtensions
+	eApplianceListMember_DeletedAt                                                          smithy.SchemaExtensions
+	eApplianceListMember_PatchedAt                                                          smithy.SchemaExtensions
+	e_ApplianceListMemberList                                                               smithy.SchemaExtensions
+	e_ApplianceListMemberList_member                                                        smithy.SchemaExtensions
+	eApplianceManagementStatus                                                              smithy.SchemaExtensions
+	eApplianceManagementStatus_PENDING                                                      smithy.SchemaExtensions
+	eApplianceManagementStatus_AVAILABLE                                                    smithy.SchemaExtensions
+	eApplianceManagementStatus_DELETING                                                     smithy.SchemaExtensions
+	eApplianceManagementStatus_DELETED                                                      smithy.SchemaExtensions
+	eApplianceManagementStatus_UPDATING                                                     smithy.SchemaExtensions
+	eApplianceManagementStatus_DELETE_FAILED                                                smithy.SchemaExtensions
+	eApplianceManagementStatus_DISCONNECTED                                                 smithy.SchemaExtensions
+	eApplianceManagementStatus_SUSPENDED                                                    smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForCreate                                                 smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForCreate_SubnetGateway                                   smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForCreate_SubnetMask                                      smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForCreate_DnsServers                                      smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForCreate_NtpServers                                      smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForCreate_DomainName                                      smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForCreate_SearchDomains                                   smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForGetAppliance                                           smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForGetAppliance_DomainName                                smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForGetAppliance_SearchDomains                             smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForGetAppliance_DnsServers                                smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForGetAppliance_NtpServers                                smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForGetAppliance_SubnetGateway                             smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForGetAppliance_SubnetMask                                smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForUpdate                                                 smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForUpdate_DomainName                                      smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForUpdate_SearchDomains                                   smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForUpdate_DnsServers                                      smithy.SchemaExtensions
+	eApplianceNetworkConfigurationForUpdate_NtpServers                                      smithy.SchemaExtensions
+	eApplianceNodeListMember                                                                smithy.SchemaExtensions
+	eApplianceNodeListMember_ApplianceArn                                                   smithy.SchemaExtensions
+	eApplianceNodeListMember_NodeArn                                                        smithy.SchemaExtensions
+	eApplianceNodeListMember_IpAddress                                                      smithy.SchemaExtensions
+	eApplianceNodeListMember_EnvironmentType                                                smithy.SchemaExtensions
+	eApplianceNodeListMember_NodeManagementStatus                                           smithy.SchemaExtensions
+	eApplianceNodeListMember_HealthStatus                                                   smithy.SchemaExtensions
+	eApplianceNodeListMember_Notifications                                                  smithy.SchemaExtensions
+	eApplianceNodeListMember_CreatedAt                                                      smithy.SchemaExtensions
+	eApplianceNodeListMember_DeletedAt                                                      smithy.SchemaExtensions
+	eApplianceNodeListMember_SoftwareVersion                                                smithy.SchemaExtensions
+	e_ApplianceNodeListMemberList                                                           smithy.SchemaExtensions
+	e_ApplianceNodeListMemberList_member                                                    smithy.SchemaExtensions
+	eApplianceOperationMode                                                                 smithy.SchemaExtensions
+	eApplianceOperationMode_PENDING                                                         smithy.SchemaExtensions
+	eApplianceOperationMode_RUNNING                                                         smithy.SchemaExtensions
+	eApplianceOperationMode_PAUSED                                                          smithy.SchemaExtensions
+	eApplianceOperationModeForUpdate                                                        smithy.SchemaExtensions
+	eApplianceOperationModeForUpdate_RUNNING                                                smithy.SchemaExtensions
+	eApplianceOperationModeForUpdate_PAUSED                                                 smithy.SchemaExtensions
+	e_AwsTagMap                                                                             smithy.SchemaExtensions
+	e_AwsTagMap_key                                                                         smithy.SchemaExtensions
+	e_AwsTagMap_value                                                                       smithy.SchemaExtensions
+	e_ClientToken                                                                           smithy.SchemaExtensions
+	eConflictException                                                                      smithy.SchemaExtensions
+	eConflictException_Message                                                              smithy.SchemaExtensions
+	eDiskStatus                                                                             smithy.SchemaExtensions
+	eDiskStatus_AVAILABLE                                                                   smithy.SchemaExtensions
+	eDiskStatus_ASSOCIATED                                                                  smithy.SchemaExtensions
+	e_DiskSummaryList                                                                       smithy.SchemaExtensions
+	e_DiskSummaryList_member                                                                smithy.SchemaExtensions
+	eDiskType                                                                               smithy.SchemaExtensions
+	eDiskType_DATA                                                                          smithy.SchemaExtensions
+	eDiskType_METADATA                                                                      smithy.SchemaExtensions
+	e_Endpoint                                                                              smithy.SchemaExtensions
+	e_HostName                                                                              smithy.SchemaExtensions
+	e_HourOfDayUtc                                                                          smithy.SchemaExtensions
+	eInternalServerException                                                                smithy.SchemaExtensions
+	eInternalServerException_Message                                                        smithy.SchemaExtensions
+	eListDisksDiskSummary                                                                   smithy.SchemaExtensions
+	eListDisksDiskSummary_DiskIdentifier                                                    smithy.SchemaExtensions
+	eListDisksDiskSummary_DevicePath                                                        smithy.SchemaExtensions
+	eListDisksDiskSummary_SizeInBytes                                                       smithy.SchemaExtensions
+	eListDisksDiskSummary_Status                                                            smithy.SchemaExtensions
+	eListDisksDiskSummary_AssociatedAt                                                      smithy.SchemaExtensions
+	eListDisksDiskSummary_DiskType                                                          smithy.SchemaExtensions
+	e_MoId                                                                                  smithy.SchemaExtensions
+	eMssqlDatabaseRecoveryModel                                                             smithy.SchemaExtensions
+	eMssqlDatabaseRecoveryModel_SIMPLE                                                      smithy.SchemaExtensions
+	eMssqlDatabaseRecoveryModel_FULL                                                        smithy.SchemaExtensions
+	eMssqlDatabaseRecoveryModel_BULK_LOGGED                                                 smithy.SchemaExtensions
+	eNasProtocol                                                                            smithy.SchemaExtensions
+	eNasProtocol_NFS_3                                                                      smithy.SchemaExtensions
+	eNasProtocol_NFS_4_1                                                                    smithy.SchemaExtensions
+	eNasProtocol_SMB                                                                        smithy.SchemaExtensions
+	e_NextToken                                                                             smithy.SchemaExtensions
+	e_NodeArn                                                                               smithy.SchemaExtensions
+	e_NodeArnList                                                                           smithy.SchemaExtensions
+	e_NodeArnList_member                                                                    smithy.SchemaExtensions
+	eNodeHealthStatus                                                                       smithy.SchemaExtensions
+	eNodeHealthStatus_UNKNOWN                                                               smithy.SchemaExtensions
+	eNodeHealthStatus_HEALTHY                                                               smithy.SchemaExtensions
+	eNodeHealthStatus_WARNING                                                               smithy.SchemaExtensions
+	eNodeHealthStatus_CRITICAL                                                              smithy.SchemaExtensions
+	eNodeManagementStatus                                                                   smithy.SchemaExtensions
+	eNodeManagementStatus_PENDING_VERIFICATION                                              smithy.SchemaExtensions
+	eNodeManagementStatus_PENDING_NODE_ADDITION                                             smithy.SchemaExtensions
+	eNodeManagementStatus_AVAILABLE                                                         smithy.SchemaExtensions
+	eNodeManagementStatus_FAILED                                                            smithy.SchemaExtensions
+	eNodeManagementStatus_UPDATING                                                          smithy.SchemaExtensions
+	eNodeManagementStatus_DELETING                                                          smithy.SchemaExtensions
+	eNodeManagementStatus_DELETED                                                           smithy.SchemaExtensions
+	eNotification                                                                           smithy.SchemaExtensions
+	eNotification_Message                                                                   smithy.SchemaExtensions
+	e_NotificationList                                                                      smithy.SchemaExtensions
+	e_NotificationList_member                                                               smithy.SchemaExtensions
+	e_ResourceName                                                                          smithy.SchemaExtensions
+	eResourceNotFoundException                                                              smithy.SchemaExtensions
+	eResourceNotFoundException_Message                                                      smithy.SchemaExtensions
+	eResourceProviderAgentComplianceStatus                                                  smithy.SchemaExtensions
+	eResourceProviderAgentComplianceStatus_NON_COMPLIANT                                    smithy.SchemaExtensions
+	eResourceProviderAgentComplianceStatus_UP_TO_DATE                                       smithy.SchemaExtensions
+	eResourceProviderAgentComplianceStatus_UPGRADE_AVAILABLE                                smithy.SchemaExtensions
+	eResourceProviderAgentUpgradeStatus                                                     smithy.SchemaExtensions
+	eResourceProviderAgentUpgradeStatus_PENDING                                             smithy.SchemaExtensions
+	eResourceProviderAgentUpgradeStatus_RUNNING                                             smithy.SchemaExtensions
+	eResourceProviderAgentUpgradeStatus_COMPLETED                                           smithy.SchemaExtensions
+	eResourceProviderAgentUpgradeStatus_FAILED                                              smithy.SchemaExtensions
+	e_ResourceProviderArn                                                                   smithy.SchemaExtensions
+	eResourceProviderConfiguration                                                          smithy.SchemaExtensions
+	eResourceProviderConfiguration_MssqlServer                                              smithy.SchemaExtensions
+	eResourceProviderConfiguration_NasShare                                                 smithy.SchemaExtensions
+	eResourceProviderConfiguration_OracledbServer                                           smithy.SchemaExtensions
+	eResourceProviderConfiguration_OracledbCluster                                          smithy.SchemaExtensions
+	eResourceProviderConfiguration_ServerHost                                               smithy.SchemaExtensions
+	eResourceProviderConfiguration_VmwareEsxi                                               smithy.SchemaExtensions
+	eResourceProviderConfiguration_VmwareVcenter                                            smithy.SchemaExtensions
+	eResourceProviderConfigurationForMssqlServer                                            smithy.SchemaExtensions
+	eResourceProviderConfigurationForMssqlServer_Endpoint                                   smithy.SchemaExtensions
+	eResourceProviderConfigurationForNasShare                                               smithy.SchemaExtensions
+	eResourceProviderConfigurationForNasShare_SharePath                                     smithy.SchemaExtensions
+	eResourceProviderConfigurationForNasShare_Protocol                                      smithy.SchemaExtensions
+	eResourceProviderConfigurationForOracledbCluster                                        smithy.SchemaExtensions
+	eResourceProviderConfigurationForOracledbCluster_AlternativeEndpoint                    smithy.SchemaExtensions
+	eResourceProviderConfigurationForOracledbCluster_Endpoint                               smithy.SchemaExtensions
+	eResourceProviderConfigurationForOracledbServer                                         smithy.SchemaExtensions
+	eResourceProviderConfigurationForOracledbServer_Endpoint                                smithy.SchemaExtensions
+	eResourceProviderConfigurationForServerHost                                             smithy.SchemaExtensions
+	eResourceProviderConfigurationForServerHost_Endpoint                                    smithy.SchemaExtensions
+	eResourceProviderConfigurationForVmwareEsxi                                             smithy.SchemaExtensions
+	eResourceProviderConfigurationForVmwareEsxi_Endpoint                                    smithy.SchemaExtensions
+	eResourceProviderConfigurationForVmwareEsxi_MaxConcurrentStreamsPerDatastore            smithy.SchemaExtensions
+	eResourceProviderConfigurationForVmwareEsxi_MinFreeDatastoreSpaceForBackupPercentage    smithy.SchemaExtensions
+	eResourceProviderConfigurationForVmwareEsxi_MinFreeDatastoreSpaceForBackupGB            smithy.SchemaExtensions
+	eResourceProviderConfigurationForVmwareVcenter                                          smithy.SchemaExtensions
+	eResourceProviderConfigurationForVmwareVcenter_Endpoint                                 smithy.SchemaExtensions
+	eResourceProviderConfigurationForVmwareVcenter_MaxConcurrentStreamsPerDatastore         smithy.SchemaExtensions
+	eResourceProviderConfigurationForVmwareVcenter_MinFreeDatastoreSpaceForBackupPercentage smithy.SchemaExtensions
+	eResourceProviderConfigurationForVmwareVcenter_MinFreeDatastoreSpaceForBackupGB         smithy.SchemaExtensions
+	eResourceProviderConfigurationForVmwareVcenter_MaxConcurrentVmBackups                   smithy.SchemaExtensions
+	e_ResourceProviderList                                                                  smithy.SchemaExtensions
+	e_ResourceProviderList_member                                                           smithy.SchemaExtensions
+	eResourceProviderListItem                                                               smithy.SchemaExtensions
+	eResourceProviderListItem_AgentComplianceStatus                                         smithy.SchemaExtensions
+	eResourceProviderListItem_AgentUpgradeStatus                                            smithy.SchemaExtensions
+	eResourceProviderListItem_AgentUpgradeStatusMessage                                     smithy.SchemaExtensions
+	eResourceProviderListItem_AgentVersionCurrent                                           smithy.SchemaExtensions
+	eResourceProviderListItem_AgentVersionLatest                                            smithy.SchemaExtensions
+	eResourceProviderListItem_ApplianceArn                                                  smithy.SchemaExtensions
+	eResourceProviderListItem_Arn                                                           smithy.SchemaExtensions
+	eResourceProviderListItem_CreatedAt                                                     smithy.SchemaExtensions
+	eResourceProviderListItem_LastSyncStartedAt                                             smithy.SchemaExtensions
+	eResourceProviderListItem_LastSyncCompletedAt                                           smithy.SchemaExtensions
+	eResourceProviderListItem_Name                                                          smithy.SchemaExtensions
+	eResourceProviderListItem_ProviderType                                                  smithy.SchemaExtensions
+	eResourceProviderListItem_SecretConfigurationArn                                        smithy.SchemaExtensions
+	eResourceProviderListItem_Status                                                        smithy.SchemaExtensions
+	eResourceProviderListItem_StatusMessage                                                 smithy.SchemaExtensions
+	eResourceProviderListItem_UpdatedAt                                                     smithy.SchemaExtensions
+	eResourceProviderMetadata                                                               smithy.SchemaExtensions
+	eResourceProviderMetadata_MssqlServer                                                   smithy.SchemaExtensions
+	eResourceProviderMetadata_NasShare                                                      smithy.SchemaExtensions
+	eResourceProviderMetadata_OracledbServer                                                smithy.SchemaExtensions
+	eResourceProviderMetadata_OracledbCluster                                               smithy.SchemaExtensions
+	eResourceProviderMetadata_ServerHost                                                    smithy.SchemaExtensions
+	eResourceProviderMetadata_VmwareEsxi                                                    smithy.SchemaExtensions
+	eResourceProviderMetadata_VmwareVcenter                                                 smithy.SchemaExtensions
+	eResourceProviderMetadataForMssqlServer                                                 smithy.SchemaExtensions
+	eResourceProviderMetadataForMssqlServer_DatabaseCount                                   smithy.SchemaExtensions
+	eResourceProviderMetadataForMssqlServer_InstanceCount                                   smithy.SchemaExtensions
+	eResourceProviderMetadataForMssqlServer_OsName                                          smithy.SchemaExtensions
+	eResourceProviderMetadataForMssqlServer_OsType                                          smithy.SchemaExtensions
+	eResourceProviderMetadataForNasShare                                                    smithy.SchemaExtensions
+	eResourceProviderMetadataForOracledbCluster                                             smithy.SchemaExtensions
+	eResourceProviderMetadataForOracledbCluster_ClusterNodeCount                            smithy.SchemaExtensions
+	eResourceProviderMetadataForOracledbCluster_DatabaseCount                               smithy.SchemaExtensions
+	eResourceProviderMetadataForOracledbServer                                              smithy.SchemaExtensions
+	eResourceProviderMetadataForOracledbServer_DatabaseCount                                smithy.SchemaExtensions
+	eResourceProviderMetadataForOracledbServer_OsName                                       smithy.SchemaExtensions
+	eResourceProviderMetadataForOracledbServer_SoftwareVersion                              smithy.SchemaExtensions
+	eResourceProviderMetadataForServerHost                                                  smithy.SchemaExtensions
+	eResourceProviderMetadataForServerHost_LogicalSizeInBytes                               smithy.SchemaExtensions
+	eResourceProviderMetadataForServerHost_OsName                                           smithy.SchemaExtensions
+	eResourceProviderMetadataForServerHost_OsType                                           smithy.SchemaExtensions
+	eResourceProviderMetadataForVmwareEsxi                                                  smithy.SchemaExtensions
+	eResourceProviderMetadataForVmwareVcenter                                               smithy.SchemaExtensions
+	eResourceProviderStatus                                                                 smithy.SchemaExtensions
+	eResourceProviderStatus_DELETING                                                        smithy.SchemaExtensions
+	eResourceProviderStatus_DELETION_FAILED                                                 smithy.SchemaExtensions
+	eResourceProviderStatus_MIGRATING                                                       smithy.SchemaExtensions
+	eResourceProviderStatus_MIGRATION_FAILED                                                smithy.SchemaExtensions
+	eResourceProviderStatus_SYNCING                                                         smithy.SchemaExtensions
+	eResourceProviderStatus_SYNC_COMPLETED                                                  smithy.SchemaExtensions
+	eResourceProviderStatus_SYNC_FAILED                                                     smithy.SchemaExtensions
+	eResourceProviderType                                                                   smithy.SchemaExtensions
+	eResourceProviderType_MSSQL_SERVER                                                      smithy.SchemaExtensions
+	eResourceProviderType_NAS_SHARE                                                         smithy.SchemaExtensions
+	eResourceProviderType_ORACLEDB_SERVER                                                   smithy.SchemaExtensions
+	eResourceProviderType_ORACLEDB_CLUSTER                                                  smithy.SchemaExtensions
+	eResourceProviderType_SERVER_HOST                                                       smithy.SchemaExtensions
+	eResourceProviderType_VMWARE_ESXI                                                       smithy.SchemaExtensions
+	eResourceProviderType_VMWARE_VCENTER                                                    smithy.SchemaExtensions
+	e_ResourceTargetArn                                                                     smithy.SchemaExtensions
+	eResourceTargetConfiguration                                                            smithy.SchemaExtensions
+	eResourceTargetConfiguration_MssqlDatabase                                              smithy.SchemaExtensions
+	eResourceTargetConfiguration_NasFilesystem                                              smithy.SchemaExtensions
+	eResourceTargetConfiguration_OracledbDatabase                                           smithy.SchemaExtensions
+	eResourceTargetConfiguration_ServerFilesystem                                           smithy.SchemaExtensions
+	eResourceTargetConfiguration_VmwareVm                                                   smithy.SchemaExtensions
+	eResourceTargetConfigurationForMssqlDatabase                                            smithy.SchemaExtensions
+	eResourceTargetConfigurationForMssqlDatabase_FullBackupAfterDays                        smithy.SchemaExtensions
+	eResourceTargetConfigurationForMssqlDatabase_FullBackupAfterScheduleExpression          smithy.SchemaExtensions
+	eResourceTargetConfigurationForMssqlDatabase_BackupStreamCount                          smithy.SchemaExtensions
+	eResourceTargetConfigurationForMssqlDatabase_IsCopyOnlyFull                             smithy.SchemaExtensions
+	eResourceTargetConfigurationForMssqlDatabase_LogBackupFrequencyInMinutes                smithy.SchemaExtensions
+	eResourceTargetConfigurationForNasFilesystem                                            smithy.SchemaExtensions
+	eResourceTargetConfigurationForNasFilesystem_AllowUnencryptedDataTransfer               smithy.SchemaExtensions
+	eResourceTargetConfigurationForOracledbDatabase                                         smithy.SchemaExtensions
+	eResourceTargetConfigurationForOracledbDatabase_FullBackupAfterDays                     smithy.SchemaExtensions
+	eResourceTargetConfigurationForOracledbDatabase_FullBackupAfterScheduleExpression       smithy.SchemaExtensions
+	eResourceTargetConfigurationForOracledbDatabase_BackupChannelCount                      smithy.SchemaExtensions
+	eResourceTargetConfigurationForOracledbDatabase_BackupNodeHostName                      smithy.SchemaExtensions
+	eResourceTargetConfigurationForOracledbDatabase_LogBackupFrequencyInMinutes             smithy.SchemaExtensions
+	eResourceTargetConfigurationForOracledbDatabase_LogRetentionOnHostInHours               smithy.SchemaExtensions
+	eResourceTargetConfigurationForServerFilesystem                                         smithy.SchemaExtensions
+	eResourceTargetConfigurationForServerFilesystem_BackupConsistency                       smithy.SchemaExtensions
+	eResourceTargetConfigurationForServerFilesystem_PostBackupScript                        smithy.SchemaExtensions
+	eResourceTargetConfigurationForServerFilesystem_PreBackupScript                         smithy.SchemaExtensions
+	eResourceTargetConfigurationForVmwareVm                                                 smithy.SchemaExtensions
+	eResourceTargetConfigurationForVmwareVm_BackupConsistency                               smithy.SchemaExtensions
+	eResourceTargetConfigurations                                                           smithy.SchemaExtensions
+	eResourceTargetConfigurations_MssqlDatabase                                             smithy.SchemaExtensions
+	eResourceTargetConfigurations_NasFilesystem                                             smithy.SchemaExtensions
+	eResourceTargetConfigurations_OracledbDatabase                                          smithy.SchemaExtensions
+	eResourceTargetConfigurations_ServerFilesystem                                          smithy.SchemaExtensions
+	eResourceTargetConfigurations_VmwareVm                                                  smithy.SchemaExtensions
+	eResourceTargetConfigurationSource                                                      smithy.SchemaExtensions
+	eResourceTargetConfigurationSource_PROVIDER                                             smithy.SchemaExtensions
+	eResourceTargetConfigurationSource_TARGET                                               smithy.SchemaExtensions
+	e_ResourceTargetList                                                                    smithy.SchemaExtensions
+	e_ResourceTargetList_member                                                             smithy.SchemaExtensions
+	eResourceTargetListItem                                                                 smithy.SchemaExtensions
+	eResourceTargetListItem_Arn                                                             smithy.SchemaExtensions
+	eResourceTargetListItem_CreatedAt                                                       smithy.SchemaExtensions
+	eResourceTargetListItem_ExternalIdentifier                                              smithy.SchemaExtensions
+	eResourceTargetListItem_ExternalName                                                    smithy.SchemaExtensions
+	eResourceTargetListItem_LastSyncedAt                                                    smithy.SchemaExtensions
+	eResourceTargetListItem_Name                                                            smithy.SchemaExtensions
+	eResourceTargetListItem_ProviderArn                                                     smithy.SchemaExtensions
+	eResourceTargetListItem_ProviderType                                                    smithy.SchemaExtensions
+	eResourceTargetListItem_Status                                                          smithy.SchemaExtensions
+	eResourceTargetListItem_StatusMessage                                                   smithy.SchemaExtensions
+	eResourceTargetListItem_TargetType                                                      smithy.SchemaExtensions
+	eResourceTargetListItem_UpdatedAt                                                       smithy.SchemaExtensions
+	eResourceTargetMetadata                                                                 smithy.SchemaExtensions
+	eResourceTargetMetadata_MssqlDatabase                                                   smithy.SchemaExtensions
+	eResourceTargetMetadata_NasFilesystem                                                   smithy.SchemaExtensions
+	eResourceTargetMetadata_OracledbDatabase                                                smithy.SchemaExtensions
+	eResourceTargetMetadata_ServerFilesystem                                                smithy.SchemaExtensions
+	eResourceTargetMetadata_VmwareVm                                                        smithy.SchemaExtensions
+	eResourceTargetMetadataForMssqlDatabase                                                 smithy.SchemaExtensions
+	eResourceTargetMetadataForMssqlDatabase_CompatibilityLevel                              smithy.SchemaExtensions
+	eResourceTargetMetadataForMssqlDatabase_DatabaseName                                    smithy.SchemaExtensions
+	eResourceTargetMetadataForMssqlDatabase_DatabaseIdentifier                              smithy.SchemaExtensions
+	eResourceTargetMetadataForMssqlDatabase_FilestreamStatus                                smithy.SchemaExtensions
+	eResourceTargetMetadataForMssqlDatabase_InstanceName                                    smithy.SchemaExtensions
+	eResourceTargetMetadataForMssqlDatabase_IsSystemDb                                      smithy.SchemaExtensions
+	eResourceTargetMetadataForMssqlDatabase_LogicalSizeInBytes                              smithy.SchemaExtensions
+	eResourceTargetMetadataForMssqlDatabase_RecoveryModel                                   smithy.SchemaExtensions
+	eResourceTargetMetadataForMssqlDatabase_SoftwareVersion                                 smithy.SchemaExtensions
+	eResourceTargetMetadataForMssqlDatabase_TransparentDataEncryptionEnabled                smithy.SchemaExtensions
+	eResourceTargetMetadataForNasFilesystem                                                 smithy.SchemaExtensions
+	eResourceTargetMetadataForOracledbDatabase                                              smithy.SchemaExtensions
+	eResourceTargetMetadataForOracledbDatabase_DatabaseName                                 smithy.SchemaExtensions
+	eResourceTargetMetadataForOracledbDatabase_DatabaseIdentifier                           smithy.SchemaExtensions
+	eResourceTargetMetadataForOracledbDatabase_LogicalSizeInBytes                           smithy.SchemaExtensions
+	eResourceTargetMetadataForOracledbDatabase_SoftwareVersion                              smithy.SchemaExtensions
+	eResourceTargetMetadataForOracledbDatabase_TransparentDataEncryptionEnabled             smithy.SchemaExtensions
+	eResourceTargetMetadataForServerFilesystem                                              smithy.SchemaExtensions
+	eResourceTargetMetadataForVmwareVm                                                      smithy.SchemaExtensions
+	eResourceTargetMetadataForVmwareVm_GuestOsType                                          smithy.SchemaExtensions
+	eResourceTargetMetadataForVmwareVm_IpAddress                                            smithy.SchemaExtensions
+	eResourceTargetMetadataForVmwareVm_LogicalSizeInBytes                                   smithy.SchemaExtensions
+	eResourceTargetMetadataForVmwareVm_ResourcePoolPath                                     smithy.SchemaExtensions
+	eResourceTargetMetadataForVmwareVm_VirtualHardwareVersion                               smithy.SchemaExtensions
+	eResourceTargetMetadataForVmwareVm_VmFolderPath                                         smithy.SchemaExtensions
+	eResourceTargetMetadataForVmwareVm_VmName                                               smithy.SchemaExtensions
+	eResourceTargetMetadataForVmwareVm_VmMoId                                               smithy.SchemaExtensions
+	eResourceTargetMetadataForVmwareVm_VmwareToolsStatus                                    smithy.SchemaExtensions
+	eResourceTargetStatus                                                                   smithy.SchemaExtensions
+	eResourceTargetStatus_AVAILABLE                                                         smithy.SchemaExtensions
+	eResourceTargetStatus_UNAVAILABLE                                                       smithy.SchemaExtensions
+	eResourceTargetStatus_NOT_FOUND                                                         smithy.SchemaExtensions
+	eResourceTargetStatus_DELETING                                                          smithy.SchemaExtensions
+	eResourceTargetStatus_MIGRATING                                                         smithy.SchemaExtensions
+	e_ResourceTargetTagKeyToSync                                                            smithy.SchemaExtensions
+	e_ResourceTargetTagKeyToSyncList                                                        smithy.SchemaExtensions
+	e_ResourceTargetTagKeyToSyncList_member                                                 smithy.SchemaExtensions
+	e_ResourceTargetTagsOnCreate                                                            smithy.SchemaExtensions
+	e_ResourceTargetTagsOnCreate_key                                                        smithy.SchemaExtensions
+	e_ResourceTargetTagsOnCreate_value                                                      smithy.SchemaExtensions
+	eResourceTargetType                                                                     smithy.SchemaExtensions
+	eResourceTargetType_MSSQL_DATABASE                                                      smithy.SchemaExtensions
+	eResourceTargetType_NAS_FILESYSTEM                                                      smithy.SchemaExtensions
+	eResourceTargetType_ORACLEDB_DATABASE                                                   smithy.SchemaExtensions
+	eResourceTargetType_SERVER_FILESYSTEM                                                   smithy.SchemaExtensions
+	eResourceTargetType_VMWARE_VM                                                           smithy.SchemaExtensions
+	e_RoleArn                                                                               smithy.SchemaExtensions
+	e_SecretConfigurationArn                                                                smithy.SchemaExtensions
+	e_SensitiveString                                                                       smithy.SchemaExtensions
+	eServerFilesystemBackupConsistency                                                      smithy.SchemaExtensions
+	eServerFilesystemBackupConsistency_NON_CONSISTENT                                       smithy.SchemaExtensions
+	eServerFilesystemBackupConsistency_CRASH_CONSISTENT                                     smithy.SchemaExtensions
+	eServerFilesystemBackupConsistency_CRASH_CONSISTENT_FALLBACK_TO_NON_CONSISTENT          smithy.SchemaExtensions
+	e_ServerFilesystemBackupScriptPath                                                      smithy.SchemaExtensions
+	eServerFilesystemPostBackupScript                                                       smithy.SchemaExtensions
+	eServerFilesystemPostBackupScript_ScriptParams                                          smithy.SchemaExtensions
+	eServerFilesystemPostBackupScript_ScriptPath                                            smithy.SchemaExtensions
+	eServerFilesystemPostBackupScript_TimeoutInMinutes                                      smithy.SchemaExtensions
+	eServerFilesystemPreBackupScript                                                        smithy.SchemaExtensions
+	eServerFilesystemPreBackupScript_ContinueBackupOnScriptFailure                          smithy.SchemaExtensions
+	eServerFilesystemPreBackupScript_ScriptParams                                           smithy.SchemaExtensions
+	eServerFilesystemPreBackupScript_ScriptPath                                             smithy.SchemaExtensions
+	eServerFilesystemPreBackupScript_TimeoutInMinutes                                       smithy.SchemaExtensions
+	eServiceQuotaExceededException                                                          smithy.SchemaExtensions
+	eServiceQuotaExceededException_Message                                                  smithy.SchemaExtensions
+	eServiceQuotaExceededException_ResourceType                                             smithy.SchemaExtensions
+	eServiceQuotaExceededException_ResourceId                                               smithy.SchemaExtensions
+	eServiceQuotaExceededException_ServiceCode                                              smithy.SchemaExtensions
+	eServiceQuotaResourceType                                                               smithy.SchemaExtensions
+	eServiceQuotaResourceType_ACCOUNT                                                       smithy.SchemaExtensions
+	eSizingBackupConfiguration                                                              smithy.SchemaExtensions
+	eSizingBackupConfiguration_VmwareVm                                                     smithy.SchemaExtensions
+	eSizingBackupConfiguration_MssqlDatabase                                                smithy.SchemaExtensions
+	eSizingBackupConfiguration_OracleDatabase                                               smithy.SchemaExtensions
+	eSizingBackupConfiguration_Nas                                                          smithy.SchemaExtensions
+	eSizingBackupConfiguration_PhysicalServer                                               smithy.SchemaExtensions
+	eSizingBackupRule                                                                       smithy.SchemaExtensions
+	eSizingBackupRule_Frequency                                                             smithy.SchemaExtensions
+	eSizingBackupRule_FrequencyUnit                                                         smithy.SchemaExtensions
+	eSizingBackupRule_DeleteAfterDays                                                       smithy.SchemaExtensions
+	eSizingBackupRule_EnableContinuousBackup                                                smithy.SchemaExtensions
+	eSizingBackupRule_LogBackupFrequencyInMinutes                                           smithy.SchemaExtensions
+	e_SizingBackupRuleList                                                                  smithy.SchemaExtensions
+	e_SizingBackupRuleList_member                                                           smithy.SchemaExtensions
+	eSizingDatabaseBackupConfiguration                                                      smithy.SchemaExtensions
+	eSizingDatabaseBackupConfiguration_BackupRules                                          smithy.SchemaExtensions
+	eSizingDatabaseBackupConfiguration_FullBackupAfterDays                                  smithy.SchemaExtensions
+	eSizingDatabaseBackupConfiguration_LogChangeRatePercent                                 smithy.SchemaExtensions
+	eSizingIntervalUnit                                                                     smithy.SchemaExtensions
+	eSizingIntervalUnit_HOURS                                                               smithy.SchemaExtensions
+	eSizingIntervalUnit_DAYS                                                                smithy.SchemaExtensions
+	eSizingIntervalUnit_WEEKS                                                               smithy.SchemaExtensions
+	eSizingIntervalUnit_MONTHS                                                              smithy.SchemaExtensions
+	eSizingIntervalUnit_YEARS                                                               smithy.SchemaExtensions
+	eSizingNasBackupConfiguration                                                           smithy.SchemaExtensions
+	eSizingNasBackupConfiguration_DataProfile                                               smithy.SchemaExtensions
+	eSizingNasBackupConfiguration_InitialFileCountInMillions                                smithy.SchemaExtensions
+	eSizingNasBackupConfiguration_BackupRules                                               smithy.SchemaExtensions
+	eSizingNasDataProfile                                                                   smithy.SchemaExtensions
+	eSizingNasDataProfile_STANDARD                                                          smithy.SchemaExtensions
+	eSizingNasDataProfile_STRUCTURED                                                        smithy.SchemaExtensions
+	eSizingNasDataProfile_NON_DEDUPABLE                                                     smithy.SchemaExtensions
+	eSizingNodeType                                                                         smithy.SchemaExtensions
+	eSizingNodeType_EC2                                                                     smithy.SchemaExtensions
+	eSizingNodeType_VMWARE                                                                  smithy.SchemaExtensions
+	eSizingProjection                                                                       smithy.SchemaExtensions
+	eSizingProjection_Year                                                                  smithy.SchemaExtensions
+	eSizingProjection_RequiredNodeCount                                                     smithy.SchemaExtensions
+	eSizingProjection_DataStorageSizeTiBPerNode                                             smithy.SchemaExtensions
+	eSizingProjection_MetadataStorageSizeTiBPerNode                                         smithy.SchemaExtensions
+	e_SizingProjectionList                                                                  smithy.SchemaExtensions
+	e_SizingProjectionList_member                                                           smithy.SchemaExtensions
+	eSizingStandardBackupConfiguration                                                      smithy.SchemaExtensions
+	eSizingStandardBackupConfiguration_BackupRules                                          smithy.SchemaExtensions
+	eSizingWorkload                                                                         smithy.SchemaExtensions
+	eSizingWorkload_InitialSizeTiB                                                          smithy.SchemaExtensions
+	eSizingWorkload_ChangeRatePercent                                                       smithy.SchemaExtensions
+	eSizingWorkload_AnnualGrowthRatePercent                                                 smithy.SchemaExtensions
+	eSizingWorkload_CompletionWindowMinutes                                                 smithy.SchemaExtensions
+	eSizingWorkload_EnableCopyToCloud                                                       smithy.SchemaExtensions
+	eSizingWorkload_BackupConfiguration                                                     smithy.SchemaExtensions
+	e_SizingWorkloadList                                                                    smithy.SchemaExtensions
+	e_SizingWorkloadList_member                                                             smithy.SchemaExtensions
+	e_StringList                                                                            smithy.SchemaExtensions
+	e_StringList_member                                                                     smithy.SchemaExtensions
+	e_StringMax256                                                                          smithy.SchemaExtensions
+	e_TaggableResourceArn                                                                   smithy.SchemaExtensions
+	e_TagKey                                                                                smithy.SchemaExtensions
+	e_TagKeyList                                                                            smithy.SchemaExtensions
+	e_TagKeyList_member                                                                     smithy.SchemaExtensions
+	e_TagValue                                                                              smithy.SchemaExtensions
+	eThrottlingException                                                                    smithy.SchemaExtensions
+	eThrottlingException_Message                                                            smithy.SchemaExtensions
+	eValidationException                                                                    smithy.SchemaExtensions
+	eValidationException_Message                                                            smithy.SchemaExtensions
+	e_VerifiedApplianceNodeList                                                             smithy.SchemaExtensions
+	e_VerifiedApplianceNodeList_member                                                      smithy.SchemaExtensions
+	eVerifiedApplianceNodeListMember                                                        smithy.SchemaExtensions
+	eVerifiedApplianceNodeListMember_NodeArn                                                smithy.SchemaExtensions
+	eVerifiedApplianceNodeListMember_NodeManagementStatus                                   smithy.SchemaExtensions
+	eVmwareVmBackupConsistency                                                              smithy.SchemaExtensions
+	eVmwareVmBackupConsistency_APP_CONSISTENT_FALLBACK_TO_CRASH_CONSISTENT                  smithy.SchemaExtensions
+	eVmwareVmBackupConsistency_APP_CONSISTENT                                               smithy.SchemaExtensions
+	eVmwareVmBackupConsistency_CRASH_CONSISTENT                                             smithy.SchemaExtensions
+	eAssociateDiskInput                                                                     smithy.SchemaExtensions
+	eAssociateDiskInput_ApplianceArn                                                        smithy.SchemaExtensions
+	eAssociateDiskInput_NodeArn                                                             smithy.SchemaExtensions
+	eAssociateDiskInput_DiskIdentifier                                                      smithy.SchemaExtensions
+	eAssociateDiskInput_DiskType                                                            smithy.SchemaExtensions
+	eAssociateDiskOutput                                                                    smithy.SchemaExtensions
+	eCreateApplianceInput                                                                   smithy.SchemaExtensions
+	eCreateApplianceInput_ApplianceName                                                     smithy.SchemaExtensions
+	eCreateApplianceInput_EnvironmentType                                                   smithy.SchemaExtensions
+	eCreateApplianceInput_ApplianceIamRoleArn                                               smithy.SchemaExtensions
+	eCreateApplianceInput_NodeFaultTolerance                                                smithy.SchemaExtensions
+	eCreateApplianceInput_NetworkConfiguration                                              smithy.SchemaExtensions
+	eCreateApplianceInput_ClientToken                                                       smithy.SchemaExtensions
+	eCreateApplianceInput_Tags                                                              smithy.SchemaExtensions
+	eCreateApplianceOutput                                                                  smithy.SchemaExtensions
+	eCreateApplianceOutput_ApplianceArn                                                     smithy.SchemaExtensions
+	eCreateApplianceOutput_CreatedAt                                                        smithy.SchemaExtensions
+	eCreateApplianceOutput_Image                                                            smithy.SchemaExtensions
+	eCreateApplianceOutput_AwsOvaImageRootCertificateDownloadUrl                            smithy.SchemaExtensions
+	eCreateApplianceOutput_ActivationToken                                                  smithy.SchemaExtensions
+	eCreateApplianceOutput_ActivationTokenExpiresAt                                         smithy.SchemaExtensions
+	eCreateResourceProviderInput                                                            smithy.SchemaExtensions
+	eCreateResourceProviderInput_ApplianceArn                                               smithy.SchemaExtensions
+	eCreateResourceProviderInput_ClientToken                                                smithy.SchemaExtensions
+	eCreateResourceProviderInput_Name                                                       smithy.SchemaExtensions
+	eCreateResourceProviderInput_ProviderConfiguration                                      smithy.SchemaExtensions
+	eCreateResourceProviderInput_ProviderType                                               smithy.SchemaExtensions
+	eCreateResourceProviderInput_SecretConfigurationArn                                     smithy.SchemaExtensions
+	eCreateResourceProviderInput_Tags                                                       smithy.SchemaExtensions
+	eCreateResourceProviderInput_TargetConfiguration                                        smithy.SchemaExtensions
+	eCreateResourceProviderInput_TargetTagsOnCreate                                         smithy.SchemaExtensions
+	eCreateResourceProviderInput_TargetTagKeysToSync                                        smithy.SchemaExtensions
+	eCreateResourceProviderInput_AutoDeleteNotFoundTargetsAfterDays                         smithy.SchemaExtensions
+	eCreateResourceProviderOutput                                                           smithy.SchemaExtensions
+	eCreateResourceProviderOutput_Arn                                                       smithy.SchemaExtensions
+	eDeleteApplianceInput                                                                   smithy.SchemaExtensions
+	eDeleteApplianceInput_ApplianceArn                                                      smithy.SchemaExtensions
+	eDeleteApplianceInput_Force                                                             smithy.SchemaExtensions
+	eDeleteApplianceOutput                                                                  smithy.SchemaExtensions
+	eDeleteApplianceOutput_ApplianceArn                                                     smithy.SchemaExtensions
+	eDeleteApplianceOutput_ApplianceManagementStatus                                        smithy.SchemaExtensions
+	eDeleteNodeInput                                                                        smithy.SchemaExtensions
+	eDeleteNodeInput_ApplianceArn                                                           smithy.SchemaExtensions
+	eDeleteNodeInput_NodeArn                                                                smithy.SchemaExtensions
+	eDeleteNodeOutput                                                                       smithy.SchemaExtensions
+	eDeleteNodeOutput_ApplianceArn                                                          smithy.SchemaExtensions
+	eDeleteNodeOutput_NodeArn                                                               smithy.SchemaExtensions
+	eDeleteNodeOutput_NodeManagementStatus                                                  smithy.SchemaExtensions
+	eDeleteResourceProviderInput                                                            smithy.SchemaExtensions
+	eDeleteResourceProviderInput_Arn                                                        smithy.SchemaExtensions
+	eDeleteResourceProviderOutput                                                           smithy.SchemaExtensions
+	eDeleteResourceTargetInput                                                              smithy.SchemaExtensions
+	eDeleteResourceTargetInput_Arn                                                          smithy.SchemaExtensions
+	eDeleteResourceTargetOutput                                                             smithy.SchemaExtensions
+	eGetActivationCredentialsInput                                                          smithy.SchemaExtensions
+	eGetActivationCredentialsInput_ApplianceArn                                             smithy.SchemaExtensions
+	eGetActivationCredentialsOutput                                                         smithy.SchemaExtensions
+	eGetActivationCredentialsOutput_Image                                                   smithy.SchemaExtensions
+	eGetActivationCredentialsOutput_AwsOvaImageRootCertificateDownloadUrl                   smithy.SchemaExtensions
+	eGetActivationCredentialsOutput_ActivationTokenExpiresAt                                smithy.SchemaExtensions
+	eGetActivationCredentialsOutput_ActivationToken                                         smithy.SchemaExtensions
+	eGetAgentDownloadInput                                                                  smithy.SchemaExtensions
+	eGetAgentDownloadInput_ApplianceArn                                                     smithy.SchemaExtensions
+	eGetAgentDownloadInput_Platform                                                         smithy.SchemaExtensions
+	eGetAgentDownloadOutput                                                                 smithy.SchemaExtensions
+	eGetAgentDownloadOutput_AgentDownloadUrl                                                smithy.SchemaExtensions
+	eGetAgentDownloadOutput_AgentVersion                                                    smithy.SchemaExtensions
+	eGetAgentDownloadOutput_SigningCertificateDownloadUrl                                   smithy.SchemaExtensions
+	eGetAgentDownloadOutput_AgentCertificateBundleDownloadUrl                               smithy.SchemaExtensions
+	eGetAgentUpgradeSettingsInput                                                           smithy.SchemaExtensions
+	eGetAgentUpgradeSettingsInput_ApplianceArn                                              smithy.SchemaExtensions
+	eGetAgentUpgradeSettingsOutput                                                          smithy.SchemaExtensions
+	eGetAgentUpgradeSettingsOutput_EnableAutoUpgrade                                        smithy.SchemaExtensions
+	eGetAgentUpgradeSettingsOutput_StartHourUtc                                             smithy.SchemaExtensions
+	eGetAgentUpgradeSettingsOutput_EndHourUtc                                               smithy.SchemaExtensions
+	eGetApplianceInput                                                                      smithy.SchemaExtensions
+	eGetApplianceInput_ApplianceArn                                                         smithy.SchemaExtensions
+	eGetApplianceOutput                                                                     smithy.SchemaExtensions
+	eGetApplianceOutput_ApplianceArn                                                        smithy.SchemaExtensions
+	eGetApplianceOutput_ApplianceName                                                       smithy.SchemaExtensions
+	eGetApplianceOutput_EnvironmentType                                                     smithy.SchemaExtensions
+	eGetApplianceOutput_ApplianceIamRoleArn                                                 smithy.SchemaExtensions
+	eGetApplianceOutput_NodeFaultTolerance                                                  smithy.SchemaExtensions
+	eGetApplianceOutput_NetworkConfiguration                                                smithy.SchemaExtensions
+	eGetApplianceOutput_ApplianceManagementStatus                                           smithy.SchemaExtensions
+	eGetApplianceOutput_ApplianceOperationMode                                              smithy.SchemaExtensions
+	eGetApplianceOutput_HealthStatus                                                        smithy.SchemaExtensions
+	eGetApplianceOutput_Notifications                                                       smithy.SchemaExtensions
+	eGetApplianceOutput_CreatedAt                                                           smithy.SchemaExtensions
+	eGetApplianceOutput_DeletedAt                                                           smithy.SchemaExtensions
+	eGetApplianceOutput_PatchedAt                                                           smithy.SchemaExtensions
+	eGetApplianceOutput_SoftwareVersion                                                     smithy.SchemaExtensions
+	eGetApplianceOutput_Tags                                                                smithy.SchemaExtensions
+	eGetApplianceSizingRecommendationInput                                                  smithy.SchemaExtensions
+	eGetApplianceSizingRecommendationInput_Workloads                                        smithy.SchemaExtensions
+	eGetApplianceSizingRecommendationInput_ProjectionYears                                  smithy.SchemaExtensions
+	eGetApplianceSizingRecommendationInput_NodeFaultTolerance                               smithy.SchemaExtensions
+	eGetApplianceSizingRecommendationInput_NodeType                                         smithy.SchemaExtensions
+	eGetApplianceSizingRecommendationOutput                                                 smithy.SchemaExtensions
+	eGetApplianceSizingRecommendationOutput_Projections                                     smithy.SchemaExtensions
+	eGetNodeInput                                                                           smithy.SchemaExtensions
+	eGetNodeInput_ApplianceArn                                                              smithy.SchemaExtensions
+	eGetNodeInput_NodeArn                                                                   smithy.SchemaExtensions
+	eGetNodeOutput                                                                          smithy.SchemaExtensions
+	eGetNodeOutput_ApplianceArn                                                             smithy.SchemaExtensions
+	eGetNodeOutput_NodeArn                                                                  smithy.SchemaExtensions
+	eGetNodeOutput_IpAddress                                                                smithy.SchemaExtensions
+	eGetNodeOutput_EnvironmentType                                                          smithy.SchemaExtensions
+	eGetNodeOutput_NodeManagementStatus                                                     smithy.SchemaExtensions
+	eGetNodeOutput_HealthStatus                                                             smithy.SchemaExtensions
+	eGetNodeOutput_Notifications                                                            smithy.SchemaExtensions
+	eGetNodeOutput_CreatedAt                                                                smithy.SchemaExtensions
+	eGetNodeOutput_DeletedAt                                                                smithy.SchemaExtensions
+	eGetNodeOutput_SoftwareVersion                                                          smithy.SchemaExtensions
+	eGetNodeOutput_Tags                                                                     smithy.SchemaExtensions
+	eGetResourceProviderInput                                                               smithy.SchemaExtensions
+	eGetResourceProviderInput_Arn                                                           smithy.SchemaExtensions
+	eGetResourceProviderOutput                                                              smithy.SchemaExtensions
+	eGetResourceProviderOutput_AgentComplianceStatus                                        smithy.SchemaExtensions
+	eGetResourceProviderOutput_AgentUpgradeStatus                                           smithy.SchemaExtensions
+	eGetResourceProviderOutput_AgentUpgradeStatusMessage                                    smithy.SchemaExtensions
+	eGetResourceProviderOutput_AgentVersionCurrent                                          smithy.SchemaExtensions
+	eGetResourceProviderOutput_AgentVersionLatest                                           smithy.SchemaExtensions
+	eGetResourceProviderOutput_ApplianceArn                                                 smithy.SchemaExtensions
+	eGetResourceProviderOutput_Arn                                                          smithy.SchemaExtensions
+	eGetResourceProviderOutput_CreatedAt                                                    smithy.SchemaExtensions
+	eGetResourceProviderOutput_LastSyncStartedAt                                            smithy.SchemaExtensions
+	eGetResourceProviderOutput_LastSyncCompletedAt                                          smithy.SchemaExtensions
+	eGetResourceProviderOutput_Name                                                         smithy.SchemaExtensions
+	eGetResourceProviderOutput_ProviderConfiguration                                        smithy.SchemaExtensions
+	eGetResourceProviderOutput_ProviderMetadata                                             smithy.SchemaExtensions
+	eGetResourceProviderOutput_ProviderType                                                 smithy.SchemaExtensions
+	eGetResourceProviderOutput_SecretConfigurationArn                                       smithy.SchemaExtensions
+	eGetResourceProviderOutput_Status                                                       smithy.SchemaExtensions
+	eGetResourceProviderOutput_StatusMessage                                                smithy.SchemaExtensions
+	eGetResourceProviderOutput_TargetConfiguration                                          smithy.SchemaExtensions
+	eGetResourceProviderOutput_TargetTagsOnCreate                                           smithy.SchemaExtensions
+	eGetResourceProviderOutput_TargetTagKeysToSync                                          smithy.SchemaExtensions
+	eGetResourceProviderOutput_AutoDeleteNotFoundTargetsAfterDays                           smithy.SchemaExtensions
+	eGetResourceProviderOutput_UpdatedAt                                                    smithy.SchemaExtensions
+	eGetResourceTargetInput                                                                 smithy.SchemaExtensions
+	eGetResourceTargetInput_Arn                                                             smithy.SchemaExtensions
+	eGetResourceTargetOutput                                                                smithy.SchemaExtensions
+	eGetResourceTargetOutput_Arn                                                            smithy.SchemaExtensions
+	eGetResourceTargetOutput_CreatedAt                                                      smithy.SchemaExtensions
+	eGetResourceTargetOutput_ExternalIdentifier                                             smithy.SchemaExtensions
+	eGetResourceTargetOutput_ExternalName                                                   smithy.SchemaExtensions
+	eGetResourceTargetOutput_LastSyncedAt                                                   smithy.SchemaExtensions
+	eGetResourceTargetOutput_Name                                                           smithy.SchemaExtensions
+	eGetResourceTargetOutput_ProviderArn                                                    smithy.SchemaExtensions
+	eGetResourceTargetOutput_ProviderType                                                   smithy.SchemaExtensions
+	eGetResourceTargetOutput_Status                                                         smithy.SchemaExtensions
+	eGetResourceTargetOutput_StatusMessage                                                  smithy.SchemaExtensions
+	eGetResourceTargetOutput_TargetConfiguration                                            smithy.SchemaExtensions
+	eGetResourceTargetOutput_TargetConfigurationSource                                      smithy.SchemaExtensions
+	eGetResourceTargetOutput_TargetMetadata                                                 smithy.SchemaExtensions
+	eGetResourceTargetOutput_TargetType                                                     smithy.SchemaExtensions
+	eGetResourceTargetOutput_UpdatedAt                                                      smithy.SchemaExtensions
+	eListAppliancesInput                                                                    smithy.SchemaExtensions
+	eListAppliancesInput_MaxResults                                                         smithy.SchemaExtensions
+	eListAppliancesInput_NextToken                                                          smithy.SchemaExtensions
+	eListAppliancesOutput                                                                   smithy.SchemaExtensions
+	eListAppliancesOutput_Appliances                                                        smithy.SchemaExtensions
+	eListAppliancesOutput_NextToken                                                         smithy.SchemaExtensions
+	eListDisksInput                                                                         smithy.SchemaExtensions
+	eListDisksInput_ApplianceArn                                                            smithy.SchemaExtensions
+	eListDisksInput_NodeArn                                                                 smithy.SchemaExtensions
+	eListDisksInput_MaxResults                                                              smithy.SchemaExtensions
+	eListDisksInput_NextToken                                                               smithy.SchemaExtensions
+	eListDisksOutput                                                                        smithy.SchemaExtensions
+	eListDisksOutput_Disks                                                                  smithy.SchemaExtensions
+	eListDisksOutput_NextToken                                                              smithy.SchemaExtensions
+	eListNodesInput                                                                         smithy.SchemaExtensions
+	eListNodesInput_ApplianceArn                                                            smithy.SchemaExtensions
+	eListNodesInput_MaxResults                                                              smithy.SchemaExtensions
+	eListNodesInput_NextToken                                                               smithy.SchemaExtensions
+	eListNodesOutput                                                                        smithy.SchemaExtensions
+	eListNodesOutput_Nodes                                                                  smithy.SchemaExtensions
+	eListNodesOutput_NextToken                                                              smithy.SchemaExtensions
+	eListResourceProvidersInput                                                             smithy.SchemaExtensions
+	eListResourceProvidersInput_ApplianceArn                                                smithy.SchemaExtensions
+	eListResourceProvidersInput_MaxResults                                                  smithy.SchemaExtensions
+	eListResourceProvidersInput_NextToken                                                   smithy.SchemaExtensions
+	eListResourceProvidersInput_ResourceProviderType                                        smithy.SchemaExtensions
+	eListResourceProvidersOutput                                                            smithy.SchemaExtensions
+	eListResourceProvidersOutput_NextToken                                                  smithy.SchemaExtensions
+	eListResourceProvidersOutput_Items                                                      smithy.SchemaExtensions
+	eListResourceTargetsInput                                                               smithy.SchemaExtensions
+	eListResourceTargetsInput_MaxResults                                                    smithy.SchemaExtensions
+	eListResourceTargetsInput_NextToken                                                     smithy.SchemaExtensions
+	eListResourceTargetsInput_ResourceProviderArn                                           smithy.SchemaExtensions
+	eListResourceTargetsInput_ResourceTargetType                                            smithy.SchemaExtensions
+	eListResourceTargetsOutput                                                              smithy.SchemaExtensions
+	eListResourceTargetsOutput_Items                                                        smithy.SchemaExtensions
+	eListResourceTargetsOutput_NextToken                                                    smithy.SchemaExtensions
+	eListTagsInput                                                                          smithy.SchemaExtensions
+	eListTagsInput_ResourceArn                                                              smithy.SchemaExtensions
+	eListTagsOutput                                                                         smithy.SchemaExtensions
+	eListTagsOutput_Tags                                                                    smithy.SchemaExtensions
+	ePutAgentUpgradeSettingsInput                                                           smithy.SchemaExtensions
+	ePutAgentUpgradeSettingsInput_ApplianceArn                                              smithy.SchemaExtensions
+	ePutAgentUpgradeSettingsInput_EnableAutoUpgrade                                         smithy.SchemaExtensions
+	ePutAgentUpgradeSettingsInput_StartHourUtc                                              smithy.SchemaExtensions
+	ePutAgentUpgradeSettingsInput_EndHourUtc                                                smithy.SchemaExtensions
+	ePutAgentUpgradeSettingsOutput                                                          smithy.SchemaExtensions
+	eStartResourceProviderAgentUpgradeInput                                                 smithy.SchemaExtensions
+	eStartResourceProviderAgentUpgradeInput_Arn                                             smithy.SchemaExtensions
+	eStartResourceProviderAgentUpgradeOutput                                                smithy.SchemaExtensions
+	eStartResourceProviderAgentUpgradeOutput_UpgradeStartedAt                               smithy.SchemaExtensions
+	eStartResourceProviderMigrationInput                                                    smithy.SchemaExtensions
+	eStartResourceProviderMigrationInput_Arn                                                smithy.SchemaExtensions
+	eStartResourceProviderMigrationInput_DestinationApplianceArn                            smithy.SchemaExtensions
+	eStartResourceProviderMigrationOutput                                                   smithy.SchemaExtensions
+	eStartResourceProviderMigrationOutput_MigrationStartedAt                                smithy.SchemaExtensions
+	eStartResourceProviderSyncInput                                                         smithy.SchemaExtensions
+	eStartResourceProviderSyncInput_Arn                                                     smithy.SchemaExtensions
+	eStartResourceProviderSyncOutput                                                        smithy.SchemaExtensions
+	eStartResourceProviderSyncOutput_SyncStartedAt                                          smithy.SchemaExtensions
+	eTagResourceInput                                                                       smithy.SchemaExtensions
+	eTagResourceInput_ResourceArn                                                           smithy.SchemaExtensions
+	eTagResourceInput_Tags                                                                  smithy.SchemaExtensions
+	eTagResourceOutput                                                                      smithy.SchemaExtensions
+	eUntagResourceInput                                                                     smithy.SchemaExtensions
+	eUntagResourceInput_ResourceArn                                                         smithy.SchemaExtensions
+	eUntagResourceInput_TagKeys                                                             smithy.SchemaExtensions
+	eUntagResourceOutput                                                                    smithy.SchemaExtensions
+	eUpdateApplianceInput                                                                   smithy.SchemaExtensions
+	eUpdateApplianceInput_ApplianceArn                                                      smithy.SchemaExtensions
+	eUpdateApplianceInput_ApplianceName                                                     smithy.SchemaExtensions
+	eUpdateApplianceInput_ApplianceIamRoleArn                                               smithy.SchemaExtensions
+	eUpdateApplianceInput_NodeFaultTolerance                                                smithy.SchemaExtensions
+	eUpdateApplianceInput_NetworkConfiguration                                              smithy.SchemaExtensions
+	eUpdateApplianceInput_ApplianceOperationMode                                            smithy.SchemaExtensions
+	eUpdateApplianceOutput                                                                  smithy.SchemaExtensions
+	eUpdateApplianceOutput_ApplianceArn                                                     smithy.SchemaExtensions
+	eUpdateApplianceOutput_ApplianceName                                                    smithy.SchemaExtensions
+	eUpdateApplianceOutput_ApplianceOperationMode                                           smithy.SchemaExtensions
+	eUpdateResourceProviderInput                                                            smithy.SchemaExtensions
+	eUpdateResourceProviderInput_Arn                                                        smithy.SchemaExtensions
+	eUpdateResourceProviderInput_Name                                                       smithy.SchemaExtensions
+	eUpdateResourceProviderInput_ProviderConfiguration                                      smithy.SchemaExtensions
+	eUpdateResourceProviderInput_SecretConfigurationArn                                     smithy.SchemaExtensions
+	eUpdateResourceProviderInput_TargetConfiguration                                        smithy.SchemaExtensions
+	eUpdateResourceProviderInput_TargetTagsOnCreate                                         smithy.SchemaExtensions
+	eUpdateResourceProviderInput_TargetTagKeysToSync                                        smithy.SchemaExtensions
+	eUpdateResourceProviderInput_AutoDeleteNotFoundTargetsAfterDays                         smithy.SchemaExtensions
+	eUpdateResourceProviderOutput                                                           smithy.SchemaExtensions
+	eUpdateResourceTargetInput                                                              smithy.SchemaExtensions
+	eUpdateResourceTargetInput_Arn                                                          smithy.SchemaExtensions
+	eUpdateResourceTargetInput_Name                                                         smithy.SchemaExtensions
+	eUpdateResourceTargetInput_TargetConfiguration                                          smithy.SchemaExtensions
+	eUpdateResourceTargetInput_TargetConfigurationSource                                    smithy.SchemaExtensions
+	eUpdateResourceTargetOutput                                                             smithy.SchemaExtensions
+	eVerifyNodesInput                                                                       smithy.SchemaExtensions
+	eVerifyNodesInput_ApplianceArn                                                          smithy.SchemaExtensions
+	eVerifyNodesInput_NodeArns                                                              smithy.SchemaExtensions
+	eVerifyNodesOutput                                                                      smithy.SchemaExtensions
+	eVerifyNodesOutput_VerifiedNodes                                                        smithy.SchemaExtensions
+)
+
+var (
+	iAssociateDisk                                   = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "AssociateDisk"}
+	iCreateAppliance                                 = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "CreateAppliance"}
+	iCreateResourceProvider                          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "CreateResourceProvider"}
+	iDeleteAppliance                                 = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "DeleteAppliance"}
+	iDeleteNode                                      = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "DeleteNode"}
+	iDeleteResourceProvider                          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "DeleteResourceProvider"}
+	iDeleteResourceTarget                            = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "DeleteResourceTarget"}
+	iGetActivationCredentials                        = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetActivationCredentials"}
+	iGetAgentDownload                                = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetAgentDownload"}
+	iGetAgentUpgradeSettings                         = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetAgentUpgradeSettings"}
+	iGetAppliance                                    = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetAppliance"}
+	iGetApplianceSizingRecommendation                = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetApplianceSizingRecommendation"}
+	iGetNode                                         = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetNode"}
+	iGetResourceProvider                             = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetResourceProvider"}
+	iGetResourceTarget                               = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetResourceTarget"}
+	iListAppliances                                  = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListAppliances"}
+	iListDisks                                       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListDisks"}
+	iListNodes                                       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListNodes"}
+	iListResourceProviders                           = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListResourceProviders"}
+	iListResourceTargets                             = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListResourceTargets"}
+	iListTags                                        = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListTags"}
+	iPutAgentUpgradeSettings                         = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "PutAgentUpgradeSettings"}
+	iStartResourceProviderAgentUpgrade               = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "StartResourceProviderAgentUpgrade"}
+	iStartResourceProviderMigration                  = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "StartResourceProviderMigration"}
+	iStartResourceProviderSync                       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "StartResourceProviderSync"}
+	iTagResource                                     = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "TagResource"}
+	iUntagResource                                   = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "UntagResource"}
+	iUpdateAppliance                                 = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "UpdateAppliance"}
+	iUpdateResourceProvider                          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "UpdateResourceProvider"}
+	iUpdateResourceTarget                            = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "UpdateResourceTarget"}
+	iVerifyNodes                                     = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "VerifyNodes"}
+	i_BackupExternal                                 = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "BackupExternal"}
+	iAccessDeniedException                           = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "AccessDeniedException"}
+	iAgentPlatform                                   = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "AgentPlatform"}
+	i_ApplianceArn                                   = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ApplianceArn"}
+	iApplianceEnvironmentType                        = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ApplianceEnvironmentType"}
+	iApplianceHealthStatus                           = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ApplianceHealthStatus"}
+	iApplianceListMember                             = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ApplianceListMember"}
+	i_ApplianceListMemberList                        = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ApplianceListMemberList"}
+	iApplianceManagementStatus                       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ApplianceManagementStatus"}
+	iApplianceNetworkConfigurationForCreate          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ApplianceNetworkConfigurationForCreate"}
+	iApplianceNetworkConfigurationForGetAppliance    = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ApplianceNetworkConfigurationForGetAppliance"}
+	iApplianceNetworkConfigurationForUpdate          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ApplianceNetworkConfigurationForUpdate"}
+	iApplianceNodeListMember                         = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ApplianceNodeListMember"}
+	i_ApplianceNodeListMemberList                    = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ApplianceNodeListMemberList"}
+	iApplianceOperationMode                          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ApplianceOperationMode"}
+	iApplianceOperationModeForUpdate                 = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ApplianceOperationModeForUpdate"}
+	i_AwsTagMap                                      = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "AwsTagMap"}
+	i_ClientToken                                    = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ClientToken"}
+	iConflictException                               = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ConflictException"}
+	iDiskStatus                                      = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "DiskStatus"}
+	i_DiskSummaryList                                = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "DiskSummaryList"}
+	iDiskType                                        = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "DiskType"}
+	i_Endpoint                                       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "Endpoint"}
+	i_HostName                                       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "HostName"}
+	i_HourOfDayUtc                                   = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "HourOfDayUtc"}
+	iInternalServerException                         = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "InternalServerException"}
+	iListDisksDiskSummary                            = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListDisksDiskSummary"}
+	i_MoId                                           = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "MoId"}
+	iMssqlDatabaseRecoveryModel                      = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "MssqlDatabaseRecoveryModel"}
+	iNasProtocol                                     = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "NasProtocol"}
+	i_NextToken                                      = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "NextToken"}
+	i_NodeArn                                        = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "NodeArn"}
+	i_NodeArnList                                    = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "NodeArnList"}
+	iNodeHealthStatus                                = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "NodeHealthStatus"}
+	iNodeManagementStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "NodeManagementStatus"}
+	iNotification                                    = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "Notification"}
+	i_NotificationList                               = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "NotificationList"}
+	i_ResourceName                                   = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceName"}
+	iResourceNotFoundException                       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceNotFoundException"}
+	iResourceProviderAgentComplianceStatus           = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderAgentComplianceStatus"}
+	iResourceProviderAgentUpgradeStatus              = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderAgentUpgradeStatus"}
+	i_ResourceProviderArn                            = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderArn"}
+	iResourceProviderConfiguration                   = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderConfiguration"}
+	iResourceProviderConfigurationForMssqlServer     = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderConfigurationForMssqlServer"}
+	iResourceProviderConfigurationForNasShare        = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderConfigurationForNasShare"}
+	iResourceProviderConfigurationForOracledbCluster = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderConfigurationForOracledbCluster"}
+	iResourceProviderConfigurationForOracledbServer  = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderConfigurationForOracledbServer"}
+	iResourceProviderConfigurationForServerHost      = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderConfigurationForServerHost"}
+	iResourceProviderConfigurationForVmwareEsxi      = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderConfigurationForVmwareEsxi"}
+	iResourceProviderConfigurationForVmwareVcenter   = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderConfigurationForVmwareVcenter"}
+	i_ResourceProviderList                           = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderList"}
+	iResourceProviderListItem                        = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderListItem"}
+	iResourceProviderMetadata                        = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderMetadata"}
+	iResourceProviderMetadataForMssqlServer          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderMetadataForMssqlServer"}
+	iResourceProviderMetadataForNasShare             = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderMetadataForNasShare"}
+	iResourceProviderMetadataForOracledbCluster      = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderMetadataForOracledbCluster"}
+	iResourceProviderMetadataForOracledbServer       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderMetadataForOracledbServer"}
+	iResourceProviderMetadataForServerHost           = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderMetadataForServerHost"}
+	iResourceProviderMetadataForVmwareEsxi           = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderMetadataForVmwareEsxi"}
+	iResourceProviderMetadataForVmwareVcenter        = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderMetadataForVmwareVcenter"}
+	iResourceProviderStatus                          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderStatus"}
+	iResourceProviderType                            = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceProviderType"}
+	i_ResourceTargetArn                              = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetArn"}
+	iResourceTargetConfiguration                     = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetConfiguration"}
+	iResourceTargetConfigurationForMssqlDatabase     = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetConfigurationForMssqlDatabase"}
+	iResourceTargetConfigurationForNasFilesystem     = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetConfigurationForNasFilesystem"}
+	iResourceTargetConfigurationForOracledbDatabase  = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetConfigurationForOracledbDatabase"}
+	iResourceTargetConfigurationForServerFilesystem  = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetConfigurationForServerFilesystem"}
+	iResourceTargetConfigurationForVmwareVm          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetConfigurationForVmwareVm"}
+	iResourceTargetConfigurations                    = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetConfigurations"}
+	iResourceTargetConfigurationSource               = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetConfigurationSource"}
+	i_ResourceTargetList                             = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetList"}
+	iResourceTargetListItem                          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetListItem"}
+	iResourceTargetMetadata                          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetMetadata"}
+	iResourceTargetMetadataForMssqlDatabase          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetMetadataForMssqlDatabase"}
+	iResourceTargetMetadataForNasFilesystem          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetMetadataForNasFilesystem"}
+	iResourceTargetMetadataForOracledbDatabase       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetMetadataForOracledbDatabase"}
+	iResourceTargetMetadataForServerFilesystem       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetMetadataForServerFilesystem"}
+	iResourceTargetMetadataForVmwareVm               = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetMetadataForVmwareVm"}
+	iResourceTargetStatus                            = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetStatus"}
+	i_ResourceTargetTagKeyToSync                     = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetTagKeyToSync"}
+	i_ResourceTargetTagKeyToSyncList                 = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetTagKeyToSyncList"}
+	i_ResourceTargetTagsOnCreate                     = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetTagsOnCreate"}
+	iResourceTargetType                              = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ResourceTargetType"}
+	i_RoleArn                                        = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "RoleArn"}
+	i_SecretConfigurationArn                         = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "SecretConfigurationArn"}
+	i_SensitiveString                                = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "SensitiveString"}
+	iServerFilesystemBackupConsistency               = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ServerFilesystemBackupConsistency"}
+	i_ServerFilesystemBackupScriptPath               = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ServerFilesystemBackupScriptPath"}
+	iServerFilesystemPostBackupScript                = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ServerFilesystemPostBackupScript"}
+	iServerFilesystemPreBackupScript                 = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ServerFilesystemPreBackupScript"}
+	iServiceQuotaExceededException                   = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ServiceQuotaExceededException"}
+	iServiceQuotaResourceType                        = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ServiceQuotaResourceType"}
+	iSizingBackupConfiguration                       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "SizingBackupConfiguration"}
+	iSizingBackupRule                                = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "SizingBackupRule"}
+	i_SizingBackupRuleList                           = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "SizingBackupRuleList"}
+	iSizingDatabaseBackupConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "SizingDatabaseBackupConfiguration"}
+	iSizingIntervalUnit                              = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "SizingIntervalUnit"}
+	iSizingNasBackupConfiguration                    = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "SizingNasBackupConfiguration"}
+	iSizingNasDataProfile                            = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "SizingNasDataProfile"}
+	iSizingNodeType                                  = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "SizingNodeType"}
+	iSizingProjection                                = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "SizingProjection"}
+	i_SizingProjectionList                           = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "SizingProjectionList"}
+	iSizingStandardBackupConfiguration               = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "SizingStandardBackupConfiguration"}
+	iSizingWorkload                                  = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "SizingWorkload"}
+	i_SizingWorkloadList                             = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "SizingWorkloadList"}
+	i_StringList                                     = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "StringList"}
+	i_StringMax256                                   = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "StringMax256"}
+	i_TaggableResourceArn                            = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "TaggableResourceArn"}
+	i_TagKey                                         = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "TagKey"}
+	i_TagKeyList                                     = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "TagKeyList"}
+	i_TagValue                                       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "TagValue"}
+	iThrottlingException                             = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ThrottlingException"}
+	iValidationException                             = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ValidationException"}
+	i_VerifiedApplianceNodeList                      = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "VerifiedApplianceNodeList"}
+	iVerifiedApplianceNodeListMember                 = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "VerifiedApplianceNodeListMember"}
+	iVmwareVmBackupConsistency                       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "VmwareVmBackupConsistency"}
+	iAssociateDiskInput                              = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "AssociateDiskInput"}
+	iAssociateDiskOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "AssociateDiskOutput"}
+	iCreateApplianceInput                            = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "CreateApplianceInput"}
+	iCreateApplianceOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "CreateApplianceOutput"}
+	iCreateResourceProviderInput                     = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "CreateResourceProviderInput"}
+	iCreateResourceProviderOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "CreateResourceProviderOutput"}
+	iDeleteApplianceInput                            = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "DeleteApplianceInput"}
+	iDeleteApplianceOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "DeleteApplianceOutput"}
+	iDeleteNodeInput                                 = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "DeleteNodeInput"}
+	iDeleteNodeOutput                                = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "DeleteNodeOutput"}
+	iDeleteResourceProviderInput                     = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "DeleteResourceProviderInput"}
+	iDeleteResourceProviderOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "DeleteResourceProviderOutput"}
+	iDeleteResourceTargetInput                       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "DeleteResourceTargetInput"}
+	iDeleteResourceTargetOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "DeleteResourceTargetOutput"}
+	iGetActivationCredentialsInput                   = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetActivationCredentialsInput"}
+	iGetActivationCredentialsOutput                  = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetActivationCredentialsOutput"}
+	iGetAgentDownloadInput                           = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetAgentDownloadInput"}
+	iGetAgentDownloadOutput                          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetAgentDownloadOutput"}
+	iGetAgentUpgradeSettingsInput                    = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetAgentUpgradeSettingsInput"}
+	iGetAgentUpgradeSettingsOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetAgentUpgradeSettingsOutput"}
+	iGetApplianceInput                               = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetApplianceInput"}
+	iGetApplianceOutput                              = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetApplianceOutput"}
+	iGetApplianceSizingRecommendationInput           = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetApplianceSizingRecommendationInput"}
+	iGetApplianceSizingRecommendationOutput          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetApplianceSizingRecommendationOutput"}
+	iGetNodeInput                                    = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetNodeInput"}
+	iGetNodeOutput                                   = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetNodeOutput"}
+	iGetResourceProviderInput                        = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetResourceProviderInput"}
+	iGetResourceProviderOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetResourceProviderOutput"}
+	iGetResourceTargetInput                          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetResourceTargetInput"}
+	iGetResourceTargetOutput                         = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "GetResourceTargetOutput"}
+	iListAppliancesInput                             = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListAppliancesInput"}
+	iListAppliancesOutput                            = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListAppliancesOutput"}
+	iListDisksInput                                  = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListDisksInput"}
+	iListDisksOutput                                 = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListDisksOutput"}
+	iListNodesInput                                  = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListNodesInput"}
+	iListNodesOutput                                 = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListNodesOutput"}
+	iListResourceProvidersInput                      = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListResourceProvidersInput"}
+	iListResourceProvidersOutput                     = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListResourceProvidersOutput"}
+	iListResourceTargetsInput                        = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListResourceTargetsInput"}
+	iListResourceTargetsOutput                       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListResourceTargetsOutput"}
+	iListTagsInput                                   = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListTagsInput"}
+	iListTagsOutput                                  = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "ListTagsOutput"}
+	iPutAgentUpgradeSettingsInput                    = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "PutAgentUpgradeSettingsInput"}
+	iPutAgentUpgradeSettingsOutput                   = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "PutAgentUpgradeSettingsOutput"}
+	iStartResourceProviderAgentUpgradeInput          = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "StartResourceProviderAgentUpgradeInput"}
+	iStartResourceProviderAgentUpgradeOutput         = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "StartResourceProviderAgentUpgradeOutput"}
+	iStartResourceProviderMigrationInput             = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "StartResourceProviderMigrationInput"}
+	iStartResourceProviderMigrationOutput            = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "StartResourceProviderMigrationOutput"}
+	iStartResourceProviderSyncInput                  = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "StartResourceProviderSyncInput"}
+	iStartResourceProviderSyncOutput                 = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "StartResourceProviderSyncOutput"}
+	iTagResourceInput                                = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "TagResourceInput"}
+	iTagResourceOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "TagResourceOutput"}
+	iUntagResourceInput                              = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "UntagResourceInput"}
+	iUntagResourceOutput                             = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "UntagResourceOutput"}
+	iUpdateApplianceInput                            = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "UpdateApplianceInput"}
+	iUpdateApplianceOutput                           = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "UpdateApplianceOutput"}
+	iUpdateResourceProviderInput                     = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "UpdateResourceProviderInput"}
+	iUpdateResourceProviderOutput                    = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "UpdateResourceProviderOutput"}
+	iUpdateResourceTargetInput                       = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "UpdateResourceTargetInput"}
+	iUpdateResourceTargetOutput                      = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "UpdateResourceTargetOutput"}
+	iVerifyNodesInput                                = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "VerifyNodesInput"}
+	iVerifyNodesOutput                               = smithy.ShapeName{Namespace: "com.amazonaws.backupexternal", Name: "VerifyNodesOutput"}
+	pString                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "String"}
+	pUnit                                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Unit"}
+	pTimestamp                                       = smithy.ShapeName{Namespace: "smithy.api", Name: "Timestamp"}
+	pLong                                            = smithy.ShapeName{Namespace: "smithy.api", Name: "Long"}
+	pInteger                                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Integer"}
+	pDouble                                          = smithy.ShapeName{Namespace: "smithy.api", Name: "Double"}
+	pBoolean                                         = smithy.ShapeName{Namespace: "smithy.api", Name: "Boolean"}
+)
+
+var t0 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/appliances/appliance/{ApplianceArn}/node/{NodeArn}/associate-disk",
-	Code: 201})
-
-var CreateAppliance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "CreateAppliance",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 201}}, DirectMask: 0x2}
+var t1 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/appliances/appliance",
-	Code: 201})
-
-var CreateResourceProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "CreateResourceProvider",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 201}}, DirectMask: 0x2}
+var t2 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/resources/providers",
-	Code: 201})
-
-var DeleteAppliance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "DeleteAppliance",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 201}}, DirectMask: 0x2}
+var t3 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/appliances/appliance/{ApplianceArn}",
-	Code: 200})
-
-var DeleteNode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "DeleteNode",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 200}}, DirectMask: 0x2}
+var t4 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/appliances/appliance/{ApplianceArn}/node/{NodeArn}",
-	Code: 200})
-
-var DeleteResourceProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "DeleteResourceProvider",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 200}}, DirectMask: 0x2}
+var t5 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/resources/providers/{Arn}",
-	Code: 200})
-
-var DeleteResourceTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "DeleteResourceTarget",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	Code: 200}}, DirectMask: 0x2}
+var t6 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/resources/targets/{Arn}",
-	Code: 200})
-
-var GetActivationCredentials = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetActivationCredentials",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t7 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/appliances/activation-credentials/{ApplianceArn}",
-	Code: 200})
-
-var GetAgentDownload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetAgentDownload",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t8 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/appliances/appliance/{ApplianceArn}/agent",
-	Code: 200})
-
-var GetAgentUpgradeSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetAgentUpgradeSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t9 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/appliances/appliance/{ApplianceArn}/agent-upgrade-settings",
-	Code: 200})
-
-var GetAppliance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetAppliance",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t10 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/appliances/appliance/{ApplianceArn}",
-	Code: 200})
-
-var GetApplianceSizingRecommendation = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetApplianceSizingRecommendation",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t11 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/appliances/sizing-recommendation",
-	Code: 200})
-
-var GetNode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetNode",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t12 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/appliances/appliance/{ApplianceArn}/node/{NodeArn}",
-	Code: 200})
-
-var GetResourceProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetResourceProvider",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t13 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/resources/providers/{Arn}",
-	Code: 200})
-
-var GetResourceTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetResourceTarget",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t14 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/resources/targets/{Arn}",
-	Code: 200})
-
-var ListAppliances = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListAppliances",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t15 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/appliances/appliance",
-	Code: 200})
-
-var ListDisks = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListDisks",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t16 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/appliances/appliance/{ApplianceArn}/node/{NodeArn}/disks",
-	Code: 200})
-
-var ListNodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListNodes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t17 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/appliances/appliance/{ApplianceArn}/nodes",
-	Code: 200})
-
-var ListResourceProviders = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListResourceProviders",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t18 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/resources/providers",
-	Code: 200})
-
-var ListResourceTargets = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListResourceTargets",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t19 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/resources/targets",
-	Code: 200})
-
-var ListTags = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListTags",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	Code: 200}}, DirectMask: 0x2}
+var t20 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "GET",
 	URI:  "/tags/{ResourceArn}",
-	Code: 200})
-
-var PutAgentUpgradeSettings = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "PutAgentUpgradeSettings",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t21 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/appliances/appliance/{ApplianceArn}/agent-upgrade-settings",
-	Code: 200})
-
-var StartResourceProviderAgentUpgrade = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "StartResourceProviderAgentUpgrade",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t22 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/resources/providers/{Arn}/agent-upgrade",
-	Code: 200})
-
-var StartResourceProviderMigration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "StartResourceProviderMigration",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t23 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/resources/providers/{Arn}/migrate",
-	Code: 200})
-
-var StartResourceProviderSync = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "StartResourceProviderSync",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	Code: 200}}, DirectMask: 0x2}
+var t24 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PUT",
 	URI:  "/resources/providers/{Arn}/sync",
-	Code: 200})
-
-var TagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t25 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{ResourceArn}/add",
-	Code: 200})
-
-var UntagResource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t26 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{ResourceArn}/remove",
-	Code: 200})
-
-var UpdateAppliance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "UpdateAppliance",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	Code: 200}}, DirectMask: 0x2}
+var t27 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/appliances/appliance/{ApplianceArn}",
-	Code: 200})
-
-var UpdateResourceProvider = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "UpdateResourceProvider",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	Code: 200}}, DirectMask: 0x2}
+var t28 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/resources/providers/{Arn}",
-	Code: 200})
-
-var UpdateResourceTarget = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "UpdateResourceTarget",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	Code: 200}}, DirectMask: 0x2}
+var t29 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "PATCH",
 	URI:  "/resources/targets/{Arn}",
-	Code: 200})
-
-var VerifyNodes = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "VerifyNodes",
-}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	Code: 200}}, DirectMask: 0x2}
+var t30 = smithy.TraitSet{Indexed: []smithy.Trait{nil, &smithytraits.HTTP{Method: "POST",
 	URI:  "/appliances/node/verify-nodes",
-	Code: 200})
-
-var _BackupExternal = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "BackupExternal",
-}, smithy.ShapeTypeService, 0)
-
-var BackupExternal = smithy.NewServiceSchema(_BackupExternal, "2026-01-01")
-
-var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "AccessDeniedException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 403})
-var AccessDeniedException_Message *smithy.Schema
-
-var AgentPlatform = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "AgentPlatform",
-}, smithy.ShapeTypeEnum, 5)
-var AgentPlatform_WINDOWS *smithy.Schema
-
-var AgentPlatform_LINUX_RPM *smithy.Schema
-
-var AgentPlatform_LINUX_SUSE_RPM *smithy.Schema
-
-var AgentPlatform_LINUX_DEB *smithy.Schema
-
-var AgentPlatform_LINUX_SCRIPT *smithy.Schema
-
-var _ApplianceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ApplianceArn",
-}, smithy.ShapeTypeString, 0)
-
-var ApplianceEnvironmentType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ApplianceEnvironmentType",
-}, smithy.ShapeTypeEnum, 2)
-var ApplianceEnvironmentType_EC2 *smithy.Schema
-
-var ApplianceEnvironmentType_VMWARE *smithy.Schema
-
-var ApplianceHealthStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ApplianceHealthStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ApplianceHealthStatus_UNKNOWN *smithy.Schema
-
-var ApplianceHealthStatus_HEALTHY *smithy.Schema
-
-var ApplianceHealthStatus_WARNING *smithy.Schema
-
-var ApplianceHealthStatus_CRITICAL *smithy.Schema
-
-var ApplianceListMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ApplianceListMember",
-}, smithy.ShapeTypeStructure, 10)
-var ApplianceListMember_ApplianceArn *smithy.Schema
-
-var ApplianceListMember_ApplianceName *smithy.Schema
-
-var ApplianceListMember_EnvironmentType *smithy.Schema
-
-var ApplianceListMember_ApplianceManagementStatus *smithy.Schema
-
-var ApplianceListMember_ApplianceOperationMode *smithy.Schema
-
-var ApplianceListMember_HealthStatus *smithy.Schema
-
-var ApplianceListMember_Notifications *smithy.Schema
-
-var ApplianceListMember_CreatedAt *smithy.Schema
-
-var ApplianceListMember_DeletedAt *smithy.Schema
-
-var ApplianceListMember_PatchedAt *smithy.Schema
-
-var _ApplianceListMemberList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ApplianceListMemberList",
-}, smithy.ShapeTypeList, 1)
-var _ApplianceListMemberList_member *smithy.Schema
-
-var ApplianceManagementStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ApplianceManagementStatus",
-}, smithy.ShapeTypeEnum, 8)
-var ApplianceManagementStatus_PENDING *smithy.Schema
-
-var ApplianceManagementStatus_AVAILABLE *smithy.Schema
-
-var ApplianceManagementStatus_DELETING *smithy.Schema
-
-var ApplianceManagementStatus_DELETED *smithy.Schema
-
-var ApplianceManagementStatus_UPDATING *smithy.Schema
-
-var ApplianceManagementStatus_DELETE_FAILED *smithy.Schema
-
-var ApplianceManagementStatus_DISCONNECTED *smithy.Schema
-
-var ApplianceManagementStatus_SUSPENDED *smithy.Schema
-
-var ApplianceNetworkConfigurationForCreate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ApplianceNetworkConfigurationForCreate",
-}, smithy.ShapeTypeStructure, 6)
-var ApplianceNetworkConfigurationForCreate_SubnetGateway *smithy.Schema
-
-var ApplianceNetworkConfigurationForCreate_SubnetMask *smithy.Schema
-
-var ApplianceNetworkConfigurationForCreate_DnsServers *smithy.Schema
-
-var ApplianceNetworkConfigurationForCreate_NtpServers *smithy.Schema
-
-var ApplianceNetworkConfigurationForCreate_DomainName *smithy.Schema
-
-var ApplianceNetworkConfigurationForCreate_SearchDomains *smithy.Schema
-
-var ApplianceNetworkConfigurationForGetAppliance = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ApplianceNetworkConfigurationForGetAppliance",
-}, smithy.ShapeTypeStructure, 6)
-var ApplianceNetworkConfigurationForGetAppliance_DomainName *smithy.Schema
-
-var ApplianceNetworkConfigurationForGetAppliance_SearchDomains *smithy.Schema
-
-var ApplianceNetworkConfigurationForGetAppliance_DnsServers *smithy.Schema
-
-var ApplianceNetworkConfigurationForGetAppliance_NtpServers *smithy.Schema
-
-var ApplianceNetworkConfigurationForGetAppliance_SubnetGateway *smithy.Schema
-
-var ApplianceNetworkConfigurationForGetAppliance_SubnetMask *smithy.Schema
-
-var ApplianceNetworkConfigurationForUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ApplianceNetworkConfigurationForUpdate",
-}, smithy.ShapeTypeStructure, 4)
-var ApplianceNetworkConfigurationForUpdate_DomainName *smithy.Schema
-
-var ApplianceNetworkConfigurationForUpdate_SearchDomains *smithy.Schema
-
-var ApplianceNetworkConfigurationForUpdate_DnsServers *smithy.Schema
-
-var ApplianceNetworkConfigurationForUpdate_NtpServers *smithy.Schema
-
-var ApplianceNodeListMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ApplianceNodeListMember",
-}, smithy.ShapeTypeStructure, 10)
-var ApplianceNodeListMember_ApplianceArn *smithy.Schema
-
-var ApplianceNodeListMember_NodeArn *smithy.Schema
-
-var ApplianceNodeListMember_IpAddress *smithy.Schema
-
-var ApplianceNodeListMember_EnvironmentType *smithy.Schema
-
-var ApplianceNodeListMember_NodeManagementStatus *smithy.Schema
-
-var ApplianceNodeListMember_HealthStatus *smithy.Schema
-
-var ApplianceNodeListMember_Notifications *smithy.Schema
-
-var ApplianceNodeListMember_CreatedAt *smithy.Schema
-
-var ApplianceNodeListMember_DeletedAt *smithy.Schema
-
-var ApplianceNodeListMember_SoftwareVersion *smithy.Schema
-
-var _ApplianceNodeListMemberList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ApplianceNodeListMemberList",
-}, smithy.ShapeTypeList, 1)
-var _ApplianceNodeListMemberList_member *smithy.Schema
-
-var ApplianceOperationMode = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ApplianceOperationMode",
-}, smithy.ShapeTypeEnum, 3)
-var ApplianceOperationMode_PENDING *smithy.Schema
-
-var ApplianceOperationMode_RUNNING *smithy.Schema
-
-var ApplianceOperationMode_PAUSED *smithy.Schema
-
-var ApplianceOperationModeForUpdate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ApplianceOperationModeForUpdate",
-}, smithy.ShapeTypeEnum, 2)
-var ApplianceOperationModeForUpdate_RUNNING *smithy.Schema
-
-var ApplianceOperationModeForUpdate_PAUSED *smithy.Schema
-
-var _AwsTagMap = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "AwsTagMap",
-}, smithy.ShapeTypeMap, 2)
-var _AwsTagMap_key *smithy.Schema
-
-var _AwsTagMap_value *smithy.Schema
-
-var _ClientToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ClientToken",
-}, smithy.ShapeTypeString, 0)
-
-var ConflictException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ConflictException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 409})
-var ConflictException_Message *smithy.Schema
-
-var DiskStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "DiskStatus",
-}, smithy.ShapeTypeEnum, 2)
-var DiskStatus_AVAILABLE *smithy.Schema
-
-var DiskStatus_ASSOCIATED *smithy.Schema
-
-var _DiskSummaryList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "DiskSummaryList",
-}, smithy.ShapeTypeList, 1)
-var _DiskSummaryList_member *smithy.Schema
-
-var DiskType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "DiskType",
-}, smithy.ShapeTypeEnum, 2)
-var DiskType_DATA *smithy.Schema
-
-var DiskType_METADATA *smithy.Schema
-
-var _Endpoint = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "Endpoint",
-}, smithy.ShapeTypeString, 0)
-
-var _HostName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "HostName",
-}, smithy.ShapeTypeString, 0)
-
-var _HourOfDayUtc = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "HourOfDayUtc",
-}, smithy.ShapeTypeInteger, 0)
-
-var InternalServerException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "InternalServerException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "server"},
-	&smithytraits.HTTPError{Code: 500})
-var InternalServerException_Message *smithy.Schema
-
-var ListDisksDiskSummary = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListDisksDiskSummary",
-}, smithy.ShapeTypeStructure, 6)
-var ListDisksDiskSummary_DiskIdentifier *smithy.Schema
-
-var ListDisksDiskSummary_DevicePath *smithy.Schema
-
-var ListDisksDiskSummary_SizeInBytes *smithy.Schema
-
-var ListDisksDiskSummary_Status *smithy.Schema
-
-var ListDisksDiskSummary_AssociatedAt *smithy.Schema
-
-var ListDisksDiskSummary_DiskType *smithy.Schema
-
-var _MoId = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "MoId",
-}, smithy.ShapeTypeString, 0)
-
-var MssqlDatabaseRecoveryModel = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "MssqlDatabaseRecoveryModel",
-}, smithy.ShapeTypeEnum, 3)
-var MssqlDatabaseRecoveryModel_SIMPLE *smithy.Schema
-
-var MssqlDatabaseRecoveryModel_FULL *smithy.Schema
-
-var MssqlDatabaseRecoveryModel_BULK_LOGGED *smithy.Schema
-
-var NasProtocol = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "NasProtocol",
-}, smithy.ShapeTypeEnum, 3)
-var NasProtocol_NFS_3 *smithy.Schema
-
-var NasProtocol_NFS_4_1 *smithy.Schema
-
-var NasProtocol_SMB *smithy.Schema
-
-var _NextToken = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "NextToken",
-}, smithy.ShapeTypeString, 0)
-
-var _NodeArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "NodeArn",
-}, smithy.ShapeTypeString, 0)
-
-var _NodeArnList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "NodeArnList",
-}, smithy.ShapeTypeList, 1)
-var _NodeArnList_member *smithy.Schema
-
-var NodeHealthStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "NodeHealthStatus",
-}, smithy.ShapeTypeEnum, 4)
-var NodeHealthStatus_UNKNOWN *smithy.Schema
-
-var NodeHealthStatus_HEALTHY *smithy.Schema
-
-var NodeHealthStatus_WARNING *smithy.Schema
-
-var NodeHealthStatus_CRITICAL *smithy.Schema
-
-var NodeManagementStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "NodeManagementStatus",
-}, smithy.ShapeTypeEnum, 7)
-var NodeManagementStatus_PENDING_VERIFICATION *smithy.Schema
-
-var NodeManagementStatus_PENDING_NODE_ADDITION *smithy.Schema
-
-var NodeManagementStatus_AVAILABLE *smithy.Schema
-
-var NodeManagementStatus_FAILED *smithy.Schema
-
-var NodeManagementStatus_UPDATING *smithy.Schema
-
-var NodeManagementStatus_DELETING *smithy.Schema
-
-var NodeManagementStatus_DELETED *smithy.Schema
-
-var Notification = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "Notification",
-}, smithy.ShapeTypeStructure, 1)
-var Notification_Message *smithy.Schema
-
-var _NotificationList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "NotificationList",
-}, smithy.ShapeTypeList, 1)
-var _NotificationList_member *smithy.Schema
-
-var _ResourceName = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceName",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceNotFoundException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 404})
-var ResourceNotFoundException_Message *smithy.Schema
-
-var ResourceProviderAgentComplianceStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderAgentComplianceStatus",
-}, smithy.ShapeTypeEnum, 3)
-var ResourceProviderAgentComplianceStatus_NON_COMPLIANT *smithy.Schema
-
-var ResourceProviderAgentComplianceStatus_UP_TO_DATE *smithy.Schema
-
-var ResourceProviderAgentComplianceStatus_UPGRADE_AVAILABLE *smithy.Schema
-
-var ResourceProviderAgentUpgradeStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderAgentUpgradeStatus",
-}, smithy.ShapeTypeEnum, 4)
-var ResourceProviderAgentUpgradeStatus_PENDING *smithy.Schema
-
-var ResourceProviderAgentUpgradeStatus_RUNNING *smithy.Schema
-
-var ResourceProviderAgentUpgradeStatus_COMPLETED *smithy.Schema
-
-var ResourceProviderAgentUpgradeStatus_FAILED *smithy.Schema
-
-var _ResourceProviderArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderArn",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceProviderConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderConfiguration",
-}, smithy.ShapeTypeUnion, 7)
-var ResourceProviderConfiguration_MssqlServer *smithy.Schema
-
-var ResourceProviderConfiguration_NasShare *smithy.Schema
-
-var ResourceProviderConfiguration_OracledbServer *smithy.Schema
-
-var ResourceProviderConfiguration_OracledbCluster *smithy.Schema
-
-var ResourceProviderConfiguration_ServerHost *smithy.Schema
-
-var ResourceProviderConfiguration_VmwareEsxi *smithy.Schema
-
-var ResourceProviderConfiguration_VmwareVcenter *smithy.Schema
-
-var ResourceProviderConfigurationForMssqlServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderConfigurationForMssqlServer",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceProviderConfigurationForMssqlServer_Endpoint *smithy.Schema
-
-var ResourceProviderConfigurationForNasShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderConfigurationForNasShare",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceProviderConfigurationForNasShare_SharePath *smithy.Schema
-
-var ResourceProviderConfigurationForNasShare_Protocol *smithy.Schema
-
-var ResourceProviderConfigurationForOracledbCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderConfigurationForOracledbCluster",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceProviderConfigurationForOracledbCluster_AlternativeEndpoint *smithy.Schema
-
-var ResourceProviderConfigurationForOracledbCluster_Endpoint *smithy.Schema
-
-var ResourceProviderConfigurationForOracledbServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderConfigurationForOracledbServer",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceProviderConfigurationForOracledbServer_Endpoint *smithy.Schema
-
-var ResourceProviderConfigurationForServerHost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderConfigurationForServerHost",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceProviderConfigurationForServerHost_Endpoint *smithy.Schema
-
-var ResourceProviderConfigurationForVmwareEsxi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderConfigurationForVmwareEsxi",
-}, smithy.ShapeTypeStructure, 4)
-var ResourceProviderConfigurationForVmwareEsxi_Endpoint *smithy.Schema
-
-var ResourceProviderConfigurationForVmwareEsxi_MaxConcurrentStreamsPerDatastore *smithy.Schema
-
-var ResourceProviderConfigurationForVmwareEsxi_MinFreeDatastoreSpaceForBackupPercentage *smithy.Schema
-
-var ResourceProviderConfigurationForVmwareEsxi_MinFreeDatastoreSpaceForBackupGB *smithy.Schema
-
-var ResourceProviderConfigurationForVmwareVcenter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderConfigurationForVmwareVcenter",
-}, smithy.ShapeTypeStructure, 5)
-var ResourceProviderConfigurationForVmwareVcenter_Endpoint *smithy.Schema
-
-var ResourceProviderConfigurationForVmwareVcenter_MaxConcurrentStreamsPerDatastore *smithy.Schema
-
-var ResourceProviderConfigurationForVmwareVcenter_MinFreeDatastoreSpaceForBackupPercentage *smithy.Schema
-
-var ResourceProviderConfigurationForVmwareVcenter_MinFreeDatastoreSpaceForBackupGB *smithy.Schema
-
-var ResourceProviderConfigurationForVmwareVcenter_MaxConcurrentVmBackups *smithy.Schema
-
-var _ResourceProviderList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceProviderList_member *smithy.Schema
-
-var ResourceProviderListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderListItem",
-}, smithy.ShapeTypeStructure, 16)
-var ResourceProviderListItem_AgentComplianceStatus *smithy.Schema
-
-var ResourceProviderListItem_AgentUpgradeStatus *smithy.Schema
-
-var ResourceProviderListItem_AgentUpgradeStatusMessage *smithy.Schema
-
-var ResourceProviderListItem_AgentVersionCurrent *smithy.Schema
-
-var ResourceProviderListItem_AgentVersionLatest *smithy.Schema
-
-var ResourceProviderListItem_ApplianceArn *smithy.Schema
-
-var ResourceProviderListItem_Arn *smithy.Schema
-
-var ResourceProviderListItem_CreatedAt *smithy.Schema
-
-var ResourceProviderListItem_LastSyncStartedAt *smithy.Schema
-
-var ResourceProviderListItem_LastSyncCompletedAt *smithy.Schema
-
-var ResourceProviderListItem_Name *smithy.Schema
-
-var ResourceProviderListItem_ProviderType *smithy.Schema
-
-var ResourceProviderListItem_SecretConfigurationArn *smithy.Schema
-
-var ResourceProviderListItem_Status *smithy.Schema
-
-var ResourceProviderListItem_StatusMessage *smithy.Schema
-
-var ResourceProviderListItem_UpdatedAt *smithy.Schema
-
-var ResourceProviderMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderMetadata",
-}, smithy.ShapeTypeUnion, 7)
-var ResourceProviderMetadata_MssqlServer *smithy.Schema
-
-var ResourceProviderMetadata_NasShare *smithy.Schema
-
-var ResourceProviderMetadata_OracledbServer *smithy.Schema
-
-var ResourceProviderMetadata_OracledbCluster *smithy.Schema
-
-var ResourceProviderMetadata_ServerHost *smithy.Schema
-
-var ResourceProviderMetadata_VmwareEsxi *smithy.Schema
-
-var ResourceProviderMetadata_VmwareVcenter *smithy.Schema
-
-var ResourceProviderMetadataForMssqlServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderMetadataForMssqlServer",
-}, smithy.ShapeTypeStructure, 4)
-var ResourceProviderMetadataForMssqlServer_DatabaseCount *smithy.Schema
-
-var ResourceProviderMetadataForMssqlServer_InstanceCount *smithy.Schema
-
-var ResourceProviderMetadataForMssqlServer_OsName *smithy.Schema
-
-var ResourceProviderMetadataForMssqlServer_OsType *smithy.Schema
-
-var ResourceProviderMetadataForNasShare = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderMetadataForNasShare",
-}, smithy.ShapeTypeStructure, 0)
-
-var ResourceProviderMetadataForOracledbCluster = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderMetadataForOracledbCluster",
-}, smithy.ShapeTypeStructure, 2)
-var ResourceProviderMetadataForOracledbCluster_ClusterNodeCount *smithy.Schema
-
-var ResourceProviderMetadataForOracledbCluster_DatabaseCount *smithy.Schema
-
-var ResourceProviderMetadataForOracledbServer = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderMetadataForOracledbServer",
-}, smithy.ShapeTypeStructure, 3)
-var ResourceProviderMetadataForOracledbServer_DatabaseCount *smithy.Schema
-
-var ResourceProviderMetadataForOracledbServer_OsName *smithy.Schema
-
-var ResourceProviderMetadataForOracledbServer_SoftwareVersion *smithy.Schema
-
-var ResourceProviderMetadataForServerHost = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderMetadataForServerHost",
-}, smithy.ShapeTypeStructure, 3)
-var ResourceProviderMetadataForServerHost_LogicalSizeInBytes *smithy.Schema
-
-var ResourceProviderMetadataForServerHost_OsName *smithy.Schema
-
-var ResourceProviderMetadataForServerHost_OsType *smithy.Schema
-
-var ResourceProviderMetadataForVmwareEsxi = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderMetadataForVmwareEsxi",
-}, smithy.ShapeTypeStructure, 0)
-
-var ResourceProviderMetadataForVmwareVcenter = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderMetadataForVmwareVcenter",
-}, smithy.ShapeTypeStructure, 0)
-
-var ResourceProviderStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderStatus",
-}, smithy.ShapeTypeEnum, 7)
-var ResourceProviderStatus_DELETING *smithy.Schema
-
-var ResourceProviderStatus_DELETION_FAILED *smithy.Schema
-
-var ResourceProviderStatus_MIGRATING *smithy.Schema
-
-var ResourceProviderStatus_MIGRATION_FAILED *smithy.Schema
-
-var ResourceProviderStatus_SYNCING *smithy.Schema
-
-var ResourceProviderStatus_SYNC_COMPLETED *smithy.Schema
-
-var ResourceProviderStatus_SYNC_FAILED *smithy.Schema
-
-var ResourceProviderType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceProviderType",
-}, smithy.ShapeTypeEnum, 7)
-var ResourceProviderType_MSSQL_SERVER *smithy.Schema
-
-var ResourceProviderType_NAS_SHARE *smithy.Schema
-
-var ResourceProviderType_ORACLEDB_SERVER *smithy.Schema
-
-var ResourceProviderType_ORACLEDB_CLUSTER *smithy.Schema
-
-var ResourceProviderType_SERVER_HOST *smithy.Schema
-
-var ResourceProviderType_VMWARE_ESXI *smithy.Schema
-
-var ResourceProviderType_VMWARE_VCENTER *smithy.Schema
-
-var _ResourceTargetArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetArn",
-}, smithy.ShapeTypeString, 0)
-
-var ResourceTargetConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetConfiguration",
-}, smithy.ShapeTypeUnion, 5)
-var ResourceTargetConfiguration_MssqlDatabase *smithy.Schema
-
-var ResourceTargetConfiguration_NasFilesystem *smithy.Schema
-
-var ResourceTargetConfiguration_OracledbDatabase *smithy.Schema
-
-var ResourceTargetConfiguration_ServerFilesystem *smithy.Schema
-
-var ResourceTargetConfiguration_VmwareVm *smithy.Schema
-
-var ResourceTargetConfigurationForMssqlDatabase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetConfigurationForMssqlDatabase",
-}, smithy.ShapeTypeStructure, 5)
-var ResourceTargetConfigurationForMssqlDatabase_FullBackupAfterDays *smithy.Schema
-
-var ResourceTargetConfigurationForMssqlDatabase_FullBackupAfterScheduleExpression *smithy.Schema
-
-var ResourceTargetConfigurationForMssqlDatabase_BackupStreamCount *smithy.Schema
-
-var ResourceTargetConfigurationForMssqlDatabase_IsCopyOnlyFull *smithy.Schema
-
-var ResourceTargetConfigurationForMssqlDatabase_LogBackupFrequencyInMinutes *smithy.Schema
-
-var ResourceTargetConfigurationForNasFilesystem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetConfigurationForNasFilesystem",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceTargetConfigurationForNasFilesystem_AllowUnencryptedDataTransfer *smithy.Schema
-
-var ResourceTargetConfigurationForOracledbDatabase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetConfigurationForOracledbDatabase",
-}, smithy.ShapeTypeStructure, 6)
-var ResourceTargetConfigurationForOracledbDatabase_FullBackupAfterDays *smithy.Schema
-
-var ResourceTargetConfigurationForOracledbDatabase_FullBackupAfterScheduleExpression *smithy.Schema
-
-var ResourceTargetConfigurationForOracledbDatabase_BackupChannelCount *smithy.Schema
-
-var ResourceTargetConfigurationForOracledbDatabase_BackupNodeHostName *smithy.Schema
-
-var ResourceTargetConfigurationForOracledbDatabase_LogBackupFrequencyInMinutes *smithy.Schema
-
-var ResourceTargetConfigurationForOracledbDatabase_LogRetentionOnHostInHours *smithy.Schema
-
-var ResourceTargetConfigurationForServerFilesystem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetConfigurationForServerFilesystem",
-}, smithy.ShapeTypeStructure, 3)
-var ResourceTargetConfigurationForServerFilesystem_BackupConsistency *smithy.Schema
-
-var ResourceTargetConfigurationForServerFilesystem_PostBackupScript *smithy.Schema
-
-var ResourceTargetConfigurationForServerFilesystem_PreBackupScript *smithy.Schema
-
-var ResourceTargetConfigurationForVmwareVm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetConfigurationForVmwareVm",
-}, smithy.ShapeTypeStructure, 1)
-var ResourceTargetConfigurationForVmwareVm_BackupConsistency *smithy.Schema
-
-var ResourceTargetConfigurations = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetConfigurations",
-}, smithy.ShapeTypeStructure, 5)
-var ResourceTargetConfigurations_MssqlDatabase *smithy.Schema
-
-var ResourceTargetConfigurations_NasFilesystem *smithy.Schema
-
-var ResourceTargetConfigurations_OracledbDatabase *smithy.Schema
-
-var ResourceTargetConfigurations_ServerFilesystem *smithy.Schema
-
-var ResourceTargetConfigurations_VmwareVm *smithy.Schema
-
-var ResourceTargetConfigurationSource = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetConfigurationSource",
-}, smithy.ShapeTypeEnum, 2)
-var ResourceTargetConfigurationSource_PROVIDER *smithy.Schema
-
-var ResourceTargetConfigurationSource_TARGET *smithy.Schema
-
-var _ResourceTargetList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceTargetList_member *smithy.Schema
-
-var ResourceTargetListItem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetListItem",
-}, smithy.ShapeTypeStructure, 12)
-var ResourceTargetListItem_Arn *smithy.Schema
-
-var ResourceTargetListItem_CreatedAt *smithy.Schema
-
-var ResourceTargetListItem_ExternalIdentifier *smithy.Schema
-
-var ResourceTargetListItem_ExternalName *smithy.Schema
-
-var ResourceTargetListItem_LastSyncedAt *smithy.Schema
-
-var ResourceTargetListItem_Name *smithy.Schema
-
-var ResourceTargetListItem_ProviderArn *smithy.Schema
-
-var ResourceTargetListItem_ProviderType *smithy.Schema
-
-var ResourceTargetListItem_Status *smithy.Schema
-
-var ResourceTargetListItem_StatusMessage *smithy.Schema
-
-var ResourceTargetListItem_TargetType *smithy.Schema
-
-var ResourceTargetListItem_UpdatedAt *smithy.Schema
-
-var ResourceTargetMetadata = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetMetadata",
-}, smithy.ShapeTypeUnion, 5)
-var ResourceTargetMetadata_MssqlDatabase *smithy.Schema
-
-var ResourceTargetMetadata_NasFilesystem *smithy.Schema
-
-var ResourceTargetMetadata_OracledbDatabase *smithy.Schema
-
-var ResourceTargetMetadata_ServerFilesystem *smithy.Schema
-
-var ResourceTargetMetadata_VmwareVm *smithy.Schema
-
-var ResourceTargetMetadataForMssqlDatabase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetMetadataForMssqlDatabase",
-}, smithy.ShapeTypeStructure, 10)
-var ResourceTargetMetadataForMssqlDatabase_CompatibilityLevel *smithy.Schema
-
-var ResourceTargetMetadataForMssqlDatabase_DatabaseName *smithy.Schema
-
-var ResourceTargetMetadataForMssqlDatabase_DatabaseIdentifier *smithy.Schema
-
-var ResourceTargetMetadataForMssqlDatabase_FilestreamStatus *smithy.Schema
-
-var ResourceTargetMetadataForMssqlDatabase_InstanceName *smithy.Schema
-
-var ResourceTargetMetadataForMssqlDatabase_IsSystemDb *smithy.Schema
-
-var ResourceTargetMetadataForMssqlDatabase_LogicalSizeInBytes *smithy.Schema
-
-var ResourceTargetMetadataForMssqlDatabase_RecoveryModel *smithy.Schema
-
-var ResourceTargetMetadataForMssqlDatabase_SoftwareVersion *smithy.Schema
-
-var ResourceTargetMetadataForMssqlDatabase_TransparentDataEncryptionEnabled *smithy.Schema
-
-var ResourceTargetMetadataForNasFilesystem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetMetadataForNasFilesystem",
-}, smithy.ShapeTypeStructure, 0)
-
-var ResourceTargetMetadataForOracledbDatabase = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetMetadataForOracledbDatabase",
-}, smithy.ShapeTypeStructure, 5)
-var ResourceTargetMetadataForOracledbDatabase_DatabaseName *smithy.Schema
-
-var ResourceTargetMetadataForOracledbDatabase_DatabaseIdentifier *smithy.Schema
-
-var ResourceTargetMetadataForOracledbDatabase_LogicalSizeInBytes *smithy.Schema
-
-var ResourceTargetMetadataForOracledbDatabase_SoftwareVersion *smithy.Schema
-
-var ResourceTargetMetadataForOracledbDatabase_TransparentDataEncryptionEnabled *smithy.Schema
-
-var ResourceTargetMetadataForServerFilesystem = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetMetadataForServerFilesystem",
-}, smithy.ShapeTypeStructure, 0)
-
-var ResourceTargetMetadataForVmwareVm = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetMetadataForVmwareVm",
-}, smithy.ShapeTypeStructure, 9)
-var ResourceTargetMetadataForVmwareVm_GuestOsType *smithy.Schema
-
-var ResourceTargetMetadataForVmwareVm_IpAddress *smithy.Schema
-
-var ResourceTargetMetadataForVmwareVm_LogicalSizeInBytes *smithy.Schema
-
-var ResourceTargetMetadataForVmwareVm_ResourcePoolPath *smithy.Schema
-
-var ResourceTargetMetadataForVmwareVm_VirtualHardwareVersion *smithy.Schema
-
-var ResourceTargetMetadataForVmwareVm_VmFolderPath *smithy.Schema
-
-var ResourceTargetMetadataForVmwareVm_VmName *smithy.Schema
-
-var ResourceTargetMetadataForVmwareVm_VmMoId *smithy.Schema
-
-var ResourceTargetMetadataForVmwareVm_VmwareToolsStatus *smithy.Schema
-
-var ResourceTargetStatus = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetStatus",
-}, smithy.ShapeTypeEnum, 5)
-var ResourceTargetStatus_AVAILABLE *smithy.Schema
-
-var ResourceTargetStatus_UNAVAILABLE *smithy.Schema
-
-var ResourceTargetStatus_NOT_FOUND *smithy.Schema
-
-var ResourceTargetStatus_DELETING *smithy.Schema
-
-var ResourceTargetStatus_MIGRATING *smithy.Schema
-
-var _ResourceTargetTagKeyToSync = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetTagKeyToSync",
-}, smithy.ShapeTypeString, 0)
-
-var _ResourceTargetTagKeyToSyncList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetTagKeyToSyncList",
-}, smithy.ShapeTypeList, 1)
-var _ResourceTargetTagKeyToSyncList_member *smithy.Schema
-
-var _ResourceTargetTagsOnCreate = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetTagsOnCreate",
-}, smithy.ShapeTypeMap, 2)
-var _ResourceTargetTagsOnCreate_key *smithy.Schema
-
-var _ResourceTargetTagsOnCreate_value *smithy.Schema
-
-var ResourceTargetType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ResourceTargetType",
-}, smithy.ShapeTypeEnum, 5)
-var ResourceTargetType_MSSQL_DATABASE *smithy.Schema
-
-var ResourceTargetType_NAS_FILESYSTEM *smithy.Schema
-
-var ResourceTargetType_ORACLEDB_DATABASE *smithy.Schema
-
-var ResourceTargetType_SERVER_FILESYSTEM *smithy.Schema
-
-var ResourceTargetType_VMWARE_VM *smithy.Schema
-
-var _RoleArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "RoleArn",
-}, smithy.ShapeTypeString, 0)
-
-var _SecretConfigurationArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "SecretConfigurationArn",
-}, smithy.ShapeTypeString, 0)
-
-var _SensitiveString = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "SensitiveString",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ServerFilesystemBackupConsistency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ServerFilesystemBackupConsistency",
-}, smithy.ShapeTypeEnum, 3)
-var ServerFilesystemBackupConsistency_NON_CONSISTENT *smithy.Schema
-
-var ServerFilesystemBackupConsistency_CRASH_CONSISTENT *smithy.Schema
-
-var ServerFilesystemBackupConsistency_CRASH_CONSISTENT_FALLBACK_TO_NON_CONSISTENT *smithy.Schema
-
-var _ServerFilesystemBackupScriptPath = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ServerFilesystemBackupScriptPath",
-}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
-
-var ServerFilesystemPostBackupScript = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ServerFilesystemPostBackupScript",
-}, smithy.ShapeTypeStructure, 3, &smithytraits.Sensitive{})
-var ServerFilesystemPostBackupScript_ScriptParams *smithy.Schema
-
-var ServerFilesystemPostBackupScript_ScriptPath *smithy.Schema
-
-var ServerFilesystemPostBackupScript_TimeoutInMinutes *smithy.Schema
-
-var ServerFilesystemPreBackupScript = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ServerFilesystemPreBackupScript",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Sensitive{})
-var ServerFilesystemPreBackupScript_ContinueBackupOnScriptFailure *smithy.Schema
-
-var ServerFilesystemPreBackupScript_ScriptParams *smithy.Schema
-
-var ServerFilesystemPreBackupScript_ScriptPath *smithy.Schema
-
-var ServerFilesystemPreBackupScript_TimeoutInMinutes *smithy.Schema
-
-var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ServiceQuotaExceededException",
-}, smithy.ShapeTypeStructure, 4, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 402})
-var ServiceQuotaExceededException_Message *smithy.Schema
-
-var ServiceQuotaExceededException_ResourceType *smithy.Schema
-
-var ServiceQuotaExceededException_ResourceId *smithy.Schema
-
-var ServiceQuotaExceededException_ServiceCode *smithy.Schema
-
-var ServiceQuotaResourceType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ServiceQuotaResourceType",
-}, smithy.ShapeTypeEnum, 1)
-var ServiceQuotaResourceType_ACCOUNT *smithy.Schema
-
-var SizingBackupConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "SizingBackupConfiguration",
-}, smithy.ShapeTypeUnion, 5)
-var SizingBackupConfiguration_VmwareVm *smithy.Schema
-
-var SizingBackupConfiguration_MssqlDatabase *smithy.Schema
-
-var SizingBackupConfiguration_OracleDatabase *smithy.Schema
-
-var SizingBackupConfiguration_Nas *smithy.Schema
-
-var SizingBackupConfiguration_PhysicalServer *smithy.Schema
-
-var SizingBackupRule = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "SizingBackupRule",
-}, smithy.ShapeTypeStructure, 5)
-var SizingBackupRule_Frequency *smithy.Schema
-
-var SizingBackupRule_FrequencyUnit *smithy.Schema
-
-var SizingBackupRule_DeleteAfterDays *smithy.Schema
-
-var SizingBackupRule_EnableContinuousBackup *smithy.Schema
-
-var SizingBackupRule_LogBackupFrequencyInMinutes *smithy.Schema
-
-var _SizingBackupRuleList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "SizingBackupRuleList",
-}, smithy.ShapeTypeList, 1)
-var _SizingBackupRuleList_member *smithy.Schema
-
-var SizingDatabaseBackupConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "SizingDatabaseBackupConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var SizingDatabaseBackupConfiguration_BackupRules *smithy.Schema
-
-var SizingDatabaseBackupConfiguration_FullBackupAfterDays *smithy.Schema
-
-var SizingDatabaseBackupConfiguration_LogChangeRatePercent *smithy.Schema
-
-var SizingIntervalUnit = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "SizingIntervalUnit",
-}, smithy.ShapeTypeEnum, 5)
-var SizingIntervalUnit_HOURS *smithy.Schema
-
-var SizingIntervalUnit_DAYS *smithy.Schema
-
-var SizingIntervalUnit_WEEKS *smithy.Schema
-
-var SizingIntervalUnit_MONTHS *smithy.Schema
-
-var SizingIntervalUnit_YEARS *smithy.Schema
-
-var SizingNasBackupConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "SizingNasBackupConfiguration",
-}, smithy.ShapeTypeStructure, 3)
-var SizingNasBackupConfiguration_DataProfile *smithy.Schema
-
-var SizingNasBackupConfiguration_InitialFileCountInMillions *smithy.Schema
-
-var SizingNasBackupConfiguration_BackupRules *smithy.Schema
-
-var SizingNasDataProfile = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "SizingNasDataProfile",
-}, smithy.ShapeTypeEnum, 3)
-var SizingNasDataProfile_STANDARD *smithy.Schema
-
-var SizingNasDataProfile_STRUCTURED *smithy.Schema
-
-var SizingNasDataProfile_NON_DEDUPABLE *smithy.Schema
-
-var SizingNodeType = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "SizingNodeType",
-}, smithy.ShapeTypeEnum, 2)
-var SizingNodeType_EC2 *smithy.Schema
-
-var SizingNodeType_VMWARE *smithy.Schema
-
-var SizingProjection = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "SizingProjection",
-}, smithy.ShapeTypeStructure, 4)
-var SizingProjection_Year *smithy.Schema
-
-var SizingProjection_RequiredNodeCount *smithy.Schema
-
-var SizingProjection_DataStorageSizeTiBPerNode *smithy.Schema
-
-var SizingProjection_MetadataStorageSizeTiBPerNode *smithy.Schema
-
-var _SizingProjectionList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "SizingProjectionList",
-}, smithy.ShapeTypeList, 1)
-var _SizingProjectionList_member *smithy.Schema
-
-var SizingStandardBackupConfiguration = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "SizingStandardBackupConfiguration",
-}, smithy.ShapeTypeStructure, 1)
-var SizingStandardBackupConfiguration_BackupRules *smithy.Schema
-
-var SizingWorkload = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "SizingWorkload",
-}, smithy.ShapeTypeStructure, 6)
-var SizingWorkload_InitialSizeTiB *smithy.Schema
-
-var SizingWorkload_ChangeRatePercent *smithy.Schema
-
-var SizingWorkload_AnnualGrowthRatePercent *smithy.Schema
-
-var SizingWorkload_CompletionWindowMinutes *smithy.Schema
-
-var SizingWorkload_EnableCopyToCloud *smithy.Schema
-
-var SizingWorkload_BackupConfiguration *smithy.Schema
-
-var _SizingWorkloadList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "SizingWorkloadList",
-}, smithy.ShapeTypeList, 1)
-var _SizingWorkloadList_member *smithy.Schema
-
-var _StringList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "StringList",
-}, smithy.ShapeTypeList, 1)
-var _StringList_member *smithy.Schema
-
-var _StringMax256 = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "StringMax256",
-}, smithy.ShapeTypeString, 0)
-
-var _TaggableResourceArn = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "TaggableResourceArn",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKey = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "TagKey",
-}, smithy.ShapeTypeString, 0)
-
-var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "TagKeyList",
-}, smithy.ShapeTypeList, 1)
-var _TagKeyList_member *smithy.Schema
-
-var _TagValue = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "TagValue",
-}, smithy.ShapeTypeString, 0)
-
-var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ThrottlingException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 429})
-var ThrottlingException_Message *smithy.Schema
-
-var ValidationException = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ValidationException",
-}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
-	&smithytraits.HTTPError{Code: 400})
-var ValidationException_Message *smithy.Schema
-
-var _VerifiedApplianceNodeList = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "VerifiedApplianceNodeList",
-}, smithy.ShapeTypeList, 1)
-var _VerifiedApplianceNodeList_member *smithy.Schema
-
-var VerifiedApplianceNodeListMember = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "VerifiedApplianceNodeListMember",
-}, smithy.ShapeTypeStructure, 2)
-var VerifiedApplianceNodeListMember_NodeArn *smithy.Schema
-
-var VerifiedApplianceNodeListMember_NodeManagementStatus *smithy.Schema
-
-var VmwareVmBackupConsistency = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "VmwareVmBackupConsistency",
-}, smithy.ShapeTypeEnum, 3)
-var VmwareVmBackupConsistency_APP_CONSISTENT_FALLBACK_TO_CRASH_CONSISTENT *smithy.Schema
-
-var VmwareVmBackupConsistency_APP_CONSISTENT *smithy.Schema
-
-var VmwareVmBackupConsistency_CRASH_CONSISTENT *smithy.Schema
-
-var AssociateDiskInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "AssociateDiskInput",
-}, smithy.ShapeTypeStructure, 4)
-var AssociateDiskInput_ApplianceArn *smithy.Schema
-
-var AssociateDiskInput_NodeArn *smithy.Schema
-
-var AssociateDiskInput_DiskIdentifier *smithy.Schema
-
-var AssociateDiskInput_DiskType *smithy.Schema
-
-var AssociateDiskOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "AssociateDiskOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var CreateApplianceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "CreateApplianceInput",
-}, smithy.ShapeTypeStructure, 7)
-var CreateApplianceInput_ApplianceName *smithy.Schema
-
-var CreateApplianceInput_EnvironmentType *smithy.Schema
-
-var CreateApplianceInput_ApplianceIamRoleArn *smithy.Schema
-
-var CreateApplianceInput_NodeFaultTolerance *smithy.Schema
-
-var CreateApplianceInput_NetworkConfiguration *smithy.Schema
-
-var CreateApplianceInput_ClientToken *smithy.Schema
-
-var CreateApplianceInput_Tags *smithy.Schema
-
-var CreateApplianceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "CreateApplianceOutput",
-}, smithy.ShapeTypeStructure, 6)
-var CreateApplianceOutput_ApplianceArn *smithy.Schema
-
-var CreateApplianceOutput_CreatedAt *smithy.Schema
-
-var CreateApplianceOutput_Image *smithy.Schema
-
-var CreateApplianceOutput_AwsOvaImageRootCertificateDownloadUrl *smithy.Schema
-
-var CreateApplianceOutput_ActivationToken *smithy.Schema
-
-var CreateApplianceOutput_ActivationTokenExpiresAt *smithy.Schema
-
-var CreateResourceProviderInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "CreateResourceProviderInput",
-}, smithy.ShapeTypeStructure, 11)
-var CreateResourceProviderInput_ApplianceArn *smithy.Schema
-
-var CreateResourceProviderInput_ClientToken *smithy.Schema
-
-var CreateResourceProviderInput_Name *smithy.Schema
-
-var CreateResourceProviderInput_ProviderConfiguration *smithy.Schema
-
-var CreateResourceProviderInput_ProviderType *smithy.Schema
-
-var CreateResourceProviderInput_SecretConfigurationArn *smithy.Schema
-
-var CreateResourceProviderInput_Tags *smithy.Schema
-
-var CreateResourceProviderInput_TargetConfiguration *smithy.Schema
-
-var CreateResourceProviderInput_TargetTagsOnCreate *smithy.Schema
-
-var CreateResourceProviderInput_TargetTagKeysToSync *smithy.Schema
-
-var CreateResourceProviderInput_AutoDeleteNotFoundTargetsAfterDays *smithy.Schema
-
-var CreateResourceProviderOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "CreateResourceProviderOutput",
-}, smithy.ShapeTypeStructure, 1)
-var CreateResourceProviderOutput_Arn *smithy.Schema
-
-var DeleteApplianceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "DeleteApplianceInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteApplianceInput_ApplianceArn *smithy.Schema
-
-var DeleteApplianceInput_Force *smithy.Schema
-
-var DeleteApplianceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "DeleteApplianceOutput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteApplianceOutput_ApplianceArn *smithy.Schema
-
-var DeleteApplianceOutput_ApplianceManagementStatus *smithy.Schema
-
-var DeleteNodeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "DeleteNodeInput",
-}, smithy.ShapeTypeStructure, 2)
-var DeleteNodeInput_ApplianceArn *smithy.Schema
-
-var DeleteNodeInput_NodeArn *smithy.Schema
-
-var DeleteNodeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "DeleteNodeOutput",
-}, smithy.ShapeTypeStructure, 3)
-var DeleteNodeOutput_ApplianceArn *smithy.Schema
-
-var DeleteNodeOutput_NodeArn *smithy.Schema
-
-var DeleteNodeOutput_NodeManagementStatus *smithy.Schema
-
-var DeleteResourceProviderInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "DeleteResourceProviderInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResourceProviderInput_Arn *smithy.Schema
-
-var DeleteResourceProviderOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "DeleteResourceProviderOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var DeleteResourceTargetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "DeleteResourceTargetInput",
-}, smithy.ShapeTypeStructure, 1)
-var DeleteResourceTargetInput_Arn *smithy.Schema
-
-var DeleteResourceTargetOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "DeleteResourceTargetOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var GetActivationCredentialsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetActivationCredentialsInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetActivationCredentialsInput_ApplianceArn *smithy.Schema
-
-var GetActivationCredentialsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetActivationCredentialsOutput",
-}, smithy.ShapeTypeStructure, 4)
-var GetActivationCredentialsOutput_Image *smithy.Schema
-
-var GetActivationCredentialsOutput_AwsOvaImageRootCertificateDownloadUrl *smithy.Schema
-
-var GetActivationCredentialsOutput_ActivationTokenExpiresAt *smithy.Schema
-
-var GetActivationCredentialsOutput_ActivationToken *smithy.Schema
-
-var GetAgentDownloadInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetAgentDownloadInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetAgentDownloadInput_ApplianceArn *smithy.Schema
-
-var GetAgentDownloadInput_Platform *smithy.Schema
-
-var GetAgentDownloadOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetAgentDownloadOutput",
-}, smithy.ShapeTypeStructure, 4)
-var GetAgentDownloadOutput_AgentDownloadUrl *smithy.Schema
-
-var GetAgentDownloadOutput_AgentVersion *smithy.Schema
-
-var GetAgentDownloadOutput_SigningCertificateDownloadUrl *smithy.Schema
-
-var GetAgentDownloadOutput_AgentCertificateBundleDownloadUrl *smithy.Schema
-
-var GetAgentUpgradeSettingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetAgentUpgradeSettingsInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetAgentUpgradeSettingsInput_ApplianceArn *smithy.Schema
-
-var GetAgentUpgradeSettingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetAgentUpgradeSettingsOutput",
-}, smithy.ShapeTypeStructure, 3)
-var GetAgentUpgradeSettingsOutput_EnableAutoUpgrade *smithy.Schema
-
-var GetAgentUpgradeSettingsOutput_StartHourUtc *smithy.Schema
-
-var GetAgentUpgradeSettingsOutput_EndHourUtc *smithy.Schema
-
-var GetApplianceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetApplianceInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetApplianceInput_ApplianceArn *smithy.Schema
-
-var GetApplianceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetApplianceOutput",
-}, smithy.ShapeTypeStructure, 15)
-var GetApplianceOutput_ApplianceArn *smithy.Schema
-
-var GetApplianceOutput_ApplianceName *smithy.Schema
-
-var GetApplianceOutput_EnvironmentType *smithy.Schema
-
-var GetApplianceOutput_ApplianceIamRoleArn *smithy.Schema
-
-var GetApplianceOutput_NodeFaultTolerance *smithy.Schema
-
-var GetApplianceOutput_NetworkConfiguration *smithy.Schema
-
-var GetApplianceOutput_ApplianceManagementStatus *smithy.Schema
-
-var GetApplianceOutput_ApplianceOperationMode *smithy.Schema
-
-var GetApplianceOutput_HealthStatus *smithy.Schema
-
-var GetApplianceOutput_Notifications *smithy.Schema
-
-var GetApplianceOutput_CreatedAt *smithy.Schema
-
-var GetApplianceOutput_DeletedAt *smithy.Schema
-
-var GetApplianceOutput_PatchedAt *smithy.Schema
-
-var GetApplianceOutput_SoftwareVersion *smithy.Schema
-
-var GetApplianceOutput_Tags *smithy.Schema
-
-var GetApplianceSizingRecommendationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetApplianceSizingRecommendationInput",
-}, smithy.ShapeTypeStructure, 4)
-var GetApplianceSizingRecommendationInput_Workloads *smithy.Schema
-
-var GetApplianceSizingRecommendationInput_ProjectionYears *smithy.Schema
-
-var GetApplianceSizingRecommendationInput_NodeFaultTolerance *smithy.Schema
-
-var GetApplianceSizingRecommendationInput_NodeType *smithy.Schema
-
-var GetApplianceSizingRecommendationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetApplianceSizingRecommendationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var GetApplianceSizingRecommendationOutput_Projections *smithy.Schema
-
-var GetNodeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetNodeInput",
-}, smithy.ShapeTypeStructure, 2)
-var GetNodeInput_ApplianceArn *smithy.Schema
-
-var GetNodeInput_NodeArn *smithy.Schema
-
-var GetNodeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetNodeOutput",
-}, smithy.ShapeTypeStructure, 11)
-var GetNodeOutput_ApplianceArn *smithy.Schema
-
-var GetNodeOutput_NodeArn *smithy.Schema
-
-var GetNodeOutput_IpAddress *smithy.Schema
-
-var GetNodeOutput_EnvironmentType *smithy.Schema
-
-var GetNodeOutput_NodeManagementStatus *smithy.Schema
-
-var GetNodeOutput_HealthStatus *smithy.Schema
-
-var GetNodeOutput_Notifications *smithy.Schema
-
-var GetNodeOutput_CreatedAt *smithy.Schema
-
-var GetNodeOutput_DeletedAt *smithy.Schema
-
-var GetNodeOutput_SoftwareVersion *smithy.Schema
-
-var GetNodeOutput_Tags *smithy.Schema
-
-var GetResourceProviderInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetResourceProviderInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetResourceProviderInput_Arn *smithy.Schema
-
-var GetResourceProviderOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetResourceProviderOutput",
-}, smithy.ShapeTypeStructure, 22)
-var GetResourceProviderOutput_AgentComplianceStatus *smithy.Schema
-
-var GetResourceProviderOutput_AgentUpgradeStatus *smithy.Schema
-
-var GetResourceProviderOutput_AgentUpgradeStatusMessage *smithy.Schema
-
-var GetResourceProviderOutput_AgentVersionCurrent *smithy.Schema
-
-var GetResourceProviderOutput_AgentVersionLatest *smithy.Schema
-
-var GetResourceProviderOutput_ApplianceArn *smithy.Schema
-
-var GetResourceProviderOutput_Arn *smithy.Schema
-
-var GetResourceProviderOutput_CreatedAt *smithy.Schema
-
-var GetResourceProviderOutput_LastSyncStartedAt *smithy.Schema
-
-var GetResourceProviderOutput_LastSyncCompletedAt *smithy.Schema
-
-var GetResourceProviderOutput_Name *smithy.Schema
-
-var GetResourceProviderOutput_ProviderConfiguration *smithy.Schema
-
-var GetResourceProviderOutput_ProviderMetadata *smithy.Schema
-
-var GetResourceProviderOutput_ProviderType *smithy.Schema
-
-var GetResourceProviderOutput_SecretConfigurationArn *smithy.Schema
-
-var GetResourceProviderOutput_Status *smithy.Schema
-
-var GetResourceProviderOutput_StatusMessage *smithy.Schema
-
-var GetResourceProviderOutput_TargetConfiguration *smithy.Schema
-
-var GetResourceProviderOutput_TargetTagsOnCreate *smithy.Schema
-
-var GetResourceProviderOutput_TargetTagKeysToSync *smithy.Schema
-
-var GetResourceProviderOutput_AutoDeleteNotFoundTargetsAfterDays *smithy.Schema
-
-var GetResourceProviderOutput_UpdatedAt *smithy.Schema
-
-var GetResourceTargetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetResourceTargetInput",
-}, smithy.ShapeTypeStructure, 1)
-var GetResourceTargetInput_Arn *smithy.Schema
-
-var GetResourceTargetOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "GetResourceTargetOutput",
-}, smithy.ShapeTypeStructure, 15)
-var GetResourceTargetOutput_Arn *smithy.Schema
-
-var GetResourceTargetOutput_CreatedAt *smithy.Schema
-
-var GetResourceTargetOutput_ExternalIdentifier *smithy.Schema
-
-var GetResourceTargetOutput_ExternalName *smithy.Schema
-
-var GetResourceTargetOutput_LastSyncedAt *smithy.Schema
-
-var GetResourceTargetOutput_Name *smithy.Schema
-
-var GetResourceTargetOutput_ProviderArn *smithy.Schema
-
-var GetResourceTargetOutput_ProviderType *smithy.Schema
-
-var GetResourceTargetOutput_Status *smithy.Schema
-
-var GetResourceTargetOutput_StatusMessage *smithy.Schema
-
-var GetResourceTargetOutput_TargetConfiguration *smithy.Schema
-
-var GetResourceTargetOutput_TargetConfigurationSource *smithy.Schema
-
-var GetResourceTargetOutput_TargetMetadata *smithy.Schema
-
-var GetResourceTargetOutput_TargetType *smithy.Schema
-
-var GetResourceTargetOutput_UpdatedAt *smithy.Schema
-
-var ListAppliancesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListAppliancesInput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAppliancesInput_MaxResults *smithy.Schema
-
-var ListAppliancesInput_NextToken *smithy.Schema
-
-var ListAppliancesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListAppliancesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListAppliancesOutput_Appliances *smithy.Schema
-
-var ListAppliancesOutput_NextToken *smithy.Schema
-
-var ListDisksInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListDisksInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListDisksInput_ApplianceArn *smithy.Schema
-
-var ListDisksInput_NodeArn *smithy.Schema
-
-var ListDisksInput_MaxResults *smithy.Schema
-
-var ListDisksInput_NextToken *smithy.Schema
-
-var ListDisksOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListDisksOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListDisksOutput_Disks *smithy.Schema
-
-var ListDisksOutput_NextToken *smithy.Schema
-
-var ListNodesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListNodesInput",
-}, smithy.ShapeTypeStructure, 3)
-var ListNodesInput_ApplianceArn *smithy.Schema
-
-var ListNodesInput_MaxResults *smithy.Schema
-
-var ListNodesInput_NextToken *smithy.Schema
-
-var ListNodesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListNodesOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListNodesOutput_Nodes *smithy.Schema
-
-var ListNodesOutput_NextToken *smithy.Schema
-
-var ListResourceProvidersInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListResourceProvidersInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListResourceProvidersInput_ApplianceArn *smithy.Schema
-
-var ListResourceProvidersInput_MaxResults *smithy.Schema
-
-var ListResourceProvidersInput_NextToken *smithy.Schema
-
-var ListResourceProvidersInput_ResourceProviderType *smithy.Schema
-
-var ListResourceProvidersOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListResourceProvidersOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListResourceProvidersOutput_NextToken *smithy.Schema
-
-var ListResourceProvidersOutput_Items *smithy.Schema
-
-var ListResourceTargetsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListResourceTargetsInput",
-}, smithy.ShapeTypeStructure, 4)
-var ListResourceTargetsInput_MaxResults *smithy.Schema
-
-var ListResourceTargetsInput_NextToken *smithy.Schema
-
-var ListResourceTargetsInput_ResourceProviderArn *smithy.Schema
-
-var ListResourceTargetsInput_ResourceTargetType *smithy.Schema
-
-var ListResourceTargetsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListResourceTargetsOutput",
-}, smithy.ShapeTypeStructure, 2)
-var ListResourceTargetsOutput_Items *smithy.Schema
-
-var ListResourceTargetsOutput_NextToken *smithy.Schema
-
-var ListTagsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListTagsInput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsInput_ResourceArn *smithy.Schema
-
-var ListTagsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "ListTagsOutput",
-}, smithy.ShapeTypeStructure, 1)
-var ListTagsOutput_Tags *smithy.Schema
-
-var PutAgentUpgradeSettingsInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "PutAgentUpgradeSettingsInput",
-}, smithy.ShapeTypeStructure, 4)
-var PutAgentUpgradeSettingsInput_ApplianceArn *smithy.Schema
-
-var PutAgentUpgradeSettingsInput_EnableAutoUpgrade *smithy.Schema
-
-var PutAgentUpgradeSettingsInput_StartHourUtc *smithy.Schema
-
-var PutAgentUpgradeSettingsInput_EndHourUtc *smithy.Schema
-
-var PutAgentUpgradeSettingsOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "PutAgentUpgradeSettingsOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var StartResourceProviderAgentUpgradeInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "StartResourceProviderAgentUpgradeInput",
-}, smithy.ShapeTypeStructure, 1)
-var StartResourceProviderAgentUpgradeInput_Arn *smithy.Schema
-
-var StartResourceProviderAgentUpgradeOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "StartResourceProviderAgentUpgradeOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartResourceProviderAgentUpgradeOutput_UpgradeStartedAt *smithy.Schema
-
-var StartResourceProviderMigrationInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "StartResourceProviderMigrationInput",
-}, smithy.ShapeTypeStructure, 2)
-var StartResourceProviderMigrationInput_Arn *smithy.Schema
-
-var StartResourceProviderMigrationInput_DestinationApplianceArn *smithy.Schema
-
-var StartResourceProviderMigrationOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "StartResourceProviderMigrationOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartResourceProviderMigrationOutput_MigrationStartedAt *smithy.Schema
-
-var StartResourceProviderSyncInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "StartResourceProviderSyncInput",
-}, smithy.ShapeTypeStructure, 1)
-var StartResourceProviderSyncInput_Arn *smithy.Schema
-
-var StartResourceProviderSyncOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "StartResourceProviderSyncOutput",
-}, smithy.ShapeTypeStructure, 1)
-var StartResourceProviderSyncOutput_SyncStartedAt *smithy.Schema
-
-var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "TagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var TagResourceInput_ResourceArn *smithy.Schema
-
-var TagResourceInput_Tags *smithy.Schema
-
-var TagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "TagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "UntagResourceInput",
-}, smithy.ShapeTypeStructure, 2)
-var UntagResourceInput_ResourceArn *smithy.Schema
-
-var UntagResourceInput_TagKeys *smithy.Schema
-
-var UntagResourceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "UntagResourceOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateApplianceInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "UpdateApplianceInput",
-}, smithy.ShapeTypeStructure, 6)
-var UpdateApplianceInput_ApplianceArn *smithy.Schema
-
-var UpdateApplianceInput_ApplianceName *smithy.Schema
-
-var UpdateApplianceInput_ApplianceIamRoleArn *smithy.Schema
-
-var UpdateApplianceInput_NodeFaultTolerance *smithy.Schema
-
-var UpdateApplianceInput_NetworkConfiguration *smithy.Schema
-
-var UpdateApplianceInput_ApplianceOperationMode *smithy.Schema
-
-var UpdateApplianceOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "UpdateApplianceOutput",
-}, smithy.ShapeTypeStructure, 3)
-var UpdateApplianceOutput_ApplianceArn *smithy.Schema
-
-var UpdateApplianceOutput_ApplianceName *smithy.Schema
-
-var UpdateApplianceOutput_ApplianceOperationMode *smithy.Schema
-
-var UpdateResourceProviderInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "UpdateResourceProviderInput",
-}, smithy.ShapeTypeStructure, 8)
-var UpdateResourceProviderInput_Arn *smithy.Schema
-
-var UpdateResourceProviderInput_Name *smithy.Schema
-
-var UpdateResourceProviderInput_ProviderConfiguration *smithy.Schema
-
-var UpdateResourceProviderInput_SecretConfigurationArn *smithy.Schema
-
-var UpdateResourceProviderInput_TargetConfiguration *smithy.Schema
-
-var UpdateResourceProviderInput_TargetTagsOnCreate *smithy.Schema
-
-var UpdateResourceProviderInput_TargetTagKeysToSync *smithy.Schema
-
-var UpdateResourceProviderInput_AutoDeleteNotFoundTargetsAfterDays *smithy.Schema
-
-var UpdateResourceProviderOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "UpdateResourceProviderOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var UpdateResourceTargetInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "UpdateResourceTargetInput",
-}, smithy.ShapeTypeStructure, 4)
-var UpdateResourceTargetInput_Arn *smithy.Schema
-
-var UpdateResourceTargetInput_Name *smithy.Schema
-
-var UpdateResourceTargetInput_TargetConfiguration *smithy.Schema
-
-var UpdateResourceTargetInput_TargetConfigurationSource *smithy.Schema
-
-var UpdateResourceTargetOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "UpdateResourceTargetOutput",
-}, smithy.ShapeTypeStructure, 0)
-
-var VerifyNodesInput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "VerifyNodesInput",
-}, smithy.ShapeTypeStructure, 2)
-var VerifyNodesInput_ApplianceArn *smithy.Schema
-
-var VerifyNodesInput_NodeArns *smithy.Schema
-
-var VerifyNodesOutput = smithy.NewSchema(smithy.ShapeID{
-	Namespace: "com.amazonaws.backupexternal",
-	Name:      "VerifyNodesOutput",
-}, smithy.ShapeTypeStructure, 1)
-var VerifyNodesOutput_VerifiedNodes *smithy.Schema
-
-// Initialize schema members after all schemas are declared to avoid
-// initialization cycles
-func init() {
-	AccessDeniedException_Message = AccessDeniedException.AddMember("Message", smithyprelude.String)
-
-	AgentPlatform_WINDOWS = AgentPlatform.AddMember("WINDOWS", smithyprelude.Unit)
-
-	AgentPlatform_LINUX_RPM = AgentPlatform.AddMember("LINUX_RPM", smithyprelude.Unit)
-
-	AgentPlatform_LINUX_SUSE_RPM = AgentPlatform.AddMember("LINUX_SUSE_RPM", smithyprelude.Unit)
-
-	AgentPlatform_LINUX_DEB = AgentPlatform.AddMember("LINUX_DEB", smithyprelude.Unit)
-
-	AgentPlatform_LINUX_SCRIPT = AgentPlatform.AddMember("LINUX_SCRIPT", smithyprelude.Unit)
-
-	ApplianceEnvironmentType_EC2 = ApplianceEnvironmentType.AddMember("EC2", smithyprelude.Unit)
-
-	ApplianceEnvironmentType_VMWARE = ApplianceEnvironmentType.AddMember("VMWARE", smithyprelude.Unit)
-
-	ApplianceHealthStatus_UNKNOWN = ApplianceHealthStatus.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	ApplianceHealthStatus_HEALTHY = ApplianceHealthStatus.AddMember("HEALTHY", smithyprelude.Unit)
-
-	ApplianceHealthStatus_WARNING = ApplianceHealthStatus.AddMember("WARNING", smithyprelude.Unit)
-
-	ApplianceHealthStatus_CRITICAL = ApplianceHealthStatus.AddMember("CRITICAL", smithyprelude.Unit)
-
-	ApplianceManagementStatus_PENDING = ApplianceManagementStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ApplianceManagementStatus_AVAILABLE = ApplianceManagementStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	ApplianceManagementStatus_DELETING = ApplianceManagementStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	ApplianceManagementStatus_DELETED = ApplianceManagementStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	ApplianceManagementStatus_UPDATING = ApplianceManagementStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	ApplianceManagementStatus_DELETE_FAILED = ApplianceManagementStatus.AddMember("DELETE_FAILED", smithyprelude.Unit)
-
-	ApplianceManagementStatus_DISCONNECTED = ApplianceManagementStatus.AddMember("DISCONNECTED", smithyprelude.Unit)
-
-	ApplianceManagementStatus_SUSPENDED = ApplianceManagementStatus.AddMember("SUSPENDED", smithyprelude.Unit)
-
-	ApplianceOperationMode_PENDING = ApplianceOperationMode.AddMember("PENDING", smithyprelude.Unit)
-
-	ApplianceOperationMode_RUNNING = ApplianceOperationMode.AddMember("RUNNING", smithyprelude.Unit)
-
-	ApplianceOperationMode_PAUSED = ApplianceOperationMode.AddMember("PAUSED", smithyprelude.Unit)
-
-	Notification_Message = Notification.AddMember("Message", smithyprelude.String)
-
-	_NotificationList_member = _NotificationList.AddMember("member", Notification)
-
-	ApplianceListMember_ApplianceArn = ApplianceListMember.AddMember("ApplianceArn", _ApplianceArn)
-
-	ApplianceListMember_ApplianceName = ApplianceListMember.AddMember("ApplianceName", smithyprelude.String)
-
-	ApplianceListMember_EnvironmentType = ApplianceListMember.AddMember("EnvironmentType", ApplianceEnvironmentType)
-
-	ApplianceListMember_ApplianceManagementStatus = ApplianceListMember.AddMember("ApplianceManagementStatus", ApplianceManagementStatus)
-
-	ApplianceListMember_ApplianceOperationMode = ApplianceListMember.AddMember("ApplianceOperationMode", ApplianceOperationMode)
-
-	ApplianceListMember_HealthStatus = ApplianceListMember.AddMember("HealthStatus", ApplianceHealthStatus)
-
-	ApplianceListMember_Notifications = ApplianceListMember.AddMember("Notifications", _NotificationList)
-
-	ApplianceListMember_CreatedAt = ApplianceListMember.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	ApplianceListMember_DeletedAt = ApplianceListMember.AddMember("DeletedAt", smithyprelude.Timestamp)
-
-	ApplianceListMember_PatchedAt = ApplianceListMember.AddMember("PatchedAt", smithyprelude.Timestamp)
-
-	_ApplianceListMemberList_member = _ApplianceListMemberList.AddMember("member", ApplianceListMember)
-
-	_StringList_member = _StringList.AddMember("member", smithyprelude.String)
-
-	ApplianceNetworkConfigurationForCreate_SubnetGateway = ApplianceNetworkConfigurationForCreate.AddMember("SubnetGateway", smithyprelude.String)
-
-	ApplianceNetworkConfigurationForCreate_SubnetMask = ApplianceNetworkConfigurationForCreate.AddMember("SubnetMask", smithyprelude.String)
-
-	ApplianceNetworkConfigurationForCreate_DnsServers = ApplianceNetworkConfigurationForCreate.AddMember("DnsServers", _StringList)
-
-	ApplianceNetworkConfigurationForCreate_NtpServers = ApplianceNetworkConfigurationForCreate.AddMember("NtpServers", _StringList)
-
-	ApplianceNetworkConfigurationForCreate_DomainName = ApplianceNetworkConfigurationForCreate.AddMember("DomainName", smithyprelude.String)
-
-	ApplianceNetworkConfigurationForCreate_SearchDomains = ApplianceNetworkConfigurationForCreate.AddMember("SearchDomains", _StringList)
-
-	ApplianceNetworkConfigurationForGetAppliance_DomainName = ApplianceNetworkConfigurationForGetAppliance.AddMember("DomainName", smithyprelude.String)
-
-	ApplianceNetworkConfigurationForGetAppliance_SearchDomains = ApplianceNetworkConfigurationForGetAppliance.AddMember("SearchDomains", _StringList)
-
-	ApplianceNetworkConfigurationForGetAppliance_DnsServers = ApplianceNetworkConfigurationForGetAppliance.AddMember("DnsServers", _StringList)
-
-	ApplianceNetworkConfigurationForGetAppliance_NtpServers = ApplianceNetworkConfigurationForGetAppliance.AddMember("NtpServers", _StringList)
-
-	ApplianceNetworkConfigurationForGetAppliance_SubnetGateway = ApplianceNetworkConfigurationForGetAppliance.AddMember("SubnetGateway", smithyprelude.String)
-
-	ApplianceNetworkConfigurationForGetAppliance_SubnetMask = ApplianceNetworkConfigurationForGetAppliance.AddMember("SubnetMask", smithyprelude.String)
-
-	ApplianceNetworkConfigurationForUpdate_DomainName = ApplianceNetworkConfigurationForUpdate.AddMember("DomainName", smithyprelude.String)
-
-	ApplianceNetworkConfigurationForUpdate_SearchDomains = ApplianceNetworkConfigurationForUpdate.AddMember("SearchDomains", _StringList)
-
-	ApplianceNetworkConfigurationForUpdate_DnsServers = ApplianceNetworkConfigurationForUpdate.AddMember("DnsServers", _StringList)
-
-	ApplianceNetworkConfigurationForUpdate_NtpServers = ApplianceNetworkConfigurationForUpdate.AddMember("NtpServers", _StringList)
-
-	NodeManagementStatus_PENDING_VERIFICATION = NodeManagementStatus.AddMember("PENDING_VERIFICATION", smithyprelude.Unit)
-
-	NodeManagementStatus_PENDING_NODE_ADDITION = NodeManagementStatus.AddMember("PENDING_NODE_ADDITION", smithyprelude.Unit)
-
-	NodeManagementStatus_AVAILABLE = NodeManagementStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	NodeManagementStatus_FAILED = NodeManagementStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	NodeManagementStatus_UPDATING = NodeManagementStatus.AddMember("UPDATING", smithyprelude.Unit)
-
-	NodeManagementStatus_DELETING = NodeManagementStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	NodeManagementStatus_DELETED = NodeManagementStatus.AddMember("DELETED", smithyprelude.Unit)
-
-	NodeHealthStatus_UNKNOWN = NodeHealthStatus.AddMember("UNKNOWN", smithyprelude.Unit)
-
-	NodeHealthStatus_HEALTHY = NodeHealthStatus.AddMember("HEALTHY", smithyprelude.Unit)
-
-	NodeHealthStatus_WARNING = NodeHealthStatus.AddMember("WARNING", smithyprelude.Unit)
-
-	NodeHealthStatus_CRITICAL = NodeHealthStatus.AddMember("CRITICAL", smithyprelude.Unit)
-
-	ApplianceNodeListMember_ApplianceArn = ApplianceNodeListMember.AddMember("ApplianceArn", _ApplianceArn)
-
-	ApplianceNodeListMember_NodeArn = ApplianceNodeListMember.AddMember("NodeArn", _NodeArn)
-
-	ApplianceNodeListMember_IpAddress = ApplianceNodeListMember.AddMember("IpAddress", smithyprelude.String)
-
-	ApplianceNodeListMember_EnvironmentType = ApplianceNodeListMember.AddMember("EnvironmentType", ApplianceEnvironmentType)
-
-	ApplianceNodeListMember_NodeManagementStatus = ApplianceNodeListMember.AddMember("NodeManagementStatus", NodeManagementStatus)
-
-	ApplianceNodeListMember_HealthStatus = ApplianceNodeListMember.AddMember("HealthStatus", NodeHealthStatus)
-
-	ApplianceNodeListMember_Notifications = ApplianceNodeListMember.AddMember("Notifications", _NotificationList)
-
-	ApplianceNodeListMember_CreatedAt = ApplianceNodeListMember.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	ApplianceNodeListMember_DeletedAt = ApplianceNodeListMember.AddMember("DeletedAt", smithyprelude.Timestamp)
-
-	ApplianceNodeListMember_SoftwareVersion = ApplianceNodeListMember.AddMember("SoftwareVersion", smithyprelude.String)
-
-	_ApplianceNodeListMemberList_member = _ApplianceNodeListMemberList.AddMember("member", ApplianceNodeListMember)
-
-	ApplianceOperationModeForUpdate_RUNNING = ApplianceOperationModeForUpdate.AddMember("RUNNING", smithyprelude.Unit)
-
-	ApplianceOperationModeForUpdate_PAUSED = ApplianceOperationModeForUpdate.AddMember("PAUSED", smithyprelude.Unit)
-
-	_AwsTagMap_key = _AwsTagMap.AddMember("key", _TagKey)
-
-	_AwsTagMap_value = _AwsTagMap.AddMember("value", _TagValue)
-
-	ConflictException_Message = ConflictException.AddMember("Message", smithyprelude.String)
-
-	DiskStatus_AVAILABLE = DiskStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	DiskStatus_ASSOCIATED = DiskStatus.AddMember("ASSOCIATED", smithyprelude.Unit)
-
-	DiskType_DATA = DiskType.AddMember("DATA", smithyprelude.Unit)
-
-	DiskType_METADATA = DiskType.AddMember("METADATA", smithyprelude.Unit)
-
-	ListDisksDiskSummary_DiskIdentifier = ListDisksDiskSummary.AddMember("DiskIdentifier", smithyprelude.String)
-
-	ListDisksDiskSummary_DevicePath = ListDisksDiskSummary.AddMember("DevicePath", smithyprelude.String)
-
-	ListDisksDiskSummary_SizeInBytes = ListDisksDiskSummary.AddMember("SizeInBytes", smithyprelude.Long)
-
-	ListDisksDiskSummary_Status = ListDisksDiskSummary.AddMember("Status", DiskStatus)
-
-	ListDisksDiskSummary_AssociatedAt = ListDisksDiskSummary.AddMember("AssociatedAt", smithyprelude.Timestamp)
-
-	ListDisksDiskSummary_DiskType = ListDisksDiskSummary.AddMember("DiskType", DiskType)
-
-	_DiskSummaryList_member = _DiskSummaryList.AddMember("member", ListDisksDiskSummary)
-
-	InternalServerException_Message = InternalServerException.AddMember("Message", smithyprelude.String)
-
-	MssqlDatabaseRecoveryModel_SIMPLE = MssqlDatabaseRecoveryModel.AddMember("SIMPLE", smithyprelude.Unit)
-
-	MssqlDatabaseRecoveryModel_FULL = MssqlDatabaseRecoveryModel.AddMember("FULL", smithyprelude.Unit)
-
-	MssqlDatabaseRecoveryModel_BULK_LOGGED = MssqlDatabaseRecoveryModel.AddMember("BULK_LOGGED", smithyprelude.Unit)
-
-	NasProtocol_NFS_3 = NasProtocol.AddMember("NFS_3", smithyprelude.Unit)
-
-	NasProtocol_NFS_4_1 = NasProtocol.AddMember("NFS_4_1", smithyprelude.Unit)
-
-	NasProtocol_SMB = NasProtocol.AddMember("SMB", smithyprelude.Unit)
-
-	_NodeArnList_member = _NodeArnList.AddMember("member", _NodeArn)
-
-	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", smithyprelude.String)
-
-	ResourceProviderAgentComplianceStatus_NON_COMPLIANT = ResourceProviderAgentComplianceStatus.AddMember("NON_COMPLIANT", smithyprelude.Unit)
-
-	ResourceProviderAgentComplianceStatus_UP_TO_DATE = ResourceProviderAgentComplianceStatus.AddMember("UP_TO_DATE", smithyprelude.Unit)
-
-	ResourceProviderAgentComplianceStatus_UPGRADE_AVAILABLE = ResourceProviderAgentComplianceStatus.AddMember("UPGRADE_AVAILABLE", smithyprelude.Unit)
-
-	ResourceProviderAgentUpgradeStatus_PENDING = ResourceProviderAgentUpgradeStatus.AddMember("PENDING", smithyprelude.Unit)
-
-	ResourceProviderAgentUpgradeStatus_RUNNING = ResourceProviderAgentUpgradeStatus.AddMember("RUNNING", smithyprelude.Unit)
-
-	ResourceProviderAgentUpgradeStatus_COMPLETED = ResourceProviderAgentUpgradeStatus.AddMember("COMPLETED", smithyprelude.Unit)
-
-	ResourceProviderAgentUpgradeStatus_FAILED = ResourceProviderAgentUpgradeStatus.AddMember("FAILED", smithyprelude.Unit)
-
-	ResourceProviderConfigurationForMssqlServer_Endpoint = ResourceProviderConfigurationForMssqlServer.AddMember("Endpoint", _Endpoint)
-
-	ResourceProviderConfigurationForNasShare_SharePath = ResourceProviderConfigurationForNasShare.AddMember("SharePath", smithyprelude.String)
-
-	ResourceProviderConfigurationForNasShare_Protocol = ResourceProviderConfigurationForNasShare.AddMember("Protocol", NasProtocol)
-
-	ResourceProviderConfigurationForOracledbServer_Endpoint = ResourceProviderConfigurationForOracledbServer.AddMember("Endpoint", _Endpoint)
-
-	ResourceProviderConfigurationForOracledbCluster_AlternativeEndpoint = ResourceProviderConfigurationForOracledbCluster.AddMember("AlternativeEndpoint", _Endpoint)
-
-	ResourceProviderConfigurationForOracledbCluster_Endpoint = ResourceProviderConfigurationForOracledbCluster.AddMember("Endpoint", _Endpoint)
-
-	ResourceProviderConfigurationForServerHost_Endpoint = ResourceProviderConfigurationForServerHost.AddMember("Endpoint", _Endpoint)
-
-	ResourceProviderConfigurationForVmwareEsxi_Endpoint = ResourceProviderConfigurationForVmwareEsxi.AddMember("Endpoint", _Endpoint)
-
-	ResourceProviderConfigurationForVmwareEsxi_MaxConcurrentStreamsPerDatastore = ResourceProviderConfigurationForVmwareEsxi.AddMember("MaxConcurrentStreamsPerDatastore", smithyprelude.Integer)
-
-	ResourceProviderConfigurationForVmwareEsxi_MinFreeDatastoreSpaceForBackupPercentage = ResourceProviderConfigurationForVmwareEsxi.AddMember("MinFreeDatastoreSpaceForBackupPercentage", smithyprelude.Double)
-
-	ResourceProviderConfigurationForVmwareEsxi_MinFreeDatastoreSpaceForBackupGB = ResourceProviderConfigurationForVmwareEsxi.AddMember("MinFreeDatastoreSpaceForBackupGB", smithyprelude.Double)
-
-	ResourceProviderConfigurationForVmwareVcenter_Endpoint = ResourceProviderConfigurationForVmwareVcenter.AddMember("Endpoint", _Endpoint)
-
-	ResourceProviderConfigurationForVmwareVcenter_MaxConcurrentStreamsPerDatastore = ResourceProviderConfigurationForVmwareVcenter.AddMember("MaxConcurrentStreamsPerDatastore", smithyprelude.Integer)
-
-	ResourceProviderConfigurationForVmwareVcenter_MinFreeDatastoreSpaceForBackupPercentage = ResourceProviderConfigurationForVmwareVcenter.AddMember("MinFreeDatastoreSpaceForBackupPercentage", smithyprelude.Double)
-
-	ResourceProviderConfigurationForVmwareVcenter_MinFreeDatastoreSpaceForBackupGB = ResourceProviderConfigurationForVmwareVcenter.AddMember("MinFreeDatastoreSpaceForBackupGB", smithyprelude.Double)
-
-	ResourceProviderConfigurationForVmwareVcenter_MaxConcurrentVmBackups = ResourceProviderConfigurationForVmwareVcenter.AddMember("MaxConcurrentVmBackups", smithyprelude.Integer)
-
-	ResourceProviderConfiguration_MssqlServer = ResourceProviderConfiguration.AddMember("MssqlServer", ResourceProviderConfigurationForMssqlServer)
-
-	ResourceProviderConfiguration_NasShare = ResourceProviderConfiguration.AddMember("NasShare", ResourceProviderConfigurationForNasShare)
-
-	ResourceProviderConfiguration_OracledbServer = ResourceProviderConfiguration.AddMember("OracledbServer", ResourceProviderConfigurationForOracledbServer)
-
-	ResourceProviderConfiguration_OracledbCluster = ResourceProviderConfiguration.AddMember("OracledbCluster", ResourceProviderConfigurationForOracledbCluster)
-
-	ResourceProviderConfiguration_ServerHost = ResourceProviderConfiguration.AddMember("ServerHost", ResourceProviderConfigurationForServerHost)
-
-	ResourceProviderConfiguration_VmwareEsxi = ResourceProviderConfiguration.AddMember("VmwareEsxi", ResourceProviderConfigurationForVmwareEsxi)
-
-	ResourceProviderConfiguration_VmwareVcenter = ResourceProviderConfiguration.AddMember("VmwareVcenter", ResourceProviderConfigurationForVmwareVcenter)
-
-	ResourceProviderType_MSSQL_SERVER = ResourceProviderType.AddMember("MSSQL_SERVER", smithyprelude.Unit)
-
-	ResourceProviderType_NAS_SHARE = ResourceProviderType.AddMember("NAS_SHARE", smithyprelude.Unit)
-
-	ResourceProviderType_ORACLEDB_SERVER = ResourceProviderType.AddMember("ORACLEDB_SERVER", smithyprelude.Unit)
-
-	ResourceProviderType_ORACLEDB_CLUSTER = ResourceProviderType.AddMember("ORACLEDB_CLUSTER", smithyprelude.Unit)
-
-	ResourceProviderType_SERVER_HOST = ResourceProviderType.AddMember("SERVER_HOST", smithyprelude.Unit)
-
-	ResourceProviderType_VMWARE_ESXI = ResourceProviderType.AddMember("VMWARE_ESXI", smithyprelude.Unit)
-
-	ResourceProviderType_VMWARE_VCENTER = ResourceProviderType.AddMember("VMWARE_VCENTER", smithyprelude.Unit)
-
-	ResourceProviderStatus_DELETING = ResourceProviderStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	ResourceProviderStatus_DELETION_FAILED = ResourceProviderStatus.AddMember("DELETION_FAILED", smithyprelude.Unit)
-
-	ResourceProviderStatus_MIGRATING = ResourceProviderStatus.AddMember("MIGRATING", smithyprelude.Unit)
-
-	ResourceProviderStatus_MIGRATION_FAILED = ResourceProviderStatus.AddMember("MIGRATION_FAILED", smithyprelude.Unit)
-
-	ResourceProviderStatus_SYNCING = ResourceProviderStatus.AddMember("SYNCING", smithyprelude.Unit)
-
-	ResourceProviderStatus_SYNC_COMPLETED = ResourceProviderStatus.AddMember("SYNC_COMPLETED", smithyprelude.Unit)
-
-	ResourceProviderStatus_SYNC_FAILED = ResourceProviderStatus.AddMember("SYNC_FAILED", smithyprelude.Unit)
-
-	ResourceProviderListItem_AgentComplianceStatus = ResourceProviderListItem.AddMember("AgentComplianceStatus", ResourceProviderAgentComplianceStatus)
-
-	ResourceProviderListItem_AgentUpgradeStatus = ResourceProviderListItem.AddMember("AgentUpgradeStatus", ResourceProviderAgentUpgradeStatus)
-
-	ResourceProviderListItem_AgentUpgradeStatusMessage = ResourceProviderListItem.AddMember("AgentUpgradeStatusMessage", smithyprelude.String)
-
-	ResourceProviderListItem_AgentVersionCurrent = ResourceProviderListItem.AddMember("AgentVersionCurrent", smithyprelude.String)
-
-	ResourceProviderListItem_AgentVersionLatest = ResourceProviderListItem.AddMember("AgentVersionLatest", smithyprelude.String)
-
-	ResourceProviderListItem_ApplianceArn = ResourceProviderListItem.AddMember("ApplianceArn", _ApplianceArn)
-
-	ResourceProviderListItem_Arn = ResourceProviderListItem.AddMember("Arn", _ResourceProviderArn)
-
-	ResourceProviderListItem_CreatedAt = ResourceProviderListItem.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	ResourceProviderListItem_LastSyncStartedAt = ResourceProviderListItem.AddMember("LastSyncStartedAt", smithyprelude.Timestamp)
-
-	ResourceProviderListItem_LastSyncCompletedAt = ResourceProviderListItem.AddMember("LastSyncCompletedAt", smithyprelude.Timestamp)
-
-	ResourceProviderListItem_Name = ResourceProviderListItem.AddMember("Name", _ResourceName)
-
-	ResourceProviderListItem_ProviderType = ResourceProviderListItem.AddMember("ProviderType", ResourceProviderType)
-
-	ResourceProviderListItem_SecretConfigurationArn = ResourceProviderListItem.AddMember("SecretConfigurationArn", _SecretConfigurationArn)
-
-	ResourceProviderListItem_Status = ResourceProviderListItem.AddMember("Status", ResourceProviderStatus)
-
-	ResourceProviderListItem_StatusMessage = ResourceProviderListItem.AddMember("StatusMessage", smithyprelude.String)
-
-	ResourceProviderListItem_UpdatedAt = ResourceProviderListItem.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	_ResourceProviderList_member = _ResourceProviderList.AddMember("member", ResourceProviderListItem)
-
-	ResourceProviderMetadataForMssqlServer_DatabaseCount = ResourceProviderMetadataForMssqlServer.AddMember("DatabaseCount", smithyprelude.Integer)
-
-	ResourceProviderMetadataForMssqlServer_InstanceCount = ResourceProviderMetadataForMssqlServer.AddMember("InstanceCount", smithyprelude.Integer)
-
-	ResourceProviderMetadataForMssqlServer_OsName = ResourceProviderMetadataForMssqlServer.AddMember("OsName", smithyprelude.String)
-
-	ResourceProviderMetadataForMssqlServer_OsType = ResourceProviderMetadataForMssqlServer.AddMember("OsType", smithyprelude.String)
-
-	ResourceProviderMetadataForOracledbServer_DatabaseCount = ResourceProviderMetadataForOracledbServer.AddMember("DatabaseCount", smithyprelude.Integer)
-
-	ResourceProviderMetadataForOracledbServer_OsName = ResourceProviderMetadataForOracledbServer.AddMember("OsName", smithyprelude.String)
-
-	ResourceProviderMetadataForOracledbServer_SoftwareVersion = ResourceProviderMetadataForOracledbServer.AddMember("SoftwareVersion", smithyprelude.String)
-
-	ResourceProviderMetadataForOracledbCluster_ClusterNodeCount = ResourceProviderMetadataForOracledbCluster.AddMember("ClusterNodeCount", smithyprelude.Integer)
-
-	ResourceProviderMetadataForOracledbCluster_DatabaseCount = ResourceProviderMetadataForOracledbCluster.AddMember("DatabaseCount", smithyprelude.Integer)
-
-	ResourceProviderMetadataForServerHost_LogicalSizeInBytes = ResourceProviderMetadataForServerHost.AddMember("LogicalSizeInBytes", smithyprelude.Long)
-
-	ResourceProviderMetadataForServerHost_OsName = ResourceProviderMetadataForServerHost.AddMember("OsName", smithyprelude.String)
-
-	ResourceProviderMetadataForServerHost_OsType = ResourceProviderMetadataForServerHost.AddMember("OsType", smithyprelude.String)
-
-	ResourceProviderMetadata_MssqlServer = ResourceProviderMetadata.AddMember("MssqlServer", ResourceProviderMetadataForMssqlServer)
-
-	ResourceProviderMetadata_NasShare = ResourceProviderMetadata.AddMember("NasShare", ResourceProviderMetadataForNasShare)
-
-	ResourceProviderMetadata_OracledbServer = ResourceProviderMetadata.AddMember("OracledbServer", ResourceProviderMetadataForOracledbServer)
-
-	ResourceProviderMetadata_OracledbCluster = ResourceProviderMetadata.AddMember("OracledbCluster", ResourceProviderMetadataForOracledbCluster)
-
-	ResourceProviderMetadata_ServerHost = ResourceProviderMetadata.AddMember("ServerHost", ResourceProviderMetadataForServerHost)
-
-	ResourceProviderMetadata_VmwareEsxi = ResourceProviderMetadata.AddMember("VmwareEsxi", ResourceProviderMetadataForVmwareEsxi)
-
-	ResourceProviderMetadata_VmwareVcenter = ResourceProviderMetadata.AddMember("VmwareVcenter", ResourceProviderMetadataForVmwareVcenter)
-
-	ResourceTargetConfigurationForMssqlDatabase_FullBackupAfterDays = ResourceTargetConfigurationForMssqlDatabase.AddMember("FullBackupAfterDays", smithyprelude.Integer)
-
-	ResourceTargetConfigurationForMssqlDatabase_FullBackupAfterScheduleExpression = ResourceTargetConfigurationForMssqlDatabase.AddMember("FullBackupAfterScheduleExpression", smithyprelude.String)
-
-	ResourceTargetConfigurationForMssqlDatabase_BackupStreamCount = ResourceTargetConfigurationForMssqlDatabase.AddMember("BackupStreamCount", smithyprelude.Integer)
-
-	ResourceTargetConfigurationForMssqlDatabase_IsCopyOnlyFull = ResourceTargetConfigurationForMssqlDatabase.AddMember("IsCopyOnlyFull", smithyprelude.Boolean)
-
-	ResourceTargetConfigurationForMssqlDatabase_LogBackupFrequencyInMinutes = ResourceTargetConfigurationForMssqlDatabase.AddMember("LogBackupFrequencyInMinutes", smithyprelude.Integer)
-
-	ResourceTargetConfigurationForNasFilesystem_AllowUnencryptedDataTransfer = ResourceTargetConfigurationForNasFilesystem.AddMember("AllowUnencryptedDataTransfer", smithyprelude.Boolean)
-
-	ResourceTargetConfigurationForOracledbDatabase_FullBackupAfterDays = ResourceTargetConfigurationForOracledbDatabase.AddMember("FullBackupAfterDays", smithyprelude.Integer)
-
-	ResourceTargetConfigurationForOracledbDatabase_FullBackupAfterScheduleExpression = ResourceTargetConfigurationForOracledbDatabase.AddMember("FullBackupAfterScheduleExpression", smithyprelude.String)
-
-	ResourceTargetConfigurationForOracledbDatabase_BackupChannelCount = ResourceTargetConfigurationForOracledbDatabase.AddMember("BackupChannelCount", smithyprelude.Integer)
-
-	ResourceTargetConfigurationForOracledbDatabase_BackupNodeHostName = ResourceTargetConfigurationForOracledbDatabase.AddMember("BackupNodeHostName", _HostName)
-
-	ResourceTargetConfigurationForOracledbDatabase_LogBackupFrequencyInMinutes = ResourceTargetConfigurationForOracledbDatabase.AddMember("LogBackupFrequencyInMinutes", smithyprelude.Integer)
-
-	ResourceTargetConfigurationForOracledbDatabase_LogRetentionOnHostInHours = ResourceTargetConfigurationForOracledbDatabase.AddMember("LogRetentionOnHostInHours", smithyprelude.Integer)
-
-	ServerFilesystemBackupConsistency_NON_CONSISTENT = ServerFilesystemBackupConsistency.AddMember("NON_CONSISTENT", smithyprelude.Unit)
-
-	ServerFilesystemBackupConsistency_CRASH_CONSISTENT = ServerFilesystemBackupConsistency.AddMember("CRASH_CONSISTENT", smithyprelude.Unit)
-
-	ServerFilesystemBackupConsistency_CRASH_CONSISTENT_FALLBACK_TO_NON_CONSISTENT = ServerFilesystemBackupConsistency.AddMember("CRASH_CONSISTENT_FALLBACK_TO_NON_CONSISTENT", smithyprelude.Unit)
-
-	ServerFilesystemPostBackupScript_ScriptParams = ServerFilesystemPostBackupScript.AddMember("ScriptParams", _StringMax256)
-
-	ServerFilesystemPostBackupScript_ScriptPath = ServerFilesystemPostBackupScript.AddMember("ScriptPath", _ServerFilesystemBackupScriptPath)
-
-	ServerFilesystemPostBackupScript_TimeoutInMinutes = ServerFilesystemPostBackupScript.AddMember("TimeoutInMinutes", smithyprelude.Integer)
-
-	ServerFilesystemPreBackupScript_ContinueBackupOnScriptFailure = ServerFilesystemPreBackupScript.AddMember("ContinueBackupOnScriptFailure", smithyprelude.Boolean)
-
-	ServerFilesystemPreBackupScript_ScriptParams = ServerFilesystemPreBackupScript.AddMember("ScriptParams", _StringMax256)
-
-	ServerFilesystemPreBackupScript_ScriptPath = ServerFilesystemPreBackupScript.AddMember("ScriptPath", _ServerFilesystemBackupScriptPath)
-
-	ServerFilesystemPreBackupScript_TimeoutInMinutes = ServerFilesystemPreBackupScript.AddMember("TimeoutInMinutes", smithyprelude.Integer)
-
-	ResourceTargetConfigurationForServerFilesystem_BackupConsistency = ResourceTargetConfigurationForServerFilesystem.AddMember("BackupConsistency", ServerFilesystemBackupConsistency)
-
-	ResourceTargetConfigurationForServerFilesystem_PostBackupScript = ResourceTargetConfigurationForServerFilesystem.AddMember("PostBackupScript", ServerFilesystemPostBackupScript)
-
-	ResourceTargetConfigurationForServerFilesystem_PreBackupScript = ResourceTargetConfigurationForServerFilesystem.AddMember("PreBackupScript", ServerFilesystemPreBackupScript)
-
-	VmwareVmBackupConsistency_APP_CONSISTENT_FALLBACK_TO_CRASH_CONSISTENT = VmwareVmBackupConsistency.AddMember("APP_CONSISTENT_FALLBACK_TO_CRASH_CONSISTENT", smithyprelude.Unit)
-
-	VmwareVmBackupConsistency_APP_CONSISTENT = VmwareVmBackupConsistency.AddMember("APP_CONSISTENT", smithyprelude.Unit)
-
-	VmwareVmBackupConsistency_CRASH_CONSISTENT = VmwareVmBackupConsistency.AddMember("CRASH_CONSISTENT", smithyprelude.Unit)
-
-	ResourceTargetConfigurationForVmwareVm_BackupConsistency = ResourceTargetConfigurationForVmwareVm.AddMember("BackupConsistency", VmwareVmBackupConsistency)
-
-	ResourceTargetConfiguration_MssqlDatabase = ResourceTargetConfiguration.AddMember("MssqlDatabase", ResourceTargetConfigurationForMssqlDatabase)
-
-	ResourceTargetConfiguration_NasFilesystem = ResourceTargetConfiguration.AddMember("NasFilesystem", ResourceTargetConfigurationForNasFilesystem)
-
-	ResourceTargetConfiguration_OracledbDatabase = ResourceTargetConfiguration.AddMember("OracledbDatabase", ResourceTargetConfigurationForOracledbDatabase)
-
-	ResourceTargetConfiguration_ServerFilesystem = ResourceTargetConfiguration.AddMember("ServerFilesystem", ResourceTargetConfigurationForServerFilesystem)
-
-	ResourceTargetConfiguration_VmwareVm = ResourceTargetConfiguration.AddMember("VmwareVm", ResourceTargetConfigurationForVmwareVm)
-
-	ResourceTargetConfigurations_MssqlDatabase = ResourceTargetConfigurations.AddMember("MssqlDatabase", ResourceTargetConfigurationForMssqlDatabase)
-
-	ResourceTargetConfigurations_NasFilesystem = ResourceTargetConfigurations.AddMember("NasFilesystem", ResourceTargetConfigurationForNasFilesystem)
-
-	ResourceTargetConfigurations_OracledbDatabase = ResourceTargetConfigurations.AddMember("OracledbDatabase", ResourceTargetConfigurationForOracledbDatabase)
-
-	ResourceTargetConfigurations_ServerFilesystem = ResourceTargetConfigurations.AddMember("ServerFilesystem", ResourceTargetConfigurationForServerFilesystem)
-
-	ResourceTargetConfigurations_VmwareVm = ResourceTargetConfigurations.AddMember("VmwareVm", ResourceTargetConfigurationForVmwareVm)
-
-	ResourceTargetConfigurationSource_PROVIDER = ResourceTargetConfigurationSource.AddMember("PROVIDER", smithyprelude.Unit)
-
-	ResourceTargetConfigurationSource_TARGET = ResourceTargetConfigurationSource.AddMember("TARGET", smithyprelude.Unit)
-
-	ResourceTargetStatus_AVAILABLE = ResourceTargetStatus.AddMember("AVAILABLE", smithyprelude.Unit)
-
-	ResourceTargetStatus_UNAVAILABLE = ResourceTargetStatus.AddMember("UNAVAILABLE", smithyprelude.Unit)
-
-	ResourceTargetStatus_NOT_FOUND = ResourceTargetStatus.AddMember("NOT_FOUND", smithyprelude.Unit)
-
-	ResourceTargetStatus_DELETING = ResourceTargetStatus.AddMember("DELETING", smithyprelude.Unit)
-
-	ResourceTargetStatus_MIGRATING = ResourceTargetStatus.AddMember("MIGRATING", smithyprelude.Unit)
-
-	ResourceTargetType_MSSQL_DATABASE = ResourceTargetType.AddMember("MSSQL_DATABASE", smithyprelude.Unit)
-
-	ResourceTargetType_NAS_FILESYSTEM = ResourceTargetType.AddMember("NAS_FILESYSTEM", smithyprelude.Unit)
-
-	ResourceTargetType_ORACLEDB_DATABASE = ResourceTargetType.AddMember("ORACLEDB_DATABASE", smithyprelude.Unit)
-
-	ResourceTargetType_SERVER_FILESYSTEM = ResourceTargetType.AddMember("SERVER_FILESYSTEM", smithyprelude.Unit)
-
-	ResourceTargetType_VMWARE_VM = ResourceTargetType.AddMember("VMWARE_VM", smithyprelude.Unit)
-
-	ResourceTargetListItem_Arn = ResourceTargetListItem.AddMember("Arn", _ResourceTargetArn)
-
-	ResourceTargetListItem_CreatedAt = ResourceTargetListItem.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	ResourceTargetListItem_ExternalIdentifier = ResourceTargetListItem.AddMember("ExternalIdentifier", smithyprelude.String)
-
-	ResourceTargetListItem_ExternalName = ResourceTargetListItem.AddMember("ExternalName", smithyprelude.String)
-
-	ResourceTargetListItem_LastSyncedAt = ResourceTargetListItem.AddMember("LastSyncedAt", smithyprelude.Timestamp)
-
-	ResourceTargetListItem_Name = ResourceTargetListItem.AddMember("Name", smithyprelude.String)
-
-	ResourceTargetListItem_ProviderArn = ResourceTargetListItem.AddMember("ProviderArn", _ResourceProviderArn)
-
-	ResourceTargetListItem_ProviderType = ResourceTargetListItem.AddMember("ProviderType", ResourceProviderType)
-
-	ResourceTargetListItem_Status = ResourceTargetListItem.AddMember("Status", ResourceTargetStatus)
-
-	ResourceTargetListItem_StatusMessage = ResourceTargetListItem.AddMember("StatusMessage", smithyprelude.String)
-
-	ResourceTargetListItem_TargetType = ResourceTargetListItem.AddMember("TargetType", ResourceTargetType)
-
-	ResourceTargetListItem_UpdatedAt = ResourceTargetListItem.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	_ResourceTargetList_member = _ResourceTargetList.AddMember("member", ResourceTargetListItem)
-
-	ResourceTargetMetadataForMssqlDatabase_CompatibilityLevel = ResourceTargetMetadataForMssqlDatabase.AddMember("CompatibilityLevel", smithyprelude.String)
-
-	ResourceTargetMetadataForMssqlDatabase_DatabaseName = ResourceTargetMetadataForMssqlDatabase.AddMember("DatabaseName", smithyprelude.String)
-
-	ResourceTargetMetadataForMssqlDatabase_DatabaseIdentifier = ResourceTargetMetadataForMssqlDatabase.AddMember("DatabaseIdentifier", smithyprelude.String)
-
-	ResourceTargetMetadataForMssqlDatabase_FilestreamStatus = ResourceTargetMetadataForMssqlDatabase.AddMember("FilestreamStatus", smithyprelude.String)
-
-	ResourceTargetMetadataForMssqlDatabase_InstanceName = ResourceTargetMetadataForMssqlDatabase.AddMember("InstanceName", smithyprelude.String)
-
-	ResourceTargetMetadataForMssqlDatabase_IsSystemDb = ResourceTargetMetadataForMssqlDatabase.AddMember("IsSystemDb", smithyprelude.Boolean)
-
-	ResourceTargetMetadataForMssqlDatabase_LogicalSizeInBytes = ResourceTargetMetadataForMssqlDatabase.AddMember("LogicalSizeInBytes", smithyprelude.Long)
-
-	ResourceTargetMetadataForMssqlDatabase_RecoveryModel = ResourceTargetMetadataForMssqlDatabase.AddMember("RecoveryModel", MssqlDatabaseRecoveryModel)
-
-	ResourceTargetMetadataForMssqlDatabase_SoftwareVersion = ResourceTargetMetadataForMssqlDatabase.AddMember("SoftwareVersion", smithyprelude.String)
-
-	ResourceTargetMetadataForMssqlDatabase_TransparentDataEncryptionEnabled = ResourceTargetMetadataForMssqlDatabase.AddMember("TransparentDataEncryptionEnabled", smithyprelude.Boolean)
-
-	ResourceTargetMetadataForOracledbDatabase_DatabaseName = ResourceTargetMetadataForOracledbDatabase.AddMember("DatabaseName", smithyprelude.String)
-
-	ResourceTargetMetadataForOracledbDatabase_DatabaseIdentifier = ResourceTargetMetadataForOracledbDatabase.AddMember("DatabaseIdentifier", smithyprelude.String)
-
-	ResourceTargetMetadataForOracledbDatabase_LogicalSizeInBytes = ResourceTargetMetadataForOracledbDatabase.AddMember("LogicalSizeInBytes", smithyprelude.Long)
-
-	ResourceTargetMetadataForOracledbDatabase_SoftwareVersion = ResourceTargetMetadataForOracledbDatabase.AddMember("SoftwareVersion", smithyprelude.String)
-
-	ResourceTargetMetadataForOracledbDatabase_TransparentDataEncryptionEnabled = ResourceTargetMetadataForOracledbDatabase.AddMember("TransparentDataEncryptionEnabled", smithyprelude.Boolean)
-
-	ResourceTargetMetadataForVmwareVm_GuestOsType = ResourceTargetMetadataForVmwareVm.AddMember("GuestOsType", smithyprelude.String)
-
-	ResourceTargetMetadataForVmwareVm_IpAddress = ResourceTargetMetadataForVmwareVm.AddMember("IpAddress", smithyprelude.String)
-
-	ResourceTargetMetadataForVmwareVm_LogicalSizeInBytes = ResourceTargetMetadataForVmwareVm.AddMember("LogicalSizeInBytes", smithyprelude.Long)
-
-	ResourceTargetMetadataForVmwareVm_ResourcePoolPath = ResourceTargetMetadataForVmwareVm.AddMember("ResourcePoolPath", smithyprelude.String)
-
-	ResourceTargetMetadataForVmwareVm_VirtualHardwareVersion = ResourceTargetMetadataForVmwareVm.AddMember("VirtualHardwareVersion", smithyprelude.String)
-
-	ResourceTargetMetadataForVmwareVm_VmFolderPath = ResourceTargetMetadataForVmwareVm.AddMember("VmFolderPath", smithyprelude.String)
-
-	ResourceTargetMetadataForVmwareVm_VmName = ResourceTargetMetadataForVmwareVm.AddMember("VmName", smithyprelude.String)
-
-	ResourceTargetMetadataForVmwareVm_VmMoId = ResourceTargetMetadataForVmwareVm.AddMember("VmMoId", _MoId)
-
-	ResourceTargetMetadataForVmwareVm_VmwareToolsStatus = ResourceTargetMetadataForVmwareVm.AddMember("VmwareToolsStatus", smithyprelude.String)
-
-	ResourceTargetMetadata_MssqlDatabase = ResourceTargetMetadata.AddMember("MssqlDatabase", ResourceTargetMetadataForMssqlDatabase)
-
-	ResourceTargetMetadata_NasFilesystem = ResourceTargetMetadata.AddMember("NasFilesystem", ResourceTargetMetadataForNasFilesystem)
-
-	ResourceTargetMetadata_OracledbDatabase = ResourceTargetMetadata.AddMember("OracledbDatabase", ResourceTargetMetadataForOracledbDatabase)
-
-	ResourceTargetMetadata_ServerFilesystem = ResourceTargetMetadata.AddMember("ServerFilesystem", ResourceTargetMetadataForServerFilesystem)
-
-	ResourceTargetMetadata_VmwareVm = ResourceTargetMetadata.AddMember("VmwareVm", ResourceTargetMetadataForVmwareVm)
-
-	_ResourceTargetTagKeyToSyncList_member = _ResourceTargetTagKeyToSyncList.AddMember("member", _ResourceTargetTagKeyToSync)
-
-	_ResourceTargetTagsOnCreate_key = _ResourceTargetTagsOnCreate.AddMember("key", _TagKey)
-
-	_ResourceTargetTagsOnCreate_value = _ResourceTargetTagsOnCreate.AddMember("value", _TagValue)
-
-	ServiceQuotaResourceType_ACCOUNT = ServiceQuotaResourceType.AddMember("ACCOUNT", smithyprelude.Unit)
-
-	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", smithyprelude.String)
-
-	ServiceQuotaExceededException_ResourceType = ServiceQuotaExceededException.AddMember("ResourceType", ServiceQuotaResourceType)
-
-	ServiceQuotaExceededException_ResourceId = ServiceQuotaExceededException.AddMember("ResourceId", smithyprelude.String)
-
-	ServiceQuotaExceededException_ServiceCode = ServiceQuotaExceededException.AddMember("ServiceCode", smithyprelude.String)
-
-	SizingIntervalUnit_HOURS = SizingIntervalUnit.AddMember("HOURS", smithyprelude.Unit)
-
-	SizingIntervalUnit_DAYS = SizingIntervalUnit.AddMember("DAYS", smithyprelude.Unit)
-
-	SizingIntervalUnit_WEEKS = SizingIntervalUnit.AddMember("WEEKS", smithyprelude.Unit)
-
-	SizingIntervalUnit_MONTHS = SizingIntervalUnit.AddMember("MONTHS", smithyprelude.Unit)
-
-	SizingIntervalUnit_YEARS = SizingIntervalUnit.AddMember("YEARS", smithyprelude.Unit)
-
-	SizingBackupRule_Frequency = SizingBackupRule.AddMember("Frequency", smithyprelude.Integer)
-
-	SizingBackupRule_FrequencyUnit = SizingBackupRule.AddMember("FrequencyUnit", SizingIntervalUnit)
-
-	SizingBackupRule_DeleteAfterDays = SizingBackupRule.AddMember("DeleteAfterDays", smithyprelude.Long)
-
-	SizingBackupRule_EnableContinuousBackup = SizingBackupRule.AddMember("EnableContinuousBackup", smithyprelude.Boolean)
-
-	SizingBackupRule_LogBackupFrequencyInMinutes = SizingBackupRule.AddMember("LogBackupFrequencyInMinutes", smithyprelude.Integer)
-
-	_SizingBackupRuleList_member = _SizingBackupRuleList.AddMember("member", SizingBackupRule)
-
-	SizingStandardBackupConfiguration_BackupRules = SizingStandardBackupConfiguration.AddMember("BackupRules", _SizingBackupRuleList)
-
-	SizingDatabaseBackupConfiguration_BackupRules = SizingDatabaseBackupConfiguration.AddMember("BackupRules", _SizingBackupRuleList)
-
-	SizingDatabaseBackupConfiguration_FullBackupAfterDays = SizingDatabaseBackupConfiguration.AddMember("FullBackupAfterDays", smithyprelude.Integer)
-
-	SizingDatabaseBackupConfiguration_LogChangeRatePercent = SizingDatabaseBackupConfiguration.AddMember("LogChangeRatePercent", smithyprelude.Double)
-
-	SizingNasDataProfile_STANDARD = SizingNasDataProfile.AddMember("STANDARD", smithyprelude.Unit)
-
-	SizingNasDataProfile_STRUCTURED = SizingNasDataProfile.AddMember("STRUCTURED", smithyprelude.Unit)
-
-	SizingNasDataProfile_NON_DEDUPABLE = SizingNasDataProfile.AddMember("NON_DEDUPABLE", smithyprelude.Unit)
-
-	SizingNasBackupConfiguration_DataProfile = SizingNasBackupConfiguration.AddMember("DataProfile", SizingNasDataProfile)
-
-	SizingNasBackupConfiguration_InitialFileCountInMillions = SizingNasBackupConfiguration.AddMember("InitialFileCountInMillions", smithyprelude.Double)
-
-	SizingNasBackupConfiguration_BackupRules = SizingNasBackupConfiguration.AddMember("BackupRules", _SizingBackupRuleList)
-
-	SizingBackupConfiguration_VmwareVm = SizingBackupConfiguration.AddMember("VmwareVm", SizingStandardBackupConfiguration)
-
-	SizingBackupConfiguration_MssqlDatabase = SizingBackupConfiguration.AddMember("MssqlDatabase", SizingDatabaseBackupConfiguration)
-
-	SizingBackupConfiguration_OracleDatabase = SizingBackupConfiguration.AddMember("OracleDatabase", SizingDatabaseBackupConfiguration)
-
-	SizingBackupConfiguration_Nas = SizingBackupConfiguration.AddMember("Nas", SizingNasBackupConfiguration)
-
-	SizingBackupConfiguration_PhysicalServer = SizingBackupConfiguration.AddMember("PhysicalServer", SizingStandardBackupConfiguration)
-
-	SizingNodeType_EC2 = SizingNodeType.AddMember("EC2", smithyprelude.Unit)
-
-	SizingNodeType_VMWARE = SizingNodeType.AddMember("VMWARE", smithyprelude.Unit)
-
-	SizingProjection_Year = SizingProjection.AddMember("Year", smithyprelude.Integer)
-
-	SizingProjection_RequiredNodeCount = SizingProjection.AddMember("RequiredNodeCount", smithyprelude.Long)
-
-	SizingProjection_DataStorageSizeTiBPerNode = SizingProjection.AddMember("DataStorageSizeTiBPerNode", smithyprelude.Double)
-
-	SizingProjection_MetadataStorageSizeTiBPerNode = SizingProjection.AddMember("MetadataStorageSizeTiBPerNode", smithyprelude.Double)
-
-	_SizingProjectionList_member = _SizingProjectionList.AddMember("member", SizingProjection)
-
-	SizingWorkload_InitialSizeTiB = SizingWorkload.AddMember("InitialSizeTiB", smithyprelude.Double)
-
-	SizingWorkload_ChangeRatePercent = SizingWorkload.AddMember("ChangeRatePercent", smithyprelude.Double)
-
-	SizingWorkload_AnnualGrowthRatePercent = SizingWorkload.AddMember("AnnualGrowthRatePercent", smithyprelude.Double)
-
-	SizingWorkload_CompletionWindowMinutes = SizingWorkload.AddMember("CompletionWindowMinutes", smithyprelude.Integer)
-
-	SizingWorkload_EnableCopyToCloud = SizingWorkload.AddMember("EnableCopyToCloud", smithyprelude.Boolean)
-
-	SizingWorkload_BackupConfiguration = SizingWorkload.AddMember("BackupConfiguration", SizingBackupConfiguration)
-
-	_SizingWorkloadList_member = _SizingWorkloadList.AddMember("member", SizingWorkload)
-
-	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
-
-	ThrottlingException_Message = ThrottlingException.AddMember("Message", smithyprelude.String)
-
-	ValidationException_Message = ValidationException.AddMember("Message", smithyprelude.String)
-
-	VerifiedApplianceNodeListMember_NodeArn = VerifiedApplianceNodeListMember.AddMember("NodeArn", _NodeArn)
-
-	VerifiedApplianceNodeListMember_NodeManagementStatus = VerifiedApplianceNodeListMember.AddMember("NodeManagementStatus", NodeManagementStatus)
-
-	_VerifiedApplianceNodeList_member = _VerifiedApplianceNodeList.AddMember("member", VerifiedApplianceNodeListMember)
-
-	AssociateDiskInput_ApplianceArn = AssociateDiskInput.AddMember("ApplianceArn", _ApplianceArn, &smithytraits.HTTPLabel{})
-
-	AssociateDiskInput_NodeArn = AssociateDiskInput.AddMember("NodeArn", _NodeArn, &smithytraits.HTTPLabel{})
-
-	AssociateDiskInput_DiskIdentifier = AssociateDiskInput.AddMember("DiskIdentifier", smithyprelude.String)
-
-	AssociateDiskInput_DiskType = AssociateDiskInput.AddMember("DiskType", DiskType)
-
-	CreateApplianceInput_ApplianceName = CreateApplianceInput.AddMember("ApplianceName", smithyprelude.String)
-
-	CreateApplianceInput_EnvironmentType = CreateApplianceInput.AddMember("EnvironmentType", ApplianceEnvironmentType)
-
-	CreateApplianceInput_ApplianceIamRoleArn = CreateApplianceInput.AddMember("ApplianceIamRoleArn", _RoleArn)
-
-	CreateApplianceInput_NodeFaultTolerance = CreateApplianceInput.AddMember("NodeFaultTolerance", smithyprelude.Integer)
-
-	CreateApplianceInput_NetworkConfiguration = CreateApplianceInput.AddMember("NetworkConfiguration", ApplianceNetworkConfigurationForCreate)
-
-	CreateApplianceInput_ClientToken = CreateApplianceInput.AddMember("ClientToken", _ClientToken)
-
-	CreateApplianceInput_Tags = CreateApplianceInput.AddMember("Tags", _AwsTagMap)
-
-	CreateApplianceOutput_ApplianceArn = CreateApplianceOutput.AddMember("ApplianceArn", _ApplianceArn)
-
-	CreateApplianceOutput_CreatedAt = CreateApplianceOutput.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	CreateApplianceOutput_Image = CreateApplianceOutput.AddMember("Image", _SensitiveString)
-
-	CreateApplianceOutput_AwsOvaImageRootCertificateDownloadUrl = CreateApplianceOutput.AddMember("AwsOvaImageRootCertificateDownloadUrl", _SensitiveString)
-
-	CreateApplianceOutput_ActivationToken = CreateApplianceOutput.AddMember("ActivationToken", _SensitiveString)
-
-	CreateApplianceOutput_ActivationTokenExpiresAt = CreateApplianceOutput.AddMember("ActivationTokenExpiresAt", smithyprelude.Timestamp)
-
-	CreateResourceProviderInput_ApplianceArn = CreateResourceProviderInput.AddMember("ApplianceArn", _ApplianceArn)
-
-	CreateResourceProviderInput_ClientToken = CreateResourceProviderInput.AddMember("ClientToken", _ClientToken)
-
-	CreateResourceProviderInput_Name = CreateResourceProviderInput.AddMember("Name", _ResourceName)
-
-	CreateResourceProviderInput_ProviderConfiguration = CreateResourceProviderInput.AddMember("ProviderConfiguration", ResourceProviderConfiguration)
-
-	CreateResourceProviderInput_ProviderType = CreateResourceProviderInput.AddMember("ProviderType", ResourceProviderType)
-
-	CreateResourceProviderInput_SecretConfigurationArn = CreateResourceProviderInput.AddMember("SecretConfigurationArn", _SecretConfigurationArn)
-
-	CreateResourceProviderInput_Tags = CreateResourceProviderInput.AddMember("Tags", _AwsTagMap)
-
-	CreateResourceProviderInput_TargetConfiguration = CreateResourceProviderInput.AddMember("TargetConfiguration", ResourceTargetConfigurations)
-
-	CreateResourceProviderInput_TargetTagsOnCreate = CreateResourceProviderInput.AddMember("TargetTagsOnCreate", _ResourceTargetTagsOnCreate)
-
-	CreateResourceProviderInput_TargetTagKeysToSync = CreateResourceProviderInput.AddMember("TargetTagKeysToSync", _ResourceTargetTagKeyToSyncList)
-
-	CreateResourceProviderInput_AutoDeleteNotFoundTargetsAfterDays = CreateResourceProviderInput.AddMember("AutoDeleteNotFoundTargetsAfterDays", smithyprelude.Integer)
-
-	CreateResourceProviderOutput_Arn = CreateResourceProviderOutput.AddMember("Arn", _ResourceProviderArn)
-
-	DeleteApplianceInput_ApplianceArn = DeleteApplianceInput.AddMember("ApplianceArn", _ApplianceArn, &smithytraits.HTTPLabel{})
-
-	DeleteApplianceInput_Force = DeleteApplianceInput.AddMember("Force", smithyprelude.Boolean, &smithytraits.HTTPQuery{Name: "force"})
-
-	DeleteApplianceOutput_ApplianceArn = DeleteApplianceOutput.AddMember("ApplianceArn", _ApplianceArn)
-
-	DeleteApplianceOutput_ApplianceManagementStatus = DeleteApplianceOutput.AddMember("ApplianceManagementStatus", ApplianceManagementStatus)
-
-	DeleteNodeInput_ApplianceArn = DeleteNodeInput.AddMember("ApplianceArn", _ApplianceArn, &smithytraits.HTTPLabel{})
-
-	DeleteNodeInput_NodeArn = DeleteNodeInput.AddMember("NodeArn", _NodeArn, &smithytraits.HTTPLabel{})
-
-	DeleteNodeOutput_ApplianceArn = DeleteNodeOutput.AddMember("ApplianceArn", _ApplianceArn)
-
-	DeleteNodeOutput_NodeArn = DeleteNodeOutput.AddMember("NodeArn", _NodeArn)
-
-	DeleteNodeOutput_NodeManagementStatus = DeleteNodeOutput.AddMember("NodeManagementStatus", NodeManagementStatus)
-
-	DeleteResourceProviderInput_Arn = DeleteResourceProviderInput.AddMember("Arn", _ResourceProviderArn, &smithytraits.HTTPLabel{})
-
-	DeleteResourceTargetInput_Arn = DeleteResourceTargetInput.AddMember("Arn", _ResourceTargetArn, &smithytraits.HTTPLabel{})
-
-	GetActivationCredentialsInput_ApplianceArn = GetActivationCredentialsInput.AddMember("ApplianceArn", _ApplianceArn, &smithytraits.HTTPLabel{})
-
-	GetActivationCredentialsOutput_Image = GetActivationCredentialsOutput.AddMember("Image", _SensitiveString)
-
-	GetActivationCredentialsOutput_AwsOvaImageRootCertificateDownloadUrl = GetActivationCredentialsOutput.AddMember("AwsOvaImageRootCertificateDownloadUrl", _SensitiveString)
-
-	GetActivationCredentialsOutput_ActivationTokenExpiresAt = GetActivationCredentialsOutput.AddMember("ActivationTokenExpiresAt", smithyprelude.Timestamp)
-
-	GetActivationCredentialsOutput_ActivationToken = GetActivationCredentialsOutput.AddMember("ActivationToken", _SensitiveString)
-
-	GetAgentDownloadInput_ApplianceArn = GetAgentDownloadInput.AddMember("ApplianceArn", _ApplianceArn, &smithytraits.HTTPLabel{})
-
-	GetAgentDownloadInput_Platform = GetAgentDownloadInput.AddMember("Platform", AgentPlatform, &smithytraits.HTTPQuery{Name: "platform"})
-
-	GetAgentDownloadOutput_AgentDownloadUrl = GetAgentDownloadOutput.AddMember("AgentDownloadUrl", _SensitiveString)
-
-	GetAgentDownloadOutput_AgentVersion = GetAgentDownloadOutput.AddMember("AgentVersion", smithyprelude.String)
-
-	GetAgentDownloadOutput_SigningCertificateDownloadUrl = GetAgentDownloadOutput.AddMember("SigningCertificateDownloadUrl", _SensitiveString)
-
-	GetAgentDownloadOutput_AgentCertificateBundleDownloadUrl = GetAgentDownloadOutput.AddMember("AgentCertificateBundleDownloadUrl", _SensitiveString)
-
-	GetAgentUpgradeSettingsInput_ApplianceArn = GetAgentUpgradeSettingsInput.AddMember("ApplianceArn", _ApplianceArn, &smithytraits.HTTPLabel{})
-
-	GetAgentUpgradeSettingsOutput_EnableAutoUpgrade = GetAgentUpgradeSettingsOutput.AddMember("EnableAutoUpgrade", smithyprelude.Boolean)
-
-	GetAgentUpgradeSettingsOutput_StartHourUtc = GetAgentUpgradeSettingsOutput.AddMember("StartHourUtc", _HourOfDayUtc)
-
-	GetAgentUpgradeSettingsOutput_EndHourUtc = GetAgentUpgradeSettingsOutput.AddMember("EndHourUtc", _HourOfDayUtc)
-
-	GetApplianceInput_ApplianceArn = GetApplianceInput.AddMember("ApplianceArn", _ApplianceArn, &smithytraits.HTTPLabel{})
-
-	GetApplianceOutput_ApplianceArn = GetApplianceOutput.AddMember("ApplianceArn", _ApplianceArn)
-
-	GetApplianceOutput_ApplianceName = GetApplianceOutput.AddMember("ApplianceName", smithyprelude.String)
-
-	GetApplianceOutput_EnvironmentType = GetApplianceOutput.AddMember("EnvironmentType", ApplianceEnvironmentType)
-
-	GetApplianceOutput_ApplianceIamRoleArn = GetApplianceOutput.AddMember("ApplianceIamRoleArn", _RoleArn)
-
-	GetApplianceOutput_NodeFaultTolerance = GetApplianceOutput.AddMember("NodeFaultTolerance", smithyprelude.Integer)
-
-	GetApplianceOutput_NetworkConfiguration = GetApplianceOutput.AddMember("NetworkConfiguration", ApplianceNetworkConfigurationForGetAppliance)
-
-	GetApplianceOutput_ApplianceManagementStatus = GetApplianceOutput.AddMember("ApplianceManagementStatus", ApplianceManagementStatus)
-
-	GetApplianceOutput_ApplianceOperationMode = GetApplianceOutput.AddMember("ApplianceOperationMode", ApplianceOperationMode)
-
-	GetApplianceOutput_HealthStatus = GetApplianceOutput.AddMember("HealthStatus", ApplianceHealthStatus)
-
-	GetApplianceOutput_Notifications = GetApplianceOutput.AddMember("Notifications", _NotificationList)
-
-	GetApplianceOutput_CreatedAt = GetApplianceOutput.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	GetApplianceOutput_DeletedAt = GetApplianceOutput.AddMember("DeletedAt", smithyprelude.Timestamp)
-
-	GetApplianceOutput_PatchedAt = GetApplianceOutput.AddMember("PatchedAt", smithyprelude.Timestamp)
-
-	GetApplianceOutput_SoftwareVersion = GetApplianceOutput.AddMember("SoftwareVersion", smithyprelude.String)
-
-	GetApplianceOutput_Tags = GetApplianceOutput.AddMember("Tags", _AwsTagMap)
-
-	GetApplianceSizingRecommendationInput_Workloads = GetApplianceSizingRecommendationInput.AddMember("Workloads", _SizingWorkloadList)
-
-	GetApplianceSizingRecommendationInput_ProjectionYears = GetApplianceSizingRecommendationInput.AddMember("ProjectionYears", smithyprelude.Integer)
-
-	GetApplianceSizingRecommendationInput_NodeFaultTolerance = GetApplianceSizingRecommendationInput.AddMember("NodeFaultTolerance", smithyprelude.Integer)
-
-	GetApplianceSizingRecommendationInput_NodeType = GetApplianceSizingRecommendationInput.AddMember("NodeType", SizingNodeType)
-
-	GetApplianceSizingRecommendationOutput_Projections = GetApplianceSizingRecommendationOutput.AddMember("Projections", _SizingProjectionList)
-
-	GetNodeInput_ApplianceArn = GetNodeInput.AddMember("ApplianceArn", _ApplianceArn, &smithytraits.HTTPLabel{})
-
-	GetNodeInput_NodeArn = GetNodeInput.AddMember("NodeArn", _NodeArn, &smithytraits.HTTPLabel{})
-
-	GetNodeOutput_ApplianceArn = GetNodeOutput.AddMember("ApplianceArn", _ApplianceArn)
-
-	GetNodeOutput_NodeArn = GetNodeOutput.AddMember("NodeArn", _NodeArn)
-
-	GetNodeOutput_IpAddress = GetNodeOutput.AddMember("IpAddress", smithyprelude.String)
-
-	GetNodeOutput_EnvironmentType = GetNodeOutput.AddMember("EnvironmentType", ApplianceEnvironmentType)
-
-	GetNodeOutput_NodeManagementStatus = GetNodeOutput.AddMember("NodeManagementStatus", NodeManagementStatus)
-
-	GetNodeOutput_HealthStatus = GetNodeOutput.AddMember("HealthStatus", NodeHealthStatus)
-
-	GetNodeOutput_Notifications = GetNodeOutput.AddMember("Notifications", _NotificationList)
-
-	GetNodeOutput_CreatedAt = GetNodeOutput.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	GetNodeOutput_DeletedAt = GetNodeOutput.AddMember("DeletedAt", smithyprelude.Timestamp)
-
-	GetNodeOutput_SoftwareVersion = GetNodeOutput.AddMember("SoftwareVersion", smithyprelude.String)
-
-	GetNodeOutput_Tags = GetNodeOutput.AddMember("Tags", _AwsTagMap)
-
-	GetResourceProviderInput_Arn = GetResourceProviderInput.AddMember("Arn", _ResourceProviderArn, &smithytraits.HTTPLabel{})
-
-	GetResourceProviderOutput_AgentComplianceStatus = GetResourceProviderOutput.AddMember("AgentComplianceStatus", ResourceProviderAgentComplianceStatus)
-
-	GetResourceProviderOutput_AgentUpgradeStatus = GetResourceProviderOutput.AddMember("AgentUpgradeStatus", ResourceProviderAgentUpgradeStatus)
-
-	GetResourceProviderOutput_AgentUpgradeStatusMessage = GetResourceProviderOutput.AddMember("AgentUpgradeStatusMessage", smithyprelude.String)
-
-	GetResourceProviderOutput_AgentVersionCurrent = GetResourceProviderOutput.AddMember("AgentVersionCurrent", smithyprelude.String)
-
-	GetResourceProviderOutput_AgentVersionLatest = GetResourceProviderOutput.AddMember("AgentVersionLatest", smithyprelude.String)
-
-	GetResourceProviderOutput_ApplianceArn = GetResourceProviderOutput.AddMember("ApplianceArn", _ApplianceArn)
-
-	GetResourceProviderOutput_Arn = GetResourceProviderOutput.AddMember("Arn", _ResourceProviderArn)
-
-	GetResourceProviderOutput_CreatedAt = GetResourceProviderOutput.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	GetResourceProviderOutput_LastSyncStartedAt = GetResourceProviderOutput.AddMember("LastSyncStartedAt", smithyprelude.Timestamp)
-
-	GetResourceProviderOutput_LastSyncCompletedAt = GetResourceProviderOutput.AddMember("LastSyncCompletedAt", smithyprelude.Timestamp)
-
-	GetResourceProviderOutput_Name = GetResourceProviderOutput.AddMember("Name", _ResourceName)
-
-	GetResourceProviderOutput_ProviderConfiguration = GetResourceProviderOutput.AddMember("ProviderConfiguration", ResourceProviderConfiguration)
-
-	GetResourceProviderOutput_ProviderMetadata = GetResourceProviderOutput.AddMember("ProviderMetadata", ResourceProviderMetadata)
-
-	GetResourceProviderOutput_ProviderType = GetResourceProviderOutput.AddMember("ProviderType", ResourceProviderType)
-
-	GetResourceProviderOutput_SecretConfigurationArn = GetResourceProviderOutput.AddMember("SecretConfigurationArn", _SecretConfigurationArn)
-
-	GetResourceProviderOutput_Status = GetResourceProviderOutput.AddMember("Status", ResourceProviderStatus)
-
-	GetResourceProviderOutput_StatusMessage = GetResourceProviderOutput.AddMember("StatusMessage", smithyprelude.String)
-
-	GetResourceProviderOutput_TargetConfiguration = GetResourceProviderOutput.AddMember("TargetConfiguration", ResourceTargetConfigurations)
-
-	GetResourceProviderOutput_TargetTagsOnCreate = GetResourceProviderOutput.AddMember("TargetTagsOnCreate", _ResourceTargetTagsOnCreate)
-
-	GetResourceProviderOutput_TargetTagKeysToSync = GetResourceProviderOutput.AddMember("TargetTagKeysToSync", _ResourceTargetTagKeyToSyncList)
-
-	GetResourceProviderOutput_AutoDeleteNotFoundTargetsAfterDays = GetResourceProviderOutput.AddMember("AutoDeleteNotFoundTargetsAfterDays", smithyprelude.Integer)
-
-	GetResourceProviderOutput_UpdatedAt = GetResourceProviderOutput.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	GetResourceTargetInput_Arn = GetResourceTargetInput.AddMember("Arn", _ResourceTargetArn, &smithytraits.HTTPLabel{})
-
-	GetResourceTargetOutput_Arn = GetResourceTargetOutput.AddMember("Arn", _ResourceTargetArn)
-
-	GetResourceTargetOutput_CreatedAt = GetResourceTargetOutput.AddMember("CreatedAt", smithyprelude.Timestamp)
-
-	GetResourceTargetOutput_ExternalIdentifier = GetResourceTargetOutput.AddMember("ExternalIdentifier", smithyprelude.String)
-
-	GetResourceTargetOutput_ExternalName = GetResourceTargetOutput.AddMember("ExternalName", smithyprelude.String)
-
-	GetResourceTargetOutput_LastSyncedAt = GetResourceTargetOutput.AddMember("LastSyncedAt", smithyprelude.Timestamp)
-
-	GetResourceTargetOutput_Name = GetResourceTargetOutput.AddMember("Name", smithyprelude.String)
-
-	GetResourceTargetOutput_ProviderArn = GetResourceTargetOutput.AddMember("ProviderArn", _ResourceProviderArn)
-
-	GetResourceTargetOutput_ProviderType = GetResourceTargetOutput.AddMember("ProviderType", ResourceProviderType)
-
-	GetResourceTargetOutput_Status = GetResourceTargetOutput.AddMember("Status", ResourceTargetStatus)
-
-	GetResourceTargetOutput_StatusMessage = GetResourceTargetOutput.AddMember("StatusMessage", smithyprelude.String)
-
-	GetResourceTargetOutput_TargetConfiguration = GetResourceTargetOutput.AddMember("TargetConfiguration", ResourceTargetConfiguration)
-
-	GetResourceTargetOutput_TargetConfigurationSource = GetResourceTargetOutput.AddMember("TargetConfigurationSource", ResourceTargetConfigurationSource)
-
-	GetResourceTargetOutput_TargetMetadata = GetResourceTargetOutput.AddMember("TargetMetadata", ResourceTargetMetadata)
-
-	GetResourceTargetOutput_TargetType = GetResourceTargetOutput.AddMember("TargetType", ResourceTargetType)
-
-	GetResourceTargetOutput_UpdatedAt = GetResourceTargetOutput.AddMember("UpdatedAt", smithyprelude.Timestamp)
-
-	ListAppliancesInput_MaxResults = ListAppliancesInput.AddMember("MaxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListAppliancesInput_NextToken = ListAppliancesInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListAppliancesOutput_Appliances = ListAppliancesOutput.AddMember("Appliances", _ApplianceListMemberList)
-
-	ListAppliancesOutput_NextToken = ListAppliancesOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListDisksInput_ApplianceArn = ListDisksInput.AddMember("ApplianceArn", _ApplianceArn, &smithytraits.HTTPLabel{})
-
-	ListDisksInput_NodeArn = ListDisksInput.AddMember("NodeArn", _NodeArn, &smithytraits.HTTPLabel{})
-
-	ListDisksInput_MaxResults = ListDisksInput.AddMember("MaxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListDisksInput_NextToken = ListDisksInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListDisksOutput_Disks = ListDisksOutput.AddMember("Disks", _DiskSummaryList)
-
-	ListDisksOutput_NextToken = ListDisksOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListNodesInput_ApplianceArn = ListNodesInput.AddMember("ApplianceArn", _ApplianceArn, &smithytraits.HTTPLabel{})
-
-	ListNodesInput_MaxResults = ListNodesInput.AddMember("MaxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListNodesInput_NextToken = ListNodesInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListNodesOutput_Nodes = ListNodesOutput.AddMember("Nodes", _ApplianceNodeListMemberList)
-
-	ListNodesOutput_NextToken = ListNodesOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListResourceProvidersInput_ApplianceArn = ListResourceProvidersInput.AddMember("ApplianceArn", _ApplianceArn, &smithytraits.HTTPQuery{Name: "applianceArn"})
-
-	ListResourceProvidersInput_MaxResults = ListResourceProvidersInput.AddMember("MaxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListResourceProvidersInput_NextToken = ListResourceProvidersInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListResourceProvidersInput_ResourceProviderType = ListResourceProvidersInput.AddMember("ResourceProviderType", ResourceProviderType, &smithytraits.HTTPQuery{Name: "resourceProviderType"})
-
-	ListResourceProvidersOutput_NextToken = ListResourceProvidersOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListResourceProvidersOutput_Items = ListResourceProvidersOutput.AddMember("Items", _ResourceProviderList)
-
-	ListResourceTargetsInput_MaxResults = ListResourceTargetsInput.AddMember("MaxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
-
-	ListResourceTargetsInput_NextToken = ListResourceTargetsInput.AddMember("NextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
-
-	ListResourceTargetsInput_ResourceProviderArn = ListResourceTargetsInput.AddMember("ResourceProviderArn", _ResourceProviderArn, &smithytraits.HTTPQuery{Name: "resourceProviderArn"})
-
-	ListResourceTargetsInput_ResourceTargetType = ListResourceTargetsInput.AddMember("ResourceTargetType", ResourceTargetType, &smithytraits.HTTPQuery{Name: "resourceTargetType"})
-
-	ListResourceTargetsOutput_Items = ListResourceTargetsOutput.AddMember("Items", _ResourceTargetList)
-
-	ListResourceTargetsOutput_NextToken = ListResourceTargetsOutput.AddMember("NextToken", smithyprelude.String)
-
-	ListTagsInput_ResourceArn = ListTagsInput.AddMember("ResourceArn", _TaggableResourceArn, &smithytraits.HTTPLabel{})
-
-	ListTagsOutput_Tags = ListTagsOutput.AddMember("Tags", _AwsTagMap)
-
-	PutAgentUpgradeSettingsInput_ApplianceArn = PutAgentUpgradeSettingsInput.AddMember("ApplianceArn", _ApplianceArn, &smithytraits.HTTPLabel{})
-
-	PutAgentUpgradeSettingsInput_EnableAutoUpgrade = PutAgentUpgradeSettingsInput.AddMember("EnableAutoUpgrade", smithyprelude.Boolean)
-
-	PutAgentUpgradeSettingsInput_StartHourUtc = PutAgentUpgradeSettingsInput.AddMember("StartHourUtc", _HourOfDayUtc)
-
-	PutAgentUpgradeSettingsInput_EndHourUtc = PutAgentUpgradeSettingsInput.AddMember("EndHourUtc", _HourOfDayUtc)
-
-	StartResourceProviderAgentUpgradeInput_Arn = StartResourceProviderAgentUpgradeInput.AddMember("Arn", _ResourceProviderArn, &smithytraits.HTTPLabel{})
-
-	StartResourceProviderAgentUpgradeOutput_UpgradeStartedAt = StartResourceProviderAgentUpgradeOutput.AddMember("UpgradeStartedAt", smithyprelude.Timestamp)
-
-	StartResourceProviderMigrationInput_Arn = StartResourceProviderMigrationInput.AddMember("Arn", _ResourceProviderArn, &smithytraits.HTTPLabel{})
-
-	StartResourceProviderMigrationInput_DestinationApplianceArn = StartResourceProviderMigrationInput.AddMember("DestinationApplianceArn", _ApplianceArn)
-
-	StartResourceProviderMigrationOutput_MigrationStartedAt = StartResourceProviderMigrationOutput.AddMember("MigrationStartedAt", smithyprelude.Timestamp)
-
-	StartResourceProviderSyncInput_Arn = StartResourceProviderSyncInput.AddMember("Arn", _ResourceProviderArn, &smithytraits.HTTPLabel{})
-
-	StartResourceProviderSyncOutput_SyncStartedAt = StartResourceProviderSyncOutput.AddMember("SyncStartedAt", smithyprelude.Timestamp)
-
-	TagResourceInput_ResourceArn = TagResourceInput.AddMember("ResourceArn", _TaggableResourceArn, &smithytraits.HTTPLabel{})
-
-	TagResourceInput_Tags = TagResourceInput.AddMember("Tags", _AwsTagMap)
-
-	UntagResourceInput_ResourceArn = UntagResourceInput.AddMember("ResourceArn", _TaggableResourceArn, &smithytraits.HTTPLabel{})
-
-	UntagResourceInput_TagKeys = UntagResourceInput.AddMember("TagKeys", _TagKeyList)
-
-	UpdateApplianceInput_ApplianceArn = UpdateApplianceInput.AddMember("ApplianceArn", _ApplianceArn, &smithytraits.HTTPLabel{})
-
-	UpdateApplianceInput_ApplianceName = UpdateApplianceInput.AddMember("ApplianceName", smithyprelude.String)
-
-	UpdateApplianceInput_ApplianceIamRoleArn = UpdateApplianceInput.AddMember("ApplianceIamRoleArn", _RoleArn)
-
-	UpdateApplianceInput_NodeFaultTolerance = UpdateApplianceInput.AddMember("NodeFaultTolerance", smithyprelude.Integer)
-
-	UpdateApplianceInput_NetworkConfiguration = UpdateApplianceInput.AddMember("NetworkConfiguration", ApplianceNetworkConfigurationForUpdate)
-
-	UpdateApplianceInput_ApplianceOperationMode = UpdateApplianceInput.AddMember("ApplianceOperationMode", ApplianceOperationModeForUpdate)
-
-	UpdateApplianceOutput_ApplianceArn = UpdateApplianceOutput.AddMember("ApplianceArn", _ApplianceArn)
-
-	UpdateApplianceOutput_ApplianceName = UpdateApplianceOutput.AddMember("ApplianceName", smithyprelude.String)
-
-	UpdateApplianceOutput_ApplianceOperationMode = UpdateApplianceOutput.AddMember("ApplianceOperationMode", ApplianceOperationMode)
-
-	UpdateResourceProviderInput_Arn = UpdateResourceProviderInput.AddMember("Arn", _ResourceProviderArn, &smithytraits.HTTPLabel{})
-
-	UpdateResourceProviderInput_Name = UpdateResourceProviderInput.AddMember("Name", _ResourceName)
-
-	UpdateResourceProviderInput_ProviderConfiguration = UpdateResourceProviderInput.AddMember("ProviderConfiguration", ResourceProviderConfiguration)
-
-	UpdateResourceProviderInput_SecretConfigurationArn = UpdateResourceProviderInput.AddMember("SecretConfigurationArn", _SecretConfigurationArn)
-
-	UpdateResourceProviderInput_TargetConfiguration = UpdateResourceProviderInput.AddMember("TargetConfiguration", ResourceTargetConfigurations)
-
-	UpdateResourceProviderInput_TargetTagsOnCreate = UpdateResourceProviderInput.AddMember("TargetTagsOnCreate", _ResourceTargetTagsOnCreate)
-
-	UpdateResourceProviderInput_TargetTagKeysToSync = UpdateResourceProviderInput.AddMember("TargetTagKeysToSync", _ResourceTargetTagKeyToSyncList)
-
-	UpdateResourceProviderInput_AutoDeleteNotFoundTargetsAfterDays = UpdateResourceProviderInput.AddMember("AutoDeleteNotFoundTargetsAfterDays", smithyprelude.Integer)
-
-	UpdateResourceTargetInput_Arn = UpdateResourceTargetInput.AddMember("Arn", _ResourceTargetArn, &smithytraits.HTTPLabel{})
-
-	UpdateResourceTargetInput_Name = UpdateResourceTargetInput.AddMember("Name", _ResourceName)
-
-	UpdateResourceTargetInput_TargetConfiguration = UpdateResourceTargetInput.AddMember("TargetConfiguration", ResourceTargetConfiguration)
-
-	UpdateResourceTargetInput_TargetConfigurationSource = UpdateResourceTargetInput.AddMember("TargetConfigurationSource", ResourceTargetConfigurationSource)
-
-	VerifyNodesInput_ApplianceArn = VerifyNodesInput.AddMember("ApplianceArn", _ApplianceArn)
-
-	VerifyNodesInput_NodeArns = VerifyNodesInput.AddMember("NodeArns", _NodeArnList)
-
-	VerifyNodesOutput_VerifiedNodes = VerifyNodesOutput.AddMember("VerifiedNodes", _VerifiedApplianceNodeList)
-
-}
+	Code: 200}}, DirectMask: 0x2}
+var t31 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 403}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t32 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 409}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t33 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 500}}, Other: []smithy.Trait{&smithytraits.Error{Type: "server"}}, DirectMask: 0x40}
+var t34 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 404}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t35 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}}
+var t36 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, nil, nil, &smithytraits.Sensitive{}}, DirectMask: 0x100}
+var t37 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 402}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t38 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 429}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t39 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, nil, nil, &smithytraits.HTTPError{Code: 400}}, Other: []smithy.Trait{&smithytraits.Error{Type: "client"}}, DirectMask: 0x40}
+var t40 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, &smithytraits.HTTPLabel{}}, DirectMask: 0x4}
+var t41 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "force"}}, DirectMask: 0x10}
+var t42 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "platform"}}, DirectMask: 0x10}
+var t43 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "maxResults"}}, DirectMask: 0x10}
+var t44 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "nextToken"}}, DirectMask: 0x10}
+var t45 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "applianceArn"}}, DirectMask: 0x10}
+var t46 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceProviderType"}}, DirectMask: 0x10}
+var t47 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceProviderArn"}}, DirectMask: 0x10}
+var t48 = smithy.TraitSet{Indexed: []smithy.Trait{nil, nil, nil, nil, &smithytraits.HTTPQuery{Name: "resourceTargetType"}}, DirectMask: 0x10}
+
+var mAccessDeniedException = smithy.SchemaMembers{List: []*smithy.Schema{&sAccessDeniedException_Message}}
+var mAgentPlatform = smithy.SchemaMembers{List: []*smithy.Schema{&sAgentPlatform_WINDOWS, &sAgentPlatform_LINUX_RPM, &sAgentPlatform_LINUX_SUSE_RPM, &sAgentPlatform_LINUX_DEB, &sAgentPlatform_LINUX_SCRIPT}}
+var mApplianceEnvironmentType = smithy.SchemaMembers{List: []*smithy.Schema{&sApplianceEnvironmentType_EC2, &sApplianceEnvironmentType_VMWARE}}
+var mApplianceHealthStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sApplianceHealthStatus_UNKNOWN, &sApplianceHealthStatus_HEALTHY, &sApplianceHealthStatus_WARNING, &sApplianceHealthStatus_CRITICAL}}
+var mApplianceListMember = smithy.SchemaMembers{List: []*smithy.Schema{&sApplianceListMember_ApplianceArn, &sApplianceListMember_ApplianceName, &sApplianceListMember_EnvironmentType, &sApplianceListMember_ApplianceManagementStatus, &sApplianceListMember_ApplianceOperationMode, &sApplianceListMember_HealthStatus, &sApplianceListMember_Notifications, &sApplianceListMember_CreatedAt, &sApplianceListMember_DeletedAt, &sApplianceListMember_PatchedAt}, Hash: &hApplianceListMember}
+var m_ApplianceListMemberList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplianceListMemberList_member}}
+var mApplianceManagementStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sApplianceManagementStatus_PENDING, &sApplianceManagementStatus_AVAILABLE, &sApplianceManagementStatus_DELETING, &sApplianceManagementStatus_DELETED, &sApplianceManagementStatus_UPDATING, &sApplianceManagementStatus_DELETE_FAILED, &sApplianceManagementStatus_DISCONNECTED, &sApplianceManagementStatus_SUSPENDED}}
+var mApplianceNetworkConfigurationForCreate = smithy.SchemaMembers{List: []*smithy.Schema{&sApplianceNetworkConfigurationForCreate_SubnetGateway, &sApplianceNetworkConfigurationForCreate_SubnetMask, &sApplianceNetworkConfigurationForCreate_DnsServers, &sApplianceNetworkConfigurationForCreate_NtpServers, &sApplianceNetworkConfigurationForCreate_DomainName, &sApplianceNetworkConfigurationForCreate_SearchDomains}}
+var mApplianceNetworkConfigurationForGetAppliance = smithy.SchemaMembers{List: []*smithy.Schema{&sApplianceNetworkConfigurationForGetAppliance_DomainName, &sApplianceNetworkConfigurationForGetAppliance_SearchDomains, &sApplianceNetworkConfigurationForGetAppliance_DnsServers, &sApplianceNetworkConfigurationForGetAppliance_NtpServers, &sApplianceNetworkConfigurationForGetAppliance_SubnetGateway, &sApplianceNetworkConfigurationForGetAppliance_SubnetMask}}
+var mApplianceNetworkConfigurationForUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sApplianceNetworkConfigurationForUpdate_DomainName, &sApplianceNetworkConfigurationForUpdate_SearchDomains, &sApplianceNetworkConfigurationForUpdate_DnsServers, &sApplianceNetworkConfigurationForUpdate_NtpServers}}
+var mApplianceNodeListMember = smithy.SchemaMembers{List: []*smithy.Schema{&sApplianceNodeListMember_ApplianceArn, &sApplianceNodeListMember_NodeArn, &sApplianceNodeListMember_IpAddress, &sApplianceNodeListMember_EnvironmentType, &sApplianceNodeListMember_NodeManagementStatus, &sApplianceNodeListMember_HealthStatus, &sApplianceNodeListMember_Notifications, &sApplianceNodeListMember_CreatedAt, &sApplianceNodeListMember_DeletedAt, &sApplianceNodeListMember_SoftwareVersion}, Hash: &hApplianceNodeListMember}
+var m_ApplianceNodeListMemberList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ApplianceNodeListMemberList_member}}
+var mApplianceOperationMode = smithy.SchemaMembers{List: []*smithy.Schema{&sApplianceOperationMode_PENDING, &sApplianceOperationMode_RUNNING, &sApplianceOperationMode_PAUSED}}
+var mApplianceOperationModeForUpdate = smithy.SchemaMembers{List: []*smithy.Schema{&sApplianceOperationModeForUpdate_RUNNING, &sApplianceOperationModeForUpdate_PAUSED}}
+var m_AwsTagMap = smithy.SchemaMembers{List: []*smithy.Schema{&s_AwsTagMap_key, &s_AwsTagMap_value}}
+var mConflictException = smithy.SchemaMembers{List: []*smithy.Schema{&sConflictException_Message}}
+var mDiskStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sDiskStatus_AVAILABLE, &sDiskStatus_ASSOCIATED}}
+var m_DiskSummaryList = smithy.SchemaMembers{List: []*smithy.Schema{&s_DiskSummaryList_member}}
+var mDiskType = smithy.SchemaMembers{List: []*smithy.Schema{&sDiskType_DATA, &sDiskType_METADATA}}
+var mInternalServerException = smithy.SchemaMembers{List: []*smithy.Schema{&sInternalServerException_Message}}
+var mListDisksDiskSummary = smithy.SchemaMembers{List: []*smithy.Schema{&sListDisksDiskSummary_DiskIdentifier, &sListDisksDiskSummary_DevicePath, &sListDisksDiskSummary_SizeInBytes, &sListDisksDiskSummary_Status, &sListDisksDiskSummary_AssociatedAt, &sListDisksDiskSummary_DiskType}}
+var mMssqlDatabaseRecoveryModel = smithy.SchemaMembers{List: []*smithy.Schema{&sMssqlDatabaseRecoveryModel_SIMPLE, &sMssqlDatabaseRecoveryModel_FULL, &sMssqlDatabaseRecoveryModel_BULK_LOGGED}}
+var mNasProtocol = smithy.SchemaMembers{List: []*smithy.Schema{&sNasProtocol_NFS_3, &sNasProtocol_NFS_4_1, &sNasProtocol_SMB}}
+var m_NodeArnList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NodeArnList_member}}
+var mNodeHealthStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sNodeHealthStatus_UNKNOWN, &sNodeHealthStatus_HEALTHY, &sNodeHealthStatus_WARNING, &sNodeHealthStatus_CRITICAL}}
+var mNodeManagementStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sNodeManagementStatus_PENDING_VERIFICATION, &sNodeManagementStatus_PENDING_NODE_ADDITION, &sNodeManagementStatus_AVAILABLE, &sNodeManagementStatus_FAILED, &sNodeManagementStatus_UPDATING, &sNodeManagementStatus_DELETING, &sNodeManagementStatus_DELETED}}
+var mNotification = smithy.SchemaMembers{List: []*smithy.Schema{&sNotification_Message}}
+var m_NotificationList = smithy.SchemaMembers{List: []*smithy.Schema{&s_NotificationList_member}}
+var mResourceNotFoundException = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceNotFoundException_Message}}
+var mResourceProviderAgentComplianceStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderAgentComplianceStatus_NON_COMPLIANT, &sResourceProviderAgentComplianceStatus_UP_TO_DATE, &sResourceProviderAgentComplianceStatus_UPGRADE_AVAILABLE}}
+var mResourceProviderAgentUpgradeStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderAgentUpgradeStatus_PENDING, &sResourceProviderAgentUpgradeStatus_RUNNING, &sResourceProviderAgentUpgradeStatus_COMPLETED, &sResourceProviderAgentUpgradeStatus_FAILED}}
+var mResourceProviderConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderConfiguration_MssqlServer, &sResourceProviderConfiguration_NasShare, &sResourceProviderConfiguration_OracledbServer, &sResourceProviderConfiguration_OracledbCluster, &sResourceProviderConfiguration_ServerHost, &sResourceProviderConfiguration_VmwareEsxi, &sResourceProviderConfiguration_VmwareVcenter}}
+var mResourceProviderConfigurationForMssqlServer = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderConfigurationForMssqlServer_Endpoint}}
+var mResourceProviderConfigurationForNasShare = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderConfigurationForNasShare_SharePath, &sResourceProviderConfigurationForNasShare_Protocol}}
+var mResourceProviderConfigurationForOracledbCluster = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderConfigurationForOracledbCluster_AlternativeEndpoint, &sResourceProviderConfigurationForOracledbCluster_Endpoint}}
+var mResourceProviderConfigurationForOracledbServer = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderConfigurationForOracledbServer_Endpoint}}
+var mResourceProviderConfigurationForServerHost = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderConfigurationForServerHost_Endpoint}}
+var mResourceProviderConfigurationForVmwareEsxi = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderConfigurationForVmwareEsxi_Endpoint, &sResourceProviderConfigurationForVmwareEsxi_MaxConcurrentStreamsPerDatastore, &sResourceProviderConfigurationForVmwareEsxi_MinFreeDatastoreSpaceForBackupPercentage, &sResourceProviderConfigurationForVmwareEsxi_MinFreeDatastoreSpaceForBackupGB}}
+var mResourceProviderConfigurationForVmwareVcenter = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderConfigurationForVmwareVcenter_Endpoint, &sResourceProviderConfigurationForVmwareVcenter_MaxConcurrentStreamsPerDatastore, &sResourceProviderConfigurationForVmwareVcenter_MinFreeDatastoreSpaceForBackupPercentage, &sResourceProviderConfigurationForVmwareVcenter_MinFreeDatastoreSpaceForBackupGB, &sResourceProviderConfigurationForVmwareVcenter_MaxConcurrentVmBackups}}
+var m_ResourceProviderList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceProviderList_member}}
+var mResourceProviderListItem = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderListItem_AgentComplianceStatus, &sResourceProviderListItem_AgentUpgradeStatus, &sResourceProviderListItem_AgentUpgradeStatusMessage, &sResourceProviderListItem_AgentVersionCurrent, &sResourceProviderListItem_AgentVersionLatest, &sResourceProviderListItem_ApplianceArn, &sResourceProviderListItem_Arn, &sResourceProviderListItem_CreatedAt, &sResourceProviderListItem_LastSyncStartedAt, &sResourceProviderListItem_LastSyncCompletedAt, &sResourceProviderListItem_Name, &sResourceProviderListItem_ProviderType, &sResourceProviderListItem_SecretConfigurationArn, &sResourceProviderListItem_Status, &sResourceProviderListItem_StatusMessage, &sResourceProviderListItem_UpdatedAt}, Hash: &hResourceProviderListItem}
+var mResourceProviderMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderMetadata_MssqlServer, &sResourceProviderMetadata_NasShare, &sResourceProviderMetadata_OracledbServer, &sResourceProviderMetadata_OracledbCluster, &sResourceProviderMetadata_ServerHost, &sResourceProviderMetadata_VmwareEsxi, &sResourceProviderMetadata_VmwareVcenter}}
+var mResourceProviderMetadataForMssqlServer = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderMetadataForMssqlServer_DatabaseCount, &sResourceProviderMetadataForMssqlServer_InstanceCount, &sResourceProviderMetadataForMssqlServer_OsName, &sResourceProviderMetadataForMssqlServer_OsType}}
+var mResourceProviderMetadataForOracledbCluster = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderMetadataForOracledbCluster_ClusterNodeCount, &sResourceProviderMetadataForOracledbCluster_DatabaseCount}}
+var mResourceProviderMetadataForOracledbServer = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderMetadataForOracledbServer_DatabaseCount, &sResourceProviderMetadataForOracledbServer_OsName, &sResourceProviderMetadataForOracledbServer_SoftwareVersion}}
+var mResourceProviderMetadataForServerHost = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderMetadataForServerHost_LogicalSizeInBytes, &sResourceProviderMetadataForServerHost_OsName, &sResourceProviderMetadataForServerHost_OsType}}
+var mResourceProviderStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderStatus_DELETING, &sResourceProviderStatus_DELETION_FAILED, &sResourceProviderStatus_MIGRATING, &sResourceProviderStatus_MIGRATION_FAILED, &sResourceProviderStatus_SYNCING, &sResourceProviderStatus_SYNC_COMPLETED, &sResourceProviderStatus_SYNC_FAILED}}
+var mResourceProviderType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceProviderType_MSSQL_SERVER, &sResourceProviderType_NAS_SHARE, &sResourceProviderType_ORACLEDB_SERVER, &sResourceProviderType_ORACLEDB_CLUSTER, &sResourceProviderType_SERVER_HOST, &sResourceProviderType_VMWARE_ESXI, &sResourceProviderType_VMWARE_VCENTER}}
+var mResourceTargetConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTargetConfiguration_MssqlDatabase, &sResourceTargetConfiguration_NasFilesystem, &sResourceTargetConfiguration_OracledbDatabase, &sResourceTargetConfiguration_ServerFilesystem, &sResourceTargetConfiguration_VmwareVm}}
+var mResourceTargetConfigurationForMssqlDatabase = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTargetConfigurationForMssqlDatabase_FullBackupAfterDays, &sResourceTargetConfigurationForMssqlDatabase_FullBackupAfterScheduleExpression, &sResourceTargetConfigurationForMssqlDatabase_BackupStreamCount, &sResourceTargetConfigurationForMssqlDatabase_IsCopyOnlyFull, &sResourceTargetConfigurationForMssqlDatabase_LogBackupFrequencyInMinutes}}
+var mResourceTargetConfigurationForNasFilesystem = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTargetConfigurationForNasFilesystem_AllowUnencryptedDataTransfer}}
+var mResourceTargetConfigurationForOracledbDatabase = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTargetConfigurationForOracledbDatabase_FullBackupAfterDays, &sResourceTargetConfigurationForOracledbDatabase_FullBackupAfterScheduleExpression, &sResourceTargetConfigurationForOracledbDatabase_BackupChannelCount, &sResourceTargetConfigurationForOracledbDatabase_BackupNodeHostName, &sResourceTargetConfigurationForOracledbDatabase_LogBackupFrequencyInMinutes, &sResourceTargetConfigurationForOracledbDatabase_LogRetentionOnHostInHours}}
+var mResourceTargetConfigurationForServerFilesystem = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTargetConfigurationForServerFilesystem_BackupConsistency, &sResourceTargetConfigurationForServerFilesystem_PostBackupScript, &sResourceTargetConfigurationForServerFilesystem_PreBackupScript}}
+var mResourceTargetConfigurationForVmwareVm = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTargetConfigurationForVmwareVm_BackupConsistency}}
+var mResourceTargetConfigurations = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTargetConfigurations_MssqlDatabase, &sResourceTargetConfigurations_NasFilesystem, &sResourceTargetConfigurations_OracledbDatabase, &sResourceTargetConfigurations_ServerFilesystem, &sResourceTargetConfigurations_VmwareVm}}
+var mResourceTargetConfigurationSource = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTargetConfigurationSource_PROVIDER, &sResourceTargetConfigurationSource_TARGET}}
+var m_ResourceTargetList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTargetList_member}}
+var mResourceTargetListItem = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTargetListItem_Arn, &sResourceTargetListItem_CreatedAt, &sResourceTargetListItem_ExternalIdentifier, &sResourceTargetListItem_ExternalName, &sResourceTargetListItem_LastSyncedAt, &sResourceTargetListItem_Name, &sResourceTargetListItem_ProviderArn, &sResourceTargetListItem_ProviderType, &sResourceTargetListItem_Status, &sResourceTargetListItem_StatusMessage, &sResourceTargetListItem_TargetType, &sResourceTargetListItem_UpdatedAt}, Hash: &hResourceTargetListItem}
+var mResourceTargetMetadata = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTargetMetadata_MssqlDatabase, &sResourceTargetMetadata_NasFilesystem, &sResourceTargetMetadata_OracledbDatabase, &sResourceTargetMetadata_ServerFilesystem, &sResourceTargetMetadata_VmwareVm}}
+var mResourceTargetMetadataForMssqlDatabase = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTargetMetadataForMssqlDatabase_CompatibilityLevel, &sResourceTargetMetadataForMssqlDatabase_DatabaseName, &sResourceTargetMetadataForMssqlDatabase_DatabaseIdentifier, &sResourceTargetMetadataForMssqlDatabase_FilestreamStatus, &sResourceTargetMetadataForMssqlDatabase_InstanceName, &sResourceTargetMetadataForMssqlDatabase_IsSystemDb, &sResourceTargetMetadataForMssqlDatabase_LogicalSizeInBytes, &sResourceTargetMetadataForMssqlDatabase_RecoveryModel, &sResourceTargetMetadataForMssqlDatabase_SoftwareVersion, &sResourceTargetMetadataForMssqlDatabase_TransparentDataEncryptionEnabled}, Hash: &hResourceTargetMetadataForMssqlDatabase}
+var mResourceTargetMetadataForOracledbDatabase = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTargetMetadataForOracledbDatabase_DatabaseName, &sResourceTargetMetadataForOracledbDatabase_DatabaseIdentifier, &sResourceTargetMetadataForOracledbDatabase_LogicalSizeInBytes, &sResourceTargetMetadataForOracledbDatabase_SoftwareVersion, &sResourceTargetMetadataForOracledbDatabase_TransparentDataEncryptionEnabled}}
+var mResourceTargetMetadataForVmwareVm = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTargetMetadataForVmwareVm_GuestOsType, &sResourceTargetMetadataForVmwareVm_IpAddress, &sResourceTargetMetadataForVmwareVm_LogicalSizeInBytes, &sResourceTargetMetadataForVmwareVm_ResourcePoolPath, &sResourceTargetMetadataForVmwareVm_VirtualHardwareVersion, &sResourceTargetMetadataForVmwareVm_VmFolderPath, &sResourceTargetMetadataForVmwareVm_VmName, &sResourceTargetMetadataForVmwareVm_VmMoId, &sResourceTargetMetadataForVmwareVm_VmwareToolsStatus}, Hash: &hResourceTargetMetadataForVmwareVm}
+var mResourceTargetStatus = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTargetStatus_AVAILABLE, &sResourceTargetStatus_UNAVAILABLE, &sResourceTargetStatus_NOT_FOUND, &sResourceTargetStatus_DELETING, &sResourceTargetStatus_MIGRATING}}
+var m_ResourceTargetTagKeyToSyncList = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTargetTagKeyToSyncList_member}}
+var m_ResourceTargetTagsOnCreate = smithy.SchemaMembers{List: []*smithy.Schema{&s_ResourceTargetTagsOnCreate_key, &s_ResourceTargetTagsOnCreate_value}}
+var mResourceTargetType = smithy.SchemaMembers{List: []*smithy.Schema{&sResourceTargetType_MSSQL_DATABASE, &sResourceTargetType_NAS_FILESYSTEM, &sResourceTargetType_ORACLEDB_DATABASE, &sResourceTargetType_SERVER_FILESYSTEM, &sResourceTargetType_VMWARE_VM}}
+var mServerFilesystemBackupConsistency = smithy.SchemaMembers{List: []*smithy.Schema{&sServerFilesystemBackupConsistency_NON_CONSISTENT, &sServerFilesystemBackupConsistency_CRASH_CONSISTENT, &sServerFilesystemBackupConsistency_CRASH_CONSISTENT_FALLBACK_TO_NON_CONSISTENT}}
+var mServerFilesystemPostBackupScript = smithy.SchemaMembers{List: []*smithy.Schema{&sServerFilesystemPostBackupScript_ScriptParams, &sServerFilesystemPostBackupScript_ScriptPath, &sServerFilesystemPostBackupScript_TimeoutInMinutes}}
+var mServerFilesystemPreBackupScript = smithy.SchemaMembers{List: []*smithy.Schema{&sServerFilesystemPreBackupScript_ContinueBackupOnScriptFailure, &sServerFilesystemPreBackupScript_ScriptParams, &sServerFilesystemPreBackupScript_ScriptPath, &sServerFilesystemPreBackupScript_TimeoutInMinutes}}
+var mServiceQuotaExceededException = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaExceededException_Message, &sServiceQuotaExceededException_ResourceType, &sServiceQuotaExceededException_ResourceId, &sServiceQuotaExceededException_ServiceCode}}
+var mServiceQuotaResourceType = smithy.SchemaMembers{List: []*smithy.Schema{&sServiceQuotaResourceType_ACCOUNT}}
+var mSizingBackupConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSizingBackupConfiguration_VmwareVm, &sSizingBackupConfiguration_MssqlDatabase, &sSizingBackupConfiguration_OracleDatabase, &sSizingBackupConfiguration_Nas, &sSizingBackupConfiguration_PhysicalServer}}
+var mSizingBackupRule = smithy.SchemaMembers{List: []*smithy.Schema{&sSizingBackupRule_Frequency, &sSizingBackupRule_FrequencyUnit, &sSizingBackupRule_DeleteAfterDays, &sSizingBackupRule_EnableContinuousBackup, &sSizingBackupRule_LogBackupFrequencyInMinutes}}
+var m_SizingBackupRuleList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SizingBackupRuleList_member}}
+var mSizingDatabaseBackupConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSizingDatabaseBackupConfiguration_BackupRules, &sSizingDatabaseBackupConfiguration_FullBackupAfterDays, &sSizingDatabaseBackupConfiguration_LogChangeRatePercent}}
+var mSizingIntervalUnit = smithy.SchemaMembers{List: []*smithy.Schema{&sSizingIntervalUnit_HOURS, &sSizingIntervalUnit_DAYS, &sSizingIntervalUnit_WEEKS, &sSizingIntervalUnit_MONTHS, &sSizingIntervalUnit_YEARS}}
+var mSizingNasBackupConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSizingNasBackupConfiguration_DataProfile, &sSizingNasBackupConfiguration_InitialFileCountInMillions, &sSizingNasBackupConfiguration_BackupRules}}
+var mSizingNasDataProfile = smithy.SchemaMembers{List: []*smithy.Schema{&sSizingNasDataProfile_STANDARD, &sSizingNasDataProfile_STRUCTURED, &sSizingNasDataProfile_NON_DEDUPABLE}}
+var mSizingNodeType = smithy.SchemaMembers{List: []*smithy.Schema{&sSizingNodeType_EC2, &sSizingNodeType_VMWARE}}
+var mSizingProjection = smithy.SchemaMembers{List: []*smithy.Schema{&sSizingProjection_Year, &sSizingProjection_RequiredNodeCount, &sSizingProjection_DataStorageSizeTiBPerNode, &sSizingProjection_MetadataStorageSizeTiBPerNode}}
+var m_SizingProjectionList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SizingProjectionList_member}}
+var mSizingStandardBackupConfiguration = smithy.SchemaMembers{List: []*smithy.Schema{&sSizingStandardBackupConfiguration_BackupRules}}
+var mSizingWorkload = smithy.SchemaMembers{List: []*smithy.Schema{&sSizingWorkload_InitialSizeTiB, &sSizingWorkload_ChangeRatePercent, &sSizingWorkload_AnnualGrowthRatePercent, &sSizingWorkload_CompletionWindowMinutes, &sSizingWorkload_EnableCopyToCloud, &sSizingWorkload_BackupConfiguration}}
+var m_SizingWorkloadList = smithy.SchemaMembers{List: []*smithy.Schema{&s_SizingWorkloadList_member}}
+var m_StringList = smithy.SchemaMembers{List: []*smithy.Schema{&s_StringList_member}}
+var m_TagKeyList = smithy.SchemaMembers{List: []*smithy.Schema{&s_TagKeyList_member}}
+var mThrottlingException = smithy.SchemaMembers{List: []*smithy.Schema{&sThrottlingException_Message}}
+var mValidationException = smithy.SchemaMembers{List: []*smithy.Schema{&sValidationException_Message}}
+var m_VerifiedApplianceNodeList = smithy.SchemaMembers{List: []*smithy.Schema{&s_VerifiedApplianceNodeList_member}}
+var mVerifiedApplianceNodeListMember = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifiedApplianceNodeListMember_NodeArn, &sVerifiedApplianceNodeListMember_NodeManagementStatus}}
+var mVmwareVmBackupConsistency = smithy.SchemaMembers{List: []*smithy.Schema{&sVmwareVmBackupConsistency_APP_CONSISTENT_FALLBACK_TO_CRASH_CONSISTENT, &sVmwareVmBackupConsistency_APP_CONSISTENT, &sVmwareVmBackupConsistency_CRASH_CONSISTENT}}
+var mAssociateDiskInput = smithy.SchemaMembers{List: []*smithy.Schema{&sAssociateDiskInput_ApplianceArn, &sAssociateDiskInput_NodeArn, &sAssociateDiskInput_DiskIdentifier, &sAssociateDiskInput_DiskType}}
+var mCreateApplianceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApplianceInput_ApplianceName, &sCreateApplianceInput_EnvironmentType, &sCreateApplianceInput_ApplianceIamRoleArn, &sCreateApplianceInput_NodeFaultTolerance, &sCreateApplianceInput_NetworkConfiguration, &sCreateApplianceInput_ClientToken, &sCreateApplianceInput_Tags}}
+var mCreateApplianceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateApplianceOutput_ApplianceArn, &sCreateApplianceOutput_CreatedAt, &sCreateApplianceOutput_Image, &sCreateApplianceOutput_AwsOvaImageRootCertificateDownloadUrl, &sCreateApplianceOutput_ActivationToken, &sCreateApplianceOutput_ActivationTokenExpiresAt}}
+var mCreateResourceProviderInput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateResourceProviderInput_ApplianceArn, &sCreateResourceProviderInput_ClientToken, &sCreateResourceProviderInput_Name, &sCreateResourceProviderInput_ProviderConfiguration, &sCreateResourceProviderInput_ProviderType, &sCreateResourceProviderInput_SecretConfigurationArn, &sCreateResourceProviderInput_Tags, &sCreateResourceProviderInput_TargetConfiguration, &sCreateResourceProviderInput_TargetTagsOnCreate, &sCreateResourceProviderInput_TargetTagKeysToSync, &sCreateResourceProviderInput_AutoDeleteNotFoundTargetsAfterDays}, Hash: &hCreateResourceProviderInput}
+var mCreateResourceProviderOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sCreateResourceProviderOutput_Arn}}
+var mDeleteApplianceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteApplianceInput_ApplianceArn, &sDeleteApplianceInput_Force}}
+var mDeleteApplianceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteApplianceOutput_ApplianceArn, &sDeleteApplianceOutput_ApplianceManagementStatus}}
+var mDeleteNodeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteNodeInput_ApplianceArn, &sDeleteNodeInput_NodeArn}}
+var mDeleteNodeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteNodeOutput_ApplianceArn, &sDeleteNodeOutput_NodeArn, &sDeleteNodeOutput_NodeManagementStatus}}
+var mDeleteResourceProviderInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResourceProviderInput_Arn}}
+var mDeleteResourceTargetInput = smithy.SchemaMembers{List: []*smithy.Schema{&sDeleteResourceTargetInput_Arn}}
+var mGetActivationCredentialsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetActivationCredentialsInput_ApplianceArn}}
+var mGetActivationCredentialsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetActivationCredentialsOutput_Image, &sGetActivationCredentialsOutput_AwsOvaImageRootCertificateDownloadUrl, &sGetActivationCredentialsOutput_ActivationTokenExpiresAt, &sGetActivationCredentialsOutput_ActivationToken}}
+var mGetAgentDownloadInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAgentDownloadInput_ApplianceArn, &sGetAgentDownloadInput_Platform}}
+var mGetAgentDownloadOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAgentDownloadOutput_AgentDownloadUrl, &sGetAgentDownloadOutput_AgentVersion, &sGetAgentDownloadOutput_SigningCertificateDownloadUrl, &sGetAgentDownloadOutput_AgentCertificateBundleDownloadUrl}}
+var mGetAgentUpgradeSettingsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAgentUpgradeSettingsInput_ApplianceArn}}
+var mGetAgentUpgradeSettingsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetAgentUpgradeSettingsOutput_EnableAutoUpgrade, &sGetAgentUpgradeSettingsOutput_StartHourUtc, &sGetAgentUpgradeSettingsOutput_EndHourUtc}}
+var mGetApplianceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplianceInput_ApplianceArn}}
+var mGetApplianceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplianceOutput_ApplianceArn, &sGetApplianceOutput_ApplianceName, &sGetApplianceOutput_EnvironmentType, &sGetApplianceOutput_ApplianceIamRoleArn, &sGetApplianceOutput_NodeFaultTolerance, &sGetApplianceOutput_NetworkConfiguration, &sGetApplianceOutput_ApplianceManagementStatus, &sGetApplianceOutput_ApplianceOperationMode, &sGetApplianceOutput_HealthStatus, &sGetApplianceOutput_Notifications, &sGetApplianceOutput_CreatedAt, &sGetApplianceOutput_DeletedAt, &sGetApplianceOutput_PatchedAt, &sGetApplianceOutput_SoftwareVersion, &sGetApplianceOutput_Tags}, Hash: &hGetApplianceOutput}
+var mGetApplianceSizingRecommendationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplianceSizingRecommendationInput_Workloads, &sGetApplianceSizingRecommendationInput_ProjectionYears, &sGetApplianceSizingRecommendationInput_NodeFaultTolerance, &sGetApplianceSizingRecommendationInput_NodeType}}
+var mGetApplianceSizingRecommendationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetApplianceSizingRecommendationOutput_Projections}}
+var mGetNodeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNodeInput_ApplianceArn, &sGetNodeInput_NodeArn}}
+var mGetNodeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetNodeOutput_ApplianceArn, &sGetNodeOutput_NodeArn, &sGetNodeOutput_IpAddress, &sGetNodeOutput_EnvironmentType, &sGetNodeOutput_NodeManagementStatus, &sGetNodeOutput_HealthStatus, &sGetNodeOutput_Notifications, &sGetNodeOutput_CreatedAt, &sGetNodeOutput_DeletedAt, &sGetNodeOutput_SoftwareVersion, &sGetNodeOutput_Tags}, Hash: &hGetNodeOutput}
+var mGetResourceProviderInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourceProviderInput_Arn}}
+var mGetResourceProviderOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourceProviderOutput_AgentComplianceStatus, &sGetResourceProviderOutput_AgentUpgradeStatus, &sGetResourceProviderOutput_AgentUpgradeStatusMessage, &sGetResourceProviderOutput_AgentVersionCurrent, &sGetResourceProviderOutput_AgentVersionLatest, &sGetResourceProviderOutput_ApplianceArn, &sGetResourceProviderOutput_Arn, &sGetResourceProviderOutput_CreatedAt, &sGetResourceProviderOutput_LastSyncStartedAt, &sGetResourceProviderOutput_LastSyncCompletedAt, &sGetResourceProviderOutput_Name, &sGetResourceProviderOutput_ProviderConfiguration, &sGetResourceProviderOutput_ProviderMetadata, &sGetResourceProviderOutput_ProviderType, &sGetResourceProviderOutput_SecretConfigurationArn, &sGetResourceProviderOutput_Status, &sGetResourceProviderOutput_StatusMessage, &sGetResourceProviderOutput_TargetConfiguration, &sGetResourceProviderOutput_TargetTagsOnCreate, &sGetResourceProviderOutput_TargetTagKeysToSync, &sGetResourceProviderOutput_AutoDeleteNotFoundTargetsAfterDays, &sGetResourceProviderOutput_UpdatedAt}, Hash: &hGetResourceProviderOutput}
+var mGetResourceTargetInput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourceTargetInput_Arn}}
+var mGetResourceTargetOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sGetResourceTargetOutput_Arn, &sGetResourceTargetOutput_CreatedAt, &sGetResourceTargetOutput_ExternalIdentifier, &sGetResourceTargetOutput_ExternalName, &sGetResourceTargetOutput_LastSyncedAt, &sGetResourceTargetOutput_Name, &sGetResourceTargetOutput_ProviderArn, &sGetResourceTargetOutput_ProviderType, &sGetResourceTargetOutput_Status, &sGetResourceTargetOutput_StatusMessage, &sGetResourceTargetOutput_TargetConfiguration, &sGetResourceTargetOutput_TargetConfigurationSource, &sGetResourceTargetOutput_TargetMetadata, &sGetResourceTargetOutput_TargetType, &sGetResourceTargetOutput_UpdatedAt}, Hash: &hGetResourceTargetOutput}
+var mListAppliancesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListAppliancesInput_MaxResults, &sListAppliancesInput_NextToken}}
+var mListAppliancesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListAppliancesOutput_Appliances, &sListAppliancesOutput_NextToken}}
+var mListDisksInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDisksInput_ApplianceArn, &sListDisksInput_NodeArn, &sListDisksInput_MaxResults, &sListDisksInput_NextToken}}
+var mListDisksOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListDisksOutput_Disks, &sListDisksOutput_NextToken}}
+var mListNodesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListNodesInput_ApplianceArn, &sListNodesInput_MaxResults, &sListNodesInput_NextToken}}
+var mListNodesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListNodesOutput_Nodes, &sListNodesOutput_NextToken}}
+var mListResourceProvidersInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourceProvidersInput_ApplianceArn, &sListResourceProvidersInput_MaxResults, &sListResourceProvidersInput_NextToken, &sListResourceProvidersInput_ResourceProviderType}}
+var mListResourceProvidersOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourceProvidersOutput_NextToken, &sListResourceProvidersOutput_Items}}
+var mListResourceTargetsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourceTargetsInput_MaxResults, &sListResourceTargetsInput_NextToken, &sListResourceTargetsInput_ResourceProviderArn, &sListResourceTargetsInput_ResourceTargetType}}
+var mListResourceTargetsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListResourceTargetsOutput_Items, &sListResourceTargetsOutput_NextToken}}
+var mListTagsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsInput_ResourceArn}}
+var mListTagsOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sListTagsOutput_Tags}}
+var mPutAgentUpgradeSettingsInput = smithy.SchemaMembers{List: []*smithy.Schema{&sPutAgentUpgradeSettingsInput_ApplianceArn, &sPutAgentUpgradeSettingsInput_EnableAutoUpgrade, &sPutAgentUpgradeSettingsInput_StartHourUtc, &sPutAgentUpgradeSettingsInput_EndHourUtc}}
+var mStartResourceProviderAgentUpgradeInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartResourceProviderAgentUpgradeInput_Arn}}
+var mStartResourceProviderAgentUpgradeOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartResourceProviderAgentUpgradeOutput_UpgradeStartedAt}}
+var mStartResourceProviderMigrationInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartResourceProviderMigrationInput_Arn, &sStartResourceProviderMigrationInput_DestinationApplianceArn}}
+var mStartResourceProviderMigrationOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartResourceProviderMigrationOutput_MigrationStartedAt}}
+var mStartResourceProviderSyncInput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartResourceProviderSyncInput_Arn}}
+var mStartResourceProviderSyncOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sStartResourceProviderSyncOutput_SyncStartedAt}}
+var mTagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sTagResourceInput_ResourceArn, &sTagResourceInput_Tags}}
+var mUntagResourceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUntagResourceInput_ResourceArn, &sUntagResourceInput_TagKeys}}
+var mUpdateApplianceInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateApplianceInput_ApplianceArn, &sUpdateApplianceInput_ApplianceName, &sUpdateApplianceInput_ApplianceIamRoleArn, &sUpdateApplianceInput_NodeFaultTolerance, &sUpdateApplianceInput_NetworkConfiguration, &sUpdateApplianceInput_ApplianceOperationMode}}
+var mUpdateApplianceOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateApplianceOutput_ApplianceArn, &sUpdateApplianceOutput_ApplianceName, &sUpdateApplianceOutput_ApplianceOperationMode}}
+var mUpdateResourceProviderInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateResourceProviderInput_Arn, &sUpdateResourceProviderInput_Name, &sUpdateResourceProviderInput_ProviderConfiguration, &sUpdateResourceProviderInput_SecretConfigurationArn, &sUpdateResourceProviderInput_TargetConfiguration, &sUpdateResourceProviderInput_TargetTagsOnCreate, &sUpdateResourceProviderInput_TargetTagKeysToSync, &sUpdateResourceProviderInput_AutoDeleteNotFoundTargetsAfterDays}}
+var mUpdateResourceTargetInput = smithy.SchemaMembers{List: []*smithy.Schema{&sUpdateResourceTargetInput_Arn, &sUpdateResourceTargetInput_Name, &sUpdateResourceTargetInput_TargetConfiguration, &sUpdateResourceTargetInput_TargetConfigurationSource}}
+var mVerifyNodesInput = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyNodesInput_ApplianceArn, &sVerifyNodesInput_NodeArns}}
+var mVerifyNodesOutput = smithy.SchemaMembers{List: []*smithy.Schema{&sVerifyNodesOutput_VerifiedNodes}}
+
+var hApplianceListMember = smithy.MemberHash{Seed: 1, Slots: []uint16{
+	0, 2, 4, 8, 7, 0, 6, 0, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 10,
+	9, 0, 3, 0, 0, 0, 0, 0,
+}}
+var hApplianceNodeListMember = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	9, 1, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 7, 0, 4, 0, 0, 0, 10, 6, 0,
+	8, 0, 0, 5, 2, 0, 0, 0,
+}}
+var hResourceProviderListItem = smithy.MemberHash{Seed: 55, Slots: []uint16{
+	0, 0, 7, 0, 9, 6, 0, 0, 0, 11, 2, 4, 0, 0, 5, 0, 8, 10, 1, 13, 0, 0, 15, 0,
+	12, 0, 0, 14, 0, 16, 3, 0,
+}}
+var hResourceTargetListItem = smithy.MemberHash{Seed: 9, Slots: []uint16{
+	6, 12, 0, 0, 0, 8, 0, 0, 0, 0, 0, 4, 2, 0, 7, 5, 1, 0, 0, 0, 11, 0, 0, 0,
+	9, 0, 0, 3, 0, 0, 0, 10,
+}}
+var hResourceTargetMetadataForMssqlDatabase = smithy.MemberHash{Seed: 2, Slots: []uint16{
+	3, 0, 0, 0, 0, 0, 10, 6, 0, 0, 1, 0, 0, 0, 7, 0, 0, 0, 0, 5, 4, 8, 0, 0,
+	9, 0, 0, 0, 0, 0, 0, 2,
+}}
+var hResourceTargetMetadataForVmwareVm = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 0, 0, 0, 0, 2, 8, 0, 9, 5, 0, 0, 7, 0, 0, 0, 3, 0, 0, 1, 0, 0, 0,
+	0, 0, 0, 6, 0, 0, 4, 0,
+}}
+var hCreateResourceProviderInput = smithy.MemberHash{Seed: 4, Slots: []uint16{
+	0, 0, 1, 0, 3, 0, 0, 0, 0, 9, 0, 0, 0, 6, 0, 10, 7, 11, 0, 2, 0, 4, 0, 5,
+	0, 0, 0, 0, 0, 0, 8, 0,
+}}
+var hGetApplianceOutput = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	12, 1, 0, 0, 0, 13, 6, 0, 0, 0, 0, 0, 0, 7, 2, 10, 4, 3, 0, 0, 0, 14, 9, 0,
+	11, 0, 5, 0, 0, 15, 8, 0,
+}}
+var hGetNodeOutput = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	9, 1, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 7, 0, 4, 0, 0, 0, 10, 6, 0,
+	8, 0, 0, 5, 2, 11, 0, 0,
+}}
+var hGetResourceProviderOutput = smithy.MemberHash{Seed: 13, Slots: []uint16{
+	0, 11, 21, 0, 0, 0, 22, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 13, 15, 14, 16, 0,
+	2, 12, 3, 0, 0, 0, 0, 0, 20, 6, 0, 0, 0, 0, 0, 0, 0, 1, 17, 0, 5, 0, 18, 0,
+	19, 4, 0, 0, 9, 0, 7, 0, 8, 0, 0, 0, 10, 0, 0, 0,
+}}
+var hGetResourceTargetOutput = smithy.MemberHash{Seed: 209, Slots: []uint16{
+	0, 0, 0, 0, 5, 8, 12, 0, 0, 11, 13, 9, 6, 0, 15, 0, 0, 3, 0, 0, 1, 0, 0, 10,
+	2, 0, 0, 4, 14, 0, 7, 0,
+}}
+
+var sAssociateDisk = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDisk, Traits: &t0, Type: smithy.ShapeTypeOperation, Ext: &eAssociateDisk})
+var sCreateAppliance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateAppliance, Traits: &t1, Type: smithy.ShapeTypeOperation, Ext: &eCreateAppliance})
+var sCreateResourceProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResourceProvider, Traits: &t2, Type: smithy.ShapeTypeOperation, Ext: &eCreateResourceProvider})
+var sDeleteAppliance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteAppliance, Traits: &t3, Type: smithy.ShapeTypeOperation, Ext: &eDeleteAppliance})
+var sDeleteNode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNode, Traits: &t4, Type: smithy.ShapeTypeOperation, Ext: &eDeleteNode})
+var sDeleteResourceProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourceProvider, Traits: &t5, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResourceProvider})
+var sDeleteResourceTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourceTarget, Traits: &t6, Type: smithy.ShapeTypeOperation, Ext: &eDeleteResourceTarget})
+var sGetActivationCredentials = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetActivationCredentials, Traits: &t7, Type: smithy.ShapeTypeOperation, Ext: &eGetActivationCredentials})
+var sGetAgentDownload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAgentDownload, Traits: &t8, Type: smithy.ShapeTypeOperation, Ext: &eGetAgentDownload})
+var sGetAgentUpgradeSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAgentUpgradeSettings, Traits: &t9, Type: smithy.ShapeTypeOperation, Ext: &eGetAgentUpgradeSettings})
+var sGetAppliance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAppliance, Traits: &t10, Type: smithy.ShapeTypeOperation, Ext: &eGetAppliance})
+var sGetApplianceSizingRecommendation = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplianceSizingRecommendation, Traits: &t11, Type: smithy.ShapeTypeOperation, Ext: &eGetApplianceSizingRecommendation})
+var sGetNode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNode, Traits: &t12, Type: smithy.ShapeTypeOperation, Ext: &eGetNode})
+var sGetResourceProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceProvider, Traits: &t13, Type: smithy.ShapeTypeOperation, Ext: &eGetResourceProvider})
+var sGetResourceTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceTarget, Traits: &t14, Type: smithy.ShapeTypeOperation, Ext: &eGetResourceTarget})
+var sListAppliances = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppliances, Traits: &t15, Type: smithy.ShapeTypeOperation, Ext: &eListAppliances})
+var sListDisks = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDisks, Traits: &t16, Type: smithy.ShapeTypeOperation, Ext: &eListDisks})
+var sListNodes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNodes, Traits: &t17, Type: smithy.ShapeTypeOperation, Ext: &eListNodes})
+var sListResourceProviders = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceProviders, Traits: &t18, Type: smithy.ShapeTypeOperation, Ext: &eListResourceProviders})
+var sListResourceTargets = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceTargets, Traits: &t19, Type: smithy.ShapeTypeOperation, Ext: &eListResourceTargets})
+var sListTags = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTags, Traits: &t20, Type: smithy.ShapeTypeOperation, Ext: &eListTags})
+var sPutAgentUpgradeSettings = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAgentUpgradeSettings, Traits: &t21, Type: smithy.ShapeTypeOperation, Ext: &ePutAgentUpgradeSettings})
+var sStartResourceProviderAgentUpgrade = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartResourceProviderAgentUpgrade, Traits: &t22, Type: smithy.ShapeTypeOperation, Ext: &eStartResourceProviderAgentUpgrade})
+var sStartResourceProviderMigration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartResourceProviderMigration, Traits: &t23, Type: smithy.ShapeTypeOperation, Ext: &eStartResourceProviderMigration})
+var sStartResourceProviderSync = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartResourceProviderSync, Traits: &t24, Type: smithy.ShapeTypeOperation, Ext: &eStartResourceProviderSync})
+var sTagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResource, Traits: &t25, Type: smithy.ShapeTypeOperation, Ext: &eTagResource})
+var sUntagResource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResource, Traits: &t26, Type: smithy.ShapeTypeOperation, Ext: &eUntagResource})
+var sUpdateAppliance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateAppliance, Traits: &t27, Type: smithy.ShapeTypeOperation, Ext: &eUpdateAppliance})
+var sUpdateResourceProvider = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceProvider, Traits: &t28, Type: smithy.ShapeTypeOperation, Ext: &eUpdateResourceProvider})
+var sUpdateResourceTarget = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceTarget, Traits: &t29, Type: smithy.ShapeTypeOperation, Ext: &eUpdateResourceTarget})
+var sVerifyNodes = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyNodes, Traits: &t30, Type: smithy.ShapeTypeOperation, Ext: &eVerifyNodes})
+var s_BackupExternal = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_BackupExternal, Type: smithy.ShapeTypeService, Ext: &e_BackupExternal})
+var sAccessDeniedException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAccessDeniedException, Members: &mAccessDeniedException, Traits: &t31, Type: smithy.ShapeTypeStructure, Ext: &eAccessDeniedException})
+var sAccessDeniedException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAccessDeniedException_Message})
+var sAgentPlatform = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAgentPlatform, Members: &mAgentPlatform, Type: smithy.ShapeTypeEnum, Ext: &eAgentPlatform})
+var sAgentPlatform_WINDOWS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WINDOWS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAgentPlatform_WINDOWS})
+var sAgentPlatform_LINUX_RPM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINUX_RPM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAgentPlatform_LINUX_RPM})
+var sAgentPlatform_LINUX_SUSE_RPM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINUX_SUSE_RPM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAgentPlatform_LINUX_SUSE_RPM})
+var sAgentPlatform_LINUX_DEB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINUX_DEB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAgentPlatform_LINUX_DEB})
+var sAgentPlatform_LINUX_SCRIPT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LINUX_SCRIPT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eAgentPlatform_LINUX_SCRIPT})
+var s_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplianceArn, Type: smithy.ShapeTypeString, Ext: &e_ApplianceArn})
+var sApplianceEnvironmentType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplianceEnvironmentType, Members: &mApplianceEnvironmentType, Type: smithy.ShapeTypeEnum, Ext: &eApplianceEnvironmentType})
+var sApplianceEnvironmentType_EC2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceEnvironmentType_EC2})
+var sApplianceEnvironmentType_VMWARE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VMWARE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceEnvironmentType_VMWARE})
+var sApplianceHealthStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplianceHealthStatus, Members: &mApplianceHealthStatus, Type: smithy.ShapeTypeEnum, Ext: &eApplianceHealthStatus})
+var sApplianceHealthStatus_UNKNOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceHealthStatus_UNKNOWN})
+var sApplianceHealthStatus_HEALTHY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HEALTHY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceHealthStatus_HEALTHY})
+var sApplianceHealthStatus_WARNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WARNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceHealthStatus_WARNING})
+var sApplianceHealthStatus_CRITICAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRITICAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceHealthStatus_CRITICAL})
+var sApplianceListMember = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplianceListMember, Members: &mApplianceListMember, Type: smithy.ShapeTypeStructure, Ext: &eApplianceListMember})
+var sApplianceListMember_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Type: smithy.ShapeTypeString, Ext: &eApplianceListMember_ApplianceArn})
+var sApplianceListMember_ApplianceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApplianceListMember_ApplianceName})
+var sApplianceListMember_EnvironmentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentType", ID: &iApplianceEnvironmentType, Members: &mApplianceEnvironmentType, Type: smithy.ShapeTypeEnum, Ext: &eApplianceListMember_EnvironmentType})
+var sApplianceListMember_ApplianceManagementStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceManagementStatus", ID: &iApplianceManagementStatus, Members: &mApplianceManagementStatus, Type: smithy.ShapeTypeEnum, Ext: &eApplianceListMember_ApplianceManagementStatus})
+var sApplianceListMember_ApplianceOperationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceOperationMode", ID: &iApplianceOperationMode, Members: &mApplianceOperationMode, Type: smithy.ShapeTypeEnum, Ext: &eApplianceListMember_ApplianceOperationMode})
+var sApplianceListMember_HealthStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthStatus", ID: &iApplianceHealthStatus, Members: &mApplianceHealthStatus, Type: smithy.ShapeTypeEnum, Ext: &eApplianceListMember_HealthStatus})
+var sApplianceListMember_Notifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Notifications", ID: &i_NotificationList, Members: &m_NotificationList, Type: smithy.ShapeTypeList, Ext: &eApplianceListMember_Notifications})
+var sApplianceListMember_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eApplianceListMember_CreatedAt})
+var sApplianceListMember_DeletedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eApplianceListMember_DeletedAt})
+var sApplianceListMember_PatchedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PatchedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eApplianceListMember_PatchedAt})
+var s_ApplianceListMemberList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplianceListMemberList, Members: &m_ApplianceListMemberList, Type: smithy.ShapeTypeList, Ext: &e_ApplianceListMemberList})
+var s_ApplianceListMemberList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApplianceListMember, Members: &mApplianceListMember, Type: smithy.ShapeTypeStructure, Ext: &e_ApplianceListMemberList_member})
+var sApplianceManagementStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplianceManagementStatus, Members: &mApplianceManagementStatus, Type: smithy.ShapeTypeEnum, Ext: &eApplianceManagementStatus})
+var sApplianceManagementStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceManagementStatus_PENDING})
+var sApplianceManagementStatus_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceManagementStatus_AVAILABLE})
+var sApplianceManagementStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceManagementStatus_DELETING})
+var sApplianceManagementStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceManagementStatus_DELETED})
+var sApplianceManagementStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceManagementStatus_UPDATING})
+var sApplianceManagementStatus_DELETE_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETE_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceManagementStatus_DELETE_FAILED})
+var sApplianceManagementStatus_DISCONNECTED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DISCONNECTED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceManagementStatus_DISCONNECTED})
+var sApplianceManagementStatus_SUSPENDED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SUSPENDED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceManagementStatus_SUSPENDED})
+var sApplianceNetworkConfigurationForCreate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplianceNetworkConfigurationForCreate, Members: &mApplianceNetworkConfigurationForCreate, Type: smithy.ShapeTypeStructure, Ext: &eApplianceNetworkConfigurationForCreate})
+var sApplianceNetworkConfigurationForCreate_SubnetGateway = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetGateway", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApplianceNetworkConfigurationForCreate_SubnetGateway})
+var sApplianceNetworkConfigurationForCreate_SubnetMask = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetMask", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApplianceNetworkConfigurationForCreate_SubnetMask})
+var sApplianceNetworkConfigurationForCreate_DnsServers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsServers", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eApplianceNetworkConfigurationForCreate_DnsServers})
+var sApplianceNetworkConfigurationForCreate_NtpServers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NtpServers", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eApplianceNetworkConfigurationForCreate_NtpServers})
+var sApplianceNetworkConfigurationForCreate_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApplianceNetworkConfigurationForCreate_DomainName})
+var sApplianceNetworkConfigurationForCreate_SearchDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchDomains", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eApplianceNetworkConfigurationForCreate_SearchDomains})
+var sApplianceNetworkConfigurationForGetAppliance = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplianceNetworkConfigurationForGetAppliance, Members: &mApplianceNetworkConfigurationForGetAppliance, Type: smithy.ShapeTypeStructure, Ext: &eApplianceNetworkConfigurationForGetAppliance})
+var sApplianceNetworkConfigurationForGetAppliance_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApplianceNetworkConfigurationForGetAppliance_DomainName})
+var sApplianceNetworkConfigurationForGetAppliance_SearchDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchDomains", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eApplianceNetworkConfigurationForGetAppliance_SearchDomains})
+var sApplianceNetworkConfigurationForGetAppliance_DnsServers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsServers", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eApplianceNetworkConfigurationForGetAppliance_DnsServers})
+var sApplianceNetworkConfigurationForGetAppliance_NtpServers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NtpServers", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eApplianceNetworkConfigurationForGetAppliance_NtpServers})
+var sApplianceNetworkConfigurationForGetAppliance_SubnetGateway = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetGateway", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApplianceNetworkConfigurationForGetAppliance_SubnetGateway})
+var sApplianceNetworkConfigurationForGetAppliance_SubnetMask = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SubnetMask", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApplianceNetworkConfigurationForGetAppliance_SubnetMask})
+var sApplianceNetworkConfigurationForUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplianceNetworkConfigurationForUpdate, Members: &mApplianceNetworkConfigurationForUpdate, Type: smithy.ShapeTypeStructure, Ext: &eApplianceNetworkConfigurationForUpdate})
+var sApplianceNetworkConfigurationForUpdate_DomainName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DomainName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApplianceNetworkConfigurationForUpdate_DomainName})
+var sApplianceNetworkConfigurationForUpdate_SearchDomains = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SearchDomains", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eApplianceNetworkConfigurationForUpdate_SearchDomains})
+var sApplianceNetworkConfigurationForUpdate_DnsServers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DnsServers", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eApplianceNetworkConfigurationForUpdate_DnsServers})
+var sApplianceNetworkConfigurationForUpdate_NtpServers = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NtpServers", ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &eApplianceNetworkConfigurationForUpdate_NtpServers})
+var sApplianceNodeListMember = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplianceNodeListMember, Members: &mApplianceNodeListMember, Type: smithy.ShapeTypeStructure, Ext: &eApplianceNodeListMember})
+var sApplianceNodeListMember_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Type: smithy.ShapeTypeString, Ext: &eApplianceNodeListMember_ApplianceArn})
+var sApplianceNodeListMember_NodeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeArn", ID: &i_NodeArn, Type: smithy.ShapeTypeString, Ext: &eApplianceNodeListMember_NodeArn})
+var sApplianceNodeListMember_IpAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpAddress", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApplianceNodeListMember_IpAddress})
+var sApplianceNodeListMember_EnvironmentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentType", ID: &iApplianceEnvironmentType, Members: &mApplianceEnvironmentType, Type: smithy.ShapeTypeEnum, Ext: &eApplianceNodeListMember_EnvironmentType})
+var sApplianceNodeListMember_NodeManagementStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeManagementStatus", ID: &iNodeManagementStatus, Members: &mNodeManagementStatus, Type: smithy.ShapeTypeEnum, Ext: &eApplianceNodeListMember_NodeManagementStatus})
+var sApplianceNodeListMember_HealthStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthStatus", ID: &iNodeHealthStatus, Members: &mNodeHealthStatus, Type: smithy.ShapeTypeEnum, Ext: &eApplianceNodeListMember_HealthStatus})
+var sApplianceNodeListMember_Notifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Notifications", ID: &i_NotificationList, Members: &m_NotificationList, Type: smithy.ShapeTypeList, Ext: &eApplianceNodeListMember_Notifications})
+var sApplianceNodeListMember_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eApplianceNodeListMember_CreatedAt})
+var sApplianceNodeListMember_DeletedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eApplianceNodeListMember_DeletedAt})
+var sApplianceNodeListMember_SoftwareVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SoftwareVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eApplianceNodeListMember_SoftwareVersion})
+var s_ApplianceNodeListMemberList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ApplianceNodeListMemberList, Members: &m_ApplianceNodeListMemberList, Type: smithy.ShapeTypeList, Ext: &e_ApplianceNodeListMemberList})
+var s_ApplianceNodeListMemberList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iApplianceNodeListMember, Members: &mApplianceNodeListMember, Type: smithy.ShapeTypeStructure, Ext: &e_ApplianceNodeListMemberList_member})
+var sApplianceOperationMode = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplianceOperationMode, Members: &mApplianceOperationMode, Type: smithy.ShapeTypeEnum, Ext: &eApplianceOperationMode})
+var sApplianceOperationMode_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceOperationMode_PENDING})
+var sApplianceOperationMode_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceOperationMode_RUNNING})
+var sApplianceOperationMode_PAUSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAUSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceOperationMode_PAUSED})
+var sApplianceOperationModeForUpdate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iApplianceOperationModeForUpdate, Members: &mApplianceOperationModeForUpdate, Type: smithy.ShapeTypeEnum, Ext: &eApplianceOperationModeForUpdate})
+var sApplianceOperationModeForUpdate_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceOperationModeForUpdate_RUNNING})
+var sApplianceOperationModeForUpdate_PAUSED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PAUSED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eApplianceOperationModeForUpdate_PAUSED})
+var s_AwsTagMap = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_AwsTagMap, Members: &m_AwsTagMap, Type: smithy.ShapeTypeMap, Ext: &e_AwsTagMap})
+var s_AwsTagMap_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_AwsTagMap_key})
+var s_AwsTagMap_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_AwsTagMap_value})
+var s_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &e_ClientToken})
+var sConflictException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iConflictException, Members: &mConflictException, Traits: &t32, Type: smithy.ShapeTypeStructure, Ext: &eConflictException})
+var sConflictException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eConflictException_Message})
+var sDiskStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiskStatus, Members: &mDiskStatus, Type: smithy.ShapeTypeEnum, Ext: &eDiskStatus})
+var sDiskStatus_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiskStatus_AVAILABLE})
+var sDiskStatus_ASSOCIATED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ASSOCIATED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiskStatus_ASSOCIATED})
+var s_DiskSummaryList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_DiskSummaryList, Members: &m_DiskSummaryList, Type: smithy.ShapeTypeList, Ext: &e_DiskSummaryList})
+var s_DiskSummaryList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iListDisksDiskSummary, Members: &mListDisksDiskSummary, Type: smithy.ShapeTypeStructure, Ext: &e_DiskSummaryList_member})
+var sDiskType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDiskType, Members: &mDiskType, Type: smithy.ShapeTypeEnum, Ext: &eDiskType})
+var sDiskType_DATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiskType_DATA})
+var sDiskType_METADATA = smithy.NewStaticSchema(smithy.StaticSchema{Member: "METADATA", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eDiskType_METADATA})
+var s_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &e_Endpoint})
+var s_HostName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HostName, Type: smithy.ShapeTypeString, Ext: &e_HostName})
+var s_HourOfDayUtc = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_HourOfDayUtc, Type: smithy.ShapeTypeInteger, Ext: &e_HourOfDayUtc})
+var sInternalServerException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iInternalServerException, Members: &mInternalServerException, Traits: &t33, Type: smithy.ShapeTypeStructure, Ext: &eInternalServerException})
+var sInternalServerException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eInternalServerException_Message})
+var sListDisksDiskSummary = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDisksDiskSummary, Members: &mListDisksDiskSummary, Type: smithy.ShapeTypeStructure, Ext: &eListDisksDiskSummary})
+var sListDisksDiskSummary_DiskIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListDisksDiskSummary_DiskIdentifier})
+var sListDisksDiskSummary_DevicePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DevicePath", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListDisksDiskSummary_DevicePath})
+var sListDisksDiskSummary_SizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SizeInBytes", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eListDisksDiskSummary_SizeInBytes})
+var sListDisksDiskSummary_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iDiskStatus, Members: &mDiskStatus, Type: smithy.ShapeTypeEnum, Ext: &eListDisksDiskSummary_Status})
+var sListDisksDiskSummary_AssociatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AssociatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eListDisksDiskSummary_AssociatedAt})
+var sListDisksDiskSummary_DiskType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskType", ID: &iDiskType, Members: &mDiskType, Type: smithy.ShapeTypeEnum, Ext: &eListDisksDiskSummary_DiskType})
+var s_MoId = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_MoId, Type: smithy.ShapeTypeString, Ext: &e_MoId})
+var sMssqlDatabaseRecoveryModel = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iMssqlDatabaseRecoveryModel, Members: &mMssqlDatabaseRecoveryModel, Type: smithy.ShapeTypeEnum, Ext: &eMssqlDatabaseRecoveryModel})
+var sMssqlDatabaseRecoveryModel_SIMPLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SIMPLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMssqlDatabaseRecoveryModel_SIMPLE})
+var sMssqlDatabaseRecoveryModel_FULL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FULL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMssqlDatabaseRecoveryModel_FULL})
+var sMssqlDatabaseRecoveryModel_BULK_LOGGED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BULK_LOGGED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eMssqlDatabaseRecoveryModel_BULK_LOGGED})
+var sNasProtocol = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNasProtocol, Members: &mNasProtocol, Type: smithy.ShapeTypeEnum, Ext: &eNasProtocol})
+var sNasProtocol_NFS_3 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NFS_3", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNasProtocol_NFS_3})
+var sNasProtocol_NFS_4_1 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NFS_4_1", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNasProtocol_NFS_4_1})
+var sNasProtocol_SMB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SMB", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNasProtocol_SMB})
+var s_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NextToken, Type: smithy.ShapeTypeString, Ext: &e_NextToken})
+var s_NodeArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NodeArn, Type: smithy.ShapeTypeString, Ext: &e_NodeArn})
+var s_NodeArnList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NodeArnList, Members: &m_NodeArnList, Type: smithy.ShapeTypeList, Ext: &e_NodeArnList})
+var s_NodeArnList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_NodeArn, Type: smithy.ShapeTypeString, Ext: &e_NodeArnList_member})
+var sNodeHealthStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNodeHealthStatus, Members: &mNodeHealthStatus, Type: smithy.ShapeTypeEnum, Ext: &eNodeHealthStatus})
+var sNodeHealthStatus_UNKNOWN = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNKNOWN", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNodeHealthStatus_UNKNOWN})
+var sNodeHealthStatus_HEALTHY = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HEALTHY", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNodeHealthStatus_HEALTHY})
+var sNodeHealthStatus_WARNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WARNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNodeHealthStatus_WARNING})
+var sNodeHealthStatus_CRITICAL = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRITICAL", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNodeHealthStatus_CRITICAL})
+var sNodeManagementStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNodeManagementStatus, Members: &mNodeManagementStatus, Type: smithy.ShapeTypeEnum, Ext: &eNodeManagementStatus})
+var sNodeManagementStatus_PENDING_VERIFICATION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_VERIFICATION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNodeManagementStatus_PENDING_VERIFICATION})
+var sNodeManagementStatus_PENDING_NODE_ADDITION = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING_NODE_ADDITION", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNodeManagementStatus_PENDING_NODE_ADDITION})
+var sNodeManagementStatus_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNodeManagementStatus_AVAILABLE})
+var sNodeManagementStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNodeManagementStatus_FAILED})
+var sNodeManagementStatus_UPDATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPDATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNodeManagementStatus_UPDATING})
+var sNodeManagementStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNodeManagementStatus_DELETING})
+var sNodeManagementStatus_DELETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eNodeManagementStatus_DELETED})
+var sNotification = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iNotification, Members: &mNotification, Type: smithy.ShapeTypeStructure, Ext: &eNotification})
+var sNotification_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eNotification_Message})
+var s_NotificationList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_NotificationList, Members: &m_NotificationList, Type: smithy.ShapeTypeList, Ext: &e_NotificationList})
+var s_NotificationList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iNotification, Members: &mNotification, Type: smithy.ShapeTypeStructure, Ext: &e_NotificationList_member})
+var s_ResourceName = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &e_ResourceName})
+var sResourceNotFoundException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceNotFoundException, Members: &mResourceNotFoundException, Traits: &t34, Type: smithy.ShapeTypeStructure, Ext: &eResourceNotFoundException})
+var sResourceNotFoundException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceNotFoundException_Message})
+var sResourceProviderAgentComplianceStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderAgentComplianceStatus, Members: &mResourceProviderAgentComplianceStatus, Type: smithy.ShapeTypeEnum, Ext: &eResourceProviderAgentComplianceStatus})
+var sResourceProviderAgentComplianceStatus_NON_COMPLIANT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_COMPLIANT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderAgentComplianceStatus_NON_COMPLIANT})
+var sResourceProviderAgentComplianceStatus_UP_TO_DATE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UP_TO_DATE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderAgentComplianceStatus_UP_TO_DATE})
+var sResourceProviderAgentComplianceStatus_UPGRADE_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UPGRADE_AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderAgentComplianceStatus_UPGRADE_AVAILABLE})
+var sResourceProviderAgentUpgradeStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderAgentUpgradeStatus, Members: &mResourceProviderAgentUpgradeStatus, Type: smithy.ShapeTypeEnum, Ext: &eResourceProviderAgentUpgradeStatus})
+var sResourceProviderAgentUpgradeStatus_PENDING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PENDING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderAgentUpgradeStatus_PENDING})
+var sResourceProviderAgentUpgradeStatus_RUNNING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RUNNING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderAgentUpgradeStatus_RUNNING})
+var sResourceProviderAgentUpgradeStatus_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderAgentUpgradeStatus_COMPLETED})
+var sResourceProviderAgentUpgradeStatus_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderAgentUpgradeStatus_FAILED})
+var s_ResourceProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceProviderArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceProviderArn})
+var sResourceProviderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderConfiguration, Members: &mResourceProviderConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eResourceProviderConfiguration})
+var sResourceProviderConfiguration_MssqlServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MssqlServer", ID: &iResourceProviderConfigurationForMssqlServer, Members: &mResourceProviderConfigurationForMssqlServer, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderConfiguration_MssqlServer})
+var sResourceProviderConfiguration_NasShare = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NasShare", ID: &iResourceProviderConfigurationForNasShare, Members: &mResourceProviderConfigurationForNasShare, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderConfiguration_NasShare})
+var sResourceProviderConfiguration_OracledbServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OracledbServer", ID: &iResourceProviderConfigurationForOracledbServer, Members: &mResourceProviderConfigurationForOracledbServer, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderConfiguration_OracledbServer})
+var sResourceProviderConfiguration_OracledbCluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OracledbCluster", ID: &iResourceProviderConfigurationForOracledbCluster, Members: &mResourceProviderConfigurationForOracledbCluster, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderConfiguration_OracledbCluster})
+var sResourceProviderConfiguration_ServerHost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerHost", ID: &iResourceProviderConfigurationForServerHost, Members: &mResourceProviderConfigurationForServerHost, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderConfiguration_ServerHost})
+var sResourceProviderConfiguration_VmwareEsxi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareEsxi", ID: &iResourceProviderConfigurationForVmwareEsxi, Members: &mResourceProviderConfigurationForVmwareEsxi, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderConfiguration_VmwareEsxi})
+var sResourceProviderConfiguration_VmwareVcenter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareVcenter", ID: &iResourceProviderConfigurationForVmwareVcenter, Members: &mResourceProviderConfigurationForVmwareVcenter, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderConfiguration_VmwareVcenter})
+var sResourceProviderConfigurationForMssqlServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderConfigurationForMssqlServer, Members: &mResourceProviderConfigurationForMssqlServer, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderConfigurationForMssqlServer})
+var sResourceProviderConfigurationForMssqlServer_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &eResourceProviderConfigurationForMssqlServer_Endpoint})
+var sResourceProviderConfigurationForNasShare = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderConfigurationForNasShare, Members: &mResourceProviderConfigurationForNasShare, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderConfigurationForNasShare})
+var sResourceProviderConfigurationForNasShare_SharePath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SharePath", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceProviderConfigurationForNasShare_SharePath})
+var sResourceProviderConfigurationForNasShare_Protocol = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Protocol", ID: &iNasProtocol, Members: &mNasProtocol, Type: smithy.ShapeTypeEnum, Ext: &eResourceProviderConfigurationForNasShare_Protocol})
+var sResourceProviderConfigurationForOracledbCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderConfigurationForOracledbCluster, Members: &mResourceProviderConfigurationForOracledbCluster, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderConfigurationForOracledbCluster})
+var sResourceProviderConfigurationForOracledbCluster_AlternativeEndpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AlternativeEndpoint", ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &eResourceProviderConfigurationForOracledbCluster_AlternativeEndpoint})
+var sResourceProviderConfigurationForOracledbCluster_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &eResourceProviderConfigurationForOracledbCluster_Endpoint})
+var sResourceProviderConfigurationForOracledbServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderConfigurationForOracledbServer, Members: &mResourceProviderConfigurationForOracledbServer, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderConfigurationForOracledbServer})
+var sResourceProviderConfigurationForOracledbServer_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &eResourceProviderConfigurationForOracledbServer_Endpoint})
+var sResourceProviderConfigurationForServerHost = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderConfigurationForServerHost, Members: &mResourceProviderConfigurationForServerHost, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderConfigurationForServerHost})
+var sResourceProviderConfigurationForServerHost_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &eResourceProviderConfigurationForServerHost_Endpoint})
+var sResourceProviderConfigurationForVmwareEsxi = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderConfigurationForVmwareEsxi, Members: &mResourceProviderConfigurationForVmwareEsxi, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderConfigurationForVmwareEsxi})
+var sResourceProviderConfigurationForVmwareEsxi_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &eResourceProviderConfigurationForVmwareEsxi_Endpoint})
+var sResourceProviderConfigurationForVmwareEsxi_MaxConcurrentStreamsPerDatastore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxConcurrentStreamsPerDatastore", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceProviderConfigurationForVmwareEsxi_MaxConcurrentStreamsPerDatastore})
+var sResourceProviderConfigurationForVmwareEsxi_MinFreeDatastoreSpaceForBackupPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinFreeDatastoreSpaceForBackupPercentage", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eResourceProviderConfigurationForVmwareEsxi_MinFreeDatastoreSpaceForBackupPercentage})
+var sResourceProviderConfigurationForVmwareEsxi_MinFreeDatastoreSpaceForBackupGB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinFreeDatastoreSpaceForBackupGB", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eResourceProviderConfigurationForVmwareEsxi_MinFreeDatastoreSpaceForBackupGB})
+var sResourceProviderConfigurationForVmwareVcenter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderConfigurationForVmwareVcenter, Members: &mResourceProviderConfigurationForVmwareVcenter, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderConfigurationForVmwareVcenter})
+var sResourceProviderConfigurationForVmwareVcenter_Endpoint = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Endpoint", ID: &i_Endpoint, Type: smithy.ShapeTypeString, Ext: &eResourceProviderConfigurationForVmwareVcenter_Endpoint})
+var sResourceProviderConfigurationForVmwareVcenter_MaxConcurrentStreamsPerDatastore = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxConcurrentStreamsPerDatastore", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceProviderConfigurationForVmwareVcenter_MaxConcurrentStreamsPerDatastore})
+var sResourceProviderConfigurationForVmwareVcenter_MinFreeDatastoreSpaceForBackupPercentage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinFreeDatastoreSpaceForBackupPercentage", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eResourceProviderConfigurationForVmwareVcenter_MinFreeDatastoreSpaceForBackupPercentage})
+var sResourceProviderConfigurationForVmwareVcenter_MinFreeDatastoreSpaceForBackupGB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MinFreeDatastoreSpaceForBackupGB", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eResourceProviderConfigurationForVmwareVcenter_MinFreeDatastoreSpaceForBackupGB})
+var sResourceProviderConfigurationForVmwareVcenter_MaxConcurrentVmBackups = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxConcurrentVmBackups", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceProviderConfigurationForVmwareVcenter_MaxConcurrentVmBackups})
+var s_ResourceProviderList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceProviderList, Members: &m_ResourceProviderList, Type: smithy.ShapeTypeList, Ext: &e_ResourceProviderList})
+var s_ResourceProviderList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceProviderListItem, Members: &mResourceProviderListItem, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceProviderList_member})
+var sResourceProviderListItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderListItem, Members: &mResourceProviderListItem, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderListItem})
+var sResourceProviderListItem_AgentComplianceStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentComplianceStatus", ID: &iResourceProviderAgentComplianceStatus, Members: &mResourceProviderAgentComplianceStatus, Type: smithy.ShapeTypeEnum, Ext: &eResourceProviderListItem_AgentComplianceStatus})
+var sResourceProviderListItem_AgentUpgradeStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentUpgradeStatus", ID: &iResourceProviderAgentUpgradeStatus, Members: &mResourceProviderAgentUpgradeStatus, Type: smithy.ShapeTypeEnum, Ext: &eResourceProviderListItem_AgentUpgradeStatus})
+var sResourceProviderListItem_AgentUpgradeStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentUpgradeStatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceProviderListItem_AgentUpgradeStatusMessage})
+var sResourceProviderListItem_AgentVersionCurrent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentVersionCurrent", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceProviderListItem_AgentVersionCurrent})
+var sResourceProviderListItem_AgentVersionLatest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentVersionLatest", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceProviderListItem_AgentVersionLatest})
+var sResourceProviderListItem_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Type: smithy.ShapeTypeString, Ext: &eResourceProviderListItem_ApplianceArn})
+var sResourceProviderListItem_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceProviderArn, Type: smithy.ShapeTypeString, Ext: &eResourceProviderListItem_Arn})
+var sResourceProviderListItem_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResourceProviderListItem_CreatedAt})
+var sResourceProviderListItem_LastSyncStartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastSyncStartedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResourceProviderListItem_LastSyncStartedAt})
+var sResourceProviderListItem_LastSyncCompletedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastSyncCompletedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResourceProviderListItem_LastSyncCompletedAt})
+var sResourceProviderListItem_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eResourceProviderListItem_Name})
+var sResourceProviderListItem_ProviderType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderType", ID: &iResourceProviderType, Members: &mResourceProviderType, Type: smithy.ShapeTypeEnum, Ext: &eResourceProviderListItem_ProviderType})
+var sResourceProviderListItem_SecretConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretConfigurationArn", ID: &i_SecretConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eResourceProviderListItem_SecretConfigurationArn})
+var sResourceProviderListItem_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iResourceProviderStatus, Members: &mResourceProviderStatus, Type: smithy.ShapeTypeEnum, Ext: &eResourceProviderListItem_Status})
+var sResourceProviderListItem_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceProviderListItem_StatusMessage})
+var sResourceProviderListItem_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResourceProviderListItem_UpdatedAt})
+var sResourceProviderMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderMetadata, Members: &mResourceProviderMetadata, Type: smithy.ShapeTypeUnion, Ext: &eResourceProviderMetadata})
+var sResourceProviderMetadata_MssqlServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MssqlServer", ID: &iResourceProviderMetadataForMssqlServer, Members: &mResourceProviderMetadataForMssqlServer, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderMetadata_MssqlServer})
+var sResourceProviderMetadata_NasShare = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NasShare", ID: &iResourceProviderMetadataForNasShare, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderMetadata_NasShare})
+var sResourceProviderMetadata_OracledbServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OracledbServer", ID: &iResourceProviderMetadataForOracledbServer, Members: &mResourceProviderMetadataForOracledbServer, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderMetadata_OracledbServer})
+var sResourceProviderMetadata_OracledbCluster = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OracledbCluster", ID: &iResourceProviderMetadataForOracledbCluster, Members: &mResourceProviderMetadataForOracledbCluster, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderMetadata_OracledbCluster})
+var sResourceProviderMetadata_ServerHost = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerHost", ID: &iResourceProviderMetadataForServerHost, Members: &mResourceProviderMetadataForServerHost, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderMetadata_ServerHost})
+var sResourceProviderMetadata_VmwareEsxi = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareEsxi", ID: &iResourceProviderMetadataForVmwareEsxi, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderMetadata_VmwareEsxi})
+var sResourceProviderMetadata_VmwareVcenter = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareVcenter", ID: &iResourceProviderMetadataForVmwareVcenter, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderMetadata_VmwareVcenter})
+var sResourceProviderMetadataForMssqlServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderMetadataForMssqlServer, Members: &mResourceProviderMetadataForMssqlServer, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderMetadataForMssqlServer})
+var sResourceProviderMetadataForMssqlServer_DatabaseCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceProviderMetadataForMssqlServer_DatabaseCount})
+var sResourceProviderMetadataForMssqlServer_InstanceCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceProviderMetadataForMssqlServer_InstanceCount})
+var sResourceProviderMetadataForMssqlServer_OsName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OsName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceProviderMetadataForMssqlServer_OsName})
+var sResourceProviderMetadataForMssqlServer_OsType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OsType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceProviderMetadataForMssqlServer_OsType})
+var sResourceProviderMetadataForNasShare = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderMetadataForNasShare, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderMetadataForNasShare})
+var sResourceProviderMetadataForOracledbCluster = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderMetadataForOracledbCluster, Members: &mResourceProviderMetadataForOracledbCluster, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderMetadataForOracledbCluster})
+var sResourceProviderMetadataForOracledbCluster_ClusterNodeCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClusterNodeCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceProviderMetadataForOracledbCluster_ClusterNodeCount})
+var sResourceProviderMetadataForOracledbCluster_DatabaseCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceProviderMetadataForOracledbCluster_DatabaseCount})
+var sResourceProviderMetadataForOracledbServer = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderMetadataForOracledbServer, Members: &mResourceProviderMetadataForOracledbServer, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderMetadataForOracledbServer})
+var sResourceProviderMetadataForOracledbServer_DatabaseCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceProviderMetadataForOracledbServer_DatabaseCount})
+var sResourceProviderMetadataForOracledbServer_OsName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OsName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceProviderMetadataForOracledbServer_OsName})
+var sResourceProviderMetadataForOracledbServer_SoftwareVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SoftwareVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceProviderMetadataForOracledbServer_SoftwareVersion})
+var sResourceProviderMetadataForServerHost = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderMetadataForServerHost, Members: &mResourceProviderMetadataForServerHost, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderMetadataForServerHost})
+var sResourceProviderMetadataForServerHost_LogicalSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogicalSizeInBytes", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eResourceProviderMetadataForServerHost_LogicalSizeInBytes})
+var sResourceProviderMetadataForServerHost_OsName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OsName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceProviderMetadataForServerHost_OsName})
+var sResourceProviderMetadataForServerHost_OsType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OsType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceProviderMetadataForServerHost_OsType})
+var sResourceProviderMetadataForVmwareEsxi = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderMetadataForVmwareEsxi, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderMetadataForVmwareEsxi})
+var sResourceProviderMetadataForVmwareVcenter = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderMetadataForVmwareVcenter, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderMetadataForVmwareVcenter})
+var sResourceProviderStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderStatus, Members: &mResourceProviderStatus, Type: smithy.ShapeTypeEnum, Ext: &eResourceProviderStatus})
+var sResourceProviderStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderStatus_DELETING})
+var sResourceProviderStatus_DELETION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderStatus_DELETION_FAILED})
+var sResourceProviderStatus_MIGRATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MIGRATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderStatus_MIGRATING})
+var sResourceProviderStatus_MIGRATION_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MIGRATION_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderStatus_MIGRATION_FAILED})
+var sResourceProviderStatus_SYNCING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYNCING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderStatus_SYNCING})
+var sResourceProviderStatus_SYNC_COMPLETED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYNC_COMPLETED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderStatus_SYNC_COMPLETED})
+var sResourceProviderStatus_SYNC_FAILED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SYNC_FAILED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderStatus_SYNC_FAILED})
+var sResourceProviderType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceProviderType, Members: &mResourceProviderType, Type: smithy.ShapeTypeEnum, Ext: &eResourceProviderType})
+var sResourceProviderType_MSSQL_SERVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MSSQL_SERVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderType_MSSQL_SERVER})
+var sResourceProviderType_NAS_SHARE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAS_SHARE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderType_NAS_SHARE})
+var sResourceProviderType_ORACLEDB_SERVER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORACLEDB_SERVER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderType_ORACLEDB_SERVER})
+var sResourceProviderType_ORACLEDB_CLUSTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORACLEDB_CLUSTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderType_ORACLEDB_CLUSTER})
+var sResourceProviderType_SERVER_HOST = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVER_HOST", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderType_SERVER_HOST})
+var sResourceProviderType_VMWARE_ESXI = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VMWARE_ESXI", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderType_VMWARE_ESXI})
+var sResourceProviderType_VMWARE_VCENTER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VMWARE_VCENTER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceProviderType_VMWARE_VCENTER})
+var s_ResourceTargetArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTargetArn, Type: smithy.ShapeTypeString, Ext: &e_ResourceTargetArn})
+var sResourceTargetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetConfiguration, Members: &mResourceTargetConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eResourceTargetConfiguration})
+var sResourceTargetConfiguration_MssqlDatabase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MssqlDatabase", ID: &iResourceTargetConfigurationForMssqlDatabase, Members: &mResourceTargetConfigurationForMssqlDatabase, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfiguration_MssqlDatabase})
+var sResourceTargetConfiguration_NasFilesystem = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NasFilesystem", ID: &iResourceTargetConfigurationForNasFilesystem, Members: &mResourceTargetConfigurationForNasFilesystem, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfiguration_NasFilesystem})
+var sResourceTargetConfiguration_OracledbDatabase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OracledbDatabase", ID: &iResourceTargetConfigurationForOracledbDatabase, Members: &mResourceTargetConfigurationForOracledbDatabase, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfiguration_OracledbDatabase})
+var sResourceTargetConfiguration_ServerFilesystem = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerFilesystem", ID: &iResourceTargetConfigurationForServerFilesystem, Members: &mResourceTargetConfigurationForServerFilesystem, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfiguration_ServerFilesystem})
+var sResourceTargetConfiguration_VmwareVm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareVm", ID: &iResourceTargetConfigurationForVmwareVm, Members: &mResourceTargetConfigurationForVmwareVm, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfiguration_VmwareVm})
+var sResourceTargetConfigurationForMssqlDatabase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetConfigurationForMssqlDatabase, Members: &mResourceTargetConfigurationForMssqlDatabase, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfigurationForMssqlDatabase})
+var sResourceTargetConfigurationForMssqlDatabase_FullBackupAfterDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FullBackupAfterDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceTargetConfigurationForMssqlDatabase_FullBackupAfterDays})
+var sResourceTargetConfigurationForMssqlDatabase_FullBackupAfterScheduleExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FullBackupAfterScheduleExpression", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetConfigurationForMssqlDatabase_FullBackupAfterScheduleExpression})
+var sResourceTargetConfigurationForMssqlDatabase_BackupStreamCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupStreamCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceTargetConfigurationForMssqlDatabase_BackupStreamCount})
+var sResourceTargetConfigurationForMssqlDatabase_IsCopyOnlyFull = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsCopyOnlyFull", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eResourceTargetConfigurationForMssqlDatabase_IsCopyOnlyFull})
+var sResourceTargetConfigurationForMssqlDatabase_LogBackupFrequencyInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogBackupFrequencyInMinutes", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceTargetConfigurationForMssqlDatabase_LogBackupFrequencyInMinutes})
+var sResourceTargetConfigurationForNasFilesystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetConfigurationForNasFilesystem, Members: &mResourceTargetConfigurationForNasFilesystem, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfigurationForNasFilesystem})
+var sResourceTargetConfigurationForNasFilesystem_AllowUnencryptedDataTransfer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AllowUnencryptedDataTransfer", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eResourceTargetConfigurationForNasFilesystem_AllowUnencryptedDataTransfer})
+var sResourceTargetConfigurationForOracledbDatabase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetConfigurationForOracledbDatabase, Members: &mResourceTargetConfigurationForOracledbDatabase, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfigurationForOracledbDatabase})
+var sResourceTargetConfigurationForOracledbDatabase_FullBackupAfterDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FullBackupAfterDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceTargetConfigurationForOracledbDatabase_FullBackupAfterDays})
+var sResourceTargetConfigurationForOracledbDatabase_FullBackupAfterScheduleExpression = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FullBackupAfterScheduleExpression", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetConfigurationForOracledbDatabase_FullBackupAfterScheduleExpression})
+var sResourceTargetConfigurationForOracledbDatabase_BackupChannelCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupChannelCount", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceTargetConfigurationForOracledbDatabase_BackupChannelCount})
+var sResourceTargetConfigurationForOracledbDatabase_BackupNodeHostName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupNodeHostName", ID: &i_HostName, Type: smithy.ShapeTypeString, Ext: &eResourceTargetConfigurationForOracledbDatabase_BackupNodeHostName})
+var sResourceTargetConfigurationForOracledbDatabase_LogBackupFrequencyInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogBackupFrequencyInMinutes", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceTargetConfigurationForOracledbDatabase_LogBackupFrequencyInMinutes})
+var sResourceTargetConfigurationForOracledbDatabase_LogRetentionOnHostInHours = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogRetentionOnHostInHours", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eResourceTargetConfigurationForOracledbDatabase_LogRetentionOnHostInHours})
+var sResourceTargetConfigurationForServerFilesystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetConfigurationForServerFilesystem, Members: &mResourceTargetConfigurationForServerFilesystem, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfigurationForServerFilesystem})
+var sResourceTargetConfigurationForServerFilesystem_BackupConsistency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupConsistency", ID: &iServerFilesystemBackupConsistency, Members: &mServerFilesystemBackupConsistency, Type: smithy.ShapeTypeEnum, Ext: &eResourceTargetConfigurationForServerFilesystem_BackupConsistency})
+var sResourceTargetConfigurationForServerFilesystem_PostBackupScript = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PostBackupScript", ID: &iServerFilesystemPostBackupScript, Members: &mServerFilesystemPostBackupScript, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfigurationForServerFilesystem_PostBackupScript})
+var sResourceTargetConfigurationForServerFilesystem_PreBackupScript = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PreBackupScript", ID: &iServerFilesystemPreBackupScript, Members: &mServerFilesystemPreBackupScript, Traits: &t35, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfigurationForServerFilesystem_PreBackupScript})
+var sResourceTargetConfigurationForVmwareVm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetConfigurationForVmwareVm, Members: &mResourceTargetConfigurationForVmwareVm, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfigurationForVmwareVm})
+var sResourceTargetConfigurationForVmwareVm_BackupConsistency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupConsistency", ID: &iVmwareVmBackupConsistency, Members: &mVmwareVmBackupConsistency, Type: smithy.ShapeTypeEnum, Ext: &eResourceTargetConfigurationForVmwareVm_BackupConsistency})
+var sResourceTargetConfigurations = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetConfigurations, Members: &mResourceTargetConfigurations, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfigurations})
+var sResourceTargetConfigurations_MssqlDatabase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MssqlDatabase", ID: &iResourceTargetConfigurationForMssqlDatabase, Members: &mResourceTargetConfigurationForMssqlDatabase, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfigurations_MssqlDatabase})
+var sResourceTargetConfigurations_NasFilesystem = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NasFilesystem", ID: &iResourceTargetConfigurationForNasFilesystem, Members: &mResourceTargetConfigurationForNasFilesystem, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfigurations_NasFilesystem})
+var sResourceTargetConfigurations_OracledbDatabase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OracledbDatabase", ID: &iResourceTargetConfigurationForOracledbDatabase, Members: &mResourceTargetConfigurationForOracledbDatabase, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfigurations_OracledbDatabase})
+var sResourceTargetConfigurations_ServerFilesystem = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerFilesystem", ID: &iResourceTargetConfigurationForServerFilesystem, Members: &mResourceTargetConfigurationForServerFilesystem, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfigurations_ServerFilesystem})
+var sResourceTargetConfigurations_VmwareVm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareVm", ID: &iResourceTargetConfigurationForVmwareVm, Members: &mResourceTargetConfigurationForVmwareVm, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfigurations_VmwareVm})
+var sResourceTargetConfigurationSource = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetConfigurationSource, Members: &mResourceTargetConfigurationSource, Type: smithy.ShapeTypeEnum, Ext: &eResourceTargetConfigurationSource})
+var sResourceTargetConfigurationSource_PROVIDER = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PROVIDER", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfigurationSource_PROVIDER})
+var sResourceTargetConfigurationSource_TARGET = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TARGET", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetConfigurationSource_TARGET})
+var s_ResourceTargetList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTargetList, Members: &m_ResourceTargetList, Type: smithy.ShapeTypeList, Ext: &e_ResourceTargetList})
+var s_ResourceTargetList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iResourceTargetListItem, Members: &mResourceTargetListItem, Type: smithy.ShapeTypeStructure, Ext: &e_ResourceTargetList_member})
+var sResourceTargetListItem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetListItem, Members: &mResourceTargetListItem, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetListItem})
+var sResourceTargetListItem_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceTargetArn, Type: smithy.ShapeTypeString, Ext: &eResourceTargetListItem_Arn})
+var sResourceTargetListItem_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResourceTargetListItem_CreatedAt})
+var sResourceTargetListItem_ExternalIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExternalIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetListItem_ExternalIdentifier})
+var sResourceTargetListItem_ExternalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExternalName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetListItem_ExternalName})
+var sResourceTargetListItem_LastSyncedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastSyncedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResourceTargetListItem_LastSyncedAt})
+var sResourceTargetListItem_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetListItem_Name})
+var sResourceTargetListItem_ProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderArn", ID: &i_ResourceProviderArn, Type: smithy.ShapeTypeString, Ext: &eResourceTargetListItem_ProviderArn})
+var sResourceTargetListItem_ProviderType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderType", ID: &iResourceProviderType, Members: &mResourceProviderType, Type: smithy.ShapeTypeEnum, Ext: &eResourceTargetListItem_ProviderType})
+var sResourceTargetListItem_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iResourceTargetStatus, Members: &mResourceTargetStatus, Type: smithy.ShapeTypeEnum, Ext: &eResourceTargetListItem_Status})
+var sResourceTargetListItem_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetListItem_StatusMessage})
+var sResourceTargetListItem_TargetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetType", ID: &iResourceTargetType, Members: &mResourceTargetType, Type: smithy.ShapeTypeEnum, Ext: &eResourceTargetListItem_TargetType})
+var sResourceTargetListItem_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eResourceTargetListItem_UpdatedAt})
+var sResourceTargetMetadata = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetMetadata, Members: &mResourceTargetMetadata, Type: smithy.ShapeTypeUnion, Ext: &eResourceTargetMetadata})
+var sResourceTargetMetadata_MssqlDatabase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MssqlDatabase", ID: &iResourceTargetMetadataForMssqlDatabase, Members: &mResourceTargetMetadataForMssqlDatabase, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetMetadata_MssqlDatabase})
+var sResourceTargetMetadata_NasFilesystem = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NasFilesystem", ID: &iResourceTargetMetadataForNasFilesystem, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetMetadata_NasFilesystem})
+var sResourceTargetMetadata_OracledbDatabase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OracledbDatabase", ID: &iResourceTargetMetadataForOracledbDatabase, Members: &mResourceTargetMetadataForOracledbDatabase, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetMetadata_OracledbDatabase})
+var sResourceTargetMetadata_ServerFilesystem = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServerFilesystem", ID: &iResourceTargetMetadataForServerFilesystem, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetMetadata_ServerFilesystem})
+var sResourceTargetMetadata_VmwareVm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareVm", ID: &iResourceTargetMetadataForVmwareVm, Members: &mResourceTargetMetadataForVmwareVm, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetMetadata_VmwareVm})
+var sResourceTargetMetadataForMssqlDatabase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetMetadataForMssqlDatabase, Members: &mResourceTargetMetadataForMssqlDatabase, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetMetadataForMssqlDatabase})
+var sResourceTargetMetadataForMssqlDatabase_CompatibilityLevel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompatibilityLevel", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForMssqlDatabase_CompatibilityLevel})
+var sResourceTargetMetadataForMssqlDatabase_DatabaseName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForMssqlDatabase_DatabaseName})
+var sResourceTargetMetadataForMssqlDatabase_DatabaseIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForMssqlDatabase_DatabaseIdentifier})
+var sResourceTargetMetadataForMssqlDatabase_FilestreamStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FilestreamStatus", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForMssqlDatabase_FilestreamStatus})
+var sResourceTargetMetadataForMssqlDatabase_InstanceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InstanceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForMssqlDatabase_InstanceName})
+var sResourceTargetMetadataForMssqlDatabase_IsSystemDb = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IsSystemDb", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eResourceTargetMetadataForMssqlDatabase_IsSystemDb})
+var sResourceTargetMetadataForMssqlDatabase_LogicalSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogicalSizeInBytes", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eResourceTargetMetadataForMssqlDatabase_LogicalSizeInBytes})
+var sResourceTargetMetadataForMssqlDatabase_RecoveryModel = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RecoveryModel", ID: &iMssqlDatabaseRecoveryModel, Members: &mMssqlDatabaseRecoveryModel, Type: smithy.ShapeTypeEnum, Ext: &eResourceTargetMetadataForMssqlDatabase_RecoveryModel})
+var sResourceTargetMetadataForMssqlDatabase_SoftwareVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SoftwareVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForMssqlDatabase_SoftwareVersion})
+var sResourceTargetMetadataForMssqlDatabase_TransparentDataEncryptionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransparentDataEncryptionEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eResourceTargetMetadataForMssqlDatabase_TransparentDataEncryptionEnabled})
+var sResourceTargetMetadataForNasFilesystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetMetadataForNasFilesystem, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetMetadataForNasFilesystem})
+var sResourceTargetMetadataForOracledbDatabase = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetMetadataForOracledbDatabase, Members: &mResourceTargetMetadataForOracledbDatabase, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetMetadataForOracledbDatabase})
+var sResourceTargetMetadataForOracledbDatabase_DatabaseName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForOracledbDatabase_DatabaseName})
+var sResourceTargetMetadataForOracledbDatabase_DatabaseIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DatabaseIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForOracledbDatabase_DatabaseIdentifier})
+var sResourceTargetMetadataForOracledbDatabase_LogicalSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogicalSizeInBytes", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eResourceTargetMetadataForOracledbDatabase_LogicalSizeInBytes})
+var sResourceTargetMetadataForOracledbDatabase_SoftwareVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SoftwareVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForOracledbDatabase_SoftwareVersion})
+var sResourceTargetMetadataForOracledbDatabase_TransparentDataEncryptionEnabled = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TransparentDataEncryptionEnabled", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eResourceTargetMetadataForOracledbDatabase_TransparentDataEncryptionEnabled})
+var sResourceTargetMetadataForServerFilesystem = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetMetadataForServerFilesystem, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetMetadataForServerFilesystem})
+var sResourceTargetMetadataForVmwareVm = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetMetadataForVmwareVm, Members: &mResourceTargetMetadataForVmwareVm, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetMetadataForVmwareVm})
+var sResourceTargetMetadataForVmwareVm_GuestOsType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "GuestOsType", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForVmwareVm_GuestOsType})
+var sResourceTargetMetadataForVmwareVm_IpAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpAddress", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForVmwareVm_IpAddress})
+var sResourceTargetMetadataForVmwareVm_LogicalSizeInBytes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogicalSizeInBytes", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eResourceTargetMetadataForVmwareVm_LogicalSizeInBytes})
+var sResourceTargetMetadataForVmwareVm_ResourcePoolPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourcePoolPath", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForVmwareVm_ResourcePoolPath})
+var sResourceTargetMetadataForVmwareVm_VirtualHardwareVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VirtualHardwareVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForVmwareVm_VirtualHardwareVersion})
+var sResourceTargetMetadataForVmwareVm_VmFolderPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmFolderPath", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForVmwareVm_VmFolderPath})
+var sResourceTargetMetadataForVmwareVm_VmName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForVmwareVm_VmName})
+var sResourceTargetMetadataForVmwareVm_VmMoId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmMoId", ID: &i_MoId, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForVmwareVm_VmMoId})
+var sResourceTargetMetadataForVmwareVm_VmwareToolsStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareToolsStatus", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eResourceTargetMetadataForVmwareVm_VmwareToolsStatus})
+var sResourceTargetStatus = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetStatus, Members: &mResourceTargetStatus, Type: smithy.ShapeTypeEnum, Ext: &eResourceTargetStatus})
+var sResourceTargetStatus_AVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetStatus_AVAILABLE})
+var sResourceTargetStatus_UNAVAILABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UNAVAILABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetStatus_UNAVAILABLE})
+var sResourceTargetStatus_NOT_FOUND = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NOT_FOUND", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetStatus_NOT_FOUND})
+var sResourceTargetStatus_DELETING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DELETING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetStatus_DELETING})
+var sResourceTargetStatus_MIGRATING = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MIGRATING", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetStatus_MIGRATING})
+var s_ResourceTargetTagKeyToSync = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTargetTagKeyToSync, Type: smithy.ShapeTypeString, Ext: &e_ResourceTargetTagKeyToSync})
+var s_ResourceTargetTagKeyToSyncList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTargetTagKeyToSyncList, Members: &m_ResourceTargetTagKeyToSyncList, Type: smithy.ShapeTypeList, Ext: &e_ResourceTargetTagKeyToSyncList})
+var s_ResourceTargetTagKeyToSyncList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_ResourceTargetTagKeyToSync, Type: smithy.ShapeTypeString, Ext: &e_ResourceTargetTagKeyToSyncList_member})
+var s_ResourceTargetTagsOnCreate = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ResourceTargetTagsOnCreate, Members: &m_ResourceTargetTagsOnCreate, Type: smithy.ShapeTypeMap, Ext: &e_ResourceTargetTagsOnCreate})
+var s_ResourceTargetTagsOnCreate_key = smithy.NewStaticSchema(smithy.StaticSchema{Member: "key", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_ResourceTargetTagsOnCreate_key})
+var s_ResourceTargetTagsOnCreate_value = smithy.NewStaticSchema(smithy.StaticSchema{Member: "value", ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_ResourceTargetTagsOnCreate_value})
+var sResourceTargetType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iResourceTargetType, Members: &mResourceTargetType, Type: smithy.ShapeTypeEnum, Ext: &eResourceTargetType})
+var sResourceTargetType_MSSQL_DATABASE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MSSQL_DATABASE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetType_MSSQL_DATABASE})
+var sResourceTargetType_NAS_FILESYSTEM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NAS_FILESYSTEM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetType_NAS_FILESYSTEM})
+var sResourceTargetType_ORACLEDB_DATABASE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ORACLEDB_DATABASE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetType_ORACLEDB_DATABASE})
+var sResourceTargetType_SERVER_FILESYSTEM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SERVER_FILESYSTEM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetType_SERVER_FILESYSTEM})
+var sResourceTargetType_VMWARE_VM = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VMWARE_VM", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eResourceTargetType_VMWARE_VM})
+var s_RoleArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &e_RoleArn})
+var s_SecretConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SecretConfigurationArn, Type: smithy.ShapeTypeString, Ext: &e_SecretConfigurationArn})
+var s_SensitiveString = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SensitiveString, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &e_SensitiveString})
+var sServerFilesystemBackupConsistency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServerFilesystemBackupConsistency, Members: &mServerFilesystemBackupConsistency, Type: smithy.ShapeTypeEnum, Ext: &eServerFilesystemBackupConsistency})
+var sServerFilesystemBackupConsistency_NON_CONSISTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_CONSISTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServerFilesystemBackupConsistency_NON_CONSISTENT})
+var sServerFilesystemBackupConsistency_CRASH_CONSISTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRASH_CONSISTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServerFilesystemBackupConsistency_CRASH_CONSISTENT})
+var sServerFilesystemBackupConsistency_CRASH_CONSISTENT_FALLBACK_TO_NON_CONSISTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRASH_CONSISTENT_FALLBACK_TO_NON_CONSISTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServerFilesystemBackupConsistency_CRASH_CONSISTENT_FALLBACK_TO_NON_CONSISTENT})
+var s_ServerFilesystemBackupScriptPath = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_ServerFilesystemBackupScriptPath, Traits: &t36, Type: smithy.ShapeTypeString, Ext: &e_ServerFilesystemBackupScriptPath})
+var sServerFilesystemPostBackupScript = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServerFilesystemPostBackupScript, Members: &mServerFilesystemPostBackupScript, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eServerFilesystemPostBackupScript})
+var sServerFilesystemPostBackupScript_ScriptParams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScriptParams", ID: &i_StringMax256, Type: smithy.ShapeTypeString, Ext: &eServerFilesystemPostBackupScript_ScriptParams})
+var sServerFilesystemPostBackupScript_ScriptPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScriptPath", ID: &i_ServerFilesystemBackupScriptPath, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eServerFilesystemPostBackupScript_ScriptPath})
+var sServerFilesystemPostBackupScript_TimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeoutInMinutes", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eServerFilesystemPostBackupScript_TimeoutInMinutes})
+var sServerFilesystemPreBackupScript = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServerFilesystemPreBackupScript, Members: &mServerFilesystemPreBackupScript, Traits: &t36, Type: smithy.ShapeTypeStructure, Ext: &eServerFilesystemPreBackupScript})
+var sServerFilesystemPreBackupScript_ContinueBackupOnScriptFailure = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ContinueBackupOnScriptFailure", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eServerFilesystemPreBackupScript_ContinueBackupOnScriptFailure})
+var sServerFilesystemPreBackupScript_ScriptParams = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScriptParams", ID: &i_StringMax256, Type: smithy.ShapeTypeString, Ext: &eServerFilesystemPreBackupScript_ScriptParams})
+var sServerFilesystemPreBackupScript_ScriptPath = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ScriptPath", ID: &i_ServerFilesystemBackupScriptPath, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eServerFilesystemPreBackupScript_ScriptPath})
+var sServerFilesystemPreBackupScript_TimeoutInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TimeoutInMinutes", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eServerFilesystemPreBackupScript_TimeoutInMinutes})
+var sServiceQuotaExceededException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaExceededException, Members: &mServiceQuotaExceededException, Traits: &t37, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaExceededException})
+var sServiceQuotaExceededException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_Message})
+var sServiceQuotaExceededException_ResourceType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceType", ID: &iServiceQuotaResourceType, Members: &mServiceQuotaResourceType, Type: smithy.ShapeTypeEnum, Ext: &eServiceQuotaExceededException_ResourceType})
+var sServiceQuotaExceededException_ResourceId = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceId", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ResourceId})
+var sServiceQuotaExceededException_ServiceCode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ServiceCode", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eServiceQuotaExceededException_ServiceCode})
+var sServiceQuotaResourceType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iServiceQuotaResourceType, Members: &mServiceQuotaResourceType, Type: smithy.ShapeTypeEnum, Ext: &eServiceQuotaResourceType})
+var sServiceQuotaResourceType_ACCOUNT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ACCOUNT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eServiceQuotaResourceType_ACCOUNT})
+var sSizingBackupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSizingBackupConfiguration, Members: &mSizingBackupConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eSizingBackupConfiguration})
+var sSizingBackupConfiguration_VmwareVm = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VmwareVm", ID: &iSizingStandardBackupConfiguration, Members: &mSizingStandardBackupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSizingBackupConfiguration_VmwareVm})
+var sSizingBackupConfiguration_MssqlDatabase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MssqlDatabase", ID: &iSizingDatabaseBackupConfiguration, Members: &mSizingDatabaseBackupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSizingBackupConfiguration_MssqlDatabase})
+var sSizingBackupConfiguration_OracleDatabase = smithy.NewStaticSchema(smithy.StaticSchema{Member: "OracleDatabase", ID: &iSizingDatabaseBackupConfiguration, Members: &mSizingDatabaseBackupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSizingBackupConfiguration_OracleDatabase})
+var sSizingBackupConfiguration_Nas = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Nas", ID: &iSizingNasBackupConfiguration, Members: &mSizingNasBackupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSizingBackupConfiguration_Nas})
+var sSizingBackupConfiguration_PhysicalServer = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PhysicalServer", ID: &iSizingStandardBackupConfiguration, Members: &mSizingStandardBackupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSizingBackupConfiguration_PhysicalServer})
+var sSizingBackupRule = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSizingBackupRule, Members: &mSizingBackupRule, Type: smithy.ShapeTypeStructure, Ext: &eSizingBackupRule})
+var sSizingBackupRule_Frequency = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Frequency", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSizingBackupRule_Frequency})
+var sSizingBackupRule_FrequencyUnit = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FrequencyUnit", ID: &iSizingIntervalUnit, Members: &mSizingIntervalUnit, Type: smithy.ShapeTypeEnum, Ext: &eSizingBackupRule_FrequencyUnit})
+var sSizingBackupRule_DeleteAfterDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeleteAfterDays", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSizingBackupRule_DeleteAfterDays})
+var sSizingBackupRule_EnableContinuousBackup = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableContinuousBackup", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSizingBackupRule_EnableContinuousBackup})
+var sSizingBackupRule_LogBackupFrequencyInMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogBackupFrequencyInMinutes", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSizingBackupRule_LogBackupFrequencyInMinutes})
+var s_SizingBackupRuleList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SizingBackupRuleList, Members: &m_SizingBackupRuleList, Type: smithy.ShapeTypeList, Ext: &e_SizingBackupRuleList})
+var s_SizingBackupRuleList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSizingBackupRule, Members: &mSizingBackupRule, Type: smithy.ShapeTypeStructure, Ext: &e_SizingBackupRuleList_member})
+var sSizingDatabaseBackupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSizingDatabaseBackupConfiguration, Members: &mSizingDatabaseBackupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSizingDatabaseBackupConfiguration})
+var sSizingDatabaseBackupConfiguration_BackupRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupRules", ID: &i_SizingBackupRuleList, Members: &m_SizingBackupRuleList, Type: smithy.ShapeTypeList, Ext: &eSizingDatabaseBackupConfiguration_BackupRules})
+var sSizingDatabaseBackupConfiguration_FullBackupAfterDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "FullBackupAfterDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSizingDatabaseBackupConfiguration_FullBackupAfterDays})
+var sSizingDatabaseBackupConfiguration_LogChangeRatePercent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LogChangeRatePercent", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eSizingDatabaseBackupConfiguration_LogChangeRatePercent})
+var sSizingIntervalUnit = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSizingIntervalUnit, Members: &mSizingIntervalUnit, Type: smithy.ShapeTypeEnum, Ext: &eSizingIntervalUnit})
+var sSizingIntervalUnit_HOURS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HOURS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSizingIntervalUnit_HOURS})
+var sSizingIntervalUnit_DAYS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DAYS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSizingIntervalUnit_DAYS})
+var sSizingIntervalUnit_WEEKS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "WEEKS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSizingIntervalUnit_WEEKS})
+var sSizingIntervalUnit_MONTHS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MONTHS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSizingIntervalUnit_MONTHS})
+var sSizingIntervalUnit_YEARS = smithy.NewStaticSchema(smithy.StaticSchema{Member: "YEARS", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSizingIntervalUnit_YEARS})
+var sSizingNasBackupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSizingNasBackupConfiguration, Members: &mSizingNasBackupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSizingNasBackupConfiguration})
+var sSizingNasBackupConfiguration_DataProfile = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataProfile", ID: &iSizingNasDataProfile, Members: &mSizingNasDataProfile, Type: smithy.ShapeTypeEnum, Ext: &eSizingNasBackupConfiguration_DataProfile})
+var sSizingNasBackupConfiguration_InitialFileCountInMillions = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitialFileCountInMillions", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eSizingNasBackupConfiguration_InitialFileCountInMillions})
+var sSizingNasBackupConfiguration_BackupRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupRules", ID: &i_SizingBackupRuleList, Members: &m_SizingBackupRuleList, Type: smithy.ShapeTypeList, Ext: &eSizingNasBackupConfiguration_BackupRules})
+var sSizingNasDataProfile = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSizingNasDataProfile, Members: &mSizingNasDataProfile, Type: smithy.ShapeTypeEnum, Ext: &eSizingNasDataProfile})
+var sSizingNasDataProfile_STANDARD = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STANDARD", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSizingNasDataProfile_STANDARD})
+var sSizingNasDataProfile_STRUCTURED = smithy.NewStaticSchema(smithy.StaticSchema{Member: "STRUCTURED", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSizingNasDataProfile_STRUCTURED})
+var sSizingNasDataProfile_NON_DEDUPABLE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NON_DEDUPABLE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSizingNasDataProfile_NON_DEDUPABLE})
+var sSizingNodeType = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSizingNodeType, Members: &mSizingNodeType, Type: smithy.ShapeTypeEnum, Ext: &eSizingNodeType})
+var sSizingNodeType_EC2 = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EC2", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSizingNodeType_EC2})
+var sSizingNodeType_VMWARE = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VMWARE", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eSizingNodeType_VMWARE})
+var sSizingProjection = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSizingProjection, Members: &mSizingProjection, Type: smithy.ShapeTypeStructure, Ext: &eSizingProjection})
+var sSizingProjection_Year = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Year", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSizingProjection_Year})
+var sSizingProjection_RequiredNodeCount = smithy.NewStaticSchema(smithy.StaticSchema{Member: "RequiredNodeCount", ID: &pLong, Type: smithy.ShapeTypeLong, Ext: &eSizingProjection_RequiredNodeCount})
+var sSizingProjection_DataStorageSizeTiBPerNode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DataStorageSizeTiBPerNode", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eSizingProjection_DataStorageSizeTiBPerNode})
+var sSizingProjection_MetadataStorageSizeTiBPerNode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MetadataStorageSizeTiBPerNode", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eSizingProjection_MetadataStorageSizeTiBPerNode})
+var s_SizingProjectionList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SizingProjectionList, Members: &m_SizingProjectionList, Type: smithy.ShapeTypeList, Ext: &e_SizingProjectionList})
+var s_SizingProjectionList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSizingProjection, Members: &mSizingProjection, Type: smithy.ShapeTypeStructure, Ext: &e_SizingProjectionList_member})
+var sSizingStandardBackupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSizingStandardBackupConfiguration, Members: &mSizingStandardBackupConfiguration, Type: smithy.ShapeTypeStructure, Ext: &eSizingStandardBackupConfiguration})
+var sSizingStandardBackupConfiguration_BackupRules = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupRules", ID: &i_SizingBackupRuleList, Members: &m_SizingBackupRuleList, Type: smithy.ShapeTypeList, Ext: &eSizingStandardBackupConfiguration_BackupRules})
+var sSizingWorkload = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iSizingWorkload, Members: &mSizingWorkload, Type: smithy.ShapeTypeStructure, Ext: &eSizingWorkload})
+var sSizingWorkload_InitialSizeTiB = smithy.NewStaticSchema(smithy.StaticSchema{Member: "InitialSizeTiB", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eSizingWorkload_InitialSizeTiB})
+var sSizingWorkload_ChangeRatePercent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ChangeRatePercent", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eSizingWorkload_ChangeRatePercent})
+var sSizingWorkload_AnnualGrowthRatePercent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AnnualGrowthRatePercent", ID: &pDouble, Type: smithy.ShapeTypeDouble, Ext: &eSizingWorkload_AnnualGrowthRatePercent})
+var sSizingWorkload_CompletionWindowMinutes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CompletionWindowMinutes", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eSizingWorkload_CompletionWindowMinutes})
+var sSizingWorkload_EnableCopyToCloud = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableCopyToCloud", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eSizingWorkload_EnableCopyToCloud})
+var sSizingWorkload_BackupConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "BackupConfiguration", ID: &iSizingBackupConfiguration, Members: &mSizingBackupConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eSizingWorkload_BackupConfiguration})
+var s_SizingWorkloadList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_SizingWorkloadList, Members: &m_SizingWorkloadList, Type: smithy.ShapeTypeList, Ext: &e_SizingWorkloadList})
+var s_SizingWorkloadList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iSizingWorkload, Members: &mSizingWorkload, Type: smithy.ShapeTypeStructure, Ext: &e_SizingWorkloadList_member})
+var s_StringList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringList, Members: &m_StringList, Type: smithy.ShapeTypeList, Ext: &e_StringList})
+var s_StringList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &pString, Type: smithy.ShapeTypeString, Ext: &e_StringList_member})
+var s_StringMax256 = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_StringMax256, Type: smithy.ShapeTypeString, Ext: &e_StringMax256})
+var s_TaggableResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TaggableResourceArn, Type: smithy.ShapeTypeString, Ext: &e_TaggableResourceArn})
+var s_TagKey = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKey})
+var s_TagKeyList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &e_TagKeyList})
+var s_TagKeyList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &i_TagKey, Type: smithy.ShapeTypeString, Ext: &e_TagKeyList_member})
+var s_TagValue = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_TagValue, Type: smithy.ShapeTypeString, Ext: &e_TagValue})
+var sThrottlingException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iThrottlingException, Members: &mThrottlingException, Traits: &t38, Type: smithy.ShapeTypeStructure, Ext: &eThrottlingException})
+var sThrottlingException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eThrottlingException_Message})
+var sValidationException = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iValidationException, Members: &mValidationException, Traits: &t39, Type: smithy.ShapeTypeStructure, Ext: &eValidationException})
+var sValidationException_Message = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Message", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eValidationException_Message})
+var s_VerifiedApplianceNodeList = smithy.NewStaticSchema(smithy.StaticSchema{ID: &i_VerifiedApplianceNodeList, Members: &m_VerifiedApplianceNodeList, Type: smithy.ShapeTypeList, Ext: &e_VerifiedApplianceNodeList})
+var s_VerifiedApplianceNodeList_member = smithy.NewStaticSchema(smithy.StaticSchema{Member: "member", ID: &iVerifiedApplianceNodeListMember, Members: &mVerifiedApplianceNodeListMember, Type: smithy.ShapeTypeStructure, Ext: &e_VerifiedApplianceNodeList_member})
+var sVerifiedApplianceNodeListMember = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifiedApplianceNodeListMember, Members: &mVerifiedApplianceNodeListMember, Type: smithy.ShapeTypeStructure, Ext: &eVerifiedApplianceNodeListMember})
+var sVerifiedApplianceNodeListMember_NodeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeArn", ID: &i_NodeArn, Type: smithy.ShapeTypeString, Ext: &eVerifiedApplianceNodeListMember_NodeArn})
+var sVerifiedApplianceNodeListMember_NodeManagementStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeManagementStatus", ID: &iNodeManagementStatus, Members: &mNodeManagementStatus, Type: smithy.ShapeTypeEnum, Ext: &eVerifiedApplianceNodeListMember_NodeManagementStatus})
+var sVmwareVmBackupConsistency = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVmwareVmBackupConsistency, Members: &mVmwareVmBackupConsistency, Type: smithy.ShapeTypeEnum, Ext: &eVmwareVmBackupConsistency})
+var sVmwareVmBackupConsistency_APP_CONSISTENT_FALLBACK_TO_CRASH_CONSISTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APP_CONSISTENT_FALLBACK_TO_CRASH_CONSISTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVmwareVmBackupConsistency_APP_CONSISTENT_FALLBACK_TO_CRASH_CONSISTENT})
+var sVmwareVmBackupConsistency_APP_CONSISTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "APP_CONSISTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVmwareVmBackupConsistency_APP_CONSISTENT})
+var sVmwareVmBackupConsistency_CRASH_CONSISTENT = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CRASH_CONSISTENT", ID: &pUnit, Type: smithy.ShapeTypeStructure, Ext: &eVmwareVmBackupConsistency_CRASH_CONSISTENT})
+var sAssociateDiskInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDiskInput, Members: &mAssociateDiskInput, Type: smithy.ShapeTypeStructure, Ext: &eAssociateDiskInput})
+var sAssociateDiskInput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eAssociateDiskInput_ApplianceArn})
+var sAssociateDiskInput_NodeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeArn", ID: &i_NodeArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eAssociateDiskInput_NodeArn})
+var sAssociateDiskInput_DiskIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eAssociateDiskInput_DiskIdentifier})
+var sAssociateDiskInput_DiskType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DiskType", ID: &iDiskType, Members: &mDiskType, Type: smithy.ShapeTypeEnum, Ext: &eAssociateDiskInput_DiskType})
+var sAssociateDiskOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iAssociateDiskOutput, Type: smithy.ShapeTypeStructure, Ext: &eAssociateDiskOutput})
+var sCreateApplianceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplianceInput, Members: &mCreateApplianceInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplianceInput})
+var sCreateApplianceInput_ApplianceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eCreateApplianceInput_ApplianceName})
+var sCreateApplianceInput_EnvironmentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentType", ID: &iApplianceEnvironmentType, Members: &mApplianceEnvironmentType, Type: smithy.ShapeTypeEnum, Ext: &eCreateApplianceInput_EnvironmentType})
+var sCreateApplianceInput_ApplianceIamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceIamRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eCreateApplianceInput_ApplianceIamRoleArn})
+var sCreateApplianceInput_NodeFaultTolerance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeFaultTolerance", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateApplianceInput_NodeFaultTolerance})
+var sCreateApplianceInput_NetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConfiguration", ID: &iApplianceNetworkConfigurationForCreate, Members: &mApplianceNetworkConfigurationForCreate, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplianceInput_NetworkConfiguration})
+var sCreateApplianceInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateApplianceInput_ClientToken})
+var sCreateApplianceInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_AwsTagMap, Members: &m_AwsTagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateApplianceInput_Tags})
+var sCreateApplianceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateApplianceOutput, Members: &mCreateApplianceOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateApplianceOutput})
+var sCreateApplianceOutput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Type: smithy.ShapeTypeString, Ext: &eCreateApplianceOutput_ApplianceArn})
+var sCreateApplianceOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateApplianceOutput_CreatedAt})
+var sCreateApplianceOutput_Image = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Image", ID: &i_SensitiveString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eCreateApplianceOutput_Image})
+var sCreateApplianceOutput_AwsOvaImageRootCertificateDownloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsOvaImageRootCertificateDownloadUrl", ID: &i_SensitiveString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eCreateApplianceOutput_AwsOvaImageRootCertificateDownloadUrl})
+var sCreateApplianceOutput_ActivationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationToken", ID: &i_SensitiveString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eCreateApplianceOutput_ActivationToken})
+var sCreateApplianceOutput_ActivationTokenExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationTokenExpiresAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eCreateApplianceOutput_ActivationTokenExpiresAt})
+var sCreateResourceProviderInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResourceProviderInput, Members: &mCreateResourceProviderInput, Type: smithy.ShapeTypeStructure, Ext: &eCreateResourceProviderInput})
+var sCreateResourceProviderInput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Type: smithy.ShapeTypeString, Ext: &eCreateResourceProviderInput_ApplianceArn})
+var sCreateResourceProviderInput_ClientToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ClientToken", ID: &i_ClientToken, Type: smithy.ShapeTypeString, Ext: &eCreateResourceProviderInput_ClientToken})
+var sCreateResourceProviderInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eCreateResourceProviderInput_Name})
+var sCreateResourceProviderInput_ProviderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderConfiguration", ID: &iResourceProviderConfiguration, Members: &mResourceProviderConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eCreateResourceProviderInput_ProviderConfiguration})
+var sCreateResourceProviderInput_ProviderType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderType", ID: &iResourceProviderType, Members: &mResourceProviderType, Type: smithy.ShapeTypeEnum, Ext: &eCreateResourceProviderInput_ProviderType})
+var sCreateResourceProviderInput_SecretConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretConfigurationArn", ID: &i_SecretConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eCreateResourceProviderInput_SecretConfigurationArn})
+var sCreateResourceProviderInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_AwsTagMap, Members: &m_AwsTagMap, Type: smithy.ShapeTypeMap, Ext: &eCreateResourceProviderInput_Tags})
+var sCreateResourceProviderInput_TargetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetConfiguration", ID: &iResourceTargetConfigurations, Members: &mResourceTargetConfigurations, Type: smithy.ShapeTypeStructure, Ext: &eCreateResourceProviderInput_TargetConfiguration})
+var sCreateResourceProviderInput_TargetTagsOnCreate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetTagsOnCreate", ID: &i_ResourceTargetTagsOnCreate, Members: &m_ResourceTargetTagsOnCreate, Type: smithy.ShapeTypeMap, Ext: &eCreateResourceProviderInput_TargetTagsOnCreate})
+var sCreateResourceProviderInput_TargetTagKeysToSync = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetTagKeysToSync", ID: &i_ResourceTargetTagKeyToSyncList, Members: &m_ResourceTargetTagKeyToSyncList, Type: smithy.ShapeTypeList, Ext: &eCreateResourceProviderInput_TargetTagKeysToSync})
+var sCreateResourceProviderInput_AutoDeleteNotFoundTargetsAfterDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoDeleteNotFoundTargetsAfterDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eCreateResourceProviderInput_AutoDeleteNotFoundTargetsAfterDays})
+var sCreateResourceProviderOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iCreateResourceProviderOutput, Members: &mCreateResourceProviderOutput, Type: smithy.ShapeTypeStructure, Ext: &eCreateResourceProviderOutput})
+var sCreateResourceProviderOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceProviderArn, Type: smithy.ShapeTypeString, Ext: &eCreateResourceProviderOutput_Arn})
+var sDeleteApplianceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplianceInput, Members: &mDeleteApplianceInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplianceInput})
+var sDeleteApplianceInput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eDeleteApplianceInput_ApplianceArn})
+var sDeleteApplianceInput_Force = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Force", ID: &pBoolean, Traits: &t41, Type: smithy.ShapeTypeBoolean, Ext: &eDeleteApplianceInput_Force})
+var sDeleteApplianceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteApplianceOutput, Members: &mDeleteApplianceOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteApplianceOutput})
+var sDeleteApplianceOutput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteApplianceOutput_ApplianceArn})
+var sDeleteApplianceOutput_ApplianceManagementStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceManagementStatus", ID: &iApplianceManagementStatus, Members: &mApplianceManagementStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteApplianceOutput_ApplianceManagementStatus})
+var sDeleteNodeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNodeInput, Members: &mDeleteNodeInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNodeInput})
+var sDeleteNodeInput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eDeleteNodeInput_ApplianceArn})
+var sDeleteNodeInput_NodeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeArn", ID: &i_NodeArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eDeleteNodeInput_NodeArn})
+var sDeleteNodeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteNodeOutput, Members: &mDeleteNodeOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteNodeOutput})
+var sDeleteNodeOutput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Type: smithy.ShapeTypeString, Ext: &eDeleteNodeOutput_ApplianceArn})
+var sDeleteNodeOutput_NodeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeArn", ID: &i_NodeArn, Type: smithy.ShapeTypeString, Ext: &eDeleteNodeOutput_NodeArn})
+var sDeleteNodeOutput_NodeManagementStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeManagementStatus", ID: &iNodeManagementStatus, Members: &mNodeManagementStatus, Type: smithy.ShapeTypeEnum, Ext: &eDeleteNodeOutput_NodeManagementStatus})
+var sDeleteResourceProviderInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourceProviderInput, Members: &mDeleteResourceProviderInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourceProviderInput})
+var sDeleteResourceProviderInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceProviderArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eDeleteResourceProviderInput_Arn})
+var sDeleteResourceProviderOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourceProviderOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourceProviderOutput})
+var sDeleteResourceTargetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourceTargetInput, Members: &mDeleteResourceTargetInput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourceTargetInput})
+var sDeleteResourceTargetInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceTargetArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eDeleteResourceTargetInput_Arn})
+var sDeleteResourceTargetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iDeleteResourceTargetOutput, Type: smithy.ShapeTypeStructure, Ext: &eDeleteResourceTargetOutput})
+var sGetActivationCredentialsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetActivationCredentialsInput, Members: &mGetActivationCredentialsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetActivationCredentialsInput})
+var sGetActivationCredentialsInput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eGetActivationCredentialsInput_ApplianceArn})
+var sGetActivationCredentialsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetActivationCredentialsOutput, Members: &mGetActivationCredentialsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetActivationCredentialsOutput})
+var sGetActivationCredentialsOutput_Image = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Image", ID: &i_SensitiveString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetActivationCredentialsOutput_Image})
+var sGetActivationCredentialsOutput_AwsOvaImageRootCertificateDownloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AwsOvaImageRootCertificateDownloadUrl", ID: &i_SensitiveString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetActivationCredentialsOutput_AwsOvaImageRootCertificateDownloadUrl})
+var sGetActivationCredentialsOutput_ActivationTokenExpiresAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationTokenExpiresAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetActivationCredentialsOutput_ActivationTokenExpiresAt})
+var sGetActivationCredentialsOutput_ActivationToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ActivationToken", ID: &i_SensitiveString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetActivationCredentialsOutput_ActivationToken})
+var sGetAgentDownloadInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAgentDownloadInput, Members: &mGetAgentDownloadInput, Type: smithy.ShapeTypeStructure, Ext: &eGetAgentDownloadInput})
+var sGetAgentDownloadInput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eGetAgentDownloadInput_ApplianceArn})
+var sGetAgentDownloadInput_Platform = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Platform", ID: &iAgentPlatform, Members: &mAgentPlatform, Traits: &t42, Type: smithy.ShapeTypeEnum, Ext: &eGetAgentDownloadInput_Platform})
+var sGetAgentDownloadOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAgentDownloadOutput, Members: &mGetAgentDownloadOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetAgentDownloadOutput})
+var sGetAgentDownloadOutput_AgentDownloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentDownloadUrl", ID: &i_SensitiveString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetAgentDownloadOutput_AgentDownloadUrl})
+var sGetAgentDownloadOutput_AgentVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetAgentDownloadOutput_AgentVersion})
+var sGetAgentDownloadOutput_SigningCertificateDownloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SigningCertificateDownloadUrl", ID: &i_SensitiveString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetAgentDownloadOutput_SigningCertificateDownloadUrl})
+var sGetAgentDownloadOutput_AgentCertificateBundleDownloadUrl = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentCertificateBundleDownloadUrl", ID: &i_SensitiveString, Traits: &t35, Type: smithy.ShapeTypeString, Ext: &eGetAgentDownloadOutput_AgentCertificateBundleDownloadUrl})
+var sGetAgentUpgradeSettingsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAgentUpgradeSettingsInput, Members: &mGetAgentUpgradeSettingsInput, Type: smithy.ShapeTypeStructure, Ext: &eGetAgentUpgradeSettingsInput})
+var sGetAgentUpgradeSettingsInput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eGetAgentUpgradeSettingsInput_ApplianceArn})
+var sGetAgentUpgradeSettingsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetAgentUpgradeSettingsOutput, Members: &mGetAgentUpgradeSettingsOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetAgentUpgradeSettingsOutput})
+var sGetAgentUpgradeSettingsOutput_EnableAutoUpgrade = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableAutoUpgrade", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &eGetAgentUpgradeSettingsOutput_EnableAutoUpgrade})
+var sGetAgentUpgradeSettingsOutput_StartHourUtc = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartHourUtc", ID: &i_HourOfDayUtc, Type: smithy.ShapeTypeInteger, Ext: &eGetAgentUpgradeSettingsOutput_StartHourUtc})
+var sGetAgentUpgradeSettingsOutput_EndHourUtc = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndHourUtc", ID: &i_HourOfDayUtc, Type: smithy.ShapeTypeInteger, Ext: &eGetAgentUpgradeSettingsOutput_EndHourUtc})
+var sGetApplianceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplianceInput, Members: &mGetApplianceInput, Type: smithy.ShapeTypeStructure, Ext: &eGetApplianceInput})
+var sGetApplianceInput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eGetApplianceInput_ApplianceArn})
+var sGetApplianceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplianceOutput, Members: &mGetApplianceOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetApplianceOutput})
+var sGetApplianceOutput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Type: smithy.ShapeTypeString, Ext: &eGetApplianceOutput_ApplianceArn})
+var sGetApplianceOutput_ApplianceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetApplianceOutput_ApplianceName})
+var sGetApplianceOutput_EnvironmentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentType", ID: &iApplianceEnvironmentType, Members: &mApplianceEnvironmentType, Type: smithy.ShapeTypeEnum, Ext: &eGetApplianceOutput_EnvironmentType})
+var sGetApplianceOutput_ApplianceIamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceIamRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eGetApplianceOutput_ApplianceIamRoleArn})
+var sGetApplianceOutput_NodeFaultTolerance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeFaultTolerance", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetApplianceOutput_NodeFaultTolerance})
+var sGetApplianceOutput_NetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConfiguration", ID: &iApplianceNetworkConfigurationForGetAppliance, Members: &mApplianceNetworkConfigurationForGetAppliance, Type: smithy.ShapeTypeStructure, Ext: &eGetApplianceOutput_NetworkConfiguration})
+var sGetApplianceOutput_ApplianceManagementStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceManagementStatus", ID: &iApplianceManagementStatus, Members: &mApplianceManagementStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetApplianceOutput_ApplianceManagementStatus})
+var sGetApplianceOutput_ApplianceOperationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceOperationMode", ID: &iApplianceOperationMode, Members: &mApplianceOperationMode, Type: smithy.ShapeTypeEnum, Ext: &eGetApplianceOutput_ApplianceOperationMode})
+var sGetApplianceOutput_HealthStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthStatus", ID: &iApplianceHealthStatus, Members: &mApplianceHealthStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetApplianceOutput_HealthStatus})
+var sGetApplianceOutput_Notifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Notifications", ID: &i_NotificationList, Members: &m_NotificationList, Type: smithy.ShapeTypeList, Ext: &eGetApplianceOutput_Notifications})
+var sGetApplianceOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetApplianceOutput_CreatedAt})
+var sGetApplianceOutput_DeletedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetApplianceOutput_DeletedAt})
+var sGetApplianceOutput_PatchedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "PatchedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetApplianceOutput_PatchedAt})
+var sGetApplianceOutput_SoftwareVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SoftwareVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetApplianceOutput_SoftwareVersion})
+var sGetApplianceOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_AwsTagMap, Members: &m_AwsTagMap, Type: smithy.ShapeTypeMap, Ext: &eGetApplianceOutput_Tags})
+var sGetApplianceSizingRecommendationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplianceSizingRecommendationInput, Members: &mGetApplianceSizingRecommendationInput, Type: smithy.ShapeTypeStructure, Ext: &eGetApplianceSizingRecommendationInput})
+var sGetApplianceSizingRecommendationInput_Workloads = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Workloads", ID: &i_SizingWorkloadList, Members: &m_SizingWorkloadList, Type: smithy.ShapeTypeList, Ext: &eGetApplianceSizingRecommendationInput_Workloads})
+var sGetApplianceSizingRecommendationInput_ProjectionYears = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProjectionYears", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetApplianceSizingRecommendationInput_ProjectionYears})
+var sGetApplianceSizingRecommendationInput_NodeFaultTolerance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeFaultTolerance", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetApplianceSizingRecommendationInput_NodeFaultTolerance})
+var sGetApplianceSizingRecommendationInput_NodeType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeType", ID: &iSizingNodeType, Members: &mSizingNodeType, Type: smithy.ShapeTypeEnum, Ext: &eGetApplianceSizingRecommendationInput_NodeType})
+var sGetApplianceSizingRecommendationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetApplianceSizingRecommendationOutput, Members: &mGetApplianceSizingRecommendationOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetApplianceSizingRecommendationOutput})
+var sGetApplianceSizingRecommendationOutput_Projections = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Projections", ID: &i_SizingProjectionList, Members: &m_SizingProjectionList, Type: smithy.ShapeTypeList, Ext: &eGetApplianceSizingRecommendationOutput_Projections})
+var sGetNodeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNodeInput, Members: &mGetNodeInput, Type: smithy.ShapeTypeStructure, Ext: &eGetNodeInput})
+var sGetNodeInput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eGetNodeInput_ApplianceArn})
+var sGetNodeInput_NodeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeArn", ID: &i_NodeArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eGetNodeInput_NodeArn})
+var sGetNodeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetNodeOutput, Members: &mGetNodeOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetNodeOutput})
+var sGetNodeOutput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Type: smithy.ShapeTypeString, Ext: &eGetNodeOutput_ApplianceArn})
+var sGetNodeOutput_NodeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeArn", ID: &i_NodeArn, Type: smithy.ShapeTypeString, Ext: &eGetNodeOutput_NodeArn})
+var sGetNodeOutput_IpAddress = smithy.NewStaticSchema(smithy.StaticSchema{Member: "IpAddress", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetNodeOutput_IpAddress})
+var sGetNodeOutput_EnvironmentType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnvironmentType", ID: &iApplianceEnvironmentType, Members: &mApplianceEnvironmentType, Type: smithy.ShapeTypeEnum, Ext: &eGetNodeOutput_EnvironmentType})
+var sGetNodeOutput_NodeManagementStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeManagementStatus", ID: &iNodeManagementStatus, Members: &mNodeManagementStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetNodeOutput_NodeManagementStatus})
+var sGetNodeOutput_HealthStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "HealthStatus", ID: &iNodeHealthStatus, Members: &mNodeHealthStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetNodeOutput_HealthStatus})
+var sGetNodeOutput_Notifications = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Notifications", ID: &i_NotificationList, Members: &m_NotificationList, Type: smithy.ShapeTypeList, Ext: &eGetNodeOutput_Notifications})
+var sGetNodeOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetNodeOutput_CreatedAt})
+var sGetNodeOutput_DeletedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DeletedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetNodeOutput_DeletedAt})
+var sGetNodeOutput_SoftwareVersion = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SoftwareVersion", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetNodeOutput_SoftwareVersion})
+var sGetNodeOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_AwsTagMap, Members: &m_AwsTagMap, Type: smithy.ShapeTypeMap, Ext: &eGetNodeOutput_Tags})
+var sGetResourceProviderInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceProviderInput, Members: &mGetResourceProviderInput, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceProviderInput})
+var sGetResourceProviderInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceProviderArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eGetResourceProviderInput_Arn})
+var sGetResourceProviderOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceProviderOutput, Members: &mGetResourceProviderOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceProviderOutput})
+var sGetResourceProviderOutput_AgentComplianceStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentComplianceStatus", ID: &iResourceProviderAgentComplianceStatus, Members: &mResourceProviderAgentComplianceStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetResourceProviderOutput_AgentComplianceStatus})
+var sGetResourceProviderOutput_AgentUpgradeStatus = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentUpgradeStatus", ID: &iResourceProviderAgentUpgradeStatus, Members: &mResourceProviderAgentUpgradeStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetResourceProviderOutput_AgentUpgradeStatus})
+var sGetResourceProviderOutput_AgentUpgradeStatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentUpgradeStatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetResourceProviderOutput_AgentUpgradeStatusMessage})
+var sGetResourceProviderOutput_AgentVersionCurrent = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentVersionCurrent", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetResourceProviderOutput_AgentVersionCurrent})
+var sGetResourceProviderOutput_AgentVersionLatest = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AgentVersionLatest", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetResourceProviderOutput_AgentVersionLatest})
+var sGetResourceProviderOutput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Type: smithy.ShapeTypeString, Ext: &eGetResourceProviderOutput_ApplianceArn})
+var sGetResourceProviderOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceProviderArn, Type: smithy.ShapeTypeString, Ext: &eGetResourceProviderOutput_Arn})
+var sGetResourceProviderOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetResourceProviderOutput_CreatedAt})
+var sGetResourceProviderOutput_LastSyncStartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastSyncStartedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetResourceProviderOutput_LastSyncStartedAt})
+var sGetResourceProviderOutput_LastSyncCompletedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastSyncCompletedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetResourceProviderOutput_LastSyncCompletedAt})
+var sGetResourceProviderOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eGetResourceProviderOutput_Name})
+var sGetResourceProviderOutput_ProviderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderConfiguration", ID: &iResourceProviderConfiguration, Members: &mResourceProviderConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eGetResourceProviderOutput_ProviderConfiguration})
+var sGetResourceProviderOutput_ProviderMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderMetadata", ID: &iResourceProviderMetadata, Members: &mResourceProviderMetadata, Type: smithy.ShapeTypeUnion, Ext: &eGetResourceProviderOutput_ProviderMetadata})
+var sGetResourceProviderOutput_ProviderType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderType", ID: &iResourceProviderType, Members: &mResourceProviderType, Type: smithy.ShapeTypeEnum, Ext: &eGetResourceProviderOutput_ProviderType})
+var sGetResourceProviderOutput_SecretConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretConfigurationArn", ID: &i_SecretConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eGetResourceProviderOutput_SecretConfigurationArn})
+var sGetResourceProviderOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iResourceProviderStatus, Members: &mResourceProviderStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetResourceProviderOutput_Status})
+var sGetResourceProviderOutput_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetResourceProviderOutput_StatusMessage})
+var sGetResourceProviderOutput_TargetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetConfiguration", ID: &iResourceTargetConfigurations, Members: &mResourceTargetConfigurations, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceProviderOutput_TargetConfiguration})
+var sGetResourceProviderOutput_TargetTagsOnCreate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetTagsOnCreate", ID: &i_ResourceTargetTagsOnCreate, Members: &m_ResourceTargetTagsOnCreate, Type: smithy.ShapeTypeMap, Ext: &eGetResourceProviderOutput_TargetTagsOnCreate})
+var sGetResourceProviderOutput_TargetTagKeysToSync = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetTagKeysToSync", ID: &i_ResourceTargetTagKeyToSyncList, Members: &m_ResourceTargetTagKeyToSyncList, Type: smithy.ShapeTypeList, Ext: &eGetResourceProviderOutput_TargetTagKeysToSync})
+var sGetResourceProviderOutput_AutoDeleteNotFoundTargetsAfterDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoDeleteNotFoundTargetsAfterDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eGetResourceProviderOutput_AutoDeleteNotFoundTargetsAfterDays})
+var sGetResourceProviderOutput_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetResourceProviderOutput_UpdatedAt})
+var sGetResourceTargetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceTargetInput, Members: &mGetResourceTargetInput, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceTargetInput})
+var sGetResourceTargetInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceTargetArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eGetResourceTargetInput_Arn})
+var sGetResourceTargetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iGetResourceTargetOutput, Members: &mGetResourceTargetOutput, Type: smithy.ShapeTypeStructure, Ext: &eGetResourceTargetOutput})
+var sGetResourceTargetOutput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceTargetArn, Type: smithy.ShapeTypeString, Ext: &eGetResourceTargetOutput_Arn})
+var sGetResourceTargetOutput_CreatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "CreatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetResourceTargetOutput_CreatedAt})
+var sGetResourceTargetOutput_ExternalIdentifier = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExternalIdentifier", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetResourceTargetOutput_ExternalIdentifier})
+var sGetResourceTargetOutput_ExternalName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ExternalName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetResourceTargetOutput_ExternalName})
+var sGetResourceTargetOutput_LastSyncedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "LastSyncedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetResourceTargetOutput_LastSyncedAt})
+var sGetResourceTargetOutput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetResourceTargetOutput_Name})
+var sGetResourceTargetOutput_ProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderArn", ID: &i_ResourceProviderArn, Type: smithy.ShapeTypeString, Ext: &eGetResourceTargetOutput_ProviderArn})
+var sGetResourceTargetOutput_ProviderType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderType", ID: &iResourceProviderType, Members: &mResourceProviderType, Type: smithy.ShapeTypeEnum, Ext: &eGetResourceTargetOutput_ProviderType})
+var sGetResourceTargetOutput_Status = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Status", ID: &iResourceTargetStatus, Members: &mResourceTargetStatus, Type: smithy.ShapeTypeEnum, Ext: &eGetResourceTargetOutput_Status})
+var sGetResourceTargetOutput_StatusMessage = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StatusMessage", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eGetResourceTargetOutput_StatusMessage})
+var sGetResourceTargetOutput_TargetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetConfiguration", ID: &iResourceTargetConfiguration, Members: &mResourceTargetConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eGetResourceTargetOutput_TargetConfiguration})
+var sGetResourceTargetOutput_TargetConfigurationSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetConfigurationSource", ID: &iResourceTargetConfigurationSource, Members: &mResourceTargetConfigurationSource, Type: smithy.ShapeTypeEnum, Ext: &eGetResourceTargetOutput_TargetConfigurationSource})
+var sGetResourceTargetOutput_TargetMetadata = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetMetadata", ID: &iResourceTargetMetadata, Members: &mResourceTargetMetadata, Type: smithy.ShapeTypeUnion, Ext: &eGetResourceTargetOutput_TargetMetadata})
+var sGetResourceTargetOutput_TargetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetType", ID: &iResourceTargetType, Members: &mResourceTargetType, Type: smithy.ShapeTypeEnum, Ext: &eGetResourceTargetOutput_TargetType})
+var sGetResourceTargetOutput_UpdatedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpdatedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eGetResourceTargetOutput_UpdatedAt})
+var sListAppliancesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppliancesInput, Members: &mListAppliancesInput, Type: smithy.ShapeTypeStructure, Ext: &eListAppliancesInput})
+var sListAppliancesInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Traits: &t43, Type: smithy.ShapeTypeInteger, Ext: &eListAppliancesInput_MaxResults})
+var sListAppliancesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eListAppliancesInput_NextToken})
+var sListAppliancesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListAppliancesOutput, Members: &mListAppliancesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListAppliancesOutput})
+var sListAppliancesOutput_Appliances = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Appliances", ID: &i_ApplianceListMemberList, Members: &m_ApplianceListMemberList, Type: smithy.ShapeTypeList, Ext: &eListAppliancesOutput_Appliances})
+var sListAppliancesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListAppliancesOutput_NextToken})
+var sListDisksInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDisksInput, Members: &mListDisksInput, Type: smithy.ShapeTypeStructure, Ext: &eListDisksInput})
+var sListDisksInput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListDisksInput_ApplianceArn})
+var sListDisksInput_NodeArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeArn", ID: &i_NodeArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListDisksInput_NodeArn})
+var sListDisksInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Traits: &t43, Type: smithy.ShapeTypeInteger, Ext: &eListDisksInput_MaxResults})
+var sListDisksInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eListDisksInput_NextToken})
+var sListDisksOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListDisksOutput, Members: &mListDisksOutput, Type: smithy.ShapeTypeStructure, Ext: &eListDisksOutput})
+var sListDisksOutput_Disks = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Disks", ID: &i_DiskSummaryList, Members: &m_DiskSummaryList, Type: smithy.ShapeTypeList, Ext: &eListDisksOutput_Disks})
+var sListDisksOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListDisksOutput_NextToken})
+var sListNodesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNodesInput, Members: &mListNodesInput, Type: smithy.ShapeTypeStructure, Ext: &eListNodesInput})
+var sListNodesInput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListNodesInput_ApplianceArn})
+var sListNodesInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Traits: &t43, Type: smithy.ShapeTypeInteger, Ext: &eListNodesInput_MaxResults})
+var sListNodesInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eListNodesInput_NextToken})
+var sListNodesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListNodesOutput, Members: &mListNodesOutput, Type: smithy.ShapeTypeStructure, Ext: &eListNodesOutput})
+var sListNodesOutput_Nodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Nodes", ID: &i_ApplianceNodeListMemberList, Members: &m_ApplianceNodeListMemberList, Type: smithy.ShapeTypeList, Ext: &eListNodesOutput_Nodes})
+var sListNodesOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListNodesOutput_NextToken})
+var sListResourceProvidersInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceProvidersInput, Members: &mListResourceProvidersInput, Type: smithy.ShapeTypeStructure, Ext: &eListResourceProvidersInput})
+var sListResourceProvidersInput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Traits: &t45, Type: smithy.ShapeTypeString, Ext: &eListResourceProvidersInput_ApplianceArn})
+var sListResourceProvidersInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Traits: &t43, Type: smithy.ShapeTypeInteger, Ext: &eListResourceProvidersInput_MaxResults})
+var sListResourceProvidersInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eListResourceProvidersInput_NextToken})
+var sListResourceProvidersInput_ResourceProviderType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceProviderType", ID: &iResourceProviderType, Members: &mResourceProviderType, Traits: &t46, Type: smithy.ShapeTypeEnum, Ext: &eListResourceProvidersInput_ResourceProviderType})
+var sListResourceProvidersOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceProvidersOutput, Members: &mListResourceProvidersOutput, Type: smithy.ShapeTypeStructure, Ext: &eListResourceProvidersOutput})
+var sListResourceProvidersOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListResourceProvidersOutput_NextToken})
+var sListResourceProvidersOutput_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_ResourceProviderList, Members: &m_ResourceProviderList, Type: smithy.ShapeTypeList, Ext: &eListResourceProvidersOutput_Items})
+var sListResourceTargetsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceTargetsInput, Members: &mListResourceTargetsInput, Type: smithy.ShapeTypeStructure, Ext: &eListResourceTargetsInput})
+var sListResourceTargetsInput_MaxResults = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MaxResults", ID: &pInteger, Traits: &t43, Type: smithy.ShapeTypeInteger, Ext: &eListResourceTargetsInput_MaxResults})
+var sListResourceTargetsInput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &i_NextToken, Traits: &t44, Type: smithy.ShapeTypeString, Ext: &eListResourceTargetsInput_NextToken})
+var sListResourceTargetsInput_ResourceProviderArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceProviderArn", ID: &i_ResourceProviderArn, Traits: &t47, Type: smithy.ShapeTypeString, Ext: &eListResourceTargetsInput_ResourceProviderArn})
+var sListResourceTargetsInput_ResourceTargetType = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceTargetType", ID: &iResourceTargetType, Members: &mResourceTargetType, Traits: &t48, Type: smithy.ShapeTypeEnum, Ext: &eListResourceTargetsInput_ResourceTargetType})
+var sListResourceTargetsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListResourceTargetsOutput, Members: &mListResourceTargetsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListResourceTargetsOutput})
+var sListResourceTargetsOutput_Items = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Items", ID: &i_ResourceTargetList, Members: &m_ResourceTargetList, Type: smithy.ShapeTypeList, Ext: &eListResourceTargetsOutput_Items})
+var sListResourceTargetsOutput_NextToken = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NextToken", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eListResourceTargetsOutput_NextToken})
+var sListTagsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsInput, Members: &mListTagsInput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsInput})
+var sListTagsInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TaggableResourceArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eListTagsInput_ResourceArn})
+var sListTagsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iListTagsOutput, Members: &mListTagsOutput, Type: smithy.ShapeTypeStructure, Ext: &eListTagsOutput})
+var sListTagsOutput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_AwsTagMap, Members: &m_AwsTagMap, Type: smithy.ShapeTypeMap, Ext: &eListTagsOutput_Tags})
+var sPutAgentUpgradeSettingsInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAgentUpgradeSettingsInput, Members: &mPutAgentUpgradeSettingsInput, Type: smithy.ShapeTypeStructure, Ext: &ePutAgentUpgradeSettingsInput})
+var sPutAgentUpgradeSettingsInput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &ePutAgentUpgradeSettingsInput_ApplianceArn})
+var sPutAgentUpgradeSettingsInput_EnableAutoUpgrade = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EnableAutoUpgrade", ID: &pBoolean, Type: smithy.ShapeTypeBoolean, Ext: &ePutAgentUpgradeSettingsInput_EnableAutoUpgrade})
+var sPutAgentUpgradeSettingsInput_StartHourUtc = smithy.NewStaticSchema(smithy.StaticSchema{Member: "StartHourUtc", ID: &i_HourOfDayUtc, Type: smithy.ShapeTypeInteger, Ext: &ePutAgentUpgradeSettingsInput_StartHourUtc})
+var sPutAgentUpgradeSettingsInput_EndHourUtc = smithy.NewStaticSchema(smithy.StaticSchema{Member: "EndHourUtc", ID: &i_HourOfDayUtc, Type: smithy.ShapeTypeInteger, Ext: &ePutAgentUpgradeSettingsInput_EndHourUtc})
+var sPutAgentUpgradeSettingsOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iPutAgentUpgradeSettingsOutput, Type: smithy.ShapeTypeStructure, Ext: &ePutAgentUpgradeSettingsOutput})
+var sStartResourceProviderAgentUpgradeInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartResourceProviderAgentUpgradeInput, Members: &mStartResourceProviderAgentUpgradeInput, Type: smithy.ShapeTypeStructure, Ext: &eStartResourceProviderAgentUpgradeInput})
+var sStartResourceProviderAgentUpgradeInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceProviderArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eStartResourceProviderAgentUpgradeInput_Arn})
+var sStartResourceProviderAgentUpgradeOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartResourceProviderAgentUpgradeOutput, Members: &mStartResourceProviderAgentUpgradeOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartResourceProviderAgentUpgradeOutput})
+var sStartResourceProviderAgentUpgradeOutput_UpgradeStartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "UpgradeStartedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartResourceProviderAgentUpgradeOutput_UpgradeStartedAt})
+var sStartResourceProviderMigrationInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartResourceProviderMigrationInput, Members: &mStartResourceProviderMigrationInput, Type: smithy.ShapeTypeStructure, Ext: &eStartResourceProviderMigrationInput})
+var sStartResourceProviderMigrationInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceProviderArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eStartResourceProviderMigrationInput_Arn})
+var sStartResourceProviderMigrationInput_DestinationApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "DestinationApplianceArn", ID: &i_ApplianceArn, Type: smithy.ShapeTypeString, Ext: &eStartResourceProviderMigrationInput_DestinationApplianceArn})
+var sStartResourceProviderMigrationOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartResourceProviderMigrationOutput, Members: &mStartResourceProviderMigrationOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartResourceProviderMigrationOutput})
+var sStartResourceProviderMigrationOutput_MigrationStartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "MigrationStartedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartResourceProviderMigrationOutput_MigrationStartedAt})
+var sStartResourceProviderSyncInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartResourceProviderSyncInput, Members: &mStartResourceProviderSyncInput, Type: smithy.ShapeTypeStructure, Ext: &eStartResourceProviderSyncInput})
+var sStartResourceProviderSyncInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceProviderArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eStartResourceProviderSyncInput_Arn})
+var sStartResourceProviderSyncOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iStartResourceProviderSyncOutput, Members: &mStartResourceProviderSyncOutput, Type: smithy.ShapeTypeStructure, Ext: &eStartResourceProviderSyncOutput})
+var sStartResourceProviderSyncOutput_SyncStartedAt = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SyncStartedAt", ID: &pTimestamp, Type: smithy.ShapeTypeTimestamp, Ext: &eStartResourceProviderSyncOutput_SyncStartedAt})
+var sTagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceInput, Members: &mTagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceInput})
+var sTagResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TaggableResourceArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eTagResourceInput_ResourceArn})
+var sTagResourceInput_Tags = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Tags", ID: &i_AwsTagMap, Members: &m_AwsTagMap, Type: smithy.ShapeTypeMap, Ext: &eTagResourceInput_Tags})
+var sTagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iTagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eTagResourceOutput})
+var sUntagResourceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceInput, Members: &mUntagResourceInput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceInput})
+var sUntagResourceInput_ResourceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ResourceArn", ID: &i_TaggableResourceArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eUntagResourceInput_ResourceArn})
+var sUntagResourceInput_TagKeys = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TagKeys", ID: &i_TagKeyList, Members: &m_TagKeyList, Type: smithy.ShapeTypeList, Ext: &eUntagResourceInput_TagKeys})
+var sUntagResourceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUntagResourceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUntagResourceOutput})
+var sUpdateApplianceInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplianceInput, Members: &mUpdateApplianceInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplianceInput})
+var sUpdateApplianceInput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eUpdateApplianceInput_ApplianceArn})
+var sUpdateApplianceInput_ApplianceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateApplianceInput_ApplianceName})
+var sUpdateApplianceInput_ApplianceIamRoleArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceIamRoleArn", ID: &i_RoleArn, Type: smithy.ShapeTypeString, Ext: &eUpdateApplianceInput_ApplianceIamRoleArn})
+var sUpdateApplianceInput_NodeFaultTolerance = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeFaultTolerance", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateApplianceInput_NodeFaultTolerance})
+var sUpdateApplianceInput_NetworkConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NetworkConfiguration", ID: &iApplianceNetworkConfigurationForUpdate, Members: &mApplianceNetworkConfigurationForUpdate, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplianceInput_NetworkConfiguration})
+var sUpdateApplianceInput_ApplianceOperationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceOperationMode", ID: &iApplianceOperationModeForUpdate, Members: &mApplianceOperationModeForUpdate, Type: smithy.ShapeTypeEnum, Ext: &eUpdateApplianceInput_ApplianceOperationMode})
+var sUpdateApplianceOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateApplianceOutput, Members: &mUpdateApplianceOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateApplianceOutput})
+var sUpdateApplianceOutput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Type: smithy.ShapeTypeString, Ext: &eUpdateApplianceOutput_ApplianceArn})
+var sUpdateApplianceOutput_ApplianceName = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceName", ID: &pString, Type: smithy.ShapeTypeString, Ext: &eUpdateApplianceOutput_ApplianceName})
+var sUpdateApplianceOutput_ApplianceOperationMode = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceOperationMode", ID: &iApplianceOperationMode, Members: &mApplianceOperationMode, Type: smithy.ShapeTypeEnum, Ext: &eUpdateApplianceOutput_ApplianceOperationMode})
+var sUpdateResourceProviderInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceProviderInput, Members: &mUpdateResourceProviderInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceProviderInput})
+var sUpdateResourceProviderInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceProviderArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eUpdateResourceProviderInput_Arn})
+var sUpdateResourceProviderInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateResourceProviderInput_Name})
+var sUpdateResourceProviderInput_ProviderConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ProviderConfiguration", ID: &iResourceProviderConfiguration, Members: &mResourceProviderConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateResourceProviderInput_ProviderConfiguration})
+var sUpdateResourceProviderInput_SecretConfigurationArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "SecretConfigurationArn", ID: &i_SecretConfigurationArn, Type: smithy.ShapeTypeString, Ext: &eUpdateResourceProviderInput_SecretConfigurationArn})
+var sUpdateResourceProviderInput_TargetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetConfiguration", ID: &iResourceTargetConfigurations, Members: &mResourceTargetConfigurations, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceProviderInput_TargetConfiguration})
+var sUpdateResourceProviderInput_TargetTagsOnCreate = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetTagsOnCreate", ID: &i_ResourceTargetTagsOnCreate, Members: &m_ResourceTargetTagsOnCreate, Type: smithy.ShapeTypeMap, Ext: &eUpdateResourceProviderInput_TargetTagsOnCreate})
+var sUpdateResourceProviderInput_TargetTagKeysToSync = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetTagKeysToSync", ID: &i_ResourceTargetTagKeyToSyncList, Members: &m_ResourceTargetTagKeyToSyncList, Type: smithy.ShapeTypeList, Ext: &eUpdateResourceProviderInput_TargetTagKeysToSync})
+var sUpdateResourceProviderInput_AutoDeleteNotFoundTargetsAfterDays = smithy.NewStaticSchema(smithy.StaticSchema{Member: "AutoDeleteNotFoundTargetsAfterDays", ID: &pInteger, Type: smithy.ShapeTypeInteger, Ext: &eUpdateResourceProviderInput_AutoDeleteNotFoundTargetsAfterDays})
+var sUpdateResourceProviderOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceProviderOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceProviderOutput})
+var sUpdateResourceTargetInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceTargetInput, Members: &mUpdateResourceTargetInput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceTargetInput})
+var sUpdateResourceTargetInput_Arn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Arn", ID: &i_ResourceTargetArn, Traits: &t40, Type: smithy.ShapeTypeString, Ext: &eUpdateResourceTargetInput_Arn})
+var sUpdateResourceTargetInput_Name = smithy.NewStaticSchema(smithy.StaticSchema{Member: "Name", ID: &i_ResourceName, Type: smithy.ShapeTypeString, Ext: &eUpdateResourceTargetInput_Name})
+var sUpdateResourceTargetInput_TargetConfiguration = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetConfiguration", ID: &iResourceTargetConfiguration, Members: &mResourceTargetConfiguration, Type: smithy.ShapeTypeUnion, Ext: &eUpdateResourceTargetInput_TargetConfiguration})
+var sUpdateResourceTargetInput_TargetConfigurationSource = smithy.NewStaticSchema(smithy.StaticSchema{Member: "TargetConfigurationSource", ID: &iResourceTargetConfigurationSource, Members: &mResourceTargetConfigurationSource, Type: smithy.ShapeTypeEnum, Ext: &eUpdateResourceTargetInput_TargetConfigurationSource})
+var sUpdateResourceTargetOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iUpdateResourceTargetOutput, Type: smithy.ShapeTypeStructure, Ext: &eUpdateResourceTargetOutput})
+var sVerifyNodesInput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyNodesInput, Members: &mVerifyNodesInput, Type: smithy.ShapeTypeStructure, Ext: &eVerifyNodesInput})
+var sVerifyNodesInput_ApplianceArn = smithy.NewStaticSchema(smithy.StaticSchema{Member: "ApplianceArn", ID: &i_ApplianceArn, Type: smithy.ShapeTypeString, Ext: &eVerifyNodesInput_ApplianceArn})
+var sVerifyNodesInput_NodeArns = smithy.NewStaticSchema(smithy.StaticSchema{Member: "NodeArns", ID: &i_NodeArnList, Members: &m_NodeArnList, Type: smithy.ShapeTypeList, Ext: &eVerifyNodesInput_NodeArns})
+var sVerifyNodesOutput = smithy.NewStaticSchema(smithy.StaticSchema{ID: &iVerifyNodesOutput, Members: &mVerifyNodesOutput, Type: smithy.ShapeTypeStructure, Ext: &eVerifyNodesOutput})
+var sVerifyNodesOutput_VerifiedNodes = smithy.NewStaticSchema(smithy.StaticSchema{Member: "VerifiedNodes", ID: &i_VerifiedApplianceNodeList, Members: &m_VerifiedApplianceNodeList, Type: smithy.ShapeTypeList, Ext: &eVerifyNodesOutput_VerifiedNodes})
+
+var AssociateDisk = &sAssociateDisk
+
+var CreateAppliance = &sCreateAppliance
+
+var CreateResourceProvider = &sCreateResourceProvider
+
+var DeleteAppliance = &sDeleteAppliance
+
+var DeleteNode = &sDeleteNode
+
+var DeleteResourceProvider = &sDeleteResourceProvider
+
+var DeleteResourceTarget = &sDeleteResourceTarget
+
+var GetActivationCredentials = &sGetActivationCredentials
+
+var GetAgentDownload = &sGetAgentDownload
+
+var GetAgentUpgradeSettings = &sGetAgentUpgradeSettings
+
+var GetAppliance = &sGetAppliance
+
+var GetApplianceSizingRecommendation = &sGetApplianceSizingRecommendation
+
+var GetNode = &sGetNode
+
+var GetResourceProvider = &sGetResourceProvider
+
+var GetResourceTarget = &sGetResourceTarget
+
+var ListAppliances = &sListAppliances
+
+var ListDisks = &sListDisks
+
+var ListNodes = &sListNodes
+
+var ListResourceProviders = &sListResourceProviders
+
+var ListResourceTargets = &sListResourceTargets
+
+var ListTags = &sListTags
+
+var PutAgentUpgradeSettings = &sPutAgentUpgradeSettings
+
+var StartResourceProviderAgentUpgrade = &sStartResourceProviderAgentUpgrade
+
+var StartResourceProviderMigration = &sStartResourceProviderMigration
+
+var StartResourceProviderSync = &sStartResourceProviderSync
+
+var TagResource = &sTagResource
+
+var UntagResource = &sUntagResource
+
+var UpdateAppliance = &sUpdateAppliance
+
+var UpdateResourceProvider = &sUpdateResourceProvider
+
+var UpdateResourceTarget = &sUpdateResourceTarget
+
+var VerifyNodes = &sVerifyNodes
+
+var _BackupExternal = &s_BackupExternal
+
+var AccessDeniedException = &sAccessDeniedException
+var AccessDeniedException_Message = &sAccessDeniedException_Message
+
+var AgentPlatform = &sAgentPlatform
+var AgentPlatform_WINDOWS = &sAgentPlatform_WINDOWS
+var AgentPlatform_LINUX_RPM = &sAgentPlatform_LINUX_RPM
+var AgentPlatform_LINUX_SUSE_RPM = &sAgentPlatform_LINUX_SUSE_RPM
+var AgentPlatform_LINUX_DEB = &sAgentPlatform_LINUX_DEB
+var AgentPlatform_LINUX_SCRIPT = &sAgentPlatform_LINUX_SCRIPT
+
+var _ApplianceArn = &s_ApplianceArn
+
+var ApplianceEnvironmentType = &sApplianceEnvironmentType
+var ApplianceEnvironmentType_EC2 = &sApplianceEnvironmentType_EC2
+var ApplianceEnvironmentType_VMWARE = &sApplianceEnvironmentType_VMWARE
+
+var ApplianceHealthStatus = &sApplianceHealthStatus
+var ApplianceHealthStatus_UNKNOWN = &sApplianceHealthStatus_UNKNOWN
+var ApplianceHealthStatus_HEALTHY = &sApplianceHealthStatus_HEALTHY
+var ApplianceHealthStatus_WARNING = &sApplianceHealthStatus_WARNING
+var ApplianceHealthStatus_CRITICAL = &sApplianceHealthStatus_CRITICAL
+
+var ApplianceListMember = &sApplianceListMember
+var ApplianceListMember_ApplianceArn = &sApplianceListMember_ApplianceArn
+var ApplianceListMember_ApplianceName = &sApplianceListMember_ApplianceName
+var ApplianceListMember_EnvironmentType = &sApplianceListMember_EnvironmentType
+var ApplianceListMember_ApplianceManagementStatus = &sApplianceListMember_ApplianceManagementStatus
+var ApplianceListMember_ApplianceOperationMode = &sApplianceListMember_ApplianceOperationMode
+var ApplianceListMember_HealthStatus = &sApplianceListMember_HealthStatus
+var ApplianceListMember_Notifications = &sApplianceListMember_Notifications
+var ApplianceListMember_CreatedAt = &sApplianceListMember_CreatedAt
+var ApplianceListMember_DeletedAt = &sApplianceListMember_DeletedAt
+var ApplianceListMember_PatchedAt = &sApplianceListMember_PatchedAt
+
+var _ApplianceListMemberList = &s_ApplianceListMemberList
+var _ApplianceListMemberList_member = &s_ApplianceListMemberList_member
+
+var ApplianceManagementStatus = &sApplianceManagementStatus
+var ApplianceManagementStatus_PENDING = &sApplianceManagementStatus_PENDING
+var ApplianceManagementStatus_AVAILABLE = &sApplianceManagementStatus_AVAILABLE
+var ApplianceManagementStatus_DELETING = &sApplianceManagementStatus_DELETING
+var ApplianceManagementStatus_DELETED = &sApplianceManagementStatus_DELETED
+var ApplianceManagementStatus_UPDATING = &sApplianceManagementStatus_UPDATING
+var ApplianceManagementStatus_DELETE_FAILED = &sApplianceManagementStatus_DELETE_FAILED
+var ApplianceManagementStatus_DISCONNECTED = &sApplianceManagementStatus_DISCONNECTED
+var ApplianceManagementStatus_SUSPENDED = &sApplianceManagementStatus_SUSPENDED
+
+var ApplianceNetworkConfigurationForCreate = &sApplianceNetworkConfigurationForCreate
+var ApplianceNetworkConfigurationForCreate_SubnetGateway = &sApplianceNetworkConfigurationForCreate_SubnetGateway
+var ApplianceNetworkConfigurationForCreate_SubnetMask = &sApplianceNetworkConfigurationForCreate_SubnetMask
+var ApplianceNetworkConfigurationForCreate_DnsServers = &sApplianceNetworkConfigurationForCreate_DnsServers
+var ApplianceNetworkConfigurationForCreate_NtpServers = &sApplianceNetworkConfigurationForCreate_NtpServers
+var ApplianceNetworkConfigurationForCreate_DomainName = &sApplianceNetworkConfigurationForCreate_DomainName
+var ApplianceNetworkConfigurationForCreate_SearchDomains = &sApplianceNetworkConfigurationForCreate_SearchDomains
+
+var ApplianceNetworkConfigurationForGetAppliance = &sApplianceNetworkConfigurationForGetAppliance
+var ApplianceNetworkConfigurationForGetAppliance_DomainName = &sApplianceNetworkConfigurationForGetAppliance_DomainName
+var ApplianceNetworkConfigurationForGetAppliance_SearchDomains = &sApplianceNetworkConfigurationForGetAppliance_SearchDomains
+var ApplianceNetworkConfigurationForGetAppliance_DnsServers = &sApplianceNetworkConfigurationForGetAppliance_DnsServers
+var ApplianceNetworkConfigurationForGetAppliance_NtpServers = &sApplianceNetworkConfigurationForGetAppliance_NtpServers
+var ApplianceNetworkConfigurationForGetAppliance_SubnetGateway = &sApplianceNetworkConfigurationForGetAppliance_SubnetGateway
+var ApplianceNetworkConfigurationForGetAppliance_SubnetMask = &sApplianceNetworkConfigurationForGetAppliance_SubnetMask
+
+var ApplianceNetworkConfigurationForUpdate = &sApplianceNetworkConfigurationForUpdate
+var ApplianceNetworkConfigurationForUpdate_DomainName = &sApplianceNetworkConfigurationForUpdate_DomainName
+var ApplianceNetworkConfigurationForUpdate_SearchDomains = &sApplianceNetworkConfigurationForUpdate_SearchDomains
+var ApplianceNetworkConfigurationForUpdate_DnsServers = &sApplianceNetworkConfigurationForUpdate_DnsServers
+var ApplianceNetworkConfigurationForUpdate_NtpServers = &sApplianceNetworkConfigurationForUpdate_NtpServers
+
+var ApplianceNodeListMember = &sApplianceNodeListMember
+var ApplianceNodeListMember_ApplianceArn = &sApplianceNodeListMember_ApplianceArn
+var ApplianceNodeListMember_NodeArn = &sApplianceNodeListMember_NodeArn
+var ApplianceNodeListMember_IpAddress = &sApplianceNodeListMember_IpAddress
+var ApplianceNodeListMember_EnvironmentType = &sApplianceNodeListMember_EnvironmentType
+var ApplianceNodeListMember_NodeManagementStatus = &sApplianceNodeListMember_NodeManagementStatus
+var ApplianceNodeListMember_HealthStatus = &sApplianceNodeListMember_HealthStatus
+var ApplianceNodeListMember_Notifications = &sApplianceNodeListMember_Notifications
+var ApplianceNodeListMember_CreatedAt = &sApplianceNodeListMember_CreatedAt
+var ApplianceNodeListMember_DeletedAt = &sApplianceNodeListMember_DeletedAt
+var ApplianceNodeListMember_SoftwareVersion = &sApplianceNodeListMember_SoftwareVersion
+
+var _ApplianceNodeListMemberList = &s_ApplianceNodeListMemberList
+var _ApplianceNodeListMemberList_member = &s_ApplianceNodeListMemberList_member
+
+var ApplianceOperationMode = &sApplianceOperationMode
+var ApplianceOperationMode_PENDING = &sApplianceOperationMode_PENDING
+var ApplianceOperationMode_RUNNING = &sApplianceOperationMode_RUNNING
+var ApplianceOperationMode_PAUSED = &sApplianceOperationMode_PAUSED
+
+var ApplianceOperationModeForUpdate = &sApplianceOperationModeForUpdate
+var ApplianceOperationModeForUpdate_RUNNING = &sApplianceOperationModeForUpdate_RUNNING
+var ApplianceOperationModeForUpdate_PAUSED = &sApplianceOperationModeForUpdate_PAUSED
+
+var _AwsTagMap = &s_AwsTagMap
+var _AwsTagMap_key = &s_AwsTagMap_key
+var _AwsTagMap_value = &s_AwsTagMap_value
+
+var _ClientToken = &s_ClientToken
+
+var ConflictException = &sConflictException
+var ConflictException_Message = &sConflictException_Message
+
+var DiskStatus = &sDiskStatus
+var DiskStatus_AVAILABLE = &sDiskStatus_AVAILABLE
+var DiskStatus_ASSOCIATED = &sDiskStatus_ASSOCIATED
+
+var _DiskSummaryList = &s_DiskSummaryList
+var _DiskSummaryList_member = &s_DiskSummaryList_member
+
+var DiskType = &sDiskType
+var DiskType_DATA = &sDiskType_DATA
+var DiskType_METADATA = &sDiskType_METADATA
+
+var _Endpoint = &s_Endpoint
+
+var _HostName = &s_HostName
+
+var _HourOfDayUtc = &s_HourOfDayUtc
+
+var InternalServerException = &sInternalServerException
+var InternalServerException_Message = &sInternalServerException_Message
+
+var ListDisksDiskSummary = &sListDisksDiskSummary
+var ListDisksDiskSummary_DiskIdentifier = &sListDisksDiskSummary_DiskIdentifier
+var ListDisksDiskSummary_DevicePath = &sListDisksDiskSummary_DevicePath
+var ListDisksDiskSummary_SizeInBytes = &sListDisksDiskSummary_SizeInBytes
+var ListDisksDiskSummary_Status = &sListDisksDiskSummary_Status
+var ListDisksDiskSummary_AssociatedAt = &sListDisksDiskSummary_AssociatedAt
+var ListDisksDiskSummary_DiskType = &sListDisksDiskSummary_DiskType
+
+var _MoId = &s_MoId
+
+var MssqlDatabaseRecoveryModel = &sMssqlDatabaseRecoveryModel
+var MssqlDatabaseRecoveryModel_SIMPLE = &sMssqlDatabaseRecoveryModel_SIMPLE
+var MssqlDatabaseRecoveryModel_FULL = &sMssqlDatabaseRecoveryModel_FULL
+var MssqlDatabaseRecoveryModel_BULK_LOGGED = &sMssqlDatabaseRecoveryModel_BULK_LOGGED
+
+var NasProtocol = &sNasProtocol
+var NasProtocol_NFS_3 = &sNasProtocol_NFS_3
+var NasProtocol_NFS_4_1 = &sNasProtocol_NFS_4_1
+var NasProtocol_SMB = &sNasProtocol_SMB
+
+var _NextToken = &s_NextToken
+
+var _NodeArn = &s_NodeArn
+
+var _NodeArnList = &s_NodeArnList
+var _NodeArnList_member = &s_NodeArnList_member
+
+var NodeHealthStatus = &sNodeHealthStatus
+var NodeHealthStatus_UNKNOWN = &sNodeHealthStatus_UNKNOWN
+var NodeHealthStatus_HEALTHY = &sNodeHealthStatus_HEALTHY
+var NodeHealthStatus_WARNING = &sNodeHealthStatus_WARNING
+var NodeHealthStatus_CRITICAL = &sNodeHealthStatus_CRITICAL
+
+var NodeManagementStatus = &sNodeManagementStatus
+var NodeManagementStatus_PENDING_VERIFICATION = &sNodeManagementStatus_PENDING_VERIFICATION
+var NodeManagementStatus_PENDING_NODE_ADDITION = &sNodeManagementStatus_PENDING_NODE_ADDITION
+var NodeManagementStatus_AVAILABLE = &sNodeManagementStatus_AVAILABLE
+var NodeManagementStatus_FAILED = &sNodeManagementStatus_FAILED
+var NodeManagementStatus_UPDATING = &sNodeManagementStatus_UPDATING
+var NodeManagementStatus_DELETING = &sNodeManagementStatus_DELETING
+var NodeManagementStatus_DELETED = &sNodeManagementStatus_DELETED
+
+var Notification = &sNotification
+var Notification_Message = &sNotification_Message
+
+var _NotificationList = &s_NotificationList
+var _NotificationList_member = &s_NotificationList_member
+
+var _ResourceName = &s_ResourceName
+
+var ResourceNotFoundException = &sResourceNotFoundException
+var ResourceNotFoundException_Message = &sResourceNotFoundException_Message
+
+var ResourceProviderAgentComplianceStatus = &sResourceProviderAgentComplianceStatus
+var ResourceProviderAgentComplianceStatus_NON_COMPLIANT = &sResourceProviderAgentComplianceStatus_NON_COMPLIANT
+var ResourceProviderAgentComplianceStatus_UP_TO_DATE = &sResourceProviderAgentComplianceStatus_UP_TO_DATE
+var ResourceProviderAgentComplianceStatus_UPGRADE_AVAILABLE = &sResourceProviderAgentComplianceStatus_UPGRADE_AVAILABLE
+
+var ResourceProviderAgentUpgradeStatus = &sResourceProviderAgentUpgradeStatus
+var ResourceProviderAgentUpgradeStatus_PENDING = &sResourceProviderAgentUpgradeStatus_PENDING
+var ResourceProviderAgentUpgradeStatus_RUNNING = &sResourceProviderAgentUpgradeStatus_RUNNING
+var ResourceProviderAgentUpgradeStatus_COMPLETED = &sResourceProviderAgentUpgradeStatus_COMPLETED
+var ResourceProviderAgentUpgradeStatus_FAILED = &sResourceProviderAgentUpgradeStatus_FAILED
+
+var _ResourceProviderArn = &s_ResourceProviderArn
+
+var ResourceProviderConfiguration = &sResourceProviderConfiguration
+var ResourceProviderConfiguration_MssqlServer = &sResourceProviderConfiguration_MssqlServer
+var ResourceProviderConfiguration_NasShare = &sResourceProviderConfiguration_NasShare
+var ResourceProviderConfiguration_OracledbServer = &sResourceProviderConfiguration_OracledbServer
+var ResourceProviderConfiguration_OracledbCluster = &sResourceProviderConfiguration_OracledbCluster
+var ResourceProviderConfiguration_ServerHost = &sResourceProviderConfiguration_ServerHost
+var ResourceProviderConfiguration_VmwareEsxi = &sResourceProviderConfiguration_VmwareEsxi
+var ResourceProviderConfiguration_VmwareVcenter = &sResourceProviderConfiguration_VmwareVcenter
+
+var ResourceProviderConfigurationForMssqlServer = &sResourceProviderConfigurationForMssqlServer
+var ResourceProviderConfigurationForMssqlServer_Endpoint = &sResourceProviderConfigurationForMssqlServer_Endpoint
+
+var ResourceProviderConfigurationForNasShare = &sResourceProviderConfigurationForNasShare
+var ResourceProviderConfigurationForNasShare_SharePath = &sResourceProviderConfigurationForNasShare_SharePath
+var ResourceProviderConfigurationForNasShare_Protocol = &sResourceProviderConfigurationForNasShare_Protocol
+
+var ResourceProviderConfigurationForOracledbCluster = &sResourceProviderConfigurationForOracledbCluster
+var ResourceProviderConfigurationForOracledbCluster_AlternativeEndpoint = &sResourceProviderConfigurationForOracledbCluster_AlternativeEndpoint
+var ResourceProviderConfigurationForOracledbCluster_Endpoint = &sResourceProviderConfigurationForOracledbCluster_Endpoint
+
+var ResourceProviderConfigurationForOracledbServer = &sResourceProviderConfigurationForOracledbServer
+var ResourceProviderConfigurationForOracledbServer_Endpoint = &sResourceProviderConfigurationForOracledbServer_Endpoint
+
+var ResourceProviderConfigurationForServerHost = &sResourceProviderConfigurationForServerHost
+var ResourceProviderConfigurationForServerHost_Endpoint = &sResourceProviderConfigurationForServerHost_Endpoint
+
+var ResourceProviderConfigurationForVmwareEsxi = &sResourceProviderConfigurationForVmwareEsxi
+var ResourceProviderConfigurationForVmwareEsxi_Endpoint = &sResourceProviderConfigurationForVmwareEsxi_Endpoint
+var ResourceProviderConfigurationForVmwareEsxi_MaxConcurrentStreamsPerDatastore = &sResourceProviderConfigurationForVmwareEsxi_MaxConcurrentStreamsPerDatastore
+var ResourceProviderConfigurationForVmwareEsxi_MinFreeDatastoreSpaceForBackupPercentage = &sResourceProviderConfigurationForVmwareEsxi_MinFreeDatastoreSpaceForBackupPercentage
+var ResourceProviderConfigurationForVmwareEsxi_MinFreeDatastoreSpaceForBackupGB = &sResourceProviderConfigurationForVmwareEsxi_MinFreeDatastoreSpaceForBackupGB
+
+var ResourceProviderConfigurationForVmwareVcenter = &sResourceProviderConfigurationForVmwareVcenter
+var ResourceProviderConfigurationForVmwareVcenter_Endpoint = &sResourceProviderConfigurationForVmwareVcenter_Endpoint
+var ResourceProviderConfigurationForVmwareVcenter_MaxConcurrentStreamsPerDatastore = &sResourceProviderConfigurationForVmwareVcenter_MaxConcurrentStreamsPerDatastore
+var ResourceProviderConfigurationForVmwareVcenter_MinFreeDatastoreSpaceForBackupPercentage = &sResourceProviderConfigurationForVmwareVcenter_MinFreeDatastoreSpaceForBackupPercentage
+var ResourceProviderConfigurationForVmwareVcenter_MinFreeDatastoreSpaceForBackupGB = &sResourceProviderConfigurationForVmwareVcenter_MinFreeDatastoreSpaceForBackupGB
+var ResourceProviderConfigurationForVmwareVcenter_MaxConcurrentVmBackups = &sResourceProviderConfigurationForVmwareVcenter_MaxConcurrentVmBackups
+
+var _ResourceProviderList = &s_ResourceProviderList
+var _ResourceProviderList_member = &s_ResourceProviderList_member
+
+var ResourceProviderListItem = &sResourceProviderListItem
+var ResourceProviderListItem_AgentComplianceStatus = &sResourceProviderListItem_AgentComplianceStatus
+var ResourceProviderListItem_AgentUpgradeStatus = &sResourceProviderListItem_AgentUpgradeStatus
+var ResourceProviderListItem_AgentUpgradeStatusMessage = &sResourceProviderListItem_AgentUpgradeStatusMessage
+var ResourceProviderListItem_AgentVersionCurrent = &sResourceProviderListItem_AgentVersionCurrent
+var ResourceProviderListItem_AgentVersionLatest = &sResourceProviderListItem_AgentVersionLatest
+var ResourceProviderListItem_ApplianceArn = &sResourceProviderListItem_ApplianceArn
+var ResourceProviderListItem_Arn = &sResourceProviderListItem_Arn
+var ResourceProviderListItem_CreatedAt = &sResourceProviderListItem_CreatedAt
+var ResourceProviderListItem_LastSyncStartedAt = &sResourceProviderListItem_LastSyncStartedAt
+var ResourceProviderListItem_LastSyncCompletedAt = &sResourceProviderListItem_LastSyncCompletedAt
+var ResourceProviderListItem_Name = &sResourceProviderListItem_Name
+var ResourceProviderListItem_ProviderType = &sResourceProviderListItem_ProviderType
+var ResourceProviderListItem_SecretConfigurationArn = &sResourceProviderListItem_SecretConfigurationArn
+var ResourceProviderListItem_Status = &sResourceProviderListItem_Status
+var ResourceProviderListItem_StatusMessage = &sResourceProviderListItem_StatusMessage
+var ResourceProviderListItem_UpdatedAt = &sResourceProviderListItem_UpdatedAt
+
+var ResourceProviderMetadata = &sResourceProviderMetadata
+var ResourceProviderMetadata_MssqlServer = &sResourceProviderMetadata_MssqlServer
+var ResourceProviderMetadata_NasShare = &sResourceProviderMetadata_NasShare
+var ResourceProviderMetadata_OracledbServer = &sResourceProviderMetadata_OracledbServer
+var ResourceProviderMetadata_OracledbCluster = &sResourceProviderMetadata_OracledbCluster
+var ResourceProviderMetadata_ServerHost = &sResourceProviderMetadata_ServerHost
+var ResourceProviderMetadata_VmwareEsxi = &sResourceProviderMetadata_VmwareEsxi
+var ResourceProviderMetadata_VmwareVcenter = &sResourceProviderMetadata_VmwareVcenter
+
+var ResourceProviderMetadataForMssqlServer = &sResourceProviderMetadataForMssqlServer
+var ResourceProviderMetadataForMssqlServer_DatabaseCount = &sResourceProviderMetadataForMssqlServer_DatabaseCount
+var ResourceProviderMetadataForMssqlServer_InstanceCount = &sResourceProviderMetadataForMssqlServer_InstanceCount
+var ResourceProviderMetadataForMssqlServer_OsName = &sResourceProviderMetadataForMssqlServer_OsName
+var ResourceProviderMetadataForMssqlServer_OsType = &sResourceProviderMetadataForMssqlServer_OsType
+
+var ResourceProviderMetadataForNasShare = &sResourceProviderMetadataForNasShare
+
+var ResourceProviderMetadataForOracledbCluster = &sResourceProviderMetadataForOracledbCluster
+var ResourceProviderMetadataForOracledbCluster_ClusterNodeCount = &sResourceProviderMetadataForOracledbCluster_ClusterNodeCount
+var ResourceProviderMetadataForOracledbCluster_DatabaseCount = &sResourceProviderMetadataForOracledbCluster_DatabaseCount
+
+var ResourceProviderMetadataForOracledbServer = &sResourceProviderMetadataForOracledbServer
+var ResourceProviderMetadataForOracledbServer_DatabaseCount = &sResourceProviderMetadataForOracledbServer_DatabaseCount
+var ResourceProviderMetadataForOracledbServer_OsName = &sResourceProviderMetadataForOracledbServer_OsName
+var ResourceProviderMetadataForOracledbServer_SoftwareVersion = &sResourceProviderMetadataForOracledbServer_SoftwareVersion
+
+var ResourceProviderMetadataForServerHost = &sResourceProviderMetadataForServerHost
+var ResourceProviderMetadataForServerHost_LogicalSizeInBytes = &sResourceProviderMetadataForServerHost_LogicalSizeInBytes
+var ResourceProviderMetadataForServerHost_OsName = &sResourceProviderMetadataForServerHost_OsName
+var ResourceProviderMetadataForServerHost_OsType = &sResourceProviderMetadataForServerHost_OsType
+
+var ResourceProviderMetadataForVmwareEsxi = &sResourceProviderMetadataForVmwareEsxi
+
+var ResourceProviderMetadataForVmwareVcenter = &sResourceProviderMetadataForVmwareVcenter
+
+var ResourceProviderStatus = &sResourceProviderStatus
+var ResourceProviderStatus_DELETING = &sResourceProviderStatus_DELETING
+var ResourceProviderStatus_DELETION_FAILED = &sResourceProviderStatus_DELETION_FAILED
+var ResourceProviderStatus_MIGRATING = &sResourceProviderStatus_MIGRATING
+var ResourceProviderStatus_MIGRATION_FAILED = &sResourceProviderStatus_MIGRATION_FAILED
+var ResourceProviderStatus_SYNCING = &sResourceProviderStatus_SYNCING
+var ResourceProviderStatus_SYNC_COMPLETED = &sResourceProviderStatus_SYNC_COMPLETED
+var ResourceProviderStatus_SYNC_FAILED = &sResourceProviderStatus_SYNC_FAILED
+
+var ResourceProviderType = &sResourceProviderType
+var ResourceProviderType_MSSQL_SERVER = &sResourceProviderType_MSSQL_SERVER
+var ResourceProviderType_NAS_SHARE = &sResourceProviderType_NAS_SHARE
+var ResourceProviderType_ORACLEDB_SERVER = &sResourceProviderType_ORACLEDB_SERVER
+var ResourceProviderType_ORACLEDB_CLUSTER = &sResourceProviderType_ORACLEDB_CLUSTER
+var ResourceProviderType_SERVER_HOST = &sResourceProviderType_SERVER_HOST
+var ResourceProviderType_VMWARE_ESXI = &sResourceProviderType_VMWARE_ESXI
+var ResourceProviderType_VMWARE_VCENTER = &sResourceProviderType_VMWARE_VCENTER
+
+var _ResourceTargetArn = &s_ResourceTargetArn
+
+var ResourceTargetConfiguration = &sResourceTargetConfiguration
+var ResourceTargetConfiguration_MssqlDatabase = &sResourceTargetConfiguration_MssqlDatabase
+var ResourceTargetConfiguration_NasFilesystem = &sResourceTargetConfiguration_NasFilesystem
+var ResourceTargetConfiguration_OracledbDatabase = &sResourceTargetConfiguration_OracledbDatabase
+var ResourceTargetConfiguration_ServerFilesystem = &sResourceTargetConfiguration_ServerFilesystem
+var ResourceTargetConfiguration_VmwareVm = &sResourceTargetConfiguration_VmwareVm
+
+var ResourceTargetConfigurationForMssqlDatabase = &sResourceTargetConfigurationForMssqlDatabase
+var ResourceTargetConfigurationForMssqlDatabase_FullBackupAfterDays = &sResourceTargetConfigurationForMssqlDatabase_FullBackupAfterDays
+var ResourceTargetConfigurationForMssqlDatabase_FullBackupAfterScheduleExpression = &sResourceTargetConfigurationForMssqlDatabase_FullBackupAfterScheduleExpression
+var ResourceTargetConfigurationForMssqlDatabase_BackupStreamCount = &sResourceTargetConfigurationForMssqlDatabase_BackupStreamCount
+var ResourceTargetConfigurationForMssqlDatabase_IsCopyOnlyFull = &sResourceTargetConfigurationForMssqlDatabase_IsCopyOnlyFull
+var ResourceTargetConfigurationForMssqlDatabase_LogBackupFrequencyInMinutes = &sResourceTargetConfigurationForMssqlDatabase_LogBackupFrequencyInMinutes
+
+var ResourceTargetConfigurationForNasFilesystem = &sResourceTargetConfigurationForNasFilesystem
+var ResourceTargetConfigurationForNasFilesystem_AllowUnencryptedDataTransfer = &sResourceTargetConfigurationForNasFilesystem_AllowUnencryptedDataTransfer
+
+var ResourceTargetConfigurationForOracledbDatabase = &sResourceTargetConfigurationForOracledbDatabase
+var ResourceTargetConfigurationForOracledbDatabase_FullBackupAfterDays = &sResourceTargetConfigurationForOracledbDatabase_FullBackupAfterDays
+var ResourceTargetConfigurationForOracledbDatabase_FullBackupAfterScheduleExpression = &sResourceTargetConfigurationForOracledbDatabase_FullBackupAfterScheduleExpression
+var ResourceTargetConfigurationForOracledbDatabase_BackupChannelCount = &sResourceTargetConfigurationForOracledbDatabase_BackupChannelCount
+var ResourceTargetConfigurationForOracledbDatabase_BackupNodeHostName = &sResourceTargetConfigurationForOracledbDatabase_BackupNodeHostName
+var ResourceTargetConfigurationForOracledbDatabase_LogBackupFrequencyInMinutes = &sResourceTargetConfigurationForOracledbDatabase_LogBackupFrequencyInMinutes
+var ResourceTargetConfigurationForOracledbDatabase_LogRetentionOnHostInHours = &sResourceTargetConfigurationForOracledbDatabase_LogRetentionOnHostInHours
+
+var ResourceTargetConfigurationForServerFilesystem = &sResourceTargetConfigurationForServerFilesystem
+var ResourceTargetConfigurationForServerFilesystem_BackupConsistency = &sResourceTargetConfigurationForServerFilesystem_BackupConsistency
+var ResourceTargetConfigurationForServerFilesystem_PostBackupScript = &sResourceTargetConfigurationForServerFilesystem_PostBackupScript
+var ResourceTargetConfigurationForServerFilesystem_PreBackupScript = &sResourceTargetConfigurationForServerFilesystem_PreBackupScript
+
+var ResourceTargetConfigurationForVmwareVm = &sResourceTargetConfigurationForVmwareVm
+var ResourceTargetConfigurationForVmwareVm_BackupConsistency = &sResourceTargetConfigurationForVmwareVm_BackupConsistency
+
+var ResourceTargetConfigurations = &sResourceTargetConfigurations
+var ResourceTargetConfigurations_MssqlDatabase = &sResourceTargetConfigurations_MssqlDatabase
+var ResourceTargetConfigurations_NasFilesystem = &sResourceTargetConfigurations_NasFilesystem
+var ResourceTargetConfigurations_OracledbDatabase = &sResourceTargetConfigurations_OracledbDatabase
+var ResourceTargetConfigurations_ServerFilesystem = &sResourceTargetConfigurations_ServerFilesystem
+var ResourceTargetConfigurations_VmwareVm = &sResourceTargetConfigurations_VmwareVm
+
+var ResourceTargetConfigurationSource = &sResourceTargetConfigurationSource
+var ResourceTargetConfigurationSource_PROVIDER = &sResourceTargetConfigurationSource_PROVIDER
+var ResourceTargetConfigurationSource_TARGET = &sResourceTargetConfigurationSource_TARGET
+
+var _ResourceTargetList = &s_ResourceTargetList
+var _ResourceTargetList_member = &s_ResourceTargetList_member
+
+var ResourceTargetListItem = &sResourceTargetListItem
+var ResourceTargetListItem_Arn = &sResourceTargetListItem_Arn
+var ResourceTargetListItem_CreatedAt = &sResourceTargetListItem_CreatedAt
+var ResourceTargetListItem_ExternalIdentifier = &sResourceTargetListItem_ExternalIdentifier
+var ResourceTargetListItem_ExternalName = &sResourceTargetListItem_ExternalName
+var ResourceTargetListItem_LastSyncedAt = &sResourceTargetListItem_LastSyncedAt
+var ResourceTargetListItem_Name = &sResourceTargetListItem_Name
+var ResourceTargetListItem_ProviderArn = &sResourceTargetListItem_ProviderArn
+var ResourceTargetListItem_ProviderType = &sResourceTargetListItem_ProviderType
+var ResourceTargetListItem_Status = &sResourceTargetListItem_Status
+var ResourceTargetListItem_StatusMessage = &sResourceTargetListItem_StatusMessage
+var ResourceTargetListItem_TargetType = &sResourceTargetListItem_TargetType
+var ResourceTargetListItem_UpdatedAt = &sResourceTargetListItem_UpdatedAt
+
+var ResourceTargetMetadata = &sResourceTargetMetadata
+var ResourceTargetMetadata_MssqlDatabase = &sResourceTargetMetadata_MssqlDatabase
+var ResourceTargetMetadata_NasFilesystem = &sResourceTargetMetadata_NasFilesystem
+var ResourceTargetMetadata_OracledbDatabase = &sResourceTargetMetadata_OracledbDatabase
+var ResourceTargetMetadata_ServerFilesystem = &sResourceTargetMetadata_ServerFilesystem
+var ResourceTargetMetadata_VmwareVm = &sResourceTargetMetadata_VmwareVm
+
+var ResourceTargetMetadataForMssqlDatabase = &sResourceTargetMetadataForMssqlDatabase
+var ResourceTargetMetadataForMssqlDatabase_CompatibilityLevel = &sResourceTargetMetadataForMssqlDatabase_CompatibilityLevel
+var ResourceTargetMetadataForMssqlDatabase_DatabaseName = &sResourceTargetMetadataForMssqlDatabase_DatabaseName
+var ResourceTargetMetadataForMssqlDatabase_DatabaseIdentifier = &sResourceTargetMetadataForMssqlDatabase_DatabaseIdentifier
+var ResourceTargetMetadataForMssqlDatabase_FilestreamStatus = &sResourceTargetMetadataForMssqlDatabase_FilestreamStatus
+var ResourceTargetMetadataForMssqlDatabase_InstanceName = &sResourceTargetMetadataForMssqlDatabase_InstanceName
+var ResourceTargetMetadataForMssqlDatabase_IsSystemDb = &sResourceTargetMetadataForMssqlDatabase_IsSystemDb
+var ResourceTargetMetadataForMssqlDatabase_LogicalSizeInBytes = &sResourceTargetMetadataForMssqlDatabase_LogicalSizeInBytes
+var ResourceTargetMetadataForMssqlDatabase_RecoveryModel = &sResourceTargetMetadataForMssqlDatabase_RecoveryModel
+var ResourceTargetMetadataForMssqlDatabase_SoftwareVersion = &sResourceTargetMetadataForMssqlDatabase_SoftwareVersion
+var ResourceTargetMetadataForMssqlDatabase_TransparentDataEncryptionEnabled = &sResourceTargetMetadataForMssqlDatabase_TransparentDataEncryptionEnabled
+
+var ResourceTargetMetadataForNasFilesystem = &sResourceTargetMetadataForNasFilesystem
+
+var ResourceTargetMetadataForOracledbDatabase = &sResourceTargetMetadataForOracledbDatabase
+var ResourceTargetMetadataForOracledbDatabase_DatabaseName = &sResourceTargetMetadataForOracledbDatabase_DatabaseName
+var ResourceTargetMetadataForOracledbDatabase_DatabaseIdentifier = &sResourceTargetMetadataForOracledbDatabase_DatabaseIdentifier
+var ResourceTargetMetadataForOracledbDatabase_LogicalSizeInBytes = &sResourceTargetMetadataForOracledbDatabase_LogicalSizeInBytes
+var ResourceTargetMetadataForOracledbDatabase_SoftwareVersion = &sResourceTargetMetadataForOracledbDatabase_SoftwareVersion
+var ResourceTargetMetadataForOracledbDatabase_TransparentDataEncryptionEnabled = &sResourceTargetMetadataForOracledbDatabase_TransparentDataEncryptionEnabled
+
+var ResourceTargetMetadataForServerFilesystem = &sResourceTargetMetadataForServerFilesystem
+
+var ResourceTargetMetadataForVmwareVm = &sResourceTargetMetadataForVmwareVm
+var ResourceTargetMetadataForVmwareVm_GuestOsType = &sResourceTargetMetadataForVmwareVm_GuestOsType
+var ResourceTargetMetadataForVmwareVm_IpAddress = &sResourceTargetMetadataForVmwareVm_IpAddress
+var ResourceTargetMetadataForVmwareVm_LogicalSizeInBytes = &sResourceTargetMetadataForVmwareVm_LogicalSizeInBytes
+var ResourceTargetMetadataForVmwareVm_ResourcePoolPath = &sResourceTargetMetadataForVmwareVm_ResourcePoolPath
+var ResourceTargetMetadataForVmwareVm_VirtualHardwareVersion = &sResourceTargetMetadataForVmwareVm_VirtualHardwareVersion
+var ResourceTargetMetadataForVmwareVm_VmFolderPath = &sResourceTargetMetadataForVmwareVm_VmFolderPath
+var ResourceTargetMetadataForVmwareVm_VmName = &sResourceTargetMetadataForVmwareVm_VmName
+var ResourceTargetMetadataForVmwareVm_VmMoId = &sResourceTargetMetadataForVmwareVm_VmMoId
+var ResourceTargetMetadataForVmwareVm_VmwareToolsStatus = &sResourceTargetMetadataForVmwareVm_VmwareToolsStatus
+
+var ResourceTargetStatus = &sResourceTargetStatus
+var ResourceTargetStatus_AVAILABLE = &sResourceTargetStatus_AVAILABLE
+var ResourceTargetStatus_UNAVAILABLE = &sResourceTargetStatus_UNAVAILABLE
+var ResourceTargetStatus_NOT_FOUND = &sResourceTargetStatus_NOT_FOUND
+var ResourceTargetStatus_DELETING = &sResourceTargetStatus_DELETING
+var ResourceTargetStatus_MIGRATING = &sResourceTargetStatus_MIGRATING
+
+var _ResourceTargetTagKeyToSync = &s_ResourceTargetTagKeyToSync
+
+var _ResourceTargetTagKeyToSyncList = &s_ResourceTargetTagKeyToSyncList
+var _ResourceTargetTagKeyToSyncList_member = &s_ResourceTargetTagKeyToSyncList_member
+
+var _ResourceTargetTagsOnCreate = &s_ResourceTargetTagsOnCreate
+var _ResourceTargetTagsOnCreate_key = &s_ResourceTargetTagsOnCreate_key
+var _ResourceTargetTagsOnCreate_value = &s_ResourceTargetTagsOnCreate_value
+
+var ResourceTargetType = &sResourceTargetType
+var ResourceTargetType_MSSQL_DATABASE = &sResourceTargetType_MSSQL_DATABASE
+var ResourceTargetType_NAS_FILESYSTEM = &sResourceTargetType_NAS_FILESYSTEM
+var ResourceTargetType_ORACLEDB_DATABASE = &sResourceTargetType_ORACLEDB_DATABASE
+var ResourceTargetType_SERVER_FILESYSTEM = &sResourceTargetType_SERVER_FILESYSTEM
+var ResourceTargetType_VMWARE_VM = &sResourceTargetType_VMWARE_VM
+
+var _RoleArn = &s_RoleArn
+
+var _SecretConfigurationArn = &s_SecretConfigurationArn
+
+var _SensitiveString = &s_SensitiveString
+
+var ServerFilesystemBackupConsistency = &sServerFilesystemBackupConsistency
+var ServerFilesystemBackupConsistency_NON_CONSISTENT = &sServerFilesystemBackupConsistency_NON_CONSISTENT
+var ServerFilesystemBackupConsistency_CRASH_CONSISTENT = &sServerFilesystemBackupConsistency_CRASH_CONSISTENT
+var ServerFilesystemBackupConsistency_CRASH_CONSISTENT_FALLBACK_TO_NON_CONSISTENT = &sServerFilesystemBackupConsistency_CRASH_CONSISTENT_FALLBACK_TO_NON_CONSISTENT
+
+var _ServerFilesystemBackupScriptPath = &s_ServerFilesystemBackupScriptPath
+
+var ServerFilesystemPostBackupScript = &sServerFilesystemPostBackupScript
+var ServerFilesystemPostBackupScript_ScriptParams = &sServerFilesystemPostBackupScript_ScriptParams
+var ServerFilesystemPostBackupScript_ScriptPath = &sServerFilesystemPostBackupScript_ScriptPath
+var ServerFilesystemPostBackupScript_TimeoutInMinutes = &sServerFilesystemPostBackupScript_TimeoutInMinutes
+
+var ServerFilesystemPreBackupScript = &sServerFilesystemPreBackupScript
+var ServerFilesystemPreBackupScript_ContinueBackupOnScriptFailure = &sServerFilesystemPreBackupScript_ContinueBackupOnScriptFailure
+var ServerFilesystemPreBackupScript_ScriptParams = &sServerFilesystemPreBackupScript_ScriptParams
+var ServerFilesystemPreBackupScript_ScriptPath = &sServerFilesystemPreBackupScript_ScriptPath
+var ServerFilesystemPreBackupScript_TimeoutInMinutes = &sServerFilesystemPreBackupScript_TimeoutInMinutes
+
+var ServiceQuotaExceededException = &sServiceQuotaExceededException
+var ServiceQuotaExceededException_Message = &sServiceQuotaExceededException_Message
+var ServiceQuotaExceededException_ResourceType = &sServiceQuotaExceededException_ResourceType
+var ServiceQuotaExceededException_ResourceId = &sServiceQuotaExceededException_ResourceId
+var ServiceQuotaExceededException_ServiceCode = &sServiceQuotaExceededException_ServiceCode
+
+var ServiceQuotaResourceType = &sServiceQuotaResourceType
+var ServiceQuotaResourceType_ACCOUNT = &sServiceQuotaResourceType_ACCOUNT
+
+var SizingBackupConfiguration = &sSizingBackupConfiguration
+var SizingBackupConfiguration_VmwareVm = &sSizingBackupConfiguration_VmwareVm
+var SizingBackupConfiguration_MssqlDatabase = &sSizingBackupConfiguration_MssqlDatabase
+var SizingBackupConfiguration_OracleDatabase = &sSizingBackupConfiguration_OracleDatabase
+var SizingBackupConfiguration_Nas = &sSizingBackupConfiguration_Nas
+var SizingBackupConfiguration_PhysicalServer = &sSizingBackupConfiguration_PhysicalServer
+
+var SizingBackupRule = &sSizingBackupRule
+var SizingBackupRule_Frequency = &sSizingBackupRule_Frequency
+var SizingBackupRule_FrequencyUnit = &sSizingBackupRule_FrequencyUnit
+var SizingBackupRule_DeleteAfterDays = &sSizingBackupRule_DeleteAfterDays
+var SizingBackupRule_EnableContinuousBackup = &sSizingBackupRule_EnableContinuousBackup
+var SizingBackupRule_LogBackupFrequencyInMinutes = &sSizingBackupRule_LogBackupFrequencyInMinutes
+
+var _SizingBackupRuleList = &s_SizingBackupRuleList
+var _SizingBackupRuleList_member = &s_SizingBackupRuleList_member
+
+var SizingDatabaseBackupConfiguration = &sSizingDatabaseBackupConfiguration
+var SizingDatabaseBackupConfiguration_BackupRules = &sSizingDatabaseBackupConfiguration_BackupRules
+var SizingDatabaseBackupConfiguration_FullBackupAfterDays = &sSizingDatabaseBackupConfiguration_FullBackupAfterDays
+var SizingDatabaseBackupConfiguration_LogChangeRatePercent = &sSizingDatabaseBackupConfiguration_LogChangeRatePercent
+
+var SizingIntervalUnit = &sSizingIntervalUnit
+var SizingIntervalUnit_HOURS = &sSizingIntervalUnit_HOURS
+var SizingIntervalUnit_DAYS = &sSizingIntervalUnit_DAYS
+var SizingIntervalUnit_WEEKS = &sSizingIntervalUnit_WEEKS
+var SizingIntervalUnit_MONTHS = &sSizingIntervalUnit_MONTHS
+var SizingIntervalUnit_YEARS = &sSizingIntervalUnit_YEARS
+
+var SizingNasBackupConfiguration = &sSizingNasBackupConfiguration
+var SizingNasBackupConfiguration_DataProfile = &sSizingNasBackupConfiguration_DataProfile
+var SizingNasBackupConfiguration_InitialFileCountInMillions = &sSizingNasBackupConfiguration_InitialFileCountInMillions
+var SizingNasBackupConfiguration_BackupRules = &sSizingNasBackupConfiguration_BackupRules
+
+var SizingNasDataProfile = &sSizingNasDataProfile
+var SizingNasDataProfile_STANDARD = &sSizingNasDataProfile_STANDARD
+var SizingNasDataProfile_STRUCTURED = &sSizingNasDataProfile_STRUCTURED
+var SizingNasDataProfile_NON_DEDUPABLE = &sSizingNasDataProfile_NON_DEDUPABLE
+
+var SizingNodeType = &sSizingNodeType
+var SizingNodeType_EC2 = &sSizingNodeType_EC2
+var SizingNodeType_VMWARE = &sSizingNodeType_VMWARE
+
+var SizingProjection = &sSizingProjection
+var SizingProjection_Year = &sSizingProjection_Year
+var SizingProjection_RequiredNodeCount = &sSizingProjection_RequiredNodeCount
+var SizingProjection_DataStorageSizeTiBPerNode = &sSizingProjection_DataStorageSizeTiBPerNode
+var SizingProjection_MetadataStorageSizeTiBPerNode = &sSizingProjection_MetadataStorageSizeTiBPerNode
+
+var _SizingProjectionList = &s_SizingProjectionList
+var _SizingProjectionList_member = &s_SizingProjectionList_member
+
+var SizingStandardBackupConfiguration = &sSizingStandardBackupConfiguration
+var SizingStandardBackupConfiguration_BackupRules = &sSizingStandardBackupConfiguration_BackupRules
+
+var SizingWorkload = &sSizingWorkload
+var SizingWorkload_InitialSizeTiB = &sSizingWorkload_InitialSizeTiB
+var SizingWorkload_ChangeRatePercent = &sSizingWorkload_ChangeRatePercent
+var SizingWorkload_AnnualGrowthRatePercent = &sSizingWorkload_AnnualGrowthRatePercent
+var SizingWorkload_CompletionWindowMinutes = &sSizingWorkload_CompletionWindowMinutes
+var SizingWorkload_EnableCopyToCloud = &sSizingWorkload_EnableCopyToCloud
+var SizingWorkload_BackupConfiguration = &sSizingWorkload_BackupConfiguration
+
+var _SizingWorkloadList = &s_SizingWorkloadList
+var _SizingWorkloadList_member = &s_SizingWorkloadList_member
+
+var _StringList = &s_StringList
+var _StringList_member = &s_StringList_member
+
+var _StringMax256 = &s_StringMax256
+
+var _TaggableResourceArn = &s_TaggableResourceArn
+
+var _TagKey = &s_TagKey
+
+var _TagKeyList = &s_TagKeyList
+var _TagKeyList_member = &s_TagKeyList_member
+
+var _TagValue = &s_TagValue
+
+var ThrottlingException = &sThrottlingException
+var ThrottlingException_Message = &sThrottlingException_Message
+
+var ValidationException = &sValidationException
+var ValidationException_Message = &sValidationException_Message
+
+var _VerifiedApplianceNodeList = &s_VerifiedApplianceNodeList
+var _VerifiedApplianceNodeList_member = &s_VerifiedApplianceNodeList_member
+
+var VerifiedApplianceNodeListMember = &sVerifiedApplianceNodeListMember
+var VerifiedApplianceNodeListMember_NodeArn = &sVerifiedApplianceNodeListMember_NodeArn
+var VerifiedApplianceNodeListMember_NodeManagementStatus = &sVerifiedApplianceNodeListMember_NodeManagementStatus
+
+var VmwareVmBackupConsistency = &sVmwareVmBackupConsistency
+var VmwareVmBackupConsistency_APP_CONSISTENT_FALLBACK_TO_CRASH_CONSISTENT = &sVmwareVmBackupConsistency_APP_CONSISTENT_FALLBACK_TO_CRASH_CONSISTENT
+var VmwareVmBackupConsistency_APP_CONSISTENT = &sVmwareVmBackupConsistency_APP_CONSISTENT
+var VmwareVmBackupConsistency_CRASH_CONSISTENT = &sVmwareVmBackupConsistency_CRASH_CONSISTENT
+
+var AssociateDiskInput = &sAssociateDiskInput
+var AssociateDiskInput_ApplianceArn = &sAssociateDiskInput_ApplianceArn
+var AssociateDiskInput_NodeArn = &sAssociateDiskInput_NodeArn
+var AssociateDiskInput_DiskIdentifier = &sAssociateDiskInput_DiskIdentifier
+var AssociateDiskInput_DiskType = &sAssociateDiskInput_DiskType
+
+var AssociateDiskOutput = &sAssociateDiskOutput
+
+var CreateApplianceInput = &sCreateApplianceInput
+var CreateApplianceInput_ApplianceName = &sCreateApplianceInput_ApplianceName
+var CreateApplianceInput_EnvironmentType = &sCreateApplianceInput_EnvironmentType
+var CreateApplianceInput_ApplianceIamRoleArn = &sCreateApplianceInput_ApplianceIamRoleArn
+var CreateApplianceInput_NodeFaultTolerance = &sCreateApplianceInput_NodeFaultTolerance
+var CreateApplianceInput_NetworkConfiguration = &sCreateApplianceInput_NetworkConfiguration
+var CreateApplianceInput_ClientToken = &sCreateApplianceInput_ClientToken
+var CreateApplianceInput_Tags = &sCreateApplianceInput_Tags
+
+var CreateApplianceOutput = &sCreateApplianceOutput
+var CreateApplianceOutput_ApplianceArn = &sCreateApplianceOutput_ApplianceArn
+var CreateApplianceOutput_CreatedAt = &sCreateApplianceOutput_CreatedAt
+var CreateApplianceOutput_Image = &sCreateApplianceOutput_Image
+var CreateApplianceOutput_AwsOvaImageRootCertificateDownloadUrl = &sCreateApplianceOutput_AwsOvaImageRootCertificateDownloadUrl
+var CreateApplianceOutput_ActivationToken = &sCreateApplianceOutput_ActivationToken
+var CreateApplianceOutput_ActivationTokenExpiresAt = &sCreateApplianceOutput_ActivationTokenExpiresAt
+
+var CreateResourceProviderInput = &sCreateResourceProviderInput
+var CreateResourceProviderInput_ApplianceArn = &sCreateResourceProviderInput_ApplianceArn
+var CreateResourceProviderInput_ClientToken = &sCreateResourceProviderInput_ClientToken
+var CreateResourceProviderInput_Name = &sCreateResourceProviderInput_Name
+var CreateResourceProviderInput_ProviderConfiguration = &sCreateResourceProviderInput_ProviderConfiguration
+var CreateResourceProviderInput_ProviderType = &sCreateResourceProviderInput_ProviderType
+var CreateResourceProviderInput_SecretConfigurationArn = &sCreateResourceProviderInput_SecretConfigurationArn
+var CreateResourceProviderInput_Tags = &sCreateResourceProviderInput_Tags
+var CreateResourceProviderInput_TargetConfiguration = &sCreateResourceProviderInput_TargetConfiguration
+var CreateResourceProviderInput_TargetTagsOnCreate = &sCreateResourceProviderInput_TargetTagsOnCreate
+var CreateResourceProviderInput_TargetTagKeysToSync = &sCreateResourceProviderInput_TargetTagKeysToSync
+var CreateResourceProviderInput_AutoDeleteNotFoundTargetsAfterDays = &sCreateResourceProviderInput_AutoDeleteNotFoundTargetsAfterDays
+
+var CreateResourceProviderOutput = &sCreateResourceProviderOutput
+var CreateResourceProviderOutput_Arn = &sCreateResourceProviderOutput_Arn
+
+var DeleteApplianceInput = &sDeleteApplianceInput
+var DeleteApplianceInput_ApplianceArn = &sDeleteApplianceInput_ApplianceArn
+var DeleteApplianceInput_Force = &sDeleteApplianceInput_Force
+
+var DeleteApplianceOutput = &sDeleteApplianceOutput
+var DeleteApplianceOutput_ApplianceArn = &sDeleteApplianceOutput_ApplianceArn
+var DeleteApplianceOutput_ApplianceManagementStatus = &sDeleteApplianceOutput_ApplianceManagementStatus
+
+var DeleteNodeInput = &sDeleteNodeInput
+var DeleteNodeInput_ApplianceArn = &sDeleteNodeInput_ApplianceArn
+var DeleteNodeInput_NodeArn = &sDeleteNodeInput_NodeArn
+
+var DeleteNodeOutput = &sDeleteNodeOutput
+var DeleteNodeOutput_ApplianceArn = &sDeleteNodeOutput_ApplianceArn
+var DeleteNodeOutput_NodeArn = &sDeleteNodeOutput_NodeArn
+var DeleteNodeOutput_NodeManagementStatus = &sDeleteNodeOutput_NodeManagementStatus
+
+var DeleteResourceProviderInput = &sDeleteResourceProviderInput
+var DeleteResourceProviderInput_Arn = &sDeleteResourceProviderInput_Arn
+
+var DeleteResourceProviderOutput = &sDeleteResourceProviderOutput
+
+var DeleteResourceTargetInput = &sDeleteResourceTargetInput
+var DeleteResourceTargetInput_Arn = &sDeleteResourceTargetInput_Arn
+
+var DeleteResourceTargetOutput = &sDeleteResourceTargetOutput
+
+var GetActivationCredentialsInput = &sGetActivationCredentialsInput
+var GetActivationCredentialsInput_ApplianceArn = &sGetActivationCredentialsInput_ApplianceArn
+
+var GetActivationCredentialsOutput = &sGetActivationCredentialsOutput
+var GetActivationCredentialsOutput_Image = &sGetActivationCredentialsOutput_Image
+var GetActivationCredentialsOutput_AwsOvaImageRootCertificateDownloadUrl = &sGetActivationCredentialsOutput_AwsOvaImageRootCertificateDownloadUrl
+var GetActivationCredentialsOutput_ActivationTokenExpiresAt = &sGetActivationCredentialsOutput_ActivationTokenExpiresAt
+var GetActivationCredentialsOutput_ActivationToken = &sGetActivationCredentialsOutput_ActivationToken
+
+var GetAgentDownloadInput = &sGetAgentDownloadInput
+var GetAgentDownloadInput_ApplianceArn = &sGetAgentDownloadInput_ApplianceArn
+var GetAgentDownloadInput_Platform = &sGetAgentDownloadInput_Platform
+
+var GetAgentDownloadOutput = &sGetAgentDownloadOutput
+var GetAgentDownloadOutput_AgentDownloadUrl = &sGetAgentDownloadOutput_AgentDownloadUrl
+var GetAgentDownloadOutput_AgentVersion = &sGetAgentDownloadOutput_AgentVersion
+var GetAgentDownloadOutput_SigningCertificateDownloadUrl = &sGetAgentDownloadOutput_SigningCertificateDownloadUrl
+var GetAgentDownloadOutput_AgentCertificateBundleDownloadUrl = &sGetAgentDownloadOutput_AgentCertificateBundleDownloadUrl
+
+var GetAgentUpgradeSettingsInput = &sGetAgentUpgradeSettingsInput
+var GetAgentUpgradeSettingsInput_ApplianceArn = &sGetAgentUpgradeSettingsInput_ApplianceArn
+
+var GetAgentUpgradeSettingsOutput = &sGetAgentUpgradeSettingsOutput
+var GetAgentUpgradeSettingsOutput_EnableAutoUpgrade = &sGetAgentUpgradeSettingsOutput_EnableAutoUpgrade
+var GetAgentUpgradeSettingsOutput_StartHourUtc = &sGetAgentUpgradeSettingsOutput_StartHourUtc
+var GetAgentUpgradeSettingsOutput_EndHourUtc = &sGetAgentUpgradeSettingsOutput_EndHourUtc
+
+var GetApplianceInput = &sGetApplianceInput
+var GetApplianceInput_ApplianceArn = &sGetApplianceInput_ApplianceArn
+
+var GetApplianceOutput = &sGetApplianceOutput
+var GetApplianceOutput_ApplianceArn = &sGetApplianceOutput_ApplianceArn
+var GetApplianceOutput_ApplianceName = &sGetApplianceOutput_ApplianceName
+var GetApplianceOutput_EnvironmentType = &sGetApplianceOutput_EnvironmentType
+var GetApplianceOutput_ApplianceIamRoleArn = &sGetApplianceOutput_ApplianceIamRoleArn
+var GetApplianceOutput_NodeFaultTolerance = &sGetApplianceOutput_NodeFaultTolerance
+var GetApplianceOutput_NetworkConfiguration = &sGetApplianceOutput_NetworkConfiguration
+var GetApplianceOutput_ApplianceManagementStatus = &sGetApplianceOutput_ApplianceManagementStatus
+var GetApplianceOutput_ApplianceOperationMode = &sGetApplianceOutput_ApplianceOperationMode
+var GetApplianceOutput_HealthStatus = &sGetApplianceOutput_HealthStatus
+var GetApplianceOutput_Notifications = &sGetApplianceOutput_Notifications
+var GetApplianceOutput_CreatedAt = &sGetApplianceOutput_CreatedAt
+var GetApplianceOutput_DeletedAt = &sGetApplianceOutput_DeletedAt
+var GetApplianceOutput_PatchedAt = &sGetApplianceOutput_PatchedAt
+var GetApplianceOutput_SoftwareVersion = &sGetApplianceOutput_SoftwareVersion
+var GetApplianceOutput_Tags = &sGetApplianceOutput_Tags
+
+var GetApplianceSizingRecommendationInput = &sGetApplianceSizingRecommendationInput
+var GetApplianceSizingRecommendationInput_Workloads = &sGetApplianceSizingRecommendationInput_Workloads
+var GetApplianceSizingRecommendationInput_ProjectionYears = &sGetApplianceSizingRecommendationInput_ProjectionYears
+var GetApplianceSizingRecommendationInput_NodeFaultTolerance = &sGetApplianceSizingRecommendationInput_NodeFaultTolerance
+var GetApplianceSizingRecommendationInput_NodeType = &sGetApplianceSizingRecommendationInput_NodeType
+
+var GetApplianceSizingRecommendationOutput = &sGetApplianceSizingRecommendationOutput
+var GetApplianceSizingRecommendationOutput_Projections = &sGetApplianceSizingRecommendationOutput_Projections
+
+var GetNodeInput = &sGetNodeInput
+var GetNodeInput_ApplianceArn = &sGetNodeInput_ApplianceArn
+var GetNodeInput_NodeArn = &sGetNodeInput_NodeArn
+
+var GetNodeOutput = &sGetNodeOutput
+var GetNodeOutput_ApplianceArn = &sGetNodeOutput_ApplianceArn
+var GetNodeOutput_NodeArn = &sGetNodeOutput_NodeArn
+var GetNodeOutput_IpAddress = &sGetNodeOutput_IpAddress
+var GetNodeOutput_EnvironmentType = &sGetNodeOutput_EnvironmentType
+var GetNodeOutput_NodeManagementStatus = &sGetNodeOutput_NodeManagementStatus
+var GetNodeOutput_HealthStatus = &sGetNodeOutput_HealthStatus
+var GetNodeOutput_Notifications = &sGetNodeOutput_Notifications
+var GetNodeOutput_CreatedAt = &sGetNodeOutput_CreatedAt
+var GetNodeOutput_DeletedAt = &sGetNodeOutput_DeletedAt
+var GetNodeOutput_SoftwareVersion = &sGetNodeOutput_SoftwareVersion
+var GetNodeOutput_Tags = &sGetNodeOutput_Tags
+
+var GetResourceProviderInput = &sGetResourceProviderInput
+var GetResourceProviderInput_Arn = &sGetResourceProviderInput_Arn
+
+var GetResourceProviderOutput = &sGetResourceProviderOutput
+var GetResourceProviderOutput_AgentComplianceStatus = &sGetResourceProviderOutput_AgentComplianceStatus
+var GetResourceProviderOutput_AgentUpgradeStatus = &sGetResourceProviderOutput_AgentUpgradeStatus
+var GetResourceProviderOutput_AgentUpgradeStatusMessage = &sGetResourceProviderOutput_AgentUpgradeStatusMessage
+var GetResourceProviderOutput_AgentVersionCurrent = &sGetResourceProviderOutput_AgentVersionCurrent
+var GetResourceProviderOutput_AgentVersionLatest = &sGetResourceProviderOutput_AgentVersionLatest
+var GetResourceProviderOutput_ApplianceArn = &sGetResourceProviderOutput_ApplianceArn
+var GetResourceProviderOutput_Arn = &sGetResourceProviderOutput_Arn
+var GetResourceProviderOutput_CreatedAt = &sGetResourceProviderOutput_CreatedAt
+var GetResourceProviderOutput_LastSyncStartedAt = &sGetResourceProviderOutput_LastSyncStartedAt
+var GetResourceProviderOutput_LastSyncCompletedAt = &sGetResourceProviderOutput_LastSyncCompletedAt
+var GetResourceProviderOutput_Name = &sGetResourceProviderOutput_Name
+var GetResourceProviderOutput_ProviderConfiguration = &sGetResourceProviderOutput_ProviderConfiguration
+var GetResourceProviderOutput_ProviderMetadata = &sGetResourceProviderOutput_ProviderMetadata
+var GetResourceProviderOutput_ProviderType = &sGetResourceProviderOutput_ProviderType
+var GetResourceProviderOutput_SecretConfigurationArn = &sGetResourceProviderOutput_SecretConfigurationArn
+var GetResourceProviderOutput_Status = &sGetResourceProviderOutput_Status
+var GetResourceProviderOutput_StatusMessage = &sGetResourceProviderOutput_StatusMessage
+var GetResourceProviderOutput_TargetConfiguration = &sGetResourceProviderOutput_TargetConfiguration
+var GetResourceProviderOutput_TargetTagsOnCreate = &sGetResourceProviderOutput_TargetTagsOnCreate
+var GetResourceProviderOutput_TargetTagKeysToSync = &sGetResourceProviderOutput_TargetTagKeysToSync
+var GetResourceProviderOutput_AutoDeleteNotFoundTargetsAfterDays = &sGetResourceProviderOutput_AutoDeleteNotFoundTargetsAfterDays
+var GetResourceProviderOutput_UpdatedAt = &sGetResourceProviderOutput_UpdatedAt
+
+var GetResourceTargetInput = &sGetResourceTargetInput
+var GetResourceTargetInput_Arn = &sGetResourceTargetInput_Arn
+
+var GetResourceTargetOutput = &sGetResourceTargetOutput
+var GetResourceTargetOutput_Arn = &sGetResourceTargetOutput_Arn
+var GetResourceTargetOutput_CreatedAt = &sGetResourceTargetOutput_CreatedAt
+var GetResourceTargetOutput_ExternalIdentifier = &sGetResourceTargetOutput_ExternalIdentifier
+var GetResourceTargetOutput_ExternalName = &sGetResourceTargetOutput_ExternalName
+var GetResourceTargetOutput_LastSyncedAt = &sGetResourceTargetOutput_LastSyncedAt
+var GetResourceTargetOutput_Name = &sGetResourceTargetOutput_Name
+var GetResourceTargetOutput_ProviderArn = &sGetResourceTargetOutput_ProviderArn
+var GetResourceTargetOutput_ProviderType = &sGetResourceTargetOutput_ProviderType
+var GetResourceTargetOutput_Status = &sGetResourceTargetOutput_Status
+var GetResourceTargetOutput_StatusMessage = &sGetResourceTargetOutput_StatusMessage
+var GetResourceTargetOutput_TargetConfiguration = &sGetResourceTargetOutput_TargetConfiguration
+var GetResourceTargetOutput_TargetConfigurationSource = &sGetResourceTargetOutput_TargetConfigurationSource
+var GetResourceTargetOutput_TargetMetadata = &sGetResourceTargetOutput_TargetMetadata
+var GetResourceTargetOutput_TargetType = &sGetResourceTargetOutput_TargetType
+var GetResourceTargetOutput_UpdatedAt = &sGetResourceTargetOutput_UpdatedAt
+
+var ListAppliancesInput = &sListAppliancesInput
+var ListAppliancesInput_MaxResults = &sListAppliancesInput_MaxResults
+var ListAppliancesInput_NextToken = &sListAppliancesInput_NextToken
+
+var ListAppliancesOutput = &sListAppliancesOutput
+var ListAppliancesOutput_Appliances = &sListAppliancesOutput_Appliances
+var ListAppliancesOutput_NextToken = &sListAppliancesOutput_NextToken
+
+var ListDisksInput = &sListDisksInput
+var ListDisksInput_ApplianceArn = &sListDisksInput_ApplianceArn
+var ListDisksInput_NodeArn = &sListDisksInput_NodeArn
+var ListDisksInput_MaxResults = &sListDisksInput_MaxResults
+var ListDisksInput_NextToken = &sListDisksInput_NextToken
+
+var ListDisksOutput = &sListDisksOutput
+var ListDisksOutput_Disks = &sListDisksOutput_Disks
+var ListDisksOutput_NextToken = &sListDisksOutput_NextToken
+
+var ListNodesInput = &sListNodesInput
+var ListNodesInput_ApplianceArn = &sListNodesInput_ApplianceArn
+var ListNodesInput_MaxResults = &sListNodesInput_MaxResults
+var ListNodesInput_NextToken = &sListNodesInput_NextToken
+
+var ListNodesOutput = &sListNodesOutput
+var ListNodesOutput_Nodes = &sListNodesOutput_Nodes
+var ListNodesOutput_NextToken = &sListNodesOutput_NextToken
+
+var ListResourceProvidersInput = &sListResourceProvidersInput
+var ListResourceProvidersInput_ApplianceArn = &sListResourceProvidersInput_ApplianceArn
+var ListResourceProvidersInput_MaxResults = &sListResourceProvidersInput_MaxResults
+var ListResourceProvidersInput_NextToken = &sListResourceProvidersInput_NextToken
+var ListResourceProvidersInput_ResourceProviderType = &sListResourceProvidersInput_ResourceProviderType
+
+var ListResourceProvidersOutput = &sListResourceProvidersOutput
+var ListResourceProvidersOutput_NextToken = &sListResourceProvidersOutput_NextToken
+var ListResourceProvidersOutput_Items = &sListResourceProvidersOutput_Items
+
+var ListResourceTargetsInput = &sListResourceTargetsInput
+var ListResourceTargetsInput_MaxResults = &sListResourceTargetsInput_MaxResults
+var ListResourceTargetsInput_NextToken = &sListResourceTargetsInput_NextToken
+var ListResourceTargetsInput_ResourceProviderArn = &sListResourceTargetsInput_ResourceProviderArn
+var ListResourceTargetsInput_ResourceTargetType = &sListResourceTargetsInput_ResourceTargetType
+
+var ListResourceTargetsOutput = &sListResourceTargetsOutput
+var ListResourceTargetsOutput_Items = &sListResourceTargetsOutput_Items
+var ListResourceTargetsOutput_NextToken = &sListResourceTargetsOutput_NextToken
+
+var ListTagsInput = &sListTagsInput
+var ListTagsInput_ResourceArn = &sListTagsInput_ResourceArn
+
+var ListTagsOutput = &sListTagsOutput
+var ListTagsOutput_Tags = &sListTagsOutput_Tags
+
+var PutAgentUpgradeSettingsInput = &sPutAgentUpgradeSettingsInput
+var PutAgentUpgradeSettingsInput_ApplianceArn = &sPutAgentUpgradeSettingsInput_ApplianceArn
+var PutAgentUpgradeSettingsInput_EnableAutoUpgrade = &sPutAgentUpgradeSettingsInput_EnableAutoUpgrade
+var PutAgentUpgradeSettingsInput_StartHourUtc = &sPutAgentUpgradeSettingsInput_StartHourUtc
+var PutAgentUpgradeSettingsInput_EndHourUtc = &sPutAgentUpgradeSettingsInput_EndHourUtc
+
+var PutAgentUpgradeSettingsOutput = &sPutAgentUpgradeSettingsOutput
+
+var StartResourceProviderAgentUpgradeInput = &sStartResourceProviderAgentUpgradeInput
+var StartResourceProviderAgentUpgradeInput_Arn = &sStartResourceProviderAgentUpgradeInput_Arn
+
+var StartResourceProviderAgentUpgradeOutput = &sStartResourceProviderAgentUpgradeOutput
+var StartResourceProviderAgentUpgradeOutput_UpgradeStartedAt = &sStartResourceProviderAgentUpgradeOutput_UpgradeStartedAt
+
+var StartResourceProviderMigrationInput = &sStartResourceProviderMigrationInput
+var StartResourceProviderMigrationInput_Arn = &sStartResourceProviderMigrationInput_Arn
+var StartResourceProviderMigrationInput_DestinationApplianceArn = &sStartResourceProviderMigrationInput_DestinationApplianceArn
+
+var StartResourceProviderMigrationOutput = &sStartResourceProviderMigrationOutput
+var StartResourceProviderMigrationOutput_MigrationStartedAt = &sStartResourceProviderMigrationOutput_MigrationStartedAt
+
+var StartResourceProviderSyncInput = &sStartResourceProviderSyncInput
+var StartResourceProviderSyncInput_Arn = &sStartResourceProviderSyncInput_Arn
+
+var StartResourceProviderSyncOutput = &sStartResourceProviderSyncOutput
+var StartResourceProviderSyncOutput_SyncStartedAt = &sStartResourceProviderSyncOutput_SyncStartedAt
+
+var TagResourceInput = &sTagResourceInput
+var TagResourceInput_ResourceArn = &sTagResourceInput_ResourceArn
+var TagResourceInput_Tags = &sTagResourceInput_Tags
+
+var TagResourceOutput = &sTagResourceOutput
+
+var UntagResourceInput = &sUntagResourceInput
+var UntagResourceInput_ResourceArn = &sUntagResourceInput_ResourceArn
+var UntagResourceInput_TagKeys = &sUntagResourceInput_TagKeys
+
+var UntagResourceOutput = &sUntagResourceOutput
+
+var UpdateApplianceInput = &sUpdateApplianceInput
+var UpdateApplianceInput_ApplianceArn = &sUpdateApplianceInput_ApplianceArn
+var UpdateApplianceInput_ApplianceName = &sUpdateApplianceInput_ApplianceName
+var UpdateApplianceInput_ApplianceIamRoleArn = &sUpdateApplianceInput_ApplianceIamRoleArn
+var UpdateApplianceInput_NodeFaultTolerance = &sUpdateApplianceInput_NodeFaultTolerance
+var UpdateApplianceInput_NetworkConfiguration = &sUpdateApplianceInput_NetworkConfiguration
+var UpdateApplianceInput_ApplianceOperationMode = &sUpdateApplianceInput_ApplianceOperationMode
+
+var UpdateApplianceOutput = &sUpdateApplianceOutput
+var UpdateApplianceOutput_ApplianceArn = &sUpdateApplianceOutput_ApplianceArn
+var UpdateApplianceOutput_ApplianceName = &sUpdateApplianceOutput_ApplianceName
+var UpdateApplianceOutput_ApplianceOperationMode = &sUpdateApplianceOutput_ApplianceOperationMode
+
+var UpdateResourceProviderInput = &sUpdateResourceProviderInput
+var UpdateResourceProviderInput_Arn = &sUpdateResourceProviderInput_Arn
+var UpdateResourceProviderInput_Name = &sUpdateResourceProviderInput_Name
+var UpdateResourceProviderInput_ProviderConfiguration = &sUpdateResourceProviderInput_ProviderConfiguration
+var UpdateResourceProviderInput_SecretConfigurationArn = &sUpdateResourceProviderInput_SecretConfigurationArn
+var UpdateResourceProviderInput_TargetConfiguration = &sUpdateResourceProviderInput_TargetConfiguration
+var UpdateResourceProviderInput_TargetTagsOnCreate = &sUpdateResourceProviderInput_TargetTagsOnCreate
+var UpdateResourceProviderInput_TargetTagKeysToSync = &sUpdateResourceProviderInput_TargetTagKeysToSync
+var UpdateResourceProviderInput_AutoDeleteNotFoundTargetsAfterDays = &sUpdateResourceProviderInput_AutoDeleteNotFoundTargetsAfterDays
+
+var UpdateResourceProviderOutput = &sUpdateResourceProviderOutput
+
+var UpdateResourceTargetInput = &sUpdateResourceTargetInput
+var UpdateResourceTargetInput_Arn = &sUpdateResourceTargetInput_Arn
+var UpdateResourceTargetInput_Name = &sUpdateResourceTargetInput_Name
+var UpdateResourceTargetInput_TargetConfiguration = &sUpdateResourceTargetInput_TargetConfiguration
+var UpdateResourceTargetInput_TargetConfigurationSource = &sUpdateResourceTargetInput_TargetConfigurationSource
+
+var UpdateResourceTargetOutput = &sUpdateResourceTargetOutput
+
+var VerifyNodesInput = &sVerifyNodesInput
+var VerifyNodesInput_ApplianceArn = &sVerifyNodesInput_ApplianceArn
+var VerifyNodesInput_NodeArns = &sVerifyNodesInput_NodeArns
+
+var VerifyNodesOutput = &sVerifyNodesOutput
+var VerifyNodesOutput_VerifiedNodes = &sVerifyNodesOutput_VerifiedNodes
+
+var BackupExternal = &smithy.ServiceSchema{Schema: &s_BackupExternal, Version: "2026-01-01"}
