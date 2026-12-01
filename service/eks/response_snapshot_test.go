@@ -1650,6 +1650,11 @@ func TestCheckResponseSnapshot_CreatePodIdentityAssociation(t *testing.T) {
 			TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 			ExternalId:         ptr.String("__ExternalId__"),
 			Policy:             ptr.String("__Policy__"),
+			WorkloadIdentityConfig: &types.WorkloadIdentityConfigResponse{
+				Enabled:     ptr.Bool(true),
+				TemplateArn: ptr.String("__TemplateArn__"),
+				ProviderArn: ptr.String("__ProviderArn__"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreatePodIdentityAssociation.response")
@@ -1672,6 +1677,11 @@ func TestCheckResponseSnapshot_CreatePodIdentityAssociation(t *testing.T) {
 		DisableSessionTags: ptr.Bool(true),
 		TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 		Policy:             ptr.String("__Policy__"),
+		WorkloadIdentityConfig: &types.WorkloadIdentityConfigRequest{
+			Enabled:     ptr.Bool(true),
+			TemplateArn: ptr.String("__TemplateArn__"),
+			ProviderArn: ptr.String("__ProviderArn__"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -2487,6 +2497,11 @@ func TestCheckResponseSnapshot_DeletePodIdentityAssociation(t *testing.T) {
 			TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 			ExternalId:         ptr.String("__ExternalId__"),
 			Policy:             ptr.String("__Policy__"),
+			WorkloadIdentityConfig: &types.WorkloadIdentityConfigResponse{
+				Enabled:     ptr.Bool(true),
+				TemplateArn: ptr.String("__TemplateArn__"),
+				ProviderArn: ptr.String("__ProviderArn__"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeletePodIdentityAssociation.response")
@@ -4573,6 +4588,11 @@ func TestCheckResponseSnapshot_DescribePodIdentityAssociation(t *testing.T) {
 			TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 			ExternalId:         ptr.String("__ExternalId__"),
 			Policy:             ptr.String("__Policy__"),
+			WorkloadIdentityConfig: &types.WorkloadIdentityConfigResponse{
+				Enabled:     ptr.Bool(true),
+				TemplateArn: ptr.String("__TemplateArn__"),
+				ProviderArn: ptr.String("__ProviderArn__"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DescribePodIdentityAssociation.response")
@@ -6505,6 +6525,11 @@ func TestCheckResponseSnapshot_UpdatePodIdentityAssociation(t *testing.T) {
 			TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 			ExternalId:         ptr.String("__ExternalId__"),
 			Policy:             ptr.String("__Policy__"),
+			WorkloadIdentityConfig: &types.WorkloadIdentityConfigResponse{
+				Enabled:     ptr.Bool(true),
+				TemplateArn: ptr.String("__TemplateArn__"),
+				ProviderArn: ptr.String("__ProviderArn__"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdatePodIdentityAssociation.response")
@@ -6523,6 +6548,11 @@ func TestCheckResponseSnapshot_UpdatePodIdentityAssociation(t *testing.T) {
 		DisableSessionTags: ptr.Bool(true),
 		TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 		Policy:             ptr.String("__Policy__"),
+		WorkloadIdentityConfig: &types.WorkloadIdentityConfigRequest{
+			Enabled:     ptr.Bool(true),
+			TemplateArn: ptr.String("__TemplateArn__"),
+			ProviderArn: ptr.String("__ProviderArn__"),
+		},
 	})
 	if err != nil {
 		t.Fatal(err)

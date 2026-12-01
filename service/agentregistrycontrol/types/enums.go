@@ -126,6 +126,7 @@ type AutoDetectionScope string
 // Enum values for AutoDetectionScope
 const (
 	AutoDetectionScopeOrganization AutoDetectionScope = "ORGANIZATION"
+	AutoDetectionScopeAccount      AutoDetectionScope = "ACCOUNT"
 )
 
 // Values returns all known values for AutoDetectionScope. Note that this can be
@@ -135,6 +136,7 @@ const (
 func (AutoDetectionScope) Values() []AutoDetectionScope {
 	return []AutoDetectionScope{
 		"ORGANIZATION",
+		"ACCOUNT",
 	}
 }
 
@@ -321,6 +323,27 @@ func (ProvenanceRelation) Values() []ProvenanceRelation {
 	}
 }
 
+type QuarantineStatus string
+
+// Enum values for QuarantineStatus
+const (
+	QuarantineStatusQuarantining   QuarantineStatus = "QUARANTINING"
+	QuarantineStatusQuarantined    QuarantineStatus = "QUARANTINED"
+	QuarantineStatusUnquarantining QuarantineStatus = "UNQUARANTINING"
+)
+
+// Values returns all known values for QuarantineStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (QuarantineStatus) Values() []QuarantineStatus {
+	return []QuarantineStatus{
+		"QUARANTINING",
+		"QUARANTINED",
+		"UNQUARANTINING",
+	}
+}
+
 type RecordType string
 
 // Enum values for RecordType
@@ -345,6 +368,26 @@ func (RecordType) Values() []RecordType {
 		"SKILL",
 		"GATEWAY",
 		"WEB_BOT",
+	}
+}
+
+type RecordVisibilityConfigurationChange string
+
+// Enum values for RecordVisibilityConfigurationChange
+const (
+	RecordVisibilityConfigurationChangePut    RecordVisibilityConfigurationChange = "PUT"
+	RecordVisibilityConfigurationChangeDelete RecordVisibilityConfigurationChange = "DELETE"
+)
+
+// Values returns all known values for RecordVisibilityConfigurationChange. Note
+// that this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (RecordVisibilityConfigurationChange) Values() []RecordVisibilityConfigurationChange {
+	return []RecordVisibilityConfigurationChange{
+		"PUT",
+		"DELETE",
 	}
 }
 
@@ -519,6 +562,9 @@ type SourceType string
 const (
 	SourceTypeAwsBedrockAgentcoreRuntime SourceType = "AWS::BedrockAgentCore::Runtime"
 	SourceTypeAwsBedrockAgentcoreGateway SourceType = "AWS::BedrockAgentCore::Gateway"
+	SourceTypeAwsQuickAgent              SourceType = "AWS::QuickSight::Agent"
+	SourceTypeAwsDevopsagentAgentspace   SourceType = "AWS::DevOpsAgent::AgentSpace"
+	SourceTypeAwsEksDeployment           SourceType = "AWS::EKS::Deployment"
 )
 
 // Values returns all known values for SourceType. Note that this can be expanded
@@ -529,6 +575,9 @@ func (SourceType) Values() []SourceType {
 	return []SourceType{
 		"AWS::BedrockAgentCore::Runtime",
 		"AWS::BedrockAgentCore::Gateway",
+		"AWS::QuickSight::Agent",
+		"AWS::DevOpsAgent::AgentSpace",
+		"AWS::EKS::Deployment",
 	}
 }
 

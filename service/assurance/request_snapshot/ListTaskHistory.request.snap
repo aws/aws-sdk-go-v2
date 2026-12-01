@@ -1,0 +1,7 @@
+POST /service/Assurance/operation/ListTaskHistory
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿icontrolIdm__ControlId__nenvironmentArnr__EnvironmentArn__iframeworkm__Framework__pframeworkVersiont__FrameworkVersion__jmaxResultsinextTokenm__NextToken__gprojectk__Project__ftaskIdj__TaskId__ÿ

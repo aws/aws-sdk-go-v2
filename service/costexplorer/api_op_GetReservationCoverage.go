@@ -13,11 +13,11 @@ import (
 // Retrieves the reservation coverage for your account, which you can use to see
 // how much of your Amazon Elastic Compute Cloud, Amazon Relational Database
 // Service, Amazon ElastiCache, Amazon MemoryDB, Amazon Redshift, Amazon
-// Elasticsearch Service, or Amazon OpenSearch Service usage is covered by a
-// reservation. An organization's management account can see the coverage of the
-// associated member accounts. This supports dimensions, cost categories, and
-// nested expressions. For any time period, you can filter data about reservation
-// usage by the following dimensions:
+// Elasticsearch Service, or Amazon OpenSearch Service usage a reservation covers.
+// An organization's management account can see the coverage of the associated
+// member accounts. The filter supports dimensions, tags, and cost categories,
+// combined with one level of And or Not . For any time period, you can filter data
+// about reservation usage by the following dimensions:
 //
 //   - AZ
 //
@@ -46,8 +46,11 @@ import (
 // The dimensions that you can use depend on the service in the SERVICE filter.
 // For details, see Filter .
 //
-// To determine valid values for a dimension, use the GetDimensionValues
-// operation.
+// To determine valid values for a dimension, use the GetDimensionValues operation
+// with Context set to COST_AND_USAGE . Coverage filters apply to cost and usage
+// data, so RESERVATIONS values such as Windows or Aurora don't match any coverage
+// data. Use the COST_AND_USAGE spelling, such as Windows (Amazon VPC) or Aurora
+// MySQL .
 func (c *Client) GetReservationCoverage(ctx context.Context, params *GetReservationCoverageInput, optFns ...func(*Options)) (*GetReservationCoverageOutput, error) {
 	if params == nil {
 		params = &GetReservationCoverageInput{}
@@ -115,13 +118,19 @@ type GetReservationCoverageInput struct {
 	// Elastic Compute Cloud - Compute. If you specify two SERVICE values, use only
 	// dimensions that both services support.
 	//
-	// GetReservationCoverage uses the same [Expression] object as the other operations, but only
-	// AND is supported among each dimension. You can nest only one level deep. If
-	// there are multiple values for a dimension, they are OR'd together.
+	// GetReservationCoverage uses the same [Expression] object as the other operations, with the
+	// following limits. Filter accepts one Dimensions , Tags , or CostCategories
+	// expression, a Not of one of these expressions, or one And of two or more of
+	// these. The operation doesn't support Or , an And inside an And , or a Not
+	// around any other expression.
+	//
+	// Each dimension can appear only once in a filter, including inside a Not . Tags
+	// is the only exception: you can filter on more than one tag key. You can use only
+	// one CostCategories expression. To filter on several values of a dimension, put
+	// them in one expression. The operation ORs multiple values for a dimension
+	// together.
 	//
 	// If you don't provide a SERVICE filter, Cost Explorer defaults to EC2.
-	//
-	// Cost category is also supported.
 	//
 	// [Expression]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html
 	Filter *types.Expression
@@ -201,6 +210,7 @@ type GetReservationCoverageInput struct {
 	//
 	//   - Time
 	//
+	// If you specify SortBy , you must also specify SortOrder . There is no default.
 	// Supported values for SortOrder are ASCENDING or DESCENDING .
 	SortBy *types.SortDefinition
 

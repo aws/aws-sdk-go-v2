@@ -102,6 +102,11 @@ type UpdateGatewayInput struct {
 	// The updated Amazon Web Services WAF configuration for the gateway.
 	WafConfiguration *types.WafConfiguration
 
+	// The updated Amazon Resource Name (ARN) of the IAM workload identity template
+	// for the gateway. The template defines the workload identity format of the
+	// gateway and grants permission for the gateway to render the workload identity.
+	WorkloadIdentityTemplateArn *string
+
 	noSmithyDocumentSerde
 }
 
@@ -164,6 +169,9 @@ func (v *UpdateGatewayInput) SerializeMembers(s smithy.ShapeSerializer) {
 		s.WriteStruct(schemas.UpdateGatewayRequest_wafConfiguration)
 		v.WafConfiguration.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	if v.WorkloadIdentityTemplateArn != nil {
+		s.WriteString(schemas.UpdateGatewayRequest_workloadIdentityTemplateArn, *v.WorkloadIdentityTemplateArn)
 	}
 }
 
@@ -262,6 +270,11 @@ type UpdateGatewayOutput struct {
 	// The workload identity details for the updated gateway.
 	WorkloadIdentityDetails *types.WorkloadIdentityDetails
 
+	// The Amazon Resource Name (ARN) of the IAM workload identity template for the
+	// gateway. The template defines the workload identity format of the gateway and
+	// grants permission for the gateway to render the workload identity.
+	WorkloadIdentityTemplateArn *string
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -354,6 +367,9 @@ func (v *UpdateGatewayOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.WorkloadIdentityDetails.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.WorkloadIdentityTemplateArn != nil {
+		s.WriteString(schemas.UpdateGatewayResponse_workloadIdentityTemplateArn, *v.WorkloadIdentityTemplateArn)
+	}
 }
 func (v *UpdateGatewayOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UpdateGatewayResponse, func(s *smithy.Schema) error {
@@ -439,6 +455,9 @@ func (v *UpdateGatewayOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UpdateGatewayResponse_workloadIdentityDetails:
 			v.WorkloadIdentityDetails = &types.WorkloadIdentityDetails{}
 			return v.WorkloadIdentityDetails.Deserialize(d)
+		case schemas.UpdateGatewayResponse_workloadIdentityTemplateArn:
+			v.WorkloadIdentityTemplateArn = new(string)
+			return d.ReadString(schemas.UpdateGatewayResponse_workloadIdentityTemplateArn, v.WorkloadIdentityTemplateArn)
 		}
 		return nil
 	})

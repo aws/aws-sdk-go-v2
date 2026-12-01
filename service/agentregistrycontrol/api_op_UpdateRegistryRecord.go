@@ -252,6 +252,19 @@ type UpdateRegistryRecordOutput struct {
 	// record was detected from.
 	Provenance []types.Provenance
 
+	// The reason that the account in quarantinedBy gave for the quarantine.
+	QuarantineReason *string
+
+	// The quarantine status of the workload that the record describes. Absent when
+	// the workload is not quarantined.
+	QuarantineStatus types.QuarantineStatus
+
+	// The timestamp when the workload was quarantined.
+	QuarantinedAt *time.Time
+
+	// The Amazon Web Services account ID that quarantined the workload.
+	QuarantinedBy *string
+
 	// The version identifier of the registry record.
 	RecordVersion *string
 
@@ -306,6 +319,18 @@ func (v *UpdateRegistryRecordOutput) SerializeMembers(s smithy.ShapeSerializer) 
 	}
 	if v.Provenance != nil {
 		serializeProvenanceList(s, schemas.UpdateRegistryRecordResponse_provenance, v.Provenance)
+	}
+	if v.QuarantineReason != nil {
+		s.WriteString(schemas.UpdateRegistryRecordResponse_quarantineReason, *v.QuarantineReason)
+	}
+	if v.QuarantineStatus != "" {
+		s.WriteString(schemas.UpdateRegistryRecordResponse_quarantineStatus, string(v.QuarantineStatus))
+	}
+	if v.QuarantinedAt != nil {
+		s.WriteTime(schemas.UpdateRegistryRecordResponse_quarantinedAt, *v.QuarantinedAt)
+	}
+	if v.QuarantinedBy != nil {
+		s.WriteString(schemas.UpdateRegistryRecordResponse_quarantinedBy, *v.QuarantinedBy)
 	}
 	if v.RecordArn != nil {
 		s.WriteString(schemas.UpdateRegistryRecordResponse_recordArn, *v.RecordArn)
@@ -376,6 +401,22 @@ func (v *UpdateRegistryRecordOutput) Deserialize(d smithy.ShapeDeserializer) err
 			return d.ReadString(schemas.UpdateRegistryRecordResponse_name, v.Name)
 		case schemas.UpdateRegistryRecordResponse_provenance:
 			return deserializeProvenanceList(d, schemas.UpdateRegistryRecordResponse_provenance, &v.Provenance)
+		case schemas.UpdateRegistryRecordResponse_quarantineReason:
+			v.QuarantineReason = new(string)
+			return d.ReadString(schemas.UpdateRegistryRecordResponse_quarantineReason, v.QuarantineReason)
+		case schemas.UpdateRegistryRecordResponse_quarantineStatus:
+			var ev string
+			if err := d.ReadString(schemas.UpdateRegistryRecordResponse_quarantineStatus, &ev); err != nil {
+				return err
+			}
+			v.QuarantineStatus = types.QuarantineStatus(ev)
+			return nil
+		case schemas.UpdateRegistryRecordResponse_quarantinedAt:
+			v.QuarantinedAt = new(time.Time)
+			return d.ReadTime(schemas.UpdateRegistryRecordResponse_quarantinedAt, v.QuarantinedAt)
+		case schemas.UpdateRegistryRecordResponse_quarantinedBy:
+			v.QuarantinedBy = new(string)
+			return d.ReadString(schemas.UpdateRegistryRecordResponse_quarantinedBy, v.QuarantinedBy)
 		case schemas.UpdateRegistryRecordResponse_recordArn:
 			v.RecordArn = new(string)
 			return d.ReadString(schemas.UpdateRegistryRecordResponse_recordArn, v.RecordArn)

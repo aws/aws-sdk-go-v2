@@ -509,10 +509,11 @@ func TestCheckResponseSnapshot_CreateAgentRuntime(t *testing.T) {
 		WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 			WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 		},
-		AgentRuntimeId:      ptr.String("__AgentRuntimeId__"),
-		AgentRuntimeVersion: ptr.String("__AgentRuntimeVersion__"),
-		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		Status:              types.AgentRuntimeStatus("CREATING"),
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		AgentRuntimeId:              ptr.String("__AgentRuntimeId__"),
+		AgentRuntimeVersion:         ptr.String("__AgentRuntimeVersion__"),
+		CreatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Status:                      types.AgentRuntimeStatus("CREATING"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateAgentRuntime.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -717,6 +718,7 @@ func TestCheckResponseSnapshot_CreateAgentRuntime(t *testing.T) {
 				MinimumMemoryInMiB: ptr.Int32(1),
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -1635,6 +1637,7 @@ func TestCheckResponseSnapshot_CreateGateway(t *testing.T) {
 				"__Member__",
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateGateway.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -1835,6 +1838,7 @@ func TestCheckResponseSnapshot_CreateGateway(t *testing.T) {
 				"__Member__",
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -4211,6 +4215,108 @@ func TestCheckResponseSnapshot_CreatePolicyEngine(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
+		PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+			"key0": {
+				CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+					Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+						Arn: ptr.String("__Arn__"),
+					},
+				},
+				Url: ptr.String("__Url__"),
+				Settings: map[string]document.Interface{
+					"key0": document.NewLazyDocument("__Document__"),
+				},
+				ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+					"key0": {
+						ArgumentTypes: []types.PolicyInformationProviderParameterType{
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						OutputType: &types.PolicyInformationProviderParameterType{
+							ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+							Items:         nil,
+							Fields: map[string]types.PolicyInformationProviderParameterType{
+								"key0": {},
+							},
+							Required: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+							"key0": {
+								InputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreatePolicyEngine.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -4227,6 +4333,16 @@ func TestCheckResponseSnapshot_CreatePolicyEngine(t *testing.T) {
 		EncryptionKeyArn: ptr.String("__EncryptionKeyArn__"),
 		Tags: map[string]string{
 			"key0": "__Value__",
+		},
+		PolicyInformationProviderConfiguration: map[string]types.CreatePolicyInformationProviderConfiguration{
+			"key0": {
+				CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+					Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+						Arn: ptr.String("__Arn__"),
+					},
+				},
+				Url: ptr.String("__Url__"),
+			},
 		},
 	})
 	if err != nil {
@@ -5439,6 +5555,108 @@ func TestCheckResponseSnapshot_DeletePolicyEngine(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
+		PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+			"key0": {
+				CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+					Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+						Arn: ptr.String("__Arn__"),
+					},
+				},
+				Url: ptr.String("__Url__"),
+				Settings: map[string]document.Interface{
+					"key0": document.NewLazyDocument("__Document__"),
+				},
+				ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+					"key0": {
+						ArgumentTypes: []types.PolicyInformationProviderParameterType{
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						OutputType: &types.PolicyInformationProviderParameterType{
+							ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+							Items:         nil,
+							Fields: map[string]types.PolicyInformationProviderParameterType{
+								"key0": {},
+							},
+							Required: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+							"key0": {
+								InputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("DeletePolicyEngine.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -5624,6 +5842,7 @@ func TestCheckResponseSnapshot_GetAgentRuntime(t *testing.T) {
 		WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 			WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 		AgentRuntimeArtifact: &types.AgentRuntimeArtifactMemberContainerConfiguration{
 			Value: types.ContainerConfiguration{
 				ContainerUri: ptr.String("__ContainerUri__"),
@@ -5784,6 +6003,7 @@ func TestCheckResponseSnapshot_GetAgentRuntime(t *testing.T) {
 				Architecture: types.AgentRuntimeArchitecture("ARM64"),
 			},
 		},
+		QuarantineStatus: types.AgentRuntimeQuarantineStatus("QUARANTINING"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetAgentRuntime.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -5818,6 +6038,7 @@ func TestCheckResponseSnapshot_GetAgentRuntimeEndpoint(t *testing.T) {
 		FailureReason:           ptr.String("__FailureReason__"),
 		Name:                    ptr.String("__Name__"),
 		Id:                      ptr.String("__Id__"),
+		QuarantineStatus:        types.AgentRuntimeQuarantineStatus("QUARANTINING"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetAgentRuntimeEndpoint.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -6713,6 +6934,7 @@ func TestCheckResponseSnapshot_GetGateway(t *testing.T) {
 				"__Member__",
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetGateway.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -8200,6 +8422,108 @@ func TestCheckResponseSnapshot_GetPolicyEngine(t *testing.T) {
 		StatusReasons: []string{
 			"__Member__",
 			"__Member__",
+		},
+		PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+			"key0": {
+				CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+					Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+						Arn: ptr.String("__Arn__"),
+					},
+				},
+				Url: ptr.String("__Url__"),
+				Settings: map[string]document.Interface{
+					"key0": document.NewLazyDocument("__Document__"),
+				},
+				ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+					"key0": {
+						ArgumentTypes: []types.PolicyInformationProviderParameterType{
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						OutputType: &types.PolicyInformationProviderParameterType{
+							ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+							Items:         nil,
+							Fields: map[string]types.PolicyInformationProviderParameterType{
+								"key0": {},
+							},
+							Required: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+							"key0": {
+								InputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetPolicyEngine.response")
@@ -9964,24 +10288,26 @@ func TestCheckResponseSnapshot_ListGateways(t *testing.T) {
 	want := &ListGatewaysOutput{
 		Items: []types.GatewaySummary{
 			{
-				GatewayId:      ptr.String("__GatewayId__"),
-				Name:           ptr.String("__Name__"),
-				Status:         types.GatewayStatus("CREATING"),
-				Description:    ptr.String("__Description__"),
-				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				AuthorizerType: types.AuthorizerType("CUSTOM_JWT"),
-				ProtocolType:   types.GatewayProtocolType("MCP"),
+				GatewayId:                   ptr.String("__GatewayId__"),
+				Name:                        ptr.String("__Name__"),
+				Status:                      types.GatewayStatus("CREATING"),
+				Description:                 ptr.String("__Description__"),
+				CreatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AuthorizerType:              types.AuthorizerType("CUSTOM_JWT"),
+				ProtocolType:                types.GatewayProtocolType("MCP"),
+				WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 			},
 			{
-				GatewayId:      ptr.String("__GatewayId__"),
-				Name:           ptr.String("__Name__"),
-				Status:         types.GatewayStatus("CREATING"),
-				Description:    ptr.String("__Description__"),
-				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				AuthorizerType: types.AuthorizerType("CUSTOM_JWT"),
-				ProtocolType:   types.GatewayProtocolType("MCP"),
+				GatewayId:                   ptr.String("__GatewayId__"),
+				Name:                        ptr.String("__Name__"),
+				Status:                      types.GatewayStatus("CREATING"),
+				Description:                 ptr.String("__Description__"),
+				CreatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AuthorizerType:              types.AuthorizerType("CUSTOM_JWT"),
+				ProtocolType:                types.GatewayProtocolType("MCP"),
+				WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -10569,6 +10895,108 @@ func TestCheckResponseSnapshot_ListPolicyEngines(t *testing.T) {
 					"__Member__",
 					"__Member__",
 				},
+				PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+					"key0": {
+						CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+							Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+								Arn: ptr.String("__Arn__"),
+							},
+						},
+						Url: ptr.String("__Url__"),
+						Settings: map[string]document.Interface{
+							"key0": document.NewLazyDocument("__Document__"),
+						},
+						ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+							"key0": {
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+									"key0": {
+										InputType: &types.PolicyInformationProviderParameterType{
+											ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+											Items:         nil,
+											Fields: map[string]types.PolicyInformationProviderParameterType{
+												"key0": {},
+											},
+											Required: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										ArgumentTypes: []types.PolicyInformationProviderParameterType{
+											{
+												ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+												Items:         nil,
+												Fields: map[string]types.PolicyInformationProviderParameterType{
+													"key0": {},
+												},
+												Required: []string{
+													"__Member__",
+													"__Member__",
+												},
+											},
+											{
+												ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+												Items:         nil,
+												Fields: map[string]types.PolicyInformationProviderParameterType{
+													"key0": {},
+												},
+												Required: []string{
+													"__Member__",
+													"__Member__",
+												},
+											},
+										},
+										OutputType: &types.PolicyInformationProviderParameterType{
+											ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+											Items:         nil,
+											Fields: map[string]types.PolicyInformationProviderParameterType{
+												"key0": {},
+											},
+											Required: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
 			},
 			{
 				PolicyEngineId:   ptr.String("__PolicyEngineId__"),
@@ -10582,6 +11010,108 @@ func TestCheckResponseSnapshot_ListPolicyEngines(t *testing.T) {
 				StatusReasons: []string{
 					"__Member__",
 					"__Member__",
+				},
+				PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+					"key0": {
+						CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+							Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+								Arn: ptr.String("__Arn__"),
+							},
+						},
+						Url: ptr.String("__Url__"),
+						Settings: map[string]document.Interface{
+							"key0": document.NewLazyDocument("__Document__"),
+						},
+						ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+							"key0": {
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+									"key0": {
+										InputType: &types.PolicyInformationProviderParameterType{
+											ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+											Items:         nil,
+											Fields: map[string]types.PolicyInformationProviderParameterType{
+												"key0": {},
+											},
+											Required: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										ArgumentTypes: []types.PolicyInformationProviderParameterType{
+											{
+												ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+												Items:         nil,
+												Fields: map[string]types.PolicyInformationProviderParameterType{
+													"key0": {},
+												},
+												Required: []string{
+													"__Member__",
+													"__Member__",
+												},
+											},
+											{
+												ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+												Items:         nil,
+												Fields: map[string]types.PolicyInformationProviderParameterType{
+													"key0": {},
+												},
+												Required: []string{
+													"__Member__",
+													"__Member__",
+												},
+											},
+										},
+										OutputType: &types.PolicyInformationProviderParameterType{
+											ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+											Items:         nil,
+											Fields: map[string]types.PolicyInformationProviderParameterType{
+												"key0": {},
+											},
+											Required: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
 				},
 			},
 		},
@@ -11533,10 +12063,11 @@ func TestCheckResponseSnapshot_UpdateAgentRuntime(t *testing.T) {
 		WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 			WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 		},
-		AgentRuntimeVersion: ptr.String("__AgentRuntimeVersion__"),
-		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		LastUpdatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		Status:              types.AgentRuntimeStatus("CREATING"),
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		AgentRuntimeVersion:         ptr.String("__AgentRuntimeVersion__"),
+		CreatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastUpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Status:                      types.AgentRuntimeStatus("CREATING"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateAgentRuntime.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -11741,6 +12272,7 @@ func TestCheckResponseSnapshot_UpdateAgentRuntime(t *testing.T) {
 				Architecture: types.AgentRuntimeArchitecture("ARM64"),
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -12290,6 +12822,7 @@ func TestCheckResponseSnapshot_UpdateGateway(t *testing.T) {
 				"__Member__",
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdateGateway.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -12495,6 +13028,7 @@ func TestCheckResponseSnapshot_UpdateGateway(t *testing.T) {
 				"__Member__",
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -14979,6 +15513,108 @@ func TestCheckResponseSnapshot_UpdatePolicyEngine(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
+		PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+			"key0": {
+				CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+					Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+						Arn: ptr.String("__Arn__"),
+					},
+				},
+				Url: ptr.String("__Url__"),
+				Settings: map[string]document.Interface{
+					"key0": document.NewLazyDocument("__Document__"),
+				},
+				ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+					"key0": {
+						ArgumentTypes: []types.PolicyInformationProviderParameterType{
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						OutputType: &types.PolicyInformationProviderParameterType{
+							ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+							Items:         nil,
+							Fields: map[string]types.PolicyInformationProviderParameterType{
+								"key0": {},
+							},
+							Required: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+							"key0": {
+								InputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("UpdatePolicyEngine.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -14992,6 +15628,20 @@ func TestCheckResponseSnapshot_UpdatePolicyEngine(t *testing.T) {
 		PolicyEngineId: ptr.String("__PolicyEngineId__"),
 		Description: &types.UpdatedDescription{
 			OptionalValue: ptr.String("__OptionalValue__"),
+		},
+		PolicyInformationProviderConfiguration: map[string]types.UpdatedPolicyInformationProviderConfiguration{
+			"key0": {
+				ProviderConfiguration: &types.UpdatePolicyInformationProviderConfiguration{
+					CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+						Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+							Arn: ptr.String("__Arn__"),
+						},
+					},
+					Url: &types.UpdatedPolicyInformationProviderUrl{
+						OptionalValue: ptr.String("__OptionalValue__"),
+					},
+				},
+			},
 		},
 	})
 	if err != nil {

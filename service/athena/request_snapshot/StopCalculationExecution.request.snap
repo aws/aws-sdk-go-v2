@@ -1,6 +1,3 @@
-POST /
+POST /calculations/__CalculationExecutionId__/stop
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.StopCalculationExecution
 
-{"CalculationExecutionId":"__CalculationExecutionId__"}

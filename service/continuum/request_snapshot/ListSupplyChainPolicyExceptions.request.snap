@@ -1,0 +1,3 @@
+GET /supplychain/policy-exceptions?maxResults=1&nextToken=__NextToken__
+
+

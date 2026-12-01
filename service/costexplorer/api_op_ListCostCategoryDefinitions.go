@@ -51,7 +51,8 @@ type ListCostCategoryDefinitionsInput struct {
 	// based on the latest version. If the filter is present, the result only includes
 	// Cost Categories that supports input resource type. If the filter isn't provided,
 	// no filtering is applied. The valid values are billing:rispgroupsharing ,
-	// billing:billingview , and billing:creditsharing .
+	// billing:billingview , billing:creditsharing , billing:benefitlevelsharing , and
+	// billing:benefitgroupsharing .
 	SupportedResourceTypes []string
 
 	noSmithyDocumentSerde

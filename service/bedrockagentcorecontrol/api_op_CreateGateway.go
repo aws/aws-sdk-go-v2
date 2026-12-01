@@ -109,6 +109,11 @@ type CreateGatewayInput struct {
 	// A map of key-value pairs to associate with the gateway as metadata tags.
 	Tags map[string]string
 
+	// The Amazon Resource Name (ARN) of the IAM workload identity template for the
+	// gateway. The template defines the workload identity format of the gateway and
+	// grants permission for the gateway to render the workload identity.
+	WorkloadIdentityTemplateArn *string
+
 	noSmithyDocumentSerde
 }
 
@@ -164,6 +169,9 @@ func (v *CreateGatewayInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Tags != nil {
 		serializeTagsMap(s, schemas.CreateGatewayRequest_tags, v.Tags)
+	}
+	if v.WorkloadIdentityTemplateArn != nil {
+		s.WriteString(schemas.CreateGatewayRequest_workloadIdentityTemplateArn, *v.WorkloadIdentityTemplateArn)
 	}
 }
 
@@ -262,6 +270,11 @@ type CreateGatewayOutput struct {
 	// The workload identity details for the created gateway.
 	WorkloadIdentityDetails *types.WorkloadIdentityDetails
 
+	// The Amazon Resource Name (ARN) of the IAM workload identity template for the
+	// gateway. The template defines the workload identity format of the gateway and
+	// grants permission for the gateway to render the workload identity.
+	WorkloadIdentityTemplateArn *string
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -354,6 +367,9 @@ func (v *CreateGatewayOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.WorkloadIdentityDetails.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.WorkloadIdentityTemplateArn != nil {
+		s.WriteString(schemas.CreateGatewayResponse_workloadIdentityTemplateArn, *v.WorkloadIdentityTemplateArn)
+	}
 }
 func (v *CreateGatewayOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CreateGatewayResponse, func(s *smithy.Schema) error {
@@ -439,6 +455,9 @@ func (v *CreateGatewayOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.CreateGatewayResponse_workloadIdentityDetails:
 			v.WorkloadIdentityDetails = &types.WorkloadIdentityDetails{}
 			return v.WorkloadIdentityDetails.Deserialize(d)
+		case schemas.CreateGatewayResponse_workloadIdentityTemplateArn:
+			v.WorkloadIdentityTemplateArn = new(string)
+			return d.ReadString(schemas.CreateGatewayResponse_workloadIdentityTemplateArn, v.WorkloadIdentityTemplateArn)
 		}
 		return nil
 	})

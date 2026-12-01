@@ -26,6 +26,34 @@ func serializePolicyIdentifier(s smithy.ShapeSerializer, schema *smithy.Schema, 
 	}
 }
 
+func serializeWorkloadIdentityOutboundSignerConfiguration(s smithy.ShapeSerializer, schema *smithy.Schema, v WorkloadIdentityOutboundSignerConfiguration) {
+	switch vv := v.(type) {
+	case *WorkloadIdentityOutboundSignerConfigurationMemberX509:
+		s.WriteUnion(schema, schemas.WorkloadIdentityOutboundSignerConfiguration_X509)
+		s.WriteStruct(schemas.WorkloadIdentityOutboundSignerConfiguration_X509)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
+func serializeWorkloadIdentityOutboundSignerDetailConfiguration(s smithy.ShapeSerializer, schema *smithy.Schema, v WorkloadIdentityOutboundSignerDetailConfiguration) {
+	switch vv := v.(type) {
+	case *WorkloadIdentityOutboundSignerDetailConfigurationMemberJwt:
+		s.WriteUnion(schema, schemas.WorkloadIdentityOutboundSignerDetailConfiguration_Jwt)
+		s.WriteStruct(schemas.WorkloadIdentityOutboundSignerDetailConfiguration_Jwt)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *WorkloadIdentityOutboundSignerDetailConfigurationMemberX509:
+		s.WriteUnion(schema, schemas.WorkloadIdentityOutboundSignerDetailConfiguration_X509)
+		s.WriteStruct(schemas.WorkloadIdentityOutboundSignerDetailConfiguration_X509)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func deserializePolicyIdentifier(d smithy.ShapeDeserializer, s *smithy.Schema, v *PolicyIdentifier) error {
 	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
 		switch ms {
@@ -39,6 +67,34 @@ func deserializePolicyIdentifier(d smithy.ShapeDeserializer, s *smithy.Schema, v
 			return vv.Deserialize(d)
 		case schemas.PolicyIdentifier_PolicyType:
 			vv := &PolicyIdentifierMemberPolicyType{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeWorkloadIdentityOutboundSignerConfiguration(d smithy.ShapeDeserializer, s *smithy.Schema, v *WorkloadIdentityOutboundSignerConfiguration) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.WorkloadIdentityOutboundSignerConfiguration_X509:
+			vv := &WorkloadIdentityOutboundSignerConfigurationMemberX509{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializeWorkloadIdentityOutboundSignerDetailConfiguration(d smithy.ShapeDeserializer, s *smithy.Schema, v *WorkloadIdentityOutboundSignerDetailConfiguration) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.WorkloadIdentityOutboundSignerDetailConfiguration_Jwt:
+			vv := &WorkloadIdentityOutboundSignerDetailConfigurationMemberJwt{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.WorkloadIdentityOutboundSignerDetailConfiguration_X509:
+			vv := &WorkloadIdentityOutboundSignerDetailConfigurationMemberX509{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -655,6 +711,64 @@ func serializeuserListType(s smithy.ShapeSerializer, schema *smithy.Schema, v []
 }
 
 func serializevirtualMFADeviceListType(s smithy.ShapeSerializer, schema *smithy.Schema, v []VirtualMFADevice) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeworkloadIdentityJwtOutboundSignerListType(s smithy.ShapeSerializer, schema *smithy.Schema, v []WorkloadIdentityJwtOutboundSignerDetail) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeworkloadIdentityOutboundSignerSummaryListType(s smithy.ShapeSerializer, schema *smithy.Schema, v []WorkloadIdentityOutboundSignerSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeworkloadIdentityProviderListType(s smithy.ShapeSerializer, schema *smithy.Schema, v []WorkloadIdentityProviderListEntry) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeworkloadIdentityReplacementValueListType(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeworkloadIdentityTemplateSummaryListType(s smithy.ShapeSerializer, schema *smithy.Schema, v []WorkloadIdentityTemplateSummary) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeworkloadIdentityX509OutboundSignerListType(s smithy.ShapeSerializer, schema *smithy.Schema, v []WorkloadIdentityX509OutboundSignerDetail) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -2095,6 +2209,137 @@ func deserializevirtualMFADeviceListType(d smithy.ShapeDeserializer, s *smithy.S
 	})
 }
 
+func deserializeworkloadIdentityJwtOutboundSignerListType(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]WorkloadIdentityJwtOutboundSignerDetail) error {
+	*v = make([]WorkloadIdentityJwtOutboundSignerDetail, 0)
+	var vv WorkloadIdentityJwtOutboundSignerDetail
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero WorkloadIdentityJwtOutboundSignerDetail
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = WorkloadIdentityJwtOutboundSignerDetail{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeworkloadIdentityOutboundSignerSummaryListType(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]WorkloadIdentityOutboundSignerSummary) error {
+	*v = make([]WorkloadIdentityOutboundSignerSummary, 0)
+	var vv WorkloadIdentityOutboundSignerSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero WorkloadIdentityOutboundSignerSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = WorkloadIdentityOutboundSignerSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeworkloadIdentityProviderListType(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]WorkloadIdentityProviderListEntry) error {
+	*v = make([]WorkloadIdentityProviderListEntry, 0)
+	var vv WorkloadIdentityProviderListEntry
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero WorkloadIdentityProviderListEntry
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = WorkloadIdentityProviderListEntry{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeworkloadIdentityReplacementValueListType(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeworkloadIdentityTemplateSummaryListType(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]WorkloadIdentityTemplateSummary) error {
+	*v = make([]WorkloadIdentityTemplateSummary, 0)
+	var vv WorkloadIdentityTemplateSummary
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero WorkloadIdentityTemplateSummary
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = WorkloadIdentityTemplateSummary{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeworkloadIdentityX509OutboundSignerListType(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]WorkloadIdentityX509OutboundSignerDetail) error {
+	*v = make([]WorkloadIdentityX509OutboundSignerDetail, 0)
+	var vv WorkloadIdentityX509OutboundSignerDetail
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero WorkloadIdentityX509OutboundSignerDetail
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = WorkloadIdentityX509OutboundSignerDetail{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func serializeaccountPropertiesMapType(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
 	s.WriteMap(schema)
 	for k, vv := range v {
@@ -2123,6 +2368,17 @@ func serializeEvalDecisionDetailsType(s smithy.ShapeSerializer, schema *smithy.S
 }
 
 func serializemapStringReplacementValueEntry(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]ReplacementValueEntry) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteStruct(schema.MapValue())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseMap()
+}
+
+func serializemapStringWorkloadIdentityReplacementValueEntry(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]WorkloadIdentityReplacementValueEntry) {
 	s.WriteMap(schema)
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
@@ -2218,6 +2474,28 @@ func deserializemapStringReplacementValueEntry(d smithy.ShapeDeserializer, s *sm
 		}
 
 		vv = ReplacementValueEntry{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
+}
+
+func deserializemapStringWorkloadIdentityReplacementValueEntry(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]WorkloadIdentityReplacementValueEntry) error {
+	*v = make(map[string]WorkloadIdentityReplacementValueEntry)
+	var vv WorkloadIdentityReplacementValueEntry
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero WorkloadIdentityReplacementValueEntry
+			(*v)[k] = zero
+			return nil
+		}
+
+		vv = WorkloadIdentityReplacementValueEntry{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

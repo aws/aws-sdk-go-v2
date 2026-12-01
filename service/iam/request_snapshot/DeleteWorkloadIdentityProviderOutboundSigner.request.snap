@@ -1,0 +1,5 @@
+POST /
+
+Content-Type: application/x-www-form-urlencoded
+
+Action=DeleteWorkloadIdentityProviderOutboundSigner&OutboundSigner.X509.AccountId=__AccountId__&OutboundSigner.X509.CertificateAuthorityId=__CertificateAuthorityId__&Version=2010-05-08&WorkloadIdentityProviderArn=__WorkloadIdentityProviderArn__

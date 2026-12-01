@@ -11,7 +11,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Lists the integrations in your account in descending integrationId order.
+// Lists Continuum integrations owned by the forwarded customer account.
 func (c *Client) ListIntegrations(ctx context.Context, params *ListIntegrationsInput, optFns ...func(*Options)) (*ListIntegrationsOutput, error) {
 	if params == nil {
 		params = &ListIntegrationsInput{}
@@ -30,11 +30,10 @@ func (c *Client) ListIntegrations(ctx context.Context, params *ListIntegrationsI
 // Specifies pagination parameters for listing integrations.
 type ListIntegrationsInput struct {
 
-	// The maximum number of results to return in a single call.
+	// Maximum number of integrations to return per page.
 	MaxResults *int32
 
-	// A pagination token returned by a previous call. Set to null for the first
-	// request; use the returned token for subsequent calls.
+	// Pagination token returned by a previous call. Omit for the first request.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -63,8 +62,7 @@ type ListIntegrationsOutput struct {
 	// This member is required.
 	Items []types.IntegrationSummary
 
-	// A pagination token to retrieve the next page of results. Absent when there are
-	// no more results.
+	// Pagination token for the next page. Absent when there are no more results.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.
@@ -139,7 +137,7 @@ func (c *Client) addOperationListIntegrationsMiddlewares(stack *middleware.Stack
 
 // ListIntegrationsPaginatorOptions is the paginator options for ListIntegrations
 type ListIntegrationsPaginatorOptions struct {
-	// The maximum number of results to return in a single call.
+	// Maximum number of integrations to return per page.
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token

@@ -11,16 +11,9 @@ import (
 	"time"
 )
 
-// Rotates the credentials used by an Amazon S3 integration. Only S3 integrations
-// can be updated; GitHub integrations cannot be modified. The integration's name,
-// provider type, and bucket remain fixed.
-//
-// The caller must have iam:PassRole permission for the supplied role, including
-// when only the external ID changes. Continuum verifies that the role can be
-// assumed with the requested external ID and can access the existing bucket before
-// saving both credentials atomically. Omitting externalId preserves its current
-// value. Repeating both current credentials leaves updatedAt unchanged, but still
-// requires authorization and access validation.
+// Updates a Continuum integration. Only S3 integrations can be updated today;
+// GitHub integrations cannot be modified. The integration's name, provider type,
+// and bucket remain fixed.
 func (c *Client) UpdateIntegration(ctx context.Context, params *UpdateIntegrationInput, optFns ...func(*Options)) (*UpdateIntegrationOutput, error) {
 	if params == nil {
 		params = &UpdateIntegrationInput{}
@@ -44,8 +37,8 @@ type UpdateIntegrationInput struct {
 	// This member is required.
 	IntegrationId *string
 
-	// The provider-specific changes to apply. The member must match the integration's
-	// provider type, and only S3 integrations can be updated.
+	// Provider-specific changes to apply. The union member must match the
+	// integration's provider type, and only S3 integrations can be updated.
 	//
 	// This member is required.
 	ProviderConfiguration types.UpdateProviderConfiguration
@@ -77,28 +70,28 @@ type UpdateIntegrationOutput struct {
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The Amazon Resource Name (ARN) of an Integration resource, of the form
+	// ARN of a Continuum integration, of the form
 	// arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}.
 	//
 	// This member is required.
 	IntegrationArn *string
 
-	// The unique identifier for an Integration resource.
+	// Unique identifier of a Continuum integration.
 	//
 	// This member is required.
 	IntegrationId *string
 
-	// The immutable provider type for an integration.
+	// Provider type for a Continuum integration.
 	//
 	// This member is required.
 	IntegrationType types.IntegrationType
 
-	// The name for an integration.
+	// Caller-provided name of a Continuum integration.
 	//
 	// This member is required.
 	Name *string
 
-	// Provider-specific details for an integration. Only one member will be present.
+	// Provider-specific details for an integration. Exactly one member is present.
 	//
 	// This member is required.
 	ProviderDetails types.ProviderDetails

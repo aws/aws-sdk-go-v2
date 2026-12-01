@@ -134,6 +134,42 @@ func TestCheckSnapshot_CreateIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreatePackageDecision(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreatePackageDecision(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreatePackageDecision")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateSupplyChainPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateSupplyChainPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateSupplyChainPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateSupplyChainPolicyException(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateSupplyChainPolicyException(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateSupplyChainPolicyException")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeleteCollector(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteCollector(context.Background(), nil, func(o *Options) {
@@ -163,6 +199,30 @@ func TestCheckSnapshot_DeleteIntegration(t *testing.T) {
 	_, err := svc.DeleteIntegration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteIntegration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteSupplyChainPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteSupplyChainPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteSupplyChainPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteSupplyChainPolicyException(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteSupplyChainPolicyException(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteSupplyChainPolicyException")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -278,11 +338,71 @@ func TestCheckSnapshot_GetIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetPackageDecision(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPackageDecision(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetPackageDecision")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetResourcePolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetResourcePolicy(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetResourcePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetSupplyChainManagedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSupplyChainManagedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSupplyChainManagedPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetSupplyChainPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSupplyChainPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSupplyChainPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetSupplyChainPolicyException(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSupplyChainPolicyException(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetSupplyChainPolicyException")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetVulnerability(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetVulnerability(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetVulnerability")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -374,6 +494,18 @@ func TestCheckSnapshot_ListCollectors(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListDecisionEvidence(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListDecisionEvidence(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListDecisionEvidence")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListEnvironments(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListEnvironments(context.Background(), nil, func(o *Options) {
@@ -398,6 +530,54 @@ func TestCheckSnapshot_ListIntegrations(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListPackageDecisions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPackageDecisions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListPackageDecisions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListSupplyChainPolicies(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSupplyChainPolicies(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListSupplyChainPolicies")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListSupplyChainPolicyExceptions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSupplyChainPolicyExceptions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListSupplyChainPolicyExceptions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListTagsForResource(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListTagsForResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PutResourcePolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutResourcePolicy(context.Background(), nil, func(o *Options) {
@@ -415,6 +595,30 @@ func TestCheckSnapshot_StartIntegrationAuthorization(t *testing.T) {
 	_, err := svc.StartIntegrationAuthorization(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "StartIntegrationAuthorization")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_TagResource(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.TagResource(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "TagResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UntagResource(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UntagResource(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UntagResource")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -451,6 +655,30 @@ func TestCheckSnapshot_UpdateIntegration(t *testing.T) {
 	_, err := svc.UpdateIntegration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateIntegration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateSupplyChainPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateSupplyChainPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateSupplyChainPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateSupplyChainPolicyException(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateSupplyChainPolicyException(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateSupplyChainPolicyException")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -529,6 +757,42 @@ func TestUpdateSnapshot_CreateIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreatePackageDecision(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreatePackageDecision(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreatePackageDecision")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateSupplyChainPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateSupplyChainPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateSupplyChainPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateSupplyChainPolicyException(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateSupplyChainPolicyException(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateSupplyChainPolicyException")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeleteCollector(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeleteCollector(context.Background(), nil, func(o *Options) {
@@ -558,6 +822,30 @@ func TestUpdateSnapshot_DeleteIntegration(t *testing.T) {
 	_, err := svc.DeleteIntegration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteIntegration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteSupplyChainPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteSupplyChainPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteSupplyChainPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteSupplyChainPolicyException(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteSupplyChainPolicyException(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteSupplyChainPolicyException")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -673,11 +961,71 @@ func TestUpdateSnapshot_GetIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetPackageDecision(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetPackageDecision(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetPackageDecision")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetResourcePolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetResourcePolicy(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetResourcePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetSupplyChainManagedPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSupplyChainManagedPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSupplyChainManagedPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetSupplyChainPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSupplyChainPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSupplyChainPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetSupplyChainPolicyException(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetSupplyChainPolicyException(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetSupplyChainPolicyException")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetVulnerability(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetVulnerability(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetVulnerability")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -769,6 +1117,18 @@ func TestUpdateSnapshot_ListCollectors(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListDecisionEvidence(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListDecisionEvidence(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListDecisionEvidence")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_ListEnvironments(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListEnvironments(context.Background(), nil, func(o *Options) {
@@ -793,6 +1153,54 @@ func TestUpdateSnapshot_ListIntegrations(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListPackageDecisions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListPackageDecisions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListPackageDecisions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListSupplyChainPolicies(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSupplyChainPolicies(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListSupplyChainPolicies")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListSupplyChainPolicyExceptions(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListSupplyChainPolicyExceptions(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListSupplyChainPolicyExceptions")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListTagsForResource(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListTagsForResource(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListTagsForResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_PutResourcePolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutResourcePolicy(context.Background(), nil, func(o *Options) {
@@ -810,6 +1218,30 @@ func TestUpdateSnapshot_StartIntegrationAuthorization(t *testing.T) {
 	_, err := svc.StartIntegrationAuthorization(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "StartIntegrationAuthorization")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_TagResource(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.TagResource(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "TagResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UntagResource(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UntagResource(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UntagResource")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -846,6 +1278,30 @@ func TestUpdateSnapshot_UpdateIntegration(t *testing.T) {
 	_, err := svc.UpdateIntegration(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateIntegration")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateSupplyChainPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateSupplyChainPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateSupplyChainPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateSupplyChainPolicyException(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateSupplyChainPolicyException(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateSupplyChainPolicyException")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

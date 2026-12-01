@@ -120,6 +120,13 @@ type IssueCertificateInput struct {
 	// CA recognizes that you are requesting multiple certificates.
 	IdempotencyToken *string
 
+	// Specifies what the response contains. With ARN , the default, the response
+	// contains only the ARN of the issued certificate. With CERTIFICATE , the response
+	// also contains the issued certificate and its certificate chain. To use
+	// CERTIFICATE , you must have the acm-pca:GetCertificate permission on the
+	// private CA.
+	ReturnValues types.IssueCertificateReturnValue
+
 	// Specifies a custom configuration template to use when issuing a certificate. If
 	// this parameter is not provided, Amazon Web Services Private CA defaults to the
 	// EndEntityCertificate/V1 template. For CA certificates, you should choose the
@@ -177,6 +184,9 @@ func (v *IssueCertificateInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IdempotencyToken != nil {
 		s.WriteString(schemas.IssueCertificateRequest_IdempotencyToken, *v.IdempotencyToken)
 	}
+	if v.ReturnValues != "" {
+		s.WriteString(schemas.IssueCertificateRequest_ReturnValues, string(v.ReturnValues))
+	}
 	if v.SigningAlgorithm != "" {
 		s.WriteString(schemas.IssueCertificateRequest_SigningAlgorithm, string(v.SigningAlgorithm))
 	}
@@ -197,11 +207,20 @@ func (v *IssueCertificateInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type IssueCertificateOutput struct {
 
+	// The base64 PEM-encoded issued certificate. This field is present only when the
+	// ReturnValues parameter is CERTIFICATE .
+	Certificate *string
+
 	// The Amazon Resource Name (ARN) of the issued certificate and the certificate
 	// serial number. This is of the form:
 	//
 	//     arn:aws:acm-pca:region:account:certificate-authority/12345678-1234-1234-1234-123456789012/certificate/286535153982981100925020015808220737245
 	CertificateArn *string
+
+	// The base64 PEM-encoded certificate chain that chains up to the root CA
+	// certificate. This field is present only when the ReturnValues parameter is
+	// CERTIFICATE .
+	CertificateChain *string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -216,16 +235,28 @@ func (v *IssueCertificateOutput) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *IssueCertificateOutput) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Certificate != nil {
+		s.WriteString(schemas.IssueCertificateResponse_Certificate, *v.Certificate)
+	}
 	if v.CertificateArn != nil {
 		s.WriteString(schemas.IssueCertificateResponse_CertificateArn, *v.CertificateArn)
+	}
+	if v.CertificateChain != nil {
+		s.WriteString(schemas.IssueCertificateResponse_CertificateChain, *v.CertificateChain)
 	}
 }
 func (v *IssueCertificateOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.IssueCertificateResponse, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.IssueCertificateResponse_Certificate:
+			v.Certificate = new(string)
+			return d.ReadString(schemas.IssueCertificateResponse_Certificate, v.Certificate)
 		case schemas.IssueCertificateResponse_CertificateArn:
 			v.CertificateArn = new(string)
 			return d.ReadString(schemas.IssueCertificateResponse_CertificateArn, v.CertificateArn)
+		case schemas.IssueCertificateResponse_CertificateChain:
+			v.CertificateChain = new(string)
+			return d.ReadString(schemas.IssueCertificateResponse_CertificateChain, v.CertificateChain)
 		}
 		return nil
 	})

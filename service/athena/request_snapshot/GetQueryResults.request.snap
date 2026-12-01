@@ -1,6 +1,3 @@
-POST /
+GET /query-executions/__QueryExecutionId__/results?MaxResults=1&NextToken=__NextToken__&QueryResultType=DATA_MANIFEST
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.GetQueryResults
 
-{"MaxResults":1,"NextToken":"__NextToken__","QueryExecutionId":"__QueryExecutionId__","QueryResultType":"DATA_MANIFEST"}

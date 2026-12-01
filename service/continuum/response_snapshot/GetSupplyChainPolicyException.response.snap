@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"arn":"__Arn__","createdAt":"2000-01-01T00:00:00Z","exception":{"expiresAt":"2000-01-01T00:00:00Z","justification":"__Justification__","name":"__Name__","package":{"ecosystem":"__Ecosystem__","name":"__Name__","version":"__Version__","versionRange":"__VersionRange__"},"policyArn":"__PolicyArn__","ruleIds":["__Member__","__Member__"]},"id":"__Id__","status":"ACTIVE","tags":{"key0":"__Value__"},"updatedAt":"2000-01-01T00:00:00Z"}

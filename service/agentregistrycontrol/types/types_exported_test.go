@@ -123,6 +123,28 @@ func ExamplePrivateEndpoint_outputUsage() {
 var _ *types.ManagedVpcResource
 var _ types.SelfManagedLatticeResource
 
+func ExampleRecordVisibilityConfigurationUpdate_outputUsage() {
+	var union types.RecordVisibilityConfigurationUpdate
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.RecordVisibilityConfigurationUpdateMemberDelete:
+		_ = v.Value // Value is types.RecordVisibilityConfigurationDelete
+
+	case *types.RecordVisibilityConfigurationUpdateMemberPut:
+		_ = v.Value // Value is types.RecordVisibilityConfigurationPut
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.RecordVisibilityConfigurationDelete
+var _ *types.RecordVisibilityConfigurationPut
+
 func ExampleRegistryRecordCredentialProviderUnion_outputUsage() {
 	var union types.RegistryRecordCredentialProviderUnion
 	// type switches can be used to check the union value
@@ -195,6 +217,15 @@ func ExampleSourceDetails_outputUsage() {
 	case *types.SourceDetailsMemberAgentcoreRuntime:
 		_ = v.Value // Value is types.AgentCoreRuntimeSourceDetails
 
+	case *types.SourceDetailsMemberDevopsAgentAgentSpace:
+		_ = v.Value // Value is types.DevOpsAgentAgentSpaceSourceDetails
+
+	case *types.SourceDetailsMemberEksDeployment:
+		_ = v.Value // Value is types.EksDeploymentSourceDetails
+
+	case *types.SourceDetailsMemberQuickAgent:
+		_ = v.Value // Value is types.QuickAgentSourceDetails
+
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
 
@@ -204,5 +235,8 @@ func ExampleSourceDetails_outputUsage() {
 	}
 }
 
+var _ *types.QuickAgentSourceDetails
 var _ *types.AgentCoreRuntimeSourceDetails
+var _ *types.DevOpsAgentAgentSpaceSourceDetails
 var _ *types.AgentCoreGatewaySourceDetails
+var _ *types.EksDeploymentSourceDetails

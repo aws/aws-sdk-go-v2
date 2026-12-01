@@ -1,0 +1,7 @@
+POST /service/Assurance/operation/CreateInvitation
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nenvironmentArnr__EnvironmentArn__pinviteeAccountIdt__InviteeAccountId__ÿ

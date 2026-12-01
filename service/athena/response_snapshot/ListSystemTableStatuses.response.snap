@@ -1,5 +1,4 @@
 200
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.ListSystemTableStatuses
+Content-Type: application/json
 
 {"Items":[{"Enabled":true,"TableName":"QUERY_EXECUTIONS"},{"Enabled":true,"TableName":"QUERY_EXECUTIONS"}],"NextToken":"__NextToken__"}

@@ -83,6 +83,11 @@ type AgentCoreGatewaySourceDetails struct {
 	// the gateway has a workload identity configured.
 	WorkloadIdentityDetails *WorkloadIdentityDetails
 
+	// The Amazon Resource Name (ARN) of the IAM workload identity template associated
+	// with the AgentCore Gateway resource. Present when the gateway has a workload
+	// identity template configured. Otherwise, this field is absent.
+	WorkloadIdentityTemplateArn *string
+
 	noSmithyDocumentSerde
 }
 
@@ -107,6 +112,9 @@ func (v *AgentCoreGatewaySourceDetails) SerializeMembers(s smithy.ShapeSerialize
 		v.WorkloadIdentityDetails.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.WorkloadIdentityTemplateArn != nil {
+		s.WriteString(schemas.AgentCoreGatewaySourceDetails_workloadIdentityTemplateArn, *v.WorkloadIdentityTemplateArn)
+	}
 }
 func (v *AgentCoreGatewaySourceDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AgentCoreGatewaySourceDetails, func(s *smithy.Schema) error {
@@ -126,6 +134,9 @@ func (v *AgentCoreGatewaySourceDetails) Deserialize(d smithy.ShapeDeserializer) 
 		case schemas.AgentCoreGatewaySourceDetails_workloadIdentityDetails:
 			v.WorkloadIdentityDetails = &WorkloadIdentityDetails{}
 			return v.WorkloadIdentityDetails.Deserialize(d)
+		case schemas.AgentCoreGatewaySourceDetails_workloadIdentityTemplateArn:
+			v.WorkloadIdentityTemplateArn = new(string)
+			return d.ReadString(schemas.AgentCoreGatewaySourceDetails_workloadIdentityTemplateArn, v.WorkloadIdentityTemplateArn)
 		}
 		return nil
 	})
@@ -183,6 +194,11 @@ type AgentCoreRuntimeSourceDetails struct {
 	// the runtime has a workload identity configured.
 	WorkloadIdentityDetails *WorkloadIdentityDetails
 
+	// The Amazon Resource Name (ARN) of the IAM workload identity template associated
+	// with the AgentCore Runtime resource. Present when the runtime has a workload
+	// identity template configured. Otherwise, this field is absent.
+	WorkloadIdentityTemplateArn *string
+
 	noSmithyDocumentSerde
 }
 
@@ -206,6 +222,9 @@ func (v *AgentCoreRuntimeSourceDetails) SerializeMembers(s smithy.ShapeSerialize
 		v.WorkloadIdentityDetails.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.WorkloadIdentityTemplateArn != nil {
+		s.WriteString(schemas.AgentCoreRuntimeSourceDetails_workloadIdentityTemplateArn, *v.WorkloadIdentityTemplateArn)
+	}
 }
 func (v *AgentCoreRuntimeSourceDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.AgentCoreRuntimeSourceDetails, func(s *smithy.Schema) error {
@@ -218,6 +237,9 @@ func (v *AgentCoreRuntimeSourceDetails) Deserialize(d smithy.ShapeDeserializer) 
 		case schemas.AgentCoreRuntimeSourceDetails_workloadIdentityDetails:
 			v.WorkloadIdentityDetails = &WorkloadIdentityDetails{}
 			return v.WorkloadIdentityDetails.Deserialize(d)
+		case schemas.AgentCoreRuntimeSourceDetails_workloadIdentityTemplateArn:
+			v.WorkloadIdentityTemplateArn = new(string)
+			return d.ReadString(schemas.AgentCoreRuntimeSourceDetails_workloadIdentityTemplateArn, v.WorkloadIdentityTemplateArn)
 		}
 		return nil
 	})
@@ -717,8 +739,13 @@ type AutoDetectionConfiguration struct {
 	// This member is required.
 	Enabled *bool
 
-	// The source from which resources are detected. For example, ORGANIZATION sources
-	// resources from all member accounts of an Amazon Web Services organization.
+	// The registry detects resources from this source. Valid values are:
+	//
+	//   - ORGANIZATION – Sources resources from the management account and all member
+	//   accounts of an Amazon Web Services organization.
+	//
+	//   - ACCOUNT – Sources resources from only the Amazon Web Services account that
+	//   owns the registry, and doesn't require an organization.
 	//
 	// This member is required.
 	Scope AutoDetectionScope
@@ -796,6 +823,51 @@ func (v *ClaimMatchValueTypeMemberMatchValueStringList) Serialize(s smithy.Shape
 }
 func (v *ClaimMatchValueTypeMemberMatchValueStringList) Deserialize(d smithy.ShapeDeserializer) error {
 	return deserializeMatchValueStringList(d, schemas.ClaimMatchValueType_matchValueStringList, &v.Value)
+}
+
+// The record visibility configuration in force for a registry.
+type CurrentRecordVisibilityConfiguration struct {
+
+	// The configuration document, as a stringified JSON object.
+	//
+	// This member is required.
+	Document *string
+
+	// The revision of the configuration. Pass it as revision in a put or delete to
+	// apply the change only if the configuration hasn't changed since you read it.
+	//
+	// This member is required.
+	Revision *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CurrentRecordVisibilityConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CurrentRecordVisibilityConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CurrentRecordVisibilityConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Document != nil {
+		s.WriteString(schemas.CurrentRecordVisibilityConfiguration_document, *v.Document)
+	}
+	if v.Revision != nil {
+		s.WriteString(schemas.CurrentRecordVisibilityConfiguration_revision, *v.Revision)
+	}
+}
+func (v *CurrentRecordVisibilityConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CurrentRecordVisibilityConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CurrentRecordVisibilityConfiguration_document:
+			v.Document = new(string)
+			return d.ReadString(schemas.CurrentRecordVisibilityConfiguration_document, v.Document)
+		case schemas.CurrentRecordVisibilityConfiguration_revision:
+			v.Revision = new(string)
+			return d.ReadString(schemas.CurrentRecordVisibilityConfiguration_revision, v.Revision)
+		}
+		return nil
+	})
 }
 
 // A validation rule applied to a single claim of an inbound JWT.
@@ -1206,6 +1278,49 @@ func (v *DescriptorSourceFromUrl) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
+// The source details for a registry record that was auto-detected from an Amazon
+// Web Services DevOps Agent agent space.
+type DevOpsAgentAgentSpaceSourceDetails struct {
+
+	// The timestamp when you created the agent space in Amazon Web Services DevOps
+	// Agent. This differs from the creation time of the registry record.
+	CreatedAt *time.Time
+
+	// The timestamp when you last updated the agent space in Amazon Web Services
+	// DevOps Agent. This differs from the last update time of the registry record.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *DevOpsAgentAgentSpaceSourceDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DevOpsAgentAgentSpaceSourceDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DevOpsAgentAgentSpaceSourceDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.DevOpsAgentAgentSpaceSourceDetails_createdAt, *v.CreatedAt)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.DevOpsAgentAgentSpaceSourceDetails_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *DevOpsAgentAgentSpaceSourceDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DevOpsAgentAgentSpaceSourceDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DevOpsAgentAgentSpaceSourceDetails_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.DevOpsAgentAgentSpaceSourceDetails_createdAt, v.CreatedAt)
+		case schemas.DevOpsAgentAgentSpaceSourceDetails_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.DevOpsAgentAgentSpaceSourceDetails_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // Discovery configuration for the registry. Controls how consumers are authorized
 // to search the registry and invoke its MCP endpoint.
 type DiscoveryConfiguration struct {
@@ -1252,7 +1367,8 @@ func (v *DiscoveryConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Server-generated DNS-01 challenge the caller must publish to prove ownership.
+// The Domain Name System (DNS) TXT record that you create to prove that you
+// control a publisher's domain.
 type DomainChallenge struct {
 
 	// The name of the DNS TXT record to create, such as _acme-challenge.example.com .
@@ -1292,6 +1408,98 @@ func (v *DomainChallenge) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.DomainChallenge_recordValue:
 			v.RecordValue = new(string)
 			return d.ReadString(schemas.DomainChallenge_recordValue, v.RecordValue)
+		}
+		return nil
+	})
+}
+
+// The source details for a registry record that was auto-detected from an Amazon
+// Elastic Kubernetes Service (Amazon EKS) Deployment.
+type EksDeploymentSourceDetails struct {
+
+	// The Amazon Resource Name (ARN) of the Amazon Elastic Kubernetes Service (Amazon
+	// EKS) cluster that runs the Deployment.
+	//
+	// This member is required.
+	ClusterArn *string
+
+	// The name of the Kubernetes Deployment.
+	//
+	// This member is required.
+	DeploymentName *string
+
+	// The Kubernetes namespace of the Deployment.
+	//
+	// This member is required.
+	Namespace *string
+
+	// The value of the agent-registry.amazonaws.com/workload-type label on the
+	// Deployment. The registry record type is derived from this value.
+	//
+	// This member is required.
+	WorkloadType *string
+
+	// The Kubernetes service account that the Deployment's pods run as. Absent when
+	// the pod template does not set one, in which case the pods run as the namespace's
+	// default service account.
+	ServiceAccountName *string
+
+	// The Amazon Resource Name (ARN) of the IAM workload identity template of the
+	// Amazon EKS Pod Identity association for the Deployment's service account. Absent
+	// when the service account has no association, the association has no template, or
+	// its workload identity is disabled.
+	WorkloadIdentityTemplateArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *EksDeploymentSourceDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.EksDeploymentSourceDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *EksDeploymentSourceDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ClusterArn != nil {
+		s.WriteString(schemas.EksDeploymentSourceDetails_clusterArn, *v.ClusterArn)
+	}
+	if v.DeploymentName != nil {
+		s.WriteString(schemas.EksDeploymentSourceDetails_deploymentName, *v.DeploymentName)
+	}
+	if v.Namespace != nil {
+		s.WriteString(schemas.EksDeploymentSourceDetails_namespace, *v.Namespace)
+	}
+	if v.ServiceAccountName != nil {
+		s.WriteString(schemas.EksDeploymentSourceDetails_serviceAccountName, *v.ServiceAccountName)
+	}
+	if v.WorkloadIdentityTemplateArn != nil {
+		s.WriteString(schemas.EksDeploymentSourceDetails_workloadIdentityTemplateArn, *v.WorkloadIdentityTemplateArn)
+	}
+	if v.WorkloadType != nil {
+		s.WriteString(schemas.EksDeploymentSourceDetails_workloadType, *v.WorkloadType)
+	}
+}
+func (v *EksDeploymentSourceDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.EksDeploymentSourceDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.EksDeploymentSourceDetails_clusterArn:
+			v.ClusterArn = new(string)
+			return d.ReadString(schemas.EksDeploymentSourceDetails_clusterArn, v.ClusterArn)
+		case schemas.EksDeploymentSourceDetails_deploymentName:
+			v.DeploymentName = new(string)
+			return d.ReadString(schemas.EksDeploymentSourceDetails_deploymentName, v.DeploymentName)
+		case schemas.EksDeploymentSourceDetails_namespace:
+			v.Namespace = new(string)
+			return d.ReadString(schemas.EksDeploymentSourceDetails_namespace, v.Namespace)
+		case schemas.EksDeploymentSourceDetails_serviceAccountName:
+			v.ServiceAccountName = new(string)
+			return d.ReadString(schemas.EksDeploymentSourceDetails_serviceAccountName, v.ServiceAccountName)
+		case schemas.EksDeploymentSourceDetails_workloadIdentityTemplateArn:
+			v.WorkloadIdentityTemplateArn = new(string)
+			return d.ReadString(schemas.EksDeploymentSourceDetails_workloadIdentityTemplateArn, v.WorkloadIdentityTemplateArn)
+		case schemas.EksDeploymentSourceDetails_workloadType:
+			v.WorkloadType = new(string)
+			return d.ReadString(schemas.EksDeploymentSourceDetails_workloadType, v.WorkloadType)
 		}
 		return nil
 	})
@@ -1427,9 +1635,8 @@ func (v *HttpDescriptor) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// The identifier value. Discriminated union — exactly one member is set. GA
-// supports domain only; other identifier types are added as new members
-// (backward-compatible) in a later task.
+// Identifies a publisher by one of the supported identifier types. A domain name
+// is the only supported type.
 //
 // The following types satisfy this interface:
 //
@@ -1438,7 +1645,9 @@ type Identifier interface {
 	isIdentifier()
 }
 
-// FQDN per RFC-1035/1123, case-insensitive, at least two labels.
+// The fully qualified domain name of the publisher, such as example.com . The name
+// must have at least two labels and can be up to 253 characters long. Domain names
+// aren't case sensitive.
 type IdentifierMemberDomain struct {
 	Value string
 
@@ -1751,6 +1960,53 @@ func (v *OAuth2AuthorizationData) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
+// A record visibility configuration change that hasn't taken effect yet.
+type PendingRecordVisibilityConfiguration struct {
+
+	// The type of change.
+	//
+	// This member is required.
+	Change RecordVisibilityConfigurationChange
+
+	// The configuration document to apply, as a stringified JSON object. Present only
+	// for a PUT change.
+	Document *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PendingRecordVisibilityConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PendingRecordVisibilityConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PendingRecordVisibilityConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Change != "" {
+		s.WriteString(schemas.PendingRecordVisibilityConfiguration_change, string(v.Change))
+	}
+	if v.Document != nil {
+		s.WriteString(schemas.PendingRecordVisibilityConfiguration_document, *v.Document)
+	}
+}
+func (v *PendingRecordVisibilityConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PendingRecordVisibilityConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PendingRecordVisibilityConfiguration_change:
+			var ev string
+			if err := d.ReadString(schemas.PendingRecordVisibilityConfiguration_change, &ev); err != nil {
+				return err
+			}
+			v.Change = RecordVisibilityConfigurationChange(ev)
+			return nil
+		case schemas.PendingRecordVisibilityConfiguration_document:
+			v.Document = new(string)
+			return d.ReadString(schemas.PendingRecordVisibilityConfiguration_document, v.Document)
+		}
+		return nil
+	})
+}
+
 // A private network endpoint used to reach a resource over a private path.
 // Exactly one member is set.
 //
@@ -1979,56 +2235,55 @@ func (v *ProvenanceSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// An association between a registry record and a publisher, including the
-// record's public identifier.
+// An association between a registry record and a publisher, including the public
+// identifier assigned to the registry record.
 type PublisherAssociation struct {
 
-	// Server-generated public identifier. This is a URN, NOT an ARN: the public
-	// identifier is a public-facing, provider-neutral name (a Record may be hosted
-	// outside AWS), so it deliberately does not use the arn: scheme.
+	// The public identifier assigned to the registry record. It has the form
+	// urn:air:authority:[category/...]name[:kind] :
 	//
-	// Layout: urn:air:[<subdomain>.]<domain>:<namespace>:<identity>[;<kind>]
+	//   - authority - The publisher's domain, prefixed by the subdomain if you
+	//   specified one, in lowercase.
 	//
-	//   - authority [<subdomain>.]<domain> — the publisher FQDN, with the optional
-	//   subdomain folded in as a leading label (e.g. agents.acme.com ; without a
-	//   subdomain, just acme.com ).
-	//   - <namespace> — the association's category values concatenated with :
-	//   (zero-or-more segments; absent when no categories were supplied).
-	//   - <identity> — the Record name: letters, digits, . , _ , / and - , as Vestry
-	//   allows.
-	//   - <kind> — the artifact kind from the Record's recordType (ai-catalog issue
-	//   59): MCP is mcp , AGENT and CUSTOM are agent , SKILL is skill , WEB_BOT is
-	//   webbot . Absent for GATEWAY and when the association carried no recordType .
-	//   The kind is part of the identifier, so urn:air:acme.com:x;mcp and
-	//   urn:air:acme.com:x are two identifiers. Belfry mints ; ; the pattern also
-	//   admits # , + , $ and @ , so identifiers minted with # before the delimiter
-	//   settled on ; stay valid until they're re-minted. Examples:
-	//   urn:air:acme.com:finance-agent (no subdomain/categories),
-	//   urn:air:agents.acme.com:financial:money:finance-agent ,
-	//   urn:air:acme.com:weather;mcp .
+	//   - category - The categories that you specified, in order, each followed by / .
+	//   Absent if you specified none.
+	//
+	//   - name - The registry record's name.
+	//
+	//   - kind - A suffix derived from the record type: mcp for MCP , agent for AGENT
+	//   and CUSTOM , skill for SKILL , and webbot for WEB_BOT . Gateway records have
+	//   no suffix.
+	//
+	// For example, urn:air:example.com:finance-agent ,
+	// urn:air:agents.example.com:financial/money/finance-agent , and
+	// urn:air:example.com:weather:mcp .
 	//
 	// This member is required.
 	PublicIdentifier *string
 
-	// ARN for an Identifier resource. Global (region-less) resource, so the region
-	// field is empty; the resource segment carries the identifier value, which may
-	// contain dots.
-	//
-	// Named PublisherIdentifierArn (RegionalCP's local name) so RegionalCP consumes
-	// it without a rename — which keeps its c2j/SDK model (generated from the
-	// un-projected source, where the top-level c2j plugin runs to preserve
-	// @idempotencyToken) showing the correct shape name. GlobalCP renames this to
-	// identifierArn in its own coral-export projection.
+	// The Amazon Resource Name (ARN) of the publisher that the registry record is
+	// associated with.
 	//
 	// This member is required.
 	Publisher *string
 
-	// Registry Record Amazon Resource Name
+	// The Amazon Resource Name (ARN) of the associated registry record.
 	//
 	// This member is required.
 	RecordArn *string
 
-	// The Record<->Publisher association's status.
+	// The status of the association is one of the following:
+	//
+	//   - PENDING_APPROVAL - The association is waiting for a curator to approve or
+	//   reject it.
+	//
+	//   - APPROVED - A curator approved the association.
+	//
+	//   - REJECTED - A curator rejected the association.
+	//
+	//   - SUSPENDED - The association was approved but is suspended, for example
+	//   because the publisher's domain could no longer be verified. statusReason ,
+	//   when present, describes why.
 	//
 	// This member is required.
 	Status AssociationStatus
@@ -2090,7 +2345,7 @@ func (v *PublisherAssociation) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// Lightweight projection for list results.
+// Summary information about a publisher.
 type PublisherSummary struct {
 
 	// The date and time that the publisher was created.
@@ -2098,42 +2353,51 @@ type PublisherSummary struct {
 	// This member is required.
 	CreatedAt *time.Time
 
-	// ARN for an Identifier resource. Global (region-less) resource, so the region
-	// field is empty; the resource segment carries the identifier value, which may
-	// contain dots.
-	//
-	// Named PublisherIdentifierArn (RegionalCP's local name) so RegionalCP consumes
-	// it without a rename — which keeps its c2j/SDK model (generated from the
-	// un-projected source, where the top-level c2j plugin runs to preserve
-	// @idempotencyToken) showing the correct shape name. GlobalCP renames this to
-	// identifierArn in its own coral-export projection.
+	// The Amazon Resource Name (ARN) of the publisher.
 	//
 	// This member is required.
 	PublisherArn *string
 
-	// The domain verification status of the publisher: ACTION_REQUIRED , ACTIVE ,
-	// SUSPENDED , FAILED , or DELETING . Only an ACTIVE publisher accepts new
-	// registry record associations.
+	// The domain verification status of the publisher. Only an ACTIVE publisher
+	// accepts new registry record associations. The status is one of the following:
+	//
+	//   - ACTION_REQUIRED - The registry is waiting to find the Domain Name System
+	//   (DNS) TXT record described by the publisher's domainChallenge , which
+	//   GetPublisher returns.
+	//
+	//   - ACTIVE - The domain is verified. You can associate registry records with the
+	//   publisher.
+	//
+	//   - SUSPENDED - The domain was verified, but a later check found the TXT record
+	//   missing or changed. The publisher returns to ACTIVE when the record is found
+	//   again, and becomes FAILED if the record stays missing. If you can't restore
+	//   the record, call ValidatePublisher to restart verification with a new
+	//   challenge.
+	//
+	//   - FAILED - Verification didn't succeed, for example because the TXT record
+	//   wasn't found in time or another account verified the domain first. Call
+	//   ValidatePublisher to try again.
+	//
+	//   - DELETING - A delete is in progress. You can't associate registry records
+	//   with the publisher.
 	//
 	// This member is required.
 	Status VerificationStatus
 
-	// The identifier value. Discriminated union — exactly one member is set. GA
-	// supports domain only; other identifier types are added as new members
-	// (backward-compatible) in a later task.
+	// The domain that the publisher represents.
 	//
 	// This member is required.
 	Value Identifier
 
 	// The number of registry records associated with the publisher, in any
-	// association status. Omitted when the count isn't available.
+	// association status. Absent when the count isn't available.
 	AssociationCount *int32
 
-	// The identifier type. DOMAIN is the only supported value.
+	// The type of the publisher's identifier. DOMAIN is the only supported value.
 	IdentifierType IdentifierType
 
-	// The number of the publisher's associations that are in PENDING_APPROVAL.
-	// Omitted when the count isn't available.
+	// The number of the publisher's associations that are PENDING_APPROVAL . Absent
+	// when the count isn't available.
 	PendingAssociationApprovalCount *int32
 
 	noSmithyDocumentSerde
@@ -2204,6 +2468,49 @@ func (v *PublisherSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The source details for a registry record that was auto-detected from an Amazon
+// Quick agent.
+type QuickAgentSourceDetails struct {
+
+	// The timestamp when you created the agent in Amazon Quick. This differs from the
+	// creation time of the registry record.
+	CreatedAt *time.Time
+
+	// The timestamp when you last updated the agent in Amazon Quick. This differs
+	// from the last update time of the registry record.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *QuickAgentSourceDetails) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.QuickAgentSourceDetails)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *QuickAgentSourceDetails) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.QuickAgentSourceDetails_createdAt, *v.CreatedAt)
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.QuickAgentSourceDetails_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *QuickAgentSourceDetails) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.QuickAgentSourceDetails, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.QuickAgentSourceDetails_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.QuickAgentSourceDetails_createdAt, v.CreatedAt)
+		case schemas.QuickAgentSourceDetails_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.QuickAgentSourceDetails_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
 // The custom metadata fields for one record type, in addition to the common
 // attributes defined in defaultSchema .
 type RecordTypeSchemaOverride struct {
@@ -2251,6 +2558,184 @@ func (v *RecordTypeSchemaOverride) Deserialize(d smithy.ShapeDeserializer) error
 		}
 		return nil
 	})
+}
+
+// Removes a registry's record visibility configuration.
+type RecordVisibilityConfigurationDelete struct {
+
+	// The recordVisibilityConfigurationState.current.revision value from your last
+	// read of the registry. If it doesn't match the configuration in force, the
+	// request fails with a ConflictException . NO_CONFIG on a delete fails with a
+	// ValidationException . Omit the revision to remove the configuration
+	// unconditionally.
+	Revision *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RecordVisibilityConfigurationDelete) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecordVisibilityConfigurationDelete)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecordVisibilityConfigurationDelete) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Revision != nil {
+		s.WriteString(schemas.RecordVisibilityConfigurationDelete_revision, *v.Revision)
+	}
+}
+func (v *RecordVisibilityConfigurationDelete) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecordVisibilityConfigurationDelete, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecordVisibilityConfigurationDelete_revision:
+			v.Revision = new(string)
+			return d.ReadString(schemas.RecordVisibilityConfigurationDelete_revision, v.Revision)
+		}
+		return nil
+	})
+}
+
+// Adds a record visibility configuration or replaces the whole existing
+// configuration.
+type RecordVisibilityConfigurationPut struct {
+
+	// The configuration document, as a stringified JSON object.
+	//
+	// This member is required.
+	Document *string
+
+	// The recordVisibilityConfigurationState.current.revision value from your last
+	// read of the registry, or NO_CONFIG to put the configuration only if the
+	// registry has none. If the precondition isn't met, the request fails with a
+	// ConflictException . Omit the revision to put the configuration unconditionally.
+	Revision *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RecordVisibilityConfigurationPut) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecordVisibilityConfigurationPut)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecordVisibilityConfigurationPut) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Document != nil {
+		s.WriteString(schemas.RecordVisibilityConfigurationPut_document, *v.Document)
+	}
+	if v.Revision != nil {
+		s.WriteString(schemas.RecordVisibilityConfigurationPut_revision, *v.Revision)
+	}
+}
+func (v *RecordVisibilityConfigurationPut) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecordVisibilityConfigurationPut, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecordVisibilityConfigurationPut_document:
+			v.Document = new(string)
+			return d.ReadString(schemas.RecordVisibilityConfigurationPut_document, v.Document)
+		case schemas.RecordVisibilityConfigurationPut_revision:
+			v.Revision = new(string)
+			return d.ReadString(schemas.RecordVisibilityConfigurationPut_revision, v.Revision)
+		}
+		return nil
+	})
+}
+
+// A registry's record visibility configuration: the configuration in force and
+// any change that hasn't taken effect yet.
+type RecordVisibilityConfigurationState struct {
+
+	// The configuration in force. Absent when the registry has no configuration.
+	Current *CurrentRecordVisibilityConfiguration
+
+	// The change that hasn't taken effect yet. While the registry is UPDATE_FAILED
+	// with this change pending, an UpdateRegistry request without
+	// recordVisibilityConfiguration fails with a ConflictException .
+	Pending *PendingRecordVisibilityConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *RecordVisibilityConfigurationState) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecordVisibilityConfigurationState)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RecordVisibilityConfigurationState) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Current != nil {
+		s.WriteStruct(schemas.RecordVisibilityConfigurationState_current)
+		v.Current.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.Pending != nil {
+		s.WriteStruct(schemas.RecordVisibilityConfigurationState_pending)
+		v.Pending.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *RecordVisibilityConfigurationState) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RecordVisibilityConfigurationState, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RecordVisibilityConfigurationState_current:
+			v.Current = &CurrentRecordVisibilityConfiguration{}
+			return v.Current.Deserialize(d)
+		case schemas.RecordVisibilityConfigurationState_pending:
+			v.Pending = &PendingRecordVisibilityConfiguration{}
+			return v.Pending.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A change to a registry's record visibility configuration. Specify exactly one
+// of the following members:
+//
+//   - put – Adds a configuration or replaces the whole existing configuration.
+//
+//   - delete – Removes the configuration.
+//
+// The following types satisfy this interface:
+//
+//	RecordVisibilityConfigurationUpdateMemberDelete
+//	RecordVisibilityConfigurationUpdateMemberPut
+type RecordVisibilityConfigurationUpdate interface {
+	isRecordVisibilityConfigurationUpdate()
+}
+
+// Removes the record visibility configuration.
+type RecordVisibilityConfigurationUpdateMemberDelete struct {
+	Value RecordVisibilityConfigurationDelete
+
+	noSmithyDocumentSerde
+}
+
+func (*RecordVisibilityConfigurationUpdateMemberDelete) isRecordVisibilityConfigurationUpdate() {}
+func (v *RecordVisibilityConfigurationUpdateMemberDelete) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecordVisibilityConfigurationUpdate_delete)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RecordVisibilityConfigurationUpdateMemberDelete) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Adds a record visibility configuration or replaces the whole existing
+// configuration.
+type RecordVisibilityConfigurationUpdateMemberPut struct {
+	Value RecordVisibilityConfigurationPut
+
+	noSmithyDocumentSerde
+}
+
+func (*RecordVisibilityConfigurationUpdateMemberPut) isRecordVisibilityConfigurationUpdate() {}
+func (v *RecordVisibilityConfigurationUpdateMemberPut) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RecordVisibilityConfigurationUpdate_put)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *RecordVisibilityConfigurationUpdateMemberPut) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
 }
 
 // A single filter applied to a ListRegistries request.
@@ -2682,6 +3167,93 @@ func (v *RegistryRecordOAuthCredentialProvider) Deserialize(d smithy.ShapeDeseri
 	})
 }
 
+// The association between a registry record and a publisher.
+type RegistryRecordPublisherAssociation struct {
+
+	// The public identifier assigned to the registry record. It has the form
+	// urn:air:authority:[category/...]name[:kind] :
+	//
+	//   - authority - The publisher's domain, prefixed by the subdomain if you
+	//   specified one, in lowercase.
+	//
+	//   - category - The categories that you specified, in order, each followed by / .
+	//   Absent if you specified none.
+	//
+	//   - name - The registry record's name.
+	//
+	//   - kind - A suffix derived from the record type: mcp for MCP , agent for AGENT
+	//   and CUSTOM , skill for SKILL , and webbot for WEB_BOT . Gateway records have
+	//   no suffix.
+	//
+	// For example, urn:air:example.com:finance-agent ,
+	// urn:air:agents.example.com:financial/money/finance-agent , and
+	// urn:air:example.com:weather:mcp .
+	//
+	// This member is required.
+	PublicIdentifier *string
+
+	// The Amazon Resource Name (ARN) of the publisher that the registry record is
+	// associated with.
+	//
+	// This member is required.
+	PublisherArn *string
+
+	// The status of the association.
+	//
+	// This member is required.
+	Status AssociationStatus
+
+	// The reason for the association's current status, such as why it is suspended.
+	// Present only when a reason is available.
+	StatusReason *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *RegistryRecordPublisherAssociation) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RegistryRecordPublisherAssociation)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RegistryRecordPublisherAssociation) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.PublicIdentifier != nil {
+		s.WriteString(schemas.RegistryRecordPublisherAssociation_publicIdentifier, *v.PublicIdentifier)
+	}
+	if v.PublisherArn != nil {
+		s.WriteString(schemas.RegistryRecordPublisherAssociation_publisherArn, *v.PublisherArn)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.RegistryRecordPublisherAssociation_status, string(v.Status))
+	}
+	if v.StatusReason != nil {
+		s.WriteString(schemas.RegistryRecordPublisherAssociation_statusReason, *v.StatusReason)
+	}
+}
+func (v *RegistryRecordPublisherAssociation) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RegistryRecordPublisherAssociation, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RegistryRecordPublisherAssociation_publicIdentifier:
+			v.PublicIdentifier = new(string)
+			return d.ReadString(schemas.RegistryRecordPublisherAssociation_publicIdentifier, v.PublicIdentifier)
+		case schemas.RegistryRecordPublisherAssociation_publisherArn:
+			v.PublisherArn = new(string)
+			return d.ReadString(schemas.RegistryRecordPublisherAssociation_publisherArn, v.PublisherArn)
+		case schemas.RegistryRecordPublisherAssociation_status:
+			var ev string
+			if err := d.ReadString(schemas.RegistryRecordPublisherAssociation_status, &ev); err != nil {
+				return err
+			}
+			v.Status = AssociationStatus(ev)
+			return nil
+		case schemas.RegistryRecordPublisherAssociation_statusReason:
+			v.StatusReason = new(string)
+			return d.ReadString(schemas.RegistryRecordPublisherAssociation_statusReason, v.StatusReason)
+		}
+		return nil
+	})
+}
+
 // A summary of a registry record returned by list operations. Contains
 // identifying and lifecycle fields but omits descriptor content.
 type RegistryRecordSummary struct {
@@ -2755,6 +3327,14 @@ type RegistryRecordSummary struct {
 	// lineage entry. Populated for records created by auto-detection.
 	ProvenanceSummaryList []ProvenanceSummary
 
+	// The association between the registry record and a publisher. Present only when
+	// the registry record is associated with a publisher.
+	PublisherAssociation *RegistryRecordPublisherAssociation
+
+	// The quarantine status of the workload that the record describes. Absent when
+	// the workload is not quarantined.
+	QuarantineStatus QuarantineStatus
+
 	noSmithyDocumentSerde
 }
 
@@ -2788,6 +3368,14 @@ func (v *RegistryRecordSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.ProvenanceSummaryList != nil {
 		serializeProvenanceSummaryList(s, schemas.RegistryRecordSummary_provenanceSummaryList, v.ProvenanceSummaryList)
+	}
+	if v.PublisherAssociation != nil {
+		s.WriteStruct(schemas.RegistryRecordSummary_publisherAssociation)
+		v.PublisherAssociation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.QuarantineStatus != "" {
+		s.WriteString(schemas.RegistryRecordSummary_quarantineStatus, string(v.QuarantineStatus))
 	}
 	if v.RecordArn != nil {
 		s.WriteString(schemas.RegistryRecordSummary_recordArn, *v.RecordArn)
@@ -2841,6 +3429,16 @@ func (v *RegistryRecordSummary) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadString(schemas.RegistryRecordSummary_name, v.Name)
 		case schemas.RegistryRecordSummary_provenanceSummaryList:
 			return deserializeProvenanceSummaryList(d, schemas.RegistryRecordSummary_provenanceSummaryList, &v.ProvenanceSummaryList)
+		case schemas.RegistryRecordSummary_publisherAssociation:
+			v.PublisherAssociation = &RegistryRecordPublisherAssociation{}
+			return v.PublisherAssociation.Deserialize(d)
+		case schemas.RegistryRecordSummary_quarantineStatus:
+			var ev string
+			if err := d.ReadString(schemas.RegistryRecordSummary_quarantineStatus, &ev); err != nil {
+				return err
+			}
+			v.QuarantineStatus = QuarantineStatus(ev)
+			return nil
 		case schemas.RegistryRecordSummary_recordArn:
 			v.RecordArn = new(string)
 			return d.ReadString(schemas.RegistryRecordSummary_recordArn, v.RecordArn)
@@ -3295,6 +3893,9 @@ func (v *SignatureAgentCardDescriptor) Deserialize(d smithy.ShapeDeserializer) e
 //
 //	SourceDetailsMemberAgentcoreGateway
 //	SourceDetailsMemberAgentcoreRuntime
+//	SourceDetailsMemberDevopsAgentAgentSpace
+//	SourceDetailsMemberEksDeployment
+//	SourceDetailsMemberQuickAgent
 type SourceDetails interface {
 	isSourceDetails()
 }
@@ -3334,6 +3935,62 @@ func (v *SourceDetailsMemberAgentcoreRuntime) Serialize(s smithy.ShapeSerializer
 	s.CloseStruct()
 }
 func (v *SourceDetailsMemberAgentcoreRuntime) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The source details for a registry record that was auto-detected from an Amazon
+// Web Services DevOps Agent agent space. Populated when the source type is
+// AWS::DevOpsAgent::AgentSpace .
+type SourceDetailsMemberDevopsAgentAgentSpace struct {
+	Value DevOpsAgentAgentSpaceSourceDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*SourceDetailsMemberDevopsAgentAgentSpace) isSourceDetails() {}
+func (v *SourceDetailsMemberDevopsAgentAgentSpace) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceDetails_devopsAgentAgentSpace)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SourceDetailsMemberDevopsAgentAgentSpace) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The source details for a registry record that was auto-detected from an Amazon
+// Elastic Kubernetes Service (Amazon EKS) Deployment. Populated when the source
+// type is AWS::EKS::Deployment .
+type SourceDetailsMemberEksDeployment struct {
+	Value EksDeploymentSourceDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*SourceDetailsMemberEksDeployment) isSourceDetails() {}
+func (v *SourceDetailsMemberEksDeployment) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceDetails_eksDeployment)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SourceDetailsMemberEksDeployment) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The source details for a registry record that was auto-detected from an Amazon
+// Quick agent. Populated when the source type is AWS::QuickSight::Agent .
+type SourceDetailsMemberQuickAgent struct {
+	Value QuickAgentSourceDetails
+
+	noSmithyDocumentSerde
+}
+
+func (*SourceDetailsMemberQuickAgent) isSourceDetails() {}
+func (v *SourceDetailsMemberQuickAgent) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SourceDetails_quickAgent)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *SourceDetailsMemberQuickAgent) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -5112,6 +5769,7 @@ func (*UnknownUnionMember) isAuthorizerConfiguration()               {}
 func (*UnknownUnionMember) isClaimMatchValueType()                   {}
 func (*UnknownUnionMember) isIdentifier()                            {}
 func (*UnknownUnionMember) isPrivateEndpoint()                       {}
+func (*UnknownUnionMember) isRecordVisibilityConfigurationUpdate()   {}
 func (*UnknownUnionMember) isRegistryRecordCredentialProviderUnion() {}
 func (*UnknownUnionMember) isRegistryRecordSynchronizedSource()      {}
 func (*UnknownUnionMember) isSelfManagedLatticeResource()            {}

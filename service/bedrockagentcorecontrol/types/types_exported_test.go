@@ -344,6 +344,9 @@ func ExampleCredentialProvider_outputUsage() {
 	case *types.CredentialProviderMemberOauthCredentialProvider:
 		_ = v.Value // Value is types.OAuthCredentialProvider
 
+	case *types.CredentialProviderMemberSvidCredentialProvider:
+		_ = v.Value // Value is types.SvidCredentialProvider
+
 	case *types.UnknownUnionMember:
 		fmt.Println("unknown tag:", v.Tag)
 
@@ -354,6 +357,7 @@ func ExampleCredentialProvider_outputUsage() {
 }
 
 var _ *types.IamCredentialProvider
+var _ *types.SvidCredentialProvider
 var _ *types.GatewayApiKeyCredentialProvider
 var _ *types.OAuthCredentialProvider
 
@@ -1672,6 +1676,28 @@ func ExamplePolicyDefinition_outputUsage() {
 var _ *types.PolicyStatement
 var _ *types.PolicyGenerationDetails
 var _ *types.CedarPolicy
+
+func ExamplePolicyInformationProviderCredentialProvider_outputUsage() {
+	var union types.PolicyInformationProviderCredentialProvider
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.PolicyInformationProviderCredentialProviderMemberApiKey:
+		_ = v.Value // Value is types.PolicyInformationProviderApiKeyCredentialProvider
+
+	case *types.PolicyInformationProviderCredentialProviderMemberIam:
+		_ = v.Value // Value is types.PolicyInformationProviderIamCredentials
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.PolicyInformationProviderApiKeyCredentialProvider
+var _ *types.PolicyInformationProviderIamCredentials
 
 func ExamplePrivateEndpoint_outputUsage() {
 	var union types.PrivateEndpoint

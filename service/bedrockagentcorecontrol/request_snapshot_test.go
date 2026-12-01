@@ -628,6 +628,7 @@ func TestCheckRequestSnapshot_CreateAgentRuntime(t *testing.T) {
 				MinimumMemoryInMiB: ptr.Int32(1),
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1523,6 +1524,7 @@ func TestCheckRequestSnapshot_CreateGateway(t *testing.T) {
 				"__Member__",
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2867,6 +2869,16 @@ func TestCheckRequestSnapshot_CreatePolicyEngine(t *testing.T) {
 		EncryptionKeyArn: ptr.String("__EncryptionKeyArn__"),
 		Tags: map[string]string{
 			"key0": "__Value__",
+		},
+		PolicyInformationProviderConfiguration: map[string]types.CreatePolicyInformationProviderConfiguration{
+			"key0": {
+				CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+					Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+						Arn: ptr.String("__Arn__"),
+					},
+				},
+				Url: ptr.String("__Url__"),
+			},
 		},
 	}
 	body := &bytes.Buffer{}
@@ -6730,6 +6742,7 @@ func TestCheckRequestSnapshot_UpdateAgentRuntime(t *testing.T) {
 				Architecture: types.AgentRuntimeArchitecture("ARM64"),
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -7255,6 +7268,7 @@ func TestCheckRequestSnapshot_UpdateGateway(t *testing.T) {
 				"__Member__",
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -8802,6 +8816,20 @@ func TestCheckRequestSnapshot_UpdatePolicyEngine(t *testing.T) {
 		Description: &types.UpdatedDescription{
 			OptionalValue: ptr.String("__OptionalValue__"),
 		},
+		PolicyInformationProviderConfiguration: map[string]types.UpdatedPolicyInformationProviderConfiguration{
+			"key0": {
+				ProviderConfiguration: &types.UpdatePolicyInformationProviderConfiguration{
+					CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+						Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+							Arn: ptr.String("__Arn__"),
+						},
+					},
+					Url: &types.UpdatedPolicyInformationProviderUrl{
+						OptionalValue: ptr.String("__OptionalValue__"),
+					},
+				},
+			},
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -9566,6 +9594,7 @@ func TestUpdateRequestSnapshot_CreateAgentRuntime(t *testing.T) {
 				MinimumMemoryInMiB: ptr.Int32(1),
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -10461,6 +10490,7 @@ func TestUpdateRequestSnapshot_CreateGateway(t *testing.T) {
 				"__Member__",
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -11805,6 +11835,16 @@ func TestUpdateRequestSnapshot_CreatePolicyEngine(t *testing.T) {
 		EncryptionKeyArn: ptr.String("__EncryptionKeyArn__"),
 		Tags: map[string]string{
 			"key0": "__Value__",
+		},
+		PolicyInformationProviderConfiguration: map[string]types.CreatePolicyInformationProviderConfiguration{
+			"key0": {
+				CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+					Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+						Arn: ptr.String("__Arn__"),
+					},
+				},
+				Url: ptr.String("__Url__"),
+			},
 		},
 	}
 	body := &bytes.Buffer{}
@@ -15668,6 +15708,7 @@ func TestUpdateRequestSnapshot_UpdateAgentRuntime(t *testing.T) {
 				Architecture: types.AgentRuntimeArchitecture("ARM64"),
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -16193,6 +16234,7 @@ func TestUpdateRequestSnapshot_UpdateGateway(t *testing.T) {
 				"__Member__",
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -17739,6 +17781,20 @@ func TestUpdateRequestSnapshot_UpdatePolicyEngine(t *testing.T) {
 		PolicyEngineId: ptr.String("__PolicyEngineId__"),
 		Description: &types.UpdatedDescription{
 			OptionalValue: ptr.String("__OptionalValue__"),
+		},
+		PolicyInformationProviderConfiguration: map[string]types.UpdatedPolicyInformationProviderConfiguration{
+			"key0": {
+				ProviderConfiguration: &types.UpdatePolicyInformationProviderConfiguration{
+					CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+						Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+							Arn: ptr.String("__Arn__"),
+						},
+					},
+					Url: &types.UpdatedPolicyInformationProviderUrl{
+						OptionalValue: ptr.String("__OptionalValue__"),
+					},
+				},
+			},
 		},
 	}
 	body := &bytes.Buffer{}

@@ -24,6 +24,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"time"
 )
 
 const serdeSSPrefix = "request_snapshot"
@@ -365,6 +366,10 @@ func TestCheckRequestSnapshot_CreateEnvironment(t *testing.T) {
 					},
 					ScanFrequency:       ptr.String("__ScanFrequency__"),
 					PatchCreationPolicy: types.PatchCreationPolicy("ENABLED"),
+					FocusMode:           types.FocusMode("COMPREHENSIVE"),
+					IssueBudget: &types.IssueBudget{
+						MaxIssuesPerScan: ptr.Int32(1),
+					},
 				},
 			},
 		},
@@ -406,6 +411,10 @@ func TestCheckRequestSnapshot_CreateIntegration(t *testing.T) {
 				OrganizationName: ptr.String("__OrganizationName__"),
 			},
 		},
+		KmsKeyId: ptr.String("__KmsKeyId__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -426,6 +435,180 @@ func TestCheckRequestSnapshot_CreateIntegration(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateIntegration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreatePackageDecision(t *testing.T) {
+	input := &CreatePackageDecisionInput{
+		Purl:        ptr.String("__Purl__"),
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreatePackageDecision(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreatePackageDecision"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateSupplyChainPolicy(t *testing.T) {
+	input := &CreateSupplyChainPolicyInput{
+		Policy: &types.SupplyChainPolicy{
+			Name:        ptr.String("__Name__"),
+			Description: ptr.String("__Description__"),
+			Rules: []types.Rule{
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateSupplyChainPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSupplyChainPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateSupplyChainPolicyException(t *testing.T) {
+	input := &CreateSupplyChainPolicyExceptionInput{
+		Exception: &types.SupplyChainPolicyException{
+			Name:      ptr.String("__Name__"),
+			PolicyArn: ptr.String("__PolicyArn__"),
+			RuleIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Package: &types.PackageIdentity{
+				Ecosystem:    ptr.String("__Ecosystem__"),
+				Name:         ptr.String("__Name__"),
+				Version:      ptr.String("__Version__"),
+				VersionRange: ptr.String("__VersionRange__"),
+			},
+			Justification: ptr.String("__Justification__"),
+			ExpiresAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateSupplyChainPolicyException(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSupplyChainPolicyException"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -507,6 +690,60 @@ func TestCheckRequestSnapshot_DeleteIntegration(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteIntegration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteSupplyChainPolicy(t *testing.T) {
+	input := &DeleteSupplyChainPolicyInput{
+		Id: ptr.String("__Id__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteSupplyChainPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSupplyChainPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteSupplyChainPolicyException(t *testing.T) {
+	input := &DeleteSupplyChainPolicyExceptionInput{
+		Id: ptr.String("__Id__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteSupplyChainPolicyException(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSupplyChainPolicyException"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -762,6 +999,33 @@ func TestCheckRequestSnapshot_GetIntegration(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetPackageDecision(t *testing.T) {
+	input := &GetPackageDecisionInput{
+		DecisionId: ptr.String("__DecisionId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPackageDecision(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPackageDecision"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetResourcePolicy(t *testing.T) {
 	input := &GetResourcePolicyInput{
 		Arn: ptr.String("__Arn__"),
@@ -785,6 +1049,114 @@ func TestCheckRequestSnapshot_GetResourcePolicy(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetResourcePolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetSupplyChainManagedPolicy(t *testing.T) {
+	input := &GetSupplyChainManagedPolicyInput{
+		Id: ptr.String("__Id__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetSupplyChainManagedPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSupplyChainManagedPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetSupplyChainPolicy(t *testing.T) {
+	input := &GetSupplyChainPolicyInput{
+		Id: ptr.String("__Id__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetSupplyChainPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSupplyChainPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetSupplyChainPolicyException(t *testing.T) {
+	input := &GetSupplyChainPolicyExceptionInput{
+		Id: ptr.String("__Id__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetSupplyChainPolicyException(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSupplyChainPolicyException"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetVulnerability(t *testing.T) {
+	input := &GetVulnerabilityInput{
+		VulnerabilityId: ptr.String("__VulnerabilityId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetVulnerability(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetVulnerability"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -990,6 +1362,35 @@ func TestCheckRequestSnapshot_ListCollectors(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListDecisionEvidence(t *testing.T) {
+	input := &ListDecisionEvidenceInput{
+		DecisionId: ptr.String("__DecisionId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListDecisionEvidence(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListDecisionEvidence"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListEnvironments(t *testing.T) {
 	input := &ListEnvironmentsInput{
 		MaxResults: ptr.Int32(1),
@@ -1042,6 +1443,120 @@ func TestCheckRequestSnapshot_ListIntegrations(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListIntegrations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListPackageDecisions(t *testing.T) {
+	input := &ListPackageDecisionsInput{
+		CompletedAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CompletedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		MaxResults:      ptr.Int32(1),
+		NextToken:       ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPackageDecisions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPackageDecisions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListSupplyChainPolicies(t *testing.T) {
+	input := &ListSupplyChainPoliciesInput{
+		PolicyType: types.SupplyChainPolicyType("CUSTOMER_MANAGED"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListSupplyChainPolicies(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListSupplyChainPolicies"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListSupplyChainPolicyExceptions(t *testing.T) {
+	input := &ListSupplyChainPolicyExceptionsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListSupplyChainPolicyExceptions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListSupplyChainPolicyExceptions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListTagsForResource(t *testing.T) {
+	input := &ListTagsForResourceInput{
+		ResourceArn: ptr.String("__ResourceArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListTagsForResource(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTagsForResource"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1099,6 +1614,67 @@ func TestCheckRequestSnapshot_StartIntegrationAuthorization(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartIntegrationAuthorization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_TagResource(t *testing.T) {
+	input := &TagResourceInput{
+		ResourceArn: ptr.String("__ResourceArn__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.TagResource(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "TagResource"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UntagResource(t *testing.T) {
+	input := &UntagResourceInput{
+		ResourceArn: ptr.String("__ResourceArn__"),
+		TagKeys: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UntagResource(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UntagResource"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1178,6 +1754,10 @@ func TestCheckRequestSnapshot_UpdateEnvironment(t *testing.T) {
 					},
 					ScanFrequency:       ptr.String("__ScanFrequency__"),
 					PatchCreationPolicy: types.PatchCreationPolicy("ENABLED"),
+					FocusMode:           types.FocusMode("COMPREHENSIVE"),
+					IssueBudget: &types.IssueBudget{
+						MaxIssuesPerScan: ptr.Int32(1),
+					},
 				},
 			},
 		},
@@ -1234,6 +1814,146 @@ func TestCheckRequestSnapshot_UpdateIntegration(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateIntegration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateSupplyChainPolicy(t *testing.T) {
+	input := &UpdateSupplyChainPolicyInput{
+		Id: ptr.String("__Id__"),
+		Policy: &types.SupplyChainPolicy{
+			Name:        ptr.String("__Name__"),
+			Description: ptr.String("__Description__"),
+			Rules: []types.Rule{
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateSupplyChainPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSupplyChainPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UpdateSupplyChainPolicyException(t *testing.T) {
+	input := &UpdateSupplyChainPolicyExceptionInput{
+		Id: ptr.String("__Id__"),
+		Exception: &types.SupplyChainPolicyException{
+			Name:      ptr.String("__Name__"),
+			PolicyArn: ptr.String("__PolicyArn__"),
+			RuleIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Package: &types.PackageIdentity{
+				Ecosystem:    ptr.String("__Ecosystem__"),
+				Name:         ptr.String("__Name__"),
+				Version:      ptr.String("__Version__"),
+				VersionRange: ptr.String("__VersionRange__"),
+			},
+			Justification: ptr.String("__Justification__"),
+			ExpiresAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateSupplyChainPolicyException(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSupplyChainPolicyException"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1396,6 +2116,10 @@ func TestUpdateRequestSnapshot_CreateEnvironment(t *testing.T) {
 					},
 					ScanFrequency:       ptr.String("__ScanFrequency__"),
 					PatchCreationPolicy: types.PatchCreationPolicy("ENABLED"),
+					FocusMode:           types.FocusMode("COMPREHENSIVE"),
+					IssueBudget: &types.IssueBudget{
+						MaxIssuesPerScan: ptr.Int32(1),
+					},
 				},
 			},
 		},
@@ -1437,6 +2161,10 @@ func TestUpdateRequestSnapshot_CreateIntegration(t *testing.T) {
 				OrganizationName: ptr.String("__OrganizationName__"),
 			},
 		},
+		KmsKeyId: ptr.String("__KmsKeyId__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1457,6 +2185,180 @@ func TestUpdateRequestSnapshot_CreateIntegration(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateIntegration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreatePackageDecision(t *testing.T) {
+	input := &CreatePackageDecisionInput{
+		Purl:        ptr.String("__Purl__"),
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreatePackageDecision(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreatePackageDecision"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateSupplyChainPolicy(t *testing.T) {
+	input := &CreateSupplyChainPolicyInput{
+		Policy: &types.SupplyChainPolicy{
+			Name:        ptr.String("__Name__"),
+			Description: ptr.String("__Description__"),
+			Rules: []types.Rule{
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateSupplyChainPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSupplyChainPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateSupplyChainPolicyException(t *testing.T) {
+	input := &CreateSupplyChainPolicyExceptionInput{
+		Exception: &types.SupplyChainPolicyException{
+			Name:      ptr.String("__Name__"),
+			PolicyArn: ptr.String("__PolicyArn__"),
+			RuleIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Package: &types.PackageIdentity{
+				Ecosystem:    ptr.String("__Ecosystem__"),
+				Name:         ptr.String("__Name__"),
+				Version:      ptr.String("__Version__"),
+				VersionRange: ptr.String("__VersionRange__"),
+			},
+			Justification: ptr.String("__Justification__"),
+			ExpiresAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateSupplyChainPolicyException(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateSupplyChainPolicyException"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1538,6 +2440,60 @@ func TestUpdateRequestSnapshot_DeleteIntegration(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteIntegration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteSupplyChainPolicy(t *testing.T) {
+	input := &DeleteSupplyChainPolicyInput{
+		Id: ptr.String("__Id__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteSupplyChainPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSupplyChainPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteSupplyChainPolicyException(t *testing.T) {
+	input := &DeleteSupplyChainPolicyExceptionInput{
+		Id: ptr.String("__Id__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteSupplyChainPolicyException(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteSupplyChainPolicyException"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1793,6 +2749,33 @@ func TestUpdateRequestSnapshot_GetIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetPackageDecision(t *testing.T) {
+	input := &GetPackageDecisionInput{
+		DecisionId: ptr.String("__DecisionId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetPackageDecision(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetPackageDecision"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetResourcePolicy(t *testing.T) {
 	input := &GetResourcePolicyInput{
 		Arn: ptr.String("__Arn__"),
@@ -1816,6 +2799,114 @@ func TestUpdateRequestSnapshot_GetResourcePolicy(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetResourcePolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetSupplyChainManagedPolicy(t *testing.T) {
+	input := &GetSupplyChainManagedPolicyInput{
+		Id: ptr.String("__Id__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetSupplyChainManagedPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSupplyChainManagedPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetSupplyChainPolicy(t *testing.T) {
+	input := &GetSupplyChainPolicyInput{
+		Id: ptr.String("__Id__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetSupplyChainPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSupplyChainPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetSupplyChainPolicyException(t *testing.T) {
+	input := &GetSupplyChainPolicyExceptionInput{
+		Id: ptr.String("__Id__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetSupplyChainPolicyException(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetSupplyChainPolicyException"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetVulnerability(t *testing.T) {
+	input := &GetVulnerabilityInput{
+		VulnerabilityId: ptr.String("__VulnerabilityId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetVulnerability(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetVulnerability"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2021,6 +3112,35 @@ func TestUpdateRequestSnapshot_ListCollectors(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListDecisionEvidence(t *testing.T) {
+	input := &ListDecisionEvidenceInput{
+		DecisionId: ptr.String("__DecisionId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListDecisionEvidence(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListDecisionEvidence"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListEnvironments(t *testing.T) {
 	input := &ListEnvironmentsInput{
 		MaxResults: ptr.Int32(1),
@@ -2073,6 +3193,120 @@ func TestUpdateRequestSnapshot_ListIntegrations(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListIntegrations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListPackageDecisions(t *testing.T) {
+	input := &ListPackageDecisionsInput{
+		CompletedAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CompletedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		MaxResults:      ptr.Int32(1),
+		NextToken:       ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListPackageDecisions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListPackageDecisions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListSupplyChainPolicies(t *testing.T) {
+	input := &ListSupplyChainPoliciesInput{
+		PolicyType: types.SupplyChainPolicyType("CUSTOMER_MANAGED"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListSupplyChainPolicies(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListSupplyChainPolicies"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListSupplyChainPolicyExceptions(t *testing.T) {
+	input := &ListSupplyChainPolicyExceptionsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListSupplyChainPolicyExceptions(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListSupplyChainPolicyExceptions"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListTagsForResource(t *testing.T) {
+	input := &ListTagsForResourceInput{
+		ResourceArn: ptr.String("__ResourceArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListTagsForResource(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListTagsForResource"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2130,6 +3364,67 @@ func TestUpdateRequestSnapshot_StartIntegrationAuthorization(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "StartIntegrationAuthorization"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_TagResource(t *testing.T) {
+	input := &TagResourceInput{
+		ResourceArn: ptr.String("__ResourceArn__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.TagResource(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "TagResource"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UntagResource(t *testing.T) {
+	input := &UntagResourceInput{
+		ResourceArn: ptr.String("__ResourceArn__"),
+		TagKeys: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UntagResource(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UntagResource"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2209,6 +3504,10 @@ func TestUpdateRequestSnapshot_UpdateEnvironment(t *testing.T) {
 					},
 					ScanFrequency:       ptr.String("__ScanFrequency__"),
 					PatchCreationPolicy: types.PatchCreationPolicy("ENABLED"),
+					FocusMode:           types.FocusMode("COMPREHENSIVE"),
+					IssueBudget: &types.IssueBudget{
+						MaxIssuesPerScan: ptr.Int32(1),
+					},
 				},
 			},
 		},
@@ -2265,6 +3564,146 @@ func TestUpdateRequestSnapshot_UpdateIntegration(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateIntegration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateSupplyChainPolicy(t *testing.T) {
+	input := &UpdateSupplyChainPolicyInput{
+		Id: ptr.String("__Id__"),
+		Policy: &types.SupplyChainPolicy{
+			Name:        ptr.String("__Name__"),
+			Description: ptr.String("__Description__"),
+			Rules: []types.Rule{
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateSupplyChainPolicy(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSupplyChainPolicy"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateSupplyChainPolicyException(t *testing.T) {
+	input := &UpdateSupplyChainPolicyExceptionInput{
+		Id: ptr.String("__Id__"),
+		Exception: &types.SupplyChainPolicyException{
+			Name:      ptr.String("__Name__"),
+			PolicyArn: ptr.String("__PolicyArn__"),
+			RuleIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Package: &types.PackageIdentity{
+				Ecosystem:    ptr.String("__Ecosystem__"),
+				Name:         ptr.String("__Name__"),
+				Version:      ptr.String("__Version__"),
+				VersionRange: ptr.String("__VersionRange__"),
+			},
+			Justification: ptr.String("__Justification__"),
+			ExpiresAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateSupplyChainPolicyException(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateSupplyChainPolicyException"); err != nil {
 		t.Fatal(err)
 	}
 }

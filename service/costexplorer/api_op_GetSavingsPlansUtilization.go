@@ -55,17 +55,39 @@ type GetSavingsPlansUtilizationInput struct {
 	//
 	//   - INSTANCE_TYPE_FAMILY
 	//
-	// GetSavingsPlansUtilization uses the same [Expression] object as the other operations, but
-	// only AND is supported among each dimension.
+	// GetSavingsPlansUtilization uses the same [Expression] object as the other operations. The
+	// filter must have one of the following shapes:
+	//
+	//   - A Dimensions expression.
+	//
+	//   - A Not expression that contains one Dimensions expression.
+	//
+	//   - An And expression with two or more operands, where each operand has one of
+	//   the two shapes above.
+	//
+	// Or , Tags , and CostCategories expressions aren't supported. An And expression
+	// can't contain another And , and a Not expression can't contain an And or
+	// another Not .
+	//
+	// Each dimension can appear only once in the filter, including inside Not . To
+	// filter on several values of a dimension, put all of the values in one
+	// expression. Cost Explorer combines the values in one expression with OR.
 	//
 	// [Expression]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html
 	Filter *types.Expression
 
-	// The granularity of the Amazon Web Services utillization data for your Savings
+	// The granularity of the Amazon Web Services utilization data for your Savings
 	// Plans.
 	//
 	// The GetSavingsPlansUtilization operation supports only DAILY and MONTHLY
 	// granularities.
+	//
+	// With MONTHLY , each result's TimePeriod shows a full calendar month, but its
+	// amounts include only the days inside the requested TimePeriod . If TimePeriod
+	// doesn't start on the first day of a month, the first result covers only part of
+	// that month. The same applies to the last result if TimePeriod doesn't end on
+	// the first day of a month. For the current month, the result's End is the first
+	// day without complete data.
 	Granularity types.Granularity
 
 	// The value that you want to sort the data by.

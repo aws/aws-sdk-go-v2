@@ -31,6 +31,7 @@ func (c *Client) CreateEnvironment(ctx context.Context, params *CreateEnvironmen
 
 // Specifies the name and type-specific configuration of the new environment.
 // Source and operating-policy settings belong to configuration.codeConfiguration.
+// Pentest settings belong to configuration.pentestConfiguration.
 type CreateEnvironmentInput struct {
 
 	// The customer-visible name of the environment.

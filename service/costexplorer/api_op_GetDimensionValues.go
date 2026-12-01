@@ -38,6 +38,9 @@ type GetDimensionValuesInput struct {
 	// DimensionKey . PRODUCT_ATTRIBUTE is supported only in the COST_AND_USAGE
 	// context.
 	//
+	// IAM_PRINCIPAL , IDENTITY_CENTER_GROUP , and IDENTITY_CENTER_USER return values
+	// from your artificial intelligence (AI) usage only.
+	//
 	// [CostCategoryRule]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/AAPI_CostCategoryRule.html
 	//
 	// This member is required.
@@ -58,11 +61,15 @@ type GetDimensionValuesInput struct {
 	// be retrieved by calling the ListBillingViews API.
 	BillingViewArn *string
 
-	// The context for the call to GetDimensionValues . This can be RESERVATIONS or
-	// COST_AND_USAGE . The default value is COST_AND_USAGE . If the context is set to
-	// RESERVATIONS , the resulting dimension values can be used in the
-	// GetReservationUtilization operation. If the context is set to COST_AND_USAGE ,
-	// the resulting dimension values can be used in the GetCostAndUsage operation.
+	// The context for the call to GetDimensionValues . This can be COST_AND_USAGE ,
+	// RESERVATIONS , or SAVINGS_PLANS . The default value is COST_AND_USAGE . If the
+	// context is set to RESERVATIONS , the resulting dimension values can be used in
+	// the GetReservationUtilization operation. GetReservationCoverage filters match
+	// cost and usage data, so use COST_AND_USAGE values for them. If the context is
+	// set to SAVINGS_PLANS , the resulting dimension values can be used in the
+	// GetSavingsPlansUtilization and GetSavingsPlansUtilizationDetails operations. If
+	// the context is set to COST_AND_USAGE , the resulting dimension values can be
+	// used in the GetCostAndUsage operation.
 	//
 	// If you set the context to COST_AND_USAGE , you can use the following dimensions
 	// for searching:
@@ -82,20 +89,21 @@ type GetDimensionValuesInput struct {
 	//   solutions that are built on Amazon Web Services by third-party software
 	//   providers.
 	//
-	//   - CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are
-	//   Windows or Linux.
+	//   - CACHE_ENGINE - The Amazon ElastiCache engine. Examples are Redis , Valkey ,
+	//   and Memcached .
 	//
 	//   - DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service
-	//   deployments. Valid values are SingleAZ and MultiAZ .
+	//   deployments. Examples are Single-AZ and Multi-AZ .
 	//
-	//   - DATABASE_ENGINE - The Amazon Relational Database Service database. Examples
-	//   are Aurora or MySQL.
+	//   - DATABASE_ENGINE - The Amazon Relational Database Service database engine.
+	//   Examples are Aurora MySQL , Aurora PostgreSQL , and MySQL .
 	//
 	//   - INSTANCE_TYPE - The type of Amazon EC2 instance. An example is m4.xlarge .
 	//
 	//   - INSTANCE_TYPE_FAMILY - A family of instance types optimized to fit
-	//   different use cases. Examples are Compute Optimized (for example, C4 , C5 ,
-	//   C6g , and C7g ), Memory Optimization (for example, R4 , R5n , R5b , and R6g ).
+	//   different use cases. The value is the family code, such as m5 or c6g for
+	//   Amazon EC2. The casing of the code follows each service's product catalog, for
+	//   example R6G for Amazon Relational Database Service.
 	//
 	//   - INVOICING_ENTITY - The name of the entity that issues the Amazon Web
 	//   Services invoice.
@@ -107,30 +115,34 @@ type GetDimensionValuesInput struct {
 	//   full name of the member account. The value field contains the Amazon Web
 	//   Services ID of the member account.
 	//
-	//   - OPERATING_SYSTEM - The operating system. Examples are Windows or Linux.
+	//   - OPERATING_SYSTEM - The operating system. Examples are Linux/UNIX , Windows
+	//   (Amazon VPC) , and Red Hat Enterprise Linux .
 	//
 	//   - OPERATION - The action performed. Examples include RunInstance and
 	//   CreateBucket .
 	//
-	//   - PLATFORM - The Amazon EC2 operating system. Examples are Windows or Linux.
+	//   - PLATFORM - The operating system or platform of the usage. Examples are
+	//   Linux/UNIX , Windows (Amazon VPC) , and Red Hat Enterprise Linux .
 	//
 	//   - PRODUCT_ATTRIBUTE - The product attributes of supported services, such as
 	//   the model provider or the model for Amazon Bedrock.
 	//
 	//   - PURCHASE_TYPE - The reservation type of the purchase that this usage is
-	//   related to. Examples include On-Demand Instances and Standard Reserved
-	//   Instances.
+	//   related to. Examples include On Demand Instances , Standard Reserved Instances
+	//   , Spot Instances , and Savings Plans .
 	//
 	//   - RESERVATION_ID - The unique identifier for an Amazon Web Services
 	//   Reservation Instance.
 	//
 	//   - SAVINGS_PLAN_ARN - The unique identifier for your Savings Plans.
 	//
-	//   - SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute).
+	//   - SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are ComputeSavingsPlans
+	//   and EC2InstanceSavingsPlans .
 	//
 	//   - SERVICE - The Amazon Web Services service such as Amazon DynamoDB.
 	//
-	//   - TENANCY - The tenancy of a resource. Examples are shared or dedicated.
+	//   - TENANCY - The tenancy of a resource. Examples are Shared , Dedicated , and
+	//   Host .
 	//
 	//   - USAGE_TYPE - The type of usage. An example is DataTransfer-In-Bytes. The
 	//   response for the GetDimensionValues operation includes a unit attribute.
@@ -143,44 +155,60 @@ type GetDimensionValuesInput struct {
 	//   - REGION - The Amazon Web Services Region.
 	//
 	//   - RECORD_TYPE - The different types of charges such as Reserved Instance (RI)
-	//   fees, usage costs, tax refunds, and credits.
+	//   fees, usage costs, tax refunds, and credits. Examples include Usage , Credit ,
+	//   Tax , Recurring , Upfront , and Support .
 	//
 	//   - RESOURCE_ID - The unique identifier of the resource. ResourceId is an
-	//   opt-in feature only available for last 14 days for EC2-Compute Service.
+	//   opt-in feature that is available for the last 14 days, for the services that you
+	//   opt in to in Cost Management Console preferences.
+	//
+	//   - IAM_PRINCIPAL – The IAM principal that made your AI requests. Cost Explorer
+	//   removes the session name from an assumed role, and keeps it for an IAM Identity
+	//   Center session.
+	//
+	//   - IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI usage.
+	//   Your usage counts under every group that its IAM Identity Center user belongs
+	//   to.
+	//
+	//   - IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI usage.
+	//
+	// Dimension values are case-sensitive and must match exactly when you use them in
+	// a filter. Use GetDimensionValues to list the values that are available for your
+	// account.
 	//
 	// If you set the context to RESERVATIONS , you can use the following dimensions
 	// for searching:
 	//
 	//   - AZ - The Availability Zone. An example is us-east-1a .
 	//
-	//   - CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are
-	//   Windows or Linux.
-	//
-	//   - DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service
-	//   deployments. Valid values are SingleAZ and MultiAZ .
-	//
 	//   - INSTANCE_TYPE - The type of Amazon EC2 instance. An example is m4.xlarge .
 	//
-	//   - LINKED_ACCOUNT - The description in the attribute map that includes the
-	//   full name of the member account. The value field contains the Amazon Web
-	//   Services ID of the member account.
+	//   - INSTANCE_TYPE_FAMILY - The family of the instance type. An example is m5 .
 	//
-	//   - PLATFORM - The Amazon EC2 operating system. Examples are Windows or Linux.
+	//   - LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The name
+	//   attribute contains the full name of the member account.
+	//
+	//   - PLATFORM - The platform of the reservation. For Amazon EC2, examples are
+	//   Linux/UNIX , Windows , and Red Hat Enterprise Linux . For Amazon Relational
+	//   Database Service and Amazon ElastiCache, the value is the engine, such as
+	//   MySQL or Redis . These values can differ from the COST_AND_USAGE values, for
+	//   example Windows instead of Windows (Amazon VPC) .
 	//
 	//   - REGION - The Amazon Web Services Region.
 	//
 	//   - SCOPE (Utilization only) - The scope of a Reserved Instance (RI). Values
-	//   are regional or a single Availability Zone.
+	//   are Region and Availability Zone .
 	//
-	//   - TAG (Coverage only) - The tags that are associated with a Reserved Instance
-	//   (RI).
+	//   - SERVICE - The Amazon Web Services service of the reservation, such as
+	//   Amazon Relational Database Service.
 	//
-	//   - TENANCY - The tenancy of a resource. Examples are shared or dedicated.
+	//   - TENANCY - The tenancy of the reservation. Values are Shared and Dedicated .
 	//
 	// If you set the context to SAVINGS_PLANS , you can use the following dimensions
 	// for searching:
 	//
-	//   - SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute)
+	//   - SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are ComputeSavingsPlans
+	//   , EC2InstanceSavingsPlans , SageMakerSavingsPlans , and DatabaseSavingsPlans .
 	//
 	//   - PAYMENT_OPTION - The payment option for the given Savings Plans (for
 	//   example, All Upfront)
@@ -189,9 +217,8 @@ type GetDimensionValuesInput struct {
 	//
 	//   - INSTANCE_TYPE_FAMILY - The family of instances (For example, m5 )
 	//
-	//   - LINKED_ACCOUNT - The description in the attribute map that includes the
-	//   full name of the member account. The value field contains the Amazon Web
-	//   Services ID of the member account.
+	//   - LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The name
+	//   attribute contains the full name of the member account.
 	//
 	//   - SAVINGS_PLAN_ARN - The unique identifier for your Savings Plans.
 	Context types.Context
@@ -213,95 +240,31 @@ type GetDimensionValuesInput struct {
 	// [ProductAttributeValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
 	DimensionKey *string
 
-	// Use Expression to filter in various Cost Explorer APIs.
+	// To filter your results, use an [Expression] object.
 	//
-	// Not all Expression types are supported in each API. Refer to the documentation
-	// for each specific API to see what is supported.
+	// The supported filter shapes depend on Context and on whether you specify SortBy :
 	//
-	// There are two patterns:
+	//   - COST_AND_USAGE without SortBy : a single Dimensions , Tags , or
+	//   CostCategories expression, or one And of such expressions. Or , Not , and an
+	//   And inside another And aren't supported.
 	//
-	//   - Simple dimension values.
+	//   - COST_AND_USAGE with SortBy : And , Or , and Not are supported, nested up to
+	//   four levels.
 	//
-	//   - There are four types of simple dimension values: CostCategories , Tags ,
-	//   Dimensions , and ProductAttributes .
+	//   - RESERVATIONS and SAVINGS_PLANS : a single Dimensions expression, a Not
+	//   expression that contains one Dimensions expression, or one And of such
+	//   expressions. Each dimension can appear only once. Or , Tags , CostCategories ,
+	//   and an And inside another And aren't supported. For RESERVATIONS , don't
+	//   specify MatchOptions . For SAVINGS_PLANS , MatchOptions can be only EQUALS ,
+	//   or EQUALS and CASE_SENSITIVE . SortBy isn't supported in these contexts.
 	//
-	//   - Specify the CostCategories field to define a filter that acts on Cost
-	//   Categories.
-	//
-	//   - Specify the Tags field to define a filter that acts on Cost Allocation Tags.
-	//
-	//   - Specify the Dimensions field to define a filter that acts on the [DimensionValues]
-	//   DimensionValues .
-	//
-	//   - Specify the ProductAttributes field to define a filter that acts on the
-	//   product attributes of supported services, such as Amazon Bedrock. Only
-	//   GetCostAndUsage , GetCostAndUsageWithResources , GetDimensionValues (in the
-	//   COST_AND_USAGE context), GetTags , and GetCostCategories support
-	//   ProductAttributes . For the supported services, keys and SERVICE filter rules,
-	//   see [ProductAttributeValues]ProductAttributeValues .
-	//
-	//   - For each filter type, you can set the dimension name and values for the
-	//   filters that you plan to use.
-	//
-	//   - For example, you can filter for REGION==us-east-1 OR REGION==us-west-1 . For
-	//   GetRightsizingRecommendation , the Region is a full name (for example,
-	//   REGION==US East (N. Virginia) .
-	//
-	//   - The corresponding Expression for this example is as follows: {
-	//   "Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1" ] } }
-	//
-	//   - As shown in the previous example, lists of dimension values are combined
-	//   with OR when applying the filter.
-	//
-	//   - You can also set different match options to further control how the filter
-	//   behaves. Not all APIs support match options. Refer to the documentation for each
-	//   specific API to see what is supported.
-	//
-	//   - For example, you can filter for linked account names that start with "a".
-	//
-	//   - The corresponding Expression for this example is as follows: {
-	//   "Dimensions": { "Key": "LINKED_ACCOUNT_NAME", "MatchOptions": [ "STARTS_WITH" ],
-	//   "Values": [ "a" ] } }
-	//
-	//   - Compound Expression types with logical operations.
-	//
-	//   - You can use multiple Expression types and the logical operators AND/OR/NOT
-	//   to create a list of one or more Expression objects. By doing this, you can
-	//   filter by more advanced options.
-	//
-	//   - For example, you can filter by ((REGION == us-east-1 OR REGION ==
-	//   us-west-1) OR (TAG.Type == Type1)) AND (USAGE_TYPE != DataTransfer) .
-	//
-	//   - The corresponding Expression for this example is as follows: { "And": [
-	//   {"Or": [ {"Dimensions": { "Key": "REGION", "Values": [ "us-east-1", "us-west-1"
-	//   ] }}, {"Tags": { "Key": "TagName", "Values": ["Value1"] } } ]}, {"Not":
-	//   {"Dimensions": { "Key": "USAGE_TYPE", "Values": ["DataTransfer"] }}} ] }
-	//
-	// Because each Expression can have only one operator, the service returns an error
-	//   if more than one is specified. The following example shows an Expression
-	//   object that creates an error: { "And": [ ... ], "Dimensions": { "Key":
-	//   "USAGE_TYPE", "Values": [ "DataTransfer" ] } }
-	//
-	// The following is an example of the corresponding error message: "Expression has
-	//   more than one roots. Only one root operator is allowed for each expression: And,
-	//   Or, Not, Dimensions, Tags, CostCategories"
-	//
-	// For the GetRightsizingRecommendation action, a combination of OR and NOT isn't
-	// supported. OR isn't supported between different dimensions, or dimensions and
-	// tags. NOT operators aren't supported. Dimensions are also limited to
-	// LINKED_ACCOUNT , REGION , or RIGHTSIZING_TYPE .
-	//
-	// For the GetReservationPurchaseRecommendation action, only NOT is supported. AND
-	// and OR aren't supported. Dimensions are limited to LINKED_ACCOUNT .
-	//
-	// [DimensionValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_DimensionValues.html
-	// [ProductAttributeValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
+	// [Expression]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html
 	Filter *types.Expression
 
-	// This field is only used when SortBy is provided in the request. The maximum
-	// number of objects that are returned for this request. If MaxResults isn't
-	// specified with SortBy, the request returns 1000 results as the default value for
-	// this parameter.
+	// The maximum number of objects that are returned for this request. If MaxResults
+	// isn't specified with SortBy, the request returns 1000 results as the default
+	// value for this parameter. This field takes effect only when you specify SortBy
+	// in the request. If you don't specify SortBy, Cost Explorer ignores MaxResults.
 	//
 	// For GetDimensionValues , MaxResults has an upper limit of 1000.
 	MaxResults *int32
@@ -396,7 +359,7 @@ func (v *GetDimensionValuesInput) SerializeMembers(s smithy.ShapeSerializer) {
 
 type GetDimensionValuesOutput struct {
 
-	// The filters that you used to filter your request. Some dimensions are available
+	// The dimension values that match your request. Some dimensions are available
 	// only for a specific context.
 	//
 	// If you set the context to COST_AND_USAGE , you can use the following dimensions
@@ -404,8 +367,8 @@ type GetDimensionValuesOutput struct {
 	//
 	//   - AZ - The Availability Zone. An example is us-east-1a .
 	//
-	//   - DATABASE_ENGINE - The Amazon Relational Database Service database. Examples
-	//   are Aurora or MySQL.
+	//   - DATABASE_ENGINE - The Amazon Relational Database Service database engine.
+	//   Examples are Aurora MySQL , Aurora PostgreSQL , and MySQL .
 	//
 	//   - INSTANCE_TYPE - The type of Amazon EC2 instance. An example is m4.xlarge .
 	//
@@ -416,15 +379,18 @@ type GetDimensionValuesOutput struct {
 	//   full name of the member account. The value field contains the Amazon Web
 	//   Services ID of the member account.
 	//
-	//   - OPERATING_SYSTEM - The operating system. Examples are Windows or Linux.
+	//   - OPERATING_SYSTEM - The operating system. Examples are Linux/UNIX , Windows
+	//   (Amazon VPC) , and Red Hat Enterprise Linux .
 	//
 	//   - OPERATION - The action performed. Examples include RunInstance and
 	//   CreateBucket .
 	//
-	//   - PLATFORM - The Amazon EC2 operating system. Examples are Windows or Linux.
+	//   - PLATFORM - The operating system or platform of the usage. Examples are
+	//   Linux/UNIX , Windows (Amazon VPC) , and Red Hat Enterprise Linux .
 	//
 	//   - PURCHASE_TYPE - The reservation type of the purchase to which this usage is
-	//   related. Examples include On-Demand Instances and Standard Reserved Instances.
+	//   related. Examples include On Demand Instances , Standard Reserved Instances ,
+	//   Spot Instances , and Savings Plans .
 	//
 	//   - SERVICE - The Amazon Web Services service such as Amazon DynamoDB.
 	//
@@ -437,46 +403,47 @@ type GetDimensionValuesOutput struct {
 	//   attribute.
 	//
 	//   - RECORD_TYPE - The different types of charges such as RI fees, usage costs,
-	//   tax refunds, and credits.
+	//   tax refunds, and credits. Examples include Usage , Credit , Tax , Recurring ,
+	//   Upfront , and Support .
 	//
 	//   - RESOURCE_ID - The unique identifier of the resource. ResourceId is an
-	//   opt-in feature only available for last 14 days for EC2-Compute Service. You can
-	//   opt-in by enabling Hourly and Resource Level Data in Cost Management Console
-	//   preferences.
+	//   opt-in feature that is available for the last 14 days. You can opt in by
+	//   enabling resource-level data for the services that you want in Cost Management
+	//   Console preferences.
 	//
 	// If you set the context to RESERVATIONS , you can use the following dimensions
 	// for searching:
 	//
 	//   - AZ - The Availability Zone. An example is us-east-1a .
 	//
-	//   - CACHE_ENGINE - The Amazon ElastiCache operating system. Examples are
-	//   Windows or Linux.
-	//
-	//   - DEPLOYMENT_OPTION - The scope of Amazon Relational Database Service
-	//   deployments. Valid values are SingleAZ and MultiAZ .
-	//
 	//   - INSTANCE_TYPE - The type of Amazon EC2 instance. An example is m4.xlarge .
 	//
-	//   - LINKED_ACCOUNT - The description in the attribute map that includes the
-	//   full name of the member account. The value field contains the Amazon Web
-	//   Services ID of the member account.
+	//   - INSTANCE_TYPE_FAMILY - The family of the instance type. An example is m5 .
 	//
-	//   - PLATFORM - The Amazon EC2 operating system. Examples are Windows or Linux.
+	//   - LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The name
+	//   attribute contains the full name of the member account.
+	//
+	//   - PLATFORM - The platform of the reservation. For Amazon EC2, examples are
+	//   Linux/UNIX , Windows , and Red Hat Enterprise Linux . For Amazon Relational
+	//   Database Service and Amazon ElastiCache, the value is the engine, such as
+	//   MySQL or Redis . These values can differ from the COST_AND_USAGE values, for
+	//   example Windows instead of Windows (Amazon VPC) .
 	//
 	//   - REGION - The Amazon Web Services Region.
 	//
 	//   - SCOPE (Utilization only) - The scope of a Reserved Instance (RI). Values
-	//   are regional or a single Availability Zone.
+	//   are Region and Availability Zone .
 	//
-	//   - TAG (Coverage only) - The tags that are associated with a Reserved Instance
-	//   (RI).
+	//   - SERVICE - The Amazon Web Services service of the reservation, such as
+	//   Amazon Relational Database Service.
 	//
-	//   - TENANCY - The tenancy of a resource. Examples are shared or dedicated.
+	//   - TENANCY - The tenancy of the reservation. Values are Shared and Dedicated .
 	//
 	// If you set the context to SAVINGS_PLANS , you can use the following dimensions
 	// for searching:
 	//
-	//   - SAVINGS_PLANS_TYPE - Type of Savings Plans (EC2 Instance or Compute)
+	//   - SAVINGS_PLANS_TYPE - Type of Savings Plans. Examples are ComputeSavingsPlans
+	//   , EC2InstanceSavingsPlans , SageMakerSavingsPlans , and DatabaseSavingsPlans .
 	//
 	//   - PAYMENT_OPTION - Payment option for the given Savings Plans (for example,
 	//   All Upfront)
@@ -485,9 +452,8 @@ type GetDimensionValuesOutput struct {
 	//
 	//   - INSTANCE_TYPE_FAMILY - The family of instances (For example, m5 )
 	//
-	//   - LINKED_ACCOUNT - The description in the attribute map that includes the
-	//   full name of the member account. The value field contains the Amazon Web
-	//   Services ID of the member account.
+	//   - LINKED_ACCOUNT - The Amazon Web Services ID of the member account. The name
+	//   attribute contains the full name of the member account.
 	//
 	//   - SAVINGS_PLAN_ARN - The unique identifier for your Savings Plan
 	//
@@ -499,7 +465,11 @@ type GetDimensionValuesOutput struct {
 	// This member is required.
 	ReturnSize *int32
 
-	// The total number of search results.
+	// The total number of search results. When you specify SortBy , TotalSize equals
+	// ReturnSize : the number of values that Cost Explorer returns after it applies
+	// the MaxResults limit, not the number of values that match the request. In the
+	// COST_AND_USAGE context without SortBy , TotalSize can be greater than ReturnSize
+	// .
 	//
 	// This member is required.
 	TotalSize *int32

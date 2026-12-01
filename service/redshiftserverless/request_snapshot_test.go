@@ -406,6 +406,39 @@ func TestCheckRequestSnapshot_CreateReservation(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_CreateRoleAssociation(t *testing.T) {
+	input := &CreateRoleAssociationInput{
+		TargetArn: ptr.String("__TargetArn__"),
+		RoleType:  ptr.String("__RoleType__"),
+		Principal: &types.PrincipalInputMemberIam{
+			Value: types.IamPrincipalInput{
+				Arn: ptr.String("__Arn__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateRoleAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateRoleAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateScheduledAction(t *testing.T) {
 	input := &CreateScheduledActionInput{
 		ScheduledActionName: ptr.String("__ScheduledActionName__"),
@@ -738,6 +771,39 @@ func TestCheckRequestSnapshot_DeleteResourcePolicy(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_DeleteRoleAssociation(t *testing.T) {
+	input := &DeleteRoleAssociationInput{
+		TargetArn: ptr.String("__TargetArn__"),
+		RoleType:  ptr.String("__RoleType__"),
+		Principal: &types.PrincipalInputMemberIam{
+			Value: types.IamPrincipalInput{
+				Arn: ptr.String("__Arn__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteRoleAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteRoleAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_DeleteScheduledAction(t *testing.T) {
 	input := &DeleteScheduledActionInput{
 		ScheduledActionName: ptr.String("__ScheduledActionName__"),
@@ -954,6 +1020,31 @@ func TestCheckRequestSnapshot_GetEndpointAccess(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetEndpointAccess"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_GetExpressConfiguration(t *testing.T) {
+	input := &GetExpressConfigurationInput{}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetExpressConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetExpressConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1493,6 +1584,34 @@ func TestCheckRequestSnapshot_ListReservations(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_ListRoleAssociations(t *testing.T) {
+	input := &ListRoleAssociationsInput{
+		TargetArn: ptr.String("__TargetArn__"),
+		RoleType:  ptr.String("__RoleType__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListRoleAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListRoleAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_ListScheduledActions(t *testing.T) {
 	input := &ListScheduledActionsInput{
 		NextToken:     ptr.String("__NextToken__"),
@@ -2020,6 +2139,57 @@ func TestCheckRequestSnapshot_UpdateEndpointAccess(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_UpdateExpressConfiguration(t *testing.T) {
+	input := &UpdateExpressConfigurationInput{
+		ConfigParameters: []types.ConfigParameter{
+			{
+				ParameterKey:   ptr.String("__ParameterKey__"),
+				ParameterValue: ptr.String("__ParameterValue__"),
+			},
+			{
+				ParameterKey:   ptr.String("__ParameterKey__"),
+				ParameterValue: ptr.String("__ParameterValue__"),
+			},
+		},
+		MaxCapacity: ptr.Int32(1),
+		LoggingConfiguration: &types.LoggingConfiguration{
+			LogExports: []types.LogExport{
+				types.LogExport("useractivitylog"),
+				types.LogExport("useractivitylog"),
+			},
+			LogDestinationType: types.LogDestinationType("s3table"),
+			S3TableAction:      types.S3TableAction("Enable"),
+			S3TableNames: []string{
+				"__Member__",
+				"__Member__",
+			},
+			S3TableKmsKeyId:    ptr.String("__S3TableKmsKeyId__"),
+			S3TableGranularity: types.ExpressS3TableGranularity("workgroup"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateExpressConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateExpressConfiguration"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_UpdateLakehouseConfiguration(t *testing.T) {
 	input := &UpdateLakehouseConfigurationInput{
 		NamespaceName:              ptr.String("__NamespaceName__"),
@@ -2507,6 +2677,39 @@ func TestUpdateRequestSnapshot_CreateReservation(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_CreateRoleAssociation(t *testing.T) {
+	input := &CreateRoleAssociationInput{
+		TargetArn: ptr.String("__TargetArn__"),
+		RoleType:  ptr.String("__RoleType__"),
+		Principal: &types.PrincipalInputMemberIam{
+			Value: types.IamPrincipalInput{
+				Arn: ptr.String("__Arn__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateRoleAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateRoleAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateScheduledAction(t *testing.T) {
 	input := &CreateScheduledActionInput{
 		ScheduledActionName: ptr.String("__ScheduledActionName__"),
@@ -2839,6 +3042,39 @@ func TestUpdateRequestSnapshot_DeleteResourcePolicy(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_DeleteRoleAssociation(t *testing.T) {
+	input := &DeleteRoleAssociationInput{
+		TargetArn: ptr.String("__TargetArn__"),
+		RoleType:  ptr.String("__RoleType__"),
+		Principal: &types.PrincipalInputMemberIam{
+			Value: types.IamPrincipalInput{
+				Arn: ptr.String("__Arn__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteRoleAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteRoleAssociation"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_DeleteScheduledAction(t *testing.T) {
 	input := &DeleteScheduledActionInput{
 		ScheduledActionName: ptr.String("__ScheduledActionName__"),
@@ -3055,6 +3291,31 @@ func TestUpdateRequestSnapshot_GetEndpointAccess(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetEndpointAccess"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_GetExpressConfiguration(t *testing.T) {
+	input := &GetExpressConfigurationInput{}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetExpressConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetExpressConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3594,6 +3855,34 @@ func TestUpdateRequestSnapshot_ListReservations(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_ListRoleAssociations(t *testing.T) {
+	input := &ListRoleAssociationsInput{
+		TargetArn: ptr.String("__TargetArn__"),
+		RoleType:  ptr.String("__RoleType__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListRoleAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListRoleAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_ListScheduledActions(t *testing.T) {
 	input := &ListScheduledActionsInput{
 		NextToken:     ptr.String("__NextToken__"),
@@ -4117,6 +4406,57 @@ func TestUpdateRequestSnapshot_UpdateEndpointAccess(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateEndpointAccess"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UpdateExpressConfiguration(t *testing.T) {
+	input := &UpdateExpressConfigurationInput{
+		ConfigParameters: []types.ConfigParameter{
+			{
+				ParameterKey:   ptr.String("__ParameterKey__"),
+				ParameterValue: ptr.String("__ParameterValue__"),
+			},
+			{
+				ParameterKey:   ptr.String("__ParameterKey__"),
+				ParameterValue: ptr.String("__ParameterValue__"),
+			},
+		},
+		MaxCapacity: ptr.Int32(1),
+		LoggingConfiguration: &types.LoggingConfiguration{
+			LogExports: []types.LogExport{
+				types.LogExport("useractivitylog"),
+				types.LogExport("useractivitylog"),
+			},
+			LogDestinationType: types.LogDestinationType("s3table"),
+			S3TableAction:      types.S3TableAction("Enable"),
+			S3TableNames: []string{
+				"__Member__",
+				"__Member__",
+			},
+			S3TableKmsKeyId:    ptr.String("__S3TableKmsKeyId__"),
+			S3TableGranularity: types.ExpressS3TableGranularity("workgroup"),
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UpdateExpressConfiguration(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UpdateExpressConfiguration"); err != nil {
 		t.Fatal(err)
 	}
 }

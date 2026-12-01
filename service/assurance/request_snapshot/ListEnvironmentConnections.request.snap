@@ -1,0 +1,7 @@
+POST /service/Assurance/operation/ListEnvironmentConnections
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nenvironmentArnr__EnvironmentArn__gfiltersŸ¿dnameoconnection-typefvaluesŸj__Member__j__Member__ÿÿ¿dnameoconnection-typefvaluesŸj__Member__j__Member__ÿÿÿjmaxResultsinextTokenm__NextToken__ÿ

@@ -1,6 +1,3 @@
-POST /
+GET /sessions/__SessionId__
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.GetSession
 
-{"SessionId":"__SessionId__"}

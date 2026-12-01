@@ -38,11 +38,6 @@ func (c *Client) CreateRegistryRecord(ctx context.Context, params *CreateRegistr
 
 type CreateRegistryRecordInput struct {
 
-	// The typed descriptor content for the registry record
-	//
-	// This member is required.
-	Descriptors *types.Descriptors
-
 	// The name of the registry record
 	//
 	// This member is required.
@@ -72,6 +67,9 @@ type CreateRegistryRecordInput struct {
 
 	// The description of the registry record
 	Description *string
+
+	// The typed descriptor content for the registry record
+	Descriptors *types.Descriptors
 
 	// The human-readable display name of the registry record
 	DisplayName *string

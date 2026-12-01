@@ -446,6 +446,18 @@ func TestCheckSnapshot_GetQueryResults(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetQueryResultStream(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetQueryResultStream(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetQueryResultStream")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetQueryRuntimeStatistics(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetQueryRuntimeStatistics(context.Background(), nil, func(o *Options) {
@@ -1338,6 +1350,18 @@ func TestUpdateSnapshot_GetQueryResults(t *testing.T) {
 	_, err := svc.GetQueryResults(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetQueryResults")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetQueryResultStream(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetQueryResultStream(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetQueryResultStream")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

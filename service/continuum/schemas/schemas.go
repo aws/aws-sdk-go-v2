@@ -50,6 +50,27 @@ var CreateIntegration = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/integrations",
 	Code: 201})
 
+var CreatePackageDecision = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "CreatePackageDecision",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/supplychain/package-decisions",
+	Code: 200})
+
+var CreateSupplyChainPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "CreateSupplyChainPolicy",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/supplychain/policies",
+	Code: 200})
+
+var CreateSupplyChainPolicyException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "CreateSupplyChainPolicyException",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/supplychain/policy-exceptions",
+	Code: 200})
+
 var DeleteCollector = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "DeleteCollector",
@@ -69,6 +90,20 @@ var DeleteIntegration = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteIntegration",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
 	URI:  "/integrations/{integrationId}",
+	Code: 204})
+
+var DeleteSupplyChainPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "DeleteSupplyChainPolicy",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/supplychain/policies/{id}",
+	Code: 204})
+
+var DeleteSupplyChainPolicyException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "DeleteSupplyChainPolicyException",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/supplychain/policy-exceptions/{id}",
 	Code: 204})
 
 var DisassociateCollector = smithy.NewSchema(smithy.ShapeID{
@@ -134,11 +169,46 @@ var GetIntegration = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/integrations/{integrationId}",
 	Code: 200})
 
+var GetPackageDecision = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GetPackageDecision",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supplychain/package-decisions/{decisionId}",
+	Code: 200})
+
 var GetResourcePolicy = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "GetResourcePolicy",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
 	URI:  "/resourcepolicy",
+	Code: 200})
+
+var GetSupplyChainManagedPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GetSupplyChainManagedPolicy",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supplychain/managed-policies/{id}",
+	Code: 200})
+
+var GetSupplyChainPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GetSupplyChainPolicy",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supplychain/policies/{id}",
+	Code: 200})
+
+var GetSupplyChainPolicyException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GetSupplyChainPolicyException",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supplychain/policy-exceptions/{id}",
+	Code: 200})
+
+var GetVulnerability = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GetVulnerability",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supplychain/vulnerabilities/{vulnerabilityId}",
 	Code: 200})
 
 var ListAssociatedCollectors = smithy.NewSchema(smithy.ShapeID{
@@ -190,6 +260,13 @@ var ListCollectors = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/collectors",
 	Code: 200})
 
+var ListDecisionEvidence = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ListDecisionEvidence",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supplychain/package-decisions/{decisionId}/evidence",
+	Code: 200})
+
 var ListEnvironments = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "ListEnvironments",
@@ -202,6 +279,34 @@ var ListIntegrations = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ListIntegrations",
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
 	URI:  "/integrations",
+	Code: 200})
+
+var ListPackageDecisions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ListPackageDecisions",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supplychain/package-decisions",
+	Code: 200})
+
+var ListSupplyChainPolicies = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ListSupplyChainPolicies",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supplychain/policies",
+	Code: 200})
+
+var ListSupplyChainPolicyExceptions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ListSupplyChainPolicyExceptions",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/supplychain/policy-exceptions",
+	Code: 200})
+
+var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ListTagsForResource",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{resourceArn}",
 	Code: 200})
 
 var PutResourcePolicy = smithy.NewSchema(smithy.ShapeID{
@@ -217,6 +322,20 @@ var StartIntegrationAuthorization = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
 	URI:  "/integration-authorizations",
 	Code: 201})
+
+var TagResource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "TagResource",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{resourceArn}",
+	Code: 204})
+
+var UntagResource = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "UntagResource",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{resourceArn}",
+	Code: 204})
 
 var UpdateCollector = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -239,12 +358,26 @@ var UpdateIntegration = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/integrations/{integrationId}",
 	Code: 200})
 
-var _ContinuumControlPlane = smithy.NewSchema(smithy.ShapeID{
+var UpdateSupplyChainPolicy = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
-	Name:      "ContinuumControlPlane",
+	Name:      "UpdateSupplyChainPolicy",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/supplychain/policies/{id}",
+	Code: 200})
+
+var UpdateSupplyChainPolicyException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "UpdateSupplyChainPolicyException",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/supplychain/policy-exceptions/{id}",
+	Code: 200})
+
+var _Continuum = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "Continuum",
 }, smithy.ShapeTypeService, 0)
 
-var ContinuumControlPlane = smithy.NewServiceSchema(_ContinuumControlPlane, "2022-07-26")
+var Continuum = smithy.NewServiceSchema(_Continuum, "2022-07-26")
 
 var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -252,6 +385,17 @@ var AccessDeniedException = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
 	&smithytraits.HTTPError{Code: 403})
 var AccessDeniedException_message *smithy.Schema
+
+var _AdvisoryUrl = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "AdvisoryUrl",
+}, smithy.ShapeTypeString, 0)
+
+var _AdvisoryUrlList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "AdvisoryUrlList",
+}, smithy.ShapeTypeList, 1)
+var _AdvisoryUrlList_member *smithy.Schema
 
 var AffectedPackage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -362,6 +506,11 @@ var _AssociationClientToken = smithy.NewSchema(smithy.ShapeID{
 	Name:      "AssociationClientToken",
 }, smithy.ShapeTypeString, 0)
 
+var _AssociationCollectorArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "AssociationCollectorArn",
+}, smithy.ShapeTypeString, 0)
+
 var _AttackFlowId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "AttackFlowId",
@@ -386,6 +535,16 @@ var _AwsAccountId = smithy.NewSchema(smithy.ShapeID{
 var _BuildRepositoryName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "BuildRepositoryName",
+}, smithy.ShapeTypeString, 0)
+
+var _CcvGitLabTargetPath = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "CcvGitLabTargetPath",
+}, smithy.ShapeTypeString, 0)
+
+var _ClientToken = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ClientToken",
 }, smithy.ShapeTypeString, 0)
 
 var CodeConfigurationDetails = smithy.NewSchema(smithy.ShapeID{
@@ -520,6 +679,45 @@ var CollectorType = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeEnum, 1)
 var CollectorType_AWS_COLLECTOR *smithy.Schema
 
+var Condition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "Condition",
+}, smithy.ShapeTypeStructure, 3)
+var Condition_signal *smithy.Schema
+
+var Condition_operator *smithy.Schema
+
+var Condition_value *smithy.Schema
+
+var _ConditionList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ConditionList",
+}, smithy.ShapeTypeList, 1)
+var _ConditionList_member *smithy.Schema
+
+var _ConditionScalar = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ConditionScalar",
+}, smithy.ShapeTypeString, 0)
+
+var _ConditionStringSet = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ConditionStringSet",
+}, smithy.ShapeTypeList, 1)
+var _ConditionStringSet_member *smithy.Schema
+
+var ConditionValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ConditionValue",
+}, smithy.ShapeTypeUnion, 4)
+var ConditionValue_packageIdentity *smithy.Schema
+
+var ConditionValue_severity *smithy.Schema
+
+var ConditionValue_stringValue *smithy.Schema
+
+var ConditionValue_stringSet *smithy.Schema
+
 var _ConfigRecorderArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "ConfigRecorderArn",
@@ -562,6 +760,70 @@ var _CweIdList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _CweIdList_member *smithy.Schema
 
+var _CweList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "CweList",
+}, smithy.ShapeTypeList, 1)
+var _CweList_member *smithy.Schema
+
+var _CweNumber = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "CweNumber",
+}, smithy.ShapeTypeInteger, 0)
+
+var DecisionEvidence = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "DecisionEvidence",
+}, smithy.ShapeTypeUnion, 3)
+var DecisionEvidence_mandatoryBaseline *smithy.Schema
+
+var DecisionEvidence_policyRuleMatch *smithy.Schema
+
+var DecisionEvidence_policyException *smithy.Schema
+
+var _DecisionEvidencePage = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "DecisionEvidencePage",
+}, smithy.ShapeTypeList, 1)
+var _DecisionEvidencePage_member *smithy.Schema
+
+var _DecisionId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "DecisionId",
+}, smithy.ShapeTypeString, 0)
+
+var DecisionReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "DecisionReason",
+}, smithy.ShapeTypeEnum, 3)
+var DecisionReason_NO_DENY_MATCH *smithy.Schema
+
+var DecisionReason_MALICIOUS_PACKAGE *smithy.Schema
+
+var DecisionReason_POLICY_RULE_MATCHED *smithy.Schema
+
+var DeliveredChangeRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "DeliveredChangeRequest",
+}, smithy.ShapeTypeStructure, 4)
+var DeliveredChangeRequest_state *smithy.Schema
+
+var DeliveredChangeRequest_mergedAt *smithy.Schema
+
+var DeliveredChangeRequest_closedAt *smithy.Schema
+
+var DeliveredChangeRequest_checkedAt *smithy.Schema
+
+var DeliveredChangeRequestState = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "DeliveredChangeRequestState",
+}, smithy.ShapeTypeEnum, 3)
+var DeliveredChangeRequestState_OPEN *smithy.Schema
+
+var DeliveredChangeRequestState_MERGED *smithy.Schema
+
+var DeliveredChangeRequestState_CLOSED *smithy.Schema
+
 var _DeliveryGitCommitSha = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "DeliveryGitCommitSha",
@@ -585,7 +847,7 @@ var _DeliveryPullRequestNumber = smithy.NewSchema(smithy.ShapeID{
 var DeliveryReason = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "DeliveryReason",
-}, smithy.ShapeTypeEnum, 81)
+}, smithy.ShapeTypeEnum, 97)
 var DeliveryReason_ARTIFACT_READ_FAILED *smithy.Schema
 
 var DeliveryReason_ARTIFACT_SOURCE_MISMATCH *smithy.Schema
@@ -748,6 +1010,38 @@ var DeliveryReason_GITHUB_DESTINATION_NOT_ENABLED *smithy.Schema
 
 var DeliveryReason_PATCH_CREATION_POLICY_DISABLED *smithy.Schema
 
+var DeliveryReason_GITHUB_ACCESS_LOST *smithy.Schema
+
+var DeliveryReason_GITHUB_INSTALLATION_NOT_FOUND *smithy.Schema
+
+var DeliveryReason_GITLAB_ACCESS_DENIED *smithy.Schema
+
+var DeliveryReason_GITLAB_BASE_NOT_FOUND *smithy.Schema
+
+var DeliveryReason_GITLAB_BRANCH_CONFLICT *smithy.Schema
+
+var DeliveryReason_GITLAB_BRANCH_PROTECTED *smithy.Schema
+
+var DeliveryReason_GITLAB_NOT_FOUND *smithy.Schema
+
+var DeliveryReason_GITLAB_PROJECT_CHANGED *smithy.Schema
+
+var DeliveryReason_GITLAB_PROJECT_NOT_FOUND *smithy.Schema
+
+var DeliveryReason_GITLAB_RATE_LIMITED *smithy.Schema
+
+var DeliveryReason_GITLAB_REQUEST_FAILED *smithy.Schema
+
+var DeliveryReason_GITLAB_REQUEST_REJECTED *smithy.Schema
+
+var DeliveryReason_GITLAB_RESPONSE_INVALID *smithy.Schema
+
+var DeliveryReason_INVALID_GITLAB_PROVENANCE *smithy.Schema
+
+var DeliveryReason_GITLAB_DESTINATION_NOT_ENABLED *smithy.Schema
+
+var DeliveryReason_GITHUB_BRANCH_CREATION_REFUSED *smithy.Schema
+
 var DeliveryStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "DeliveryStatus",
@@ -767,13 +1061,21 @@ var _DeliveryVersionId = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeliveryVersionId",
 }, smithy.ShapeTypeString, 0)
 
+var DenyWhen = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "DenyWhen",
+}, smithy.ShapeTypeStructure, 1)
+var DenyWhen_allOf *smithy.Schema
+
 var DestinationTarget = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "DestinationTarget",
-}, smithy.ShapeTypeUnion, 2)
+}, smithy.ShapeTypeUnion, 3)
 var DestinationTarget_s3 *smithy.Schema
 
 var DestinationTarget_github *smithy.Schema
+
+var DestinationTarget_gitlab *smithy.Schema
 
 var _DomainName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -786,6 +1088,21 @@ var _DomainNames = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _DomainNames_member *smithy.Schema
 
+var _Ecosystem = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "Ecosystem",
+}, smithy.ShapeTypeString, 0)
+
+var EnforcementMode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "EnforcementMode",
+}, smithy.ShapeTypeEnum, 3)
+var EnforcementMode_NONE *smithy.Schema
+
+var EnforcementMode_AUDIT *smithy.Schema
+
+var EnforcementMode_ENFORCE *smithy.Schema
+
 var _EnvironmentArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "EnvironmentArn",
@@ -794,12 +1111,16 @@ var _EnvironmentArn = smithy.NewSchema(smithy.ShapeID{
 var EnvironmentConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "EnvironmentConfiguration",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 5)
 var EnvironmentConfiguration_network *smithy.Schema
 
 var EnvironmentConfiguration_scanFrequency *smithy.Schema
 
 var EnvironmentConfiguration_patchCreationPolicy *smithy.Schema
+
+var EnvironmentConfiguration_focusMode *smithy.Schema
+
+var EnvironmentConfiguration_issueBudget *smithy.Schema
 
 var EnvironmentConfigurationDetails = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -908,6 +1229,19 @@ var _EnvironmentStatusMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "EnvironmentStatusMessage",
 }, smithy.ShapeTypeString, 0)
+
+var _ExceptionName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ExceptionName",
+}, smithy.ShapeTypeString, 0)
+
+var ExceptionStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ExceptionStatus",
+}, smithy.ShapeTypeEnum, 2)
+var ExceptionStatus_ACTIVE *smithy.Schema
+
+var ExceptionStatus_EXPIRED *smithy.Schema
 
 var ExploitabilityVerdict = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -1164,7 +1498,7 @@ var _FindingSource = smithy.NewSchema(smithy.ShapeID{
 var FindingStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "FindingStatus",
-}, smithy.ShapeTypeEnum, 4)
+}, smithy.ShapeTypeEnum, 5)
 var FindingStatus_SUBMITTED *smithy.Schema
 
 var FindingStatus_VALIDATING *smithy.Schema
@@ -1172,6 +1506,8 @@ var FindingStatus_VALIDATING *smithy.Schema
 var FindingStatus_CONFIRMED *smithy.Schema
 
 var FindingStatus_DISCARDED *smithy.Schema
+
+var FindingStatus_NOT_PURSUED *smithy.Schema
 
 var _FindingStatusMessage = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -1187,7 +1523,7 @@ var _FindingStringList_member *smithy.Schema
 var FindingSummary = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "FindingSummary",
-}, smithy.ShapeTypeStructure, 21)
+}, smithy.ShapeTypeStructure, 22)
 var FindingSummary_findingId *smithy.Schema
 
 var FindingSummary_findingArn *smithy.Schema
@@ -1229,6 +1565,8 @@ var FindingSummary_severity *smithy.Schema
 var FindingSummary_category *smithy.Schema
 
 var FindingSummary_filePath *smithy.Schema
+
+var FindingSummary_notPursuedReason *smithy.Schema
 
 var _FindingTitle = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -1343,6 +1681,14 @@ var FlowVerdictValue_DENIED *smithy.Schema
 
 var FlowVerdictValue_INCONCLUSIVE *smithy.Schema
 
+var FocusMode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "FocusMode",
+}, smithy.ShapeTypeEnum, 2)
+var FocusMode_COMPREHENSIVE *smithy.Schema
+
+var FocusMode_FOCUSED *smithy.Schema
+
 var GitHubAuthorizationConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "GitHubAuthorizationConfiguration",
@@ -1420,6 +1766,23 @@ var _GitLabInstanceUrl = smithy.NewSchema(smithy.ShapeID{
 	Name:      "GitLabInstanceUrl",
 }, smithy.ShapeTypeString, 0)
 
+var _GitLabMergeRequestUri = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GitLabMergeRequestUri",
+}, smithy.ShapeTypeString, 0)
+
+var GitLabTarget = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GitLabTarget",
+}, smithy.ShapeTypeStructure, 4)
+var GitLabTarget_projectPath *smithy.Schema
+
+var GitLabTarget_mergeRequestNumber *smithy.Schema
+
+var GitLabTarget_mergeRequestUri *smithy.Schema
+
+var GitLabTarget_headSha *smithy.Schema
+
 var _GitLabTargetPath = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "GitLabTargetPath",
@@ -1440,6 +1803,20 @@ var GitLabTokenRotation = smithy.NewSchema(smithy.ShapeID{
 var GitLabTokenRotation_AUTOMATIC *smithy.Schema
 
 var GitLabTokenRotation_NONE *smithy.Schema
+
+var InspectorSeverity = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "InspectorSeverity",
+}, smithy.ShapeTypeEnum, 5)
+var InspectorSeverity_LOW *smithy.Schema
+
+var InspectorSeverity_MEDIUM *smithy.Schema
+
+var InspectorSeverity_HIGH *smithy.Schema
+
+var InspectorSeverity_CRITICAL *smithy.Schema
+
+var InspectorSeverity_UNTRIAGED *smithy.Schema
 
 var _IntegrationArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -1491,7 +1868,7 @@ var _IntegrationSummaries_member *smithy.Schema
 var IntegrationSummary = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "IntegrationSummary",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 8)
 var IntegrationSummary_integrationId *smithy.Schema
 
 var IntegrationSummary_integrationArn *smithy.Schema
@@ -1505,6 +1882,8 @@ var IntegrationSummary_providerDetails *smithy.Schema
 var IntegrationSummary_createdAt *smithy.Schema
 
 var IntegrationSummary_updatedAt *smithy.Schema
+
+var IntegrationSummary_kmsKeyId *smithy.Schema
 
 var IntegrationType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -1600,6 +1979,12 @@ var IssueArtifactType_DECISION *smithy.Schema
 
 var IssueArtifactType_PATCH *smithy.Schema
 
+var IssueBudget = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "IssueBudget",
+}, smithy.ShapeTypeStructure, 1)
+var IssueBudget_maxIssuesPerScan *smithy.Schema
+
 var _IssueConfidence = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "IssueConfidence",
@@ -1632,7 +2017,7 @@ var _IssueName = smithy.NewSchema(smithy.ShapeID{
 var IssuePatchDelivery = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "IssuePatchDelivery",
-}, smithy.ShapeTypeStructure, 5)
+}, smithy.ShapeTypeStructure, 6)
 var IssuePatchDelivery_status *smithy.Schema
 
 var IssuePatchDelivery_patchCount *smithy.Schema
@@ -1642,6 +2027,8 @@ var IssuePatchDelivery_succeededCount *smithy.Schema
 var IssuePatchDelivery_failedCount *smithy.Schema
 
 var IssuePatchDelivery_failureReasons *smithy.Schema
+
+var IssuePatchDelivery_skippedReasons *smithy.Schema
 
 var _IssuePatchDeliveryCount = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -1653,6 +2040,12 @@ var _IssuePatchDeliveryFailureReasons = smithy.NewSchema(smithy.ShapeID{
 	Name:      "IssuePatchDeliveryFailureReasons",
 }, smithy.ShapeTypeList, 1)
 var _IssuePatchDeliveryFailureReasons_member *smithy.Schema
+
+var _IssuePatchDeliverySkippedReasons = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "IssuePatchDeliverySkippedReasons",
+}, smithy.ShapeTypeList, 1)
+var _IssuePatchDeliverySkippedReasons_member *smithy.Schema
 
 var IssuePatchDeliveryStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -1756,6 +2149,16 @@ var _IssueSynopsis = smithy.NewSchema(smithy.ShapeID{
 	Name:      "IssueSynopsis",
 }, smithy.ShapeTypeString, 0)
 
+var _Justification = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "Justification",
+}, smithy.ShapeTypeString, 0)
+
+var _KmsKeyId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "KmsKeyId",
+}, smithy.ShapeTypeString, 0)
+
 var _KubernetesClusterExternalId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "KubernetesClusterExternalId",
@@ -1782,6 +2185,43 @@ var KubernetesClusterRoleUpdate_set *smithy.Schema
 
 var KubernetesClusterRoleUpdate_remove *smithy.Schema
 
+var _ManagedPolicyArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ManagedPolicyArn",
+}, smithy.ShapeTypeString, 0)
+
+var _ManagedPolicyId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ManagedPolicyId",
+}, smithy.ShapeTypeString, 0)
+
+var ManagedPolicySummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ManagedPolicySummary",
+}, smithy.ShapeTypeStructure, 5)
+var ManagedPolicySummary_id *smithy.Schema
+
+var ManagedPolicySummary_policyType *smithy.Schema
+
+var ManagedPolicySummary_arn *smithy.Schema
+
+var ManagedPolicySummary_managedBy *smithy.Schema
+
+var ManagedPolicySummary_name *smithy.Schema
+
+var MandatoryBaselineEvidence = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "MandatoryBaselineEvidence",
+}, smithy.ShapeTypeStructure, 2)
+var MandatoryBaselineEvidence_baselineArn *smithy.Schema
+
+var MandatoryBaselineEvidence_vulnerabilityIds *smithy.Schema
+
+var _MaxIssuesPerScan = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "MaxIssuesPerScan",
+}, smithy.ShapeTypeInteger, 0)
+
 var _MaxResults = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "MaxResults",
@@ -1791,6 +2231,14 @@ var _NextToken = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "NextToken",
 }, smithy.ShapeTypeString, 0)
+
+var NotPursuedReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "NotPursuedReason",
+}, smithy.ShapeTypeEnum, 2)
+var NotPursuedReason_FOCUS_MODE *smithy.Schema
+
+var NotPursuedReason_ISSUE_BUDGET *smithy.Schema
 
 var _OAuthCodeChallenge = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -1808,6 +2256,68 @@ var _OAuthState = smithy.NewSchema(smithy.ShapeID{
 	Name:      "OAuthState",
 }, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
+var Operator = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "Operator",
+}, smithy.ShapeTypeEnum, 6)
+var Operator_MATCHES *smithy.Schema
+
+var Operator_AT_LEAST *smithy.Schema
+
+var Operator_EQUALS *smithy.Schema
+
+var Operator_NOT_EQUALS *smithy.Schema
+
+var Operator_IN *smithy.Schema
+
+var Operator_PRESENT *smithy.Schema
+
+var PackageAction = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PackageAction",
+}, smithy.ShapeTypeEnum, 2)
+var PackageAction_ALLOW *smithy.Schema
+
+var PackageAction_DENY *smithy.Schema
+
+var PackageDecisionSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PackageDecisionSummary",
+}, smithy.ShapeTypeStructure, 8)
+var PackageDecisionSummary_decisionId *smithy.Schema
+
+var PackageDecisionSummary_evaluatedAt *smithy.Schema
+
+var PackageDecisionSummary_completedAt *smithy.Schema
+
+var PackageDecisionSummary_canonicalPurl *smithy.Schema
+
+var PackageDecisionSummary_evaluatedAction *smithy.Schema
+
+var PackageDecisionSummary_enforcementAction *smithy.Schema
+
+var PackageDecisionSummary_enforcementMode *smithy.Schema
+
+var PackageDecisionSummary_reason *smithy.Schema
+
+var _PackageDecisionSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PackageDecisionSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _PackageDecisionSummaryList_member *smithy.Schema
+
+var PackageIdentity = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PackageIdentity",
+}, smithy.ShapeTypeStructure, 4)
+var PackageIdentity_ecosystem *smithy.Schema
+
+var PackageIdentity_name *smithy.Schema
+
+var PackageIdentity_version *smithy.Schema
+
+var PackageIdentity_versionRange *smithy.Schema
+
 var _PackageManager = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "PackageManager",
@@ -1818,9 +2328,19 @@ var _PackageName = smithy.NewSchema(smithy.ShapeID{
 	Name:      "PackageName",
 }, smithy.ShapeTypeString, 0)
 
+var _PackageUrl = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PackageUrl",
+}, smithy.ShapeTypeString, 0)
+
 var _PackageVersion = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "PackageVersion",
+}, smithy.ShapeTypeString, 0)
+
+var _PackageVersionRange = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PackageVersionRange",
 }, smithy.ShapeTypeString, 0)
 
 var PatchBody = smithy.NewSchema(smithy.ShapeID{
@@ -1850,12 +2370,14 @@ var PatchCreationPolicy_DISABLED *smithy.Schema
 var PatchDelivery = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "PatchDelivery",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 4)
 var PatchDelivery_status *smithy.Schema
 
 var PatchDelivery_target *smithy.Schema
 
 var PatchDelivery_updatedAt *smithy.Schema
+
+var PatchDelivery_changeRequest *smithy.Schema
 
 var PatchFormat = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -1888,6 +2410,127 @@ var _PerFindingResults = smithy.NewSchema(smithy.ShapeID{
 	Name:      "PerFindingResults",
 }, smithy.ShapeTypeList, 1)
 var _PerFindingResults_member *smithy.Schema
+
+var _PolicyArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PolicyArn",
+}, smithy.ShapeTypeString, 0)
+
+var _PolicyDescription = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PolicyDescription",
+}, smithy.ShapeTypeString, 0)
+
+var PolicyEnforcementMode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PolicyEnforcementMode",
+}, smithy.ShapeTypeEnum, 2)
+var PolicyEnforcementMode_AUDIT *smithy.Schema
+
+var PolicyEnforcementMode_ENFORCE *smithy.Schema
+
+var _PolicyExceptionArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PolicyExceptionArn",
+}, smithy.ShapeTypeString, 0)
+
+var PolicyExceptionEvidence = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PolicyExceptionEvidence",
+}, smithy.ShapeTypeStructure, 3)
+var PolicyExceptionEvidence_exceptionArn *smithy.Schema
+
+var PolicyExceptionEvidence_policyArn *smithy.Schema
+
+var PolicyExceptionEvidence_ruleIds *smithy.Schema
+
+var _PolicyExceptionId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PolicyExceptionId",
+}, smithy.ShapeTypeString, 0)
+
+var PolicyExceptionSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PolicyExceptionSummary",
+}, smithy.ShapeTypeStructure, 9)
+var PolicyExceptionSummary_id *smithy.Schema
+
+var PolicyExceptionSummary_arn *smithy.Schema
+
+var PolicyExceptionSummary_name *smithy.Schema
+
+var PolicyExceptionSummary_policyArn *smithy.Schema
+
+var PolicyExceptionSummary_ruleIds *smithy.Schema
+
+var PolicyExceptionSummary_status *smithy.Schema
+
+var PolicyExceptionSummary_expiresAt *smithy.Schema
+
+var PolicyExceptionSummary_createdAt *smithy.Schema
+
+var PolicyExceptionSummary_updatedAt *smithy.Schema
+
+var _PolicyExceptionSummaryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PolicyExceptionSummaryList",
+}, smithy.ShapeTypeList, 1)
+var _PolicyExceptionSummaryList_member *smithy.Schema
+
+var _PolicyId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PolicyId",
+}, smithy.ShapeTypeString, 0)
+
+var _PolicyList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PolicyList",
+}, smithy.ShapeTypeList, 1)
+var _PolicyList_member *smithy.Schema
+
+var PolicyListEntry = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PolicyListEntry",
+}, smithy.ShapeTypeUnion, 2)
+var PolicyListEntry_policy *smithy.Schema
+
+var PolicyListEntry_managedPolicy *smithy.Schema
+
+var _PolicyName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PolicyName",
+}, smithy.ShapeTypeString, 0)
+
+var _PolicyReferenceArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PolicyReferenceArn",
+}, smithy.ShapeTypeString, 0)
+
+var PolicyRuleMatchEvidence = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PolicyRuleMatchEvidence",
+}, smithy.ShapeTypeStructure, 3)
+var PolicyRuleMatchEvidence_policyArn *smithy.Schema
+
+var PolicyRuleMatchEvidence_ruleId *smithy.Schema
+
+var PolicyRuleMatchEvidence_enforcementMode *smithy.Schema
+
+var PolicySummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "PolicySummary",
+}, smithy.ShapeTypeStructure, 6)
+var PolicySummary_id *smithy.Schema
+
+var PolicySummary_policyType *smithy.Schema
+
+var PolicySummary_arn *smithy.Schema
+
+var PolicySummary_name *smithy.Schema
+
+var PolicySummary_createdAt *smithy.Schema
+
+var PolicySummary_updatedAt *smithy.Schema
 
 var PrevalidationSignal = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -1972,7 +2615,7 @@ var _ReasoningSteps_member *smithy.Schema
 var _RedirectUrl = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "RedirectUrl",
-}, smithy.ShapeTypeString, 0)
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
 var RemediationProposalBody = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -2027,6 +2670,33 @@ var _ResourcePolicyTargetArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "ResourcePolicyTargetArn",
 }, smithy.ShapeTypeString, 0)
+
+var Rule = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "Rule",
+}, smithy.ShapeTypeStructure, 3)
+var Rule_ruleId *smithy.Schema
+
+var Rule_enforcementMode *smithy.Schema
+
+var Rule_denyWhen *smithy.Schema
+
+var _RuleId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "RuleId",
+}, smithy.ShapeTypeString, 0)
+
+var _RuleIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "RuleIdList",
+}, smithy.ShapeTypeList, 1)
+var _RuleIdList_member *smithy.Schema
+
+var _RuleList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "RuleList",
+}, smithy.ShapeTypeList, 1)
+var _RuleList_member *smithy.Schema
 
 var S3Configuration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -2116,6 +2786,11 @@ var ScanStatus_SUCCEEDED *smithy.Schema
 
 var ScanStatus_FAILED *smithy.Schema
 
+var _ServicePrincipal = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ServicePrincipal",
+}, smithy.ShapeTypeString, 0)
+
 var ServiceQuotaExceededException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "ServiceQuotaExceededException",
@@ -2126,6 +2801,18 @@ var ServiceQuotaExceededException_message *smithy.Schema
 var ServiceQuotaExceededException_quotaCode *smithy.Schema
 
 var ServiceQuotaExceededException_serviceCode *smithy.Schema
+
+var Signal = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "Signal",
+}, smithy.ShapeTypeEnum, 4)
+var Signal_PACKAGE_IDENTITY *smithy.Schema
+
+var Signal_INSPECTOR_SEVERITY *smithy.Schema
+
+var Signal_KEV *smithy.Schema
+
+var Signal_MALICIOUS *smithy.Schema
 
 var SignalAccessLevel = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -2350,6 +3037,69 @@ var _SourceFindingId = smithy.NewSchema(smithy.ShapeID{
 	Name:      "SourceFindingId",
 }, smithy.ShapeTypeString, 0)
 
+var SupplyChainPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "SupplyChainPolicy",
+}, smithy.ShapeTypeStructure, 3)
+var SupplyChainPolicy_name *smithy.Schema
+
+var SupplyChainPolicy_description *smithy.Schema
+
+var SupplyChainPolicy_rules *smithy.Schema
+
+var SupplyChainPolicyException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "SupplyChainPolicyException",
+}, smithy.ShapeTypeStructure, 6)
+var SupplyChainPolicyException_name *smithy.Schema
+
+var SupplyChainPolicyException_policyArn *smithy.Schema
+
+var SupplyChainPolicyException_ruleIds *smithy.Schema
+
+var SupplyChainPolicyException_package *smithy.Schema
+
+var SupplyChainPolicyException_justification *smithy.Schema
+
+var SupplyChainPolicyException_expiresAt *smithy.Schema
+
+var SupplyChainPolicyType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "SupplyChainPolicyType",
+}, smithy.ShapeTypeEnum, 2)
+var SupplyChainPolicyType_CUSTOMER_MANAGED *smithy.Schema
+
+var SupplyChainPolicyType_SERVICE_MANAGED *smithy.Schema
+
+var _TaggableResourceArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "TaggableResourceArn",
+}, smithy.ShapeTypeString, 0)
+
+var _TagKey = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "TagKey",
+}, smithy.ShapeTypeString, 0)
+
+var _TagKeyList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "TagKeyList",
+}, smithy.ShapeTypeList, 1)
+var _TagKeyList_member *smithy.Schema
+
+var _TagMap = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "TagMap",
+}, smithy.ShapeTypeMap, 2)
+var _TagMap_key *smithy.Schema
+
+var _TagMap_value *smithy.Schema
+
+var _TagValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "TagValue",
+}, smithy.ShapeTypeString, 0)
+
 var ThrottlingException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "ThrottlingException",
@@ -2402,6 +3152,11 @@ var ValidationConfidenceTier_BUILD_PROVEN *smithy.Schema
 
 var ValidationConfidenceTier_RUNTIME_PROVEN *smithy.Schema
 
+var _ValidationDiagramNodeId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationDiagramNodeId",
+}, smithy.ShapeTypeString, 0)
+
 var ValidationEvidenceBody = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "ValidationEvidenceBody",
@@ -2447,12 +3202,16 @@ var _ValidationExceptionFieldList_member *smithy.Schema
 var ValidationExecutedProof = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "ValidationExecutedProof",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 5)
 var ValidationExecutedProof_code *smithy.Schema
 
 var ValidationExecutedProof_output *smithy.Schema
 
 var ValidationExecutedProof_observedEffect *smithy.Schema
+
+var ValidationExecutedProof_setting *smithy.Schema
+
+var ValidationExecutedProof_resultMaterials *smithy.Schema
 
 var ValidationExploitArtifact = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -2472,11 +3231,25 @@ var ValidationExploitArtifact_responseSnippet *smithy.Schema
 
 var ValidationExploitArtifact_effect *smithy.Schema
 
+var _ValidationLineNumber = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationLineNumber",
+}, smithy.ShapeTypeInteger, 0)
+
 var ValidationProofCode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "ValidationProofCode",
-}, smithy.ShapeTypeStructure, 1)
+}, smithy.ShapeTypeStructure, 3)
 var ValidationProofCode_proofCode *smithy.Schema
+
+var ValidationProofCode_command *smithy.Schema
+
+var ValidationProofCode_workingDirectory *smithy.Schema
+
+var _ValidationProofCommand = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationProofCommand",
+}, smithy.ShapeTypeString, 0)
 
 var _ValidationProofConsoleOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -2486,8 +3259,10 @@ var _ValidationProofConsoleOutput = smithy.NewSchema(smithy.ShapeID{
 var ValidationProofMaterial = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "ValidationProofMaterial",
-}, smithy.ShapeTypeStructure, 1)
+}, smithy.ShapeTypeStructure, 2)
 var ValidationProofMaterial_content *smithy.Schema
+
+var ValidationProofMaterial_path *smithy.Schema
 
 var _ValidationProofMaterials = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -2506,18 +3281,133 @@ var ValidationProofOutput = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var ValidationProofOutput_consoleOutput *smithy.Schema
 
+var _ValidationProofPath = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationProofPath",
+}, smithy.ShapeTypeString, 0)
+
+var ValidationProofResultChange = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationProofResultChange",
+}, smithy.ShapeTypeEnum, 4)
+var ValidationProofResultChange_CREATED *smithy.Schema
+
+var ValidationProofResultChange_MODIFIED *smithy.Schema
+
+var ValidationProofResultChange_DELETED *smithy.Schema
+
+var ValidationProofResultChange_UNCHANGED *smithy.Schema
+
+var ValidationProofResultMaterial = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationProofResultMaterial",
+}, smithy.ShapeTypeStructure, 4)
+var ValidationProofResultMaterial_path *smithy.Schema
+
+var ValidationProofResultMaterial_change *smithy.Schema
+
+var ValidationProofResultMaterial_before *smithy.Schema
+
+var ValidationProofResultMaterial_after *smithy.Schema
+
+var _ValidationProofResultMaterials = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationProofResultMaterials",
+}, smithy.ShapeTypeList, 1)
+var _ValidationProofResultMaterials_member *smithy.Schema
+
+var _ValidationProofResultPath = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationProofResultPath",
+}, smithy.ShapeTypeString, 0)
+
+var _ValidationProofResultText = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationProofResultText",
+}, smithy.ShapeTypeString, 0)
+
+var ValidationProofSetting = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationProofSetting",
+}, smithy.ShapeTypeStructure, 3)
+var ValidationProofSetting_testBoundary *smithy.Schema
+
+var ValidationProofSetting_conditions *smithy.Schema
+
+var ValidationProofSetting_substitutions *smithy.Schema
+
+var _ValidationProofSettingItem = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationProofSettingItem",
+}, smithy.ShapeTypeString, 0)
+
+var _ValidationProofSettingItems = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationProofSettingItems",
+}, smithy.ShapeTypeList, 1)
+var _ValidationProofSettingItems_member *smithy.Schema
+
+var _ValidationProofSettingText = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationProofSettingText",
+}, smithy.ShapeTypeString, 0)
+
 var _ValidationProofSummary = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "ValidationProofSummary",
 }, smithy.ShapeTypeString, 0)
 
+var _ValidationProofWorkingDirectory = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationProofWorkingDirectory",
+}, smithy.ShapeTypeString, 0)
+
 var ValidationSourceAnalysis = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "ValidationSourceAnalysis",
-}, smithy.ShapeTypeStructure, 2)
+}, smithy.ShapeTypeStructure, 4)
 var ValidationSourceAnalysis_summary *smithy.Schema
 
 var ValidationSourceAnalysis_inferredEffect *smithy.Schema
+
+var ValidationSourceAnalysis_diagram *smithy.Schema
+
+var ValidationSourceAnalysis_references *smithy.Schema
+
+var _ValidationSourceDiagram = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationSourceDiagram",
+}, smithy.ShapeTypeString, 0)
+
+var _ValidationSourceExcerpt = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationSourceExcerpt",
+}, smithy.ShapeTypeString, 0)
+
+var _ValidationSourcePath = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationSourcePath",
+}, smithy.ShapeTypeString, 0)
+
+var ValidationSourceReference = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationSourceReference",
+}, smithy.ShapeTypeStructure, 5)
+var ValidationSourceReference_nodeId *smithy.Schema
+
+var ValidationSourceReference_path *smithy.Schema
+
+var ValidationSourceReference_startLine *smithy.Schema
+
+var ValidationSourceReference_endLine *smithy.Schema
+
+var ValidationSourceReference_excerpt *smithy.Schema
+
+var _ValidationSourceReferences = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ValidationSourceReferences",
+}, smithy.ShapeTypeList, 1)
+var _ValidationSourceReferences_member *smithy.Schema
 
 var ValidationTerminalStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -2530,6 +3420,56 @@ var ValidationTerminalStatus_FAILED *smithy.Schema
 var ValidationTerminalStatus_NO_SOURCE_AVAILABLE *smithy.Schema
 
 var ValidationTerminalStatus_PARTIAL *smithy.Schema
+
+var VulnerabilityAnalysisState = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "VulnerabilityAnalysisState",
+}, smithy.ShapeTypeEnum, 6)
+var VulnerabilityAnalysisState_RESOLVED *smithy.Schema
+
+var VulnerabilityAnalysisState_RESOLVED_WITH_PEDIGREE *smithy.Schema
+
+var VulnerabilityAnalysisState_EXPLOITABLE *smithy.Schema
+
+var VulnerabilityAnalysisState_IN_TRIAGE *smithy.Schema
+
+var VulnerabilityAnalysisState_FALSE_POSITIVE *smithy.Schema
+
+var VulnerabilityAnalysisState_NOT_AFFECTED *smithy.Schema
+
+var _VulnerabilityDescription = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "VulnerabilityDescription",
+}, smithy.ShapeTypeString, 0)
+
+var _VulnerabilityId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "VulnerabilityId",
+}, smithy.ShapeTypeString, 0)
+
+var _VulnerabilityIdList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "VulnerabilityIdList",
+}, smithy.ShapeTypeList, 1)
+var _VulnerabilityIdList_member *smithy.Schema
+
+var VulnerabilitySeverity = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "VulnerabilitySeverity",
+}, smithy.ShapeTypeEnum, 7)
+var VulnerabilitySeverity_CRITICAL *smithy.Schema
+
+var VulnerabilitySeverity_HIGH *smithy.Schema
+
+var VulnerabilitySeverity_MEDIUM *smithy.Schema
+
+var VulnerabilitySeverity_LOW *smithy.Schema
+
+var VulnerabilitySeverity_INFO *smithy.Schema
+
+var VulnerabilitySeverity_NONE *smithy.Schema
+
+var VulnerabilitySeverity_UNKNOWN *smithy.Schema
 
 var AssociateCollectorInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -2638,22 +3578,108 @@ var CreateEnvironmentOutput_createdAt *smithy.Schema
 var CreateIntegrationInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "CreateIntegrationInput",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 5)
 var CreateIntegrationInput_clientToken *smithy.Schema
 
 var CreateIntegrationInput_name *smithy.Schema
 
 var CreateIntegrationInput_providerConfiguration *smithy.Schema
 
+var CreateIntegrationInput_kmsKeyId *smithy.Schema
+
+var CreateIntegrationInput_tags *smithy.Schema
+
 var CreateIntegrationOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "CreateIntegrationOutput",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 5)
 var CreateIntegrationOutput_integrationId *smithy.Schema
 
 var CreateIntegrationOutput_integrationArn *smithy.Schema
 
 var CreateIntegrationOutput_createdAt *smithy.Schema
+
+var CreateIntegrationOutput_kmsKeyId *smithy.Schema
+
+var CreateIntegrationOutput_tags *smithy.Schema
+
+var CreatePackageDecisionRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "CreatePackageDecisionRequest",
+}, smithy.ShapeTypeStructure, 2)
+var CreatePackageDecisionRequest_purl *smithy.Schema
+
+var CreatePackageDecisionRequest_clientToken *smithy.Schema
+
+var CreatePackageDecisionResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "CreatePackageDecisionResponse",
+}, smithy.ShapeTypeStructure, 6)
+var CreatePackageDecisionResponse_decisionId *smithy.Schema
+
+var CreatePackageDecisionResponse_canonicalPurl *smithy.Schema
+
+var CreatePackageDecisionResponse_evaluatedAction *smithy.Schema
+
+var CreatePackageDecisionResponse_enforcementAction *smithy.Schema
+
+var CreatePackageDecisionResponse_enforcementMode *smithy.Schema
+
+var CreatePackageDecisionResponse_reason *smithy.Schema
+
+var CreateSupplyChainPolicyExceptionRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "CreateSupplyChainPolicyExceptionRequest",
+}, smithy.ShapeTypeStructure, 3)
+var CreateSupplyChainPolicyExceptionRequest_exception *smithy.Schema
+
+var CreateSupplyChainPolicyExceptionRequest_tags *smithy.Schema
+
+var CreateSupplyChainPolicyExceptionRequest_clientToken *smithy.Schema
+
+var CreateSupplyChainPolicyExceptionResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "CreateSupplyChainPolicyExceptionResponse",
+}, smithy.ShapeTypeStructure, 7)
+var CreateSupplyChainPolicyExceptionResponse_id *smithy.Schema
+
+var CreateSupplyChainPolicyExceptionResponse_arn *smithy.Schema
+
+var CreateSupplyChainPolicyExceptionResponse_exception *smithy.Schema
+
+var CreateSupplyChainPolicyExceptionResponse_status *smithy.Schema
+
+var CreateSupplyChainPolicyExceptionResponse_createdAt *smithy.Schema
+
+var CreateSupplyChainPolicyExceptionResponse_updatedAt *smithy.Schema
+
+var CreateSupplyChainPolicyExceptionResponse_tags *smithy.Schema
+
+var CreateSupplyChainPolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "CreateSupplyChainPolicyRequest",
+}, smithy.ShapeTypeStructure, 3)
+var CreateSupplyChainPolicyRequest_policy *smithy.Schema
+
+var CreateSupplyChainPolicyRequest_tags *smithy.Schema
+
+var CreateSupplyChainPolicyRequest_clientToken *smithy.Schema
+
+var CreateSupplyChainPolicyResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "CreateSupplyChainPolicyResponse",
+}, smithy.ShapeTypeStructure, 6)
+var CreateSupplyChainPolicyResponse_id *smithy.Schema
+
+var CreateSupplyChainPolicyResponse_arn *smithy.Schema
+
+var CreateSupplyChainPolicyResponse_policy *smithy.Schema
+
+var CreateSupplyChainPolicyResponse_createdAt *smithy.Schema
+
+var CreateSupplyChainPolicyResponse_updatedAt *smithy.Schema
+
+var CreateSupplyChainPolicyResponse_tags *smithy.Schema
 
 var DeleteCollectorInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -2672,6 +3698,18 @@ var DeleteIntegrationInput = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteIntegrationInput",
 }, smithy.ShapeTypeStructure, 1)
 var DeleteIntegrationInput_integrationId *smithy.Schema
+
+var DeleteSupplyChainPolicyExceptionRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "DeleteSupplyChainPolicyExceptionRequest",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteSupplyChainPolicyExceptionRequest_id *smithy.Schema
+
+var DeleteSupplyChainPolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "DeleteSupplyChainPolicyRequest",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteSupplyChainPolicyRequest_id *smithy.Schema
 
 var DisassociateCollectorInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -2692,7 +3730,7 @@ var GetCodeFindingInput_findingId *smithy.Schema
 var GetCodeFindingOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "GetCodeFindingOutput",
-}, smithy.ShapeTypeStructure, 50)
+}, smithy.ShapeTypeStructure, 51)
 var GetCodeFindingOutput_type *smithy.Schema
 
 var GetCodeFindingOutput_title *smithy.Schema
@@ -2792,6 +3830,8 @@ var GetCodeFindingOutput_duplicateOfIssueId *smithy.Schema
 var GetCodeFindingOutput_createdIssueId *smithy.Schema
 
 var GetCodeFindingOutput_completedAt *smithy.Schema
+
+var GetCodeFindingOutput_notPursuedReason *smithy.Schema
 
 var GetCodeIssueArtifactInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -2961,7 +4001,7 @@ var GetIntegrationInput_integrationId *smithy.Schema
 var GetIntegrationOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "GetIntegrationOutput",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 9)
 var GetIntegrationOutput_integrationId *smithy.Schema
 
 var GetIntegrationOutput_integrationArn *smithy.Schema
@@ -2975,6 +4015,36 @@ var GetIntegrationOutput_providerDetails *smithy.Schema
 var GetIntegrationOutput_createdAt *smithy.Schema
 
 var GetIntegrationOutput_updatedAt *smithy.Schema
+
+var GetIntegrationOutput_kmsKeyId *smithy.Schema
+
+var GetIntegrationOutput_tags *smithy.Schema
+
+var GetPackageDecisionRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GetPackageDecisionRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetPackageDecisionRequest_decisionId *smithy.Schema
+
+var GetPackageDecisionResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GetPackageDecisionResponse",
+}, smithy.ShapeTypeStructure, 8)
+var GetPackageDecisionResponse_decisionId *smithy.Schema
+
+var GetPackageDecisionResponse_evaluatedAt *smithy.Schema
+
+var GetPackageDecisionResponse_completedAt *smithy.Schema
+
+var GetPackageDecisionResponse_canonicalPurl *smithy.Schema
+
+var GetPackageDecisionResponse_evaluatedAction *smithy.Schema
+
+var GetPackageDecisionResponse_enforcementAction *smithy.Schema
+
+var GetPackageDecisionResponse_enforcementMode *smithy.Schema
+
+var GetPackageDecisionResponse_reason *smithy.Schema
 
 var GetResourcePolicyInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -2991,6 +4061,94 @@ var GetResourcePolicyOutput_arn *smithy.Schema
 var GetResourcePolicyOutput_policy *smithy.Schema
 
 var GetResourcePolicyOutput_revisionId *smithy.Schema
+
+var GetSupplyChainManagedPolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GetSupplyChainManagedPolicyRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetSupplyChainManagedPolicyRequest_id *smithy.Schema
+
+var GetSupplyChainManagedPolicyResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GetSupplyChainManagedPolicyResponse",
+}, smithy.ShapeTypeStructure, 4)
+var GetSupplyChainManagedPolicyResponse_id *smithy.Schema
+
+var GetSupplyChainManagedPolicyResponse_arn *smithy.Schema
+
+var GetSupplyChainManagedPolicyResponse_managedBy *smithy.Schema
+
+var GetSupplyChainManagedPolicyResponse_policy *smithy.Schema
+
+var GetSupplyChainPolicyExceptionRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GetSupplyChainPolicyExceptionRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetSupplyChainPolicyExceptionRequest_id *smithy.Schema
+
+var GetSupplyChainPolicyExceptionResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GetSupplyChainPolicyExceptionResponse",
+}, smithy.ShapeTypeStructure, 7)
+var GetSupplyChainPolicyExceptionResponse_id *smithy.Schema
+
+var GetSupplyChainPolicyExceptionResponse_arn *smithy.Schema
+
+var GetSupplyChainPolicyExceptionResponse_exception *smithy.Schema
+
+var GetSupplyChainPolicyExceptionResponse_status *smithy.Schema
+
+var GetSupplyChainPolicyExceptionResponse_createdAt *smithy.Schema
+
+var GetSupplyChainPolicyExceptionResponse_updatedAt *smithy.Schema
+
+var GetSupplyChainPolicyExceptionResponse_tags *smithy.Schema
+
+var GetSupplyChainPolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GetSupplyChainPolicyRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetSupplyChainPolicyRequest_id *smithy.Schema
+
+var GetSupplyChainPolicyResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GetSupplyChainPolicyResponse",
+}, smithy.ShapeTypeStructure, 6)
+var GetSupplyChainPolicyResponse_id *smithy.Schema
+
+var GetSupplyChainPolicyResponse_arn *smithy.Schema
+
+var GetSupplyChainPolicyResponse_policy *smithy.Schema
+
+var GetSupplyChainPolicyResponse_createdAt *smithy.Schema
+
+var GetSupplyChainPolicyResponse_updatedAt *smithy.Schema
+
+var GetSupplyChainPolicyResponse_tags *smithy.Schema
+
+var GetVulnerabilityRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GetVulnerabilityRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetVulnerabilityRequest_vulnerabilityId *smithy.Schema
+
+var GetVulnerabilityResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "GetVulnerabilityResponse",
+}, smithy.ShapeTypeStructure, 7)
+var GetVulnerabilityResponse_id *smithy.Schema
+
+var GetVulnerabilityResponse_malicious *smithy.Schema
+
+var GetVulnerabilityResponse_severity *smithy.Schema
+
+var GetVulnerabilityResponse_analysisState *smithy.Schema
+
+var GetVulnerabilityResponse_description *smithy.Schema
+
+var GetVulnerabilityResponse_cwes *smithy.Schema
+
+var GetVulnerabilityResponse_advisoryUrls *smithy.Schema
 
 var ListAssociatedCollectorsInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -3115,6 +4273,24 @@ var ListCollectorsOutput = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var ListCollectorsOutput_items *smithy.Schema
 
+var ListDecisionEvidenceRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ListDecisionEvidenceRequest",
+}, smithy.ShapeTypeStructure, 3)
+var ListDecisionEvidenceRequest_decisionId *smithy.Schema
+
+var ListDecisionEvidenceRequest_maxResults *smithy.Schema
+
+var ListDecisionEvidenceRequest_nextToken *smithy.Schema
+
+var ListDecisionEvidenceResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ListDecisionEvidenceResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListDecisionEvidenceResponse_evidence *smithy.Schema
+
+var ListDecisionEvidenceResponse_nextToken *smithy.Schema
+
 var ListEnvironmentsInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
 	Name:      "ListEnvironmentsInput",
@@ -3146,6 +4322,72 @@ var ListIntegrationsOutput = smithy.NewSchema(smithy.ShapeID{
 var ListIntegrationsOutput_items *smithy.Schema
 
 var ListIntegrationsOutput_nextToken *smithy.Schema
+
+var ListPackageDecisionsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ListPackageDecisionsRequest",
+}, smithy.ShapeTypeStructure, 4)
+var ListPackageDecisionsRequest_completedAfter *smithy.Schema
+
+var ListPackageDecisionsRequest_completedBefore *smithy.Schema
+
+var ListPackageDecisionsRequest_maxResults *smithy.Schema
+
+var ListPackageDecisionsRequest_nextToken *smithy.Schema
+
+var ListPackageDecisionsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ListPackageDecisionsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListPackageDecisionsResponse_decisions *smithy.Schema
+
+var ListPackageDecisionsResponse_nextToken *smithy.Schema
+
+var ListSupplyChainPoliciesRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ListSupplyChainPoliciesRequest",
+}, smithy.ShapeTypeStructure, 3)
+var ListSupplyChainPoliciesRequest_policyType *smithy.Schema
+
+var ListSupplyChainPoliciesRequest_maxResults *smithy.Schema
+
+var ListSupplyChainPoliciesRequest_nextToken *smithy.Schema
+
+var ListSupplyChainPoliciesResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ListSupplyChainPoliciesResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListSupplyChainPoliciesResponse_policies *smithy.Schema
+
+var ListSupplyChainPoliciesResponse_nextToken *smithy.Schema
+
+var ListSupplyChainPolicyExceptionsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ListSupplyChainPolicyExceptionsRequest",
+}, smithy.ShapeTypeStructure, 2)
+var ListSupplyChainPolicyExceptionsRequest_maxResults *smithy.Schema
+
+var ListSupplyChainPolicyExceptionsRequest_nextToken *smithy.Schema
+
+var ListSupplyChainPolicyExceptionsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ListSupplyChainPolicyExceptionsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListSupplyChainPolicyExceptionsResponse_exceptions *smithy.Schema
+
+var ListSupplyChainPolicyExceptionsResponse_nextToken *smithy.Schema
+
+var ListTagsForResourceInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ListTagsForResourceInput",
+}, smithy.ShapeTypeStructure, 1)
+var ListTagsForResourceInput_resourceArn *smithy.Schema
+
+var ListTagsForResourceOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "ListTagsForResourceOutput",
+}, smithy.ShapeTypeStructure, 1)
+var ListTagsForResourceOutput_tags *smithy.Schema
 
 var PutResourcePolicyInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -3186,6 +4428,32 @@ var StartIntegrationAuthorizationOutput_codeChallenge *smithy.Schema
 var StartIntegrationAuthorizationOutput_codeChallengeMethod *smithy.Schema
 
 var StartIntegrationAuthorizationOutput_expiresAt *smithy.Schema
+
+var TagResourceInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "TagResourceInput",
+}, smithy.ShapeTypeStructure, 2)
+var TagResourceInput_resourceArn *smithy.Schema
+
+var TagResourceInput_tags *smithy.Schema
+
+var TagResourceOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "TagResourceOutput",
+}, smithy.ShapeTypeStructure, 0)
+
+var UntagResourceInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "UntagResourceInput",
+}, smithy.ShapeTypeStructure, 2)
+var UntagResourceInput_resourceArn *smithy.Schema
+
+var UntagResourceInput_tagKeys *smithy.Schema
+
+var UntagResourceOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "UntagResourceOutput",
+}, smithy.ShapeTypeStructure, 0)
 
 var UpdateCollectorInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.continuum",
@@ -3273,10 +4541,58 @@ var UpdateIntegrationOutput_createdAt *smithy.Schema
 
 var UpdateIntegrationOutput_updatedAt *smithy.Schema
 
+var UpdateSupplyChainPolicyExceptionRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "UpdateSupplyChainPolicyExceptionRequest",
+}, smithy.ShapeTypeStructure, 2)
+var UpdateSupplyChainPolicyExceptionRequest_id *smithy.Schema
+
+var UpdateSupplyChainPolicyExceptionRequest_exception *smithy.Schema
+
+var UpdateSupplyChainPolicyExceptionResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "UpdateSupplyChainPolicyExceptionResponse",
+}, smithy.ShapeTypeStructure, 6)
+var UpdateSupplyChainPolicyExceptionResponse_id *smithy.Schema
+
+var UpdateSupplyChainPolicyExceptionResponse_arn *smithy.Schema
+
+var UpdateSupplyChainPolicyExceptionResponse_exception *smithy.Schema
+
+var UpdateSupplyChainPolicyExceptionResponse_status *smithy.Schema
+
+var UpdateSupplyChainPolicyExceptionResponse_createdAt *smithy.Schema
+
+var UpdateSupplyChainPolicyExceptionResponse_updatedAt *smithy.Schema
+
+var UpdateSupplyChainPolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "UpdateSupplyChainPolicyRequest",
+}, smithy.ShapeTypeStructure, 2)
+var UpdateSupplyChainPolicyRequest_id *smithy.Schema
+
+var UpdateSupplyChainPolicyRequest_policy *smithy.Schema
+
+var UpdateSupplyChainPolicyResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.continuum",
+	Name:      "UpdateSupplyChainPolicyResponse",
+}, smithy.ShapeTypeStructure, 5)
+var UpdateSupplyChainPolicyResponse_id *smithy.Schema
+
+var UpdateSupplyChainPolicyResponse_arn *smithy.Schema
+
+var UpdateSupplyChainPolicyResponse_policy *smithy.Schema
+
+var UpdateSupplyChainPolicyResponse_createdAt *smithy.Schema
+
+var UpdateSupplyChainPolicyResponse_updatedAt *smithy.Schema
+
 // Initialize schema members after all schemas are declared to avoid
 // initialization cycles
 func init() {
 	AccessDeniedException_message = AccessDeniedException.AddMember("message", smithyprelude.String)
+
+	_AdvisoryUrlList_member = _AdvisoryUrlList.AddMember("member", _AdvisoryUrl)
 
 	AffectedPackage_name = AffectedPackage.AddMember("name", _PackageName)
 
@@ -3360,11 +4676,21 @@ func init() {
 
 	PatchCreationPolicy_DISABLED = PatchCreationPolicy.AddMember("DISABLED", smithyprelude.Unit)
 
+	FocusMode_COMPREHENSIVE = FocusMode.AddMember("COMPREHENSIVE", smithyprelude.Unit)
+
+	FocusMode_FOCUSED = FocusMode.AddMember("FOCUSED", smithyprelude.Unit)
+
+	IssueBudget_maxIssuesPerScan = IssueBudget.AddMember("maxIssuesPerScan", _MaxIssuesPerScan)
+
 	EnvironmentConfiguration_network = EnvironmentConfiguration.AddMember("network", EnvironmentNetworkConfiguration)
 
 	EnvironmentConfiguration_scanFrequency = EnvironmentConfiguration.AddMember("scanFrequency", _ScanFrequency)
 
 	EnvironmentConfiguration_patchCreationPolicy = EnvironmentConfiguration.AddMember("patchCreationPolicy", PatchCreationPolicy)
+
+	EnvironmentConfiguration_focusMode = EnvironmentConfiguration.AddMember("focusMode", FocusMode)
+
+	EnvironmentConfiguration_issueBudget = EnvironmentConfiguration.AddMember("issueBudget", IssueBudget)
 
 	ScanStatus_SUBMITTED = ScanStatus.AddMember("SUBMITTED", smithyprelude.Unit)
 
@@ -3424,6 +4750,8 @@ func init() {
 
 	FindingStatus_DISCARDED = FindingStatus.AddMember("DISCARDED", smithyprelude.Unit)
 
+	FindingStatus_NOT_PURSUED = FindingStatus.AddMember("NOT_PURSUED", smithyprelude.Unit)
+
 	FindingDiscardReason_SCANNER_VALIDATED_FALSE_POSITIVE = FindingDiscardReason.AddMember("SCANNER_VALIDATED_FALSE_POSITIVE", smithyprelude.Unit)
 
 	FindingDiscardReason_SCANNER_NEEDS_REVIEW = FindingDiscardReason.AddMember("SCANNER_NEEDS_REVIEW", smithyprelude.Unit)
@@ -3463,6 +4791,10 @@ func init() {
 	FindingSeverityId_FATAL = FindingSeverityId.AddMember("FATAL", smithyprelude.Unit)
 
 	FindingSeverityId_OTHER = FindingSeverityId.AddMember("OTHER", smithyprelude.Unit)
+
+	NotPursuedReason_FOCUS_MODE = NotPursuedReason.AddMember("FOCUS_MODE", smithyprelude.Unit)
+
+	NotPursuedReason_ISSUE_BUDGET = NotPursuedReason.AddMember("ISSUE_BUDGET", smithyprelude.Unit)
 
 	FindingSummary_findingId = FindingSummary.AddMember("findingId", _FindingId)
 
@@ -3505,6 +4837,8 @@ func init() {
 	FindingSummary_category = FindingSummary.AddMember("category", _FindingCategory)
 
 	FindingSummary_filePath = FindingSummary.AddMember("filePath", _FindingFilePath)
+
+	FindingSummary_notPursuedReason = FindingSummary.AddMember("notPursuedReason", NotPursuedReason)
 
 	_CodeFindingSummaries_member = _CodeFindingSummaries.AddMember("member", FindingSummary)
 
@@ -3622,6 +4956,62 @@ func init() {
 
 	_CollectorSummaries_member = _CollectorSummaries.AddMember("member", CollectorSummary)
 
+	Signal_PACKAGE_IDENTITY = Signal.AddMember("PACKAGE_IDENTITY", smithyprelude.Unit)
+
+	Signal_INSPECTOR_SEVERITY = Signal.AddMember("INSPECTOR_SEVERITY", smithyprelude.Unit)
+
+	Signal_KEV = Signal.AddMember("KEV", smithyprelude.Unit)
+
+	Signal_MALICIOUS = Signal.AddMember("MALICIOUS", smithyprelude.Unit)
+
+	Operator_MATCHES = Operator.AddMember("MATCHES", smithyprelude.Unit)
+
+	Operator_AT_LEAST = Operator.AddMember("AT_LEAST", smithyprelude.Unit)
+
+	Operator_EQUALS = Operator.AddMember("EQUALS", smithyprelude.Unit)
+
+	Operator_NOT_EQUALS = Operator.AddMember("NOT_EQUALS", smithyprelude.Unit)
+
+	Operator_IN = Operator.AddMember("IN", smithyprelude.Unit)
+
+	Operator_PRESENT = Operator.AddMember("PRESENT", smithyprelude.Unit)
+
+	PackageIdentity_ecosystem = PackageIdentity.AddMember("ecosystem", _Ecosystem)
+
+	PackageIdentity_name = PackageIdentity.AddMember("name", _PackageName)
+
+	PackageIdentity_version = PackageIdentity.AddMember("version", _PackageVersion)
+
+	PackageIdentity_versionRange = PackageIdentity.AddMember("versionRange", _PackageVersionRange)
+
+	InspectorSeverity_LOW = InspectorSeverity.AddMember("LOW", smithyprelude.Unit)
+
+	InspectorSeverity_MEDIUM = InspectorSeverity.AddMember("MEDIUM", smithyprelude.Unit)
+
+	InspectorSeverity_HIGH = InspectorSeverity.AddMember("HIGH", smithyprelude.Unit)
+
+	InspectorSeverity_CRITICAL = InspectorSeverity.AddMember("CRITICAL", smithyprelude.Unit)
+
+	InspectorSeverity_UNTRIAGED = InspectorSeverity.AddMember("UNTRIAGED", smithyprelude.Unit)
+
+	_ConditionStringSet_member = _ConditionStringSet.AddMember("member", _ConditionScalar)
+
+	ConditionValue_packageIdentity = ConditionValue.AddMember("packageIdentity", PackageIdentity)
+
+	ConditionValue_severity = ConditionValue.AddMember("severity", InspectorSeverity)
+
+	ConditionValue_stringValue = ConditionValue.AddMember("stringValue", _ConditionScalar)
+
+	ConditionValue_stringSet = ConditionValue.AddMember("stringSet", _ConditionStringSet)
+
+	Condition_signal = Condition.AddMember("signal", Signal)
+
+	Condition_operator = Condition.AddMember("operator", Operator)
+
+	Condition_value = Condition.AddMember("value", ConditionValue)
+
+	_ConditionList_member = _ConditionList.AddMember("member", Condition)
+
 	ConflictException_message = ConflictException.AddMember("message", smithyprelude.String)
 
 	CreateCodeConfiguration_sourceConfiguration = CreateCodeConfiguration.AddMember("sourceConfiguration", EnvironmentSourceConfiguration)
@@ -3631,6 +5021,62 @@ func init() {
 	CreateEnvironmentConfiguration_codeConfiguration = CreateEnvironmentConfiguration.AddMember("codeConfiguration", CreateCodeConfiguration)
 
 	_CweIdList_member = _CweIdList.AddMember("member", _CweId)
+
+	_CweList_member = _CweList.AddMember("member", _CweNumber)
+
+	_VulnerabilityIdList_member = _VulnerabilityIdList.AddMember("member", _VulnerabilityId)
+
+	MandatoryBaselineEvidence_baselineArn = MandatoryBaselineEvidence.AddMember("baselineArn", _ManagedPolicyArn)
+
+	MandatoryBaselineEvidence_vulnerabilityIds = MandatoryBaselineEvidence.AddMember("vulnerabilityIds", _VulnerabilityIdList)
+
+	EnforcementMode_NONE = EnforcementMode.AddMember("NONE", smithyprelude.Unit)
+
+	EnforcementMode_AUDIT = EnforcementMode.AddMember("AUDIT", smithyprelude.Unit)
+
+	EnforcementMode_ENFORCE = EnforcementMode.AddMember("ENFORCE", smithyprelude.Unit)
+
+	PolicyRuleMatchEvidence_policyArn = PolicyRuleMatchEvidence.AddMember("policyArn", _PolicyArn)
+
+	PolicyRuleMatchEvidence_ruleId = PolicyRuleMatchEvidence.AddMember("ruleId", _RuleId)
+
+	PolicyRuleMatchEvidence_enforcementMode = PolicyRuleMatchEvidence.AddMember("enforcementMode", EnforcementMode)
+
+	_RuleIdList_member = _RuleIdList.AddMember("member", _RuleId)
+
+	PolicyExceptionEvidence_exceptionArn = PolicyExceptionEvidence.AddMember("exceptionArn", _PolicyExceptionArn)
+
+	PolicyExceptionEvidence_policyArn = PolicyExceptionEvidence.AddMember("policyArn", _PolicyReferenceArn)
+
+	PolicyExceptionEvidence_ruleIds = PolicyExceptionEvidence.AddMember("ruleIds", _RuleIdList)
+
+	DecisionEvidence_mandatoryBaseline = DecisionEvidence.AddMember("mandatoryBaseline", MandatoryBaselineEvidence)
+
+	DecisionEvidence_policyRuleMatch = DecisionEvidence.AddMember("policyRuleMatch", PolicyRuleMatchEvidence)
+
+	DecisionEvidence_policyException = DecisionEvidence.AddMember("policyException", PolicyExceptionEvidence)
+
+	_DecisionEvidencePage_member = _DecisionEvidencePage.AddMember("member", DecisionEvidence)
+
+	DecisionReason_NO_DENY_MATCH = DecisionReason.AddMember("NO_DENY_MATCH", smithyprelude.Unit)
+
+	DecisionReason_MALICIOUS_PACKAGE = DecisionReason.AddMember("MALICIOUS_PACKAGE", smithyprelude.Unit)
+
+	DecisionReason_POLICY_RULE_MATCHED = DecisionReason.AddMember("POLICY_RULE_MATCHED", smithyprelude.Unit)
+
+	DeliveredChangeRequestState_OPEN = DeliveredChangeRequestState.AddMember("OPEN", smithyprelude.Unit)
+
+	DeliveredChangeRequestState_MERGED = DeliveredChangeRequestState.AddMember("MERGED", smithyprelude.Unit)
+
+	DeliveredChangeRequestState_CLOSED = DeliveredChangeRequestState.AddMember("CLOSED", smithyprelude.Unit)
+
+	DeliveredChangeRequest_state = DeliveredChangeRequest.AddMember("state", DeliveredChangeRequestState)
+
+	DeliveredChangeRequest_mergedAt = DeliveredChangeRequest.AddMember("mergedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	DeliveredChangeRequest_closedAt = DeliveredChangeRequest.AddMember("closedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	DeliveredChangeRequest_checkedAt = DeliveredChangeRequest.AddMember("checkedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
 
 	DeliveryReason_ARTIFACT_READ_FAILED = DeliveryReason.AddMember("ARTIFACT_READ_FAILED", smithyprelude.Unit)
 
@@ -3794,6 +5240,38 @@ func init() {
 
 	DeliveryReason_PATCH_CREATION_POLICY_DISABLED = DeliveryReason.AddMember("PATCH_CREATION_POLICY_DISABLED", smithyprelude.Unit)
 
+	DeliveryReason_GITHUB_ACCESS_LOST = DeliveryReason.AddMember("GITHUB_ACCESS_LOST", smithyprelude.Unit)
+
+	DeliveryReason_GITHUB_INSTALLATION_NOT_FOUND = DeliveryReason.AddMember("GITHUB_INSTALLATION_NOT_FOUND", smithyprelude.Unit)
+
+	DeliveryReason_GITLAB_ACCESS_DENIED = DeliveryReason.AddMember("GITLAB_ACCESS_DENIED", smithyprelude.Unit)
+
+	DeliveryReason_GITLAB_BASE_NOT_FOUND = DeliveryReason.AddMember("GITLAB_BASE_NOT_FOUND", smithyprelude.Unit)
+
+	DeliveryReason_GITLAB_BRANCH_CONFLICT = DeliveryReason.AddMember("GITLAB_BRANCH_CONFLICT", smithyprelude.Unit)
+
+	DeliveryReason_GITLAB_BRANCH_PROTECTED = DeliveryReason.AddMember("GITLAB_BRANCH_PROTECTED", smithyprelude.Unit)
+
+	DeliveryReason_GITLAB_NOT_FOUND = DeliveryReason.AddMember("GITLAB_NOT_FOUND", smithyprelude.Unit)
+
+	DeliveryReason_GITLAB_PROJECT_CHANGED = DeliveryReason.AddMember("GITLAB_PROJECT_CHANGED", smithyprelude.Unit)
+
+	DeliveryReason_GITLAB_PROJECT_NOT_FOUND = DeliveryReason.AddMember("GITLAB_PROJECT_NOT_FOUND", smithyprelude.Unit)
+
+	DeliveryReason_GITLAB_RATE_LIMITED = DeliveryReason.AddMember("GITLAB_RATE_LIMITED", smithyprelude.Unit)
+
+	DeliveryReason_GITLAB_REQUEST_FAILED = DeliveryReason.AddMember("GITLAB_REQUEST_FAILED", smithyprelude.Unit)
+
+	DeliveryReason_GITLAB_REQUEST_REJECTED = DeliveryReason.AddMember("GITLAB_REQUEST_REJECTED", smithyprelude.Unit)
+
+	DeliveryReason_GITLAB_RESPONSE_INVALID = DeliveryReason.AddMember("GITLAB_RESPONSE_INVALID", smithyprelude.Unit)
+
+	DeliveryReason_INVALID_GITLAB_PROVENANCE = DeliveryReason.AddMember("INVALID_GITLAB_PROVENANCE", smithyprelude.Unit)
+
+	DeliveryReason_GITLAB_DESTINATION_NOT_ENABLED = DeliveryReason.AddMember("GITLAB_DESTINATION_NOT_ENABLED", smithyprelude.Unit)
+
+	DeliveryReason_GITHUB_BRANCH_CREATION_REFUSED = DeliveryReason.AddMember("GITHUB_BRANCH_CREATION_REFUSED", smithyprelude.Unit)
+
 	DeliveryStatus_PENDING = DeliveryStatus.AddMember("PENDING", smithyprelude.Unit)
 
 	DeliveryStatus_SUCCEEDED = DeliveryStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
@@ -3803,6 +5281,8 @@ func init() {
 	DeliveryStatus_SKIPPED = DeliveryStatus.AddMember("SKIPPED", smithyprelude.Unit)
 
 	DeliveryStatus_ABANDONED = DeliveryStatus.AddMember("ABANDONED", smithyprelude.Unit)
+
+	DenyWhen_allOf = DenyWhen.AddMember("allOf", _ConditionList)
 
 	S3Target_bucket = S3Target.AddMember("bucket", _EnvironmentSourceBucketName)
 
@@ -3818,9 +5298,19 @@ func init() {
 
 	GitHubTarget_headSha = GitHubTarget.AddMember("headSha", _DeliveryGitCommitSha)
 
+	GitLabTarget_projectPath = GitLabTarget.AddMember("projectPath", _CcvGitLabTargetPath)
+
+	GitLabTarget_mergeRequestNumber = GitLabTarget.AddMember("mergeRequestNumber", _DeliveryPullRequestNumber)
+
+	GitLabTarget_mergeRequestUri = GitLabTarget.AddMember("mergeRequestUri", _GitLabMergeRequestUri)
+
+	GitLabTarget_headSha = GitLabTarget.AddMember("headSha", _DeliveryGitCommitSha)
+
 	DestinationTarget_s3 = DestinationTarget.AddMember("s3", S3Target)
 
 	DestinationTarget_github = DestinationTarget.AddMember("github", GitHubTarget)
+
+	DestinationTarget_gitlab = DestinationTarget.AddMember("gitlab", GitLabTarget)
 
 	EnvironmentConfigurationDetails_codeConfiguration = EnvironmentConfigurationDetails.AddMember("codeConfiguration", CodeConfigurationDetails)
 
@@ -3835,6 +5325,10 @@ func init() {
 	EnvironmentListEntry_createdAt = EnvironmentListEntry.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
 
 	_EnvironmentListEntries_member = _EnvironmentListEntries.AddMember("member", EnvironmentListEntry)
+
+	ExceptionStatus_ACTIVE = ExceptionStatus.AddMember("ACTIVE", smithyprelude.Unit)
+
+	ExceptionStatus_EXPIRED = ExceptionStatus.AddMember("EXPIRED", smithyprelude.Unit)
 
 	ExploitabilityVerdict_EXPLOITABLE = ExploitabilityVerdict.AddMember("EXPLOITABLE", smithyprelude.Unit)
 
@@ -4082,6 +5576,8 @@ func init() {
 
 	IntegrationSummary_updatedAt = IntegrationSummary.AddMember("updatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
 
+	IntegrationSummary_kmsKeyId = IntegrationSummary.AddMember("kmsKeyId", _KmsKeyId)
+
 	_IntegrationSummaries_member = _IntegrationSummaries.AddMember("member", IntegrationSummary)
 
 	InternalServerException_message = InternalServerException.AddMember("message", smithyprelude.String)
@@ -4110,11 +5606,43 @@ func init() {
 
 	ValidationProofMaterial_content = ValidationProofMaterial.AddMember("content", _ValidationProofMaterialText)
 
+	ValidationProofMaterial_path = ValidationProofMaterial.AddMember("path", _ValidationProofPath)
+
 	_ValidationProofMaterials_member = _ValidationProofMaterials.AddMember("member", ValidationProofMaterial)
 
 	ValidationProofCode_proofCode = ValidationProofCode.AddMember("proofCode", _ValidationProofMaterials)
 
+	ValidationProofCode_command = ValidationProofCode.AddMember("command", _ValidationProofCommand)
+
+	ValidationProofCode_workingDirectory = ValidationProofCode.AddMember("workingDirectory", _ValidationProofWorkingDirectory)
+
 	ValidationProofOutput_consoleOutput = ValidationProofOutput.AddMember("consoleOutput", _ValidationProofConsoleOutput)
+
+	_ValidationProofSettingItems_member = _ValidationProofSettingItems.AddMember("member", _ValidationProofSettingItem)
+
+	ValidationProofSetting_testBoundary = ValidationProofSetting.AddMember("testBoundary", _ValidationProofSettingText)
+
+	ValidationProofSetting_conditions = ValidationProofSetting.AddMember("conditions", _ValidationProofSettingItems)
+
+	ValidationProofSetting_substitutions = ValidationProofSetting.AddMember("substitutions", _ValidationProofSettingItems)
+
+	ValidationProofResultChange_CREATED = ValidationProofResultChange.AddMember("CREATED", smithyprelude.Unit)
+
+	ValidationProofResultChange_MODIFIED = ValidationProofResultChange.AddMember("MODIFIED", smithyprelude.Unit)
+
+	ValidationProofResultChange_DELETED = ValidationProofResultChange.AddMember("DELETED", smithyprelude.Unit)
+
+	ValidationProofResultChange_UNCHANGED = ValidationProofResultChange.AddMember("UNCHANGED", smithyprelude.Unit)
+
+	ValidationProofResultMaterial_path = ValidationProofResultMaterial.AddMember("path", _ValidationProofResultPath)
+
+	ValidationProofResultMaterial_change = ValidationProofResultMaterial.AddMember("change", ValidationProofResultChange)
+
+	ValidationProofResultMaterial_before = ValidationProofResultMaterial.AddMember("before", _ValidationProofResultText)
+
+	ValidationProofResultMaterial_after = ValidationProofResultMaterial.AddMember("after", _ValidationProofResultText)
+
+	_ValidationProofResultMaterials_member = _ValidationProofResultMaterials.AddMember("member", ValidationProofResultMaterial)
 
 	ValidationExecutedProof_code = ValidationExecutedProof.AddMember("code", ValidationProofCode)
 
@@ -4122,9 +5650,29 @@ func init() {
 
 	ValidationExecutedProof_observedEffect = ValidationExecutedProof.AddMember("observedEffect", ExploitEffect)
 
+	ValidationExecutedProof_setting = ValidationExecutedProof.AddMember("setting", ValidationProofSetting)
+
+	ValidationExecutedProof_resultMaterials = ValidationExecutedProof.AddMember("resultMaterials", _ValidationProofResultMaterials)
+
+	ValidationSourceReference_nodeId = ValidationSourceReference.AddMember("nodeId", _ValidationDiagramNodeId)
+
+	ValidationSourceReference_path = ValidationSourceReference.AddMember("path", _ValidationSourcePath)
+
+	ValidationSourceReference_startLine = ValidationSourceReference.AddMember("startLine", _ValidationLineNumber)
+
+	ValidationSourceReference_endLine = ValidationSourceReference.AddMember("endLine", _ValidationLineNumber)
+
+	ValidationSourceReference_excerpt = ValidationSourceReference.AddMember("excerpt", _ValidationSourceExcerpt)
+
+	_ValidationSourceReferences_member = _ValidationSourceReferences.AddMember("member", ValidationSourceReference)
+
 	ValidationSourceAnalysis_summary = ValidationSourceAnalysis.AddMember("summary", _ValidationProofSummary)
 
 	ValidationSourceAnalysis_inferredEffect = ValidationSourceAnalysis.AddMember("inferredEffect", ExploitEffect)
+
+	ValidationSourceAnalysis_diagram = ValidationSourceAnalysis.AddMember("diagram", _ValidationSourceDiagram)
+
+	ValidationSourceAnalysis_references = ValidationSourceAnalysis.AddMember("references", _ValidationSourceReferences)
 
 	ReasoningStep_step = ReasoningStep.AddMember("step", smithyprelude.Integer)
 
@@ -4370,6 +5918,8 @@ func init() {
 
 	PatchDelivery_updatedAt = PatchDelivery.AddMember("updatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
 
+	PatchDelivery_changeRequest = PatchDelivery.AddMember("changeRequest", DeliveredChangeRequest)
+
 	PatchBody_patch = PatchBody.AddMember("patch", _IssueArtifactContent)
 
 	PatchBody_format = PatchBody.AddMember("format", PatchFormat)
@@ -4408,6 +5958,8 @@ func init() {
 
 	_IssuePatchDeliveryFailureReasons_member = _IssuePatchDeliveryFailureReasons.AddMember("member", DeliveryReason)
 
+	_IssuePatchDeliverySkippedReasons_member = _IssuePatchDeliverySkippedReasons.AddMember("member", DeliveryReason)
+
 	IssuePatchDelivery_status = IssuePatchDelivery.AddMember("status", IssuePatchDeliveryStatus)
 
 	IssuePatchDelivery_patchCount = IssuePatchDelivery.AddMember("patchCount", _IssuePatchDeliveryCount)
@@ -4418,6 +5970,8 @@ func init() {
 
 	IssuePatchDelivery_failureReasons = IssuePatchDelivery.AddMember("failureReasons", _IssuePatchDeliveryFailureReasons)
 
+	IssuePatchDelivery_skippedReasons = IssuePatchDelivery.AddMember("skippedReasons", _IssuePatchDeliverySkippedReasons)
+
 	KubernetesClusterRoleConfiguration_roleArn = KubernetesClusterRoleConfiguration.AddMember("roleArn", _KubernetesClusterRoleArn)
 
 	KubernetesClusterRoleConfiguration_externalId = KubernetesClusterRoleConfiguration.AddMember("externalId", _KubernetesClusterExternalId)
@@ -4426,7 +5980,85 @@ func init() {
 
 	KubernetesClusterRoleUpdate_remove = KubernetesClusterRoleUpdate.AddMember("remove", RemoveKubernetesClusterRole)
 
+	SupplyChainPolicyType_CUSTOMER_MANAGED = SupplyChainPolicyType.AddMember("CUSTOMER_MANAGED", smithyprelude.Unit)
+
+	SupplyChainPolicyType_SERVICE_MANAGED = SupplyChainPolicyType.AddMember("SERVICE_MANAGED", smithyprelude.Unit)
+
+	ManagedPolicySummary_id = ManagedPolicySummary.AddMember("id", _ManagedPolicyId)
+
+	ManagedPolicySummary_policyType = ManagedPolicySummary.AddMember("policyType", SupplyChainPolicyType)
+
+	ManagedPolicySummary_arn = ManagedPolicySummary.AddMember("arn", _ManagedPolicyArn)
+
+	ManagedPolicySummary_managedBy = ManagedPolicySummary.AddMember("managedBy", _ServicePrincipal)
+
+	ManagedPolicySummary_name = ManagedPolicySummary.AddMember("name", _PolicyName)
+
 	OAuthCodeChallengeMethod_S256 = OAuthCodeChallengeMethod.AddMember("S256", smithyprelude.Unit)
+
+	PackageAction_ALLOW = PackageAction.AddMember("ALLOW", smithyprelude.Unit)
+
+	PackageAction_DENY = PackageAction.AddMember("DENY", smithyprelude.Unit)
+
+	PackageDecisionSummary_decisionId = PackageDecisionSummary.AddMember("decisionId", _DecisionId)
+
+	PackageDecisionSummary_evaluatedAt = PackageDecisionSummary.AddMember("evaluatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	PackageDecisionSummary_completedAt = PackageDecisionSummary.AddMember("completedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	PackageDecisionSummary_canonicalPurl = PackageDecisionSummary.AddMember("canonicalPurl", _PackageUrl)
+
+	PackageDecisionSummary_evaluatedAction = PackageDecisionSummary.AddMember("evaluatedAction", PackageAction)
+
+	PackageDecisionSummary_enforcementAction = PackageDecisionSummary.AddMember("enforcementAction", PackageAction)
+
+	PackageDecisionSummary_enforcementMode = PackageDecisionSummary.AddMember("enforcementMode", EnforcementMode)
+
+	PackageDecisionSummary_reason = PackageDecisionSummary.AddMember("reason", DecisionReason)
+
+	_PackageDecisionSummaryList_member = _PackageDecisionSummaryList.AddMember("member", PackageDecisionSummary)
+
+	PolicyEnforcementMode_AUDIT = PolicyEnforcementMode.AddMember("AUDIT", smithyprelude.Unit)
+
+	PolicyEnforcementMode_ENFORCE = PolicyEnforcementMode.AddMember("ENFORCE", smithyprelude.Unit)
+
+	PolicyExceptionSummary_id = PolicyExceptionSummary.AddMember("id", _PolicyExceptionId)
+
+	PolicyExceptionSummary_arn = PolicyExceptionSummary.AddMember("arn", _PolicyExceptionArn)
+
+	PolicyExceptionSummary_name = PolicyExceptionSummary.AddMember("name", _ExceptionName)
+
+	PolicyExceptionSummary_policyArn = PolicyExceptionSummary.AddMember("policyArn", _PolicyReferenceArn)
+
+	PolicyExceptionSummary_ruleIds = PolicyExceptionSummary.AddMember("ruleIds", _RuleIdList)
+
+	PolicyExceptionSummary_status = PolicyExceptionSummary.AddMember("status", ExceptionStatus)
+
+	PolicyExceptionSummary_expiresAt = PolicyExceptionSummary.AddMember("expiresAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	PolicyExceptionSummary_createdAt = PolicyExceptionSummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	PolicyExceptionSummary_updatedAt = PolicyExceptionSummary.AddMember("updatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	_PolicyExceptionSummaryList_member = _PolicyExceptionSummaryList.AddMember("member", PolicyExceptionSummary)
+
+	PolicySummary_id = PolicySummary.AddMember("id", _PolicyId)
+
+	PolicySummary_policyType = PolicySummary.AddMember("policyType", SupplyChainPolicyType)
+
+	PolicySummary_arn = PolicySummary.AddMember("arn", _PolicyArn)
+
+	PolicySummary_name = PolicySummary.AddMember("name", _PolicyName)
+
+	PolicySummary_createdAt = PolicySummary.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	PolicySummary_updatedAt = PolicySummary.AddMember("updatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	PolicyListEntry_policy = PolicyListEntry.AddMember("policy", PolicySummary)
+
+	PolicyListEntry_managedPolicy = PolicyListEntry.AddMember("managedPolicy", ManagedPolicySummary)
+
+	_PolicyList_member = _PolicyList.AddMember("member", PolicyListEntry)
 
 	S3Configuration_bucket = S3Configuration.AddMember("bucket", _IntegrationS3BucketName)
 
@@ -4442,11 +6074,43 @@ func init() {
 
 	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", smithyprelude.String)
 
+	Rule_ruleId = Rule.AddMember("ruleId", _RuleId)
+
+	Rule_enforcementMode = Rule.AddMember("enforcementMode", PolicyEnforcementMode)
+
+	Rule_denyWhen = Rule.AddMember("denyWhen", DenyWhen)
+
+	_RuleList_member = _RuleList.AddMember("member", Rule)
+
 	ServiceQuotaExceededException_message = ServiceQuotaExceededException.AddMember("message", smithyprelude.String)
 
 	ServiceQuotaExceededException_quotaCode = ServiceQuotaExceededException.AddMember("quotaCode", smithyprelude.String)
 
 	ServiceQuotaExceededException_serviceCode = ServiceQuotaExceededException.AddMember("serviceCode", smithyprelude.String)
+
+	SupplyChainPolicy_name = SupplyChainPolicy.AddMember("name", _PolicyName)
+
+	SupplyChainPolicy_description = SupplyChainPolicy.AddMember("description", _PolicyDescription)
+
+	SupplyChainPolicy_rules = SupplyChainPolicy.AddMember("rules", _RuleList)
+
+	SupplyChainPolicyException_name = SupplyChainPolicyException.AddMember("name", _ExceptionName)
+
+	SupplyChainPolicyException_policyArn = SupplyChainPolicyException.AddMember("policyArn", _PolicyReferenceArn)
+
+	SupplyChainPolicyException_ruleIds = SupplyChainPolicyException.AddMember("ruleIds", _RuleIdList)
+
+	SupplyChainPolicyException_package = SupplyChainPolicyException.AddMember("package", PackageIdentity)
+
+	SupplyChainPolicyException_justification = SupplyChainPolicyException.AddMember("justification", _Justification)
+
+	SupplyChainPolicyException_expiresAt = SupplyChainPolicyException.AddMember("expiresAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	_TagKeyList_member = _TagKeyList.AddMember("member", _TagKey)
+
+	_TagMap_key = _TagMap.AddMember("key", _TagKey)
+
+	_TagMap_value = _TagMap.AddMember("value", _TagValue)
 
 	ThrottlingException_message = ThrottlingException.AddMember("message", smithyprelude.String)
 
@@ -4472,11 +6136,37 @@ func init() {
 
 	ValidationException_fieldList = ValidationException.AddMember("fieldList", _ValidationExceptionFieldList)
 
+	VulnerabilityAnalysisState_RESOLVED = VulnerabilityAnalysisState.AddMember("RESOLVED", smithyprelude.Unit)
+
+	VulnerabilityAnalysisState_RESOLVED_WITH_PEDIGREE = VulnerabilityAnalysisState.AddMember("RESOLVED_WITH_PEDIGREE", smithyprelude.Unit)
+
+	VulnerabilityAnalysisState_EXPLOITABLE = VulnerabilityAnalysisState.AddMember("EXPLOITABLE", smithyprelude.Unit)
+
+	VulnerabilityAnalysisState_IN_TRIAGE = VulnerabilityAnalysisState.AddMember("IN_TRIAGE", smithyprelude.Unit)
+
+	VulnerabilityAnalysisState_FALSE_POSITIVE = VulnerabilityAnalysisState.AddMember("FALSE_POSITIVE", smithyprelude.Unit)
+
+	VulnerabilityAnalysisState_NOT_AFFECTED = VulnerabilityAnalysisState.AddMember("NOT_AFFECTED", smithyprelude.Unit)
+
+	VulnerabilitySeverity_CRITICAL = VulnerabilitySeverity.AddMember("CRITICAL", smithyprelude.Unit)
+
+	VulnerabilitySeverity_HIGH = VulnerabilitySeverity.AddMember("HIGH", smithyprelude.Unit)
+
+	VulnerabilitySeverity_MEDIUM = VulnerabilitySeverity.AddMember("MEDIUM", smithyprelude.Unit)
+
+	VulnerabilitySeverity_LOW = VulnerabilitySeverity.AddMember("LOW", smithyprelude.Unit)
+
+	VulnerabilitySeverity_INFO = VulnerabilitySeverity.AddMember("INFO", smithyprelude.Unit)
+
+	VulnerabilitySeverity_NONE = VulnerabilitySeverity.AddMember("NONE", smithyprelude.Unit)
+
+	VulnerabilitySeverity_UNKNOWN = VulnerabilitySeverity.AddMember("UNKNOWN", smithyprelude.Unit)
+
 	AssociateCollectorInput_environmentId = AssociateCollectorInput.AddMember("environmentId", _EnvironmentId, &smithytraits.HTTPLabel{})
 
 	AssociateCollectorInput_clientToken = AssociateCollectorInput.AddMember("clientToken", _AssociationClientToken)
 
-	AssociateCollectorInput_collectorArn = AssociateCollectorInput.AddMember("collectorArn", _CollectorArn)
+	AssociateCollectorInput_collectorArn = AssociateCollectorInput.AddMember("collectorArn", _AssociationCollectorArn)
 
 	AssociateCollectorInput_collectorDataAccessRoleArn = AssociateCollectorInput.AddMember("collectorDataAccessRoleArn", _EnvironmentSourceRoleArn)
 
@@ -4542,11 +6232,73 @@ func init() {
 
 	CreateIntegrationInput_providerConfiguration = CreateIntegrationInput.AddMember("providerConfiguration", ProviderConfiguration)
 
+	CreateIntegrationInput_kmsKeyId = CreateIntegrationInput.AddMember("kmsKeyId", _KmsKeyId)
+
+	CreateIntegrationInput_tags = CreateIntegrationInput.AddMember("tags", _TagMap)
+
 	CreateIntegrationOutput_integrationId = CreateIntegrationOutput.AddMember("integrationId", _IntegrationId)
 
 	CreateIntegrationOutput_integrationArn = CreateIntegrationOutput.AddMember("integrationArn", _IntegrationArn)
 
 	CreateIntegrationOutput_createdAt = CreateIntegrationOutput.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	CreateIntegrationOutput_kmsKeyId = CreateIntegrationOutput.AddMember("kmsKeyId", _KmsKeyId)
+
+	CreateIntegrationOutput_tags = CreateIntegrationOutput.AddMember("tags", _TagMap)
+
+	CreatePackageDecisionRequest_purl = CreatePackageDecisionRequest.AddMember("purl", _PackageUrl)
+
+	CreatePackageDecisionRequest_clientToken = CreatePackageDecisionRequest.AddMember("clientToken", _ClientToken)
+
+	CreatePackageDecisionResponse_decisionId = CreatePackageDecisionResponse.AddMember("decisionId", _DecisionId)
+
+	CreatePackageDecisionResponse_canonicalPurl = CreatePackageDecisionResponse.AddMember("canonicalPurl", _PackageUrl)
+
+	CreatePackageDecisionResponse_evaluatedAction = CreatePackageDecisionResponse.AddMember("evaluatedAction", PackageAction)
+
+	CreatePackageDecisionResponse_enforcementAction = CreatePackageDecisionResponse.AddMember("enforcementAction", PackageAction)
+
+	CreatePackageDecisionResponse_enforcementMode = CreatePackageDecisionResponse.AddMember("enforcementMode", EnforcementMode)
+
+	CreatePackageDecisionResponse_reason = CreatePackageDecisionResponse.AddMember("reason", DecisionReason)
+
+	CreateSupplyChainPolicyExceptionRequest_exception = CreateSupplyChainPolicyExceptionRequest.AddMember("exception", SupplyChainPolicyException)
+
+	CreateSupplyChainPolicyExceptionRequest_tags = CreateSupplyChainPolicyExceptionRequest.AddMember("tags", _TagMap)
+
+	CreateSupplyChainPolicyExceptionRequest_clientToken = CreateSupplyChainPolicyExceptionRequest.AddMember("clientToken", _ClientToken)
+
+	CreateSupplyChainPolicyExceptionResponse_id = CreateSupplyChainPolicyExceptionResponse.AddMember("id", _PolicyExceptionId)
+
+	CreateSupplyChainPolicyExceptionResponse_arn = CreateSupplyChainPolicyExceptionResponse.AddMember("arn", _PolicyExceptionArn)
+
+	CreateSupplyChainPolicyExceptionResponse_exception = CreateSupplyChainPolicyExceptionResponse.AddMember("exception", SupplyChainPolicyException)
+
+	CreateSupplyChainPolicyExceptionResponse_status = CreateSupplyChainPolicyExceptionResponse.AddMember("status", ExceptionStatus)
+
+	CreateSupplyChainPolicyExceptionResponse_createdAt = CreateSupplyChainPolicyExceptionResponse.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	CreateSupplyChainPolicyExceptionResponse_updatedAt = CreateSupplyChainPolicyExceptionResponse.AddMember("updatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	CreateSupplyChainPolicyExceptionResponse_tags = CreateSupplyChainPolicyExceptionResponse.AddMember("tags", _TagMap)
+
+	CreateSupplyChainPolicyRequest_policy = CreateSupplyChainPolicyRequest.AddMember("policy", SupplyChainPolicy)
+
+	CreateSupplyChainPolicyRequest_tags = CreateSupplyChainPolicyRequest.AddMember("tags", _TagMap)
+
+	CreateSupplyChainPolicyRequest_clientToken = CreateSupplyChainPolicyRequest.AddMember("clientToken", _ClientToken)
+
+	CreateSupplyChainPolicyResponse_id = CreateSupplyChainPolicyResponse.AddMember("id", _PolicyId)
+
+	CreateSupplyChainPolicyResponse_arn = CreateSupplyChainPolicyResponse.AddMember("arn", _PolicyArn)
+
+	CreateSupplyChainPolicyResponse_policy = CreateSupplyChainPolicyResponse.AddMember("policy", SupplyChainPolicy)
+
+	CreateSupplyChainPolicyResponse_createdAt = CreateSupplyChainPolicyResponse.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	CreateSupplyChainPolicyResponse_updatedAt = CreateSupplyChainPolicyResponse.AddMember("updatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	CreateSupplyChainPolicyResponse_tags = CreateSupplyChainPolicyResponse.AddMember("tags", _TagMap)
 
 	DeleteCollectorInput_collectorId = DeleteCollectorInput.AddMember("collectorId", _CollectorId, &smithytraits.HTTPLabel{})
 
@@ -4554,9 +6306,13 @@ func init() {
 
 	DeleteIntegrationInput_integrationId = DeleteIntegrationInput.AddMember("integrationId", _IntegrationId, &smithytraits.HTTPLabel{})
 
+	DeleteSupplyChainPolicyExceptionRequest_id = DeleteSupplyChainPolicyExceptionRequest.AddMember("id", _PolicyExceptionId, &smithytraits.HTTPLabel{})
+
+	DeleteSupplyChainPolicyRequest_id = DeleteSupplyChainPolicyRequest.AddMember("id", _PolicyId, &smithytraits.HTTPLabel{})
+
 	DisassociateCollectorInput_environmentId = DisassociateCollectorInput.AddMember("environmentId", _EnvironmentId, &smithytraits.HTTPLabel{})
 
-	DisassociateCollectorInput_collectorArn = DisassociateCollectorInput.AddMember("collectorArn", _CollectorArn)
+	DisassociateCollectorInput_collectorArn = DisassociateCollectorInput.AddMember("collectorArn", _AssociationCollectorArn)
 
 	GetCodeFindingInput_environmentId = GetCodeFindingInput.AddMember("environmentId", _EnvironmentId, &smithytraits.HTTPLabel{})
 
@@ -4661,6 +6417,8 @@ func init() {
 	GetCodeFindingOutput_createdIssueId = GetCodeFindingOutput.AddMember("createdIssueId", _IssueId)
 
 	GetCodeFindingOutput_completedAt = GetCodeFindingOutput.AddMember("completedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	GetCodeFindingOutput_notPursuedReason = GetCodeFindingOutput.AddMember("notPursuedReason", NotPursuedReason)
 
 	GetCodeIssueArtifactInput_environmentId = GetCodeIssueArtifactInput.AddMember("environmentId", _EnvironmentId, &smithytraits.HTTPLabel{})
 
@@ -4788,6 +6546,28 @@ func init() {
 
 	GetIntegrationOutput_updatedAt = GetIntegrationOutput.AddMember("updatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
 
+	GetIntegrationOutput_kmsKeyId = GetIntegrationOutput.AddMember("kmsKeyId", _KmsKeyId)
+
+	GetIntegrationOutput_tags = GetIntegrationOutput.AddMember("tags", _TagMap)
+
+	GetPackageDecisionRequest_decisionId = GetPackageDecisionRequest.AddMember("decisionId", _DecisionId, &smithytraits.HTTPLabel{})
+
+	GetPackageDecisionResponse_decisionId = GetPackageDecisionResponse.AddMember("decisionId", _DecisionId)
+
+	GetPackageDecisionResponse_evaluatedAt = GetPackageDecisionResponse.AddMember("evaluatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	GetPackageDecisionResponse_completedAt = GetPackageDecisionResponse.AddMember("completedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	GetPackageDecisionResponse_canonicalPurl = GetPackageDecisionResponse.AddMember("canonicalPurl", _PackageUrl)
+
+	GetPackageDecisionResponse_evaluatedAction = GetPackageDecisionResponse.AddMember("evaluatedAction", PackageAction)
+
+	GetPackageDecisionResponse_enforcementAction = GetPackageDecisionResponse.AddMember("enforcementAction", PackageAction)
+
+	GetPackageDecisionResponse_enforcementMode = GetPackageDecisionResponse.AddMember("enforcementMode", EnforcementMode)
+
+	GetPackageDecisionResponse_reason = GetPackageDecisionResponse.AddMember("reason", DecisionReason)
+
 	GetResourcePolicyInput_arn = GetResourcePolicyInput.AddMember("arn", _ResourcePolicyTargetArn, &smithytraits.HTTPQuery{Name: "arn"})
 
 	GetResourcePolicyOutput_arn = GetResourcePolicyOutput.AddMember("arn", _ResourcePolicyTargetArn)
@@ -4795,6 +6575,62 @@ func init() {
 	GetResourcePolicyOutput_policy = GetResourcePolicyOutput.AddMember("policy", _ResourcePolicyDocument)
 
 	GetResourcePolicyOutput_revisionId = GetResourcePolicyOutput.AddMember("revisionId", _ResourcePolicyRevisionId)
+
+	GetSupplyChainManagedPolicyRequest_id = GetSupplyChainManagedPolicyRequest.AddMember("id", _ManagedPolicyId, &smithytraits.HTTPLabel{})
+
+	GetSupplyChainManagedPolicyResponse_id = GetSupplyChainManagedPolicyResponse.AddMember("id", _ManagedPolicyId)
+
+	GetSupplyChainManagedPolicyResponse_arn = GetSupplyChainManagedPolicyResponse.AddMember("arn", _ManagedPolicyArn)
+
+	GetSupplyChainManagedPolicyResponse_managedBy = GetSupplyChainManagedPolicyResponse.AddMember("managedBy", _ServicePrincipal)
+
+	GetSupplyChainManagedPolicyResponse_policy = GetSupplyChainManagedPolicyResponse.AddMember("policy", SupplyChainPolicy)
+
+	GetSupplyChainPolicyExceptionRequest_id = GetSupplyChainPolicyExceptionRequest.AddMember("id", _PolicyExceptionId, &smithytraits.HTTPLabel{})
+
+	GetSupplyChainPolicyExceptionResponse_id = GetSupplyChainPolicyExceptionResponse.AddMember("id", _PolicyExceptionId)
+
+	GetSupplyChainPolicyExceptionResponse_arn = GetSupplyChainPolicyExceptionResponse.AddMember("arn", _PolicyExceptionArn)
+
+	GetSupplyChainPolicyExceptionResponse_exception = GetSupplyChainPolicyExceptionResponse.AddMember("exception", SupplyChainPolicyException)
+
+	GetSupplyChainPolicyExceptionResponse_status = GetSupplyChainPolicyExceptionResponse.AddMember("status", ExceptionStatus)
+
+	GetSupplyChainPolicyExceptionResponse_createdAt = GetSupplyChainPolicyExceptionResponse.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	GetSupplyChainPolicyExceptionResponse_updatedAt = GetSupplyChainPolicyExceptionResponse.AddMember("updatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	GetSupplyChainPolicyExceptionResponse_tags = GetSupplyChainPolicyExceptionResponse.AddMember("tags", _TagMap)
+
+	GetSupplyChainPolicyRequest_id = GetSupplyChainPolicyRequest.AddMember("id", _PolicyId, &smithytraits.HTTPLabel{})
+
+	GetSupplyChainPolicyResponse_id = GetSupplyChainPolicyResponse.AddMember("id", _PolicyId)
+
+	GetSupplyChainPolicyResponse_arn = GetSupplyChainPolicyResponse.AddMember("arn", _PolicyArn)
+
+	GetSupplyChainPolicyResponse_policy = GetSupplyChainPolicyResponse.AddMember("policy", SupplyChainPolicy)
+
+	GetSupplyChainPolicyResponse_createdAt = GetSupplyChainPolicyResponse.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	GetSupplyChainPolicyResponse_updatedAt = GetSupplyChainPolicyResponse.AddMember("updatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	GetSupplyChainPolicyResponse_tags = GetSupplyChainPolicyResponse.AddMember("tags", _TagMap)
+
+	GetVulnerabilityRequest_vulnerabilityId = GetVulnerabilityRequest.AddMember("vulnerabilityId", _VulnerabilityId, &smithytraits.HTTPLabel{})
+
+	GetVulnerabilityResponse_id = GetVulnerabilityResponse.AddMember("id", _VulnerabilityId)
+
+	GetVulnerabilityResponse_malicious = GetVulnerabilityResponse.AddMember("malicious", smithyprelude.Boolean)
+
+	GetVulnerabilityResponse_severity = GetVulnerabilityResponse.AddMember("severity", VulnerabilitySeverity)
+
+	GetVulnerabilityResponse_analysisState = GetVulnerabilityResponse.AddMember("analysisState", VulnerabilityAnalysisState)
+
+	GetVulnerabilityResponse_description = GetVulnerabilityResponse.AddMember("description", _VulnerabilityDescription)
+
+	GetVulnerabilityResponse_cwes = GetVulnerabilityResponse.AddMember("cwes", _CweList)
+
+	GetVulnerabilityResponse_advisoryUrls = GetVulnerabilityResponse.AddMember("advisoryUrls", _AdvisoryUrlList)
 
 	ListAssociatedCollectorsInput_environmentId = ListAssociatedCollectorsInput.AddMember("environmentId", _EnvironmentId, &smithytraits.HTTPLabel{})
 
@@ -4862,6 +6698,16 @@ func init() {
 
 	ListCollectorsOutput_items = ListCollectorsOutput.AddMember("items", _CollectorSummaries)
 
+	ListDecisionEvidenceRequest_decisionId = ListDecisionEvidenceRequest.AddMember("decisionId", _DecisionId, &smithytraits.HTTPLabel{})
+
+	ListDecisionEvidenceRequest_maxResults = ListDecisionEvidenceRequest.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
+
+	ListDecisionEvidenceRequest_nextToken = ListDecisionEvidenceRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
+
+	ListDecisionEvidenceResponse_evidence = ListDecisionEvidenceResponse.AddMember("evidence", _DecisionEvidencePage)
+
+	ListDecisionEvidenceResponse_nextToken = ListDecisionEvidenceResponse.AddMember("nextToken", _NextToken)
+
 	ListEnvironmentsInput_maxResults = ListEnvironmentsInput.AddMember("maxResults", _MaxResults, &smithytraits.HTTPQuery{Name: "maxResults"})
 
 	ListEnvironmentsInput_nextToken = ListEnvironmentsInput.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
@@ -4877,6 +6723,40 @@ func init() {
 	ListIntegrationsOutput_items = ListIntegrationsOutput.AddMember("items", _IntegrationSummaries)
 
 	ListIntegrationsOutput_nextToken = ListIntegrationsOutput.AddMember("nextToken", _NextToken)
+
+	ListPackageDecisionsRequest_completedAfter = ListPackageDecisionsRequest.AddMember("completedAfter", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "completedAfter"})
+
+	ListPackageDecisionsRequest_completedBefore = ListPackageDecisionsRequest.AddMember("completedBefore", smithyprelude.Timestamp, &smithytraits.HTTPQuery{Name: "completedBefore"})
+
+	ListPackageDecisionsRequest_maxResults = ListPackageDecisionsRequest.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
+
+	ListPackageDecisionsRequest_nextToken = ListPackageDecisionsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
+
+	ListPackageDecisionsResponse_decisions = ListPackageDecisionsResponse.AddMember("decisions", _PackageDecisionSummaryList)
+
+	ListPackageDecisionsResponse_nextToken = ListPackageDecisionsResponse.AddMember("nextToken", _NextToken)
+
+	ListSupplyChainPoliciesRequest_policyType = ListSupplyChainPoliciesRequest.AddMember("policyType", SupplyChainPolicyType, &smithytraits.HTTPQuery{Name: "policyType"})
+
+	ListSupplyChainPoliciesRequest_maxResults = ListSupplyChainPoliciesRequest.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
+
+	ListSupplyChainPoliciesRequest_nextToken = ListSupplyChainPoliciesRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
+
+	ListSupplyChainPoliciesResponse_policies = ListSupplyChainPoliciesResponse.AddMember("policies", _PolicyList)
+
+	ListSupplyChainPoliciesResponse_nextToken = ListSupplyChainPoliciesResponse.AddMember("nextToken", _NextToken)
+
+	ListSupplyChainPolicyExceptionsRequest_maxResults = ListSupplyChainPolicyExceptionsRequest.AddMember("maxResults", smithyprelude.Integer, &smithytraits.HTTPQuery{Name: "maxResults"})
+
+	ListSupplyChainPolicyExceptionsRequest_nextToken = ListSupplyChainPolicyExceptionsRequest.AddMember("nextToken", _NextToken, &smithytraits.HTTPQuery{Name: "nextToken"})
+
+	ListSupplyChainPolicyExceptionsResponse_exceptions = ListSupplyChainPolicyExceptionsResponse.AddMember("exceptions", _PolicyExceptionSummaryList)
+
+	ListSupplyChainPolicyExceptionsResponse_nextToken = ListSupplyChainPolicyExceptionsResponse.AddMember("nextToken", _NextToken)
+
+	ListTagsForResourceInput_resourceArn = ListTagsForResourceInput.AddMember("resourceArn", _TaggableResourceArn, &smithytraits.HTTPLabel{})
+
+	ListTagsForResourceOutput_tags = ListTagsForResourceOutput.AddMember("tags", _TagMap)
 
 	PutResourcePolicyInput_arn = PutResourcePolicyInput.AddMember("arn", _ResourcePolicyTargetArn)
 
@@ -4901,6 +6781,14 @@ func init() {
 	StartIntegrationAuthorizationOutput_codeChallengeMethod = StartIntegrationAuthorizationOutput.AddMember("codeChallengeMethod", OAuthCodeChallengeMethod)
 
 	StartIntegrationAuthorizationOutput_expiresAt = StartIntegrationAuthorizationOutput.AddMember("expiresAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	TagResourceInput_resourceArn = TagResourceInput.AddMember("resourceArn", _TaggableResourceArn, &smithytraits.HTTPLabel{})
+
+	TagResourceInput_tags = TagResourceInput.AddMember("tags", _TagMap)
+
+	UntagResourceInput_resourceArn = UntagResourceInput.AddMember("resourceArn", _TaggableResourceArn, &smithytraits.HTTPLabel{})
+
+	UntagResourceInput_tagKeys = UntagResourceInput.AddMember("tagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "tagKeys"})
 
 	UpdateCollectorInput_collectorId = UpdateCollectorInput.AddMember("collectorId", _CollectorId, &smithytraits.HTTPLabel{})
 
@@ -4963,5 +6851,35 @@ func init() {
 	UpdateIntegrationOutput_createdAt = UpdateIntegrationOutput.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
 
 	UpdateIntegrationOutput_updatedAt = UpdateIntegrationOutput.AddMember("updatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	UpdateSupplyChainPolicyExceptionRequest_id = UpdateSupplyChainPolicyExceptionRequest.AddMember("id", _PolicyExceptionId, &smithytraits.HTTPLabel{})
+
+	UpdateSupplyChainPolicyExceptionRequest_exception = UpdateSupplyChainPolicyExceptionRequest.AddMember("exception", SupplyChainPolicyException)
+
+	UpdateSupplyChainPolicyExceptionResponse_id = UpdateSupplyChainPolicyExceptionResponse.AddMember("id", _PolicyExceptionId)
+
+	UpdateSupplyChainPolicyExceptionResponse_arn = UpdateSupplyChainPolicyExceptionResponse.AddMember("arn", _PolicyExceptionArn)
+
+	UpdateSupplyChainPolicyExceptionResponse_exception = UpdateSupplyChainPolicyExceptionResponse.AddMember("exception", SupplyChainPolicyException)
+
+	UpdateSupplyChainPolicyExceptionResponse_status = UpdateSupplyChainPolicyExceptionResponse.AddMember("status", ExceptionStatus)
+
+	UpdateSupplyChainPolicyExceptionResponse_createdAt = UpdateSupplyChainPolicyExceptionResponse.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	UpdateSupplyChainPolicyExceptionResponse_updatedAt = UpdateSupplyChainPolicyExceptionResponse.AddMember("updatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	UpdateSupplyChainPolicyRequest_id = UpdateSupplyChainPolicyRequest.AddMember("id", _PolicyId, &smithytraits.HTTPLabel{})
+
+	UpdateSupplyChainPolicyRequest_policy = UpdateSupplyChainPolicyRequest.AddMember("policy", SupplyChainPolicy)
+
+	UpdateSupplyChainPolicyResponse_id = UpdateSupplyChainPolicyResponse.AddMember("id", _PolicyId)
+
+	UpdateSupplyChainPolicyResponse_arn = UpdateSupplyChainPolicyResponse.AddMember("arn", _PolicyArn)
+
+	UpdateSupplyChainPolicyResponse_policy = UpdateSupplyChainPolicyResponse.AddMember("policy", SupplyChainPolicy)
+
+	UpdateSupplyChainPolicyResponse_createdAt = UpdateSupplyChainPolicyResponse.AddMember("createdAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
+
+	UpdateSupplyChainPolicyResponse_updatedAt = UpdateSupplyChainPolicyResponse.AddMember("updatedAt", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
 
 }

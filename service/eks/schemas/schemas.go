@@ -2921,7 +2921,7 @@ var PodGcControllerVersionConfig_terminatedPodGcThreshold *smithy.Schema
 var PodIdentityAssociation = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.eks",
 	Name:      "PodIdentityAssociation",
-}, smithy.ShapeTypeStructure, 14)
+}, smithy.ShapeTypeStructure, 15)
 var PodIdentityAssociation_clusterName *smithy.Schema
 
 var PodIdentityAssociation_namespace *smithy.Schema
@@ -2949,6 +2949,8 @@ var PodIdentityAssociation_targetRoleArn *smithy.Schema
 var PodIdentityAssociation_externalId *smithy.Schema
 
 var PodIdentityAssociation_policy *smithy.Schema
+
+var PodIdentityAssociation_workloadIdentityConfig *smithy.Schema
 
 var _PodIdentityAssociationSummaries = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.eks",
@@ -3754,6 +3756,26 @@ var WarmPoolState_RUNNING *smithy.Schema
 
 var WarmPoolState_HIBERNATED *smithy.Schema
 
+var WorkloadIdentityConfigRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.eks",
+	Name:      "WorkloadIdentityConfigRequest",
+}, smithy.ShapeTypeStructure, 3)
+var WorkloadIdentityConfigRequest_enabled *smithy.Schema
+
+var WorkloadIdentityConfigRequest_templateArn *smithy.Schema
+
+var WorkloadIdentityConfigRequest_providerArn *smithy.Schema
+
+var WorkloadIdentityConfigResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.eks",
+	Name:      "WorkloadIdentityConfigResponse",
+}, smithy.ShapeTypeStructure, 3)
+var WorkloadIdentityConfigResponse_enabled *smithy.Schema
+
+var WorkloadIdentityConfigResponse_templateArn *smithy.Schema
+
+var WorkloadIdentityConfigResponse_providerArn *smithy.Schema
+
 var _ZeroCapacity = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.eks",
 	Name:      "ZeroCapacity",
@@ -4114,7 +4136,7 @@ var CreateNodegroupResponse_nodegroup *smithy.Schema
 var CreatePodIdentityAssociationRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.eks",
 	Name:      "CreatePodIdentityAssociationRequest",
-}, smithy.ShapeTypeStructure, 9)
+}, smithy.ShapeTypeStructure, 10)
 var CreatePodIdentityAssociationRequest_clusterName *smithy.Schema
 
 var CreatePodIdentityAssociationRequest_namespace *smithy.Schema
@@ -4132,6 +4154,8 @@ var CreatePodIdentityAssociationRequest_disableSessionTags *smithy.Schema
 var CreatePodIdentityAssociationRequest_targetRoleArn *smithy.Schema
 
 var CreatePodIdentityAssociationRequest_policy *smithy.Schema
+
+var CreatePodIdentityAssociationRequest_workloadIdentityConfig *smithy.Schema
 
 var CreatePodIdentityAssociationResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.eks",
@@ -5112,7 +5136,7 @@ var UpdateNodegroupVersionResponse_update *smithy.Schema
 var UpdatePodIdentityAssociationRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.eks",
 	Name:      "UpdatePodIdentityAssociationRequest",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 8)
 var UpdatePodIdentityAssociationRequest_clusterName *smithy.Schema
 
 var UpdatePodIdentityAssociationRequest_associationId *smithy.Schema
@@ -5126,6 +5150,8 @@ var UpdatePodIdentityAssociationRequest_disableSessionTags *smithy.Schema
 var UpdatePodIdentityAssociationRequest_targetRoleArn *smithy.Schema
 
 var UpdatePodIdentityAssociationRequest_policy *smithy.Schema
+
+var UpdatePodIdentityAssociationRequest_workloadIdentityConfig *smithy.Schema
 
 var UpdatePodIdentityAssociationResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.eks",
@@ -6726,6 +6752,12 @@ func init() {
 
 	OutpostConfigRequest_etcdPlacement = OutpostConfigRequest.AddMember("etcdPlacement", EtcdPlacementRequest)
 
+	WorkloadIdentityConfigResponse_enabled = WorkloadIdentityConfigResponse.AddMember("enabled", _BoxedBoolean)
+
+	WorkloadIdentityConfigResponse_templateArn = WorkloadIdentityConfigResponse.AddMember("templateArn", _String)
+
+	WorkloadIdentityConfigResponse_providerArn = WorkloadIdentityConfigResponse.AddMember("providerArn", _String)
+
 	PodIdentityAssociation_clusterName = PodIdentityAssociation.AddMember("clusterName", _String)
 
 	PodIdentityAssociation_namespace = PodIdentityAssociation.AddMember("namespace", _String)
@@ -6753,6 +6785,8 @@ func init() {
 	PodIdentityAssociation_externalId = PodIdentityAssociation.AddMember("externalId", _String)
 
 	PodIdentityAssociation_policy = PodIdentityAssociation.AddMember("policy", _String)
+
+	PodIdentityAssociation_workloadIdentityConfig = PodIdentityAssociation.AddMember("workloadIdentityConfig", WorkloadIdentityConfigResponse)
 
 	PodIdentityAssociationSummary_clusterName = PodIdentityAssociationSummary.AddMember("clusterName", _String)
 
@@ -7070,6 +7104,12 @@ func init() {
 
 	VpcConfigRequest_controlPlaneEgressMode = VpcConfigRequest.AddMember("controlPlaneEgressMode", ControlPlaneEgressModeType)
 
+	WorkloadIdentityConfigRequest_enabled = WorkloadIdentityConfigRequest.AddMember("enabled", _BoxedBoolean)
+
+	WorkloadIdentityConfigRequest_templateArn = WorkloadIdentityConfigRequest.AddMember("templateArn", _String)
+
+	WorkloadIdentityConfigRequest_providerArn = WorkloadIdentityConfigRequest.AddMember("providerArn", _String)
+
 	ZonalShiftConfigRequest_enabled = ZonalShiftConfigRequest.AddMember("enabled", _BoxedBoolean)
 
 	ActivateCertificateAuthorityRequest_clusterName = ActivateCertificateAuthorityRequest.AddMember("clusterName", _String, &smithytraits.HTTPLabel{})
@@ -7325,6 +7365,8 @@ func init() {
 	CreatePodIdentityAssociationRequest_targetRoleArn = CreatePodIdentityAssociationRequest.AddMember("targetRoleArn", _String)
 
 	CreatePodIdentityAssociationRequest_policy = CreatePodIdentityAssociationRequest.AddMember("policy", _String)
+
+	CreatePodIdentityAssociationRequest_workloadIdentityConfig = CreatePodIdentityAssociationRequest.AddMember("workloadIdentityConfig", WorkloadIdentityConfigRequest)
 
 	CreatePodIdentityAssociationResponse_association = CreatePodIdentityAssociationResponse.AddMember("association", PodIdentityAssociation)
 
@@ -7867,6 +7909,8 @@ func init() {
 	UpdatePodIdentityAssociationRequest_targetRoleArn = UpdatePodIdentityAssociationRequest.AddMember("targetRoleArn", _String)
 
 	UpdatePodIdentityAssociationRequest_policy = UpdatePodIdentityAssociationRequest.AddMember("policy", _String)
+
+	UpdatePodIdentityAssociationRequest_workloadIdentityConfig = UpdatePodIdentityAssociationRequest.AddMember("workloadIdentityConfig", WorkloadIdentityConfigRequest)
 
 	UpdatePodIdentityAssociationResponse_association = UpdatePodIdentityAssociationResponse.AddMember("association", PodIdentityAssociation)
 

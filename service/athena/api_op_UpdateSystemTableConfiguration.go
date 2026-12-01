@@ -35,10 +35,10 @@ type UpdateSystemTableConfigurationInput struct {
 	// This member is required.
 	TableName types.SystemTableName
 
-	// The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key
-	// to use for encrypting the system table data. The encryption key is immutable
-	// while the system table exists, so a change takes effect only after the table has
-	// been deleted.
+	// The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use
+	// for encrypting the system table data. The encryption key is immutable while the
+	// system table exists, so a change takes effect only after the table has been
+	// deleted.
 	KmsKeyArn *string
 
 	noSmithyDocumentSerde
@@ -64,8 +64,8 @@ type UpdateSystemTableConfigurationOutput struct {
 	// The date and time the system table configuration was created.
 	CreatedAt *time.Time
 
-	// The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key
-	// used for encrypting the system table data.
+	// The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used for
+	// encrypting the system table data.
 	KmsKeyArn *string
 
 	// The date and time the system table configuration was last modified.

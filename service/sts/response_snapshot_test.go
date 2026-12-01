@@ -421,6 +421,34 @@ func TestCheckResponseSnapshot_GetCallerIdentity(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetCertificate(t *testing.T) {
+	want := &GetCertificateOutput{
+		Certificate:      ptr.String("__Certificate__"),
+		CertificateChain: ptr.String("__CertificateChain__"),
+		NotBefore:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		NotAfter:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Subject:          ptr.String("__Subject__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetCertificate.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetCertificate(context.Background(), &GetCertificateInput{
+		CertificateSigningRequest: ptr.String("__CertificateSigningRequest__"),
+		MaxDurationSeconds:        ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetCertificate.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetDelegatedAccessToken(t *testing.T) {
 	want := &GetDelegatedAccessTokenOutput{
 		Credentials: &types.Credentials{
@@ -579,6 +607,38 @@ func TestCheckResponseSnapshot_GetSessionToken(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_GetTrustBundles(t *testing.T) {
+	want := &GetTrustBundlesOutput{
+		TrustBundles: []types.TrustBundleEntry{
+			{
+				TrustDomain: ptr.String("__TrustDomain__"),
+				Bundle:      ptr.String("__Bundle__"),
+			},
+			{
+				TrustDomain: ptr.String("__TrustDomain__"),
+				Bundle:      ptr.String("__Bundle__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetTrustBundles.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetTrustBundles(context.Background(), &GetTrustBundlesInput{
+		ProviderArn: ptr.String("__ProviderArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetTrustBundles.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_GetWebIdentityToken(t *testing.T) {
 	want := &GetWebIdentityTokenOutput{
 		WebIdentityToken: ptr.String("__WebIdentityToken__"),
@@ -611,12 +671,47 @@ func TestCheckResponseSnapshot_GetWebIdentityToken(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
+		TokenType: types.WebIdentityTokenTypeType("AWSIdentity"),
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetWebIdentityToken.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_IssueWorkloadIdentityContext(t *testing.T) {
+	want := &IssueWorkloadIdentityContextOutput{
+		ProvidedContext: &types.ProvidedContext{
+			ProviderArn:      ptr.String("__ProviderArn__"),
+			ContextAssertion: ptr.String("__ContextAssertion__"),
+		},
+		Subject:           ptr.String("__Subject__"),
+		Audience:          ptr.String("__Audience__"),
+		Expiration:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		SessionExpiration: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("IssueWorkloadIdentityContext.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.IssueWorkloadIdentityContext(context.Background(), &IssueWorkloadIdentityContextInput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		AttestationDocument:         ptr.String("__AttestationDocument__"),
+		TargetRoleArn:               ptr.String("__TargetRoleArn__"),
+		DurationSeconds:             ptr.Int32(1),
+		SessionDurationSeconds:      ptr.Int32(1),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "IssueWorkloadIdentityContext.response", err)
 	}
 }
 
@@ -825,6 +920,38 @@ func TestCheckResponseSnapshot_Error_InsufficientSessionLifetimeException(t *tes
 	}
 }
 
+func TestCheckResponseSnapshot_Error_InvalidAttestationDocumentException(t *testing.T) {
+	want := &types.InvalidAttestationDocumentException{
+		Message: ptr.String("__Message__"),
+		Reason:  types.InvalidAttestationDocumentReason("providerNotFound"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("InvalidAttestationDocumentException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.IssueWorkloadIdentityContext(context.Background(), &IssueWorkloadIdentityContextInput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		AttestationDocument:         ptr.String("__AttestationDocument__"),
+		TargetRoleArn:               ptr.String("__TargetRoleArn__"),
+		DurationSeconds:             ptr.Int32(1),
+		SessionDurationSeconds:      ptr.Int32(1),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.InvalidAttestationDocumentException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.InvalidAttestationDocumentException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "InvalidAttestationDocumentException.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_InvalidAuthorizationMessageException(t *testing.T) {
 	want := &types.InvalidAuthorizationMessageException{
 		Message: ptr.String("__Message__"),
@@ -989,6 +1116,38 @@ func TestCheckResponseSnapshot_Error_InvalidSubjectCredentialsException(t *testi
 	}
 }
 
+func TestCheckResponseSnapshot_Error_InvalidWorkloadIdentityConfigurationException(t *testing.T) {
+	want := &types.InvalidWorkloadIdentityConfigurationException{
+		Message: ptr.String("__Message__"),
+		Reason:  types.InvalidWorkloadIdentityConfigurationReason("unrenderableTemplate"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("InvalidWorkloadIdentityConfigurationException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.IssueWorkloadIdentityContext(context.Background(), &IssueWorkloadIdentityContextInput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		AttestationDocument:         ptr.String("__AttestationDocument__"),
+		TargetRoleArn:               ptr.String("__TargetRoleArn__"),
+		DurationSeconds:             ptr.Int32(1),
+		SessionDurationSeconds:      ptr.Int32(1),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.InvalidWorkloadIdentityConfigurationException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.InvalidWorkloadIdentityConfigurationException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "InvalidWorkloadIdentityConfigurationException.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_JWTPayloadSizeExceededException(t *testing.T) {
 	want := &types.JWTPayloadSizeExceededException{
 		Message: ptr.String("__Message__"),
@@ -1020,6 +1179,7 @@ func TestCheckResponseSnapshot_Error_JWTPayloadSizeExceededException(t *testing.
 				Value: ptr.String("__Value__"),
 			},
 		},
+		TokenType: types.WebIdentityTokenTypeType("AWSIdentity"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1030,6 +1190,34 @@ func TestCheckResponseSnapshot_Error_JWTPayloadSizeExceededException(t *testing.
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "JWTPayloadSizeExceededException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_MalformedCertificateSigningRequestException(t *testing.T) {
+	want := &types.MalformedCertificateSigningRequestException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("MalformedCertificateSigningRequestException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.GetCertificate(context.Background(), &GetCertificateInput{
+		CertificateSigningRequest: ptr.String("__CertificateSigningRequest__"),
+		MaxDurationSeconds:        ptr.Int32(1),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.MalformedCertificateSigningRequestException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.MalformedCertificateSigningRequestException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "MalformedCertificateSigningRequestException.error", err)
 	}
 }
 
@@ -1131,6 +1319,7 @@ func TestCheckResponseSnapshot_Error_OutboundWebIdentityFederationDisabledExcept
 				Value: ptr.String("__Value__"),
 			},
 		},
+		TokenType: types.WebIdentityTokenTypeType("AWSIdentity"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1278,6 +1467,63 @@ func TestCheckResponseSnapshot_Error_RegionDisabledException(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_Error_RegionalSignerUnavailableException(t *testing.T) {
+	want := &types.RegionalSignerUnavailableException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("RegionalSignerUnavailableException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.GetCertificate(context.Background(), &GetCertificateInput{
+		CertificateSigningRequest: ptr.String("__CertificateSigningRequest__"),
+		MaxDurationSeconds:        ptr.Int32(1),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.RegionalSignerUnavailableException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.RegionalSignerUnavailableException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "RegionalSignerUnavailableException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
+	want := &types.ResourceNotFoundException{
+		Message:      ptr.String("__Message__"),
+		ResourceId:   ptr.String("__ResourceId__"),
+		ResourceType: ptr.String("__ResourceType__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ResourceNotFoundException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.GetTrustBundles(context.Background(), &GetTrustBundlesInput{
+		ProviderArn: ptr.String("__ProviderArn__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.ResourceNotFoundException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.ResourceNotFoundException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "ResourceNotFoundException.error", err)
+	}
+}
+
 func TestCheckResponseSnapshot_Error_SessionDurationEscalationException(t *testing.T) {
 	want := &types.SessionDurationEscalationException{
 		Message: ptr.String("__Message__"),
@@ -1309,6 +1555,7 @@ func TestCheckResponseSnapshot_Error_SessionDurationEscalationException(t *testi
 				Value: ptr.String("__Value__"),
 			},
 		},
+		TokenType: types.WebIdentityTokenTypeType("AWSIdentity"),
 	})
 	if opErr == nil {
 		t.Fatal("expected error, got nil")
@@ -1319,5 +1566,33 @@ func TestCheckResponseSnapshot_Error_SessionDurationEscalationException(t *testi
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "SessionDurationEscalationException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_SignerNotConfiguredException(t *testing.T) {
+	want := &types.SignerNotConfiguredException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("SignerNotConfiguredException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.GetCertificate(context.Background(), &GetCertificateInput{
+		CertificateSigningRequest: ptr.String("__CertificateSigningRequest__"),
+		MaxDurationSeconds:        ptr.Int32(1),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.SignerNotConfiguredException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.SignerNotConfiguredException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "SignerNotConfiguredException.error", err)
 	}
 }

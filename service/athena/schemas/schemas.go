@@ -11,377 +11,534 @@ import (
 var BatchGetNamedQuery = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "BatchGetNamedQuery",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/batch-get-named-queries",
+	Code: 200})
 
 var BatchGetPreparedStatement = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "BatchGetPreparedStatement",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workgroups/{WorkGroup}/batch-get-prepared-statements",
+	Code: 200})
 
 var BatchGetQueryExecution = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "BatchGetQueryExecution",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/batch-get-query-executions",
+	Code: 200})
 
 var CancelCapacityReservation = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "CancelCapacityReservation",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/capacity-reservations/{Name}/cancel",
+	Code: 200})
 
 var CreateCapacityReservation = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "CreateCapacityReservation",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/capacity-reservations",
+	Code: 200})
 
 var CreateDataCatalog = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "CreateDataCatalog",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/data-catalogs",
+	Code: 200})
 
 var CreateNamedQuery = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "CreateNamedQuery",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/named-queries",
+	Code: 200})
 
 var CreateNotebook = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "CreateNotebook",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workgroups/{WorkGroup}/notebooks",
+	Code: 200})
 
 var CreatePreparedStatement = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "CreatePreparedStatement",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workgroups/{WorkGroup}/prepared-statements",
+	Code: 200})
 
 var CreatePresignedNotebookUrl = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "CreatePresignedNotebookUrl",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sessions/{SessionId}/presigned-notebook-url",
+	Code: 200})
 
 var CreateSystemTableConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "CreateSystemTableConfiguration",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/system-tables/configurations",
+	Code: 200})
 
 var CreateWorkGroup = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "CreateWorkGroup",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workgroups",
+	Code: 200})
 
 var DeleteCapacityReservation = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "DeleteCapacityReservation",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/capacity-reservations/{Name}",
+	Code: 200})
 
 var DeleteDataCatalog = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "DeleteDataCatalog",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/data-catalogs/{Name}",
+	Code: 200})
 
 var DeleteNamedQuery = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "DeleteNamedQuery",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/named-queries/{NamedQueryId}",
+	Code: 200})
 
 var DeleteNotebook = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "DeleteNotebook",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/notebooks/{NotebookId}",
+	Code: 200})
 
 var DeletePreparedStatement = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "DeletePreparedStatement",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/workgroups/{WorkGroup}/prepared-statements/{StatementName}",
+	Code: 200})
 
 var DeleteSystemTableConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "DeleteSystemTableConfiguration",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/system-tables/configurations/{TableName}",
+	Code: 200})
 
 var DeleteWorkGroup = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "DeleteWorkGroup",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/workgroups/{WorkGroup}",
+	Code: 200})
 
 var ExportNotebook = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ExportNotebook",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/notebooks/{NotebookId}/export",
+	Code: 200})
 
 var GetCalculationExecution = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetCalculationExecution",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/calculations/{CalculationExecutionId}",
+	Code: 200})
 
 var GetCalculationExecutionCode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetCalculationExecutionCode",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/calculations/{CalculationExecutionId}/code",
+	Code: 200})
 
 var GetCalculationExecutionStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetCalculationExecutionStatus",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/calculations/{CalculationExecutionId}/status",
+	Code: 200})
 
 var GetCapacityAssignmentConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetCapacityAssignmentConfiguration",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/capacity-reservations/{CapacityReservationName}/assignment-configuration",
+	Code: 200})
 
 var GetCapacityReservation = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetCapacityReservation",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/capacity-reservations/{Name}",
+	Code: 200})
 
 var GetDatabase = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetDatabase",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/data-catalogs/{CatalogName}/databases/{DatabaseName}",
+	Code: 200})
 
 var GetDataCatalog = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetDataCatalog",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/data-catalogs/{Name}",
+	Code: 200})
 
 var GetNamedQuery = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetNamedQuery",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/named-queries/{NamedQueryId}",
+	Code: 200})
 
 var GetNotebookMetadata = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetNotebookMetadata",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/notebooks/{NotebookId}/metadata",
+	Code: 200})
 
 var GetPreparedStatement = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetPreparedStatement",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workgroups/{WorkGroup}/prepared-statements/{StatementName}",
+	Code: 200})
 
 var GetQueryExecution = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetQueryExecution",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/query-executions/{QueryExecutionId}",
+	Code: 200})
 
 var GetQueryResults = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetQueryResults",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/query-executions/{QueryExecutionId}/results",
+	Code: 200})
+
+var GetQueryResultStream = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "GetQueryResultStream",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/query-executions/{QueryExecutionId}/result-stream",
+	Code: 200})
 
 var GetQueryRuntimeStatistics = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetQueryRuntimeStatistics",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/query-executions/{QueryExecutionId}/runtime-statistics",
+	Code: 200})
 
 var GetResourceDashboard = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetResourceDashboard",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/resource-dashboard/{ResourceARN}",
+	Code: 200})
 
 var GetSession = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetSession",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sessions/{SessionId}",
+	Code: 200})
 
 var GetSessionEndpoint = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetSessionEndpoint",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sessions/{SessionId}/endpoint",
+	Code: 200})
 
 var GetSessionStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetSessionStatus",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sessions/{SessionId}/status",
+	Code: 200})
 
 var GetSystemTableConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetSystemTableConfiguration",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/system-tables/configurations/{TableName}",
+	Code: 200})
 
 var GetTableMetadata = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetTableMetadata",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables/{TableName}",
+	Code: 200})
 
 var GetWorkGroup = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetWorkGroup",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workgroups/{WorkGroup}",
+	Code: 200})
 
 var ImportNotebook = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ImportNotebook",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workgroups/{WorkGroup}/notebooks/import",
+	Code: 200})
 
 var ListApplicationDPUSizes = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListApplicationDPUSizes",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/application-dpu-sizes",
+	Code: 200})
 
 var ListCalculationExecutions = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListCalculationExecutions",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sessions/{SessionId}/calculations",
+	Code: 200})
 
 var ListCapacityReservations = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListCapacityReservations",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/capacity-reservations",
+	Code: 200})
 
 var ListDatabases = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListDatabases",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/data-catalogs/{CatalogName}/databases",
+	Code: 200})
 
 var ListDataCatalogs = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListDataCatalogs",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/data-catalogs",
+	Code: 200})
 
 var ListEngineVersions = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListEngineVersions",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/engine-versions",
+	Code: 200})
 
 var ListExecutors = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListExecutors",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/sessions/{SessionId}/executors",
+	Code: 200})
 
 var ListNamedQueries = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListNamedQueries",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/named-queries",
+	Code: 200})
 
 var ListNotebookMetadata = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListNotebookMetadata",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workgroups/{WorkGroup}/notebooks/list",
+	Code: 200})
 
 var ListNotebookSessions = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListNotebookSessions",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/notebooks/{NotebookId}/sessions",
+	Code: 200})
 
 var ListPreparedStatements = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListPreparedStatements",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workgroups/{WorkGroup}/prepared-statements",
+	Code: 200})
 
 var ListQueryExecutions = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListQueryExecutions",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/query-executions",
+	Code: 200})
 
 var ListSessions = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListSessions",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workgroups/{WorkGroup}/sessions",
+	Code: 200})
 
 var ListSystemTableStatuses = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListSystemTableStatuses",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/system-tables/statuses",
+	Code: 200})
 
 var ListTableMetadata = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListTableMetadata",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/data-catalogs/{CatalogName}/databases/{DatabaseName}/tables",
+	Code: 200})
 
 var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListTagsForResource",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/tags/{ResourceARN}",
+	Code: 200})
 
 var ListWorkGroups = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ListWorkGroups",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "GET",
+	URI:  "/workgroups",
+	Code: 200})
 
 var PutCapacityAssignmentConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "PutCapacityAssignmentConfiguration",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PUT",
+	URI:  "/capacity-reservations/{CapacityReservationName}/assignment-configuration",
+	Code: 200})
 
 var StartCalculationExecution = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "StartCalculationExecution",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sessions/{SessionId}/calculations",
+	Code: 200})
 
 var StartQueryExecution = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "StartQueryExecution",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/query-executions",
+	Code: 200})
 
 var StartSession = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "StartSession",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/workgroups/{WorkGroup}/sessions",
+	Code: 200})
 
 var StopCalculationExecution = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "StopCalculationExecution",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/calculations/{CalculationExecutionId}/stop",
+	Code: 200})
 
 var StopQueryExecution = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "StopQueryExecution",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/query-executions/{QueryExecutionId}/stop",
+	Code: 200})
 
 var TagResource = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "TagResource",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/tags/{ResourceARN}",
+	Code: 200})
 
 var TerminateSession = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "TerminateSession",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/sessions/{SessionId}/terminate",
+	Code: 200})
 
 var UntagResource = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "UntagResource",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "DELETE",
+	URI:  "/tags/{ResourceARN}",
+	Code: 200})
 
 var UpdateCapacityReservation = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "UpdateCapacityReservation",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/capacity-reservations/{Name}",
+	Code: 200})
 
 var UpdateDataCatalog = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "UpdateDataCatalog",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/data-catalogs/{Name}",
+	Code: 200})
 
 var UpdateNamedQuery = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "UpdateNamedQuery",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/named-queries/{NamedQueryId}",
+	Code: 200})
 
 var UpdateNotebook = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "UpdateNotebook",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/notebooks/{NotebookId}",
+	Code: 200})
 
 var UpdateNotebookMetadata = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "UpdateNotebookMetadata",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/notebooks/{NotebookId}/metadata",
+	Code: 200})
 
 var UpdatePreparedStatement = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "UpdatePreparedStatement",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/workgroups/{WorkGroup}/prepared-statements/{StatementName}",
+	Code: 200})
 
 var UpdateSystemTableConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "UpdateSystemTableConfiguration",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/system-tables/configurations/{TableName}",
+	Code: 200})
 
 var UpdateWorkGroup = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "UpdateWorkGroup",
-}, smithy.ShapeTypeOperation, 0)
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "PATCH",
+	URI:  "/workgroups/{WorkGroup}",
+	Code: 200})
 
 var _AmazonAthena = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
@@ -389,6 +546,11 @@ var _AmazonAthena = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeService, 0)
 
 var AmazonAthena = smithy.NewServiceSchema(_AmazonAthena, "2017-05-18")
+
+var _AcceptRangesString = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "AcceptRangesString",
+}, smithy.ShapeTypeString, 0)
 
 var AclConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
@@ -741,6 +903,64 @@ var _CommentString = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CommentString",
 }, smithy.ShapeTypeString, 0)
 
+var CompatibilityConfidence = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "CompatibilityConfidence",
+}, smithy.ShapeTypeEnum, 3)
+var CompatibilityConfidence_NO_TRANSLATION_NEEDED *smithy.Schema
+
+var CompatibilityConfidence_TRANSLATED_TO_TARGET_DIALECT *smithy.Schema
+
+var CompatibilityConfidence_TRANSLATION_NEEDS_HUMAN_REVIEW *smithy.Schema
+
+var CompatibilityContext = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "CompatibilityContext",
+}, smithy.ShapeTypeStructure, 3)
+var CompatibilityContext_Id *smithy.Schema
+
+var CompatibilityContext_SourceQueryExecutionId *smithy.Schema
+
+var CompatibilityContext_SourceWorkGroup *smithy.Schema
+
+var _CompatibilityId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "CompatibilityId",
+}, smithy.ShapeTypeString, 0)
+
+var CompatibilityResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "CompatibilityResult",
+}, smithy.ShapeTypeStructure, 8)
+var CompatibilityResult_Id *smithy.Schema
+
+var CompatibilityResult_TargetQuery *smithy.Schema
+
+var CompatibilityResult_Status *smithy.Schema
+
+var CompatibilityResult_Confidence *smithy.Schema
+
+var CompatibilityResult_SourceQueryExecutionId *smithy.Schema
+
+var CompatibilityResult_TargetQueryExecutionId *smithy.Schema
+
+var CompatibilityResult_TargetQueryExecutionAttempts *smithy.Schema
+
+var CompatibilityResult_ResultSummary *smithy.Schema
+
+var CompatibilityStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "CompatibilityStatus",
+}, smithy.ShapeTypeEnum, 2)
+var CompatibilityStatus_SUCCEEDED *smithy.Schema
+
+var CompatibilityStatus_FAILED *smithy.Schema
+
+var _CompatibilitySummaryString = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "CompatibilitySummaryString",
+}, smithy.ShapeTypeString, 0)
+
 var ConnectionType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ConnectionType",
@@ -784,6 +1004,16 @@ var ConnectionType_SNOWFLAKE *smithy.Schema
 var ConnectionType_DATALAKEGEN2 *smithy.Schema
 
 var ConnectionType_DB2AS400 *smithy.Schema
+
+var _ContentRangeString = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "ContentRangeString",
+}, smithy.ShapeTypeString, 0)
+
+var _ContentTypeString = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "ContentTypeString",
+}, smithy.ShapeTypeString, 0)
 
 var _CoordinatorDpuSize = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
@@ -1318,7 +1548,7 @@ var MonitoringConfiguration_S3LoggingConfiguration *smithy.Schema
 var NamedQuery = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "NamedQuery",
-}, smithy.ShapeTypeStructure, 6)
+}, smithy.ShapeTypeStructure, 7)
 var NamedQuery_Name *smithy.Schema
 
 var NamedQuery_Description *smithy.Schema
@@ -1330,6 +1560,22 @@ var NamedQuery_QueryString *smithy.Schema
 var NamedQuery_NamedQueryId *smithy.Schema
 
 var NamedQuery_WorkGroup *smithy.Schema
+
+var NamedQuery_CompatibilityResult *smithy.Schema
+
+var NamedQueryCompatibilityResult = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "NamedQueryCompatibilityResult",
+}, smithy.ShapeTypeStructure, 5)
+var NamedQueryCompatibilityResult_Id *smithy.Schema
+
+var NamedQueryCompatibilityResult_TargetQuery *smithy.Schema
+
+var NamedQueryCompatibilityResult_Status *smithy.Schema
+
+var NamedQueryCompatibilityResult_Confidence *smithy.Schema
+
+var NamedQueryCompatibilityResult_ResultSummary *smithy.Schema
 
 var _NamedQueryDescriptionString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
@@ -1471,7 +1717,7 @@ var PreparedStatementSummary_LastModifiedTime *smithy.Schema
 var QueryExecution = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "QueryExecution",
-}, smithy.ShapeTypeStructure, 14)
+}, smithy.ShapeTypeStructure, 17)
 var QueryExecution_QueryExecutionId *smithy.Schema
 
 var QueryExecution_Query *smithy.Schema
@@ -1499,6 +1745,12 @@ var QueryExecution_ExecutionParameters *smithy.Schema
 var QueryExecution_SubstatementType *smithy.Schema
 
 var QueryExecution_QueryResultsS3AccessGrantsConfiguration *smithy.Schema
+
+var QueryExecution_EngineConfiguration *smithy.Schema
+
+var QueryExecution_CompatibilityResult *smithy.Schema
+
+var QueryExecution_CompatibilityContext *smithy.Schema
 
 var QueryExecutionContext = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
@@ -1542,7 +1794,7 @@ var QueryExecutionState_CANCELLED *smithy.Schema
 var QueryExecutionStatistics = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "QueryExecutionStatistics",
-}, smithy.ShapeTypeStructure, 10)
+}, smithy.ShapeTypeStructure, 11)
 var QueryExecutionStatistics_EngineExecutionTimeInMillis *smithy.Schema
 
 var QueryExecutionStatistics_DataScannedInBytes *smithy.Schema
@@ -1562,6 +1814,8 @@ var QueryExecutionStatistics_ServiceProcessingTimeInMillis *smithy.Schema
 var QueryExecutionStatistics_ResultReuseInformation *smithy.Schema
 
 var QueryExecutionStatistics_DpuCount *smithy.Schema
+
+var QueryExecutionStatistics_DpuConsumedInMillis *smithy.Schema
 
 var QueryExecutionStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
@@ -1684,6 +1938,18 @@ var _QueryString = smithy.NewSchema(smithy.ShapeID{
 	Name:      "QueryString",
 }, smithy.ShapeTypeString, 0)
 
+var _RangeHeaderString = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "RangeHeaderString",
+}, smithy.ShapeTypeString, 0)
+
+var RangeNotSatisfiableException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "RangeNotSatisfiableException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 416})
+var RangeNotSatisfiableException_Message *smithy.Schema
+
 var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "ResourceNotFoundException",
@@ -1748,6 +2014,11 @@ var ResultReuseInformation = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ResultReuseInformation",
 }, smithy.ShapeTypeStructure, 1)
 var ResultReuseInformation_ReusedPreviousResult *smithy.Schema
+
+var _ResultsBlob = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "ResultsBlob",
+}, smithy.ShapeTypeBlob, 0, &smithytraits.Streaming{})
 
 var ResultSet = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
@@ -2038,6 +2309,12 @@ var _TargetDpusInteger = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "TargetDpusInteger",
 }, smithy.ShapeTypeInteger, 0)
+
+var _TargetQueryAttemptsList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "TargetQueryAttemptsList",
+}, smithy.ShapeTypeList, 1)
+var _TargetQueryAttemptsList_member *smithy.Schema
 
 var ThrottleReason = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
@@ -2726,6 +3003,26 @@ var GetQueryResultsOutput_ResultSet *smithy.Schema
 
 var GetQueryResultsOutput_NextToken *smithy.Schema
 
+var GetQueryResultStreamInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "GetQueryResultStreamInput",
+}, smithy.ShapeTypeStructure, 2)
+var GetQueryResultStreamInput_QueryExecutionId *smithy.Schema
+
+var GetQueryResultStreamInput_Range *smithy.Schema
+
+var GetQueryResultStreamOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.athena",
+	Name:      "GetQueryResultStreamOutput",
+}, smithy.ShapeTypeStructure, 4)
+var GetQueryResultStreamOutput_Body *smithy.Schema
+
+var GetQueryResultStreamOutput_ContentType *smithy.Schema
+
+var GetQueryResultStreamOutput_ContentRange *smithy.Schema
+
+var GetQueryResultStreamOutput_AcceptRanges *smithy.Schema
+
 var GetQueryRuntimeStatisticsInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "GetQueryRuntimeStatisticsInput",
@@ -3236,7 +3533,7 @@ var StartCalculationExecutionResponse_State *smithy.Schema
 var StartQueryExecutionInput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
 	Name:      "StartQueryExecutionInput",
-}, smithy.ShapeTypeStructure, 8)
+}, smithy.ShapeTypeStructure, 9)
 var StartQueryExecutionInput_QueryString *smithy.Schema
 
 var StartQueryExecutionInput_ClientRequestToken *smithy.Schema
@@ -3252,6 +3549,8 @@ var StartQueryExecutionInput_ExecutionParameters *smithy.Schema
 var StartQueryExecutionInput_ResultReuseConfiguration *smithy.Schema
 
 var StartQueryExecutionInput_EngineConfiguration *smithy.Schema
+
+var StartQueryExecutionInput_EngineVersion *smithy.Schema
 
 var StartQueryExecutionOutput = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.athena",
@@ -3670,6 +3969,40 @@ func init() {
 
 	_ColumnList_member = _ColumnList.AddMember("member", Column)
 
+	CompatibilityConfidence_NO_TRANSLATION_NEEDED = CompatibilityConfidence.AddMember("NO_TRANSLATION_NEEDED", smithyprelude.Unit)
+
+	CompatibilityConfidence_TRANSLATED_TO_TARGET_DIALECT = CompatibilityConfidence.AddMember("TRANSLATED_TO_TARGET_DIALECT", smithyprelude.Unit)
+
+	CompatibilityConfidence_TRANSLATION_NEEDS_HUMAN_REVIEW = CompatibilityConfidence.AddMember("TRANSLATION_NEEDS_HUMAN_REVIEW", smithyprelude.Unit)
+
+	CompatibilityContext_Id = CompatibilityContext.AddMember("Id", _CompatibilityId)
+
+	CompatibilityContext_SourceQueryExecutionId = CompatibilityContext.AddMember("SourceQueryExecutionId", _QueryExecutionId)
+
+	CompatibilityContext_SourceWorkGroup = CompatibilityContext.AddMember("SourceWorkGroup", _WorkGroupName)
+
+	CompatibilityStatus_SUCCEEDED = CompatibilityStatus.AddMember("SUCCEEDED", smithyprelude.Unit)
+
+	CompatibilityStatus_FAILED = CompatibilityStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	_TargetQueryAttemptsList_member = _TargetQueryAttemptsList.AddMember("member", _QueryExecutionId)
+
+	CompatibilityResult_Id = CompatibilityResult.AddMember("Id", _CompatibilityId)
+
+	CompatibilityResult_TargetQuery = CompatibilityResult.AddMember("TargetQuery", _QueryString)
+
+	CompatibilityResult_Status = CompatibilityResult.AddMember("Status", CompatibilityStatus)
+
+	CompatibilityResult_Confidence = CompatibilityResult.AddMember("Confidence", CompatibilityConfidence)
+
+	CompatibilityResult_SourceQueryExecutionId = CompatibilityResult.AddMember("SourceQueryExecutionId", _QueryExecutionId)
+
+	CompatibilityResult_TargetQueryExecutionId = CompatibilityResult.AddMember("TargetQueryExecutionId", _QueryExecutionId)
+
+	CompatibilityResult_TargetQueryExecutionAttempts = CompatibilityResult.AddMember("TargetQueryExecutionAttempts", _TargetQueryAttemptsList)
+
+	CompatibilityResult_ResultSummary = CompatibilityResult.AddMember("ResultSummary", _CompatibilitySummaryString)
+
 	ConnectionType_DYNAMODB = ConnectionType.AddMember("DYNAMODB", smithyprelude.Unit)
 
 	ConnectionType_MYSQL = ConnectionType.AddMember("MYSQL", smithyprelude.Unit)
@@ -3884,6 +4217,16 @@ func init() {
 
 	MonitoringConfiguration_S3LoggingConfiguration = MonitoringConfiguration.AddMember("S3LoggingConfiguration", S3LoggingConfiguration)
 
+	NamedQueryCompatibilityResult_Id = NamedQueryCompatibilityResult.AddMember("Id", _CompatibilityId)
+
+	NamedQueryCompatibilityResult_TargetQuery = NamedQueryCompatibilityResult.AddMember("TargetQuery", _QueryString)
+
+	NamedQueryCompatibilityResult_Status = NamedQueryCompatibilityResult.AddMember("Status", CompatibilityStatus)
+
+	NamedQueryCompatibilityResult_Confidence = NamedQueryCompatibilityResult.AddMember("Confidence", CompatibilityConfidence)
+
+	NamedQueryCompatibilityResult_ResultSummary = NamedQueryCompatibilityResult.AddMember("ResultSummary", _CompatibilitySummaryString)
+
 	NamedQuery_Name = NamedQuery.AddMember("Name", _NameString)
 
 	NamedQuery_Description = NamedQuery.AddMember("Description", _DescriptionString)
@@ -3895,6 +4238,8 @@ func init() {
 	NamedQuery_NamedQueryId = NamedQuery.AddMember("NamedQueryId", _NamedQueryId)
 
 	NamedQuery_WorkGroup = NamedQuery.AddMember("WorkGroup", _WorkGroupName)
+
+	NamedQuery_CompatibilityResult = NamedQuery.AddMember("CompatibilityResult", NamedQueryCompatibilityResult)
 
 	_NamedQueryIdList_member = _NamedQueryIdList.AddMember("member", _NamedQueryId)
 
@@ -4008,6 +4353,8 @@ func init() {
 
 	QueryExecutionStatistics_DpuCount = QueryExecutionStatistics.AddMember("DpuCount", _DpuCount)
 
+	QueryExecutionStatistics_DpuConsumedInMillis = QueryExecutionStatistics.AddMember("DpuConsumedInMillis", _Long)
+
 	QueryResultsS3AccessGrantsConfiguration_EnableS3AccessGrants = QueryResultsS3AccessGrantsConfiguration.AddMember("EnableS3AccessGrants", _BoxedBoolean)
 
 	QueryResultsS3AccessGrantsConfiguration_CreateUserLevelPrefix = QueryResultsS3AccessGrantsConfiguration.AddMember("CreateUserLevelPrefix", _BoxedBoolean)
@@ -4041,6 +4388,12 @@ func init() {
 	QueryExecution_SubstatementType = QueryExecution.AddMember("SubstatementType", _String)
 
 	QueryExecution_QueryResultsS3AccessGrantsConfiguration = QueryExecution.AddMember("QueryResultsS3AccessGrantsConfiguration", QueryResultsS3AccessGrantsConfiguration)
+
+	QueryExecution_EngineConfiguration = QueryExecution.AddMember("EngineConfiguration", EngineConfiguration)
+
+	QueryExecution_CompatibilityResult = QueryExecution.AddMember("CompatibilityResult", CompatibilityResult)
+
+	QueryExecution_CompatibilityContext = QueryExecution.AddMember("CompatibilityContext", CompatibilityContext)
 
 	_QueryExecutionIdList_member = _QueryExecutionIdList.AddMember("member", _QueryExecutionId)
 
@@ -4107,6 +4460,8 @@ func init() {
 	QueryRuntimeStatistics_Rows = QueryRuntimeStatistics.AddMember("Rows", QueryRuntimeStatisticsRows)
 
 	QueryRuntimeStatistics_OutputStage = QueryRuntimeStatistics.AddMember("OutputStage", QueryStage)
+
+	RangeNotSatisfiableException_Message = RangeNotSatisfiableException.AddMember("Message", _ErrorMessage)
 
 	ResourceNotFoundException_Message = ResourceNotFoundException.AddMember("Message", _ErrorMessage)
 
@@ -4364,7 +4719,7 @@ func init() {
 
 	BatchGetPreparedStatementInput_PreparedStatementNames = BatchGetPreparedStatementInput.AddMember("PreparedStatementNames", _PreparedStatementNameList)
 
-	BatchGetPreparedStatementInput_WorkGroup = BatchGetPreparedStatementInput.AddMember("WorkGroup", _WorkGroupName)
+	BatchGetPreparedStatementInput_WorkGroup = BatchGetPreparedStatementInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPLabel{})
 
 	BatchGetPreparedStatementOutput_PreparedStatements = BatchGetPreparedStatementOutput.AddMember("PreparedStatements", _PreparedStatementDetailsList)
 
@@ -4376,7 +4731,7 @@ func init() {
 
 	BatchGetQueryExecutionOutput_UnprocessedQueryExecutionIds = BatchGetQueryExecutionOutput.AddMember("UnprocessedQueryExecutionIds", _UnprocessedQueryExecutionIdList)
 
-	CancelCapacityReservationInput_Name = CancelCapacityReservationInput.AddMember("Name", _CapacityReservationName)
+	CancelCapacityReservationInput_Name = CancelCapacityReservationInput.AddMember("Name", _CapacityReservationName, &smithytraits.HTTPLabel{})
 
 	CreateCapacityReservationInput_TargetDpus = CreateCapacityReservationInput.AddMember("TargetDpus", _TargetDpusInteger)
 
@@ -4410,7 +4765,7 @@ func init() {
 
 	CreateNamedQueryOutput_NamedQueryId = CreateNamedQueryOutput.AddMember("NamedQueryId", _NamedQueryId)
 
-	CreateNotebookInput_WorkGroup = CreateNotebookInput.AddMember("WorkGroup", _WorkGroupName)
+	CreateNotebookInput_WorkGroup = CreateNotebookInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPLabel{})
 
 	CreateNotebookInput_Name = CreateNotebookInput.AddMember("Name", _NotebookName)
 
@@ -4420,13 +4775,13 @@ func init() {
 
 	CreatePreparedStatementInput_StatementName = CreatePreparedStatementInput.AddMember("StatementName", _StatementName)
 
-	CreatePreparedStatementInput_WorkGroup = CreatePreparedStatementInput.AddMember("WorkGroup", _WorkGroupName)
+	CreatePreparedStatementInput_WorkGroup = CreatePreparedStatementInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPLabel{})
 
 	CreatePreparedStatementInput_QueryStatement = CreatePreparedStatementInput.AddMember("QueryStatement", _QueryString)
 
 	CreatePreparedStatementInput_Description = CreatePreparedStatementInput.AddMember("Description", _DescriptionString)
 
-	CreatePresignedNotebookUrlRequest_SessionId = CreatePresignedNotebookUrlRequest.AddMember("SessionId", _SessionId)
+	CreatePresignedNotebookUrlRequest_SessionId = CreatePresignedNotebookUrlRequest.AddMember("SessionId", _SessionId, &smithytraits.HTTPLabel{})
 
 	CreatePresignedNotebookUrlResponse_NotebookUrl = CreatePresignedNotebookUrlResponse.AddMember("NotebookUrl", _String)
 
@@ -4458,39 +4813,39 @@ func init() {
 
 	CreateWorkGroupInput_Tags = CreateWorkGroupInput.AddMember("Tags", _TagList)
 
-	DeleteCapacityReservationInput_Name = DeleteCapacityReservationInput.AddMember("Name", _CapacityReservationName)
+	DeleteCapacityReservationInput_Name = DeleteCapacityReservationInput.AddMember("Name", _CapacityReservationName, &smithytraits.HTTPLabel{})
 
-	DeleteDataCatalogInput_Name = DeleteDataCatalogInput.AddMember("Name", _CatalogNameString)
+	DeleteDataCatalogInput_Name = DeleteDataCatalogInput.AddMember("Name", _CatalogNameString, &smithytraits.HTTPLabel{})
 
-	DeleteDataCatalogInput_DeleteCatalogOnly = DeleteDataCatalogInput.AddMember("DeleteCatalogOnly", _Boolean)
+	DeleteDataCatalogInput_DeleteCatalogOnly = DeleteDataCatalogInput.AddMember("DeleteCatalogOnly", _Boolean, &smithytraits.HTTPQuery{Name: "DeleteCatalogOnly"})
 
 	DeleteDataCatalogOutput_DataCatalog = DeleteDataCatalogOutput.AddMember("DataCatalog", DataCatalog)
 
-	DeleteNamedQueryInput_NamedQueryId = DeleteNamedQueryInput.AddMember("NamedQueryId", _NamedQueryId)
+	DeleteNamedQueryInput_NamedQueryId = DeleteNamedQueryInput.AddMember("NamedQueryId", _NamedQueryId, &smithytraits.HTTPLabel{})
 
-	DeleteNotebookInput_NotebookId = DeleteNotebookInput.AddMember("NotebookId", _NotebookId)
+	DeleteNotebookInput_NotebookId = DeleteNotebookInput.AddMember("NotebookId", _NotebookId, &smithytraits.HTTPLabel{})
 
-	DeletePreparedStatementInput_StatementName = DeletePreparedStatementInput.AddMember("StatementName", _StatementName)
+	DeletePreparedStatementInput_StatementName = DeletePreparedStatementInput.AddMember("StatementName", _StatementName, &smithytraits.HTTPLabel{})
 
-	DeletePreparedStatementInput_WorkGroup = DeletePreparedStatementInput.AddMember("WorkGroup", _WorkGroupName)
+	DeletePreparedStatementInput_WorkGroup = DeletePreparedStatementInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPLabel{})
 
-	DeleteSystemTableConfigurationInput_TableName = DeleteSystemTableConfigurationInput.AddMember("TableName", SystemTableName)
+	DeleteSystemTableConfigurationInput_TableName = DeleteSystemTableConfigurationInput.AddMember("TableName", SystemTableName, &smithytraits.HTTPLabel{})
 
-	DeleteWorkGroupInput_WorkGroup = DeleteWorkGroupInput.AddMember("WorkGroup", _WorkGroupName)
+	DeleteWorkGroupInput_WorkGroup = DeleteWorkGroupInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPLabel{})
 
-	DeleteWorkGroupInput_RecursiveDeleteOption = DeleteWorkGroupInput.AddMember("RecursiveDeleteOption", _BoxedBoolean)
+	DeleteWorkGroupInput_RecursiveDeleteOption = DeleteWorkGroupInput.AddMember("RecursiveDeleteOption", _BoxedBoolean, &smithytraits.HTTPQuery{Name: "RecursiveDeleteOption"})
 
-	ExportNotebookInput_NotebookId = ExportNotebookInput.AddMember("NotebookId", _NotebookId)
+	ExportNotebookInput_NotebookId = ExportNotebookInput.AddMember("NotebookId", _NotebookId, &smithytraits.HTTPLabel{})
 
 	ExportNotebookOutput_NotebookMetadata = ExportNotebookOutput.AddMember("NotebookMetadata", NotebookMetadata)
 
 	ExportNotebookOutput_Payload = ExportNotebookOutput.AddMember("Payload", _Payload)
 
-	GetCalculationExecutionCodeRequest_CalculationExecutionId = GetCalculationExecutionCodeRequest.AddMember("CalculationExecutionId", _CalculationExecutionId)
+	GetCalculationExecutionCodeRequest_CalculationExecutionId = GetCalculationExecutionCodeRequest.AddMember("CalculationExecutionId", _CalculationExecutionId, &smithytraits.HTTPLabel{})
 
 	GetCalculationExecutionCodeResponse_CodeBlock = GetCalculationExecutionCodeResponse.AddMember("CodeBlock", _CodeBlock)
 
-	GetCalculationExecutionRequest_CalculationExecutionId = GetCalculationExecutionRequest.AddMember("CalculationExecutionId", _CalculationExecutionId)
+	GetCalculationExecutionRequest_CalculationExecutionId = GetCalculationExecutionRequest.AddMember("CalculationExecutionId", _CalculationExecutionId, &smithytraits.HTTPLabel{})
 
 	GetCalculationExecutionResponse_CalculationExecutionId = GetCalculationExecutionResponse.AddMember("CalculationExecutionId", _CalculationExecutionId)
 
@@ -4506,59 +4861,59 @@ func init() {
 
 	GetCalculationExecutionResponse_Result = GetCalculationExecutionResponse.AddMember("Result", CalculationResult)
 
-	GetCalculationExecutionStatusRequest_CalculationExecutionId = GetCalculationExecutionStatusRequest.AddMember("CalculationExecutionId", _CalculationExecutionId)
+	GetCalculationExecutionStatusRequest_CalculationExecutionId = GetCalculationExecutionStatusRequest.AddMember("CalculationExecutionId", _CalculationExecutionId, &smithytraits.HTTPLabel{})
 
 	GetCalculationExecutionStatusResponse_Status = GetCalculationExecutionStatusResponse.AddMember("Status", CalculationStatus)
 
 	GetCalculationExecutionStatusResponse_Statistics = GetCalculationExecutionStatusResponse.AddMember("Statistics", CalculationStatistics)
 
-	GetCapacityAssignmentConfigurationInput_CapacityReservationName = GetCapacityAssignmentConfigurationInput.AddMember("CapacityReservationName", _CapacityReservationName)
+	GetCapacityAssignmentConfigurationInput_CapacityReservationName = GetCapacityAssignmentConfigurationInput.AddMember("CapacityReservationName", _CapacityReservationName, &smithytraits.HTTPLabel{})
 
 	GetCapacityAssignmentConfigurationOutput_CapacityAssignmentConfiguration = GetCapacityAssignmentConfigurationOutput.AddMember("CapacityAssignmentConfiguration", CapacityAssignmentConfiguration)
 
-	GetCapacityReservationInput_Name = GetCapacityReservationInput.AddMember("Name", _CapacityReservationName)
+	GetCapacityReservationInput_Name = GetCapacityReservationInput.AddMember("Name", _CapacityReservationName, &smithytraits.HTTPLabel{})
 
 	GetCapacityReservationOutput_CapacityReservation = GetCapacityReservationOutput.AddMember("CapacityReservation", CapacityReservation)
 
-	GetDatabaseInput_CatalogName = GetDatabaseInput.AddMember("CatalogName", _CatalogNameString)
+	GetDatabaseInput_CatalogName = GetDatabaseInput.AddMember("CatalogName", _CatalogNameString, &smithytraits.HTTPLabel{})
 
-	GetDatabaseInput_DatabaseName = GetDatabaseInput.AddMember("DatabaseName", _NameString)
+	GetDatabaseInput_DatabaseName = GetDatabaseInput.AddMember("DatabaseName", _NameString, &smithytraits.HTTPLabel{})
 
-	GetDatabaseInput_WorkGroup = GetDatabaseInput.AddMember("WorkGroup", _WorkGroupName)
+	GetDatabaseInput_WorkGroup = GetDatabaseInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPQuery{Name: "WorkGroup"})
 
 	GetDatabaseOutput_Database = GetDatabaseOutput.AddMember("Database", Database)
 
-	GetDataCatalogInput_Name = GetDataCatalogInput.AddMember("Name", _CatalogNameString)
+	GetDataCatalogInput_Name = GetDataCatalogInput.AddMember("Name", _CatalogNameString, &smithytraits.HTTPLabel{})
 
-	GetDataCatalogInput_WorkGroup = GetDataCatalogInput.AddMember("WorkGroup", _WorkGroupName)
+	GetDataCatalogInput_WorkGroup = GetDataCatalogInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPQuery{Name: "WorkGroup"})
 
 	GetDataCatalogOutput_DataCatalog = GetDataCatalogOutput.AddMember("DataCatalog", DataCatalog)
 
-	GetNamedQueryInput_NamedQueryId = GetNamedQueryInput.AddMember("NamedQueryId", _NamedQueryId)
+	GetNamedQueryInput_NamedQueryId = GetNamedQueryInput.AddMember("NamedQueryId", _NamedQueryId, &smithytraits.HTTPLabel{})
 
 	GetNamedQueryOutput_NamedQuery = GetNamedQueryOutput.AddMember("NamedQuery", NamedQuery)
 
-	GetNotebookMetadataInput_NotebookId = GetNotebookMetadataInput.AddMember("NotebookId", _NotebookId)
+	GetNotebookMetadataInput_NotebookId = GetNotebookMetadataInput.AddMember("NotebookId", _NotebookId, &smithytraits.HTTPLabel{})
 
 	GetNotebookMetadataOutput_NotebookMetadata = GetNotebookMetadataOutput.AddMember("NotebookMetadata", NotebookMetadata)
 
-	GetPreparedStatementInput_StatementName = GetPreparedStatementInput.AddMember("StatementName", _StatementName)
+	GetPreparedStatementInput_StatementName = GetPreparedStatementInput.AddMember("StatementName", _StatementName, &smithytraits.HTTPLabel{})
 
-	GetPreparedStatementInput_WorkGroup = GetPreparedStatementInput.AddMember("WorkGroup", _WorkGroupName)
+	GetPreparedStatementInput_WorkGroup = GetPreparedStatementInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPLabel{})
 
 	GetPreparedStatementOutput_PreparedStatement = GetPreparedStatementOutput.AddMember("PreparedStatement", PreparedStatement)
 
-	GetQueryExecutionInput_QueryExecutionId = GetQueryExecutionInput.AddMember("QueryExecutionId", _QueryExecutionId)
+	GetQueryExecutionInput_QueryExecutionId = GetQueryExecutionInput.AddMember("QueryExecutionId", _QueryExecutionId, &smithytraits.HTTPLabel{})
 
 	GetQueryExecutionOutput_QueryExecution = GetQueryExecutionOutput.AddMember("QueryExecution", QueryExecution)
 
-	GetQueryResultsInput_QueryExecutionId = GetQueryResultsInput.AddMember("QueryExecutionId", _QueryExecutionId)
+	GetQueryResultsInput_QueryExecutionId = GetQueryResultsInput.AddMember("QueryExecutionId", _QueryExecutionId, &smithytraits.HTTPLabel{})
 
-	GetQueryResultsInput_NextToken = GetQueryResultsInput.AddMember("NextToken", _Token)
+	GetQueryResultsInput_NextToken = GetQueryResultsInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
 
-	GetQueryResultsInput_MaxResults = GetQueryResultsInput.AddMember("MaxResults", _MaxQueryResults)
+	GetQueryResultsInput_MaxResults = GetQueryResultsInput.AddMember("MaxResults", _MaxQueryResults, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
-	GetQueryResultsInput_QueryResultType = GetQueryResultsInput.AddMember("QueryResultType", QueryResultType)
+	GetQueryResultsInput_QueryResultType = GetQueryResultsInput.AddMember("QueryResultType", QueryResultType, &smithytraits.HTTPQuery{Name: "QueryResultType"})
 
 	GetQueryResultsOutput_UpdateCount = GetQueryResultsOutput.AddMember("UpdateCount", _Long)
 
@@ -4566,15 +4921,27 @@ func init() {
 
 	GetQueryResultsOutput_NextToken = GetQueryResultsOutput.AddMember("NextToken", _Token)
 
-	GetQueryRuntimeStatisticsInput_QueryExecutionId = GetQueryRuntimeStatisticsInput.AddMember("QueryExecutionId", _QueryExecutionId)
+	GetQueryResultStreamInput_QueryExecutionId = GetQueryResultStreamInput.AddMember("QueryExecutionId", _QueryExecutionId, &smithytraits.HTTPLabel{})
+
+	GetQueryResultStreamInput_Range = GetQueryResultStreamInput.AddMember("Range", _RangeHeaderString, &smithytraits.HTTPHeader{Name: "Range"})
+
+	GetQueryResultStreamOutput_Body = GetQueryResultStreamOutput.AddMember("Body", _ResultsBlob, &smithytraits.HTTPPayload{})
+
+	GetQueryResultStreamOutput_ContentType = GetQueryResultStreamOutput.AddMember("ContentType", _ContentTypeString, &smithytraits.HTTPHeader{Name: "Content-Type"})
+
+	GetQueryResultStreamOutput_ContentRange = GetQueryResultStreamOutput.AddMember("ContentRange", _ContentRangeString, &smithytraits.HTTPHeader{Name: "Content-Range"})
+
+	GetQueryResultStreamOutput_AcceptRanges = GetQueryResultStreamOutput.AddMember("AcceptRanges", _AcceptRangesString, &smithytraits.HTTPHeader{Name: "Accept-Ranges"})
+
+	GetQueryRuntimeStatisticsInput_QueryExecutionId = GetQueryRuntimeStatisticsInput.AddMember("QueryExecutionId", _QueryExecutionId, &smithytraits.HTTPLabel{})
 
 	GetQueryRuntimeStatisticsOutput_QueryRuntimeStatistics = GetQueryRuntimeStatisticsOutput.AddMember("QueryRuntimeStatistics", QueryRuntimeStatistics)
 
-	GetResourceDashboardRequest_ResourceARN = GetResourceDashboardRequest.AddMember("ResourceARN", _AmazonResourceName)
+	GetResourceDashboardRequest_ResourceARN = GetResourceDashboardRequest.AddMember("ResourceARN", _AmazonResourceName, &smithytraits.HTTPLabel{})
 
 	GetResourceDashboardResponse_Url = GetResourceDashboardResponse.AddMember("Url", _String)
 
-	GetSessionEndpointRequest_SessionId = GetSessionEndpointRequest.AddMember("SessionId", _SessionId)
+	GetSessionEndpointRequest_SessionId = GetSessionEndpointRequest.AddMember("SessionId", _SessionId, &smithytraits.HTTPLabel{})
 
 	GetSessionEndpointResponse_EndpointUrl = GetSessionEndpointResponse.AddMember("EndpointUrl", _String)
 
@@ -4582,7 +4949,7 @@ func init() {
 
 	GetSessionEndpointResponse_AuthTokenExpirationTime = GetSessionEndpointResponse.AddMember("AuthTokenExpirationTime", _Timestamp)
 
-	GetSessionRequest_SessionId = GetSessionRequest.AddMember("SessionId", _SessionId)
+	GetSessionRequest_SessionId = GetSessionRequest.AddMember("SessionId", _SessionId, &smithytraits.HTTPLabel{})
 
 	GetSessionResponse_SessionId = GetSessionResponse.AddMember("SessionId", _SessionId)
 
@@ -4604,13 +4971,13 @@ func init() {
 
 	GetSessionResponse_Statistics = GetSessionResponse.AddMember("Statistics", SessionStatistics)
 
-	GetSessionStatusRequest_SessionId = GetSessionStatusRequest.AddMember("SessionId", _SessionId)
+	GetSessionStatusRequest_SessionId = GetSessionStatusRequest.AddMember("SessionId", _SessionId, &smithytraits.HTTPLabel{})
 
 	GetSessionStatusResponse_SessionId = GetSessionStatusResponse.AddMember("SessionId", _SessionId)
 
 	GetSessionStatusResponse_Status = GetSessionStatusResponse.AddMember("Status", SessionStatus)
 
-	GetSystemTableConfigurationInput_TableName = GetSystemTableConfigurationInput.AddMember("TableName", SystemTableName)
+	GetSystemTableConfigurationInput_TableName = GetSystemTableConfigurationInput.AddMember("TableName", SystemTableName, &smithytraits.HTTPLabel{})
 
 	GetSystemTableConfigurationOutput_TableName = GetSystemTableConfigurationOutput.AddMember("TableName", SystemTableName)
 
@@ -4620,21 +4987,21 @@ func init() {
 
 	GetSystemTableConfigurationOutput_LastModifiedAt = GetSystemTableConfigurationOutput.AddMember("LastModifiedAt", _Timestamp)
 
-	GetTableMetadataInput_CatalogName = GetTableMetadataInput.AddMember("CatalogName", _CatalogNameString)
+	GetTableMetadataInput_CatalogName = GetTableMetadataInput.AddMember("CatalogName", _CatalogNameString, &smithytraits.HTTPLabel{})
 
-	GetTableMetadataInput_DatabaseName = GetTableMetadataInput.AddMember("DatabaseName", _NameString)
+	GetTableMetadataInput_DatabaseName = GetTableMetadataInput.AddMember("DatabaseName", _NameString, &smithytraits.HTTPLabel{})
 
-	GetTableMetadataInput_TableName = GetTableMetadataInput.AddMember("TableName", _NameString)
+	GetTableMetadataInput_TableName = GetTableMetadataInput.AddMember("TableName", _NameString, &smithytraits.HTTPLabel{})
 
-	GetTableMetadataInput_WorkGroup = GetTableMetadataInput.AddMember("WorkGroup", _WorkGroupName)
+	GetTableMetadataInput_WorkGroup = GetTableMetadataInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPQuery{Name: "WorkGroup"})
 
 	GetTableMetadataOutput_TableMetadata = GetTableMetadataOutput.AddMember("TableMetadata", TableMetadata)
 
-	GetWorkGroupInput_WorkGroup = GetWorkGroupInput.AddMember("WorkGroup", _WorkGroupName)
+	GetWorkGroupInput_WorkGroup = GetWorkGroupInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPLabel{})
 
 	GetWorkGroupOutput_WorkGroup = GetWorkGroupOutput.AddMember("WorkGroup", WorkGroup)
 
-	ImportNotebookInput_WorkGroup = ImportNotebookInput.AddMember("WorkGroup", _WorkGroupName)
+	ImportNotebookInput_WorkGroup = ImportNotebookInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPLabel{})
 
 	ImportNotebookInput_Name = ImportNotebookInput.AddMember("Name", _NotebookName)
 
@@ -4648,73 +5015,73 @@ func init() {
 
 	ImportNotebookOutput_NotebookId = ImportNotebookOutput.AddMember("NotebookId", _NotebookId)
 
-	ListApplicationDPUSizesInput_MaxResults = ListApplicationDPUSizesInput.AddMember("MaxResults", _MaxApplicationDPUSizesCount)
+	ListApplicationDPUSizesInput_MaxResults = ListApplicationDPUSizesInput.AddMember("MaxResults", _MaxApplicationDPUSizesCount, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
-	ListApplicationDPUSizesInput_NextToken = ListApplicationDPUSizesInput.AddMember("NextToken", _Token)
+	ListApplicationDPUSizesInput_NextToken = ListApplicationDPUSizesInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
 
 	ListApplicationDPUSizesOutput_ApplicationDPUSizes = ListApplicationDPUSizesOutput.AddMember("ApplicationDPUSizes", _ApplicationDPUSizesList)
 
 	ListApplicationDPUSizesOutput_NextToken = ListApplicationDPUSizesOutput.AddMember("NextToken", _Token)
 
-	ListCalculationExecutionsRequest_SessionId = ListCalculationExecutionsRequest.AddMember("SessionId", _SessionId)
+	ListCalculationExecutionsRequest_SessionId = ListCalculationExecutionsRequest.AddMember("SessionId", _SessionId, &smithytraits.HTTPLabel{})
 
-	ListCalculationExecutionsRequest_StateFilter = ListCalculationExecutionsRequest.AddMember("StateFilter", CalculationExecutionState)
+	ListCalculationExecutionsRequest_StateFilter = ListCalculationExecutionsRequest.AddMember("StateFilter", CalculationExecutionState, &smithytraits.HTTPQuery{Name: "StateFilter"})
 
-	ListCalculationExecutionsRequest_MaxResults = ListCalculationExecutionsRequest.AddMember("MaxResults", _MaxCalculationsCount)
+	ListCalculationExecutionsRequest_MaxResults = ListCalculationExecutionsRequest.AddMember("MaxResults", _MaxCalculationsCount, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
-	ListCalculationExecutionsRequest_NextToken = ListCalculationExecutionsRequest.AddMember("NextToken", _SessionManagerToken)
+	ListCalculationExecutionsRequest_NextToken = ListCalculationExecutionsRequest.AddMember("NextToken", _SessionManagerToken, &smithytraits.HTTPQuery{Name: "NextToken"})
 
 	ListCalculationExecutionsResponse_NextToken = ListCalculationExecutionsResponse.AddMember("NextToken", _SessionManagerToken)
 
 	ListCalculationExecutionsResponse_Calculations = ListCalculationExecutionsResponse.AddMember("Calculations", _CalculationsList)
 
-	ListCapacityReservationsInput_NextToken = ListCapacityReservationsInput.AddMember("NextToken", _Token)
+	ListCapacityReservationsInput_NextToken = ListCapacityReservationsInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
 
-	ListCapacityReservationsInput_MaxResults = ListCapacityReservationsInput.AddMember("MaxResults", _MaxCapacityReservationsCount)
+	ListCapacityReservationsInput_MaxResults = ListCapacityReservationsInput.AddMember("MaxResults", _MaxCapacityReservationsCount, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
 	ListCapacityReservationsOutput_NextToken = ListCapacityReservationsOutput.AddMember("NextToken", _Token)
 
 	ListCapacityReservationsOutput_CapacityReservations = ListCapacityReservationsOutput.AddMember("CapacityReservations", _CapacityReservationsList)
 
-	ListDatabasesInput_CatalogName = ListDatabasesInput.AddMember("CatalogName", _CatalogNameString)
+	ListDatabasesInput_CatalogName = ListDatabasesInput.AddMember("CatalogName", _CatalogNameString, &smithytraits.HTTPLabel{})
 
-	ListDatabasesInput_NextToken = ListDatabasesInput.AddMember("NextToken", _Token)
+	ListDatabasesInput_NextToken = ListDatabasesInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
 
-	ListDatabasesInput_MaxResults = ListDatabasesInput.AddMember("MaxResults", _MaxDatabasesCount)
+	ListDatabasesInput_MaxResults = ListDatabasesInput.AddMember("MaxResults", _MaxDatabasesCount, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
-	ListDatabasesInput_WorkGroup = ListDatabasesInput.AddMember("WorkGroup", _WorkGroupName)
+	ListDatabasesInput_WorkGroup = ListDatabasesInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPQuery{Name: "WorkGroup"})
 
-	ListDatabasesInput_AttributesToGet = ListDatabasesInput.AddMember("AttributesToGet", _DatabaseAttributesList)
+	ListDatabasesInput_AttributesToGet = ListDatabasesInput.AddMember("AttributesToGet", _DatabaseAttributesList, &smithytraits.HTTPQuery{Name: "AttributesToGet"})
 
 	ListDatabasesOutput_DatabaseList = ListDatabasesOutput.AddMember("DatabaseList", _DatabaseList)
 
 	ListDatabasesOutput_NextToken = ListDatabasesOutput.AddMember("NextToken", _Token)
 
-	ListDataCatalogsInput_NextToken = ListDataCatalogsInput.AddMember("NextToken", _Token)
+	ListDataCatalogsInput_NextToken = ListDataCatalogsInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
 
-	ListDataCatalogsInput_MaxResults = ListDataCatalogsInput.AddMember("MaxResults", _MaxDataCatalogsCount)
+	ListDataCatalogsInput_MaxResults = ListDataCatalogsInput.AddMember("MaxResults", _MaxDataCatalogsCount, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
-	ListDataCatalogsInput_WorkGroup = ListDataCatalogsInput.AddMember("WorkGroup", _WorkGroupName)
+	ListDataCatalogsInput_WorkGroup = ListDataCatalogsInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPQuery{Name: "WorkGroup"})
 
 	ListDataCatalogsOutput_DataCatalogsSummary = ListDataCatalogsOutput.AddMember("DataCatalogsSummary", _DataCatalogSummaryList)
 
 	ListDataCatalogsOutput_NextToken = ListDataCatalogsOutput.AddMember("NextToken", _Token)
 
-	ListEngineVersionsInput_NextToken = ListEngineVersionsInput.AddMember("NextToken", _Token)
+	ListEngineVersionsInput_NextToken = ListEngineVersionsInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
 
-	ListEngineVersionsInput_MaxResults = ListEngineVersionsInput.AddMember("MaxResults", _MaxEngineVersionsCount)
+	ListEngineVersionsInput_MaxResults = ListEngineVersionsInput.AddMember("MaxResults", _MaxEngineVersionsCount, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
 	ListEngineVersionsOutput_EngineVersions = ListEngineVersionsOutput.AddMember("EngineVersions", _EngineVersionsList)
 
 	ListEngineVersionsOutput_NextToken = ListEngineVersionsOutput.AddMember("NextToken", _Token)
 
-	ListExecutorsRequest_SessionId = ListExecutorsRequest.AddMember("SessionId", _SessionId)
+	ListExecutorsRequest_SessionId = ListExecutorsRequest.AddMember("SessionId", _SessionId, &smithytraits.HTTPLabel{})
 
-	ListExecutorsRequest_ExecutorStateFilter = ListExecutorsRequest.AddMember("ExecutorStateFilter", ExecutorState)
+	ListExecutorsRequest_ExecutorStateFilter = ListExecutorsRequest.AddMember("ExecutorStateFilter", ExecutorState, &smithytraits.HTTPQuery{Name: "ExecutorStateFilter"})
 
-	ListExecutorsRequest_MaxResults = ListExecutorsRequest.AddMember("MaxResults", _MaxListExecutorsCount)
+	ListExecutorsRequest_MaxResults = ListExecutorsRequest.AddMember("MaxResults", _MaxListExecutorsCount, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
-	ListExecutorsRequest_NextToken = ListExecutorsRequest.AddMember("NextToken", _SessionManagerToken)
+	ListExecutorsRequest_NextToken = ListExecutorsRequest.AddMember("NextToken", _SessionManagerToken, &smithytraits.HTTPQuery{Name: "NextToken"})
 
 	ListExecutorsResponse_SessionId = ListExecutorsResponse.AddMember("SessionId", _SessionId)
 
@@ -4722,11 +5089,11 @@ func init() {
 
 	ListExecutorsResponse_ExecutorsSummary = ListExecutorsResponse.AddMember("ExecutorsSummary", _ExecutorsSummaryList)
 
-	ListNamedQueriesInput_NextToken = ListNamedQueriesInput.AddMember("NextToken", _Token)
+	ListNamedQueriesInput_NextToken = ListNamedQueriesInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
 
-	ListNamedQueriesInput_MaxResults = ListNamedQueriesInput.AddMember("MaxResults", _MaxNamedQueriesCount)
+	ListNamedQueriesInput_MaxResults = ListNamedQueriesInput.AddMember("MaxResults", _MaxNamedQueriesCount, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
-	ListNamedQueriesInput_WorkGroup = ListNamedQueriesInput.AddMember("WorkGroup", _WorkGroupName)
+	ListNamedQueriesInput_WorkGroup = ListNamedQueriesInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPQuery{Name: "WorkGroup"})
 
 	ListNamedQueriesOutput_NamedQueryIds = ListNamedQueriesOutput.AddMember("NamedQueryIds", _NamedQueryIdList)
 
@@ -4738,103 +5105,103 @@ func init() {
 
 	ListNotebookMetadataInput_MaxResults = ListNotebookMetadataInput.AddMember("MaxResults", _MaxNotebooksCount)
 
-	ListNotebookMetadataInput_WorkGroup = ListNotebookMetadataInput.AddMember("WorkGroup", _WorkGroupName)
+	ListNotebookMetadataInput_WorkGroup = ListNotebookMetadataInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPLabel{})
 
 	ListNotebookMetadataOutput_NextToken = ListNotebookMetadataOutput.AddMember("NextToken", _Token)
 
 	ListNotebookMetadataOutput_NotebookMetadataList = ListNotebookMetadataOutput.AddMember("NotebookMetadataList", _NotebookMetadataArray)
 
-	ListNotebookSessionsRequest_NotebookId = ListNotebookSessionsRequest.AddMember("NotebookId", _NotebookId)
+	ListNotebookSessionsRequest_NotebookId = ListNotebookSessionsRequest.AddMember("NotebookId", _NotebookId, &smithytraits.HTTPLabel{})
 
-	ListNotebookSessionsRequest_MaxResults = ListNotebookSessionsRequest.AddMember("MaxResults", _MaxSessionsCount)
+	ListNotebookSessionsRequest_MaxResults = ListNotebookSessionsRequest.AddMember("MaxResults", _MaxSessionsCount, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
-	ListNotebookSessionsRequest_NextToken = ListNotebookSessionsRequest.AddMember("NextToken", _Token)
+	ListNotebookSessionsRequest_NextToken = ListNotebookSessionsRequest.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
 
 	ListNotebookSessionsResponse_NotebookSessionsList = ListNotebookSessionsResponse.AddMember("NotebookSessionsList", _NotebookSessionsList)
 
 	ListNotebookSessionsResponse_NextToken = ListNotebookSessionsResponse.AddMember("NextToken", _Token)
 
-	ListPreparedStatementsInput_WorkGroup = ListPreparedStatementsInput.AddMember("WorkGroup", _WorkGroupName)
+	ListPreparedStatementsInput_WorkGroup = ListPreparedStatementsInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPLabel{})
 
-	ListPreparedStatementsInput_NextToken = ListPreparedStatementsInput.AddMember("NextToken", _Token)
+	ListPreparedStatementsInput_NextToken = ListPreparedStatementsInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
 
-	ListPreparedStatementsInput_MaxResults = ListPreparedStatementsInput.AddMember("MaxResults", _MaxPreparedStatementsCount)
+	ListPreparedStatementsInput_MaxResults = ListPreparedStatementsInput.AddMember("MaxResults", _MaxPreparedStatementsCount, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
 	ListPreparedStatementsOutput_PreparedStatements = ListPreparedStatementsOutput.AddMember("PreparedStatements", _PreparedStatementsList)
 
 	ListPreparedStatementsOutput_NextToken = ListPreparedStatementsOutput.AddMember("NextToken", _Token)
 
-	ListQueryExecutionsInput_NextToken = ListQueryExecutionsInput.AddMember("NextToken", _Token)
+	ListQueryExecutionsInput_NextToken = ListQueryExecutionsInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
 
-	ListQueryExecutionsInput_MaxResults = ListQueryExecutionsInput.AddMember("MaxResults", _MaxQueryExecutionsCount)
+	ListQueryExecutionsInput_MaxResults = ListQueryExecutionsInput.AddMember("MaxResults", _MaxQueryExecutionsCount, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
-	ListQueryExecutionsInput_WorkGroup = ListQueryExecutionsInput.AddMember("WorkGroup", _WorkGroupName)
+	ListQueryExecutionsInput_WorkGroup = ListQueryExecutionsInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPQuery{Name: "WorkGroup"})
 
 	ListQueryExecutionsOutput_QueryExecutionIds = ListQueryExecutionsOutput.AddMember("QueryExecutionIds", _QueryExecutionIdList)
 
 	ListQueryExecutionsOutput_NextToken = ListQueryExecutionsOutput.AddMember("NextToken", _Token)
 
-	ListSessionsRequest_WorkGroup = ListSessionsRequest.AddMember("WorkGroup", _WorkGroupName)
+	ListSessionsRequest_WorkGroup = ListSessionsRequest.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPLabel{})
 
-	ListSessionsRequest_StateFilter = ListSessionsRequest.AddMember("StateFilter", SessionState)
+	ListSessionsRequest_StateFilter = ListSessionsRequest.AddMember("StateFilter", SessionState, &smithytraits.HTTPQuery{Name: "StateFilter"})
 
-	ListSessionsRequest_MaxResults = ListSessionsRequest.AddMember("MaxResults", _MaxSessionsCount)
+	ListSessionsRequest_MaxResults = ListSessionsRequest.AddMember("MaxResults", _MaxSessionsCount, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
-	ListSessionsRequest_NextToken = ListSessionsRequest.AddMember("NextToken", _SessionManagerToken)
+	ListSessionsRequest_NextToken = ListSessionsRequest.AddMember("NextToken", _SessionManagerToken, &smithytraits.HTTPQuery{Name: "NextToken"})
 
 	ListSessionsResponse_NextToken = ListSessionsResponse.AddMember("NextToken", _SessionManagerToken)
 
 	ListSessionsResponse_Sessions = ListSessionsResponse.AddMember("Sessions", _SessionsList)
 
-	ListSystemTableStatusesInput_NextToken = ListSystemTableStatusesInput.AddMember("NextToken", _Token)
+	ListSystemTableStatusesInput_NextToken = ListSystemTableStatusesInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
 
-	ListSystemTableStatusesInput_MaxResults = ListSystemTableStatusesInput.AddMember("MaxResults", _MaxSystemTableStatusesCount)
+	ListSystemTableStatusesInput_MaxResults = ListSystemTableStatusesInput.AddMember("MaxResults", _MaxSystemTableStatusesCount, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
 	ListSystemTableStatusesOutput_Items = ListSystemTableStatusesOutput.AddMember("Items", _SystemTableStatusList)
 
 	ListSystemTableStatusesOutput_NextToken = ListSystemTableStatusesOutput.AddMember("NextToken", _Token)
 
-	ListTableMetadataInput_CatalogName = ListTableMetadataInput.AddMember("CatalogName", _CatalogNameString)
+	ListTableMetadataInput_CatalogName = ListTableMetadataInput.AddMember("CatalogName", _CatalogNameString, &smithytraits.HTTPLabel{})
 
-	ListTableMetadataInput_DatabaseName = ListTableMetadataInput.AddMember("DatabaseName", _NameString)
+	ListTableMetadataInput_DatabaseName = ListTableMetadataInput.AddMember("DatabaseName", _NameString, &smithytraits.HTTPLabel{})
 
-	ListTableMetadataInput_Expression = ListTableMetadataInput.AddMember("Expression", _ExpressionString)
+	ListTableMetadataInput_Expression = ListTableMetadataInput.AddMember("Expression", _ExpressionString, &smithytraits.HTTPQuery{Name: "Expression"})
 
-	ListTableMetadataInput_NextToken = ListTableMetadataInput.AddMember("NextToken", _Token)
+	ListTableMetadataInput_NextToken = ListTableMetadataInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
 
-	ListTableMetadataInput_MaxResults = ListTableMetadataInput.AddMember("MaxResults", _MaxTableMetadataCount)
+	ListTableMetadataInput_MaxResults = ListTableMetadataInput.AddMember("MaxResults", _MaxTableMetadataCount, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
-	ListTableMetadataInput_WorkGroup = ListTableMetadataInput.AddMember("WorkGroup", _WorkGroupName)
+	ListTableMetadataInput_WorkGroup = ListTableMetadataInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPQuery{Name: "WorkGroup"})
 
-	ListTableMetadataInput_AttributesToGet = ListTableMetadataInput.AddMember("AttributesToGet", _TableAttributesList)
+	ListTableMetadataInput_AttributesToGet = ListTableMetadataInput.AddMember("AttributesToGet", _TableAttributesList, &smithytraits.HTTPQuery{Name: "AttributesToGet"})
 
 	ListTableMetadataOutput_TableMetadataList = ListTableMetadataOutput.AddMember("TableMetadataList", _TableMetadataList)
 
 	ListTableMetadataOutput_NextToken = ListTableMetadataOutput.AddMember("NextToken", _Token)
 
-	ListTagsForResourceInput_ResourceARN = ListTagsForResourceInput.AddMember("ResourceARN", _AmazonResourceName)
+	ListTagsForResourceInput_ResourceARN = ListTagsForResourceInput.AddMember("ResourceARN", _AmazonResourceName, &smithytraits.HTTPLabel{})
 
-	ListTagsForResourceInput_NextToken = ListTagsForResourceInput.AddMember("NextToken", _Token)
+	ListTagsForResourceInput_NextToken = ListTagsForResourceInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
 
-	ListTagsForResourceInput_MaxResults = ListTagsForResourceInput.AddMember("MaxResults", _MaxTagsCount)
+	ListTagsForResourceInput_MaxResults = ListTagsForResourceInput.AddMember("MaxResults", _MaxTagsCount, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
 	ListTagsForResourceOutput_Tags = ListTagsForResourceOutput.AddMember("Tags", _TagList)
 
 	ListTagsForResourceOutput_NextToken = ListTagsForResourceOutput.AddMember("NextToken", _Token)
 
-	ListWorkGroupsInput_NextToken = ListWorkGroupsInput.AddMember("NextToken", _Token)
+	ListWorkGroupsInput_NextToken = ListWorkGroupsInput.AddMember("NextToken", _Token, &smithytraits.HTTPQuery{Name: "NextToken"})
 
-	ListWorkGroupsInput_MaxResults = ListWorkGroupsInput.AddMember("MaxResults", _MaxWorkGroupsCount)
+	ListWorkGroupsInput_MaxResults = ListWorkGroupsInput.AddMember("MaxResults", _MaxWorkGroupsCount, &smithytraits.HTTPQuery{Name: "MaxResults"})
 
 	ListWorkGroupsOutput_WorkGroups = ListWorkGroupsOutput.AddMember("WorkGroups", _WorkGroupsList)
 
 	ListWorkGroupsOutput_NextToken = ListWorkGroupsOutput.AddMember("NextToken", _Token)
 
-	PutCapacityAssignmentConfigurationInput_CapacityReservationName = PutCapacityAssignmentConfigurationInput.AddMember("CapacityReservationName", _CapacityReservationName)
+	PutCapacityAssignmentConfigurationInput_CapacityReservationName = PutCapacityAssignmentConfigurationInput.AddMember("CapacityReservationName", _CapacityReservationName, &smithytraits.HTTPLabel{})
 
 	PutCapacityAssignmentConfigurationInput_CapacityAssignments = PutCapacityAssignmentConfigurationInput.AddMember("CapacityAssignments", _CapacityAssignmentsList)
 
-	StartCalculationExecutionRequest_SessionId = StartCalculationExecutionRequest.AddMember("SessionId", _SessionId)
+	StartCalculationExecutionRequest_SessionId = StartCalculationExecutionRequest.AddMember("SessionId", _SessionId, &smithytraits.HTTPLabel{})
 
 	StartCalculationExecutionRequest_Description = StartCalculationExecutionRequest.AddMember("Description", _DescriptionString)
 
@@ -4864,11 +5231,13 @@ func init() {
 
 	StartQueryExecutionInput_EngineConfiguration = StartQueryExecutionInput.AddMember("EngineConfiguration", EngineConfiguration)
 
+	StartQueryExecutionInput_EngineVersion = StartQueryExecutionInput.AddMember("EngineVersion", _NameString)
+
 	StartQueryExecutionOutput_QueryExecutionId = StartQueryExecutionOutput.AddMember("QueryExecutionId", _QueryExecutionId)
 
 	StartSessionRequest_Description = StartSessionRequest.AddMember("Description", _DescriptionString)
 
-	StartSessionRequest_WorkGroup = StartSessionRequest.AddMember("WorkGroup", _WorkGroupName)
+	StartSessionRequest_WorkGroup = StartSessionRequest.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPLabel{})
 
 	StartSessionRequest_EngineConfiguration = StartSessionRequest.AddMember("EngineConfiguration", EngineConfiguration)
 
@@ -4890,29 +5259,29 @@ func init() {
 
 	StartSessionResponse_State = StartSessionResponse.AddMember("State", SessionState)
 
-	StopCalculationExecutionRequest_CalculationExecutionId = StopCalculationExecutionRequest.AddMember("CalculationExecutionId", _CalculationExecutionId)
+	StopCalculationExecutionRequest_CalculationExecutionId = StopCalculationExecutionRequest.AddMember("CalculationExecutionId", _CalculationExecutionId, &smithytraits.HTTPLabel{})
 
 	StopCalculationExecutionResponse_State = StopCalculationExecutionResponse.AddMember("State", CalculationExecutionState)
 
-	StopQueryExecutionInput_QueryExecutionId = StopQueryExecutionInput.AddMember("QueryExecutionId", _QueryExecutionId)
+	StopQueryExecutionInput_QueryExecutionId = StopQueryExecutionInput.AddMember("QueryExecutionId", _QueryExecutionId, &smithytraits.HTTPLabel{})
 
-	TagResourceInput_ResourceARN = TagResourceInput.AddMember("ResourceARN", _AmazonResourceName)
+	TagResourceInput_ResourceARN = TagResourceInput.AddMember("ResourceARN", _AmazonResourceName, &smithytraits.HTTPLabel{})
 
 	TagResourceInput_Tags = TagResourceInput.AddMember("Tags", _TagList)
 
-	TerminateSessionRequest_SessionId = TerminateSessionRequest.AddMember("SessionId", _SessionId)
+	TerminateSessionRequest_SessionId = TerminateSessionRequest.AddMember("SessionId", _SessionId, &smithytraits.HTTPLabel{})
 
 	TerminateSessionResponse_State = TerminateSessionResponse.AddMember("State", SessionState)
 
-	UntagResourceInput_ResourceARN = UntagResourceInput.AddMember("ResourceARN", _AmazonResourceName)
+	UntagResourceInput_ResourceARN = UntagResourceInput.AddMember("ResourceARN", _AmazonResourceName, &smithytraits.HTTPLabel{})
 
-	UntagResourceInput_TagKeys = UntagResourceInput.AddMember("TagKeys", _TagKeyList)
+	UntagResourceInput_TagKeys = UntagResourceInput.AddMember("TagKeys", _TagKeyList, &smithytraits.HTTPQuery{Name: "TagKeys"})
 
 	UpdateCapacityReservationInput_TargetDpus = UpdateCapacityReservationInput.AddMember("TargetDpus", _TargetDpusInteger)
 
-	UpdateCapacityReservationInput_Name = UpdateCapacityReservationInput.AddMember("Name", _CapacityReservationName)
+	UpdateCapacityReservationInput_Name = UpdateCapacityReservationInput.AddMember("Name", _CapacityReservationName, &smithytraits.HTTPLabel{})
 
-	UpdateDataCatalogInput_Name = UpdateDataCatalogInput.AddMember("Name", _CatalogNameString)
+	UpdateDataCatalogInput_Name = UpdateDataCatalogInput.AddMember("Name", _CatalogNameString, &smithytraits.HTTPLabel{})
 
 	UpdateDataCatalogInput_Type = UpdateDataCatalogInput.AddMember("Type", DataCatalogType)
 
@@ -4920,7 +5289,7 @@ func init() {
 
 	UpdateDataCatalogInput_Parameters = UpdateDataCatalogInput.AddMember("Parameters", _ParametersMap)
 
-	UpdateNamedQueryInput_NamedQueryId = UpdateNamedQueryInput.AddMember("NamedQueryId", _NamedQueryId)
+	UpdateNamedQueryInput_NamedQueryId = UpdateNamedQueryInput.AddMember("NamedQueryId", _NamedQueryId, &smithytraits.HTTPLabel{})
 
 	UpdateNamedQueryInput_Name = UpdateNamedQueryInput.AddMember("Name", _NameString)
 
@@ -4928,7 +5297,7 @@ func init() {
 
 	UpdateNamedQueryInput_QueryString = UpdateNamedQueryInput.AddMember("QueryString", _QueryString)
 
-	UpdateNotebookInput_NotebookId = UpdateNotebookInput.AddMember("NotebookId", _NotebookId)
+	UpdateNotebookInput_NotebookId = UpdateNotebookInput.AddMember("NotebookId", _NotebookId, &smithytraits.HTTPLabel{})
 
 	UpdateNotebookInput_Payload = UpdateNotebookInput.AddMember("Payload", _Payload)
 
@@ -4938,21 +5307,21 @@ func init() {
 
 	UpdateNotebookInput_ClientRequestToken = UpdateNotebookInput.AddMember("ClientRequestToken", _ClientRequestToken)
 
-	UpdateNotebookMetadataInput_NotebookId = UpdateNotebookMetadataInput.AddMember("NotebookId", _NotebookId)
+	UpdateNotebookMetadataInput_NotebookId = UpdateNotebookMetadataInput.AddMember("NotebookId", _NotebookId, &smithytraits.HTTPLabel{})
 
 	UpdateNotebookMetadataInput_ClientRequestToken = UpdateNotebookMetadataInput.AddMember("ClientRequestToken", _ClientRequestToken)
 
 	UpdateNotebookMetadataInput_Name = UpdateNotebookMetadataInput.AddMember("Name", _NotebookName)
 
-	UpdatePreparedStatementInput_StatementName = UpdatePreparedStatementInput.AddMember("StatementName", _StatementName)
+	UpdatePreparedStatementInput_StatementName = UpdatePreparedStatementInput.AddMember("StatementName", _StatementName, &smithytraits.HTTPLabel{})
 
-	UpdatePreparedStatementInput_WorkGroup = UpdatePreparedStatementInput.AddMember("WorkGroup", _WorkGroupName)
+	UpdatePreparedStatementInput_WorkGroup = UpdatePreparedStatementInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPLabel{})
 
 	UpdatePreparedStatementInput_QueryStatement = UpdatePreparedStatementInput.AddMember("QueryStatement", _QueryString)
 
 	UpdatePreparedStatementInput_Description = UpdatePreparedStatementInput.AddMember("Description", _DescriptionString)
 
-	UpdateSystemTableConfigurationInput_TableName = UpdateSystemTableConfigurationInput.AddMember("TableName", SystemTableName)
+	UpdateSystemTableConfigurationInput_TableName = UpdateSystemTableConfigurationInput.AddMember("TableName", SystemTableName, &smithytraits.HTTPLabel{})
 
 	UpdateSystemTableConfigurationInput_KmsKeyArn = UpdateSystemTableConfigurationInput.AddMember("KmsKeyArn", _KmsKeyArn)
 
@@ -4964,7 +5333,7 @@ func init() {
 
 	UpdateSystemTableConfigurationOutput_LastModifiedAt = UpdateSystemTableConfigurationOutput.AddMember("LastModifiedAt", _Timestamp)
 
-	UpdateWorkGroupInput_WorkGroup = UpdateWorkGroupInput.AddMember("WorkGroup", _WorkGroupName)
+	UpdateWorkGroupInput_WorkGroup = UpdateWorkGroupInput.AddMember("WorkGroup", _WorkGroupName, &smithytraits.HTTPLabel{})
 
 	UpdateWorkGroupInput_Description = UpdateWorkGroupInput.AddMember("Description", _WorkGroupDescriptionString)
 

@@ -1,6 +1,3 @@
-POST /
+GET /data-catalogs/__CatalogName__/databases/__DatabaseName__/tables?AttributesToGet=NAME&AttributesToGet=NAME&Expression=__Expression__&MaxResults=1&NextToken=__NextToken__&WorkGroup=__WorkGroup__
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.ListTableMetadata
 
-{"AttributesToGet":["NAME","NAME"],"CatalogName":"__CatalogName__","DatabaseName":"__DatabaseName__","Expression":"__Expression__","MaxResults":1,"NextToken":"__NextToken__","WorkGroup":"__WorkGroup__"}

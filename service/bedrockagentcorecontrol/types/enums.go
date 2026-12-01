@@ -169,6 +169,31 @@ func (AgentRuntimeEndpointStatus) Values() []AgentRuntimeEndpointStatus {
 	}
 }
 
+type AgentRuntimeQuarantineStatus string
+
+// Enum values for AgentRuntimeQuarantineStatus
+const (
+	// Quarantine is being applied.
+	AgentRuntimeQuarantineStatusQuarantining AgentRuntimeQuarantineStatus = "QUARANTINING"
+	// The resource is quarantined and can't be invoked.
+	AgentRuntimeQuarantineStatusQuarantined AgentRuntimeQuarantineStatus = "QUARANTINED"
+	// The quarantine is being lifted.
+	AgentRuntimeQuarantineStatusUnquarantining AgentRuntimeQuarantineStatus = "UNQUARANTINING"
+)
+
+// Values returns all known values for AgentRuntimeQuarantineStatus. Note that
+// this can be expanded in the future, and so it is only as up to date as the
+// client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (AgentRuntimeQuarantineStatus) Values() []AgentRuntimeQuarantineStatus {
+	return []AgentRuntimeQuarantineStatus{
+		"QUARANTINING",
+		"QUARANTINED",
+		"UNQUARANTINING",
+	}
+}
+
 type AgentRuntimeStatus string
 
 // Enum values for AgentRuntimeStatus
@@ -714,6 +739,7 @@ const (
 	CredentialProviderTypeApiKey               CredentialProviderType = "API_KEY"
 	CredentialProviderTypeCallerIamCredentials CredentialProviderType = "CALLER_IAM_CREDENTIALS"
 	CredentialProviderTypeJwtPassthrough       CredentialProviderType = "JWT_PASSTHROUGH"
+	CredentialProviderTypeJwtSvid              CredentialProviderType = "JWT_SVID"
 )
 
 // Values returns all known values for CredentialProviderType. Note that this can
@@ -727,6 +753,7 @@ func (CredentialProviderType) Values() []CredentialProviderType {
 		"API_KEY",
 		"CALLER_IAM_CREDENTIALS",
 		"JWT_PASSTHROUGH",
+		"JWT_SVID",
 	}
 }
 
@@ -2246,6 +2273,36 @@ func (PolicyGenerationStatus) Values() []PolicyGenerationStatus {
 	}
 }
 
+type PolicyInformationProviderParameterTypeName string
+
+// Enum values for PolicyInformationProviderParameterTypeName
+const (
+	PolicyInformationProviderParameterTypeNameString  PolicyInformationProviderParameterTypeName = "string"
+	PolicyInformationProviderParameterTypeNameInteger PolicyInformationProviderParameterTypeName = "integer"
+	PolicyInformationProviderParameterTypeNameLong    PolicyInformationProviderParameterTypeName = "long"
+	PolicyInformationProviderParameterTypeNameBool    PolicyInformationProviderParameterTypeName = "bool"
+	PolicyInformationProviderParameterTypeNameDecimal PolicyInformationProviderParameterTypeName = "decimal"
+	PolicyInformationProviderParameterTypeNameSet     PolicyInformationProviderParameterTypeName = "set"
+	PolicyInformationProviderParameterTypeNameRecord  PolicyInformationProviderParameterTypeName = "record"
+)
+
+// Values returns all known values for PolicyInformationProviderParameterTypeName.
+// Note that this can be expanded in the future, and so it is only as up to date as
+// the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PolicyInformationProviderParameterTypeName) Values() []PolicyInformationProviderParameterTypeName {
+	return []PolicyInformationProviderParameterTypeName{
+		"string",
+		"integer",
+		"long",
+		"bool",
+		"decimal",
+		"set",
+		"record",
+	}
+}
+
 type PolicyStatus string
 
 // Enum values for PolicyStatus
@@ -2730,6 +2787,25 @@ func (Status) Values() []Status {
 		"READY",
 		"DELETING",
 		"DELETE_FAILED",
+	}
+}
+
+type SvidSigningAlgorithm string
+
+// Enum values for SvidSigningAlgorithm
+const (
+	SvidSigningAlgorithmRs256 SvidSigningAlgorithm = "RS256"
+	SvidSigningAlgorithmEs384 SvidSigningAlgorithm = "ES384"
+)
+
+// Values returns all known values for SvidSigningAlgorithm. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SvidSigningAlgorithm) Values() []SvidSigningAlgorithm {
+	return []SvidSigningAlgorithm{
+		"RS256",
+		"ES384",
 	}
 }
 

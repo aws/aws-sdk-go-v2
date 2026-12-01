@@ -39,6 +39,7 @@
         "api_op_GetNotebookMetadata.go",
         "api_op_GetPreparedStatement.go",
         "api_op_GetQueryExecution.go",
+        "api_op_GetQueryResultStream.go",
         "api_op_GetQueryResults.go",
         "api_op_GetQueryRuntimeStatistics.go",
         "api_op_GetResourceDashboard.go",

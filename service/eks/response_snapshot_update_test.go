@@ -1257,6 +1257,11 @@ func TestUpdateResponseSnapshot_CreatePodIdentityAssociation(t *testing.T) {
 			TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 			ExternalId:         ptr.String("__ExternalId__"),
 			Policy:             ptr.String("__Policy__"),
+			WorkloadIdentityConfig: &types.WorkloadIdentityConfigResponse{
+				Enabled:     ptr.Bool(true),
+				TemplateArn: ptr.String("__TemplateArn__"),
+				ProviderArn: ptr.String("__ProviderArn__"),
+			},
 		},
 	}
 	proto := restjson1.New(schemas.AWSWesleyFrontend)
@@ -2085,6 +2090,11 @@ func TestUpdateResponseSnapshot_DeletePodIdentityAssociation(t *testing.T) {
 			TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 			ExternalId:         ptr.String("__ExternalId__"),
 			Policy:             ptr.String("__Policy__"),
+			WorkloadIdentityConfig: &types.WorkloadIdentityConfigResponse{
+				Enabled:     ptr.Bool(true),
+				TemplateArn: ptr.String("__TemplateArn__"),
+				ProviderArn: ptr.String("__ProviderArn__"),
+			},
 		},
 	}
 	proto := restjson1.New(schemas.AWSWesleyFrontend)
@@ -4149,6 +4159,11 @@ func TestUpdateResponseSnapshot_DescribePodIdentityAssociation(t *testing.T) {
 			TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 			ExternalId:         ptr.String("__ExternalId__"),
 			Policy:             ptr.String("__Policy__"),
+			WorkloadIdentityConfig: &types.WorkloadIdentityConfigResponse{
+				Enabled:     ptr.Bool(true),
+				TemplateArn: ptr.String("__TemplateArn__"),
+				ProviderArn: ptr.String("__ProviderArn__"),
+			},
 		},
 	}
 	proto := restjson1.New(schemas.AWSWesleyFrontend)
@@ -5700,6 +5715,11 @@ func TestUpdateResponseSnapshot_UpdatePodIdentityAssociation(t *testing.T) {
 			TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 			ExternalId:         ptr.String("__ExternalId__"),
 			Policy:             ptr.String("__Policy__"),
+			WorkloadIdentityConfig: &types.WorkloadIdentityConfigResponse{
+				Enabled:     ptr.Bool(true),
+				TemplateArn: ptr.String("__TemplateArn__"),
+				ProviderArn: ptr.String("__ProviderArn__"),
+			},
 		},
 	}
 	proto := restjson1.New(schemas.AWSWesleyFrontend)

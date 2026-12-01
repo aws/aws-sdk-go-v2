@@ -38,6 +38,10 @@ type DescribeBudgetActionsForAccountInput struct {
 	// maximum is 100.
 	MaxResults *int32
 
+	//  The metrics to filter by. If you specify this parameter, the response includes
+	// only the actions for budgets that use one of the specified metrics.
+	Metrics []types.Metric
+
 	//  A generic string.
 	NextToken *string
 
@@ -56,6 +60,9 @@ func (v *DescribeBudgetActionsForAccountInput) SerializeMembers(s smithy.ShapeSe
 	}
 	if v.MaxResults != nil {
 		s.WriteInt32(schemas.DescribeBudgetActionsForAccountRequest_MaxResults, *v.MaxResults)
+	}
+	if v.Metrics != nil {
+		serializeMetricsFilter(s, schemas.DescribeBudgetActionsForAccountRequest_Metrics, v.Metrics)
 	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.DescribeBudgetActionsForAccountRequest_NextToken, *v.NextToken)

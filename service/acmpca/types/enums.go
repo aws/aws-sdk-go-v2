@@ -27,9 +27,13 @@ type ActionType string
 
 // Enum values for ActionType
 const (
-	ActionTypeIssueCertificate ActionType = "IssueCertificate"
-	ActionTypeGetCertificate   ActionType = "GetCertificate"
-	ActionTypeListPermissions  ActionType = "ListPermissions"
+	ActionTypeIssueCertificate                      ActionType = "IssueCertificate"
+	ActionTypeGetCertificate                        ActionType = "GetCertificate"
+	ActionTypeListPermissions                       ActionType = "ListPermissions"
+	ActionTypeCreateCertificateAuthorityAssociation ActionType = "CreateCertificateAuthorityAssociation"
+	ActionTypeDescribeCertificateAuthority          ActionType = "DescribeCertificateAuthority"
+	ActionTypeGetCertificateAuthorityCertificate    ActionType = "GetCertificateAuthorityCertificate"
+	ActionTypeDeleteCertificateAuthorityAssociation ActionType = "DeleteCertificateAuthorityAssociation"
 )
 
 // Values returns all known values for ActionType. Note that this can be expanded
@@ -41,6 +45,10 @@ func (ActionType) Values() []ActionType {
 		"IssueCertificate",
 		"GetCertificate",
 		"ListPermissions",
+		"CreateCertificateAuthorityAssociation",
+		"DescribeCertificateAuthority",
+		"GetCertificateAuthorityCertificate",
+		"DeleteCertificateAuthorityAssociation",
 	}
 }
 
@@ -138,6 +146,9 @@ type CertificateAuthorityUsageMode string
 const (
 	CertificateAuthorityUsageModeGeneralPurpose        CertificateAuthorityUsageMode = "GENERAL_PURPOSE"
 	CertificateAuthorityUsageModeShortLivedCertificate CertificateAuthorityUsageMode = "SHORT_LIVED_CERTIFICATE"
+	// Only the Amazon Web Services service that the CA is affiliated with can issue
+	// certificates from it, on behalf of its resources.
+	CertificateAuthorityUsageModeServiceAffiliated CertificateAuthorityUsageMode = "SERVICE_AFFILIATED"
 )
 
 // Values returns all known values for CertificateAuthorityUsageMode. Note that
@@ -149,6 +160,7 @@ func (CertificateAuthorityUsageMode) Values() []CertificateAuthorityUsageMode {
 	return []CertificateAuthorityUsageMode{
 		"GENERAL_PURPOSE",
 		"SHORT_LIVED_CERTIFICATE",
+		"SERVICE_AFFILIATED",
 	}
 }
 
@@ -225,6 +237,25 @@ func (FailureReason) Values() []FailureReason {
 	}
 }
 
+type IssueCertificateReturnValue string
+
+// Enum values for IssueCertificateReturnValue
+const (
+	IssueCertificateReturnValueArn         IssueCertificateReturnValue = "ARN"
+	IssueCertificateReturnValueCertificate IssueCertificateReturnValue = "CERTIFICATE"
+)
+
+// Values returns all known values for IssueCertificateReturnValue. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (IssueCertificateReturnValue) Values() []IssueCertificateReturnValue {
+	return []IssueCertificateReturnValue{
+		"ARN",
+		"CERTIFICATE",
+	}
+}
+
 type KeyAlgorithm string
 
 // Enum values for KeyAlgorithm
@@ -281,6 +312,25 @@ func (KeyStorageSecurityStandard) Values() []KeyStorageSecurityStandard {
 	}
 }
 
+type MultiRegionType string
+
+// Enum values for MultiRegionType
+const (
+	MultiRegionTypePrimary MultiRegionType = "PRIMARY"
+	MultiRegionTypeReplica MultiRegionType = "REPLICA"
+)
+
+// Values returns all known values for MultiRegionType. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (MultiRegionType) Values() []MultiRegionType {
+	return []MultiRegionType{
+		"PRIMARY",
+		"REPLICA",
+	}
+}
+
 type PolicyQualifierId string
 
 // Enum values for PolicyQualifierId
@@ -295,6 +345,33 @@ const (
 func (PolicyQualifierId) Values() []PolicyQualifierId {
 	return []PolicyQualifierId{
 		"CPS",
+	}
+}
+
+type ReplicaFailureReason string
+
+// Enum values for ReplicaFailureReason
+const (
+	ReplicaFailureReasonRequestTimedOut   ReplicaFailureReason = "REQUEST_TIMED_OUT"
+	ReplicaFailureReasonLimitExceeded     ReplicaFailureReason = "LIMIT_EXCEEDED"
+	ReplicaFailureReasonInvalidTag        ReplicaFailureReason = "INVALID_TAG"
+	ReplicaFailureReasonConflict          ReplicaFailureReason = "CONFLICT"
+	ReplicaFailureReasonRequestInProgress ReplicaFailureReason = "REQUEST_IN_PROGRESS"
+	ReplicaFailureReasonOther             ReplicaFailureReason = "OTHER"
+)
+
+// Values returns all known values for ReplicaFailureReason. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ReplicaFailureReason) Values() []ReplicaFailureReason {
+	return []ReplicaFailureReason{
+		"REQUEST_TIMED_OUT",
+		"LIMIT_EXCEEDED",
+		"INVALID_TAG",
+		"CONFLICT",
+		"REQUEST_IN_PROGRESS",
+		"OTHER",
 	}
 }
 

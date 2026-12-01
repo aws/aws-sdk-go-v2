@@ -61,6 +61,28 @@ type CreatePolicyEngineInput struct {
 	// data.
 	EncryptionKeyArn *string
 
+	// The third-party guardrail providers to register on the policy engine, keyed by
+	// provider ID. After you register a provider, the policies in the policy engine
+	// can call its checks in a guardrails condition block ( when guardrails or unless
+	// guardrails ). Valid provider IDs:
+	//
+	// CheckPoint Check Point AI Guardrails
+	//
+	// Netskope Netskope AI Guardrails
+	//
+	// PromptSecurity Prompt Security
+	//
+	// Rubrik Rubrik Agent Cloud
+	//
+	// Zscaler Zscaler AI Guard
+	//
+	// For more information about each provider, see [Supported providers]. Amazon Bedrock Guardrails (
+	// BedrockGuardrails ) is a built-in provider on every policy engine. You can't
+	// include it in this map.
+	//
+	// [Supported providers]: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers
+	PolicyInformationProviderConfiguration map[string]types.CreatePolicyInformationProviderConfiguration
+
 	// A map of tag keys and values to assign to an AgentCore Policy. Tags enable you
 	// to categorize your resources in different ways, for example, by purpose, owner,
 	// or environment.
@@ -87,6 +109,9 @@ func (v *CreatePolicyEngineInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.CreatePolicyEngineRequest_name, *v.Name)
+	}
+	if v.PolicyInformationProviderConfiguration != nil {
+		serializeCreatePolicyInformationProviderConfigurations(s, schemas.CreatePolicyEngineRequest_policyInformationProviderConfiguration, v.PolicyInformationProviderConfiguration)
 	}
 	if v.Tags != nil {
 		serializeTagsMap(s, schemas.CreatePolicyEngineRequest_tags, v.Tags)
@@ -146,6 +171,11 @@ type CreatePolicyEngineOutput struct {
 	// data.
 	EncryptionKeyArn *string
 
+	// The guardrail providers registered on the new policy engine, keyed by provider
+	// ID. They include the third-party providers from the request and the built-in
+	// BedrockGuardrails provider.
+	PolicyInformationProviderConfiguration map[string]types.PolicyInformationProviderConfiguration
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -176,6 +206,9 @@ func (v *CreatePolicyEngineOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.PolicyEngineId != nil {
 		s.WriteString(schemas.CreatePolicyEngineResponse_policyEngineId, *v.PolicyEngineId)
+	}
+	if v.PolicyInformationProviderConfiguration != nil {
+		serializePolicyInformationProviderConfigurations(s, schemas.CreatePolicyEngineResponse_policyInformationProviderConfiguration, v.PolicyInformationProviderConfiguration)
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.CreatePolicyEngineResponse_status, string(v.Status))
@@ -208,6 +241,8 @@ func (v *CreatePolicyEngineOutput) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.CreatePolicyEngineResponse_policyEngineId:
 			v.PolicyEngineId = new(string)
 			return d.ReadString(schemas.CreatePolicyEngineResponse_policyEngineId, v.PolicyEngineId)
+		case schemas.CreatePolicyEngineResponse_policyInformationProviderConfiguration:
+			return deserializePolicyInformationProviderConfigurations(d, schemas.CreatePolicyEngineResponse_policyInformationProviderConfiguration, &v.PolicyInformationProviderConfiguration)
 		case schemas.CreatePolicyEngineResponse_status:
 			var ev string
 			if err := d.ReadString(schemas.CreatePolicyEngineResponse_status, &ev); err != nil {

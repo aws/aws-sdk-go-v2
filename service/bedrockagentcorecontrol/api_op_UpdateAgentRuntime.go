@@ -101,6 +101,14 @@ type UpdateAgentRuntimeInput struct {
 	// at most one resource configuration.
 	ResourceConfigurations []types.ResourceConfiguration
 
+	// The Amazon Resource Name (ARN) of a workload identity template to replace the
+	// runtime's current template. You can change the template only on a runtime that
+	// was created with one; a runtime created without a template can't have one added.
+	// Omit this field to keep the runtime's current template. The new template must be
+	// in your own account or owned by your organization, and you need the
+	// iam:PassWorkloadIdentityTemplate permission to pass it.
+	WorkloadIdentityTemplateArn *string
+
 	noSmithyDocumentSerde
 }
 
@@ -180,6 +188,9 @@ func (v *UpdateAgentRuntimeInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.RoleArn != nil {
 		s.WriteString(schemas.UpdateAgentRuntimeRequest_roleArn, *v.RoleArn)
 	}
+	if v.WorkloadIdentityTemplateArn != nil {
+		s.WriteString(schemas.UpdateAgentRuntimeRequest_workloadIdentityTemplateArn, *v.WorkloadIdentityTemplateArn)
+	}
 }
 
 type UpdateAgentRuntimeOutput struct {
@@ -217,6 +228,10 @@ type UpdateAgentRuntimeOutput struct {
 	// The workload identity details for the updated AgentCore Runtime.
 	WorkloadIdentityDetails *types.WorkloadIdentityDetails
 
+	// The Amazon Resource Name (ARN) of the workload identity template that the
+	// updated AgentCore Runtime uses.
+	WorkloadIdentityTemplateArn *string
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -253,6 +268,9 @@ func (v *UpdateAgentRuntimeOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.WorkloadIdentityDetails.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.WorkloadIdentityTemplateArn != nil {
+		s.WriteString(schemas.UpdateAgentRuntimeResponse_workloadIdentityTemplateArn, *v.WorkloadIdentityTemplateArn)
+	}
 }
 func (v *UpdateAgentRuntimeOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.UpdateAgentRuntimeResponse, func(s *smithy.Schema) error {
@@ -282,6 +300,9 @@ func (v *UpdateAgentRuntimeOutput) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.UpdateAgentRuntimeResponse_workloadIdentityDetails:
 			v.WorkloadIdentityDetails = &types.WorkloadIdentityDetails{}
 			return v.WorkloadIdentityDetails.Deserialize(d)
+		case schemas.UpdateAgentRuntimeResponse_workloadIdentityTemplateArn:
+			v.WorkloadIdentityTemplateArn = new(string)
+			return d.ReadString(schemas.UpdateAgentRuntimeResponse_workloadIdentityTemplateArn, v.WorkloadIdentityTemplateArn)
 		}
 		return nil
 	})

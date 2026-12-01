@@ -115,6 +115,12 @@ type CreateCertificateAuthorityInput struct {
 	// [CrlConfiguration]: https://docs.aws.amazon.com/privateca/latest/APIReference/API_CrlConfiguration.html
 	RevocationConfiguration *types.RevocationConfiguration
 
+	// Specifies the Amazon Web Services service that can issue certificates from the
+	// new private CA. Specify this parameter when you set UsageMode to
+	// SERVICE_AFFILIATED . You can't change the service affiliation after you create
+	// the CA.
+	ServiceAffiliation *types.ServiceAffiliation
+
 	// Key-value pairs that will be attached to the new private CA. You can associate
 	// up to 50 tags with a private CA. For information using tags with IAM to manage
 	// permissions, see [Controlling Access Using IAM Tags].
@@ -123,9 +129,13 @@ type CreateCertificateAuthorityInput struct {
 	Tags []types.Tag
 
 	// Specifies whether the CA issues general-purpose certificates that typically
-	// require a revocation mechanism, or short-lived certificates that may optionally
-	// omit revocation because they expire quickly. Short-lived certificate validity is
-	// limited to seven days.
+	// require a revocation mechanism, short-lived certificates that might omit
+	// revocation because they expire quickly, or certificates that only an affiliated
+	// Amazon Web Services service can issue. Short-lived certificate validity is
+	// limited to seven days. For SERVICE_AFFILIATED , you must also specify
+	// ServiceAffiliation .
+	//
+	// You can't change the usage mode after you create the CA.
 	//
 	// The default value is GENERAL_PURPOSE.
 	UsageMode types.CertificateAuthorityUsageMode
@@ -157,6 +167,11 @@ func (v *CreateCertificateAuthorityInput) SerializeMembers(s smithy.ShapeSeriali
 	if v.RevocationConfiguration != nil {
 		s.WriteStruct(schemas.CreateCertificateAuthorityRequest_RevocationConfiguration)
 		v.RevocationConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ServiceAffiliation != nil {
+		s.WriteStruct(schemas.CreateCertificateAuthorityRequest_ServiceAffiliation)
+		v.ServiceAffiliation.SerializeMembers(s)
 		s.CloseStruct()
 	}
 	if v.Tags != nil {

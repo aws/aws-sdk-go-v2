@@ -44,8 +44,8 @@ type CreateSystemTableConfigurationInput struct {
 	// but different parameters, the request fails with an InvalidRequestException .
 	ClientRequestToken *string
 
-	// The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key
-	// to use for encrypting the system table data.
+	// The Amazon Resource Name (ARN) of the Key Management Service (KMS) key to use
+	// for encrypting the system table data.
 	KmsKeyArn *string
 
 	// The tags to add to the system table configuration.
@@ -80,8 +80,8 @@ type CreateSystemTableConfigurationOutput struct {
 	// The date and time the system table configuration was created.
 	CreatedAt *time.Time
 
-	// The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key
-	// used for encrypting the system table data.
+	// The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used for
+	// encrypting the system table data.
 	KmsKeyArn *string
 
 	// The date and time the system table configuration was last modified.

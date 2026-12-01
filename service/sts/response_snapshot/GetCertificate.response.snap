@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<GetCertificateResponse><GetCertificateResult><Certificate>__Certificate__</Certificate><CertificateChain>__CertificateChain__</CertificateChain><NotAfter>2000-01-01T00:00:00Z</NotAfter><NotBefore>2000-01-01T00:00:00Z</NotBefore><Subject>__Subject__</Subject></GetCertificateResult></GetCertificateResponse>

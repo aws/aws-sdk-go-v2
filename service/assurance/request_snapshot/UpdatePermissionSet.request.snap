@@ -1,0 +1,7 @@
+POST /service/Assurance/operation/UpdatePermissionSet
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿kdescriptiono__Description__nenvironmentArnr__EnvironmentArn__dnameh__Name__opermissionSetIds__PermissionSetId__kpermissionsŸj__Member__j__Member__ÿÿ

@@ -192,6 +192,63 @@ func serdeBodyEqual(got, expected []byte) bool {
 	}
 	return reflect.DeepEqual(gv, ev)
 }
+func TestCheckRequestSnapshot_BatchCreateCertificateAuthorityReplica(t *testing.T) {
+	input := &BatchCreateCertificateAuthorityReplicaInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		Replicas: []types.BatchCreateCertificateAuthorityReplicaRequestEntry{
+			{
+				ReplicaRegion: ptr.String("__ReplicaRegion__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				IdempotencyToken: ptr.String("__IdempotencyToken__"),
+			},
+			{
+				ReplicaRegion: ptr.String("__ReplicaRegion__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				IdempotencyToken: ptr.String("__IdempotencyToken__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchCreateCertificateAuthorityReplica(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchCreateCertificateAuthorityReplica"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_CreateCertificateAuthority(t *testing.T) {
 	input := &CreateCertificateAuthorityInput{
 		CertificateAuthorityConfiguration: &types.CertificateAuthorityConfiguration{
@@ -365,6 +422,9 @@ func TestCheckRequestSnapshot_CreateCertificateAuthority(t *testing.T) {
 			},
 		},
 		UsageMode: types.CertificateAuthorityUsageMode("GENERAL_PURPOSE"),
+		ServiceAffiliation: &types.ServiceAffiliation{
+			ServiceAffiliationCode: ptr.String("__ServiceAffiliationCode__"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -385,6 +445,34 @@ func TestCheckRequestSnapshot_CreateCertificateAuthority(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateCertificateAuthority"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateCertificateAuthorityAssociation(t *testing.T) {
+	input := &CreateCertificateAuthorityAssociationInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		AssociatedResourceArn:   ptr.String("__AssociatedResourceArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateCertificateAuthorityAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateCertificateAuthorityAssociation"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -414,6 +502,45 @@ func TestCheckRequestSnapshot_CreateCertificateAuthorityAuditReport(t *testing.T
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateCertificateAuthorityAuditReport"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_CreateCertificateAuthorityReplica(t *testing.T) {
+	input := &CreateCertificateAuthorityReplicaInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		ReplicaRegion:           ptr.String("__ReplicaRegion__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		IdempotencyToken: ptr.String("__IdempotencyToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateCertificateAuthorityReplica(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateCertificateAuthorityReplica"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -475,6 +602,34 @@ func TestCheckRequestSnapshot_DeleteCertificateAuthority(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteCertificateAuthority"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_DeleteCertificateAuthorityAssociation(t *testing.T) {
+	input := &DeleteCertificateAuthorityAssociationInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		AssociatedResourceArn:   ptr.String("__AssociatedResourceArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteCertificateAuthorityAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteCertificateAuthorityAssociation"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -926,6 +1081,7 @@ func TestCheckRequestSnapshot_IssueCertificate(t *testing.T) {
 			Type:  types.ValidityPeriodType("END_DATE"),
 		},
 		IdempotencyToken: ptr.String("__IdempotencyToken__"),
+		ReturnValues:     types.IssueCertificateReturnValue("ARN"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -975,6 +1131,64 @@ func TestCheckRequestSnapshot_ListCertificateAuthorities(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListCertificateAuthorities"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListCertificateAuthorityAssociations(t *testing.T) {
+	input := &ListCertificateAuthorityAssociationsInput{
+		MaxResults:              ptr.Int32(1),
+		NextToken:               ptr.String("__NextToken__"),
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListCertificateAuthorityAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListCertificateAuthorityAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_ListCertificateAuthorityReplicas(t *testing.T) {
+	input := &ListCertificateAuthorityReplicasInput{
+		MaxResults:              ptr.Int32(1),
+		NextToken:               ptr.String("__NextToken__"),
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListCertificateAuthorityReplicas(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListCertificateAuthorityReplicas"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1240,6 +1454,63 @@ func TestCheckRequestSnapshot_UpdateCertificateAuthority(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+func TestUpdateRequestSnapshot_BatchCreateCertificateAuthorityReplica(t *testing.T) {
+	input := &BatchCreateCertificateAuthorityReplicaInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		Replicas: []types.BatchCreateCertificateAuthorityReplicaRequestEntry{
+			{
+				ReplicaRegion: ptr.String("__ReplicaRegion__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				IdempotencyToken: ptr.String("__IdempotencyToken__"),
+			},
+			{
+				ReplicaRegion: ptr.String("__ReplicaRegion__"),
+				Tags: []types.Tag{
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+					{
+						Key:   ptr.String("__Key__"),
+						Value: ptr.String("__Value__"),
+					},
+				},
+				IdempotencyToken: ptr.String("__IdempotencyToken__"),
+			},
+		},
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.BatchCreateCertificateAuthorityReplica(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "BatchCreateCertificateAuthorityReplica"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_CreateCertificateAuthority(t *testing.T) {
 	input := &CreateCertificateAuthorityInput{
 		CertificateAuthorityConfiguration: &types.CertificateAuthorityConfiguration{
@@ -1413,6 +1684,9 @@ func TestUpdateRequestSnapshot_CreateCertificateAuthority(t *testing.T) {
 			},
 		},
 		UsageMode: types.CertificateAuthorityUsageMode("GENERAL_PURPOSE"),
+		ServiceAffiliation: &types.ServiceAffiliation{
+			ServiceAffiliationCode: ptr.String("__ServiceAffiliationCode__"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1433,6 +1707,34 @@ func TestUpdateRequestSnapshot_CreateCertificateAuthority(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateCertificateAuthority"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateCertificateAuthorityAssociation(t *testing.T) {
+	input := &CreateCertificateAuthorityAssociationInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		AssociatedResourceArn:   ptr.String("__AssociatedResourceArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateCertificateAuthorityAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateCertificateAuthorityAssociation"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1462,6 +1764,45 @@ func TestUpdateRequestSnapshot_CreateCertificateAuthorityAuditReport(t *testing.
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateCertificateAuthorityAuditReport"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_CreateCertificateAuthorityReplica(t *testing.T) {
+	input := &CreateCertificateAuthorityReplicaInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		ReplicaRegion:           ptr.String("__ReplicaRegion__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		IdempotencyToken: ptr.String("__IdempotencyToken__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.CreateCertificateAuthorityReplica(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "CreateCertificateAuthorityReplica"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1523,6 +1864,34 @@ func TestUpdateRequestSnapshot_DeleteCertificateAuthority(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteCertificateAuthority"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_DeleteCertificateAuthorityAssociation(t *testing.T) {
+	input := &DeleteCertificateAuthorityAssociationInput{
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+		AssociatedResourceArn:   ptr.String("__AssociatedResourceArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.DeleteCertificateAuthorityAssociation(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "DeleteCertificateAuthorityAssociation"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1974,6 +2343,7 @@ func TestUpdateRequestSnapshot_IssueCertificate(t *testing.T) {
 			Type:  types.ValidityPeriodType("END_DATE"),
 		},
 		IdempotencyToken: ptr.String("__IdempotencyToken__"),
+		ReturnValues:     types.IssueCertificateReturnValue("ARN"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2023,6 +2393,64 @@ func TestUpdateRequestSnapshot_ListCertificateAuthorities(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListCertificateAuthorities"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListCertificateAuthorityAssociations(t *testing.T) {
+	input := &ListCertificateAuthorityAssociationsInput{
+		MaxResults:              ptr.Int32(1),
+		NextToken:               ptr.String("__NextToken__"),
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListCertificateAuthorityAssociations(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListCertificateAuthorityAssociations"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_ListCertificateAuthorityReplicas(t *testing.T) {
+	input := &ListCertificateAuthorityReplicasInput{
+		MaxResults:              ptr.Int32(1),
+		NextToken:               ptr.String("__NextToken__"),
+		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.ListCertificateAuthorityReplicas(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "ListCertificateAuthorityReplicas"); err != nil {
 		t.Fatal(err)
 	}
 }

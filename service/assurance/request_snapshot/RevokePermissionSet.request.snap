@@ -1,0 +1,7 @@
+POST /service/Assurance/operation/RevokePermissionSet
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿lassignmentIdp__AssignmentId__nenvironmentArnr__EnvironmentArn__ÿ

@@ -51,12 +51,18 @@ type GetCostAndUsageInput struct {
 	//
 	// Valid values are AmortizedCost , BlendedCost , NetAmortizedCost ,
 	// NetUnblendedCost , NormalizedUsageAmount , UnblendedCost , UsageQuantity ,
-	// BilledCost , ContractedCost , ListCost , PublicEquivalentBilledCost , and
-	// PublicOnDemandCost .
+	// BilledCost , ContractedCost , ListCost , PublicEquivalentBilledCost ,
+	// PublicOnDemandCost , and EstimatedContractedCost .
 	//
 	// BilledCost , ContractedCost , ListCost , PublicEquivalentBilledCost , and
 	// PublicOnDemandCost are cost analytics metrics. They use the same definitions as
 	// the cost analytics columns in Cost and Usage Report (CUR) 2.0.
+	//
+	// EstimatedContractedCost is supported only in requests that filter on an
+	// artificial intelligence (AI) usage type group with the USAGE_TYPE_GROUP
+	// dimension, such as Bedrock: Inference Model (Token) . These requests can use
+	// only the PublicOnDemandCost , EstimatedContractedCost , and UsageQuantity
+	// metrics.
 	//
 	// If you return the UsageQuantity metric, the service aggregates all usage
 	// numbers without taking into account the units. For example, if you aggregate
@@ -120,6 +126,18 @@ type GetCostAndUsageInput struct {
 	// INVOICING_ENTITY , LINKED_ACCOUNT , OPERATION , PLATFORM , PURCHASE_TYPE ,
 	// SERVICE , TENANCY , RECORD_TYPE , and USAGE_TYPE .
 	//
+	// In requests that filter on an AI usage type group, the DIMENSION type also
+	// accepts the following values:
+	//
+	//   - IAM_PRINCIPAL – The IAM principal that made your AI requests.
+	//
+	//   - IDENTITY_CENTER_GROUP – The IAM Identity Center group ID on your AI usage.
+	//
+	//   - IDENTITY_CENTER_USER – The IAM Identity Center user ID on your AI usage.
+	//
+	// These requests support only one group. For more information about these values,
+	// see Context in [GetDimensionValues].
+	//
 	// When you group by the TAG type and include a valid tag key, you get all tag
 	// values, including empty strings.
 	//
@@ -135,6 +153,7 @@ type GetCostAndUsageInput struct {
 	// doesn't exist, such as Model , all of your costs of supported services are in
 	// the group Model$ .
 	//
+	// [GetDimensionValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetDimensionValues.html
 	// [ProductAttributeValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
 	GroupBy []types.GroupDefinition
 

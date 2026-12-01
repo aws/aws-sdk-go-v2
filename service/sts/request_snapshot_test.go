@@ -441,6 +441,34 @@ func TestCheckRequestSnapshot_GetCallerIdentity(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetCertificate(t *testing.T) {
+	input := &GetCertificateInput{
+		CertificateSigningRequest: ptr.String("__CertificateSigningRequest__"),
+		MaxDurationSeconds:        ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetCertificate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCertificate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetDelegatedAccessToken(t *testing.T) {
 	input := &GetDelegatedAccessTokenInput{
 		TradeInToken: ptr.String("__TradeInToken__"),
@@ -576,6 +604,33 @@ func TestCheckRequestSnapshot_GetSessionToken(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetTrustBundles(t *testing.T) {
+	input := &GetTrustBundlesInput{
+		ProviderArn: ptr.String("__ProviderArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetTrustBundles(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetTrustBundles"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetWebIdentityToken(t *testing.T) {
 	input := &GetWebIdentityTokenInput{
 		Audience: []string{
@@ -596,6 +651,7 @@ func TestCheckRequestSnapshot_GetWebIdentityToken(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
+		TokenType: types.WebIdentityTokenTypeType("AWSIdentity"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -616,6 +672,37 @@ func TestCheckRequestSnapshot_GetWebIdentityToken(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetWebIdentityToken"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_IssueWorkloadIdentityContext(t *testing.T) {
+	input := &IssueWorkloadIdentityContextInput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		AttestationDocument:         ptr.String("__AttestationDocument__"),
+		TargetRoleArn:               ptr.String("__TargetRoleArn__"),
+		DurationSeconds:             ptr.Int32(1),
+		SessionDurationSeconds:      ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.IssueWorkloadIdentityContext(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "IssueWorkloadIdentityContext"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -878,6 +965,34 @@ func TestUpdateRequestSnapshot_GetCallerIdentity(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetCertificate(t *testing.T) {
+	input := &GetCertificateInput{
+		CertificateSigningRequest: ptr.String("__CertificateSigningRequest__"),
+		MaxDurationSeconds:        ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetCertificate(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetCertificate"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetDelegatedAccessToken(t *testing.T) {
 	input := &GetDelegatedAccessTokenInput{
 		TradeInToken: ptr.String("__TradeInToken__"),
@@ -1013,6 +1128,33 @@ func TestUpdateRequestSnapshot_GetSessionToken(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetTrustBundles(t *testing.T) {
+	input := &GetTrustBundlesInput{
+		ProviderArn: ptr.String("__ProviderArn__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetTrustBundles(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetTrustBundles"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetWebIdentityToken(t *testing.T) {
 	input := &GetWebIdentityTokenInput{
 		Audience: []string{
@@ -1033,6 +1175,7 @@ func TestUpdateRequestSnapshot_GetWebIdentityToken(t *testing.T) {
 				Value: ptr.String("__Value__"),
 			},
 		},
+		TokenType: types.WebIdentityTokenTypeType("AWSIdentity"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -1053,6 +1196,37 @@ func TestUpdateRequestSnapshot_GetWebIdentityToken(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetWebIdentityToken"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_IssueWorkloadIdentityContext(t *testing.T) {
+	input := &IssueWorkloadIdentityContextInput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		AttestationDocument:         ptr.String("__AttestationDocument__"),
+		TargetRoleArn:               ptr.String("__TargetRoleArn__"),
+		DurationSeconds:             ptr.Int32(1),
+		SessionDurationSeconds:      ptr.Int32(1),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.IssueWorkloadIdentityContext(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "IssueWorkloadIdentityContext"); err != nil {
 		t.Fatal(err)
 	}
 }

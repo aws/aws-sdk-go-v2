@@ -1,6 +1,5 @@
-POST /
+PATCH /notebooks/__NotebookId__/metadata
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.UpdateNotebookMetadata
+Content-Type: application/json
 
-{"ClientRequestToken":"__ClientRequestToken__","Name":"__Name__","NotebookId":"__NotebookId__"}
+{"ClientRequestToken":"__ClientRequestToken__","Name":"__Name__"}

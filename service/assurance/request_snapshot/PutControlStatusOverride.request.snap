@@ -1,0 +1,7 @@
+POST /service/Assurance/operation/PutControlStatusOverride
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿icontrolIdm__ControlId__nenvironmentArnr__EnvironmentArn__iframeworkm__Framework__pframeworkVersiont__FrameworkVersion__mjustificationq__Justification__gprojectk__Project__mrequirementIdq__RequirementId__dtypenNOT_APPLICABLEÿ

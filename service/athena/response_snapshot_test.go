@@ -117,6 +117,13 @@ func TestCheckResponseSnapshot_BatchGetNamedQuery(t *testing.T) {
 				QueryString:  ptr.String("__QueryString__"),
 				NamedQueryId: ptr.String("__NamedQueryId__"),
 				WorkGroup:    ptr.String("__WorkGroup__"),
+				CompatibilityResult: &types.NamedQueryCompatibilityResult{
+					Id:            ptr.String("__Id__"),
+					TargetQuery:   ptr.String("__TargetQuery__"),
+					Status:        types.CompatibilityStatus("SUCCEEDED"),
+					Confidence:    types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+					ResultSummary: ptr.String("__ResultSummary__"),
+				},
 			},
 			{
 				Name:         ptr.String("__Name__"),
@@ -125,6 +132,13 @@ func TestCheckResponseSnapshot_BatchGetNamedQuery(t *testing.T) {
 				QueryString:  ptr.String("__QueryString__"),
 				NamedQueryId: ptr.String("__NamedQueryId__"),
 				WorkGroup:    ptr.String("__WorkGroup__"),
+				CompatibilityResult: &types.NamedQueryCompatibilityResult{
+					Id:            ptr.String("__Id__"),
+					TargetQuery:   ptr.String("__TargetQuery__"),
+					Status:        types.CompatibilityStatus("SUCCEEDED"),
+					Confidence:    types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+					ResultSummary: ptr.String("__ResultSummary__"),
+				},
 			},
 		},
 		UnprocessedNamedQueryIds: []types.UnprocessedNamedQueryId{
@@ -274,7 +288,8 @@ func TestCheckResponseSnapshot_BatchGetQueryExecution(t *testing.T) {
 					ResultReuseInformation: &types.ResultReuseInformation{
 						ReusedPreviousResult: true,
 					},
-					DpuCount: ptr.Float64(1.0),
+					DpuCount:            ptr.Float64(1.0),
+					DpuConsumedInMillis: ptr.Int64(1),
 				},
 				WorkGroup: ptr.String("__WorkGroup__"),
 				EngineVersion: &types.EngineVersion{
@@ -290,6 +305,49 @@ func TestCheckResponseSnapshot_BatchGetQueryExecution(t *testing.T) {
 					EnableS3AccessGrants:  ptr.Bool(true),
 					CreateUserLevelPrefix: ptr.Bool(true),
 					AuthenticationType:    types.AuthenticationType("DIRECTORY_IDENTITY"),
+				},
+				EngineConfiguration: &types.EngineConfiguration{
+					CoordinatorDpuSize:     ptr.Int32(1),
+					MaxConcurrentDpus:      ptr.Int32(1),
+					DefaultExecutorDpuSize: ptr.Int32(1),
+					AdditionalConfigs: map[string]string{
+						"key0": "__Value__",
+					},
+					SparkProperties: map[string]string{
+						"key0": "__Value__",
+					},
+					Classifications: []types.Classification{
+						{
+							Name: ptr.String("__Name__"),
+							Properties: map[string]string{
+								"key0": "__Value__",
+							},
+						},
+						{
+							Name: ptr.String("__Name__"),
+							Properties: map[string]string{
+								"key0": "__Value__",
+							},
+						},
+					},
+				},
+				CompatibilityResult: &types.CompatibilityResult{
+					Id:                     ptr.String("__Id__"),
+					TargetQuery:            ptr.String("__TargetQuery__"),
+					Status:                 types.CompatibilityStatus("SUCCEEDED"),
+					Confidence:             types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+					SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+					TargetQueryExecutionId: ptr.String("__TargetQueryExecutionId__"),
+					TargetQueryExecutionAttempts: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ResultSummary: ptr.String("__ResultSummary__"),
+				},
+				CompatibilityContext: &types.CompatibilityContext{
+					Id:                     ptr.String("__Id__"),
+					SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+					SourceWorkGroup:        ptr.String("__SourceWorkGroup__"),
 				},
 			},
 			{
@@ -347,7 +405,8 @@ func TestCheckResponseSnapshot_BatchGetQueryExecution(t *testing.T) {
 					ResultReuseInformation: &types.ResultReuseInformation{
 						ReusedPreviousResult: true,
 					},
-					DpuCount: ptr.Float64(1.0),
+					DpuCount:            ptr.Float64(1.0),
+					DpuConsumedInMillis: ptr.Int64(1),
 				},
 				WorkGroup: ptr.String("__WorkGroup__"),
 				EngineVersion: &types.EngineVersion{
@@ -363,6 +422,49 @@ func TestCheckResponseSnapshot_BatchGetQueryExecution(t *testing.T) {
 					EnableS3AccessGrants:  ptr.Bool(true),
 					CreateUserLevelPrefix: ptr.Bool(true),
 					AuthenticationType:    types.AuthenticationType("DIRECTORY_IDENTITY"),
+				},
+				EngineConfiguration: &types.EngineConfiguration{
+					CoordinatorDpuSize:     ptr.Int32(1),
+					MaxConcurrentDpus:      ptr.Int32(1),
+					DefaultExecutorDpuSize: ptr.Int32(1),
+					AdditionalConfigs: map[string]string{
+						"key0": "__Value__",
+					},
+					SparkProperties: map[string]string{
+						"key0": "__Value__",
+					},
+					Classifications: []types.Classification{
+						{
+							Name: ptr.String("__Name__"),
+							Properties: map[string]string{
+								"key0": "__Value__",
+							},
+						},
+						{
+							Name: ptr.String("__Name__"),
+							Properties: map[string]string{
+								"key0": "__Value__",
+							},
+						},
+					},
+				},
+				CompatibilityResult: &types.CompatibilityResult{
+					Id:                     ptr.String("__Id__"),
+					TargetQuery:            ptr.String("__TargetQuery__"),
+					Status:                 types.CompatibilityStatus("SUCCEEDED"),
+					Confidence:             types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+					SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+					TargetQueryExecutionId: ptr.String("__TargetQueryExecutionId__"),
+					TargetQueryExecutionAttempts: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ResultSummary: ptr.String("__ResultSummary__"),
+				},
+				CompatibilityContext: &types.CompatibilityContext{
+					Id:                     ptr.String("__Id__"),
+					SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+					SourceWorkGroup:        ptr.String("__SourceWorkGroup__"),
 				},
 			},
 		},
@@ -1212,6 +1314,13 @@ func TestCheckResponseSnapshot_GetNamedQuery(t *testing.T) {
 			QueryString:  ptr.String("__QueryString__"),
 			NamedQueryId: ptr.String("__NamedQueryId__"),
 			WorkGroup:    ptr.String("__WorkGroup__"),
+			CompatibilityResult: &types.NamedQueryCompatibilityResult{
+				Id:            ptr.String("__Id__"),
+				TargetQuery:   ptr.String("__TargetQuery__"),
+				Status:        types.CompatibilityStatus("SUCCEEDED"),
+				Confidence:    types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+				ResultSummary: ptr.String("__ResultSummary__"),
+			},
 		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetNamedQuery.response")
@@ -1350,7 +1459,8 @@ func TestCheckResponseSnapshot_GetQueryExecution(t *testing.T) {
 				ResultReuseInformation: &types.ResultReuseInformation{
 					ReusedPreviousResult: true,
 				},
-				DpuCount: ptr.Float64(1.0),
+				DpuCount:            ptr.Float64(1.0),
+				DpuConsumedInMillis: ptr.Int64(1),
 			},
 			WorkGroup: ptr.String("__WorkGroup__"),
 			EngineVersion: &types.EngineVersion{
@@ -1366,6 +1476,49 @@ func TestCheckResponseSnapshot_GetQueryExecution(t *testing.T) {
 				EnableS3AccessGrants:  ptr.Bool(true),
 				CreateUserLevelPrefix: ptr.Bool(true),
 				AuthenticationType:    types.AuthenticationType("DIRECTORY_IDENTITY"),
+			},
+			EngineConfiguration: &types.EngineConfiguration{
+				CoordinatorDpuSize:     ptr.Int32(1),
+				MaxConcurrentDpus:      ptr.Int32(1),
+				DefaultExecutorDpuSize: ptr.Int32(1),
+				AdditionalConfigs: map[string]string{
+					"key0": "__Value__",
+				},
+				SparkProperties: map[string]string{
+					"key0": "__Value__",
+				},
+				Classifications: []types.Classification{
+					{
+						Name: ptr.String("__Name__"),
+						Properties: map[string]string{
+							"key0": "__Value__",
+						},
+					},
+					{
+						Name: ptr.String("__Name__"),
+						Properties: map[string]string{
+							"key0": "__Value__",
+						},
+					},
+				},
+			},
+			CompatibilityResult: &types.CompatibilityResult{
+				Id:                     ptr.String("__Id__"),
+				TargetQuery:            ptr.String("__TargetQuery__"),
+				Status:                 types.CompatibilityStatus("SUCCEEDED"),
+				Confidence:             types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+				SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+				TargetQueryExecutionId: ptr.String("__TargetQueryExecutionId__"),
+				TargetQueryExecutionAttempts: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ResultSummary: ptr.String("__ResultSummary__"),
+			},
+			CompatibilityContext: &types.CompatibilityContext{
+				Id:                     ptr.String("__Id__"),
+				SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+				SourceWorkGroup:        ptr.String("__SourceWorkGroup__"),
 			},
 		},
 	}
@@ -1385,6 +1538,33 @@ func TestCheckResponseSnapshot_GetQueryExecution(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetQueryExecution.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetQueryResultStream(t *testing.T) {
+	want := &GetQueryResultStreamOutput{
+		Body:         io.NopCloser(bytes.NewReader([]byte("__Body__"))),
+		ContentType:  ptr.String("__ContentType__"),
+		ContentRange: ptr.String("__ContentRange__"),
+		AcceptRanges: ptr.String("__AcceptRanges__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetQueryResultStream.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetQueryResultStream(context.Background(), &GetQueryResultStreamInput{
+		QueryExecutionId: ptr.String("__QueryExecutionId__"),
+		Range:            ptr.String("__Range__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetQueryResultStream.response", err)
 	}
 }
 
@@ -2836,6 +3016,7 @@ func TestCheckResponseSnapshot_StartQueryExecution(t *testing.T) {
 				},
 			},
 		},
+		EngineVersion: ptr.String("__EngineVersion__"),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -3428,6 +3609,34 @@ func TestCheckResponseSnapshot_Error_MetadataException(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("error response snapshot mismatch for %s: %v", "MetadataException.error", err)
+	}
+}
+
+func TestCheckResponseSnapshot_Error_RangeNotSatisfiableException(t *testing.T) {
+	want := &types.RangeNotSatisfiableException{
+		Message: ptr.String("__Message__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("RangeNotSatisfiableException.error")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	_, opErr := svc.GetQueryResultStream(context.Background(), &GetQueryResultStreamInput{
+		QueryExecutionId: ptr.String("__QueryExecutionId__"),
+		Range:            ptr.String("__Range__"),
+	})
+	if opErr == nil {
+		t.Fatal("expected error, got nil")
+	}
+	var got *types.RangeNotSatisfiableException
+	if !errors.As(opErr, &got) {
+		t.Fatalf("expected types.RangeNotSatisfiableException, got %v", opErr)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("error response snapshot mismatch for %s: %v", "RangeNotSatisfiableException.error", err)
 	}
 }
 

@@ -12,11 +12,11 @@ import (
 )
 
 // Updates a EKS Pod Identity association. In an update, you can change the IAM
-// role, the target IAM role, or disableSessionTags . You must change at least one
-// of these in an update. An association can't be moved between clusters,
-// namespaces, or service accounts. If you need to edit the namespace or service
-// account, you need to delete the association and then create a new association
-// with your desired settings.
+// role, the target IAM role, disableSessionTags , or workloadIdentityConfig . You
+// must change at least one of these in an update. An association can't be moved
+// between clusters, namespaces, or service accounts. If you need to edit the
+// namespace or service account, you need to delete the association and then create
+// a new association with your desired settings.
 //
 // Similar to Amazon Web Services IAM behavior, EKS Pod Identity associations are
 // eventually consistent, and may take several seconds to be effective after the
@@ -120,6 +120,33 @@ type UpdatePodIdentityAssociationInput struct {
 	// in the target account.
 	TargetRoleArn *string
 
+	// The workload identity configuration to change on the association. Omit a member
+	// to keep its current value. To change the template or provider, provide both
+	// ARNs, even if only one changes. Changing the ARNs doesn't change enabled .
+	//
+	//   - Enable: Set enabled to true . Provide templateArn and providerArn unless the
+	//   association already has them. The trust policy of the IAM role must allow
+	//   sts:SetContext . Workload identity applies only to Pods that are created after
+	//   it's enabled. Recreate existing Pods to have them receive the identity.
+	//
+	//   - Disable: Set enabled to false . The association keeps its ARNs, so you can
+	//   enable workload identity again without providing them.
+	//
+	//   - Clear the ARNs: Set templateArn and providerArn to an empty string. You can
+	//   do this only while workload identity is disabled, or in the same request that
+	//   disables it.
+	//
+	// You can't use targetRoleArn while workload identity is enabled. To switch to
+	// workload identity, set enabled to true and clear targetRoleArn in the same
+	// request. To switch back, set enabled to false and set targetRoleArn in the same
+	// request.
+	//
+	// Changes to workload identity can take several hours to take effect. Workloads
+	// that are already running might continue to receive new workload identities until
+	// their current session expires, and identities that were already issued remain
+	// valid until they expire.
+	WorkloadIdentityConfig *types.WorkloadIdentityConfigRequest
+
 	noSmithyDocumentSerde
 }
 
@@ -150,6 +177,11 @@ func (v *UpdatePodIdentityAssociationInput) SerializeMembers(s smithy.ShapeSeria
 	}
 	if v.TargetRoleArn != nil {
 		s.WriteString(schemas.UpdatePodIdentityAssociationRequest_targetRoleArn, *v.TargetRoleArn)
+	}
+	if v.WorkloadIdentityConfig != nil {
+		s.WriteStruct(schemas.UpdatePodIdentityAssociationRequest_workloadIdentityConfig)
+		v.WorkloadIdentityConfig.SerializeMembers(s)
+		s.CloseStruct()
 	}
 }
 

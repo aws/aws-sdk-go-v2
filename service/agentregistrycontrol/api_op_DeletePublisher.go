@@ -9,14 +9,14 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Delete a publisher. A successful call returns an empty response. You can't
-// delete a publisher that has registry record associations; disassociate every
-// registry record from it first. The request fails with ConflictException while
-// the publisher has associations or another delete is in progress. Association
-// removals can take a few seconds to be reflected, so a delete that follows a
-// disassociation can briefly fail with ConflictException; retry after a short
-// wait. If the publisher ARN names your account and the publisher doesn't exist,
-// the request fails with ResourceNotFoundException.
+// Deletes a publisher. You can't delete a publisher that has registry record
+// associations. Call DisassociatePublisher for each associated registry record
+// first. The request fails with ConflictException while the publisher has
+// associations or while another delete of the publisher is in progress.
+// Association removals can take a few seconds to take effect, so a delete that
+// follows a disassociation can briefly fail with ConflictException . Retry after a
+// short wait. If the publisher ARN is in your account and the publisher doesn't
+// exist, the request fails with ResourceNotFoundException .
 func (c *Client) DeletePublisher(ctx context.Context, params *DeletePublisherInput, optFns ...func(*Options)) (*DeletePublisherOutput, error) {
 	if params == nil {
 		params = &DeletePublisherInput{}
@@ -34,15 +34,7 @@ func (c *Client) DeletePublisher(ctx context.Context, params *DeletePublisherInp
 
 type DeletePublisherInput struct {
 
-	// ARN for an Identifier resource. Global (region-less) resource, so the region
-	// field is empty; the resource segment carries the identifier value, which may
-	// contain dots.
-	//
-	// Named PublisherIdentifierArn (RegionalCP's local name) so RegionalCP consumes
-	// it without a rename — which keeps its c2j/SDK model (generated from the
-	// un-projected source, where the top-level c2j plugin runs to preserve
-	// @idempotencyToken) showing the correct shape name. GlobalCP renames this to
-	// identifierArn in its own coral-export projection.
+	// The Amazon Resource Name (ARN) of the publisher to delete.
 	//
 	// This member is required.
 	PublisherArn *string

@@ -1,6 +1,3 @@
-POST /
+GET /data-catalogs?MaxResults=1&NextToken=__NextToken__&WorkGroup=__WorkGroup__
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.ListDataCatalogs
 
-{"MaxResults":1,"NextToken":"__NextToken__","WorkGroup":"__WorkGroup__"}

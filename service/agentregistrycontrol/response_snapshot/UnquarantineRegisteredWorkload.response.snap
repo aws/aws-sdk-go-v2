@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"quarantineStatus":"QUARANTINING","recordArn":"__RecordArn__","recordId":"__RecordId__","registryArn":"__RegistryArn__"}

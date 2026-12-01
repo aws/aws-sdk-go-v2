@@ -1519,6 +1519,16 @@ var _AgentRuntimeName = smithy.NewSchema(smithy.ShapeID{
 	Name:      "AgentRuntimeName",
 }, smithy.ShapeTypeString, 0)
 
+var AgentRuntimeQuarantineStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "AgentRuntimeQuarantineStatus",
+}, smithy.ShapeTypeEnum, 3)
+var AgentRuntimeQuarantineStatus_QUARANTINING *smithy.Schema
+
+var AgentRuntimeQuarantineStatus_QUARANTINED *smithy.Schema
+
+var AgentRuntimeQuarantineStatus_UNQUARANTINING *smithy.Schema
+
 var _AgentRuntimes = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "AgentRuntimes",
@@ -2980,15 +2990,33 @@ var CpuOptions = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var CpuOptions_nestedVirtualization *smithy.Schema
 
+var CreatePolicyInformationProviderConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "CreatePolicyInformationProviderConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var CreatePolicyInformationProviderConfiguration_credentialProvider *smithy.Schema
+
+var CreatePolicyInformationProviderConfiguration_url *smithy.Schema
+
+var _CreatePolicyInformationProviderConfigurations = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "CreatePolicyInformationProviderConfigurations",
+}, smithy.ShapeTypeMap, 2)
+var _CreatePolicyInformationProviderConfigurations_key *smithy.Schema
+
+var _CreatePolicyInformationProviderConfigurations_value *smithy.Schema
+
 var CredentialProvider = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "CredentialProvider",
-}, smithy.ShapeTypeUnion, 3)
+}, smithy.ShapeTypeUnion, 4)
 var CredentialProvider_oauthCredentialProvider *smithy.Schema
 
 var CredentialProvider_apiKeyCredentialProvider *smithy.Schema
 
 var CredentialProvider_iamCredentialProvider *smithy.Schema
+
+var CredentialProvider_svidCredentialProvider *smithy.Schema
 
 var _CredentialProviderArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -3022,7 +3050,7 @@ var _CredentialProviderName = smithy.NewSchema(smithy.ShapeID{
 var CredentialProviderType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "CredentialProviderType",
-}, smithy.ShapeTypeEnum, 5)
+}, smithy.ShapeTypeEnum, 6)
 var CredentialProviderType_GATEWAY_IAM_ROLE *smithy.Schema
 
 var CredentialProviderType_OAUTH *smithy.Schema
@@ -3032,6 +3060,8 @@ var CredentialProviderType_API_KEY *smithy.Schema
 var CredentialProviderType_CALLER_IAM_CREDENTIALS *smithy.Schema
 
 var CredentialProviderType_JWT_PASSTHROUGH *smithy.Schema
+
+var CredentialProviderType_JWT_SVID *smithy.Schema
 
 var CredentialProviderVendorType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -4641,7 +4671,7 @@ var _GatewaySummaries_member *smithy.Schema
 var GatewaySummary = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "GatewaySummary",
-}, smithy.ShapeTypeStructure, 8)
+}, smithy.ShapeTypeStructure, 9)
 var GatewaySummary_gatewayId *smithy.Schema
 
 var GatewaySummary_name *smithy.Schema
@@ -4657,6 +4687,8 @@ var GatewaySummary_updatedAt *smithy.Schema
 var GatewaySummary_authorizerType *smithy.Schema
 
 var GatewaySummary_protocolType *smithy.Schema
+
+var GatewaySummary_workloadIdentityTemplateArn *smithy.Schema
 
 var GatewayTarget = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -5936,6 +5968,17 @@ var _IssuerUrlType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "IssuerUrlType",
 }, smithy.ShapeTypeString, 0)
+
+var _JWTSvidAudience = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "JWTSvidAudience",
+}, smithy.ShapeTypeString, 0)
+
+var _JWTSvidAudienceList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "JWTSvidAudienceList",
+}, smithy.ShapeTypeList, 1)
+var _JWTSvidAudienceList_member *smithy.Schema
 
 var KeyType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -7622,7 +7665,7 @@ var PolicyDefinition_policy *smithy.Schema
 var PolicyEngine = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "PolicyEngine",
-}, smithy.ShapeTypeStructure, 9)
+}, smithy.ShapeTypeStructure, 10)
 var PolicyEngine_policyEngineId *smithy.Schema
 
 var PolicyEngine_name *smithy.Schema
@@ -7640,6 +7683,8 @@ var PolicyEngine_encryptionKeyArn *smithy.Schema
 var PolicyEngine_description *smithy.Schema
 
 var PolicyEngine_statusReasons *smithy.Schema
+
+var PolicyEngine_policyInformationProviderConfiguration *smithy.Schema
 
 var _PolicyEngineArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -7804,6 +7849,164 @@ var _PolicyGenerationSummaryList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "PolicyGenerationSummaryList",
 }, smithy.ShapeTypeList, 1)
 var _PolicyGenerationSummaryList_member *smithy.Schema
+
+var PolicyInformationProviderApiKeyCredentialProvider = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderApiKeyCredentialProvider",
+}, smithy.ShapeTypeStructure, 1)
+var PolicyInformationProviderApiKeyCredentialProvider_arn *smithy.Schema
+
+var _PolicyInformationProviderCapabilities = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderCapabilities",
+}, smithy.ShapeTypeMap, 2)
+var _PolicyInformationProviderCapabilities_key *smithy.Schema
+
+var _PolicyInformationProviderCapabilities_value *smithy.Schema
+
+var PolicyInformationProviderCapability = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderCapability",
+}, smithy.ShapeTypeStructure, 3)
+var PolicyInformationProviderCapability_argumentTypes *smithy.Schema
+
+var PolicyInformationProviderCapability_outputType *smithy.Schema
+
+var PolicyInformationProviderCapability_availableMethods *smithy.Schema
+
+var _PolicyInformationProviderCapabilityName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderCapabilityName",
+}, smithy.ShapeTypeString, 0)
+
+var PolicyInformationProviderConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderConfiguration",
+}, smithy.ShapeTypeStructure, 4)
+var PolicyInformationProviderConfiguration_credentialProvider *smithy.Schema
+
+var PolicyInformationProviderConfiguration_url *smithy.Schema
+
+var PolicyInformationProviderConfiguration_settings *smithy.Schema
+
+var PolicyInformationProviderConfiguration_providerCapabilities *smithy.Schema
+
+var _PolicyInformationProviderConfigurations = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderConfigurations",
+}, smithy.ShapeTypeMap, 2)
+var _PolicyInformationProviderConfigurations_key *smithy.Schema
+
+var _PolicyInformationProviderConfigurations_value *smithy.Schema
+
+var PolicyInformationProviderCredentialProvider = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderCredentialProvider",
+}, smithy.ShapeTypeUnion, 2)
+var PolicyInformationProviderCredentialProvider_apiKey *smithy.Schema
+
+var PolicyInformationProviderCredentialProvider_iam *smithy.Schema
+
+var _PolicyInformationProviderFields = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderFields",
+}, smithy.ShapeTypeMap, 2)
+var _PolicyInformationProviderFields_key *smithy.Schema
+
+var _PolicyInformationProviderFields_value *smithy.Schema
+
+var PolicyInformationProviderIamCredentials = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderIamCredentials",
+}, smithy.ShapeTypeStructure, 0)
+
+var PolicyInformationProviderMethod = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderMethod",
+}, smithy.ShapeTypeStructure, 3)
+var PolicyInformationProviderMethod_inputType *smithy.Schema
+
+var PolicyInformationProviderMethod_argumentTypes *smithy.Schema
+
+var PolicyInformationProviderMethod_outputType *smithy.Schema
+
+var _PolicyInformationProviderMethodName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderMethodName",
+}, smithy.ShapeTypeString, 0)
+
+var _PolicyInformationProviderMethods = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderMethods",
+}, smithy.ShapeTypeMap, 2)
+var _PolicyInformationProviderMethods_key *smithy.Schema
+
+var _PolicyInformationProviderMethods_value *smithy.Schema
+
+var PolicyInformationProviderParameterType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderParameterType",
+}, smithy.ShapeTypeStructure, 4)
+var PolicyInformationProviderParameterType_parameterType *smithy.Schema
+
+var PolicyInformationProviderParameterType_items *smithy.Schema
+
+var PolicyInformationProviderParameterType_fields *smithy.Schema
+
+var PolicyInformationProviderParameterType_required *smithy.Schema
+
+var PolicyInformationProviderParameterTypeName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderParameterTypeName",
+}, smithy.ShapeTypeEnum, 7)
+var PolicyInformationProviderParameterTypeName_STRING *smithy.Schema
+
+var PolicyInformationProviderParameterTypeName_INTEGER *smithy.Schema
+
+var PolicyInformationProviderParameterTypeName_LONG *smithy.Schema
+
+var PolicyInformationProviderParameterTypeName_BOOL *smithy.Schema
+
+var PolicyInformationProviderParameterTypeName_DECIMAL *smithy.Schema
+
+var PolicyInformationProviderParameterTypeName_SET *smithy.Schema
+
+var PolicyInformationProviderParameterTypeName_RECORD *smithy.Schema
+
+var _PolicyInformationProviderParameterTypes = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderParameterTypes",
+}, smithy.ShapeTypeList, 1)
+var _PolicyInformationProviderParameterTypes_member *smithy.Schema
+
+var _PolicyInformationProviderRequiredFields = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderRequiredFields",
+}, smithy.ShapeTypeList, 1)
+var _PolicyInformationProviderRequiredFields_member *smithy.Schema
+
+var _PolicyInformationProviderSettingName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderSettingName",
+}, smithy.ShapeTypeString, 0)
+
+var _PolicyInformationProviderSettings = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderSettings",
+}, smithy.ShapeTypeMap, 2)
+var _PolicyInformationProviderSettings_key *smithy.Schema
+
+var _PolicyInformationProviderSettings_value *smithy.Schema
+
+var _PolicyInformationProviderTemplateId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderTemplateId",
+}, smithy.ShapeTypeString, 0)
+
+var _PolicyInformationProviderUrl = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "PolicyInformationProviderUrl",
+}, smithy.ShapeTypeString, 0)
 
 var _PolicyName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -9314,6 +9517,22 @@ var SummaryOverrideConsolidationConfigurationInput_appendToPrompt *smithy.Schema
 
 var SummaryOverrideConsolidationConfigurationInput_modelId *smithy.Schema
 
+var SvidCredentialProvider = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "SvidCredentialProvider",
+}, smithy.ShapeTypeStructure, 2)
+var SvidCredentialProvider_audiences *smithy.Schema
+
+var SvidCredentialProvider_signingAlgorithm *smithy.Schema
+
+var SvidSigningAlgorithm = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "SvidSigningAlgorithm",
+}, smithy.ShapeTypeEnum, 2)
+var SvidSigningAlgorithm_RS256 *smithy.Schema
+
+var SvidSigningAlgorithm_ES384 *smithy.Schema
+
 var SynchronizationConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "SynchronizationConfiguration",
@@ -9832,6 +10051,18 @@ var UpdatedMcpDescriptorFields_server *smithy.Schema
 
 var UpdatedMcpDescriptorFields_tools *smithy.Schema
 
+var UpdatedPolicyInformationProviderConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "UpdatedPolicyInformationProviderConfiguration",
+}, smithy.ShapeTypeStructure, 1)
+var UpdatedPolicyInformationProviderConfiguration_providerConfiguration *smithy.Schema
+
+var UpdatedPolicyInformationProviderUrl = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "UpdatedPolicyInformationProviderUrl",
+}, smithy.ShapeTypeStructure, 1)
+var UpdatedPolicyInformationProviderUrl_optionalValue *smithy.Schema
+
 var UpdatedServerDefinition = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "UpdatedServerDefinition",
@@ -9867,6 +10098,22 @@ var UpdatedToolsDefinition = smithy.NewSchema(smithy.ShapeID{
 	Name:      "UpdatedToolsDefinition",
 }, smithy.ShapeTypeStructure, 1)
 var UpdatedToolsDefinition_optionalValue *smithy.Schema
+
+var UpdatePolicyInformationProviderConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "UpdatePolicyInformationProviderConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var UpdatePolicyInformationProviderConfiguration_credentialProvider *smithy.Schema
+
+var UpdatePolicyInformationProviderConfiguration_url *smithy.Schema
+
+var _UpdatePolicyInformationProviderConfigurations = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "UpdatePolicyInformationProviderConfigurations",
+}, smithy.ShapeTypeMap, 2)
+var _UpdatePolicyInformationProviderConfigurations_key *smithy.Schema
+
+var _UpdatePolicyInformationProviderConfigurations_value *smithy.Schema
 
 var UserPreferenceConsolidationOverride = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -10127,6 +10374,11 @@ var _WorkloadIdentityNameType = smithy.NewSchema(smithy.ShapeID{
 	Name:      "WorkloadIdentityNameType",
 }, smithy.ShapeTypeString, 0)
 
+var _WorkloadIdentityTemplateArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.bedrockagentcorecontrol",
+	Name:      "WorkloadIdentityTemplateArn",
+}, smithy.ShapeTypeString, 0)
+
 var WorkloadIdentityType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "WorkloadIdentityType",
@@ -10214,7 +10466,7 @@ var CreateAgentRuntimeEndpointResponse_createdAt *smithy.Schema
 var CreateAgentRuntimeRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "CreateAgentRuntimeRequest",
-}, smithy.ShapeTypeStructure, 19)
+}, smithy.ShapeTypeStructure, 20)
 var CreateAgentRuntimeRequest_agentRuntimeName *smithy.Schema
 
 var CreateAgentRuntimeRequest_agentRuntimeArtifact *smithy.Schema
@@ -10253,13 +10505,17 @@ var CreateAgentRuntimeRequest_allowedPorts *smithy.Schema
 
 var CreateAgentRuntimeRequest_resourceConfigurations *smithy.Schema
 
+var CreateAgentRuntimeRequest_workloadIdentityTemplateArn *smithy.Schema
+
 var CreateAgentRuntimeResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "CreateAgentRuntimeResponse",
-}, smithy.ShapeTypeStructure, 6)
+}, smithy.ShapeTypeStructure, 7)
 var CreateAgentRuntimeResponse_agentRuntimeArn *smithy.Schema
 
 var CreateAgentRuntimeResponse_workloadIdentityDetails *smithy.Schema
+
+var CreateAgentRuntimeResponse_workloadIdentityTemplateArn *smithy.Schema
 
 var CreateAgentRuntimeResponse_agentRuntimeId *smithy.Schema
 
@@ -10582,7 +10838,7 @@ var CreateEvaluatorResponse_status *smithy.Schema
 var CreateGatewayRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "CreateGatewayRequest",
-}, smithy.ShapeTypeStructure, 14)
+}, smithy.ShapeTypeStructure, 15)
 var CreateGatewayRequest_name *smithy.Schema
 
 var CreateGatewayRequest_description *smithy.Schema
@@ -10611,10 +10867,12 @@ var CreateGatewayRequest_tags *smithy.Schema
 
 var CreateGatewayRequest_domainOverride *smithy.Schema
 
+var CreateGatewayRequest_workloadIdentityTemplateArn *smithy.Schema
+
 var CreateGatewayResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "CreateGatewayResponse",
-}, smithy.ShapeTypeStructure, 23)
+}, smithy.ShapeTypeStructure, 24)
 var CreateGatewayResponse_gatewayArn *smithy.Schema
 
 var CreateGatewayResponse_gatewayId *smithy.Schema
@@ -10660,6 +10918,8 @@ var CreateGatewayResponse_webAclArn *smithy.Schema
 var CreateGatewayResponse_wafConfiguration *smithy.Schema
 
 var CreateGatewayResponse_domainOverride *smithy.Schema
+
+var CreateGatewayResponse_workloadIdentityTemplateArn *smithy.Schema
 
 var CreateGatewayRateLimitRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -11086,7 +11346,7 @@ var CreatePaymentManagerResponse_kmsKeyArn *smithy.Schema
 var CreatePolicyEngineRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "CreatePolicyEngineRequest",
-}, smithy.ShapeTypeStructure, 5)
+}, smithy.ShapeTypeStructure, 6)
 var CreatePolicyEngineRequest_name *smithy.Schema
 
 var CreatePolicyEngineRequest_description *smithy.Schema
@@ -11097,10 +11357,12 @@ var CreatePolicyEngineRequest_encryptionKeyArn *smithy.Schema
 
 var CreatePolicyEngineRequest_tags *smithy.Schema
 
+var CreatePolicyEngineRequest_policyInformationProviderConfiguration *smithy.Schema
+
 var CreatePolicyEngineResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "CreatePolicyEngineResponse",
-}, smithy.ShapeTypeStructure, 9)
+}, smithy.ShapeTypeStructure, 10)
 var CreatePolicyEngineResponse_policyEngineId *smithy.Schema
 
 var CreatePolicyEngineResponse_name *smithy.Schema
@@ -11118,6 +11380,8 @@ var CreatePolicyEngineResponse_encryptionKeyArn *smithy.Schema
 var CreatePolicyEngineResponse_description *smithy.Schema
 
 var CreatePolicyEngineResponse_statusReasons *smithy.Schema
+
+var CreatePolicyEngineResponse_policyInformationProviderConfiguration *smithy.Schema
 
 var CreatePolicyRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -11646,7 +11910,7 @@ var DeletePolicyEngineRequest_policyEngineId *smithy.Schema
 var DeletePolicyEngineResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "DeletePolicyEngineResponse",
-}, smithy.ShapeTypeStructure, 9)
+}, smithy.ShapeTypeStructure, 10)
 var DeletePolicyEngineResponse_policyEngineId *smithy.Schema
 
 var DeletePolicyEngineResponse_name *smithy.Schema
@@ -11664,6 +11928,8 @@ var DeletePolicyEngineResponse_encryptionKeyArn *smithy.Schema
 var DeletePolicyEngineResponse_description *smithy.Schema
 
 var DeletePolicyEngineResponse_statusReasons *smithy.Schema
+
+var DeletePolicyEngineResponse_policyInformationProviderConfiguration *smithy.Schema
 
 var DeletePolicyRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -11783,7 +12049,7 @@ var GetAgentRuntimeEndpointRequest_endpointName *smithy.Schema
 var GetAgentRuntimeEndpointResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "GetAgentRuntimeEndpointResponse",
-}, smithy.ShapeTypeStructure, 11)
+}, smithy.ShapeTypeStructure, 12)
 var GetAgentRuntimeEndpointResponse_liveVersion *smithy.Schema
 
 var GetAgentRuntimeEndpointResponse_targetVersion *smithy.Schema
@@ -11806,6 +12072,8 @@ var GetAgentRuntimeEndpointResponse_name *smithy.Schema
 
 var GetAgentRuntimeEndpointResponse_id *smithy.Schema
 
+var GetAgentRuntimeEndpointResponse_quarantineStatus *smithy.Schema
+
 var GetAgentRuntimeRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "GetAgentRuntimeRequest",
@@ -11817,7 +12085,7 @@ var GetAgentRuntimeRequest_agentRuntimeVersion *smithy.Schema
 var GetAgentRuntimeResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "GetAgentRuntimeResponse",
-}, smithy.ShapeTypeStructure, 26)
+}, smithy.ShapeTypeStructure, 28)
 var GetAgentRuntimeResponse_agentRuntimeArn *smithy.Schema
 
 var GetAgentRuntimeResponse_agentRuntimeName *smithy.Schema
@@ -11846,6 +12114,8 @@ var GetAgentRuntimeResponse_description *smithy.Schema
 
 var GetAgentRuntimeResponse_workloadIdentityDetails *smithy.Schema
 
+var GetAgentRuntimeResponse_workloadIdentityTemplateArn *smithy.Schema
+
 var GetAgentRuntimeResponse_agentRuntimeArtifact *smithy.Schema
 
 var GetAgentRuntimeResponse_protocolConfiguration *smithy.Schema
@@ -11869,6 +12139,8 @@ var GetAgentRuntimeResponse_allowedPorts *smithy.Schema
 var GetAgentRuntimeResponse_resourceConfigurations *smithy.Schema
 
 var GetAgentRuntimeResponse_cpuConfigurations *smithy.Schema
+
+var GetAgentRuntimeResponse_quarantineStatus *smithy.Schema
 
 var GetApiKeyCredentialProviderRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -12221,7 +12493,7 @@ var GetGatewayRequest_gatewayIdentifier *smithy.Schema
 var GetGatewayResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "GetGatewayResponse",
-}, smithy.ShapeTypeStructure, 23)
+}, smithy.ShapeTypeStructure, 24)
 var GetGatewayResponse_gatewayArn *smithy.Schema
 
 var GetGatewayResponse_gatewayId *smithy.Schema
@@ -12267,6 +12539,8 @@ var GetGatewayResponse_webAclArn *smithy.Schema
 var GetGatewayResponse_wafConfiguration *smithy.Schema
 
 var GetGatewayResponse_domainOverride *smithy.Schema
+
+var GetGatewayResponse_workloadIdentityTemplateArn *smithy.Schema
 
 var GetGatewayRateLimitRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -12595,7 +12869,7 @@ var GetPolicyEngineRequest_policyEngineId *smithy.Schema
 var GetPolicyEngineResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "GetPolicyEngineResponse",
-}, smithy.ShapeTypeStructure, 9)
+}, smithy.ShapeTypeStructure, 10)
 var GetPolicyEngineResponse_policyEngineId *smithy.Schema
 
 var GetPolicyEngineResponse_name *smithy.Schema
@@ -12613,6 +12887,8 @@ var GetPolicyEngineResponse_encryptionKeyArn *smithy.Schema
 var GetPolicyEngineResponse_description *smithy.Schema
 
 var GetPolicyEngineResponse_statusReasons *smithy.Schema
+
+var GetPolicyEngineResponse_policyInformationProviderConfiguration *smithy.Schema
 
 var GetPolicyEngineSummaryRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -13843,7 +14119,7 @@ var UpdateAgentRuntimeEndpointResponse_lastUpdatedAt *smithy.Schema
 var UpdateAgentRuntimeRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "UpdateAgentRuntimeRequest",
-}, smithy.ShapeTypeStructure, 19)
+}, smithy.ShapeTypeStructure, 20)
 var UpdateAgentRuntimeRequest_agentRuntimeId *smithy.Schema
 
 var UpdateAgentRuntimeRequest_agentRuntimeArtifact *smithy.Schema
@@ -13882,15 +14158,19 @@ var UpdateAgentRuntimeRequest_clientToken *smithy.Schema
 
 var UpdateAgentRuntimeRequest_cpuConfigurations *smithy.Schema
 
+var UpdateAgentRuntimeRequest_workloadIdentityTemplateArn *smithy.Schema
+
 var UpdateAgentRuntimeResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "UpdateAgentRuntimeResponse",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 8)
 var UpdateAgentRuntimeResponse_agentRuntimeArn *smithy.Schema
 
 var UpdateAgentRuntimeResponse_agentRuntimeId *smithy.Schema
 
 var UpdateAgentRuntimeResponse_workloadIdentityDetails *smithy.Schema
+
+var UpdateAgentRuntimeResponse_workloadIdentityTemplateArn *smithy.Schema
 
 var UpdateAgentRuntimeResponse_agentRuntimeVersion *smithy.Schema
 
@@ -14107,7 +14387,7 @@ var UpdateEvaluatorResponse_status *smithy.Schema
 var UpdateGatewayRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "UpdateGatewayRequest",
-}, smithy.ShapeTypeStructure, 15)
+}, smithy.ShapeTypeStructure, 16)
 var UpdateGatewayRequest_gatewayIdentifier *smithy.Schema
 
 var UpdateGatewayRequest_name *smithy.Schema
@@ -14138,10 +14418,12 @@ var UpdateGatewayRequest_wafConfiguration *smithy.Schema
 
 var UpdateGatewayRequest_domainOverride *smithy.Schema
 
+var UpdateGatewayRequest_workloadIdentityTemplateArn *smithy.Schema
+
 var UpdateGatewayResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "UpdateGatewayResponse",
-}, smithy.ShapeTypeStructure, 23)
+}, smithy.ShapeTypeStructure, 24)
 var UpdateGatewayResponse_gatewayArn *smithy.Schema
 
 var UpdateGatewayResponse_gatewayId *smithy.Schema
@@ -14187,6 +14469,8 @@ var UpdateGatewayResponse_webAclArn *smithy.Schema
 var UpdateGatewayResponse_wafConfiguration *smithy.Schema
 
 var UpdateGatewayResponse_domainOverride *smithy.Schema
+
+var UpdateGatewayResponse_workloadIdentityTemplateArn *smithy.Schema
 
 var UpdateGatewayRateLimitRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -14597,15 +14881,17 @@ var UpdatePaymentManagerResponse_kmsKeyArn *smithy.Schema
 var UpdatePolicyEngineRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "UpdatePolicyEngineRequest",
-}, smithy.ShapeTypeStructure, 2)
+}, smithy.ShapeTypeStructure, 3)
 var UpdatePolicyEngineRequest_policyEngineId *smithy.Schema
 
 var UpdatePolicyEngineRequest_description *smithy.Schema
 
+var UpdatePolicyEngineRequest_policyInformationProviderConfiguration *smithy.Schema
+
 var UpdatePolicyEngineResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
 	Name:      "UpdatePolicyEngineResponse",
-}, smithy.ShapeTypeStructure, 9)
+}, smithy.ShapeTypeStructure, 10)
 var UpdatePolicyEngineResponse_policyEngineId *smithy.Schema
 
 var UpdatePolicyEngineResponse_name *smithy.Schema
@@ -14623,6 +14909,8 @@ var UpdatePolicyEngineResponse_encryptionKeyArn *smithy.Schema
 var UpdatePolicyEngineResponse_description *smithy.Schema
 
 var UpdatePolicyEngineResponse_statusReasons *smithy.Schema
+
+var UpdatePolicyEngineResponse_policyInformationProviderConfiguration *smithy.Schema
 
 var UpdatePolicyRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.bedrockagentcorecontrol",
@@ -15076,6 +15364,12 @@ func init() {
 	AgentRuntimeEndpoint_lastUpdatedAt = AgentRuntimeEndpoint.AddMember("lastUpdatedAt", _DateTimestamp)
 
 	_AgentRuntimeEndpoints_member = _AgentRuntimeEndpoints.AddMember("member", AgentRuntimeEndpoint)
+
+	AgentRuntimeQuarantineStatus_QUARANTINING = AgentRuntimeQuarantineStatus.AddMember("QUARANTINING", smithyprelude.Unit)
+
+	AgentRuntimeQuarantineStatus_QUARANTINED = AgentRuntimeQuarantineStatus.AddMember("QUARANTINED", smithyprelude.Unit)
+
+	AgentRuntimeQuarantineStatus_UNQUARANTINING = AgentRuntimeQuarantineStatus.AddMember("UNQUARANTINING", smithyprelude.Unit)
 
 	_AgentRuntimes_member = _AgentRuntimes.AddMember("member", AgentRuntime)
 
@@ -16105,6 +16399,20 @@ func init() {
 
 	_CpuConfigurations_member = _CpuConfigurations.AddMember("member", CpuConfiguration)
 
+	PolicyInformationProviderApiKeyCredentialProvider_arn = PolicyInformationProviderApiKeyCredentialProvider.AddMember("arn", _ApiKeyCredentialProviderArn)
+
+	PolicyInformationProviderCredentialProvider_apiKey = PolicyInformationProviderCredentialProvider.AddMember("apiKey", PolicyInformationProviderApiKeyCredentialProvider)
+
+	PolicyInformationProviderCredentialProvider_iam = PolicyInformationProviderCredentialProvider.AddMember("iam", PolicyInformationProviderIamCredentials)
+
+	CreatePolicyInformationProviderConfiguration_credentialProvider = CreatePolicyInformationProviderConfiguration.AddMember("credentialProvider", PolicyInformationProviderCredentialProvider)
+
+	CreatePolicyInformationProviderConfiguration_url = CreatePolicyInformationProviderConfiguration.AddMember("url", _PolicyInformationProviderUrl)
+
+	_CreatePolicyInformationProviderConfigurations_key = _CreatePolicyInformationProviderConfigurations.AddMember("key", _PolicyInformationProviderTemplateId)
+
+	_CreatePolicyInformationProviderConfigurations_value = _CreatePolicyInformationProviderConfigurations.AddMember("value", CreatePolicyInformationProviderConfiguration)
+
 	_OAuthScopes_member = _OAuthScopes.AddMember("member", _OAuthScope)
 
 	_OAuthCustomParameters_key = _OAuthCustomParameters.AddMember("key", _OAuthCustomParametersKey)
@@ -16139,11 +16447,23 @@ func init() {
 
 	IamCredentialProvider_region = IamCredentialProvider.AddMember("region", smithyprelude.String)
 
+	_JWTSvidAudienceList_member = _JWTSvidAudienceList.AddMember("member", _JWTSvidAudience)
+
+	SvidSigningAlgorithm_RS256 = SvidSigningAlgorithm.AddMember("RS256", smithyprelude.Unit)
+
+	SvidSigningAlgorithm_ES384 = SvidSigningAlgorithm.AddMember("ES384", smithyprelude.Unit)
+
+	SvidCredentialProvider_audiences = SvidCredentialProvider.AddMember("audiences", _JWTSvidAudienceList)
+
+	SvidCredentialProvider_signingAlgorithm = SvidCredentialProvider.AddMember("signingAlgorithm", SvidSigningAlgorithm)
+
 	CredentialProvider_oauthCredentialProvider = CredentialProvider.AddMember("oauthCredentialProvider", OAuthCredentialProvider)
 
 	CredentialProvider_apiKeyCredentialProvider = CredentialProvider.AddMember("apiKeyCredentialProvider", GatewayApiKeyCredentialProvider)
 
 	CredentialProvider_iamCredentialProvider = CredentialProvider.AddMember("iamCredentialProvider", IamCredentialProvider)
+
+	CredentialProvider_svidCredentialProvider = CredentialProvider.AddMember("svidCredentialProvider", SvidCredentialProvider)
 
 	CredentialProviderType_GATEWAY_IAM_ROLE = CredentialProviderType.AddMember("GATEWAY_IAM_ROLE", smithyprelude.Unit)
 
@@ -16154,6 +16474,8 @@ func init() {
 	CredentialProviderType_CALLER_IAM_CREDENTIALS = CredentialProviderType.AddMember("CALLER_IAM_CREDENTIALS", smithyprelude.Unit)
 
 	CredentialProviderType_JWT_PASSTHROUGH = CredentialProviderType.AddMember("JWT_PASSTHROUGH", smithyprelude.Unit)
+
+	CredentialProviderType_JWT_SVID = CredentialProviderType.AddMember("JWT_SVID", smithyprelude.Unit)
 
 	CredentialProviderConfiguration_credentialProviderType = CredentialProviderConfiguration.AddMember("credentialProviderType", CredentialProviderType)
 
@@ -17102,6 +17424,8 @@ func init() {
 	GatewaySummary_authorizerType = GatewaySummary.AddMember("authorizerType", AuthorizerType)
 
 	GatewaySummary_protocolType = GatewaySummary.AddMember("protocolType", GatewayProtocolType)
+
+	GatewaySummary_workloadIdentityTemplateArn = GatewaySummary.AddMember("workloadIdentityTemplateArn", _WorkloadIdentityTemplateArn)
 
 	_GatewaySummaries_member = _GatewaySummaries.AddMember("member", GatewaySummary)
 
@@ -18563,6 +18887,72 @@ func init() {
 
 	PolicyEngineStatus_DELETE_FAILED = PolicyEngineStatus.AddMember("DELETE_FAILED", smithyprelude.Unit)
 
+	_PolicyInformationProviderSettings_key = _PolicyInformationProviderSettings.AddMember("key", _PolicyInformationProviderSettingName)
+
+	_PolicyInformationProviderSettings_value = _PolicyInformationProviderSettings.AddMember("value", smithyprelude.Document)
+
+	PolicyInformationProviderParameterTypeName_STRING = PolicyInformationProviderParameterTypeName.AddMember("STRING", smithyprelude.Unit)
+
+	PolicyInformationProviderParameterTypeName_INTEGER = PolicyInformationProviderParameterTypeName.AddMember("INTEGER", smithyprelude.Unit)
+
+	PolicyInformationProviderParameterTypeName_LONG = PolicyInformationProviderParameterTypeName.AddMember("LONG", smithyprelude.Unit)
+
+	PolicyInformationProviderParameterTypeName_BOOL = PolicyInformationProviderParameterTypeName.AddMember("BOOL", smithyprelude.Unit)
+
+	PolicyInformationProviderParameterTypeName_DECIMAL = PolicyInformationProviderParameterTypeName.AddMember("DECIMAL", smithyprelude.Unit)
+
+	PolicyInformationProviderParameterTypeName_SET = PolicyInformationProviderParameterTypeName.AddMember("SET", smithyprelude.Unit)
+
+	PolicyInformationProviderParameterTypeName_RECORD = PolicyInformationProviderParameterTypeName.AddMember("RECORD", smithyprelude.Unit)
+
+	_PolicyInformationProviderFields_key = _PolicyInformationProviderFields.AddMember("key", _String)
+
+	_PolicyInformationProviderFields_value = _PolicyInformationProviderFields.AddMember("value", PolicyInformationProviderParameterType)
+
+	_PolicyInformationProviderRequiredFields_member = _PolicyInformationProviderRequiredFields.AddMember("member", _String)
+
+	PolicyInformationProviderParameterType_parameterType = PolicyInformationProviderParameterType.AddMember("parameterType", PolicyInformationProviderParameterTypeName, &smithytraits.JSONName{Name: "paramType"})
+
+	PolicyInformationProviderParameterType_items = PolicyInformationProviderParameterType.AddMember("items", PolicyInformationProviderParameterType)
+
+	PolicyInformationProviderParameterType_fields = PolicyInformationProviderParameterType.AddMember("fields", _PolicyInformationProviderFields)
+
+	PolicyInformationProviderParameterType_required = PolicyInformationProviderParameterType.AddMember("required", _PolicyInformationProviderRequiredFields)
+
+	_PolicyInformationProviderParameterTypes_member = _PolicyInformationProviderParameterTypes.AddMember("member", PolicyInformationProviderParameterType)
+
+	PolicyInformationProviderMethod_inputType = PolicyInformationProviderMethod.AddMember("inputType", PolicyInformationProviderParameterType)
+
+	PolicyInformationProviderMethod_argumentTypes = PolicyInformationProviderMethod.AddMember("argumentTypes", _PolicyInformationProviderParameterTypes)
+
+	PolicyInformationProviderMethod_outputType = PolicyInformationProviderMethod.AddMember("outputType", PolicyInformationProviderParameterType)
+
+	_PolicyInformationProviderMethods_key = _PolicyInformationProviderMethods.AddMember("key", _PolicyInformationProviderMethodName)
+
+	_PolicyInformationProviderMethods_value = _PolicyInformationProviderMethods.AddMember("value", PolicyInformationProviderMethod)
+
+	PolicyInformationProviderCapability_argumentTypes = PolicyInformationProviderCapability.AddMember("argumentTypes", _PolicyInformationProviderParameterTypes)
+
+	PolicyInformationProviderCapability_outputType = PolicyInformationProviderCapability.AddMember("outputType", PolicyInformationProviderParameterType)
+
+	PolicyInformationProviderCapability_availableMethods = PolicyInformationProviderCapability.AddMember("availableMethods", _PolicyInformationProviderMethods)
+
+	_PolicyInformationProviderCapabilities_key = _PolicyInformationProviderCapabilities.AddMember("key", _PolicyInformationProviderCapabilityName)
+
+	_PolicyInformationProviderCapabilities_value = _PolicyInformationProviderCapabilities.AddMember("value", PolicyInformationProviderCapability)
+
+	PolicyInformationProviderConfiguration_credentialProvider = PolicyInformationProviderConfiguration.AddMember("credentialProvider", PolicyInformationProviderCredentialProvider)
+
+	PolicyInformationProviderConfiguration_url = PolicyInformationProviderConfiguration.AddMember("url", _PolicyInformationProviderUrl)
+
+	PolicyInformationProviderConfiguration_settings = PolicyInformationProviderConfiguration.AddMember("settings", _PolicyInformationProviderSettings)
+
+	PolicyInformationProviderConfiguration_providerCapabilities = PolicyInformationProviderConfiguration.AddMember("providerCapabilities", _PolicyInformationProviderCapabilities)
+
+	_PolicyInformationProviderConfigurations_key = _PolicyInformationProviderConfigurations.AddMember("key", _PolicyInformationProviderTemplateId)
+
+	_PolicyInformationProviderConfigurations_value = _PolicyInformationProviderConfigurations.AddMember("value", PolicyInformationProviderConfiguration)
+
 	PolicyEngine_policyEngineId = PolicyEngine.AddMember("policyEngineId", _ResourceId)
 
 	PolicyEngine_name = PolicyEngine.AddMember("name", _PolicyEngineName)
@@ -18580,6 +18970,8 @@ func init() {
 	PolicyEngine_description = PolicyEngine.AddMember("description", _Description)
 
 	PolicyEngine_statusReasons = PolicyEngine.AddMember("statusReasons", _PolicyStatusReasons)
+
+	PolicyEngine_policyInformationProviderConfiguration = PolicyEngine.AddMember("policyInformationProviderConfiguration", _PolicyInformationProviderConfigurations)
 
 	_PolicyEngines_member = _PolicyEngines.AddMember("member", PolicyEngine)
 
@@ -18951,9 +19343,21 @@ func init() {
 
 	UpdatedHarnessMemoryConfiguration_optionalValue = UpdatedHarnessMemoryConfiguration.AddMember("optionalValue", HarnessMemoryConfiguration)
 
+	UpdatedPolicyInformationProviderUrl_optionalValue = UpdatedPolicyInformationProviderUrl.AddMember("optionalValue", _PolicyInformationProviderUrl)
+
+	UpdatePolicyInformationProviderConfiguration_credentialProvider = UpdatePolicyInformationProviderConfiguration.AddMember("credentialProvider", PolicyInformationProviderCredentialProvider)
+
+	UpdatePolicyInformationProviderConfiguration_url = UpdatePolicyInformationProviderConfiguration.AddMember("url", UpdatedPolicyInformationProviderUrl)
+
+	UpdatedPolicyInformationProviderConfiguration_providerConfiguration = UpdatedPolicyInformationProviderConfiguration.AddMember("providerConfiguration", UpdatePolicyInformationProviderConfiguration)
+
 	UpdatedSynchronizationConfiguration_optionalValue = UpdatedSynchronizationConfiguration.AddMember("optionalValue", SynchronizationConfiguration)
 
 	UpdatedSynchronizationType_optionalValue = UpdatedSynchronizationType.AddMember("optionalValue", SynchronizationType)
+
+	_UpdatePolicyInformationProviderConfigurations_key = _UpdatePolicyInformationProviderConfigurations.AddMember("key", _PolicyInformationProviderTemplateId)
+
+	_UpdatePolicyInformationProviderConfigurations_value = _UpdatePolicyInformationProviderConfigurations.AddMember("value", UpdatedPolicyInformationProviderConfiguration)
 
 	ValidationExceptionReason_CANNOT_PARSE = ValidationExceptionReason.AddMember("CANNOT_PARSE", smithyprelude.Unit)
 
@@ -19087,9 +19491,13 @@ func init() {
 
 	CreateAgentRuntimeRequest_resourceConfigurations = CreateAgentRuntimeRequest.AddMember("resourceConfigurations", _ResourceConfigurations)
 
+	CreateAgentRuntimeRequest_workloadIdentityTemplateArn = CreateAgentRuntimeRequest.AddMember("workloadIdentityTemplateArn", _WorkloadIdentityTemplateArn)
+
 	CreateAgentRuntimeResponse_agentRuntimeArn = CreateAgentRuntimeResponse.AddMember("agentRuntimeArn", _AgentRuntimeArn)
 
 	CreateAgentRuntimeResponse_workloadIdentityDetails = CreateAgentRuntimeResponse.AddMember("workloadIdentityDetails", WorkloadIdentityDetails)
+
+	CreateAgentRuntimeResponse_workloadIdentityTemplateArn = CreateAgentRuntimeResponse.AddMember("workloadIdentityTemplateArn", _WorkloadIdentityTemplateArn)
 
 	CreateAgentRuntimeResponse_agentRuntimeId = CreateAgentRuntimeResponse.AddMember("agentRuntimeId", _AgentRuntimeId)
 
@@ -19357,6 +19765,8 @@ func init() {
 
 	CreateGatewayRequest_domainOverride = CreateGatewayRequest.AddMember("domainOverride", DomainOverride)
 
+	CreateGatewayRequest_workloadIdentityTemplateArn = CreateGatewayRequest.AddMember("workloadIdentityTemplateArn", _WorkloadIdentityTemplateArn)
+
 	CreateGatewayResponse_gatewayArn = CreateGatewayResponse.AddMember("gatewayArn", _GatewayArn)
 
 	CreateGatewayResponse_gatewayId = CreateGatewayResponse.AddMember("gatewayId", _GatewayId)
@@ -19402,6 +19812,8 @@ func init() {
 	CreateGatewayResponse_wafConfiguration = CreateGatewayResponse.AddMember("wafConfiguration", WafConfiguration)
 
 	CreateGatewayResponse_domainOverride = CreateGatewayResponse.AddMember("domainOverride", DomainOverride)
+
+	CreateGatewayResponse_workloadIdentityTemplateArn = CreateGatewayResponse.AddMember("workloadIdentityTemplateArn", _WorkloadIdentityTemplateArn)
 
 	CreateGatewayRateLimitRequest_gatewayIdentifier = CreateGatewayRateLimitRequest.AddMember("gatewayIdentifier", _GatewayIdentifier, &smithytraits.HTTPLabel{})
 
@@ -19747,6 +20159,8 @@ func init() {
 
 	CreatePolicyEngineRequest_tags = CreatePolicyEngineRequest.AddMember("tags", _TagsMap)
 
+	CreatePolicyEngineRequest_policyInformationProviderConfiguration = CreatePolicyEngineRequest.AddMember("policyInformationProviderConfiguration", _CreatePolicyInformationProviderConfigurations)
+
 	CreatePolicyEngineResponse_policyEngineId = CreatePolicyEngineResponse.AddMember("policyEngineId", _ResourceId)
 
 	CreatePolicyEngineResponse_name = CreatePolicyEngineResponse.AddMember("name", _PolicyEngineName)
@@ -19764,6 +20178,8 @@ func init() {
 	CreatePolicyEngineResponse_description = CreatePolicyEngineResponse.AddMember("description", _Description)
 
 	CreatePolicyEngineResponse_statusReasons = CreatePolicyEngineResponse.AddMember("statusReasons", _PolicyStatusReasons)
+
+	CreatePolicyEngineResponse_policyInformationProviderConfiguration = CreatePolicyEngineResponse.AddMember("policyInformationProviderConfiguration", _PolicyInformationProviderConfigurations)
 
 	CreatePolicyRequest_name = CreatePolicyRequest.AddMember("name", _PolicyName)
 
@@ -20075,6 +20491,8 @@ func init() {
 
 	DeletePolicyEngineResponse_statusReasons = DeletePolicyEngineResponse.AddMember("statusReasons", _PolicyStatusReasons)
 
+	DeletePolicyEngineResponse_policyInformationProviderConfiguration = DeletePolicyEngineResponse.AddMember("policyInformationProviderConfiguration", _PolicyInformationProviderConfigurations)
+
 	DeletePolicyRequest_policyEngineId = DeletePolicyRequest.AddMember("policyEngineId", _ResourceId, &smithytraits.HTTPLabel{})
 
 	DeletePolicyRequest_policyId = DeletePolicyRequest.AddMember("policyId", _ResourceId, &smithytraits.HTTPLabel{})
@@ -20157,6 +20575,8 @@ func init() {
 
 	GetAgentRuntimeEndpointResponse_id = GetAgentRuntimeEndpointResponse.AddMember("id", _AgentRuntimeEndpointId)
 
+	GetAgentRuntimeEndpointResponse_quarantineStatus = GetAgentRuntimeEndpointResponse.AddMember("quarantineStatus", AgentRuntimeQuarantineStatus)
+
 	GetAgentRuntimeRequest_agentRuntimeId = GetAgentRuntimeRequest.AddMember("agentRuntimeId", _AgentRuntimeId, &smithytraits.HTTPLabel{})
 
 	GetAgentRuntimeRequest_agentRuntimeVersion = GetAgentRuntimeRequest.AddMember("agentRuntimeVersion", _AgentRuntimeVersion, &smithytraits.HTTPQuery{Name: "version"})
@@ -20189,6 +20609,8 @@ func init() {
 
 	GetAgentRuntimeResponse_workloadIdentityDetails = GetAgentRuntimeResponse.AddMember("workloadIdentityDetails", WorkloadIdentityDetails)
 
+	GetAgentRuntimeResponse_workloadIdentityTemplateArn = GetAgentRuntimeResponse.AddMember("workloadIdentityTemplateArn", _WorkloadIdentityTemplateArn)
+
 	GetAgentRuntimeResponse_agentRuntimeArtifact = GetAgentRuntimeResponse.AddMember("agentRuntimeArtifact", AgentRuntimeArtifact)
 
 	GetAgentRuntimeResponse_protocolConfiguration = GetAgentRuntimeResponse.AddMember("protocolConfiguration", ProtocolConfiguration)
@@ -20212,6 +20634,8 @@ func init() {
 	GetAgentRuntimeResponse_resourceConfigurations = GetAgentRuntimeResponse.AddMember("resourceConfigurations", _ResourceConfigurations)
 
 	GetAgentRuntimeResponse_cpuConfigurations = GetAgentRuntimeResponse.AddMember("cpuConfigurations", _CpuConfigurations)
+
+	GetAgentRuntimeResponse_quarantineStatus = GetAgentRuntimeResponse.AddMember("quarantineStatus", AgentRuntimeQuarantineStatus)
 
 	GetApiKeyCredentialProviderRequest_name = GetApiKeyCredentialProviderRequest.AddMember("name", _CredentialProviderName)
 
@@ -20523,6 +20947,8 @@ func init() {
 
 	GetGatewayResponse_domainOverride = GetGatewayResponse.AddMember("domainOverride", DomainOverride)
 
+	GetGatewayResponse_workloadIdentityTemplateArn = GetGatewayResponse.AddMember("workloadIdentityTemplateArn", _WorkloadIdentityTemplateArn)
+
 	GetGatewayRateLimitRequest_gatewayIdentifier = GetGatewayRateLimitRequest.AddMember("gatewayIdentifier", _GatewayIdentifier, &smithytraits.HTTPLabel{})
 
 	GetGatewayRateLimitRequest_rateLimitId = GetGatewayRateLimitRequest.AddMember("rateLimitId", _GatewayRateLimitId, &smithytraits.HTTPLabel{})
@@ -20772,6 +21198,8 @@ func init() {
 	GetPolicyEngineResponse_description = GetPolicyEngineResponse.AddMember("description", _Description)
 
 	GetPolicyEngineResponse_statusReasons = GetPolicyEngineResponse.AddMember("statusReasons", _PolicyStatusReasons)
+
+	GetPolicyEngineResponse_policyInformationProviderConfiguration = GetPolicyEngineResponse.AddMember("policyInformationProviderConfiguration", _PolicyInformationProviderConfigurations)
 
 	GetPolicyEngineSummaryRequest_policyEngineId = GetPolicyEngineSummaryRequest.AddMember("policyEngineId", _ResourceId, &smithytraits.HTTPLabel{})
 
@@ -21539,11 +21967,15 @@ func init() {
 
 	UpdateAgentRuntimeRequest_cpuConfigurations = UpdateAgentRuntimeRequest.AddMember("cpuConfigurations", _CpuConfigurations)
 
+	UpdateAgentRuntimeRequest_workloadIdentityTemplateArn = UpdateAgentRuntimeRequest.AddMember("workloadIdentityTemplateArn", _WorkloadIdentityTemplateArn)
+
 	UpdateAgentRuntimeResponse_agentRuntimeArn = UpdateAgentRuntimeResponse.AddMember("agentRuntimeArn", _AgentRuntimeArn)
 
 	UpdateAgentRuntimeResponse_agentRuntimeId = UpdateAgentRuntimeResponse.AddMember("agentRuntimeId", _AgentRuntimeId)
 
 	UpdateAgentRuntimeResponse_workloadIdentityDetails = UpdateAgentRuntimeResponse.AddMember("workloadIdentityDetails", WorkloadIdentityDetails)
+
+	UpdateAgentRuntimeResponse_workloadIdentityTemplateArn = UpdateAgentRuntimeResponse.AddMember("workloadIdentityTemplateArn", _WorkloadIdentityTemplateArn)
 
 	UpdateAgentRuntimeResponse_agentRuntimeVersion = UpdateAgentRuntimeResponse.AddMember("agentRuntimeVersion", _AgentRuntimeVersion)
 
@@ -21731,6 +22163,8 @@ func init() {
 
 	UpdateGatewayRequest_domainOverride = UpdateGatewayRequest.AddMember("domainOverride", DomainOverride)
 
+	UpdateGatewayRequest_workloadIdentityTemplateArn = UpdateGatewayRequest.AddMember("workloadIdentityTemplateArn", _WorkloadIdentityTemplateArn)
+
 	UpdateGatewayResponse_gatewayArn = UpdateGatewayResponse.AddMember("gatewayArn", _GatewayArn)
 
 	UpdateGatewayResponse_gatewayId = UpdateGatewayResponse.AddMember("gatewayId", _GatewayId)
@@ -21776,6 +22210,8 @@ func init() {
 	UpdateGatewayResponse_wafConfiguration = UpdateGatewayResponse.AddMember("wafConfiguration", WafConfiguration)
 
 	UpdateGatewayResponse_domainOverride = UpdateGatewayResponse.AddMember("domainOverride", DomainOverride)
+
+	UpdateGatewayResponse_workloadIdentityTemplateArn = UpdateGatewayResponse.AddMember("workloadIdentityTemplateArn", _WorkloadIdentityTemplateArn)
 
 	UpdateGatewayRateLimitRequest_gatewayIdentifier = UpdateGatewayRateLimitRequest.AddMember("gatewayIdentifier", _GatewayIdentifier, &smithytraits.HTTPLabel{})
 
@@ -22099,6 +22535,8 @@ func init() {
 
 	UpdatePolicyEngineRequest_description = UpdatePolicyEngineRequest.AddMember("description", UpdatedDescription)
 
+	UpdatePolicyEngineRequest_policyInformationProviderConfiguration = UpdatePolicyEngineRequest.AddMember("policyInformationProviderConfiguration", _UpdatePolicyInformationProviderConfigurations)
+
 	UpdatePolicyEngineResponse_policyEngineId = UpdatePolicyEngineResponse.AddMember("policyEngineId", _ResourceId)
 
 	UpdatePolicyEngineResponse_name = UpdatePolicyEngineResponse.AddMember("name", _PolicyEngineName)
@@ -22116,6 +22554,8 @@ func init() {
 	UpdatePolicyEngineResponse_description = UpdatePolicyEngineResponse.AddMember("description", _Description)
 
 	UpdatePolicyEngineResponse_statusReasons = UpdatePolicyEngineResponse.AddMember("statusReasons", _PolicyStatusReasons)
+
+	UpdatePolicyEngineResponse_policyInformationProviderConfiguration = UpdatePolicyEngineResponse.AddMember("policyInformationProviderConfiguration", _PolicyInformationProviderConfigurations)
 
 	UpdatePolicyRequest_policyEngineId = UpdatePolicyRequest.AddMember("policyEngineId", _ResourceId, &smithytraits.HTTPLabel{})
 

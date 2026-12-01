@@ -1,0 +1,7 @@
+POST /service/Context/operation/UpdateCurationPolicy
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿vautoRejectAfterSecondskclientTokeno__ClientToken__pcurationPolicyIdt__CurationPolicyId__kdescriptiono__Description__dnameh__Name__npolicyDocumentr__PolicyDocument__jrevisionIdn__RevisionId__ÿ

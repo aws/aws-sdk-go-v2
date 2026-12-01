@@ -1,0 +1,4 @@
+400
+Content-Type: application/xml
+
+<ErrorResponse><Error><Code>InvalidWorkloadIdentityConfiguration</Code><Message>__Message__</Message><reason>unrenderableTemplate</reason></Error></ErrorResponse>

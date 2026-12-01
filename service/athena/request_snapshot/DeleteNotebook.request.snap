@@ -1,6 +1,3 @@
-POST /
+DELETE /notebooks/__NotebookId__
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.DeleteNotebook
 
-{"NotebookId":"__NotebookId__"}

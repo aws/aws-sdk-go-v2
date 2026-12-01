@@ -8,6 +8,42 @@ import (
 	"time"
 )
 
+func ExamplePrincipalInput_outputUsage() {
+	var union types.PrincipalInput
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.PrincipalInputMemberIam:
+		_ = v.Value // Value is types.IamPrincipalInput
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.IamPrincipalInput
+
+func ExamplePrincipalOutput_outputUsage() {
+	var union types.PrincipalOutput
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.PrincipalOutputMemberIam:
+		_ = v.Value // Value is types.IamPrincipalOutput
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.IamPrincipalOutput
+
 func ExampleSchedule_outputUsage() {
 	var union types.Schedule
 	// type switches can be used to check the union value

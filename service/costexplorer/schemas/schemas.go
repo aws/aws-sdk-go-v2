@@ -1058,7 +1058,7 @@ var DateInterval_End *smithy.Schema
 var Dimension = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.costexplorer",
 	Name:      "Dimension",
-}, smithy.ShapeTypeEnum, 36)
+}, smithy.ShapeTypeEnum, 39)
 var Dimension_AZ *smithy.Schema
 
 var Dimension_INSTANCE_TYPE *smithy.Schema
@@ -1130,6 +1130,12 @@ var Dimension_ANOMALY_TOTAL_IMPACT_ABSOLUTE *smithy.Schema
 var Dimension_ANOMALY_TOTAL_IMPACT_PERCENTAGE *smithy.Schema
 
 var Dimension_PRODUCT_ATTRIBUTE *smithy.Schema
+
+var Dimension_IDENTITY_CENTER_USER *smithy.Schema
+
+var Dimension_IAM_PRINCIPAL *smithy.Schema
+
+var Dimension_IDENTITY_CENTER_GROUP *smithy.Schema
 
 var _DimensionKey = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.costexplorer",
@@ -1622,7 +1628,7 @@ var MemoryDBInstanceDetails_SizeFlexEligible *smithy.Schema
 var Metric = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.costexplorer",
 	Name:      "Metric",
-}, smithy.ShapeTypeEnum, 12)
+}, smithy.ShapeTypeEnum, 13)
 var Metric_BLENDED_COST *smithy.Schema
 
 var Metric_UNBLENDED_COST *smithy.Schema
@@ -1646,6 +1652,8 @@ var Metric_BILLED_COST *smithy.Schema
 var Metric_PUBLIC_EQUIVALENT_BILLED_COST *smithy.Schema
 
 var Metric_PUBLIC_ON_DEMAND_COST *smithy.Schema
+
+var Metric_ESTIMATED_CONTRACTED_COST *smithy.Schema
 
 var _MetricAmount = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.costexplorer",
@@ -4395,6 +4403,12 @@ func init() {
 
 	Dimension_PRODUCT_ATTRIBUTE = Dimension.AddMember("PRODUCT_ATTRIBUTE", smithyprelude.Unit)
 
+	Dimension_IDENTITY_CENTER_USER = Dimension.AddMember("IDENTITY_CENTER_USER", smithyprelude.Unit)
+
+	Dimension_IAM_PRINCIPAL = Dimension.AddMember("IAM_PRINCIPAL", smithyprelude.Unit)
+
+	Dimension_IDENTITY_CENTER_GROUP = Dimension.AddMember("IDENTITY_CENTER_GROUP", smithyprelude.Unit)
+
 	_Values_member = _Values.AddMember("member", _Value)
 
 	MatchOption_EQUALS = MatchOption.AddMember("EQUALS", smithyprelude.Unit)
@@ -5098,6 +5112,8 @@ func init() {
 	Metric_PUBLIC_EQUIVALENT_BILLED_COST = Metric.AddMember("PUBLIC_EQUIVALENT_BILLED_COST", smithyprelude.Unit)
 
 	Metric_PUBLIC_ON_DEMAND_COST = Metric.AddMember("PUBLIC_ON_DEMAND_COST", smithyprelude.Unit)
+
+	Metric_ESTIMATED_CONTRACTED_COST = Metric.AddMember("ESTIMATED_CONTRACTED_COST", smithyprelude.Unit)
 
 	_MetricNames_member = _MetricNames.AddMember("member", _MetricName)
 

@@ -10,15 +10,15 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Record the curator's decision (APPROVED or REJECTED) on a registry record's
-// publisher association. A successful call returns an empty response. Repeating
-// the decision the association already holds changes nothing; the same
-// approvalStatus with a different approvalStatusReason updates the reason. If the
-// caller has no publisher association for the registry record, the request fails
-// with AccessDeniedException. A ConflictException (HTTP 409) means the association
-// is not in a state that accepts the decision (e.g. not
-// PENDING_APPROVAL/APPROVED/REJECTED) or it changed while the request was being
-// applied; read it again before deciding whether to resubmit.
+// Records a curator's decision, APPROVED or REJECTED , on the publisher
+// association of a registry record. Repeating the decision that the association
+// already has changes nothing. The same approvalStatus with a different
+// approvalStatusReason updates the reason. If you have no access to a publisher
+// association for the registry record, the request fails with
+// AccessDeniedException . The request fails with ConflictException if the
+// association isn't in a status that accepts the decision, such as SUSPENDED , or
+// if it changed while the request was being applied. Get the association again
+// before you decide whether to resubmit.
 func (c *Client) UpdatePublisherAssociationApprovalStatus(ctx context.Context, params *UpdatePublisherAssociationApprovalStatusInput, optFns ...func(*Options)) (*UpdatePublisherAssociationApprovalStatusOutput, error) {
 	if params == nil {
 		params = &UpdatePublisherAssociationApprovalStatusInput{}
@@ -36,17 +36,19 @@ func (c *Client) UpdatePublisherAssociationApprovalStatus(ctx context.Context, p
 
 type UpdatePublisherAssociationApprovalStatusInput struct {
 
-	// The curator's decision on a Record's Publisher association.
+	// The decision on the association: APPROVED or REJECTED .
 	//
 	// This member is required.
 	ApprovalStatus types.AssociationApprovalStatus
 
-	// The curator's reason for the decision; may be empty.
+	// The reason for the decision. Can be an empty string, and can be up to 255
+	// characters long.
 	//
 	// This member is required.
 	ApprovalStatusReason *string
 
-	// Registry Record Amazon Resource Name
+	// The Amazon Resource Name (ARN) of the registry record whose publisher
+	// association you're deciding on.
 	//
 	// This member is required.
 	RecordArn *string

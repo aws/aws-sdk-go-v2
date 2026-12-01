@@ -1009,6 +1009,11 @@ func TestCheckRequestSnapshot_CreatePodIdentityAssociation(t *testing.T) {
 		DisableSessionTags: ptr.Bool(true),
 		TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 		Policy:             ptr.String("__Policy__"),
+		WorkloadIdentityConfig: &types.WorkloadIdentityConfigRequest{
+			Enabled:     ptr.Bool(true),
+			TemplateArn: ptr.String("__TemplateArn__"),
+			ProviderArn: ptr.String("__ProviderArn__"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2985,6 +2990,11 @@ func TestCheckRequestSnapshot_UpdatePodIdentityAssociation(t *testing.T) {
 		DisableSessionTags: ptr.Bool(true),
 		TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 		Policy:             ptr.String("__Policy__"),
+		WorkloadIdentityConfig: &types.WorkloadIdentityConfigRequest{
+			Enabled:     ptr.Bool(true),
+			TemplateArn: ptr.String("__TemplateArn__"),
+			ProviderArn: ptr.String("__ProviderArn__"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3812,6 +3822,11 @@ func TestUpdateRequestSnapshot_CreatePodIdentityAssociation(t *testing.T) {
 		DisableSessionTags: ptr.Bool(true),
 		TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 		Policy:             ptr.String("__Policy__"),
+		WorkloadIdentityConfig: &types.WorkloadIdentityConfigRequest{
+			Enabled:     ptr.Bool(true),
+			TemplateArn: ptr.String("__TemplateArn__"),
+			ProviderArn: ptr.String("__ProviderArn__"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -5788,6 +5803,11 @@ func TestUpdateRequestSnapshot_UpdatePodIdentityAssociation(t *testing.T) {
 		DisableSessionTags: ptr.Bool(true),
 		TargetRoleArn:      ptr.String("__TargetRoleArn__"),
 		Policy:             ptr.String("__Policy__"),
+		WorkloadIdentityConfig: &types.WorkloadIdentityConfigRequest{
+			Enabled:     ptr.Bool(true),
+			TemplateArn: ptr.String("__TemplateArn__"),
+			ProviderArn: ptr.String("__ProviderArn__"),
+		},
 	}
 	body := &bytes.Buffer{}
 	method := ""

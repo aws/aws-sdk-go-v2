@@ -1,0 +1,7 @@
+POST /service/Context/operation/DeleteCurationPolicy
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿pcurationPolicyIdt__CurationPolicyId__ÿ

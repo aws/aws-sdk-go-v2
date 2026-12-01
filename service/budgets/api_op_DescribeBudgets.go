@@ -44,6 +44,10 @@ type DescribeBudgetsInput struct {
 	// default is 100.
 	MaxResults *int32
 
+	// The metrics to filter by. If you specify this parameter, the response includes
+	// only budgets that use one of the specified metrics.
+	Metrics []types.Metric
+
 	// The pagination token that you include in your request to indicate the next set
 	// of results that you want to retrieve.
 	NextToken *string
@@ -69,6 +73,9 @@ func (v *DescribeBudgetsInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.MaxResults != nil {
 		s.WriteInt32(schemas.DescribeBudgetsRequest_MaxResults, *v.MaxResults)
+	}
+	if v.Metrics != nil {
+		serializeMetricsFilter(s, schemas.DescribeBudgetsRequest_Metrics, v.Metrics)
 	}
 	if v.NextToken != nil {
 		s.WriteString(schemas.DescribeBudgetsRequest_NextToken, *v.NextToken)

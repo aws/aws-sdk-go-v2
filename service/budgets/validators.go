@@ -330,6 +330,46 @@ func (m *validateOpDescribeBudgets) HandleInitialize(ctx context.Context, in mid
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpDescribeBudgetSpendForPrincipal struct {
+}
+
+func (*validateOpDescribeBudgetSpendForPrincipal) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeBudgetSpendForPrincipal) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeBudgetSpendForPrincipalInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeBudgetSpendForPrincipalInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDescribeBudgetSpend struct {
+}
+
+func (*validateOpDescribeBudgetSpend) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDescribeBudgetSpend) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DescribeBudgetSpendInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDescribeBudgetSpendInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDescribeNotificationsForBudget struct {
 }
 
@@ -594,6 +634,14 @@ func addOpDescribeBudgetsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeBudgets{}, middleware.After)
 }
 
+func addOpDescribeBudgetSpendForPrincipalValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeBudgetSpendForPrincipal{}, middleware.After)
+}
+
+func addOpDescribeBudgetSpendValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDescribeBudgetSpend{}, middleware.After)
+}
+
 func addOpDescribeNotificationsForBudgetValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDescribeNotificationsForBudget{}, middleware.After)
 }
@@ -669,6 +717,21 @@ func validateAutoAdjustData(v *types.AutoAdjustData) error {
 	}
 }
 
+func validateBlockServiceActionDefinition(v *types.BlockServiceActionDefinition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BlockServiceActionDefinition"}
+	if len(v.Service) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Service"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateBudget(v *types.Budget) error {
 	if v == nil {
 		return nil
@@ -680,6 +743,11 @@ func validateBudget(v *types.Budget) error {
 	if v.BudgetLimit != nil {
 		if err := validateSpend(v.BudgetLimit); err != nil {
 			invalidParams.AddNested("BudgetLimit", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.BudgetLimitDimensions != nil {
+		if err := validateBudgetLimitDimensions(v.BudgetLimitDimensions); err != nil {
+			invalidParams.AddNested("BudgetLimitDimensions", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.PlannedBudgetLimits != nil {
@@ -706,6 +774,46 @@ func validateBudget(v *types.Budget) error {
 	if v.FilterExpression != nil {
 		if err := validateExpression(v.FilterExpression); err != nil {
 			invalidParams.AddNested("FilterExpression", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.SpendSummary != nil {
+		if err := validateSpendSummary(v.SpendSummary); err != nil {
+			invalidParams.AddNested("SpendSummary", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateBudgetLimitDimension(v *types.BudgetLimitDimension) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BudgetLimitDimension"}
+	if len(v.Type) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateBudgetLimitDimensions(v []types.BudgetLimitDimension) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "BudgetLimitDimensions"}
+	for i := range v {
+		if err := validateBudgetLimitDimension(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -759,6 +867,11 @@ func validateDefinition(v *types.Definition) error {
 			invalidParams.AddNested("SsmActionDefinition", err.(smithy.InvalidParamsError))
 		}
 	}
+	if v.BlockServiceActionDefinition != nil {
+		if err := validateBlockServiceActionDefinition(v.BlockServiceActionDefinition); err != nil {
+			invalidParams.AddNested("BlockServiceActionDefinition", err.(smithy.InvalidParamsError))
+		}
+	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
 	} else {
@@ -789,6 +902,11 @@ func validateExpression(v *types.Expression) error {
 	if v.Dimensions != nil {
 		if err := validateExpressionDimensionValues(v.Dimensions); err != nil {
 			invalidParams.AddNested("Dimensions", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.IdentityCenterAttributes != nil {
+		if err := validateIdentityCenterAttributeValues(v.IdentityCenterAttributes); err != nil {
+			invalidParams.AddNested("IdentityCenterAttributes", err.(smithy.InvalidParamsError))
 		}
 	}
 	if v.ProductAttributes != nil {
@@ -838,6 +956,41 @@ func validateExpressions(v []types.Expression) error {
 	}
 }
 
+func validateGroupDefinition(v *types.GroupDefinition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GroupDefinition"}
+	if len(v.Type) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if v.Key == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateGroupDefinitions(v []types.GroupDefinition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GroupDefinitions"}
+	for i := range v {
+		if err := validateGroupDefinition(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateHistoricalOptions(v *types.HistoricalOptions) error {
 	if v == nil {
 		return nil
@@ -860,6 +1013,21 @@ func validateIamActionDefinition(v *types.IamActionDefinition) error {
 	invalidParams := smithy.InvalidParamsError{Context: "IamActionDefinition"}
 	if v.PolicyArn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("PolicyArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateIdentityCenterAttributeValues(v *types.IdentityCenterAttributeValues) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IdentityCenterAttributeValues"}
+	if len(v.Key) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Key"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1025,6 +1193,41 @@ func validateSpend(v *types.Spend) error {
 	}
 	if v.Unit == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Unit"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSpendPrincipal(v *types.SpendPrincipal) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SpendPrincipal"}
+	if len(v.Type) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Type"))
+	}
+	if v.Id == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Id"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSpendSummary(v *types.SpendSummary) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SpendSummary"}
+	if v.TotalSpend != nil {
+		if err := validateSpend(v.TotalSpend); err != nil {
+			invalidParams.AddNested("TotalSpend", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1470,6 +1673,56 @@ func validateOpDescribeBudgetsInput(v *DescribeBudgetsInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "DescribeBudgetsInput"}
 	if v.AccountId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("AccountId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeBudgetSpendForPrincipalInput(v *DescribeBudgetSpendForPrincipalInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeBudgetSpendForPrincipalInput"}
+	if v.AccountId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AccountId"))
+	}
+	if v.Principal == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Principal"))
+	} else if v.Principal != nil {
+		if err := validateSpendPrincipal(v.Principal); err != nil {
+			invalidParams.AddNested("Principal", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDescribeBudgetSpendInput(v *DescribeBudgetSpendInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DescribeBudgetSpendInput"}
+	if v.AccountId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AccountId"))
+	}
+	if v.BudgetName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("BudgetName"))
+	}
+	if v.GroupBy != nil {
+		if err := validateGroupDefinitions(v.GroupBy); err != nil {
+			invalidParams.AddNested("GroupBy", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.FilterExpression != nil {
+		if err := validateExpression(v.FilterExpression); err != nil {
+			invalidParams.AddNested("FilterExpression", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

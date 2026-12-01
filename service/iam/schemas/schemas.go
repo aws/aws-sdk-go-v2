@@ -133,6 +133,21 @@ var CreateVirtualMFADevice = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CreateVirtualMFADevice",
 }, smithy.ShapeTypeOperation, 0)
 
+var CreateWorkloadIdentityProvider = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "CreateWorkloadIdentityProvider",
+}, smithy.ShapeTypeOperation, 0)
+
+var CreateWorkloadIdentityProviderOutboundSigner = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "CreateWorkloadIdentityProviderOutboundSigner",
+}, smithy.ShapeTypeOperation, 0)
+
+var CreateWorkloadIdentityTemplate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "CreateWorkloadIdentityTemplate",
+}, smithy.ShapeTypeOperation, 0)
+
 var DeactivateMFADevice = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "DeactivateMFADevice",
@@ -253,6 +268,31 @@ var DeleteVirtualMFADevice = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteVirtualMFADevice",
 }, smithy.ShapeTypeOperation, 0)
 
+var DeleteWorkloadIdentityProvider = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DeleteWorkloadIdentityProvider",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteWorkloadIdentityProviderOutboundSigner = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DeleteWorkloadIdentityProviderOutboundSigner",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteWorkloadIdentityProviderResourcePolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DeleteWorkloadIdentityProviderResourcePolicy",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteWorkloadIdentityTemplate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DeleteWorkloadIdentityTemplate",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteWorkloadIdentityTemplateAttestationPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DeleteWorkloadIdentityTemplateAttestationPolicy",
+}, smithy.ShapeTypeOperation, 0)
+
 var DetachGroupPolicy = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "DetachGroupPolicy",
@@ -266,6 +306,11 @@ var DetachRolePolicy = smithy.NewSchema(smithy.ShapeID{
 var DetachUserPolicy = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "DetachUserPolicy",
+}, smithy.ShapeTypeOperation, 0)
+
+var DisableOrganizationLevelResources = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DisableOrganizationLevelResources",
 }, smithy.ShapeTypeOperation, 0)
 
 var DisableOrganizationsRootCredentialsManagement = smithy.NewSchema(smithy.ShapeID{
@@ -283,9 +328,19 @@ var DisableOutboundWebIdentityFederation = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DisableOutboundWebIdentityFederation",
 }, smithy.ShapeTypeOperation, 0)
 
+var DisableWorkloadIdentityProviderOutboundSigner = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DisableWorkloadIdentityProviderOutboundSigner",
+}, smithy.ShapeTypeOperation, 0)
+
 var EnableMFADevice = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "EnableMFADevice",
+}, smithy.ShapeTypeOperation, 0)
+
+var EnableOrganizationLevelResources = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "EnableOrganizationLevelResources",
 }, smithy.ShapeTypeOperation, 0)
 
 var EnableOrganizationsRootCredentialsManagement = smithy.NewSchema(smithy.ShapeID{
@@ -301,6 +356,11 @@ var EnableOrganizationsRootSessions = smithy.NewSchema(smithy.ShapeID{
 var EnableOutboundWebIdentityFederation = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "EnableOutboundWebIdentityFederation",
+}, smithy.ShapeTypeOperation, 0)
+
+var EnableWorkloadIdentityProviderOutboundSigner = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "EnableWorkloadIdentityProviderOutboundSigner",
 }, smithy.ShapeTypeOperation, 0)
 
 var GenerateCredentialReport = smithy.NewSchema(smithy.ShapeID{
@@ -471,6 +531,31 @@ var GetUser = smithy.NewSchema(smithy.ShapeID{
 var GetUserPolicy = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "GetUserPolicy",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetWorkloadIdentityProvider = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "GetWorkloadIdentityProvider",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetWorkloadIdentityProviderDeletionStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "GetWorkloadIdentityProviderDeletionStatus",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetWorkloadIdentityProviderResourcePolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "GetWorkloadIdentityProviderResourcePolicy",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetWorkloadIdentityTemplate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "GetWorkloadIdentityTemplate",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetWorkloadIdentityTemplateAttestationPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "GetWorkloadIdentityTemplateAttestationPolicy",
 }, smithy.ShapeTypeOperation, 0)
 
 var ListAccessKeys = smithy.NewSchema(smithy.ShapeID{
@@ -653,6 +738,31 @@ var ListVirtualMFADevices = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ListVirtualMFADevices",
 }, smithy.ShapeTypeOperation, 0)
 
+var ListWorkloadIdentityProviderOutboundSigners = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "ListWorkloadIdentityProviderOutboundSigners",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListWorkloadIdentityProviders = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "ListWorkloadIdentityProviders",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListWorkloadIdentityProviderTags = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "ListWorkloadIdentityProviderTags",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListWorkloadIdentityTemplates = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "ListWorkloadIdentityTemplates",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListWorkloadIdentityTemplateTags = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "ListWorkloadIdentityTemplateTags",
+}, smithy.ShapeTypeOperation, 0)
+
 var PutAccountProperties = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "PutAccountProperties",
@@ -681,6 +791,16 @@ var PutUserPermissionsBoundary = smithy.NewSchema(smithy.ShapeID{
 var PutUserPolicy = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "PutUserPolicy",
+}, smithy.ShapeTypeOperation, 0)
+
+var PutWorkloadIdentityProviderResourcePolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "PutWorkloadIdentityProviderResourcePolicy",
+}, smithy.ShapeTypeOperation, 0)
+
+var PutWorkloadIdentityTemplateAttestationPolicy = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "PutWorkloadIdentityTemplateAttestationPolicy",
 }, smithy.ShapeTypeOperation, 0)
 
 var RejectDelegationRequest = smithy.NewSchema(smithy.ShapeID{
@@ -778,6 +898,16 @@ var TagUser = smithy.NewSchema(smithy.ShapeID{
 	Name:      "TagUser",
 }, smithy.ShapeTypeOperation, 0)
 
+var TagWorkloadIdentityProvider = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "TagWorkloadIdentityProvider",
+}, smithy.ShapeTypeOperation, 0)
+
+var TagWorkloadIdentityTemplate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "TagWorkloadIdentityTemplate",
+}, smithy.ShapeTypeOperation, 0)
+
 var UntagInstanceProfile = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "UntagInstanceProfile",
@@ -816,6 +946,16 @@ var UntagServerCertificate = smithy.NewSchema(smithy.ShapeID{
 var UntagUser = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "UntagUser",
+}, smithy.ShapeTypeOperation, 0)
+
+var UntagWorkloadIdentityProvider = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "UntagWorkloadIdentityProvider",
+}, smithy.ShapeTypeOperation, 0)
+
+var UntagWorkloadIdentityTemplate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "UntagWorkloadIdentityTemplate",
 }, smithy.ShapeTypeOperation, 0)
 
 var UpdateAccessKey = smithy.NewSchema(smithy.ShapeID{
@@ -896,6 +1036,11 @@ var UpdateSSHPublicKey = smithy.NewSchema(smithy.ShapeID{
 var UpdateUser = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "UpdateUser",
+}, smithy.ShapeTypeOperation, 0)
+
+var UpdateWorkloadIdentityProviderOutboundSigner = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "UpdateWorkloadIdentityProviderOutboundSigner",
 }, smithy.ShapeTypeOperation, 0)
 
 var UploadServerCertificate = smithy.NewSchema(smithy.ShapeID{
@@ -1704,10 +1849,12 @@ var _FeaturesListType_member *smithy.Schema
 var FeatureType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "FeatureType",
-}, smithy.ShapeTypeEnum, 2)
+}, smithy.ShapeTypeEnum, 3)
 var FeatureType_ROOT_CREDENTIALS_MANAGEMENT *smithy.Schema
 
 var FeatureType_ROOT_SESSIONS *smithy.Schema
+
+var FeatureType_ORGANIZATION_IAM_RESOURCES *smithy.Schema
 
 var globalEndpointTokenVersion = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
@@ -2088,6 +2235,14 @@ var _mapStringReplacementValueEntry_key *smithy.Schema
 
 var _mapStringReplacementValueEntry_value *smithy.Schema
 
+var _mapStringWorkloadIdentityReplacementValueEntry = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "mapStringWorkloadIdentityReplacementValueEntry",
+}, smithy.ShapeTypeMap, 2)
+var _mapStringWorkloadIdentityReplacementValueEntry_key *smithy.Schema
+
+var _mapStringWorkloadIdentityReplacementValueEntry_value *smithy.Schema
+
 var _markerType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "markerType",
@@ -2215,6 +2370,13 @@ var _OrganizationIdType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "OrganizationIdType",
 }, smithy.ShapeTypeString, 0)
+
+var OrganizationLevelResourcesExistException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "OrganizationLevelResourcesExistException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
+	&smithytraits.HTTPError{Code: 400})
+var OrganizationLevelResourcesExistException_Message *smithy.Schema
 
 var OrganizationNotFoundException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
@@ -3810,6 +3972,294 @@ var _virtualMFADeviceName = smithy.NewSchema(smithy.ShapeID{
 	Name:      "virtualMFADeviceName",
 }, smithy.ShapeTypeString, 0)
 
+var _workloadIdentityCertificateAuthorityIdType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentityCertificateAuthorityIdType",
+}, smithy.ShapeTypeString, 0)
+
+var _WorkloadIdentityDescriptionType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityDescriptionType",
+}, smithy.ShapeTypeString, 0)
+
+var _WorkloadIdentityDomainType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityDomainType",
+}, smithy.ShapeTypeString, 0)
+
+var WorkloadIdentityJwtOutboundSignerDetail = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityJwtOutboundSignerDetail",
+}, smithy.ShapeTypeStructure, 3)
+var WorkloadIdentityJwtOutboundSignerDetail_SigningAlgorithm *smithy.Schema
+
+var WorkloadIdentityJwtOutboundSignerDetail_Configuration *smithy.Schema
+
+var WorkloadIdentityJwtOutboundSignerDetail_StartSigningTime *smithy.Schema
+
+var _workloadIdentityJwtOutboundSignerListType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentityJwtOutboundSignerListType",
+}, smithy.ShapeTypeList, 1)
+var _workloadIdentityJwtOutboundSignerListType_member *smithy.Schema
+
+var WorkloadIdentityJwtSignerConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityJwtSignerConfiguration",
+}, smithy.ShapeTypeStructure, 1)
+var WorkloadIdentityJwtSignerConfiguration_KeyAlgorithm *smithy.Schema
+
+var WorkloadIdentityOutboundSignerConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityOutboundSignerConfiguration",
+}, smithy.ShapeTypeUnion, 1)
+var WorkloadIdentityOutboundSignerConfiguration_X509 *smithy.Schema
+
+var workloadIdentityOutboundSignerDeletionStatusType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentityOutboundSignerDeletionStatusType",
+}, smithy.ShapeTypeEnum, 1)
+var workloadIdentityOutboundSignerDeletionStatusType_SUCCEEDED *smithy.Schema
+
+var WorkloadIdentityOutboundSignerDetailConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityOutboundSignerDetailConfiguration",
+}, smithy.ShapeTypeUnion, 2)
+var WorkloadIdentityOutboundSignerDetailConfiguration_X509 *smithy.Schema
+
+var WorkloadIdentityOutboundSignerDetailConfiguration_Jwt *smithy.Schema
+
+var WorkloadIdentityOutboundSigners = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityOutboundSigners",
+}, smithy.ShapeTypeStructure, 4)
+var WorkloadIdentityOutboundSigners_X509 *smithy.Schema
+
+var WorkloadIdentityOutboundSigners_Jwt *smithy.Schema
+
+var WorkloadIdentityOutboundSigners_OidcIssuerUri *smithy.Schema
+
+var WorkloadIdentityOutboundSigners_BundleEndpointUrl *smithy.Schema
+
+var workloadIdentityOutboundSignerStatusType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentityOutboundSignerStatusType",
+}, smithy.ShapeTypeEnum, 4)
+var workloadIdentityOutboundSignerStatusType_IN_TRANSITION *smithy.Schema
+
+var workloadIdentityOutboundSignerStatusType_ACTIVE *smithy.Schema
+
+var workloadIdentityOutboundSignerStatusType_VALIDATING *smithy.Schema
+
+var workloadIdentityOutboundSignerStatusType_INACTIVE *smithy.Schema
+
+var WorkloadIdentityOutboundSignerSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityOutboundSignerSummary",
+}, smithy.ShapeTypeStructure, 7)
+var WorkloadIdentityOutboundSignerSummary_SignerType *smithy.Schema
+
+var WorkloadIdentityOutboundSignerSummary_Configuration *smithy.Schema
+
+var WorkloadIdentityOutboundSignerSummary_Status *smithy.Schema
+
+var WorkloadIdentityOutboundSignerSummary_SigningAlgorithm *smithy.Schema
+
+var WorkloadIdentityOutboundSignerSummary_StartSigningTime *smithy.Schema
+
+var WorkloadIdentityOutboundSignerSummary_EndSigningTime *smithy.Schema
+
+var WorkloadIdentityOutboundSignerSummary_DiscoveryExpirationTime *smithy.Schema
+
+var _workloadIdentityOutboundSignerSummaryListType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentityOutboundSignerSummaryListType",
+}, smithy.ShapeTypeList, 1)
+var _workloadIdentityOutboundSignerSummaryListType_member *smithy.Schema
+
+var workloadIdentityOutboundSignerTypeType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentityOutboundSignerTypeType",
+}, smithy.ShapeTypeEnum, 2)
+var workloadIdentityOutboundSignerTypeType_X509 *smithy.Schema
+
+var workloadIdentityOutboundSignerTypeType_JWT *smithy.Schema
+
+var _WorkloadIdentityPathPrefixType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityPathPrefixType",
+}, smithy.ShapeTypeString, 0)
+
+var WorkloadIdentityPrivateCa = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityPrivateCa",
+}, smithy.ShapeTypeStructure, 2)
+var WorkloadIdentityPrivateCa_CertificateAuthorityId *smithy.Schema
+
+var WorkloadIdentityPrivateCa_AccountId *smithy.Schema
+
+var _workloadIdentityProviderDescriptionType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentityProviderDescriptionType",
+}, smithy.ShapeTypeString, 0)
+
+var WorkloadIdentityProviderListEntry = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityProviderListEntry",
+}, smithy.ShapeTypeStructure, 8)
+var WorkloadIdentityProviderListEntry_Arn *smithy.Schema
+
+var WorkloadIdentityProviderListEntry_ProviderName *smithy.Schema
+
+var WorkloadIdentityProviderListEntry_ProviderId *smithy.Schema
+
+var WorkloadIdentityProviderListEntry_ResourceScope *smithy.Schema
+
+var WorkloadIdentityProviderListEntry_Scheme *smithy.Schema
+
+var WorkloadIdentityProviderListEntry_Description *smithy.Schema
+
+var WorkloadIdentityProviderListEntry_WorkloadIdentityDomain *smithy.Schema
+
+var WorkloadIdentityProviderListEntry_CreateDate *smithy.Schema
+
+var _workloadIdentityProviderListType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentityProviderListType",
+}, smithy.ShapeTypeList, 1)
+var _workloadIdentityProviderListType_member *smithy.Schema
+
+var _workloadIdentityProviderNameType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentityProviderNameType",
+}, smithy.ShapeTypeString, 0)
+
+var workloadIdentityProviderSchemeType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentityProviderSchemeType",
+}, smithy.ShapeTypeEnum, 2)
+var workloadIdentityProviderSchemeType_NONE *smithy.Schema
+
+var workloadIdentityProviderSchemeType_SPIFFE *smithy.Schema
+
+var workloadIdentityProviderScopeType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentityProviderScopeType",
+}, smithy.ShapeTypeEnum, 2)
+var workloadIdentityProviderScopeType_ACCOUNT *smithy.Schema
+
+var workloadIdentityProviderScopeType_ORGANIZATION *smithy.Schema
+
+var WorkloadIdentityReplacementValueEntry = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityReplacementValueEntry",
+}, smithy.ShapeTypeStructure, 1)
+var WorkloadIdentityReplacementValueEntry_Values *smithy.Schema
+
+var _workloadIdentityReplacementValueListType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentityReplacementValueListType",
+}, smithy.ShapeTypeList, 1)
+var _workloadIdentityReplacementValueListType_member *smithy.Schema
+
+var WorkloadIdentityResourceScopeType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityResourceScopeType",
+}, smithy.ShapeTypeEnum, 2)
+var WorkloadIdentityResourceScopeType_ACCOUNT *smithy.Schema
+
+var WorkloadIdentityResourceScopeType_ORGANIZATION *smithy.Schema
+
+var _workloadIdentitySignerAlgorithmType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentitySignerAlgorithmType",
+}, smithy.ShapeTypeString, 0)
+
+var _workloadIdentitySignerUriType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentitySignerUriType",
+}, smithy.ShapeTypeString, 0)
+
+var _workloadIdentitySigningDelayInHoursType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentitySigningDelayInHoursType",
+}, smithy.ShapeTypeInteger, 0)
+
+var WorkloadIdentityTemplateDefinitionType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityTemplateDefinitionType",
+}, smithy.ShapeTypeStructure, 2)
+var WorkloadIdentityTemplateDefinitionType_TemplateDefinitionArn *smithy.Schema
+
+var WorkloadIdentityTemplateDefinitionType_ReplacementValues *smithy.Schema
+
+var WorkloadIdentityTemplateDeletionStatusType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityTemplateDeletionStatusType",
+}, smithy.ShapeTypeEnum, 1)
+var WorkloadIdentityTemplateDeletionStatusType_SUCCEEDED *smithy.Schema
+
+var _workloadIdentityTemplateFilterType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentityTemplateFilterType",
+}, smithy.ShapeTypeString, 0)
+
+var _WorkloadIdentityTemplateNameType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityTemplateNameType",
+}, smithy.ShapeTypeString, 0)
+
+var _WorkloadIdentityTemplatePathPatternType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityTemplatePathPatternType",
+}, smithy.ShapeTypeString, 0)
+
+var WorkloadIdentityTemplateSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityTemplateSummary",
+}, smithy.ShapeTypeStructure, 8)
+var WorkloadIdentityTemplateSummary_Name *smithy.Schema
+
+var WorkloadIdentityTemplateSummary_Arn *smithy.Schema
+
+var WorkloadIdentityTemplateSummary_WorkloadIdentityProviderArn *smithy.Schema
+
+var WorkloadIdentityTemplateSummary_ResourceScope *smithy.Schema
+
+var WorkloadIdentityTemplateSummary_Description *smithy.Schema
+
+var WorkloadIdentityTemplateSummary_PathPrefix *smithy.Schema
+
+var WorkloadIdentityTemplateSummary_PathPattern *smithy.Schema
+
+var WorkloadIdentityTemplateSummary_CreateDate *smithy.Schema
+
+var _workloadIdentityTemplateSummaryListType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentityTemplateSummaryListType",
+}, smithy.ShapeTypeList, 1)
+var _workloadIdentityTemplateSummaryListType_member *smithy.Schema
+
+var WorkloadIdentityX509OutboundSignerDetail = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "WorkloadIdentityX509OutboundSignerDetail",
+}, smithy.ShapeTypeStructure, 5)
+var WorkloadIdentityX509OutboundSignerDetail_Configuration *smithy.Schema
+
+var WorkloadIdentityX509OutboundSignerDetail_Status *smithy.Schema
+
+var WorkloadIdentityX509OutboundSignerDetail_StartSigningTime *smithy.Schema
+
+var WorkloadIdentityX509OutboundSignerDetail_EndSigningTime *smithy.Schema
+
+var WorkloadIdentityX509OutboundSignerDetail_DiscoveryExpirationTime *smithy.Schema
+
+var _workloadIdentityX509OutboundSignerListType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "workloadIdentityX509OutboundSignerListType",
+}, smithy.ShapeTypeList, 1)
+var _workloadIdentityX509OutboundSignerListType_member *smithy.Schema
+
 var AcceptDelegationRequestRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "AcceptDelegationRequestRequest",
@@ -4168,6 +4618,109 @@ var CreateVirtualMFADeviceResponse = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var CreateVirtualMFADeviceResponse_VirtualMFADevice *smithy.Schema
 
+var CreateWorkloadIdentityProviderRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "CreateWorkloadIdentityProviderRequest",
+}, smithy.ShapeTypeStructure, 6)
+var CreateWorkloadIdentityProviderRequest_ProviderName *smithy.Schema
+
+var CreateWorkloadIdentityProviderRequest_Description *smithy.Schema
+
+var CreateWorkloadIdentityProviderRequest_Scheme *smithy.Schema
+
+var CreateWorkloadIdentityProviderRequest_WorkloadIdentityDomain *smithy.Schema
+
+var CreateWorkloadIdentityProviderRequest_ResourceScope *smithy.Schema
+
+var CreateWorkloadIdentityProviderRequest_Tags *smithy.Schema
+
+var CreateWorkloadIdentityProviderOutboundSignerRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "CreateWorkloadIdentityProviderOutboundSignerRequest",
+}, smithy.ShapeTypeStructure, 3)
+var CreateWorkloadIdentityProviderOutboundSignerRequest_WorkloadIdentityProviderArn *smithy.Schema
+
+var CreateWorkloadIdentityProviderOutboundSignerRequest_OutboundSigner *smithy.Schema
+
+var CreateWorkloadIdentityProviderOutboundSignerRequest_SigningDelayInHours *smithy.Schema
+
+var CreateWorkloadIdentityProviderOutboundSignerResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "CreateWorkloadIdentityProviderOutboundSignerResponse",
+}, smithy.ShapeTypeStructure, 0)
+
+var CreateWorkloadIdentityProviderResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "CreateWorkloadIdentityProviderResponse",
+}, smithy.ShapeTypeStructure, 10)
+var CreateWorkloadIdentityProviderResponse_Arn *smithy.Schema
+
+var CreateWorkloadIdentityProviderResponse_ResourceScope *smithy.Schema
+
+var CreateWorkloadIdentityProviderResponse_ProviderName *smithy.Schema
+
+var CreateWorkloadIdentityProviderResponse_ProviderId *smithy.Schema
+
+var CreateWorkloadIdentityProviderResponse_Description *smithy.Schema
+
+var CreateWorkloadIdentityProviderResponse_Scheme *smithy.Schema
+
+var CreateWorkloadIdentityProviderResponse_WorkloadIdentityDomain *smithy.Schema
+
+var CreateWorkloadIdentityProviderResponse_OutboundSigners *smithy.Schema
+
+var CreateWorkloadIdentityProviderResponse_Tags *smithy.Schema
+
+var CreateWorkloadIdentityProviderResponse_CreateDate *smithy.Schema
+
+var CreateWorkloadIdentityTemplateRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "CreateWorkloadIdentityTemplateRequest",
+}, smithy.ShapeTypeStructure, 9)
+var CreateWorkloadIdentityTemplateRequest_Name *smithy.Schema
+
+var CreateWorkloadIdentityTemplateRequest_Description *smithy.Schema
+
+var CreateWorkloadIdentityTemplateRequest_ResourceScope *smithy.Schema
+
+var CreateWorkloadIdentityTemplateRequest_WorkloadIdentityProviderArn *smithy.Schema
+
+var CreateWorkloadIdentityTemplateRequest_PathPrefix *smithy.Schema
+
+var CreateWorkloadIdentityTemplateRequest_PathPattern *smithy.Schema
+
+var CreateWorkloadIdentityTemplateRequest_AttestationPolicy *smithy.Schema
+
+var CreateWorkloadIdentityTemplateRequest_Tags *smithy.Schema
+
+var CreateWorkloadIdentityTemplateRequest_TemplateDefinition *smithy.Schema
+
+var CreateWorkloadIdentityTemplateResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "CreateWorkloadIdentityTemplateResponse",
+}, smithy.ShapeTypeStructure, 11)
+var CreateWorkloadIdentityTemplateResponse_Name *smithy.Schema
+
+var CreateWorkloadIdentityTemplateResponse_TemplateId *smithy.Schema
+
+var CreateWorkloadIdentityTemplateResponse_Description *smithy.Schema
+
+var CreateWorkloadIdentityTemplateResponse_ResourceScope *smithy.Schema
+
+var CreateWorkloadIdentityTemplateResponse_Arn *smithy.Schema
+
+var CreateWorkloadIdentityTemplateResponse_WorkloadIdentityProviderArn *smithy.Schema
+
+var CreateWorkloadIdentityTemplateResponse_PathPrefix *smithy.Schema
+
+var CreateWorkloadIdentityTemplateResponse_PathPattern *smithy.Schema
+
+var CreateWorkloadIdentityTemplateResponse_AttestationPolicy *smithy.Schema
+
+var CreateWorkloadIdentityTemplateResponse_Tags *smithy.Schema
+
+var CreateWorkloadIdentityTemplateResponse_CreateDate *smithy.Schema
+
 var DeactivateMFADeviceRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "DeactivateMFADeviceRequest",
@@ -4330,6 +4883,72 @@ var DeleteVirtualMFADeviceRequest = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var DeleteVirtualMFADeviceRequest_SerialNumber *smithy.Schema
 
+var DeleteWorkloadIdentityProviderRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DeleteWorkloadIdentityProviderRequest",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteWorkloadIdentityProviderRequest_WorkloadIdentityProviderArn *smithy.Schema
+
+var DeleteWorkloadIdentityProviderOutboundSignerRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DeleteWorkloadIdentityProviderOutboundSignerRequest",
+}, smithy.ShapeTypeStructure, 2)
+var DeleteWorkloadIdentityProviderOutboundSignerRequest_WorkloadIdentityProviderArn *smithy.Schema
+
+var DeleteWorkloadIdentityProviderOutboundSignerRequest_OutboundSigner *smithy.Schema
+
+var DeleteWorkloadIdentityProviderOutboundSignerResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DeleteWorkloadIdentityProviderOutboundSignerResponse",
+}, smithy.ShapeTypeStructure, 3)
+var DeleteWorkloadIdentityProviderOutboundSignerResponse_WorkloadIdentityProviderArn *smithy.Schema
+
+var DeleteWorkloadIdentityProviderOutboundSignerResponse_OutboundSigner *smithy.Schema
+
+var DeleteWorkloadIdentityProviderOutboundSignerResponse_Status *smithy.Schema
+
+var DeleteWorkloadIdentityProviderResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DeleteWorkloadIdentityProviderResponse",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteWorkloadIdentityProviderResponse_DeletionTaskId *smithy.Schema
+
+var DeleteWorkloadIdentityProviderResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DeleteWorkloadIdentityProviderResourcePolicyRequest",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteWorkloadIdentityProviderResourcePolicyRequest_WorkloadIdentityProviderArn *smithy.Schema
+
+var DeleteWorkloadIdentityProviderResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DeleteWorkloadIdentityProviderResourcePolicyResponse",
+}, smithy.ShapeTypeStructure, 0)
+
+var DeleteWorkloadIdentityTemplateAttestationPolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DeleteWorkloadIdentityTemplateAttestationPolicyRequest",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteWorkloadIdentityTemplateAttestationPolicyRequest_WorkloadIdentityTemplateArn *smithy.Schema
+
+var DeleteWorkloadIdentityTemplateAttestationPolicyResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DeleteWorkloadIdentityTemplateAttestationPolicyResponse",
+}, smithy.ShapeTypeStructure, 0)
+
+var DeleteWorkloadIdentityTemplateRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DeleteWorkloadIdentityTemplateRequest",
+}, smithy.ShapeTypeStructure, 1)
+var DeleteWorkloadIdentityTemplateRequest_WorkloadIdentityTemplateArn *smithy.Schema
+
+var DeleteWorkloadIdentityTemplateResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DeleteWorkloadIdentityTemplateResponse",
+}, smithy.ShapeTypeStructure, 2)
+var DeleteWorkloadIdentityTemplateResponse_WorkloadIdentityTemplateArn *smithy.Schema
+
+var DeleteWorkloadIdentityTemplateResponse_Status *smithy.Schema
+
 var DetachGroupPolicyRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "DetachGroupPolicyRequest",
@@ -4353,6 +4972,19 @@ var DetachUserPolicyRequest = smithy.NewSchema(smithy.ShapeID{
 var DetachUserPolicyRequest_UserName *smithy.Schema
 
 var DetachUserPolicyRequest_PolicyArn *smithy.Schema
+
+var DisableOrganizationLevelResourcesRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DisableOrganizationLevelResourcesRequest",
+}, smithy.ShapeTypeStructure, 0)
+
+var DisableOrganizationLevelResourcesResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DisableOrganizationLevelResourcesResponse",
+}, smithy.ShapeTypeStructure, 2)
+var DisableOrganizationLevelResourcesResponse_OrganizationId *smithy.Schema
+
+var DisableOrganizationLevelResourcesResponse_EnabledFeatures *smithy.Schema
 
 var DisableOrganizationsRootCredentialsManagementRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
@@ -4380,6 +5012,19 @@ var DisableOrganizationsRootSessionsResponse_OrganizationId *smithy.Schema
 
 var DisableOrganizationsRootSessionsResponse_EnabledFeatures *smithy.Schema
 
+var DisableWorkloadIdentityProviderOutboundSignerRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DisableWorkloadIdentityProviderOutboundSignerRequest",
+}, smithy.ShapeTypeStructure, 2)
+var DisableWorkloadIdentityProviderOutboundSignerRequest_WorkloadIdentityProviderArn *smithy.Schema
+
+var DisableWorkloadIdentityProviderOutboundSignerRequest_SignerType *smithy.Schema
+
+var DisableWorkloadIdentityProviderOutboundSignerResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "DisableWorkloadIdentityProviderOutboundSignerResponse",
+}, smithy.ShapeTypeStructure, 0)
+
 var EnableMFADeviceRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "EnableMFADeviceRequest",
@@ -4391,6 +5036,19 @@ var EnableMFADeviceRequest_SerialNumber *smithy.Schema
 var EnableMFADeviceRequest_AuthenticationCode1 *smithy.Schema
 
 var EnableMFADeviceRequest_AuthenticationCode2 *smithy.Schema
+
+var EnableOrganizationLevelResourcesRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "EnableOrganizationLevelResourcesRequest",
+}, smithy.ShapeTypeStructure, 0)
+
+var EnableOrganizationLevelResourcesResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "EnableOrganizationLevelResourcesResponse",
+}, smithy.ShapeTypeStructure, 2)
+var EnableOrganizationLevelResourcesResponse_OrganizationId *smithy.Schema
+
+var EnableOrganizationLevelResourcesResponse_EnabledFeatures *smithy.Schema
 
 var EnableOrganizationsRootCredentialsManagementRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
@@ -4423,6 +5081,21 @@ var EnableOutboundWebIdentityFederationResponse = smithy.NewSchema(smithy.ShapeI
 	Name:      "EnableOutboundWebIdentityFederationResponse",
 }, smithy.ShapeTypeStructure, 1)
 var EnableOutboundWebIdentityFederationResponse_IssuerIdentifier *smithy.Schema
+
+var EnableWorkloadIdentityProviderOutboundSignerRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "EnableWorkloadIdentityProviderOutboundSignerRequest",
+}, smithy.ShapeTypeStructure, 3)
+var EnableWorkloadIdentityProviderOutboundSignerRequest_WorkloadIdentityProviderArn *smithy.Schema
+
+var EnableWorkloadIdentityProviderOutboundSignerRequest_SignerType *smithy.Schema
+
+var EnableWorkloadIdentityProviderOutboundSignerRequest_SigningDelayInHours *smithy.Schema
+
+var EnableWorkloadIdentityProviderOutboundSignerResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "EnableWorkloadIdentityProviderOutboundSignerResponse",
+}, smithy.ShapeTypeStructure, 0)
 
 var GenerateCredentialReportResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
@@ -4974,6 +5647,108 @@ var GetUserPolicyResponse_UserName *smithy.Schema
 var GetUserPolicyResponse_PolicyName *smithy.Schema
 
 var GetUserPolicyResponse_PolicyDocument *smithy.Schema
+
+var GetWorkloadIdentityProviderDeletionStatusRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "GetWorkloadIdentityProviderDeletionStatusRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetWorkloadIdentityProviderDeletionStatusRequest_DeletionTaskId *smithy.Schema
+
+var GetWorkloadIdentityProviderDeletionStatusResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "GetWorkloadIdentityProviderDeletionStatusResponse",
+}, smithy.ShapeTypeStructure, 2)
+var GetWorkloadIdentityProviderDeletionStatusResponse_WorkloadIdentityProviderArn *smithy.Schema
+
+var GetWorkloadIdentityProviderDeletionStatusResponse_Status *smithy.Schema
+
+var GetWorkloadIdentityProviderRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "GetWorkloadIdentityProviderRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetWorkloadIdentityProviderRequest_WorkloadIdentityProviderArn *smithy.Schema
+
+var GetWorkloadIdentityProviderResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "GetWorkloadIdentityProviderResponse",
+}, smithy.ShapeTypeStructure, 10)
+var GetWorkloadIdentityProviderResponse_Arn *smithy.Schema
+
+var GetWorkloadIdentityProviderResponse_ResourceScope *smithy.Schema
+
+var GetWorkloadIdentityProviderResponse_ProviderName *smithy.Schema
+
+var GetWorkloadIdentityProviderResponse_ProviderId *smithy.Schema
+
+var GetWorkloadIdentityProviderResponse_Description *smithy.Schema
+
+var GetWorkloadIdentityProviderResponse_Scheme *smithy.Schema
+
+var GetWorkloadIdentityProviderResponse_WorkloadIdentityDomain *smithy.Schema
+
+var GetWorkloadIdentityProviderResponse_OutboundSigners *smithy.Schema
+
+var GetWorkloadIdentityProviderResponse_Tags *smithy.Schema
+
+var GetWorkloadIdentityProviderResponse_CreateDate *smithy.Schema
+
+var GetWorkloadIdentityProviderResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "GetWorkloadIdentityProviderResourcePolicyRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetWorkloadIdentityProviderResourcePolicyRequest_WorkloadIdentityProviderArn *smithy.Schema
+
+var GetWorkloadIdentityProviderResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "GetWorkloadIdentityProviderResourcePolicyResponse",
+}, smithy.ShapeTypeStructure, 2)
+var GetWorkloadIdentityProviderResourcePolicyResponse_Arn *smithy.Schema
+
+var GetWorkloadIdentityProviderResourcePolicyResponse_PolicyDocument *smithy.Schema
+
+var GetWorkloadIdentityTemplateAttestationPolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "GetWorkloadIdentityTemplateAttestationPolicyRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetWorkloadIdentityTemplateAttestationPolicyRequest_WorkloadIdentityTemplateArn *smithy.Schema
+
+var GetWorkloadIdentityTemplateAttestationPolicyResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "GetWorkloadIdentityTemplateAttestationPolicyResponse",
+}, smithy.ShapeTypeStructure, 2)
+var GetWorkloadIdentityTemplateAttestationPolicyResponse_WorkloadIdentityTemplateArn *smithy.Schema
+
+var GetWorkloadIdentityTemplateAttestationPolicyResponse_AttestationPolicy *smithy.Schema
+
+var GetWorkloadIdentityTemplateRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "GetWorkloadIdentityTemplateRequest",
+}, smithy.ShapeTypeStructure, 1)
+var GetWorkloadIdentityTemplateRequest_WorkloadIdentityTemplateArn *smithy.Schema
+
+var GetWorkloadIdentityTemplateResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "GetWorkloadIdentityTemplateResponse",
+}, smithy.ShapeTypeStructure, 10)
+var GetWorkloadIdentityTemplateResponse_Name *smithy.Schema
+
+var GetWorkloadIdentityTemplateResponse_TemplateId *smithy.Schema
+
+var GetWorkloadIdentityTemplateResponse_Description *smithy.Schema
+
+var GetWorkloadIdentityTemplateResponse_ResourceScope *smithy.Schema
+
+var GetWorkloadIdentityTemplateResponse_Arn *smithy.Schema
+
+var GetWorkloadIdentityTemplateResponse_WorkloadIdentityProviderArn *smithy.Schema
+
+var GetWorkloadIdentityTemplateResponse_PathPrefix *smithy.Schema
+
+var GetWorkloadIdentityTemplateResponse_PathPattern *smithy.Schema
+
+var GetWorkloadIdentityTemplateResponse_Tags *smithy.Schema
+
+var GetWorkloadIdentityTemplateResponse_CreateDate *smithy.Schema
 
 var ListAccessKeysRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
@@ -5694,6 +6469,110 @@ var ListVirtualMFADevicesResponse_IsTruncated *smithy.Schema
 
 var ListVirtualMFADevicesResponse_Marker *smithy.Schema
 
+var ListWorkloadIdentityProviderOutboundSignersRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "ListWorkloadIdentityProviderOutboundSignersRequest",
+}, smithy.ShapeTypeStructure, 3)
+var ListWorkloadIdentityProviderOutboundSignersRequest_WorkloadIdentityProviderArn *smithy.Schema
+
+var ListWorkloadIdentityProviderOutboundSignersRequest_Marker *smithy.Schema
+
+var ListWorkloadIdentityProviderOutboundSignersRequest_MaxItems *smithy.Schema
+
+var ListWorkloadIdentityProviderOutboundSignersResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "ListWorkloadIdentityProviderOutboundSignersResponse",
+}, smithy.ShapeTypeStructure, 3)
+var ListWorkloadIdentityProviderOutboundSignersResponse_OutboundSigners *smithy.Schema
+
+var ListWorkloadIdentityProviderOutboundSignersResponse_IsTruncated *smithy.Schema
+
+var ListWorkloadIdentityProviderOutboundSignersResponse_Marker *smithy.Schema
+
+var ListWorkloadIdentityProvidersRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "ListWorkloadIdentityProvidersRequest",
+}, smithy.ShapeTypeStructure, 3)
+var ListWorkloadIdentityProvidersRequest_ResourceScope *smithy.Schema
+
+var ListWorkloadIdentityProvidersRequest_Marker *smithy.Schema
+
+var ListWorkloadIdentityProvidersRequest_MaxItems *smithy.Schema
+
+var ListWorkloadIdentityProvidersResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "ListWorkloadIdentityProvidersResponse",
+}, smithy.ShapeTypeStructure, 3)
+var ListWorkloadIdentityProvidersResponse_WorkloadIdentityProviders *smithy.Schema
+
+var ListWorkloadIdentityProvidersResponse_IsTruncated *smithy.Schema
+
+var ListWorkloadIdentityProvidersResponse_Marker *smithy.Schema
+
+var ListWorkloadIdentityProviderTagsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "ListWorkloadIdentityProviderTagsRequest",
+}, smithy.ShapeTypeStructure, 3)
+var ListWorkloadIdentityProviderTagsRequest_WorkloadIdentityProviderArn *smithy.Schema
+
+var ListWorkloadIdentityProviderTagsRequest_Marker *smithy.Schema
+
+var ListWorkloadIdentityProviderTagsRequest_MaxItems *smithy.Schema
+
+var ListWorkloadIdentityProviderTagsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "ListWorkloadIdentityProviderTagsResponse",
+}, smithy.ShapeTypeStructure, 3)
+var ListWorkloadIdentityProviderTagsResponse_Tags *smithy.Schema
+
+var ListWorkloadIdentityProviderTagsResponse_IsTruncated *smithy.Schema
+
+var ListWorkloadIdentityProviderTagsResponse_Marker *smithy.Schema
+
+var ListWorkloadIdentityTemplatesRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "ListWorkloadIdentityTemplatesRequest",
+}, smithy.ShapeTypeStructure, 5)
+var ListWorkloadIdentityTemplatesRequest_WorkloadIdentityProviderArn *smithy.Schema
+
+var ListWorkloadIdentityTemplatesRequest_ResourceScope *smithy.Schema
+
+var ListWorkloadIdentityTemplatesRequest_Marker *smithy.Schema
+
+var ListWorkloadIdentityTemplatesRequest_MaxItems *smithy.Schema
+
+var ListWorkloadIdentityTemplatesRequest_Filter *smithy.Schema
+
+var ListWorkloadIdentityTemplatesResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "ListWorkloadIdentityTemplatesResponse",
+}, smithy.ShapeTypeStructure, 3)
+var ListWorkloadIdentityTemplatesResponse_WorkloadIdentityTemplates *smithy.Schema
+
+var ListWorkloadIdentityTemplatesResponse_IsTruncated *smithy.Schema
+
+var ListWorkloadIdentityTemplatesResponse_Marker *smithy.Schema
+
+var ListWorkloadIdentityTemplateTagsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "ListWorkloadIdentityTemplateTagsRequest",
+}, smithy.ShapeTypeStructure, 3)
+var ListWorkloadIdentityTemplateTagsRequest_WorkloadIdentityTemplateArn *smithy.Schema
+
+var ListWorkloadIdentityTemplateTagsRequest_Marker *smithy.Schema
+
+var ListWorkloadIdentityTemplateTagsRequest_MaxItems *smithy.Schema
+
+var ListWorkloadIdentityTemplateTagsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "ListWorkloadIdentityTemplateTagsResponse",
+}, smithy.ShapeTypeStructure, 3)
+var ListWorkloadIdentityTemplateTagsResponse_Tags *smithy.Schema
+
+var ListWorkloadIdentityTemplateTagsResponse_IsTruncated *smithy.Schema
+
+var ListWorkloadIdentityTemplateTagsResponse_Marker *smithy.Schema
+
 var PutAccountPropertiesRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "PutAccountPropertiesRequest",
@@ -5750,6 +6629,32 @@ var PutUserPolicyRequest_UserName *smithy.Schema
 var PutUserPolicyRequest_PolicyName *smithy.Schema
 
 var PutUserPolicyRequest_PolicyDocument *smithy.Schema
+
+var PutWorkloadIdentityProviderResourcePolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "PutWorkloadIdentityProviderResourcePolicyRequest",
+}, smithy.ShapeTypeStructure, 2)
+var PutWorkloadIdentityProviderResourcePolicyRequest_WorkloadIdentityProviderArn *smithy.Schema
+
+var PutWorkloadIdentityProviderResourcePolicyRequest_PolicyDocument *smithy.Schema
+
+var PutWorkloadIdentityProviderResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "PutWorkloadIdentityProviderResourcePolicyResponse",
+}, smithy.ShapeTypeStructure, 0)
+
+var PutWorkloadIdentityTemplateAttestationPolicyRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "PutWorkloadIdentityTemplateAttestationPolicyRequest",
+}, smithy.ShapeTypeStructure, 2)
+var PutWorkloadIdentityTemplateAttestationPolicyRequest_WorkloadIdentityTemplateArn *smithy.Schema
+
+var PutWorkloadIdentityTemplateAttestationPolicyRequest_AttestationPolicy *smithy.Schema
+
+var PutWorkloadIdentityTemplateAttestationPolicyResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "PutWorkloadIdentityTemplateAttestationPolicyResponse",
+}, smithy.ShapeTypeStructure, 0)
 
 var RejectDelegationRequestRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
@@ -5961,6 +6866,22 @@ var TagUserRequest_UserName *smithy.Schema
 
 var TagUserRequest_Tags *smithy.Schema
 
+var TagWorkloadIdentityProviderRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "TagWorkloadIdentityProviderRequest",
+}, smithy.ShapeTypeStructure, 2)
+var TagWorkloadIdentityProviderRequest_WorkloadIdentityProviderArn *smithy.Schema
+
+var TagWorkloadIdentityProviderRequest_Tags *smithy.Schema
+
+var TagWorkloadIdentityTemplateRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "TagWorkloadIdentityTemplateRequest",
+}, smithy.ShapeTypeStructure, 2)
+var TagWorkloadIdentityTemplateRequest_WorkloadIdentityTemplateArn *smithy.Schema
+
+var TagWorkloadIdentityTemplateRequest_Tags *smithy.Schema
+
 var UntagInstanceProfileRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
 	Name:      "UntagInstanceProfileRequest",
@@ -6024,6 +6945,22 @@ var UntagUserRequest = smithy.NewSchema(smithy.ShapeID{
 var UntagUserRequest_UserName *smithy.Schema
 
 var UntagUserRequest_TagKeys *smithy.Schema
+
+var UntagWorkloadIdentityProviderRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "UntagWorkloadIdentityProviderRequest",
+}, smithy.ShapeTypeStructure, 2)
+var UntagWorkloadIdentityProviderRequest_WorkloadIdentityProviderArn *smithy.Schema
+
+var UntagWorkloadIdentityProviderRequest_TagKeys *smithy.Schema
+
+var UntagWorkloadIdentityTemplateRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "UntagWorkloadIdentityTemplateRequest",
+}, smithy.ShapeTypeStructure, 2)
+var UntagWorkloadIdentityTemplateRequest_WorkloadIdentityTemplateArn *smithy.Schema
+
+var UntagWorkloadIdentityTemplateRequest_TagKeys *smithy.Schema
 
 var UpdateAccessKeyRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
@@ -6229,6 +7166,21 @@ var UpdateUserRequest_UserName *smithy.Schema
 var UpdateUserRequest_NewPath *smithy.Schema
 
 var UpdateUserRequest_NewUserName *smithy.Schema
+
+var UpdateWorkloadIdentityProviderOutboundSignerRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "UpdateWorkloadIdentityProviderOutboundSignerRequest",
+}, smithy.ShapeTypeStructure, 3)
+var UpdateWorkloadIdentityProviderOutboundSignerRequest_WorkloadIdentityProviderArn *smithy.Schema
+
+var UpdateWorkloadIdentityProviderOutboundSignerRequest_OutboundSigner *smithy.Schema
+
+var UpdateWorkloadIdentityProviderOutboundSignerRequest_SigningDelayInHours *smithy.Schema
+
+var UpdateWorkloadIdentityProviderOutboundSignerResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.iam",
+	Name:      "UpdateWorkloadIdentityProviderOutboundSignerResponse",
+}, smithy.ShapeTypeStructure, 0)
 
 var UploadServerCertificateRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.iam",
@@ -6683,6 +7635,8 @@ func init() {
 
 	FeatureType_ROOT_SESSIONS = FeatureType.AddMember("ROOT_SESSIONS", smithyprelude.Unit)
 
+	FeatureType_ORGANIZATION_IAM_RESOURCES = FeatureType.AddMember("ORGANIZATION_IAM_RESOURCES", smithyprelude.Unit)
+
 	_FeaturesListType_member = _FeaturesListType.AddMember("member", FeatureType)
 
 	globalEndpointTokenVersion_v1Token = globalEndpointTokenVersion.AddMember("v1Token", smithyprelude.Unit)
@@ -6899,6 +7853,14 @@ func init() {
 
 	_mapStringReplacementValueEntry_value = _mapStringReplacementValueEntry.AddMember("value", ReplacementValueEntry)
 
+	_workloadIdentityReplacementValueListType_member = _workloadIdentityReplacementValueListType.AddMember("member", _stringType)
+
+	WorkloadIdentityReplacementValueEntry_Values = WorkloadIdentityReplacementValueEntry.AddMember("Values", _workloadIdentityReplacementValueListType)
+
+	_mapStringWorkloadIdentityReplacementValueEntry_key = _mapStringWorkloadIdentityReplacementValueEntry.AddMember("key", _stringType)
+
+	_mapStringWorkloadIdentityReplacementValueEntry_value = _mapStringWorkloadIdentityReplacementValueEntry.AddMember("value", WorkloadIdentityReplacementValueEntry)
+
 	MFADevice_UserName = MFADevice.AddMember("UserName", _userNameType)
 
 	MFADevice_SerialNumber = MFADevice.AddMember("SerialNumber", _serialNumberType)
@@ -6922,6 +7884,8 @@ func init() {
 	_SimulationPolicyListType_member = _SimulationPolicyListType.AddMember("member", _policyDocumentType)
 
 	OrderedOrganizationPolicyType_ServiceControlPolicyInputList = OrderedOrganizationPolicyType.AddMember("ServiceControlPolicyInputList", _SimulationPolicyListType)
+
+	OrganizationLevelResourcesExistException_Message = OrganizationLevelResourcesExistException.AddMember("Message", _ExceptionMessage)
 
 	OrganizationNotFoundException_Message = OrganizationNotFoundException.AddMember("Message", _ExceptionMessage)
 
@@ -7453,6 +8417,130 @@ func init() {
 
 	_virtualMFADeviceListType_member = _virtualMFADeviceListType.AddMember("member", VirtualMFADevice)
 
+	WorkloadIdentityJwtSignerConfiguration_KeyAlgorithm = WorkloadIdentityJwtSignerConfiguration.AddMember("KeyAlgorithm", _workloadIdentitySignerAlgorithmType)
+
+	WorkloadIdentityJwtOutboundSignerDetail_SigningAlgorithm = WorkloadIdentityJwtOutboundSignerDetail.AddMember("SigningAlgorithm", _workloadIdentitySignerAlgorithmType)
+
+	WorkloadIdentityJwtOutboundSignerDetail_Configuration = WorkloadIdentityJwtOutboundSignerDetail.AddMember("Configuration", WorkloadIdentityJwtSignerConfiguration)
+
+	WorkloadIdentityJwtOutboundSignerDetail_StartSigningTime = WorkloadIdentityJwtOutboundSignerDetail.AddMember("StartSigningTime", _dateType)
+
+	_workloadIdentityJwtOutboundSignerListType_member = _workloadIdentityJwtOutboundSignerListType.AddMember("member", WorkloadIdentityJwtOutboundSignerDetail)
+
+	WorkloadIdentityPrivateCa_CertificateAuthorityId = WorkloadIdentityPrivateCa.AddMember("CertificateAuthorityId", _workloadIdentityCertificateAuthorityIdType)
+
+	WorkloadIdentityPrivateCa_AccountId = WorkloadIdentityPrivateCa.AddMember("AccountId", _accountIdType)
+
+	WorkloadIdentityOutboundSignerConfiguration_X509 = WorkloadIdentityOutboundSignerConfiguration.AddMember("X509", WorkloadIdentityPrivateCa)
+
+	workloadIdentityOutboundSignerDeletionStatusType_SUCCEEDED = workloadIdentityOutboundSignerDeletionStatusType.AddMember("SUCCEEDED", smithyprelude.Unit)
+
+	WorkloadIdentityOutboundSignerDetailConfiguration_X509 = WorkloadIdentityOutboundSignerDetailConfiguration.AddMember("X509", WorkloadIdentityPrivateCa)
+
+	WorkloadIdentityOutboundSignerDetailConfiguration_Jwt = WorkloadIdentityOutboundSignerDetailConfiguration.AddMember("Jwt", WorkloadIdentityJwtSignerConfiguration)
+
+	workloadIdentityOutboundSignerStatusType_IN_TRANSITION = workloadIdentityOutboundSignerStatusType.AddMember("IN_TRANSITION", smithyprelude.Unit)
+
+	workloadIdentityOutboundSignerStatusType_ACTIVE = workloadIdentityOutboundSignerStatusType.AddMember("ACTIVE", smithyprelude.Unit)
+
+	workloadIdentityOutboundSignerStatusType_VALIDATING = workloadIdentityOutboundSignerStatusType.AddMember("VALIDATING", smithyprelude.Unit)
+
+	workloadIdentityOutboundSignerStatusType_INACTIVE = workloadIdentityOutboundSignerStatusType.AddMember("INACTIVE", smithyprelude.Unit)
+
+	WorkloadIdentityX509OutboundSignerDetail_Configuration = WorkloadIdentityX509OutboundSignerDetail.AddMember("Configuration", WorkloadIdentityPrivateCa)
+
+	WorkloadIdentityX509OutboundSignerDetail_Status = WorkloadIdentityX509OutboundSignerDetail.AddMember("Status", workloadIdentityOutboundSignerStatusType)
+
+	WorkloadIdentityX509OutboundSignerDetail_StartSigningTime = WorkloadIdentityX509OutboundSignerDetail.AddMember("StartSigningTime", _dateType)
+
+	WorkloadIdentityX509OutboundSignerDetail_EndSigningTime = WorkloadIdentityX509OutboundSignerDetail.AddMember("EndSigningTime", _dateType)
+
+	WorkloadIdentityX509OutboundSignerDetail_DiscoveryExpirationTime = WorkloadIdentityX509OutboundSignerDetail.AddMember("DiscoveryExpirationTime", _dateType)
+
+	_workloadIdentityX509OutboundSignerListType_member = _workloadIdentityX509OutboundSignerListType.AddMember("member", WorkloadIdentityX509OutboundSignerDetail)
+
+	WorkloadIdentityOutboundSigners_X509 = WorkloadIdentityOutboundSigners.AddMember("X509", _workloadIdentityX509OutboundSignerListType)
+
+	WorkloadIdentityOutboundSigners_Jwt = WorkloadIdentityOutboundSigners.AddMember("Jwt", _workloadIdentityJwtOutboundSignerListType)
+
+	WorkloadIdentityOutboundSigners_OidcIssuerUri = WorkloadIdentityOutboundSigners.AddMember("OidcIssuerUri", _workloadIdentitySignerUriType)
+
+	WorkloadIdentityOutboundSigners_BundleEndpointUrl = WorkloadIdentityOutboundSigners.AddMember("BundleEndpointUrl", _workloadIdentitySignerUriType)
+
+	workloadIdentityOutboundSignerTypeType_X509 = workloadIdentityOutboundSignerTypeType.AddMember("X509", smithyprelude.Unit)
+
+	workloadIdentityOutboundSignerTypeType_JWT = workloadIdentityOutboundSignerTypeType.AddMember("JWT", smithyprelude.Unit)
+
+	WorkloadIdentityOutboundSignerSummary_SignerType = WorkloadIdentityOutboundSignerSummary.AddMember("SignerType", workloadIdentityOutboundSignerTypeType)
+
+	WorkloadIdentityOutboundSignerSummary_Configuration = WorkloadIdentityOutboundSignerSummary.AddMember("Configuration", WorkloadIdentityOutboundSignerDetailConfiguration)
+
+	WorkloadIdentityOutboundSignerSummary_Status = WorkloadIdentityOutboundSignerSummary.AddMember("Status", workloadIdentityOutboundSignerStatusType)
+
+	WorkloadIdentityOutboundSignerSummary_SigningAlgorithm = WorkloadIdentityOutboundSignerSummary.AddMember("SigningAlgorithm", _workloadIdentitySignerAlgorithmType)
+
+	WorkloadIdentityOutboundSignerSummary_StartSigningTime = WorkloadIdentityOutboundSignerSummary.AddMember("StartSigningTime", _dateType)
+
+	WorkloadIdentityOutboundSignerSummary_EndSigningTime = WorkloadIdentityOutboundSignerSummary.AddMember("EndSigningTime", _dateType)
+
+	WorkloadIdentityOutboundSignerSummary_DiscoveryExpirationTime = WorkloadIdentityOutboundSignerSummary.AddMember("DiscoveryExpirationTime", _dateType)
+
+	_workloadIdentityOutboundSignerSummaryListType_member = _workloadIdentityOutboundSignerSummaryListType.AddMember("member", WorkloadIdentityOutboundSignerSummary)
+
+	workloadIdentityProviderScopeType_ACCOUNT = workloadIdentityProviderScopeType.AddMember("ACCOUNT", smithyprelude.Unit)
+
+	workloadIdentityProviderScopeType_ORGANIZATION = workloadIdentityProviderScopeType.AddMember("ORGANIZATION", smithyprelude.Unit)
+
+	workloadIdentityProviderSchemeType_NONE = workloadIdentityProviderSchemeType.AddMember("NONE", smithyprelude.Unit)
+
+	workloadIdentityProviderSchemeType_SPIFFE = workloadIdentityProviderSchemeType.AddMember("SPIFFE", smithyprelude.Unit)
+
+	WorkloadIdentityProviderListEntry_Arn = WorkloadIdentityProviderListEntry.AddMember("Arn", _arnType)
+
+	WorkloadIdentityProviderListEntry_ProviderName = WorkloadIdentityProviderListEntry.AddMember("ProviderName", _workloadIdentityProviderNameType)
+
+	WorkloadIdentityProviderListEntry_ProviderId = WorkloadIdentityProviderListEntry.AddMember("ProviderId", _idType)
+
+	WorkloadIdentityProviderListEntry_ResourceScope = WorkloadIdentityProviderListEntry.AddMember("ResourceScope", workloadIdentityProviderScopeType)
+
+	WorkloadIdentityProviderListEntry_Scheme = WorkloadIdentityProviderListEntry.AddMember("Scheme", workloadIdentityProviderSchemeType)
+
+	WorkloadIdentityProviderListEntry_Description = WorkloadIdentityProviderListEntry.AddMember("Description", _workloadIdentityProviderDescriptionType)
+
+	WorkloadIdentityProviderListEntry_WorkloadIdentityDomain = WorkloadIdentityProviderListEntry.AddMember("WorkloadIdentityDomain", _WorkloadIdentityDomainType)
+
+	WorkloadIdentityProviderListEntry_CreateDate = WorkloadIdentityProviderListEntry.AddMember("CreateDate", _dateType)
+
+	_workloadIdentityProviderListType_member = _workloadIdentityProviderListType.AddMember("member", WorkloadIdentityProviderListEntry)
+
+	WorkloadIdentityResourceScopeType_ACCOUNT = WorkloadIdentityResourceScopeType.AddMember("ACCOUNT", smithyprelude.Unit)
+
+	WorkloadIdentityResourceScopeType_ORGANIZATION = WorkloadIdentityResourceScopeType.AddMember("ORGANIZATION", smithyprelude.Unit)
+
+	WorkloadIdentityTemplateDefinitionType_TemplateDefinitionArn = WorkloadIdentityTemplateDefinitionType.AddMember("TemplateDefinitionArn", _arnType)
+
+	WorkloadIdentityTemplateDefinitionType_ReplacementValues = WorkloadIdentityTemplateDefinitionType.AddMember("ReplacementValues", _mapStringWorkloadIdentityReplacementValueEntry)
+
+	WorkloadIdentityTemplateDeletionStatusType_SUCCEEDED = WorkloadIdentityTemplateDeletionStatusType.AddMember("SUCCEEDED", smithyprelude.Unit)
+
+	WorkloadIdentityTemplateSummary_Name = WorkloadIdentityTemplateSummary.AddMember("Name", _WorkloadIdentityTemplateNameType)
+
+	WorkloadIdentityTemplateSummary_Arn = WorkloadIdentityTemplateSummary.AddMember("Arn", _arnType)
+
+	WorkloadIdentityTemplateSummary_WorkloadIdentityProviderArn = WorkloadIdentityTemplateSummary.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	WorkloadIdentityTemplateSummary_ResourceScope = WorkloadIdentityTemplateSummary.AddMember("ResourceScope", WorkloadIdentityResourceScopeType)
+
+	WorkloadIdentityTemplateSummary_Description = WorkloadIdentityTemplateSummary.AddMember("Description", _WorkloadIdentityDescriptionType)
+
+	WorkloadIdentityTemplateSummary_PathPrefix = WorkloadIdentityTemplateSummary.AddMember("PathPrefix", _WorkloadIdentityPathPrefixType)
+
+	WorkloadIdentityTemplateSummary_PathPattern = WorkloadIdentityTemplateSummary.AddMember("PathPattern", _WorkloadIdentityTemplatePathPatternType)
+
+	WorkloadIdentityTemplateSummary_CreateDate = WorkloadIdentityTemplateSummary.AddMember("CreateDate", _dateType)
+
+	_workloadIdentityTemplateSummaryListType_member = _workloadIdentityTemplateSummaryListType.AddMember("member", WorkloadIdentityTemplateSummary)
+
 	AcceptDelegationRequestRequest_DelegationRequestId = AcceptDelegationRequestRequest.AddMember("DelegationRequestId", _delegationRequestIdType)
 
 	AcquireRoleRequest_TemplateArn = AcquireRoleRequest.AddMember("TemplateArn", _arnType)
@@ -7651,6 +8739,84 @@ func init() {
 
 	CreateVirtualMFADeviceResponse_VirtualMFADevice = CreateVirtualMFADeviceResponse.AddMember("VirtualMFADevice", VirtualMFADevice)
 
+	CreateWorkloadIdentityProviderRequest_ProviderName = CreateWorkloadIdentityProviderRequest.AddMember("ProviderName", _workloadIdentityProviderNameType)
+
+	CreateWorkloadIdentityProviderRequest_Description = CreateWorkloadIdentityProviderRequest.AddMember("Description", _workloadIdentityProviderDescriptionType)
+
+	CreateWorkloadIdentityProviderRequest_Scheme = CreateWorkloadIdentityProviderRequest.AddMember("Scheme", workloadIdentityProviderSchemeType)
+
+	CreateWorkloadIdentityProviderRequest_WorkloadIdentityDomain = CreateWorkloadIdentityProviderRequest.AddMember("WorkloadIdentityDomain", _WorkloadIdentityDomainType)
+
+	CreateWorkloadIdentityProviderRequest_ResourceScope = CreateWorkloadIdentityProviderRequest.AddMember("ResourceScope", workloadIdentityProviderScopeType)
+
+	CreateWorkloadIdentityProviderRequest_Tags = CreateWorkloadIdentityProviderRequest.AddMember("Tags", _tagListType)
+
+	CreateWorkloadIdentityProviderOutboundSignerRequest_WorkloadIdentityProviderArn = CreateWorkloadIdentityProviderOutboundSignerRequest.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	CreateWorkloadIdentityProviderOutboundSignerRequest_OutboundSigner = CreateWorkloadIdentityProviderOutboundSignerRequest.AddMember("OutboundSigner", WorkloadIdentityOutboundSignerConfiguration)
+
+	CreateWorkloadIdentityProviderOutboundSignerRequest_SigningDelayInHours = CreateWorkloadIdentityProviderOutboundSignerRequest.AddMember("SigningDelayInHours", _workloadIdentitySigningDelayInHoursType)
+
+	CreateWorkloadIdentityProviderResponse_Arn = CreateWorkloadIdentityProviderResponse.AddMember("Arn", _arnType)
+
+	CreateWorkloadIdentityProviderResponse_ResourceScope = CreateWorkloadIdentityProviderResponse.AddMember("ResourceScope", workloadIdentityProviderScopeType)
+
+	CreateWorkloadIdentityProviderResponse_ProviderName = CreateWorkloadIdentityProviderResponse.AddMember("ProviderName", _workloadIdentityProviderNameType)
+
+	CreateWorkloadIdentityProviderResponse_ProviderId = CreateWorkloadIdentityProviderResponse.AddMember("ProviderId", _idType)
+
+	CreateWorkloadIdentityProviderResponse_Description = CreateWorkloadIdentityProviderResponse.AddMember("Description", _workloadIdentityProviderDescriptionType)
+
+	CreateWorkloadIdentityProviderResponse_Scheme = CreateWorkloadIdentityProviderResponse.AddMember("Scheme", workloadIdentityProviderSchemeType)
+
+	CreateWorkloadIdentityProviderResponse_WorkloadIdentityDomain = CreateWorkloadIdentityProviderResponse.AddMember("WorkloadIdentityDomain", _WorkloadIdentityDomainType)
+
+	CreateWorkloadIdentityProviderResponse_OutboundSigners = CreateWorkloadIdentityProviderResponse.AddMember("OutboundSigners", WorkloadIdentityOutboundSigners)
+
+	CreateWorkloadIdentityProviderResponse_Tags = CreateWorkloadIdentityProviderResponse.AddMember("Tags", _tagListType)
+
+	CreateWorkloadIdentityProviderResponse_CreateDate = CreateWorkloadIdentityProviderResponse.AddMember("CreateDate", _dateType)
+
+	CreateWorkloadIdentityTemplateRequest_Name = CreateWorkloadIdentityTemplateRequest.AddMember("Name", _WorkloadIdentityTemplateNameType)
+
+	CreateWorkloadIdentityTemplateRequest_Description = CreateWorkloadIdentityTemplateRequest.AddMember("Description", _WorkloadIdentityDescriptionType)
+
+	CreateWorkloadIdentityTemplateRequest_ResourceScope = CreateWorkloadIdentityTemplateRequest.AddMember("ResourceScope", WorkloadIdentityResourceScopeType)
+
+	CreateWorkloadIdentityTemplateRequest_WorkloadIdentityProviderArn = CreateWorkloadIdentityTemplateRequest.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	CreateWorkloadIdentityTemplateRequest_PathPrefix = CreateWorkloadIdentityTemplateRequest.AddMember("PathPrefix", _WorkloadIdentityPathPrefixType)
+
+	CreateWorkloadIdentityTemplateRequest_PathPattern = CreateWorkloadIdentityTemplateRequest.AddMember("PathPattern", _WorkloadIdentityTemplatePathPatternType)
+
+	CreateWorkloadIdentityTemplateRequest_AttestationPolicy = CreateWorkloadIdentityTemplateRequest.AddMember("AttestationPolicy", _policyDocumentType)
+
+	CreateWorkloadIdentityTemplateRequest_Tags = CreateWorkloadIdentityTemplateRequest.AddMember("Tags", _tagListType)
+
+	CreateWorkloadIdentityTemplateRequest_TemplateDefinition = CreateWorkloadIdentityTemplateRequest.AddMember("TemplateDefinition", WorkloadIdentityTemplateDefinitionType)
+
+	CreateWorkloadIdentityTemplateResponse_Name = CreateWorkloadIdentityTemplateResponse.AddMember("Name", _WorkloadIdentityTemplateNameType)
+
+	CreateWorkloadIdentityTemplateResponse_TemplateId = CreateWorkloadIdentityTemplateResponse.AddMember("TemplateId", _idType)
+
+	CreateWorkloadIdentityTemplateResponse_Description = CreateWorkloadIdentityTemplateResponse.AddMember("Description", _WorkloadIdentityDescriptionType)
+
+	CreateWorkloadIdentityTemplateResponse_ResourceScope = CreateWorkloadIdentityTemplateResponse.AddMember("ResourceScope", WorkloadIdentityResourceScopeType)
+
+	CreateWorkloadIdentityTemplateResponse_Arn = CreateWorkloadIdentityTemplateResponse.AddMember("Arn", _arnType)
+
+	CreateWorkloadIdentityTemplateResponse_WorkloadIdentityProviderArn = CreateWorkloadIdentityTemplateResponse.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	CreateWorkloadIdentityTemplateResponse_PathPrefix = CreateWorkloadIdentityTemplateResponse.AddMember("PathPrefix", _WorkloadIdentityPathPrefixType)
+
+	CreateWorkloadIdentityTemplateResponse_PathPattern = CreateWorkloadIdentityTemplateResponse.AddMember("PathPattern", _WorkloadIdentityTemplatePathPatternType)
+
+	CreateWorkloadIdentityTemplateResponse_AttestationPolicy = CreateWorkloadIdentityTemplateResponse.AddMember("AttestationPolicy", _policyDocumentType)
+
+	CreateWorkloadIdentityTemplateResponse_Tags = CreateWorkloadIdentityTemplateResponse.AddMember("Tags", _tagListType)
+
+	CreateWorkloadIdentityTemplateResponse_CreateDate = CreateWorkloadIdentityTemplateResponse.AddMember("CreateDate", _dateType)
+
 	DeactivateMFADeviceRequest_UserName = DeactivateMFADeviceRequest.AddMember("UserName", _existingUserNameType)
 
 	DeactivateMFADeviceRequest_SerialNumber = DeactivateMFADeviceRequest.AddMember("SerialNumber", _serialNumberType)
@@ -7717,6 +8883,30 @@ func init() {
 
 	DeleteVirtualMFADeviceRequest_SerialNumber = DeleteVirtualMFADeviceRequest.AddMember("SerialNumber", _serialNumberType)
 
+	DeleteWorkloadIdentityProviderRequest_WorkloadIdentityProviderArn = DeleteWorkloadIdentityProviderRequest.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	DeleteWorkloadIdentityProviderOutboundSignerRequest_WorkloadIdentityProviderArn = DeleteWorkloadIdentityProviderOutboundSignerRequest.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	DeleteWorkloadIdentityProviderOutboundSignerRequest_OutboundSigner = DeleteWorkloadIdentityProviderOutboundSignerRequest.AddMember("OutboundSigner", WorkloadIdentityOutboundSignerConfiguration)
+
+	DeleteWorkloadIdentityProviderOutboundSignerResponse_WorkloadIdentityProviderArn = DeleteWorkloadIdentityProviderOutboundSignerResponse.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	DeleteWorkloadIdentityProviderOutboundSignerResponse_OutboundSigner = DeleteWorkloadIdentityProviderOutboundSignerResponse.AddMember("OutboundSigner", WorkloadIdentityOutboundSignerConfiguration)
+
+	DeleteWorkloadIdentityProviderOutboundSignerResponse_Status = DeleteWorkloadIdentityProviderOutboundSignerResponse.AddMember("Status", workloadIdentityOutboundSignerDeletionStatusType)
+
+	DeleteWorkloadIdentityProviderResponse_DeletionTaskId = DeleteWorkloadIdentityProviderResponse.AddMember("DeletionTaskId", _DeletionTaskIdType)
+
+	DeleteWorkloadIdentityProviderResourcePolicyRequest_WorkloadIdentityProviderArn = DeleteWorkloadIdentityProviderResourcePolicyRequest.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	DeleteWorkloadIdentityTemplateAttestationPolicyRequest_WorkloadIdentityTemplateArn = DeleteWorkloadIdentityTemplateAttestationPolicyRequest.AddMember("WorkloadIdentityTemplateArn", _arnType)
+
+	DeleteWorkloadIdentityTemplateRequest_WorkloadIdentityTemplateArn = DeleteWorkloadIdentityTemplateRequest.AddMember("WorkloadIdentityTemplateArn", _arnType)
+
+	DeleteWorkloadIdentityTemplateResponse_WorkloadIdentityTemplateArn = DeleteWorkloadIdentityTemplateResponse.AddMember("WorkloadIdentityTemplateArn", _arnType)
+
+	DeleteWorkloadIdentityTemplateResponse_Status = DeleteWorkloadIdentityTemplateResponse.AddMember("Status", WorkloadIdentityTemplateDeletionStatusType)
+
 	DetachGroupPolicyRequest_GroupName = DetachGroupPolicyRequest.AddMember("GroupName", _groupNameType)
 
 	DetachGroupPolicyRequest_PolicyArn = DetachGroupPolicyRequest.AddMember("PolicyArn", _arnType)
@@ -7729,6 +8919,10 @@ func init() {
 
 	DetachUserPolicyRequest_PolicyArn = DetachUserPolicyRequest.AddMember("PolicyArn", _arnType)
 
+	DisableOrganizationLevelResourcesResponse_OrganizationId = DisableOrganizationLevelResourcesResponse.AddMember("OrganizationId", _OrganizationIdType)
+
+	DisableOrganizationLevelResourcesResponse_EnabledFeatures = DisableOrganizationLevelResourcesResponse.AddMember("EnabledFeatures", _FeaturesListType)
+
 	DisableOrganizationsRootCredentialsManagementResponse_OrganizationId = DisableOrganizationsRootCredentialsManagementResponse.AddMember("OrganizationId", _OrganizationIdType)
 
 	DisableOrganizationsRootCredentialsManagementResponse_EnabledFeatures = DisableOrganizationsRootCredentialsManagementResponse.AddMember("EnabledFeatures", _FeaturesListType)
@@ -7737,6 +8931,10 @@ func init() {
 
 	DisableOrganizationsRootSessionsResponse_EnabledFeatures = DisableOrganizationsRootSessionsResponse.AddMember("EnabledFeatures", _FeaturesListType)
 
+	DisableWorkloadIdentityProviderOutboundSignerRequest_WorkloadIdentityProviderArn = DisableWorkloadIdentityProviderOutboundSignerRequest.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	DisableWorkloadIdentityProviderOutboundSignerRequest_SignerType = DisableWorkloadIdentityProviderOutboundSignerRequest.AddMember("SignerType", workloadIdentityOutboundSignerTypeType)
+
 	EnableMFADeviceRequest_UserName = EnableMFADeviceRequest.AddMember("UserName", _existingUserNameType)
 
 	EnableMFADeviceRequest_SerialNumber = EnableMFADeviceRequest.AddMember("SerialNumber", _serialNumberType)
@@ -7744,6 +8942,10 @@ func init() {
 	EnableMFADeviceRequest_AuthenticationCode1 = EnableMFADeviceRequest.AddMember("AuthenticationCode1", _authenticationCodeType)
 
 	EnableMFADeviceRequest_AuthenticationCode2 = EnableMFADeviceRequest.AddMember("AuthenticationCode2", _authenticationCodeType)
+
+	EnableOrganizationLevelResourcesResponse_OrganizationId = EnableOrganizationLevelResourcesResponse.AddMember("OrganizationId", _OrganizationIdType)
+
+	EnableOrganizationLevelResourcesResponse_EnabledFeatures = EnableOrganizationLevelResourcesResponse.AddMember("EnabledFeatures", _FeaturesListType)
 
 	EnableOrganizationsRootCredentialsManagementResponse_OrganizationId = EnableOrganizationsRootCredentialsManagementResponse.AddMember("OrganizationId", _OrganizationIdType)
 
@@ -7754,6 +8956,12 @@ func init() {
 	EnableOrganizationsRootSessionsResponse_EnabledFeatures = EnableOrganizationsRootSessionsResponse.AddMember("EnabledFeatures", _FeaturesListType)
 
 	EnableOutboundWebIdentityFederationResponse_IssuerIdentifier = EnableOutboundWebIdentityFederationResponse.AddMember("IssuerIdentifier", _stringType)
+
+	EnableWorkloadIdentityProviderOutboundSignerRequest_WorkloadIdentityProviderArn = EnableWorkloadIdentityProviderOutboundSignerRequest.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	EnableWorkloadIdentityProviderOutboundSignerRequest_SignerType = EnableWorkloadIdentityProviderOutboundSignerRequest.AddMember("SignerType", workloadIdentityOutboundSignerTypeType)
+
+	EnableWorkloadIdentityProviderOutboundSignerRequest_SigningDelayInHours = EnableWorkloadIdentityProviderOutboundSignerRequest.AddMember("SigningDelayInHours", _workloadIdentitySigningDelayInHoursType)
 
 	GenerateCredentialReportResponse_State = GenerateCredentialReportResponse.AddMember("State", ReportStateType)
 
@@ -8056,6 +9264,68 @@ func init() {
 	GetUserPolicyResponse_PolicyName = GetUserPolicyResponse.AddMember("PolicyName", _policyNameType)
 
 	GetUserPolicyResponse_PolicyDocument = GetUserPolicyResponse.AddMember("PolicyDocument", _policyDocumentType)
+
+	GetWorkloadIdentityProviderDeletionStatusRequest_DeletionTaskId = GetWorkloadIdentityProviderDeletionStatusRequest.AddMember("DeletionTaskId", _DeletionTaskIdType)
+
+	GetWorkloadIdentityProviderDeletionStatusResponse_WorkloadIdentityProviderArn = GetWorkloadIdentityProviderDeletionStatusResponse.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	GetWorkloadIdentityProviderDeletionStatusResponse_Status = GetWorkloadIdentityProviderDeletionStatusResponse.AddMember("Status", DeletionTaskStatusType)
+
+	GetWorkloadIdentityProviderRequest_WorkloadIdentityProviderArn = GetWorkloadIdentityProviderRequest.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	GetWorkloadIdentityProviderResponse_Arn = GetWorkloadIdentityProviderResponse.AddMember("Arn", _arnType)
+
+	GetWorkloadIdentityProviderResponse_ResourceScope = GetWorkloadIdentityProviderResponse.AddMember("ResourceScope", workloadIdentityProviderScopeType)
+
+	GetWorkloadIdentityProviderResponse_ProviderName = GetWorkloadIdentityProviderResponse.AddMember("ProviderName", _workloadIdentityProviderNameType)
+
+	GetWorkloadIdentityProviderResponse_ProviderId = GetWorkloadIdentityProviderResponse.AddMember("ProviderId", _idType)
+
+	GetWorkloadIdentityProviderResponse_Description = GetWorkloadIdentityProviderResponse.AddMember("Description", _workloadIdentityProviderDescriptionType)
+
+	GetWorkloadIdentityProviderResponse_Scheme = GetWorkloadIdentityProviderResponse.AddMember("Scheme", workloadIdentityProviderSchemeType)
+
+	GetWorkloadIdentityProviderResponse_WorkloadIdentityDomain = GetWorkloadIdentityProviderResponse.AddMember("WorkloadIdentityDomain", _WorkloadIdentityDomainType)
+
+	GetWorkloadIdentityProviderResponse_OutboundSigners = GetWorkloadIdentityProviderResponse.AddMember("OutboundSigners", WorkloadIdentityOutboundSigners)
+
+	GetWorkloadIdentityProviderResponse_Tags = GetWorkloadIdentityProviderResponse.AddMember("Tags", _tagListType)
+
+	GetWorkloadIdentityProviderResponse_CreateDate = GetWorkloadIdentityProviderResponse.AddMember("CreateDate", _dateType)
+
+	GetWorkloadIdentityProviderResourcePolicyRequest_WorkloadIdentityProviderArn = GetWorkloadIdentityProviderResourcePolicyRequest.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	GetWorkloadIdentityProviderResourcePolicyResponse_Arn = GetWorkloadIdentityProviderResourcePolicyResponse.AddMember("Arn", _arnType)
+
+	GetWorkloadIdentityProviderResourcePolicyResponse_PolicyDocument = GetWorkloadIdentityProviderResourcePolicyResponse.AddMember("PolicyDocument", _policyDocumentType)
+
+	GetWorkloadIdentityTemplateAttestationPolicyRequest_WorkloadIdentityTemplateArn = GetWorkloadIdentityTemplateAttestationPolicyRequest.AddMember("WorkloadIdentityTemplateArn", _arnType)
+
+	GetWorkloadIdentityTemplateAttestationPolicyResponse_WorkloadIdentityTemplateArn = GetWorkloadIdentityTemplateAttestationPolicyResponse.AddMember("WorkloadIdentityTemplateArn", _arnType)
+
+	GetWorkloadIdentityTemplateAttestationPolicyResponse_AttestationPolicy = GetWorkloadIdentityTemplateAttestationPolicyResponse.AddMember("AttestationPolicy", _policyDocumentType)
+
+	GetWorkloadIdentityTemplateRequest_WorkloadIdentityTemplateArn = GetWorkloadIdentityTemplateRequest.AddMember("WorkloadIdentityTemplateArn", _arnType)
+
+	GetWorkloadIdentityTemplateResponse_Name = GetWorkloadIdentityTemplateResponse.AddMember("Name", _WorkloadIdentityTemplateNameType)
+
+	GetWorkloadIdentityTemplateResponse_TemplateId = GetWorkloadIdentityTemplateResponse.AddMember("TemplateId", _idType)
+
+	GetWorkloadIdentityTemplateResponse_Description = GetWorkloadIdentityTemplateResponse.AddMember("Description", _WorkloadIdentityDescriptionType)
+
+	GetWorkloadIdentityTemplateResponse_ResourceScope = GetWorkloadIdentityTemplateResponse.AddMember("ResourceScope", WorkloadIdentityResourceScopeType)
+
+	GetWorkloadIdentityTemplateResponse_Arn = GetWorkloadIdentityTemplateResponse.AddMember("Arn", _arnType)
+
+	GetWorkloadIdentityTemplateResponse_WorkloadIdentityProviderArn = GetWorkloadIdentityTemplateResponse.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	GetWorkloadIdentityTemplateResponse_PathPrefix = GetWorkloadIdentityTemplateResponse.AddMember("PathPrefix", _WorkloadIdentityPathPrefixType)
+
+	GetWorkloadIdentityTemplateResponse_PathPattern = GetWorkloadIdentityTemplateResponse.AddMember("PathPattern", _WorkloadIdentityTemplatePathPatternType)
+
+	GetWorkloadIdentityTemplateResponse_Tags = GetWorkloadIdentityTemplateResponse.AddMember("Tags", _tagListType)
+
+	GetWorkloadIdentityTemplateResponse_CreateDate = GetWorkloadIdentityTemplateResponse.AddMember("CreateDate", _dateType)
 
 	ListAccessKeysRequest_UserName = ListAccessKeysRequest.AddMember("UserName", _existingUserNameType)
 
@@ -8485,6 +9755,70 @@ func init() {
 
 	ListVirtualMFADevicesResponse_Marker = ListVirtualMFADevicesResponse.AddMember("Marker", _responseMarkerType)
 
+	ListWorkloadIdentityProviderOutboundSignersRequest_WorkloadIdentityProviderArn = ListWorkloadIdentityProviderOutboundSignersRequest.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	ListWorkloadIdentityProviderOutboundSignersRequest_Marker = ListWorkloadIdentityProviderOutboundSignersRequest.AddMember("Marker", _markerType)
+
+	ListWorkloadIdentityProviderOutboundSignersRequest_MaxItems = ListWorkloadIdentityProviderOutboundSignersRequest.AddMember("MaxItems", _maxItemsType)
+
+	ListWorkloadIdentityProviderOutboundSignersResponse_OutboundSigners = ListWorkloadIdentityProviderOutboundSignersResponse.AddMember("OutboundSigners", _workloadIdentityOutboundSignerSummaryListType)
+
+	ListWorkloadIdentityProviderOutboundSignersResponse_IsTruncated = ListWorkloadIdentityProviderOutboundSignersResponse.AddMember("IsTruncated", _booleanType)
+
+	ListWorkloadIdentityProviderOutboundSignersResponse_Marker = ListWorkloadIdentityProviderOutboundSignersResponse.AddMember("Marker", _responseMarkerType)
+
+	ListWorkloadIdentityProvidersRequest_ResourceScope = ListWorkloadIdentityProvidersRequest.AddMember("ResourceScope", workloadIdentityProviderScopeType)
+
+	ListWorkloadIdentityProvidersRequest_Marker = ListWorkloadIdentityProvidersRequest.AddMember("Marker", _markerType)
+
+	ListWorkloadIdentityProvidersRequest_MaxItems = ListWorkloadIdentityProvidersRequest.AddMember("MaxItems", _maxItemsType)
+
+	ListWorkloadIdentityProvidersResponse_WorkloadIdentityProviders = ListWorkloadIdentityProvidersResponse.AddMember("WorkloadIdentityProviders", _workloadIdentityProviderListType)
+
+	ListWorkloadIdentityProvidersResponse_IsTruncated = ListWorkloadIdentityProvidersResponse.AddMember("IsTruncated", _booleanType)
+
+	ListWorkloadIdentityProvidersResponse_Marker = ListWorkloadIdentityProvidersResponse.AddMember("Marker", _responseMarkerType)
+
+	ListWorkloadIdentityProviderTagsRequest_WorkloadIdentityProviderArn = ListWorkloadIdentityProviderTagsRequest.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	ListWorkloadIdentityProviderTagsRequest_Marker = ListWorkloadIdentityProviderTagsRequest.AddMember("Marker", _markerType)
+
+	ListWorkloadIdentityProviderTagsRequest_MaxItems = ListWorkloadIdentityProviderTagsRequest.AddMember("MaxItems", _maxItemsType)
+
+	ListWorkloadIdentityProviderTagsResponse_Tags = ListWorkloadIdentityProviderTagsResponse.AddMember("Tags", _tagListType)
+
+	ListWorkloadIdentityProviderTagsResponse_IsTruncated = ListWorkloadIdentityProviderTagsResponse.AddMember("IsTruncated", _booleanType)
+
+	ListWorkloadIdentityProviderTagsResponse_Marker = ListWorkloadIdentityProviderTagsResponse.AddMember("Marker", _responseMarkerType)
+
+	ListWorkloadIdentityTemplatesRequest_WorkloadIdentityProviderArn = ListWorkloadIdentityTemplatesRequest.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	ListWorkloadIdentityTemplatesRequest_ResourceScope = ListWorkloadIdentityTemplatesRequest.AddMember("ResourceScope", WorkloadIdentityResourceScopeType)
+
+	ListWorkloadIdentityTemplatesRequest_Marker = ListWorkloadIdentityTemplatesRequest.AddMember("Marker", _markerType)
+
+	ListWorkloadIdentityTemplatesRequest_MaxItems = ListWorkloadIdentityTemplatesRequest.AddMember("MaxItems", _maxItemsType)
+
+	ListWorkloadIdentityTemplatesRequest_Filter = ListWorkloadIdentityTemplatesRequest.AddMember("Filter", _workloadIdentityTemplateFilterType)
+
+	ListWorkloadIdentityTemplatesResponse_WorkloadIdentityTemplates = ListWorkloadIdentityTemplatesResponse.AddMember("WorkloadIdentityTemplates", _workloadIdentityTemplateSummaryListType)
+
+	ListWorkloadIdentityTemplatesResponse_IsTruncated = ListWorkloadIdentityTemplatesResponse.AddMember("IsTruncated", _booleanType)
+
+	ListWorkloadIdentityTemplatesResponse_Marker = ListWorkloadIdentityTemplatesResponse.AddMember("Marker", _responseMarkerType)
+
+	ListWorkloadIdentityTemplateTagsRequest_WorkloadIdentityTemplateArn = ListWorkloadIdentityTemplateTagsRequest.AddMember("WorkloadIdentityTemplateArn", _arnType)
+
+	ListWorkloadIdentityTemplateTagsRequest_Marker = ListWorkloadIdentityTemplateTagsRequest.AddMember("Marker", _markerType)
+
+	ListWorkloadIdentityTemplateTagsRequest_MaxItems = ListWorkloadIdentityTemplateTagsRequest.AddMember("MaxItems", _maxItemsType)
+
+	ListWorkloadIdentityTemplateTagsResponse_Tags = ListWorkloadIdentityTemplateTagsResponse.AddMember("Tags", _tagListType)
+
+	ListWorkloadIdentityTemplateTagsResponse_IsTruncated = ListWorkloadIdentityTemplateTagsResponse.AddMember("IsTruncated", _booleanType)
+
+	ListWorkloadIdentityTemplateTagsResponse_Marker = ListWorkloadIdentityTemplateTagsResponse.AddMember("Marker", _responseMarkerType)
+
 	PutAccountPropertiesRequest_Properties = PutAccountPropertiesRequest.AddMember("Properties", _accountPropertiesMapType)
 
 	PutGroupPolicyRequest_GroupName = PutGroupPolicyRequest.AddMember("GroupName", _groupNameType)
@@ -8512,6 +9846,14 @@ func init() {
 	PutUserPolicyRequest_PolicyName = PutUserPolicyRequest.AddMember("PolicyName", _policyNameType)
 
 	PutUserPolicyRequest_PolicyDocument = PutUserPolicyRequest.AddMember("PolicyDocument", _policyDocumentType)
+
+	PutWorkloadIdentityProviderResourcePolicyRequest_WorkloadIdentityProviderArn = PutWorkloadIdentityProviderResourcePolicyRequest.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	PutWorkloadIdentityProviderResourcePolicyRequest_PolicyDocument = PutWorkloadIdentityProviderResourcePolicyRequest.AddMember("PolicyDocument", _policyDocumentType)
+
+	PutWorkloadIdentityTemplateAttestationPolicyRequest_WorkloadIdentityTemplateArn = PutWorkloadIdentityTemplateAttestationPolicyRequest.AddMember("WorkloadIdentityTemplateArn", _arnType)
+
+	PutWorkloadIdentityTemplateAttestationPolicyRequest_AttestationPolicy = PutWorkloadIdentityTemplateAttestationPolicyRequest.AddMember("AttestationPolicy", _policyDocumentType)
 
 	RejectDelegationRequestRequest_DelegationRequestId = RejectDelegationRequestRequest.AddMember("DelegationRequestId", _delegationRequestIdType)
 
@@ -8639,6 +9981,14 @@ func init() {
 
 	TagUserRequest_Tags = TagUserRequest.AddMember("Tags", _tagListType)
 
+	TagWorkloadIdentityProviderRequest_WorkloadIdentityProviderArn = TagWorkloadIdentityProviderRequest.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	TagWorkloadIdentityProviderRequest_Tags = TagWorkloadIdentityProviderRequest.AddMember("Tags", _tagListType)
+
+	TagWorkloadIdentityTemplateRequest_WorkloadIdentityTemplateArn = TagWorkloadIdentityTemplateRequest.AddMember("WorkloadIdentityTemplateArn", _arnType)
+
+	TagWorkloadIdentityTemplateRequest_Tags = TagWorkloadIdentityTemplateRequest.AddMember("Tags", _tagListType)
+
 	UntagInstanceProfileRequest_InstanceProfileName = UntagInstanceProfileRequest.AddMember("InstanceProfileName", _instanceProfileNameType)
 
 	UntagInstanceProfileRequest_TagKeys = UntagInstanceProfileRequest.AddMember("TagKeys", _tagKeyListType)
@@ -8670,6 +10020,14 @@ func init() {
 	UntagUserRequest_UserName = UntagUserRequest.AddMember("UserName", _existingUserNameType)
 
 	UntagUserRequest_TagKeys = UntagUserRequest.AddMember("TagKeys", _tagKeyListType)
+
+	UntagWorkloadIdentityProviderRequest_WorkloadIdentityProviderArn = UntagWorkloadIdentityProviderRequest.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	UntagWorkloadIdentityProviderRequest_TagKeys = UntagWorkloadIdentityProviderRequest.AddMember("TagKeys", _tagKeyListType)
+
+	UntagWorkloadIdentityTemplateRequest_WorkloadIdentityTemplateArn = UntagWorkloadIdentityTemplateRequest.AddMember("WorkloadIdentityTemplateArn", _arnType)
+
+	UntagWorkloadIdentityTemplateRequest_TagKeys = UntagWorkloadIdentityTemplateRequest.AddMember("TagKeys", _tagKeyListType)
 
 	UpdateAccessKeyRequest_UserName = UpdateAccessKeyRequest.AddMember("UserName", _existingUserNameType)
 
@@ -8798,6 +10156,12 @@ func init() {
 	UpdateUserRequest_NewPath = UpdateUserRequest.AddMember("NewPath", _pathType)
 
 	UpdateUserRequest_NewUserName = UpdateUserRequest.AddMember("NewUserName", _userNameType)
+
+	UpdateWorkloadIdentityProviderOutboundSignerRequest_WorkloadIdentityProviderArn = UpdateWorkloadIdentityProviderOutboundSignerRequest.AddMember("WorkloadIdentityProviderArn", _arnType)
+
+	UpdateWorkloadIdentityProviderOutboundSignerRequest_OutboundSigner = UpdateWorkloadIdentityProviderOutboundSignerRequest.AddMember("OutboundSigner", WorkloadIdentityOutboundSignerConfiguration)
+
+	UpdateWorkloadIdentityProviderOutboundSignerRequest_SigningDelayInHours = UpdateWorkloadIdentityProviderOutboundSignerRequest.AddMember("SigningDelayInHours", _workloadIdentitySigningDelayInHoursType)
 
 	UploadServerCertificateRequest_Path = UploadServerCertificateRequest.AddMember("Path", _pathType)
 

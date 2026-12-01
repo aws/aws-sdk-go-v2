@@ -1,6 +1,3 @@
-POST /
+GET /capacity-reservations/__CapacityReservationName__/assignment-configuration
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.GetCapacityAssignmentConfiguration
 
-{"CapacityReservationName":"__CapacityReservationName__"}

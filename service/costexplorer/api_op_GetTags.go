@@ -129,10 +129,11 @@ type GetTagsInput struct {
 	// [ProductAttributeValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
 	Filter *types.Expression
 
-	// This field is only used when SortBy is provided in the request. The maximum
-	// number of objects that are returned for this request. If MaxResults isn't
-	// specified with SortBy, the request returns 1000 results as the default value for
-	// this parameter.
+	// The maximum number of objects that are returned for this request. If MaxResults
+	// isn't specified with SortBy, the request returns 1000 results as the default
+	// value for this parameter. You can use this field only when you specify SortBy in
+	// the request. If you specify a nonzero MaxResults without SortBy, the request
+	// fails with a ValidationException .
 	//
 	// For GetTags , MaxResults has an upper quota of 1000.
 	MaxResults *int32
@@ -233,7 +234,10 @@ type GetTagsOutput struct {
 	// This member is required.
 	Tags []string
 
-	// The total number of query results.
+	// The total number of query results. When you specify SortBy , TotalSize equals
+	// ReturnSize : the number of values that Cost Explorer returns after it applies
+	// the MaxResults limit, not the number of values that match the request. Without
+	// SortBy , TotalSize can be greater than ReturnSize .
 	//
 	// This member is required.
 	TotalSize *int32

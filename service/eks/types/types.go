@@ -7736,6 +7736,12 @@ type PodIdentityAssociation struct {
 	// role, then the credentials for this role are injected into the Pod.
 	TargetRoleArn *string
 
+	// The workload identity configuration of the association. This object is absent
+	// if workload identity was never configured for the association. It shows the
+	// stored configuration. After a change, workloads that are already running might
+	// use the previous configuration until their current session expires.
+	WorkloadIdentityConfig *WorkloadIdentityConfigResponse
+
 	noSmithyDocumentSerde
 }
 
@@ -7788,6 +7794,11 @@ func (v *PodIdentityAssociation) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.TargetRoleArn != nil {
 		s.WriteString(schemas.PodIdentityAssociation_targetRoleArn, *v.TargetRoleArn)
 	}
+	if v.WorkloadIdentityConfig != nil {
+		s.WriteStruct(schemas.PodIdentityAssociation_workloadIdentityConfig)
+		v.WorkloadIdentityConfig.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *PodIdentityAssociation) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PodIdentityAssociation, func(s *smithy.Schema) error {
@@ -7833,6 +7844,9 @@ func (v *PodIdentityAssociation) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.PodIdentityAssociation_targetRoleArn:
 			v.TargetRoleArn = new(string)
 			return d.ReadString(schemas.PodIdentityAssociation_targetRoleArn, v.TargetRoleArn)
+		case schemas.PodIdentityAssociation_workloadIdentityConfig:
+			v.WorkloadIdentityConfig = &WorkloadIdentityConfigResponse{}
+			return v.WorkloadIdentityConfig.Deserialize(d)
 		}
 		return nil
 	})
@@ -9714,6 +9728,121 @@ func (v *WarmPoolConfig) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.WarmPoolConfig_reuseOnScaleIn:
 			v.ReuseOnScaleIn = new(bool)
 			return d.ReadBool(schemas.WarmPoolConfig_reuseOnScaleIn, v.ReuseOnScaleIn)
+		}
+		return nil
+	})
+}
+
+// The workload identity configuration for an EKS Pod Identity association.
+type WorkloadIdentityConfigRequest struct {
+
+	// Whether workload identity is enabled for the association. This value is
+	// required when you include workloadIdentityConfig in a create request. When you
+	// update an association, omit this value to keep the current value.
+	Enabled *bool
+
+	// The Amazon Resource Name (ARN) of the IAM Workload Identity Provider to use for
+	// the association. The provider is the authority that issues the workload's
+	// identity context. It can be in the same Amazon Web Services account as the
+	// cluster, or it can be an organization-level provider. Provide providerArn and
+	// templateArn together.
+	ProviderArn *string
+
+	// The Amazon Resource Name (ARN) of the IAM workload identity template to use for
+	// the association. The template defines how attested facts about the workload,
+	// such as its Kubernetes namespace, service account, and Pod, are rendered into
+	// the workload's SPIFFE ID. The template's policy defines the attestation that a
+	// Pod must satisfy to receive a workload identity.
+	//
+	// The template must be in the same Amazon Web Services account as the cluster.
+	// Provide templateArn and providerArn together.
+	TemplateArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityConfigRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityConfigRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityConfigRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.WorkloadIdentityConfigRequest_enabled, *v.Enabled)
+	}
+	if v.ProviderArn != nil {
+		s.WriteString(schemas.WorkloadIdentityConfigRequest_providerArn, *v.ProviderArn)
+	}
+	if v.TemplateArn != nil {
+		s.WriteString(schemas.WorkloadIdentityConfigRequest_templateArn, *v.TemplateArn)
+	}
+}
+func (v *WorkloadIdentityConfigRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityConfigRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityConfigRequest_enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.WorkloadIdentityConfigRequest_enabled, v.Enabled)
+		case schemas.WorkloadIdentityConfigRequest_providerArn:
+			v.ProviderArn = new(string)
+			return d.ReadString(schemas.WorkloadIdentityConfigRequest_providerArn, v.ProviderArn)
+		case schemas.WorkloadIdentityConfigRequest_templateArn:
+			v.TemplateArn = new(string)
+			return d.ReadString(schemas.WorkloadIdentityConfigRequest_templateArn, v.TemplateArn)
+		}
+		return nil
+	})
+}
+
+// The workload identity configuration that's stored on an EKS Pod Identity
+// association.
+type WorkloadIdentityConfigResponse struct {
+
+	// Whether workload identity is enabled for the association. When this value is
+	// false , the templateArn and providerArn values, if present, aren't in effect.
+	Enabled *bool
+
+	// The Amazon Resource Name (ARN) of the IAM Workload Identity Provider that's
+	// stored on the association.
+	ProviderArn *string
+
+	// The Amazon Resource Name (ARN) of the IAM workload identity template that's
+	// stored on the association.
+	TemplateArn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityConfigResponse) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityConfigResponse)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityConfigResponse) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Enabled != nil {
+		s.WriteBool(schemas.WorkloadIdentityConfigResponse_enabled, *v.Enabled)
+	}
+	if v.ProviderArn != nil {
+		s.WriteString(schemas.WorkloadIdentityConfigResponse_providerArn, *v.ProviderArn)
+	}
+	if v.TemplateArn != nil {
+		s.WriteString(schemas.WorkloadIdentityConfigResponse_templateArn, *v.TemplateArn)
+	}
+}
+func (v *WorkloadIdentityConfigResponse) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityConfigResponse, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityConfigResponse_enabled:
+			v.Enabled = new(bool)
+			return d.ReadBool(schemas.WorkloadIdentityConfigResponse_enabled, v.Enabled)
+		case schemas.WorkloadIdentityConfigResponse_providerArn:
+			v.ProviderArn = new(string)
+			return d.ReadString(schemas.WorkloadIdentityConfigResponse_providerArn, v.ProviderArn)
+		case schemas.WorkloadIdentityConfigResponse_templateArn:
+			v.TemplateArn = new(string)
+			return d.ReadString(schemas.WorkloadIdentityConfigResponse_templateArn, v.TemplateArn)
 		}
 		return nil
 	})

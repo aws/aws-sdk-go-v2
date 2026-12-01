@@ -78,6 +78,23 @@ func serializePrivateEndpoint(s smithy.ShapeSerializer, schema *smithy.Schema, v
 	}
 }
 
+func serializeRecordVisibilityConfigurationUpdate(s smithy.ShapeSerializer, schema *smithy.Schema, v types.RecordVisibilityConfigurationUpdate) {
+	switch vv := v.(type) {
+	case *types.RecordVisibilityConfigurationUpdateMemberDelete:
+		s.WriteUnion(schema, schemas.RecordVisibilityConfigurationUpdate_delete)
+		s.WriteStruct(schemas.RecordVisibilityConfigurationUpdate_delete)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.RecordVisibilityConfigurationUpdateMemberPut:
+		s.WriteUnion(schema, schemas.RecordVisibilityConfigurationUpdate_put)
+		s.WriteStruct(schemas.RecordVisibilityConfigurationUpdate_put)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func serializeRegistryRecordCredentialProviderUnion(s smithy.ShapeSerializer, schema *smithy.Schema, v types.RegistryRecordCredentialProviderUnion) {
 	switch vv := v.(type) {
 	case *types.RegistryRecordCredentialProviderUnionMemberIamCredentialProvider:
@@ -132,6 +149,24 @@ func serializeSourceDetails(s smithy.ShapeSerializer, schema *smithy.Schema, v t
 	case *types.SourceDetailsMemberAgentcoreRuntime:
 		s.WriteUnion(schema, schemas.SourceDetails_agentcoreRuntime)
 		s.WriteStruct(schemas.SourceDetails_agentcoreRuntime)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.SourceDetailsMemberDevopsAgentAgentSpace:
+		s.WriteUnion(schema, schemas.SourceDetails_devopsAgentAgentSpace)
+		s.WriteStruct(schemas.SourceDetails_devopsAgentAgentSpace)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.SourceDetailsMemberEksDeployment:
+		s.WriteUnion(schema, schemas.SourceDetails_eksDeployment)
+		s.WriteStruct(schemas.SourceDetails_eksDeployment)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.SourceDetailsMemberQuickAgent:
+		s.WriteUnion(schema, schemas.SourceDetails_quickAgent)
+		s.WriteStruct(schemas.SourceDetails_quickAgent)
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
@@ -218,6 +253,22 @@ func deserializePrivateEndpoint(d smithy.ShapeDeserializer, s *smithy.Schema, v 
 	})
 }
 
+func deserializeRecordVisibilityConfigurationUpdate(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.RecordVisibilityConfigurationUpdate) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.RecordVisibilityConfigurationUpdate_delete:
+			vv := &types.RecordVisibilityConfigurationUpdateMemberDelete{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.RecordVisibilityConfigurationUpdate_put:
+			vv := &types.RecordVisibilityConfigurationUpdateMemberPut{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
 func deserializeRegistryRecordCredentialProviderUnion(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.RegistryRecordCredentialProviderUnion) error {
 	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
 		switch ms {
@@ -271,6 +322,18 @@ func deserializeSourceDetails(d smithy.ShapeDeserializer, s *smithy.Schema, v *t
 			return vv.Deserialize(d)
 		case schemas.SourceDetails_agentcoreRuntime:
 			vv := &types.SourceDetailsMemberAgentcoreRuntime{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.SourceDetails_devopsAgentAgentSpace:
+			vv := &types.SourceDetailsMemberDevopsAgentAgentSpace{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.SourceDetails_eksDeployment:
+			vv := &types.SourceDetailsMemberEksDeployment{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.SourceDetails_quickAgent:
+			vv := &types.SourceDetailsMemberQuickAgent{}
 			*v = vv
 			return vv.Deserialize(d)
 		}

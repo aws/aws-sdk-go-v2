@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<DeleteWorkloadIdentityTemplateResponse><DeleteWorkloadIdentityTemplateResult><Status>SUCCEEDED</Status><WorkloadIdentityTemplateArn>__WorkloadIdentityTemplateArn__</WorkloadIdentityTemplateArn></DeleteWorkloadIdentityTemplateResult></DeleteWorkloadIdentityTemplateResponse>

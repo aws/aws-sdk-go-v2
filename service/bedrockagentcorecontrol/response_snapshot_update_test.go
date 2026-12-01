@@ -373,10 +373,11 @@ func TestUpdateResponseSnapshot_CreateAgentRuntime(t *testing.T) {
 		WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 			WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 		},
-		AgentRuntimeId:      ptr.String("__AgentRuntimeId__"),
-		AgentRuntimeVersion: ptr.String("__AgentRuntimeVersion__"),
-		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		Status:              types.AgentRuntimeStatus("CREATING"),
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		AgentRuntimeId:              ptr.String("__AgentRuntimeId__"),
+		AgentRuntimeVersion:         ptr.String("__AgentRuntimeVersion__"),
+		CreatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Status:                      types.AgentRuntimeStatus("CREATING"),
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCoreControl)
 	opSchema := smithy.NewOperationSchema(schemas.CreateAgentRuntime, schemas.CreateAgentRuntimeResponse, schemas.CreateAgentRuntimeResponse)
@@ -936,6 +937,7 @@ func TestUpdateResponseSnapshot_CreateGateway(t *testing.T) {
 				"__Member__",
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCoreControl)
 	opSchema := smithy.NewOperationSchema(schemas.CreateGateway, schemas.CreateGatewayResponse, schemas.CreateGatewayResponse)
@@ -2348,6 +2350,108 @@ func TestUpdateResponseSnapshot_CreatePolicyEngine(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
+		PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+			"key0": {
+				CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+					Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+						Arn: ptr.String("__Arn__"),
+					},
+				},
+				Url: ptr.String("__Url__"),
+				Settings: map[string]document.Interface{
+					"key0": document.NewLazyDocument("__Document__"),
+				},
+				ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+					"key0": {
+						ArgumentTypes: []types.PolicyInformationProviderParameterType{
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						OutputType: &types.PolicyInformationProviderParameterType{
+							ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+							Items:         nil,
+							Fields: map[string]types.PolicyInformationProviderParameterType{
+								"key0": {},
+							},
+							Required: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+							"key0": {
+								InputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCoreControl)
 	opSchema := smithy.NewOperationSchema(schemas.CreatePolicyEngine, schemas.CreatePolicyEngineResponse, schemas.CreatePolicyEngineResponse)
@@ -3392,6 +3496,108 @@ func TestUpdateResponseSnapshot_DeletePolicyEngine(t *testing.T) {
 			"__Member__",
 			"__Member__",
 		},
+		PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+			"key0": {
+				CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+					Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+						Arn: ptr.String("__Arn__"),
+					},
+				},
+				Url: ptr.String("__Url__"),
+				Settings: map[string]document.Interface{
+					"key0": document.NewLazyDocument("__Document__"),
+				},
+				ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+					"key0": {
+						ArgumentTypes: []types.PolicyInformationProviderParameterType{
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						OutputType: &types.PolicyInformationProviderParameterType{
+							ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+							Items:         nil,
+							Fields: map[string]types.PolicyInformationProviderParameterType{
+								"key0": {},
+							},
+							Required: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+							"key0": {
+								InputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCoreControl)
 	opSchema := smithy.NewOperationSchema(schemas.DeletePolicyEngine, schemas.DeletePolicyEngineResponse, schemas.DeletePolicyEngineResponse)
@@ -3582,6 +3788,7 @@ func TestUpdateResponseSnapshot_GetAgentRuntime(t *testing.T) {
 		WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 			WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 		AgentRuntimeArtifact: &types.AgentRuntimeArtifactMemberContainerConfiguration{
 			Value: types.ContainerConfiguration{
 				ContainerUri: ptr.String("__ContainerUri__"),
@@ -3742,6 +3949,7 @@ func TestUpdateResponseSnapshot_GetAgentRuntime(t *testing.T) {
 				Architecture: types.AgentRuntimeArchitecture("ARM64"),
 			},
 		},
+		QuarantineStatus: types.AgentRuntimeQuarantineStatus("QUARANTINING"),
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCoreControl)
 	opSchema := smithy.NewOperationSchema(schemas.GetAgentRuntime, schemas.GetAgentRuntimeResponse, schemas.GetAgentRuntimeResponse)
@@ -3776,6 +3984,7 @@ func TestUpdateResponseSnapshot_GetAgentRuntimeEndpoint(t *testing.T) {
 		FailureReason:           ptr.String("__FailureReason__"),
 		Name:                    ptr.String("__Name__"),
 		Id:                      ptr.String("__Id__"),
+		QuarantineStatus:        types.AgentRuntimeQuarantineStatus("QUARANTINING"),
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCoreControl)
 	opSchema := smithy.NewOperationSchema(schemas.GetAgentRuntimeEndpoint, schemas.GetAgentRuntimeEndpointResponse, schemas.GetAgentRuntimeEndpointResponse)
@@ -4677,6 +4886,7 @@ func TestUpdateResponseSnapshot_GetGateway(t *testing.T) {
 				"__Member__",
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCoreControl)
 	opSchema := smithy.NewOperationSchema(schemas.GetGateway, schemas.GetGatewayResponse, schemas.GetGatewayResponse)
@@ -6169,6 +6379,108 @@ func TestUpdateResponseSnapshot_GetPolicyEngine(t *testing.T) {
 		StatusReasons: []string{
 			"__Member__",
 			"__Member__",
+		},
+		PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+			"key0": {
+				CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+					Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+						Arn: ptr.String("__Arn__"),
+					},
+				},
+				Url: ptr.String("__Url__"),
+				Settings: map[string]document.Interface{
+					"key0": document.NewLazyDocument("__Document__"),
+				},
+				ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+					"key0": {
+						ArgumentTypes: []types.PolicyInformationProviderParameterType{
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						OutputType: &types.PolicyInformationProviderParameterType{
+							ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+							Items:         nil,
+							Fields: map[string]types.PolicyInformationProviderParameterType{
+								"key0": {},
+							},
+							Required: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+							"key0": {
+								InputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
 		},
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCoreControl)
@@ -7861,24 +8173,26 @@ func TestUpdateResponseSnapshot_ListGateways(t *testing.T) {
 	want := &ListGatewaysOutput{
 		Items: []types.GatewaySummary{
 			{
-				GatewayId:      ptr.String("__GatewayId__"),
-				Name:           ptr.String("__Name__"),
-				Status:         types.GatewayStatus("CREATING"),
-				Description:    ptr.String("__Description__"),
-				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				AuthorizerType: types.AuthorizerType("CUSTOM_JWT"),
-				ProtocolType:   types.GatewayProtocolType("MCP"),
+				GatewayId:                   ptr.String("__GatewayId__"),
+				Name:                        ptr.String("__Name__"),
+				Status:                      types.GatewayStatus("CREATING"),
+				Description:                 ptr.String("__Description__"),
+				CreatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AuthorizerType:              types.AuthorizerType("CUSTOM_JWT"),
+				ProtocolType:                types.GatewayProtocolType("MCP"),
+				WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 			},
 			{
-				GatewayId:      ptr.String("__GatewayId__"),
-				Name:           ptr.String("__Name__"),
-				Status:         types.GatewayStatus("CREATING"),
-				Description:    ptr.String("__Description__"),
-				CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				UpdatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-				AuthorizerType: types.AuthorizerType("CUSTOM_JWT"),
-				ProtocolType:   types.GatewayProtocolType("MCP"),
+				GatewayId:                   ptr.String("__GatewayId__"),
+				Name:                        ptr.String("__Name__"),
+				Status:                      types.GatewayStatus("CREATING"),
+				Description:                 ptr.String("__Description__"),
+				CreatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				AuthorizerType:              types.AuthorizerType("CUSTOM_JWT"),
+				ProtocolType:                types.GatewayProtocolType("MCP"),
+				WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -8461,6 +8775,108 @@ func TestUpdateResponseSnapshot_ListPolicyEngines(t *testing.T) {
 					"__Member__",
 					"__Member__",
 				},
+				PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+					"key0": {
+						CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+							Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+								Arn: ptr.String("__Arn__"),
+							},
+						},
+						Url: ptr.String("__Url__"),
+						Settings: map[string]document.Interface{
+							"key0": document.NewLazyDocument("__Document__"),
+						},
+						ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+							"key0": {
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+									"key0": {
+										InputType: &types.PolicyInformationProviderParameterType{
+											ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+											Items:         nil,
+											Fields: map[string]types.PolicyInformationProviderParameterType{
+												"key0": {},
+											},
+											Required: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										ArgumentTypes: []types.PolicyInformationProviderParameterType{
+											{
+												ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+												Items:         nil,
+												Fields: map[string]types.PolicyInformationProviderParameterType{
+													"key0": {},
+												},
+												Required: []string{
+													"__Member__",
+													"__Member__",
+												},
+											},
+											{
+												ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+												Items:         nil,
+												Fields: map[string]types.PolicyInformationProviderParameterType{
+													"key0": {},
+												},
+												Required: []string{
+													"__Member__",
+													"__Member__",
+												},
+											},
+										},
+										OutputType: &types.PolicyInformationProviderParameterType{
+											ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+											Items:         nil,
+											Fields: map[string]types.PolicyInformationProviderParameterType{
+												"key0": {},
+											},
+											Required: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
 			},
 			{
 				PolicyEngineId:   ptr.String("__PolicyEngineId__"),
@@ -8474,6 +8890,108 @@ func TestUpdateResponseSnapshot_ListPolicyEngines(t *testing.T) {
 				StatusReasons: []string{
 					"__Member__",
 					"__Member__",
+				},
+				PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+					"key0": {
+						CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+							Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+								Arn: ptr.String("__Arn__"),
+							},
+						},
+						Url: ptr.String("__Url__"),
+						Settings: map[string]document.Interface{
+							"key0": document.NewLazyDocument("__Document__"),
+						},
+						ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+							"key0": {
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+									"key0": {
+										InputType: &types.PolicyInformationProviderParameterType{
+											ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+											Items:         nil,
+											Fields: map[string]types.PolicyInformationProviderParameterType{
+												"key0": {},
+											},
+											Required: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+										ArgumentTypes: []types.PolicyInformationProviderParameterType{
+											{
+												ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+												Items:         nil,
+												Fields: map[string]types.PolicyInformationProviderParameterType{
+													"key0": {},
+												},
+												Required: []string{
+													"__Member__",
+													"__Member__",
+												},
+											},
+											{
+												ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+												Items:         nil,
+												Fields: map[string]types.PolicyInformationProviderParameterType{
+													"key0": {},
+												},
+												Required: []string{
+													"__Member__",
+													"__Member__",
+												},
+											},
+										},
+										OutputType: &types.PolicyInformationProviderParameterType{
+											ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+											Items:         nil,
+											Fields: map[string]types.PolicyInformationProviderParameterType{
+												"key0": {},
+											},
+											Required: []string{
+												"__Member__",
+												"__Member__",
+											},
+										},
+									},
+								},
+							},
+						},
+					},
 				},
 			},
 		},
@@ -9383,10 +9901,11 @@ func TestUpdateResponseSnapshot_UpdateAgentRuntime(t *testing.T) {
 		WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 			WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 		},
-		AgentRuntimeVersion: ptr.String("__AgentRuntimeVersion__"),
-		CreatedAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		LastUpdatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
-		Status:              types.AgentRuntimeStatus("CREATING"),
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		AgentRuntimeVersion:         ptr.String("__AgentRuntimeVersion__"),
+		CreatedAt:                   ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		LastUpdatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Status:                      types.AgentRuntimeStatus("CREATING"),
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCoreControl)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateAgentRuntime, schemas.UpdateAgentRuntimeResponse, schemas.UpdateAgentRuntimeResponse)
@@ -9868,6 +10387,7 @@ func TestUpdateResponseSnapshot_UpdateGateway(t *testing.T) {
 				"__Member__",
 			},
 		},
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCoreControl)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateGateway, schemas.UpdateGatewayResponse, schemas.UpdateGatewayResponse)
@@ -11182,6 +11702,108 @@ func TestUpdateResponseSnapshot_UpdatePolicyEngine(t *testing.T) {
 		StatusReasons: []string{
 			"__Member__",
 			"__Member__",
+		},
+		PolicyInformationProviderConfiguration: map[string]types.PolicyInformationProviderConfiguration{
+			"key0": {
+				CredentialProvider: &types.PolicyInformationProviderCredentialProviderMemberApiKey{
+					Value: types.PolicyInformationProviderApiKeyCredentialProvider{
+						Arn: ptr.String("__Arn__"),
+					},
+				},
+				Url: ptr.String("__Url__"),
+				Settings: map[string]document.Interface{
+					"key0": document.NewLazyDocument("__Document__"),
+				},
+				ProviderCapabilities: map[string]types.PolicyInformationProviderCapability{
+					"key0": {
+						ArgumentTypes: []types.PolicyInformationProviderParameterType{
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+							{
+								ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+								Items:         nil,
+								Fields: map[string]types.PolicyInformationProviderParameterType{
+									"key0": {},
+								},
+								Required: []string{
+									"__Member__",
+									"__Member__",
+								},
+							},
+						},
+						OutputType: &types.PolicyInformationProviderParameterType{
+							ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+							Items:         nil,
+							Fields: map[string]types.PolicyInformationProviderParameterType{
+								"key0": {},
+							},
+							Required: []string{
+								"__Member__",
+								"__Member__",
+							},
+						},
+						AvailableMethods: map[string]types.PolicyInformationProviderMethod{
+							"key0": {
+								InputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+								ArgumentTypes: []types.PolicyInformationProviderParameterType{
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+									{
+										ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+										Items:         nil,
+										Fields: map[string]types.PolicyInformationProviderParameterType{
+											"key0": {},
+										},
+										Required: []string{
+											"__Member__",
+											"__Member__",
+										},
+									},
+								},
+								OutputType: &types.PolicyInformationProviderParameterType{
+									ParameterType: types.PolicyInformationProviderParameterTypeName("string"),
+									Items:         nil,
+									Fields: map[string]types.PolicyInformationProviderParameterType{
+										"key0": {},
+									},
+									Required: []string{
+										"__Member__",
+										"__Member__",
+									},
+								},
+							},
+						},
+					},
+				},
+			},
 		},
 	}
 	proto := restjson1.New(schemas.AmazonBedrockAgentCoreControl)

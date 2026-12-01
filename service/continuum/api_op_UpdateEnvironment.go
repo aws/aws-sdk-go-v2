@@ -13,8 +13,8 @@ import (
 
 // Updates the customer-controlled mutable properties of an environment. Only the
 // name, the environment's S3 integration source and repository selections, its
-// scan frequency, its network policy, and its patch creation policy can be
-// changed.
+// scan frequency, its network policy, its patch creation policy, its focus mode,
+// and its pentest configuration can be changed.
 func (c *Client) UpdateEnvironment(ctx context.Context, params *UpdateEnvironmentInput, optFns ...func(*Options)) (*UpdateEnvironmentOutput, error) {
 	if params == nil {
 		params = &UpdateEnvironmentInput{}
@@ -30,12 +30,14 @@ func (c *Client) UpdateEnvironment(ctx context.Context, params *UpdateEnvironmen
 	return out, nil
 }
 
-// Specifies the mutable environment properties. Supply a name or a change under
-// configuration.codeConfiguration. Its sourceConfiguration.s3Sources and
-// sourceConfiguration.repositorySources replace the S3 source and repository
-// selections. Its environmentConfiguration has patch semantics: omitted members
-// preserve stored values, scanFrequency updates scan cadence, and network and
-// patchCreationPolicy replace the corresponding policies.
+// Specifies the mutable environment properties. Supply a name, a change under
+// configuration.codeConfiguration, or configuration.pentestConfiguration. Its
+// sourceConfiguration.s3Sources and sourceConfiguration.repositorySources replace
+// the S3 source and repository selections. Its environmentConfiguration has patch
+// semantics: omitted members preserve stored values, scanFrequency updates scan
+// cadence, and network, patchCreationPolicy and focusMode replace the
+// corresponding policies. A focusMode change applies only to findings created
+// after it; findings created before it are unaffected.
 type UpdateEnvironmentInput struct {
 
 	// The unique identifier of the environment to update.
@@ -76,8 +78,9 @@ func (v *UpdateEnvironmentInput) SerializeMembers(s smithy.ShapeSerializer) {
 // read its source and environment configuration.
 type UpdateEnvironmentOutput struct {
 
-	// Type-specific state, including Collector details and the latest scan. Read
-	// source and operating-policy settings through GetEnvironment.
+	// Type-specific state, including Collector details, the latest scan, and the
+	// pentest configuration. Read source and operating-policy settings through
+	// GetEnvironment.
 	//
 	// This member is required.
 	Configuration *types.EnvironmentConfigurationDetails

@@ -130,6 +130,66 @@ func (m *validateOpCreateIntegration) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpCreatePackageDecision struct {
+}
+
+func (*validateOpCreatePackageDecision) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreatePackageDecision) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreatePackageDecisionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreatePackageDecisionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateSupplyChainPolicyException struct {
+}
+
+func (*validateOpCreateSupplyChainPolicyException) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateSupplyChainPolicyException) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateSupplyChainPolicyExceptionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateSupplyChainPolicyExceptionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpCreateSupplyChainPolicy struct {
+}
+
+func (*validateOpCreateSupplyChainPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpCreateSupplyChainPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*CreateSupplyChainPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpCreateSupplyChainPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpDeleteCollector struct {
 }
 
@@ -185,6 +245,46 @@ func (m *validateOpDeleteIntegration) HandleInitialize(ctx context.Context, in m
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpDeleteIntegrationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteSupplyChainPolicyException struct {
+}
+
+func (*validateOpDeleteSupplyChainPolicyException) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteSupplyChainPolicyException) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteSupplyChainPolicyExceptionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteSupplyChainPolicyExceptionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpDeleteSupplyChainPolicy struct {
+}
+
+func (*validateOpDeleteSupplyChainPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpDeleteSupplyChainPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*DeleteSupplyChainPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpDeleteSupplyChainPolicyInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -370,6 +470,26 @@ func (m *validateOpGetIntegration) HandleInitialize(ctx context.Context, in midd
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetPackageDecision struct {
+}
+
+func (*validateOpGetPackageDecision) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetPackageDecision) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetPackageDecisionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetPackageDecisionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetResourcePolicy struct {
 }
 
@@ -385,6 +505,86 @@ func (m *validateOpGetResourcePolicy) HandleInitialize(ctx context.Context, in m
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpGetResourcePolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetSupplyChainManagedPolicy struct {
+}
+
+func (*validateOpGetSupplyChainManagedPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetSupplyChainManagedPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetSupplyChainManagedPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetSupplyChainManagedPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetSupplyChainPolicyException struct {
+}
+
+func (*validateOpGetSupplyChainPolicyException) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetSupplyChainPolicyException) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetSupplyChainPolicyExceptionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetSupplyChainPolicyExceptionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetSupplyChainPolicy struct {
+}
+
+func (*validateOpGetSupplyChainPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetSupplyChainPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetSupplyChainPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetSupplyChainPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpGetVulnerability struct {
+}
+
+func (*validateOpGetVulnerability) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetVulnerability) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetVulnerabilityInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetVulnerabilityInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -510,6 +710,46 @@ func (m *validateOpListCodeScans) HandleInitialize(ctx context.Context, in middl
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpListDecisionEvidence struct {
+}
+
+func (*validateOpListDecisionEvidence) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListDecisionEvidence) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListDecisionEvidenceInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListDecisionEvidenceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpListTagsForResource struct {
+}
+
+func (*validateOpListTagsForResource) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpListTagsForResource) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*ListTagsForResourceInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpListTagsForResourceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpPutResourcePolicy struct {
 }
 
@@ -545,6 +785,46 @@ func (m *validateOpStartIntegrationAuthorization) HandleInitialize(ctx context.C
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpStartIntegrationAuthorizationInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpTagResource struct {
+}
+
+func (*validateOpTagResource) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpTagResource) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*TagResourceInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpTagResourceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUntagResource struct {
+}
+
+func (*validateOpUntagResource) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUntagResource) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UntagResourceInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUntagResourceInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -610,6 +890,46 @@ func (m *validateOpUpdateIntegration) HandleInitialize(ctx context.Context, in m
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpUpdateSupplyChainPolicyException struct {
+}
+
+func (*validateOpUpdateSupplyChainPolicyException) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateSupplyChainPolicyException) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateSupplyChainPolicyExceptionInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateSupplyChainPolicyExceptionInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUpdateSupplyChainPolicy struct {
+}
+
+func (*validateOpUpdateSupplyChainPolicy) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUpdateSupplyChainPolicy) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UpdateSupplyChainPolicyInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUpdateSupplyChainPolicyInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 func addOpAssociateCollectorValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpAssociateCollector{}, middleware.After)
 }
@@ -634,6 +954,18 @@ func addOpCreateIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpCreateIntegration{}, middleware.After)
 }
 
+func addOpCreatePackageDecisionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreatePackageDecision{}, middleware.After)
+}
+
+func addOpCreateSupplyChainPolicyExceptionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateSupplyChainPolicyException{}, middleware.After)
+}
+
+func addOpCreateSupplyChainPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpCreateSupplyChainPolicy{}, middleware.After)
+}
+
 func addOpDeleteCollectorValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteCollector{}, middleware.After)
 }
@@ -644,6 +976,14 @@ func addOpDeleteEnvironmentValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpDeleteIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpDeleteIntegration{}, middleware.After)
+}
+
+func addOpDeleteSupplyChainPolicyExceptionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteSupplyChainPolicyException{}, middleware.After)
+}
+
+func addOpDeleteSupplyChainPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpDeleteSupplyChainPolicy{}, middleware.After)
 }
 
 func addOpDisassociateCollectorValidationMiddleware(stack *middleware.Stack) error {
@@ -682,8 +1022,28 @@ func addOpGetIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetIntegration{}, middleware.After)
 }
 
+func addOpGetPackageDecisionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetPackageDecision{}, middleware.After)
+}
+
 func addOpGetResourcePolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetResourcePolicy{}, middleware.After)
+}
+
+func addOpGetSupplyChainManagedPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetSupplyChainManagedPolicy{}, middleware.After)
+}
+
+func addOpGetSupplyChainPolicyExceptionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetSupplyChainPolicyException{}, middleware.After)
+}
+
+func addOpGetSupplyChainPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetSupplyChainPolicy{}, middleware.After)
+}
+
+func addOpGetVulnerabilityValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetVulnerability{}, middleware.After)
 }
 
 func addOpListAssociatedCollectorsValidationMiddleware(stack *middleware.Stack) error {
@@ -710,12 +1070,28 @@ func addOpListCodeScansValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpListCodeScans{}, middleware.After)
 }
 
+func addOpListDecisionEvidenceValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListDecisionEvidence{}, middleware.After)
+}
+
+func addOpListTagsForResourceValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpListTagsForResource{}, middleware.After)
+}
+
 func addOpPutResourcePolicyValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpPutResourcePolicy{}, middleware.After)
 }
 
 func addOpStartIntegrationAuthorizationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpStartIntegrationAuthorization{}, middleware.After)
+}
+
+func addOpTagResourceValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpTagResource{}, middleware.After)
+}
+
+func addOpUntagResourceValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUntagResource{}, middleware.After)
 }
 
 func addOpUpdateCollectorValidationMiddleware(stack *middleware.Stack) error {
@@ -730,6 +1106,73 @@ func addOpUpdateIntegrationValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpUpdateIntegration{}, middleware.After)
 }
 
+func addOpUpdateSupplyChainPolicyExceptionValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateSupplyChainPolicyException{}, middleware.After)
+}
+
+func addOpUpdateSupplyChainPolicyValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUpdateSupplyChainPolicy{}, middleware.After)
+}
+
+func validateCondition(v *types.Condition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Condition"}
+	if len(v.Signal) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Signal"))
+	}
+	if len(v.Operator) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("Operator"))
+	}
+	if v.Value != nil {
+		if err := validateConditionValue(v.Value); err != nil {
+			invalidParams.AddNested("Value", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateConditionList(v []types.Condition) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ConditionList"}
+	for i := range v {
+		if err := validateCondition(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateConditionValue(v types.ConditionValue) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ConditionValue"}
+	switch uv := v.(type) {
+	case *types.ConditionValueMemberPackageIdentity:
+		if err := validatePackageIdentity(&uv.Value); err != nil {
+			invalidParams.AddNested("[packageIdentity]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateCreateCodeConfiguration(v *types.CreateCodeConfiguration) error {
 	if v == nil {
 		return nil
@@ -738,6 +1181,11 @@ func validateCreateCodeConfiguration(v *types.CreateCodeConfiguration) error {
 	if v.SourceConfiguration != nil {
 		if err := validateEnvironmentSourceConfiguration(v.SourceConfiguration); err != nil {
 			invalidParams.AddNested("SourceConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.EnvironmentConfiguration != nil {
+		if err := validateEnvironmentConfiguration(v.EnvironmentConfiguration); err != nil {
+			invalidParams.AddNested("EnvironmentConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -755,6 +1203,42 @@ func validateCreateEnvironmentConfiguration(v *types.CreateEnvironmentConfigurat
 	if v.CodeConfiguration != nil {
 		if err := validateCreateCodeConfiguration(v.CodeConfiguration); err != nil {
 			invalidParams.AddNested("CodeConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateDenyWhen(v *types.DenyWhen) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DenyWhen"}
+	if v.AllOf == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("AllOf"))
+	} else if v.AllOf != nil {
+		if err := validateConditionList(v.AllOf); err != nil {
+			invalidParams.AddNested("AllOf", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateEnvironmentConfiguration(v *types.EnvironmentConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EnvironmentConfiguration"}
+	if v.IssueBudget != nil {
+		if err := validateIssueBudget(v.IssueBudget); err != nil {
+			invalidParams.AddNested("IssueBudget", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -914,6 +1398,21 @@ func validateGitLabConfiguration(v *types.GitLabConfiguration) error {
 	}
 }
 
+func validateIssueBudget(v *types.IssueBudget) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "IssueBudget"}
+	if v.MaxIssuesPerScan == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("MaxIssuesPerScan"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateKubernetesClusterRoleConfiguration(v *types.KubernetesClusterRoleConfiguration) error {
 	if v == nil {
 		return nil
@@ -940,6 +1439,24 @@ func validateKubernetesClusterRoleUpdate(v types.KubernetesClusterRoleUpdate) er
 			invalidParams.AddNested("[set]", err.(smithy.InvalidParamsError))
 		}
 
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePackageIdentity(v *types.PackageIdentity) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PackageIdentity"}
+	if v.Ecosystem == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Ecosystem"))
+	}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -977,6 +1494,48 @@ func validateProviderConfiguration(v types.ProviderConfiguration) error {
 	}
 }
 
+func validateRule(v *types.Rule) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "Rule"}
+	if v.RuleId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RuleId"))
+	}
+	if len(v.EnforcementMode) == 0 {
+		invalidParams.Add(smithy.NewErrParamRequired("EnforcementMode"))
+	}
+	if v.DenyWhen == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DenyWhen"))
+	} else if v.DenyWhen != nil {
+		if err := validateDenyWhen(v.DenyWhen); err != nil {
+			invalidParams.AddNested("DenyWhen", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRuleList(v []types.Rule) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RuleList"}
+	for i := range v {
+		if err := validateRule(&v[i]); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%d]", i), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateS3Configuration(v *types.S3Configuration) error {
 	if v == nil {
 		return nil
@@ -998,6 +1557,62 @@ func validateS3Configuration(v *types.S3Configuration) error {
 	}
 }
 
+func validateSupplyChainPolicy(v *types.SupplyChainPolicy) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SupplyChainPolicy"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.Rules == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Rules"))
+	} else if v.Rules != nil {
+		if err := validateRuleList(v.Rules); err != nil {
+			invalidParams.AddNested("Rules", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateSupplyChainPolicyException(v *types.SupplyChainPolicyException) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "SupplyChainPolicyException"}
+	if v.Name == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.PolicyArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("PolicyArn"))
+	}
+	if v.RuleIds == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RuleIds"))
+	}
+	if v.Package == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Package"))
+	} else if v.Package != nil {
+		if err := validatePackageIdentity(v.Package); err != nil {
+			invalidParams.AddNested("Package", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.Justification == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Justification"))
+	}
+	if v.ExpiresAt == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ExpiresAt"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateUpdateCodeConfiguration(v *types.UpdateCodeConfiguration) error {
 	if v == nil {
 		return nil
@@ -1006,6 +1621,11 @@ func validateUpdateCodeConfiguration(v *types.UpdateCodeConfiguration) error {
 	if v.SourceConfiguration != nil {
 		if err := validateEnvironmentSourceConfiguration(v.SourceConfiguration); err != nil {
 			invalidParams.AddNested("SourceConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.EnvironmentConfiguration != nil {
+		if err := validateEnvironmentConfiguration(v.EnvironmentConfiguration); err != nil {
+			invalidParams.AddNested("EnvironmentConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -1179,6 +1799,59 @@ func validateOpCreateIntegrationInput(v *CreateIntegrationInput) error {
 	}
 }
 
+func validateOpCreatePackageDecisionInput(v *CreatePackageDecisionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreatePackageDecisionInput"}
+	if v.Purl == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Purl"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateSupplyChainPolicyExceptionInput(v *CreateSupplyChainPolicyExceptionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateSupplyChainPolicyExceptionInput"}
+	if v.Exception == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Exception"))
+	} else if v.Exception != nil {
+		if err := validateSupplyChainPolicyException(v.Exception); err != nil {
+			invalidParams.AddNested("Exception", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpCreateSupplyChainPolicyInput(v *CreateSupplyChainPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreateSupplyChainPolicyInput"}
+	if v.Policy == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Policy"))
+	} else if v.Policy != nil {
+		if err := validateSupplyChainPolicy(v.Policy); err != nil {
+			invalidParams.AddNested("Policy", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpDeleteCollectorInput(v *DeleteCollectorInput) error {
 	if v == nil {
 		return nil
@@ -1216,6 +1889,36 @@ func validateOpDeleteIntegrationInput(v *DeleteIntegrationInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "DeleteIntegrationInput"}
 	if v.IntegrationId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("IntegrationId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteSupplyChainPolicyExceptionInput(v *DeleteSupplyChainPolicyExceptionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteSupplyChainPolicyExceptionInput"}
+	if v.Id == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Id"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpDeleteSupplyChainPolicyInput(v *DeleteSupplyChainPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "DeleteSupplyChainPolicyInput"}
+	if v.Id == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Id"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1380,6 +2083,21 @@ func validateOpGetIntegrationInput(v *GetIntegrationInput) error {
 	}
 }
 
+func validateOpGetPackageDecisionInput(v *GetPackageDecisionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetPackageDecisionInput"}
+	if v.DecisionId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DecisionId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpGetResourcePolicyInput(v *GetResourcePolicyInput) error {
 	if v == nil {
 		return nil
@@ -1387,6 +2105,66 @@ func validateOpGetResourcePolicyInput(v *GetResourcePolicyInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "GetResourcePolicyInput"}
 	if v.Arn == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetSupplyChainManagedPolicyInput(v *GetSupplyChainManagedPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetSupplyChainManagedPolicyInput"}
+	if v.Id == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Id"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetSupplyChainPolicyExceptionInput(v *GetSupplyChainPolicyExceptionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetSupplyChainPolicyExceptionInput"}
+	if v.Id == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Id"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetSupplyChainPolicyInput(v *GetSupplyChainPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetSupplyChainPolicyInput"}
+	if v.Id == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Id"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetVulnerabilityInput(v *GetVulnerabilityInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetVulnerabilityInput"}
+	if v.VulnerabilityId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("VulnerabilityId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1488,6 +2266,36 @@ func validateOpListCodeScansInput(v *ListCodeScansInput) error {
 	}
 }
 
+func validateOpListDecisionEvidenceInput(v *ListDecisionEvidenceInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListDecisionEvidenceInput"}
+	if v.DecisionId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DecisionId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpListTagsForResourceInput(v *ListTagsForResourceInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "ListTagsForResourceInput"}
+	if v.ResourceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpPutResourcePolicyInput(v *PutResourcePolicyInput) error {
 	if v == nil {
 		return nil
@@ -1510,6 +2318,42 @@ func validateOpStartIntegrationAuthorizationInput(v *StartIntegrationAuthorizati
 	invalidParams := smithy.InvalidParamsError{Context: "StartIntegrationAuthorizationInput"}
 	if len(v.ProviderType) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("ProviderType"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpTagResourceInput(v *TagResourceInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "TagResourceInput"}
+	if v.ResourceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
+	}
+	if v.Tags == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Tags"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUntagResourceInput(v *UntagResourceInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UntagResourceInput"}
+	if v.ResourceArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ResourceArn"))
+	}
+	if v.TagKeys == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("TagKeys"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -1571,6 +2415,50 @@ func validateOpUpdateIntegrationInput(v *UpdateIntegrationInput) error {
 	} else if v.ProviderConfiguration != nil {
 		if err := validateUpdateProviderConfiguration(v.ProviderConfiguration); err != nil {
 			invalidParams.AddNested("ProviderConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateSupplyChainPolicyExceptionInput(v *UpdateSupplyChainPolicyExceptionInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateSupplyChainPolicyExceptionInput"}
+	if v.Id == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Id"))
+	}
+	if v.Exception == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Exception"))
+	} else if v.Exception != nil {
+		if err := validateSupplyChainPolicyException(v.Exception); err != nil {
+			invalidParams.AddNested("Exception", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUpdateSupplyChainPolicyInput(v *UpdateSupplyChainPolicyInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdateSupplyChainPolicyInput"}
+	if v.Id == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Id"))
+	}
+	if v.Policy == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Policy"))
+	} else if v.Policy != nil {
+		if err := validateSupplyChainPolicy(v.Policy); err != nil {
+			invalidParams.AddNested("Policy", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

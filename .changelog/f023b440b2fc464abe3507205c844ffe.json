@@ -1,0 +1,8 @@
+{
+    "id": "f023b440-b2fc-464a-be35-07205c844ffe",
+    "type": "feature",
+    "description": "Adds Continuum for Software Supply Chain APIs to check open source packages against known malicious packages and your own policies, and to manage those policies and their exceptions.",
+    "modules": [
+        "service/continuum"
+    ]
+}

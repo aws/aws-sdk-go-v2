@@ -8,14 +8,29 @@ import (
 	smithytraits "github.com/aws/smithy-go/traits"
 )
 
+var BatchCreateCertificateAuthorityReplica = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "BatchCreateCertificateAuthorityReplica",
+}, smithy.ShapeTypeOperation, 0)
+
 var CreateCertificateAuthority = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "CreateCertificateAuthority",
 }, smithy.ShapeTypeOperation, 0)
 
+var CreateCertificateAuthorityAssociation = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "CreateCertificateAuthorityAssociation",
+}, smithy.ShapeTypeOperation, 0)
+
 var CreateCertificateAuthorityAuditReport = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "CreateCertificateAuthorityAuditReport",
+}, smithy.ShapeTypeOperation, 0)
+
+var CreateCertificateAuthorityReplica = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "CreateCertificateAuthorityReplica",
 }, smithy.ShapeTypeOperation, 0)
 
 var CreatePermission = smithy.NewSchema(smithy.ShapeID{
@@ -26,6 +41,11 @@ var CreatePermission = smithy.NewSchema(smithy.ShapeID{
 var DeleteCertificateAuthority = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "DeleteCertificateAuthority",
+}, smithy.ShapeTypeOperation, 0)
+
+var DeleteCertificateAuthorityAssociation = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "DeleteCertificateAuthorityAssociation",
 }, smithy.ShapeTypeOperation, 0)
 
 var DeletePermission = smithy.NewSchema(smithy.ShapeID{
@@ -81,6 +101,16 @@ var IssueCertificate = smithy.NewSchema(smithy.ShapeID{
 var ListCertificateAuthorities = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "ListCertificateAuthorities",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListCertificateAuthorityAssociations = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "ListCertificateAuthorityAssociations",
+}, smithy.ShapeTypeOperation, 0)
+
+var ListCertificateAuthorityReplicas = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "ListCertificateAuthorityReplicas",
 }, smithy.ShapeTypeOperation, 0)
 
 var ListPermissions = smithy.NewSchema(smithy.ShapeID{
@@ -176,12 +206,20 @@ var _ActionList_member *smithy.Schema
 var ActionType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "ActionType",
-}, smithy.ShapeTypeEnum, 3)
+}, smithy.ShapeTypeEnum, 7)
 var ActionType_IssueCertificate *smithy.Schema
 
 var ActionType_GetCertificate *smithy.Schema
 
 var ActionType_ListPermissions *smithy.Schema
+
+var ActionType_CreateCertificateAuthorityAssociation *smithy.Schema
+
+var ActionType_DescribeCertificateAuthority *smithy.Schema
+
+var ActionType_GetCertificateAuthorityCertificate *smithy.Schema
+
+var ActionType_DeleteCertificateAuthorityAssociation *smithy.Schema
 
 var ApiPassthrough = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
@@ -235,6 +273,27 @@ var ASN1Subject_GenerationQualifier *smithy.Schema
 
 var ASN1Subject_CustomAttributes *smithy.Schema
 
+var _AssociatedResourceArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "AssociatedResourceArn",
+}, smithy.ShapeTypeString, 0)
+
+var Association = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "Association",
+}, smithy.ShapeTypeStructure, 3)
+var Association_CertificateAuthorityArn *smithy.Schema
+
+var Association_AssociatedResourceArn *smithy.Schema
+
+var Association_CreatedAt *smithy.Schema
+
+var _AssociationList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "AssociationList",
+}, smithy.ShapeTypeList, 1)
+var _AssociationList_member *smithy.Schema
+
 var _AuditReportId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "AuditReportId",
@@ -263,10 +322,31 @@ var _AWSPolicy = smithy.NewSchema(smithy.ShapeID{
 	Name:      "AWSPolicy",
 }, smithy.ShapeTypeString, 0)
 
+var _AwsRegion = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "AwsRegion",
+}, smithy.ShapeTypeString, 0)
+
 var _Base64String1To4096 = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "Base64String1To4096",
 }, smithy.ShapeTypeString, 0)
+
+var BatchCreateCertificateAuthorityReplicaRequestEntry = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "BatchCreateCertificateAuthorityReplicaRequestEntry",
+}, smithy.ShapeTypeStructure, 3)
+var BatchCreateCertificateAuthorityReplicaRequestEntry_ReplicaRegion *smithy.Schema
+
+var BatchCreateCertificateAuthorityReplicaRequestEntry_Tags *smithy.Schema
+
+var BatchCreateCertificateAuthorityReplicaRequestEntry_IdempotencyToken *smithy.Schema
+
+var _BatchCreateCertificateAuthorityReplicaRequestEntryList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "BatchCreateCertificateAuthorityReplicaRequestEntryList",
+}, smithy.ShapeTypeList, 1)
+var _BatchCreateCertificateAuthorityReplicaRequestEntryList_member *smithy.Schema
 
 var _Boolean = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
@@ -282,7 +362,7 @@ var _CertificateAuthorities_member *smithy.Schema
 var CertificateAuthority = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "CertificateAuthority",
-}, smithy.ShapeTypeStructure, 15)
+}, smithy.ShapeTypeStructure, 17)
 var CertificateAuthority_Arn *smithy.Schema
 
 var CertificateAuthority_OwnerAccount *smithy.Schema
@@ -312,6 +392,10 @@ var CertificateAuthority_RestorableUntil *smithy.Schema
 var CertificateAuthority_KeyStorageSecurityStandard *smithy.Schema
 
 var CertificateAuthority_UsageMode *smithy.Schema
+
+var CertificateAuthority_ServiceAffiliation *smithy.Schema
+
+var CertificateAuthority_MultiRegionConfiguration *smithy.Schema
 
 var CertificateAuthorityConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
@@ -354,10 +438,12 @@ var CertificateAuthorityType_SUBORDINATE *smithy.Schema
 var CertificateAuthorityUsageMode = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "CertificateAuthorityUsageMode",
-}, smithy.ShapeTypeEnum, 2)
+}, smithy.ShapeTypeEnum, 3)
 var CertificateAuthorityUsageMode_GENERAL_PURPOSE *smithy.Schema
 
 var CertificateAuthorityUsageMode_SHORT_LIVED_CERTIFICATE *smithy.Schema
+
+var CertificateAuthorityUsageMode_SERVICE_AFFILIATED *smithy.Schema
 
 var _CertificateBody = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
@@ -391,6 +477,11 @@ var _CertificatePolicyList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _CertificatePolicyList_member *smithy.Schema
 
+var _ClientToken = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "ClientToken",
+}, smithy.ShapeTypeString, 0)
+
 var _CnameString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "CnameString",
@@ -401,6 +492,14 @@ var ConcurrentModificationException = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ConcurrentModificationException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
 var ConcurrentModificationException_message *smithy.Schema
+
+var ConflictException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "ConflictException",
+}, smithy.ShapeTypeStructure, 2, &smithytraits.Error{Type: "client"})
+var ConflictException_message *smithy.Schema
+
+var ConflictException_resourceId *smithy.Schema
 
 var _CountryCodeString = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
@@ -557,6 +656,22 @@ var Extensions_SubjectAlternativeNames *smithy.Schema
 
 var Extensions_CustomExtensions *smithy.Schema
 
+var FailedReplica = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "FailedReplica",
+}, smithy.ShapeTypeStructure, 3)
+var FailedReplica_Region *smithy.Schema
+
+var FailedReplica_FailureReason *smithy.Schema
+
+var FailedReplica_Message *smithy.Schema
+
+var _FailedReplicas = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "FailedReplicas",
+}, smithy.ShapeTypeList, 1)
+var _FailedReplicas_member *smithy.Schema
+
 var FailureReason = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "FailureReason",
@@ -645,6 +760,14 @@ var InvalidTagException = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
 var InvalidTagException_message *smithy.Schema
 
+var IssueCertificateReturnValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "IssueCertificateReturnValue",
+}, smithy.ShapeTypeEnum, 2)
+var IssueCertificateReturnValue_ARN *smithy.Schema
+
+var IssueCertificateReturnValue_CERTIFICATE *smithy.Schema
+
 var KeyAlgorithm = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "KeyAlgorithm",
@@ -729,6 +852,20 @@ var _MaxResults = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "MaxResults",
 }, smithy.ShapeTypeInteger, 0)
+
+var MultiRegionConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "MultiRegionConfiguration",
+}, smithy.ShapeTypeStructure, 1)
+var MultiRegionConfiguration_MultiRegionType *smithy.Schema
+
+var MultiRegionType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "MultiRegionType",
+}, smithy.ShapeTypeEnum, 2)
+var MultiRegionType_PRIMARY *smithy.Schema
+
+var MultiRegionType_REPLICA *smithy.Schema
 
 var _NextToken = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
@@ -828,6 +965,40 @@ var Qualifier = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var Qualifier_CpsUri *smithy.Schema
 
+var Replica = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "Replica",
+}, smithy.ShapeTypeStructure, 4)
+var Replica_Arn *smithy.Schema
+
+var Replica_Region *smithy.Schema
+
+var Replica_Status *smithy.Schema
+
+var Replica_FailureReason *smithy.Schema
+
+var ReplicaFailureReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "ReplicaFailureReason",
+}, smithy.ShapeTypeEnum, 6)
+var ReplicaFailureReason_REQUEST_TIMED_OUT *smithy.Schema
+
+var ReplicaFailureReason_LIMIT_EXCEEDED *smithy.Schema
+
+var ReplicaFailureReason_INVALID_TAG *smithy.Schema
+
+var ReplicaFailureReason_CONFLICT *smithy.Schema
+
+var ReplicaFailureReason_REQUEST_IN_PROGRESS *smithy.Schema
+
+var ReplicaFailureReason_OTHER *smithy.Schema
+
+var _Replicas = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "Replicas",
+}, smithy.ShapeTypeList, 1)
+var _Replicas_member *smithy.Schema
+
 var RequestAlreadyProcessedException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "RequestAlreadyProcessedException",
@@ -845,6 +1016,12 @@ var RequestInProgressException = smithy.NewSchema(smithy.ShapeID{
 	Name:      "RequestInProgressException",
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
 var RequestInProgressException_message *smithy.Schema
+
+var ResourceInUseException = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "ResourceInUseException",
+}, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"})
+var ResourceInUseException_message *smithy.Schema
 
 var ResourceNotFoundException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
@@ -910,6 +1087,17 @@ var S3ObjectAcl = smithy.NewSchema(smithy.ShapeID{
 var S3ObjectAcl_PUBLIC_READ *smithy.Schema
 
 var S3ObjectAcl_BUCKET_OWNER_FULL_CONTROL *smithy.Schema
+
+var ServiceAffiliation = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "ServiceAffiliation",
+}, smithy.ShapeTypeStructure, 1)
+var ServiceAffiliation_ServiceAffiliationCode *smithy.Schema
+
+var _ServiceAffiliationCode = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "ServiceAffiliationCode",
+}, smithy.ShapeTypeString, 0)
 
 var SigningAlgorithm = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
@@ -1053,6 +1241,30 @@ var ValidityPeriodType_MONTHS *smithy.Schema
 
 var ValidityPeriodType_YEARS *smithy.Schema
 
+var BatchCreateCertificateAuthorityReplicaRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "BatchCreateCertificateAuthorityReplicaRequest",
+}, smithy.ShapeTypeStructure, 2)
+var BatchCreateCertificateAuthorityReplicaRequest_CertificateAuthorityArn *smithy.Schema
+
+var BatchCreateCertificateAuthorityReplicaRequest_Replicas *smithy.Schema
+
+var BatchCreateCertificateAuthorityReplicaResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "BatchCreateCertificateAuthorityReplicaResponse",
+}, smithy.ShapeTypeStructure, 2)
+var BatchCreateCertificateAuthorityReplicaResponse_Successful *smithy.Schema
+
+var BatchCreateCertificateAuthorityReplicaResponse_Failed *smithy.Schema
+
+var CreateCertificateAuthorityAssociationRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "CreateCertificateAuthorityAssociationRequest",
+}, smithy.ShapeTypeStructure, 2)
+var CreateCertificateAuthorityAssociationRequest_CertificateAuthorityArn *smithy.Schema
+
+var CreateCertificateAuthorityAssociationRequest_AssociatedResourceArn *smithy.Schema
+
 var CreateCertificateAuthorityAuditReportRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "CreateCertificateAuthorityAuditReportRequest",
@@ -1074,7 +1286,7 @@ var CreateCertificateAuthorityAuditReportResponse_S3Key *smithy.Schema
 var CreateCertificateAuthorityRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "CreateCertificateAuthorityRequest",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 8)
 var CreateCertificateAuthorityRequest_CertificateAuthorityConfiguration *smithy.Schema
 
 var CreateCertificateAuthorityRequest_RevocationConfiguration *smithy.Schema
@@ -1089,11 +1301,31 @@ var CreateCertificateAuthorityRequest_Tags *smithy.Schema
 
 var CreateCertificateAuthorityRequest_UsageMode *smithy.Schema
 
+var CreateCertificateAuthorityRequest_ServiceAffiliation *smithy.Schema
+
 var CreateCertificateAuthorityResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "CreateCertificateAuthorityResponse",
 }, smithy.ShapeTypeStructure, 1)
 var CreateCertificateAuthorityResponse_CertificateAuthorityArn *smithy.Schema
+
+var CreateCertificateAuthorityReplicaRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "CreateCertificateAuthorityReplicaRequest",
+}, smithy.ShapeTypeStructure, 4)
+var CreateCertificateAuthorityReplicaRequest_CertificateAuthorityArn *smithy.Schema
+
+var CreateCertificateAuthorityReplicaRequest_ReplicaRegion *smithy.Schema
+
+var CreateCertificateAuthorityReplicaRequest_Tags *smithy.Schema
+
+var CreateCertificateAuthorityReplicaRequest_IdempotencyToken *smithy.Schema
+
+var CreateCertificateAuthorityReplicaResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "CreateCertificateAuthorityReplicaResponse",
+}, smithy.ShapeTypeStructure, 1)
+var CreateCertificateAuthorityReplicaResponse_Replica *smithy.Schema
 
 var CreatePermissionRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
@@ -1106,6 +1338,14 @@ var CreatePermissionRequest_Principal *smithy.Schema
 var CreatePermissionRequest_SourceAccount *smithy.Schema
 
 var CreatePermissionRequest_Actions *smithy.Schema
+
+var DeleteCertificateAuthorityAssociationRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "DeleteCertificateAuthorityAssociationRequest",
+}, smithy.ShapeTypeStructure, 2)
+var DeleteCertificateAuthorityAssociationRequest_CertificateAuthorityArn *smithy.Schema
+
+var DeleteCertificateAuthorityAssociationRequest_AssociatedResourceArn *smithy.Schema
 
 var DeleteCertificateAuthorityRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
@@ -1230,7 +1470,7 @@ var ImportCertificateAuthorityCertificateRequest_CertificateChain *smithy.Schema
 var IssueCertificateRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "IssueCertificateRequest",
-}, smithy.ShapeTypeStructure, 8)
+}, smithy.ShapeTypeStructure, 9)
 var IssueCertificateRequest_ApiPassthrough *smithy.Schema
 
 var IssueCertificateRequest_CertificateAuthorityArn *smithy.Schema
@@ -1247,11 +1487,17 @@ var IssueCertificateRequest_ValidityNotBefore *smithy.Schema
 
 var IssueCertificateRequest_IdempotencyToken *smithy.Schema
 
+var IssueCertificateRequest_ReturnValues *smithy.Schema
+
 var IssueCertificateResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
 	Name:      "IssueCertificateResponse",
-}, smithy.ShapeTypeStructure, 1)
+}, smithy.ShapeTypeStructure, 3)
 var IssueCertificateResponse_CertificateArn *smithy.Schema
+
+var IssueCertificateResponse_Certificate *smithy.Schema
+
+var IssueCertificateResponse_CertificateChain *smithy.Schema
 
 var ListCertificateAuthoritiesRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
@@ -1270,6 +1516,44 @@ var ListCertificateAuthoritiesResponse = smithy.NewSchema(smithy.ShapeID{
 var ListCertificateAuthoritiesResponse_NextToken *smithy.Schema
 
 var ListCertificateAuthoritiesResponse_CertificateAuthorities *smithy.Schema
+
+var ListCertificateAuthorityAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "ListCertificateAuthorityAssociationsRequest",
+}, smithy.ShapeTypeStructure, 3)
+var ListCertificateAuthorityAssociationsRequest_MaxResults *smithy.Schema
+
+var ListCertificateAuthorityAssociationsRequest_NextToken *smithy.Schema
+
+var ListCertificateAuthorityAssociationsRequest_CertificateAuthorityArn *smithy.Schema
+
+var ListCertificateAuthorityAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "ListCertificateAuthorityAssociationsResponse",
+}, smithy.ShapeTypeStructure, 3)
+var ListCertificateAuthorityAssociationsResponse_NextToken *smithy.Schema
+
+var ListCertificateAuthorityAssociationsResponse_Associations *smithy.Schema
+
+var ListCertificateAuthorityAssociationsResponse_ServiceAffiliation *smithy.Schema
+
+var ListCertificateAuthorityReplicasRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "ListCertificateAuthorityReplicasRequest",
+}, smithy.ShapeTypeStructure, 3)
+var ListCertificateAuthorityReplicasRequest_MaxResults *smithy.Schema
+
+var ListCertificateAuthorityReplicasRequest_NextToken *smithy.Schema
+
+var ListCertificateAuthorityReplicasRequest_CertificateAuthorityArn *smithy.Schema
+
+var ListCertificateAuthorityReplicasResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.acmpca",
+	Name:      "ListCertificateAuthorityReplicasResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListCertificateAuthorityReplicasResponse_NextToken *smithy.Schema
+
+var ListCertificateAuthorityReplicasResponse_Replicas *smithy.Schema
 
 var ListPermissionsRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.acmpca",
@@ -1442,6 +1726,14 @@ func init() {
 
 	ActionType_ListPermissions = ActionType.AddMember("ListPermissions", smithyprelude.Unit)
 
+	ActionType_CreateCertificateAuthorityAssociation = ActionType.AddMember("CreateCertificateAuthorityAssociation", smithyprelude.Unit)
+
+	ActionType_DescribeCertificateAuthority = ActionType.AddMember("DescribeCertificateAuthority", smithyprelude.Unit)
+
+	ActionType_GetCertificateAuthorityCertificate = ActionType.AddMember("GetCertificateAuthorityCertificate", smithyprelude.Unit)
+
+	ActionType_DeleteCertificateAuthorityAssociation = ActionType.AddMember("DeleteCertificateAuthorityAssociation", smithyprelude.Unit)
+
 	_ActionList_member = _ActionList.AddMember("member", ActionType)
 
 	PolicyQualifierId_CPS = PolicyQualifierId.AddMember("CPS", smithyprelude.Unit)
@@ -1526,6 +1818,14 @@ func init() {
 
 	ApiPassthrough_Subject = ApiPassthrough.AddMember("Subject", ASN1Subject)
 
+	Association_CertificateAuthorityArn = Association.AddMember("CertificateAuthorityArn", _Arn)
+
+	Association_AssociatedResourceArn = Association.AddMember("AssociatedResourceArn", _AssociatedResourceArn)
+
+	Association_CreatedAt = Association.AddMember("CreatedAt", _TStamp)
+
+	_AssociationList_member = _AssociationList.AddMember("member", Association)
+
 	AuditReportResponseFormat_JSON = AuditReportResponseFormat.AddMember("JSON", smithyprelude.Unit)
 
 	AuditReportResponseFormat_CSV = AuditReportResponseFormat.AddMember("CSV", smithyprelude.Unit)
@@ -1535,6 +1835,20 @@ func init() {
 	AuditReportStatus_SUCCESS = AuditReportStatus.AddMember("SUCCESS", smithyprelude.Unit)
 
 	AuditReportStatus_FAILED = AuditReportStatus.AddMember("FAILED", smithyprelude.Unit)
+
+	Tag_Key = Tag.AddMember("Key", _TagKey)
+
+	Tag_Value = Tag.AddMember("Value", _TagValue)
+
+	_TagList_member = _TagList.AddMember("member", Tag)
+
+	BatchCreateCertificateAuthorityReplicaRequestEntry_ReplicaRegion = BatchCreateCertificateAuthorityReplicaRequestEntry.AddMember("ReplicaRegion", _AwsRegion)
+
+	BatchCreateCertificateAuthorityReplicaRequestEntry_Tags = BatchCreateCertificateAuthorityReplicaRequestEntry.AddMember("Tags", _TagList)
+
+	BatchCreateCertificateAuthorityReplicaRequestEntry_IdempotencyToken = BatchCreateCertificateAuthorityReplicaRequestEntry.AddMember("IdempotencyToken", _ClientToken)
+
+	_BatchCreateCertificateAuthorityReplicaRequestEntryList_member = _BatchCreateCertificateAuthorityReplicaRequestEntryList.AddMember("member", BatchCreateCertificateAuthorityReplicaRequestEntry)
 
 	CertificateAuthorityType_ROOT = CertificateAuthorityType.AddMember("ROOT", smithyprelude.Unit)
 
@@ -1662,6 +1976,16 @@ func init() {
 
 	CertificateAuthorityUsageMode_SHORT_LIVED_CERTIFICATE = CertificateAuthorityUsageMode.AddMember("SHORT_LIVED_CERTIFICATE", smithyprelude.Unit)
 
+	CertificateAuthorityUsageMode_SERVICE_AFFILIATED = CertificateAuthorityUsageMode.AddMember("SERVICE_AFFILIATED", smithyprelude.Unit)
+
+	ServiceAffiliation_ServiceAffiliationCode = ServiceAffiliation.AddMember("ServiceAffiliationCode", _ServiceAffiliationCode)
+
+	MultiRegionType_PRIMARY = MultiRegionType.AddMember("PRIMARY", smithyprelude.Unit)
+
+	MultiRegionType_REPLICA = MultiRegionType.AddMember("REPLICA", smithyprelude.Unit)
+
+	MultiRegionConfiguration_MultiRegionType = MultiRegionConfiguration.AddMember("MultiRegionType", MultiRegionType)
+
 	CertificateAuthority_Arn = CertificateAuthority.AddMember("Arn", _Arn)
 
 	CertificateAuthority_OwnerAccount = CertificateAuthority.AddMember("OwnerAccount", _AccountId)
@@ -1692,11 +2016,39 @@ func init() {
 
 	CertificateAuthority_UsageMode = CertificateAuthority.AddMember("UsageMode", CertificateAuthorityUsageMode)
 
+	CertificateAuthority_ServiceAffiliation = CertificateAuthority.AddMember("ServiceAffiliation", ServiceAffiliation)
+
+	CertificateAuthority_MultiRegionConfiguration = CertificateAuthority.AddMember("MultiRegionConfiguration", MultiRegionConfiguration)
+
 	_CertificateAuthorities_member = _CertificateAuthorities.AddMember("member", CertificateAuthority)
 
 	CertificateMismatchException_message = CertificateMismatchException.AddMember("message", _String)
 
 	ConcurrentModificationException_message = ConcurrentModificationException.AddMember("message", _String)
+
+	ConflictException_message = ConflictException.AddMember("message", _String)
+
+	ConflictException_resourceId = ConflictException.AddMember("resourceId", _String)
+
+	ReplicaFailureReason_REQUEST_TIMED_OUT = ReplicaFailureReason.AddMember("REQUEST_TIMED_OUT", smithyprelude.Unit)
+
+	ReplicaFailureReason_LIMIT_EXCEEDED = ReplicaFailureReason.AddMember("LIMIT_EXCEEDED", smithyprelude.Unit)
+
+	ReplicaFailureReason_INVALID_TAG = ReplicaFailureReason.AddMember("INVALID_TAG", smithyprelude.Unit)
+
+	ReplicaFailureReason_CONFLICT = ReplicaFailureReason.AddMember("CONFLICT", smithyprelude.Unit)
+
+	ReplicaFailureReason_REQUEST_IN_PROGRESS = ReplicaFailureReason.AddMember("REQUEST_IN_PROGRESS", smithyprelude.Unit)
+
+	ReplicaFailureReason_OTHER = ReplicaFailureReason.AddMember("OTHER", smithyprelude.Unit)
+
+	FailedReplica_Region = FailedReplica.AddMember("Region", _AwsRegion)
+
+	FailedReplica_FailureReason = FailedReplica.AddMember("FailureReason", ReplicaFailureReason)
+
+	FailedReplica_Message = FailedReplica.AddMember("Message", _String)
+
+	_FailedReplicas_member = _FailedReplicas.AddMember("member", FailedReplica)
 
 	InvalidArgsException_message = InvalidArgsException.AddMember("message", _String)
 
@@ -1711,6 +2063,10 @@ func init() {
 	InvalidStateException_message = InvalidStateException.AddMember("message", _String)
 
 	InvalidTagException_message = InvalidTagException.AddMember("message", _String)
+
+	IssueCertificateReturnValue_ARN = IssueCertificateReturnValue.AddMember("ARN", smithyprelude.Unit)
+
+	IssueCertificateReturnValue_CERTIFICATE = IssueCertificateReturnValue.AddMember("CERTIFICATE", smithyprelude.Unit)
 
 	LimitExceededException_message = LimitExceededException.AddMember("message", _String)
 
@@ -1736,11 +2092,23 @@ func init() {
 
 	_PermissionList_member = _PermissionList.AddMember("member", Permission)
 
+	Replica_Arn = Replica.AddMember("Arn", _Arn)
+
+	Replica_Region = Replica.AddMember("Region", _AwsRegion)
+
+	Replica_Status = Replica.AddMember("Status", CertificateAuthorityStatus)
+
+	Replica_FailureReason = Replica.AddMember("FailureReason", FailureReason)
+
+	_Replicas_member = _Replicas.AddMember("member", Replica)
+
 	RequestAlreadyProcessedException_message = RequestAlreadyProcessedException.AddMember("message", _String)
 
 	RequestFailedException_message = RequestFailedException.AddMember("message", _String)
 
 	RequestInProgressException_message = RequestInProgressException.AddMember("message", _String)
+
+	ResourceInUseException_message = ResourceInUseException.AddMember("message", _String)
 
 	ResourceNotFoundException_message = ResourceNotFoundException.AddMember("message", _String)
 
@@ -1764,12 +2132,6 @@ func init() {
 
 	RevocationReason_A_A_COMPROMISE = RevocationReason.AddMember("A_A_COMPROMISE", smithyprelude.Unit)
 
-	Tag_Key = Tag.AddMember("Key", _TagKey)
-
-	Tag_Value = Tag.AddMember("Value", _TagValue)
-
-	_TagList_member = _TagList.AddMember("member", Tag)
-
 	TooManyTagsException_message = TooManyTagsException.AddMember("message", _String)
 
 	ValidityPeriodType_END_DATE = ValidityPeriodType.AddMember("END_DATE", smithyprelude.Unit)
@@ -1785,6 +2147,18 @@ func init() {
 	Validity_Value = Validity.AddMember("Value", _PositiveLong)
 
 	Validity_Type = Validity.AddMember("Type", ValidityPeriodType)
+
+	BatchCreateCertificateAuthorityReplicaRequest_CertificateAuthorityArn = BatchCreateCertificateAuthorityReplicaRequest.AddMember("CertificateAuthorityArn", _Arn)
+
+	BatchCreateCertificateAuthorityReplicaRequest_Replicas = BatchCreateCertificateAuthorityReplicaRequest.AddMember("Replicas", _BatchCreateCertificateAuthorityReplicaRequestEntryList)
+
+	BatchCreateCertificateAuthorityReplicaResponse_Successful = BatchCreateCertificateAuthorityReplicaResponse.AddMember("Successful", _Replicas)
+
+	BatchCreateCertificateAuthorityReplicaResponse_Failed = BatchCreateCertificateAuthorityReplicaResponse.AddMember("Failed", _FailedReplicas)
+
+	CreateCertificateAuthorityAssociationRequest_CertificateAuthorityArn = CreateCertificateAuthorityAssociationRequest.AddMember("CertificateAuthorityArn", _Arn)
+
+	CreateCertificateAuthorityAssociationRequest_AssociatedResourceArn = CreateCertificateAuthorityAssociationRequest.AddMember("AssociatedResourceArn", _AssociatedResourceArn)
 
 	CreateCertificateAuthorityAuditReportRequest_CertificateAuthorityArn = CreateCertificateAuthorityAuditReportRequest.AddMember("CertificateAuthorityArn", _Arn)
 
@@ -1810,7 +2184,19 @@ func init() {
 
 	CreateCertificateAuthorityRequest_UsageMode = CreateCertificateAuthorityRequest.AddMember("UsageMode", CertificateAuthorityUsageMode)
 
+	CreateCertificateAuthorityRequest_ServiceAffiliation = CreateCertificateAuthorityRequest.AddMember("ServiceAffiliation", ServiceAffiliation)
+
 	CreateCertificateAuthorityResponse_CertificateAuthorityArn = CreateCertificateAuthorityResponse.AddMember("CertificateAuthorityArn", _Arn)
+
+	CreateCertificateAuthorityReplicaRequest_CertificateAuthorityArn = CreateCertificateAuthorityReplicaRequest.AddMember("CertificateAuthorityArn", _Arn)
+
+	CreateCertificateAuthorityReplicaRequest_ReplicaRegion = CreateCertificateAuthorityReplicaRequest.AddMember("ReplicaRegion", _AwsRegion)
+
+	CreateCertificateAuthorityReplicaRequest_Tags = CreateCertificateAuthorityReplicaRequest.AddMember("Tags", _TagList)
+
+	CreateCertificateAuthorityReplicaRequest_IdempotencyToken = CreateCertificateAuthorityReplicaRequest.AddMember("IdempotencyToken", _ClientToken)
+
+	CreateCertificateAuthorityReplicaResponse_Replica = CreateCertificateAuthorityReplicaResponse.AddMember("Replica", Replica)
 
 	CreatePermissionRequest_CertificateAuthorityArn = CreatePermissionRequest.AddMember("CertificateAuthorityArn", _Arn)
 
@@ -1819,6 +2205,10 @@ func init() {
 	CreatePermissionRequest_SourceAccount = CreatePermissionRequest.AddMember("SourceAccount", _AccountId)
 
 	CreatePermissionRequest_Actions = CreatePermissionRequest.AddMember("Actions", _ActionList)
+
+	DeleteCertificateAuthorityAssociationRequest_CertificateAuthorityArn = DeleteCertificateAuthorityAssociationRequest.AddMember("CertificateAuthorityArn", _Arn)
+
+	DeleteCertificateAuthorityAssociationRequest_AssociatedResourceArn = DeleteCertificateAuthorityAssociationRequest.AddMember("AssociatedResourceArn", _AssociatedResourceArn)
 
 	DeleteCertificateAuthorityRequest_CertificateAuthorityArn = DeleteCertificateAuthorityRequest.AddMember("CertificateAuthorityArn", _Arn)
 
@@ -1892,7 +2282,13 @@ func init() {
 
 	IssueCertificateRequest_IdempotencyToken = IssueCertificateRequest.AddMember("IdempotencyToken", _IdempotencyToken)
 
+	IssueCertificateRequest_ReturnValues = IssueCertificateRequest.AddMember("ReturnValues", IssueCertificateReturnValue)
+
 	IssueCertificateResponse_CertificateArn = IssueCertificateResponse.AddMember("CertificateArn", _Arn)
+
+	IssueCertificateResponse_Certificate = IssueCertificateResponse.AddMember("Certificate", _CertificateBody)
+
+	IssueCertificateResponse_CertificateChain = IssueCertificateResponse.AddMember("CertificateChain", _CertificateChain)
 
 	ListCertificateAuthoritiesRequest_MaxResults = ListCertificateAuthoritiesRequest.AddMember("MaxResults", _MaxResults)
 
@@ -1903,6 +2299,28 @@ func init() {
 	ListCertificateAuthoritiesResponse_NextToken = ListCertificateAuthoritiesResponse.AddMember("NextToken", _NextToken)
 
 	ListCertificateAuthoritiesResponse_CertificateAuthorities = ListCertificateAuthoritiesResponse.AddMember("CertificateAuthorities", _CertificateAuthorities)
+
+	ListCertificateAuthorityAssociationsRequest_MaxResults = ListCertificateAuthorityAssociationsRequest.AddMember("MaxResults", _MaxResults)
+
+	ListCertificateAuthorityAssociationsRequest_NextToken = ListCertificateAuthorityAssociationsRequest.AddMember("NextToken", _NextToken)
+
+	ListCertificateAuthorityAssociationsRequest_CertificateAuthorityArn = ListCertificateAuthorityAssociationsRequest.AddMember("CertificateAuthorityArn", _Arn)
+
+	ListCertificateAuthorityAssociationsResponse_NextToken = ListCertificateAuthorityAssociationsResponse.AddMember("NextToken", _NextToken)
+
+	ListCertificateAuthorityAssociationsResponse_Associations = ListCertificateAuthorityAssociationsResponse.AddMember("Associations", _AssociationList)
+
+	ListCertificateAuthorityAssociationsResponse_ServiceAffiliation = ListCertificateAuthorityAssociationsResponse.AddMember("ServiceAffiliation", ServiceAffiliation)
+
+	ListCertificateAuthorityReplicasRequest_MaxResults = ListCertificateAuthorityReplicasRequest.AddMember("MaxResults", _MaxResults)
+
+	ListCertificateAuthorityReplicasRequest_NextToken = ListCertificateAuthorityReplicasRequest.AddMember("NextToken", _NextToken)
+
+	ListCertificateAuthorityReplicasRequest_CertificateAuthorityArn = ListCertificateAuthorityReplicasRequest.AddMember("CertificateAuthorityArn", _Arn)
+
+	ListCertificateAuthorityReplicasResponse_NextToken = ListCertificateAuthorityReplicasResponse.AddMember("NextToken", _NextToken)
+
+	ListCertificateAuthorityReplicasResponse_Replicas = ListCertificateAuthorityReplicasResponse.AddMember("Replicas", _Replicas)
 
 	ListPermissionsRequest_MaxResults = ListPermissionsRequest.AddMember("MaxResults", _MaxResults)
 

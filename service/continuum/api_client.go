@@ -216,7 +216,7 @@ func New(options Options, optFns ...func(*Options)) *Client {
 
 	resolveAuthSchemeResolver(&options)
 
-	options.Protocol = restjson1.New(schemas.ContinuumControlPlane)
+	options.Protocol = restjson1.New(schemas.Continuum)
 
 	for _, fn := range optFns {
 		fn(&options)

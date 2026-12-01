@@ -423,6 +423,42 @@ func TestCheckResponseSnapshot_CreateReservation(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_CreateRoleAssociation(t *testing.T) {
+	want := &CreateRoleAssociationOutput{
+		TargetArn: ptr.String("__TargetArn__"),
+		RoleType:  ptr.String("__RoleType__"),
+		Principal: &types.PrincipalOutputMemberIam{
+			Value: types.IamPrincipalOutput{
+				Arn:              ptr.String("__Arn__"),
+				ResolvedUniqueId: ptr.String("__ResolvedUniqueId__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateRoleAssociation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateRoleAssociation(context.Background(), &CreateRoleAssociationInput{
+		TargetArn: ptr.String("__TargetArn__"),
+		RoleType:  ptr.String("__RoleType__"),
+		Principal: &types.PrincipalInputMemberIam{
+			Value: types.IamPrincipalInput{
+				Arn: ptr.String("__Arn__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateRoleAssociation.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_CreateScheduledAction(t *testing.T) {
 	want := &CreateScheduledActionOutput{
 		ScheduledAction: &types.ScheduledActionResponse{
@@ -974,6 +1010,42 @@ func TestCheckResponseSnapshot_DeleteResourcePolicy(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_DeleteRoleAssociation(t *testing.T) {
+	want := &DeleteRoleAssociationOutput{
+		TargetArn: ptr.String("__TargetArn__"),
+		RoleType:  ptr.String("__RoleType__"),
+		Principal: &types.PrincipalOutputMemberIam{
+			Value: types.IamPrincipalOutput{
+				Arn:              ptr.String("__Arn__"),
+				ResolvedUniqueId: ptr.String("__ResolvedUniqueId__"),
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("DeleteRoleAssociation.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteRoleAssociation(context.Background(), &DeleteRoleAssociationInput{
+		TargetArn: ptr.String("__TargetArn__"),
+		RoleType:  ptr.String("__RoleType__"),
+		Principal: &types.PrincipalInputMemberIam{
+			Value: types.IamPrincipalInput{
+				Arn: ptr.String("__Arn__"),
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteRoleAssociation.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_DeleteScheduledAction(t *testing.T) {
 	want := &DeleteScheduledActionOutput{
 		ScheduledAction: &types.ScheduledActionResponse{
@@ -1377,6 +1449,106 @@ func TestCheckResponseSnapshot_GetEndpointAccess(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetEndpointAccess.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetExpressConfiguration(t *testing.T) {
+	want := &GetExpressConfigurationOutput{
+		ExpressConfiguration: &types.ExpressConfiguration{
+			WorkgroupArn:  ptr.String("__WorkgroupArn__"),
+			WorkgroupName: ptr.String("__WorkgroupName__"),
+			ConfigParameters: []types.ConfigParameter{
+				{
+					ParameterKey:   ptr.String("__ParameterKey__"),
+					ParameterValue: ptr.String("__ParameterValue__"),
+				},
+				{
+					ParameterKey:   ptr.String("__ParameterKey__"),
+					ParameterValue: ptr.String("__ParameterValue__"),
+				},
+			},
+			MaxCapacity: ptr.Int32(1),
+			Endpoint: &types.Endpoint{
+				Address: ptr.String("__Address__"),
+				Port:    ptr.Int32(1),
+				VpcEndpoints: []types.VpcEndpoint{
+					{
+						VpcEndpointId: ptr.String("__VpcEndpointId__"),
+						VpcId:         ptr.String("__VpcId__"),
+						NetworkInterfaces: []types.NetworkInterface{
+							{
+								NetworkInterfaceId: ptr.String("__NetworkInterfaceId__"),
+								SubnetId:           ptr.String("__SubnetId__"),
+								PrivateIpAddress:   ptr.String("__PrivateIpAddress__"),
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								Ipv6Address:        ptr.String("__Ipv6Address__"),
+							},
+							{
+								NetworkInterfaceId: ptr.String("__NetworkInterfaceId__"),
+								SubnetId:           ptr.String("__SubnetId__"),
+								PrivateIpAddress:   ptr.String("__PrivateIpAddress__"),
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								Ipv6Address:        ptr.String("__Ipv6Address__"),
+							},
+						},
+					},
+					{
+						VpcEndpointId: ptr.String("__VpcEndpointId__"),
+						VpcId:         ptr.String("__VpcId__"),
+						NetworkInterfaces: []types.NetworkInterface{
+							{
+								NetworkInterfaceId: ptr.String("__NetworkInterfaceId__"),
+								SubnetId:           ptr.String("__SubnetId__"),
+								PrivateIpAddress:   ptr.String("__PrivateIpAddress__"),
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								Ipv6Address:        ptr.String("__Ipv6Address__"),
+							},
+							{
+								NetworkInterfaceId: ptr.String("__NetworkInterfaceId__"),
+								SubnetId:           ptr.String("__SubnetId__"),
+								PrivateIpAddress:   ptr.String("__PrivateIpAddress__"),
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								Ipv6Address:        ptr.String("__Ipv6Address__"),
+							},
+						},
+					},
+				},
+			},
+			DbName: ptr.String("__DbName__"),
+			LoggingConfiguration: &types.LoggingConfigurationStatus{
+				LogExports: []types.LogExport{
+					types.LogExport("useractivitylog"),
+					types.LogExport("useractivitylog"),
+				},
+				S3TablePublishStatus: &types.ExpressS3TablePublishStatus{
+					S3Tables: []string{
+						"__Member__",
+						"__Member__",
+					},
+					S3TableNamespace:   ptr.String("__S3TableNamespace__"),
+					S3TableGranularity: types.ExpressS3TableGranularity("workgroup"),
+					EnabledAll:         ptr.Bool(true),
+					LastIngestionTimes: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetExpressConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetExpressConfiguration(context.Background(), &GetExpressConfigurationInput{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetExpressConfiguration.response", err)
 	}
 }
 
@@ -2398,6 +2570,66 @@ func TestCheckResponseSnapshot_ListReservations(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListRoleAssociations(t *testing.T) {
+	want := &ListRoleAssociationsOutput{
+		TargetArn: ptr.String("__TargetArn__"),
+		RoleAssociations: []types.RoleAssociationEntry{
+			{
+				RoleType: ptr.String("__RoleType__"),
+				Principals: []types.PrincipalOutput{
+					&types.PrincipalOutputMemberIam{
+						Value: types.IamPrincipalOutput{
+							Arn:              ptr.String("__Arn__"),
+							ResolvedUniqueId: ptr.String("__ResolvedUniqueId__"),
+						},
+					},
+					&types.PrincipalOutputMemberIam{
+						Value: types.IamPrincipalOutput{
+							Arn:              ptr.String("__Arn__"),
+							ResolvedUniqueId: ptr.String("__ResolvedUniqueId__"),
+						},
+					},
+				},
+			},
+			{
+				RoleType: ptr.String("__RoleType__"),
+				Principals: []types.PrincipalOutput{
+					&types.PrincipalOutputMemberIam{
+						Value: types.IamPrincipalOutput{
+							Arn:              ptr.String("__Arn__"),
+							ResolvedUniqueId: ptr.String("__ResolvedUniqueId__"),
+						},
+					},
+					&types.PrincipalOutputMemberIam{
+						Value: types.IamPrincipalOutput{
+							Arn:              ptr.String("__Arn__"),
+							ResolvedUniqueId: ptr.String("__ResolvedUniqueId__"),
+						},
+					},
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListRoleAssociations.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListRoleAssociations(context.Background(), &ListRoleAssociationsInput{
+		TargetArn: ptr.String("__TargetArn__"),
+		RoleType:  ptr.String("__RoleType__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListRoleAssociations.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListScheduledActions(t *testing.T) {
 	want := &ListScheduledActionsOutput{
 		NextToken: ptr.String("__NextToken__"),
@@ -3406,6 +3638,132 @@ func TestCheckResponseSnapshot_UpdateEndpointAccess(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateEndpointAccess.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateExpressConfiguration(t *testing.T) {
+	want := &UpdateExpressConfigurationOutput{
+		ExpressConfiguration: &types.ExpressConfiguration{
+			WorkgroupArn:  ptr.String("__WorkgroupArn__"),
+			WorkgroupName: ptr.String("__WorkgroupName__"),
+			ConfigParameters: []types.ConfigParameter{
+				{
+					ParameterKey:   ptr.String("__ParameterKey__"),
+					ParameterValue: ptr.String("__ParameterValue__"),
+				},
+				{
+					ParameterKey:   ptr.String("__ParameterKey__"),
+					ParameterValue: ptr.String("__ParameterValue__"),
+				},
+			},
+			MaxCapacity: ptr.Int32(1),
+			Endpoint: &types.Endpoint{
+				Address: ptr.String("__Address__"),
+				Port:    ptr.Int32(1),
+				VpcEndpoints: []types.VpcEndpoint{
+					{
+						VpcEndpointId: ptr.String("__VpcEndpointId__"),
+						VpcId:         ptr.String("__VpcId__"),
+						NetworkInterfaces: []types.NetworkInterface{
+							{
+								NetworkInterfaceId: ptr.String("__NetworkInterfaceId__"),
+								SubnetId:           ptr.String("__SubnetId__"),
+								PrivateIpAddress:   ptr.String("__PrivateIpAddress__"),
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								Ipv6Address:        ptr.String("__Ipv6Address__"),
+							},
+							{
+								NetworkInterfaceId: ptr.String("__NetworkInterfaceId__"),
+								SubnetId:           ptr.String("__SubnetId__"),
+								PrivateIpAddress:   ptr.String("__PrivateIpAddress__"),
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								Ipv6Address:        ptr.String("__Ipv6Address__"),
+							},
+						},
+					},
+					{
+						VpcEndpointId: ptr.String("__VpcEndpointId__"),
+						VpcId:         ptr.String("__VpcId__"),
+						NetworkInterfaces: []types.NetworkInterface{
+							{
+								NetworkInterfaceId: ptr.String("__NetworkInterfaceId__"),
+								SubnetId:           ptr.String("__SubnetId__"),
+								PrivateIpAddress:   ptr.String("__PrivateIpAddress__"),
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								Ipv6Address:        ptr.String("__Ipv6Address__"),
+							},
+							{
+								NetworkInterfaceId: ptr.String("__NetworkInterfaceId__"),
+								SubnetId:           ptr.String("__SubnetId__"),
+								PrivateIpAddress:   ptr.String("__PrivateIpAddress__"),
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								Ipv6Address:        ptr.String("__Ipv6Address__"),
+							},
+						},
+					},
+				},
+			},
+			DbName: ptr.String("__DbName__"),
+			LoggingConfiguration: &types.LoggingConfigurationStatus{
+				LogExports: []types.LogExport{
+					types.LogExport("useractivitylog"),
+					types.LogExport("useractivitylog"),
+				},
+				S3TablePublishStatus: &types.ExpressS3TablePublishStatus{
+					S3Tables: []string{
+						"__Member__",
+						"__Member__",
+					},
+					S3TableNamespace:   ptr.String("__S3TableNamespace__"),
+					S3TableGranularity: types.ExpressS3TableGranularity("workgroup"),
+					EnabledAll:         ptr.Bool(true),
+					LastIngestionTimes: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateExpressConfiguration.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateExpressConfiguration(context.Background(), &UpdateExpressConfigurationInput{
+		ConfigParameters: []types.ConfigParameter{
+			{
+				ParameterKey:   ptr.String("__ParameterKey__"),
+				ParameterValue: ptr.String("__ParameterValue__"),
+			},
+			{
+				ParameterKey:   ptr.String("__ParameterKey__"),
+				ParameterValue: ptr.String("__ParameterValue__"),
+			},
+		},
+		MaxCapacity: ptr.Int32(1),
+		LoggingConfiguration: &types.LoggingConfiguration{
+			LogExports: []types.LogExport{
+				types.LogExport("useractivitylog"),
+				types.LogExport("useractivitylog"),
+			},
+			LogDestinationType: types.LogDestinationType("s3table"),
+			S3TableAction:      types.S3TableAction("Enable"),
+			S3TableNames: []string{
+				"__Member__",
+				"__Member__",
+			},
+			S3TableKmsKeyId:    ptr.String("__S3TableKmsKeyId__"),
+			S3TableGranularity: types.ExpressS3TableGranularity("workgroup"),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateExpressConfiguration.response", err)
 	}
 }
 

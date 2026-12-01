@@ -103,6 +103,11 @@ type GetAgentRuntimeEndpointOutput struct {
 	// The currently deployed version of the AgentCore Runtime on the endpoint.
 	LiveVersion *string
 
+	// The quarantine status of the AgentCore Runtime endpoint. This field is present
+	// only when the endpoint is quarantined or its quarantine is being applied. Use
+	// GetAgentRuntime for the runtime's quarantine status.
+	QuarantineStatus types.AgentRuntimeQuarantineStatus
+
 	// The target version of the AgentCore Runtime for the endpoint.
 	TargetVersion *string
 
@@ -146,6 +151,9 @@ func (v *GetAgentRuntimeEndpointOutput) SerializeMembers(s smithy.ShapeSerialize
 	if v.Name != nil {
 		s.WriteString(schemas.GetAgentRuntimeEndpointResponse_name, *v.Name)
 	}
+	if v.QuarantineStatus != "" {
+		s.WriteString(schemas.GetAgentRuntimeEndpointResponse_quarantineStatus, string(v.QuarantineStatus))
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.GetAgentRuntimeEndpointResponse_status, string(v.Status))
 	}
@@ -183,6 +191,13 @@ func (v *GetAgentRuntimeEndpointOutput) Deserialize(d smithy.ShapeDeserializer) 
 		case schemas.GetAgentRuntimeEndpointResponse_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.GetAgentRuntimeEndpointResponse_name, v.Name)
+		case schemas.GetAgentRuntimeEndpointResponse_quarantineStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetAgentRuntimeEndpointResponse_quarantineStatus, &ev); err != nil {
+				return err
+			}
+			v.QuarantineStatus = types.AgentRuntimeQuarantineStatus(ev)
+			return nil
 		case schemas.GetAgentRuntimeEndpointResponse_status:
 			var ev string
 			if err := d.ReadString(schemas.GetAgentRuntimeEndpointResponse_status, &ev); err != nil {

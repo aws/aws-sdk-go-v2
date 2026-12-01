@@ -141,6 +141,55 @@ func serdeRespXMLErrorEnvelope(body []byte, code string) []byte {
 	}
 	return []byte("<ErrorResponse><Error><Code>" + code + "</Code>" + inner + "</Error></ErrorResponse>")
 }
+func TestUpdateResponseSnapshot_BatchCreateCertificateAuthorityReplica(t *testing.T) {
+	want := &BatchCreateCertificateAuthorityReplicaOutput{
+		Successful: []types.Replica{
+			{
+				Arn:           ptr.String("__Arn__"),
+				Region:        ptr.String("__Region__"),
+				Status:        types.CertificateAuthorityStatus("CREATING"),
+				FailureReason: types.FailureReason("REQUEST_TIMED_OUT"),
+			},
+			{
+				Arn:           ptr.String("__Arn__"),
+				Region:        ptr.String("__Region__"),
+				Status:        types.CertificateAuthorityStatus("CREATING"),
+				FailureReason: types.FailureReason("REQUEST_TIMED_OUT"),
+			},
+		},
+		Failed: []types.FailedReplica{
+			{
+				Region:        ptr.String("__Region__"),
+				FailureReason: types.ReplicaFailureReason("REQUEST_TIMED_OUT"),
+				Message:       ptr.String("__Message__"),
+			},
+			{
+				Region:        ptr.String("__Region__"),
+				FailureReason: types.ReplicaFailureReason("REQUEST_TIMED_OUT"),
+				Message:       ptr.String("__Message__"),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.ACMPrivateCA)
+	opSchema := smithy.NewOperationSchema(schemas.BatchCreateCertificateAuthorityReplica, schemas.BatchCreateCertificateAuthorityReplicaResponse, schemas.BatchCreateCertificateAuthorityReplicaResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("BatchCreateCertificateAuthorityReplica.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateCertificateAuthority(t *testing.T) {
 	want := &CreateCertificateAuthorityOutput{
 		CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
@@ -161,6 +210,28 @@ func TestUpdateResponseSnapshot_CreateCertificateAuthority(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("CreateCertificateAuthority.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateCertificateAuthorityAssociation(t *testing.T) {
+	want := &CreateCertificateAuthorityAssociationOutput{}
+	proto := rpcv2.NewCBOR(schemas.ACMPrivateCA)
+	opSchema := smithy.NewOperationSchema(schemas.CreateCertificateAuthorityAssociation, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateCertificateAuthorityAssociation.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -186,6 +257,35 @@ func TestUpdateResponseSnapshot_CreateCertificateAuthorityAuditReport(t *testing
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("CreateCertificateAuthorityAuditReport.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateCertificateAuthorityReplica(t *testing.T) {
+	want := &CreateCertificateAuthorityReplicaOutput{
+		Replica: &types.Replica{
+			Arn:           ptr.String("__Arn__"),
+			Region:        ptr.String("__Region__"),
+			Status:        types.CertificateAuthorityStatus("CREATING"),
+			FailureReason: types.FailureReason("REQUEST_TIMED_OUT"),
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.ACMPrivateCA)
+	opSchema := smithy.NewOperationSchema(schemas.CreateCertificateAuthorityReplica, schemas.CreateCertificateAuthorityReplicaResponse, schemas.CreateCertificateAuthorityReplicaResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateCertificateAuthorityReplica.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -230,6 +330,28 @@ func TestUpdateResponseSnapshot_DeleteCertificateAuthority(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("DeleteCertificateAuthority.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteCertificateAuthorityAssociation(t *testing.T) {
+	want := &DeleteCertificateAuthorityAssociationOutput{}
+	proto := rpcv2.NewCBOR(schemas.ACMPrivateCA)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteCertificateAuthorityAssociation, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteCertificateAuthorityAssociation.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -451,6 +573,12 @@ func TestUpdateResponseSnapshot_DescribeCertificateAuthority(t *testing.T) {
 			RestorableUntil:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 			KeyStorageSecurityStandard: types.KeyStorageSecurityStandard("FIPS_140_2_LEVEL_2_OR_HIGHER"),
 			UsageMode:                  types.CertificateAuthorityUsageMode("GENERAL_PURPOSE"),
+			ServiceAffiliation: &types.ServiceAffiliation{
+				ServiceAffiliationCode: ptr.String("__ServiceAffiliationCode__"),
+			},
+			MultiRegionConfiguration: &types.MultiRegionConfiguration{
+				MultiRegionType: types.MultiRegionType("PRIMARY"),
+			},
 		},
 	}
 	proto := rpcv2.NewCBOR(schemas.ACMPrivateCA)
@@ -622,7 +750,9 @@ func TestUpdateResponseSnapshot_ImportCertificateAuthorityCertificate(t *testing
 
 func TestUpdateResponseSnapshot_IssueCertificate(t *testing.T) {
 	want := &IssueCertificateOutput{
-		CertificateArn: ptr.String("__CertificateArn__"),
+		CertificateArn:   ptr.String("__CertificateArn__"),
+		Certificate:      ptr.String("__Certificate__"),
+		CertificateChain: ptr.String("__CertificateChain__"),
 	}
 	proto := rpcv2.NewCBOR(schemas.ACMPrivateCA)
 	opSchema := smithy.NewOperationSchema(schemas.IssueCertificate, schemas.IssueCertificateResponse, schemas.IssueCertificateResponse)
@@ -819,6 +949,12 @@ func TestUpdateResponseSnapshot_ListCertificateAuthorities(t *testing.T) {
 				RestorableUntil:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				KeyStorageSecurityStandard: types.KeyStorageSecurityStandard("FIPS_140_2_LEVEL_2_OR_HIGHER"),
 				UsageMode:                  types.CertificateAuthorityUsageMode("GENERAL_PURPOSE"),
+				ServiceAffiliation: &types.ServiceAffiliation{
+					ServiceAffiliationCode: ptr.String("__ServiceAffiliationCode__"),
+				},
+				MultiRegionConfiguration: &types.MultiRegionConfiguration{
+					MultiRegionType: types.MultiRegionType("PRIMARY"),
+				},
 			},
 			{
 				Arn:               ptr.String("__Arn__"),
@@ -991,6 +1127,12 @@ func TestUpdateResponseSnapshot_ListCertificateAuthorities(t *testing.T) {
 				RestorableUntil:            ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				KeyStorageSecurityStandard: types.KeyStorageSecurityStandard("FIPS_140_2_LEVEL_2_OR_HIGHER"),
 				UsageMode:                  types.CertificateAuthorityUsageMode("GENERAL_PURPOSE"),
+				ServiceAffiliation: &types.ServiceAffiliation{
+					ServiceAffiliationCode: ptr.String("__ServiceAffiliationCode__"),
+				},
+				MultiRegionConfiguration: &types.MultiRegionConfiguration{
+					MultiRegionType: types.MultiRegionType("PRIMARY"),
+				},
 			},
 		},
 	}
@@ -1010,6 +1152,83 @@ func TestUpdateResponseSnapshot_ListCertificateAuthorities(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListCertificateAuthorities.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListCertificateAuthorityAssociations(t *testing.T) {
+	want := &ListCertificateAuthorityAssociationsOutput{
+		NextToken: ptr.String("__NextToken__"),
+		Associations: []types.Association{
+			{
+				CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+				AssociatedResourceArn:   ptr.String("__AssociatedResourceArn__"),
+				CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				CertificateAuthorityArn: ptr.String("__CertificateAuthorityArn__"),
+				AssociatedResourceArn:   ptr.String("__AssociatedResourceArn__"),
+				CreatedAt:               ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		ServiceAffiliation: &types.ServiceAffiliation{
+			ServiceAffiliationCode: ptr.String("__ServiceAffiliationCode__"),
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.ACMPrivateCA)
+	opSchema := smithy.NewOperationSchema(schemas.ListCertificateAuthorityAssociations, schemas.ListCertificateAuthorityAssociationsResponse, schemas.ListCertificateAuthorityAssociationsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListCertificateAuthorityAssociations.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListCertificateAuthorityReplicas(t *testing.T) {
+	want := &ListCertificateAuthorityReplicasOutput{
+		NextToken: ptr.String("__NextToken__"),
+		Replicas: []types.Replica{
+			{
+				Arn:           ptr.String("__Arn__"),
+				Region:        ptr.String("__Region__"),
+				Status:        types.CertificateAuthorityStatus("CREATING"),
+				FailureReason: types.FailureReason("REQUEST_TIMED_OUT"),
+			},
+			{
+				Arn:           ptr.String("__Arn__"),
+				Region:        ptr.String("__Region__"),
+				Status:        types.CertificateAuthorityStatus("CREATING"),
+				FailureReason: types.FailureReason("REQUEST_TIMED_OUT"),
+			},
+		},
+	}
+	proto := rpcv2.NewCBOR(schemas.ACMPrivateCA)
+	opSchema := smithy.NewOperationSchema(schemas.ListCertificateAuthorityReplicas, schemas.ListCertificateAuthorityReplicasResponse, schemas.ListCertificateAuthorityReplicasResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListCertificateAuthorityReplicas.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1278,12 +1497,38 @@ func TestUpdateResponseSnapshot_Error_ConcurrentModificationException(t *testing
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
+	want := &types.ConflictException{
+		Message:    ptr.String("__Message__"),
+		ResourceId: ptr.String("__ResourceId__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.ACMPrivateCA)
+	opSchema := smithy.NewOperationSchema(schemas.CreateCertificateAuthorityAssociation, schemas.ConflictException, schemas.ConflictException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ConflictException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_InvalidArgsException(t *testing.T) {
 	want := &types.InvalidArgsException{
 		Message: ptr.String("__Message__"),
 	}
 	proto := rpcv2.NewCBOR(schemas.ACMPrivateCA)
-	opSchema := smithy.NewOperationSchema(schemas.CreateCertificateAuthority, schemas.InvalidArgsException, schemas.InvalidArgsException)
+	opSchema := smithy.NewOperationSchema(schemas.BatchCreateCertificateAuthorityReplica, schemas.InvalidArgsException, schemas.InvalidArgsException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1308,7 +1553,7 @@ func TestUpdateResponseSnapshot_Error_InvalidArnException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := rpcv2.NewCBOR(schemas.ACMPrivateCA)
-	opSchema := smithy.NewOperationSchema(schemas.CreateCertificateAuthorityAuditReport, schemas.InvalidArnException, schemas.InvalidArnException)
+	opSchema := smithy.NewOperationSchema(schemas.BatchCreateCertificateAuthorityReplica, schemas.InvalidArnException, schemas.InvalidArnException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1383,7 +1628,7 @@ func TestUpdateResponseSnapshot_Error_InvalidRequestException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := rpcv2.NewCBOR(schemas.ACMPrivateCA)
-	opSchema := smithy.NewOperationSchema(schemas.ImportCertificateAuthorityCertificate, schemas.InvalidRequestException, schemas.InvalidRequestException)
+	opSchema := smithy.NewOperationSchema(schemas.CreateCertificateAuthorityAuditReport, schemas.InvalidRequestException, schemas.InvalidRequestException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1408,7 +1653,7 @@ func TestUpdateResponseSnapshot_Error_InvalidStateException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 	}
 	proto := rpcv2.NewCBOR(schemas.ACMPrivateCA)
-	opSchema := smithy.NewOperationSchema(schemas.CreateCertificateAuthorityAuditReport, schemas.InvalidStateException, schemas.InvalidStateException)
+	opSchema := smithy.NewOperationSchema(schemas.BatchCreateCertificateAuthorityReplica, schemas.InvalidStateException, schemas.InvalidStateException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -1653,12 +1898,37 @@ func TestUpdateResponseSnapshot_Error_RequestInProgressException(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_ResourceInUseException(t *testing.T) {
+	want := &types.ResourceInUseException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := rpcv2.NewCBOR(schemas.ACMPrivateCA)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteCertificateAuthority, schemas.ResourceInUseException, schemas.ResourceInUseException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceCBORType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ResourceInUseException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 	want := &types.ResourceNotFoundException{
 		Message: ptr.String("__Message__"),
 	}
 	proto := rpcv2.NewCBOR(schemas.ACMPrivateCA)
-	opSchema := smithy.NewOperationSchema(schemas.CreateCertificateAuthorityAuditReport, schemas.ResourceNotFoundException, schemas.ResourceNotFoundException)
+	opSchema := smithy.NewOperationSchema(schemas.BatchCreateCertificateAuthorityReplica, schemas.ResourceNotFoundException, schemas.ResourceNotFoundException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)

@@ -9,12 +9,7 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Deletes an integration and releases its name and account quota. Its retained
-// CreateIntegration token receipt can still replay the original result without
-// recreating the integration. Shared provider registrations are retained: deleting
-// one integration does not remove provider access used by another integration. A
-// fresh GitHub CreateIntegration attempt requires a fresh OAuth authorization code
-// and a new clientToken.
+// Deletes a Continuum integration owned by the forwarded customer account.
 func (c *Client) DeleteIntegration(ctx context.Context, params *DeleteIntegrationInput, optFns ...func(*Options)) (*DeleteIntegrationOutput, error) {
 	if params == nil {
 		params = &DeleteIntegrationInput{}

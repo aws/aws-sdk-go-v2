@@ -1,0 +1,8 @@
+{
+    "id": "f46bac23-901b-462d-920c-d64d57949e7d",
+    "type": "feature",
+    "description": "Adds support for agent and workload identity (preview). New APIs let you create and manage workload identity providers, workload identity templates and their attestation policies, outbound signers, and tags, and turn on organization-level resources.",
+    "modules": [
+        "service/iam"
+    ]
+}

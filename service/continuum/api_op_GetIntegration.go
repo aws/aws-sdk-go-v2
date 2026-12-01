@@ -11,7 +11,7 @@ import (
 	"time"
 )
 
-// Retrieves information about an integration.
+// Reads a Continuum integration owned by the forwarded customer account.
 func (c *Client) GetIntegration(ctx context.Context, params *GetIntegrationInput, optFns ...func(*Options)) (*GetIntegrationOutput, error) {
 	if params == nil {
 		params = &GetIntegrationInput{}
@@ -88,6 +88,12 @@ type GetIntegrationOutput struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
+	// Customer managed KMS key ID, if the integration was created with one.
+	KmsKeyId *string
+
+	// The tags on the integration.
+	Tags map[string]string
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -113,11 +119,17 @@ func (v *GetIntegrationOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IntegrationType != "" {
 		s.WriteString(schemas.GetIntegrationOutput_integrationType, string(v.IntegrationType))
 	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.GetIntegrationOutput_kmsKeyId, *v.KmsKeyId)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.GetIntegrationOutput_name, *v.Name)
 	}
 	if v.ProviderDetails != nil {
 		serializeProviderDetails(s, schemas.GetIntegrationOutput_providerDetails, v.ProviderDetails)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.GetIntegrationOutput_tags, v.Tags)
 	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.GetIntegrationOutput_updatedAt, *v.UpdatedAt)
@@ -142,11 +154,16 @@ func (v *GetIntegrationOutput) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.IntegrationType = types.IntegrationType(ev)
 			return nil
+		case schemas.GetIntegrationOutput_kmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.GetIntegrationOutput_kmsKeyId, v.KmsKeyId)
 		case schemas.GetIntegrationOutput_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.GetIntegrationOutput_name, v.Name)
 		case schemas.GetIntegrationOutput_providerDetails:
 			return deserializeProviderDetails(d, schemas.GetIntegrationOutput_providerDetails, &v.ProviderDetails)
+		case schemas.GetIntegrationOutput_tags:
+			return deserializeTagMap(d, schemas.GetIntegrationOutput_tags, &v.Tags)
 		case schemas.GetIntegrationOutput_updatedAt:
 			v.UpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.GetIntegrationOutput_updatedAt, v.UpdatedAt)

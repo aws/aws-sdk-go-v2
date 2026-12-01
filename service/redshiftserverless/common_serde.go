@@ -9,6 +9,28 @@ import (
 	"time"
 )
 
+func serializePrincipalInput(s smithy.ShapeSerializer, schema *smithy.Schema, v types.PrincipalInput) {
+	switch vv := v.(type) {
+	case *types.PrincipalInputMemberIam:
+		s.WriteUnion(schema, schemas.PrincipalInput_iam)
+		s.WriteStruct(schemas.PrincipalInput_iam)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
+func serializePrincipalOutput(s smithy.ShapeSerializer, schema *smithy.Schema, v types.PrincipalOutput) {
+	switch vv := v.(type) {
+	case *types.PrincipalOutputMemberIam:
+		s.WriteUnion(schema, schemas.PrincipalOutput_iam)
+		s.WriteStruct(schemas.PrincipalOutput_iam)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func serializeSchedule(s smithy.ShapeSerializer, schema *smithy.Schema, v types.Schedule) {
 	switch vv := v.(type) {
 	case *types.ScheduleMemberAt:
@@ -31,6 +53,30 @@ func serializeTargetAction(s smithy.ShapeSerializer, schema *smithy.Schema, v ty
 		s.CloseStruct()
 		s.CloseUnion()
 	}
+}
+
+func deserializePrincipalInput(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.PrincipalInput) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.PrincipalInput_iam:
+			vv := &types.PrincipalInputMemberIam{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializePrincipalOutput(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.PrincipalOutput) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.PrincipalOutput_iam:
+			vv := &types.PrincipalOutputMemberIam{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
 }
 
 func deserializeSchedule(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.Schedule) error {
@@ -153,6 +199,14 @@ func serializeNextInvocationsList(s smithy.ShapeSerializer, schema *smithy.Schem
 	s.CloseList()
 }
 
+func serializePrincipalOutputList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.PrincipalOutput) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		serializePrincipalOutput(s, schema.ListMember(), vv)
+	}
+	s.CloseList()
+}
+
 func serializeRecoveryPointList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.RecoveryPoint) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -174,6 +228,16 @@ func serializeReservationOfferingsList(s smithy.ShapeSerializer, schema *smithy.
 }
 
 func serializeReservationsList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.Reservation) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializeRoleAssociationList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.RoleAssociationEntry) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -573,6 +637,27 @@ func deserializeNextInvocationsList(d smithy.ShapeDeserializer, s *smithy.Schema
 	})
 }
 
+func deserializePrincipalOutputList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.PrincipalOutput) error {
+	*v = make([]types.PrincipalOutput, 0)
+	var vv types.PrincipalOutput
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.PrincipalOutput
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := deserializePrincipalOutput(d, s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeRecoveryPointList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.RecoveryPoint) error {
 	*v = make([]types.RecoveryPoint, 0)
 	var vv types.RecoveryPoint
@@ -630,6 +715,28 @@ func deserializeReservationsList(d smithy.ShapeDeserializer, s *smithy.Schema, v
 		}
 
 		vv = types.Reservation{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeRoleAssociationList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.RoleAssociationEntry) error {
+	*v = make([]types.RoleAssociationEntry, 0)
+	var vv types.RoleAssociationEntry
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.RoleAssociationEntry
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.RoleAssociationEntry{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}

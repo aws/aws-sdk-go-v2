@@ -372,6 +372,7 @@ func TestCheckRequestSnapshot_CreateRegistry(t *testing.T) {
 			Scope:   types.AutoDetectionScope("ORGANIZATION"),
 			Enabled: ptr.Bool(true),
 		},
+		RecordVisibilityConfiguration: ptr.String("__RecordVisibilityConfiguration__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -819,6 +820,7 @@ func TestCheckRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 						WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 							WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 						},
+						WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 					},
 				},
 			},
@@ -896,6 +898,7 @@ func TestCheckRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 						WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 							WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 						},
+						WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 					},
 				},
 			},
@@ -1292,6 +1295,35 @@ func TestCheckRequestSnapshot_ListTagsForResource(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_QuarantineRegisteredWorkload(t *testing.T) {
+	input := &QuarantineRegisteredWorkloadInput{
+		RegistryId: ptr.String("__RegistryId__"),
+		RecordId:   ptr.String("__RecordId__"),
+		Reason:     ptr.String("__Reason__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.QuarantineRegisteredWorkload(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "QuarantineRegisteredWorkload"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_SubmitRegistryRecordForApproval(t *testing.T) {
 	input := &SubmitRegistryRecordForApprovalInput{
 		RegistryId: ptr.String("__RegistryId__"),
@@ -1346,6 +1378,34 @@ func TestCheckRequestSnapshot_TagResource(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "TagResource"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckRequestSnapshot_UnquarantineRegisteredWorkload(t *testing.T) {
+	input := &UnquarantineRegisteredWorkloadInput{
+		RegistryId: ptr.String("__RegistryId__"),
+		RecordId:   ptr.String("__RecordId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UnquarantineRegisteredWorkload(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UnquarantineRegisteredWorkload"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1510,6 +1570,12 @@ func TestCheckRequestSnapshot_UpdateRegistry(t *testing.T) {
 			OptionalValue: &types.AutoDetectionConfiguration{
 				Scope:   types.AutoDetectionScope("ORGANIZATION"),
 				Enabled: ptr.Bool(true),
+			},
+		},
+		RecordVisibilityConfiguration: &types.RecordVisibilityConfigurationUpdateMemberPut{
+			Value: types.RecordVisibilityConfigurationPut{
+				Document: ptr.String("__Document__"),
+				Revision: ptr.String("__Revision__"),
 			},
 		},
 	}
@@ -1884,6 +1950,7 @@ func TestUpdateRequestSnapshot_CreateRegistry(t *testing.T) {
 			Scope:   types.AutoDetectionScope("ORGANIZATION"),
 			Enabled: ptr.Bool(true),
 		},
+		RecordVisibilityConfiguration: ptr.String("__RecordVisibilityConfiguration__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -2331,6 +2398,7 @@ func TestUpdateRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 						WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 							WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 						},
+						WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 					},
 				},
 			},
@@ -2408,6 +2476,7 @@ func TestUpdateRequestSnapshot_CreateRegistryRecord(t *testing.T) {
 						WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 							WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 						},
+						WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 					},
 				},
 			},
@@ -2804,6 +2873,35 @@ func TestUpdateRequestSnapshot_ListTagsForResource(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_QuarantineRegisteredWorkload(t *testing.T) {
+	input := &QuarantineRegisteredWorkloadInput{
+		RegistryId: ptr.String("__RegistryId__"),
+		RecordId:   ptr.String("__RecordId__"),
+		Reason:     ptr.String("__Reason__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.QuarantineRegisteredWorkload(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "QuarantineRegisteredWorkload"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_SubmitRegistryRecordForApproval(t *testing.T) {
 	input := &SubmitRegistryRecordForApprovalInput{
 		RegistryId: ptr.String("__RegistryId__"),
@@ -2858,6 +2956,34 @@ func TestUpdateRequestSnapshot_TagResource(t *testing.T) {
 		t.Fatal(err)
 	}
 	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "TagResource"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateRequestSnapshot_UnquarantineRegisteredWorkload(t *testing.T) {
+	input := &UnquarantineRegisteredWorkloadInput{
+		RegistryId: ptr.String("__RegistryId__"),
+		RecordId:   ptr.String("__RecordId__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.UnquarantineRegisteredWorkload(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "UnquarantineRegisteredWorkload"); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -3022,6 +3148,12 @@ func TestUpdateRequestSnapshot_UpdateRegistry(t *testing.T) {
 			OptionalValue: &types.AutoDetectionConfiguration{
 				Scope:   types.AutoDetectionScope("ORGANIZATION"),
 				Enabled: ptr.Bool(true),
+			},
+		},
+		RecordVisibilityConfiguration: &types.RecordVisibilityConfigurationUpdateMemberPut{
+			Value: types.RecordVisibilityConfigurationPut{
+				Document: ptr.String("__Document__"),
+				Revision: ptr.String("__Revision__"),
 			},
 		},
 	}

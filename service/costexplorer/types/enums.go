@@ -378,6 +378,9 @@ const (
 	DimensionAnomalyTotalImpactAbsolute   Dimension = "ANOMALY_TOTAL_IMPACT_ABSOLUTE"
 	DimensionAnomalyTotalImpactPercentage Dimension = "ANOMALY_TOTAL_IMPACT_PERCENTAGE"
 	DimensionProductAttribute             Dimension = "PRODUCT_ATTRIBUTE"
+	DimensionIdentityCenterUser           Dimension = "IDENTITY_CENTER_USER"
+	DimensionIamPrincipal                 Dimension = "IAM_PRINCIPAL"
+	DimensionIdentityCenterGroup          Dimension = "IDENTITY_CENTER_GROUP"
 )
 
 // Values returns all known values for Dimension. Note that this can be expanded
@@ -422,6 +425,9 @@ func (Dimension) Values() []Dimension {
 		"ANOMALY_TOTAL_IMPACT_ABSOLUTE",
 		"ANOMALY_TOTAL_IMPACT_PERCENTAGE",
 		"PRODUCT_ATTRIBUTE",
+		"IDENTITY_CENTER_USER",
+		"IAM_PRINCIPAL",
+		"IDENTITY_CENTER_GROUP",
 	}
 }
 
@@ -630,6 +636,7 @@ const (
 	MetricBilledCost                 Metric = "BILLED_COST"
 	MetricPublicEquivalentBilledCost Metric = "PUBLIC_EQUIVALENT_BILLED_COST"
 	MetricPublicOnDemandCost         Metric = "PUBLIC_ON_DEMAND_COST"
+	MetricEstimatedContractedCost    Metric = "ESTIMATED_CONTRACTED_COST"
 )
 
 // Values returns all known values for Metric. Note that this can be expanded in
@@ -650,6 +657,7 @@ func (Metric) Values() []Metric {
 		"BILLED_COST",
 		"PUBLIC_EQUIVALENT_BILLED_COST",
 		"PUBLIC_ON_DEMAND_COST",
+		"ESTIMATED_CONTRACTED_COST",
 	}
 }
 

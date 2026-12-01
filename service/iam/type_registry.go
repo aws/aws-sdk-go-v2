@@ -111,6 +111,10 @@ var TypeRegistry = &smithy.TypeRegistry{
 			Schema: schemas.OpenIdIdpCommunicationErrorException,
 			New:    func() any { return &types.OpenIdIdpCommunicationErrorException{} },
 		},
+		"com.amazonaws.iam#OrganizationLevelResourcesExistException": {
+			Schema: schemas.OrganizationLevelResourcesExistException,
+			New:    func() any { return &types.OrganizationLevelResourcesExistException{} },
+		},
 		"com.amazonaws.iam#OrganizationNotFoundException": {
 			Schema: schemas.OrganizationNotFoundException,
 			New:    func() any { return &types.OrganizationNotFoundException{} },

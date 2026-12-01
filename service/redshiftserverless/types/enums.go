@@ -2,6 +2,25 @@
 
 package types
 
+type ExpressS3TableGranularity string
+
+// Enum values for ExpressS3TableGranularity
+const (
+	ExpressS3TableGranularityWorkgroup ExpressS3TableGranularity = "workgroup"
+	ExpressS3TableGranularityAccount   ExpressS3TableGranularity = "account"
+)
+
+// Values returns all known values for ExpressS3TableGranularity. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ExpressS3TableGranularity) Values() []ExpressS3TableGranularity {
+	return []ExpressS3TableGranularity{
+		"workgroup",
+		"account",
+	}
+}
+
 type IdentityFederationMode string
 
 // Enum values for IdentityFederationMode

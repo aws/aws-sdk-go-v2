@@ -162,6 +162,54 @@ func (v *MetadataException) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The byte range specified in the Range header cannot be satisfied for the query
+// result. Returned with HTTP status code 416.
+type RangeNotSatisfiableException struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *RangeNotSatisfiableException) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *RangeNotSatisfiableException) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *RangeNotSatisfiableException) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "RangeNotSatisfiableException"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *RangeNotSatisfiableException) ErrorFault() smithy.ErrorFault { return smithy.FaultClient }
+func (v *RangeNotSatisfiableException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.RangeNotSatisfiableException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *RangeNotSatisfiableException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.RangeNotSatisfiableException_Message, *v.Message)
+	}
+}
+func (v *RangeNotSatisfiableException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.RangeNotSatisfiableException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.RangeNotSatisfiableException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.RangeNotSatisfiableException_Message, v.Message)
+		}
+		return nil
+	})
+}
+
 // A resource, such as a workgroup, was not found.
 type ResourceNotFoundException struct {
 	Message *string

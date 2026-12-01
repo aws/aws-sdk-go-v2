@@ -146,6 +146,18 @@ func TestCheckSnapshot_GetCallerIdentity(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetCertificate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetCertificate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetCertificate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetDelegatedAccessToken(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetDelegatedAccessToken(context.Background(), nil, func(o *Options) {
@@ -194,11 +206,35 @@ func TestCheckSnapshot_GetSessionToken(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_GetTrustBundles(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetTrustBundles(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetTrustBundles")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_GetWebIdentityToken(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetWebIdentityToken(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetWebIdentityToken")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_IssueWorkloadIdentityContext(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.IssueWorkloadIdentityContext(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "IssueWorkloadIdentityContext")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -289,6 +325,18 @@ func TestUpdateSnapshot_GetCallerIdentity(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetCertificate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetCertificate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetCertificate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetDelegatedAccessToken(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetDelegatedAccessToken(context.Background(), nil, func(o *Options) {
@@ -337,11 +385,35 @@ func TestUpdateSnapshot_GetSessionToken(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_GetTrustBundles(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetTrustBundles(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetTrustBundles")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_GetWebIdentityToken(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.GetWebIdentityToken(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetWebIdentityToken")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_IssueWorkloadIdentityContext(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.IssueWorkloadIdentityContext(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "IssueWorkloadIdentityContext")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

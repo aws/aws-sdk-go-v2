@@ -418,6 +418,35 @@ func TestUpdateResponseSnapshot_GetCallerIdentity(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetCertificate(t *testing.T) {
+	want := &GetCertificateOutput{
+		Certificate:      ptr.String("__Certificate__"),
+		CertificateChain: ptr.String("__CertificateChain__"),
+		NotBefore:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		NotAfter:         ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Subject:          ptr.String("__Subject__"),
+	}
+	proto := restxml.New(schemas.AWSSecurityTokenServiceV20110615)
+	opSchema := serdeRespQueryOpSchema(schemas.GetCertificate, schemas.GetCertificateResponse, schemas.GetCertificateResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "GetCertificate")
+	if err := serdeRespWriteSnapshot("GetCertificate.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetDelegatedAccessToken(t *testing.T) {
 	want := &GetDelegatedAccessTokenOutput{
 		Credentials: &types.Credentials{
@@ -557,6 +586,40 @@ func TestUpdateResponseSnapshot_GetSessionToken(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetTrustBundles(t *testing.T) {
+	want := &GetTrustBundlesOutput{
+		TrustBundles: []types.TrustBundleEntry{
+			{
+				TrustDomain: ptr.String("__TrustDomain__"),
+				Bundle:      ptr.String("__Bundle__"),
+			},
+			{
+				TrustDomain: ptr.String("__TrustDomain__"),
+				Bundle:      ptr.String("__Bundle__"),
+			},
+		},
+	}
+	proto := restxml.New(schemas.AWSSecurityTokenServiceV20110615)
+	opSchema := serdeRespQueryOpSchema(schemas.GetTrustBundles, schemas.GetTrustBundlesResponse, schemas.GetTrustBundlesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "GetTrustBundles")
+	if err := serdeRespWriteSnapshot("GetTrustBundles.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetWebIdentityToken(t *testing.T) {
 	want := &GetWebIdentityTokenOutput{
 		WebIdentityToken: ptr.String("__WebIdentityToken__"),
@@ -579,6 +642,38 @@ func TestUpdateResponseSnapshot_GetWebIdentityToken(t *testing.T) {
 	}
 	body = serdeRespQueryResultEnvelope(body, "GetWebIdentityToken")
 	if err := serdeRespWriteSnapshot("GetWebIdentityToken.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_IssueWorkloadIdentityContext(t *testing.T) {
+	want := &IssueWorkloadIdentityContextOutput{
+		ProvidedContext: &types.ProvidedContext{
+			ProviderArn:      ptr.String("__ProviderArn__"),
+			ContextAssertion: ptr.String("__ContextAssertion__"),
+		},
+		Subject:           ptr.String("__Subject__"),
+		Audience:          ptr.String("__Audience__"),
+		Expiration:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		SessionExpiration: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restxml.New(schemas.AWSSecurityTokenServiceV20110615)
+	opSchema := serdeRespQueryOpSchema(schemas.IssueWorkloadIdentityContext, schemas.IssueWorkloadIdentityContextResponse, schemas.IssueWorkloadIdentityContextResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "IssueWorkloadIdentityContext")
+	if err := serdeRespWriteSnapshot("IssueWorkloadIdentityContext.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -708,6 +803,32 @@ func TestUpdateResponseSnapshot_Error_InsufficientSessionLifetimeException(t *te
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_InvalidAttestationDocumentException(t *testing.T) {
+	want := &types.InvalidAttestationDocumentException{
+		Message: ptr.String("__Message__"),
+		Reason:  types.InvalidAttestationDocumentReason("providerNotFound"),
+	}
+	proto := restxml.New(schemas.AWSSecurityTokenServiceV20110615)
+	opSchema := serdeRespQueryOpSchema(schemas.IssueWorkloadIdentityContext, schemas.InvalidAttestationDocumentException, schemas.InvalidAttestationDocumentException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("InvalidAttestationDocumentException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_InvalidAuthorizationMessageException(t *testing.T) {
 	want := &types.InvalidAuthorizationMessageException{
 		Message: ptr.String("__Message__"),
@@ -808,6 +929,32 @@ func TestUpdateResponseSnapshot_Error_InvalidSubjectCredentialsException(t *test
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_InvalidWorkloadIdentityConfigurationException(t *testing.T) {
+	want := &types.InvalidWorkloadIdentityConfigurationException{
+		Message: ptr.String("__Message__"),
+		Reason:  types.InvalidWorkloadIdentityConfigurationReason("unrenderableTemplate"),
+	}
+	proto := restxml.New(schemas.AWSSecurityTokenServiceV20110615)
+	opSchema := serdeRespQueryOpSchema(schemas.IssueWorkloadIdentityContext, schemas.InvalidWorkloadIdentityConfigurationException, schemas.InvalidWorkloadIdentityConfigurationException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("InvalidWorkloadIdentityConfigurationException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_JWTPayloadSizeExceededException(t *testing.T) {
 	want := &types.JWTPayloadSizeExceededException{
 		Message: ptr.String("__Message__"),
@@ -829,6 +976,31 @@ func TestUpdateResponseSnapshot_Error_JWTPayloadSizeExceededException(t *testing
 	}
 	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("JWTPayloadSizeExceededException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_MalformedCertificateSigningRequestException(t *testing.T) {
+	want := &types.MalformedCertificateSigningRequestException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AWSSecurityTokenServiceV20110615)
+	opSchema := serdeRespQueryOpSchema(schemas.GetCertificate, schemas.MalformedCertificateSigningRequestException, schemas.MalformedCertificateSigningRequestException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("MalformedCertificateSigningRequestException.error", 400, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -933,6 +1105,58 @@ func TestUpdateResponseSnapshot_Error_RegionDisabledException(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_RegionalSignerUnavailableException(t *testing.T) {
+	want := &types.RegionalSignerUnavailableException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AWSSecurityTokenServiceV20110615)
+	opSchema := serdeRespQueryOpSchema(schemas.GetCertificate, schemas.RegionalSignerUnavailableException, schemas.RegionalSignerUnavailableException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("RegionalSignerUnavailableException.error", 404, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
+	want := &types.ResourceNotFoundException{
+		Message:      ptr.String("__Message__"),
+		ResourceId:   ptr.String("__ResourceId__"),
+		ResourceType: ptr.String("__ResourceType__"),
+	}
+	proto := restxml.New(schemas.AWSSecurityTokenServiceV20110615)
+	opSchema := serdeRespQueryOpSchema(schemas.GetTrustBundles, schemas.ResourceNotFoundException, schemas.ResourceNotFoundException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("ResourceNotFoundException.error", 404, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_SessionDurationEscalationException(t *testing.T) {
 	want := &types.SessionDurationEscalationException{
 		Message: ptr.String("__Message__"),
@@ -954,6 +1178,31 @@ func TestUpdateResponseSnapshot_Error_SessionDurationEscalationException(t *test
 	}
 	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
 	if err := serdeRespWriteSnapshot("SessionDurationEscalationException.error", 403, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_Error_SignerNotConfiguredException(t *testing.T) {
+	want := &types.SignerNotConfiguredException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AWSSecurityTokenServiceV20110615)
+	opSchema := serdeRespQueryOpSchema(schemas.GetCertificate, schemas.SignerNotConfiguredException, schemas.SignerNotConfiguredException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("SignerNotConfiguredException.error", 404, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

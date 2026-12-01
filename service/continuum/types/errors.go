@@ -8,8 +8,8 @@ import (
 	smithy "github.com/aws/smithy-go"
 )
 
-// The request is not authorized. Verify that your credentials and request
-// signature are valid and that you have permission to perform this action.
+// You don't have permission to perform this action. Verify that your IAM policy
+// includes the required permissions.
 type AccessDeniedException struct {
 	Message *string
 
@@ -56,8 +56,8 @@ func (v *AccessDeniedException) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// The request could not be completed due to a conflict with the current state of
-// the resource.
+// The request conflicts with the current state of the resource. Check the state
+// of the resource and try again.
 type ConflictException struct {
 	Message *string
 
@@ -104,8 +104,7 @@ func (v *ConflictException) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// The request couldn't be processed because of an internal server issue. Try
-// again later. If the problem persists, contact AWS Support.
+// An unexpected error occurred on the server. Try the request again.
 type InternalServerException struct {
 	Message *string
 
@@ -152,8 +151,7 @@ func (v *InternalServerException) Deserialize(d smithy.ShapeDeserializer) error 
 	})
 }
 
-// The specified resource was not found. Verify that the resource identifier is
-// correct and that the resource exists.
+// The resource you requested doesn't exist. Check the identifier and try again.
 type ResourceNotFoundException struct {
 	Message *string
 
@@ -200,8 +198,8 @@ func (v *ResourceNotFoundException) Deserialize(d smithy.ShapeDeserializer) erro
 	})
 }
 
-// The request would exceed a service quota. Review your quota and request an
-// increase if needed.
+// The request would exceed a service quota. Request a quota increase or reduce
+// your usage, then try again.
 type ServiceQuotaExceededException struct {
 	Message *string
 
@@ -310,6 +308,7 @@ func (v *ThrottlingException) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// The request isn't valid. Check the request parameters and try again.
 type ValidationException struct {
 	Message *string
 

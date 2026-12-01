@@ -946,6 +946,166 @@ func (v *ColumnInfo) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Identifies the original query that a DuckDB query was translated from as part
+// of a compatibility validation.
+type CompatibilityContext struct {
+
+	// The unique ID of the translation.
+	Id *string
+
+	// The ID of the original query execution that was translated.
+	SourceQueryExecutionId *string
+
+	// The name of the workgroup that ran the original query.
+	SourceWorkGroup *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CompatibilityContext) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CompatibilityContext)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CompatibilityContext) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Id != nil {
+		s.WriteString(schemas.CompatibilityContext_Id, *v.Id)
+	}
+	if v.SourceQueryExecutionId != nil {
+		s.WriteString(schemas.CompatibilityContext_SourceQueryExecutionId, *v.SourceQueryExecutionId)
+	}
+	if v.SourceWorkGroup != nil {
+		s.WriteString(schemas.CompatibilityContext_SourceWorkGroup, *v.SourceWorkGroup)
+	}
+}
+func (v *CompatibilityContext) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CompatibilityContext, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CompatibilityContext_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CompatibilityContext_Id, v.Id)
+		case schemas.CompatibilityContext_SourceQueryExecutionId:
+			v.SourceQueryExecutionId = new(string)
+			return d.ReadString(schemas.CompatibilityContext_SourceQueryExecutionId, v.SourceQueryExecutionId)
+		case schemas.CompatibilityContext_SourceWorkGroup:
+			v.SourceWorkGroup = new(string)
+			return d.ReadString(schemas.CompatibilityContext_SourceWorkGroup, v.SourceWorkGroup)
+		}
+		return nil
+	})
+}
+
+// The result of translating a query to DuckDB, and of validating the translated
+// query, if performed.
+type CompatibilityResult struct {
+
+	// The confidence that the translated query is equivalent to the original query.
+	// Valid values are NO_TRANSLATION_NEEDED , TRANSLATED_TO_TARGET_DIALECT , and
+	// TRANSLATION_NEEDS_HUMAN_REVIEW .
+	Confidence CompatibilityConfidence
+
+	// The unique ID of the translation.
+	Id *string
+
+	// A JSON-formatted summary of the validation, including execution and data
+	// validation checks, the checks that passed and failed, and the execution times of
+	// the original and translated queries.
+	ResultSummary *string
+
+	// The ID of a previous query execution whose translation result was reused for
+	// this query, if any.
+	SourceQueryExecutionId *string
+
+	// The status of the translation, and of the validation if one was run. Valid
+	// values are SUCCEEDED and FAILED .
+	Status CompatibilityStatus
+
+	// The translated query string for DuckDB.
+	TargetQuery *string
+
+	// The IDs of all query executions that were attempted to validate the translated
+	// query on DuckDB. Present only when the translated query was validated.
+	TargetQueryExecutionAttempts []string
+
+	// The ID of the query execution that ran the translated query on DuckDB for
+	// validation.
+	TargetQueryExecutionId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CompatibilityResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CompatibilityResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CompatibilityResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Confidence != "" {
+		s.WriteString(schemas.CompatibilityResult_Confidence, string(v.Confidence))
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.CompatibilityResult_Id, *v.Id)
+	}
+	if v.ResultSummary != nil {
+		s.WriteString(schemas.CompatibilityResult_ResultSummary, *v.ResultSummary)
+	}
+	if v.SourceQueryExecutionId != nil {
+		s.WriteString(schemas.CompatibilityResult_SourceQueryExecutionId, *v.SourceQueryExecutionId)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.CompatibilityResult_Status, string(v.Status))
+	}
+	if v.TargetQuery != nil {
+		s.WriteString(schemas.CompatibilityResult_TargetQuery, *v.TargetQuery)
+	}
+	if v.TargetQueryExecutionAttempts != nil {
+		serializeTargetQueryAttemptsList(s, schemas.CompatibilityResult_TargetQueryExecutionAttempts, v.TargetQueryExecutionAttempts)
+	}
+	if v.TargetQueryExecutionId != nil {
+		s.WriteString(schemas.CompatibilityResult_TargetQueryExecutionId, *v.TargetQueryExecutionId)
+	}
+}
+func (v *CompatibilityResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CompatibilityResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CompatibilityResult_Confidence:
+			var ev string
+			if err := d.ReadString(schemas.CompatibilityResult_Confidence, &ev); err != nil {
+				return err
+			}
+			v.Confidence = CompatibilityConfidence(ev)
+			return nil
+		case schemas.CompatibilityResult_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.CompatibilityResult_Id, v.Id)
+		case schemas.CompatibilityResult_ResultSummary:
+			v.ResultSummary = new(string)
+			return d.ReadString(schemas.CompatibilityResult_ResultSummary, v.ResultSummary)
+		case schemas.CompatibilityResult_SourceQueryExecutionId:
+			v.SourceQueryExecutionId = new(string)
+			return d.ReadString(schemas.CompatibilityResult_SourceQueryExecutionId, v.SourceQueryExecutionId)
+		case schemas.CompatibilityResult_Status:
+			var ev string
+			if err := d.ReadString(schemas.CompatibilityResult_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = CompatibilityStatus(ev)
+			return nil
+		case schemas.CompatibilityResult_TargetQuery:
+			v.TargetQuery = new(string)
+			return d.ReadString(schemas.CompatibilityResult_TargetQuery, v.TargetQuery)
+		case schemas.CompatibilityResult_TargetQueryExecutionAttempts:
+			return deserializeTargetQueryAttemptsList(d, schemas.CompatibilityResult_TargetQueryExecutionAttempts, &v.TargetQueryExecutionAttempts)
+		case schemas.CompatibilityResult_TargetQueryExecutionId:
+			v.TargetQueryExecutionId = new(string)
+			return d.ReadString(schemas.CompatibilityResult_TargetQueryExecutionId, v.TargetQueryExecutionId)
+		}
+		return nil
+	})
+}
+
 // Specifies the customer managed KMS key that is used to encrypt the user's data
 // stores in Athena. When an Amazon Web Services managed key is used, this value is
 // null. This setting does not apply to Athena SQL workgroups.
@@ -1982,6 +2142,10 @@ type NamedQuery struct {
 	// This member is required.
 	QueryString *string
 
+	// The result of translating the named query to DuckDB, if a translation has been
+	// performed.
+	CompatibilityResult *NamedQueryCompatibilityResult
+
 	// The query description.
 	Description *string
 
@@ -2001,6 +2165,11 @@ func (v *NamedQuery) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *NamedQuery) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CompatibilityResult != nil {
+		s.WriteStruct(schemas.NamedQuery_CompatibilityResult)
+		v.CompatibilityResult.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Database != nil {
 		s.WriteString(schemas.NamedQuery_Database, *v.Database)
 	}
@@ -2023,6 +2192,9 @@ func (v *NamedQuery) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *NamedQuery) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.NamedQuery, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.NamedQuery_CompatibilityResult:
+			v.CompatibilityResult = &NamedQueryCompatibilityResult{}
+			return v.CompatibilityResult.Deserialize(d)
 		case schemas.NamedQuery_Database:
 			v.Database = new(string)
 			return d.ReadString(schemas.NamedQuery_Database, v.Database)
@@ -2041,6 +2213,84 @@ func (v *NamedQuery) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.NamedQuery_WorkGroup:
 			v.WorkGroup = new(string)
 			return d.ReadString(schemas.NamedQuery_WorkGroup, v.WorkGroup)
+		}
+		return nil
+	})
+}
+
+// The result of translating a named query to DuckDB.
+type NamedQueryCompatibilityResult struct {
+
+	// The confidence that the translated query is equivalent to the original query.
+	// Valid values are NO_TRANSLATION_NEEDED , TRANSLATED_TO_TARGET_DIALECT , and
+	// TRANSLATION_NEEDS_HUMAN_REVIEW .
+	Confidence CompatibilityConfidence
+
+	// The unique ID of the translation.
+	Id *string
+
+	// A JSON-formatted summary of the translation, including any validation checks
+	// that were run and their results.
+	ResultSummary *string
+
+	// The status of the translation. Valid values are SUCCEEDED and FAILED .
+	Status CompatibilityStatus
+
+	// The translated query string for DuckDB.
+	TargetQuery *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *NamedQueryCompatibilityResult) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.NamedQueryCompatibilityResult)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *NamedQueryCompatibilityResult) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Confidence != "" {
+		s.WriteString(schemas.NamedQueryCompatibilityResult_Confidence, string(v.Confidence))
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.NamedQueryCompatibilityResult_Id, *v.Id)
+	}
+	if v.ResultSummary != nil {
+		s.WriteString(schemas.NamedQueryCompatibilityResult_ResultSummary, *v.ResultSummary)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.NamedQueryCompatibilityResult_Status, string(v.Status))
+	}
+	if v.TargetQuery != nil {
+		s.WriteString(schemas.NamedQueryCompatibilityResult_TargetQuery, *v.TargetQuery)
+	}
+}
+func (v *NamedQueryCompatibilityResult) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.NamedQueryCompatibilityResult, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.NamedQueryCompatibilityResult_Confidence:
+			var ev string
+			if err := d.ReadString(schemas.NamedQueryCompatibilityResult_Confidence, &ev); err != nil {
+				return err
+			}
+			v.Confidence = CompatibilityConfidence(ev)
+			return nil
+		case schemas.NamedQueryCompatibilityResult_Id:
+			v.Id = new(string)
+			return d.ReadString(schemas.NamedQueryCompatibilityResult_Id, v.Id)
+		case schemas.NamedQueryCompatibilityResult_ResultSummary:
+			v.ResultSummary = new(string)
+			return d.ReadString(schemas.NamedQueryCompatibilityResult_ResultSummary, v.ResultSummary)
+		case schemas.NamedQueryCompatibilityResult_Status:
+			var ev string
+			if err := d.ReadString(schemas.NamedQueryCompatibilityResult_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = CompatibilityStatus(ev)
+			return nil
+		case schemas.NamedQueryCompatibilityResult_TargetQuery:
+			v.TargetQuery = new(string)
+			return d.ReadString(schemas.NamedQueryCompatibilityResult_TargetQuery, v.TargetQuery)
 		}
 		return nil
 	})
@@ -2277,6 +2527,20 @@ func (v *PreparedStatementSummary) Deserialize(d smithy.ShapeDeserializer) error
 // Information about a single instance of a query execution.
 type QueryExecution struct {
 
+	// For a query that ran on DuckDB as part of a compatibility validation,
+	// identifies the original query that it was translated from.
+	CompatibilityContext *CompatibilityContext
+
+	// The result of translating this query to DuckDB, and of validating the
+	// translated query, if performed. Returned only for queries in the SUCCEEDED
+	// state.
+	CompatibilityResult *CompatibilityResult
+
+	// The effective engine configuration that was applied to the query, such as the
+	// minimum and maximum number of DPUs used when the query runs in a capacity
+	// reservation.
+	EngineConfiguration *EngineConfiguration
+
 	// The engine version that executed the query.
 	EngineVersion *EngineVersion
 
@@ -2342,6 +2606,21 @@ func (v *QueryExecution) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *QueryExecution) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CompatibilityContext != nil {
+		s.WriteStruct(schemas.QueryExecution_CompatibilityContext)
+		v.CompatibilityContext.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.CompatibilityResult != nil {
+		s.WriteStruct(schemas.QueryExecution_CompatibilityResult)
+		v.CompatibilityResult.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EngineConfiguration != nil {
+		s.WriteStruct(schemas.QueryExecution_EngineConfiguration)
+		v.EngineConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.EngineVersion != nil {
 		s.WriteStruct(schemas.QueryExecution_EngineVersion)
 		v.EngineVersion.SerializeMembers(s)
@@ -2404,6 +2683,15 @@ func (v *QueryExecution) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *QueryExecution) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.QueryExecution, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.QueryExecution_CompatibilityContext:
+			v.CompatibilityContext = &CompatibilityContext{}
+			return v.CompatibilityContext.Deserialize(d)
+		case schemas.QueryExecution_CompatibilityResult:
+			v.CompatibilityResult = &CompatibilityResult{}
+			return v.CompatibilityResult.Deserialize(d)
+		case schemas.QueryExecution_EngineConfiguration:
+			v.EngineConfiguration = &EngineConfiguration{}
+			return v.EngineConfiguration.Deserialize(d)
 		case schemas.QueryExecution_EngineVersion:
 			v.EngineVersion = &EngineVersion{}
 			return v.EngineVersion.Deserialize(d)
@@ -2512,6 +2800,10 @@ type QueryExecutionStatistics struct {
 	// The number of bytes in the data that was queried.
 	DataScannedInBytes *int64
 
+	// The compute that the query consumed, in DPU-milliseconds (the number of DPUs
+	// multiplied by the time, in milliseconds, that they were used).
+	DpuConsumedInMillis *int64
+
 	// The number of Data Processing Units (DPUs) that Athena used to run the query.
 	DpuCount *float64
 
@@ -2560,6 +2852,9 @@ func (v *QueryExecutionStatistics) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.DataScannedInBytes != nil {
 		s.WriteInt64(schemas.QueryExecutionStatistics_DataScannedInBytes, *v.DataScannedInBytes)
 	}
+	if v.DpuConsumedInMillis != nil {
+		s.WriteInt64(schemas.QueryExecutionStatistics_DpuConsumedInMillis, *v.DpuConsumedInMillis)
+	}
 	if v.DpuCount != nil {
 		s.WriteFloat64(schemas.QueryExecutionStatistics_DpuCount, *v.DpuCount)
 	}
@@ -2596,6 +2891,9 @@ func (v *QueryExecutionStatistics) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.QueryExecutionStatistics_DataScannedInBytes:
 			v.DataScannedInBytes = new(int64)
 			return d.ReadInt64(schemas.QueryExecutionStatistics_DataScannedInBytes, v.DataScannedInBytes)
+		case schemas.QueryExecutionStatistics_DpuConsumedInMillis:
+			v.DpuConsumedInMillis = new(int64)
+			return d.ReadInt64(schemas.QueryExecutionStatistics_DpuConsumedInMillis, v.DpuConsumedInMillis)
 		case schemas.QueryExecutionStatistics_DpuCount:
 			v.DpuCount = new(float64)
 			return d.ReadFloat64(schemas.QueryExecutionStatistics_DpuCount, v.DpuCount)

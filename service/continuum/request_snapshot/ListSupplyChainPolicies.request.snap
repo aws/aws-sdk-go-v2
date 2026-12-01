@@ -1,0 +1,3 @@
+GET /supplychain/policies?maxResults=1&nextToken=__NextToken__&policyType=CUSTOMER_MANAGED
+
+

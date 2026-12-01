@@ -1,6 +1,5 @@
-POST /
+POST /workgroups/__WorkGroup__/prepared-statements
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.CreatePreparedStatement
+Content-Type: application/json
 
-{"Description":"__Description__","QueryStatement":"__QueryStatement__","StatementName":"__StatementName__","WorkGroup":"__WorkGroup__"}
+{"Description":"__Description__","QueryStatement":"__QueryStatement__","StatementName":"__StatementName__"}

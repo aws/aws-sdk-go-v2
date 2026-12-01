@@ -1,0 +1,7 @@
+POST /service/Context/operation/DeleteOntology
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿jontologyIdn__OntologyId__ÿ

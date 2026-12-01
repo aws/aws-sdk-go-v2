@@ -11,9 +11,10 @@ import (
 	"time"
 )
 
-// Get a publisher, including its verification status and the DNS challenge for
-// its domain. If the publisher ARN names your account and the publisher doesn't
-// exist, the request fails with ResourceNotFoundException.
+// Gets a publisher, including its domain verification status and the Domain Name
+// System (DNS) challenge for its domain. If the publisher ARN is in your account
+// and the publisher doesn't exist, the request fails with
+// ResourceNotFoundException .
 func (c *Client) GetPublisher(ctx context.Context, params *GetPublisherInput, optFns ...func(*Options)) (*GetPublisherOutput, error) {
 	if params == nil {
 		params = &GetPublisherInput{}
@@ -31,15 +32,7 @@ func (c *Client) GetPublisher(ctx context.Context, params *GetPublisherInput, op
 
 type GetPublisherInput struct {
 
-	// ARN for an Identifier resource. Global (region-less) resource, so the region
-	// field is empty; the resource segment carries the identifier value, which may
-	// contain dots.
-	//
-	// Named PublisherIdentifierArn (RegionalCP's local name) so RegionalCP consumes
-	// it without a rename — which keeps its c2j/SDK model (generated from the
-	// un-projected source, where the top-level c2j plugin runs to preserve
-	// @idempotencyToken) showing the correct shape name. GlobalCP renames this to
-	// identifierArn in its own coral-export projection.
+	// The Amazon Resource Name (ARN) of the publisher to get.
 	//
 	// This member is required.
 	PublisherArn *string
@@ -68,32 +61,31 @@ type GetPublisherOutput struct {
 	// This member is required.
 	CreatedAt *time.Time
 
-	// ARN for an Identifier resource. Global (region-less) resource, so the region
-	// field is empty; the resource segment carries the identifier value, which may
-	// contain dots.
-	//
-	// Named PublisherIdentifierArn (RegionalCP's local name) so RegionalCP consumes
-	// it without a rename — which keeps its c2j/SDK model (generated from the
-	// un-projected source, where the top-level c2j plugin runs to preserve
-	// @idempotencyToken) showing the correct shape name. GlobalCP renames this to
-	// identifierArn in its own coral-export projection.
+	// The Amazon Resource Name (ARN) of the publisher.
 	//
 	// This member is required.
 	PublisherArn *string
 
 	// The domain verification status of the publisher:
 	//
-	//   - ACTION_REQUIRED : The registry is waiting to find the DNS TXT record
+	//   - ACTION_REQUIRED - The registry is waiting to find the DNS TXT record
 	//   described by domainChallenge .
-	//   - ACTIVE : The domain is verified. You can associate registry records with the
+	//
+	//   - ACTIVE - The domain is verified. You can associate registry records with the
 	//   publisher.
-	//   - SUSPENDED : The domain was verified, but a later check found the TXT record
+	//
+	//   - SUSPENDED - The domain was verified, but a later check found the TXT record
 	//   missing or changed. The publisher returns to ACTIVE when the record is found
-	//   again, and becomes FAILED if the record stays missing.
-	//   - FAILED : Verification didn't succeed, for example because the TXT record
+	//   again, and becomes FAILED if the record stays missing. If you can't restore
+	//   the record, call ValidatePublisher to restart verification with a new
+	//   challenge.
+	//
+	//   - FAILED - Verification didn't succeed, for example because the TXT record
 	//   wasn't found in time or another account verified the domain first. Call
 	//   ValidatePublisher to try again.
-	//   - DELETING : A delete is in progress.
+	//
+	//   - DELETING - A delete is in progress. You can't associate registry records
+	//   with the publisher.
 	//
 	// This member is required.
 	Status types.VerificationStatus
@@ -103,17 +95,15 @@ type GetPublisherOutput struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
-	// The identifier value. Discriminated union — exactly one member is set. GA
-	// supports domain only; other identifier types are added as new members
-	// (backward-compatible) in a later task.
+	// The domain that the publisher represents.
 	//
 	// This member is required.
 	Value types.Identifier
 
-	// Server-generated DNS-01 challenge the caller must publish to prove ownership.
+	// The DNS TXT record to create to verify that you control the publisher's domain.
 	DomainChallenge *types.DomainChallenge
 
-	// The identifier type. DOMAIN is the only supported value.
+	// The type of the publisher's identifier. DOMAIN is the only supported value.
 	IdentifierType types.IdentifierType
 
 	// The reason for the publisher's current status, such as why verification failed.

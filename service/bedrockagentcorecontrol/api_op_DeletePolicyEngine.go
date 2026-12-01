@@ -105,6 +105,10 @@ type DeletePolicyEngineOutput struct {
 	// data.
 	EncryptionKeyArn *string
 
+	// The guardrail providers that were registered on the deleted policy engine,
+	// keyed by provider ID.
+	PolicyInformationProviderConfiguration map[string]types.PolicyInformationProviderConfiguration
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -135,6 +139,9 @@ func (v *DeletePolicyEngineOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.PolicyEngineId != nil {
 		s.WriteString(schemas.DeletePolicyEngineResponse_policyEngineId, *v.PolicyEngineId)
+	}
+	if v.PolicyInformationProviderConfiguration != nil {
+		serializePolicyInformationProviderConfigurations(s, schemas.DeletePolicyEngineResponse_policyInformationProviderConfiguration, v.PolicyInformationProviderConfiguration)
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.DeletePolicyEngineResponse_status, string(v.Status))
@@ -167,6 +174,8 @@ func (v *DeletePolicyEngineOutput) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.DeletePolicyEngineResponse_policyEngineId:
 			v.PolicyEngineId = new(string)
 			return d.ReadString(schemas.DeletePolicyEngineResponse_policyEngineId, v.PolicyEngineId)
+		case schemas.DeletePolicyEngineResponse_policyInformationProviderConfiguration:
+			return deserializePolicyInformationProviderConfigurations(d, schemas.DeletePolicyEngineResponse_policyInformationProviderConfiguration, &v.PolicyInformationProviderConfiguration)
 		case schemas.DeletePolicyEngineResponse_status:
 			var ev string
 			if err := d.ReadString(schemas.DeletePolicyEngineResponse_status, &ev); err != nil {

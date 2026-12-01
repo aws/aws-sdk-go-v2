@@ -202,6 +202,11 @@ type GetCodeFindingOutput struct {
 	// finding_info.attacks[].technique.uid.
 	MitreTechniques []string
 
+	// May be present when status is NOT_PURSUED: why Continuum did not pursue it.
+	// Only findings submitted with CreateCodeFinding are returned when not pursued, so
+	// in practice FOCUS_MODE.
+	NotPursuedReason types.NotPursuedReason
+
 	// The OCSF class the document declared. Determines whether posture is populated.
 	OcsfClass types.FindingOcsfClass
 
@@ -357,6 +362,9 @@ func (v *GetCodeFindingOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.MitreTechniques != nil {
 		serializeFindingStringList(s, schemas.GetCodeFindingOutput_mitreTechniques, v.MitreTechniques)
+	}
+	if v.NotPursuedReason != "" {
+		s.WriteString(schemas.GetCodeFindingOutput_notPursuedReason, string(v.NotPursuedReason))
 	}
 	if v.OcsfClass != "" {
 		s.WriteString(schemas.GetCodeFindingOutput_ocsfClass, string(v.OcsfClass))
@@ -516,6 +524,13 @@ func (v *GetCodeFindingOutput) Deserialize(d smithy.ShapeDeserializer) error {
 			return d.ReadString(schemas.GetCodeFindingOutput_mitigation, v.Mitigation)
 		case schemas.GetCodeFindingOutput_mitreTechniques:
 			return deserializeFindingStringList(d, schemas.GetCodeFindingOutput_mitreTechniques, &v.MitreTechniques)
+		case schemas.GetCodeFindingOutput_notPursuedReason:
+			var ev string
+			if err := d.ReadString(schemas.GetCodeFindingOutput_notPursuedReason, &ev); err != nil {
+				return err
+			}
+			v.NotPursuedReason = types.NotPursuedReason(ev)
+			return nil
 		case schemas.GetCodeFindingOutput_ocsfClass:
 			var ev string
 			if err := d.ReadString(schemas.GetCodeFindingOutput_ocsfClass, &ev); err != nil {

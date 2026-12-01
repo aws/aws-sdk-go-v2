@@ -55,8 +55,8 @@ type GetSystemTableConfigurationOutput struct {
 	// The date and time the system table configuration was created.
 	CreatedAt *time.Time
 
-	// The Amazon Resource Name (ARN) of the AWS Key Management Service (AWS KMS) key
-	// used for encrypting the system table data.
+	// The Amazon Resource Name (ARN) of the Key Management Service (KMS) key used for
+	// encrypting the system table data.
 	KmsKeyArn *string
 
 	// The date and time the system table configuration was last modified.

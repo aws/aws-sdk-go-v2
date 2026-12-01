@@ -286,6 +286,10 @@ func TestCheckResponseSnapshot_CreateEnvironment(t *testing.T) {
 					},
 					ScanFrequency:       ptr.String("__ScanFrequency__"),
 					PatchCreationPolicy: types.PatchCreationPolicy("ENABLED"),
+					FocusMode:           types.FocusMode("COMPREHENSIVE"),
+					IssueBudget: &types.IssueBudget{
+						MaxIssuesPerScan: ptr.Int32(1),
+					},
 				},
 			},
 		},
@@ -303,6 +307,10 @@ func TestCheckResponseSnapshot_CreateIntegration(t *testing.T) {
 		IntegrationId:  ptr.String("__IntegrationId__"),
 		IntegrationArn: ptr.String("__IntegrationArn__"),
 		CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		KmsKeyId:       ptr.String("__KmsKeyId__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("CreateIntegration.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -325,12 +333,282 @@ func TestCheckResponseSnapshot_CreateIntegration(t *testing.T) {
 				OrganizationName: ptr.String("__OrganizationName__"),
 			},
 		},
+		KmsKeyId: ptr.String("__KmsKeyId__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "CreateIntegration.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreatePackageDecision(t *testing.T) {
+	want := &CreatePackageDecisionOutput{
+		DecisionId:        ptr.String("__DecisionId__"),
+		CanonicalPurl:     ptr.String("__CanonicalPurl__"),
+		EvaluatedAction:   types.PackageAction("ALLOW"),
+		EnforcementAction: types.PackageAction("ALLOW"),
+		EnforcementMode:   types.EnforcementMode("NONE"),
+		Reason:            types.DecisionReason("NO_DENY_MATCH"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreatePackageDecision.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreatePackageDecision(context.Background(), &CreatePackageDecisionInput{
+		Purl:        ptr.String("__Purl__"),
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreatePackageDecision.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateSupplyChainPolicy(t *testing.T) {
+	want := &CreateSupplyChainPolicyOutput{
+		Id:  ptr.String("__Id__"),
+		Arn: ptr.String("__Arn__"),
+		Policy: &types.SupplyChainPolicy{
+			Name:        ptr.String("__Name__"),
+			Description: ptr.String("__Description__"),
+			Rules: []types.Rule{
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateSupplyChainPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateSupplyChainPolicy(context.Background(), &CreateSupplyChainPolicyInput{
+		Policy: &types.SupplyChainPolicy{
+			Name:        ptr.String("__Name__"),
+			Description: ptr.String("__Description__"),
+			Rules: []types.Rule{
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateSupplyChainPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_CreateSupplyChainPolicyException(t *testing.T) {
+	want := &CreateSupplyChainPolicyExceptionOutput{
+		Id:  ptr.String("__Id__"),
+		Arn: ptr.String("__Arn__"),
+		Exception: &types.SupplyChainPolicyException{
+			Name:      ptr.String("__Name__"),
+			PolicyArn: ptr.String("__PolicyArn__"),
+			RuleIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Package: &types.PackageIdentity{
+				Ecosystem:    ptr.String("__Ecosystem__"),
+				Name:         ptr.String("__Name__"),
+				Version:      ptr.String("__Version__"),
+				VersionRange: ptr.String("__VersionRange__"),
+			},
+			Justification: ptr.String("__Justification__"),
+			ExpiresAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Status:    types.ExceptionStatus("ACTIVE"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("CreateSupplyChainPolicyException.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.CreateSupplyChainPolicyException(context.Background(), &CreateSupplyChainPolicyExceptionInput{
+		Exception: &types.SupplyChainPolicyException{
+			Name:      ptr.String("__Name__"),
+			PolicyArn: ptr.String("__PolicyArn__"),
+			RuleIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Package: &types.PackageIdentity{
+				Ecosystem:    ptr.String("__Ecosystem__"),
+				Name:         ptr.String("__Name__"),
+				Version:      ptr.String("__Version__"),
+				VersionRange: ptr.String("__VersionRange__"),
+			},
+			Justification: ptr.String("__Justification__"),
+			ExpiresAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+		ClientToken: ptr.String("__ClientToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "CreateSupplyChainPolicyException.response", err)
 	}
 }
 
@@ -394,6 +672,48 @@ func TestCheckResponseSnapshot_DeleteIntegration(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "DeleteIntegration.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteSupplyChainPolicy(t *testing.T) {
+	want := &DeleteSupplyChainPolicyOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteSupplyChainPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteSupplyChainPolicy(context.Background(), &DeleteSupplyChainPolicyInput{
+		Id: ptr.String("__Id__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteSupplyChainPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_DeleteSupplyChainPolicyException(t *testing.T) {
+	want := &DeleteSupplyChainPolicyExceptionOutput{}
+	status, header, body, err := serdeRespReadSnapshot("DeleteSupplyChainPolicyException.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.DeleteSupplyChainPolicyException(context.Background(), &DeleteSupplyChainPolicyExceptionInput{
+		Id: ptr.String("__Id__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "DeleteSupplyChainPolicyException.response", err)
 	}
 }
 
@@ -669,6 +989,7 @@ func TestCheckResponseSnapshot_GetCodeFinding(t *testing.T) {
 		DuplicateOfIssueId: ptr.String("__DuplicateOfIssueId__"),
 		CreatedIssueId:     ptr.String("__CreatedIssueId__"),
 		CompletedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		NotPursuedReason:   types.NotPursuedReason("FOCUS_MODE"),
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetCodeFinding.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -718,6 +1039,10 @@ func TestCheckResponseSnapshot_GetCodeIssue(t *testing.T) {
 			SucceededCount: ptr.Int32(1),
 			FailedCount:    ptr.Int32(1),
 			FailureReasons: []types.DeliveryReason{
+				types.DeliveryReason("ARTIFACT_READ_FAILED"),
+				types.DeliveryReason("ARTIFACT_READ_FAILED"),
+			},
+			SkippedReasons: []types.DeliveryReason{
 				types.DeliveryReason("ARTIFACT_READ_FAILED"),
 				types.DeliveryReason("ARTIFACT_READ_FAILED"),
 			},
@@ -792,20 +1117,66 @@ func TestCheckResponseSnapshot_GetCodeIssueArtifact(t *testing.T) {
 						ProofCode: []types.ValidationProofMaterial{
 							{
 								Content: ptr.String("__Content__"),
+								Path:    ptr.String("__Path__"),
 							},
 							{
 								Content: ptr.String("__Content__"),
+								Path:    ptr.String("__Path__"),
 							},
 						},
+						Command:          ptr.String("__Command__"),
+						WorkingDirectory: ptr.String("__WorkingDirectory__"),
 					},
 					Output: &types.ValidationProofOutput{
 						ConsoleOutput: ptr.String("__ConsoleOutput__"),
 					},
 					ObservedEffect: types.ExploitEffect("DATA_LEAKED"),
+					Setting: &types.ValidationProofSetting{
+						TestBoundary: ptr.String("__TestBoundary__"),
+						Conditions: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Substitutions: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					ResultMaterials: []types.ValidationProofResultMaterial{
+						{
+							Path:   ptr.String("__Path__"),
+							Change: types.ValidationProofResultChange("CREATED"),
+							Before: ptr.String("__Before__"),
+							After:  ptr.String("__After__"),
+						},
+						{
+							Path:   ptr.String("__Path__"),
+							Change: types.ValidationProofResultChange("CREATED"),
+							Before: ptr.String("__Before__"),
+							After:  ptr.String("__After__"),
+						},
+					},
 				},
 				SourceAnalysis: &types.ValidationSourceAnalysis{
 					Summary:        ptr.String("__Summary__"),
 					InferredEffect: types.ExploitEffect("DATA_LEAKED"),
+					Diagram:        ptr.String("__Diagram__"),
+					References: []types.ValidationSourceReference{
+						{
+							NodeId:    ptr.String("__NodeId__"),
+							Path:      ptr.String("__Path__"),
+							StartLine: ptr.Int32(1),
+							EndLine:   ptr.Int32(1),
+							Excerpt:   ptr.String("__Excerpt__"),
+						},
+						{
+							NodeId:    ptr.String("__NodeId__"),
+							Path:      ptr.String("__Path__"),
+							StartLine: ptr.Int32(1),
+							EndLine:   ptr.Int32(1),
+							Excerpt:   ptr.String("__Excerpt__"),
+						},
+					},
 				},
 				PerFindingResults: []types.PerFindingResult{
 					{
@@ -1073,6 +1444,10 @@ func TestCheckResponseSnapshot_GetEnvironment(t *testing.T) {
 					},
 					ScanFrequency:       ptr.String("__ScanFrequency__"),
 					PatchCreationPolicy: types.PatchCreationPolicy("ENABLED"),
+					FocusMode:           types.FocusMode("COMPREHENSIVE"),
+					IssueBudget: &types.IssueBudget{
+						MaxIssuesPerScan: ptr.Int32(1),
+					},
 				},
 				LatestScan: &types.CodeScanSummary{
 					ScanRunId:      ptr.String("__ScanRunId__"),
@@ -1118,6 +1493,10 @@ func TestCheckResponseSnapshot_GetIntegration(t *testing.T) {
 		},
 		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		KmsKeyId:  ptr.String("__KmsKeyId__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	}
 	status, header, body, err := serdeRespReadSnapshot("GetIntegration.response")
 	if errors.Is(err, fs.ErrNotExist) {
@@ -1135,6 +1514,36 @@ func TestCheckResponseSnapshot_GetIntegration(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetIntegration.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetPackageDecision(t *testing.T) {
+	want := &GetPackageDecisionOutput{
+		DecisionId:        ptr.String("__DecisionId__"),
+		EvaluatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CompletedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CanonicalPurl:     ptr.String("__CanonicalPurl__"),
+		EvaluatedAction:   types.PackageAction("ALLOW"),
+		EnforcementAction: types.PackageAction("ALLOW"),
+		EnforcementMode:   types.EnforcementMode("NONE"),
+		Reason:            types.DecisionReason("NO_DENY_MATCH"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetPackageDecision.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetPackageDecision(context.Background(), &GetPackageDecisionInput{
+		DecisionId: ptr.String("__DecisionId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetPackageDecision.response", err)
 	}
 }
 
@@ -1160,6 +1569,281 @@ func TestCheckResponseSnapshot_GetResourcePolicy(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "GetResourcePolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetSupplyChainManagedPolicy(t *testing.T) {
+	want := &GetSupplyChainManagedPolicyOutput{
+		Id:        ptr.String("__Id__"),
+		Arn:       ptr.String("__Arn__"),
+		ManagedBy: ptr.String("__ManagedBy__"),
+		Policy: &types.SupplyChainPolicy{
+			Name:        ptr.String("__Name__"),
+			Description: ptr.String("__Description__"),
+			Rules: []types.Rule{
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetSupplyChainManagedPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetSupplyChainManagedPolicy(context.Background(), &GetSupplyChainManagedPolicyInput{
+		Id: ptr.String("__Id__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetSupplyChainManagedPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetSupplyChainPolicy(t *testing.T) {
+	want := &GetSupplyChainPolicyOutput{
+		Id:  ptr.String("__Id__"),
+		Arn: ptr.String("__Arn__"),
+		Policy: &types.SupplyChainPolicy{
+			Name:        ptr.String("__Name__"),
+			Description: ptr.String("__Description__"),
+			Rules: []types.Rule{
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetSupplyChainPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetSupplyChainPolicy(context.Background(), &GetSupplyChainPolicyInput{
+		Id: ptr.String("__Id__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetSupplyChainPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetSupplyChainPolicyException(t *testing.T) {
+	want := &GetSupplyChainPolicyExceptionOutput{
+		Id:  ptr.String("__Id__"),
+		Arn: ptr.String("__Arn__"),
+		Exception: &types.SupplyChainPolicyException{
+			Name:      ptr.String("__Name__"),
+			PolicyArn: ptr.String("__PolicyArn__"),
+			RuleIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Package: &types.PackageIdentity{
+				Ecosystem:    ptr.String("__Ecosystem__"),
+				Name:         ptr.String("__Name__"),
+				Version:      ptr.String("__Version__"),
+				VersionRange: ptr.String("__VersionRange__"),
+			},
+			Justification: ptr.String("__Justification__"),
+			ExpiresAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Status:    types.ExceptionStatus("ACTIVE"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetSupplyChainPolicyException.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetSupplyChainPolicyException(context.Background(), &GetSupplyChainPolicyExceptionInput{
+		Id: ptr.String("__Id__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetSupplyChainPolicyException.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_GetVulnerability(t *testing.T) {
+	want := &GetVulnerabilityOutput{
+		Id:            ptr.String("__Id__"),
+		Malicious:     ptr.Bool(true),
+		Severity:      types.VulnerabilitySeverity("CRITICAL"),
+		AnalysisState: types.VulnerabilityAnalysisState("RESOLVED"),
+		Description:   ptr.String("__Description__"),
+		Cwes: []int32{
+			1,
+			1,
+		},
+		AdvisoryUrls: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("GetVulnerability.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.GetVulnerability(context.Background(), &GetVulnerabilityInput{
+		VulnerabilityId: ptr.String("__VulnerabilityId__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "GetVulnerability.response", err)
 	}
 }
 
@@ -1264,6 +1948,7 @@ func TestCheckResponseSnapshot_ListCodeFindings(t *testing.T) {
 				Severity:           types.FindingSeverityId("UNKNOWN"),
 				Category:           ptr.String("__Category__"),
 				FilePath:           ptr.String("__FilePath__"),
+				NotPursuedReason:   types.NotPursuedReason("FOCUS_MODE"),
 			},
 			{
 				FindingId:          ptr.String("__FindingId__"),
@@ -1287,6 +1972,7 @@ func TestCheckResponseSnapshot_ListCodeFindings(t *testing.T) {
 				Severity:           types.FindingSeverityId("UNKNOWN"),
 				Category:           ptr.String("__Category__"),
 				FilePath:           ptr.String("__FilePath__"),
+				NotPursuedReason:   types.NotPursuedReason("FOCUS_MODE"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -1497,6 +2183,51 @@ func TestCheckResponseSnapshot_ListCollectors(t *testing.T) {
 	}
 }
 
+func TestCheckResponseSnapshot_ListDecisionEvidence(t *testing.T) {
+	want := &ListDecisionEvidenceOutput{
+		Evidence: []types.DecisionEvidence{
+			&types.DecisionEvidenceMemberMandatoryBaseline{
+				Value: types.MandatoryBaselineEvidence{
+					BaselineArn: ptr.String("__BaselineArn__"),
+					VulnerabilityIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			&types.DecisionEvidenceMemberMandatoryBaseline{
+				Value: types.MandatoryBaselineEvidence{
+					BaselineArn: ptr.String("__BaselineArn__"),
+					VulnerabilityIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListDecisionEvidence.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListDecisionEvidence(context.Background(), &ListDecisionEvidenceInput{
+		DecisionId: ptr.String("__DecisionId__"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListDecisionEvidence.response", err)
+	}
+}
+
 func TestCheckResponseSnapshot_ListEnvironments(t *testing.T) {
 	want := &ListEnvironmentsOutput{
 		Items: []types.EnvironmentListEntry{
@@ -1552,6 +2283,7 @@ func TestCheckResponseSnapshot_ListIntegrations(t *testing.T) {
 				},
 				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				KmsKeyId:  ptr.String("__KmsKeyId__"),
 			},
 			{
 				IntegrationId:   ptr.String("__IntegrationId__"),
@@ -1565,6 +2297,7 @@ func TestCheckResponseSnapshot_ListIntegrations(t *testing.T) {
 				},
 				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				KmsKeyId:  ptr.String("__KmsKeyId__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -1586,6 +2319,180 @@ func TestCheckResponseSnapshot_ListIntegrations(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "ListIntegrations.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListPackageDecisions(t *testing.T) {
+	want := &ListPackageDecisionsOutput{
+		Decisions: []types.PackageDecisionSummary{
+			{
+				DecisionId:        ptr.String("__DecisionId__"),
+				EvaluatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CompletedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CanonicalPurl:     ptr.String("__CanonicalPurl__"),
+				EvaluatedAction:   types.PackageAction("ALLOW"),
+				EnforcementAction: types.PackageAction("ALLOW"),
+				EnforcementMode:   types.EnforcementMode("NONE"),
+				Reason:            types.DecisionReason("NO_DENY_MATCH"),
+			},
+			{
+				DecisionId:        ptr.String("__DecisionId__"),
+				EvaluatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CompletedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CanonicalPurl:     ptr.String("__CanonicalPurl__"),
+				EvaluatedAction:   types.PackageAction("ALLOW"),
+				EnforcementAction: types.PackageAction("ALLOW"),
+				EnforcementMode:   types.EnforcementMode("NONE"),
+				Reason:            types.DecisionReason("NO_DENY_MATCH"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListPackageDecisions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListPackageDecisions(context.Background(), &ListPackageDecisionsInput{
+		CompletedAfter:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CompletedBefore: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		MaxResults:      ptr.Int32(1),
+		NextToken:       ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListPackageDecisions.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListSupplyChainPolicies(t *testing.T) {
+	want := &ListSupplyChainPoliciesOutput{
+		Policies: []types.PolicyListEntry{
+			&types.PolicyListEntryMemberPolicy{
+				Value: types.PolicySummary{
+					Id:         ptr.String("__Id__"),
+					PolicyType: types.SupplyChainPolicyType("CUSTOMER_MANAGED"),
+					Arn:        ptr.String("__Arn__"),
+					Name:       ptr.String("__Name__"),
+					CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			&types.PolicyListEntryMemberPolicy{
+				Value: types.PolicySummary{
+					Id:         ptr.String("__Id__"),
+					PolicyType: types.SupplyChainPolicyType("CUSTOMER_MANAGED"),
+					Arn:        ptr.String("__Arn__"),
+					Name:       ptr.String("__Name__"),
+					CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListSupplyChainPolicies.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListSupplyChainPolicies(context.Background(), &ListSupplyChainPoliciesInput{
+		PolicyType: types.SupplyChainPolicyType("CUSTOMER_MANAGED"),
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListSupplyChainPolicies.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListSupplyChainPolicyExceptions(t *testing.T) {
+	want := &ListSupplyChainPolicyExceptionsOutput{
+		Exceptions: []types.PolicyExceptionSummary{
+			{
+				Id:        ptr.String("__Id__"),
+				Arn:       ptr.String("__Arn__"),
+				Name:      ptr.String("__Name__"),
+				PolicyArn: ptr.String("__PolicyArn__"),
+				RuleIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Status:    types.ExceptionStatus("ACTIVE"),
+				ExpiresAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Id:        ptr.String("__Id__"),
+				Arn:       ptr.String("__Arn__"),
+				Name:      ptr.String("__Name__"),
+				PolicyArn: ptr.String("__PolicyArn__"),
+				RuleIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Status:    types.ExceptionStatus("ACTIVE"),
+				ExpiresAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListSupplyChainPolicyExceptions.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListSupplyChainPolicyExceptions(context.Background(), &ListSupplyChainPolicyExceptionsInput{
+		MaxResults: ptr.Int32(1),
+		NextToken:  ptr.String("__NextToken__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListSupplyChainPolicyExceptions.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_ListTagsForResource(t *testing.T) {
+	want := &ListTagsForResourceOutput{
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	status, header, body, err := serdeRespReadSnapshot("ListTagsForResource.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.ListTagsForResource(context.Background(), &ListTagsForResourceInput{
+		ResourceArn: ptr.String("__ResourceArn__"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "ListTagsForResource.response", err)
 	}
 }
 
@@ -1640,6 +2547,55 @@ func TestCheckResponseSnapshot_StartIntegrationAuthorization(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "StartIntegrationAuthorization.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_TagResource(t *testing.T) {
+	want := &TagResourceOutput{}
+	status, header, body, err := serdeRespReadSnapshot("TagResource.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.TagResource(context.Background(), &TagResourceInput{
+		ResourceArn: ptr.String("__ResourceArn__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "TagResource.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UntagResource(t *testing.T) {
+	want := &UntagResourceOutput{}
+	status, header, body, err := serdeRespReadSnapshot("UntagResource.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UntagResource(context.Background(), &UntagResourceInput{
+		ResourceArn: ptr.String("__ResourceArn__"),
+		TagKeys: []string{
+			"__Member__",
+			"__Member__",
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UntagResource.response", err)
 	}
 }
 
@@ -1729,6 +2685,10 @@ func TestCheckResponseSnapshot_UpdateEnvironment(t *testing.T) {
 					},
 					ScanFrequency:       ptr.String("__ScanFrequency__"),
 					PatchCreationPolicy: types.PatchCreationPolicy("ENABLED"),
+					FocusMode:           types.FocusMode("COMPREHENSIVE"),
+					IssueBudget: &types.IssueBudget{
+						MaxIssuesPerScan: ptr.Int32(1),
+					},
 				},
 				LatestScan: &types.CodeScanSummary{
 					ScanRunId:      ptr.String("__ScanRunId__"),
@@ -1790,6 +2750,10 @@ func TestCheckResponseSnapshot_UpdateEnvironment(t *testing.T) {
 					},
 					ScanFrequency:       ptr.String("__ScanFrequency__"),
 					PatchCreationPolicy: types.PatchCreationPolicy("ENABLED"),
+					FocusMode:           types.FocusMode("COMPREHENSIVE"),
+					IssueBudget: &types.IssueBudget{
+						MaxIssuesPerScan: ptr.Int32(1),
+					},
 				},
 			},
 		},
@@ -1838,6 +2802,231 @@ func TestCheckResponseSnapshot_UpdateIntegration(t *testing.T) {
 	}
 	if err := smithytesting.CompareValues(want, got); err != nil {
 		t.Errorf("response snapshot mismatch for %s: %v", "UpdateIntegration.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateSupplyChainPolicy(t *testing.T) {
+	want := &UpdateSupplyChainPolicyOutput{
+		Id:  ptr.String("__Id__"),
+		Arn: ptr.String("__Arn__"),
+		Policy: &types.SupplyChainPolicy{
+			Name:        ptr.String("__Name__"),
+			Description: ptr.String("__Description__"),
+			Rules: []types.Rule{
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateSupplyChainPolicy.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateSupplyChainPolicy(context.Background(), &UpdateSupplyChainPolicyInput{
+		Id: ptr.String("__Id__"),
+		Policy: &types.SupplyChainPolicy{
+			Name:        ptr.String("__Name__"),
+			Description: ptr.String("__Description__"),
+			Rules: []types.Rule{
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateSupplyChainPolicy.response", err)
+	}
+}
+
+func TestCheckResponseSnapshot_UpdateSupplyChainPolicyException(t *testing.T) {
+	want := &UpdateSupplyChainPolicyExceptionOutput{
+		Id:  ptr.String("__Id__"),
+		Arn: ptr.String("__Arn__"),
+		Exception: &types.SupplyChainPolicyException{
+			Name:      ptr.String("__Name__"),
+			PolicyArn: ptr.String("__PolicyArn__"),
+			RuleIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Package: &types.PackageIdentity{
+				Ecosystem:    ptr.String("__Ecosystem__"),
+				Name:         ptr.String("__Name__"),
+				Version:      ptr.String("__Version__"),
+				VersionRange: ptr.String("__VersionRange__"),
+			},
+			Justification: ptr.String("__Justification__"),
+			ExpiresAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Status:    types.ExceptionStatus("ACTIVE"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	status, header, body, err := serdeRespReadSnapshot("UpdateSupplyChainPolicyException.response")
+	if errors.Is(err, fs.ErrNotExist) {
+		t.Skip("no response snapshot fixture")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	svc := serdeRespClient(status, header, body)
+	got, err := svc.UpdateSupplyChainPolicyException(context.Background(), &UpdateSupplyChainPolicyExceptionInput{
+		Id: ptr.String("__Id__"),
+		Exception: &types.SupplyChainPolicyException{
+			Name:      ptr.String("__Name__"),
+			PolicyArn: ptr.String("__PolicyArn__"),
+			RuleIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Package: &types.PackageIdentity{
+				Ecosystem:    ptr.String("__Ecosystem__"),
+				Name:         ptr.String("__Name__"),
+				Version:      ptr.String("__Version__"),
+				VersionRange: ptr.String("__VersionRange__"),
+			},
+			Justification: ptr.String("__Justification__"),
+			ExpiresAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := smithytesting.CompareValues(want, got); err != nil {
+		t.Errorf("response snapshot mismatch for %s: %v", "UpdateSupplyChainPolicyException.response", err)
 	}
 }
 

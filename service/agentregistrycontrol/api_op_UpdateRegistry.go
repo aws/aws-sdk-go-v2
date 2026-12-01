@@ -63,6 +63,12 @@ type UpdateRegistryInput struct {
 	// The updated name of the registry
 	Name *string
 
+	// The change to the registry's record visibility configuration. Omit this field
+	// to leave the configuration unchanged, unless a failed update left a pending
+	// change. To use this field, you must also have the
+	// agent-registry:PutRecordVisibilityConfiguration permission on the registry.
+	RecordVisibilityConfiguration types.RecordVisibilityConfigurationUpdate
+
 	noSmithyDocumentSerde
 }
 
@@ -100,6 +106,9 @@ func (v *UpdateRegistryInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.UpdateRegistryRequest_name, *v.Name)
+	}
+	if v.RecordVisibilityConfiguration != nil {
+		serializeRecordVisibilityConfigurationUpdate(s, schemas.UpdateRegistryRequest_recordVisibilityConfiguration, v.RecordVisibilityConfiguration)
 	}
 	if v.RegistryId != nil {
 		s.WriteString(schemas.UpdateRegistryRequest_registryId, *v.RegistryId)
@@ -161,6 +170,11 @@ type UpdateRegistryOutput struct {
 	// customer-managed Amazon Web Services KMS key encrypts the registry.
 	EncryptionConfiguration *types.EncryptionConfiguration
 
+	// The registry's record visibility configuration and any pending change, as this
+	// update leaves them. Absent when the registry has no configuration and no pending
+	// change.
+	RecordVisibilityConfigurationState *types.RecordVisibilityConfigurationState
+
 	// The reason for the current status. Typically populated when the status
 	// indicates a failure state.
 	StatusReason *string
@@ -212,6 +226,11 @@ func (v *UpdateRegistryOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Name != nil {
 		s.WriteString(schemas.UpdateRegistryResponse_name, *v.Name)
 	}
+	if v.RecordVisibilityConfigurationState != nil {
+		s.WriteStruct(schemas.UpdateRegistryResponse_recordVisibilityConfigurationState)
+		v.RecordVisibilityConfigurationState.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.RegistryArn != nil {
 		s.WriteString(schemas.UpdateRegistryResponse_registryArn, *v.RegistryArn)
 	}
@@ -255,6 +274,9 @@ func (v *UpdateRegistryOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UpdateRegistryResponse_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.UpdateRegistryResponse_name, v.Name)
+		case schemas.UpdateRegistryResponse_recordVisibilityConfigurationState:
+			v.RecordVisibilityConfigurationState = &types.RecordVisibilityConfigurationState{}
+			return v.RecordVisibilityConfigurationState.Deserialize(d)
 		case schemas.UpdateRegistryResponse_registryArn:
 			v.RegistryArn = new(string)
 			return d.ReadString(schemas.UpdateRegistryResponse_registryArn, v.RegistryArn)

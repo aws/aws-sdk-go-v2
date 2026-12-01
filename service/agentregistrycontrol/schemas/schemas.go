@@ -120,6 +120,13 @@ var ListTagsForResource = smithy.NewSchema(smithy.ShapeID{
 	URI:  "/tags/{resourceArn+}",
 	Code: 200})
 
+var QuarantineRegisteredWorkload = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "QuarantineRegisteredWorkload",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/registries/{registryId}/records/{recordId}/quarantine",
+	Code: 202})
+
 var SubmitRegistryRecordForApproval = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "SubmitRegistryRecordForApproval",
@@ -133,6 +140,13 @@ var TagResource = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
 	URI:  "/tags/{resourceArn+}",
 	Code: 204})
+
+var UnquarantineRegisteredWorkload = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "UnquarantineRegisteredWorkload",
+}, smithy.ShapeTypeOperation, 0, &smithytraits.HTTP{Method: "POST",
+	URI:  "/registries/{registryId}/records/{recordId}/unquarantine",
+	Code: 202})
 
 var UntagResource = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
@@ -209,7 +223,7 @@ var AgentCoreGatewayProtocolType_MCP *smithy.Schema
 var AgentCoreGatewaySourceDetails = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "AgentCoreGatewaySourceDetails",
-}, smithy.ShapeTypeStructure, 4)
+}, smithy.ShapeTypeStructure, 5)
 var AgentCoreGatewaySourceDetails_protocolType *smithy.Schema
 
 var AgentCoreGatewaySourceDetails_authorizerType *smithy.Schema
@@ -217,6 +231,8 @@ var AgentCoreGatewaySourceDetails_authorizerType *smithy.Schema
 var AgentCoreGatewaySourceDetails_authorizerConfiguration *smithy.Schema
 
 var AgentCoreGatewaySourceDetails_workloadIdentityDetails *smithy.Schema
+
+var AgentCoreGatewaySourceDetails_workloadIdentityTemplateArn *smithy.Schema
 
 var AgentCoreRuntimeProtocolConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
@@ -239,12 +255,14 @@ var AgentCoreRuntimeServerProtocol_AGUI *smithy.Schema
 var AgentCoreRuntimeSourceDetails = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "AgentCoreRuntimeSourceDetails",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 4)
 var AgentCoreRuntimeSourceDetails_protocolConfiguration *smithy.Schema
 
 var AgentCoreRuntimeSourceDetails_authorizerConfiguration *smithy.Schema
 
 var AgentCoreRuntimeSourceDetails_workloadIdentityDetails *smithy.Schema
+
+var AgentCoreRuntimeSourceDetails_workloadIdentityTemplateArn *smithy.Schema
 
 var AgentSkillsAdditionalData = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
@@ -354,6 +372,16 @@ var AssociationApprovalStatus_APPROVED *smithy.Schema
 
 var AssociationApprovalStatus_REJECTED *smithy.Schema
 
+var _AssociationPublicIdentifier = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "AssociationPublicIdentifier",
+}, smithy.ShapeTypeString, 0)
+
+var _AssociationPublisherArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "AssociationPublisherArn",
+}, smithy.ShapeTypeString, 0)
+
 var AssociationStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "AssociationStatus",
@@ -365,6 +393,11 @@ var AssociationStatus_APPROVED *smithy.Schema
 var AssociationStatus_REJECTED *smithy.Schema
 
 var AssociationStatus_SUSPENDED *smithy.Schema
+
+var _AssociationStatusReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "AssociationStatusReason",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
 var _AuthorizationAttemptId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
@@ -424,8 +457,10 @@ var AutoDetectionConfiguration_enabled *smithy.Schema
 var AutoDetectionScope = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "AutoDetectionScope",
-}, smithy.ShapeTypeEnum, 1)
+}, smithy.ShapeTypeEnum, 2)
 var AutoDetectionScope_ORGANIZATION *smithy.Schema
+
+var AutoDetectionScope_ACCOUNT *smithy.Schema
 
 var AutoDetectionStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
@@ -535,6 +570,14 @@ var _CredentialProviderArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "CredentialProviderArn",
 }, smithy.ShapeTypeString, 0)
+
+var CurrentRecordVisibilityConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "CurrentRecordVisibilityConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var CurrentRecordVisibilityConfiguration_document *smithy.Schema
+
+var CurrentRecordVisibilityConfiguration_revision *smithy.Schema
 
 var _CustomClaimValidationsType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
@@ -674,6 +717,14 @@ var _DescriptorSourceUrl = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DescriptorSourceUrl",
 }, smithy.ShapeTypeString, 0)
 
+var DevOpsAgentAgentSpaceSourceDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "DevOpsAgentAgentSpaceSourceDetails",
+}, smithy.ShapeTypeStructure, 2)
+var DevOpsAgentAgentSpaceSourceDetails_createdAt *smithy.Schema
+
+var DevOpsAgentAgentSpaceSourceDetails_updatedAt *smithy.Schema
+
 var DiscoveryConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "DiscoveryConfiguration",
@@ -699,6 +750,27 @@ var _DomainName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "DomainName",
 }, smithy.ShapeTypeString, 0)
+
+var _EksClusterArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "EksClusterArn",
+}, smithy.ShapeTypeString, 0)
+
+var EksDeploymentSourceDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "EksDeploymentSourceDetails",
+}, smithy.ShapeTypeStructure, 6)
+var EksDeploymentSourceDetails_clusterArn *smithy.Schema
+
+var EksDeploymentSourceDetails_namespace *smithy.Schema
+
+var EksDeploymentSourceDetails_deploymentName *smithy.Schema
+
+var EksDeploymentSourceDetails_serviceAccountName *smithy.Schema
+
+var EksDeploymentSourceDetails_workloadType *smithy.Schema
+
+var EksDeploymentSourceDetails_workloadIdentityTemplateArn *smithy.Schema
 
 var EncryptionConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
@@ -803,6 +875,21 @@ var _KmsKeyArn = smithy.NewSchema(smithy.ShapeID{
 	Name:      "KmsKeyArn",
 }, smithy.ShapeTypeString, 0)
 
+var _KubernetesLabelValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "KubernetesLabelValue",
+}, smithy.ShapeTypeString, 0)
+
+var _KubernetesNamespace = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "KubernetesNamespace",
+}, smithy.ShapeTypeString, 0)
+
+var _KubernetesObjectName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "KubernetesObjectName",
+}, smithy.ShapeTypeString, 0)
+
 var ManagedVpcResource = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "ManagedVpcResource",
@@ -897,6 +984,14 @@ var _OAuthUserId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "OAuthUserId",
 }, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var PendingRecordVisibilityConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "PendingRecordVisibilityConfiguration",
+}, smithy.ShapeTypeStructure, 2)
+var PendingRecordVisibilityConfiguration_change *smithy.Schema
+
+var PendingRecordVisibilityConfiguration_document *smithy.Schema
 
 var _PresignedDownloadUrl = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
@@ -1024,6 +1119,34 @@ var _PublisherSummaryList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _PublisherSummaryList_member *smithy.Schema
 
+var _QuarantineActionReason = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "QuarantineActionReason",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _QuarantineActorAccountId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "QuarantineActorAccountId",
+}, smithy.ShapeTypeString, 0)
+
+var QuarantineStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "QuarantineStatus",
+}, smithy.ShapeTypeEnum, 3)
+var QuarantineStatus_QUARANTINING *smithy.Schema
+
+var QuarantineStatus_QUARANTINED *smithy.Schema
+
+var QuarantineStatus_UNQUARANTINING *smithy.Schema
+
+var QuickAgentSourceDetails = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "QuickAgentSourceDetails",
+}, smithy.ShapeTypeStructure, 2)
+var QuickAgentSourceDetails_createdAt *smithy.Schema
+
+var QuickAgentSourceDetails_updatedAt *smithy.Schema
+
 var _RecordIdentifier = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "RecordIdentifier",
@@ -1058,6 +1181,54 @@ var _RecordTypeSchemaOverrideList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "RecordTypeSchemaOverrideList",
 }, smithy.ShapeTypeList, 1)
 var _RecordTypeSchemaOverrideList_member *smithy.Schema
+
+var RecordVisibilityConfigurationChange = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "RecordVisibilityConfigurationChange",
+}, smithy.ShapeTypeEnum, 2)
+var RecordVisibilityConfigurationChange_PUT *smithy.Schema
+
+var RecordVisibilityConfigurationChange_DELETE *smithy.Schema
+
+var RecordVisibilityConfigurationDelete = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "RecordVisibilityConfigurationDelete",
+}, smithy.ShapeTypeStructure, 1)
+var RecordVisibilityConfigurationDelete_revision *smithy.Schema
+
+var _RecordVisibilityConfigurationDocument = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "RecordVisibilityConfigurationDocument",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var RecordVisibilityConfigurationPut = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "RecordVisibilityConfigurationPut",
+}, smithy.ShapeTypeStructure, 2)
+var RecordVisibilityConfigurationPut_document *smithy.Schema
+
+var RecordVisibilityConfigurationPut_revision *smithy.Schema
+
+var _RecordVisibilityConfigurationRevision = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "RecordVisibilityConfigurationRevision",
+}, smithy.ShapeTypeString, 0)
+
+var RecordVisibilityConfigurationState = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "RecordVisibilityConfigurationState",
+}, smithy.ShapeTypeStructure, 2)
+var RecordVisibilityConfigurationState_current *smithy.Schema
+
+var RecordVisibilityConfigurationState_pending *smithy.Schema
+
+var RecordVisibilityConfigurationUpdate = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "RecordVisibilityConfigurationUpdate",
+}, smithy.ShapeTypeUnion, 2)
+var RecordVisibilityConfigurationUpdate_put *smithy.Schema
+
+var RecordVisibilityConfigurationUpdate_delete *smithy.Schema
 
 var _RegistryArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
@@ -1231,6 +1402,18 @@ var RegistryRecordOAuthGrantType_CLIENT_CREDENTIALS *smithy.Schema
 
 var RegistryRecordOAuthGrantType_AUTHORIZATION_CODE *smithy.Schema
 
+var RegistryRecordPublisherAssociation = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "RegistryRecordPublisherAssociation",
+}, smithy.ShapeTypeStructure, 4)
+var RegistryRecordPublisherAssociation_publicIdentifier *smithy.Schema
+
+var RegistryRecordPublisherAssociation_publisherArn *smithy.Schema
+
+var RegistryRecordPublisherAssociation_status *smithy.Schema
+
+var RegistryRecordPublisherAssociation_statusReason *smithy.Schema
+
 var RegistryRecordStatus = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "RegistryRecordStatus",
@@ -1260,7 +1443,7 @@ var RegistryRecordStatus_UPDATE_PENDING_AUTH *smithy.Schema
 var RegistryRecordSummary = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "RegistryRecordSummary",
-}, smithy.ShapeTypeStructure, 15)
+}, smithy.ShapeTypeStructure, 17)
 var RegistryRecordSummary_registryArn *smithy.Schema
 
 var RegistryRecordSummary_recordArn *smithy.Schema
@@ -1289,7 +1472,11 @@ var RegistryRecordSummary_createdBy *smithy.Schema
 
 var RegistryRecordSummary_provenanceSummaryList *smithy.Schema
 
+var RegistryRecordSummary_publisherAssociation *smithy.Schema
+
 var RegistryRecordSummary_customMetadataSchemaComplianceStatus *smithy.Schema
+
+var RegistryRecordSummary_quarantineStatus *smithy.Schema
 
 var _RegistryRecordSummaryList = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
@@ -1477,10 +1664,16 @@ var SignatureAgentCardDescriptor_additionalData *smithy.Schema
 var SourceDetails = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "SourceDetails",
-}, smithy.ShapeTypeUnion, 2)
+}, smithy.ShapeTypeUnion, 5)
 var SourceDetails_agentcoreRuntime *smithy.Schema
 
 var SourceDetails_agentcoreGateway *smithy.Schema
+
+var SourceDetails_quickAgent *smithy.Schema
+
+var SourceDetails_devopsAgentAgentSpace *smithy.Schema
+
+var SourceDetails_eksDeployment *smithy.Schema
 
 var _SourceId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
@@ -1490,15 +1683,21 @@ var _SourceId = smithy.NewSchema(smithy.ShapeID{
 var SourceType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "SourceType",
-}, smithy.ShapeTypeEnum, 2)
+}, smithy.ShapeTypeEnum, 5)
 var SourceType_AWS_BEDROCK_AGENTCORE_RUNTIME *smithy.Schema
 
 var SourceType_AWS_BEDROCK_AGENTCORE_GATEWAY *smithy.Schema
 
+var SourceType_AWS_QUICK_AGENT *smithy.Schema
+
+var SourceType_AWS_DEVOPSAGENT_AGENTSPACE *smithy.Schema
+
+var SourceType_AWS_EKS_DEPLOYMENT *smithy.Schema
+
 var _StatusReason = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "StatusReason",
-}, smithy.ShapeTypeString, 0)
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
 
 var _Subdomain = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
@@ -1922,6 +2121,11 @@ var WorkloadIdentityDetails = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var WorkloadIdentityDetails_workloadIdentityArn *smithy.Schema
 
+var _WorkloadIdentityTemplateArn = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "WorkloadIdentityTemplateArn",
+}, smithy.ShapeTypeString, 0)
+
 var AssociatePublisherRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "AssociatePublisherRequest",
@@ -1985,7 +2189,7 @@ var CreatePublisherResponse_publisherArn *smithy.Schema
 var CreateRegistryRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "CreateRegistryRequest",
-}, smithy.ShapeTypeStructure, 9)
+}, smithy.ShapeTypeStructure, 10)
 var CreateRegistryRequest_name *smithy.Schema
 
 var CreateRegistryRequest_description *smithy.Schema
@@ -2003,6 +2207,8 @@ var CreateRegistryRequest_approvalConfiguration *smithy.Schema
 var CreateRegistryRequest_customMetadataSchemaConfiguration *smithy.Schema
 
 var CreateRegistryRequest_autoDetectionConfiguration *smithy.Schema
+
+var CreateRegistryRequest_recordVisibilityConfiguration *smithy.Schema
 
 var CreateRegistryResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
@@ -2122,7 +2328,7 @@ var GetRegistryRequest_registryId *smithy.Schema
 var GetRegistryResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "GetRegistryResponse",
-}, smithy.ShapeTypeStructure, 13)
+}, smithy.ShapeTypeStructure, 14)
 var GetRegistryResponse_name *smithy.Schema
 
 var GetRegistryResponse_description *smithy.Schema
@@ -2145,6 +2351,8 @@ var GetRegistryResponse_statusReason *smithy.Schema
 
 var GetRegistryResponse_autoDetection *smithy.Schema
 
+var GetRegistryResponse_recordVisibilityConfigurationState *smithy.Schema
+
 var GetRegistryResponse_createdAt *smithy.Schema
 
 var GetRegistryResponse_updatedAt *smithy.Schema
@@ -2160,7 +2368,7 @@ var GetRegistryRecordRequest_recordId *smithy.Schema
 var GetRegistryRecordResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "GetRegistryRecordResponse",
-}, smithy.ShapeTypeStructure, 20)
+}, smithy.ShapeTypeStructure, 25)
 var GetRegistryRecordResponse_registryArn *smithy.Schema
 
 var GetRegistryRecordResponse_recordArn *smithy.Schema
@@ -2196,6 +2404,16 @@ var GetRegistryRecordResponse_createdBy *smithy.Schema
 var GetRegistryRecordResponse_customMetadata *smithy.Schema
 
 var GetRegistryRecordResponse_customMetadataSchemaComplianceStatus *smithy.Schema
+
+var GetRegistryRecordResponse_quarantineStatus *smithy.Schema
+
+var GetRegistryRecordResponse_quarantinedBy *smithy.Schema
+
+var GetRegistryRecordResponse_quarantinedAt *smithy.Schema
+
+var GetRegistryRecordResponse_quarantineReason *smithy.Schema
+
+var GetRegistryRecordResponse_publisherAssociation *smithy.Schema
 
 var GetRegistryRecordResponse_artifact *smithy.Schema
 
@@ -2285,6 +2503,32 @@ var ListTagsForResourceResponse = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var ListTagsForResourceResponse_tags *smithy.Schema
 
+var QuarantineRegisteredWorkloadRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "QuarantineRegisteredWorkloadRequest",
+}, smithy.ShapeTypeStructure, 3)
+var QuarantineRegisteredWorkloadRequest_registryId *smithy.Schema
+
+var QuarantineRegisteredWorkloadRequest_recordId *smithy.Schema
+
+var QuarantineRegisteredWorkloadRequest_reason *smithy.Schema
+
+var QuarantineRegisteredWorkloadResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "QuarantineRegisteredWorkloadResponse",
+}, smithy.ShapeTypeStructure, 6)
+var QuarantineRegisteredWorkloadResponse_registryArn *smithy.Schema
+
+var QuarantineRegisteredWorkloadResponse_recordArn *smithy.Schema
+
+var QuarantineRegisteredWorkloadResponse_recordId *smithy.Schema
+
+var QuarantineRegisteredWorkloadResponse_quarantineStatus *smithy.Schema
+
+var QuarantineRegisteredWorkloadResponse_reason *smithy.Schema
+
+var QuarantineRegisteredWorkloadResponse_quarantineRequestedAt *smithy.Schema
+
 var SubmitRegistryRecordForApprovalRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "SubmitRegistryRecordForApprovalRequest",
@@ -2320,6 +2564,26 @@ var TagResourceResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "TagResourceResponse",
 }, smithy.ShapeTypeStructure, 0)
 
+var UnquarantineRegisteredWorkloadRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "UnquarantineRegisteredWorkloadRequest",
+}, smithy.ShapeTypeStructure, 2)
+var UnquarantineRegisteredWorkloadRequest_registryId *smithy.Schema
+
+var UnquarantineRegisteredWorkloadRequest_recordId *smithy.Schema
+
+var UnquarantineRegisteredWorkloadResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.agentregistrycontrol",
+	Name:      "UnquarantineRegisteredWorkloadResponse",
+}, smithy.ShapeTypeStructure, 4)
+var UnquarantineRegisteredWorkloadResponse_registryArn *smithy.Schema
+
+var UnquarantineRegisteredWorkloadResponse_recordArn *smithy.Schema
+
+var UnquarantineRegisteredWorkloadResponse_recordId *smithy.Schema
+
+var UnquarantineRegisteredWorkloadResponse_quarantineStatus *smithy.Schema
+
 var UntagResourceRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "UntagResourceRequest",
@@ -2351,7 +2615,7 @@ var UpdatePublisherAssociationApprovalStatusResponse = smithy.NewSchema(smithy.S
 var UpdateRegistryRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "UpdateRegistryRequest",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 8)
 var UpdateRegistryRequest_registryId *smithy.Schema
 
 var UpdateRegistryRequest_name *smithy.Schema
@@ -2366,10 +2630,12 @@ var UpdateRegistryRequest_customMetadataSchemaConfiguration *smithy.Schema
 
 var UpdateRegistryRequest_autoDetectionConfiguration *smithy.Schema
 
+var UpdateRegistryRequest_recordVisibilityConfiguration *smithy.Schema
+
 var UpdateRegistryResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "UpdateRegistryResponse",
-}, smithy.ShapeTypeStructure, 13)
+}, smithy.ShapeTypeStructure, 14)
 var UpdateRegistryResponse_name *smithy.Schema
 
 var UpdateRegistryResponse_description *smithy.Schema
@@ -2391,6 +2657,8 @@ var UpdateRegistryResponse_status *smithy.Schema
 var UpdateRegistryResponse_statusReason *smithy.Schema
 
 var UpdateRegistryResponse_autoDetection *smithy.Schema
+
+var UpdateRegistryResponse_recordVisibilityConfigurationState *smithy.Schema
 
 var UpdateRegistryResponse_createdAt *smithy.Schema
 
@@ -2429,7 +2697,7 @@ var UpdateRegistryRecordRequest_provenance *smithy.Schema
 var UpdateRegistryRecordResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.agentregistrycontrol",
 	Name:      "UpdateRegistryRecordResponse",
-}, smithy.ShapeTypeStructure, 19)
+}, smithy.ShapeTypeStructure, 23)
 var UpdateRegistryRecordResponse_registryArn *smithy.Schema
 
 var UpdateRegistryRecordResponse_recordArn *smithy.Schema
@@ -2465,6 +2733,14 @@ var UpdateRegistryRecordResponse_createdBy *smithy.Schema
 var UpdateRegistryRecordResponse_customMetadata *smithy.Schema
 
 var UpdateRegistryRecordResponse_customMetadataSchemaComplianceStatus *smithy.Schema
+
+var UpdateRegistryRecordResponse_quarantineStatus *smithy.Schema
+
+var UpdateRegistryRecordResponse_quarantinedBy *smithy.Schema
+
+var UpdateRegistryRecordResponse_quarantinedAt *smithy.Schema
+
+var UpdateRegistryRecordResponse_quarantineReason *smithy.Schema
 
 var UpdateRegistryRecordResponse_authorizationData *smithy.Schema
 
@@ -2679,6 +2955,8 @@ func init() {
 
 	AgentCoreGatewaySourceDetails_workloadIdentityDetails = AgentCoreGatewaySourceDetails.AddMember("workloadIdentityDetails", WorkloadIdentityDetails)
 
+	AgentCoreGatewaySourceDetails_workloadIdentityTemplateArn = AgentCoreGatewaySourceDetails.AddMember("workloadIdentityTemplateArn", _WorkloadIdentityTemplateArn)
+
 	AgentCoreRuntimeServerProtocol_HTTP = AgentCoreRuntimeServerProtocol.AddMember("HTTP", smithyprelude.Unit)
 
 	AgentCoreRuntimeServerProtocol_A2A = AgentCoreRuntimeServerProtocol.AddMember("A2A", smithyprelude.Unit)
@@ -2694,6 +2972,8 @@ func init() {
 	AgentCoreRuntimeSourceDetails_authorizerConfiguration = AgentCoreRuntimeSourceDetails.AddMember("authorizerConfiguration", AuthorizerConfiguration)
 
 	AgentCoreRuntimeSourceDetails_workloadIdentityDetails = AgentCoreRuntimeSourceDetails.AddMember("workloadIdentityDetails", WorkloadIdentityDetails)
+
+	AgentCoreRuntimeSourceDetails_workloadIdentityTemplateArn = AgentCoreRuntimeSourceDetails.AddMember("workloadIdentityTemplateArn", _WorkloadIdentityTemplateArn)
 
 	AgentSkillsMdDescriptor_data = AgentSkillsMdDescriptor.AddMember("data", _DescriptorData)
 
@@ -2755,6 +3035,8 @@ func init() {
 
 	AutoDetectionScope_ORGANIZATION = AutoDetectionScope.AddMember("ORGANIZATION", smithyprelude.Unit)
 
+	AutoDetectionScope_ACCOUNT = AutoDetectionScope.AddMember("ACCOUNT", smithyprelude.Unit)
+
 	AutoDetectionConfiguration_scope = AutoDetectionConfiguration.AddMember("scope", AutoDetectionScope)
 
 	AutoDetectionConfiguration_enabled = AutoDetectionConfiguration.AddMember("enabled", smithyprelude.Boolean)
@@ -2808,6 +3090,10 @@ func init() {
 	_CategoryList_member = _CategoryList.AddMember("member", _Category)
 
 	ConflictException_message = ConflictException.AddMember("message", _NonBlankString)
+
+	CurrentRecordVisibilityConfiguration_document = CurrentRecordVisibilityConfiguration.AddMember("document", _RecordVisibilityConfigurationDocument)
+
+	CurrentRecordVisibilityConfiguration_revision = CurrentRecordVisibilityConfiguration.AddMember("revision", _RecordVisibilityConfigurationRevision)
 
 	CustomDescriptor_data = CustomDescriptor.AddMember("data", _DescriptorData)
 
@@ -2879,6 +3165,10 @@ func init() {
 
 	Descriptors_signatureAgentCard = Descriptors.AddMember("signatureAgentCard", SignatureAgentCardDescriptor)
 
+	DevOpsAgentAgentSpaceSourceDetails_createdAt = DevOpsAgentAgentSpaceSourceDetails.AddMember("createdAt", _DateTimestamp)
+
+	DevOpsAgentAgentSpaceSourceDetails_updatedAt = DevOpsAgentAgentSpaceSourceDetails.AddMember("updatedAt", _DateTimestamp)
+
 	RegistryAuthorizerType_CUSTOM_JWT = RegistryAuthorizerType.AddMember("CUSTOM_JWT", smithyprelude.Unit)
 
 	RegistryAuthorizerType_AWS_IAM = RegistryAuthorizerType.AddMember("AWS_IAM", smithyprelude.Unit)
@@ -2890,6 +3180,18 @@ func init() {
 	DomainChallenge_recordName = DomainChallenge.AddMember("recordName", _ChallengeRecordName)
 
 	DomainChallenge_recordValue = DomainChallenge.AddMember("recordValue", _ChallengeRecordValue)
+
+	EksDeploymentSourceDetails_clusterArn = EksDeploymentSourceDetails.AddMember("clusterArn", _EksClusterArn)
+
+	EksDeploymentSourceDetails_namespace = EksDeploymentSourceDetails.AddMember("namespace", _KubernetesNamespace)
+
+	EksDeploymentSourceDetails_deploymentName = EksDeploymentSourceDetails.AddMember("deploymentName", _KubernetesObjectName)
+
+	EksDeploymentSourceDetails_serviceAccountName = EksDeploymentSourceDetails.AddMember("serviceAccountName", _KubernetesObjectName)
+
+	EksDeploymentSourceDetails_workloadType = EksDeploymentSourceDetails.AddMember("workloadType", _KubernetesLabelValue)
+
+	EksDeploymentSourceDetails_workloadIdentityTemplateArn = EksDeploymentSourceDetails.AddMember("workloadIdentityTemplateArn", _WorkloadIdentityTemplateArn)
 
 	EncryptionConfiguration_kmsKeyArn = EncryptionConfiguration.AddMember("kmsKeyArn", _KmsKeyArn)
 
@@ -2907,15 +3209,39 @@ func init() {
 
 	InternalServerException_message = InternalServerException.AddMember("message", _NonBlankString)
 
+	RecordVisibilityConfigurationChange_PUT = RecordVisibilityConfigurationChange.AddMember("PUT", smithyprelude.Unit)
+
+	RecordVisibilityConfigurationChange_DELETE = RecordVisibilityConfigurationChange.AddMember("DELETE", smithyprelude.Unit)
+
+	PendingRecordVisibilityConfiguration_change = PendingRecordVisibilityConfiguration.AddMember("change", RecordVisibilityConfigurationChange)
+
+	PendingRecordVisibilityConfiguration_document = PendingRecordVisibilityConfiguration.AddMember("document", _RecordVisibilityConfigurationDocument)
+
 	ProvenanceRelation_DETECTED_FROM = ProvenanceRelation.AddMember("DETECTED_FROM", smithyprelude.Unit)
 
 	SourceType_AWS_BEDROCK_AGENTCORE_RUNTIME = SourceType.AddMember("AWS_BEDROCK_AGENTCORE_RUNTIME", smithyprelude.Unit)
 
 	SourceType_AWS_BEDROCK_AGENTCORE_GATEWAY = SourceType.AddMember("AWS_BEDROCK_AGENTCORE_GATEWAY", smithyprelude.Unit)
 
+	SourceType_AWS_QUICK_AGENT = SourceType.AddMember("AWS_QUICK_AGENT", smithyprelude.Unit)
+
+	SourceType_AWS_DEVOPSAGENT_AGENTSPACE = SourceType.AddMember("AWS_DEVOPSAGENT_AGENTSPACE", smithyprelude.Unit)
+
+	SourceType_AWS_EKS_DEPLOYMENT = SourceType.AddMember("AWS_EKS_DEPLOYMENT", smithyprelude.Unit)
+
+	QuickAgentSourceDetails_createdAt = QuickAgentSourceDetails.AddMember("createdAt", _DateTimestamp)
+
+	QuickAgentSourceDetails_updatedAt = QuickAgentSourceDetails.AddMember("updatedAt", _DateTimestamp)
+
 	SourceDetails_agentcoreRuntime = SourceDetails.AddMember("agentcoreRuntime", AgentCoreRuntimeSourceDetails)
 
 	SourceDetails_agentcoreGateway = SourceDetails.AddMember("agentcoreGateway", AgentCoreGatewaySourceDetails)
+
+	SourceDetails_quickAgent = SourceDetails.AddMember("quickAgent", QuickAgentSourceDetails)
+
+	SourceDetails_devopsAgentAgentSpace = SourceDetails.AddMember("devopsAgentAgentSpace", DevOpsAgentAgentSpaceSourceDetails)
+
+	SourceDetails_eksDeployment = SourceDetails.AddMember("eksDeployment", EksDeploymentSourceDetails)
 
 	Provenance_relation = Provenance.AddMember("relation", ProvenanceRelation)
 
@@ -2973,6 +3299,26 @@ func init() {
 
 	_PublisherSummaryList_member = _PublisherSummaryList.AddMember("member", PublisherSummary)
 
+	QuarantineStatus_QUARANTINING = QuarantineStatus.AddMember("QUARANTINING", smithyprelude.Unit)
+
+	QuarantineStatus_QUARANTINED = QuarantineStatus.AddMember("QUARANTINED", smithyprelude.Unit)
+
+	QuarantineStatus_UNQUARANTINING = QuarantineStatus.AddMember("UNQUARANTINING", smithyprelude.Unit)
+
+	RecordVisibilityConfigurationDelete_revision = RecordVisibilityConfigurationDelete.AddMember("revision", _RecordVisibilityConfigurationRevision)
+
+	RecordVisibilityConfigurationPut_document = RecordVisibilityConfigurationPut.AddMember("document", _RecordVisibilityConfigurationDocument)
+
+	RecordVisibilityConfigurationPut_revision = RecordVisibilityConfigurationPut.AddMember("revision", _RecordVisibilityConfigurationRevision)
+
+	RecordVisibilityConfigurationState_current = RecordVisibilityConfigurationState.AddMember("current", CurrentRecordVisibilityConfiguration)
+
+	RecordVisibilityConfigurationState_pending = RecordVisibilityConfigurationState.AddMember("pending", PendingRecordVisibilityConfiguration)
+
+	RecordVisibilityConfigurationUpdate_put = RecordVisibilityConfigurationUpdate.AddMember("put", RecordVisibilityConfigurationPut)
+
+	RecordVisibilityConfigurationUpdate_delete = RecordVisibilityConfigurationUpdate.AddMember("delete", RecordVisibilityConfigurationDelete)
+
 	RegistryFilterName_STATUS = RegistryFilterName.AddMember("STATUS", smithyprelude.Unit)
 
 	RegistryFilterName_DISCOVERY_CONFIGURATION_AUTHORIZER_TYPE = RegistryFilterName.AddMember("DISCOVERY_CONFIGURATION_AUTHORIZER_TYPE", smithyprelude.Unit)
@@ -3002,6 +3348,14 @@ func init() {
 	RegistryRecordFilter_values = RegistryRecordFilter.AddMember("values", _FilterValues)
 
 	_RegistryRecordFilterList_member = _RegistryRecordFilterList.AddMember("member", RegistryRecordFilter)
+
+	RegistryRecordPublisherAssociation_publicIdentifier = RegistryRecordPublisherAssociation.AddMember("publicIdentifier", _AssociationPublicIdentifier)
+
+	RegistryRecordPublisherAssociation_publisherArn = RegistryRecordPublisherAssociation.AddMember("publisherArn", _AssociationPublisherArn)
+
+	RegistryRecordPublisherAssociation_status = RegistryRecordPublisherAssociation.AddMember("status", AssociationStatus)
+
+	RegistryRecordPublisherAssociation_statusReason = RegistryRecordPublisherAssociation.AddMember("statusReason", _AssociationStatusReason)
 
 	RegistryRecordStatus_DRAFT = RegistryRecordStatus.AddMember("DRAFT", smithyprelude.Unit)
 
@@ -3053,7 +3407,11 @@ func init() {
 
 	RegistryRecordSummary_provenanceSummaryList = RegistryRecordSummary.AddMember("provenanceSummaryList", _ProvenanceSummaryList)
 
+	RegistryRecordSummary_publisherAssociation = RegistryRecordSummary.AddMember("publisherAssociation", RegistryRecordPublisherAssociation)
+
 	RegistryRecordSummary_customMetadataSchemaComplianceStatus = RegistryRecordSummary.AddMember("customMetadataSchemaComplianceStatus", CustomMetadataSchemaComplianceStatus)
+
+	RegistryRecordSummary_quarantineStatus = RegistryRecordSummary.AddMember("quarantineStatus", QuarantineStatus)
 
 	_RegistryRecordSummaryList_member = _RegistryRecordSummaryList.AddMember("member", RegistryRecordSummary)
 
@@ -3335,6 +3693,8 @@ func init() {
 
 	CreateRegistryRequest_autoDetectionConfiguration = CreateRegistryRequest.AddMember("autoDetectionConfiguration", AutoDetectionConfiguration)
 
+	CreateRegistryRequest_recordVisibilityConfiguration = CreateRegistryRequest.AddMember("recordVisibilityConfiguration", _RecordVisibilityConfigurationDocument)
+
 	CreateRegistryResponse_registryArn = CreateRegistryResponse.AddMember("registryArn", _RegistryArn)
 
 	CreateRegistryRecordRequest_registryId = CreateRegistryRecordRequest.AddMember("registryId", _RegistryIdentifier, &smithytraits.HTTPLabel{})
@@ -3423,6 +3783,8 @@ func init() {
 
 	GetRegistryResponse_autoDetection = GetRegistryResponse.AddMember("autoDetection", AutoDetection)
 
+	GetRegistryResponse_recordVisibilityConfigurationState = GetRegistryResponse.AddMember("recordVisibilityConfigurationState", RecordVisibilityConfigurationState)
+
 	GetRegistryResponse_createdAt = GetRegistryResponse.AddMember("createdAt", _DateTimestamp)
 
 	GetRegistryResponse_updatedAt = GetRegistryResponse.AddMember("updatedAt", _DateTimestamp)
@@ -3466,6 +3828,16 @@ func init() {
 	GetRegistryRecordResponse_customMetadata = GetRegistryRecordResponse.AddMember("customMetadata", _CustomMetadataDocument)
 
 	GetRegistryRecordResponse_customMetadataSchemaComplianceStatus = GetRegistryRecordResponse.AddMember("customMetadataSchemaComplianceStatus", CustomMetadataSchemaComplianceStatus)
+
+	GetRegistryRecordResponse_quarantineStatus = GetRegistryRecordResponse.AddMember("quarantineStatus", QuarantineStatus)
+
+	GetRegistryRecordResponse_quarantinedBy = GetRegistryRecordResponse.AddMember("quarantinedBy", _QuarantineActorAccountId)
+
+	GetRegistryRecordResponse_quarantinedAt = GetRegistryRecordResponse.AddMember("quarantinedAt", _DateTimestamp)
+
+	GetRegistryRecordResponse_quarantineReason = GetRegistryRecordResponse.AddMember("quarantineReason", _QuarantineActionReason)
+
+	GetRegistryRecordResponse_publisherAssociation = GetRegistryRecordResponse.AddMember("publisherAssociation", RegistryRecordPublisherAssociation)
 
 	GetRegistryRecordResponse_artifact = GetRegistryRecordResponse.AddMember("artifact", RegistryRecordArtifactDownload)
 
@@ -3515,6 +3887,24 @@ func init() {
 
 	ListTagsForResourceResponse_tags = ListTagsForResourceResponse.AddMember("tags", _ResourceTagsMap)
 
+	QuarantineRegisteredWorkloadRequest_registryId = QuarantineRegisteredWorkloadRequest.AddMember("registryId", _RegistryIdentifier, &smithytraits.HTTPLabel{})
+
+	QuarantineRegisteredWorkloadRequest_recordId = QuarantineRegisteredWorkloadRequest.AddMember("recordId", _RecordIdentifier, &smithytraits.HTTPLabel{})
+
+	QuarantineRegisteredWorkloadRequest_reason = QuarantineRegisteredWorkloadRequest.AddMember("reason", _QuarantineActionReason)
+
+	QuarantineRegisteredWorkloadResponse_registryArn = QuarantineRegisteredWorkloadResponse.AddMember("registryArn", _RegistryArn)
+
+	QuarantineRegisteredWorkloadResponse_recordArn = QuarantineRegisteredWorkloadResponse.AddMember("recordArn", _RegistryRecordArn)
+
+	QuarantineRegisteredWorkloadResponse_recordId = QuarantineRegisteredWorkloadResponse.AddMember("recordId", _RegistryRecordId)
+
+	QuarantineRegisteredWorkloadResponse_quarantineStatus = QuarantineRegisteredWorkloadResponse.AddMember("quarantineStatus", QuarantineStatus)
+
+	QuarantineRegisteredWorkloadResponse_reason = QuarantineRegisteredWorkloadResponse.AddMember("reason", _QuarantineActionReason)
+
+	QuarantineRegisteredWorkloadResponse_quarantineRequestedAt = QuarantineRegisteredWorkloadResponse.AddMember("quarantineRequestedAt", _DateTimestamp)
+
 	SubmitRegistryRecordForApprovalRequest_registryId = SubmitRegistryRecordForApprovalRequest.AddMember("registryId", _RegistryIdentifier, &smithytraits.HTTPLabel{})
 
 	SubmitRegistryRecordForApprovalRequest_recordId = SubmitRegistryRecordForApprovalRequest.AddMember("recordId", _RecordIdentifier, &smithytraits.HTTPLabel{})
@@ -3532,6 +3922,18 @@ func init() {
 	TagResourceRequest_resourceArn = TagResourceRequest.AddMember("resourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
 
 	TagResourceRequest_tags = TagResourceRequest.AddMember("tags", _TagsMap)
+
+	UnquarantineRegisteredWorkloadRequest_registryId = UnquarantineRegisteredWorkloadRequest.AddMember("registryId", _RegistryIdentifier, &smithytraits.HTTPLabel{})
+
+	UnquarantineRegisteredWorkloadRequest_recordId = UnquarantineRegisteredWorkloadRequest.AddMember("recordId", _RecordIdentifier, &smithytraits.HTTPLabel{})
+
+	UnquarantineRegisteredWorkloadResponse_registryArn = UnquarantineRegisteredWorkloadResponse.AddMember("registryArn", _RegistryArn)
+
+	UnquarantineRegisteredWorkloadResponse_recordArn = UnquarantineRegisteredWorkloadResponse.AddMember("recordArn", _RegistryRecordArn)
+
+	UnquarantineRegisteredWorkloadResponse_recordId = UnquarantineRegisteredWorkloadResponse.AddMember("recordId", _RegistryRecordId)
+
+	UnquarantineRegisteredWorkloadResponse_quarantineStatus = UnquarantineRegisteredWorkloadResponse.AddMember("quarantineStatus", QuarantineStatus)
 
 	UntagResourceRequest_resourceArn = UntagResourceRequest.AddMember("resourceArn", _ResourceArn, &smithytraits.HTTPLabel{})
 
@@ -3557,6 +3959,8 @@ func init() {
 
 	UpdateRegistryRequest_autoDetectionConfiguration = UpdateRegistryRequest.AddMember("autoDetectionConfiguration", UpdatedAutoDetectionConfiguration)
 
+	UpdateRegistryRequest_recordVisibilityConfiguration = UpdateRegistryRequest.AddMember("recordVisibilityConfiguration", RecordVisibilityConfigurationUpdate)
+
 	UpdateRegistryResponse_name = UpdateRegistryResponse.AddMember("name", _RegistryName)
 
 	UpdateRegistryResponse_description = UpdateRegistryResponse.AddMember("description", _Description)
@@ -3578,6 +3982,8 @@ func init() {
 	UpdateRegistryResponse_statusReason = UpdateRegistryResponse.AddMember("statusReason", smithyprelude.String)
 
 	UpdateRegistryResponse_autoDetection = UpdateRegistryResponse.AddMember("autoDetection", AutoDetection)
+
+	UpdateRegistryResponse_recordVisibilityConfigurationState = UpdateRegistryResponse.AddMember("recordVisibilityConfigurationState", RecordVisibilityConfigurationState)
 
 	UpdateRegistryResponse_createdAt = UpdateRegistryResponse.AddMember("createdAt", _DateTimestamp)
 
@@ -3644,6 +4050,14 @@ func init() {
 	UpdateRegistryRecordResponse_customMetadata = UpdateRegistryRecordResponse.AddMember("customMetadata", _CustomMetadataDocument)
 
 	UpdateRegistryRecordResponse_customMetadataSchemaComplianceStatus = UpdateRegistryRecordResponse.AddMember("customMetadataSchemaComplianceStatus", CustomMetadataSchemaComplianceStatus)
+
+	UpdateRegistryRecordResponse_quarantineStatus = UpdateRegistryRecordResponse.AddMember("quarantineStatus", QuarantineStatus)
+
+	UpdateRegistryRecordResponse_quarantinedBy = UpdateRegistryRecordResponse.AddMember("quarantinedBy", _QuarantineActorAccountId)
+
+	UpdateRegistryRecordResponse_quarantinedAt = UpdateRegistryRecordResponse.AddMember("quarantinedAt", _DateTimestamp)
+
+	UpdateRegistryRecordResponse_quarantineReason = UpdateRegistryRecordResponse.AddMember("quarantineReason", _QuarantineActionReason)
 
 	UpdateRegistryRecordResponse_authorizationData = UpdateRegistryRecordResponse.AddMember("authorizationData", AuthorizationData)
 

@@ -51,8 +51,8 @@ type GetCostAndUsageWithResourcesInput struct {
 	// any combination of dimension filters. For more information, see [Expression].
 	//
 	// The GetCostAndUsageWithResources operation requires that you either group by or
-	// filter by a ResourceId . It requires the [Expression]"SERVICE = Amazon Elastic Compute
-	// Cloud - Compute" in the filter.
+	// filter by a ResourceId . Resource-level data is available for the services that
+	// you opt in to in Cost Management Console preferences.
 	//
 	// Valid values for MatchOptions for Dimensions are EQUALS and CASE_SENSITIVE .
 	//

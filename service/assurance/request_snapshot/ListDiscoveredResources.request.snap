@@ -1,0 +1,7 @@
+POST /service/Assurance/operation/ListDiscoveredResources
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿iaccountIdm__AccountId__nenvironmentArnr__EnvironmentArn__jmaxResultsinextTokenm__NextToken__gprojectk__Project__ÿ

@@ -1,6 +1,3 @@
-POST /
+DELETE /workgroups/__WorkGroup__?RecursiveDeleteOption=true
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.DeleteWorkGroup
 
-{"RecursiveDeleteOption":true,"WorkGroup":"__WorkGroup__"}

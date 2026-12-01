@@ -1,0 +1,4 @@
+200
+Content-Type: application/json
+
+{"evidence":[{"mandatoryBaseline":{"baselineArn":"__BaselineArn__","vulnerabilityIds":["__Member__","__Member__"]}},{"mandatoryBaseline":{"baselineArn":"__BaselineArn__","vulnerabilityIds":["__Member__","__Member__"]}}],"nextToken":"__NextToken__"}

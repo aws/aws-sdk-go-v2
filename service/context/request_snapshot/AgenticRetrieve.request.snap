@@ -1,0 +1,7 @@
+POST /service/Context/operation/AgenticRetrieve
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nagentContextIdr__AgentContextId__uanalysisConfiguration¿iemitTracegENABLEDÿhmessagesŸ¿gcontentk__Content__droledUSERÿ¿gcontentk__Content__droledUSERÿÿvretrievalConfiguration¿mmaxIterationsÿisessionIdm__SessionId__ÿ

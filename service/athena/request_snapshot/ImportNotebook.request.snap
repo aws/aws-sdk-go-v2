@@ -1,6 +1,5 @@
-POST /
+POST /workgroups/__WorkGroup__/notebooks/import
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.ImportNotebook
+Content-Type: application/json
 
-{"ClientRequestToken":"__ClientRequestToken__","Name":"__Name__","NotebookS3LocationUri":"__NotebookS3LocationUri__","Payload":"__Payload__","Type":"IPYNB","WorkGroup":"__WorkGroup__"}
+{"ClientRequestToken":"__ClientRequestToken__","Name":"__Name__","NotebookS3LocationUri":"__NotebookS3LocationUri__","Payload":"__Payload__","Type":"IPYNB"}

@@ -11,12 +11,12 @@ import (
 	"time"
 )
 
-// Restart domain verification for a publisher in FAILED or SUSPENDED. The
-// publisher returns to ACTION_REQUIRED with a new domainChallenge, which the
-// response includes. Update the DNS TXT record with the new recordValue; the
-// previous value no longer verifies the domain. The request fails with
-// ConflictException when the publisher is ACTIVE, verification is already in
-// progress (ACTION_REQUIRED), or the publisher is being deleted.
+// Restarts domain verification for a publisher that is FAILED or SUSPENDED . The
+// publisher returns to ACTION_REQUIRED with a new domainChallenge , which the
+// response includes. Update the Domain Name System (DNS) TXT record with the new
+// recordValue . The previous value no longer verifies the domain. The request
+// fails with ConflictException if the publisher is ACTIVE , verification is
+// already in progress ( ACTION_REQUIRED ), or the publisher is being deleted.
 func (c *Client) ValidatePublisher(ctx context.Context, params *ValidatePublisherInput, optFns ...func(*Options)) (*ValidatePublisherOutput, error) {
 	if params == nil {
 		params = &ValidatePublisherInput{}
@@ -34,15 +34,7 @@ func (c *Client) ValidatePublisher(ctx context.Context, params *ValidatePublishe
 
 type ValidatePublisherInput struct {
 
-	// ARN for an Identifier resource. Global (region-less) resource, so the region
-	// field is empty; the resource segment carries the identifier value, which may
-	// contain dots.
-	//
-	// Named PublisherIdentifierArn (RegionalCP's local name) so RegionalCP consumes
-	// it without a rename — which keeps its c2j/SDK model (generated from the
-	// un-projected source, where the top-level c2j plugin runs to preserve
-	// @idempotencyToken) showing the correct shape name. GlobalCP renames this to
-	// identifierArn in its own coral-export projection.
+	// The Amazon Resource Name (ARN) of the publisher to verify again.
 	//
 	// This member is required.
 	PublisherArn *string
@@ -63,7 +55,7 @@ func (v *ValidatePublisherInput) SerializeMembers(s smithy.ShapeSerializer) {
 }
 
 // The publisher after verification restarts, in ACTION_REQUIRED with a new
-// domainChallenge.
+// domainChallenge .
 type ValidatePublisherOutput struct {
 
 	// The date and time that the publisher was created.
@@ -71,32 +63,13 @@ type ValidatePublisherOutput struct {
 	// This member is required.
 	CreatedAt *time.Time
 
-	// ARN for an Identifier resource. Global (region-less) resource, so the region
-	// field is empty; the resource segment carries the identifier value, which may
-	// contain dots.
-	//
-	// Named PublisherIdentifierArn (RegionalCP's local name) so RegionalCP consumes
-	// it without a rename — which keeps its c2j/SDK model (generated from the
-	// un-projected source, where the top-level c2j plugin runs to preserve
-	// @idempotencyToken) showing the correct shape name. GlobalCP renames this to
-	// identifierArn in its own coral-export projection.
+	// The Amazon Resource Name (ARN) of the publisher.
 	//
 	// This member is required.
 	PublisherArn *string
 
-	// The domain verification status of the publisher:
-	//
-	//   - ACTION_REQUIRED : The registry is waiting to find the DNS TXT record
-	//   described by domainChallenge .
-	//   - ACTIVE : The domain is verified. You can associate registry records with the
-	//   publisher.
-	//   - SUSPENDED : The domain was verified, but a later check found the TXT record
-	//   missing or changed. The publisher returns to ACTIVE when the record is found
-	//   again, and becomes FAILED if the record stays missing.
-	//   - FAILED : Verification didn't succeed, for example because the TXT record
-	//   wasn't found in time or another account verified the domain first. Call
-	//   ValidatePublisher to try again.
-	//   - DELETING : A delete is in progress.
+	// The domain verification status of the publisher. After verification restarts,
+	// the status is ACTION_REQUIRED .
 	//
 	// This member is required.
 	Status types.VerificationStatus
@@ -106,21 +79,20 @@ type ValidatePublisherOutput struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
-	// The identifier value. Discriminated union — exactly one member is set. GA
-	// supports domain only; other identifier types are added as new members
-	// (backward-compatible) in a later task.
+	// The domain that the publisher represents.
 	//
 	// This member is required.
 	Value types.Identifier
 
-	// Server-generated DNS-01 challenge the caller must publish to prove ownership.
+	// The new DNS TXT record to create to verify that you control the publisher's
+	// domain.
 	DomainChallenge *types.DomainChallenge
 
-	// The identifier type. DOMAIN is the only supported value.
+	// The type of the publisher's identifier. DOMAIN is the only supported value.
 	IdentifierType types.IdentifierType
 
-	// The reason for the publisher's current status, such as why verification failed.
-	// Present only when a reason is available.
+	// The reason for the publisher's current status. Present only when a reason is
+	// available.
 	StatusReason *string
 
 	// The tags attached to the publisher.

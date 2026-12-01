@@ -1231,6 +1231,57 @@ func (v *OpenIdIdpCommunicationErrorException) Deserialize(d smithy.ShapeDeseria
 	})
 }
 
+// The request was rejected because your organization still has organization-level
+// resources. Delete them before you disable organization-level resources for your
+// organization.
+type OrganizationLevelResourcesExistException struct {
+	Message *string
+
+	ErrorCodeOverride *string
+
+	noSmithyDocumentSerde
+}
+
+func (e *OrganizationLevelResourcesExistException) Error() string {
+	return fmt.Sprintf("%s: %s", e.ErrorCode(), e.ErrorMessage())
+}
+func (e *OrganizationLevelResourcesExistException) ErrorMessage() string {
+	if e.Message == nil {
+		return ""
+	}
+	return *e.Message
+}
+func (e *OrganizationLevelResourcesExistException) ErrorCode() string {
+	if e == nil || e.ErrorCodeOverride == nil {
+		return "OrganizationLevelResourcesExistException"
+	}
+	return *e.ErrorCodeOverride
+}
+func (e *OrganizationLevelResourcesExistException) ErrorFault() smithy.ErrorFault {
+	return smithy.FaultClient
+}
+func (v *OrganizationLevelResourcesExistException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.OrganizationLevelResourcesExistException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *OrganizationLevelResourcesExistException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Message != nil {
+		s.WriteString(schemas.OrganizationLevelResourcesExistException_Message, *v.Message)
+	}
+}
+func (v *OrganizationLevelResourcesExistException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.OrganizationLevelResourcesExistException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.OrganizationLevelResourcesExistException_Message:
+			v.Message = new(string)
+			return d.ReadString(schemas.OrganizationLevelResourcesExistException_Message, v.Message)
+		}
+		return nil
+	})
+}
+
 // The request was rejected because no organization is associated with your
 // account.
 type OrganizationNotFoundException struct {

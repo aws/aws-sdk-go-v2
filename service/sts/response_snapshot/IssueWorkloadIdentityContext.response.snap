@@ -1,0 +1,4 @@
+200
+Content-Type: application/xml
+
+<IssueWorkloadIdentityContextResponse><IssueWorkloadIdentityContextResult><Audience>__Audience__</Audience><Expiration>2000-01-01T00:00:00Z</Expiration><ProvidedContext><ContextAssertion>__ContextAssertion__</ContextAssertion><ProviderArn>__ProviderArn__</ProviderArn></ProvidedContext><SessionExpiration>2000-01-01T00:00:00Z</SessionExpiration><Subject>__Subject__</Subject></IssueWorkloadIdentityContextResult></IssueWorkloadIdentityContextResponse>

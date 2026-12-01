@@ -1926,11 +1926,14 @@ type LoginProfile struct {
 	// This member is required.
 	UserName *string
 
-	// The maximum duration (in seconds) of an Amazon Web Services Sign-In session for
-	// the user.
+	// The maximum duration (in seconds) of an Amazon Web Services Sign-In session
+	// that uses this login profile (the user name and password).
 	//
-	// This member is omitted when the setting is unset. In that case, no default
-	// value is returned and the existing sign-in session behavior applies.
+	// This setting applies only to sessions created through OAuth-based flows (
+	// signin:CreateOAuth2Token ). It does not affect Amazon Web Services Management
+	// Console browser sessions or traditional STS sessions.
+	//
+	// If no value is configured, the existing sign-in session behavior applies.
 	MaxSigninSessionDuration *int32
 
 	// Specifies whether the user is required to set a new password on next sign-in.
@@ -3512,12 +3515,13 @@ type Role struct {
 	// optional DurationSeconds API parameter or duration-seconds CLI parameter.
 	MaxSessionDuration *int32
 
-	// The maximum duration (in seconds) of an Amazon Web Services Sign-In session for
-	// users who sign in with this role. This value is independent of
-	// MaxSessionDuration .
-	//
-	// This member is omitted when the setting is unset. In that case, no default
-	// value is returned and the existing sign-in session behavior applies.
+	// The maximum Amazon Web Services Sign-In duration (in seconds) for users who
+	// authenticate with the specified role through OAuth-based flows (
+	// signin:CreateOAuth2Token ), such as the AWS CLI ( aws login ), Amazon Web
+	// Services SDKs, and MCP clients. This setting does not affect Amazon Web Services
+	// Management Console browser sessions or traditional STS sessions. This setting is
+	// independent of MaxSessionDuration . If this setting is not set, the existing
+	// session duration behavior applies.
 	MaxSigninSessionDuration *int32
 
 	// The ARN of the policy used to set the permissions boundary for the role.
@@ -5833,6 +5837,877 @@ func (v *VirtualMFADevice) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Contains the read-only form of one JWT outbound signer, as reported in the Jwt
+// member of a [WorkloadIdentityOutboundSigners]object.
+//
+// IAM creates these keys with the provider and rotates them on its own schedule,
+// so you attach nothing here. What you read back is which algorithm each key signs
+// under, and since when.
+//
+// This data type carries no status and no retirement times, unlike the X.509
+// signer detail, because these keys are never disabled, deleted or scheduled to
+// stop. Every key reported is signing.
+//
+// [WorkloadIdentityOutboundSigners]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityOutboundSigners.html
+type WorkloadIdentityJwtOutboundSignerDetail struct {
+
+	// The key's own configuration.
+	Configuration *WorkloadIdentityJwtSignerConfiguration
+
+	// The JSON Web Signature (JWS) algorithm, alg , that the key signs under. It
+	// matches both the alg header of the credentials this key issues and the alg of
+	// its JWKS entry.
+	SigningAlgorithm *string
+
+	// The date and time, in ISO 8601 date-time format, when the provider was created.
+	// These keys sign from the moment the provider exists, with no propagation wait.
+	StartSigningTime *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityJwtOutboundSignerDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityJwtOutboundSignerDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityJwtOutboundSignerDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Configuration != nil {
+		s.WriteStruct(schemas.WorkloadIdentityJwtOutboundSignerDetail_Configuration)
+		v.Configuration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.SigningAlgorithm != nil {
+		s.WriteString(schemas.WorkloadIdentityJwtOutboundSignerDetail_SigningAlgorithm, *v.SigningAlgorithm)
+	}
+	if v.StartSigningTime != nil {
+		s.WriteTime(schemas.WorkloadIdentityJwtOutboundSignerDetail_StartSigningTime, *v.StartSigningTime)
+	}
+}
+func (v *WorkloadIdentityJwtOutboundSignerDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityJwtOutboundSignerDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityJwtOutboundSignerDetail_Configuration:
+			v.Configuration = &WorkloadIdentityJwtSignerConfiguration{}
+			return v.Configuration.Deserialize(d)
+		case schemas.WorkloadIdentityJwtOutboundSignerDetail_SigningAlgorithm:
+			v.SigningAlgorithm = new(string)
+			return d.ReadString(schemas.WorkloadIdentityJwtOutboundSignerDetail_SigningAlgorithm, v.SigningAlgorithm)
+		case schemas.WorkloadIdentityJwtOutboundSignerDetail_StartSigningTime:
+			v.StartSigningTime = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityJwtOutboundSignerDetail_StartSigningTime, v.StartSigningTime)
+		}
+		return nil
+	})
+}
+
+// Contains the configuration of an IAM-managed JWT signing key.
+type WorkloadIdentityJwtSignerConfiguration struct {
+
+	// The key's algorithm, for example ECC_NIST_P384 .
+	//
+	// This member is required.
+	KeyAlgorithm *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityJwtSignerConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityJwtSignerConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityJwtSignerConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.KeyAlgorithm != nil {
+		s.WriteString(schemas.WorkloadIdentityJwtSignerConfiguration_KeyAlgorithm, *v.KeyAlgorithm)
+	}
+}
+func (v *WorkloadIdentityJwtSignerConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityJwtSignerConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityJwtSignerConfiguration_KeyAlgorithm:
+			v.KeyAlgorithm = new(string)
+			return d.ReadString(schemas.WorkloadIdentityJwtSignerConfiguration_KeyAlgorithm, v.KeyAlgorithm)
+		}
+		return nil
+	})
+}
+
+// Contains the certificate authority of an X.509 outbound signer, as you specify
+// it on the [CreateWorkloadIdentityProviderOutboundSigner], [UpdateWorkloadIdentityProviderOutboundSigner] and [DeleteWorkloadIdentityProviderOutboundSigner] operations.
+//
+// This data type is a union, and X509 is its only member. There is no JWT member,
+// because IAM manages JWT signing keys itself.
+//
+// The following types satisfy this interface:
+//
+//	WorkloadIdentityOutboundSignerConfigurationMemberX509
+//
+// [CreateWorkloadIdentityProviderOutboundSigner]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProviderOutboundSigner.html
+// [UpdateWorkloadIdentityProviderOutboundSigner]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateWorkloadIdentityProviderOutboundSigner.html
+// [DeleteWorkloadIdentityProviderOutboundSigner]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteWorkloadIdentityProviderOutboundSigner.html
+type WorkloadIdentityOutboundSignerConfiguration interface {
+	isWorkloadIdentityOutboundSignerConfiguration()
+}
+
+// The Amazon Web Services Private CA certificate authority of the X.509 signer.
+type WorkloadIdentityOutboundSignerConfigurationMemberX509 struct {
+	Value WorkloadIdentityPrivateCa
+
+	noSmithyDocumentSerde
+}
+
+func (*WorkloadIdentityOutboundSignerConfigurationMemberX509) isWorkloadIdentityOutboundSignerConfiguration() {
+}
+func (v *WorkloadIdentityOutboundSignerConfigurationMemberX509) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityOutboundSignerConfiguration_X509)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *WorkloadIdentityOutboundSignerConfigurationMemberX509) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Contains the authority of a listed outbound signer.
+//
+// This data type is a union: only one member is set, and SignerType on the
+// enclosing [WorkloadIdentityOutboundSignerSummary]says which one.
+//
+// The following types satisfy this interface:
+//
+//	WorkloadIdentityOutboundSignerDetailConfigurationMemberJwt
+//	WorkloadIdentityOutboundSignerDetailConfigurationMemberX509
+//
+// [WorkloadIdentityOutboundSignerSummary]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityOutboundSignerSummary.html
+type WorkloadIdentityOutboundSignerDetailConfiguration interface {
+	isWorkloadIdentityOutboundSignerDetailConfiguration()
+}
+
+// The IAM-managed signing key of the signer. Set when SignerType is JWT .
+type WorkloadIdentityOutboundSignerDetailConfigurationMemberJwt struct {
+	Value WorkloadIdentityJwtSignerConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (*WorkloadIdentityOutboundSignerDetailConfigurationMemberJwt) isWorkloadIdentityOutboundSignerDetailConfiguration() {
+}
+func (v *WorkloadIdentityOutboundSignerDetailConfigurationMemberJwt) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityOutboundSignerDetailConfiguration_Jwt)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *WorkloadIdentityOutboundSignerDetailConfigurationMemberJwt) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The Amazon Web Services Private CA certificate authority of the signer. Set
+// when SignerType is X509 .
+type WorkloadIdentityOutboundSignerDetailConfigurationMemberX509 struct {
+	Value WorkloadIdentityPrivateCa
+
+	noSmithyDocumentSerde
+}
+
+func (*WorkloadIdentityOutboundSignerDetailConfigurationMemberX509) isWorkloadIdentityOutboundSignerDetailConfiguration() {
+}
+func (v *WorkloadIdentityOutboundSignerDetailConfigurationMemberX509) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityOutboundSignerDetailConfiguration_X509)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *WorkloadIdentityOutboundSignerDetailConfigurationMemberX509) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Contains a workload identity provider's outbound signing material. An outbound
+// signer is the signing authority a provider uses to issue credentials of one
+// format.
+//
+// This data type is used as a response element in the [CreateWorkloadIdentityProvider] and [GetWorkloadIdentityProvider] operations. None of
+// the outbound signer operations returns it.
+//
+// The two format members are named X509 and Jwt , after the credential the signers
+// under them issue, and they are spelled the way the SignerType enumeration
+// spells them. A format with no signer reports an empty list, a format in the
+// middle of a rotation reports both entries, and retired entries are omitted.
+// There is one OidcIssuerUri and one BundleEndpointUrl per provider, covering
+// every signer reported here.
+//
+// [GetWorkloadIdentityProvider]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html
+// [CreateWorkloadIdentityProvider]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityProvider.html
+type WorkloadIdentityOutboundSigners struct {
+
+	// The SPIFFE trust bundle endpoint for the provider's trust domain.
+	BundleEndpointUrl *string
+
+	// The provider's JSON Web Token (JWT) outbound signers, one for each supported
+	// signing algorithm, created with the provider.
+	Jwt []WorkloadIdentityJwtOutboundSignerDetail
+
+	// The issuer URI of the provider. It matches the iss claim of the JWT SPIFFE
+	// Verifiable Identity Document (SVID) credentials that the provider issues, and it
+	// is the OpenID Connect (OIDC) discovery root for the provider's JSON Web Key Set
+	// (JWKS).
+	OidcIssuerUri *string
+
+	// The provider's X.509 outbound signers. The list is empty until a certificate
+	// authority is attached.
+	X509 []WorkloadIdentityX509OutboundSignerDetail
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityOutboundSigners) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityOutboundSigners)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityOutboundSigners) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BundleEndpointUrl != nil {
+		s.WriteString(schemas.WorkloadIdentityOutboundSigners_BundleEndpointUrl, *v.BundleEndpointUrl)
+	}
+	if v.Jwt != nil {
+		serializeworkloadIdentityJwtOutboundSignerListType(s, schemas.WorkloadIdentityOutboundSigners_Jwt, v.Jwt)
+	}
+	if v.OidcIssuerUri != nil {
+		s.WriteString(schemas.WorkloadIdentityOutboundSigners_OidcIssuerUri, *v.OidcIssuerUri)
+	}
+	if v.X509 != nil {
+		serializeworkloadIdentityX509OutboundSignerListType(s, schemas.WorkloadIdentityOutboundSigners_X509, v.X509)
+	}
+}
+func (v *WorkloadIdentityOutboundSigners) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityOutboundSigners, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityOutboundSigners_BundleEndpointUrl:
+			v.BundleEndpointUrl = new(string)
+			return d.ReadString(schemas.WorkloadIdentityOutboundSigners_BundleEndpointUrl, v.BundleEndpointUrl)
+		case schemas.WorkloadIdentityOutboundSigners_Jwt:
+			return deserializeworkloadIdentityJwtOutboundSignerListType(d, schemas.WorkloadIdentityOutboundSigners_Jwt, &v.Jwt)
+		case schemas.WorkloadIdentityOutboundSigners_OidcIssuerUri:
+			v.OidcIssuerUri = new(string)
+			return d.ReadString(schemas.WorkloadIdentityOutboundSigners_OidcIssuerUri, v.OidcIssuerUri)
+		case schemas.WorkloadIdentityOutboundSigners_X509:
+			return deserializeworkloadIdentityX509OutboundSignerListType(d, schemas.WorkloadIdentityOutboundSigners_X509, &v.X509)
+		}
+		return nil
+	})
+}
+
+// Contains information about one outbound signer of a workload identity provider.
+//
+// This data type is used as a response element in the [ListWorkloadIdentityProviderOutboundSigners] operation. It is the flat
+// form of what [WorkloadIdentityOutboundSigners]reports per credential format, so SignerType tells you an entry's
+// format and which member of Configuration is set.
+//
+// [ListWorkloadIdentityProviderOutboundSigners]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviderOutboundSigners.html
+// [WorkloadIdentityOutboundSigners]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityOutboundSigners.html
+type WorkloadIdentityOutboundSignerSummary struct {
+
+	// The credential format of the signer. It is also the value you pass to [DisableWorkloadIdentityProviderOutboundSigner] or [EnableWorkloadIdentityProviderOutboundSigner] to
+	// act on the signers of that format.
+	//
+	// [EnableWorkloadIdentityProviderOutboundSigner]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_EnableWorkloadIdentityProviderOutboundSigner.html
+	// [DisableWorkloadIdentityProviderOutboundSigner]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_DisableWorkloadIdentityProviderOutboundSigner.html
+	//
+	// This member is required.
+	SignerType WorkloadIdentityOutboundSignerTypeType
+
+	// The date and time, in ISO 8601 date-time format, when the signer starts or
+	// started signing. For JWT signers, this is when the provider was created.
+	//
+	// This member is required.
+	StartSigningTime *time.Time
+
+	// The signer's authority. The X509 member is set for X.509 signers and the Jwt
+	// member for JWT signers.
+	Configuration WorkloadIdentityOutboundSignerDetailConfiguration
+
+	// The date and time, in ISO 8601 date-time format, when the signer's trust
+	// material stops being published. Absent while the trust material remains
+	// published. Returned for X.509 signers only.
+	DiscoveryExpirationTime *time.Time
+
+	// The date and time, in ISO 8601 date-time format, when the signer stops or
+	// stopped signing. Absent while there is no end to the signing window. Returned
+	// for X.509 signers only.
+	EndSigningTime *time.Time
+
+	// The JSON Web Signature (JWS) algorithm, alg , that the signer uses. Returned for
+	// JWT signers only.
+	SigningAlgorithm *string
+
+	// The signer's status. IAM calculates it from the signer's times rather than
+	// storing it. The start time counts as inside the signing window and the end time
+	// as outside it. Returned for X.509 signers only.
+	//
+	//   - IN_TRANSITION – Attached, but StartSigningTime has not arrived. IAM
+	//   publishes the signer's trust material so that verifiers can obtain it before the
+	//   signer starts signing.
+	//
+	//   - ACTIVE – Signing new credentials. This is the only status that issues
+	//   credentials.
+	//
+	//   - VALIDATING – No longer signing, but IAM still publishes the signer's trust
+	//   material, so credentials it issued still verify.
+	//
+	//   - INACTIVE – Retired. The signer neither signs nor verifies.
+	Status WorkloadIdentityOutboundSignerStatusType
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityOutboundSignerSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityOutboundSignerSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityOutboundSignerSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Configuration != nil {
+		serializeWorkloadIdentityOutboundSignerDetailConfiguration(s, schemas.WorkloadIdentityOutboundSignerSummary_Configuration, v.Configuration)
+	}
+	if v.DiscoveryExpirationTime != nil {
+		s.WriteTime(schemas.WorkloadIdentityOutboundSignerSummary_DiscoveryExpirationTime, *v.DiscoveryExpirationTime)
+	}
+	if v.EndSigningTime != nil {
+		s.WriteTime(schemas.WorkloadIdentityOutboundSignerSummary_EndSigningTime, *v.EndSigningTime)
+	}
+	if v.SignerType != "" {
+		s.WriteString(schemas.WorkloadIdentityOutboundSignerSummary_SignerType, string(v.SignerType))
+	}
+	if v.SigningAlgorithm != nil {
+		s.WriteString(schemas.WorkloadIdentityOutboundSignerSummary_SigningAlgorithm, *v.SigningAlgorithm)
+	}
+	if v.StartSigningTime != nil {
+		s.WriteTime(schemas.WorkloadIdentityOutboundSignerSummary_StartSigningTime, *v.StartSigningTime)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.WorkloadIdentityOutboundSignerSummary_Status, string(v.Status))
+	}
+}
+func (v *WorkloadIdentityOutboundSignerSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityOutboundSignerSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityOutboundSignerSummary_Configuration:
+			return deserializeWorkloadIdentityOutboundSignerDetailConfiguration(d, schemas.WorkloadIdentityOutboundSignerSummary_Configuration, &v.Configuration)
+		case schemas.WorkloadIdentityOutboundSignerSummary_DiscoveryExpirationTime:
+			v.DiscoveryExpirationTime = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityOutboundSignerSummary_DiscoveryExpirationTime, v.DiscoveryExpirationTime)
+		case schemas.WorkloadIdentityOutboundSignerSummary_EndSigningTime:
+			v.EndSigningTime = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityOutboundSignerSummary_EndSigningTime, v.EndSigningTime)
+		case schemas.WorkloadIdentityOutboundSignerSummary_SignerType:
+			var ev string
+			if err := d.ReadString(schemas.WorkloadIdentityOutboundSignerSummary_SignerType, &ev); err != nil {
+				return err
+			}
+			v.SignerType = WorkloadIdentityOutboundSignerTypeType(ev)
+			return nil
+		case schemas.WorkloadIdentityOutboundSignerSummary_SigningAlgorithm:
+			v.SigningAlgorithm = new(string)
+			return d.ReadString(schemas.WorkloadIdentityOutboundSignerSummary_SigningAlgorithm, v.SigningAlgorithm)
+		case schemas.WorkloadIdentityOutboundSignerSummary_StartSigningTime:
+			v.StartSigningTime = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityOutboundSignerSummary_StartSigningTime, v.StartSigningTime)
+		case schemas.WorkloadIdentityOutboundSignerSummary_Status:
+			var ev string
+			if err := d.ReadString(schemas.WorkloadIdentityOutboundSignerSummary_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = WorkloadIdentityOutboundSignerStatusType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Contains an Amazon Web Services Private CA certificate authority, identified by
+// its ID and its owning account.
+type WorkloadIdentityPrivateCa struct {
+
+	// The account that owns the certificate authority. You must specify it even when
+	// the certificate authority is in your own account.
+	//
+	// This member is required.
+	AccountId *string
+
+	// The certificate authority's ID, which is the last segment of its Amazon
+	// Resource Name (ARN), for example a1b2c3d4-5678-90ab-cdef-EXAMPLE11111 . IAM
+	// looks the certificate authority up in the Amazon Web Services Region of the IAM
+	// endpoint you call.
+	//
+	// This member is required.
+	CertificateAuthorityId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityPrivateCa) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityPrivateCa)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityPrivateCa) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AccountId != nil {
+		s.WriteString(schemas.WorkloadIdentityPrivateCa_AccountId, *v.AccountId)
+	}
+	if v.CertificateAuthorityId != nil {
+		s.WriteString(schemas.WorkloadIdentityPrivateCa_CertificateAuthorityId, *v.CertificateAuthorityId)
+	}
+}
+func (v *WorkloadIdentityPrivateCa) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityPrivateCa, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityPrivateCa_AccountId:
+			v.AccountId = new(string)
+			return d.ReadString(schemas.WorkloadIdentityPrivateCa_AccountId, v.AccountId)
+		case schemas.WorkloadIdentityPrivateCa_CertificateAuthorityId:
+			v.CertificateAuthorityId = new(string)
+			return d.ReadString(schemas.WorkloadIdentityPrivateCa_CertificateAuthorityId, v.CertificateAuthorityId)
+		}
+		return nil
+	})
+}
+
+// Contains information about one workload identity provider. This data type is
+// used as a response element in the [ListWorkloadIdentityProviders]operation.
+//
+// The entry is trimmed for enumeration, so a principal that is granted the list
+// operation does not thereby read every provider's full configuration. To read a
+// provider whole, call [GetWorkloadIdentityProvider].
+//
+// [GetWorkloadIdentityProvider]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityProvider.html
+// [ListWorkloadIdentityProviders]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityProviders.html
+type WorkloadIdentityProviderListEntry struct {
+
+	// The Amazon Resource Name (ARN) specifying the provider. For more information
+	// about ARNs, see [Amazon Resource Names (ARNs)]in the Amazon Web Services General Reference.
+	//
+	// [Amazon Resource Names (ARNs)]: https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html
+	//
+	// This member is required.
+	Arn *string
+
+	// The date and time, in ISO 8601 date-time format, when the provider was created.
+	//
+	// This member is required.
+	CreateDate *time.Time
+
+	// The unique identifier of the provider, which does not change for the life of
+	// the provider. IAM prefixes it with AWPA for an account-scoped provider and AWPO
+	// for an organization-scoped provider.
+	//
+	// This member is required.
+	ProviderId *string
+
+	// The friendly name that identifies the provider.
+	//
+	// This member is required.
+	ProviderName *string
+
+	// The scope the provider was created at.
+	//
+	// This member is required.
+	ResourceScope WorkloadIdentityProviderScopeType
+
+	// The naming scheme of the identifiers minted under the provider. SPIFFE roots
+	// every identifier at the provider's domain, and NONE renders the path alone.
+	//
+	// This member is required.
+	Scheme WorkloadIdentityProviderSchemeType
+
+	// The description of the provider. Present only when the provider carries one.
+	Description *string
+
+	// The rendered naming root of the provider. Present only when a domain is claimed.
+	WorkloadIdentityDomain *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityProviderListEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityProviderListEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityProviderListEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.WorkloadIdentityProviderListEntry_Arn, *v.Arn)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.WorkloadIdentityProviderListEntry_CreateDate, *v.CreateDate)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.WorkloadIdentityProviderListEntry_Description, *v.Description)
+	}
+	if v.ProviderId != nil {
+		s.WriteString(schemas.WorkloadIdentityProviderListEntry_ProviderId, *v.ProviderId)
+	}
+	if v.ProviderName != nil {
+		s.WriteString(schemas.WorkloadIdentityProviderListEntry_ProviderName, *v.ProviderName)
+	}
+	if v.ResourceScope != "" {
+		s.WriteString(schemas.WorkloadIdentityProviderListEntry_ResourceScope, string(v.ResourceScope))
+	}
+	if v.Scheme != "" {
+		s.WriteString(schemas.WorkloadIdentityProviderListEntry_Scheme, string(v.Scheme))
+	}
+	if v.WorkloadIdentityDomain != nil {
+		s.WriteString(schemas.WorkloadIdentityProviderListEntry_WorkloadIdentityDomain, *v.WorkloadIdentityDomain)
+	}
+}
+func (v *WorkloadIdentityProviderListEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityProviderListEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityProviderListEntry_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.WorkloadIdentityProviderListEntry_Arn, v.Arn)
+		case schemas.WorkloadIdentityProviderListEntry_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityProviderListEntry_CreateDate, v.CreateDate)
+		case schemas.WorkloadIdentityProviderListEntry_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.WorkloadIdentityProviderListEntry_Description, v.Description)
+		case schemas.WorkloadIdentityProviderListEntry_ProviderId:
+			v.ProviderId = new(string)
+			return d.ReadString(schemas.WorkloadIdentityProviderListEntry_ProviderId, v.ProviderId)
+		case schemas.WorkloadIdentityProviderListEntry_ProviderName:
+			v.ProviderName = new(string)
+			return d.ReadString(schemas.WorkloadIdentityProviderListEntry_ProviderName, v.ProviderName)
+		case schemas.WorkloadIdentityProviderListEntry_ResourceScope:
+			var ev string
+			if err := d.ReadString(schemas.WorkloadIdentityProviderListEntry_ResourceScope, &ev); err != nil {
+				return err
+			}
+			v.ResourceScope = WorkloadIdentityProviderScopeType(ev)
+			return nil
+		case schemas.WorkloadIdentityProviderListEntry_Scheme:
+			var ev string
+			if err := d.ReadString(schemas.WorkloadIdentityProviderListEntry_Scheme, &ev); err != nil {
+				return err
+			}
+			v.Scheme = WorkloadIdentityProviderSchemeType(ev)
+			return nil
+		case schemas.WorkloadIdentityProviderListEntry_WorkloadIdentityDomain:
+			v.WorkloadIdentityDomain = new(string)
+			return d.ReadString(schemas.WorkloadIdentityProviderListEntry_WorkloadIdentityDomain, v.WorkloadIdentityDomain)
+		}
+		return nil
+	})
+}
+
+// Contains one entry of the ReplacementValues map of a [WorkloadIdentityTemplateDefinitionType] object.
+//
+// [WorkloadIdentityTemplateDefinitionType]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityTemplateDefinitionType.html
+type WorkloadIdentityReplacementValueEntry struct {
+
+	// The values this entry supplies to the template definition.
+	//
+	// The value is a list rather than a single string because a policy condition
+	// routinely takes several values.
+	//
+	// This member is required.
+	Values []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityReplacementValueEntry) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityReplacementValueEntry)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityReplacementValueEntry) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Values != nil {
+		serializeworkloadIdentityReplacementValueListType(s, schemas.WorkloadIdentityReplacementValueEntry_Values, v.Values)
+	}
+}
+func (v *WorkloadIdentityReplacementValueEntry) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityReplacementValueEntry, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityReplacementValueEntry_Values:
+			return deserializeworkloadIdentityReplacementValueListType(d, schemas.WorkloadIdentityReplacementValueEntry_Values, &v.Values)
+		}
+		return nil
+	})
+}
+
+// Names a service-owned template definition and carries only the values that
+// definition leaves open.
+//
+// This data type is used as a request parameter in the [CreateWorkloadIdentityTemplate] operation, where
+// supplying it selects the template definition mode. In that mode the service
+// renders PathPattern and AttestationPolicy from the definition, so you author
+// neither.
+//
+// There is no Tags member here. Tags are the request's top-level Tags parameter
+// in both modes, as on every other create operation, so a definition carries only
+// the values it leaves open and ReplacementValues is never a channel for tags.
+//
+// [CreateWorkloadIdentityTemplate]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateWorkloadIdentityTemplate.html
+type WorkloadIdentityTemplateDefinitionType struct {
+
+	// The Amazon Resource Name (ARN) of the service-owned template definition to
+	// render from.
+	//
+	// This member is required.
+	TemplateDefinitionArn *string
+
+	// The values the definition leaves open, keyed by the name the definition gives
+	// each one.
+	ReplacementValues map[string]WorkloadIdentityReplacementValueEntry
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityTemplateDefinitionType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityTemplateDefinitionType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityTemplateDefinitionType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ReplacementValues != nil {
+		serializemapStringWorkloadIdentityReplacementValueEntry(s, schemas.WorkloadIdentityTemplateDefinitionType_ReplacementValues, v.ReplacementValues)
+	}
+	if v.TemplateDefinitionArn != nil {
+		s.WriteString(schemas.WorkloadIdentityTemplateDefinitionType_TemplateDefinitionArn, *v.TemplateDefinitionArn)
+	}
+}
+func (v *WorkloadIdentityTemplateDefinitionType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityTemplateDefinitionType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityTemplateDefinitionType_ReplacementValues:
+			return deserializemapStringWorkloadIdentityReplacementValueEntry(d, schemas.WorkloadIdentityTemplateDefinitionType_ReplacementValues, &v.ReplacementValues)
+		case schemas.WorkloadIdentityTemplateDefinitionType_TemplateDefinitionArn:
+			v.TemplateDefinitionArn = new(string)
+			return d.ReadString(schemas.WorkloadIdentityTemplateDefinitionType_TemplateDefinitionArn, v.TemplateDefinitionArn)
+		}
+		return nil
+	})
+}
+
+// Contains information about one workload identity template, as the template
+// appears on a [ListWorkloadIdentityTemplates]page.
+//
+// The summary does not carry the attestation policy or the tags. Both are read
+// through their own operations, [GetWorkloadIdentityTemplateAttestationPolicy]and [ListWorkloadIdentityTemplateTags].
+//
+// [ListWorkloadIdentityTemplates]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityTemplates.html
+// [GetWorkloadIdentityTemplateAttestationPolicy]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetWorkloadIdentityTemplateAttestationPolicy.html
+// [ListWorkloadIdentityTemplateTags]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListWorkloadIdentityTemplateTags.html
+type WorkloadIdentityTemplateSummary struct {
+
+	// The template's own Amazon Resource Name (ARN). For more information about ARNs,
+	// see [Amazon Resource Names (ARNs)]in the Amazon Web Services General Reference.
+	//
+	// [Amazon Resource Names (ARNs)]: https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html
+	//
+	// This member is required.
+	Arn *string
+
+	// The date and time, in ISO 8601 date-time format, when the template was created.
+	//
+	// This member is required.
+	CreateDate *time.Time
+
+	// The name of the template, and the leaf of its own resource ARN.
+	//
+	// This member is required.
+	Name *string
+
+	// The pattern that workload identifiers are rendered from.
+	//
+	// This member is required.
+	PathPattern *string
+
+	// The scope the template is stored at.
+	//
+	// This member is required.
+	ResourceScope WorkloadIdentityResourceScopeType
+
+	// The Amazon Resource Name (ARN) of the provider the template was created under.
+	//
+	// This member is required.
+	WorkloadIdentityProviderArn *string
+
+	// The description of the template.
+	Description *string
+
+	// The namespace the pattern sits under.
+	PathPrefix *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityTemplateSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityTemplateSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityTemplateSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.WorkloadIdentityTemplateSummary_Arn, *v.Arn)
+	}
+	if v.CreateDate != nil {
+		s.WriteTime(schemas.WorkloadIdentityTemplateSummary_CreateDate, *v.CreateDate)
+	}
+	if v.Description != nil {
+		s.WriteString(schemas.WorkloadIdentityTemplateSummary_Description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.WorkloadIdentityTemplateSummary_Name, *v.Name)
+	}
+	if v.PathPattern != nil {
+		s.WriteString(schemas.WorkloadIdentityTemplateSummary_PathPattern, *v.PathPattern)
+	}
+	if v.PathPrefix != nil {
+		s.WriteString(schemas.WorkloadIdentityTemplateSummary_PathPrefix, *v.PathPrefix)
+	}
+	if v.ResourceScope != "" {
+		s.WriteString(schemas.WorkloadIdentityTemplateSummary_ResourceScope, string(v.ResourceScope))
+	}
+	if v.WorkloadIdentityProviderArn != nil {
+		s.WriteString(schemas.WorkloadIdentityTemplateSummary_WorkloadIdentityProviderArn, *v.WorkloadIdentityProviderArn)
+	}
+}
+func (v *WorkloadIdentityTemplateSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityTemplateSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityTemplateSummary_Arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.WorkloadIdentityTemplateSummary_Arn, v.Arn)
+		case schemas.WorkloadIdentityTemplateSummary_CreateDate:
+			v.CreateDate = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityTemplateSummary_CreateDate, v.CreateDate)
+		case schemas.WorkloadIdentityTemplateSummary_Description:
+			v.Description = new(string)
+			return d.ReadString(schemas.WorkloadIdentityTemplateSummary_Description, v.Description)
+		case schemas.WorkloadIdentityTemplateSummary_Name:
+			v.Name = new(string)
+			return d.ReadString(schemas.WorkloadIdentityTemplateSummary_Name, v.Name)
+		case schemas.WorkloadIdentityTemplateSummary_PathPattern:
+			v.PathPattern = new(string)
+			return d.ReadString(schemas.WorkloadIdentityTemplateSummary_PathPattern, v.PathPattern)
+		case schemas.WorkloadIdentityTemplateSummary_PathPrefix:
+			v.PathPrefix = new(string)
+			return d.ReadString(schemas.WorkloadIdentityTemplateSummary_PathPrefix, v.PathPrefix)
+		case schemas.WorkloadIdentityTemplateSummary_ResourceScope:
+			var ev string
+			if err := d.ReadString(schemas.WorkloadIdentityTemplateSummary_ResourceScope, &ev); err != nil {
+				return err
+			}
+			v.ResourceScope = WorkloadIdentityResourceScopeType(ev)
+			return nil
+		case schemas.WorkloadIdentityTemplateSummary_WorkloadIdentityProviderArn:
+			v.WorkloadIdentityProviderArn = new(string)
+			return d.ReadString(schemas.WorkloadIdentityTemplateSummary_WorkloadIdentityProviderArn, v.WorkloadIdentityProviderArn)
+		}
+		return nil
+	})
+}
+
+// Contains the read-only form of one X.509 outbound signer, as reported in the
+// X509 member of a [WorkloadIdentityOutboundSigners] object.
+//
+// The times and the status say the same thing two ways. The times are
+// authoritative, so you can always reconstruct the state by comparing them to the
+// current time. Status is IAM's own reading of those times, so the common
+// question of whether a signer is signing does not require the arithmetic.
+//
+// [WorkloadIdentityOutboundSigners]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityOutboundSigners.html
+type WorkloadIdentityX509OutboundSignerDetail struct {
+
+	// The certificate authority that you attached, read back.
+	Configuration *WorkloadIdentityPrivateCa
+
+	// The date and time, in ISO 8601 date-time format, when the signer's trust
+	// material stops being published. Absent while the trust material stays published.
+	// Once set, it is later than EndSigningTime , because the trust material outlives
+	// the signing window so that credentials the signer already issued keep verifying
+	// until they expire.
+	DiscoveryExpirationTime *time.Time
+
+	// The date and time, in ISO 8601 date-time format, when the signer stops or
+	// stopped signing. Absent while the signer has no scheduled end, which is the
+	// steady state. It is set once a rotation, a disable or a delete takes the signer
+	// out of service.
+	EndSigningTime *time.Time
+
+	// The date and time, in ISO 8601 date-time format, when the signer begins or
+	// began signing.
+	StartSigningTime *time.Time
+
+	// The signer's status, which IAM derives from the signer's times rather than
+	// storing. For what each value means, see [WorkloadIdentityOutboundSignerSummary].
+	//
+	// [WorkloadIdentityOutboundSignerSummary]: https://docs.aws.amazon.com/IAM/latest/APIReference/API_WorkloadIdentityOutboundSignerSummary.html
+	Status WorkloadIdentityOutboundSignerStatusType
+
+	noSmithyDocumentSerde
+}
+
+func (v *WorkloadIdentityX509OutboundSignerDetail) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.WorkloadIdentityX509OutboundSignerDetail)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *WorkloadIdentityX509OutboundSignerDetail) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Configuration != nil {
+		s.WriteStruct(schemas.WorkloadIdentityX509OutboundSignerDetail_Configuration)
+		v.Configuration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.DiscoveryExpirationTime != nil {
+		s.WriteTime(schemas.WorkloadIdentityX509OutboundSignerDetail_DiscoveryExpirationTime, *v.DiscoveryExpirationTime)
+	}
+	if v.EndSigningTime != nil {
+		s.WriteTime(schemas.WorkloadIdentityX509OutboundSignerDetail_EndSigningTime, *v.EndSigningTime)
+	}
+	if v.StartSigningTime != nil {
+		s.WriteTime(schemas.WorkloadIdentityX509OutboundSignerDetail_StartSigningTime, *v.StartSigningTime)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.WorkloadIdentityX509OutboundSignerDetail_Status, string(v.Status))
+	}
+}
+func (v *WorkloadIdentityX509OutboundSignerDetail) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.WorkloadIdentityX509OutboundSignerDetail, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.WorkloadIdentityX509OutboundSignerDetail_Configuration:
+			v.Configuration = &WorkloadIdentityPrivateCa{}
+			return v.Configuration.Deserialize(d)
+		case schemas.WorkloadIdentityX509OutboundSignerDetail_DiscoveryExpirationTime:
+			v.DiscoveryExpirationTime = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityX509OutboundSignerDetail_DiscoveryExpirationTime, v.DiscoveryExpirationTime)
+		case schemas.WorkloadIdentityX509OutboundSignerDetail_EndSigningTime:
+			v.EndSigningTime = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityX509OutboundSignerDetail_EndSigningTime, v.EndSigningTime)
+		case schemas.WorkloadIdentityX509OutboundSignerDetail_StartSigningTime:
+			v.StartSigningTime = new(time.Time)
+			return d.ReadTime(schemas.WorkloadIdentityX509OutboundSignerDetail_StartSigningTime, v.StartSigningTime)
+		case schemas.WorkloadIdentityX509OutboundSignerDetail_Status:
+			var ev string
+			if err := d.ReadString(schemas.WorkloadIdentityX509OutboundSignerDetail_Status, &ev); err != nil {
+				return err
+			}
+			v.Status = WorkloadIdentityOutboundSignerStatusType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 type noSmithyDocumentSerde = smithydocument.NoSerde
 
 // UnknownUnionMember is returned when a union member is returned over the wire,
@@ -5844,4 +6719,6 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
-func (*UnknownUnionMember) isPolicyIdentifier() {}
+func (*UnknownUnionMember) isPolicyIdentifier()                                  {}
+func (*UnknownUnionMember) isWorkloadIdentityOutboundSignerConfiguration()       {}
+func (*UnknownUnionMember) isWorkloadIdentityOutboundSignerDetailConfiguration() {}

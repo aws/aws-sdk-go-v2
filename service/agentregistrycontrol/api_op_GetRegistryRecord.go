@@ -152,6 +152,23 @@ type GetRegistryRecordOutput struct {
 	// record was detected from.
 	Provenance []types.Provenance
 
+	// The association between the registry record and a publisher. Present only when
+	// the registry record is associated with a publisher.
+	PublisherAssociation *types.RegistryRecordPublisherAssociation
+
+	// The reason that the account in quarantinedBy gave for the quarantine.
+	QuarantineReason *string
+
+	// The quarantine status of the workload that the record describes. Absent when
+	// the workload is not quarantined.
+	QuarantineStatus types.QuarantineStatus
+
+	// The timestamp when the workload was quarantined.
+	QuarantinedAt *time.Time
+
+	// The Amazon Web Services account ID that quarantined the workload.
+	QuarantinedBy *string
+
 	// The version identifier of the registry record.
 	RecordVersion *string
 
@@ -217,6 +234,23 @@ func (v *GetRegistryRecordOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.Provenance != nil {
 		serializeProvenanceList(s, schemas.GetRegistryRecordResponse_provenance, v.Provenance)
+	}
+	if v.PublisherAssociation != nil {
+		s.WriteStruct(schemas.GetRegistryRecordResponse_publisherAssociation)
+		v.PublisherAssociation.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.QuarantineReason != nil {
+		s.WriteString(schemas.GetRegistryRecordResponse_quarantineReason, *v.QuarantineReason)
+	}
+	if v.QuarantineStatus != "" {
+		s.WriteString(schemas.GetRegistryRecordResponse_quarantineStatus, string(v.QuarantineStatus))
+	}
+	if v.QuarantinedAt != nil {
+		s.WriteTime(schemas.GetRegistryRecordResponse_quarantinedAt, *v.QuarantinedAt)
+	}
+	if v.QuarantinedBy != nil {
+		s.WriteString(schemas.GetRegistryRecordResponse_quarantinedBy, *v.QuarantinedBy)
 	}
 	if v.RecordArn != nil {
 		s.WriteString(schemas.GetRegistryRecordResponse_recordArn, *v.RecordArn)
@@ -291,6 +325,25 @@ func (v *GetRegistryRecordOutput) Deserialize(d smithy.ShapeDeserializer) error 
 			return d.ReadString(schemas.GetRegistryRecordResponse_name, v.Name)
 		case schemas.GetRegistryRecordResponse_provenance:
 			return deserializeProvenanceList(d, schemas.GetRegistryRecordResponse_provenance, &v.Provenance)
+		case schemas.GetRegistryRecordResponse_publisherAssociation:
+			v.PublisherAssociation = &types.RegistryRecordPublisherAssociation{}
+			return v.PublisherAssociation.Deserialize(d)
+		case schemas.GetRegistryRecordResponse_quarantineReason:
+			v.QuarantineReason = new(string)
+			return d.ReadString(schemas.GetRegistryRecordResponse_quarantineReason, v.QuarantineReason)
+		case schemas.GetRegistryRecordResponse_quarantineStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetRegistryRecordResponse_quarantineStatus, &ev); err != nil {
+				return err
+			}
+			v.QuarantineStatus = types.QuarantineStatus(ev)
+			return nil
+		case schemas.GetRegistryRecordResponse_quarantinedAt:
+			v.QuarantinedAt = new(time.Time)
+			return d.ReadTime(schemas.GetRegistryRecordResponse_quarantinedAt, v.QuarantinedAt)
+		case schemas.GetRegistryRecordResponse_quarantinedBy:
+			v.QuarantinedBy = new(string)
+			return d.ReadString(schemas.GetRegistryRecordResponse_quarantinedBy, v.QuarantinedBy)
 		case schemas.GetRegistryRecordResponse_recordArn:
 			v.RecordArn = new(string)
 			return d.ReadString(schemas.GetRegistryRecordResponse_recordArn, v.RecordArn)

@@ -65,16 +65,28 @@ type GetReservationUtilizationInput struct {
 	//
 	//   - SCOPE
 	//
+	// The valid values for SCOPE are the following. Use them exactly as shown,
+	//   including capitalization.
+	//
+	//   - Region - Matches reservations that aren't tied to an Availability Zone.
+	//
+	//   - Availability Zone - Matches reservations for a specific Availability Zone.
+	//
 	//   - SUBSCRIPTION_ID
 	//
 	// Values for SUBSCRIPTION_ID must contain only digits.
 	//
 	//   - TENANCY
 	//
-	// GetReservationUtilization uses the same [Expression] object as the other operations, but
-	// only AND is supported among each dimension, and nesting is supported up to only
-	// one level deep. If there are multiple values for a dimension, they are OR'd
-	// together.
+	// GetReservationUtilization uses the same [Expression] object as the other operations, with
+	// the following limits. Filter accepts one Dimensions expression, a Not of one
+	// Dimensions expression, or one And of two or more of these. The operation
+	// doesn't support Or , an And inside an And , a Not around any other expression,
+	// Tags , or CostCategories .
+	//
+	// Each dimension can appear only once in a filter, including inside a Not . To
+	// filter on several values of a dimension, put them in one expression. The
+	// operation ORs multiple values for a dimension together.
 	//
 	// [Expression]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Expression.html
 	Filter *types.Expression
@@ -139,7 +151,11 @@ type GetReservationUtilizationInput struct {
 	//
 	//   - UnrealizedSavings
 	//
-	// The supported values for SortOrder are ASCENDING and DESCENDING .
+	// SortBy applies only when you set GroupBy . If you don't set GroupBy , the
+	// operation ignores SortBy , including its Key .
+	//
+	// If you specify SortBy with GroupBy , you must also specify SortOrder . There is
+	// no default. The supported values for SortOrder are ASCENDING and DESCENDING .
 	SortBy *types.SortDefinition
 
 	noSmithyDocumentSerde

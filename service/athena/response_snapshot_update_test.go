@@ -15,7 +15,7 @@ import (
 	smithycbor "github.com/aws/smithy-go/encoding/cbor"
 	"github.com/aws/smithy-go/ptr"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
-	"github.com/aws/smithy-go/transport/http/protocol/awsjson"
+	"github.com/aws/smithy-go/transport/http/protocol/restjson1"
 	"io"
 	"io/fs"
 	"net/http"
@@ -151,6 +151,13 @@ func TestUpdateResponseSnapshot_BatchGetNamedQuery(t *testing.T) {
 				QueryString:  ptr.String("__QueryString__"),
 				NamedQueryId: ptr.String("__NamedQueryId__"),
 				WorkGroup:    ptr.String("__WorkGroup__"),
+				CompatibilityResult: &types.NamedQueryCompatibilityResult{
+					Id:            ptr.String("__Id__"),
+					TargetQuery:   ptr.String("__TargetQuery__"),
+					Status:        types.CompatibilityStatus("SUCCEEDED"),
+					Confidence:    types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+					ResultSummary: ptr.String("__ResultSummary__"),
+				},
 			},
 			{
 				Name:         ptr.String("__Name__"),
@@ -159,6 +166,13 @@ func TestUpdateResponseSnapshot_BatchGetNamedQuery(t *testing.T) {
 				QueryString:  ptr.String("__QueryString__"),
 				NamedQueryId: ptr.String("__NamedQueryId__"),
 				WorkGroup:    ptr.String("__WorkGroup__"),
+				CompatibilityResult: &types.NamedQueryCompatibilityResult{
+					Id:            ptr.String("__Id__"),
+					TargetQuery:   ptr.String("__TargetQuery__"),
+					Status:        types.CompatibilityStatus("SUCCEEDED"),
+					Confidence:    types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+					ResultSummary: ptr.String("__ResultSummary__"),
+				},
 			},
 		},
 		UnprocessedNamedQueryIds: []types.UnprocessedNamedQueryId{
@@ -174,7 +188,7 @@ func TestUpdateResponseSnapshot_BatchGetNamedQuery(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.BatchGetNamedQuery, schemas.BatchGetNamedQueryOutput, schemas.BatchGetNamedQueryOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -225,7 +239,7 @@ func TestUpdateResponseSnapshot_BatchGetPreparedStatement(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.BatchGetPreparedStatement, schemas.BatchGetPreparedStatementOutput, schemas.BatchGetPreparedStatementOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -303,7 +317,8 @@ func TestUpdateResponseSnapshot_BatchGetQueryExecution(t *testing.T) {
 					ResultReuseInformation: &types.ResultReuseInformation{
 						ReusedPreviousResult: true,
 					},
-					DpuCount: ptr.Float64(1.0),
+					DpuCount:            ptr.Float64(1.0),
+					DpuConsumedInMillis: ptr.Int64(1),
 				},
 				WorkGroup: ptr.String("__WorkGroup__"),
 				EngineVersion: &types.EngineVersion{
@@ -319,6 +334,49 @@ func TestUpdateResponseSnapshot_BatchGetQueryExecution(t *testing.T) {
 					EnableS3AccessGrants:  ptr.Bool(true),
 					CreateUserLevelPrefix: ptr.Bool(true),
 					AuthenticationType:    types.AuthenticationType("DIRECTORY_IDENTITY"),
+				},
+				EngineConfiguration: &types.EngineConfiguration{
+					CoordinatorDpuSize:     ptr.Int32(1),
+					MaxConcurrentDpus:      ptr.Int32(1),
+					DefaultExecutorDpuSize: ptr.Int32(1),
+					AdditionalConfigs: map[string]string{
+						"key0": "__Value__",
+					},
+					SparkProperties: map[string]string{
+						"key0": "__Value__",
+					},
+					Classifications: []types.Classification{
+						{
+							Name: ptr.String("__Name__"),
+							Properties: map[string]string{
+								"key0": "__Value__",
+							},
+						},
+						{
+							Name: ptr.String("__Name__"),
+							Properties: map[string]string{
+								"key0": "__Value__",
+							},
+						},
+					},
+				},
+				CompatibilityResult: &types.CompatibilityResult{
+					Id:                     ptr.String("__Id__"),
+					TargetQuery:            ptr.String("__TargetQuery__"),
+					Status:                 types.CompatibilityStatus("SUCCEEDED"),
+					Confidence:             types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+					SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+					TargetQueryExecutionId: ptr.String("__TargetQueryExecutionId__"),
+					TargetQueryExecutionAttempts: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ResultSummary: ptr.String("__ResultSummary__"),
+				},
+				CompatibilityContext: &types.CompatibilityContext{
+					Id:                     ptr.String("__Id__"),
+					SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+					SourceWorkGroup:        ptr.String("__SourceWorkGroup__"),
 				},
 			},
 			{
@@ -376,7 +434,8 @@ func TestUpdateResponseSnapshot_BatchGetQueryExecution(t *testing.T) {
 					ResultReuseInformation: &types.ResultReuseInformation{
 						ReusedPreviousResult: true,
 					},
-					DpuCount: ptr.Float64(1.0),
+					DpuCount:            ptr.Float64(1.0),
+					DpuConsumedInMillis: ptr.Int64(1),
 				},
 				WorkGroup: ptr.String("__WorkGroup__"),
 				EngineVersion: &types.EngineVersion{
@@ -393,6 +452,49 @@ func TestUpdateResponseSnapshot_BatchGetQueryExecution(t *testing.T) {
 					CreateUserLevelPrefix: ptr.Bool(true),
 					AuthenticationType:    types.AuthenticationType("DIRECTORY_IDENTITY"),
 				},
+				EngineConfiguration: &types.EngineConfiguration{
+					CoordinatorDpuSize:     ptr.Int32(1),
+					MaxConcurrentDpus:      ptr.Int32(1),
+					DefaultExecutorDpuSize: ptr.Int32(1),
+					AdditionalConfigs: map[string]string{
+						"key0": "__Value__",
+					},
+					SparkProperties: map[string]string{
+						"key0": "__Value__",
+					},
+					Classifications: []types.Classification{
+						{
+							Name: ptr.String("__Name__"),
+							Properties: map[string]string{
+								"key0": "__Value__",
+							},
+						},
+						{
+							Name: ptr.String("__Name__"),
+							Properties: map[string]string{
+								"key0": "__Value__",
+							},
+						},
+					},
+				},
+				CompatibilityResult: &types.CompatibilityResult{
+					Id:                     ptr.String("__Id__"),
+					TargetQuery:            ptr.String("__TargetQuery__"),
+					Status:                 types.CompatibilityStatus("SUCCEEDED"),
+					Confidence:             types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+					SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+					TargetQueryExecutionId: ptr.String("__TargetQueryExecutionId__"),
+					TargetQueryExecutionAttempts: []string{
+						"__Member__",
+						"__Member__",
+					},
+					ResultSummary: ptr.String("__ResultSummary__"),
+				},
+				CompatibilityContext: &types.CompatibilityContext{
+					Id:                     ptr.String("__Id__"),
+					SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+					SourceWorkGroup:        ptr.String("__SourceWorkGroup__"),
+				},
 			},
 		},
 		UnprocessedQueryExecutionIds: []types.UnprocessedQueryExecutionId{
@@ -408,7 +510,7 @@ func TestUpdateResponseSnapshot_BatchGetQueryExecution(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.BatchGetQueryExecution, schemas.BatchGetQueryExecutionOutput, schemas.BatchGetQueryExecutionOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -430,7 +532,7 @@ func TestUpdateResponseSnapshot_BatchGetQueryExecution(t *testing.T) {
 
 func TestUpdateResponseSnapshot_CancelCapacityReservation(t *testing.T) {
 	want := &CancelCapacityReservationOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.CancelCapacityReservation, schemas.CancelCapacityReservationOutput, schemas.CancelCapacityReservationOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -452,7 +554,7 @@ func TestUpdateResponseSnapshot_CancelCapacityReservation(t *testing.T) {
 
 func TestUpdateResponseSnapshot_CreateCapacityReservation(t *testing.T) {
 	want := &CreateCapacityReservationOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.CreateCapacityReservation, schemas.CreateCapacityReservationOutput, schemas.CreateCapacityReservationOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -486,7 +588,7 @@ func TestUpdateResponseSnapshot_CreateDataCatalog(t *testing.T) {
 			Error:          ptr.String("__Error__"),
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.CreateDataCatalog, schemas.CreateDataCatalogOutput, schemas.CreateDataCatalogOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -510,7 +612,7 @@ func TestUpdateResponseSnapshot_CreateNamedQuery(t *testing.T) {
 	want := &CreateNamedQueryOutput{
 		NamedQueryId: ptr.String("__NamedQueryId__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.CreateNamedQuery, schemas.CreateNamedQueryOutput, schemas.CreateNamedQueryOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -534,7 +636,7 @@ func TestUpdateResponseSnapshot_CreateNotebook(t *testing.T) {
 	want := &CreateNotebookOutput{
 		NotebookId: ptr.String("__NotebookId__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.CreateNotebook, schemas.CreateNotebookOutput, schemas.CreateNotebookOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -556,7 +658,7 @@ func TestUpdateResponseSnapshot_CreateNotebook(t *testing.T) {
 
 func TestUpdateResponseSnapshot_CreatePreparedStatement(t *testing.T) {
 	want := &CreatePreparedStatementOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.CreatePreparedStatement, schemas.CreatePreparedStatementOutput, schemas.CreatePreparedStatementOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -582,7 +684,7 @@ func TestUpdateResponseSnapshot_CreatePresignedNotebookUrl(t *testing.T) {
 		AuthToken:               ptr.String("__AuthToken__"),
 		AuthTokenExpirationTime: ptr.Int64(1),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.CreatePresignedNotebookUrl, schemas.CreatePresignedNotebookUrlResponse, schemas.CreatePresignedNotebookUrlResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -609,7 +711,7 @@ func TestUpdateResponseSnapshot_CreateSystemTableConfiguration(t *testing.T) {
 		CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		LastModifiedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.CreateSystemTableConfiguration, schemas.CreateSystemTableConfigurationOutput, schemas.CreateSystemTableConfigurationOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -631,7 +733,7 @@ func TestUpdateResponseSnapshot_CreateSystemTableConfiguration(t *testing.T) {
 
 func TestUpdateResponseSnapshot_CreateWorkGroup(t *testing.T) {
 	want := &CreateWorkGroupOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.CreateWorkGroup, schemas.CreateWorkGroupOutput, schemas.CreateWorkGroupOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -653,7 +755,7 @@ func TestUpdateResponseSnapshot_CreateWorkGroup(t *testing.T) {
 
 func TestUpdateResponseSnapshot_DeleteCapacityReservation(t *testing.T) {
 	want := &DeleteCapacityReservationOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteCapacityReservation, schemas.DeleteCapacityReservationOutput, schemas.DeleteCapacityReservationOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -687,7 +789,7 @@ func TestUpdateResponseSnapshot_DeleteDataCatalog(t *testing.T) {
 			Error:          ptr.String("__Error__"),
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteDataCatalog, schemas.DeleteDataCatalogOutput, schemas.DeleteDataCatalogOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -709,7 +811,7 @@ func TestUpdateResponseSnapshot_DeleteDataCatalog(t *testing.T) {
 
 func TestUpdateResponseSnapshot_DeleteNamedQuery(t *testing.T) {
 	want := &DeleteNamedQueryOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteNamedQuery, schemas.DeleteNamedQueryOutput, schemas.DeleteNamedQueryOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -731,7 +833,7 @@ func TestUpdateResponseSnapshot_DeleteNamedQuery(t *testing.T) {
 
 func TestUpdateResponseSnapshot_DeleteNotebook(t *testing.T) {
 	want := &DeleteNotebookOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteNotebook, schemas.DeleteNotebookOutput, schemas.DeleteNotebookOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -753,7 +855,7 @@ func TestUpdateResponseSnapshot_DeleteNotebook(t *testing.T) {
 
 func TestUpdateResponseSnapshot_DeletePreparedStatement(t *testing.T) {
 	want := &DeletePreparedStatementOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.DeletePreparedStatement, schemas.DeletePreparedStatementOutput, schemas.DeletePreparedStatementOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -775,7 +877,7 @@ func TestUpdateResponseSnapshot_DeletePreparedStatement(t *testing.T) {
 
 func TestUpdateResponseSnapshot_DeleteSystemTableConfiguration(t *testing.T) {
 	want := &DeleteSystemTableConfigurationOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteSystemTableConfiguration, schemas.DeleteSystemTableConfigurationOutput, schemas.DeleteSystemTableConfigurationOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -797,7 +899,7 @@ func TestUpdateResponseSnapshot_DeleteSystemTableConfiguration(t *testing.T) {
 
 func TestUpdateResponseSnapshot_DeleteWorkGroup(t *testing.T) {
 	want := &DeleteWorkGroupOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteWorkGroup, schemas.DeleteWorkGroupOutput, schemas.DeleteWorkGroupOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -829,7 +931,7 @@ func TestUpdateResponseSnapshot_ExportNotebook(t *testing.T) {
 		},
 		Payload: ptr.String("__Payload__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ExportNotebook, schemas.ExportNotebookOutput, schemas.ExportNotebookOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -872,7 +974,7 @@ func TestUpdateResponseSnapshot_GetCalculationExecution(t *testing.T) {
 			ResultType:    ptr.String("__ResultType__"),
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetCalculationExecution, schemas.GetCalculationExecutionResponse, schemas.GetCalculationExecutionResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -896,7 +998,7 @@ func TestUpdateResponseSnapshot_GetCalculationExecutionCode(t *testing.T) {
 	want := &GetCalculationExecutionCodeOutput{
 		CodeBlock: ptr.String("__CodeBlock__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetCalculationExecutionCode, schemas.GetCalculationExecutionCodeResponse, schemas.GetCalculationExecutionCodeResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -929,7 +1031,7 @@ func TestUpdateResponseSnapshot_GetCalculationExecutionStatus(t *testing.T) {
 			Progress:             ptr.String("__Progress__"),
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetCalculationExecutionStatus, schemas.GetCalculationExecutionStatusResponse, schemas.GetCalculationExecutionStatusResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -969,7 +1071,7 @@ func TestUpdateResponseSnapshot_GetCapacityAssignmentConfiguration(t *testing.T)
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetCapacityAssignmentConfiguration, schemas.GetCapacityAssignmentConfigurationOutput, schemas.GetCapacityAssignmentConfigurationOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1006,7 +1108,7 @@ func TestUpdateResponseSnapshot_GetCapacityReservation(t *testing.T) {
 			CreationTime:                 ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetCapacityReservation, schemas.GetCapacityReservationOutput, schemas.GetCapacityReservationOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1040,7 +1142,7 @@ func TestUpdateResponseSnapshot_GetDataCatalog(t *testing.T) {
 			Error:          ptr.String("__Error__"),
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetDataCatalog, schemas.GetDataCatalogOutput, schemas.GetDataCatalogOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1070,7 +1172,7 @@ func TestUpdateResponseSnapshot_GetDatabase(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetDatabase, schemas.GetDatabaseOutput, schemas.GetDatabaseOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1099,9 +1201,16 @@ func TestUpdateResponseSnapshot_GetNamedQuery(t *testing.T) {
 			QueryString:  ptr.String("__QueryString__"),
 			NamedQueryId: ptr.String("__NamedQueryId__"),
 			WorkGroup:    ptr.String("__WorkGroup__"),
+			CompatibilityResult: &types.NamedQueryCompatibilityResult{
+				Id:            ptr.String("__Id__"),
+				TargetQuery:   ptr.String("__TargetQuery__"),
+				Status:        types.CompatibilityStatus("SUCCEEDED"),
+				Confidence:    types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+				ResultSummary: ptr.String("__ResultSummary__"),
+			},
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetNamedQuery, schemas.GetNamedQueryOutput, schemas.GetNamedQueryOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1132,7 +1241,7 @@ func TestUpdateResponseSnapshot_GetNotebookMetadata(t *testing.T) {
 			LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetNotebookMetadata, schemas.GetNotebookMetadataOutput, schemas.GetNotebookMetadataOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1162,7 +1271,7 @@ func TestUpdateResponseSnapshot_GetPreparedStatement(t *testing.T) {
 			LastModifiedTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetPreparedStatement, schemas.GetPreparedStatementOutput, schemas.GetPreparedStatementOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1239,7 +1348,8 @@ func TestUpdateResponseSnapshot_GetQueryExecution(t *testing.T) {
 				ResultReuseInformation: &types.ResultReuseInformation{
 					ReusedPreviousResult: true,
 				},
-				DpuCount: ptr.Float64(1.0),
+				DpuCount:            ptr.Float64(1.0),
+				DpuConsumedInMillis: ptr.Int64(1),
 			},
 			WorkGroup: ptr.String("__WorkGroup__"),
 			EngineVersion: &types.EngineVersion{
@@ -1256,9 +1366,52 @@ func TestUpdateResponseSnapshot_GetQueryExecution(t *testing.T) {
 				CreateUserLevelPrefix: ptr.Bool(true),
 				AuthenticationType:    types.AuthenticationType("DIRECTORY_IDENTITY"),
 			},
+			EngineConfiguration: &types.EngineConfiguration{
+				CoordinatorDpuSize:     ptr.Int32(1),
+				MaxConcurrentDpus:      ptr.Int32(1),
+				DefaultExecutorDpuSize: ptr.Int32(1),
+				AdditionalConfigs: map[string]string{
+					"key0": "__Value__",
+				},
+				SparkProperties: map[string]string{
+					"key0": "__Value__",
+				},
+				Classifications: []types.Classification{
+					{
+						Name: ptr.String("__Name__"),
+						Properties: map[string]string{
+							"key0": "__Value__",
+						},
+					},
+					{
+						Name: ptr.String("__Name__"),
+						Properties: map[string]string{
+							"key0": "__Value__",
+						},
+					},
+				},
+			},
+			CompatibilityResult: &types.CompatibilityResult{
+				Id:                     ptr.String("__Id__"),
+				TargetQuery:            ptr.String("__TargetQuery__"),
+				Status:                 types.CompatibilityStatus("SUCCEEDED"),
+				Confidence:             types.CompatibilityConfidence("NO_TRANSLATION_NEEDED"),
+				SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+				TargetQueryExecutionId: ptr.String("__TargetQueryExecutionId__"),
+				TargetQueryExecutionAttempts: []string{
+					"__Member__",
+					"__Member__",
+				},
+				ResultSummary: ptr.String("__ResultSummary__"),
+			},
+			CompatibilityContext: &types.CompatibilityContext{
+				Id:                     ptr.String("__Id__"),
+				SourceQueryExecutionId: ptr.String("__SourceQueryExecutionId__"),
+				SourceWorkGroup:        ptr.String("__SourceWorkGroup__"),
+			},
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetQueryExecution, schemas.GetQueryExecutionOutput, schemas.GetQueryExecutionOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1274,6 +1427,33 @@ func TestUpdateResponseSnapshot_GetQueryExecution(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetQueryExecution.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetQueryResultStream(t *testing.T) {
+	want := &GetQueryResultStreamOutput{
+		Body:         io.NopCloser(bytes.NewReader([]byte("__Body__"))),
+		ContentType:  ptr.String("__ContentType__"),
+		ContentRange: ptr.String("__ContentRange__"),
+		AcceptRanges: ptr.String("__AcceptRanges__"),
+	}
+	proto := restjson1.New(schemas.AmazonAthena)
+	opSchema := smithy.NewOperationSchema(schemas.GetQueryResultStream, schemas.GetQueryResultStreamOutput, schemas.GetQueryResultStreamOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetQueryResultStream.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1335,7 +1515,7 @@ func TestUpdateResponseSnapshot_GetQueryResults(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetQueryResults, schemas.GetQueryResultsOutput, schemas.GetQueryResultsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1399,7 +1579,7 @@ func TestUpdateResponseSnapshot_GetQueryRuntimeStatistics(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetQueryRuntimeStatistics, schemas.GetQueryRuntimeStatisticsOutput, schemas.GetQueryRuntimeStatisticsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1423,7 +1603,7 @@ func TestUpdateResponseSnapshot_GetResourceDashboard(t *testing.T) {
 	want := &GetResourceDashboardOutput{
 		Url: ptr.String("__Url__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetResourceDashboard, schemas.GetResourceDashboardResponse, schemas.GetResourceDashboardResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1519,7 +1699,7 @@ func TestUpdateResponseSnapshot_GetSession(t *testing.T) {
 			DpuExecutionInMillis: ptr.Int64(1),
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetSession, schemas.GetSessionResponse, schemas.GetSessionResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1545,7 +1725,7 @@ func TestUpdateResponseSnapshot_GetSessionEndpoint(t *testing.T) {
 		AuthToken:               ptr.String("__AuthToken__"),
 		AuthTokenExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetSessionEndpoint, schemas.GetSessionEndpointResponse, schemas.GetSessionEndpointResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1577,7 +1757,7 @@ func TestUpdateResponseSnapshot_GetSessionStatus(t *testing.T) {
 			StateChangeReason:    ptr.String("__StateChangeReason__"),
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetSessionStatus, schemas.GetSessionStatusResponse, schemas.GetSessionStatusResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1604,7 +1784,7 @@ func TestUpdateResponseSnapshot_GetSystemTableConfiguration(t *testing.T) {
 		CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		LastModifiedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetSystemTableConfiguration, schemas.GetSystemTableConfigurationOutput, schemas.GetSystemTableConfigurationOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1660,7 +1840,7 @@ func TestUpdateResponseSnapshot_GetTableMetadata(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetTableMetadata, schemas.GetTableMetadataOutput, schemas.GetTableMetadataOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1789,7 +1969,7 @@ func TestUpdateResponseSnapshot_GetWorkGroup(t *testing.T) {
 			IdentityCenterApplicationArn: ptr.String("__IdentityCenterApplicationArn__"),
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetWorkGroup, schemas.GetWorkGroupOutput, schemas.GetWorkGroupOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1813,7 +1993,7 @@ func TestUpdateResponseSnapshot_ImportNotebook(t *testing.T) {
 	want := &ImportNotebookOutput{
 		NotebookId: ptr.String("__NotebookId__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ImportNotebook, schemas.ImportNotebookOutput, schemas.ImportNotebookOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1853,7 +2033,7 @@ func TestUpdateResponseSnapshot_ListApplicationDPUSizes(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListApplicationDPUSizes, schemas.ListApplicationDPUSizesOutput, schemas.ListApplicationDPUSizesOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1899,7 +2079,7 @@ func TestUpdateResponseSnapshot_ListCalculationExecutions(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListCalculationExecutions, schemas.ListCalculationExecutionsResponse, schemas.ListCalculationExecutionsResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1953,7 +2133,7 @@ func TestUpdateResponseSnapshot_ListCapacityReservations(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListCapacityReservations, schemas.ListCapacityReservationsOutput, schemas.ListCapacityReservationsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1993,7 +2173,7 @@ func TestUpdateResponseSnapshot_ListDataCatalogs(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListDataCatalogs, schemas.ListDataCatalogsOutput, schemas.ListDataCatalogsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2033,7 +2213,7 @@ func TestUpdateResponseSnapshot_ListDatabases(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListDatabases, schemas.ListDatabasesOutput, schemas.ListDatabasesOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2067,7 +2247,7 @@ func TestUpdateResponseSnapshot_ListEngineVersions(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListEngineVersions, schemas.ListEngineVersionsOutput, schemas.ListEngineVersionsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2110,7 +2290,7 @@ func TestUpdateResponseSnapshot_ListExecutors(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListExecutors, schemas.ListExecutorsResponse, schemas.ListExecutorsResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2138,7 +2318,7 @@ func TestUpdateResponseSnapshot_ListNamedQueries(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListNamedQueries, schemas.ListNamedQueriesOutput, schemas.ListNamedQueriesOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2180,7 +2360,7 @@ func TestUpdateResponseSnapshot_ListNotebookMetadata(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListNotebookMetadata, schemas.ListNotebookMetadataOutput, schemas.ListNotebookMetadataOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2214,7 +2394,7 @@ func TestUpdateResponseSnapshot_ListNotebookSessions(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListNotebookSessions, schemas.ListNotebookSessionsResponse, schemas.ListNotebookSessionsResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2248,7 +2428,7 @@ func TestUpdateResponseSnapshot_ListPreparedStatements(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListPreparedStatements, schemas.ListPreparedStatementsOutput, schemas.ListPreparedStatementsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2276,7 +2456,7 @@ func TestUpdateResponseSnapshot_ListQueryExecutions(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListQueryExecutions, schemas.ListQueryExecutionsOutput, schemas.ListQueryExecutionsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2336,7 +2516,7 @@ func TestUpdateResponseSnapshot_ListSessions(t *testing.T) {
 			},
 		},
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListSessions, schemas.ListSessionsResponse, schemas.ListSessionsResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2370,7 +2550,7 @@ func TestUpdateResponseSnapshot_ListSystemTableStatuses(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListSystemTableStatuses, schemas.ListSystemTableStatusesOutput, schemas.ListSystemTableStatusesOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2462,7 +2642,7 @@ func TestUpdateResponseSnapshot_ListTableMetadata(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListTableMetadata, schemas.ListTableMetadataOutput, schemas.ListTableMetadataOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2496,7 +2676,7 @@ func TestUpdateResponseSnapshot_ListTagsForResource(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListTagsForResource, schemas.ListTagsForResourceOutput, schemas.ListTagsForResourceOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2544,7 +2724,7 @@ func TestUpdateResponseSnapshot_ListWorkGroups(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.ListWorkGroups, schemas.ListWorkGroupsOutput, schemas.ListWorkGroupsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2566,7 +2746,7 @@ func TestUpdateResponseSnapshot_ListWorkGroups(t *testing.T) {
 
 func TestUpdateResponseSnapshot_PutCapacityAssignmentConfiguration(t *testing.T) {
 	want := &PutCapacityAssignmentConfigurationOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.PutCapacityAssignmentConfiguration, schemas.PutCapacityAssignmentConfigurationOutput, schemas.PutCapacityAssignmentConfigurationOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2591,7 +2771,7 @@ func TestUpdateResponseSnapshot_StartCalculationExecution(t *testing.T) {
 		CalculationExecutionId: ptr.String("__CalculationExecutionId__"),
 		State:                  types.CalculationExecutionState("CREATING"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.StartCalculationExecution, schemas.StartCalculationExecutionResponse, schemas.StartCalculationExecutionResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2615,7 +2795,7 @@ func TestUpdateResponseSnapshot_StartQueryExecution(t *testing.T) {
 	want := &StartQueryExecutionOutput{
 		QueryExecutionId: ptr.String("__QueryExecutionId__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.StartQueryExecution, schemas.StartQueryExecutionOutput, schemas.StartQueryExecutionOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2640,7 +2820,7 @@ func TestUpdateResponseSnapshot_StartSession(t *testing.T) {
 		SessionId: ptr.String("__SessionId__"),
 		State:     types.SessionState("CREATING"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.StartSession, schemas.StartSessionResponse, schemas.StartSessionResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2664,7 +2844,7 @@ func TestUpdateResponseSnapshot_StopCalculationExecution(t *testing.T) {
 	want := &StopCalculationExecutionOutput{
 		State: types.CalculationExecutionState("CREATING"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.StopCalculationExecution, schemas.StopCalculationExecutionResponse, schemas.StopCalculationExecutionResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2686,7 +2866,7 @@ func TestUpdateResponseSnapshot_StopCalculationExecution(t *testing.T) {
 
 func TestUpdateResponseSnapshot_StopQueryExecution(t *testing.T) {
 	want := &StopQueryExecutionOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.StopQueryExecution, schemas.StopQueryExecutionOutput, schemas.StopQueryExecutionOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2708,7 +2888,7 @@ func TestUpdateResponseSnapshot_StopQueryExecution(t *testing.T) {
 
 func TestUpdateResponseSnapshot_TagResource(t *testing.T) {
 	want := &TagResourceOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.TagResource, schemas.TagResourceOutput, schemas.TagResourceOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2732,7 +2912,7 @@ func TestUpdateResponseSnapshot_TerminateSession(t *testing.T) {
 	want := &TerminateSessionOutput{
 		State: types.SessionState("CREATING"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.TerminateSession, schemas.TerminateSessionResponse, schemas.TerminateSessionResponse)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2754,7 +2934,7 @@ func TestUpdateResponseSnapshot_TerminateSession(t *testing.T) {
 
 func TestUpdateResponseSnapshot_UntagResource(t *testing.T) {
 	want := &UntagResourceOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.UntagResource, schemas.UntagResourceOutput, schemas.UntagResourceOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2776,7 +2956,7 @@ func TestUpdateResponseSnapshot_UntagResource(t *testing.T) {
 
 func TestUpdateResponseSnapshot_UpdateCapacityReservation(t *testing.T) {
 	want := &UpdateCapacityReservationOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateCapacityReservation, schemas.UpdateCapacityReservationOutput, schemas.UpdateCapacityReservationOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2798,7 +2978,7 @@ func TestUpdateResponseSnapshot_UpdateCapacityReservation(t *testing.T) {
 
 func TestUpdateResponseSnapshot_UpdateDataCatalog(t *testing.T) {
 	want := &UpdateDataCatalogOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateDataCatalog, schemas.UpdateDataCatalogOutput, schemas.UpdateDataCatalogOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2820,7 +3000,7 @@ func TestUpdateResponseSnapshot_UpdateDataCatalog(t *testing.T) {
 
 func TestUpdateResponseSnapshot_UpdateNamedQuery(t *testing.T) {
 	want := &UpdateNamedQueryOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateNamedQuery, schemas.UpdateNamedQueryOutput, schemas.UpdateNamedQueryOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2842,7 +3022,7 @@ func TestUpdateResponseSnapshot_UpdateNamedQuery(t *testing.T) {
 
 func TestUpdateResponseSnapshot_UpdateNotebook(t *testing.T) {
 	want := &UpdateNotebookOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateNotebook, schemas.UpdateNotebookOutput, schemas.UpdateNotebookOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2864,7 +3044,7 @@ func TestUpdateResponseSnapshot_UpdateNotebook(t *testing.T) {
 
 func TestUpdateResponseSnapshot_UpdateNotebookMetadata(t *testing.T) {
 	want := &UpdateNotebookMetadataOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateNotebookMetadata, schemas.UpdateNotebookMetadataOutput, schemas.UpdateNotebookMetadataOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2886,7 +3066,7 @@ func TestUpdateResponseSnapshot_UpdateNotebookMetadata(t *testing.T) {
 
 func TestUpdateResponseSnapshot_UpdatePreparedStatement(t *testing.T) {
 	want := &UpdatePreparedStatementOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.UpdatePreparedStatement, schemas.UpdatePreparedStatementOutput, schemas.UpdatePreparedStatementOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2913,7 +3093,7 @@ func TestUpdateResponseSnapshot_UpdateSystemTableConfiguration(t *testing.T) {
 		CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		LastModifiedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateSystemTableConfiguration, schemas.UpdateSystemTableConfigurationOutput, schemas.UpdateSystemTableConfigurationOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2935,7 +3115,7 @@ func TestUpdateResponseSnapshot_UpdateSystemTableConfiguration(t *testing.T) {
 
 func TestUpdateResponseSnapshot_UpdateWorkGroup(t *testing.T) {
 	want := &UpdateWorkGroupOutput{}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateWorkGroup, schemas.UpdateWorkGroupOutput, schemas.UpdateWorkGroupOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2959,7 +3139,7 @@ func TestUpdateResponseSnapshot_Error_InternalServerException(t *testing.T) {
 	want := &types.InternalServerException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.BatchGetNamedQuery, schemas.InternalServerException, schemas.InternalServerException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -2985,7 +3165,7 @@ func TestUpdateResponseSnapshot_Error_InvalidRequestException(t *testing.T) {
 		AthenaErrorCode: ptr.String("__AthenaErrorCode__"),
 		Message:         ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.BatchGetNamedQuery, schemas.InvalidRequestException, schemas.InvalidRequestException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3010,7 +3190,7 @@ func TestUpdateResponseSnapshot_Error_MetadataException(t *testing.T) {
 	want := &types.MetadataException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.GetDatabase, schemas.MetadataException, schemas.MetadataException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3031,12 +3211,37 @@ func TestUpdateResponseSnapshot_Error_MetadataException(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_RangeNotSatisfiableException(t *testing.T) {
+	want := &types.RangeNotSatisfiableException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restjson1.New(schemas.AmazonAthena)
+	opSchema := smithy.NewOperationSchema(schemas.GetQueryResultStream, schemas.RangeNotSatisfiableException, schemas.RangeNotSatisfiableException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespSpliceJSONType(t, body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("RangeNotSatisfiableException.error", 416, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 	want := &types.ResourceNotFoundException{
 		Message:      ptr.String("__Message__"),
 		ResourceName: ptr.String("__ResourceName__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.CreatePresignedNotebookUrl, schemas.ResourceNotFoundException, schemas.ResourceNotFoundException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3061,7 +3266,7 @@ func TestUpdateResponseSnapshot_Error_SessionAlreadyExistsException(t *testing.T
 	want := &types.SessionAlreadyExistsException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.StartSession, schemas.SessionAlreadyExistsException, schemas.SessionAlreadyExistsException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -3087,7 +3292,7 @@ func TestUpdateResponseSnapshot_Error_TooManyRequestsException(t *testing.T) {
 		Message: ptr.String("__Message__"),
 		Reason:  types.ThrottleReason("CONCURRENT_QUERY_LIMIT_EXCEEDED"),
 	}
-	proto := awsjson.New11(schemas.AmazonAthena)
+	proto := restjson1.New(schemas.AmazonAthena)
 	opSchema := smithy.NewOperationSchema(schemas.CreateNotebook, schemas.TooManyRequestsException, schemas.TooManyRequestsException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {

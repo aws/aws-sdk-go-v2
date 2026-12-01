@@ -62,6 +62,18 @@ func testSnapshot(stack *middleware.Stack, operation string) error {
 	}
 	return snapshotOK{}
 }
+func TestCheckSnapshot_BatchCreateCertificateAuthorityReplica(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchCreateCertificateAuthorityReplica(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "BatchCreateCertificateAuthorityReplica")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateCertificateAuthority(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateCertificateAuthority(context.Background(), nil, func(o *Options) {
@@ -74,11 +86,35 @@ func TestCheckSnapshot_CreateCertificateAuthority(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateCertificateAuthorityAssociation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateCertificateAuthorityAssociation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateCertificateAuthorityAssociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_CreateCertificateAuthorityAuditReport(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateCertificateAuthorityAuditReport(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "CreateCertificateAuthorityAuditReport")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateCertificateAuthorityReplica(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateCertificateAuthorityReplica(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateCertificateAuthorityReplica")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -103,6 +139,18 @@ func TestCheckSnapshot_DeleteCertificateAuthority(t *testing.T) {
 	_, err := svc.DeleteCertificateAuthority(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DeleteCertificateAuthority")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteCertificateAuthorityAssociation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteCertificateAuthorityAssociation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteCertificateAuthorityAssociation")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -242,6 +290,30 @@ func TestCheckSnapshot_ListCertificateAuthorities(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListCertificateAuthorityAssociations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListCertificateAuthorityAssociations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListCertificateAuthorityAssociations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListCertificateAuthorityReplicas(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListCertificateAuthorityReplicas(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListCertificateAuthorityReplicas")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_ListPermissions(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.ListPermissions(context.Background(), nil, func(o *Options) {
@@ -337,6 +409,18 @@ func TestCheckSnapshot_UpdateCertificateAuthority(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+func TestUpdateSnapshot_BatchCreateCertificateAuthorityReplica(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.BatchCreateCertificateAuthorityReplica(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "BatchCreateCertificateAuthorityReplica")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateCertificateAuthority(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateCertificateAuthority(context.Background(), nil, func(o *Options) {
@@ -349,11 +433,35 @@ func TestUpdateSnapshot_CreateCertificateAuthority(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateCertificateAuthorityAssociation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateCertificateAuthorityAssociation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateCertificateAuthorityAssociation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_CreateCertificateAuthorityAuditReport(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.CreateCertificateAuthorityAuditReport(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "CreateCertificateAuthorityAuditReport")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateCertificateAuthorityReplica(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateCertificateAuthorityReplica(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateCertificateAuthorityReplica")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -378,6 +486,18 @@ func TestUpdateSnapshot_DeleteCertificateAuthority(t *testing.T) {
 	_, err := svc.DeleteCertificateAuthority(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DeleteCertificateAuthority")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteCertificateAuthorityAssociation(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteCertificateAuthorityAssociation(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteCertificateAuthorityAssociation")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -510,6 +630,30 @@ func TestUpdateSnapshot_ListCertificateAuthorities(t *testing.T) {
 	_, err := svc.ListCertificateAuthorities(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "ListCertificateAuthorities")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListCertificateAuthorityAssociations(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListCertificateAuthorityAssociations(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListCertificateAuthorityAssociations")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListCertificateAuthorityReplicas(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListCertificateAuthorityReplicas(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListCertificateAuthorityReplicas")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

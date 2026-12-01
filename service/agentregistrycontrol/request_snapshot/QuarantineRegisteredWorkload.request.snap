@@ -1,0 +1,5 @@
+POST /registries/__RegistryId__/records/__RecordId__/quarantine
+
+Content-Type: application/json
+
+{"reason":"__Reason__"}

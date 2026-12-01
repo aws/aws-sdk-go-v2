@@ -1,0 +1,7 @@
+POST /service/Assurance/operation/ListComments
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿icontrolIdm__ControlId__nenvironmentArnr__EnvironmentArn__gfiltersŸ¿dnamegtask-idfvaluesŸj__Member__j__Member__ÿÿ¿dnamegtask-idfvaluesŸj__Member__j__Member__ÿÿÿiframeworkm__Framework__pframeworkVersiont__FrameworkVersion__jmaxResultsinextTokenm__NextToken__gprojectk__Project__ÿ

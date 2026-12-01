@@ -58,11 +58,15 @@ type UpdateRoleInput struct {
 	// [Using IAM roles]: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use.html
 	MaxSessionDuration *int32
 
-	// The maximum duration (in seconds) of an Amazon Web Services Sign-In session for
-	// users who sign in with the specified role. This setting can have a value from 1
-	// hour (3600 seconds) to 90 days (7776000 seconds), inclusive, and replaces any
-	// value currently configured for the role. This setting is independent of
-	// MaxSessionDuration .
+	// The maximum Amazon Web Services Sign-In duration (in seconds) for users who
+	// authenticate with the specified role through OAuth-based flows (
+	// signin:CreateOAuth2Token ), such as the AWS CLI ( aws login ), Amazon Web
+	// Services SDKs, and MCP clients. This setting does not affect Amazon Web Services
+	// Management Console browser sessions or traditional STS sessions. This setting
+	// can have a value from 1 hour (3600 seconds) to 90 days (7776000 seconds),
+	// inclusive, and overrides any value currently configured for the role. This
+	// setting is independent of MaxSessionDuration . If this parameter is not set, the
+	// default session duration equals the role's MaxSessionDuration .
 	//
 	// If you omit both this parameter and ResetMaxSigninSessionDuration , the current
 	// setting is unchanged. You cannot specify this parameter and set
@@ -76,8 +80,7 @@ type UpdateRoleInput struct {
 
 	// Specifies whether to clear the role's maximum sign-in session duration. Set
 	// this value to true to return the setting to its unset state, so that the
-	// existing sign-in session behavior applies. When the setting is unset, the role's
-	// MaxSigninSessionDuration is omitted from responses.
+	// existing sign-in session behavior applies.
 	//
 	// If you set this value to false or omit it, the current setting is not cleared.
 	// You cannot set this value to true and specify MaxSigninSessionDuration in the

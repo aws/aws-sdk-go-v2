@@ -11,11 +11,11 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// List the registry record associations your account created. Pass publisherArn
-// to list only the associations for that publisher; omit it to list associations
-// across all publishers. Results are eventually consistent, so an association you
-// just created or removed can take a few seconds to appear in or disappear from
-// the list.
+// Lists the registry record associations that your account created. Specify
+// publisherArn to list only the associations for that publisher, or omit it to
+// list associations across all of your publishers. Results are eventually
+// consistent, so an association that you just created or removed can take a few
+// seconds to appear in or disappear from the list.
 func (c *Client) ListPublisherAssociations(ctx context.Context, params *ListPublisherAssociationsInput, optFns ...func(*Options)) (*ListPublisherAssociationsOutput, error) {
 	if params == nil {
 		params = &ListPublisherAssociationsInput{}
@@ -33,21 +33,15 @@ func (c *Client) ListPublisherAssociations(ctx context.Context, params *ListPubl
 
 type ListPublisherAssociationsInput struct {
 
-	// Maximum number of items to be listed
+	// The maximum number of results to return in a single call.
 	MaxResults *int32
 
-	// Opaque continuation token of previous paginated response
+	// The token for the next page of results. Use the value returned in the previous
+	// response.
 	NextToken *string
 
-	// ARN for an Identifier resource. Global (region-less) resource, so the region
-	// field is empty; the resource segment carries the identifier value, which may
-	// contain dots.
-	//
-	// Named PublisherIdentifierArn (RegionalCP's local name) so RegionalCP consumes
-	// it without a rename — which keeps its c2j/SDK model (generated from the
-	// un-projected source, where the top-level c2j plugin runs to preserve
-	// @idempotencyToken) showing the correct shape name. GlobalCP renames this to
-	// identifierArn in its own coral-export projection.
+	// The Amazon Resource Name (ARN) of a publisher. If you specify it, only the
+	// associations for this publisher are returned.
 	PublisherArn *string
 
 	noSmithyDocumentSerde
@@ -78,7 +72,8 @@ type ListPublisherAssociationsOutput struct {
 	// This member is required.
 	Items []types.PublisherAssociation
 
-	// Opaque continuation token of previous paginated response
+	// The token to use to get the next page of results. Absent when there are no more
+	// results.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.
@@ -154,7 +149,7 @@ func (c *Client) addOperationListPublisherAssociationsMiddlewares(stack *middlew
 // ListPublisherAssociationsPaginatorOptions is the paginator options for
 // ListPublisherAssociations
 type ListPublisherAssociationsPaginatorOptions struct {
-	// Maximum number of items to be listed
+	// The maximum number of results to return in a single call.
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token

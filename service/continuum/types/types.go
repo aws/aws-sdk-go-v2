@@ -602,6 +602,151 @@ func (v *CollectorSummary) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A single condition: a signal, an operator, and a value. The service checks that
+// the operator and value are valid for the signal when the policy is created or
+// updated.
+type Condition struct {
+
+	// How the signal is compared with the value.
+	//
+	// This member is required.
+	Operator Operator
+
+	// The package attribute that the condition tests.
+	//
+	// This member is required.
+	Signal Signal
+
+	// The value to compare the signal with. Omit it for the PRESENT operator, which
+	// takes no value.
+	Value ConditionValue
+
+	noSmithyDocumentSerde
+}
+
+func (v *Condition) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Condition)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Condition) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Operator != "" {
+		s.WriteString(schemas.Condition_operator, string(v.Operator))
+	}
+	if v.Signal != "" {
+		s.WriteString(schemas.Condition_signal, string(v.Signal))
+	}
+	if v.Value != nil {
+		serializeConditionValue(s, schemas.Condition_value, v.Value)
+	}
+}
+func (v *Condition) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Condition, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Condition_operator:
+			var ev string
+			if err := d.ReadString(schemas.Condition_operator, &ev); err != nil {
+				return err
+			}
+			v.Operator = Operator(ev)
+			return nil
+		case schemas.Condition_signal:
+			var ev string
+			if err := d.ReadString(schemas.Condition_signal, &ev); err != nil {
+				return err
+			}
+			v.Signal = Signal(ev)
+			return nil
+		case schemas.Condition_value:
+			return deserializeConditionValue(d, schemas.Condition_value, &v.Value)
+		}
+		return nil
+	})
+}
+
+// The value of a condition. Specify exactly one member, matching the signal and
+// operator: packageIdentity for PACKAGE_IDENTITY with MATCHES, severity for
+// INSPECTOR_SEVERITY with AT_LEAST, EQUALS, or NOT_EQUALS, stringValue for EQUALS
+// or NOT_EQUALS, and stringSet for IN.
+//
+// The following types satisfy this interface:
+//
+//	ConditionValueMemberPackageIdentity
+//	ConditionValueMemberSeverity
+//	ConditionValueMemberStringSet
+//	ConditionValueMemberStringValue
+type ConditionValue interface {
+	isConditionValue()
+}
+
+// The package to match, for the PACKAGE_IDENTITY signal.
+type ConditionValueMemberPackageIdentity struct {
+	Value PackageIdentity
+
+	noSmithyDocumentSerde
+}
+
+func (*ConditionValueMemberPackageIdentity) isConditionValue() {}
+func (v *ConditionValueMemberPackageIdentity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ConditionValue_packageIdentity)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *ConditionValueMemberPackageIdentity) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// An Amazon Inspector severity, for the INSPECTOR_SEVERITY signal.
+type ConditionValueMemberSeverity struct {
+	Value InspectorSeverity
+
+	noSmithyDocumentSerde
+}
+
+func (*ConditionValueMemberSeverity) isConditionValue() {}
+func (v *ConditionValueMemberSeverity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.ConditionValue_severity, string(v.Value))
+}
+func (v *ConditionValueMemberSeverity) Deserialize(d smithy.ShapeDeserializer) error {
+	var s string
+	if err := d.ReadString(schemas.ConditionValue_severity, &s); err != nil {
+		return err
+	}
+	v.Value = InspectorSeverity(s)
+	return nil
+}
+
+// A set of up to 20 values, for the IN operator.
+type ConditionValueMemberStringSet struct {
+	Value []string
+
+	noSmithyDocumentSerde
+}
+
+func (*ConditionValueMemberStringSet) isConditionValue() {}
+func (v *ConditionValueMemberStringSet) Serialize(s smithy.ShapeSerializer) {
+	serializeConditionStringSet(s, schemas.ConditionValue_stringSet, v.Value)
+}
+func (v *ConditionValueMemberStringSet) Deserialize(d smithy.ShapeDeserializer) error {
+	return deserializeConditionStringSet(d, schemas.ConditionValue_stringSet, &v.Value)
+}
+
+// A single value, for the EQUALS and NOT_EQUALS operators.
+type ConditionValueMemberStringValue struct {
+	Value string
+
+	noSmithyDocumentSerde
+}
+
+func (*ConditionValueMemberStringValue) isConditionValue() {}
+func (v *ConditionValueMemberStringValue) Serialize(s smithy.ShapeSerializer) {
+	s.WriteString(schemas.ConditionValue_stringValue, v.Value)
+}
+func (v *ConditionValueMemberStringValue) Deserialize(d smithy.ShapeDeserializer) error {
+	return d.ReadString(schemas.ConditionValue_stringValue, &v.Value)
+}
+
 // Source and operating-policy settings for a new code environment.
 type CreateCodeConfiguration struct {
 
@@ -680,11 +825,176 @@ func (v *CreateEnvironmentConfiguration) Deserialize(d smithy.ShapeDeserializer)
 	})
 }
 
+// One item of evidence recorded for a decision. Exactly one member is set.
+//
+// The following types satisfy this interface:
+//
+//	DecisionEvidenceMemberMandatoryBaseline
+//	DecisionEvidenceMemberPolicyException
+//	DecisionEvidenceMemberPolicyRuleMatch
+type DecisionEvidence interface {
+	isDecisionEvidence()
+}
+
+// The service-managed malicious-package baseline matched the package.
+type DecisionEvidenceMemberMandatoryBaseline struct {
+	Value MandatoryBaselineEvidence
+
+	noSmithyDocumentSerde
+}
+
+func (*DecisionEvidenceMemberMandatoryBaseline) isDecisionEvidence() {}
+func (v *DecisionEvidenceMemberMandatoryBaseline) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DecisionEvidence_mandatoryBaseline)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *DecisionEvidenceMemberMandatoryBaseline) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A policy exception suppressed one or more matching rules.
+type DecisionEvidenceMemberPolicyException struct {
+	Value PolicyExceptionEvidence
+
+	noSmithyDocumentSerde
+}
+
+func (*DecisionEvidenceMemberPolicyException) isDecisionEvidence() {}
+func (v *DecisionEvidenceMemberPolicyException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DecisionEvidence_policyException)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *DecisionEvidenceMemberPolicyException) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A rule in one of your policies matched the package.
+type DecisionEvidenceMemberPolicyRuleMatch struct {
+	Value PolicyRuleMatchEvidence
+
+	noSmithyDocumentSerde
+}
+
+func (*DecisionEvidenceMemberPolicyRuleMatch) isDecisionEvidence() {}
+func (v *DecisionEvidenceMemberPolicyRuleMatch) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DecisionEvidence_policyRuleMatch)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *DecisionEvidenceMemberPolicyRuleMatch) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The state of a delivered pull or merge request, as Continuum last read it from
+// GitHub or GitLab. Continuum reads it again each time a scan of the environment
+// is queued.
+type DeliveredChangeRequest struct {
+
+	// When Continuum last read it from the provider.
+	//
+	// This member is required.
+	CheckedAt *time.Time
+
+	// Whether the pull or merge request is still open, was merged, or was closed
+	// without being merged.
+	//
+	// This member is required.
+	State DeliveredChangeRequestState
+
+	// When it was closed, merged or not. Absent while it is open.
+	ClosedAt *time.Time
+
+	// When it was merged. Present only when state is MERGED and the provider reported
+	// the time.
+	MergedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *DeliveredChangeRequest) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DeliveredChangeRequest)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DeliveredChangeRequest) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CheckedAt != nil {
+		s.WriteTime(schemas.DeliveredChangeRequest_checkedAt, *v.CheckedAt)
+	}
+	if v.ClosedAt != nil {
+		s.WriteTime(schemas.DeliveredChangeRequest_closedAt, *v.ClosedAt)
+	}
+	if v.MergedAt != nil {
+		s.WriteTime(schemas.DeliveredChangeRequest_mergedAt, *v.MergedAt)
+	}
+	if v.State != "" {
+		s.WriteString(schemas.DeliveredChangeRequest_state, string(v.State))
+	}
+}
+func (v *DeliveredChangeRequest) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DeliveredChangeRequest, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DeliveredChangeRequest_checkedAt:
+			v.CheckedAt = new(time.Time)
+			return d.ReadTime(schemas.DeliveredChangeRequest_checkedAt, v.CheckedAt)
+		case schemas.DeliveredChangeRequest_closedAt:
+			v.ClosedAt = new(time.Time)
+			return d.ReadTime(schemas.DeliveredChangeRequest_closedAt, v.ClosedAt)
+		case schemas.DeliveredChangeRequest_mergedAt:
+			v.MergedAt = new(time.Time)
+			return d.ReadTime(schemas.DeliveredChangeRequest_mergedAt, v.MergedAt)
+		case schemas.DeliveredChangeRequest_state:
+			var ev string
+			if err := d.ReadString(schemas.DeliveredChangeRequest_state, &ev); err != nil {
+				return err
+			}
+			v.State = DeliveredChangeRequestState(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// The conditions of a rule. All of them must be true for the rule to match.
+type DenyWhen struct {
+
+	// The conditions, from 1 to 20. All of them must be true for the rule to match.
+	//
+	// This member is required.
+	AllOf []Condition
+
+	noSmithyDocumentSerde
+}
+
+func (v *DenyWhen) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DenyWhen)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *DenyWhen) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.AllOf != nil {
+		serializeConditionList(s, schemas.DenyWhen_allOf, v.AllOf)
+	}
+}
+func (v *DenyWhen) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.DenyWhen, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.DenyWhen_allOf:
+			return deserializeConditionList(d, schemas.DenyWhen_allOf, &v.AllOf)
+		}
+		return nil
+	})
+}
+
 // Identity only. Future providers may add union members without duplicating state.
 //
 // The following types satisfy this interface:
 //
 //	DestinationTargetMemberGithub
+//	DestinationTargetMemberGitlab
 //	DestinationTargetMemberS3
 type DestinationTarget interface {
 	isDestinationTarget()
@@ -708,6 +1018,24 @@ func (v *DestinationTargetMemberGithub) Deserialize(d smithy.ShapeDeserializer) 
 	return v.Value.Deserialize(d)
 }
 
+// The GitLab project the patch is delivered to, including the merge request once
+// it is opened.
+type DestinationTargetMemberGitlab struct {
+	Value GitLabTarget
+
+	noSmithyDocumentSerde
+}
+
+func (*DestinationTargetMemberGitlab) isDestinationTarget() {}
+func (v *DestinationTargetMemberGitlab) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.DestinationTarget_gitlab)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *DestinationTargetMemberGitlab) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
 // The S3 object the patch is delivered to.
 type DestinationTargetMemberS3 struct {
 	Value S3Target
@@ -727,6 +1055,14 @@ func (v *DestinationTargetMemberS3) Deserialize(d smithy.ShapeDeserializer) erro
 
 // Environment-level operating policy.
 type EnvironmentConfiguration struct {
+
+	// Which findings Continuum pursues, by the severity reported when the finding is
+	// created. Defaults to COMPREHENSIVE.
+	FocusMode FocusMode
+
+	// Caps the new issues each scan may start. Absent, or maxIssuesPerScan 0, means
+	// no cap. A change takes effect at the next scan.
+	IssueBudget *IssueBudget
 
 	// Network policy for agent execution.
 	Network *EnvironmentNetworkConfiguration
@@ -749,6 +1085,14 @@ func (v *EnvironmentConfiguration) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *EnvironmentConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.FocusMode != "" {
+		s.WriteString(schemas.EnvironmentConfiguration_focusMode, string(v.FocusMode))
+	}
+	if v.IssueBudget != nil {
+		s.WriteStruct(schemas.EnvironmentConfiguration_issueBudget)
+		v.IssueBudget.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Network != nil {
 		s.WriteStruct(schemas.EnvironmentConfiguration_network)
 		v.Network.SerializeMembers(s)
@@ -764,6 +1108,16 @@ func (v *EnvironmentConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *EnvironmentConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.EnvironmentConfiguration, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.EnvironmentConfiguration_focusMode:
+			var ev string
+			if err := d.ReadString(schemas.EnvironmentConfiguration_focusMode, &ev); err != nil {
+				return err
+			}
+			v.FocusMode = FocusMode(ev)
+			return nil
+		case schemas.EnvironmentConfiguration_issueBudget:
+			v.IssueBudget = &IssueBudget{}
+			return v.IssueBudget.Deserialize(d)
 		case schemas.EnvironmentConfiguration_network:
 			v.Network = &EnvironmentNetworkConfiguration{}
 			return v.Network.Deserialize(d)
@@ -936,7 +1290,8 @@ type EnvironmentRepositorySource struct {
 	// This member is required.
 	IntegrationId *string
 
-	// Repository selected from that integration in owner/repository form.
+	// Repository selected from that integration: owner/repository for GitHub, or the
+	// project's full (possibly nested) path for GitLab.
 	//
 	// This member is required.
 	Repository *string
@@ -1531,6 +1886,11 @@ type FindingSummary struct {
 	// The file the finding is about, when it has a code location.
 	FilePath *string
 
+	// May be present when status is NOT_PURSUED: why Continuum did not pursue it.
+	// Only findings submitted with CreateCodeFinding are listed when not pursued, so
+	// in practice FOCUS_MODE.
+	NotPursuedReason NotPursuedReason
+
 	// The scan that produced the finding, when it came from one. For a finding
 	// Continuum's scanner produced, this is the Continuum scan run (see GetCodeScan).
 	// For a finding submitted with CreateCodeFinding, it is the OCSF document's
@@ -1583,6 +1943,9 @@ func (v *FindingSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.FindingId != nil {
 		s.WriteString(schemas.FindingSummary_findingId, *v.FindingId)
+	}
+	if v.NotPursuedReason != "" {
+		s.WriteString(schemas.FindingSummary_notPursuedReason, string(v.NotPursuedReason))
 	}
 	if v.ReportedAt != nil {
 		s.WriteTime(schemas.FindingSummary_reportedAt, *v.ReportedAt)
@@ -1655,6 +2018,13 @@ func (v *FindingSummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.FindingSummary_findingId:
 			v.FindingId = new(string)
 			return d.ReadString(schemas.FindingSummary_findingId, v.FindingId)
+		case schemas.FindingSummary_notPursuedReason:
+			var ev string
+			if err := d.ReadString(schemas.FindingSummary_notPursuedReason, &ev); err != nil {
+				return err
+			}
+			v.NotPursuedReason = NotPursuedReason(ev)
+			return nil
 		case schemas.FindingSummary_reportedAt:
 			v.ReportedAt = new(time.Time)
 			return d.ReadTime(schemas.FindingSummary_reportedAt, v.ReportedAt)
@@ -2041,25 +2411,23 @@ func (v *FlowVerdict) Deserialize(d smithy.ShapeDeserializer) error {
 // stored or returned after creation.
 type GitHubAuthorizationConfiguration struct {
 
-	// The OAuth authorization code returned by GitHub after the user authorizes the
+	// OAuth authorization code returned by GitHub after the user authorizes the
 	// application.
 	//
 	// This member is required.
 	AuthorizationCode *string
 
-	// The state returned by GitHub in the OAuth callback. It must be the state that
-	// StartIntegrationAuthorization returned to the same AWS account, and the
+	// Opaque state echoed back by GitHub in its OAuth callback. Must match the state
+	// that StartIntegrationAuthorization returned to the same AWS account; the
 	// authorization request must have sent that call's codeChallenge. The state can be
-	// redeemed once. A stage that enforces authorization sessions rejects a missing,
-	// expired, already used, or other-account state with ValidationException; restart
-	// the authorization with StartIntegrationAuthorization.
+	// redeemed once.
 	//
 	// This member is required.
 	State *string
 
-	// The redirect URL used to obtain the authorization code. Must match one of the
-	// redirect URLs registered on the GitHub App. If omitted, the App's default
-	// redirect URL is used. Not stored or returned after creation.
+	// Optional redirect URL used to obtain the authorization code. Must match one of
+	// the redirect URLs registered on the GitHub App. If omitted, the App's default
+	// redirect URL is used. Not stored or returned.
 	RedirectUrl *string
 
 	noSmithyDocumentSerde
@@ -2109,8 +2477,8 @@ type GitHubConfiguration struct {
 	// This member is required.
 	Authorization *GitHubAuthorizationConfiguration
 
-	// The name of the GitHub organization to associate with the integration. If not
-	// specified, the integration is associated with the authenticated user's personal
+	// Optional name of the GitHub organization to associate with the integration. If
+	// omitted, the integration is associated with the authenticated user's personal
 	// account.
 	OrganizationName *string
 
@@ -2245,19 +2613,17 @@ func (v *GitHubTarget) Deserialize(d smithy.ShapeDeserializer) error {
 // Configuration for a GitLab integration using a pasted access token.
 type GitLabConfiguration struct {
 
-	// The GitLab access token (personal, group or project). Write-only; not stored or
-	// returned after creation. If the token carries the self-rotate scope, rotation is
-	// opted in and Continuum manages the token thereafter.
+	// GitLab access token. Write-only; not stored or returned after creation.
 	//
 	// This member is required.
 	AccessToken *string
 
-	// The HTTPS base URL of the GitLab instance (gitlab.com or self-managed).
+	// HTTPS base URL of the GitLab instance (gitlab.com or self-managed).
 	//
 	// This member is required.
 	InstanceUrl *string
 
-	// The group or project path the integration targets.
+	// Group or project path the integration targets.
 	//
 	// This member is required.
 	TargetPath *string
@@ -2400,7 +2766,72 @@ func (v *GitLabDetails) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// A summary of an integration returned in list responses.
+// The GitLab project a patch is delivered to, and the merge request that carries
+// it once opened.
+type GitLabTarget struct {
+
+	// The project's full path (for example group/subgroup/project ) as the Build
+	// recorded it.
+	//
+	// This member is required.
+	ProjectPath *string
+
+	// The head commit SHA of the merge request. Absent until the merge request is
+	// opened.
+	HeadSha *string
+
+	// Project-scoped merge request number assigned by GitLab (the !N it shows; its
+	// API calls it the IID).
+	MergeRequestNumber *int64
+
+	// Canonical HTTPS URL returned by GitLab for the opened merge request. Absent
+	// until publication has returned a merge request.
+	MergeRequestUri *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *GitLabTarget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.GitLabTarget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *GitLabTarget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.HeadSha != nil {
+		s.WriteString(schemas.GitLabTarget_headSha, *v.HeadSha)
+	}
+	if v.MergeRequestNumber != nil {
+		s.WriteInt64(schemas.GitLabTarget_mergeRequestNumber, *v.MergeRequestNumber)
+	}
+	if v.MergeRequestUri != nil {
+		s.WriteString(schemas.GitLabTarget_mergeRequestUri, *v.MergeRequestUri)
+	}
+	if v.ProjectPath != nil {
+		s.WriteString(schemas.GitLabTarget_projectPath, *v.ProjectPath)
+	}
+}
+func (v *GitLabTarget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.GitLabTarget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.GitLabTarget_headSha:
+			v.HeadSha = new(string)
+			return d.ReadString(schemas.GitLabTarget_headSha, v.HeadSha)
+		case schemas.GitLabTarget_mergeRequestNumber:
+			v.MergeRequestNumber = new(int64)
+			return d.ReadInt64(schemas.GitLabTarget_mergeRequestNumber, v.MergeRequestNumber)
+		case schemas.GitLabTarget_mergeRequestUri:
+			v.MergeRequestUri = new(string)
+			return d.ReadString(schemas.GitLabTarget_mergeRequestUri, v.MergeRequestUri)
+		case schemas.GitLabTarget_projectPath:
+			v.ProjectPath = new(string)
+			return d.ReadString(schemas.GitLabTarget_projectPath, v.ProjectPath)
+		}
+		return nil
+	})
+}
+
+// Summary of a Continuum integration returned in list responses.
 type IntegrationSummary struct {
 
 	// The timestamp when the integration was created.
@@ -2438,6 +2869,9 @@ type IntegrationSummary struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
+	// ARN of the customer managed KMS key, if the integration was created with one.
+	KmsKeyId *string
+
 	noSmithyDocumentSerde
 }
 
@@ -2459,6 +2893,9 @@ func (v *IntegrationSummary) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.IntegrationType != "" {
 		s.WriteString(schemas.IntegrationSummary_integrationType, string(v.IntegrationType))
+	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.IntegrationSummary_kmsKeyId, *v.KmsKeyId)
 	}
 	if v.Name != nil {
 		s.WriteString(schemas.IntegrationSummary_name, *v.Name)
@@ -2489,6 +2926,9 @@ func (v *IntegrationSummary) Deserialize(d smithy.ShapeDeserializer) error {
 			}
 			v.IntegrationType = IntegrationType(ev)
 			return nil
+		case schemas.IntegrationSummary_kmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.IntegrationSummary_kmsKeyId, v.KmsKeyId)
 		case schemas.IntegrationSummary_name:
 			v.Name = new(string)
 			return d.ReadString(schemas.IntegrationSummary_name, v.Name)
@@ -2746,6 +3186,47 @@ func (v *IssueArtifactProducerSummary) Deserialize(d smithy.ShapeDeserializer) e
 	})
 }
 
+// Per-scan cap on new issues. When a scan produces more pursued findings than the
+// cap, Continuum starts issues for the highest-ranked findings (severity, then
+// CVSS base score) after the scan completes, and records the rest as NOT_PURSUED
+// with notPursuedReason ISSUE_BUDGET. Like scan-produced findings not pursued
+// because of the focus mode, those findings are retained by the service but are
+// not returned by GetCodeFinding or ListCodeFindings. The cap applies only to
+// findings a scan produces, never to findings submitted with CreateCodeFinding. 0
+// removes the cap. The cap in force when a scan starts applies to that scan; a
+// change takes effect at the next scan.
+type IssueBudget struct {
+
+	// Maximum new issues per scan, 1 to 1000. 0 removes the cap.
+	//
+	// This member is required.
+	MaxIssuesPerScan *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *IssueBudget) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.IssueBudget)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *IssueBudget) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.MaxIssuesPerScan != nil {
+		s.WriteInt32(schemas.IssueBudget_maxIssuesPerScan, *v.MaxIssuesPerScan)
+	}
+}
+func (v *IssueBudget) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.IssueBudget, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.IssueBudget_maxIssuesPerScan:
+			v.MaxIssuesPerScan = new(int32)
+			return d.ReadInt32(schemas.IssueBudget_maxIssuesPerScan, v.MaxIssuesPerScan)
+		}
+		return nil
+	})
+}
+
 // Customer delivery of the patches Continuum produced for an issue, summarized
 // across the issue's PATCH artifacts when the issue is read. Each artifact keeps
 // its own delivery.destination with the full detail; this summary lets a caller
@@ -2779,6 +3260,10 @@ type IssuePatchDelivery struct {
 	// when failedCount is greater than zero.
 	FailureReasons []DeliveryReason
 
+	// Distinct modeled reasons of the skipped deliveries, in ascending order. Absent
+	// when no skipped delivery has a reason.
+	SkippedReasons []DeliveryReason
+
 	noSmithyDocumentSerde
 }
 
@@ -2798,6 +3283,9 @@ func (v *IssuePatchDelivery) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.PatchCount != nil {
 		s.WriteInt32(schemas.IssuePatchDelivery_patchCount, *v.PatchCount)
 	}
+	if v.SkippedReasons != nil {
+		serializeIssuePatchDeliverySkippedReasons(s, schemas.IssuePatchDelivery_skippedReasons, v.SkippedReasons)
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.IssuePatchDelivery_status, string(v.Status))
 	}
@@ -2816,6 +3304,8 @@ func (v *IssuePatchDelivery) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.IssuePatchDelivery_patchCount:
 			v.PatchCount = new(int32)
 			return d.ReadInt32(schemas.IssuePatchDelivery_patchCount, v.PatchCount)
+		case schemas.IssuePatchDelivery_skippedReasons:
+			return deserializeIssuePatchDeliverySkippedReasons(d, schemas.IssuePatchDelivery_skippedReasons, &v.SkippedReasons)
 		case schemas.IssuePatchDelivery_status:
 			var ev string
 			if err := d.ReadString(schemas.IssuePatchDelivery_status, &ev); err != nil {
@@ -3082,6 +3572,330 @@ func (v *KubernetesClusterRoleUpdateMemberSet) Deserialize(d smithy.ShapeDeseria
 	return v.Value.Deserialize(d)
 }
 
+// Metadata for a read-only policy managed by an AWS service.
+type ManagedPolicySummary struct {
+
+	// The ARN of the service-managed policy.
+	//
+	// This member is required.
+	Arn *string
+
+	// The ID of the service-managed policy.
+	//
+	// This member is required.
+	Id *string
+
+	// The AWS service that manages the policy, as a service principal.
+	//
+	// This member is required.
+	ManagedBy *string
+
+	// The display name of the policy.
+	//
+	// This member is required.
+	Name *string
+
+	// Identifies this entry as a service-managed policy.
+	//
+	// This member is required.
+	PolicyType SupplyChainPolicyType
+
+	noSmithyDocumentSerde
+}
+
+func (v *ManagedPolicySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ManagedPolicySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ManagedPolicySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.ManagedPolicySummary_arn, *v.Arn)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.ManagedPolicySummary_id, *v.Id)
+	}
+	if v.ManagedBy != nil {
+		s.WriteString(schemas.ManagedPolicySummary_managedBy, *v.ManagedBy)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.ManagedPolicySummary_name, *v.Name)
+	}
+	if v.PolicyType != "" {
+		s.WriteString(schemas.ManagedPolicySummary_policyType, string(v.PolicyType))
+	}
+}
+func (v *ManagedPolicySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ManagedPolicySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ManagedPolicySummary_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.ManagedPolicySummary_arn, v.Arn)
+		case schemas.ManagedPolicySummary_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.ManagedPolicySummary_id, v.Id)
+		case schemas.ManagedPolicySummary_managedBy:
+			v.ManagedBy = new(string)
+			return d.ReadString(schemas.ManagedPolicySummary_managedBy, v.ManagedBy)
+		case schemas.ManagedPolicySummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.ManagedPolicySummary_name, v.Name)
+		case schemas.ManagedPolicySummary_policyType:
+			var ev string
+			if err := d.ReadString(schemas.ManagedPolicySummary_policyType, &ev); err != nil {
+				return err
+			}
+			v.PolicyType = SupplyChainPolicyType(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Evidence that the service-managed malicious-package baseline matched the
+// package.
+type MandatoryBaselineEvidence struct {
+
+	// The ARN of the service-managed policy that matched.
+	//
+	// This member is required.
+	BaselineArn *string
+
+	// The vulnerability IDs that Amazon Inspector associated with the package at
+	// evaluation time, returned unchanged. The list doesn't say which ID caused the
+	// malicious verdict. Pass any of them to GetVulnerability.
+	VulnerabilityIds []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *MandatoryBaselineEvidence) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.MandatoryBaselineEvidence)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *MandatoryBaselineEvidence) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.BaselineArn != nil {
+		s.WriteString(schemas.MandatoryBaselineEvidence_baselineArn, *v.BaselineArn)
+	}
+	if v.VulnerabilityIds != nil {
+		serializeVulnerabilityIdList(s, schemas.MandatoryBaselineEvidence_vulnerabilityIds, v.VulnerabilityIds)
+	}
+}
+func (v *MandatoryBaselineEvidence) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.MandatoryBaselineEvidence, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.MandatoryBaselineEvidence_baselineArn:
+			v.BaselineArn = new(string)
+			return d.ReadString(schemas.MandatoryBaselineEvidence_baselineArn, v.BaselineArn)
+		case schemas.MandatoryBaselineEvidence_vulnerabilityIds:
+			return deserializeVulnerabilityIdList(d, schemas.MandatoryBaselineEvidence_vulnerabilityIds, &v.VulnerabilityIds)
+		}
+		return nil
+	})
+}
+
+// A package decision returned by ListPackageDecisions.
+type PackageDecisionSummary struct {
+
+	// The package URL (purl) that was evaluated, as accepted by the service.
+	//
+	// This member is required.
+	CanonicalPurl *string
+
+	// The time the decision was recorded.
+	//
+	// This member is required.
+	CompletedAt *time.Time
+
+	// The ID of the decision.
+	//
+	// This member is required.
+	DecisionId *string
+
+	// The action the caller was told to take. It differs from evaluatedAction only
+	// when enforcementMode is AUDIT.
+	//
+	// This member is required.
+	EnforcementAction PackageAction
+
+	// The strongest enforcement mode among matches that a policy exception didn't
+	// suppress: ENFORCE for the malicious-package baseline or an enforced rule, AUDIT
+	// for an audit-mode rule. NONE when there is no such match, including when policy
+	// exceptions suppressed every match.
+	//
+	// This member is required.
+	EnforcementMode EnforcementMode
+
+	// The result of policy evaluation: DENY when the malicious-package baseline or a
+	// deny rule matched and no policy exception suppressed it, otherwise ALLOW.
+	//
+	// This member is required.
+	EvaluatedAction PackageAction
+
+	// The time the package was evaluated. Policy exceptions are applied based on this
+	// time.
+	//
+	// This member is required.
+	EvaluatedAt *time.Time
+
+	// Why the decision was made.
+	//
+	// This member is required.
+	Reason DecisionReason
+
+	noSmithyDocumentSerde
+}
+
+func (v *PackageDecisionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PackageDecisionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PackageDecisionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CanonicalPurl != nil {
+		s.WriteString(schemas.PackageDecisionSummary_canonicalPurl, *v.CanonicalPurl)
+	}
+	if v.CompletedAt != nil {
+		s.WriteTime(schemas.PackageDecisionSummary_completedAt, *v.CompletedAt)
+	}
+	if v.DecisionId != nil {
+		s.WriteString(schemas.PackageDecisionSummary_decisionId, *v.DecisionId)
+	}
+	if v.EnforcementAction != "" {
+		s.WriteString(schemas.PackageDecisionSummary_enforcementAction, string(v.EnforcementAction))
+	}
+	if v.EnforcementMode != "" {
+		s.WriteString(schemas.PackageDecisionSummary_enforcementMode, string(v.EnforcementMode))
+	}
+	if v.EvaluatedAction != "" {
+		s.WriteString(schemas.PackageDecisionSummary_evaluatedAction, string(v.EvaluatedAction))
+	}
+	if v.EvaluatedAt != nil {
+		s.WriteTime(schemas.PackageDecisionSummary_evaluatedAt, *v.EvaluatedAt)
+	}
+	if v.Reason != "" {
+		s.WriteString(schemas.PackageDecisionSummary_reason, string(v.Reason))
+	}
+}
+func (v *PackageDecisionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PackageDecisionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PackageDecisionSummary_canonicalPurl:
+			v.CanonicalPurl = new(string)
+			return d.ReadString(schemas.PackageDecisionSummary_canonicalPurl, v.CanonicalPurl)
+		case schemas.PackageDecisionSummary_completedAt:
+			v.CompletedAt = new(time.Time)
+			return d.ReadTime(schemas.PackageDecisionSummary_completedAt, v.CompletedAt)
+		case schemas.PackageDecisionSummary_decisionId:
+			v.DecisionId = new(string)
+			return d.ReadString(schemas.PackageDecisionSummary_decisionId, v.DecisionId)
+		case schemas.PackageDecisionSummary_enforcementAction:
+			var ev string
+			if err := d.ReadString(schemas.PackageDecisionSummary_enforcementAction, &ev); err != nil {
+				return err
+			}
+			v.EnforcementAction = PackageAction(ev)
+			return nil
+		case schemas.PackageDecisionSummary_enforcementMode:
+			var ev string
+			if err := d.ReadString(schemas.PackageDecisionSummary_enforcementMode, &ev); err != nil {
+				return err
+			}
+			v.EnforcementMode = EnforcementMode(ev)
+			return nil
+		case schemas.PackageDecisionSummary_evaluatedAction:
+			var ev string
+			if err := d.ReadString(schemas.PackageDecisionSummary_evaluatedAction, &ev); err != nil {
+				return err
+			}
+			v.EvaluatedAction = PackageAction(ev)
+			return nil
+		case schemas.PackageDecisionSummary_evaluatedAt:
+			v.EvaluatedAt = new(time.Time)
+			return d.ReadTime(schemas.PackageDecisionSummary_evaluatedAt, v.EvaluatedAt)
+		case schemas.PackageDecisionSummary_reason:
+			var ev string
+			if err := d.ReadString(schemas.PackageDecisionSummary_reason, &ev); err != nil {
+				return err
+			}
+			v.Reason = DecisionReason(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
+// Identifies a package or a set of versions of a package. The ecosystem and name
+// are required; the version members narrow the match when present. Omitting both
+// version members matches every version.
+type PackageIdentity struct {
+
+	// The package ecosystem, such as npm or pypi .
+	//
+	// This member is required.
+	Ecosystem *string
+
+	// The package name, as used in its ecosystem.
+	//
+	// This member is required.
+	Name *string
+
+	// Exact version. Mutually exclusive with versionRange, validated server-side.
+	Version *string
+
+	// A version range as one or more comparisons separated by commas, such as >=1.0,
+	// <2.0 . Each comparison is = , > , >= , < , or <= followed by a version in the
+	// ecosystem's own format. Ecosystem shorthands such as ^1.0 or ~=1.2 aren't
+	// accepted. Mutually exclusive with version.
+	VersionRange *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PackageIdentity) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PackageIdentity)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PackageIdentity) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Ecosystem != nil {
+		s.WriteString(schemas.PackageIdentity_ecosystem, *v.Ecosystem)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.PackageIdentity_name, *v.Name)
+	}
+	if v.Version != nil {
+		s.WriteString(schemas.PackageIdentity_version, *v.Version)
+	}
+	if v.VersionRange != nil {
+		s.WriteString(schemas.PackageIdentity_versionRange, *v.VersionRange)
+	}
+}
+func (v *PackageIdentity) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PackageIdentity, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PackageIdentity_ecosystem:
+			v.Ecosystem = new(string)
+			return d.ReadString(schemas.PackageIdentity_ecosystem, v.Ecosystem)
+		case schemas.PackageIdentity_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PackageIdentity_name, v.Name)
+		case schemas.PackageIdentity_version:
+			v.Version = new(string)
+			return d.ReadString(schemas.PackageIdentity_version, v.Version)
+		case schemas.PackageIdentity_versionRange:
+			v.VersionRange = new(string)
+			return d.ReadString(schemas.PackageIdentity_versionRange, v.VersionRange)
+		}
+		return nil
+	})
+}
+
 // Projected content for a PATCH artifact: the remediation patch for one
 // repository, with the descriptors needed to verify and apply it and the state of
 // its delivery to the customer's own bucket or repository.
@@ -3196,6 +4010,11 @@ type PatchDelivery struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
+	// The pull request (GitHub) or merge request (GitLab) this patch was delivered
+	// as, as Continuum last read it from the provider. Absent until Continuum first
+	// reads it, and for deliveries that are not a pull or merge request.
+	ChangeRequest *DeliveredChangeRequest
+
 	// Where the patch was or will be delivered. Absent while the destination is still
 	// being resolved, or when delivery was skipped before a destination was known.
 	Target DestinationTarget
@@ -3210,6 +4029,11 @@ func (v *PatchDelivery) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *PatchDelivery) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ChangeRequest != nil {
+		s.WriteStruct(schemas.PatchDelivery_changeRequest)
+		v.ChangeRequest.SerializeMembers(s)
+		s.CloseStruct()
+	}
 	if v.Status != "" {
 		s.WriteString(schemas.PatchDelivery_status, string(v.Status))
 	}
@@ -3223,6 +4047,9 @@ func (v *PatchDelivery) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *PatchDelivery) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.PatchDelivery, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.PatchDelivery_changeRequest:
+			v.ChangeRequest = &DeliveredChangeRequest{}
+			return v.ChangeRequest.Deserialize(d)
 		case schemas.PatchDelivery_status:
 			var ev string
 			if err := d.ReadString(schemas.PatchDelivery_status, &ev); err != nil {
@@ -3319,6 +4146,381 @@ func (v *PerFindingResult) Deserialize(d smithy.ShapeDeserializer) error {
 			return deserializeFlowVerdicts(d, schemas.PerFindingResult_flowVerdicts, &v.FlowVerdicts)
 		case schemas.PerFindingResult_reasoningChain:
 			return deserializeReasoningSteps(d, schemas.PerFindingResult_reasoningChain, &v.ReasoningChain)
+		}
+		return nil
+	})
+}
+
+// Evidence that a policy exception applied to the decision.
+type PolicyExceptionEvidence struct {
+
+	// The ARN of the policy exception.
+	//
+	// This member is required.
+	ExceptionArn *string
+
+	// The ARN of the policy that the exception applies to.
+	//
+	// This member is required.
+	PolicyArn *string
+
+	// The IDs of the rules that the exception suppressed.
+	//
+	// This member is required.
+	RuleIds []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PolicyExceptionEvidence) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyExceptionEvidence)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyExceptionEvidence) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExceptionArn != nil {
+		s.WriteString(schemas.PolicyExceptionEvidence_exceptionArn, *v.ExceptionArn)
+	}
+	if v.PolicyArn != nil {
+		s.WriteString(schemas.PolicyExceptionEvidence_policyArn, *v.PolicyArn)
+	}
+	if v.RuleIds != nil {
+		serializeRuleIdList(s, schemas.PolicyExceptionEvidence_ruleIds, v.RuleIds)
+	}
+}
+func (v *PolicyExceptionEvidence) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyExceptionEvidence, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyExceptionEvidence_exceptionArn:
+			v.ExceptionArn = new(string)
+			return d.ReadString(schemas.PolicyExceptionEvidence_exceptionArn, v.ExceptionArn)
+		case schemas.PolicyExceptionEvidence_policyArn:
+			v.PolicyArn = new(string)
+			return d.ReadString(schemas.PolicyExceptionEvidence_policyArn, v.PolicyArn)
+		case schemas.PolicyExceptionEvidence_ruleIds:
+			return deserializeRuleIdList(d, schemas.PolicyExceptionEvidence_ruleIds, &v.RuleIds)
+		}
+		return nil
+	})
+}
+
+// Metadata returned by ListSupplyChainPolicyExceptions. Use
+// GetSupplyChainPolicyException to retrieve package scope and justification.
+type PolicyExceptionSummary struct {
+
+	// The ARN of the policy exception.
+	//
+	// This member is required.
+	Arn *string
+
+	// The time the policy exception was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The time the policy exception expires.
+	//
+	// This member is required.
+	ExpiresAt *time.Time
+
+	// The ID of the policy exception.
+	//
+	// This member is required.
+	Id *string
+
+	// The display name of the policy exception.
+	//
+	// This member is required.
+	Name *string
+
+	// The ARN of the policy that the exception applies to.
+	//
+	// This member is required.
+	PolicyArn *string
+
+	// The IDs of the rules that the exception suppresses.
+	//
+	// This member is required.
+	RuleIds []string
+
+	// Computed from expiresAt at read time.
+	//
+	// This member is required.
+	Status ExceptionStatus
+
+	// The time the policy exception was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PolicyExceptionSummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyExceptionSummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyExceptionSummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.PolicyExceptionSummary_arn, *v.Arn)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PolicyExceptionSummary_createdAt, *v.CreatedAt)
+	}
+	if v.ExpiresAt != nil {
+		s.WriteTime(schemas.PolicyExceptionSummary_expiresAt, *v.ExpiresAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.PolicyExceptionSummary_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.PolicyExceptionSummary_name, *v.Name)
+	}
+	if v.PolicyArn != nil {
+		s.WriteString(schemas.PolicyExceptionSummary_policyArn, *v.PolicyArn)
+	}
+	if v.RuleIds != nil {
+		serializeRuleIdList(s, schemas.PolicyExceptionSummary_ruleIds, v.RuleIds)
+	}
+	if v.Status != "" {
+		s.WriteString(schemas.PolicyExceptionSummary_status, string(v.Status))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PolicyExceptionSummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *PolicyExceptionSummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyExceptionSummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyExceptionSummary_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.PolicyExceptionSummary_arn, v.Arn)
+		case schemas.PolicyExceptionSummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PolicyExceptionSummary_createdAt, v.CreatedAt)
+		case schemas.PolicyExceptionSummary_expiresAt:
+			v.ExpiresAt = new(time.Time)
+			return d.ReadTime(schemas.PolicyExceptionSummary_expiresAt, v.ExpiresAt)
+		case schemas.PolicyExceptionSummary_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.PolicyExceptionSummary_id, v.Id)
+		case schemas.PolicyExceptionSummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PolicyExceptionSummary_name, v.Name)
+		case schemas.PolicyExceptionSummary_policyArn:
+			v.PolicyArn = new(string)
+			return d.ReadString(schemas.PolicyExceptionSummary_policyArn, v.PolicyArn)
+		case schemas.PolicyExceptionSummary_ruleIds:
+			return deserializeRuleIdList(d, schemas.PolicyExceptionSummary_ruleIds, &v.RuleIds)
+		case schemas.PolicyExceptionSummary_status:
+			var ev string
+			if err := d.ReadString(schemas.PolicyExceptionSummary_status, &ev); err != nil {
+				return err
+			}
+			v.Status = ExceptionStatus(ev)
+			return nil
+		case schemas.PolicyExceptionSummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PolicyExceptionSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// One customer-owned or service-managed policy returned by the list operation.
+//
+// The following types satisfy this interface:
+//
+//	PolicyListEntryMemberManagedPolicy
+//	PolicyListEntryMemberPolicy
+type PolicyListEntry interface {
+	isPolicyListEntry()
+}
+
+// A service-managed policy.
+type PolicyListEntryMemberManagedPolicy struct {
+	Value ManagedPolicySummary
+
+	noSmithyDocumentSerde
+}
+
+func (*PolicyListEntryMemberManagedPolicy) isPolicyListEntry() {}
+func (v *PolicyListEntryMemberManagedPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyListEntry_managedPolicy)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PolicyListEntryMemberManagedPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// A customer-managed policy.
+type PolicyListEntryMemberPolicy struct {
+	Value PolicySummary
+
+	noSmithyDocumentSerde
+}
+
+func (*PolicyListEntryMemberPolicy) isPolicyListEntry() {}
+func (v *PolicyListEntryMemberPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyListEntry_policy)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PolicyListEntryMemberPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Evidence that a rule in one of your policies matched the package.
+type PolicyRuleMatchEvidence struct {
+
+	// The enforcement mode of the rule.
+	//
+	// This member is required.
+	EnforcementMode EnforcementMode
+
+	// The ARN of the policy.
+	//
+	// This member is required.
+	PolicyArn *string
+
+	// The ID of the rule that matched.
+	//
+	// This member is required.
+	RuleId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PolicyRuleMatchEvidence) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyRuleMatchEvidence)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyRuleMatchEvidence) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EnforcementMode != "" {
+		s.WriteString(schemas.PolicyRuleMatchEvidence_enforcementMode, string(v.EnforcementMode))
+	}
+	if v.PolicyArn != nil {
+		s.WriteString(schemas.PolicyRuleMatchEvidence_policyArn, *v.PolicyArn)
+	}
+	if v.RuleId != nil {
+		s.WriteString(schemas.PolicyRuleMatchEvidence_ruleId, *v.RuleId)
+	}
+}
+func (v *PolicyRuleMatchEvidence) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyRuleMatchEvidence, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyRuleMatchEvidence_enforcementMode:
+			var ev string
+			if err := d.ReadString(schemas.PolicyRuleMatchEvidence_enforcementMode, &ev); err != nil {
+				return err
+			}
+			v.EnforcementMode = EnforcementMode(ev)
+			return nil
+		case schemas.PolicyRuleMatchEvidence_policyArn:
+			v.PolicyArn = new(string)
+			return d.ReadString(schemas.PolicyRuleMatchEvidence_policyArn, v.PolicyArn)
+		case schemas.PolicyRuleMatchEvidence_ruleId:
+			v.RuleId = new(string)
+			return d.ReadString(schemas.PolicyRuleMatchEvidence_ruleId, v.RuleId)
+		}
+		return nil
+	})
+}
+
+// Metadata returned by ListSupplyChainPolicies. Use GetSupplyChainPolicy to
+// retrieve rules and description.
+type PolicySummary struct {
+
+	// The ARN of the policy.
+	//
+	// This member is required.
+	Arn *string
+
+	// The time the policy was created.
+	//
+	// This member is required.
+	CreatedAt *time.Time
+
+	// The ID of the policy.
+	//
+	// This member is required.
+	Id *string
+
+	// The display name of the policy.
+	//
+	// This member is required.
+	Name *string
+
+	// Identifies this entry as a customer-managed policy.
+	//
+	// This member is required.
+	PolicyType SupplyChainPolicyType
+
+	// The time the policy was last updated.
+	//
+	// This member is required.
+	UpdatedAt *time.Time
+
+	noSmithyDocumentSerde
+}
+
+func (v *PolicySummary) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicySummary)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicySummary) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.PolicySummary_arn, *v.Arn)
+	}
+	if v.CreatedAt != nil {
+		s.WriteTime(schemas.PolicySummary_createdAt, *v.CreatedAt)
+	}
+	if v.Id != nil {
+		s.WriteString(schemas.PolicySummary_id, *v.Id)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.PolicySummary_name, *v.Name)
+	}
+	if v.PolicyType != "" {
+		s.WriteString(schemas.PolicySummary_policyType, string(v.PolicyType))
+	}
+	if v.UpdatedAt != nil {
+		s.WriteTime(schemas.PolicySummary_updatedAt, *v.UpdatedAt)
+	}
+}
+func (v *PolicySummary) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicySummary, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicySummary_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.PolicySummary_arn, v.Arn)
+		case schemas.PolicySummary_createdAt:
+			v.CreatedAt = new(time.Time)
+			return d.ReadTime(schemas.PolicySummary_createdAt, v.CreatedAt)
+		case schemas.PolicySummary_id:
+			v.Id = new(string)
+			return d.ReadString(schemas.PolicySummary_id, v.Id)
+		case schemas.PolicySummary_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.PolicySummary_name, v.Name)
+		case schemas.PolicySummary_policyType:
+			var ev string
+			if err := d.ReadString(schemas.PolicySummary_policyType, &ev); err != nil {
+				return err
+			}
+			v.PolicyType = SupplyChainPolicyType(ev)
+			return nil
+		case schemas.PolicySummary_updatedAt:
+			v.UpdatedAt = new(time.Time)
+			return d.ReadTime(schemas.PolicySummary_updatedAt, v.UpdatedAt)
 		}
 		return nil
 	})
@@ -3519,8 +4721,8 @@ func (v *PrevalidationSignalsBody) Deserialize(d smithy.ShapeDeserializer) error
 	})
 }
 
-// Provider-specific configuration for creating an integration. Only one member
-// may be specified.
+// Provider-specific configuration for a Continuum integration. Exactly one member
+// is set.
 //
 // The following types satisfy this interface:
 //
@@ -3582,7 +4784,7 @@ func (v *ProviderConfigurationMemberS3) Deserialize(d smithy.ShapeDeserializer) 
 	return v.Value.Deserialize(d)
 }
 
-// Provider-specific details for an integration. Only one member will be present.
+// Provider-specific details for an integration. Exactly one member is present.
 //
 // The following types satisfy this interface:
 //
@@ -3799,6 +5001,70 @@ func (v *RemoveKubernetesClusterRole) Deserialize(d smithy.ShapeDeserializer) er
 	})
 }
 
+// A single deny rule. The rule matches a package when all of its conditions are
+// true. When several rules match, the strongest enforcement mode wins.
+type Rule struct {
+
+	// The conditions that must all be true for the rule to match.
+	//
+	// This member is required.
+	DenyWhen *DenyWhen
+
+	// What happens when the rule matches. ENFORCE denies the package. AUDIT records
+	// the match and allows the package.
+	//
+	// This member is required.
+	EnforcementMode PolicyEnforcementMode
+
+	// The identifier of the rule, unique within the policy. Policy exceptions and
+	// decision evidence refer to rules by this ID.
+	//
+	// This member is required.
+	RuleId *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *Rule) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.Rule)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *Rule) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.DenyWhen != nil {
+		s.WriteStruct(schemas.Rule_denyWhen)
+		v.DenyWhen.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.EnforcementMode != "" {
+		s.WriteString(schemas.Rule_enforcementMode, string(v.EnforcementMode))
+	}
+	if v.RuleId != nil {
+		s.WriteString(schemas.Rule_ruleId, *v.RuleId)
+	}
+}
+func (v *Rule) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.Rule, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.Rule_denyWhen:
+			v.DenyWhen = &DenyWhen{}
+			return v.DenyWhen.Deserialize(d)
+		case schemas.Rule_enforcementMode:
+			var ev string
+			if err := d.ReadString(schemas.Rule_enforcementMode, &ev); err != nil {
+				return err
+			}
+			v.EnforcementMode = PolicyEnforcementMode(ev)
+			return nil
+		case schemas.Rule_ruleId:
+			v.RuleId = new(string)
+			return d.ReadString(schemas.Rule_ruleId, v.RuleId)
+		}
+		return nil
+	})
+}
+
 // Configuration for a customer-managed S3 integration.
 type S3Configuration struct {
 
@@ -3807,12 +5073,13 @@ type S3Configuration struct {
 	// This member is required.
 	Bucket *string
 
-	// Caller-provided external ID required by the role trust policy.
+	// Caller-provided external ID required by the role's trust policy. Sensitive;
+	// never returned on read operations.
 	//
 	// This member is required.
 	ExternalId *string
 
-	// Role Continuum will assume to read from the source bucket.
+	// IAM role Continuum assumes to read from the source bucket.
 	//
 	// This member is required.
 	RoleArn *string
@@ -3855,7 +5122,7 @@ func (v *S3Configuration) Deserialize(d smithy.ShapeDeserializer) error {
 }
 
 // Public details for a customer-managed S3 integration. The sensitive external ID
-// is intentionally omitted.
+// is omitted.
 type S3Details struct {
 
 	// Customer-managed S3 bucket name.
@@ -3863,7 +5130,7 @@ type S3Details struct {
 	// This member is required.
 	Bucket *string
 
-	// IAM role assumed by Continuum to read a customer-managed S3 integration.
+	// IAM role Continuum assumes to read from a customer-managed S3 bucket.
 	//
 	// This member is required.
 	RoleArn *string
@@ -4609,14 +5876,163 @@ func (v *SignalTargetValueDimension) Deserialize(d smithy.ShapeDeserializer) err
 	})
 }
 
+// A deny-only policy owned by one account in one Region. A policy holds up to
+// five rules, and each rule is evaluated on its own. A package is denied when an
+// ENFORCE rule matches it and no active policy exception suppresses that rule.
+type SupplyChainPolicy struct {
+
+	// The display name of the policy.
+	//
+	// This member is required.
+	Name *string
+
+	// The deny rules of the policy, from 1 to 5.
+	//
+	// This member is required.
+	Rules []Rule
+
+	// A description of the policy.
+	Description *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SupplyChainPolicy) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SupplyChainPolicy)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SupplyChainPolicy) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Description != nil {
+		s.WriteString(schemas.SupplyChainPolicy_description, *v.Description)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.SupplyChainPolicy_name, *v.Name)
+	}
+	if v.Rules != nil {
+		serializeRuleList(s, schemas.SupplyChainPolicy_rules, v.Rules)
+	}
+}
+func (v *SupplyChainPolicy) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SupplyChainPolicy, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SupplyChainPolicy_description:
+			v.Description = new(string)
+			return d.ReadString(schemas.SupplyChainPolicy_description, v.Description)
+		case schemas.SupplyChainPolicy_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.SupplyChainPolicy_name, v.Name)
+		case schemas.SupplyChainPolicy_rules:
+			return deserializeRuleList(d, schemas.SupplyChainPolicy_rules, &v.Rules)
+		}
+		return nil
+	})
+}
+
+// Temporarily suppresses specific rules of exactly one referenced customer or
+// service-managed policy. An exception never produces an allow decision.
+type SupplyChainPolicyException struct {
+
+	// Must be in the future and no later than 365 days after the exception was
+	// originally created.
+	//
+	// This member is required.
+	ExpiresAt *time.Time
+
+	// Why the exception is needed.
+	//
+	// This member is required.
+	Justification *string
+
+	// Customer-chosen display name.
+	//
+	// This member is required.
+	Name *string
+
+	// The package that the exception applies to. Rules are suppressed only for
+	// packages that match this identity.
+	//
+	// This member is required.
+	Package *PackageIdentity
+
+	// The ARN of the policy that the exception applies to, either a customer-managed
+	// or a service-managed policy in the same account and Region.
+	//
+	// This member is required.
+	PolicyArn *string
+
+	// The IDs of the rules in that policy to suppress.
+	//
+	// This member is required.
+	RuleIds []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *SupplyChainPolicyException) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SupplyChainPolicyException)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SupplyChainPolicyException) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ExpiresAt != nil {
+		s.WriteTime(schemas.SupplyChainPolicyException_expiresAt, *v.ExpiresAt)
+	}
+	if v.Justification != nil {
+		s.WriteString(schemas.SupplyChainPolicyException_justification, *v.Justification)
+	}
+	if v.Name != nil {
+		s.WriteString(schemas.SupplyChainPolicyException_name, *v.Name)
+	}
+	if v.Package != nil {
+		s.WriteStruct(schemas.SupplyChainPolicyException_package)
+		v.Package.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.PolicyArn != nil {
+		s.WriteString(schemas.SupplyChainPolicyException_policyArn, *v.PolicyArn)
+	}
+	if v.RuleIds != nil {
+		serializeRuleIdList(s, schemas.SupplyChainPolicyException_ruleIds, v.RuleIds)
+	}
+}
+func (v *SupplyChainPolicyException) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SupplyChainPolicyException, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SupplyChainPolicyException_expiresAt:
+			v.ExpiresAt = new(time.Time)
+			return d.ReadTime(schemas.SupplyChainPolicyException_expiresAt, v.ExpiresAt)
+		case schemas.SupplyChainPolicyException_justification:
+			v.Justification = new(string)
+			return d.ReadString(schemas.SupplyChainPolicyException_justification, v.Justification)
+		case schemas.SupplyChainPolicyException_name:
+			v.Name = new(string)
+			return d.ReadString(schemas.SupplyChainPolicyException_name, v.Name)
+		case schemas.SupplyChainPolicyException_package:
+			v.Package = &PackageIdentity{}
+			return v.Package.Deserialize(d)
+		case schemas.SupplyChainPolicyException_policyArn:
+			v.PolicyArn = new(string)
+			return d.ReadString(schemas.SupplyChainPolicyException_policyArn, v.PolicyArn)
+		case schemas.SupplyChainPolicyException_ruleIds:
+			return deserializeRuleIdList(d, schemas.SupplyChainPolicyException_ruleIds, &v.RuleIds)
+		}
+		return nil
+	})
+}
+
 // Mutable source and operating-policy settings for a code environment.
 type UpdateCodeConfiguration struct {
 
 	// Operating-policy changes. network replaces the environment's network policy; a
 	// network without allowedDomains allows no domains. Builds accepted before the
 	// change keep the domains they were accepted with. patchCreationPolicy replaces
-	// the patch creation policy. scanFrequency updates scan cadence. Omitted members
-	// preserve their stored values.
+	// the patch creation policy. scanFrequency updates scan cadence. focusMode
+	// replaces the focus mode and applies only to findings created after the change;
+	// findings created before it are unaffected. Omitted members preserve their stored
+	// values.
 	EnvironmentConfiguration *EnvironmentConfiguration
 
 	// Source changes. s3Sources replaces the environment's S3 source, and
@@ -4691,8 +6107,8 @@ func (v *UpdateEnvironmentConfiguration) Deserialize(d smithy.ShapeDeserializer)
 	})
 }
 
-// Provider-specific changes for updating an integration. Only S3 integrations can
-// be updated, so S3 is the only member.
+// Provider-specific changes for updating a Continuum integration. Only S3 is
+// supported.
 //
 // The following types satisfy this interface:
 //
@@ -4722,15 +6138,13 @@ func (v *UpdateProviderConfigurationMemberS3) Deserialize(d smithy.ShapeDeserial
 // cannot be changed.
 type UpdateS3Configuration struct {
 
-	// The role to use. Supply the current role when rotating only the external ID.
-	// The caller must be allowed to pass this exact role to Continuum.
+	// Role to use. Supply the current role when rotating only the external ID.
 	//
 	// This member is required.
 	RoleArn *string
 
-	// The replacement external ID used when assuming the supplied role. If omitted,
-	// the existing external ID is preserved. This value is sensitive and is never
-	// included in the public integration response.
+	// If omitted, the existing external ID is preserved. Sensitive; never included on
+	// read.
 	ExternalId *string
 
 	noSmithyDocumentSerde
@@ -4885,11 +6299,16 @@ func (v *ValidationEvidenceBody) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// A field that failed validation.
 type ValidationExceptionField struct {
 
+	// Why the field failed validation.
+	//
 	// This member is required.
 	Message *string
 
+	// The path to the field that failed validation.
+	//
 	// This member is required.
 	Path *string
 
@@ -4943,6 +6362,14 @@ type ValidationExecutedProof struct {
 	// Absent when the run printed nothing retained.
 	Output *ValidationProofOutput
 
+	// Runtime before/after states of paths declared before the gate. Empty means none
+	// declared. Absent: result materials were not recorded.
+	ResultMaterials []ValidationProofResultMaterial
+
+	// Agent-declared real boundary, conditions and substitutions. Absent: not
+	// recorded.
+	Setting *ValidationProofSetting
+
 	noSmithyDocumentSerde
 }
 
@@ -4966,6 +6393,14 @@ func (v *ValidationExecutedProof) SerializeMembers(s smithy.ShapeSerializer) {
 		v.Output.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.ResultMaterials != nil {
+		serializeValidationProofResultMaterials(s, schemas.ValidationExecutedProof_resultMaterials, v.ResultMaterials)
+	}
+	if v.Setting != nil {
+		s.WriteStruct(schemas.ValidationExecutedProof_setting)
+		v.Setting.SerializeMembers(s)
+		s.CloseStruct()
+	}
 }
 func (v *ValidationExecutedProof) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ValidationExecutedProof, func(s *smithy.Schema) error {
@@ -4983,6 +6418,11 @@ func (v *ValidationExecutedProof) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.ValidationExecutedProof_output:
 			v.Output = &ValidationProofOutput{}
 			return v.Output.Deserialize(d)
+		case schemas.ValidationExecutedProof_resultMaterials:
+			return deserializeValidationProofResultMaterials(d, schemas.ValidationExecutedProof_resultMaterials, &v.ResultMaterials)
+		case schemas.ValidationExecutedProof_setting:
+			v.Setting = &ValidationProofSetting{}
+			return v.Setting.Deserialize(d)
 		}
 		return nil
 	})
@@ -5088,14 +6528,25 @@ func (v *ValidationExploitArtifact) Deserialize(d smithy.ShapeDeserializer) erro
 	})
 }
 
-// The executed proof's program. Further members, such as command,
-// workingDirectory and supportingInputs, can be added later as optional details.
+// The whole declared harness and its invocation. Declaration completeness is not
+// guaranteed.
 type ValidationProofCode struct {
 
-	// Proof program files, main file first, in their retained order.
+	// Runtime pre-gate text of declared program files, helpers, payloads, fixtures
+	// and configuration, in declaration order with the main file first when retained.
+	// Zero-byte helpers are skipped; whitespace-only nonempty files are retained.
+	// Legacy content has one unnamed payload entry. Command present and no entry
+	// having a path means command-only: one actual command entry.
 	//
 	// This member is required.
 	ProofCode []ValidationProofMaterial
+
+	// Exact command the existing gate ran. Absent: invocation was not recorded.
+	Command *string
+
+	// Repository-relative gate directory; a single dot means root. Absent: not
+	// recorded.
+	WorkingDirectory *string
 
 	noSmithyDocumentSerde
 }
@@ -5107,15 +6558,27 @@ func (v *ValidationProofCode) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ValidationProofCode) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Command != nil {
+		s.WriteString(schemas.ValidationProofCode_command, *v.Command)
+	}
 	if v.ProofCode != nil {
 		serializeValidationProofMaterials(s, schemas.ValidationProofCode_proofCode, v.ProofCode)
+	}
+	if v.WorkingDirectory != nil {
+		s.WriteString(schemas.ValidationProofCode_workingDirectory, *v.WorkingDirectory)
 	}
 }
 func (v *ValidationProofCode) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ValidationProofCode, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.ValidationProofCode_command:
+			v.Command = new(string)
+			return d.ReadString(schemas.ValidationProofCode_command, v.Command)
 		case schemas.ValidationProofCode_proofCode:
 			return deserializeValidationProofMaterials(d, schemas.ValidationProofCode_proofCode, &v.ProofCode)
+		case schemas.ValidationProofCode_workingDirectory:
+			v.WorkingDirectory = new(string)
+			return d.ReadString(schemas.ValidationProofCode_workingDirectory, v.WorkingDirectory)
 		}
 		return nil
 	})
@@ -5125,10 +6588,16 @@ func (v *ValidationProofCode) Deserialize(d smithy.ShapeDeserializer) error {
 // later as optional details.
 type ValidationProofMaterial struct {
 
-	// The file's non-blank text, exactly as retained.
+	// Pre-gate file text, including whitespace-only files, or the actual command for
+	// command-only.
 	//
 	// This member is required.
 	Content *string
+
+	// Where the file lived, relative to the validation workspace root, e.g.
+	// ".scanner/harness/ctxmod.py". Absent on command-only entries or when not
+	// recorded.
+	Path *string
 
 	noSmithyDocumentSerde
 }
@@ -5143,6 +6612,9 @@ func (v *ValidationProofMaterial) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Content != nil {
 		s.WriteString(schemas.ValidationProofMaterial_content, *v.Content)
 	}
+	if v.Path != nil {
+		s.WriteString(schemas.ValidationProofMaterial_path, *v.Path)
+	}
 }
 func (v *ValidationProofMaterial) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ValidationProofMaterial, func(s *smithy.Schema) error {
@@ -5150,6 +6622,9 @@ func (v *ValidationProofMaterial) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.ValidationProofMaterial_content:
 			v.Content = new(string)
 			return d.ReadString(schemas.ValidationProofMaterial_content, v.Content)
+		case schemas.ValidationProofMaterial_path:
+			v.Path = new(string)
+			return d.ReadString(schemas.ValidationProofMaterial_path, v.Path)
 		}
 		return nil
 	})
@@ -5190,6 +6665,131 @@ func (v *ValidationProofOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// One predeclared result path, read by the runtime around the existing gate.
+type ValidationProofResultMaterial struct {
+
+	// Computed by comparing runtime reads, never selected by the agent.
+	//
+	// This member is required.
+	Change ValidationProofResultChange
+
+	// Canonical workspace-relative path or sandbox /tmp/... path.
+	//
+	// This member is required.
+	Path *string
+
+	// Present iff the result existed after the gate. Empty text is a real zero-byte
+	// file. CREATED and MODIFIED require it. UNCHANGED has both contents present and
+	// equal, or both absent.
+	After *string
+
+	// Present iff the result existed before the gate. Empty text is a real zero-byte
+	// file. MODIFIED and DELETED require it. UNCHANGED has both contents present and
+	// equal, or both absent.
+	Before *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ValidationProofResultMaterial) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationProofResultMaterial)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ValidationProofResultMaterial) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.After != nil {
+		s.WriteString(schemas.ValidationProofResultMaterial_after, *v.After)
+	}
+	if v.Before != nil {
+		s.WriteString(schemas.ValidationProofResultMaterial_before, *v.Before)
+	}
+	if v.Change != "" {
+		s.WriteString(schemas.ValidationProofResultMaterial_change, string(v.Change))
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.ValidationProofResultMaterial_path, *v.Path)
+	}
+}
+func (v *ValidationProofResultMaterial) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ValidationProofResultMaterial, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ValidationProofResultMaterial_after:
+			v.After = new(string)
+			return d.ReadString(schemas.ValidationProofResultMaterial_after, v.After)
+		case schemas.ValidationProofResultMaterial_before:
+			v.Before = new(string)
+			return d.ReadString(schemas.ValidationProofResultMaterial_before, v.Before)
+		case schemas.ValidationProofResultMaterial_change:
+			var ev string
+			if err := d.ReadString(schemas.ValidationProofResultMaterial_change, &ev); err != nil {
+				return err
+			}
+			v.Change = ValidationProofResultChange(ev)
+			return nil
+		case schemas.ValidationProofResultMaterial_path:
+			v.Path = new(string)
+			return d.ReadString(schemas.ValidationProofResultMaterial_path, v.Path)
+		}
+		return nil
+	})
+}
+
+// Agent-declared boundary, prerequisites and substitutions, not verified
+// inventory.
+type ValidationProofSetting struct {
+
+	// Preconditions the agent declared. Empty means none declared.
+	//
+	// This member is required.
+	Conditions []string
+
+	// Mocks or substitutes the agent declared. Empty means none declared.
+	//
+	// This member is required.
+	Substitutions []string
+
+	// What was exercised for real. Plain text, including literal technical
+	// expressions.
+	//
+	// This member is required.
+	TestBoundary *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *ValidationProofSetting) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationProofSetting)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ValidationProofSetting) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Conditions != nil {
+		serializeValidationProofSettingItems(s, schemas.ValidationProofSetting_conditions, v.Conditions)
+	}
+	if v.Substitutions != nil {
+		serializeValidationProofSettingItems(s, schemas.ValidationProofSetting_substitutions, v.Substitutions)
+	}
+	if v.TestBoundary != nil {
+		s.WriteString(schemas.ValidationProofSetting_testBoundary, *v.TestBoundary)
+	}
+}
+func (v *ValidationProofSetting) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ValidationProofSetting, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ValidationProofSetting_conditions:
+			return deserializeValidationProofSettingItems(d, schemas.ValidationProofSetting_conditions, &v.Conditions)
+		case schemas.ValidationProofSetting_substitutions:
+			return deserializeValidationProofSettingItems(d, schemas.ValidationProofSetting_substitutions, &v.Substitutions)
+		case schemas.ValidationProofSetting_testBoundary:
+			v.TestBoundary = new(string)
+			return d.ReadString(schemas.ValidationProofSetting_testBoundary, v.TestBoundary)
+		}
+		return nil
+	})
+}
+
 // Proof of exploitability the validation agent produced by reading the
 // repository's source, with nothing built or run. Further members, such as diagram
 // and references, can be added later as optional details.
@@ -5201,10 +6801,16 @@ type ValidationSourceAnalysis struct {
 	// This member is required.
 	Summary *string
 
+	// Mermaid flowchart of the entry-to-sink path. Absent: none produced.
+	Diagram *string
+
 	// Effect the agent concluded WOULD occur. Deliberately not effect : nothing was
 	// executed, so this is reasoned from the source and must not be read as an
 	// observation. See ValidationExecutedProof.observedEffect .
 	InferredEffect ExploitEffect
+
+	// Exact source lines cited by diagram nodes. Absent: none retained.
+	References []ValidationSourceReference
 
 	noSmithyDocumentSerde
 }
@@ -5216,8 +6822,14 @@ func (v *ValidationSourceAnalysis) Serialize(s smithy.ShapeSerializer) {
 }
 
 func (v *ValidationSourceAnalysis) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Diagram != nil {
+		s.WriteString(schemas.ValidationSourceAnalysis_diagram, *v.Diagram)
+	}
 	if v.InferredEffect != "" {
 		s.WriteString(schemas.ValidationSourceAnalysis_inferredEffect, string(v.InferredEffect))
+	}
+	if v.References != nil {
+		serializeValidationSourceReferences(s, schemas.ValidationSourceAnalysis_references, v.References)
 	}
 	if v.Summary != nil {
 		s.WriteString(schemas.ValidationSourceAnalysis_summary, *v.Summary)
@@ -5226,6 +6838,9 @@ func (v *ValidationSourceAnalysis) SerializeMembers(s smithy.ShapeSerializer) {
 func (v *ValidationSourceAnalysis) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.ValidationSourceAnalysis, func(s *smithy.Schema) error {
 		switch s {
+		case schemas.ValidationSourceAnalysis_diagram:
+			v.Diagram = new(string)
+			return d.ReadString(schemas.ValidationSourceAnalysis_diagram, v.Diagram)
 		case schemas.ValidationSourceAnalysis_inferredEffect:
 			var ev string
 			if err := d.ReadString(schemas.ValidationSourceAnalysis_inferredEffect, &ev); err != nil {
@@ -5233,9 +6848,86 @@ func (v *ValidationSourceAnalysis) Deserialize(d smithy.ShapeDeserializer) error
 			}
 			v.InferredEffect = ExploitEffect(ev)
 			return nil
+		case schemas.ValidationSourceAnalysis_references:
+			return deserializeValidationSourceReferences(d, schemas.ValidationSourceAnalysis_references, &v.References)
 		case schemas.ValidationSourceAnalysis_summary:
 			v.Summary = new(string)
 			return d.ReadString(schemas.ValidationSourceAnalysis_summary, v.Summary)
+		}
+		return nil
+	})
+}
+
+// Source lines retained by the runtime, apart from secret redaction.
+type ValidationSourceReference struct {
+
+	// Exact source text read by the runtime, apart from secret redaction.
+	//
+	// This member is required.
+	Excerpt *string
+
+	// The diagram node supported by these lines.
+	//
+	// This member is required.
+	NodeId *string
+
+	// File relative to the validation workspace root.
+	//
+	// This member is required.
+	Path *string
+
+	// First line, one-based and inclusive.
+	//
+	// This member is required.
+	StartLine *int32
+
+	// Last line, inclusive. Absent means one line.
+	EndLine *int32
+
+	noSmithyDocumentSerde
+}
+
+func (v *ValidationSourceReference) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.ValidationSourceReference)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *ValidationSourceReference) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.EndLine != nil {
+		s.WriteInt32(schemas.ValidationSourceReference_endLine, *v.EndLine)
+	}
+	if v.Excerpt != nil {
+		s.WriteString(schemas.ValidationSourceReference_excerpt, *v.Excerpt)
+	}
+	if v.NodeId != nil {
+		s.WriteString(schemas.ValidationSourceReference_nodeId, *v.NodeId)
+	}
+	if v.Path != nil {
+		s.WriteString(schemas.ValidationSourceReference_path, *v.Path)
+	}
+	if v.StartLine != nil {
+		s.WriteInt32(schemas.ValidationSourceReference_startLine, *v.StartLine)
+	}
+}
+func (v *ValidationSourceReference) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.ValidationSourceReference, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.ValidationSourceReference_endLine:
+			v.EndLine = new(int32)
+			return d.ReadInt32(schemas.ValidationSourceReference_endLine, v.EndLine)
+		case schemas.ValidationSourceReference_excerpt:
+			v.Excerpt = new(string)
+			return d.ReadString(schemas.ValidationSourceReference_excerpt, v.Excerpt)
+		case schemas.ValidationSourceReference_nodeId:
+			v.NodeId = new(string)
+			return d.ReadString(schemas.ValidationSourceReference_nodeId, v.NodeId)
+		case schemas.ValidationSourceReference_path:
+			v.Path = new(string)
+			return d.ReadString(schemas.ValidationSourceReference_path, v.Path)
+		case schemas.ValidationSourceReference_startLine:
+			v.StartLine = new(int32)
+			return d.ReadInt32(schemas.ValidationSourceReference_startLine, v.StartLine)
 		}
 		return nil
 	})
@@ -5252,9 +6944,12 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
+func (*UnknownUnionMember) isConditionValue()              {}
+func (*UnknownUnionMember) isDecisionEvidence()            {}
 func (*UnknownUnionMember) isDestinationTarget()           {}
 func (*UnknownUnionMember) isIssueArtifactBody()           {}
 func (*UnknownUnionMember) isKubernetesClusterRoleUpdate() {}
+func (*UnknownUnionMember) isPolicyListEntry()             {}
 func (*UnknownUnionMember) isProviderConfiguration()       {}
 func (*UnknownUnionMember) isProviderDetails()             {}
 func (*UnknownUnionMember) isUpdateProviderConfiguration() {}

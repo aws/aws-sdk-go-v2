@@ -1,6 +1,5 @@
-POST /
+PATCH /system-tables/configurations/ALL
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.UpdateSystemTableConfiguration
+Content-Type: application/json
 
-{"KmsKeyArn":"__KmsKeyArn__","TableName":"ALL"}
+{"KmsKeyArn":"__KmsKeyArn__"}

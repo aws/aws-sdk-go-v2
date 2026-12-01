@@ -1,6 +1,5 @@
-POST /
+PATCH /notebooks/__NotebookId__
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.UpdateNotebook
+Content-Type: application/json
 
-{"ClientRequestToken":"__ClientRequestToken__","NotebookId":"__NotebookId__","Payload":"__Payload__","SessionId":"__SessionId__","Type":"IPYNB"}
+{"ClientRequestToken":"__ClientRequestToken__","Payload":"__Payload__","SessionId":"__SessionId__","Type":"IPYNB"}

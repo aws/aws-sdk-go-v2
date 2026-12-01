@@ -1,0 +1,7 @@
+POST /service/Context/operation/SearchAgentContext
+
+Accept: application/cbor
+Content-Type: application/cbor
+Smithy-Protocol: rpc-v2-cbor
+
+¿nagentContextIdr__AgentContextId__ffilter¡gequalTo¿ckeyg__Key__evalue¡kstringValuex __FilterValueMemberStringValue__ÿjmaxResultsinextTokenm__NextToken__equeryi__Query__jsearchTypegKEYWORDÿ

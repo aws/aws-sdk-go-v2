@@ -110,6 +110,14 @@ type CreateAgentRuntimeInput struct {
 	// environment.
 	Tags map[string]string
 
+	// The Amazon Resource Name (ARN) of a workload identity template that gives the
+	// AgentCore Runtime an identity, so that the agent's AWS calls carry that
+	// identity. The template must be in your own account or owned by your
+	// organization, and you need the iam:PassWorkloadIdentityTemplate permission to
+	// pass it. Supported only on a runtime that uses platform version V2 or the
+	// Instances compute type. Agent and workload identity is in preview.
+	WorkloadIdentityTemplateArn *string
+
 	noSmithyDocumentSerde
 }
 
@@ -187,6 +195,9 @@ func (v *CreateAgentRuntimeInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.Tags != nil {
 		serializeTagsMap(s, schemas.CreateAgentRuntimeRequest_tags, v.Tags)
 	}
+	if v.WorkloadIdentityTemplateArn != nil {
+		s.WriteString(schemas.CreateAgentRuntimeRequest_workloadIdentityTemplateArn, *v.WorkloadIdentityTemplateArn)
+	}
 }
 
 type CreateAgentRuntimeOutput struct {
@@ -218,6 +229,10 @@ type CreateAgentRuntimeOutput struct {
 
 	// The workload identity details for the AgentCore Runtime.
 	WorkloadIdentityDetails *types.WorkloadIdentityDetails
+
+	// The Amazon Resource Name (ARN) of the workload identity template that the
+	// AgentCore Runtime uses.
+	WorkloadIdentityTemplateArn *string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -252,6 +267,9 @@ func (v *CreateAgentRuntimeOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.WorkloadIdentityDetails.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.WorkloadIdentityTemplateArn != nil {
+		s.WriteString(schemas.CreateAgentRuntimeResponse_workloadIdentityTemplateArn, *v.WorkloadIdentityTemplateArn)
+	}
 }
 func (v *CreateAgentRuntimeOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CreateAgentRuntimeResponse, func(s *smithy.Schema) error {
@@ -278,6 +296,9 @@ func (v *CreateAgentRuntimeOutput) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.CreateAgentRuntimeResponse_workloadIdentityDetails:
 			v.WorkloadIdentityDetails = &types.WorkloadIdentityDetails{}
 			return v.WorkloadIdentityDetails.Deserialize(d)
+		case schemas.CreateAgentRuntimeResponse_workloadIdentityTemplateArn:
+			v.WorkloadIdentityTemplateArn = new(string)
+			return d.ReadString(schemas.CreateAgentRuntimeResponse_workloadIdentityTemplateArn, v.WorkloadIdentityTemplateArn)
 		}
 		return nil
 	})

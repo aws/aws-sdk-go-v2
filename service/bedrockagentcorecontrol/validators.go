@@ -4865,6 +4865,43 @@ func validateCpuConfigurations(v []types.CpuConfiguration) error {
 	}
 }
 
+func validateCreatePolicyInformationProviderConfiguration(v *types.CreatePolicyInformationProviderConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreatePolicyInformationProviderConfiguration"}
+	if v.CredentialProvider == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("CredentialProvider"))
+	} else if v.CredentialProvider != nil {
+		if err := validatePolicyInformationProviderCredentialProvider(v.CredentialProvider); err != nil {
+			invalidParams.AddNested("CredentialProvider", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateCreatePolicyInformationProviderConfigurations(v map[string]types.CreatePolicyInformationProviderConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "CreatePolicyInformationProviderConfigurations"}
+	for key := range v {
+		value := v[key]
+		if err := validateCreatePolicyInformationProviderConfiguration(&value); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%q]", key), err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateCredentialProvider(v types.CredentialProvider) error {
 	if v == nil {
 		return nil
@@ -8444,6 +8481,40 @@ func validatePolicyGenerationDetails(v *types.PolicyGenerationDetails) error {
 	}
 }
 
+func validatePolicyInformationProviderApiKeyCredentialProvider(v *types.PolicyInformationProviderApiKeyCredentialProvider) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PolicyInformationProviderApiKeyCredentialProvider"}
+	if v.Arn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Arn"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validatePolicyInformationProviderCredentialProvider(v types.PolicyInformationProviderCredentialProvider) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "PolicyInformationProviderCredentialProvider"}
+	switch uv := v.(type) {
+	case *types.PolicyInformationProviderCredentialProviderMemberApiKey:
+		if err := validatePolicyInformationProviderApiKeyCredentialProvider(&uv.Value); err != nil {
+			invalidParams.AddNested("[apiKey]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validatePolicyStatement(v *types.PolicyStatement) error {
 	if v == nil {
 		return nil
@@ -9818,6 +9889,23 @@ func validateUpdatedHarnessMemoryConfiguration(v *types.UpdatedHarnessMemoryConf
 	}
 }
 
+func validateUpdatedPolicyInformationProviderConfiguration(v *types.UpdatedPolicyInformationProviderConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdatedPolicyInformationProviderConfiguration"}
+	if v.ProviderConfiguration != nil {
+		if err := validateUpdatePolicyInformationProviderConfiguration(v.ProviderConfiguration); err != nil {
+			invalidParams.AddNested("ProviderConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateUpdatedSynchronizationConfiguration(v *types.UpdatedSynchronizationConfiguration) error {
 	if v == nil {
 		return nil
@@ -9826,6 +9914,41 @@ func validateUpdatedSynchronizationConfiguration(v *types.UpdatedSynchronization
 	if v.OptionalValue != nil {
 		if err := validateSynchronizationConfiguration(v.OptionalValue); err != nil {
 			invalidParams.AddNested("OptionalValue", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateUpdatePolicyInformationProviderConfiguration(v *types.UpdatePolicyInformationProviderConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdatePolicyInformationProviderConfiguration"}
+	if v.CredentialProvider != nil {
+		if err := validatePolicyInformationProviderCredentialProvider(v.CredentialProvider); err != nil {
+			invalidParams.AddNested("CredentialProvider", err.(smithy.InvalidParamsError))
+		}
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateUpdatePolicyInformationProviderConfigurations(v map[string]types.UpdatedPolicyInformationProviderConfiguration) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UpdatePolicyInformationProviderConfigurations"}
+	for key := range v {
+		value := v[key]
+		if err := validateUpdatedPolicyInformationProviderConfiguration(&value); err != nil {
+			invalidParams.AddNested(fmt.Sprintf("[%q]", key), err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {
@@ -10862,6 +10985,11 @@ func validateOpCreatePolicyEngineInput(v *CreatePolicyEngineInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "CreatePolicyEngineInput"}
 	if v.Name == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Name"))
+	}
+	if v.PolicyInformationProviderConfiguration != nil {
+		if err := validateCreatePolicyInformationProviderConfigurations(v.PolicyInformationProviderConfiguration); err != nil {
+			invalidParams.AddNested("PolicyInformationProviderConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -13097,6 +13225,11 @@ func validateOpUpdatePolicyEngineInput(v *UpdatePolicyEngineInput) error {
 	invalidParams := smithy.InvalidParamsError{Context: "UpdatePolicyEngineInput"}
 	if v.PolicyEngineId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("PolicyEngineId"))
+	}
+	if v.PolicyInformationProviderConfiguration != nil {
+		if err := validateUpdatePolicyInformationProviderConfigurations(v.PolicyInformationProviderConfiguration); err != nil {
+			invalidParams.AddNested("PolicyInformationProviderConfiguration", err.(smithy.InvalidParamsError))
+		}
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams

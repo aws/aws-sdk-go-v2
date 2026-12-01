@@ -71,6 +71,57 @@ func (CollectorType) Values() []CollectorType {
 	}
 }
 
+type DecisionReason string
+
+// Enum values for DecisionReason
+const (
+	// No baseline or deny rule match applied to the package: nothing matched, or
+	// policy exceptions suppressed every match.
+	DecisionReasonNoDenyMatch DecisionReason = "NO_DENY_MATCH"
+	// The service-managed malicious-package baseline matched the package and no
+	// policy exception suppressed it.
+	DecisionReasonMaliciousPackage DecisionReason = "MALICIOUS_PACKAGE"
+	// A rule in one of your policies matched the package and no policy exception
+	// suppressed it.
+	DecisionReasonPolicyRuleMatched DecisionReason = "POLICY_RULE_MATCHED"
+)
+
+// Values returns all known values for DecisionReason. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DecisionReason) Values() []DecisionReason {
+	return []DecisionReason{
+		"NO_DENY_MATCH",
+		"MALICIOUS_PACKAGE",
+		"POLICY_RULE_MATCHED",
+	}
+}
+
+type DeliveredChangeRequestState string
+
+// Enum values for DeliveredChangeRequestState
+const (
+	// Open and waiting for review.
+	DeliveredChangeRequestStateOpen DeliveredChangeRequestState = "OPEN"
+	// Merged.
+	DeliveredChangeRequestStateMerged DeliveredChangeRequestState = "MERGED"
+	// Closed without being merged.
+	DeliveredChangeRequestStateClosed DeliveredChangeRequestState = "CLOSED"
+)
+
+// Values returns all known values for DeliveredChangeRequestState. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (DeliveredChangeRequestState) Values() []DeliveredChangeRequestState {
+	return []DeliveredChangeRequestState{
+		"OPEN",
+		"MERGED",
+		"CLOSED",
+	}
+}
+
 type DeliveryReason string
 
 // Enum values for DeliveryReason
@@ -146,7 +197,8 @@ const (
 	// A hunk does not match the exact pinned file bytes it was generated against.
 	DeliveryReasonPatchNotApplicable          DeliveryReason = "PATCH_NOT_APPLICABLE"
 	DeliveryReasonPatchStorageIdentityMissing DeliveryReason = "PATCH_STORAGE_IDENTITY_MISSING"
-	// Rename, mode change, binary content, workflow file or unsafe path.
+	// Rename, mode change, binary content, workflow file, unsafe path, or a symlink
+	// or submodule at a patched path.
 	DeliveryReasonPatchUnsupported                         DeliveryReason = "PATCH_UNSUPPORTED"
 	DeliveryReasonPublicationOutcomeUnknownAfterRetryLimit DeliveryReason = "PUBLICATION_OUTCOME_UNKNOWN_AFTER_RETRY_LIMIT"
 	DeliveryReasonPublisherDeadlineExceeded                DeliveryReason = "PUBLISHER_DEADLINE_EXCEEDED"
@@ -164,6 +216,27 @@ const (
 	DeliveryReasonUnsupportedEnvironmentSchema             DeliveryReason = "UNSUPPORTED_ENVIRONMENT_SCHEMA"
 	DeliveryReasonGithubDestinationNotEnabled              DeliveryReason = "github_destination_not_enabled"
 	DeliveryReasonPatchCreationPolicyDisabled              DeliveryReason = "patch_creation_policy_disabled"
+	// Continuum's GitHub App installation no longer has access to the repository.
+	DeliveryReasonGithubAccessLost DeliveryReason = "GITHUB_ACCESS_LOST"
+	// Miyu reported that the GitHub App installation no longer exists.
+	DeliveryReasonGithubInstallationNotFound DeliveryReason = "GITHUB_INSTALLATION_NOT_FOUND"
+	DeliveryReasonGitlabAccessDenied         DeliveryReason = "GITLAB_ACCESS_DENIED"
+	DeliveryReasonGitlabBaseNotFound         DeliveryReason = "GITLAB_BASE_NOT_FOUND"
+	DeliveryReasonGitlabBranchConflict       DeliveryReason = "GITLAB_BRANCH_CONFLICT"
+	// A protected-branch rule of the project covers the delivery branch, whose
+	// pipelines would get protected CI/CD variables and runners.
+	DeliveryReasonGitlabBranchProtected       DeliveryReason = "GITLAB_BRANCH_PROTECTED"
+	DeliveryReasonGitlabNotFound              DeliveryReason = "GITLAB_NOT_FOUND"
+	DeliveryReasonGitlabProjectChanged        DeliveryReason = "GITLAB_PROJECT_CHANGED"
+	DeliveryReasonGitlabProjectNotFound       DeliveryReason = "GITLAB_PROJECT_NOT_FOUND"
+	DeliveryReasonGitlabRateLimited           DeliveryReason = "GITLAB_RATE_LIMITED"
+	DeliveryReasonGitlabRequestFailed         DeliveryReason = "GITLAB_REQUEST_FAILED"
+	DeliveryReasonGitlabRequestRejected       DeliveryReason = "GITLAB_REQUEST_REJECTED"
+	DeliveryReasonGitlabResponseInvalid       DeliveryReason = "GITLAB_RESPONSE_INVALID"
+	DeliveryReasonInvalidGitlabProvenance     DeliveryReason = "INVALID_GITLAB_PROVENANCE"
+	DeliveryReasonGitlabDestinationNotEnabled DeliveryReason = "gitlab_destination_not_enabled"
+	// GitHub refused to create the branch used to deliver the patch.
+	DeliveryReasonGithubBranchCreationRefused DeliveryReason = "GITHUB_BRANCH_CREATION_REFUSED"
 )
 
 // Values returns all known values for DeliveryReason. Note that this can be
@@ -253,6 +326,22 @@ func (DeliveryReason) Values() []DeliveryReason {
 		"UNSUPPORTED_ENVIRONMENT_SCHEMA",
 		"github_destination_not_enabled",
 		"patch_creation_policy_disabled",
+		"GITHUB_ACCESS_LOST",
+		"GITHUB_INSTALLATION_NOT_FOUND",
+		"GITLAB_ACCESS_DENIED",
+		"GITLAB_BASE_NOT_FOUND",
+		"GITLAB_BRANCH_CONFLICT",
+		"GITLAB_BRANCH_PROTECTED",
+		"GITLAB_NOT_FOUND",
+		"GITLAB_PROJECT_CHANGED",
+		"GITLAB_PROJECT_NOT_FOUND",
+		"GITLAB_RATE_LIMITED",
+		"GITLAB_REQUEST_FAILED",
+		"GITLAB_REQUEST_REJECTED",
+		"GITLAB_RESPONSE_INVALID",
+		"INVALID_GITLAB_PROVENANCE",
+		"gitlab_destination_not_enabled",
+		"GITHUB_BRANCH_CREATION_REFUSED",
 	}
 }
 
@@ -282,6 +371,32 @@ func (DeliveryStatus) Values() []DeliveryStatus {
 	}
 }
 
+type EnforcementMode string
+
+// Enum values for EnforcementMode
+const (
+	// No match applied: nothing matched, or policy exceptions suppressed every match.
+	EnforcementModeNone EnforcementMode = "NONE"
+	// An audit-mode rule matched and no policy exception suppressed it. The match is
+	// recorded and the package is allowed.
+	EnforcementModeAudit EnforcementMode = "AUDIT"
+	// The malicious-package baseline or an enforced rule matched, and no policy
+	// exception suppressed it. The package is denied.
+	EnforcementModeEnforce EnforcementMode = "ENFORCE"
+)
+
+// Values returns all known values for EnforcementMode. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (EnforcementMode) Values() []EnforcementMode {
+	return []EnforcementMode{
+		"NONE",
+		"AUDIT",
+		"ENFORCE",
+	}
+}
+
 type EnvironmentStatus string
 
 // Enum values for EnvironmentStatus
@@ -297,6 +412,28 @@ const (
 func (EnvironmentStatus) Values() []EnvironmentStatus {
 	return []EnvironmentStatus{
 		"ACTIVE",
+	}
+}
+
+type ExceptionStatus string
+
+// Enum values for ExceptionStatus
+const (
+	// The exception hasn't expired. It applies to a decision only when the package,
+	// policy, and rules of the decision match the exception.
+	ExceptionStatusActive ExceptionStatus = "ACTIVE"
+	// The exception has expired and is no longer applied.
+	ExceptionStatusExpired ExceptionStatus = "EXPIRED"
+)
+
+// Values returns all known values for ExceptionStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ExceptionStatus) Values() []ExceptionStatus {
+	return []ExceptionStatus{
+		"ACTIVE",
+		"EXPIRED",
 	}
 }
 
@@ -525,6 +662,12 @@ const (
 	// The finding is not actionable (false positive, not applicable, or
 	// customer-discarded).
 	FindingStatusDiscarded FindingStatus = "DISCARDED"
+	// The environment's focus mode excluded the finding's reported severity when it
+	// was created, so Continuum did not pursue it: no issue is created and no
+	// exploitability validation, severity scoring or remediation runs. The finding
+	// remains readable with the severity its producer assigned. A later focus mode
+	// change does not revisit it.
+	FindingStatusNotPursued FindingStatus = "NOT_PURSUED"
 )
 
 // Values returns all known values for FindingStatus. Note that this can be
@@ -537,6 +680,7 @@ func (FindingStatus) Values() []FindingStatus {
 		"VALIDATING",
 		"CONFIRMED",
 		"DISCARDED",
+		"NOT_PURSUED",
 	}
 }
 
@@ -611,6 +755,29 @@ func (FlowVerdictValue) Values() []FlowVerdictValue {
 	}
 }
 
+type FocusMode string
+
+// Enum values for FocusMode
+const (
+	// Pursue every finding Continuum would otherwise pursue.
+	FocusModeComprehensive FocusMode = "COMPREHENSIVE"
+	// Do not pursue findings whose reported severity is INFORMATIONAL, LOW or MEDIUM.
+	// Every other finding is pursued, including findings whose severity is UNKNOWN or
+	// OTHER.
+	FocusModeFocused FocusMode = "FOCUSED"
+)
+
+// Values returns all known values for FocusMode. Note that this can be expanded
+// in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (FocusMode) Values() []FocusMode {
+	return []FocusMode{
+		"COMPREHENSIVE",
+		"FOCUSED",
+	}
+}
+
 type GitLabTargetType string
 
 // Enum values for GitLabTargetType
@@ -648,6 +815,36 @@ func (GitLabTokenRotation) Values() []GitLabTokenRotation {
 	return []GitLabTokenRotation{
 		"AUTOMATIC",
 		"NONE",
+	}
+}
+
+type InspectorSeverity string
+
+// Enum values for InspectorSeverity
+const (
+	// Low severity.
+	InspectorSeverityLow InspectorSeverity = "LOW"
+	// Medium severity.
+	InspectorSeverityMedium InspectorSeverity = "MEDIUM"
+	// High severity.
+	InspectorSeverityHigh InspectorSeverity = "HIGH"
+	// Critical severity.
+	InspectorSeverityCritical InspectorSeverity = "CRITICAL"
+	// Amazon Inspector hasn't assigned a severity yet.
+	InspectorSeverityUntriaged InspectorSeverity = "UNTRIAGED"
+)
+
+// Values returns all known values for InspectorSeverity. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (InspectorSeverity) Values() []InspectorSeverity {
+	return []InspectorSeverity{
+		"LOW",
+		"MEDIUM",
+		"HIGH",
+		"CRITICAL",
+		"UNTRIAGED",
 	}
 }
 
@@ -857,6 +1054,29 @@ func (IssueStatusReason) Values() []IssueStatusReason {
 	}
 }
 
+type NotPursuedReason string
+
+// Enum values for NotPursuedReason
+const (
+	// The finding's reported severity is below the environment's focus mode.
+	NotPursuedReasonFocusMode NotPursuedReason = "FOCUS_MODE"
+	// The scan that produced the finding reached its issue budget. Never applies to a
+	// finding submitted with CreateCodeFinding. A finding with this reason is not
+	// returned by GetCodeFinding or ListCodeFindings.
+	NotPursuedReasonIssueBudget NotPursuedReason = "ISSUE_BUDGET"
+)
+
+// Values returns all known values for NotPursuedReason. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (NotPursuedReason) Values() []NotPursuedReason {
+	return []NotPursuedReason{
+		"FOCUS_MODE",
+		"ISSUE_BUDGET",
+	}
+}
+
 type OAuthCodeChallengeMethod string
 
 // Enum values for OAuthCodeChallengeMethod
@@ -872,6 +1092,60 @@ const (
 func (OAuthCodeChallengeMethod) Values() []OAuthCodeChallengeMethod {
 	return []OAuthCodeChallengeMethod{
 		"S256",
+	}
+}
+
+type Operator string
+
+// Enum values for Operator
+const (
+	// The package matches the package identity.
+	OperatorMatches Operator = "MATCHES"
+	// The severity is at least the value.
+	OperatorAtLeast Operator = "AT_LEAST"
+	// The signal equals the value.
+	OperatorEquals Operator = "EQUALS"
+	// The signal doesn't equal the value.
+	OperatorNotEquals Operator = "NOT_EQUALS"
+	// The signal is one of the values in the set.
+	OperatorIn Operator = "IN"
+	// The signal is present. Takes no value.
+	OperatorPresent Operator = "PRESENT"
+)
+
+// Values returns all known values for Operator. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Operator) Values() []Operator {
+	return []Operator{
+		"MATCHES",
+		"AT_LEAST",
+		"EQUALS",
+		"NOT_EQUALS",
+		"IN",
+		"PRESENT",
+	}
+}
+
+type PackageAction string
+
+// Enum values for PackageAction
+const (
+	// Allow the package.
+	PackageActionAllow PackageAction = "ALLOW"
+	// Deny the package.
+	PackageActionDeny PackageAction = "DENY"
+)
+
+// Values returns all known values for PackageAction. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PackageAction) Values() []PackageAction {
+	return []PackageAction{
+		"ALLOW",
+		"DENY",
 	}
 }
 
@@ -916,6 +1190,27 @@ func (PatchFormat) Values() []PatchFormat {
 		"GIT_MAILBOX_PATCH",
 		"GIT_BINARY_DIFF",
 		"GIT_DIFF",
+	}
+}
+
+type PolicyEnforcementMode string
+
+// Enum values for PolicyEnforcementMode
+const (
+	// Record the match and allow the package.
+	PolicyEnforcementModeAudit PolicyEnforcementMode = "AUDIT"
+	// Deny the package.
+	PolicyEnforcementModeEnforce PolicyEnforcementMode = "ENFORCE"
+)
+
+// Values returns all known values for PolicyEnforcementMode. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (PolicyEnforcementMode) Values() []PolicyEnforcementMode {
+	return []PolicyEnforcementMode{
+		"AUDIT",
+		"ENFORCE",
 	}
 }
 
@@ -1004,6 +1299,35 @@ func (ScanStatus) Values() []ScanStatus {
 		"SCANNING",
 		"SUCCEEDED",
 		"FAILED",
+	}
+}
+
+type Signal string
+
+// Enum values for Signal
+const (
+	// The ecosystem, name, and version of the package.
+	SignalPackageIdentity Signal = "PACKAGE_IDENTITY"
+	// The Amazon Inspector severity of the package's known vulnerabilities.
+	SignalInspectorSeverity Signal = "INSPECTOR_SEVERITY"
+	// Whether the package has a vulnerability in the CISA Known Exploited
+	// Vulnerabilities catalog.
+	SignalKev Signal = "KEV"
+	// Whether Amazon Inspector identifies the package as malicious. Reserved for
+	// service-managed policies.
+	SignalMalicious Signal = "MALICIOUS"
+)
+
+// Values returns all known values for Signal. Note that this can be expanded in
+// the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (Signal) Values() []Signal {
+	return []Signal{
+		"PACKAGE_IDENTITY",
+		"INSPECTOR_SEVERITY",
+		"KEV",
+		"MALICIOUS",
 	}
 }
 
@@ -1218,6 +1542,27 @@ func (SignalTargetValue) Values() []SignalTargetValue {
 	}
 }
 
+type SupplyChainPolicyType string
+
+// Enum values for SupplyChainPolicyType
+const (
+	// Policies that you create and manage.
+	SupplyChainPolicyTypeCustomerManaged SupplyChainPolicyType = "CUSTOMER_MANAGED"
+	// Policies that an AWS service creates and manages.
+	SupplyChainPolicyTypeServiceManaged SupplyChainPolicyType = "SERVICE_MANAGED"
+)
+
+// Values returns all known values for SupplyChainPolicyType. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (SupplyChainPolicyType) Values() []SupplyChainPolicyType {
+	return []SupplyChainPolicyType{
+		"CUSTOMER_MANAGED",
+		"SERVICE_MANAGED",
+	}
+}
+
 type ValidationConfidenceTier string
 
 // Enum values for ValidationConfidenceTier
@@ -1242,6 +1587,29 @@ func (ValidationConfidenceTier) Values() []ValidationConfidenceTier {
 		"STATIC_PROVEN",
 		"BUILD_PROVEN",
 		"RUNTIME_PROVEN",
+	}
+}
+
+type ValidationProofResultChange string
+
+// Enum values for ValidationProofResultChange
+const (
+	ValidationProofResultChangeCreated   ValidationProofResultChange = "CREATED"
+	ValidationProofResultChangeModified  ValidationProofResultChange = "MODIFIED"
+	ValidationProofResultChangeDeleted   ValidationProofResultChange = "DELETED"
+	ValidationProofResultChangeUnchanged ValidationProofResultChange = "UNCHANGED"
+)
+
+// Values returns all known values for ValidationProofResultChange. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (ValidationProofResultChange) Values() []ValidationProofResultChange {
+	return []ValidationProofResultChange{
+		"CREATED",
+		"MODIFIED",
+		"DELETED",
+		"UNCHANGED",
 	}
 }
 
@@ -1273,5 +1641,75 @@ func (ValidationTerminalStatus) Values() []ValidationTerminalStatus {
 		"FAILED",
 		"NO_SOURCE_AVAILABLE",
 		"PARTIAL",
+	}
+}
+
+type VulnerabilityAnalysisState string
+
+// Enum values for VulnerabilityAnalysisState
+const (
+	// The vulnerability has been remediated.
+	VulnerabilityAnalysisStateResolved VulnerabilityAnalysisState = "RESOLVED"
+	// The vulnerability has been remediated, with evidence of the change in the
+	// component's pedigree.
+	VulnerabilityAnalysisStateResolvedWithPedigree VulnerabilityAnalysisState = "RESOLVED_WITH_PEDIGREE"
+	// The vulnerability may be directly or indirectly exploitable.
+	VulnerabilityAnalysisStateExploitable VulnerabilityAnalysisState = "EXPLOITABLE"
+	// The vulnerability is being investigated.
+	VulnerabilityAnalysisStateInTriage VulnerabilityAnalysisState = "IN_TRIAGE"
+	// The vulnerability was falsely identified or isn't specific to the component.
+	VulnerabilityAnalysisStateFalsePositive VulnerabilityAnalysisState = "FALSE_POSITIVE"
+	// The component isn't affected by the vulnerability.
+	VulnerabilityAnalysisStateNotAffected VulnerabilityAnalysisState = "NOT_AFFECTED"
+)
+
+// Values returns all known values for VulnerabilityAnalysisState. Note that this
+// can be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VulnerabilityAnalysisState) Values() []VulnerabilityAnalysisState {
+	return []VulnerabilityAnalysisState{
+		"RESOLVED",
+		"RESOLVED_WITH_PEDIGREE",
+		"EXPLOITABLE",
+		"IN_TRIAGE",
+		"FALSE_POSITIVE",
+		"NOT_AFFECTED",
+	}
+}
+
+type VulnerabilitySeverity string
+
+// Enum values for VulnerabilitySeverity
+const (
+	// Critical severity.
+	VulnerabilitySeverityCritical VulnerabilitySeverity = "CRITICAL"
+	// High severity.
+	VulnerabilitySeverityHigh VulnerabilitySeverity = "HIGH"
+	// Medium severity.
+	VulnerabilitySeverityMedium VulnerabilitySeverity = "MEDIUM"
+	// Low severity.
+	VulnerabilitySeverityLow VulnerabilitySeverity = "LOW"
+	// Informational, with no direct security impact.
+	VulnerabilitySeverityInfo VulnerabilitySeverity = "INFO"
+	// No severity is assigned.
+	VulnerabilitySeverityNone VulnerabilitySeverity = "NONE"
+	// The severity isn't known.
+	VulnerabilitySeverityUnknown VulnerabilitySeverity = "UNKNOWN"
+)
+
+// Values returns all known values for VulnerabilitySeverity. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (VulnerabilitySeverity) Values() []VulnerabilitySeverity {
+	return []VulnerabilitySeverity{
+		"CRITICAL",
+		"HIGH",
+		"MEDIUM",
+		"LOW",
+		"INFO",
+		"NONE",
+		"UNKNOWN",
 	}
 }

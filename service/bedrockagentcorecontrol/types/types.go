@@ -4436,6 +4436,68 @@ func (v *CpuOptions) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
+// Specifies a third-party guardrail provider to register when you create a policy
+// engine. It includes the API key credential provider that stores your provider
+// API key and, optionally, the URL of your provider endpoint.
+type CreatePolicyInformationProviderConfiguration struct {
+
+	// The credential provider that the policy engine uses to call the provider.
+	// Specify the API key credential provider in AgentCore Identity that stores your
+	// provider API key.
+	//
+	// This member is required.
+	CredentialProvider PolicyInformationProviderCredentialProvider
+
+	// The URL of your provider endpoint. If you omit it, CheckPoint , PromptSecurity ,
+	// and Zscaler use their default URL. Netskope and Rubrik have no default URL, so
+	// you must specify it. The URL must use HTTPS and must not include a port. Its
+	// host name must match the provider:
+	//
+	// CheckPoint https://api.lakera.ai , which is also the default.
+	//
+	// Netskope The API URL of your Netskope tenant, https://tenant.goskope.com/api/v2
+	// . Required.
+	//
+	// PromptSecurity The regional host name of your Prompt Security tenant,
+	// https://region.prompt.security . The default is https://useast.prompt.security .
+	//
+	// Rubrik The moderation webhook URL of your Rubrik Agent Cloud tenant, on a host
+	// name such as webhooks.air-prod.predibase.com . Required.
+	//
+	// Zscaler https://api.zseclipse.net , which is the default, or a regional host
+	// name such as https://api.us1.zseclipse.net .
+	Url *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *CreatePolicyInformationProviderConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CreatePolicyInformationProviderConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *CreatePolicyInformationProviderConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CredentialProvider != nil {
+		serializePolicyInformationProviderCredentialProvider(s, schemas.CreatePolicyInformationProviderConfiguration_credentialProvider, v.CredentialProvider)
+	}
+	if v.Url != nil {
+		s.WriteString(schemas.CreatePolicyInformationProviderConfiguration_url, *v.Url)
+	}
+}
+func (v *CreatePolicyInformationProviderConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.CreatePolicyInformationProviderConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.CreatePolicyInformationProviderConfiguration_credentialProvider:
+			return deserializePolicyInformationProviderCredentialProvider(d, schemas.CreatePolicyInformationProviderConfiguration_credentialProvider, &v.CredentialProvider)
+		case schemas.CreatePolicyInformationProviderConfiguration_url:
+			v.Url = new(string)
+			return d.ReadString(schemas.CreatePolicyInformationProviderConfiguration_url, v.Url)
+		}
+		return nil
+	})
+}
+
 // A credential provider for gateway authentication. This structure contains the
 // configuration for authenticating with the target endpoint.
 //
@@ -4444,6 +4506,7 @@ func (v *CpuOptions) Deserialize(d smithy.ShapeDeserializer) error {
 //	CredentialProviderMemberApiKeyCredentialProvider
 //	CredentialProviderMemberIamCredentialProvider
 //	CredentialProviderMemberOauthCredentialProvider
+//	CredentialProviderMemberSvidCredentialProvider
 type CredentialProvider interface {
 	isCredentialProvider()
 }
@@ -4499,6 +4562,24 @@ func (v *CredentialProviderMemberOauthCredentialProvider) Serialize(s smithy.Sha
 	s.CloseStruct()
 }
 func (v *CredentialProviderMemberOauthCredentialProvider) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The JSON Web Token SVID (JWT-SVID) credential provider. This provider uses a
+// JWT-SVID to authenticate with the target endpoint.
+type CredentialProviderMemberSvidCredentialProvider struct {
+	Value SvidCredentialProvider
+
+	noSmithyDocumentSerde
+}
+
+func (*CredentialProviderMemberSvidCredentialProvider) isCredentialProvider() {}
+func (v *CredentialProviderMemberSvidCredentialProvider) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.CredentialProvider_svidCredentialProvider)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *CredentialProviderMemberSvidCredentialProvider) Deserialize(d smithy.ShapeDeserializer) error {
 	return v.Value.Deserialize(d)
 }
 
@@ -8998,6 +9079,11 @@ type GatewaySummary struct {
 	// The protocol type used by the gateway.
 	ProtocolType GatewayProtocolType
 
+	// The Amazon Resource Name (ARN) of the IAM workload identity template for the
+	// gateway. The template defines the workload identity format of the gateway and
+	// grants permission for the gateway to render the workload identity.
+	WorkloadIdentityTemplateArn *string
+
 	noSmithyDocumentSerde
 }
 
@@ -9031,6 +9117,9 @@ func (v *GatewaySummary) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.UpdatedAt != nil {
 		s.WriteTime(schemas.GatewaySummary_updatedAt, *v.UpdatedAt)
+	}
+	if v.WorkloadIdentityTemplateArn != nil {
+		s.WriteString(schemas.GatewaySummary_workloadIdentityTemplateArn, *v.WorkloadIdentityTemplateArn)
 	}
 }
 func (v *GatewaySummary) Deserialize(d smithy.ShapeDeserializer) error {
@@ -9072,6 +9161,9 @@ func (v *GatewaySummary) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GatewaySummary_updatedAt:
 			v.UpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.GatewaySummary_updatedAt, v.UpdatedAt)
+		case schemas.GatewaySummary_workloadIdentityTemplateArn:
+			v.WorkloadIdentityTemplateArn = new(string)
+			return d.ReadString(schemas.GatewaySummary_workloadIdentityTemplateArn, v.WorkloadIdentityTemplateArn)
 		}
 		return nil
 	})
@@ -19145,6 +19237,10 @@ type PolicyEngine struct {
 	// data.
 	EncryptionKeyArn *string
 
+	// The guardrail providers registered on this policy engine, keyed by provider ID,
+	// including the built-in BedrockGuardrails provider.
+	PolicyInformationProviderConfiguration map[string]PolicyInformationProviderConfiguration
+
 	noSmithyDocumentSerde
 }
 
@@ -19172,6 +19268,9 @@ func (v *PolicyEngine) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.PolicyEngineId != nil {
 		s.WriteString(schemas.PolicyEngine_policyEngineId, *v.PolicyEngineId)
+	}
+	if v.PolicyInformationProviderConfiguration != nil {
+		serializePolicyInformationProviderConfigurations(s, schemas.PolicyEngine_policyInformationProviderConfiguration, v.PolicyInformationProviderConfiguration)
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.PolicyEngine_status, string(v.Status))
@@ -19204,6 +19303,8 @@ func (v *PolicyEngine) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.PolicyEngine_policyEngineId:
 			v.PolicyEngineId = new(string)
 			return d.ReadString(schemas.PolicyEngine_policyEngineId, v.PolicyEngineId)
+		case schemas.PolicyEngine_policyInformationProviderConfiguration:
+			return deserializePolicyInformationProviderConfigurations(d, schemas.PolicyEngine_policyInformationProviderConfiguration, &v.PolicyInformationProviderConfiguration)
 		case schemas.PolicyEngine_status:
 			var ev string
 			if err := d.ReadString(schemas.PolicyEngine_status, &ev); err != nil {
@@ -19718,6 +19819,391 @@ func (v *PolicyGenerationSummary) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.PolicyGenerationSummary_updatedAt:
 			v.UpdatedAt = new(time.Time)
 			return d.ReadTime(schemas.PolicyGenerationSummary_updatedAt, v.UpdatedAt)
+		}
+		return nil
+	})
+}
+
+// Identifies the API key credential provider in AgentCore Identity that stores
+// the API key for a third-party guardrail provider.
+type PolicyInformationProviderApiKeyCredentialProvider struct {
+
+	// The Amazon Resource Name (ARN) of the API key credential provider in AgentCore
+	// Identity that stores your provider API key.
+	//
+	// This member is required.
+	Arn *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PolicyInformationProviderApiKeyCredentialProvider) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyInformationProviderApiKeyCredentialProvider)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyInformationProviderApiKeyCredentialProvider) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Arn != nil {
+		s.WriteString(schemas.PolicyInformationProviderApiKeyCredentialProvider_arn, *v.Arn)
+	}
+}
+func (v *PolicyInformationProviderApiKeyCredentialProvider) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyInformationProviderApiKeyCredentialProvider, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyInformationProviderApiKeyCredentialProvider_arn:
+			v.Arn = new(string)
+			return d.ReadString(schemas.PolicyInformationProviderApiKeyCredentialProvider_arn, v.Arn)
+		}
+		return nil
+	})
+}
+
+// Describes a check that a guardrail provider offers: the arguments that it
+// takes, the type of its result, and the methods that you can call on the result.
+type PolicyInformationProviderCapability struct {
+
+	// The types of the arguments that the check takes, in order. For example,
+	// CheckPoint::Custom takes a profile name as a string, followed by the content to
+	// assess as a set.
+	//
+	// This member is required.
+	ArgumentTypes []PolicyInformationProviderParameterType
+
+	// The type of the result that the check returns.
+	//
+	// This member is required.
+	OutputType *PolicyInformationProviderParameterType
+
+	// The methods that you can call on the result of the check, keyed by method name.
+	// For example, CheckPoint::Custom offers allowed , and checks with categories
+	// offer aggregations such as maxConfidenceScore and count .
+	AvailableMethods map[string]PolicyInformationProviderMethod
+
+	noSmithyDocumentSerde
+}
+
+func (v *PolicyInformationProviderCapability) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyInformationProviderCapability)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyInformationProviderCapability) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ArgumentTypes != nil {
+		serializePolicyInformationProviderParameterTypes(s, schemas.PolicyInformationProviderCapability_argumentTypes, v.ArgumentTypes)
+	}
+	if v.AvailableMethods != nil {
+		serializePolicyInformationProviderMethods(s, schemas.PolicyInformationProviderCapability_availableMethods, v.AvailableMethods)
+	}
+	if v.OutputType != nil {
+		s.WriteStruct(schemas.PolicyInformationProviderCapability_outputType)
+		v.OutputType.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PolicyInformationProviderCapability) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyInformationProviderCapability, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyInformationProviderCapability_argumentTypes:
+			return deserializePolicyInformationProviderParameterTypes(d, schemas.PolicyInformationProviderCapability_argumentTypes, &v.ArgumentTypes)
+		case schemas.PolicyInformationProviderCapability_availableMethods:
+			return deserializePolicyInformationProviderMethods(d, schemas.PolicyInformationProviderCapability_availableMethods, &v.AvailableMethods)
+		case schemas.PolicyInformationProviderCapability_outputType:
+			v.OutputType = &PolicyInformationProviderParameterType{}
+			return v.OutputType.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Describes a guardrail provider registered on a policy engine. It includes the
+// credential provider, the URL through which the policy engine calls the provider,
+// the provider settings, and the checks that the provider offers.
+type PolicyInformationProviderConfiguration struct {
+
+	// The credential provider that the policy engine uses to call the provider. It is
+	// one of the following:
+	//
+	//   - For a third-party provider, the API key credential provider that stores
+	//   your provider API key.
+	//
+	//   - For the built-in BedrockGuardrails provider, IAM. The policy engine calls
+	//   Amazon Bedrock Guardrails with Amazon Web Services credentials instead of a
+	//   credential provider.
+	//
+	// This member is required.
+	CredentialProvider PolicyInformationProviderCredentialProvider
+
+	// The checks that the provider offers, keyed by check name, such as
+	// CheckPoint::PromptAttack . Policies call these checks in a guardrails condition
+	// block.
+	//
+	// This member is required.
+	ProviderCapabilities map[string]PolicyInformationProviderCapability
+
+	// The provider settings, keyed by setting name, including windowSize . You can't
+	// change these settings.
+	//
+	// This member is required.
+	Settings map[string]document.Interface
+
+	// The URL through which the policy engine calls the provider. If you didn't
+	// specify a URL, the policy engine uses the provider's default URL.
+	//
+	// This member is required.
+	Url *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PolicyInformationProviderConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyInformationProviderConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyInformationProviderConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CredentialProvider != nil {
+		serializePolicyInformationProviderCredentialProvider(s, schemas.PolicyInformationProviderConfiguration_credentialProvider, v.CredentialProvider)
+	}
+	if v.ProviderCapabilities != nil {
+		serializePolicyInformationProviderCapabilities(s, schemas.PolicyInformationProviderConfiguration_providerCapabilities, v.ProviderCapabilities)
+	}
+	if v.Settings != nil {
+		serializePolicyInformationProviderSettings(s, schemas.PolicyInformationProviderConfiguration_settings, v.Settings)
+	}
+	if v.Url != nil {
+		s.WriteString(schemas.PolicyInformationProviderConfiguration_url, *v.Url)
+	}
+}
+func (v *PolicyInformationProviderConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyInformationProviderConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyInformationProviderConfiguration_credentialProvider:
+			return deserializePolicyInformationProviderCredentialProvider(d, schemas.PolicyInformationProviderConfiguration_credentialProvider, &v.CredentialProvider)
+		case schemas.PolicyInformationProviderConfiguration_providerCapabilities:
+			return deserializePolicyInformationProviderCapabilities(d, schemas.PolicyInformationProviderConfiguration_providerCapabilities, &v.ProviderCapabilities)
+		case schemas.PolicyInformationProviderConfiguration_settings:
+			return deserializePolicyInformationProviderSettings(d, schemas.PolicyInformationProviderConfiguration_settings, &v.Settings)
+		case schemas.PolicyInformationProviderConfiguration_url:
+			v.Url = new(string)
+			return d.ReadString(schemas.PolicyInformationProviderConfiguration_url, v.Url)
+		}
+		return nil
+	})
+}
+
+// Specifies the credential provider that a policy engine uses to call a guardrail
+// provider.
+//
+// The following types satisfy this interface:
+//
+//	PolicyInformationProviderCredentialProviderMemberApiKey
+//	PolicyInformationProviderCredentialProviderMemberIam
+type PolicyInformationProviderCredentialProvider interface {
+	isPolicyInformationProviderCredentialProvider()
+}
+
+// An API key credential provider in AgentCore Identity that stores your provider
+// API key. Use it for every third-party provider.
+type PolicyInformationProviderCredentialProviderMemberApiKey struct {
+	Value PolicyInformationProviderApiKeyCredentialProvider
+
+	noSmithyDocumentSerde
+}
+
+func (*PolicyInformationProviderCredentialProviderMemberApiKey) isPolicyInformationProviderCredentialProvider() {
+}
+func (v *PolicyInformationProviderCredentialProviderMemberApiKey) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyInformationProviderCredentialProvider_apiKey)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PolicyInformationProviderCredentialProviderMemberApiKey) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// The policy engine calls the provider with Amazon Web Services credentials
+// instead of a credential provider. Only the built-in BedrockGuardrails provider
+// reports this value, and you can't specify it in a request.
+type PolicyInformationProviderCredentialProviderMemberIam struct {
+	Value PolicyInformationProviderIamCredentials
+
+	noSmithyDocumentSerde
+}
+
+func (*PolicyInformationProviderCredentialProviderMemberIam) isPolicyInformationProviderCredentialProvider() {
+}
+func (v *PolicyInformationProviderCredentialProviderMemberIam) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyInformationProviderCredentialProvider_iam)
+	v.Value.SerializeMembers(s)
+	s.CloseStruct()
+}
+func (v *PolicyInformationProviderCredentialProviderMemberIam) Deserialize(d smithy.ShapeDeserializer) error {
+	return v.Value.Deserialize(d)
+}
+
+// Represents the IAM credential type, which only the built-in BedrockGuardrails
+// provider uses. The structure has no fields because the policy engine calls the
+// provider with Amazon Web Services credentials instead of a credential provider.
+type PolicyInformationProviderIamCredentials struct {
+	noSmithyDocumentSerde
+}
+
+func (v *PolicyInformationProviderIamCredentials) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyInformationProviderIamCredentials)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyInformationProviderIamCredentials) SerializeMembers(s smithy.ShapeSerializer) {
+}
+func (v *PolicyInformationProviderIamCredentials) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyInformationProviderIamCredentials, func(s *smithy.Schema) error {
+		switch s {
+		}
+		return nil
+	})
+}
+
+// Describes a method that you can call on the result of a guardrail check.
+// Methods include allowed , which reports whether a profile check allows the
+// content, and the aggregations maxConfidenceScore , minConfidenceScore , count ,
+// and categories . For more information, see [Aggregations].
+//
+// [Aggregations]: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails-policies.html#policy-3p-aggregations
+type PolicyInformationProviderMethod struct {
+
+	// The types of the arguments that the method takes, in order. The list is empty
+	// when the method takes no arguments.
+	//
+	// This member is required.
+	ArgumentTypes []PolicyInformationProviderParameterType
+
+	// The type of the value that the method is called on.
+	//
+	// This member is required.
+	InputType *PolicyInformationProviderParameterType
+
+	// The type of the value that the method returns.
+	//
+	// This member is required.
+	OutputType *PolicyInformationProviderParameterType
+
+	noSmithyDocumentSerde
+}
+
+func (v *PolicyInformationProviderMethod) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyInformationProviderMethod)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyInformationProviderMethod) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ArgumentTypes != nil {
+		serializePolicyInformationProviderParameterTypes(s, schemas.PolicyInformationProviderMethod_argumentTypes, v.ArgumentTypes)
+	}
+	if v.InputType != nil {
+		s.WriteStruct(schemas.PolicyInformationProviderMethod_inputType)
+		v.InputType.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.OutputType != nil {
+		s.WriteStruct(schemas.PolicyInformationProviderMethod_outputType)
+		v.OutputType.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *PolicyInformationProviderMethod) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyInformationProviderMethod, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyInformationProviderMethod_argumentTypes:
+			return deserializePolicyInformationProviderParameterTypes(d, schemas.PolicyInformationProviderMethod_argumentTypes, &v.ArgumentTypes)
+		case schemas.PolicyInformationProviderMethod_inputType:
+			v.InputType = &PolicyInformationProviderParameterType{}
+			return v.InputType.Deserialize(d)
+		case schemas.PolicyInformationProviderMethod_outputType:
+			v.OutputType = &PolicyInformationProviderParameterType{}
+			return v.OutputType.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Describes the type of an argument or result of a guardrail check or method.
+type PolicyInformationProviderParameterType struct {
+
+	// The kind of value. Valid values:
+	//
+	// string A string.
+	//
+	// integer An integer.
+	//
+	// long A long integer.
+	//
+	// bool A Boolean value.
+	//
+	// decimal A decimal number.
+	//
+	// set A set of values of the type in items .
+	//
+	// record A record with the fields in fields .
+	//
+	// This member is required.
+	ParameterType PolicyInformationProviderParameterTypeName
+
+	// The fields and their types, keyed by field name, when parameterType is record .
+	Fields map[string]PolicyInformationProviderParameterType
+
+	// The type of the elements, when parameterType is set .
+	Items *PolicyInformationProviderParameterType
+
+	// The names of the fields that are always present, when parameterType is record .
+	Required []string
+
+	noSmithyDocumentSerde
+}
+
+func (v *PolicyInformationProviderParameterType) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.PolicyInformationProviderParameterType)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *PolicyInformationProviderParameterType) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Fields != nil {
+		serializePolicyInformationProviderFields(s, schemas.PolicyInformationProviderParameterType_fields, v.Fields)
+	}
+	if v.Items != nil {
+		s.WriteStruct(schemas.PolicyInformationProviderParameterType_items)
+		v.Items.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	if v.ParameterType != "" {
+		s.WriteString(schemas.PolicyInformationProviderParameterType_parameterType, string(v.ParameterType))
+	}
+	if v.Required != nil {
+		serializePolicyInformationProviderRequiredFields(s, schemas.PolicyInformationProviderParameterType_required, v.Required)
+	}
+}
+func (v *PolicyInformationProviderParameterType) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.PolicyInformationProviderParameterType, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.PolicyInformationProviderParameterType_fields:
+			return deserializePolicyInformationProviderFields(d, schemas.PolicyInformationProviderParameterType_fields, &v.Fields)
+		case schemas.PolicyInformationProviderParameterType_items:
+			v.Items = &PolicyInformationProviderParameterType{}
+			return v.Items.Deserialize(d)
+		case schemas.PolicyInformationProviderParameterType_parameterType:
+			var ev string
+			if err := d.ReadString(schemas.PolicyInformationProviderParameterType_parameterType, &ev); err != nil {
+				return err
+			}
+			v.ParameterType = PolicyInformationProviderParameterTypeName(ev)
+			return nil
+		case schemas.PolicyInformationProviderParameterType_required:
+			return deserializePolicyInformationProviderRequiredFields(d, schemas.PolicyInformationProviderParameterType_required, &v.Required)
 		}
 		return nil
 	})
@@ -23973,6 +24459,61 @@ func (v *SummaryOverrideConsolidationConfigurationInput) Deserialize(d smithy.Sh
 	})
 }
 
+// A JSON Web Token SVID (JWT-SVID) credential provider for gateway
+// authentication. This structure contains the configuration for authenticating
+// with the target endpoint using a JWT-SVID that represents the gateway's workload
+// identity, scoped to the audience that you specify.
+type SvidCredentialProvider struct {
+
+	// The intended recipient of the web identity token. This value populates the aud
+	// claim in the JWT and should identify the service or application that will
+	// validate and use the token. The external service should verify this claim to
+	// ensure the token was intended for their use. Currently, you can specify only one
+	// audience.
+	Audiences []string
+
+	// The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid
+	// values:
+	//
+	//   - RS256 - RSA with SHA-256
+	//
+	//   - ES384 - ECDSA using the P-384 curve with SHA-384
+	SigningAlgorithm SvidSigningAlgorithm
+
+	noSmithyDocumentSerde
+}
+
+func (v *SvidCredentialProvider) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.SvidCredentialProvider)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *SvidCredentialProvider) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.Audiences != nil {
+		serializeJWTSvidAudienceList(s, schemas.SvidCredentialProvider_audiences, v.Audiences)
+	}
+	if v.SigningAlgorithm != "" {
+		s.WriteString(schemas.SvidCredentialProvider_signingAlgorithm, string(v.SigningAlgorithm))
+	}
+}
+func (v *SvidCredentialProvider) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.SvidCredentialProvider, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.SvidCredentialProvider_audiences:
+			return deserializeJWTSvidAudienceList(d, schemas.SvidCredentialProvider_audiences, &v.Audiences)
+		case schemas.SvidCredentialProvider_signingAlgorithm:
+			var ev string
+			if err := d.ReadString(schemas.SvidCredentialProvider_signingAlgorithm, &ev); err != nil {
+				return err
+			}
+			v.SigningAlgorithm = SvidSigningAlgorithm(ev)
+			return nil
+		}
+		return nil
+	})
+}
+
 // Configuration for synchronizing registry record metadata from an external
 // source.
 type SynchronizationConfiguration struct {
@@ -25432,6 +25973,90 @@ func (v *UpdatedMcpDescriptorFields) Deserialize(d smithy.ShapeDeserializer) err
 	})
 }
 
+// An update to one third-party guardrail provider on a policy engine. To register
+// the provider or change its configuration, set the providerConfiguration field
+// of this object. To remove the provider from the policy engine, send an empty
+// object.
+type UpdatedPolicyInformationProviderConfiguration struct {
+
+	// The configuration fields to set for the provider. Omit this field to remove the
+	// provider from the policy engine.
+	ProviderConfiguration *UpdatePolicyInformationProviderConfiguration
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdatedPolicyInformationProviderConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdatedPolicyInformationProviderConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdatedPolicyInformationProviderConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.ProviderConfiguration != nil {
+		s.WriteStruct(schemas.UpdatedPolicyInformationProviderConfiguration_providerConfiguration)
+		v.ProviderConfiguration.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdatedPolicyInformationProviderConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdatedPolicyInformationProviderConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdatedPolicyInformationProviderConfiguration_providerConfiguration:
+			v.ProviderConfiguration = &UpdatePolicyInformationProviderConfiguration{}
+			return v.ProviderConfiguration.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// A new URL for a third-party guardrail provider. For a provider with a default
+// URL ( CheckPoint , PromptSecurity , or Zscaler ), send an empty object to return
+// to the default URL.
+type UpdatedPolicyInformationProviderUrl struct {
+
+	// The URL of your provider endpoint. For a provider with a default URL ( CheckPoint
+	// , PromptSecurity , or Zscaler ), omit this field to return to the default URL.
+	// The URL must use HTTPS and must not include a port, and its host name must match
+	// the provider:
+	//
+	// CheckPoint api.lakera.ai
+	//
+	// Netskope A subdomain of goskope.com
+	//
+	// PromptSecurity A subdomain of prompt.security
+	//
+	// Rubrik A Rubrik Agent Cloud webhook host name, such as
+	// webhooks.air-prod.predibase.com
+	//
+	// Zscaler api.zseclipse.net or a regional host name such as api.us1.zseclipse.net
+	OptionalValue *string
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdatedPolicyInformationProviderUrl) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdatedPolicyInformationProviderUrl)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdatedPolicyInformationProviderUrl) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.OptionalValue != nil {
+		s.WriteString(schemas.UpdatedPolicyInformationProviderUrl_optionalValue, *v.OptionalValue)
+	}
+}
+func (v *UpdatedPolicyInformationProviderUrl) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdatedPolicyInformationProviderUrl, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdatedPolicyInformationProviderUrl_optionalValue:
+			v.OptionalValue = new(string)
+			return d.ReadString(schemas.UpdatedPolicyInformationProviderUrl_optionalValue, v.OptionalValue)
+		}
+		return nil
+	})
+}
+
 // Wrapper for updating a server definition with PATCH semantics. When present,
 // the server definition is replaced with the provided value. When absent, the
 // server definition is left unchanged. To unset, include the wrapper with the
@@ -25635,6 +26260,52 @@ func (v *UpdatedToolsDefinition) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.UpdatedToolsDefinition_optionalValue:
 			v.OptionalValue = &ToolsDefinition{}
 			return v.OptionalValue.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+// Specifies the configuration fields to change for a third-party guardrail
+// provider. Fields that you omit keep their current values. To register a provider
+// that isn't on the policy engine yet, specify credentialProvider in this object.
+type UpdatePolicyInformationProviderConfiguration struct {
+
+	// The credential provider that the policy engine uses to call the provider.
+	// Specify the API key credential provider in AgentCore Identity that stores your
+	// provider API key.
+	CredentialProvider PolicyInformationProviderCredentialProvider
+
+	// The provider URL to set. For a provider with a default URL ( CheckPoint ,
+	// PromptSecurity , or Zscaler ), send an empty object to return to the default URL.
+	Url *UpdatedPolicyInformationProviderUrl
+
+	noSmithyDocumentSerde
+}
+
+func (v *UpdatePolicyInformationProviderConfiguration) Serialize(s smithy.ShapeSerializer) {
+	s.WriteStruct(schemas.UpdatePolicyInformationProviderConfiguration)
+	v.SerializeMembers(s)
+	s.CloseStruct()
+}
+
+func (v *UpdatePolicyInformationProviderConfiguration) SerializeMembers(s smithy.ShapeSerializer) {
+	if v.CredentialProvider != nil {
+		serializePolicyInformationProviderCredentialProvider(s, schemas.UpdatePolicyInformationProviderConfiguration_credentialProvider, v.CredentialProvider)
+	}
+	if v.Url != nil {
+		s.WriteStruct(schemas.UpdatePolicyInformationProviderConfiguration_url)
+		v.Url.SerializeMembers(s)
+		s.CloseStruct()
+	}
+}
+func (v *UpdatePolicyInformationProviderConfiguration) Deserialize(d smithy.ShapeDeserializer) error {
+	return smithy.ReadStruct(d, schemas.UpdatePolicyInformationProviderConfiguration, func(s *smithy.Schema) error {
+		switch s {
+		case schemas.UpdatePolicyInformationProviderConfiguration_credentialProvider:
+			return deserializePolicyInformationProviderCredentialProvider(d, schemas.UpdatePolicyInformationProviderConfiguration_credentialProvider, &v.CredentialProvider)
+		case schemas.UpdatePolicyInformationProviderConfiguration_url:
+			v.Url = &UpdatedPolicyInformationProviderUrl{}
+			return v.Url.Deserialize(d)
 		}
 		return nil
 	})
@@ -26577,92 +27248,93 @@ type UnknownUnionMember struct {
 	noSmithyDocumentSerde
 }
 
-func (*UnknownUnionMember) isAction()                                 {}
-func (*UnknownUnionMember) isAgentRuntimeArtifact()                   {}
-func (*UnknownUnionMember) isAllowedPort()                            {}
-func (*UnknownUnionMember) isApiSchemaConfiguration()                 {}
-func (*UnknownUnionMember) isAuthorizationData()                      {}
-func (*UnknownUnionMember) isAuthorizerConfiguration()                {}
-func (*UnknownUnionMember) isCertificateConfiguration()               {}
-func (*UnknownUnionMember) isCertificateLocation()                    {}
-func (*UnknownUnionMember) isClaimMatchValueType()                    {}
-func (*UnknownUnionMember) isCode()                                   {}
-func (*UnknownUnionMember) isCodeBasedEvaluatorConfig()               {}
-func (*UnknownUnionMember) isComputeConfiguration()                   {}
-func (*UnknownUnionMember) isCondition()                              {}
-func (*UnknownUnionMember) isConfigurationBundleAction()              {}
-func (*UnknownUnionMember) isConsolidationConfiguration()             {}
-func (*UnknownUnionMember) isContent()                                {}
-func (*UnknownUnionMember) isCredentialProvider()                     {}
-func (*UnknownUnionMember) isCredentialRotationConfig()               {}
-func (*UnknownUnionMember) isCredentialsProviderConfiguration()       {}
-func (*UnknownUnionMember) isCustomConfigurationInput()               {}
-func (*UnknownUnionMember) isCustomConsolidationConfiguration()       {}
-func (*UnknownUnionMember) isCustomConsolidationConfigurationInput()  {}
-func (*UnknownUnionMember) isCustomExtractionConfiguration()          {}
-func (*UnknownUnionMember) isCustomExtractionConfigurationInput()     {}
-func (*UnknownUnionMember) isCustomReflectionConfiguration()          {}
-func (*UnknownUnionMember) isCustomReflectionConfigurationInput()     {}
-func (*UnknownUnionMember) isDataSourceConfig()                       {}
-func (*UnknownUnionMember) isDataSourceType()                         {}
-func (*UnknownUnionMember) isDimensionRatingScale()                   {}
-func (*UnknownUnionMember) isEvaluatorConfig()                        {}
-func (*UnknownUnionMember) isEvaluatorModelConfig()                   {}
-func (*UnknownUnionMember) isEvaluatorReference()                     {}
-func (*UnknownUnionMember) isExtractionConfig()                       {}
-func (*UnknownUnionMember) isExtractionConfiguration()                {}
-func (*UnknownUnionMember) isFilesystemConfiguration()                {}
-func (*UnknownUnionMember) isFilterValue()                            {}
-func (*UnknownUnionMember) isGatewayProtocolConfiguration()           {}
-func (*UnknownUnionMember) isHarnessEnvironmentArtifact()             {}
-func (*UnknownUnionMember) isHarnessEnvironmentProvider()             {}
-func (*UnknownUnionMember) isHarnessEnvironmentProviderRequest()      {}
-func (*UnknownUnionMember) isHarnessGatewayOutboundAuth()             {}
-func (*UnknownUnionMember) isHarnessHook()                            {}
-func (*UnknownUnionMember) isHarnessHookTarget()                      {}
-func (*UnknownUnionMember) isHarnessMemoryConfiguration()             {}
-func (*UnknownUnionMember) isHarnessModelConfiguration()              {}
-func (*UnknownUnionMember) isHarnessRemoteMcpOutboundAuth()           {}
-func (*UnknownUnionMember) isHarnessSkill()                           {}
-func (*UnknownUnionMember) isHarnessSystemContentBlock()              {}
-func (*UnknownUnionMember) isHarnessToolConfiguration()               {}
-func (*UnknownUnionMember) isHarnessTruncationStrategyConfiguration() {}
-func (*UnknownUnionMember) isHttpTargetConfiguration()                {}
-func (*UnknownUnionMember) isInferenceTargetConfiguration()           {}
-func (*UnknownUnionMember) isInterceptorConfiguration()               {}
-func (*UnknownUnionMember) isInterceptorPayloadExclusionSelector()    {}
-func (*UnknownUnionMember) isLaunchTemplateSource()                   {}
-func (*UnknownUnionMember) isLifecycleHookAction()                    {}
-func (*UnknownUnionMember) isMatchPrincipalEntry()                    {}
-func (*UnknownUnionMember) isMcpTargetConfiguration()                 {}
-func (*UnknownUnionMember) isMcpToolSchemaConfiguration()             {}
-func (*UnknownUnionMember) isMemoryStrategyInput()                    {}
-func (*UnknownUnionMember) isModifyConsolidationConfiguration()       {}
-func (*UnknownUnionMember) isModifyExtractionConfiguration()          {}
-func (*UnknownUnionMember) isModifyReflectionConfiguration()          {}
-func (*UnknownUnionMember) isOauth2Discovery()                        {}
-func (*UnknownUnionMember) isOauth2ProviderConfigInput()              {}
-func (*UnknownUnionMember) isOauth2ProviderConfigOutput()             {}
-func (*UnknownUnionMember) isOperatingSystemConfiguration()           {}
-func (*UnknownUnionMember) isPaymentProviderConfigurationInput()      {}
-func (*UnknownUnionMember) isPaymentProviderConfigurationOutput()     {}
-func (*UnknownUnionMember) isPolicyDefinition()                       {}
-func (*UnknownUnionMember) isPrivateEndpoint()                        {}
-func (*UnknownUnionMember) isPrivateKeySource()                       {}
-func (*UnknownUnionMember) isRatingScale()                            {}
-func (*UnknownUnionMember) isRecordExpirySpecification()              {}
-func (*UnknownUnionMember) isReflectionConfiguration()                {}
-func (*UnknownUnionMember) isRegistryRecordCredentialProviderUnion()  {}
-func (*UnknownUnionMember) isRequestHeaderConfiguration()             {}
-func (*UnknownUnionMember) isResource()                               {}
-func (*UnknownUnionMember) isResourceLocation()                       {}
-func (*UnknownUnionMember) isRouteToTargetAction()                    {}
-func (*UnknownUnionMember) isSelfManagedLatticeResource()             {}
-func (*UnknownUnionMember) isStreamDeliveryResource()                 {}
-func (*UnknownUnionMember) isTargetConfiguration()                    {}
-func (*UnknownUnionMember) isToolSchema()                             {}
-func (*UnknownUnionMember) isToolsFileSystemConfiguration()           {}
-func (*UnknownUnionMember) isTriggerCondition()                       {}
-func (*UnknownUnionMember) isTriggerConditionInput()                  {}
-func (*UnknownUnionMember) isValidation()                             {}
-func (*UnknownUnionMember) isVolumeConfiguration()                    {}
+func (*UnknownUnionMember) isAction()                                      {}
+func (*UnknownUnionMember) isAgentRuntimeArtifact()                        {}
+func (*UnknownUnionMember) isAllowedPort()                                 {}
+func (*UnknownUnionMember) isApiSchemaConfiguration()                      {}
+func (*UnknownUnionMember) isAuthorizationData()                           {}
+func (*UnknownUnionMember) isAuthorizerConfiguration()                     {}
+func (*UnknownUnionMember) isCertificateConfiguration()                    {}
+func (*UnknownUnionMember) isCertificateLocation()                         {}
+func (*UnknownUnionMember) isClaimMatchValueType()                         {}
+func (*UnknownUnionMember) isCode()                                        {}
+func (*UnknownUnionMember) isCodeBasedEvaluatorConfig()                    {}
+func (*UnknownUnionMember) isComputeConfiguration()                        {}
+func (*UnknownUnionMember) isCondition()                                   {}
+func (*UnknownUnionMember) isConfigurationBundleAction()                   {}
+func (*UnknownUnionMember) isConsolidationConfiguration()                  {}
+func (*UnknownUnionMember) isContent()                                     {}
+func (*UnknownUnionMember) isCredentialProvider()                          {}
+func (*UnknownUnionMember) isCredentialRotationConfig()                    {}
+func (*UnknownUnionMember) isCredentialsProviderConfiguration()            {}
+func (*UnknownUnionMember) isCustomConfigurationInput()                    {}
+func (*UnknownUnionMember) isCustomConsolidationConfiguration()            {}
+func (*UnknownUnionMember) isCustomConsolidationConfigurationInput()       {}
+func (*UnknownUnionMember) isCustomExtractionConfiguration()               {}
+func (*UnknownUnionMember) isCustomExtractionConfigurationInput()          {}
+func (*UnknownUnionMember) isCustomReflectionConfiguration()               {}
+func (*UnknownUnionMember) isCustomReflectionConfigurationInput()          {}
+func (*UnknownUnionMember) isDataSourceConfig()                            {}
+func (*UnknownUnionMember) isDataSourceType()                              {}
+func (*UnknownUnionMember) isDimensionRatingScale()                        {}
+func (*UnknownUnionMember) isEvaluatorConfig()                             {}
+func (*UnknownUnionMember) isEvaluatorModelConfig()                        {}
+func (*UnknownUnionMember) isEvaluatorReference()                          {}
+func (*UnknownUnionMember) isExtractionConfig()                            {}
+func (*UnknownUnionMember) isExtractionConfiguration()                     {}
+func (*UnknownUnionMember) isFilesystemConfiguration()                     {}
+func (*UnknownUnionMember) isFilterValue()                                 {}
+func (*UnknownUnionMember) isGatewayProtocolConfiguration()                {}
+func (*UnknownUnionMember) isHarnessEnvironmentArtifact()                  {}
+func (*UnknownUnionMember) isHarnessEnvironmentProvider()                  {}
+func (*UnknownUnionMember) isHarnessEnvironmentProviderRequest()           {}
+func (*UnknownUnionMember) isHarnessGatewayOutboundAuth()                  {}
+func (*UnknownUnionMember) isHarnessHook()                                 {}
+func (*UnknownUnionMember) isHarnessHookTarget()                           {}
+func (*UnknownUnionMember) isHarnessMemoryConfiguration()                  {}
+func (*UnknownUnionMember) isHarnessModelConfiguration()                   {}
+func (*UnknownUnionMember) isHarnessRemoteMcpOutboundAuth()                {}
+func (*UnknownUnionMember) isHarnessSkill()                                {}
+func (*UnknownUnionMember) isHarnessSystemContentBlock()                   {}
+func (*UnknownUnionMember) isHarnessToolConfiguration()                    {}
+func (*UnknownUnionMember) isHarnessTruncationStrategyConfiguration()      {}
+func (*UnknownUnionMember) isHttpTargetConfiguration()                     {}
+func (*UnknownUnionMember) isInferenceTargetConfiguration()                {}
+func (*UnknownUnionMember) isInterceptorConfiguration()                    {}
+func (*UnknownUnionMember) isInterceptorPayloadExclusionSelector()         {}
+func (*UnknownUnionMember) isLaunchTemplateSource()                        {}
+func (*UnknownUnionMember) isLifecycleHookAction()                         {}
+func (*UnknownUnionMember) isMatchPrincipalEntry()                         {}
+func (*UnknownUnionMember) isMcpTargetConfiguration()                      {}
+func (*UnknownUnionMember) isMcpToolSchemaConfiguration()                  {}
+func (*UnknownUnionMember) isMemoryStrategyInput()                         {}
+func (*UnknownUnionMember) isModifyConsolidationConfiguration()            {}
+func (*UnknownUnionMember) isModifyExtractionConfiguration()               {}
+func (*UnknownUnionMember) isModifyReflectionConfiguration()               {}
+func (*UnknownUnionMember) isOauth2Discovery()                             {}
+func (*UnknownUnionMember) isOauth2ProviderConfigInput()                   {}
+func (*UnknownUnionMember) isOauth2ProviderConfigOutput()                  {}
+func (*UnknownUnionMember) isOperatingSystemConfiguration()                {}
+func (*UnknownUnionMember) isPaymentProviderConfigurationInput()           {}
+func (*UnknownUnionMember) isPaymentProviderConfigurationOutput()          {}
+func (*UnknownUnionMember) isPolicyDefinition()                            {}
+func (*UnknownUnionMember) isPolicyInformationProviderCredentialProvider() {}
+func (*UnknownUnionMember) isPrivateEndpoint()                             {}
+func (*UnknownUnionMember) isPrivateKeySource()                            {}
+func (*UnknownUnionMember) isRatingScale()                                 {}
+func (*UnknownUnionMember) isRecordExpirySpecification()                   {}
+func (*UnknownUnionMember) isReflectionConfiguration()                     {}
+func (*UnknownUnionMember) isRegistryRecordCredentialProviderUnion()       {}
+func (*UnknownUnionMember) isRequestHeaderConfiguration()                  {}
+func (*UnknownUnionMember) isResource()                                    {}
+func (*UnknownUnionMember) isResourceLocation()                            {}
+func (*UnknownUnionMember) isRouteToTargetAction()                         {}
+func (*UnknownUnionMember) isSelfManagedLatticeResource()                  {}
+func (*UnknownUnionMember) isStreamDeliveryResource()                      {}
+func (*UnknownUnionMember) isTargetConfiguration()                         {}
+func (*UnknownUnionMember) isToolSchema()                                  {}
+func (*UnknownUnionMember) isToolsFileSystemConfiguration()                {}
+func (*UnknownUnionMember) isTriggerCondition()                            {}
+func (*UnknownUnionMember) isTriggerConditionInput()                       {}
+func (*UnknownUnionMember) isValidation()                                  {}
+func (*UnknownUnionMember) isVolumeConfiguration()                         {}

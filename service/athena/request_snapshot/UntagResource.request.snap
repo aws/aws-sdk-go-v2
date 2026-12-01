@@ -1,6 +1,3 @@
-POST /
+DELETE /tags/__ResourceARN__?TagKeys=__Member__&TagKeys=__Member__
 
-Content-Type: application/x-amz-json-1.1
-X-Amz-Target: AmazonAthena.UntagResource
 
-{"ResourceARN":"__ResourceARN__","TagKeys":["__Member__","__Member__"]}

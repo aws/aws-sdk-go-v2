@@ -88,6 +88,16 @@ var DescribeBudgets = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DescribeBudgets",
 }, smithy.ShapeTypeOperation, 0)
 
+var DescribeBudgetSpend = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "DescribeBudgetSpend",
+}, smithy.ShapeTypeOperation, 0)
+
+var DescribeBudgetSpendForPrincipal = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "DescribeBudgetSpendForPrincipal",
+}, smithy.ShapeTypeOperation, 0)
+
 var DescribeNotificationsForBudget = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "DescribeNotificationsForBudget",
@@ -261,12 +271,14 @@ var ActionThreshold_ActionThresholdType *smithy.Schema
 var ActionType = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "ActionType",
-}, smithy.ShapeTypeEnum, 3)
+}, smithy.ShapeTypeEnum, 4)
 var ActionType_IAM *smithy.Schema
 
 var ActionType_SCP *smithy.Schema
 
 var ActionType_SSM *smithy.Schema
+
+var ActionType_BlockService *smithy.Schema
 
 var _AdjustmentPeriod = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
@@ -316,13 +328,29 @@ var BillingViewHealthStatusException = smithy.NewSchema(smithy.ShapeID{
 	&smithytraits.HTTPError{Code: 400})
 var BillingViewHealthStatusException_Message *smithy.Schema
 
+var BlockedService = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "BlockedService",
+}, smithy.ShapeTypeEnum, 1)
+var BlockedService_BEDROCK *smithy.Schema
+
+var BlockServiceActionDefinition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "BlockServiceActionDefinition",
+}, smithy.ShapeTypeStructure, 1)
+var BlockServiceActionDefinition_Service *smithy.Schema
+
 var Budget = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "Budget",
-}, smithy.ShapeTypeStructure, 15)
+}, smithy.ShapeTypeStructure, 18)
 var Budget_BudgetName *smithy.Schema
 
 var Budget_BudgetLimit *smithy.Schema
+
+var Budget_BudgetLimitDimensions *smithy.Schema
+
+var Budget_SpendAttributions *smithy.Schema
 
 var Budget_PlannedBudgetLimits *smithy.Schema
 
@@ -350,6 +378,8 @@ var Budget_BillingViewArn *smithy.Schema
 
 var Budget_HealthStatus *smithy.Schema
 
+var Budget_SpendSummary *smithy.Schema
+
 var BudgetedAndActualAmounts = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "BudgetedAndActualAmounts",
@@ -365,6 +395,31 @@ var _BudgetedAndActualAmountsList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "BudgetedAndActualAmountsList",
 }, smithy.ShapeTypeList, 1)
 var _BudgetedAndActualAmountsList_member *smithy.Schema
+
+var BudgetLimitDimension = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "BudgetLimitDimension",
+}, smithy.ShapeTypeStructure, 2)
+var BudgetLimitDimension_Type *smithy.Schema
+
+var BudgetLimitDimension_Key *smithy.Schema
+
+var _BudgetLimitDimensionKey = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "BudgetLimitDimensionKey",
+}, smithy.ShapeTypeString, 0)
+
+var _BudgetLimitDimensions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "BudgetLimitDimensions",
+}, smithy.ShapeTypeList, 1)
+var _BudgetLimitDimensions_member *smithy.Schema
+
+var BudgetLimitDimensionType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "BudgetLimitDimensionType",
+}, smithy.ShapeTypeEnum, 1)
+var BudgetLimitDimensionType_DIMENSION *smithy.Schema
 
 var _BudgetName = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
@@ -506,17 +561,19 @@ var CreationLimitExceededException_Message *smithy.Schema
 var Definition = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "Definition",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 4)
 var Definition_IamActionDefinition *smithy.Schema
 
 var Definition_ScpActionDefinition *smithy.Schema
 
 var Definition_SsmActionDefinition *smithy.Schema
 
+var Definition_BlockServiceActionDefinition *smithy.Schema
+
 var Dimension = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "Dimension",
-}, smithy.ShapeTypeEnum, 33)
+}, smithy.ShapeTypeEnum, 36)
 var Dimension_AZ *smithy.Schema
 
 var Dimension_INSTANCE_TYPE *smithy.Schema
@@ -530,6 +587,12 @@ var Dimension_OPERATION *smithy.Schema
 var Dimension_PURCHASE_TYPE *smithy.Schema
 
 var Dimension_REGION *smithy.Schema
+
+var Dimension_IDENTITY_CENTER_USER *smithy.Schema
+
+var Dimension_IDENTITY_CENTER_GROUP *smithy.Schema
+
+var Dimension_IAM_PRINCIPAL *smithy.Schema
 
 var Dimension_SERVICE *smithy.Schema
 
@@ -642,7 +705,7 @@ var ExpiredNextTokenException_Message *smithy.Schema
 var Expression = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "Expression",
-}, smithy.ShapeTypeStructure, 7)
+}, smithy.ShapeTypeStructure, 8)
 var Expression_Or *smithy.Schema
 
 var Expression_And *smithy.Schema
@@ -650,6 +713,8 @@ var Expression_And *smithy.Schema
 var Expression_Not *smithy.Schema
 
 var Expression_Dimensions *smithy.Schema
+
+var Expression_IdentityCenterAttributes *smithy.Schema
 
 var Expression_Tags *smithy.Schema
 
@@ -688,6 +753,20 @@ var _Group = smithy.NewSchema(smithy.ShapeID{
 	Name:      "Group",
 }, smithy.ShapeTypeString, 0)
 
+var GroupDefinition = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "GroupDefinition",
+}, smithy.ShapeTypeStructure, 2)
+var GroupDefinition_Type *smithy.Schema
+
+var GroupDefinition_Key *smithy.Schema
+
+var _GroupDefinitions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "GroupDefinitions",
+}, smithy.ShapeTypeList, 1)
+var _GroupDefinitions_member *smithy.Schema
+
 var _Groups = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "Groups",
@@ -707,7 +786,7 @@ var HealthStatus_LastUpdatedTime *smithy.Schema
 var HealthStatusReason = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "HealthStatusReason",
-}, smithy.ShapeTypeEnum, 4)
+}, smithy.ShapeTypeEnum, 5)
 var HealthStatusReason_BILLING_VIEW_NO_ACCESS *smithy.Schema
 
 var HealthStatusReason_BILLING_VIEW_UNHEALTHY *smithy.Schema
@@ -715,6 +794,8 @@ var HealthStatusReason_BILLING_VIEW_UNHEALTHY *smithy.Schema
 var HealthStatusReason_FILTER_INVALID *smithy.Schema
 
 var HealthStatusReason_MULTI_YEAR_HISTORICAL_DATA_DISABLED *smithy.Schema
+
+var HealthStatusReason_IDENTITY_CENTER_PREFERENCE_CHANGED *smithy.Schema
 
 var HealthStatusValue = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
@@ -743,6 +824,44 @@ var IamActionDefinition_Roles *smithy.Schema
 var IamActionDefinition_Groups *smithy.Schema
 
 var IamActionDefinition_Users *smithy.Schema
+
+var IdentityCenterAttributeName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "IdentityCenterAttributeName",
+}, smithy.ShapeTypeEnum, 4)
+var IdentityCenterAttributeName_ORGANIZATION *smithy.Schema
+
+var IdentityCenterAttributeName_DIVISION *smithy.Schema
+
+var IdentityCenterAttributeName_DEPARTMENT *smithy.Schema
+
+var IdentityCenterAttributeName_COSTCENTER *smithy.Schema
+
+var _IdentityCenterAttributeValue = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "IdentityCenterAttributeValue",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _IdentityCenterAttributeValueList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "IdentityCenterAttributeValueList",
+}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
+var _IdentityCenterAttributeValueList_member *smithy.Schema
+
+var IdentityCenterAttributeValues = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "IdentityCenterAttributeValues",
+}, smithy.ShapeTypeStructure, 3)
+var IdentityCenterAttributeValues_Key *smithy.Schema
+
+var IdentityCenterAttributeValues_Values *smithy.Schema
+
+var IdentityCenterAttributeValues_MatchOptions *smithy.Schema
+
+var _InAlarmCount = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "InAlarmCount",
+}, smithy.ShapeTypeInteger, 0)
 
 var _InstanceId = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
@@ -775,6 +894,14 @@ var InvalidParameterException = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1, &smithytraits.Error{Type: "client"},
 	&smithytraits.HTTPError{Code: 400})
 var InvalidParameterException_Message *smithy.Schema
+
+var LimitStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "LimitStatus",
+}, smithy.ShapeTypeEnum, 2)
+var LimitStatus_WITHIN_LIMIT *smithy.Schema
+
+var LimitStatus_LIMIT_REACHED *smithy.Schema
 
 var MatchOption = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
@@ -820,7 +947,7 @@ var _MaxResultsDescribeBudgets = smithy.NewSchema(smithy.ShapeID{
 var Metric = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "Metric",
-}, smithy.ShapeTypeEnum, 8)
+}, smithy.ShapeTypeEnum, 10)
 var Metric_BLENDED_COST *smithy.Schema
 
 var Metric_UNBLENDED_COST *smithy.Schema
@@ -837,11 +964,21 @@ var Metric_NORMALIZED_USAGE_AMOUNT *smithy.Schema
 
 var Metric_HOURS *smithy.Schema
 
+var Metric_PUBLIC_ON_DEMAND_COST *smithy.Schema
+
+var Metric_ESTIMATED_CONTRACTED_COST *smithy.Schema
+
 var _Metrics = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "Metrics",
 }, smithy.ShapeTypeList, 1)
 var _Metrics_member *smithy.Schema
+
+var _MetricsFilter = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "MetricsFilter",
+}, smithy.ShapeTypeList, 1)
+var _MetricsFilter_member *smithy.Schema
 
 var NotFoundException = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
@@ -853,7 +990,7 @@ var NotFoundException_Message *smithy.Schema
 var Notification = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "Notification",
-}, smithy.ShapeTypeStructure, 5)
+}, smithy.ShapeTypeStructure, 6)
 var Notification_NotificationType *smithy.Schema
 
 var Notification_ComparisonOperator *smithy.Schema
@@ -863,6 +1000,8 @@ var Notification_Threshold *smithy.Schema
 var Notification_ThresholdType *smithy.Schema
 
 var Notification_NotificationState *smithy.Schema
+
+var Notification_InAlarmCount *smithy.Schema
 
 var _Notifications = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
@@ -914,6 +1053,34 @@ var _NumericValue = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "NumericValue",
 }, smithy.ShapeTypeString, 0)
+
+var PerBudgetSpendItem = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "PerBudgetSpendItem",
+}, smithy.ShapeTypeStructure, 9)
+var PerBudgetSpendItem_BudgetName *smithy.Schema
+
+var PerBudgetSpendItem_BudgetLimit *smithy.Schema
+
+var PerBudgetSpendItem_TimePeriod *smithy.Schema
+
+var PerBudgetSpendItem_Spend *smithy.Schema
+
+var PerBudgetSpendItem_LimitStatus *smithy.Schema
+
+var PerBudgetSpendItem_LastUsageTime *smithy.Schema
+
+var PerBudgetSpendItem_BudgetLimitDimensions *smithy.Schema
+
+var PerBudgetSpendItem_LastUpdatedTime *smithy.Schema
+
+var PerBudgetSpendItem_Keys *smithy.Schema
+
+var _PerBudgetSpendItemList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "PerBudgetSpendItemList",
+}, smithy.ShapeTypeList, 1)
+var _PerBudgetSpendItemList_member *smithy.Schema
 
 var _PlannedBudgetLimits = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
@@ -1029,6 +1196,92 @@ var Spend_Amount *smithy.Schema
 
 var Spend_Unit *smithy.Schema
 
+var SpendAttribution = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "SpendAttribution",
+}, smithy.ShapeTypeEnum, 2)
+var SpendAttribution_IDENTITY_CENTER_USER *smithy.Schema
+
+var SpendAttribution_IAM_PRINCIPAL *smithy.Schema
+
+var _SpendAttributions = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "SpendAttributions",
+}, smithy.ShapeTypeList, 1)
+var _SpendAttributions_member *smithy.Schema
+
+var SpendGroup = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "SpendGroup",
+}, smithy.ShapeTypeStructure, 4)
+var SpendGroup_Keys *smithy.Schema
+
+var SpendGroup_Spend *smithy.Schema
+
+var SpendGroup_LimitStatus *smithy.Schema
+
+var SpendGroup_LastUsageTime *smithy.Schema
+
+var _SpendGroupKey = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "SpendGroupKey",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var _SpendGroupKeys = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "SpendGroupKeys",
+}, smithy.ShapeTypeList, 1, &smithytraits.Sensitive{})
+var _SpendGroupKeys_member *smithy.Schema
+
+var _SpendGroupList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "SpendGroupList",
+}, smithy.ShapeTypeList, 1)
+var _SpendGroupList_member *smithy.Schema
+
+var _SpendPaginationToken = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "SpendPaginationToken",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var SpendPrincipal = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "SpendPrincipal",
+}, smithy.ShapeTypeStructure, 2)
+var SpendPrincipal_Type *smithy.Schema
+
+var SpendPrincipal_Id *smithy.Schema
+
+var _SpendPrincipalCount = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "SpendPrincipalCount",
+}, smithy.ShapeTypeInteger, 0)
+
+var _SpendPrincipalInputId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "SpendPrincipalInputId",
+}, smithy.ShapeTypeString, 0, &smithytraits.Sensitive{})
+
+var SpendPrincipalType = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "SpendPrincipalType",
+}, smithy.ShapeTypeEnum, 2)
+var SpendPrincipalType_IDENTITY_CENTER_USER *smithy.Schema
+
+var SpendPrincipalType_IAM_PRINCIPAL *smithy.Schema
+
+var SpendSummary = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "SpendSummary",
+}, smithy.ShapeTypeStructure, 4)
+var SpendSummary_PrincipalsWithSpend *smithy.Schema
+
+var SpendSummary_LimitsReached *smithy.Schema
+
+var SpendSummary_TotalSpend *smithy.Schema
+
+var SpendSummary_LastUpdatedTime *smithy.Schema
+
 var SsmActionDefinition = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "SsmActionDefinition",
@@ -1118,8 +1371,10 @@ var TimePeriod_End *smithy.Schema
 var TimeUnit = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "TimeUnit",
-}, smithy.ShapeTypeEnum, 5)
+}, smithy.ShapeTypeEnum, 6)
 var TimeUnit_DAILY *smithy.Schema
+
+var TimeUnit_WEEKLY *smithy.Schema
 
 var TimeUnit_MONTHLY *smithy.Schema
 
@@ -1353,12 +1608,14 @@ var DescribeBudgetActionResponse_Action *smithy.Schema
 var DescribeBudgetActionsForAccountRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "DescribeBudgetActionsForAccountRequest",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 4)
 var DescribeBudgetActionsForAccountRequest_AccountId *smithy.Schema
 
 var DescribeBudgetActionsForAccountRequest_MaxResults *smithy.Schema
 
 var DescribeBudgetActionsForAccountRequest_NextToken *smithy.Schema
+
+var DescribeBudgetActionsForAccountRequest_Metrics *smithy.Schema
 
 var DescribeBudgetActionsForAccountResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
@@ -1401,12 +1658,14 @@ var DescribeBudgetRequest_ShowFilterExpression *smithy.Schema
 var DescribeBudgetNotificationsForAccountRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "DescribeBudgetNotificationsForAccountRequest",
-}, smithy.ShapeTypeStructure, 3)
+}, smithy.ShapeTypeStructure, 4)
 var DescribeBudgetNotificationsForAccountRequest_AccountId *smithy.Schema
 
 var DescribeBudgetNotificationsForAccountRequest_MaxResults *smithy.Schema
 
 var DescribeBudgetNotificationsForAccountRequest_NextToken *smithy.Schema
+
+var DescribeBudgetNotificationsForAccountRequest_Metrics *smithy.Schema
 
 var DescribeBudgetNotificationsForAccountResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
@@ -1447,7 +1706,7 @@ var DescribeBudgetPerformanceHistoryResponse_NextToken *smithy.Schema
 var DescribeBudgetsRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "DescribeBudgetsRequest",
-}, smithy.ShapeTypeStructure, 4)
+}, smithy.ShapeTypeStructure, 5)
 var DescribeBudgetsRequest_AccountId *smithy.Schema
 
 var DescribeBudgetsRequest_MaxResults *smithy.Schema
@@ -1456,6 +1715,8 @@ var DescribeBudgetsRequest_NextToken *smithy.Schema
 
 var DescribeBudgetsRequest_ShowFilterExpression *smithy.Schema
 
+var DescribeBudgetsRequest_Metrics *smithy.Schema
+
 var DescribeBudgetsResponse = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
 	Name:      "DescribeBudgetsResponse",
@@ -1463,6 +1724,60 @@ var DescribeBudgetsResponse = smithy.NewSchema(smithy.ShapeID{
 var DescribeBudgetsResponse_Budgets *smithy.Schema
 
 var DescribeBudgetsResponse_NextToken *smithy.Schema
+
+var DescribeBudgetSpendForPrincipalRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "DescribeBudgetSpendForPrincipalRequest",
+}, smithy.ShapeTypeStructure, 4)
+var DescribeBudgetSpendForPrincipalRequest_AccountId *smithy.Schema
+
+var DescribeBudgetSpendForPrincipalRequest_Principal *smithy.Schema
+
+var DescribeBudgetSpendForPrincipalRequest_MaxResults *smithy.Schema
+
+var DescribeBudgetSpendForPrincipalRequest_NextToken *smithy.Schema
+
+var DescribeBudgetSpendForPrincipalResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "DescribeBudgetSpendForPrincipalResponse",
+}, smithy.ShapeTypeStructure, 2)
+var DescribeBudgetSpendForPrincipalResponse_SpendByBudget *smithy.Schema
+
+var DescribeBudgetSpendForPrincipalResponse_NextToken *smithy.Schema
+
+var DescribeBudgetSpendRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "DescribeBudgetSpendRequest",
+}, smithy.ShapeTypeStructure, 6)
+var DescribeBudgetSpendRequest_AccountId *smithy.Schema
+
+var DescribeBudgetSpendRequest_BudgetName *smithy.Schema
+
+var DescribeBudgetSpendRequest_GroupBy *smithy.Schema
+
+var DescribeBudgetSpendRequest_FilterExpression *smithy.Schema
+
+var DescribeBudgetSpendRequest_MaxResults *smithy.Schema
+
+var DescribeBudgetSpendRequest_NextToken *smithy.Schema
+
+var DescribeBudgetSpendResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.budgets",
+	Name:      "DescribeBudgetSpendResponse",
+}, smithy.ShapeTypeStructure, 7)
+var DescribeBudgetSpendResponse_BudgetLimit *smithy.Schema
+
+var DescribeBudgetSpendResponse_BudgetLimitDimensions *smithy.Schema
+
+var DescribeBudgetSpendResponse_GroupDefinitions *smithy.Schema
+
+var DescribeBudgetSpendResponse_SpendByGroup *smithy.Schema
+
+var DescribeBudgetSpendResponse_TimePeriod *smithy.Schema
+
+var DescribeBudgetSpendResponse_LastUpdatedTime *smithy.Schema
+
+var DescribeBudgetSpendResponse_NextToken *smithy.Schema
 
 var DescribeNotificationsForBudgetRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.budgets",
@@ -1666,6 +1981,8 @@ func init() {
 
 	ActionType_SSM = ActionType.AddMember("SSM", smithyprelude.Unit)
 
+	ActionType_BlockService = ActionType.AddMember("BlockService", smithyprelude.Unit)
+
 	ThresholdType_PERCENTAGE = ThresholdType.AddMember("PERCENTAGE", smithyprelude.Unit)
 
 	ThresholdType_ABSOLUTE_VALUE = ThresholdType.AddMember("ABSOLUTE_VALUE", smithyprelude.Unit)
@@ -1706,11 +2023,17 @@ func init() {
 
 	SsmActionDefinition_InstanceIds = SsmActionDefinition.AddMember("InstanceIds", _InstanceIds)
 
+	BlockedService_BEDROCK = BlockedService.AddMember("BEDROCK", smithyprelude.Unit)
+
+	BlockServiceActionDefinition_Service = BlockServiceActionDefinition.AddMember("Service", BlockedService)
+
 	Definition_IamActionDefinition = Definition.AddMember("IamActionDefinition", IamActionDefinition)
 
 	Definition_ScpActionDefinition = Definition.AddMember("ScpActionDefinition", ScpActionDefinition)
 
 	Definition_SsmActionDefinition = Definition.AddMember("SsmActionDefinition", SsmActionDefinition)
+
+	Definition_BlockServiceActionDefinition = Definition.AddMember("BlockServiceActionDefinition", BlockServiceActionDefinition)
 
 	ApprovalModel_AUTO = ApprovalModel.AddMember("AUTO", smithyprelude.Unit)
 
@@ -1812,6 +2135,20 @@ func init() {
 
 	Spend_Unit = Spend.AddMember("Unit", _UnitValue)
 
+	BudgetLimitDimensionType_DIMENSION = BudgetLimitDimensionType.AddMember("DIMENSION", smithyprelude.Unit)
+
+	BudgetLimitDimension_Type = BudgetLimitDimension.AddMember("Type", BudgetLimitDimensionType)
+
+	BudgetLimitDimension_Key = BudgetLimitDimension.AddMember("Key", _BudgetLimitDimensionKey)
+
+	_BudgetLimitDimensions_member = _BudgetLimitDimensions.AddMember("member", BudgetLimitDimension)
+
+	SpendAttribution_IDENTITY_CENTER_USER = SpendAttribution.AddMember("IDENTITY_CENTER_USER", smithyprelude.Unit)
+
+	SpendAttribution_IAM_PRINCIPAL = SpendAttribution.AddMember("IAM_PRINCIPAL", smithyprelude.Unit)
+
+	_SpendAttributions_member = _SpendAttributions.AddMember("member", SpendAttribution)
+
 	_PlannedBudgetLimits_key = _PlannedBudgetLimits.AddMember("key", _GenericString)
 
 	_PlannedBudgetLimits_value = _PlannedBudgetLimits.AddMember("value", Spend)
@@ -1845,6 +2182,8 @@ func init() {
 	CostTypes_UseAmortized = CostTypes.AddMember("UseAmortized", _NullableBoolean)
 
 	TimeUnit_DAILY = TimeUnit.AddMember("DAILY", smithyprelude.Unit)
+
+	TimeUnit_WEEKLY = TimeUnit.AddMember("WEEKLY", smithyprelude.Unit)
 
 	TimeUnit_MONTHLY = TimeUnit.AddMember("MONTHLY", smithyprelude.Unit)
 
@@ -1889,6 +2228,12 @@ func init() {
 	Dimension_PURCHASE_TYPE = Dimension.AddMember("PURCHASE_TYPE", smithyprelude.Unit)
 
 	Dimension_REGION = Dimension.AddMember("REGION", smithyprelude.Unit)
+
+	Dimension_IDENTITY_CENTER_USER = Dimension.AddMember("IDENTITY_CENTER_USER", smithyprelude.Unit)
+
+	Dimension_IDENTITY_CENTER_GROUP = Dimension.AddMember("IDENTITY_CENTER_GROUP", smithyprelude.Unit)
+
+	Dimension_IAM_PRINCIPAL = Dimension.AddMember("IAM_PRINCIPAL", smithyprelude.Unit)
 
 	Dimension_SERVICE = Dimension.AddMember("SERVICE", smithyprelude.Unit)
 
@@ -1968,6 +2313,22 @@ func init() {
 
 	ExpressionDimensionValues_MatchOptions = ExpressionDimensionValues.AddMember("MatchOptions", _MatchOptions)
 
+	IdentityCenterAttributeName_ORGANIZATION = IdentityCenterAttributeName.AddMember("ORGANIZATION", smithyprelude.Unit)
+
+	IdentityCenterAttributeName_DIVISION = IdentityCenterAttributeName.AddMember("DIVISION", smithyprelude.Unit)
+
+	IdentityCenterAttributeName_DEPARTMENT = IdentityCenterAttributeName.AddMember("DEPARTMENT", smithyprelude.Unit)
+
+	IdentityCenterAttributeName_COSTCENTER = IdentityCenterAttributeName.AddMember("COSTCENTER", smithyprelude.Unit)
+
+	_IdentityCenterAttributeValueList_member = _IdentityCenterAttributeValueList.AddMember("member", _IdentityCenterAttributeValue)
+
+	IdentityCenterAttributeValues_Key = IdentityCenterAttributeValues.AddMember("Key", IdentityCenterAttributeName)
+
+	IdentityCenterAttributeValues_Values = IdentityCenterAttributeValues.AddMember("Values", _IdentityCenterAttributeValueList)
+
+	IdentityCenterAttributeValues_MatchOptions = IdentityCenterAttributeValues.AddMember("MatchOptions", _MatchOptions)
+
 	TagValues_Key = TagValues.AddMember("Key", _TagKey)
 
 	TagValues_Values = TagValues.AddMember("Values", _Values)
@@ -1994,6 +2355,8 @@ func init() {
 
 	Expression_Dimensions = Expression.AddMember("Dimensions", ExpressionDimensionValues)
 
+	Expression_IdentityCenterAttributes = Expression.AddMember("IdentityCenterAttributes", IdentityCenterAttributeValues)
+
 	Expression_Tags = Expression.AddMember("Tags", TagValues)
 
 	Expression_CostCategories = Expression.AddMember("CostCategories", CostCategoryValues)
@@ -2016,6 +2379,10 @@ func init() {
 
 	Metric_HOURS = Metric.AddMember("HOURS", smithyprelude.Unit)
 
+	Metric_PUBLIC_ON_DEMAND_COST = Metric.AddMember("PUBLIC_ON_DEMAND_COST", smithyprelude.Unit)
+
+	Metric_ESTIMATED_CONTRACTED_COST = Metric.AddMember("ESTIMATED_CONTRACTED_COST", smithyprelude.Unit)
+
 	_Metrics_member = _Metrics.AddMember("member", Metric)
 
 	HealthStatusValue_HEALTHY = HealthStatusValue.AddMember("HEALTHY", smithyprelude.Unit)
@@ -2030,15 +2397,29 @@ func init() {
 
 	HealthStatusReason_MULTI_YEAR_HISTORICAL_DATA_DISABLED = HealthStatusReason.AddMember("MULTI_YEAR_HISTORICAL_DATA_DISABLED", smithyprelude.Unit)
 
+	HealthStatusReason_IDENTITY_CENTER_PREFERENCE_CHANGED = HealthStatusReason.AddMember("IDENTITY_CENTER_PREFERENCE_CHANGED", smithyprelude.Unit)
+
 	HealthStatus_Status = HealthStatus.AddMember("Status", HealthStatusValue)
 
 	HealthStatus_StatusReason = HealthStatus.AddMember("StatusReason", HealthStatusReason)
 
 	HealthStatus_LastUpdatedTime = HealthStatus.AddMember("LastUpdatedTime", _GenericTimestamp)
 
+	SpendSummary_PrincipalsWithSpend = SpendSummary.AddMember("PrincipalsWithSpend", _SpendPrincipalCount)
+
+	SpendSummary_LimitsReached = SpendSummary.AddMember("LimitsReached", _SpendPrincipalCount)
+
+	SpendSummary_TotalSpend = SpendSummary.AddMember("TotalSpend", Spend)
+
+	SpendSummary_LastUpdatedTime = SpendSummary.AddMember("LastUpdatedTime", _GenericTimestamp)
+
 	Budget_BudgetName = Budget.AddMember("BudgetName", _BudgetName)
 
 	Budget_BudgetLimit = Budget.AddMember("BudgetLimit", Spend)
+
+	Budget_BudgetLimitDimensions = Budget.AddMember("BudgetLimitDimensions", _BudgetLimitDimensions)
+
+	Budget_SpendAttributions = Budget.AddMember("SpendAttributions", _SpendAttributions)
 
 	Budget_PlannedBudgetLimits = Budget.AddMember("PlannedBudgetLimits", _PlannedBudgetLimits)
 
@@ -2065,6 +2446,8 @@ func init() {
 	Budget_BillingViewArn = Budget.AddMember("BillingViewArn", _BillingViewArn)
 
 	Budget_HealthStatus = Budget.AddMember("HealthStatus", HealthStatus)
+
+	Budget_SpendSummary = Budget.AddMember("SpendSummary", SpendSummary)
 
 	BudgetedAndActualAmounts_BudgetedAmount = BudgetedAndActualAmounts.AddMember("BudgetedAmount", Spend)
 
@@ -2093,6 +2476,8 @@ func init() {
 	Notification_ThresholdType = Notification.AddMember("ThresholdType", ThresholdType)
 
 	Notification_NotificationState = Notification.AddMember("NotificationState", NotificationState)
+
+	Notification_InAlarmCount = Notification.AddMember("InAlarmCount", _InAlarmCount)
 
 	_Notifications_member = _Notifications.AddMember("member", Notification)
 
@@ -2136,11 +2521,23 @@ func init() {
 
 	ExpiredNextTokenException_Message = ExpiredNextTokenException.AddMember("Message", _errorMessage)
 
+	GroupDefinition_Type = GroupDefinition.AddMember("Type", BudgetLimitDimensionType)
+
+	GroupDefinition_Key = GroupDefinition.AddMember("Key", _BudgetLimitDimensionKey)
+
+	_GroupDefinitions_member = _GroupDefinitions.AddMember("member", GroupDefinition)
+
 	InternalErrorException_Message = InternalErrorException.AddMember("Message", _errorMessage)
 
 	InvalidNextTokenException_Message = InvalidNextTokenException.AddMember("Message", _errorMessage)
 
 	InvalidParameterException_Message = InvalidParameterException.AddMember("Message", _errorMessage)
+
+	LimitStatus_WITHIN_LIMIT = LimitStatus.AddMember("WITHIN_LIMIT", smithyprelude.Unit)
+
+	LimitStatus_LIMIT_REACHED = LimitStatus.AddMember("LIMIT_REACHED", smithyprelude.Unit)
+
+	_MetricsFilter_member = _MetricsFilter.AddMember("member", Metric)
 
 	NotFoundException_Message = NotFoundException.AddMember("Message", _errorMessage)
 
@@ -2149,6 +2546,28 @@ func init() {
 	NotificationWithSubscribers_Subscribers = NotificationWithSubscribers.AddMember("Subscribers", _Subscribers)
 
 	_NotificationWithSubscribersList_member = _NotificationWithSubscribersList.AddMember("member", NotificationWithSubscribers)
+
+	_SpendGroupKeys_member = _SpendGroupKeys.AddMember("member", _SpendGroupKey)
+
+	PerBudgetSpendItem_BudgetName = PerBudgetSpendItem.AddMember("BudgetName", _BudgetName)
+
+	PerBudgetSpendItem_BudgetLimit = PerBudgetSpendItem.AddMember("BudgetLimit", Spend)
+
+	PerBudgetSpendItem_TimePeriod = PerBudgetSpendItem.AddMember("TimePeriod", TimePeriod)
+
+	PerBudgetSpendItem_Spend = PerBudgetSpendItem.AddMember("Spend", Spend)
+
+	PerBudgetSpendItem_LimitStatus = PerBudgetSpendItem.AddMember("LimitStatus", LimitStatus)
+
+	PerBudgetSpendItem_LastUsageTime = PerBudgetSpendItem.AddMember("LastUsageTime", _GenericTimestamp)
+
+	PerBudgetSpendItem_BudgetLimitDimensions = PerBudgetSpendItem.AddMember("BudgetLimitDimensions", _BudgetLimitDimensions)
+
+	PerBudgetSpendItem_LastUpdatedTime = PerBudgetSpendItem.AddMember("LastUpdatedTime", _GenericTimestamp)
+
+	PerBudgetSpendItem_Keys = PerBudgetSpendItem.AddMember("Keys", _SpendGroupKeys)
+
+	_PerBudgetSpendItemList_member = _PerBudgetSpendItemList.AddMember("member", PerBudgetSpendItem)
 
 	ResourceLockedException_Message = ResourceLockedException.AddMember("Message", _errorMessage)
 
@@ -2161,6 +2580,24 @@ func init() {
 	_ResourceTagList_member = _ResourceTagList.AddMember("member", ResourceTag)
 
 	ServiceQuotaExceededException_Message = ServiceQuotaExceededException.AddMember("Message", _errorMessage)
+
+	SpendGroup_Keys = SpendGroup.AddMember("Keys", _SpendGroupKeys)
+
+	SpendGroup_Spend = SpendGroup.AddMember("Spend", Spend)
+
+	SpendGroup_LimitStatus = SpendGroup.AddMember("LimitStatus", LimitStatus)
+
+	SpendGroup_LastUsageTime = SpendGroup.AddMember("LastUsageTime", _GenericTimestamp)
+
+	_SpendGroupList_member = _SpendGroupList.AddMember("member", SpendGroup)
+
+	SpendPrincipalType_IDENTITY_CENTER_USER = SpendPrincipalType.AddMember("IDENTITY_CENTER_USER", smithyprelude.Unit)
+
+	SpendPrincipalType_IAM_PRINCIPAL = SpendPrincipalType.AddMember("IAM_PRINCIPAL", smithyprelude.Unit)
+
+	SpendPrincipal_Type = SpendPrincipal.AddMember("Type", SpendPrincipalType)
+
+	SpendPrincipal_Id = SpendPrincipal.AddMember("Id", _SpendPrincipalInputId)
 
 	ThrottlingException_Message = ThrottlingException.AddMember("Message", _errorMessage)
 
@@ -2278,6 +2715,8 @@ func init() {
 
 	DescribeBudgetActionsForAccountRequest_NextToken = DescribeBudgetActionsForAccountRequest.AddMember("NextToken", _GenericString)
 
+	DescribeBudgetActionsForAccountRequest_Metrics = DescribeBudgetActionsForAccountRequest.AddMember("Metrics", _MetricsFilter)
+
 	DescribeBudgetActionsForAccountResponse_Actions = DescribeBudgetActionsForAccountResponse.AddMember("Actions", _Actions)
 
 	DescribeBudgetActionsForAccountResponse_NextToken = DescribeBudgetActionsForAccountResponse.AddMember("NextToken", _GenericString)
@@ -2305,6 +2744,8 @@ func init() {
 	DescribeBudgetNotificationsForAccountRequest_MaxResults = DescribeBudgetNotificationsForAccountRequest.AddMember("MaxResults", _MaxResultsBudgetNotifications)
 
 	DescribeBudgetNotificationsForAccountRequest_NextToken = DescribeBudgetNotificationsForAccountRequest.AddMember("NextToken", _GenericString)
+
+	DescribeBudgetNotificationsForAccountRequest_Metrics = DescribeBudgetNotificationsForAccountRequest.AddMember("Metrics", _MetricsFilter)
 
 	DescribeBudgetNotificationsForAccountResponse_BudgetNotificationsForAccount = DescribeBudgetNotificationsForAccountResponse.AddMember("BudgetNotificationsForAccount", _BudgetNotificationsForAccountList)
 
@@ -2334,9 +2775,49 @@ func init() {
 
 	DescribeBudgetsRequest_ShowFilterExpression = DescribeBudgetsRequest.AddMember("ShowFilterExpression", _NullableBoolean)
 
+	DescribeBudgetsRequest_Metrics = DescribeBudgetsRequest.AddMember("Metrics", _MetricsFilter)
+
 	DescribeBudgetsResponse_Budgets = DescribeBudgetsResponse.AddMember("Budgets", _Budgets)
 
 	DescribeBudgetsResponse_NextToken = DescribeBudgetsResponse.AddMember("NextToken", _GenericString)
+
+	DescribeBudgetSpendForPrincipalRequest_AccountId = DescribeBudgetSpendForPrincipalRequest.AddMember("AccountId", _AccountId)
+
+	DescribeBudgetSpendForPrincipalRequest_Principal = DescribeBudgetSpendForPrincipalRequest.AddMember("Principal", SpendPrincipal)
+
+	DescribeBudgetSpendForPrincipalRequest_MaxResults = DescribeBudgetSpendForPrincipalRequest.AddMember("MaxResults", _MaxResultsDescribeBudgets)
+
+	DescribeBudgetSpendForPrincipalRequest_NextToken = DescribeBudgetSpendForPrincipalRequest.AddMember("NextToken", _SpendPaginationToken)
+
+	DescribeBudgetSpendForPrincipalResponse_SpendByBudget = DescribeBudgetSpendForPrincipalResponse.AddMember("SpendByBudget", _PerBudgetSpendItemList)
+
+	DescribeBudgetSpendForPrincipalResponse_NextToken = DescribeBudgetSpendForPrincipalResponse.AddMember("NextToken", _SpendPaginationToken)
+
+	DescribeBudgetSpendRequest_AccountId = DescribeBudgetSpendRequest.AddMember("AccountId", _AccountId)
+
+	DescribeBudgetSpendRequest_BudgetName = DescribeBudgetSpendRequest.AddMember("BudgetName", _BudgetName)
+
+	DescribeBudgetSpendRequest_GroupBy = DescribeBudgetSpendRequest.AddMember("GroupBy", _GroupDefinitions)
+
+	DescribeBudgetSpendRequest_FilterExpression = DescribeBudgetSpendRequest.AddMember("FilterExpression", Expression)
+
+	DescribeBudgetSpendRequest_MaxResults = DescribeBudgetSpendRequest.AddMember("MaxResults", _MaxResultsDescribeBudgets)
+
+	DescribeBudgetSpendRequest_NextToken = DescribeBudgetSpendRequest.AddMember("NextToken", _SpendPaginationToken)
+
+	DescribeBudgetSpendResponse_BudgetLimit = DescribeBudgetSpendResponse.AddMember("BudgetLimit", Spend)
+
+	DescribeBudgetSpendResponse_BudgetLimitDimensions = DescribeBudgetSpendResponse.AddMember("BudgetLimitDimensions", _BudgetLimitDimensions)
+
+	DescribeBudgetSpendResponse_GroupDefinitions = DescribeBudgetSpendResponse.AddMember("GroupDefinitions", _GroupDefinitions)
+
+	DescribeBudgetSpendResponse_SpendByGroup = DescribeBudgetSpendResponse.AddMember("SpendByGroup", _SpendGroupList)
+
+	DescribeBudgetSpendResponse_TimePeriod = DescribeBudgetSpendResponse.AddMember("TimePeriod", TimePeriod)
+
+	DescribeBudgetSpendResponse_LastUpdatedTime = DescribeBudgetSpendResponse.AddMember("LastUpdatedTime", _GenericTimestamp)
+
+	DescribeBudgetSpendResponse_NextToken = DescribeBudgetSpendResponse.AddMember("NextToken", _SpendPaginationToken)
 
 	DescribeNotificationsForBudgetRequest_AccountId = DescribeNotificationsForBudgetRequest.AddMember("AccountId", _AccountId)
 

@@ -11,17 +11,36 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Associate a registry record with a publisher and assign the record a public
-// identifier under the publisher's domain. The registry record must be APPROVED
-// and the publisher must be ACTIVE. A registry record can have only one publisher
-// association. The new association starts in PENDING_APPROVAL until a curator
-// approves or rejects it. A ConflictException (HTTP 409) means the publisher is
-// not ACTIVE yet, the registry record already has an association, or another
-// registry record already holds the public identifier. To retry safely, repeat the
-// request with the same clientToken; a retry returns the original association. If
-// the publisher has reached its association quota, the request fails with
-// ServiceQuotaExceededException (HTTP 402). Remove an unused association or
-// request a quota increase.
+// Associates a registry record in Amazon Web Services Agent Registry with a
+// publisher and assigns the record a public identifier under the publisher's
+// verified domain. The registry record must be APPROVED , and the publisher must
+// be ACTIVE . A registry record supports only one publisher association. The new
+// association starts in PENDING_APPROVAL . A curator approves or rejects it by
+// calling UpdatePublisherAssociationApprovalStatus .
+//
+// The request fails with ConflictException in these cases:
+//
+//   - The publisher isn't ACTIVE . Call GetPublisher to check its status.
+//
+//   - The registry record already has an association. To change it, call
+//     DisassociatePublisher first.
+//
+//   - Another registry record already uses the same public identifier. Specify a
+//     different subdomain or different categories .
+//
+// To retry safely, repeat the request with the same clientToken . A retry returns
+// the original association instead of failing.
+//
+// If the publisher has reached its association quota, the request fails with
+// ServiceQuotaExceededException . You can remove an unused association or request
+// a quota increase.
+//
+// If your account doesn't own the registry record, the request fails with
+// AccessDeniedException . Call the operation from the account that owns the
+// registry record.
+//
+// If a service that the request depends on is temporarily unavailable, the
+// request fails with DependencyException . Retry the request.
 func (c *Client) AssociatePublisher(ctx context.Context, params *AssociatePublisherInput, optFns ...func(*Options)) (*AssociatePublisherOutput, error) {
 	if params == nil {
 		params = &AssociatePublisherInput{}
@@ -39,26 +58,36 @@ func (c *Client) AssociatePublisher(ctx context.Context, params *AssociatePublis
 
 type AssociatePublisherInput struct {
 
-	// The Publisher to associate the Record with.
+	// The Amazon Resource Name (ARN) of the publisher to associate the registry
+	// record with. The publisher must be ACTIVE .
 	//
 	// This member is required.
 	PublisherArn *string
 
-	// The Record being associated.
+	// The Amazon Resource Name (ARN) of the registry record to associate with the
+	// publisher. The registry record must be APPROVED .
 	//
 	// This member is required.
 	RecordArn *string
 
-	// Optional categorization/hierarchy applied to the public identifier.
+	// An optional ordered list of categories to include in the public identifier,
+	// after the domain. You can specify up to 8 categories. Each category can be up to
+	// 64 characters long and can contain lowercase letters, digits, periods (.),
+	// underscores (_), and hyphens (-).
 	Categories []string
 
-	// Optional client-provided idempotency token. Retries carrying the same token
-	// return the originally-created association instead of creating a duplicate.
+	// A unique, case-sensitive identifier that you provide to ensure that the
+	// operation completes no more than one time. If you retry a request with the same
+	// client token, the service returns the original association instead of creating a
+	// new one.
 	ClientToken *string
 
-	// Optional single DNS label placed in front of the publisher domain (e.g.
-	// "agents" -> agents.acme.com). Absent means the Record sits directly on the
-	// publisher domain.
+	// An optional Domain Name System (DNS) label to place in front of the publisher's
+	// domain in the public identifier. For example, agents with the domain example.com
+	// produces the authority agents.example.com . If you omit it, the public
+	// identifier uses the publisher's domain. The label can contain letters, digits,
+	// and hyphens, can't start or end with a hyphen, and can be up to 63 characters
+	// long.
 	Subdomain *string
 
 	noSmithyDocumentSerde
@@ -88,63 +117,64 @@ func (v *AssociatePublisherInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 }
 
-// The new association between the registry record and the publisher, including
-// the record's public identifier. A retry with the original clientToken returns
-// the original association.
+// The association between the registry record and the publisher, including the
+// record's public identifier. A retry with the original clientToken returns the
+// original association.
 type AssociatePublisherOutput struct {
 
-	// Server-generated public identifier. This is a URN, NOT an ARN: the public
-	// identifier is a public-facing, provider-neutral name (a Record may be hosted
-	// outside AWS), so it deliberately does not use the arn: scheme.
+	// The public identifier assigned to the registry record. It has the form
+	// urn:air:authority:[category/...]name[:kind] :
 	//
-	// Layout: urn:air:[<subdomain>.]<domain>:<namespace>:<identity>[;<kind>]
+	//   - authority - The publisher's domain, prefixed by the subdomain if you
+	//   specified one, in lowercase.
 	//
-	//   - authority [<subdomain>.]<domain> — the publisher FQDN, with the optional
-	//   subdomain folded in as a leading label (e.g. agents.acme.com ; without a
-	//   subdomain, just acme.com ).
-	//   - <namespace> — the association's category values concatenated with :
-	//   (zero-or-more segments; absent when no categories were supplied).
-	//   - <identity> — the Record name: letters, digits, . , _ , / and - , as Vestry
-	//   allows.
-	//   - <kind> — the artifact kind from the Record's recordType (ai-catalog issue
-	//   59): MCP is mcp , AGENT and CUSTOM are agent , SKILL is skill , WEB_BOT is
-	//   webbot . Absent for GATEWAY and when the association carried no recordType .
-	//   The kind is part of the identifier, so urn:air:acme.com:x;mcp and
-	//   urn:air:acme.com:x are two identifiers. Belfry mints ; ; the pattern also
-	//   admits # , + , $ and @ , so identifiers minted with # before the delimiter
-	//   settled on ; stay valid until they're re-minted. Examples:
-	//   urn:air:acme.com:finance-agent (no subdomain/categories),
-	//   urn:air:agents.acme.com:financial:money:finance-agent ,
-	//   urn:air:acme.com:weather;mcp .
+	//   - category - The categories that you specified, in order, each followed by / .
+	//   Absent if you specified none.
+	//
+	//   - name - The registry record's name.
+	//
+	//   - kind - A suffix derived from the record type: mcp for MCP , agent for AGENT
+	//   and CUSTOM , skill for SKILL , and webbot for WEB_BOT . Gateway records have
+	//   no suffix.
+	//
+	// For example, urn:air:example.com:finance-agent ,
+	// urn:air:agents.example.com:financial/money/finance-agent , and
+	// urn:air:example.com:weather:mcp .
 	//
 	// This member is required.
 	PublicIdentifier *string
 
-	// ARN for an Identifier resource. Global (region-less) resource, so the region
-	// field is empty; the resource segment carries the identifier value, which may
-	// contain dots.
-	//
-	// Named PublisherIdentifierArn (RegionalCP's local name) so RegionalCP consumes
-	// it without a rename — which keeps its c2j/SDK model (generated from the
-	// un-projected source, where the top-level c2j plugin runs to preserve
-	// @idempotencyToken) showing the correct shape name. GlobalCP renames this to
-	// identifierArn in its own coral-export projection.
+	// The Amazon Resource Name (ARN) of the publisher that the registry record is
+	// associated with.
 	//
 	// This member is required.
 	Publisher *string
 
-	// Registry Record Amazon Resource Name
+	// The Amazon Resource Name (ARN) of the associated registry record.
 	//
 	// This member is required.
 	RecordArn *string
 
-	// The Record<->Publisher association's status.
+	// The status of the association. A newly created association is PENDING_APPROVAL .
+	// A retry with the original clientToken returns the association's current status,
+	// which is one of the following:
+	//
+	//   - PENDING_APPROVAL - The association is waiting for a curator to approve or
+	//   reject it.
+	//
+	//   - APPROVED - A curator approved the association.
+	//
+	//   - REJECTED - A curator rejected the association.
+	//
+	//   - SUSPENDED - The association was approved but is suspended, for example
+	//   because the publisher's domain could no longer be verified. statusReason ,
+	//   when present, describes why.
 	//
 	// This member is required.
 	Status types.AssociationStatus
 
-	// The reason for the association's current status, such as why it is suspended.
-	// Present only when a reason is available.
+	// The reason for the association's current status. Present only when a reason is
+	// available.
 	StatusReason *string
 
 	// Metadata pertaining to the operation's result.

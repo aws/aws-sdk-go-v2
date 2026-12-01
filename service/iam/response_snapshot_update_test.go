@@ -1079,6 +1079,157 @@ func TestUpdateResponseSnapshot_CreateVirtualMFADevice(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateWorkloadIdentityProvider(t *testing.T) {
+	want := &CreateWorkloadIdentityProviderOutput{
+		Arn:                    ptr.String("__Arn__"),
+		ResourceScope:          types.WorkloadIdentityProviderScopeType("ACCOUNT"),
+		ProviderName:           ptr.String("__ProviderName__"),
+		ProviderId:             ptr.String("__ProviderId__"),
+		Description:            ptr.String("__Description__"),
+		Scheme:                 types.WorkloadIdentityProviderSchemeType("NONE"),
+		WorkloadIdentityDomain: ptr.String("__WorkloadIdentityDomain__"),
+		OutboundSigners: &types.WorkloadIdentityOutboundSigners{
+			X509: []types.WorkloadIdentityX509OutboundSignerDetail{
+				{
+					Configuration: &types.WorkloadIdentityPrivateCa{
+						CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+						AccountId:              ptr.String("__AccountId__"),
+					},
+					Status:                  types.WorkloadIdentityOutboundSignerStatusType("IN_TRANSITION"),
+					StartSigningTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					EndSigningTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					DiscoveryExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					Configuration: &types.WorkloadIdentityPrivateCa{
+						CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+						AccountId:              ptr.String("__AccountId__"),
+					},
+					Status:                  types.WorkloadIdentityOutboundSignerStatusType("IN_TRANSITION"),
+					StartSigningTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					EndSigningTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					DiscoveryExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			Jwt: []types.WorkloadIdentityJwtOutboundSignerDetail{
+				{
+					SigningAlgorithm: ptr.String("__SigningAlgorithm__"),
+					Configuration: &types.WorkloadIdentityJwtSignerConfiguration{
+						KeyAlgorithm: ptr.String("__KeyAlgorithm__"),
+					},
+					StartSigningTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					SigningAlgorithm: ptr.String("__SigningAlgorithm__"),
+					Configuration: &types.WorkloadIdentityJwtSignerConfiguration{
+						KeyAlgorithm: ptr.String("__KeyAlgorithm__"),
+					},
+					StartSigningTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			OidcIssuerUri:     ptr.String("__OidcIssuerUri__"),
+			BundleEndpointUrl: ptr.String("__BundleEndpointUrl__"),
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		CreateDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateWorkloadIdentityProvider, schemas.CreateWorkloadIdentityProviderResponse, schemas.CreateWorkloadIdentityProviderResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "CreateWorkloadIdentityProvider")
+	if err := serdeRespWriteSnapshot("CreateWorkloadIdentityProvider.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	want := &CreateWorkloadIdentityProviderOutboundSignerOutput{}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateWorkloadIdentityProviderOutboundSigner, schemas.CreateWorkloadIdentityProviderOutboundSignerResponse, schemas.CreateWorkloadIdentityProviderOutboundSignerResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "CreateWorkloadIdentityProviderOutboundSigner")
+	if err := serdeRespWriteSnapshot("CreateWorkloadIdentityProviderOutboundSigner.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateWorkloadIdentityTemplate(t *testing.T) {
+	want := &CreateWorkloadIdentityTemplateOutput{
+		Name:                        ptr.String("__Name__"),
+		TemplateId:                  ptr.String("__TemplateId__"),
+		Description:                 ptr.String("__Description__"),
+		ResourceScope:               types.WorkloadIdentityResourceScopeType("ACCOUNT"),
+		Arn:                         ptr.String("__Arn__"),
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		PathPrefix:                  ptr.String("__PathPrefix__"),
+		PathPattern:                 ptr.String("__PathPattern__"),
+		AttestationPolicy:           ptr.String("__AttestationPolicy__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		CreateDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.CreateWorkloadIdentityTemplate, schemas.CreateWorkloadIdentityTemplateResponse, schemas.CreateWorkloadIdentityTemplateResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "CreateWorkloadIdentityTemplate")
+	if err := serdeRespWriteSnapshot("CreateWorkloadIdentityTemplate.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeactivateMFADevice(t *testing.T) {
 	want := &DeactivateMFADeviceOutput{}
 	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
@@ -1633,6 +1784,135 @@ func TestUpdateResponseSnapshot_DeleteVirtualMFADevice(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteWorkloadIdentityProvider(t *testing.T) {
+	want := &DeleteWorkloadIdentityProviderOutput{
+		DeletionTaskId: ptr.String("__DeletionTaskId__"),
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.DeleteWorkloadIdentityProvider, schemas.DeleteWorkloadIdentityProviderResponse, schemas.DeleteWorkloadIdentityProviderResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DeleteWorkloadIdentityProvider")
+	if err := serdeRespWriteSnapshot("DeleteWorkloadIdentityProvider.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	want := &DeleteWorkloadIdentityProviderOutboundSignerOutput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		OutboundSigner: &types.WorkloadIdentityOutboundSignerConfigurationMemberX509{
+			Value: types.WorkloadIdentityPrivateCa{
+				CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+				AccountId:              ptr.String("__AccountId__"),
+			},
+		},
+		Status: types.WorkloadIdentityOutboundSignerDeletionStatusType("SUCCEEDED"),
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.DeleteWorkloadIdentityProviderOutboundSigner, schemas.DeleteWorkloadIdentityProviderOutboundSignerResponse, schemas.DeleteWorkloadIdentityProviderOutboundSignerResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DeleteWorkloadIdentityProviderOutboundSigner")
+	if err := serdeRespWriteSnapshot("DeleteWorkloadIdentityProviderOutboundSigner.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteWorkloadIdentityProviderResourcePolicy(t *testing.T) {
+	want := &DeleteWorkloadIdentityProviderResourcePolicyOutput{}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.DeleteWorkloadIdentityProviderResourcePolicy, schemas.DeleteWorkloadIdentityProviderResourcePolicyResponse, schemas.DeleteWorkloadIdentityProviderResourcePolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DeleteWorkloadIdentityProviderResourcePolicy")
+	if err := serdeRespWriteSnapshot("DeleteWorkloadIdentityProviderResourcePolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteWorkloadIdentityTemplate(t *testing.T) {
+	want := &DeleteWorkloadIdentityTemplateOutput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		Status:                      types.WorkloadIdentityTemplateDeletionStatusType("SUCCEEDED"),
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.DeleteWorkloadIdentityTemplate, schemas.DeleteWorkloadIdentityTemplateResponse, schemas.DeleteWorkloadIdentityTemplateResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DeleteWorkloadIdentityTemplate")
+	if err := serdeRespWriteSnapshot("DeleteWorkloadIdentityTemplate.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteWorkloadIdentityTemplateAttestationPolicy(t *testing.T) {
+	want := &DeleteWorkloadIdentityTemplateAttestationPolicyOutput{}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.DeleteWorkloadIdentityTemplateAttestationPolicy, schemas.DeleteWorkloadIdentityTemplateAttestationPolicyResponse, schemas.DeleteWorkloadIdentityTemplateAttestationPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DeleteWorkloadIdentityTemplateAttestationPolicy")
+	if err := serdeRespWriteSnapshot("DeleteWorkloadIdentityTemplateAttestationPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DetachGroupPolicy(t *testing.T) {
 	want := &DetachGroupPolicyOutput{}
 	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
@@ -1698,6 +1978,35 @@ func TestUpdateResponseSnapshot_DetachUserPolicy(t *testing.T) {
 	}
 	body = serdeRespQueryResultEnvelope(body, "DetachUserPolicy")
 	if err := serdeRespWriteSnapshot("DetachUserPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DisableOrganizationLevelResources(t *testing.T) {
+	want := &DisableOrganizationLevelResourcesOutput{
+		OrganizationId: ptr.String("__OrganizationId__"),
+		EnabledFeatures: []types.FeatureType{
+			types.FeatureType("RootCredentialsManagement"),
+			types.FeatureType("RootCredentialsManagement"),
+		},
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.DisableOrganizationLevelResources, schemas.DisableOrganizationLevelResourcesResponse, schemas.DisableOrganizationLevelResourcesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DisableOrganizationLevelResources")
+	if err := serdeRespWriteSnapshot("DisableOrganizationLevelResources.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1783,6 +2092,29 @@ func TestUpdateResponseSnapshot_DisableOutboundWebIdentityFederation(t *testing.
 	}
 }
 
+func TestUpdateResponseSnapshot_DisableWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	want := &DisableWorkloadIdentityProviderOutboundSignerOutput{}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.DisableWorkloadIdentityProviderOutboundSigner, schemas.DisableWorkloadIdentityProviderOutboundSignerResponse, schemas.DisableWorkloadIdentityProviderOutboundSignerResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "DisableWorkloadIdentityProviderOutboundSigner")
+	if err := serdeRespWriteSnapshot("DisableWorkloadIdentityProviderOutboundSigner.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_EnableMFADevice(t *testing.T) {
 	want := &EnableMFADeviceOutput{}
 	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
@@ -1802,6 +2134,35 @@ func TestUpdateResponseSnapshot_EnableMFADevice(t *testing.T) {
 	}
 	body = serdeRespQueryResultEnvelope(body, "EnableMFADevice")
 	if err := serdeRespWriteSnapshot("EnableMFADevice.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_EnableOrganizationLevelResources(t *testing.T) {
+	want := &EnableOrganizationLevelResourcesOutput{
+		OrganizationId: ptr.String("__OrganizationId__"),
+		EnabledFeatures: []types.FeatureType{
+			types.FeatureType("RootCredentialsManagement"),
+			types.FeatureType("RootCredentialsManagement"),
+		},
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.EnableOrganizationLevelResources, schemas.EnableOrganizationLevelResourcesResponse, schemas.EnableOrganizationLevelResourcesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "EnableOrganizationLevelResources")
+	if err := serdeRespWriteSnapshot("EnableOrganizationLevelResources.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1885,6 +2246,29 @@ func TestUpdateResponseSnapshot_EnableOutboundWebIdentityFederation(t *testing.T
 	}
 	body = serdeRespQueryResultEnvelope(body, "EnableOutboundWebIdentityFederation")
 	if err := serdeRespWriteSnapshot("EnableOutboundWebIdentityFederation.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_EnableWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	want := &EnableWorkloadIdentityProviderOutboundSignerOutput{}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.EnableWorkloadIdentityProviderOutboundSigner, schemas.EnableWorkloadIdentityProviderOutboundSignerResponse, schemas.EnableWorkloadIdentityProviderOutboundSignerResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "EnableWorkloadIdentityProviderOutboundSigner")
+	if err := serdeRespWriteSnapshot("EnableWorkloadIdentityProviderOutboundSigner.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -4011,6 +4395,211 @@ func TestUpdateResponseSnapshot_GetUserPolicy(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetWorkloadIdentityProvider(t *testing.T) {
+	want := &GetWorkloadIdentityProviderOutput{
+		Arn:                    ptr.String("__Arn__"),
+		ResourceScope:          types.WorkloadIdentityProviderScopeType("ACCOUNT"),
+		ProviderName:           ptr.String("__ProviderName__"),
+		ProviderId:             ptr.String("__ProviderId__"),
+		Description:            ptr.String("__Description__"),
+		Scheme:                 types.WorkloadIdentityProviderSchemeType("NONE"),
+		WorkloadIdentityDomain: ptr.String("__WorkloadIdentityDomain__"),
+		OutboundSigners: &types.WorkloadIdentityOutboundSigners{
+			X509: []types.WorkloadIdentityX509OutboundSignerDetail{
+				{
+					Configuration: &types.WorkloadIdentityPrivateCa{
+						CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+						AccountId:              ptr.String("__AccountId__"),
+					},
+					Status:                  types.WorkloadIdentityOutboundSignerStatusType("IN_TRANSITION"),
+					StartSigningTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					EndSigningTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					DiscoveryExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					Configuration: &types.WorkloadIdentityPrivateCa{
+						CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+						AccountId:              ptr.String("__AccountId__"),
+					},
+					Status:                  types.WorkloadIdentityOutboundSignerStatusType("IN_TRANSITION"),
+					StartSigningTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					EndSigningTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					DiscoveryExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			Jwt: []types.WorkloadIdentityJwtOutboundSignerDetail{
+				{
+					SigningAlgorithm: ptr.String("__SigningAlgorithm__"),
+					Configuration: &types.WorkloadIdentityJwtSignerConfiguration{
+						KeyAlgorithm: ptr.String("__KeyAlgorithm__"),
+					},
+					StartSigningTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+				{
+					SigningAlgorithm: ptr.String("__SigningAlgorithm__"),
+					Configuration: &types.WorkloadIdentityJwtSignerConfiguration{
+						KeyAlgorithm: ptr.String("__KeyAlgorithm__"),
+					},
+					StartSigningTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			OidcIssuerUri:     ptr.String("__OidcIssuerUri__"),
+			BundleEndpointUrl: ptr.String("__BundleEndpointUrl__"),
+		},
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		CreateDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.GetWorkloadIdentityProvider, schemas.GetWorkloadIdentityProviderResponse, schemas.GetWorkloadIdentityProviderResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "GetWorkloadIdentityProvider")
+	if err := serdeRespWriteSnapshot("GetWorkloadIdentityProvider.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetWorkloadIdentityProviderDeletionStatus(t *testing.T) {
+	want := &GetWorkloadIdentityProviderDeletionStatusOutput{
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		Status:                      types.DeletionTaskStatusType("SUCCEEDED"),
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.GetWorkloadIdentityProviderDeletionStatus, schemas.GetWorkloadIdentityProviderDeletionStatusResponse, schemas.GetWorkloadIdentityProviderDeletionStatusResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "GetWorkloadIdentityProviderDeletionStatus")
+	if err := serdeRespWriteSnapshot("GetWorkloadIdentityProviderDeletionStatus.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetWorkloadIdentityProviderResourcePolicy(t *testing.T) {
+	want := &GetWorkloadIdentityProviderResourcePolicyOutput{
+		Arn:            ptr.String("__Arn__"),
+		PolicyDocument: ptr.String("__PolicyDocument__"),
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.GetWorkloadIdentityProviderResourcePolicy, schemas.GetWorkloadIdentityProviderResourcePolicyResponse, schemas.GetWorkloadIdentityProviderResourcePolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "GetWorkloadIdentityProviderResourcePolicy")
+	if err := serdeRespWriteSnapshot("GetWorkloadIdentityProviderResourcePolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetWorkloadIdentityTemplate(t *testing.T) {
+	want := &GetWorkloadIdentityTemplateOutput{
+		Name:                        ptr.String("__Name__"),
+		TemplateId:                  ptr.String("__TemplateId__"),
+		Description:                 ptr.String("__Description__"),
+		ResourceScope:               types.WorkloadIdentityResourceScopeType("ACCOUNT"),
+		Arn:                         ptr.String("__Arn__"),
+		WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+		PathPrefix:                  ptr.String("__PathPrefix__"),
+		PathPattern:                 ptr.String("__PathPattern__"),
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		CreateDate: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.GetWorkloadIdentityTemplate, schemas.GetWorkloadIdentityTemplateResponse, schemas.GetWorkloadIdentityTemplateResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "GetWorkloadIdentityTemplate")
+	if err := serdeRespWriteSnapshot("GetWorkloadIdentityTemplate.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetWorkloadIdentityTemplateAttestationPolicy(t *testing.T) {
+	want := &GetWorkloadIdentityTemplateAttestationPolicyOutput{
+		WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
+		AttestationPolicy:           ptr.String("__AttestationPolicy__"),
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.GetWorkloadIdentityTemplateAttestationPolicy, schemas.GetWorkloadIdentityTemplateAttestationPolicyResponse, schemas.GetWorkloadIdentityTemplateAttestationPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "GetWorkloadIdentityTemplateAttestationPolicy")
+	if err := serdeRespWriteSnapshot("GetWorkloadIdentityTemplateAttestationPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListAccessKeys(t *testing.T) {
 	want := &ListAccessKeysOutput{
 		AccessKeyMetadata: []types.AccessKeyMetadata{
@@ -5984,6 +6573,230 @@ func TestUpdateResponseSnapshot_ListVirtualMFADevices(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListWorkloadIdentityProviderOutboundSigners(t *testing.T) {
+	want := &ListWorkloadIdentityProviderOutboundSignersOutput{
+		OutboundSigners: []types.WorkloadIdentityOutboundSignerSummary{
+			{
+				SignerType: types.WorkloadIdentityOutboundSignerTypeType("X509"),
+				Configuration: &types.WorkloadIdentityOutboundSignerDetailConfigurationMemberX509{
+					Value: types.WorkloadIdentityPrivateCa{
+						CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+						AccountId:              ptr.String("__AccountId__"),
+					},
+				},
+				Status:                  types.WorkloadIdentityOutboundSignerStatusType("IN_TRANSITION"),
+				SigningAlgorithm:        ptr.String("__SigningAlgorithm__"),
+				StartSigningTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndSigningTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DiscoveryExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				SignerType: types.WorkloadIdentityOutboundSignerTypeType("X509"),
+				Configuration: &types.WorkloadIdentityOutboundSignerDetailConfigurationMemberX509{
+					Value: types.WorkloadIdentityPrivateCa{
+						CertificateAuthorityId: ptr.String("__CertificateAuthorityId__"),
+						AccountId:              ptr.String("__AccountId__"),
+					},
+				},
+				Status:                  types.WorkloadIdentityOutboundSignerStatusType("IN_TRANSITION"),
+				SigningAlgorithm:        ptr.String("__SigningAlgorithm__"),
+				StartSigningTime:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				EndSigningTime:          ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				DiscoveryExpirationTime: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		IsTruncated: true,
+		Marker:      ptr.String("__Marker__"),
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.ListWorkloadIdentityProviderOutboundSigners, schemas.ListWorkloadIdentityProviderOutboundSignersResponse, schemas.ListWorkloadIdentityProviderOutboundSignersResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "ListWorkloadIdentityProviderOutboundSigners")
+	if err := serdeRespWriteSnapshot("ListWorkloadIdentityProviderOutboundSigners.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListWorkloadIdentityProviderTags(t *testing.T) {
+	want := &ListWorkloadIdentityProviderTagsOutput{
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		IsTruncated: true,
+		Marker:      ptr.String("__Marker__"),
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.ListWorkloadIdentityProviderTags, schemas.ListWorkloadIdentityProviderTagsResponse, schemas.ListWorkloadIdentityProviderTagsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "ListWorkloadIdentityProviderTags")
+	if err := serdeRespWriteSnapshot("ListWorkloadIdentityProviderTags.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListWorkloadIdentityProviders(t *testing.T) {
+	want := &ListWorkloadIdentityProvidersOutput{
+		WorkloadIdentityProviders: []types.WorkloadIdentityProviderListEntry{
+			{
+				Arn:                    ptr.String("__Arn__"),
+				ProviderName:           ptr.String("__ProviderName__"),
+				ProviderId:             ptr.String("__ProviderId__"),
+				ResourceScope:          types.WorkloadIdentityProviderScopeType("ACCOUNT"),
+				Scheme:                 types.WorkloadIdentityProviderSchemeType("NONE"),
+				Description:            ptr.String("__Description__"),
+				WorkloadIdentityDomain: ptr.String("__WorkloadIdentityDomain__"),
+				CreateDate:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Arn:                    ptr.String("__Arn__"),
+				ProviderName:           ptr.String("__ProviderName__"),
+				ProviderId:             ptr.String("__ProviderId__"),
+				ResourceScope:          types.WorkloadIdentityProviderScopeType("ACCOUNT"),
+				Scheme:                 types.WorkloadIdentityProviderSchemeType("NONE"),
+				Description:            ptr.String("__Description__"),
+				WorkloadIdentityDomain: ptr.String("__WorkloadIdentityDomain__"),
+				CreateDate:             ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		IsTruncated: true,
+		Marker:      ptr.String("__Marker__"),
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.ListWorkloadIdentityProviders, schemas.ListWorkloadIdentityProvidersResponse, schemas.ListWorkloadIdentityProvidersResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "ListWorkloadIdentityProviders")
+	if err := serdeRespWriteSnapshot("ListWorkloadIdentityProviders.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListWorkloadIdentityTemplateTags(t *testing.T) {
+	want := &ListWorkloadIdentityTemplateTagsOutput{
+		Tags: []types.Tag{
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+			{
+				Key:   ptr.String("__Key__"),
+				Value: ptr.String("__Value__"),
+			},
+		},
+		IsTruncated: true,
+		Marker:      ptr.String("__Marker__"),
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.ListWorkloadIdentityTemplateTags, schemas.ListWorkloadIdentityTemplateTagsResponse, schemas.ListWorkloadIdentityTemplateTagsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "ListWorkloadIdentityTemplateTags")
+	if err := serdeRespWriteSnapshot("ListWorkloadIdentityTemplateTags.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListWorkloadIdentityTemplates(t *testing.T) {
+	want := &ListWorkloadIdentityTemplatesOutput{
+		WorkloadIdentityTemplates: []types.WorkloadIdentityTemplateSummary{
+			{
+				Name:                        ptr.String("__Name__"),
+				Arn:                         ptr.String("__Arn__"),
+				WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+				ResourceScope:               types.WorkloadIdentityResourceScopeType("ACCOUNT"),
+				Description:                 ptr.String("__Description__"),
+				PathPrefix:                  ptr.String("__PathPrefix__"),
+				PathPattern:                 ptr.String("__PathPattern__"),
+				CreateDate:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Name:                        ptr.String("__Name__"),
+				Arn:                         ptr.String("__Arn__"),
+				WorkloadIdentityProviderArn: ptr.String("__WorkloadIdentityProviderArn__"),
+				ResourceScope:               types.WorkloadIdentityResourceScopeType("ACCOUNT"),
+				Description:                 ptr.String("__Description__"),
+				PathPrefix:                  ptr.String("__PathPrefix__"),
+				PathPattern:                 ptr.String("__PathPattern__"),
+				CreateDate:                  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		IsTruncated: true,
+		Marker:      ptr.String("__Marker__"),
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.ListWorkloadIdentityTemplates, schemas.ListWorkloadIdentityTemplatesResponse, schemas.ListWorkloadIdentityTemplatesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "ListWorkloadIdentityTemplates")
+	if err := serdeRespWriteSnapshot("ListWorkloadIdentityTemplates.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_PutAccountProperties(t *testing.T) {
 	want := &PutAccountPropertiesOutput{}
 	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
@@ -6118,6 +6931,52 @@ func TestUpdateResponseSnapshot_PutUserPolicy(t *testing.T) {
 	}
 	body = serdeRespQueryResultEnvelope(body, "PutUserPolicy")
 	if err := serdeRespWriteSnapshot("PutUserPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_PutWorkloadIdentityProviderResourcePolicy(t *testing.T) {
+	want := &PutWorkloadIdentityProviderResourcePolicyOutput{}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.PutWorkloadIdentityProviderResourcePolicy, schemas.PutWorkloadIdentityProviderResourcePolicyResponse, schemas.PutWorkloadIdentityProviderResourcePolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "PutWorkloadIdentityProviderResourcePolicy")
+	if err := serdeRespWriteSnapshot("PutWorkloadIdentityProviderResourcePolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_PutWorkloadIdentityTemplateAttestationPolicy(t *testing.T) {
+	want := &PutWorkloadIdentityTemplateAttestationPolicyOutput{}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.PutWorkloadIdentityTemplateAttestationPolicy, schemas.PutWorkloadIdentityTemplateAttestationPolicyResponse, schemas.PutWorkloadIdentityTemplateAttestationPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "PutWorkloadIdentityTemplateAttestationPolicy")
+	if err := serdeRespWriteSnapshot("PutWorkloadIdentityTemplateAttestationPolicy.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -7086,6 +7945,52 @@ func TestUpdateResponseSnapshot_TagUser(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_TagWorkloadIdentityProvider(t *testing.T) {
+	want := &TagWorkloadIdentityProviderOutput{}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.TagWorkloadIdentityProvider, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "TagWorkloadIdentityProvider")
+	if err := serdeRespWriteSnapshot("TagWorkloadIdentityProvider.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_TagWorkloadIdentityTemplate(t *testing.T) {
+	want := &TagWorkloadIdentityTemplateOutput{}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.TagWorkloadIdentityTemplate, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "TagWorkloadIdentityTemplate")
+	if err := serdeRespWriteSnapshot("TagWorkloadIdentityTemplate.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_UntagInstanceProfile(t *testing.T) {
 	want := &UntagInstanceProfileOutput{}
 	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
@@ -7266,6 +8171,52 @@ func TestUpdateResponseSnapshot_UntagUser(t *testing.T) {
 	}
 	body = serdeRespQueryResultEnvelope(body, "UntagUser")
 	if err := serdeRespWriteSnapshot("UntagUser.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UntagWorkloadIdentityProvider(t *testing.T) {
+	want := &UntagWorkloadIdentityProviderOutput{}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.UntagWorkloadIdentityProvider, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "UntagWorkloadIdentityProvider")
+	if err := serdeRespWriteSnapshot("UntagWorkloadIdentityProvider.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UntagWorkloadIdentityTemplate(t *testing.T) {
+	want := &UntagWorkloadIdentityTemplateOutput{}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.UntagWorkloadIdentityTemplate, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "UntagWorkloadIdentityTemplate")
+	if err := serdeRespWriteSnapshot("UntagWorkloadIdentityTemplate.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -7674,6 +8625,29 @@ func TestUpdateResponseSnapshot_UpdateUser(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_UpdateWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	want := &UpdateWorkloadIdentityProviderOutboundSignerOutput{}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.UpdateWorkloadIdentityProviderOutboundSigner, schemas.UpdateWorkloadIdentityProviderOutboundSignerResponse, schemas.UpdateWorkloadIdentityProviderOutboundSignerResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespQueryResultEnvelope(body, "UpdateWorkloadIdentityProviderOutboundSigner")
+	if err := serdeRespWriteSnapshot("UpdateWorkloadIdentityProviderOutboundSigner.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_UploadSSHPublicKey(t *testing.T) {
 	want := &UploadSSHPublicKeyOutput{
 		SSHPublicKey: &types.SSHPublicKey{
@@ -7809,7 +8783,7 @@ func TestUpdateResponseSnapshot_Error_CallerIsNotManagementAccountException(t *t
 		Message: ptr.String("__Message__"),
 	}
 	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
-	opSchema := serdeRespQueryOpSchema(schemas.EnableOrganizationsRootCredentialsManagement, schemas.CallerIsNotManagementAccountException, schemas.CallerIsNotManagementAccountException)
+	opSchema := serdeRespQueryOpSchema(schemas.DisableOrganizationLevelResources, schemas.CallerIsNotManagementAccountException, schemas.CallerIsNotManagementAccountException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -8404,12 +9378,37 @@ func TestUpdateResponseSnapshot_Error_OpenIdIdpCommunicationErrorException(t *te
 	}
 }
 
+func TestUpdateResponseSnapshot_Error_OrganizationLevelResourcesExistException(t *testing.T) {
+	want := &types.OrganizationLevelResourcesExistException{
+		Message: ptr.String("__Message__"),
+	}
+	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
+	opSchema := serdeRespQueryOpSchema(schemas.DisableOrganizationLevelResources, schemas.OrganizationLevelResourcesExistException, schemas.OrganizationLevelResourcesExistException)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	body = serdeRespXMLErrorEnvelope(body, want.ErrorCode())
+	if err := serdeRespWriteSnapshot("OrganizationLevelResourcesExistException.error", 400, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_OrganizationNotFoundException(t *testing.T) {
 	want := &types.OrganizationNotFoundException{
 		Message: ptr.String("__Message__"),
 	}
 	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
-	opSchema := serdeRespQueryOpSchema(schemas.DisableOrganizationsRootCredentialsManagement, schemas.OrganizationNotFoundException, schemas.OrganizationNotFoundException)
+	opSchema := serdeRespQueryOpSchema(schemas.DisableOrganizationLevelResources, schemas.OrganizationNotFoundException, schemas.OrganizationNotFoundException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -8434,7 +9433,7 @@ func TestUpdateResponseSnapshot_Error_OrganizationNotInAllFeaturesModeException(
 		Message: ptr.String("__Message__"),
 	}
 	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
-	opSchema := serdeRespQueryOpSchema(schemas.DisableOrganizationsRootCredentialsManagement, schemas.OrganizationNotInAllFeaturesModeException, schemas.OrganizationNotInAllFeaturesModeException)
+	opSchema := serdeRespQueryOpSchema(schemas.DisableOrganizationLevelResources, schemas.OrganizationNotInAllFeaturesModeException, schemas.OrganizationNotInAllFeaturesModeException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)
@@ -8609,7 +9608,7 @@ func TestUpdateResponseSnapshot_Error_ServiceAccessNotEnabledException(t *testin
 		Message: ptr.String("__Message__"),
 	}
 	proto := restxml.New(schemas.AWSIdentityManagementV20100508)
-	opSchema := serdeRespQueryOpSchema(schemas.DisableOrganizationsRootCredentialsManagement, schemas.ServiceAccessNotEnabledException, schemas.ServiceAccessNotEnabledException)
+	opSchema := serdeRespQueryOpSchema(schemas.DisableOrganizationLevelResources, schemas.ServiceAccessNotEnabledException, schemas.ServiceAccessNotEnabledException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
 		t.Fatal(err)

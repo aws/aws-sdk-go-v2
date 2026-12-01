@@ -7,12 +7,71 @@ import (
 	"github.com/aws/aws-sdk-go-v2/service/continuum/types"
 )
 
+func ExampleConditionValue_outputUsage() {
+	var union types.ConditionValue
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.ConditionValueMemberPackageIdentity:
+		_ = v.Value // Value is types.PackageIdentity
+
+	case *types.ConditionValueMemberSeverity:
+		_ = v.Value // Value is types.InspectorSeverity
+
+	case *types.ConditionValueMemberStringSet:
+		_ = v.Value // Value is []string
+
+	case *types.ConditionValueMemberStringValue:
+		_ = v.Value // Value is string
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *string
+var _ *types.PackageIdentity
+var _ []string
+var _ types.InspectorSeverity
+
+func ExampleDecisionEvidence_outputUsage() {
+	var union types.DecisionEvidence
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.DecisionEvidenceMemberMandatoryBaseline:
+		_ = v.Value // Value is types.MandatoryBaselineEvidence
+
+	case *types.DecisionEvidenceMemberPolicyException:
+		_ = v.Value // Value is types.PolicyExceptionEvidence
+
+	case *types.DecisionEvidenceMemberPolicyRuleMatch:
+		_ = v.Value // Value is types.PolicyRuleMatchEvidence
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.PolicyRuleMatchEvidence
+var _ *types.PolicyExceptionEvidence
+var _ *types.MandatoryBaselineEvidence
+
 func ExampleDestinationTarget_outputUsage() {
 	var union types.DestinationTarget
 	// type switches can be used to check the union value
 	switch v := union.(type) {
 	case *types.DestinationTargetMemberGithub:
 		_ = v.Value // Value is types.GitHubTarget
+
+	case *types.DestinationTargetMemberGitlab:
+		_ = v.Value // Value is types.GitLabTarget
 
 	case *types.DestinationTargetMemberS3:
 		_ = v.Value // Value is types.S3Target
@@ -27,6 +86,7 @@ func ExampleDestinationTarget_outputUsage() {
 }
 
 var _ *types.S3Target
+var _ *types.GitLabTarget
 var _ *types.GitHubTarget
 
 func ExampleIssueArtifactBody_outputUsage() {
@@ -84,6 +144,28 @@ func ExampleKubernetesClusterRoleUpdate_outputUsage() {
 
 var _ *types.RemoveKubernetesClusterRole
 var _ *types.KubernetesClusterRoleConfiguration
+
+func ExamplePolicyListEntry_outputUsage() {
+	var union types.PolicyListEntry
+	// type switches can be used to check the union value
+	switch v := union.(type) {
+	case *types.PolicyListEntryMemberManagedPolicy:
+		_ = v.Value // Value is types.ManagedPolicySummary
+
+	case *types.PolicyListEntryMemberPolicy:
+		_ = v.Value // Value is types.PolicySummary
+
+	case *types.UnknownUnionMember:
+		fmt.Println("unknown tag:", v.Tag)
+
+	default:
+		fmt.Println("union is nil or unknown type")
+
+	}
+}
+
+var _ *types.ManagedPolicySummary
+var _ *types.PolicySummary
 
 func ExampleProviderConfiguration_outputUsage() {
 	var union types.ProviderConfiguration

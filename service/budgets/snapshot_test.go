@@ -254,6 +254,30 @@ func TestCheckSnapshot_DescribeBudgets(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DescribeBudgetSpend(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeBudgetSpend(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeBudgetSpend")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DescribeBudgetSpendForPrincipal(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeBudgetSpendForPrincipal(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DescribeBudgetSpendForPrincipal")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DescribeNotificationsForBudget(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DescribeNotificationsForBudget(context.Background(), nil, func(o *Options) {
@@ -558,6 +582,30 @@ func TestUpdateSnapshot_DescribeBudgets(t *testing.T) {
 	_, err := svc.DescribeBudgets(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DescribeBudgets")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeBudgetSpend(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeBudgetSpend(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeBudgetSpend")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DescribeBudgetSpendForPrincipal(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DescribeBudgetSpendForPrincipal(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DescribeBudgetSpendForPrincipal")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

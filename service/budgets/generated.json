@@ -23,6 +23,8 @@
         "api_op_DescribeBudgetActionsForBudget.go",
         "api_op_DescribeBudgetNotificationsForAccount.go",
         "api_op_DescribeBudgetPerformanceHistory.go",
+        "api_op_DescribeBudgetSpend.go",
+        "api_op_DescribeBudgetSpendForPrincipal.go",
         "api_op_DescribeBudgets.go",
         "api_op_DescribeNotificationsForBudget.go",
         "api_op_DescribeSubscribersForNotification.go",

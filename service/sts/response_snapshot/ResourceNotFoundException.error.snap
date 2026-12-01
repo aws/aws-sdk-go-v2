@@ -1,0 +1,4 @@
+404
+Content-Type: application/xml
+
+<ErrorResponse><Error><Code>ResourceNotFoundException</Code><ResourceId>__ResourceId__</ResourceId><ResourceType>__ResourceType__</ResourceType><message>__Message__</message></Error></ErrorResponse>

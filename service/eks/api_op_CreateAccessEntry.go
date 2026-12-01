@@ -54,8 +54,8 @@ type CreateAccessEntryInput struct {
 	//
 	// The valid principals differ depending on the type of the access entry in the
 	// type field. For STANDARD access entries, you can use every IAM principal type.
-	// For nodes ( EC2 (for EKS Auto Mode), EC2_LINUX , EC2_WINDOWS , FARGATE_LINUX ,
-	// and HYBRID_LINUX ), the only valid ARN is IAM roles.
+	// For nodes ( EC2 , EC2_LINUX , EC2_WINDOWS , FARGATE_LINUX , and HYBRID_LINUX ),
+	// the only valid ARN is IAM roles.
 	//
 	// You can't use the STS session principal type with access entries because this
 	// is a temporary principal for each session and not a permanent identity that can
@@ -100,8 +100,7 @@ type CreateAccessEntryInput struct {
 	Tags map[string]string
 
 	// The type of the new access entry. Valid values are STANDARD , FARGATE_LINUX ,
-	// EC2_LINUX , EC2_WINDOWS , EC2 (for EKS Auto Mode), HYBRID_LINUX , and
-	// HYPERPOD_LINUX .
+	// EC2_LINUX , EC2_WINDOWS , EC2 , HYBRID_LINUX , and HYPERPOD_LINUX .
 	//
 	// If the principalArn is for an IAM role that's used for self-managed Amazon EC2
 	// nodes, specify EC2_LINUX or EC2_WINDOWS . Amazon EKS grants the necessary

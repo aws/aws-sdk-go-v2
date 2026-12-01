@@ -397,6 +397,37 @@ func TestUpdateResponseSnapshot_CreateReservation(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreateRoleAssociation(t *testing.T) {
+	want := &CreateRoleAssociationOutput{
+		TargetArn: ptr.String("__TargetArn__"),
+		RoleType:  ptr.String("__RoleType__"),
+		Principal: &types.PrincipalOutputMemberIam{
+			Value: types.IamPrincipalOutput{
+				Arn:              ptr.String("__Arn__"),
+				ResolvedUniqueId: ptr.String("__ResolvedUniqueId__"),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.RedshiftServerless)
+	opSchema := smithy.NewOperationSchema(schemas.CreateRoleAssociation, schemas.CreateRoleAssociationResponse, schemas.CreateRoleAssociationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateRoleAssociation.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_CreateScheduledAction(t *testing.T) {
 	want := &CreateScheduledActionOutput{
 		ScheduledAction: &types.ScheduledActionResponse{
@@ -868,6 +899,37 @@ func TestUpdateResponseSnapshot_DeleteResourcePolicy(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteRoleAssociation(t *testing.T) {
+	want := &DeleteRoleAssociationOutput{
+		TargetArn: ptr.String("__TargetArn__"),
+		RoleType:  ptr.String("__RoleType__"),
+		Principal: &types.PrincipalOutputMemberIam{
+			Value: types.IamPrincipalOutput{
+				Arn:              ptr.String("__Arn__"),
+				ResolvedUniqueId: ptr.String("__ResolvedUniqueId__"),
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.RedshiftServerless)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteRoleAssociation, schemas.DeleteRoleAssociationResponse, schemas.DeleteRoleAssociationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteRoleAssociation.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeleteScheduledAction(t *testing.T) {
 	want := &DeleteScheduledActionOutput{
 		ScheduledAction: &types.ScheduledActionResponse{
@@ -1274,6 +1336,109 @@ func TestUpdateResponseSnapshot_GetEndpointAccess(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("GetEndpointAccess.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetExpressConfiguration(t *testing.T) {
+	want := &GetExpressConfigurationOutput{
+		ExpressConfiguration: &types.ExpressConfiguration{
+			WorkgroupArn:  ptr.String("__WorkgroupArn__"),
+			WorkgroupName: ptr.String("__WorkgroupName__"),
+			ConfigParameters: []types.ConfigParameter{
+				{
+					ParameterKey:   ptr.String("__ParameterKey__"),
+					ParameterValue: ptr.String("__ParameterValue__"),
+				},
+				{
+					ParameterKey:   ptr.String("__ParameterKey__"),
+					ParameterValue: ptr.String("__ParameterValue__"),
+				},
+			},
+			MaxCapacity: ptr.Int32(1),
+			Endpoint: &types.Endpoint{
+				Address: ptr.String("__Address__"),
+				Port:    ptr.Int32(1),
+				VpcEndpoints: []types.VpcEndpoint{
+					{
+						VpcEndpointId: ptr.String("__VpcEndpointId__"),
+						VpcId:         ptr.String("__VpcId__"),
+						NetworkInterfaces: []types.NetworkInterface{
+							{
+								NetworkInterfaceId: ptr.String("__NetworkInterfaceId__"),
+								SubnetId:           ptr.String("__SubnetId__"),
+								PrivateIpAddress:   ptr.String("__PrivateIpAddress__"),
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								Ipv6Address:        ptr.String("__Ipv6Address__"),
+							},
+							{
+								NetworkInterfaceId: ptr.String("__NetworkInterfaceId__"),
+								SubnetId:           ptr.String("__SubnetId__"),
+								PrivateIpAddress:   ptr.String("__PrivateIpAddress__"),
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								Ipv6Address:        ptr.String("__Ipv6Address__"),
+							},
+						},
+					},
+					{
+						VpcEndpointId: ptr.String("__VpcEndpointId__"),
+						VpcId:         ptr.String("__VpcId__"),
+						NetworkInterfaces: []types.NetworkInterface{
+							{
+								NetworkInterfaceId: ptr.String("__NetworkInterfaceId__"),
+								SubnetId:           ptr.String("__SubnetId__"),
+								PrivateIpAddress:   ptr.String("__PrivateIpAddress__"),
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								Ipv6Address:        ptr.String("__Ipv6Address__"),
+							},
+							{
+								NetworkInterfaceId: ptr.String("__NetworkInterfaceId__"),
+								SubnetId:           ptr.String("__SubnetId__"),
+								PrivateIpAddress:   ptr.String("__PrivateIpAddress__"),
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								Ipv6Address:        ptr.String("__Ipv6Address__"),
+							},
+						},
+					},
+				},
+			},
+			DbName: ptr.String("__DbName__"),
+			LoggingConfiguration: &types.LoggingConfigurationStatus{
+				LogExports: []types.LogExport{
+					types.LogExport("useractivitylog"),
+					types.LogExport("useractivitylog"),
+				},
+				S3TablePublishStatus: &types.ExpressS3TablePublishStatus{
+					S3Tables: []string{
+						"__Member__",
+						"__Member__",
+					},
+					S3TableNamespace:   ptr.String("__S3TableNamespace__"),
+					S3TableGranularity: types.ExpressS3TableGranularity("workgroup"),
+					EnabledAll:         ptr.Bool(true),
+					LastIngestionTimes: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.RedshiftServerless)
+	opSchema := smithy.NewOperationSchema(schemas.GetExpressConfiguration, schemas.GetExpressConfigurationResponse, schemas.GetExpressConfigurationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetExpressConfiguration.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -2293,6 +2458,66 @@ func TestUpdateResponseSnapshot_ListReservations(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListRoleAssociations(t *testing.T) {
+	want := &ListRoleAssociationsOutput{
+		TargetArn: ptr.String("__TargetArn__"),
+		RoleAssociations: []types.RoleAssociationEntry{
+			{
+				RoleType: ptr.String("__RoleType__"),
+				Principals: []types.PrincipalOutput{
+					&types.PrincipalOutputMemberIam{
+						Value: types.IamPrincipalOutput{
+							Arn:              ptr.String("__Arn__"),
+							ResolvedUniqueId: ptr.String("__ResolvedUniqueId__"),
+						},
+					},
+					&types.PrincipalOutputMemberIam{
+						Value: types.IamPrincipalOutput{
+							Arn:              ptr.String("__Arn__"),
+							ResolvedUniqueId: ptr.String("__ResolvedUniqueId__"),
+						},
+					},
+				},
+			},
+			{
+				RoleType: ptr.String("__RoleType__"),
+				Principals: []types.PrincipalOutput{
+					&types.PrincipalOutputMemberIam{
+						Value: types.IamPrincipalOutput{
+							Arn:              ptr.String("__Arn__"),
+							ResolvedUniqueId: ptr.String("__ResolvedUniqueId__"),
+						},
+					},
+					&types.PrincipalOutputMemberIam{
+						Value: types.IamPrincipalOutput{
+							Arn:              ptr.String("__Arn__"),
+							ResolvedUniqueId: ptr.String("__ResolvedUniqueId__"),
+						},
+					},
+				},
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.RedshiftServerless)
+	opSchema := smithy.NewOperationSchema(schemas.ListRoleAssociations, schemas.ListRoleAssociationsResponse, schemas.ListRoleAssociationsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListRoleAssociations.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListScheduledActions(t *testing.T) {
 	want := &ListScheduledActionsOutput{
 		NextToken: ptr.String("__NextToken__"),
@@ -3249,6 +3474,109 @@ func TestUpdateResponseSnapshot_UpdateEndpointAccess(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("UpdateEndpointAccess.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateExpressConfiguration(t *testing.T) {
+	want := &UpdateExpressConfigurationOutput{
+		ExpressConfiguration: &types.ExpressConfiguration{
+			WorkgroupArn:  ptr.String("__WorkgroupArn__"),
+			WorkgroupName: ptr.String("__WorkgroupName__"),
+			ConfigParameters: []types.ConfigParameter{
+				{
+					ParameterKey:   ptr.String("__ParameterKey__"),
+					ParameterValue: ptr.String("__ParameterValue__"),
+				},
+				{
+					ParameterKey:   ptr.String("__ParameterKey__"),
+					ParameterValue: ptr.String("__ParameterValue__"),
+				},
+			},
+			MaxCapacity: ptr.Int32(1),
+			Endpoint: &types.Endpoint{
+				Address: ptr.String("__Address__"),
+				Port:    ptr.Int32(1),
+				VpcEndpoints: []types.VpcEndpoint{
+					{
+						VpcEndpointId: ptr.String("__VpcEndpointId__"),
+						VpcId:         ptr.String("__VpcId__"),
+						NetworkInterfaces: []types.NetworkInterface{
+							{
+								NetworkInterfaceId: ptr.String("__NetworkInterfaceId__"),
+								SubnetId:           ptr.String("__SubnetId__"),
+								PrivateIpAddress:   ptr.String("__PrivateIpAddress__"),
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								Ipv6Address:        ptr.String("__Ipv6Address__"),
+							},
+							{
+								NetworkInterfaceId: ptr.String("__NetworkInterfaceId__"),
+								SubnetId:           ptr.String("__SubnetId__"),
+								PrivateIpAddress:   ptr.String("__PrivateIpAddress__"),
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								Ipv6Address:        ptr.String("__Ipv6Address__"),
+							},
+						},
+					},
+					{
+						VpcEndpointId: ptr.String("__VpcEndpointId__"),
+						VpcId:         ptr.String("__VpcId__"),
+						NetworkInterfaces: []types.NetworkInterface{
+							{
+								NetworkInterfaceId: ptr.String("__NetworkInterfaceId__"),
+								SubnetId:           ptr.String("__SubnetId__"),
+								PrivateIpAddress:   ptr.String("__PrivateIpAddress__"),
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								Ipv6Address:        ptr.String("__Ipv6Address__"),
+							},
+							{
+								NetworkInterfaceId: ptr.String("__NetworkInterfaceId__"),
+								SubnetId:           ptr.String("__SubnetId__"),
+								PrivateIpAddress:   ptr.String("__PrivateIpAddress__"),
+								AvailabilityZone:   ptr.String("__AvailabilityZone__"),
+								Ipv6Address:        ptr.String("__Ipv6Address__"),
+							},
+						},
+					},
+				},
+			},
+			DbName: ptr.String("__DbName__"),
+			LoggingConfiguration: &types.LoggingConfigurationStatus{
+				LogExports: []types.LogExport{
+					types.LogExport("useractivitylog"),
+					types.LogExport("useractivitylog"),
+				},
+				S3TablePublishStatus: &types.ExpressS3TablePublishStatus{
+					S3Tables: []string{
+						"__Member__",
+						"__Member__",
+					},
+					S3TableNamespace:   ptr.String("__S3TableNamespace__"),
+					S3TableGranularity: types.ExpressS3TableGranularity("workgroup"),
+					EnabledAll:         ptr.Bool(true),
+					LastIngestionTimes: map[string]string{
+						"key0": "__Value__",
+					},
+				},
+			},
+		},
+	}
+	proto := awsjson.New11(schemas.RedshiftServerless)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateExpressConfiguration, schemas.UpdateExpressConfigurationResponse, schemas.UpdateExpressConfigurationResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateExpressConfiguration.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }

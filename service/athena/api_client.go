@@ -26,7 +26,7 @@ import (
 	smithyrand "github.com/aws/smithy-go/rand"
 	"github.com/aws/smithy-go/tracing"
 	smithyhttp "github.com/aws/smithy-go/transport/http"
-	"github.com/aws/smithy-go/transport/http/protocol/awsjson"
+	"github.com/aws/smithy-go/transport/http/protocol/restjson1"
 	"net"
 	"net/http"
 	"sync/atomic"
@@ -216,7 +216,7 @@ func New(options Options, optFns ...func(*Options)) *Client {
 
 	resolveAuthSchemeResolver(&options)
 
-	options.Protocol = awsjson.New11(schemas.AmazonAthena)
+	options.Protocol = restjson1.New(schemas.AmazonAthena)
 
 	for _, fn := range optFns {
 		fn(&options)

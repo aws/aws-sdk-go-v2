@@ -650,6 +650,26 @@ func (m *validateOpGetQueryResults) HandleInitialize(ctx context.Context, in mid
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpGetQueryResultStream struct {
+}
+
+func (*validateOpGetQueryResultStream) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpGetQueryResultStream) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*GetQueryResultStreamInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpGetQueryResultStreamInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpGetQueryRuntimeStatistics struct {
 }
 
@@ -1476,6 +1496,10 @@ func addOpGetQueryExecutionValidationMiddleware(stack *middleware.Stack) error {
 
 func addOpGetQueryResultsValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpGetQueryResults{}, middleware.After)
+}
+
+func addOpGetQueryResultStreamValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpGetQueryResultStream{}, middleware.After)
 }
 
 func addOpGetQueryRuntimeStatisticsValidationMiddleware(stack *middleware.Stack) error {
@@ -2497,6 +2521,21 @@ func validateOpGetQueryResultsInput(v *GetQueryResultsInput) error {
 		return nil
 	}
 	invalidParams := smithy.InvalidParamsError{Context: "GetQueryResultsInput"}
+	if v.QueryExecutionId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("QueryExecutionId"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpGetQueryResultStreamInput(v *GetQueryResultStreamInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "GetQueryResultStreamInput"}
 	if v.QueryExecutionId == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("QueryExecutionId"))
 	}

@@ -33,6 +33,11 @@ var CreateReservation = smithy.NewSchema(smithy.ShapeID{
 	Name:      "CreateReservation",
 }, smithy.ShapeTypeOperation, 0)
 
+var CreateRoleAssociation = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "CreateRoleAssociation",
+}, smithy.ShapeTypeOperation, 0)
+
 var CreateScheduledAction = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
 	Name:      "CreateScheduledAction",
@@ -78,6 +83,11 @@ var DeleteResourcePolicy = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteResourcePolicy",
 }, smithy.ShapeTypeOperation, 0)
 
+var DeleteRoleAssociation = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "DeleteRoleAssociation",
+}, smithy.ShapeTypeOperation, 0)
+
 var DeleteScheduledAction = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
 	Name:      "DeleteScheduledAction",
@@ -116,6 +126,11 @@ var GetCustomDomainAssociation = smithy.NewSchema(smithy.ShapeID{
 var GetEndpointAccess = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
 	Name:      "GetEndpointAccess",
+}, smithy.ShapeTypeOperation, 0)
+
+var GetExpressConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "GetExpressConfiguration",
 }, smithy.ShapeTypeOperation, 0)
 
 var GetIdentityCenterAuthToken = smithy.NewSchema(smithy.ShapeID{
@@ -213,6 +228,11 @@ var ListReservations = smithy.NewSchema(smithy.ShapeID{
 	Name:      "ListReservations",
 }, smithy.ShapeTypeOperation, 0)
 
+var ListRoleAssociations = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "ListRoleAssociations",
+}, smithy.ShapeTypeOperation, 0)
+
 var ListScheduledActions = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
 	Name:      "ListScheduledActions",
@@ -296,6 +316,11 @@ var UpdateCustomDomainAssociation = smithy.NewSchema(smithy.ShapeID{
 var UpdateEndpointAccess = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
 	Name:      "UpdateEndpointAccess",
+}, smithy.ShapeTypeOperation, 0)
+
+var UpdateExpressConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "UpdateExpressConfiguration",
 }, smithy.ShapeTypeOperation, 0)
 
 var UpdateLakehouseConfiguration = smithy.NewSchema(smithy.ShapeID{
@@ -508,6 +533,62 @@ var _EndpointAccessList = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeList, 1)
 var _EndpointAccessList_member *smithy.Schema
 
+var ExpressConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "ExpressConfiguration",
+}, smithy.ShapeTypeStructure, 7)
+var ExpressConfiguration_workgroupArn *smithy.Schema
+
+var ExpressConfiguration_workgroupName *smithy.Schema
+
+var ExpressConfiguration_configParameters *smithy.Schema
+
+var ExpressConfiguration_maxCapacity *smithy.Schema
+
+var ExpressConfiguration_endpoint *smithy.Schema
+
+var ExpressConfiguration_dbName *smithy.Schema
+
+var ExpressConfiguration_loggingConfiguration *smithy.Schema
+
+var _ExpressConfigurationName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "ExpressConfigurationName",
+}, smithy.ShapeTypeString, 0)
+
+var _ExpressS3TableGranularity = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "ExpressS3TableGranularity",
+}, smithy.ShapeTypeString, 0)
+
+var ExpressS3TablePublishStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "ExpressS3TablePublishStatus",
+}, smithy.ShapeTypeStructure, 5)
+var ExpressS3TablePublishStatus_s3Tables *smithy.Schema
+
+var ExpressS3TablePublishStatus_s3TableNamespace *smithy.Schema
+
+var ExpressS3TablePublishStatus_s3TableGranularity *smithy.Schema
+
+var ExpressS3TablePublishStatus_enabledAll *smithy.Schema
+
+var ExpressS3TablePublishStatus_lastIngestionTimes *smithy.Schema
+
+var IamPrincipalInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "IamPrincipalInput",
+}, smithy.ShapeTypeStructure, 1)
+var IamPrincipalInput_arn *smithy.Schema
+
+var IamPrincipalOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "IamPrincipalOutput",
+}, smithy.ShapeTypeStructure, 2)
+var IamPrincipalOutput_arn *smithy.Schema
+
+var IamPrincipalOutput_resolvedUniqueId *smithy.Schema
+
 var _IamRoleArn = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
 	Name:      "IamRoleArn",
@@ -518,6 +599,11 @@ var _IamRoleArnList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "IamRoleArnList",
 }, smithy.ShapeTypeList, 1)
 var _IamRoleArnList_member *smithy.Schema
+
+var _IamUniqueId = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "IamUniqueId",
+}, smithy.ShapeTypeString, 0)
 
 var IdentityConfiguration = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
@@ -603,6 +689,30 @@ var _LogExportList = smithy.NewSchema(smithy.ShapeID{
 	Name:      "LogExportList",
 }, smithy.ShapeTypeList, 1)
 var _LogExportList_member *smithy.Schema
+
+var LoggingConfiguration = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "LoggingConfiguration",
+}, smithy.ShapeTypeStructure, 6)
+var LoggingConfiguration_logExports *smithy.Schema
+
+var LoggingConfiguration_logDestinationType *smithy.Schema
+
+var LoggingConfiguration_s3TableAction *smithy.Schema
+
+var LoggingConfiguration_s3TableNames *smithy.Schema
+
+var LoggingConfiguration_s3TableKmsKeyId *smithy.Schema
+
+var LoggingConfiguration_s3TableGranularity *smithy.Schema
+
+var LoggingConfigurationStatus = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "LoggingConfigurationStatus",
+}, smithy.ShapeTypeStructure, 2)
+var LoggingConfigurationStatus_logExports *smithy.Schema
+
+var LoggingConfigurationStatus_s3TablePublishStatus *smithy.Schema
 
 var ManagedWorkgroupListItem = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
@@ -766,6 +876,24 @@ var _PerformanceTargetStatus = smithy.NewSchema(smithy.ShapeID{
 	Name:      "PerformanceTargetStatus",
 }, smithy.ShapeTypeString, 0)
 
+var PrincipalInput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "PrincipalInput",
+}, smithy.ShapeTypeUnion, 1)
+var PrincipalInput_iam *smithy.Schema
+
+var PrincipalOutput = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "PrincipalOutput",
+}, smithy.ShapeTypeUnion, 1)
+var PrincipalOutput_iam *smithy.Schema
+
+var _PrincipalOutputList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "PrincipalOutputList",
+}, smithy.ShapeTypeList, 1)
+var _PrincipalOutputList_member *smithy.Schema
+
 var RecoveryPoint = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
 	Name:      "RecoveryPoint",
@@ -865,6 +993,25 @@ var ResourcePolicy = smithy.NewSchema(smithy.ShapeID{
 var ResourcePolicy_resourceArn *smithy.Schema
 
 var ResourcePolicy_policy *smithy.Schema
+
+var RoleAssociationEntry = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "RoleAssociationEntry",
+}, smithy.ShapeTypeStructure, 2)
+var RoleAssociationEntry_roleType *smithy.Schema
+
+var RoleAssociationEntry_principals *smithy.Schema
+
+var _RoleAssociationList = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "RoleAssociationList",
+}, smithy.ShapeTypeList, 1)
+var _RoleAssociationList_member *smithy.Schema
+
+var _RoleTypeName = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "RoleTypeName",
+}, smithy.ShapeTypeString, 0)
 
 var _S3TableAction = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
@@ -1525,6 +1672,26 @@ var CreateReservationResponse = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var CreateReservationResponse_reservation *smithy.Schema
 
+var CreateRoleAssociationRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "CreateRoleAssociationRequest",
+}, smithy.ShapeTypeStructure, 3)
+var CreateRoleAssociationRequest_targetArn *smithy.Schema
+
+var CreateRoleAssociationRequest_roleType *smithy.Schema
+
+var CreateRoleAssociationRequest_principal *smithy.Schema
+
+var CreateRoleAssociationResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "CreateRoleAssociationResponse",
+}, smithy.ShapeTypeStructure, 3)
+var CreateRoleAssociationResponse_targetArn *smithy.Schema
+
+var CreateRoleAssociationResponse_roleType *smithy.Schema
+
+var CreateRoleAssociationResponse_principal *smithy.Schema
+
 var CreateScheduledActionRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
 	Name:      "CreateScheduledActionRequest",
@@ -1701,6 +1868,26 @@ var DeleteResourcePolicyResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "DeleteResourcePolicyResponse",
 }, smithy.ShapeTypeStructure, 0)
 
+var DeleteRoleAssociationRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "DeleteRoleAssociationRequest",
+}, smithy.ShapeTypeStructure, 3)
+var DeleteRoleAssociationRequest_targetArn *smithy.Schema
+
+var DeleteRoleAssociationRequest_roleType *smithy.Schema
+
+var DeleteRoleAssociationRequest_principal *smithy.Schema
+
+var DeleteRoleAssociationResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "DeleteRoleAssociationResponse",
+}, smithy.ShapeTypeStructure, 3)
+var DeleteRoleAssociationResponse_targetArn *smithy.Schema
+
+var DeleteRoleAssociationResponse_roleType *smithy.Schema
+
+var DeleteRoleAssociationResponse_principal *smithy.Schema
+
 var DeleteScheduledActionRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
 	Name:      "DeleteScheduledActionRequest",
@@ -1816,6 +2003,17 @@ var GetEndpointAccessResponse = smithy.NewSchema(smithy.ShapeID{
 	Name:      "GetEndpointAccessResponse",
 }, smithy.ShapeTypeStructure, 1)
 var GetEndpointAccessResponse_endpoint *smithy.Schema
+
+var GetExpressConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "GetExpressConfigurationRequest",
+}, smithy.ShapeTypeStructure, 0)
+
+var GetExpressConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "GetExpressConfigurationResponse",
+}, smithy.ShapeTypeStructure, 1)
+var GetExpressConfigurationResponse_expressConfiguration *smithy.Schema
 
 var GetIdentityCenterAuthTokenRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
@@ -2098,6 +2296,22 @@ var ListReservationsResponse = smithy.NewSchema(smithy.ShapeID{
 var ListReservationsResponse_reservationsList *smithy.Schema
 
 var ListReservationsResponse_nextToken *smithy.Schema
+
+var ListRoleAssociationsRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "ListRoleAssociationsRequest",
+}, smithy.ShapeTypeStructure, 2)
+var ListRoleAssociationsRequest_targetArn *smithy.Schema
+
+var ListRoleAssociationsRequest_roleType *smithy.Schema
+
+var ListRoleAssociationsResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "ListRoleAssociationsResponse",
+}, smithy.ShapeTypeStructure, 2)
+var ListRoleAssociationsResponse_targetArn *smithy.Schema
+
+var ListRoleAssociationsResponse_roleAssociations *smithy.Schema
 
 var ListScheduledActionsRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
@@ -2433,6 +2647,22 @@ var UpdateEndpointAccessResponse = smithy.NewSchema(smithy.ShapeID{
 }, smithy.ShapeTypeStructure, 1)
 var UpdateEndpointAccessResponse_endpoint *smithy.Schema
 
+var UpdateExpressConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "UpdateExpressConfigurationRequest",
+}, smithy.ShapeTypeStructure, 3)
+var UpdateExpressConfigurationRequest_configParameters *smithy.Schema
+
+var UpdateExpressConfigurationRequest_maxCapacity *smithy.Schema
+
+var UpdateExpressConfigurationRequest_loggingConfiguration *smithy.Schema
+
+var UpdateExpressConfigurationResponse = smithy.NewSchema(smithy.ShapeID{
+	Namespace: "com.amazonaws.redshiftserverless",
+	Name:      "UpdateExpressConfigurationResponse",
+}, smithy.ShapeTypeStructure, 1)
+var UpdateExpressConfigurationResponse_expressConfiguration *smithy.Schema
+
 var UpdateLakehouseConfigurationRequest = smithy.NewSchema(smithy.ShapeID{
 	Namespace: "com.amazonaws.redshiftserverless",
 	Name:      "UpdateLakehouseConfigurationRequest",
@@ -2706,6 +2936,48 @@ func init() {
 
 	_EndpointAccessList_member = _EndpointAccessList.AddMember("member", EndpointAccess)
 
+	_LogExportList_member = _LogExportList.AddMember("member", _LogExport)
+
+	_S3TableNameList_member = _S3TableNameList.AddMember("member", _S3TableName)
+
+	_S3TableLastIngestionTimeMap_key = _S3TableLastIngestionTimeMap.AddMember("key", smithyprelude.String)
+
+	_S3TableLastIngestionTimeMap_value = _S3TableLastIngestionTimeMap.AddMember("value", smithyprelude.String)
+
+	ExpressS3TablePublishStatus_s3Tables = ExpressS3TablePublishStatus.AddMember("s3Tables", _S3TableNameList)
+
+	ExpressS3TablePublishStatus_s3TableNamespace = ExpressS3TablePublishStatus.AddMember("s3TableNamespace", smithyprelude.String)
+
+	ExpressS3TablePublishStatus_s3TableGranularity = ExpressS3TablePublishStatus.AddMember("s3TableGranularity", _ExpressS3TableGranularity)
+
+	ExpressS3TablePublishStatus_enabledAll = ExpressS3TablePublishStatus.AddMember("enabledAll", smithyprelude.Boolean)
+
+	ExpressS3TablePublishStatus_lastIngestionTimes = ExpressS3TablePublishStatus.AddMember("lastIngestionTimes", _S3TableLastIngestionTimeMap)
+
+	LoggingConfigurationStatus_logExports = LoggingConfigurationStatus.AddMember("logExports", _LogExportList)
+
+	LoggingConfigurationStatus_s3TablePublishStatus = LoggingConfigurationStatus.AddMember("s3TablePublishStatus", ExpressS3TablePublishStatus)
+
+	ExpressConfiguration_workgroupArn = ExpressConfiguration.AddMember("workgroupArn", smithyprelude.String)
+
+	ExpressConfiguration_workgroupName = ExpressConfiguration.AddMember("workgroupName", _ExpressConfigurationName)
+
+	ExpressConfiguration_configParameters = ExpressConfiguration.AddMember("configParameters", _ConfigParameterList)
+
+	ExpressConfiguration_maxCapacity = ExpressConfiguration.AddMember("maxCapacity", smithyprelude.Integer)
+
+	ExpressConfiguration_endpoint = ExpressConfiguration.AddMember("endpoint", Endpoint)
+
+	ExpressConfiguration_dbName = ExpressConfiguration.AddMember("dbName", smithyprelude.String)
+
+	ExpressConfiguration_loggingConfiguration = ExpressConfiguration.AddMember("loggingConfiguration", LoggingConfigurationStatus)
+
+	IamPrincipalInput_arn = IamPrincipalInput.AddMember("arn", _IamRoleArn)
+
+	IamPrincipalOutput_arn = IamPrincipalOutput.AddMember("arn", _IamRoleArn)
+
+	IamPrincipalOutput_resolvedUniqueId = IamPrincipalOutput.AddMember("resolvedUniqueId", _IamUniqueId)
+
 	_IamRoleArnList_member = _IamRoleArnList.AddMember("member", _IamRoleArn)
 
 	IdentityFederationSetting_mode = IdentityFederationSetting.AddMember("mode", _IdentityFederationMode)
@@ -2730,7 +3002,17 @@ func init() {
 
 	Ipv6CidrBlockNotFoundException_message = Ipv6CidrBlockNotFoundException.AddMember("message", smithyprelude.String)
 
-	_LogExportList_member = _LogExportList.AddMember("member", _LogExport)
+	LoggingConfiguration_logExports = LoggingConfiguration.AddMember("logExports", _LogExportList)
+
+	LoggingConfiguration_logDestinationType = LoggingConfiguration.AddMember("logDestinationType", _LogDestinationType)
+
+	LoggingConfiguration_s3TableAction = LoggingConfiguration.AddMember("s3TableAction", _S3TableAction)
+
+	LoggingConfiguration_s3TableNames = LoggingConfiguration.AddMember("s3TableNames", _S3TableNameList)
+
+	LoggingConfiguration_s3TableKmsKeyId = LoggingConfiguration.AddMember("s3TableKmsKeyId", _KmsKeyId)
+
+	LoggingConfiguration_s3TableGranularity = LoggingConfiguration.AddMember("s3TableGranularity", _ExpressS3TableGranularity)
 
 	ManagedWorkgroupStatus_CREATING = ManagedWorkgroupStatus.AddMember("CREATING", smithyprelude.Unit)
 
@@ -2753,12 +3035,6 @@ func init() {
 	ManagedWorkgroupListItem_creationDate = ManagedWorkgroupListItem.AddMember("creationDate", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
 
 	_ManagedWorkgroups_member = _ManagedWorkgroups.AddMember("member", ManagedWorkgroupListItem)
-
-	_S3TableNameList_member = _S3TableNameList.AddMember("member", _S3TableName)
-
-	_S3TableLastIngestionTimeMap_key = _S3TableLastIngestionTimeMap.AddMember("key", smithyprelude.String)
-
-	_S3TableLastIngestionTimeMap_value = _S3TableLastIngestionTimeMap.AddMember("value", smithyprelude.String)
 
 	S3TablePublishStatus_s3Tables = S3TablePublishStatus.AddMember("s3Tables", _S3TableNameList)
 
@@ -2812,6 +3088,12 @@ func init() {
 
 	PerformanceTarget_level = PerformanceTarget.AddMember("level", smithyprelude.Integer)
 
+	PrincipalInput_iam = PrincipalInput.AddMember("iam", IamPrincipalInput)
+
+	PrincipalOutput_iam = PrincipalOutput.AddMember("iam", IamPrincipalOutput)
+
+	_PrincipalOutputList_member = _PrincipalOutputList.AddMember("member", PrincipalOutput)
+
 	RecoveryPoint_recoveryPointId = RecoveryPoint.AddMember("recoveryPointId", smithyprelude.String)
 
 	RecoveryPoint_recoveryPointCreateTime = RecoveryPoint.AddMember("recoveryPointCreateTime", smithyprelude.Timestamp, &smithytraits.TimestampFormat{Format: "date-time"})
@@ -2863,6 +3145,12 @@ func init() {
 	ResourcePolicy_resourceArn = ResourcePolicy.AddMember("resourceArn", smithyprelude.String)
 
 	ResourcePolicy_policy = ResourcePolicy.AddMember("policy", smithyprelude.String)
+
+	RoleAssociationEntry_roleType = RoleAssociationEntry.AddMember("roleType", _RoleTypeName)
+
+	RoleAssociationEntry_principals = RoleAssociationEntry.AddMember("principals", _PrincipalOutputList)
+
+	_RoleAssociationList_member = _RoleAssociationList.AddMember("member", RoleAssociationEntry)
 
 	Schedule_at = Schedule.AddMember("at", smithyprelude.Timestamp)
 
@@ -3170,6 +3458,18 @@ func init() {
 
 	CreateReservationResponse_reservation = CreateReservationResponse.AddMember("reservation", Reservation)
 
+	CreateRoleAssociationRequest_targetArn = CreateRoleAssociationRequest.AddMember("targetArn", _AmazonResourceName)
+
+	CreateRoleAssociationRequest_roleType = CreateRoleAssociationRequest.AddMember("roleType", _RoleTypeName)
+
+	CreateRoleAssociationRequest_principal = CreateRoleAssociationRequest.AddMember("principal", PrincipalInput)
+
+	CreateRoleAssociationResponse_targetArn = CreateRoleAssociationResponse.AddMember("targetArn", _AmazonResourceName)
+
+	CreateRoleAssociationResponse_roleType = CreateRoleAssociationResponse.AddMember("roleType", _RoleTypeName)
+
+	CreateRoleAssociationResponse_principal = CreateRoleAssociationResponse.AddMember("principal", PrincipalOutput)
+
 	CreateScheduledActionRequest_scheduledActionName = CreateScheduledActionRequest.AddMember("scheduledActionName", _ScheduledActionName)
 
 	CreateScheduledActionRequest_targetAction = CreateScheduledActionRequest.AddMember("targetAction", TargetAction)
@@ -3272,6 +3572,18 @@ func init() {
 
 	DeleteResourcePolicyRequest_resourceArn = DeleteResourcePolicyRequest.AddMember("resourceArn", smithyprelude.String)
 
+	DeleteRoleAssociationRequest_targetArn = DeleteRoleAssociationRequest.AddMember("targetArn", _AmazonResourceName)
+
+	DeleteRoleAssociationRequest_roleType = DeleteRoleAssociationRequest.AddMember("roleType", _RoleTypeName)
+
+	DeleteRoleAssociationRequest_principal = DeleteRoleAssociationRequest.AddMember("principal", PrincipalInput)
+
+	DeleteRoleAssociationResponse_targetArn = DeleteRoleAssociationResponse.AddMember("targetArn", _AmazonResourceName)
+
+	DeleteRoleAssociationResponse_roleType = DeleteRoleAssociationResponse.AddMember("roleType", _RoleTypeName)
+
+	DeleteRoleAssociationResponse_principal = DeleteRoleAssociationResponse.AddMember("principal", PrincipalOutput)
+
 	DeleteScheduledActionRequest_scheduledActionName = DeleteScheduledActionRequest.AddMember("scheduledActionName", _ScheduledActionName)
 
 	DeleteScheduledActionResponse_scheduledAction = DeleteScheduledActionResponse.AddMember("scheduledAction", ScheduledActionResponse)
@@ -3323,6 +3635,8 @@ func init() {
 	GetEndpointAccessRequest_endpointName = GetEndpointAccessRequest.AddMember("endpointName", smithyprelude.String)
 
 	GetEndpointAccessResponse_endpoint = GetEndpointAccessResponse.AddMember("endpoint", EndpointAccess)
+
+	GetExpressConfigurationResponse_expressConfiguration = GetExpressConfigurationResponse.AddMember("expressConfiguration", ExpressConfiguration)
 
 	GetIdentityCenterAuthTokenRequest_workgroupNames = GetIdentityCenterAuthTokenRequest.AddMember("workgroupNames", _WorkgroupNameList)
 
@@ -3454,6 +3768,14 @@ func init() {
 	ListReservationsResponse_reservationsList = ListReservationsResponse.AddMember("reservationsList", _ReservationsList)
 
 	ListReservationsResponse_nextToken = ListReservationsResponse.AddMember("nextToken", _PaginationToken)
+
+	ListRoleAssociationsRequest_targetArn = ListRoleAssociationsRequest.AddMember("targetArn", _AmazonResourceName)
+
+	ListRoleAssociationsRequest_roleType = ListRoleAssociationsRequest.AddMember("roleType", _RoleTypeName)
+
+	ListRoleAssociationsResponse_targetArn = ListRoleAssociationsResponse.AddMember("targetArn", _AmazonResourceName)
+
+	ListRoleAssociationsResponse_roleAssociations = ListRoleAssociationsResponse.AddMember("roleAssociations", _RoleAssociationList)
 
 	ListScheduledActionsRequest_nextToken = ListScheduledActionsRequest.AddMember("nextToken", _PaginationToken, &smithytraits.HTTPQuery{Name: "nextToken"})
 
@@ -3650,6 +3972,14 @@ func init() {
 	UpdateEndpointAccessRequest_vpcSecurityGroupIds = UpdateEndpointAccessRequest.AddMember("vpcSecurityGroupIds", _VpcSecurityGroupIdList)
 
 	UpdateEndpointAccessResponse_endpoint = UpdateEndpointAccessResponse.AddMember("endpoint", EndpointAccess)
+
+	UpdateExpressConfigurationRequest_configParameters = UpdateExpressConfigurationRequest.AddMember("configParameters", _ConfigParameterList)
+
+	UpdateExpressConfigurationRequest_maxCapacity = UpdateExpressConfigurationRequest.AddMember("maxCapacity", smithyprelude.Integer)
+
+	UpdateExpressConfigurationRequest_loggingConfiguration = UpdateExpressConfigurationRequest.AddMember("loggingConfiguration", LoggingConfiguration)
+
+	UpdateExpressConfigurationResponse_expressConfiguration = UpdateExpressConfigurationResponse.AddMember("expressConfiguration", ExpressConfiguration)
 
 	UpdateLakehouseConfigurationRequest_namespaceName = UpdateLakehouseConfigurationRequest.AddMember("namespaceName", _NamespaceName)
 

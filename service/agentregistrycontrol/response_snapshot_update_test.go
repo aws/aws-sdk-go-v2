@@ -498,6 +498,16 @@ func TestUpdateResponseSnapshot_GetRegistry(t *testing.T) {
 			Status:       types.AutoDetectionStatus("ACTIVE"),
 			StatusReason: ptr.String("__StatusReason__"),
 		},
+		RecordVisibilityConfigurationState: &types.RecordVisibilityConfigurationState{
+			Current: &types.CurrentRecordVisibilityConfiguration{
+				Document: ptr.String("__Document__"),
+				Revision: ptr.String("__Revision__"),
+			},
+			Pending: &types.PendingRecordVisibilityConfiguration{
+				Change:   types.RecordVisibilityConfigurationChange("PUT"),
+				Document: ptr.String("__Document__"),
+			},
+		},
 		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
@@ -945,6 +955,7 @@ func TestUpdateResponseSnapshot_GetRegistryRecord(t *testing.T) {
 						WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 							WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 						},
+						WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 					},
 				},
 			},
@@ -1022,6 +1033,7 @@ func TestUpdateResponseSnapshot_GetRegistryRecord(t *testing.T) {
 						WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 							WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 						},
+						WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 					},
 				},
 			},
@@ -1030,6 +1042,16 @@ func TestUpdateResponseSnapshot_GetRegistryRecord(t *testing.T) {
 		CreatedBy:                            ptr.String("__CreatedBy__"),
 		CustomMetadata:                       document.NewLazyDocument("__Document__"),
 		CustomMetadataSchemaComplianceStatus: types.CustomMetadataSchemaComplianceStatus("COMPLIANT"),
+		QuarantineStatus:                     types.QuarantineStatus("QUARANTINING"),
+		QuarantinedBy:                        ptr.String("__QuarantinedBy__"),
+		QuarantinedAt:                        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		QuarantineReason:                     ptr.String("__QuarantineReason__"),
+		PublisherAssociation: &types.RegistryRecordPublisherAssociation{
+			PublicIdentifier: ptr.String("__PublicIdentifier__"),
+			PublisherArn:     ptr.String("__PublisherArn__"),
+			Status:           types.AssociationStatus("PENDING_APPROVAL"),
+			StatusReason:     ptr.String("__StatusReason__"),
+		},
 		Artifact: &types.RegistryRecordArtifactDownload{
 			Sha256:      ptr.String("__Sha256__"),
 			DownloadUrl: ptr.String("__DownloadUrl__"),
@@ -1372,7 +1394,14 @@ func TestUpdateResponseSnapshot_ListRegistryRecords(t *testing.T) {
 						SourceType: types.SourceType("AWS::BedrockAgentCore::Runtime"),
 					},
 				},
+				PublisherAssociation: &types.RegistryRecordPublisherAssociation{
+					PublicIdentifier: ptr.String("__PublicIdentifier__"),
+					PublisherArn:     ptr.String("__PublisherArn__"),
+					Status:           types.AssociationStatus("PENDING_APPROVAL"),
+					StatusReason:     ptr.String("__StatusReason__"),
+				},
 				CustomMetadataSchemaComplianceStatus: types.CustomMetadataSchemaComplianceStatus("COMPLIANT"),
+				QuarantineStatus:                     types.QuarantineStatus("QUARANTINING"),
 			},
 			{
 				RegistryArn:            ptr.String("__RegistryArn__"),
@@ -1400,7 +1429,14 @@ func TestUpdateResponseSnapshot_ListRegistryRecords(t *testing.T) {
 						SourceType: types.SourceType("AWS::BedrockAgentCore::Runtime"),
 					},
 				},
+				PublisherAssociation: &types.RegistryRecordPublisherAssociation{
+					PublicIdentifier: ptr.String("__PublicIdentifier__"),
+					PublisherArn:     ptr.String("__PublisherArn__"),
+					Status:           types.AssociationStatus("PENDING_APPROVAL"),
+					StatusReason:     ptr.String("__StatusReason__"),
+				},
 				CustomMetadataSchemaComplianceStatus: types.CustomMetadataSchemaComplianceStatus("COMPLIANT"),
+				QuarantineStatus:                     types.QuarantineStatus("QUARANTINING"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
@@ -1451,6 +1487,35 @@ func TestUpdateResponseSnapshot_ListTagsForResource(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_QuarantineRegisteredWorkload(t *testing.T) {
+	want := &QuarantineRegisteredWorkloadOutput{
+		RegistryArn:           ptr.String("__RegistryArn__"),
+		RecordArn:             ptr.String("__RecordArn__"),
+		RecordId:              ptr.String("__RecordId__"),
+		QuarantineStatus:      types.QuarantineStatus("QUARANTINING"),
+		Reason:                ptr.String("__Reason__"),
+		QuarantineRequestedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.AgentRegistryControl)
+	opSchema := smithy.NewOperationSchema(schemas.QuarantineRegisteredWorkload, schemas.QuarantineRegisteredWorkloadResponse, schemas.QuarantineRegisteredWorkloadResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("QuarantineRegisteredWorkload.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_SubmitRegistryRecordForApproval(t *testing.T) {
 	want := &SubmitRegistryRecordForApprovalOutput{
 		RegistryArn: ptr.String("__RegistryArn__"),
@@ -1497,6 +1562,33 @@ func TestUpdateResponseSnapshot_TagResource(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("TagResource.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UnquarantineRegisteredWorkload(t *testing.T) {
+	want := &UnquarantineRegisteredWorkloadOutput{
+		RegistryArn:      ptr.String("__RegistryArn__"),
+		RecordArn:        ptr.String("__RecordArn__"),
+		RecordId:         ptr.String("__RecordId__"),
+		QuarantineStatus: types.QuarantineStatus("QUARANTINING"),
+	}
+	proto := restjson1.New(schemas.AgentRegistryControl)
+	opSchema := smithy.NewOperationSchema(schemas.UnquarantineRegisteredWorkload, schemas.UnquarantineRegisteredWorkloadResponse, schemas.UnquarantineRegisteredWorkloadResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UnquarantineRegisteredWorkload.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1647,6 +1739,16 @@ func TestUpdateResponseSnapshot_UpdateRegistry(t *testing.T) {
 			},
 			Status:       types.AutoDetectionStatus("ACTIVE"),
 			StatusReason: ptr.String("__StatusReason__"),
+		},
+		RecordVisibilityConfigurationState: &types.RecordVisibilityConfigurationState{
+			Current: &types.CurrentRecordVisibilityConfiguration{
+				Document: ptr.String("__Document__"),
+				Revision: ptr.String("__Revision__"),
+			},
+			Pending: &types.PendingRecordVisibilityConfiguration{
+				Change:   types.RecordVisibilityConfigurationChange("PUT"),
+				Document: ptr.String("__Document__"),
+			},
 		},
 		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
@@ -2095,6 +2197,7 @@ func TestUpdateResponseSnapshot_UpdateRegistryRecord(t *testing.T) {
 						WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 							WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 						},
+						WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 					},
 				},
 			},
@@ -2172,6 +2275,7 @@ func TestUpdateResponseSnapshot_UpdateRegistryRecord(t *testing.T) {
 						WorkloadIdentityDetails: &types.WorkloadIdentityDetails{
 							WorkloadIdentityArn: ptr.String("__WorkloadIdentityArn__"),
 						},
+						WorkloadIdentityTemplateArn: ptr.String("__WorkloadIdentityTemplateArn__"),
 					},
 				},
 			},
@@ -2180,6 +2284,10 @@ func TestUpdateResponseSnapshot_UpdateRegistryRecord(t *testing.T) {
 		CreatedBy:                            ptr.String("__CreatedBy__"),
 		CustomMetadata:                       document.NewLazyDocument("__Document__"),
 		CustomMetadataSchemaComplianceStatus: types.CustomMetadataSchemaComplianceStatus("COMPLIANT"),
+		QuarantineStatus:                     types.QuarantineStatus("QUARANTINING"),
+		QuarantinedBy:                        ptr.String("__QuarantinedBy__"),
+		QuarantinedAt:                        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		QuarantineReason:                     ptr.String("__QuarantineReason__"),
 		AuthorizationData: &types.AuthorizationDataMemberOauth2{
 			Value: types.OAuth2AuthorizationData{
 				AuthorizationUrl:       ptr.String("__AuthorizationUrl__"),

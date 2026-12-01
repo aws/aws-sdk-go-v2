@@ -1347,7 +1347,9 @@ type CostCategoryReference struct {
 	// cost category.
 	ProcessingStatus []CostCategoryProcessingStatus
 
-	//  The resource types supported by a specific cost category.
+	//  The resource types supported by a specific cost category. The valid values are
+	// billing:rispgroupsharing , billing:billingview , billing:creditsharing ,
+	// billing:benefitlevelsharing , and billing:benefitgroupsharing .
 	SupportedResourceTypes []string
 
 	// A list of unique cost category values in a specific cost category.
@@ -1432,7 +1434,12 @@ type CostCategoryResourceAssociation struct {
 	// The unique name of the cost category.
 	CostCategoryName *string
 
-	//  The unique identifier for an associated resource.
+	//  The unique identifier for an associated resource. For benefit level sharing,
+	// the ARN is arn:aws:billing:::benefitlevelsharing/// or
+	// arn:aws:billing:::benefitlevelsharing/credit/ . For a Reserved Instance,  is
+	// the management account. For a Savings Plan, it's the account that owns the
+	// Savings Plan. For benefit group sharing, the ARN is
+	// arn:aws:billing:::benefitgroupsharing// .
 	ResourceArn *string
 
 	noSmithyDocumentSerde
@@ -1687,21 +1694,36 @@ func (v *CostCategorySplitChargeRuleParameter) Deserialize(d smithy.ShapeDeseria
 
 // The Cost Categories values used for filtering the costs.
 //
-// If Values and Key are not specified, the ABSENT MatchOption is applied to all
-// Cost Categories. That is, it filters on resources that aren't mapped to any Cost
-// Categories.
+// In operations that support ABSENT , such as GetCostAndUsage , you can filter on
+// resources that aren't mapped to any Cost Categories. Set MatchOptions to ABSENT
+// and omit Key and Values . Not all operations support ABSENT . For example,
+// GetReservationCoverage , GetSavingsPlansCoverage , and cost category rules don't.
 //
-// If Values is provided and Key isn't specified, the ABSENT MatchOption is
-// applied to the Cost Categories Key only. That is, it filters on resources
-// without the given Cost Categories key.
+// To filter on resources without a given Cost Categories key, set MatchOptions to
+// ABSENT , specify the Key , and omit Values .
+//
+// A Key without Values doesn't apply ABSENT . In Cost Explorer operations such as
+// GetCostAndUsage , unless MatchOptions includes ABSENT , you must specify both
+// Key and Values , or the request fails with a ValidationException .
+//
+// If MatchOptions includes ABSENT and you also specify Values , the request fails
+// with a ValidationException .
 type CostCategoryValues struct {
 
 	// The unique name of the cost category.
 	Key *string
 
-	// The match options that you can use to filter your results. MatchOptions is only
-	// applicable for actions related to cost category. The default values for
-	// MatchOptions is EQUALS and CASE_SENSITIVE .
+	// The match options that you can use to filter your results. The supported values
+	// depend on the operation. Refer to the documentation for each specific API to see
+	// what is supported. For example, GetCostAndUsage supports the following values:
+	//
+	//   - EQUALS - Matches values exactly.
+	//
+	//   - ABSENT - Matches costs that don't have a value for the key.
+	//
+	//   - CASE_SENSITIVE - Matches values with case sensitivity.
+	//
+	// The default values for MatchOptions are EQUALS and CASE_SENSITIVE .
 	MatchOptions []MatchOption
 
 	// The specific value of the cost category.
@@ -1936,7 +1958,8 @@ func (v *CostDriver) Deserialize(d smithy.ShapeDeserializer) error {
 // The amount of instance usage that a reservation covered.
 type Coverage struct {
 
-	// The amount of cost that the reservation covered.
+	// The cost of the On-Demand Instance usage that reservations didn't cover, at
+	// public On-Demand rates.
 	CoverageCost *CoverageCost
 
 	// The amount of instance usage that the reservation covered, in hours.
@@ -2040,10 +2063,13 @@ func (v *CoverageByTime) Deserialize(d smithy.ShapeDeserializer) error {
 	})
 }
 
-// How much it costs to run an instance.
+// The cost of the On-Demand Instance usage that reservations didn't cover.
 type CoverageCost struct {
 
-	// How much an On-Demand Instance costs.
+	// The cost of the On-Demand Instance usage that reservations didn't cover (the
+	// usage in OnDemandHours ), at public On-Demand rates. It doesn't include Spot
+	// usage or usage that Savings Plans covered. This isn't your billed cost. It's 0
+	// for usage that has no public On-Demand rate.
 	OnDemandCost *string
 
 	noSmithyDocumentSerde
@@ -2400,9 +2426,11 @@ type DimensionValues struct {
 
 	// The match options that you can use to filter your results.
 	//
-	// MatchOptions is only applicable for actions related to cost category and
-	// Anomaly Subscriptions. Refer to the documentation for each specific API to see
-	// what is supported.
+	// The supported MatchOptions values depend on the operation. Refer to the
+	// documentation for each specific API to see what is supported. For example, for
+	// Dimensions filters, GetCostAndUsage supports only EQUALS and CASE_SENSITIVE .
+	// Other match options are supported only by specific operations, such as cost
+	// category rules and anomaly subscriptions.
 	//
 	// The default values for MatchOptions are EQUALS and CASE_SENSITIVE .
 	MatchOptions []MatchOption
@@ -7501,20 +7529,40 @@ func (v *Subscriber) Deserialize(d smithy.ShapeDeserializer) error {
 
 // The values that are available for a tag.
 //
-// If Values and Key aren't specified, the ABSENT MatchOption is applied to all
-// tags. That is, it's filtered on resources with no tags.
+// In operations that support ABSENT , such as GetCostAndUsage , you can filter on
+// resources with no tags. Set MatchOptions to ABSENT and omit Key and Values . Not
+// all operations support ABSENT . For example, GetReservationCoverage and
+// GetSavingsPlansCoverage don't.
 //
-// If Key is provided and Values isn't specified, the ABSENT MatchOption is
-// applied to the tag Key only. That is, it's filtered on resources without the
-// given tag key.
+// To filter on resources without a given tag key, set MatchOptions to ABSENT ,
+// specify the Key , and omit Values .
+//
+// A Key without Values doesn't apply ABSENT . In Cost Explorer operations such as
+// GetCostAndUsage , unless MatchOptions includes ABSENT , you must specify both
+// Key and Values , or the request fails with a ValidationException .
+//
+// If MatchOptions includes ABSENT and you also specify Values , the request fails
+// with a ValidationException .
 type TagValues struct {
 
 	// The key for the tag.
+	//
+	// Specify user-defined tag keys without the user: prefix. For example, use team ,
+	// not user:team . Tag keys that Amazon Web Services generates keep their aws:
+	// prefix.
 	Key *string
 
-	// The match options that you can use to filter your results. MatchOptions is only
-	// applicable for actions related to cost category. The default values for
-	// MatchOptions are EQUALS and CASE_SENSITIVE .
+	// The match options that you can use to filter your results. The supported values
+	// depend on the operation. Refer to the documentation for each specific API to see
+	// what is supported. For example, GetCostAndUsage supports the following values:
+	//
+	//   - EQUALS - Matches values exactly.
+	//
+	//   - ABSENT - Matches costs that don't have a value for the key.
+	//
+	//   - CASE_SENSITIVE - Matches values with case sensitivity.
+	//
+	// The default values for MatchOptions are EQUALS and CASE_SENSITIVE .
 	MatchOptions []MatchOption
 
 	// The specific value of the tag.

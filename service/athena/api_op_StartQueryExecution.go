@@ -69,6 +69,12 @@ type StartQueryExecutionInput struct {
 	// used only with StartSession to configure Apache Spark-based sessions.
 	EngineConfiguration *types.EngineConfiguration
 
+	// The engine version to run this query on, overriding the engine version of the
+	// workgroup for this query only. Possible values are determined by the output of
+	// ListEngineVersions . AUTO is not supported. If not specified, the query runs on
+	// the engine version of the workgroup.
+	EngineVersion *string
+
 	// A list of values for the parameters in a query. The values are applied
 	// sequentially to the parameters in the query in the order in which the parameters
 	// occur.
@@ -107,6 +113,9 @@ func (v *StartQueryExecutionInput) SerializeMembers(s smithy.ShapeSerializer) {
 		s.WriteStruct(schemas.StartQueryExecutionInput_EngineConfiguration)
 		v.EngineConfiguration.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	if v.EngineVersion != nil {
+		s.WriteString(schemas.StartQueryExecutionInput_EngineVersion, *v.EngineVersion)
 	}
 	if v.ExecutionParameters != nil {
 		serializeExecutionParameters(s, schemas.StartQueryExecutionInput_ExecutionParameters, v.ExecutionParameters)

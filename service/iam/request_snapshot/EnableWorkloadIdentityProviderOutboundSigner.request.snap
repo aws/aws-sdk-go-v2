@@ -1,0 +1,5 @@
+POST /
+
+Content-Type: application/x-www-form-urlencoded
+
+Action=EnableWorkloadIdentityProviderOutboundSigner&SignerType=X509&SigningDelayInHours=1&Version=2010-05-08&WorkloadIdentityProviderArn=__WorkloadIdentityProviderArn__

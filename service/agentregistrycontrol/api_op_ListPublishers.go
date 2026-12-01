@@ -11,8 +11,8 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// List the publishers your account owns, followed by the ACTIVE publishers shared
-// with your account.
+// Lists the publishers that your account owns, followed by the ACTIVE publishers
+// that are shared with your account.
 func (c *Client) ListPublishers(ctx context.Context, params *ListPublishersInput, optFns ...func(*Options)) (*ListPublishersOutput, error) {
 	if params == nil {
 		params = &ListPublishersInput{}
@@ -30,10 +30,11 @@ func (c *Client) ListPublishers(ctx context.Context, params *ListPublishersInput
 
 type ListPublishersInput struct {
 
-	// Maximum number of items to be listed
+	// The maximum number of results to return in a single call.
 	MaxResults *int32
 
-	// Opaque continuation token of previous paginated response
+	// The token for the next page of results. Use the value returned in the previous
+	// response.
 	NextToken *string
 
 	noSmithyDocumentSerde
@@ -61,7 +62,8 @@ type ListPublishersOutput struct {
 	// This member is required.
 	Items []types.PublisherSummary
 
-	// Opaque continuation token of previous paginated response
+	// The token to use to get the next page of results. Absent when there are no more
+	// results.
 	NextToken *string
 
 	// Metadata pertaining to the operation's result.
@@ -136,7 +138,7 @@ func (c *Client) addOperationListPublishersMiddlewares(stack *middleware.Stack, 
 
 // ListPublishersPaginatorOptions is the paginator options for ListPublishers
 type ListPublishersPaginatorOptions struct {
-	// Maximum number of items to be listed
+	// The maximum number of results to return in a single call.
 	Limit int32
 
 	// Set to true if pagination should stop if the service returns a pagination token

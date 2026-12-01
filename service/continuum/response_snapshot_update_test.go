@@ -151,7 +151,7 @@ func TestUpdateResponseSnapshot_AssociateCollector(t *testing.T) {
 			CollectorArn: ptr.String("__CollectorArn__"),
 		},
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateCollector, schemas.AssociateCollectorOutput, schemas.AssociateCollectorOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -179,7 +179,7 @@ func TestUpdateResponseSnapshot_CreateCodeFinding(t *testing.T) {
 		Status:     types.FindingStatus("SUBMITTED"),
 		CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.CreateCodeFinding, schemas.CreateCodeFindingOutput, schemas.CreateCodeFindingOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -211,7 +211,7 @@ func TestUpdateResponseSnapshot_CreateCodeScan(t *testing.T) {
 			FailureStage:   types.ScanFailureStage("SUBMITTED"),
 		},
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.CreateCodeScan, schemas.CreateCodeScanOutput, schemas.CreateCodeScanOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -239,7 +239,7 @@ func TestUpdateResponseSnapshot_CreateCollector(t *testing.T) {
 		Status:       types.CollectorStatus("ACTIVE"),
 		CreatedAt:    ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.CreateCollector, schemas.CreateCollectorOutput, schemas.CreateCollectorOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -266,7 +266,7 @@ func TestUpdateResponseSnapshot_CreateEnvironment(t *testing.T) {
 		Status:         types.EnvironmentStatus("ACTIVE"),
 		CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.CreateEnvironment, schemas.CreateEnvironmentOutput, schemas.CreateEnvironmentOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -291,8 +291,12 @@ func TestUpdateResponseSnapshot_CreateIntegration(t *testing.T) {
 		IntegrationId:  ptr.String("__IntegrationId__"),
 		IntegrationArn: ptr.String("__IntegrationArn__"),
 		CreatedAt:      ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		KmsKeyId:       ptr.String("__KmsKeyId__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.CreateIntegration, schemas.CreateIntegrationOutput, schemas.CreateIntegrationOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -312,9 +316,185 @@ func TestUpdateResponseSnapshot_CreateIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_CreatePackageDecision(t *testing.T) {
+	want := &CreatePackageDecisionOutput{
+		DecisionId:        ptr.String("__DecisionId__"),
+		CanonicalPurl:     ptr.String("__CanonicalPurl__"),
+		EvaluatedAction:   types.PackageAction("ALLOW"),
+		EnforcementAction: types.PackageAction("ALLOW"),
+		EnforcementMode:   types.EnforcementMode("NONE"),
+		Reason:            types.DecisionReason("NO_DENY_MATCH"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.CreatePackageDecision, schemas.CreatePackageDecisionResponse, schemas.CreatePackageDecisionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreatePackageDecision.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateSupplyChainPolicy(t *testing.T) {
+	want := &CreateSupplyChainPolicyOutput{
+		Id:  ptr.String("__Id__"),
+		Arn: ptr.String("__Arn__"),
+		Policy: &types.SupplyChainPolicy{
+			Name:        ptr.String("__Name__"),
+			Description: ptr.String("__Description__"),
+			Rules: []types.Rule{
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.CreateSupplyChainPolicy, schemas.CreateSupplyChainPolicyResponse, schemas.CreateSupplyChainPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateSupplyChainPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_CreateSupplyChainPolicyException(t *testing.T) {
+	want := &CreateSupplyChainPolicyExceptionOutput{
+		Id:  ptr.String("__Id__"),
+		Arn: ptr.String("__Arn__"),
+		Exception: &types.SupplyChainPolicyException{
+			Name:      ptr.String("__Name__"),
+			PolicyArn: ptr.String("__PolicyArn__"),
+			RuleIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Package: &types.PackageIdentity{
+				Ecosystem:    ptr.String("__Ecosystem__"),
+				Name:         ptr.String("__Name__"),
+				Version:      ptr.String("__Version__"),
+				VersionRange: ptr.String("__VersionRange__"),
+			},
+			Justification: ptr.String("__Justification__"),
+			ExpiresAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Status:    types.ExceptionStatus("ACTIVE"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.CreateSupplyChainPolicyException, schemas.CreateSupplyChainPolicyExceptionResponse, schemas.CreateSupplyChainPolicyExceptionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("CreateSupplyChainPolicyException.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DeleteCollector(t *testing.T) {
 	want := &DeleteCollectorOutput{}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteCollector, nil, nil)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -336,7 +516,7 @@ func TestUpdateResponseSnapshot_DeleteCollector(t *testing.T) {
 
 func TestUpdateResponseSnapshot_DeleteEnvironment(t *testing.T) {
 	want := &DeleteEnvironmentOutput{}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteEnvironment, nil, nil)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -358,7 +538,7 @@ func TestUpdateResponseSnapshot_DeleteEnvironment(t *testing.T) {
 
 func TestUpdateResponseSnapshot_DeleteIntegration(t *testing.T) {
 	want := &DeleteIntegrationOutput{}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.DeleteIntegration, nil, nil)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -378,9 +558,53 @@ func TestUpdateResponseSnapshot_DeleteIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_DeleteSupplyChainPolicy(t *testing.T) {
+	want := &DeleteSupplyChainPolicyOutput{}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteSupplyChainPolicy, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteSupplyChainPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_DeleteSupplyChainPolicyException(t *testing.T) {
+	want := &DeleteSupplyChainPolicyExceptionOutput{}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.DeleteSupplyChainPolicyException, nil, nil)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("DeleteSupplyChainPolicyException.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_DisassociateCollector(t *testing.T) {
 	want := &DisassociateCollectorOutput{}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.DisassociateCollector, nil, nil)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -650,8 +874,9 @@ func TestUpdateResponseSnapshot_GetCodeFinding(t *testing.T) {
 		DuplicateOfIssueId: ptr.String("__DuplicateOfIssueId__"),
 		CreatedIssueId:     ptr.String("__CreatedIssueId__"),
 		CompletedAt:        ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		NotPursuedReason:   types.NotPursuedReason("FOCUS_MODE"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.GetCodeFinding, schemas.GetCodeFindingOutput, schemas.GetCodeFindingOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -702,9 +927,13 @@ func TestUpdateResponseSnapshot_GetCodeIssue(t *testing.T) {
 				types.DeliveryReason("ARTIFACT_READ_FAILED"),
 				types.DeliveryReason("ARTIFACT_READ_FAILED"),
 			},
+			SkippedReasons: []types.DeliveryReason{
+				types.DeliveryReason("ARTIFACT_READ_FAILED"),
+				types.DeliveryReason("ARTIFACT_READ_FAILED"),
+			},
 		},
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.GetCodeIssue, schemas.GetCodeIssueOutput, schemas.GetCodeIssueOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -773,20 +1002,66 @@ func TestUpdateResponseSnapshot_GetCodeIssueArtifact(t *testing.T) {
 						ProofCode: []types.ValidationProofMaterial{
 							{
 								Content: ptr.String("__Content__"),
+								Path:    ptr.String("__Path__"),
 							},
 							{
 								Content: ptr.String("__Content__"),
+								Path:    ptr.String("__Path__"),
 							},
 						},
+						Command:          ptr.String("__Command__"),
+						WorkingDirectory: ptr.String("__WorkingDirectory__"),
 					},
 					Output: &types.ValidationProofOutput{
 						ConsoleOutput: ptr.String("__ConsoleOutput__"),
 					},
 					ObservedEffect: types.ExploitEffect("DATA_LEAKED"),
+					Setting: &types.ValidationProofSetting{
+						TestBoundary: ptr.String("__TestBoundary__"),
+						Conditions: []string{
+							"__Member__",
+							"__Member__",
+						},
+						Substitutions: []string{
+							"__Member__",
+							"__Member__",
+						},
+					},
+					ResultMaterials: []types.ValidationProofResultMaterial{
+						{
+							Path:   ptr.String("__Path__"),
+							Change: types.ValidationProofResultChange("CREATED"),
+							Before: ptr.String("__Before__"),
+							After:  ptr.String("__After__"),
+						},
+						{
+							Path:   ptr.String("__Path__"),
+							Change: types.ValidationProofResultChange("CREATED"),
+							Before: ptr.String("__Before__"),
+							After:  ptr.String("__After__"),
+						},
+					},
 				},
 				SourceAnalysis: &types.ValidationSourceAnalysis{
 					Summary:        ptr.String("__Summary__"),
 					InferredEffect: types.ExploitEffect("DATA_LEAKED"),
+					Diagram:        ptr.String("__Diagram__"),
+					References: []types.ValidationSourceReference{
+						{
+							NodeId:    ptr.String("__NodeId__"),
+							Path:      ptr.String("__Path__"),
+							StartLine: ptr.Int32(1),
+							EndLine:   ptr.Int32(1),
+							Excerpt:   ptr.String("__Excerpt__"),
+						},
+						{
+							NodeId:    ptr.String("__NodeId__"),
+							Path:      ptr.String("__Path__"),
+							StartLine: ptr.Int32(1),
+							EndLine:   ptr.Int32(1),
+							Excerpt:   ptr.String("__Excerpt__"),
+						},
+					},
 				},
 				PerFindingResults: []types.PerFindingResult{
 					{
@@ -898,7 +1173,7 @@ func TestUpdateResponseSnapshot_GetCodeIssueArtifact(t *testing.T) {
 		},
 		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.GetCodeIssueArtifact, schemas.GetCodeIssueArtifactOutput, schemas.GetCodeIssueArtifactOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -930,7 +1205,7 @@ func TestUpdateResponseSnapshot_GetCodeScan(t *testing.T) {
 			FailureStage:   types.ScanFailureStage("SUBMITTED"),
 		},
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.GetCodeScan, schemas.GetCodeScanOutput, schemas.GetCodeScanOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -961,7 +1236,7 @@ func TestUpdateResponseSnapshot_GetCollector(t *testing.T) {
 		CreatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.GetCollector, schemas.GetCollectorOutput, schemas.GetCollectorOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -983,7 +1258,7 @@ func TestUpdateResponseSnapshot_GetCollector(t *testing.T) {
 
 func TestUpdateResponseSnapshot_GetCollectorDataAccessAuthorization(t *testing.T) {
 	want := &GetCollectorDataAccessAuthorizationOutput{}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.GetCollectorDataAccessAuthorization, schemas.GetCollectorDataAccessAuthorizationOutput, schemas.GetCollectorDataAccessAuthorizationOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1053,6 +1328,10 @@ func TestUpdateResponseSnapshot_GetEnvironment(t *testing.T) {
 					},
 					ScanFrequency:       ptr.String("__ScanFrequency__"),
 					PatchCreationPolicy: types.PatchCreationPolicy("ENABLED"),
+					FocusMode:           types.FocusMode("COMPREHENSIVE"),
+					IssueBudget: &types.IssueBudget{
+						MaxIssuesPerScan: ptr.Int32(1),
+					},
 				},
 				LatestScan: &types.CodeScanSummary{
 					ScanRunId:      ptr.String("__ScanRunId__"),
@@ -1066,7 +1345,7 @@ func TestUpdateResponseSnapshot_GetEnvironment(t *testing.T) {
 			},
 		},
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.GetEnvironment, schemas.GetEnvironmentOutput, schemas.GetEnvironmentOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1099,8 +1378,12 @@ func TestUpdateResponseSnapshot_GetIntegration(t *testing.T) {
 		},
 		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		KmsKeyId:  ptr.String("__KmsKeyId__"),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.GetIntegration, schemas.GetIntegrationOutput, schemas.GetIntegrationOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1120,13 +1403,44 @@ func TestUpdateResponseSnapshot_GetIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetPackageDecision(t *testing.T) {
+	want := &GetPackageDecisionOutput{
+		DecisionId:        ptr.String("__DecisionId__"),
+		EvaluatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CompletedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		CanonicalPurl:     ptr.String("__CanonicalPurl__"),
+		EvaluatedAction:   types.PackageAction("ALLOW"),
+		EnforcementAction: types.PackageAction("ALLOW"),
+		EnforcementMode:   types.EnforcementMode("NONE"),
+		Reason:            types.DecisionReason("NO_DENY_MATCH"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.GetPackageDecision, schemas.GetPackageDecisionResponse, schemas.GetPackageDecisionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetPackageDecision.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_GetResourcePolicy(t *testing.T) {
 	want := &GetResourcePolicyOutput{
 		Arn:        ptr.String("__Arn__"),
 		Policy:     ptr.String("__Policy__"),
 		RevisionId: ptr.String("__RevisionId__"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.GetResourcePolicy, schemas.GetResourcePolicyOutput, schemas.GetResourcePolicyOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1146,6 +1460,285 @@ func TestUpdateResponseSnapshot_GetResourcePolicy(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_GetSupplyChainManagedPolicy(t *testing.T) {
+	want := &GetSupplyChainManagedPolicyOutput{
+		Id:        ptr.String("__Id__"),
+		Arn:       ptr.String("__Arn__"),
+		ManagedBy: ptr.String("__ManagedBy__"),
+		Policy: &types.SupplyChainPolicy{
+			Name:        ptr.String("__Name__"),
+			Description: ptr.String("__Description__"),
+			Rules: []types.Rule{
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.GetSupplyChainManagedPolicy, schemas.GetSupplyChainManagedPolicyResponse, schemas.GetSupplyChainManagedPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetSupplyChainManagedPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetSupplyChainPolicy(t *testing.T) {
+	want := &GetSupplyChainPolicyOutput{
+		Id:  ptr.String("__Id__"),
+		Arn: ptr.String("__Arn__"),
+		Policy: &types.SupplyChainPolicy{
+			Name:        ptr.String("__Name__"),
+			Description: ptr.String("__Description__"),
+			Rules: []types.Rule{
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.GetSupplyChainPolicy, schemas.GetSupplyChainPolicyResponse, schemas.GetSupplyChainPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetSupplyChainPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetSupplyChainPolicyException(t *testing.T) {
+	want := &GetSupplyChainPolicyExceptionOutput{
+		Id:  ptr.String("__Id__"),
+		Arn: ptr.String("__Arn__"),
+		Exception: &types.SupplyChainPolicyException{
+			Name:      ptr.String("__Name__"),
+			PolicyArn: ptr.String("__PolicyArn__"),
+			RuleIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Package: &types.PackageIdentity{
+				Ecosystem:    ptr.String("__Ecosystem__"),
+				Name:         ptr.String("__Name__"),
+				Version:      ptr.String("__Version__"),
+				VersionRange: ptr.String("__VersionRange__"),
+			},
+			Justification: ptr.String("__Justification__"),
+			ExpiresAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Status:    types.ExceptionStatus("ACTIVE"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.GetSupplyChainPolicyException, schemas.GetSupplyChainPolicyExceptionResponse, schemas.GetSupplyChainPolicyExceptionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetSupplyChainPolicyException.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_GetVulnerability(t *testing.T) {
+	want := &GetVulnerabilityOutput{
+		Id:            ptr.String("__Id__"),
+		Malicious:     ptr.Bool(true),
+		Severity:      types.VulnerabilitySeverity("CRITICAL"),
+		AnalysisState: types.VulnerabilityAnalysisState("RESOLVED"),
+		Description:   ptr.String("__Description__"),
+		Cwes: []int32{
+			1,
+			1,
+		},
+		AdvisoryUrls: []string{
+			"__Member__",
+			"__Member__",
+		},
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.GetVulnerability, schemas.GetVulnerabilityResponse, schemas.GetVulnerabilityResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("GetVulnerability.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_ListAssociatedCollectors(t *testing.T) {
 	want := &ListAssociatedCollectorsOutput{
 		AssociatedCollectors: []types.AssociatedCollector{
@@ -1160,7 +1753,7 @@ func TestUpdateResponseSnapshot_ListAssociatedCollectors(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.ListAssociatedCollectors, schemas.ListAssociatedCollectorsOutput, schemas.ListAssociatedCollectorsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1200,7 +1793,7 @@ func TestUpdateResponseSnapshot_ListAssociatedEnvironments(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.ListAssociatedEnvironments, schemas.ListAssociatedEnvironmentsOutput, schemas.ListAssociatedEnvironmentsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1245,6 +1838,7 @@ func TestUpdateResponseSnapshot_ListCodeFindings(t *testing.T) {
 				Severity:           types.FindingSeverityId("UNKNOWN"),
 				Category:           ptr.String("__Category__"),
 				FilePath:           ptr.String("__FilePath__"),
+				NotPursuedReason:   types.NotPursuedReason("FOCUS_MODE"),
 			},
 			{
 				FindingId:          ptr.String("__FindingId__"),
@@ -1268,11 +1862,12 @@ func TestUpdateResponseSnapshot_ListCodeFindings(t *testing.T) {
 				Severity:           types.FindingSeverityId("UNKNOWN"),
 				Category:           ptr.String("__Category__"),
 				FilePath:           ptr.String("__FilePath__"),
+				NotPursuedReason:   types.NotPursuedReason("FOCUS_MODE"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.ListCodeFindings, schemas.ListCodeFindingsOutput, schemas.ListCodeFindingsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1318,7 +1913,7 @@ func TestUpdateResponseSnapshot_ListCodeIssueArtifacts(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.ListCodeIssueArtifacts, schemas.ListCodeIssueArtifactsOutput, schemas.ListCodeIssueArtifactsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1372,7 +1967,7 @@ func TestUpdateResponseSnapshot_ListCodeIssues(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.ListCodeIssues, schemas.ListCodeIssuesOutput, schemas.ListCodeIssuesOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1416,7 +2011,7 @@ func TestUpdateResponseSnapshot_ListCodeScans(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.ListCodeScans, schemas.ListCodeScansOutput, schemas.ListCodeScansOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1455,7 +2050,7 @@ func TestUpdateResponseSnapshot_ListCollectors(t *testing.T) {
 			},
 		},
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.ListCollectors, schemas.ListCollectorsOutput, schemas.ListCollectorsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1471,6 +2066,50 @@ func TestUpdateResponseSnapshot_ListCollectors(t *testing.T) {
 		body = b
 	}
 	if err := serdeRespWriteSnapshot("ListCollectors.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListDecisionEvidence(t *testing.T) {
+	want := &ListDecisionEvidenceOutput{
+		Evidence: []types.DecisionEvidence{
+			&types.DecisionEvidenceMemberMandatoryBaseline{
+				Value: types.MandatoryBaselineEvidence{
+					BaselineArn: ptr.String("__BaselineArn__"),
+					VulnerabilityIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+			&types.DecisionEvidenceMemberMandatoryBaseline{
+				Value: types.MandatoryBaselineEvidence{
+					BaselineArn: ptr.String("__BaselineArn__"),
+					VulnerabilityIds: []string{
+						"__Member__",
+						"__Member__",
+					},
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.ListDecisionEvidence, schemas.ListDecisionEvidenceResponse, schemas.ListDecisionEvidenceResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListDecisionEvidence.response", 200, built.Header, body); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -1495,7 +2134,7 @@ func TestUpdateResponseSnapshot_ListEnvironments(t *testing.T) {
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.ListEnvironments, schemas.ListEnvironmentsOutput, schemas.ListEnvironmentsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1530,6 +2169,7 @@ func TestUpdateResponseSnapshot_ListIntegrations(t *testing.T) {
 				},
 				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				KmsKeyId:  ptr.String("__KmsKeyId__"),
 			},
 			{
 				IntegrationId:   ptr.String("__IntegrationId__"),
@@ -1543,11 +2183,12 @@ func TestUpdateResponseSnapshot_ListIntegrations(t *testing.T) {
 				},
 				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				KmsKeyId:  ptr.String("__KmsKeyId__"),
 			},
 		},
 		NextToken: ptr.String("__NextToken__"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.ListIntegrations, schemas.ListIntegrationsOutput, schemas.ListIntegrationsOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1567,13 +2208,185 @@ func TestUpdateResponseSnapshot_ListIntegrations(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_ListPackageDecisions(t *testing.T) {
+	want := &ListPackageDecisionsOutput{
+		Decisions: []types.PackageDecisionSummary{
+			{
+				DecisionId:        ptr.String("__DecisionId__"),
+				EvaluatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CompletedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CanonicalPurl:     ptr.String("__CanonicalPurl__"),
+				EvaluatedAction:   types.PackageAction("ALLOW"),
+				EnforcementAction: types.PackageAction("ALLOW"),
+				EnforcementMode:   types.EnforcementMode("NONE"),
+				Reason:            types.DecisionReason("NO_DENY_MATCH"),
+			},
+			{
+				DecisionId:        ptr.String("__DecisionId__"),
+				EvaluatedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CompletedAt:       ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CanonicalPurl:     ptr.String("__CanonicalPurl__"),
+				EvaluatedAction:   types.PackageAction("ALLOW"),
+				EnforcementAction: types.PackageAction("ALLOW"),
+				EnforcementMode:   types.EnforcementMode("NONE"),
+				Reason:            types.DecisionReason("NO_DENY_MATCH"),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.ListPackageDecisions, schemas.ListPackageDecisionsResponse, schemas.ListPackageDecisionsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListPackageDecisions.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListSupplyChainPolicies(t *testing.T) {
+	want := &ListSupplyChainPoliciesOutput{
+		Policies: []types.PolicyListEntry{
+			&types.PolicyListEntryMemberPolicy{
+				Value: types.PolicySummary{
+					Id:         ptr.String("__Id__"),
+					PolicyType: types.SupplyChainPolicyType("CUSTOMER_MANAGED"),
+					Arn:        ptr.String("__Arn__"),
+					Name:       ptr.String("__Name__"),
+					CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+			&types.PolicyListEntryMemberPolicy{
+				Value: types.PolicySummary{
+					Id:         ptr.String("__Id__"),
+					PolicyType: types.SupplyChainPolicyType("CUSTOMER_MANAGED"),
+					Arn:        ptr.String("__Arn__"),
+					Name:       ptr.String("__Name__"),
+					CreatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+					UpdatedAt:  ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				},
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.ListSupplyChainPolicies, schemas.ListSupplyChainPoliciesResponse, schemas.ListSupplyChainPoliciesResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListSupplyChainPolicies.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListSupplyChainPolicyExceptions(t *testing.T) {
+	want := &ListSupplyChainPolicyExceptionsOutput{
+		Exceptions: []types.PolicyExceptionSummary{
+			{
+				Id:        ptr.String("__Id__"),
+				Arn:       ptr.String("__Arn__"),
+				Name:      ptr.String("__Name__"),
+				PolicyArn: ptr.String("__PolicyArn__"),
+				RuleIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Status:    types.ExceptionStatus("ACTIVE"),
+				ExpiresAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+			{
+				Id:        ptr.String("__Id__"),
+				Arn:       ptr.String("__Arn__"),
+				Name:      ptr.String("__Name__"),
+				PolicyArn: ptr.String("__PolicyArn__"),
+				RuleIds: []string{
+					"__Member__",
+					"__Member__",
+				},
+				Status:    types.ExceptionStatus("ACTIVE"),
+				ExpiresAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+				UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+			},
+		},
+		NextToken: ptr.String("__NextToken__"),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.ListSupplyChainPolicyExceptions, schemas.ListSupplyChainPolicyExceptionsResponse, schemas.ListSupplyChainPolicyExceptionsResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListSupplyChainPolicyExceptions.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_ListTagsForResource(t *testing.T) {
+	want := &ListTagsForResourceOutput{
+		Tags: map[string]string{
+			"key0": "__Value__",
+		},
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.ListTagsForResource, schemas.ListTagsForResourceOutput, schemas.ListTagsForResourceOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("ListTagsForResource.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_PutResourcePolicy(t *testing.T) {
 	want := &PutResourcePolicyOutput{
 		Arn:        ptr.String("__Arn__"),
 		Policy:     ptr.String("__Policy__"),
 		RevisionId: ptr.String("__RevisionId__"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.PutResourcePolicy, schemas.PutResourcePolicyOutput, schemas.PutResourcePolicyOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1600,7 +2413,7 @@ func TestUpdateResponseSnapshot_StartIntegrationAuthorization(t *testing.T) {
 		CodeChallengeMethod: types.OAuthCodeChallengeMethod("S256"),
 		ExpiresAt:           ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.StartIntegrationAuthorization, schemas.StartIntegrationAuthorizationOutput, schemas.StartIntegrationAuthorizationOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1620,6 +2433,50 @@ func TestUpdateResponseSnapshot_StartIntegrationAuthorization(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_TagResource(t *testing.T) {
+	want := &TagResourceOutput{}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.TagResource, schemas.TagResourceOutput, schemas.TagResourceOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("TagResource.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UntagResource(t *testing.T) {
+	want := &UntagResourceOutput{}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.UntagResource, schemas.UntagResourceOutput, schemas.UntagResourceOutput)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UntagResource.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_UpdateCollector(t *testing.T) {
 	want := &UpdateCollectorOutput{
 		CollectorId:              ptr.String("__CollectorId__"),
@@ -1631,7 +2488,7 @@ func TestUpdateResponseSnapshot_UpdateCollector(t *testing.T) {
 		CreatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt:                ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateCollector, schemas.UpdateCollectorOutput, schemas.UpdateCollectorOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1700,6 +2557,10 @@ func TestUpdateResponseSnapshot_UpdateEnvironment(t *testing.T) {
 					},
 					ScanFrequency:       ptr.String("__ScanFrequency__"),
 					PatchCreationPolicy: types.PatchCreationPolicy("ENABLED"),
+					FocusMode:           types.FocusMode("COMPREHENSIVE"),
+					IssueBudget: &types.IssueBudget{
+						MaxIssuesPerScan: ptr.Int32(1),
+					},
 				},
 				LatestScan: &types.CodeScanSummary{
 					ScanRunId:      ptr.String("__ScanRunId__"),
@@ -1713,7 +2574,7 @@ func TestUpdateResponseSnapshot_UpdateEnvironment(t *testing.T) {
 			},
 		},
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateEnvironment, schemas.UpdateEnvironmentOutput, schemas.UpdateEnvironmentOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1747,7 +2608,7 @@ func TestUpdateResponseSnapshot_UpdateIntegration(t *testing.T) {
 		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.UpdateIntegration, schemas.UpdateIntegrationOutput, schemas.UpdateIntegrationOutput)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1767,11 +2628,152 @@ func TestUpdateResponseSnapshot_UpdateIntegration(t *testing.T) {
 	}
 }
 
+func TestUpdateResponseSnapshot_UpdateSupplyChainPolicy(t *testing.T) {
+	want := &UpdateSupplyChainPolicyOutput{
+		Id:  ptr.String("__Id__"),
+		Arn: ptr.String("__Arn__"),
+		Policy: &types.SupplyChainPolicy{
+			Name:        ptr.String("__Name__"),
+			Description: ptr.String("__Description__"),
+			Rules: []types.Rule{
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+				{
+					RuleId:          ptr.String("__RuleId__"),
+					EnforcementMode: types.PolicyEnforcementMode("AUDIT"),
+					DenyWhen: &types.DenyWhen{
+						AllOf: []types.Condition{
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+							{
+								Signal:   types.Signal("PACKAGE_IDENTITY"),
+								Operator: types.Operator("MATCHES"),
+								Value: &types.ConditionValueMemberPackageIdentity{
+									Value: types.PackageIdentity{
+										Ecosystem:    ptr.String("__Ecosystem__"),
+										Name:         ptr.String("__Name__"),
+										Version:      ptr.String("__Version__"),
+										VersionRange: ptr.String("__VersionRange__"),
+									},
+								},
+							},
+						},
+					},
+				},
+			},
+		},
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateSupplyChainPolicy, schemas.UpdateSupplyChainPolicyResponse, schemas.UpdateSupplyChainPolicyResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateSupplyChainPolicy.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateResponseSnapshot_UpdateSupplyChainPolicyException(t *testing.T) {
+	want := &UpdateSupplyChainPolicyExceptionOutput{
+		Id:  ptr.String("__Id__"),
+		Arn: ptr.String("__Arn__"),
+		Exception: &types.SupplyChainPolicyException{
+			Name:      ptr.String("__Name__"),
+			PolicyArn: ptr.String("__PolicyArn__"),
+			RuleIds: []string{
+				"__Member__",
+				"__Member__",
+			},
+			Package: &types.PackageIdentity{
+				Ecosystem:    ptr.String("__Ecosystem__"),
+				Name:         ptr.String("__Name__"),
+				Version:      ptr.String("__Version__"),
+				VersionRange: ptr.String("__VersionRange__"),
+			},
+			Justification: ptr.String("__Justification__"),
+			ExpiresAt:     ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		},
+		Status:    types.ExceptionStatus("ACTIVE"),
+		CreatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+		UpdatedAt: ptr.Time(time.Date(2000, 1, 1, 0, 0, 0, 0, time.UTC)),
+	}
+	proto := restjson1.New(schemas.Continuum)
+	opSchema := smithy.NewOperationSchema(schemas.UpdateSupplyChainPolicyException, schemas.UpdateSupplyChainPolicyExceptionResponse, schemas.UpdateSupplyChainPolicyExceptionResponse)
+	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
+	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
+		t.Fatal(err)
+	}
+	built := req.Build(context.Background())
+	var body []byte
+	if built.Body != nil {
+		b, err := io.ReadAll(built.Body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body = b
+	}
+	if err := serdeRespWriteSnapshot("UpdateSupplyChainPolicyException.response", 200, built.Header, body); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateResponseSnapshot_Error_AccessDeniedException(t *testing.T) {
 	want := &types.AccessDeniedException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateCollector, schemas.AccessDeniedException, schemas.AccessDeniedException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1796,7 +2798,7 @@ func TestUpdateResponseSnapshot_Error_ConflictException(t *testing.T) {
 	want := &types.ConflictException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateCollector, schemas.ConflictException, schemas.ConflictException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1821,7 +2823,7 @@ func TestUpdateResponseSnapshot_Error_InternalServerException(t *testing.T) {
 	want := &types.InternalServerException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateCollector, schemas.InternalServerException, schemas.InternalServerException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1846,7 +2848,7 @@ func TestUpdateResponseSnapshot_Error_ResourceNotFoundException(t *testing.T) {
 	want := &types.ResourceNotFoundException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateCollector, schemas.ResourceNotFoundException, schemas.ResourceNotFoundException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1873,7 +2875,7 @@ func TestUpdateResponseSnapshot_Error_ServiceQuotaExceededException(t *testing.T
 		QuotaCode:   ptr.String("__QuotaCode__"),
 		ServiceCode: ptr.String("__ServiceCode__"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.CreateCodeScan, schemas.ServiceQuotaExceededException, schemas.ServiceQuotaExceededException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1898,7 +2900,7 @@ func TestUpdateResponseSnapshot_Error_ThrottlingException(t *testing.T) {
 	want := &types.ThrottlingException{
 		Message: ptr.String("__Message__"),
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateCollector, schemas.ThrottlingException, schemas.ThrottlingException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {
@@ -1933,7 +2935,7 @@ func TestUpdateResponseSnapshot_Error_ValidationException(t *testing.T) {
 			},
 		},
 	}
-	proto := restjson1.New(schemas.ContinuumControlPlane)
+	proto := restjson1.New(schemas.Continuum)
 	opSchema := smithy.NewOperationSchema(schemas.AssociateCollector, schemas.ValidationException, schemas.ValidationException)
 	req := smithyhttp.NewStackRequest().(*smithyhttp.Request)
 	if err := proto.SerializeRequest(context.Background(), opSchema, want, req); err != nil {

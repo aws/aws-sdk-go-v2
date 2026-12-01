@@ -37,6 +37,16 @@ func serializeBudgetedAndActualAmountsList(s smithy.ShapeSerializer, schema *smi
 	s.CloseList()
 }
 
+func serializeBudgetLimitDimensions(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.BudgetLimitDimension) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeBudgetNotificationsForAccountList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.BudgetNotificationsForAccount) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -75,7 +85,25 @@ func serializeExpressions(s smithy.ShapeSerializer, schema *smithy.Schema, v []t
 	s.CloseList()
 }
 
+func serializeGroupDefinitions(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.GroupDefinition) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
 func serializeGroups(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeIdentityCenterAttributeValueList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
@@ -107,6 +135,14 @@ func serializeMetrics(s smithy.ShapeSerializer, schema *smithy.Schema, v []types
 	s.CloseList()
 }
 
+func serializeMetricsFilter(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.Metric) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeNotifications(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.Notification) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -118,6 +154,16 @@ func serializeNotifications(s smithy.ShapeSerializer, schema *smithy.Schema, v [
 }
 
 func serializeNotificationWithSubscribersList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.NotificationWithSubscribers) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePerBudgetSpendItemList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.PerBudgetSpendItem) {
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteStruct(schema.ListMember())
@@ -149,6 +195,32 @@ func serializeRoles(s smithy.ShapeSerializer, schema *smithy.Schema, v []string)
 	s.WriteList(schema)
 	for _, vv := range v {
 		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeSpendAttributions(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.SpendAttribution) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeSpendGroupKeys(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
+func serializeSpendGroupList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.SpendGroup) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	s.CloseList()
 }
@@ -253,6 +325,28 @@ func deserializeBudgetedAndActualAmountsList(d smithy.ShapeDeserializer, s *smit
 	})
 }
 
+func deserializeBudgetLimitDimensions(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.BudgetLimitDimension) error {
+	*v = make([]types.BudgetLimitDimension, 0)
+	var vv types.BudgetLimitDimension
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.BudgetLimitDimension
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.BudgetLimitDimension{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeBudgetNotificationsForAccountList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.BudgetNotificationsForAccount) error {
 	*v = make([]types.BudgetNotificationsForAccount, 0)
 	var vv types.BudgetNotificationsForAccount
@@ -340,7 +434,50 @@ func deserializeExpressions(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]t
 	})
 }
 
+func deserializeGroupDefinitions(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.GroupDefinition) error {
+	*v = make([]types.GroupDefinition, 0)
+	var vv types.GroupDefinition
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.GroupDefinition
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.GroupDefinition{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeGroups(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeIdentityCenterAttributeValueList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
 	*v = make([]string, 0)
 	var vv string
 	return smithy.ReadList(d, s, func() error {
@@ -424,6 +561,27 @@ func deserializeMetrics(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types
 	})
 }
 
+func deserializeMetricsFilter(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.Metric) error {
+	*v = make([]types.Metric, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.Metric
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, types.Metric(vv))
+		return nil
+	})
+}
+
 func deserializeNotifications(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.Notification) error {
 	*v = make([]types.Notification, 0)
 	var vv types.Notification
@@ -459,6 +617,28 @@ func deserializeNotificationWithSubscribersList(d smithy.ShapeDeserializer, s *s
 		}
 
 		vv = types.NotificationWithSubscribers{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePerBudgetSpendItemList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.PerBudgetSpendItem) error {
+	*v = make([]types.PerBudgetSpendItem, 0)
+	var vv types.PerBudgetSpendItem
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.PerBudgetSpendItem
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.PerBudgetSpendItem{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -524,6 +704,70 @@ func deserializeRoles(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string)
 		}
 
 		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeSpendAttributions(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.SpendAttribution) error {
+	*v = make([]types.SpendAttribution, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.SpendAttribution
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, types.SpendAttribution(vv))
+		return nil
+	})
+}
+
+func deserializeSpendGroupKeys(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializeSpendGroupList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.SpendGroup) error {
+	*v = make([]types.SpendGroup, 0)
+	var vv types.SpendGroup
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.SpendGroup
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.SpendGroup{}
+		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
 

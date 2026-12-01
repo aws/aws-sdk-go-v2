@@ -147,6 +147,11 @@ type GetAgentRuntimeOutput struct {
 	// port, and path on which the agent server is available.
 	ProtocolConfiguration *types.ProtocolConfiguration
 
+	// The quarantine status of the AgentCore Runtime. This field is present only when
+	// the runtime is quarantined or its quarantine is being applied or lifted. A
+	// quarantined AgentCore Runtime can't be invoked.
+	QuarantineStatus types.AgentRuntimeQuarantineStatus
+
 	// Configuration for HTTP request headers that will be passed through to the
 	// runtime.
 	RequestHeaderConfiguration types.RequestHeaderConfiguration
@@ -156,6 +161,12 @@ type GetAgentRuntimeOutput struct {
 
 	// The workload identity details for the AgentCore Runtime.
 	WorkloadIdentityDetails *types.WorkloadIdentityDetails
+
+	// The Amazon Resource Name (ARN) of the workload identity template that the
+	// AgentCore Runtime uses, if any. A runtime that uses a template doesn't have an
+	// AgentCore Identity workload identity, so workloadIdentityDetails isn't returned
+	// for it.
+	WorkloadIdentityTemplateArn *string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -245,6 +256,9 @@ func (v *GetAgentRuntimeOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		v.ProtocolConfiguration.SerializeMembers(s)
 		s.CloseStruct()
 	}
+	if v.QuarantineStatus != "" {
+		s.WriteString(schemas.GetAgentRuntimeResponse_quarantineStatus, string(v.QuarantineStatus))
+	}
 	if v.RequestHeaderConfiguration != nil {
 		serializeRequestHeaderConfiguration(s, schemas.GetAgentRuntimeResponse_requestHeaderConfiguration, v.RequestHeaderConfiguration)
 	}
@@ -261,6 +275,9 @@ func (v *GetAgentRuntimeOutput) SerializeMembers(s smithy.ShapeSerializer) {
 		s.WriteStruct(schemas.GetAgentRuntimeResponse_workloadIdentityDetails)
 		v.WorkloadIdentityDetails.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	if v.WorkloadIdentityTemplateArn != nil {
+		s.WriteString(schemas.GetAgentRuntimeResponse_workloadIdentityTemplateArn, *v.WorkloadIdentityTemplateArn)
 	}
 }
 func (v *GetAgentRuntimeOutput) Deserialize(d smithy.ShapeDeserializer) error {
@@ -323,6 +340,13 @@ func (v *GetAgentRuntimeOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetAgentRuntimeResponse_protocolConfiguration:
 			v.ProtocolConfiguration = &types.ProtocolConfiguration{}
 			return v.ProtocolConfiguration.Deserialize(d)
+		case schemas.GetAgentRuntimeResponse_quarantineStatus:
+			var ev string
+			if err := d.ReadString(schemas.GetAgentRuntimeResponse_quarantineStatus, &ev); err != nil {
+				return err
+			}
+			v.QuarantineStatus = types.AgentRuntimeQuarantineStatus(ev)
+			return nil
 		case schemas.GetAgentRuntimeResponse_requestHeaderConfiguration:
 			return deserializeRequestHeaderConfiguration(d, schemas.GetAgentRuntimeResponse_requestHeaderConfiguration, &v.RequestHeaderConfiguration)
 		case schemas.GetAgentRuntimeResponse_resourceConfigurations:
@@ -340,6 +364,9 @@ func (v *GetAgentRuntimeOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetAgentRuntimeResponse_workloadIdentityDetails:
 			v.WorkloadIdentityDetails = &types.WorkloadIdentityDetails{}
 			return v.WorkloadIdentityDetails.Deserialize(d)
+		case schemas.GetAgentRuntimeResponse_workloadIdentityTemplateArn:
+			v.WorkloadIdentityTemplateArn = new(string)
+			return d.ReadString(schemas.GetAgentRuntimeResponse_workloadIdentityTemplateArn, v.WorkloadIdentityTemplateArn)
 		}
 		return nil
 	})

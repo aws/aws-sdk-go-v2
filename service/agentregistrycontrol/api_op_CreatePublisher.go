@@ -12,18 +12,18 @@ import (
 	"time"
 )
 
-// Create a publisher for a domain you control. The publisher starts in
-// ACTION_REQUIRED, and the response includes a domainChallenge. To verify the
-// domain, create a DNS TXT record with the challenge's recordName and recordValue.
-// When the registry finds the record, the publisher becomes ACTIVE and you can
-// associate registry records with it. Your account can have one publisher per
-// domain. Creating a second publisher for the same domain fails with
-// ConflictException unless the request repeats the original clientToken, which
-// returns the existing publisher. The request also fails with ConflictException
-// when another account has already verified the domain. If your account has
-// reached its Publisher quota, the request fails with
-// ServiceQuotaExceededException (HTTP 402). Delete an unused Publisher or request
-// a quota increase.
+// Creates a publisher for a domain that you control. With a publisher, you can
+// assign public identifiers under your domain to registry records. The publisher
+// starts in ACTION_REQUIRED and becomes ACTIVE after you complete the
+// domainChallenge in the response.
+//
+// Your account can have one publisher for each domain. Creating a second
+// publisher for the same domain fails with ConflictException , unless the request
+// repeats the original clientToken , which returns the existing publisher. The
+// request also fails with ConflictException if another account has already
+// verified the domain. If your account has reached its publisher quota, the
+// request fails with ServiceQuotaExceededException . You can delete an unused
+// publisher or request a quota increase.
 func (c *Client) CreatePublisher(ctx context.Context, params *CreatePublisherInput, optFns ...func(*Options)) (*CreatePublisherOutput, error) {
 	if params == nil {
 		params = &CreatePublisherInput{}
@@ -41,17 +41,15 @@ func (c *Client) CreatePublisher(ctx context.Context, params *CreatePublisherInp
 
 type CreatePublisherInput struct {
 
-	// The identifier value. Discriminated union — exactly one member is set. GA
-	// supports domain only; other identifier types are added as new members
-	// (backward-compatible) in a later task.
+	// The domain that the publisher represents.
 	//
 	// This member is required.
 	Value types.Identifier
 
-	// Optional client-provided idempotency token. Retries of the same Create request
-	// carrying the same token return the originally-created resource instead of
-	// creating a duplicate. Forwarded to BelfryGlobalCP. Optional and
-	// backward-compatible.
+	// A unique, case-sensitive identifier that you provide to ensure that the
+	// operation completes no more than one time. If you retry a request with the same
+	// client token, the service returns the existing publisher instead of creating a
+	// new one.
 	ClientToken *string
 
 	// The tags to attach to the publisher. Each tag is a key-value pair. You can
@@ -79,8 +77,8 @@ func (v *CreatePublisherInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 }
 
-// The new publisher, in ACTION_REQUIRED, with the domainChallenge to publish as a
-// DNS TXT record. A retry with the original clientToken returns the existing
+// The new publisher, in ACTION_REQUIRED , with the domainChallenge to publish as
+// a DNS TXT record. A retry with the original clientToken returns the existing
 // publisher.
 type CreatePublisherOutput struct {
 
@@ -89,32 +87,14 @@ type CreatePublisherOutput struct {
 	// This member is required.
 	CreatedAt *time.Time
 
-	// ARN for an Identifier resource. Global (region-less) resource, so the region
-	// field is empty; the resource segment carries the identifier value, which may
-	// contain dots.
-	//
-	// Named PublisherIdentifierArn (RegionalCP's local name) so RegionalCP consumes
-	// it without a rename — which keeps its c2j/SDK model (generated from the
-	// un-projected source, where the top-level c2j plugin runs to preserve
-	// @idempotencyToken) showing the correct shape name. GlobalCP renames this to
-	// identifierArn in its own coral-export projection.
+	// The Amazon Resource Name (ARN) of the publisher.
 	//
 	// This member is required.
 	PublisherArn *string
 
-	// The domain verification status of the publisher:
-	//
-	//   - ACTION_REQUIRED : The registry is waiting to find the DNS TXT record
-	//   described by domainChallenge .
-	//   - ACTIVE : The domain is verified. You can associate registry records with the
-	//   publisher.
-	//   - SUSPENDED : The domain was verified, but a later check found the TXT record
-	//   missing or changed. The publisher returns to ACTIVE when the record is found
-	//   again, and becomes FAILED if the record stays missing.
-	//   - FAILED : Verification didn't succeed, for example because the TXT record
-	//   wasn't found in time or another account verified the domain first. Call
-	//   ValidatePublisher to try again.
-	//   - DELETING : A delete is in progress.
+	// The domain verification status of the publisher. A newly created publisher is
+	// ACTION_REQUIRED . A retry with the original clientToken returns the publisher's
+	// current status.
 	//
 	// This member is required.
 	Status types.VerificationStatus
@@ -124,21 +104,23 @@ type CreatePublisherOutput struct {
 	// This member is required.
 	UpdatedAt *time.Time
 
-	// The identifier value. Discriminated union — exactly one member is set. GA
-	// supports domain only; other identifier types are added as new members
-	// (backward-compatible) in a later task.
+	// The domain that the publisher represents.
 	//
 	// This member is required.
 	Value types.Identifier
 
-	// Server-generated DNS-01 challenge the caller must publish to prove ownership.
+	// The Domain Name System (DNS) TXT record to create to prove that you control the
+	// publisher's domain. While the publisher is ACTION_REQUIRED , create a TXT record
+	// with this recordName and recordValue . After the registry finds the record, the
+	// publisher becomes ACTIVE . You can then associate registry records with it by
+	// calling AssociatePublisher .
 	DomainChallenge *types.DomainChallenge
 
-	// The identifier type. DOMAIN is the only supported value.
+	// The type of the publisher's identifier. DOMAIN is the only supported value.
 	IdentifierType types.IdentifierType
 
-	// The reason for the publisher's current status, such as why verification failed.
-	// Present only when a reason is available.
+	// The reason for the publisher's current status. Present only when a reason is
+	// available.
 	StatusReason *string
 
 	// The tags attached to the publisher.

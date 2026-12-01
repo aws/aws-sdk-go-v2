@@ -1247,6 +1247,34 @@ func TestCheckRequestSnapshot_GetQueryResults(t *testing.T) {
 	}
 }
 
+func TestCheckRequestSnapshot_GetQueryResultStream(t *testing.T) {
+	input := &GetQueryResultStreamInput{
+		QueryExecutionId: ptr.String("__QueryExecutionId__"),
+		Range:            ptr.String("__Range__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetQueryResultStream(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeTestSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetQueryResultStream"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckRequestSnapshot_GetQueryRuntimeStatistics(t *testing.T) {
 	input := &GetQueryRuntimeStatisticsInput{
 		QueryExecutionId: ptr.String("__QueryExecutionId__"),
@@ -2133,6 +2161,7 @@ func TestCheckRequestSnapshot_StartQueryExecution(t *testing.T) {
 				},
 			},
 		},
+		EngineVersion: ptr.String("__EngineVersion__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""
@@ -3766,6 +3795,34 @@ func TestUpdateRequestSnapshot_GetQueryResults(t *testing.T) {
 	}
 }
 
+func TestUpdateRequestSnapshot_GetQueryResultStream(t *testing.T) {
+	input := &GetQueryResultStreamInput{
+		QueryExecutionId: ptr.String("__QueryExecutionId__"),
+		Range:            ptr.String("__Range__"),
+	}
+	body := &bytes.Buffer{}
+	method := ""
+	rawPath := ""
+	rawQuery := ""
+	header := map[string][]string{}
+	svc := serdeNewClient()
+	_, err := svc.GetQueryResultStream(context.Background(), input, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			stack.Initialize.Remove("OperationInputValidation")
+			stack.Serialize.Remove("RequestCompression")
+			return stack.Finalize.Add(&captureSerdeRequestMiddleware{
+				body: body, method: &method, rawPath: &rawPath, rawQuery: &rawQuery, header: &header,
+			}, middleware.Before)
+		})
+	})
+	if err != nil && !errors.Is(err, errSerdeSnapshotOK) {
+		t.Fatal(err)
+	}
+	if err := serdeUpdateSnapshot(method, rawPath, rawQuery, header, body.Bytes(), "GetQueryResultStream"); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateRequestSnapshot_GetQueryRuntimeStatistics(t *testing.T) {
 	input := &GetQueryRuntimeStatisticsInput{
 		QueryExecutionId: ptr.String("__QueryExecutionId__"),
@@ -4652,6 +4709,7 @@ func TestUpdateRequestSnapshot_StartQueryExecution(t *testing.T) {
 				},
 			},
 		},
+		EngineVersion: ptr.String("__EngineVersion__"),
 	}
 	body := &bytes.Buffer{}
 	method := ""

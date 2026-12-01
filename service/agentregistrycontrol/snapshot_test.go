@@ -254,6 +254,18 @@ func TestCheckSnapshot_ListTagsForResource(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_QuarantineRegisteredWorkload(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.QuarantineRegisteredWorkload(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "QuarantineRegisteredWorkload")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_SubmitRegistryRecordForApproval(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.SubmitRegistryRecordForApproval(context.Background(), nil, func(o *Options) {
@@ -271,6 +283,18 @@ func TestCheckSnapshot_TagResource(t *testing.T) {
 	_, err := svc.TagResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "TagResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UnquarantineRegisteredWorkload(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UnquarantineRegisteredWorkload(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UnquarantineRegisteredWorkload")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -541,6 +565,18 @@ func TestUpdateSnapshot_ListTagsForResource(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_QuarantineRegisteredWorkload(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.QuarantineRegisteredWorkload(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "QuarantineRegisteredWorkload")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_SubmitRegistryRecordForApproval(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.SubmitRegistryRecordForApproval(context.Background(), nil, func(o *Options) {
@@ -558,6 +594,18 @@ func TestUpdateSnapshot_TagResource(t *testing.T) {
 	_, err := svc.TagResource(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "TagResource")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UnquarantineRegisteredWorkload(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UnquarantineRegisteredWorkload(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UnquarantineRegisteredWorkload")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

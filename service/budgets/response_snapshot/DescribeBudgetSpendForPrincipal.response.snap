@@ -1,0 +1,5 @@
+200
+Content-Type: application/x-amz-json-1.1
+X-Amz-Target: AWSBudgetServiceGateway.DescribeBudgetSpendForPrincipal
+
+{"NextToken":"__NextToken__","SpendByBudget":[{"BudgetLimit":{"Amount":"__Amount__","Unit":"__Unit__"},"BudgetLimitDimensions":[{"Key":"__Key__","Type":"DIMENSION"},{"Key":"__Key__","Type":"DIMENSION"}],"BudgetName":"__BudgetName__","Keys":["__Member__","__Member__"],"LastUpdatedTime":946684800,"LastUsageTime":946684800,"LimitStatus":"WITHIN_LIMIT","Spend":{"Amount":"__Amount__","Unit":"__Unit__"},"TimePeriod":{"End":946684800,"Start":946684800}},{"BudgetLimit":{"Amount":"__Amount__","Unit":"__Unit__"},"BudgetLimitDimensions":[{"Key":"__Key__","Type":"DIMENSION"},{"Key":"__Key__","Type":"DIMENSION"}],"BudgetName":"__BudgetName__","Keys":["__Member__","__Member__"],"LastUpdatedTime":946684800,"LastUsageTime":946684800,"LimitStatus":"WITHIN_LIMIT","Spend":{"Amount":"__Amount__","Unit":"__Unit__"},"TimePeriod":{"End":946684800,"Start":946684800}}]}

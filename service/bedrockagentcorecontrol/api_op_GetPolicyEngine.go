@@ -107,6 +107,12 @@ type GetPolicyEngineOutput struct {
 	// data.
 	EncryptionKeyArn *string
 
+	// The guardrail providers registered on the policy engine, keyed by provider ID,
+	// including the built-in BedrockGuardrails provider. For each provider, the entry
+	// shows the credential provider, the URL through which the policy engine calls the
+	// provider, the provider settings, and the checks that the provider offers.
+	PolicyInformationProviderConfiguration map[string]types.PolicyInformationProviderConfiguration
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -137,6 +143,9 @@ func (v *GetPolicyEngineOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.PolicyEngineId != nil {
 		s.WriteString(schemas.GetPolicyEngineResponse_policyEngineId, *v.PolicyEngineId)
+	}
+	if v.PolicyInformationProviderConfiguration != nil {
+		serializePolicyInformationProviderConfigurations(s, schemas.GetPolicyEngineResponse_policyInformationProviderConfiguration, v.PolicyInformationProviderConfiguration)
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.GetPolicyEngineResponse_status, string(v.Status))
@@ -169,6 +178,8 @@ func (v *GetPolicyEngineOutput) Deserialize(d smithy.ShapeDeserializer) error {
 		case schemas.GetPolicyEngineResponse_policyEngineId:
 			v.PolicyEngineId = new(string)
 			return d.ReadString(schemas.GetPolicyEngineResponse_policyEngineId, v.PolicyEngineId)
+		case schemas.GetPolicyEngineResponse_policyInformationProviderConfiguration:
+			return deserializePolicyInformationProviderConfigurations(d, schemas.GetPolicyEngineResponse_policyInformationProviderConfiguration, &v.PolicyInformationProviderConfiguration)
 		case schemas.GetPolicyEngineResponse_status:
 			var ev string
 			if err := d.ReadString(schemas.GetPolicyEngineResponse_status, &ev); err != nil {

@@ -245,6 +245,12 @@ func serializeCredentialProvider(s smithy.ShapeSerializer, schema *smithy.Schema
 		vv.Value.SerializeMembers(s)
 		s.CloseStruct()
 		s.CloseUnion()
+	case *types.CredentialProviderMemberSvidCredentialProvider:
+		s.WriteUnion(schema, schemas.CredentialProvider_svidCredentialProvider)
+		s.WriteStruct(schemas.CredentialProvider_svidCredentialProvider)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
 	}
 }
 
@@ -1347,6 +1353,23 @@ func serializePolicyDefinition(s smithy.ShapeSerializer, schema *smithy.Schema, 
 	}
 }
 
+func serializePolicyInformationProviderCredentialProvider(s smithy.ShapeSerializer, schema *smithy.Schema, v types.PolicyInformationProviderCredentialProvider) {
+	switch vv := v.(type) {
+	case *types.PolicyInformationProviderCredentialProviderMemberApiKey:
+		s.WriteUnion(schema, schemas.PolicyInformationProviderCredentialProvider_apiKey)
+		s.WriteStruct(schemas.PolicyInformationProviderCredentialProvider_apiKey)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	case *types.PolicyInformationProviderCredentialProviderMemberIam:
+		s.WriteUnion(schema, schemas.PolicyInformationProviderCredentialProvider_iam)
+		s.WriteStruct(schemas.PolicyInformationProviderCredentialProvider_iam)
+		vv.Value.SerializeMembers(s)
+		s.CloseStruct()
+		s.CloseUnion()
+	}
+}
+
 func serializePrivateEndpoint(s smithy.ShapeSerializer, schema *smithy.Schema, v types.PrivateEndpoint) {
 	switch vv := v.(type) {
 	case *types.PrivateEndpointMemberManagedVpcResource:
@@ -1871,6 +1894,10 @@ func deserializeCredentialProvider(d smithy.ShapeDeserializer, s *smithy.Schema,
 			return vv.Deserialize(d)
 		case schemas.CredentialProvider_oauthCredentialProvider:
 			vv := &types.CredentialProviderMemberOauthCredentialProvider{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.CredentialProvider_svidCredentialProvider:
+			vv := &types.CredentialProviderMemberSvidCredentialProvider{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -2875,6 +2902,22 @@ func deserializePolicyDefinition(d smithy.ShapeDeserializer, s *smithy.Schema, v
 			return vv.Deserialize(d)
 		case schemas.PolicyDefinition_policyGeneration:
 			vv := &types.PolicyDefinitionMemberPolicyGeneration{}
+			*v = vv
+			return vv.Deserialize(d)
+		}
+		return nil
+	})
+}
+
+func deserializePolicyInformationProviderCredentialProvider(d smithy.ShapeDeserializer, s *smithy.Schema, v *types.PolicyInformationProviderCredentialProvider) error {
+	return smithy.ReadUnion(d, s, func(ms *smithy.Schema) error {
+		switch ms {
+		case schemas.PolicyInformationProviderCredentialProvider_apiKey:
+			vv := &types.PolicyInformationProviderCredentialProviderMemberApiKey{}
+			*v = vv
+			return vv.Deserialize(d)
+		case schemas.PolicyInformationProviderCredentialProvider_iam:
+			vv := &types.PolicyInformationProviderCredentialProviderMemberIam{}
 			*v = vv
 			return vv.Deserialize(d)
 		}
@@ -3954,6 +3997,14 @@ func serializeInterceptorPayloadExclusionSelectorList(s smithy.ShapeSerializer, 
 	s.CloseList()
 }
 
+func serializeJWTSvidAudienceList(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
+	}
+	s.CloseList()
+}
+
 func serializeLicenseSpecificationList(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.LicenseSpecification) {
 	s.WriteList(schema)
 	for _, vv := range v {
@@ -4248,6 +4299,24 @@ func serializePolicyGenerationSummaryList(s smithy.ShapeSerializer, schema *smit
 		s.WriteStruct(schema.ListMember())
 		vv.SerializeMembers(s)
 		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePolicyInformationProviderParameterTypes(s smithy.ShapeSerializer, schema *smithy.Schema, v []types.PolicyInformationProviderParameterType) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteStruct(schema.ListMember())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseList()
+}
+
+func serializePolicyInformationProviderRequiredFields(s smithy.ShapeSerializer, schema *smithy.Schema, v []string) {
+	s.WriteList(schema)
+	for _, vv := range v {
+		s.WriteString(schema.ListMember(), string(vv))
 	}
 	s.CloseList()
 }
@@ -6448,6 +6517,27 @@ func deserializeInterceptorPayloadExclusionSelectorList(d smithy.ShapeDeserializ
 	})
 }
 
+func deserializeJWTSvidAudienceList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
 func deserializeLicenseSpecificationList(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.LicenseSpecification) error {
 	*v = make([]types.LicenseSpecification, 0)
 	var vv types.LicenseSpecification
@@ -7133,6 +7223,49 @@ func deserializePolicyGenerationSummaryList(d smithy.ShapeDeserializer, s *smith
 
 		vv = types.PolicyGenerationSummary{}
 		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePolicyInformationProviderParameterTypes(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]types.PolicyInformationProviderParameterType) error {
+	*v = make([]types.PolicyInformationProviderParameterType, 0)
+	var vv types.PolicyInformationProviderParameterType
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.PolicyInformationProviderParameterType
+			*v = append(*v, zero)
+			return nil
+		}
+
+		vv = types.PolicyInformationProviderParameterType{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		*v = append(*v, vv)
+		return nil
+	})
+}
+
+func deserializePolicyInformationProviderRequiredFields(d smithy.ShapeDeserializer, s *smithy.Schema, v *[]string) error {
+	*v = make([]string, 0)
+	var vv string
+	return smithy.ReadList(d, s, func() error {
+		if isNil, err := d.ReadNil(s.ListMember()); err != nil {
+			return err
+		} else if isNil {
+			var zero string
+			*v = append(*v, zero)
+			return nil
+		}
+
+		if err := d.ReadString(s.ListMember(), &vv); err != nil {
 			return err
 		}
 
@@ -8046,6 +8179,17 @@ func serializeComponentConfigurationMap(s smithy.ShapeSerializer, schema *smithy
 	s.CloseMap()
 }
 
+func serializeCreatePolicyInformationProviderConfigurations(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.CreatePolicyInformationProviderConfiguration) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteStruct(schema.MapValue())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseMap()
+}
+
 func serializeCustomParameterMap(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]string) {
 	s.WriteMap(schema)
 	for k, vv := range v {
@@ -8111,6 +8255,59 @@ func serializeOAuthCustomParameters(s smithy.ShapeSerializer, schema *smithy.Sch
 	s.CloseMap()
 }
 
+func serializePolicyInformationProviderCapabilities(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.PolicyInformationProviderCapability) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteStruct(schema.MapValue())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseMap()
+}
+
+func serializePolicyInformationProviderConfigurations(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.PolicyInformationProviderConfiguration) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteStruct(schema.MapValue())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseMap()
+}
+
+func serializePolicyInformationProviderFields(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.PolicyInformationProviderParameterType) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteStruct(schema.MapValue())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseMap()
+}
+
+func serializePolicyInformationProviderMethods(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.PolicyInformationProviderMethod) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteStruct(schema.MapValue())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
+	}
+	s.CloseMap()
+}
+
+func serializePolicyInformationProviderSettings(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]document.Interface) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteDocument(schema.MapValue(), &smithydocument.Opaque{Value: vv})
+	}
+	s.CloseMap()
+}
+
 func serializeSchemaProperties(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.SchemaDefinition) {
 	s.WriteMap(schema)
 	for k, vv := range v {
@@ -8145,6 +8342,17 @@ func serializeTrafficSplitMetadataMap(s smithy.ShapeSerializer, schema *smithy.S
 	for k, vv := range v {
 		s.WriteKey(schema.MapKey(), k)
 		s.WriteString(schema.MapValue(), string(vv))
+	}
+	s.CloseMap()
+}
+
+func serializeUpdatePolicyInformationProviderConfigurations(s smithy.ShapeSerializer, schema *smithy.Schema, v map[string]types.UpdatedPolicyInformationProviderConfiguration) {
+	s.WriteMap(schema)
+	for k, vv := range v {
+		s.WriteKey(schema.MapKey(), k)
+		s.WriteStruct(schema.MapValue())
+		vv.SerializeMembers(s)
+		s.CloseStruct()
 	}
 	s.CloseMap()
 }
@@ -8204,6 +8412,28 @@ func deserializeComponentConfigurationMap(d smithy.ShapeDeserializer, s *smithy.
 		}
 
 		vv = types.ComponentConfiguration{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
+}
+
+func deserializeCreatePolicyInformationProviderConfigurations(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]types.CreatePolicyInformationProviderConfiguration) error {
+	*v = make(map[string]types.CreatePolicyInformationProviderConfiguration)
+	var vv types.CreatePolicyInformationProviderConfiguration
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.CreatePolicyInformationProviderConfiguration
+			(*v)[k] = zero
+			return nil
+		}
+
+		vv = types.CreatePolicyInformationProviderConfiguration{}
 		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
@@ -8361,6 +8591,120 @@ func deserializeOAuthCustomParameters(d smithy.ShapeDeserializer, s *smithy.Sche
 	})
 }
 
+func deserializePolicyInformationProviderCapabilities(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]types.PolicyInformationProviderCapability) error {
+	*v = make(map[string]types.PolicyInformationProviderCapability)
+	var vv types.PolicyInformationProviderCapability
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.PolicyInformationProviderCapability
+			(*v)[k] = zero
+			return nil
+		}
+
+		vv = types.PolicyInformationProviderCapability{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
+}
+
+func deserializePolicyInformationProviderConfigurations(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]types.PolicyInformationProviderConfiguration) error {
+	*v = make(map[string]types.PolicyInformationProviderConfiguration)
+	var vv types.PolicyInformationProviderConfiguration
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.PolicyInformationProviderConfiguration
+			(*v)[k] = zero
+			return nil
+		}
+
+		vv = types.PolicyInformationProviderConfiguration{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
+}
+
+func deserializePolicyInformationProviderFields(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]types.PolicyInformationProviderParameterType) error {
+	*v = make(map[string]types.PolicyInformationProviderParameterType)
+	var vv types.PolicyInformationProviderParameterType
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.PolicyInformationProviderParameterType
+			(*v)[k] = zero
+			return nil
+		}
+
+		vv = types.PolicyInformationProviderParameterType{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
+}
+
+func deserializePolicyInformationProviderMethods(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]types.PolicyInformationProviderMethod) error {
+	*v = make(map[string]types.PolicyInformationProviderMethod)
+	var vv types.PolicyInformationProviderMethod
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.PolicyInformationProviderMethod
+			(*v)[k] = zero
+			return nil
+		}
+
+		vv = types.PolicyInformationProviderMethod{}
+		if err := vv.Deserialize(d); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
+}
+
+func deserializePolicyInformationProviderSettings(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]document.Interface) error {
+	*v = make(map[string]document.Interface)
+	var vv smithydocument.Value
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero document.Interface
+			(*v)[k] = zero
+			return nil
+		}
+
+		if err := d.ReadDocument(s.MapValue(), &vv); err != nil {
+			return err
+		}
+
+		(*v)[k] = func() document.Interface {
+			if ov, ok := vv.(smithydocument.Opaque); ok {
+				return internaldocument.NewDocumentUnmarshaler(ov.Value)
+			}
+			return nil
+		}()
+		return nil
+	})
+}
+
 func deserializeSchemaProperties(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]types.SchemaDefinition) error {
 	*v = make(map[string]types.SchemaDefinition)
 	var vv types.SchemaDefinition
@@ -8438,6 +8782,28 @@ func deserializeTrafficSplitMetadataMap(d smithy.ShapeDeserializer, s *smithy.Sc
 		}
 
 		if err := d.ReadString(s.MapValue(), &vv); err != nil {
+			return err
+		}
+
+		(*v)[k] = vv
+		return nil
+	})
+}
+
+func deserializeUpdatePolicyInformationProviderConfigurations(d smithy.ShapeDeserializer, s *smithy.Schema, v *map[string]types.UpdatedPolicyInformationProviderConfiguration) error {
+	*v = make(map[string]types.UpdatedPolicyInformationProviderConfiguration)
+	var vv types.UpdatedPolicyInformationProviderConfiguration
+	return smithy.ReadMap(d, s, func(k string) error {
+		if isNil, err := d.ReadNil(s.MapValue()); err != nil {
+			return err
+		} else if isNil {
+			var zero types.UpdatedPolicyInformationProviderConfiguration
+			(*v)[k] = zero
+			return nil
+		}
+
+		vv = types.UpdatedPolicyInformationProviderConfiguration{}
+		if err := vv.Deserialize(d); err != nil {
 			return err
 		}
 

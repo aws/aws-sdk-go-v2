@@ -11,10 +11,11 @@ import (
 	"time"
 )
 
-// Starts an OAuth authorization for a new integration and returns the values the
-// caller sends to the provider's authorization endpoint. The authorization belongs
-// to the calling AWS account, can be redeemed once by CreateIntegration from that
-// same account, and expires after ten minutes.
+// Starts an OAuth authorization for a new Continuum integration. Returns a
+// server-stored OAuth state nonce and the PKCE code challenge for the matching
+// code verifier HoFES retains. The caller sends the state and code challenge to
+// the provider's authorize endpoint; CreateIntegration redeems the authorization
+// code with the matching state.
 func (c *Client) StartIntegrationAuthorization(ctx context.Context, params *StartIntegrationAuthorizationInput, optFns ...func(*Options)) (*StartIntegrationAuthorizationOutput, error) {
 	if params == nil {
 		params = &StartIntegrationAuthorizationInput{}
@@ -34,16 +35,13 @@ func (c *Client) StartIntegrationAuthorization(ctx context.Context, params *Star
 // integration will use.
 type StartIntegrationAuthorizationInput struct {
 
-	// The provider to authorize. Only GITHUB is supported.
+	// Provider to authorize.
 	//
 	// This member is required.
 	ProviderType types.IntegrationAuthorizationProviderType
 
-	// The name the integration will be created with. When specified, the request
-	// fails with ConflictException if an integration with this name already exists in
-	// the account, before the caller leaves for the provider. The name is only
-	// checked: it is not reserved, stored, or authorized. CreateIntegration requires
-	// its own name, checks it again, and may use a different one.
+	// Optional name the resulting integration will be created with. When set, the
+	// service pre-reserves the name against the forwarded customer account.
 	Name *string
 
 	noSmithyDocumentSerde
@@ -67,23 +65,25 @@ func (v *StartIntegrationAuthorizationInput) SerializeMembers(s smithy.ShapeSeri
 // Contains the values to send to the provider's authorization endpoint.
 type StartIntegrationAuthorizationOutput struct {
 
-	// The PKCE code challenge to send as the OAuth code_challenge parameter.
+	// PKCE code challenge to send as the OAuth code_challenge parameter.
 	//
 	// This member is required.
 	CodeChallenge *string
 
-	// The PKCE challenge method to send as the OAuth code_challenge_method parameter.
+	// PKCE challenge method to send as the OAuth code_challenge_method parameter.
 	//
 	// This member is required.
 	CodeChallengeMethod types.OAuthCodeChallengeMethod
 
-	// The time after which CreateIntegration no longer accepts this authorization.
+	// Time after which CreateIntegration no longer accepts this authorization. Uses
+	// the same date-time wire format as every other Continuum integration timestamp.
 	//
 	// This member is required.
 	ExpiresAt *time.Time
 
-	// An opaque value to send as the OAuth state parameter. Pass the value the
-	// provider returns in its callback to CreateIntegration as authorization.state .
+	// Opaque value to send as the OAuth state parameter. Pass the value the provider
+	// returns in its callback to CreateIntegration as
+	// providerConfiguration.github.authorization.state .
 	//
 	// This member is required.
 	State *string

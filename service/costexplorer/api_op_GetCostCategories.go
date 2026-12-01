@@ -131,11 +131,13 @@ type GetCostCategoriesInput struct {
 	// [ProductAttributeValues]: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html
 	Filter *types.Expression
 
-	// This field is only used when the SortBy value is provided in the request.
-	//
 	// The maximum number of objects that are returned for this request. If MaxResults
 	// isn't specified with the SortBy value, the request returns 1000 results as the
 	// default value for this parameter.
+	//
+	// You can use this field only when you specify the SortBy value in the request.
+	// If you specify a nonzero MaxResults without SortBy , the request fails with a
+	// ValidationException .
 	//
 	// For GetCostCategories , MaxResults has an upper quota of 1000.
 	MaxResults *int32
@@ -236,7 +238,10 @@ type GetCostCategoriesOutput struct {
 	// This member is required.
 	ReturnSize *int32
 
-	// The total number of objects.
+	// The total number of objects. When you specify SortBy , TotalSize equals
+	// ReturnSize : the number of values that Cost Explorer returns after it applies
+	// the MaxResults limit, not the number of values that match the request. Without
+	// SortBy , TotalSize can be greater than ReturnSize .
 	//
 	// This member is required.
 	TotalSize *int32

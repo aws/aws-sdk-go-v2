@@ -9,10 +9,10 @@ import (
 	"github.com/aws/smithy-go/middleware"
 )
 
-// Remove a registry record's publisher association and release its public
-// identifier. A successful call returns an empty response. Disassociating a
-// registry record that has no association succeeds. If another account created the
-// association, the request fails with AccessDeniedException.
+// Removes the publisher association from a registry record and releases the
+// record's public identifier. Disassociating a registry record that has no
+// association succeeds. If another account created the association, the request
+// fails with AccessDeniedException .
 func (c *Client) DisassociatePublisher(ctx context.Context, params *DisassociatePublisherInput, optFns ...func(*Options)) (*DisassociatePublisherOutput, error) {
 	if params == nil {
 		params = &DisassociatePublisherInput{}
@@ -30,7 +30,8 @@ func (c *Client) DisassociatePublisher(ctx context.Context, params *Disassociate
 
 type DisassociatePublisherInput struct {
 
-	// Registry Record Amazon Resource Name
+	// The Amazon Resource Name (ARN) of the registry record to disassociate from its
+	// publisher.
 	//
 	// This member is required.
 	RecordArn *string

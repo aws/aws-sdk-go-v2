@@ -362,6 +362,42 @@ func TestCheckSnapshot_CreateVirtualMFADevice(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_CreateWorkloadIdentityProvider(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateWorkloadIdentityProvider(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateWorkloadIdentityProvider")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateWorkloadIdentityProviderOutboundSigner(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateWorkloadIdentityProviderOutboundSigner")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_CreateWorkloadIdentityTemplate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateWorkloadIdentityTemplate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "CreateWorkloadIdentityTemplate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DeactivateMFADevice(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeactivateMFADevice(context.Background(), nil, func(o *Options) {
@@ -650,6 +686,66 @@ func TestCheckSnapshot_DeleteVirtualMFADevice(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DeleteWorkloadIdentityProvider(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteWorkloadIdentityProvider(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteWorkloadIdentityProvider")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteWorkloadIdentityProviderOutboundSigner(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteWorkloadIdentityProviderOutboundSigner")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteWorkloadIdentityProviderResourcePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteWorkloadIdentityProviderResourcePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteWorkloadIdentityProviderResourcePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteWorkloadIdentityTemplate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteWorkloadIdentityTemplate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteWorkloadIdentityTemplate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DeleteWorkloadIdentityTemplateAttestationPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteWorkloadIdentityTemplateAttestationPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DeleteWorkloadIdentityTemplateAttestationPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_DetachGroupPolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DetachGroupPolicy(context.Background(), nil, func(o *Options) {
@@ -679,6 +775,18 @@ func TestCheckSnapshot_DetachUserPolicy(t *testing.T) {
 	_, err := svc.DetachUserPolicy(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "DetachUserPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_DisableOrganizationLevelResources(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisableOrganizationLevelResources(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisableOrganizationLevelResources")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -722,11 +830,35 @@ func TestCheckSnapshot_DisableOutboundWebIdentityFederation(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_DisableWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisableWorkloadIdentityProviderOutboundSigner(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "DisableWorkloadIdentityProviderOutboundSigner")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_EnableMFADevice(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.EnableMFADevice(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "EnableMFADevice")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_EnableOrganizationLevelResources(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.EnableOrganizationLevelResources(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "EnableOrganizationLevelResources")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -763,6 +895,18 @@ func TestCheckSnapshot_EnableOutboundWebIdentityFederation(t *testing.T) {
 	_, err := svc.EnableOutboundWebIdentityFederation(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "EnableOutboundWebIdentityFederation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_EnableWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.EnableWorkloadIdentityProviderOutboundSigner(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "EnableWorkloadIdentityProviderOutboundSigner")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1171,6 +1315,66 @@ func TestCheckSnapshot_GetUserPolicy(t *testing.T) {
 	_, err := svc.GetUserPolicy(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "GetUserPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetWorkloadIdentityProvider(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetWorkloadIdentityProvider(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetWorkloadIdentityProvider")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetWorkloadIdentityProviderDeletionStatus(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetWorkloadIdentityProviderDeletionStatus(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetWorkloadIdentityProviderDeletionStatus")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetWorkloadIdentityProviderResourcePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetWorkloadIdentityProviderResourcePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetWorkloadIdentityProviderResourcePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetWorkloadIdentityTemplate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetWorkloadIdentityTemplate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetWorkloadIdentityTemplate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_GetWorkloadIdentityTemplateAttestationPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetWorkloadIdentityTemplateAttestationPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "GetWorkloadIdentityTemplateAttestationPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1610,6 +1814,66 @@ func TestCheckSnapshot_ListVirtualMFADevices(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_ListWorkloadIdentityProviderOutboundSigners(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListWorkloadIdentityProviderOutboundSigners(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListWorkloadIdentityProviderOutboundSigners")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListWorkloadIdentityProviders(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListWorkloadIdentityProviders(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListWorkloadIdentityProviders")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListWorkloadIdentityProviderTags(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListWorkloadIdentityProviderTags(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListWorkloadIdentityProviderTags")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListWorkloadIdentityTemplates(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListWorkloadIdentityTemplates(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListWorkloadIdentityTemplates")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_ListWorkloadIdentityTemplateTags(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListWorkloadIdentityTemplateTags(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "ListWorkloadIdentityTemplateTags")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_PutAccountProperties(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutAccountProperties(context.Background(), nil, func(o *Options) {
@@ -1675,6 +1939,30 @@ func TestCheckSnapshot_PutUserPolicy(t *testing.T) {
 	_, err := svc.PutUserPolicy(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "PutUserPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutWorkloadIdentityProviderResourcePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutWorkloadIdentityProviderResourcePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutWorkloadIdentityProviderResourcePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_PutWorkloadIdentityTemplateAttestationPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutWorkloadIdentityTemplateAttestationPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "PutWorkloadIdentityTemplateAttestationPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -1910,6 +2198,30 @@ func TestCheckSnapshot_TagUser(t *testing.T) {
 	}
 }
 
+func TestCheckSnapshot_TagWorkloadIdentityProvider(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.TagWorkloadIdentityProvider(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "TagWorkloadIdentityProvider")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_TagWorkloadIdentityTemplate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.TagWorkloadIdentityTemplate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "TagWorkloadIdentityTemplate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestCheckSnapshot_UntagInstanceProfile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UntagInstanceProfile(context.Background(), nil, func(o *Options) {
@@ -1999,6 +2311,30 @@ func TestCheckSnapshot_UntagUser(t *testing.T) {
 	_, err := svc.UntagUser(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UntagUser")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UntagWorkloadIdentityProvider(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UntagWorkloadIdentityProvider(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UntagWorkloadIdentityProvider")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UntagWorkloadIdentityTemplate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UntagWorkloadIdentityTemplate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UntagWorkloadIdentityTemplate")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2191,6 +2527,18 @@ func TestCheckSnapshot_UpdateUser(t *testing.T) {
 	_, err := svc.UpdateUser(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return testSnapshot(stack, "UpdateUser")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestCheckSnapshot_UpdateWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateWorkloadIdentityProviderOutboundSigner(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return testSnapshot(stack, "UpdateWorkloadIdentityProviderOutboundSigner")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2533,6 +2881,42 @@ func TestUpdateSnapshot_CreateVirtualMFADevice(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_CreateWorkloadIdentityProvider(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateWorkloadIdentityProvider(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateWorkloadIdentityProvider")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateWorkloadIdentityProviderOutboundSigner(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateWorkloadIdentityProviderOutboundSigner")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_CreateWorkloadIdentityTemplate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.CreateWorkloadIdentityTemplate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "CreateWorkloadIdentityTemplate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DeactivateMFADevice(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DeactivateMFADevice(context.Background(), nil, func(o *Options) {
@@ -2821,6 +3205,66 @@ func TestUpdateSnapshot_DeleteVirtualMFADevice(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DeleteWorkloadIdentityProvider(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteWorkloadIdentityProvider(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteWorkloadIdentityProvider")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteWorkloadIdentityProviderOutboundSigner(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteWorkloadIdentityProviderOutboundSigner")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteWorkloadIdentityProviderResourcePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteWorkloadIdentityProviderResourcePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteWorkloadIdentityProviderResourcePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteWorkloadIdentityTemplate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteWorkloadIdentityTemplate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteWorkloadIdentityTemplate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DeleteWorkloadIdentityTemplateAttestationPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DeleteWorkloadIdentityTemplateAttestationPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DeleteWorkloadIdentityTemplateAttestationPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_DetachGroupPolicy(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.DetachGroupPolicy(context.Background(), nil, func(o *Options) {
@@ -2850,6 +3294,18 @@ func TestUpdateSnapshot_DetachUserPolicy(t *testing.T) {
 	_, err := svc.DetachUserPolicy(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "DetachUserPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_DisableOrganizationLevelResources(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisableOrganizationLevelResources(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisableOrganizationLevelResources")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2893,11 +3349,35 @@ func TestUpdateSnapshot_DisableOutboundWebIdentityFederation(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_DisableWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.DisableWorkloadIdentityProviderOutboundSigner(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "DisableWorkloadIdentityProviderOutboundSigner")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_EnableMFADevice(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.EnableMFADevice(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "EnableMFADevice")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_EnableOrganizationLevelResources(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.EnableOrganizationLevelResources(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "EnableOrganizationLevelResources")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -2934,6 +3414,18 @@ func TestUpdateSnapshot_EnableOutboundWebIdentityFederation(t *testing.T) {
 	_, err := svc.EnableOutboundWebIdentityFederation(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "EnableOutboundWebIdentityFederation")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_EnableWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.EnableWorkloadIdentityProviderOutboundSigner(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "EnableWorkloadIdentityProviderOutboundSigner")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -3342,6 +3834,66 @@ func TestUpdateSnapshot_GetUserPolicy(t *testing.T) {
 	_, err := svc.GetUserPolicy(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "GetUserPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetWorkloadIdentityProvider(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetWorkloadIdentityProvider(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetWorkloadIdentityProvider")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetWorkloadIdentityProviderDeletionStatus(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetWorkloadIdentityProviderDeletionStatus(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetWorkloadIdentityProviderDeletionStatus")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetWorkloadIdentityProviderResourcePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetWorkloadIdentityProviderResourcePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetWorkloadIdentityProviderResourcePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetWorkloadIdentityTemplate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetWorkloadIdentityTemplate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetWorkloadIdentityTemplate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_GetWorkloadIdentityTemplateAttestationPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.GetWorkloadIdentityTemplateAttestationPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "GetWorkloadIdentityTemplateAttestationPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -3781,6 +4333,66 @@ func TestUpdateSnapshot_ListVirtualMFADevices(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_ListWorkloadIdentityProviderOutboundSigners(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListWorkloadIdentityProviderOutboundSigners(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListWorkloadIdentityProviderOutboundSigners")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListWorkloadIdentityProviders(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListWorkloadIdentityProviders(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListWorkloadIdentityProviders")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListWorkloadIdentityProviderTags(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListWorkloadIdentityProviderTags(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListWorkloadIdentityProviderTags")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListWorkloadIdentityTemplates(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListWorkloadIdentityTemplates(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListWorkloadIdentityTemplates")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_ListWorkloadIdentityTemplateTags(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.ListWorkloadIdentityTemplateTags(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "ListWorkloadIdentityTemplateTags")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_PutAccountProperties(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.PutAccountProperties(context.Background(), nil, func(o *Options) {
@@ -3846,6 +4458,30 @@ func TestUpdateSnapshot_PutUserPolicy(t *testing.T) {
 	_, err := svc.PutUserPolicy(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "PutUserPolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutWorkloadIdentityProviderResourcePolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutWorkloadIdentityProviderResourcePolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutWorkloadIdentityProviderResourcePolicy")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_PutWorkloadIdentityTemplateAttestationPolicy(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.PutWorkloadIdentityTemplateAttestationPolicy(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "PutWorkloadIdentityTemplateAttestationPolicy")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -4081,6 +4717,30 @@ func TestUpdateSnapshot_TagUser(t *testing.T) {
 	}
 }
 
+func TestUpdateSnapshot_TagWorkloadIdentityProvider(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.TagWorkloadIdentityProvider(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "TagWorkloadIdentityProvider")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_TagWorkloadIdentityTemplate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.TagWorkloadIdentityTemplate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "TagWorkloadIdentityTemplate")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestUpdateSnapshot_UntagInstanceProfile(t *testing.T) {
 	svc := New(Options{})
 	_, err := svc.UntagInstanceProfile(context.Background(), nil, func(o *Options) {
@@ -4170,6 +4830,30 @@ func TestUpdateSnapshot_UntagUser(t *testing.T) {
 	_, err := svc.UntagUser(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UntagUser")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UntagWorkloadIdentityProvider(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UntagWorkloadIdentityProvider(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UntagWorkloadIdentityProvider")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UntagWorkloadIdentityTemplate(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UntagWorkloadIdentityTemplate(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UntagWorkloadIdentityTemplate")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {
@@ -4362,6 +5046,18 @@ func TestUpdateSnapshot_UpdateUser(t *testing.T) {
 	_, err := svc.UpdateUser(context.Background(), nil, func(o *Options) {
 		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
 			return updateSnapshot(stack, "UpdateUser")
+		})
+	})
+	if _, ok := err.(snapshotOK); !ok && err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestUpdateSnapshot_UpdateWorkloadIdentityProviderOutboundSigner(t *testing.T) {
+	svc := New(Options{})
+	_, err := svc.UpdateWorkloadIdentityProviderOutboundSigner(context.Background(), nil, func(o *Options) {
+		o.APIOptions = append(o.APIOptions, func(stack *middleware.Stack) error {
+			return updateSnapshot(stack, "UpdateWorkloadIdentityProviderOutboundSigner")
 		})
 	})
 	if _, ok := err.(snapshotOK); !ok && err != nil {

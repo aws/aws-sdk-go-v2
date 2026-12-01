@@ -119,6 +119,46 @@ func (ColumnNullable) Values() []ColumnNullable {
 	}
 }
 
+type CompatibilityConfidence string
+
+// Enum values for CompatibilityConfidence
+const (
+	CompatibilityConfidenceNoTranslationNeeded         CompatibilityConfidence = "NO_TRANSLATION_NEEDED"
+	CompatibilityConfidenceTranslatedToTargetDialect   CompatibilityConfidence = "TRANSLATED_TO_TARGET_DIALECT"
+	CompatibilityConfidenceTranslationNeedsHumanReview CompatibilityConfidence = "TRANSLATION_NEEDS_HUMAN_REVIEW"
+)
+
+// Values returns all known values for CompatibilityConfidence. Note that this can
+// be expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CompatibilityConfidence) Values() []CompatibilityConfidence {
+	return []CompatibilityConfidence{
+		"NO_TRANSLATION_NEEDED",
+		"TRANSLATED_TO_TARGET_DIALECT",
+		"TRANSLATION_NEEDS_HUMAN_REVIEW",
+	}
+}
+
+type CompatibilityStatus string
+
+// Enum values for CompatibilityStatus
+const (
+	CompatibilityStatusSucceeded CompatibilityStatus = "SUCCEEDED"
+	CompatibilityStatusFailed    CompatibilityStatus = "FAILED"
+)
+
+// Values returns all known values for CompatibilityStatus. Note that this can be
+// expanded in the future, and so it is only as up to date as the client.
+//
+// The ordering of this slice is not guaranteed to be stable across updates.
+func (CompatibilityStatus) Values() []CompatibilityStatus {
+	return []CompatibilityStatus{
+		"SUCCEEDED",
+		"FAILED",
+	}
+}
+
 type ConnectionType string
 
 // Enum values for ConnectionType

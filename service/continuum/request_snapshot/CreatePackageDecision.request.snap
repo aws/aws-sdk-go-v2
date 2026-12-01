@@ -1,0 +1,5 @@
+POST /supplychain/package-decisions
+
+Content-Type: application/json
+
+{"clientToken":"__ClientToken__","purl":"__Purl__"}

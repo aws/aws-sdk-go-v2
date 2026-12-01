@@ -12,25 +12,9 @@ import (
 	"time"
 )
 
-// Creates a new integration with an external source provider. Repeating an
-// identical request with the same clientToken returns the original integrationId,
-// integrationArn, and createdAt. Token records are retained for eight hours after
-// success or terminal failure, including after the integration is deleted;
-// replaying a deleted integration's token does not recreate it. An identical
-// request with a retained terminal failure returns the recorded error.
-//
-// Reusing a token with different parameters returns ValidationException. A fresh
-// token starts a new create attempt; if the name is already owned by another
-// integration, ConflictException includes that integration's identifier. An
-// attempt still in progress may return ThrottlingException with retryAfterSeconds
-// set to 1; retry with the same token and identical parameters.
-//
-// GitHub authorization codes are single use. Retry an unresolved attempt with its
-// original token and unchanged parameters first. If the service reports a terminal
-// failure, an expired attempt, or a successful token exchange whose integration
-// could not be saved, restart GitHub authorization with a fresh token and
-// authorization code. The service does not checkpoint provider results for
-// recovery by another request.
+// Creates a Continuum Integration. The ContinuumControlPlane adapter Lambda
+// forwards the API Gateway event (customer identity + FAS) to HoFES, which
+// executes this operation.
 func (c *Client) CreateIntegration(ctx context.Context, params *CreateIntegrationInput, optFns ...func(*Options)) (*CreateIntegrationOutput, error) {
 	if params == nil {
 		params = &CreateIntegrationInput{}
@@ -49,26 +33,27 @@ func (c *Client) CreateIntegration(ctx context.Context, params *CreateIntegratio
 // Specifies the provider configuration and name for the new integration.
 type CreateIntegrationInput struct {
 
-	// The name for the integration.
+	// Caller-provided name for the new integration. Unique per account.
 	//
 	// This member is required.
 	Name *string
 
-	// The provider-specific configuration required to create the integration. Only
-	// one member may be specified.
+	// Provider-specific configuration. Exactly one union member is set.
 	//
 	// This member is required.
 	ProviderConfiguration types.ProviderConfiguration
 
-	// An optional token identifying one create attempt within the caller's account,
-	// Region, and operation. SDKs generate a token when omitted. If a request reaches
-	// the service without a token, the service generates one for that request. Each
-	// request without a token starts a new attempt. To replay an attempt, supply the
-	// same token and identical input. Authorized users and roles in the same account
-	// can retry an attempt this way. Token records are retained for eight hours after
-	// success or terminal failure, including after deletion of a successfully created
-	// integration. Different input with the same token returns ValidationException.
+	// Optional idempotency token identifying one create attempt within the caller's
+	// account, Region, and operation. The service treats requests with the same token
+	// and identical input as replays of the first attempt.
 	ClientToken *string
+
+	// Optional customer managed KMS key ID. If present, Continuum provisions a Miyu
+	// CMK domain on this key and binds the integration's secrets to it.
+	KmsKeyId *string
+
+	// Tags to add to the integration when it's created.
+	Tags map[string]string
 
 	noSmithyDocumentSerde
 }
@@ -83,11 +68,17 @@ func (v *CreateIntegrationInput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.ClientToken != nil {
 		s.WriteString(schemas.CreateIntegrationInput_clientToken, *v.ClientToken)
 	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.CreateIntegrationInput_kmsKeyId, *v.KmsKeyId)
+	}
 	if v.Name != nil {
 		s.WriteString(schemas.CreateIntegrationInput_name, *v.Name)
 	}
 	if v.ProviderConfiguration != nil {
 		serializeProviderConfiguration(s, schemas.CreateIntegrationInput_providerConfiguration, v.ProviderConfiguration)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateIntegrationInput_tags, v.Tags)
 	}
 }
 
@@ -95,20 +86,28 @@ func (v *CreateIntegrationInput) SerializeMembers(s smithy.ShapeSerializer) {
 // integration. A replay can refer to an integration that has since been deleted.
 type CreateIntegrationOutput struct {
 
-	// The timestamp when the integration was created.
+	// Time at which the integration was created.
 	//
 	// This member is required.
 	CreatedAt *time.Time
 
-	// The ARN of the created integration.
+	// ARN of the created integration.
 	//
 	// This member is required.
 	IntegrationArn *string
 
-	// The unique identifier of the created integration.
+	// Unique identifier of the created integration.
 	//
 	// This member is required.
 	IntegrationId *string
+
+	// Identifier of the customer managed KMS key, in key ARN form, resolved from the
+	// request's kmsKeyId. As in KMS responses, the key ID is returned as the key ARN.
+	// Present only when the request supplied kmsKeyId.
+	KmsKeyId *string
+
+	// The tags on the integration.
+	Tags map[string]string
 
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
@@ -132,6 +131,12 @@ func (v *CreateIntegrationOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	if v.IntegrationId != nil {
 		s.WriteString(schemas.CreateIntegrationOutput_integrationId, *v.IntegrationId)
 	}
+	if v.KmsKeyId != nil {
+		s.WriteString(schemas.CreateIntegrationOutput_kmsKeyId, *v.KmsKeyId)
+	}
+	if v.Tags != nil {
+		serializeTagMap(s, schemas.CreateIntegrationOutput_tags, v.Tags)
+	}
 }
 func (v *CreateIntegrationOutput) Deserialize(d smithy.ShapeDeserializer) error {
 	return smithy.ReadStruct(d, schemas.CreateIntegrationOutput, func(s *smithy.Schema) error {
@@ -145,6 +150,11 @@ func (v *CreateIntegrationOutput) Deserialize(d smithy.ShapeDeserializer) error 
 		case schemas.CreateIntegrationOutput_integrationId:
 			v.IntegrationId = new(string)
 			return d.ReadString(schemas.CreateIntegrationOutput_integrationId, v.IntegrationId)
+		case schemas.CreateIntegrationOutput_kmsKeyId:
+			v.KmsKeyId = new(string)
+			return d.ReadString(schemas.CreateIntegrationOutput_kmsKeyId, v.KmsKeyId)
+		case schemas.CreateIntegrationOutput_tags:
+			return deserializeTagMap(d, schemas.CreateIntegrationOutput_tags, &v.Tags)
 		}
 		return nil
 	})

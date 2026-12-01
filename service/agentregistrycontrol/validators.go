@@ -290,6 +290,26 @@ func (m *validateOpListTagsForResource) HandleInitialize(ctx context.Context, in
 	return next.HandleInitialize(ctx, in)
 }
 
+type validateOpQuarantineRegisteredWorkload struct {
+}
+
+func (*validateOpQuarantineRegisteredWorkload) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpQuarantineRegisteredWorkload) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*QuarantineRegisteredWorkloadInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpQuarantineRegisteredWorkloadInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
 type validateOpSubmitRegistryRecordForApproval struct {
 }
 
@@ -325,6 +345,26 @@ func (m *validateOpTagResource) HandleInitialize(ctx context.Context, in middlew
 		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
 	}
 	if err := validateOpTagResourceInput(input); err != nil {
+		return out, metadata, err
+	}
+	return next.HandleInitialize(ctx, in)
+}
+
+type validateOpUnquarantineRegisteredWorkload struct {
+}
+
+func (*validateOpUnquarantineRegisteredWorkload) ID() string {
+	return "OperationInputValidation"
+}
+
+func (m *validateOpUnquarantineRegisteredWorkload) HandleInitialize(ctx context.Context, in middleware.InitializeInput, next middleware.InitializeHandler) (
+	out middleware.InitializeOutput, metadata middleware.Metadata, err error,
+) {
+	input, ok := in.Parameters.(*UnquarantineRegisteredWorkloadInput)
+	if !ok {
+		return out, metadata, fmt.Errorf("unknown input parameters type %T", in.Parameters)
+	}
+	if err := validateOpUnquarantineRegisteredWorkloadInput(input); err != nil {
 		return out, metadata, err
 	}
 	return next.HandleInitialize(ctx, in)
@@ -506,12 +546,20 @@ func addOpListTagsForResourceValidationMiddleware(stack *middleware.Stack) error
 	return stack.Initialize.Add(&validateOpListTagsForResource{}, middleware.After)
 }
 
+func addOpQuarantineRegisteredWorkloadValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpQuarantineRegisteredWorkload{}, middleware.After)
+}
+
 func addOpSubmitRegistryRecordForApprovalValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpSubmitRegistryRecordForApproval{}, middleware.After)
 }
 
 func addOpTagResourceValidationMiddleware(stack *middleware.Stack) error {
 	return stack.Initialize.Add(&validateOpTagResource{}, middleware.After)
+}
+
+func addOpUnquarantineRegisteredWorkloadValidationMiddleware(stack *middleware.Stack) error {
+	return stack.Initialize.Add(&validateOpUnquarantineRegisteredWorkload{}, middleware.After)
 }
 
 func addOpUntagResourceValidationMiddleware(stack *middleware.Stack) error {
@@ -929,6 +977,30 @@ func validateDiscoveryConfiguration(v *types.DiscoveryConfiguration) error {
 	}
 }
 
+func validateEksDeploymentSourceDetails(v *types.EksDeploymentSourceDetails) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "EksDeploymentSourceDetails"}
+	if v.ClusterArn == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("ClusterArn"))
+	}
+	if v.Namespace == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Namespace"))
+	}
+	if v.DeploymentName == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("DeploymentName"))
+	}
+	if v.WorkloadType == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("WorkloadType"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateEncryptionConfiguration(v *types.EncryptionConfiguration) error {
 	if v == nil {
 		return nil
@@ -1132,6 +1204,40 @@ func validateRecordTypeSchemaOverrideList(v []types.RecordTypeSchemaOverride) er
 	}
 }
 
+func validateRecordVisibilityConfigurationPut(v *types.RecordVisibilityConfigurationPut) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RecordVisibilityConfigurationPut"}
+	if v.Document == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Document"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateRecordVisibilityConfigurationUpdate(v types.RecordVisibilityConfigurationUpdate) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "RecordVisibilityConfigurationUpdate"}
+	switch uv := v.(type) {
+	case *types.RecordVisibilityConfigurationUpdateMemberPut:
+		if err := validateRecordVisibilityConfigurationPut(&uv.Value); err != nil {
+			invalidParams.AddNested("[put]", err.(smithy.InvalidParamsError))
+		}
+
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateRegistryFilter(v *types.RegistryFilter) error {
 	if v == nil {
 		return nil
@@ -1321,6 +1427,11 @@ func validateSourceDetails(v types.SourceDetails) error {
 	case *types.SourceDetailsMemberAgentcoreRuntime:
 		if err := validateAgentCoreRuntimeSourceDetails(&uv.Value); err != nil {
 			invalidParams.AddNested("[agentcoreRuntime]", err.(smithy.InvalidParamsError))
+		}
+
+	case *types.SourceDetailsMemberEksDeployment:
+		if err := validateEksDeploymentSourceDetails(&uv.Value); err != nil {
+			invalidParams.AddNested("[eksDeployment]", err.(smithy.InvalidParamsError))
 		}
 
 	}
@@ -1883,9 +1994,7 @@ func validateOpCreateRegistryRecordInput(v *CreateRegistryRecordInput) error {
 	if len(v.RecordType) == 0 {
 		invalidParams.Add(smithy.NewErrParamRequired("RecordType"))
 	}
-	if v.Descriptors == nil {
-		invalidParams.Add(smithy.NewErrParamRequired("Descriptors"))
-	} else if v.Descriptors != nil {
+	if v.Descriptors != nil {
 		if err := validateDescriptors(v.Descriptors); err != nil {
 			invalidParams.AddNested("Descriptors", err.(smithy.InvalidParamsError))
 		}
@@ -2070,6 +2179,27 @@ func validateOpListTagsForResourceInput(v *ListTagsForResourceInput) error {
 	}
 }
 
+func validateOpQuarantineRegisteredWorkloadInput(v *QuarantineRegisteredWorkloadInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "QuarantineRegisteredWorkloadInput"}
+	if v.RegistryId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RegistryId"))
+	}
+	if v.RecordId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RecordId"))
+	}
+	if v.Reason == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("Reason"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
 func validateOpSubmitRegistryRecordForApprovalInput(v *SubmitRegistryRecordForApprovalInput) error {
 	if v == nil {
 		return nil
@@ -2098,6 +2228,24 @@ func validateOpTagResourceInput(v *TagResourceInput) error {
 	}
 	if v.Tags == nil {
 		invalidParams.Add(smithy.NewErrParamRequired("Tags"))
+	}
+	if invalidParams.Len() > 0 {
+		return invalidParams
+	} else {
+		return nil
+	}
+}
+
+func validateOpUnquarantineRegisteredWorkloadInput(v *UnquarantineRegisteredWorkloadInput) error {
+	if v == nil {
+		return nil
+	}
+	invalidParams := smithy.InvalidParamsError{Context: "UnquarantineRegisteredWorkloadInput"}
+	if v.RegistryId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RegistryId"))
+	}
+	if v.RecordId == nil {
+		invalidParams.Add(smithy.NewErrParamRequired("RecordId"))
 	}
 	if invalidParams.Len() > 0 {
 		return invalidParams
@@ -2166,6 +2314,11 @@ func validateOpUpdateRegistryInput(v *UpdateRegistryInput) error {
 	if v.AutoDetectionConfiguration != nil {
 		if err := validateUpdatedAutoDetectionConfiguration(v.AutoDetectionConfiguration); err != nil {
 			invalidParams.AddNested("AutoDetectionConfiguration", err.(smithy.InvalidParamsError))
+		}
+	}
+	if v.RecordVisibilityConfiguration != nil {
+		if err := validateRecordVisibilityConfigurationUpdate(v.RecordVisibilityConfiguration); err != nil {
+			invalidParams.AddNested("RecordVisibilityConfiguration", err.(smithy.InvalidParamsError))
 		}
 	}
 	if invalidParams.Len() > 0 {

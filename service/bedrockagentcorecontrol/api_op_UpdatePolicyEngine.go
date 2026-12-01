@@ -40,6 +40,21 @@ type UpdatePolicyEngineInput struct {
 	// The new description for the policy engine.
 	Description *types.UpdatedDescription
 
+	// Specifies the changes to make to the third-party guardrail providers registered
+	// on the policy engine, keyed by provider ID. Only the providers and fields that
+	// you include change. For each provider ID, do one of the following:
+	//
+	//   - To register the provider or change its configuration, set the
+	//   providerConfiguration field of the entry.
+	//
+	//   - To remove the provider from the policy engine, send an empty object as the
+	//   entry. You can't remove a provider while a policy in the policy engine depends
+	//   on it.
+	//
+	// Valid provider IDs are CheckPoint , Netskope , PromptSecurity , Rubrik , and
+	// Zscaler . You can't include the built-in BedrockGuardrails provider in this map.
+	PolicyInformationProviderConfiguration map[string]types.UpdatedPolicyInformationProviderConfiguration
+
 	noSmithyDocumentSerde
 }
 
@@ -57,6 +72,9 @@ func (v *UpdatePolicyEngineInput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.PolicyEngineId != nil {
 		s.WriteString(schemas.UpdatePolicyEngineRequest_policyEngineId, *v.PolicyEngineId)
+	}
+	if v.PolicyInformationProviderConfiguration != nil {
+		serializeUpdatePolicyInformationProviderConfigurations(s, schemas.UpdatePolicyEngineRequest_policyInformationProviderConfiguration, v.PolicyInformationProviderConfiguration)
 	}
 }
 
@@ -104,6 +122,10 @@ type UpdatePolicyEngineOutput struct {
 	// data.
 	EncryptionKeyArn *string
 
+	// The guardrail providers registered on the policy engine after the update, keyed
+	// by provider ID, including the built-in BedrockGuardrails provider.
+	PolicyInformationProviderConfiguration map[string]types.PolicyInformationProviderConfiguration
+
 	// Metadata pertaining to the operation's result.
 	ResultMetadata middleware.Metadata
 
@@ -134,6 +156,9 @@ func (v *UpdatePolicyEngineOutput) SerializeMembers(s smithy.ShapeSerializer) {
 	}
 	if v.PolicyEngineId != nil {
 		s.WriteString(schemas.UpdatePolicyEngineResponse_policyEngineId, *v.PolicyEngineId)
+	}
+	if v.PolicyInformationProviderConfiguration != nil {
+		serializePolicyInformationProviderConfigurations(s, schemas.UpdatePolicyEngineResponse_policyInformationProviderConfiguration, v.PolicyInformationProviderConfiguration)
 	}
 	if v.Status != "" {
 		s.WriteString(schemas.UpdatePolicyEngineResponse_status, string(v.Status))
@@ -166,6 +191,8 @@ func (v *UpdatePolicyEngineOutput) Deserialize(d smithy.ShapeDeserializer) error
 		case schemas.UpdatePolicyEngineResponse_policyEngineId:
 			v.PolicyEngineId = new(string)
 			return d.ReadString(schemas.UpdatePolicyEngineResponse_policyEngineId, v.PolicyEngineId)
+		case schemas.UpdatePolicyEngineResponse_policyInformationProviderConfiguration:
+			return deserializePolicyInformationProviderConfigurations(d, schemas.UpdatePolicyEngineResponse_policyInformationProviderConfiguration, &v.PolicyInformationProviderConfiguration)
 		case schemas.UpdatePolicyEngineResponse_status:
 			var ev string
 			if err := d.ReadString(schemas.UpdatePolicyEngineResponse_status, &ev); err != nil {
