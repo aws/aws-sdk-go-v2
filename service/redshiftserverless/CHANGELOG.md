@@ -1,3 +1,7 @@
+# v1.48.0 (2026-12-01.2)
+
+* **Feature**: Added support for Amazon Redshift Serverless with express configuration. Use GetExpressConfiguration and UpdateExpressConfiguration to manage its settings, and CreateRoleAssociation, DeleteRoleAssociation, and ListRoleAssociations to grant system-defined roles.
+
 # v1.47.1 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

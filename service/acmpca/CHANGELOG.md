@@ -1,3 +1,7 @@
+# v1.58.0 (2026-12-01.2)
+
+* **Feature**: AWS Private CA adds a service-affiliated usage mode for CAs that only issues certificates to an affiliated AWS service. Today, we support AWS IAM for agents and workloads (in preview), which includes APIs to replicate a CA to multiple Regions and list CA replicas.
+
 # v1.57.3 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

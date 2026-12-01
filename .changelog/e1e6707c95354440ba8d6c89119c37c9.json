@@ -1,8 +1,0 @@
-{
-    "id": "e1e6707c-9535-4440-ba8d-6c89119c37c9",
-    "type": "feature",
-    "description": "Released on December 1, 2026, this SDK introduces AWS Assurance, a new continuous compliance and audit readiness service",
-    "modules": [
-        "service/assurance"
-    ]
-}

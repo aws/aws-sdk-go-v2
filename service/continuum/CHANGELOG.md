@@ -1,3 +1,7 @@
+# v1.1.0 (2026-12-01.2)
+
+* **Feature**: Adds Continuum for Software Supply Chain APIs to check open source packages against known malicious packages and your own policies, and to manage those policies and their exceptions.
+
 # v1.0.9 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

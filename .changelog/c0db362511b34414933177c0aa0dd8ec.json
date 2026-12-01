@@ -1,8 +1,0 @@
-{
-    "id": "c0db3625-11b3-4414-9331-77c0aa0dd8ec",
-    "type": "feature",
-    "description": "Adds QuarantineRegisteredWorkload and UnquarantineRegisteredWorkload, registry record visibility, account-scoped auto-detection, auto-detection of Amazon Quick agents, AWS DevOps Agent agent spaces and Amazon EKS deployments with workload identity template ARN, and publisher associations on records.",
-    "modules": [
-        "service/agentregistrycontrol"
-    ]
-}

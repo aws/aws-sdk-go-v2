@@ -1,3 +1,38 @@
+# Release (2026-12-01.2)
+
+## General Highlights
+* **Dependency Update**: Updated to the latest SDK module versions
+
+## Module Highlights
+* `github.com/aws/aws-sdk-go-v2/service/acmpca`: [v1.58.0](service/acmpca/CHANGELOG.md#v1580-2026-12-012)
+  * **Feature**: AWS Private CA adds a service-affiliated usage mode for CAs that only issues certificates to an affiliated AWS service. Today, we support AWS IAM for agents and workloads (in preview), which includes APIs to replicate a CA to multiple Regions and list CA replicas.
+* `github.com/aws/aws-sdk-go-v2/service/agentregistrycontrol`: [v1.12.0](service/agentregistrycontrol/CHANGELOG.md#v1120-2026-12-012)
+  * **Feature**: Adds QuarantineRegisteredWorkload and UnquarantineRegisteredWorkload, registry record visibility, account-scoped auto-detection, auto-detection of Amazon Quick agents, AWS DevOps Agent agent spaces and Amazon EKS deployments with workload identity template ARN, and publisher associations on records.
+* `github.com/aws/aws-sdk-go-v2/service/assurance`: [v1.0.0](service/assurance/CHANGELOG.md#v100-2026-12-012)
+  * **Release**: New AWS service client module
+  * **Feature**: Released on December 1, 2026, this SDK introduces AWS Assurance, a new continuous compliance and audit readiness service
+* `github.com/aws/aws-sdk-go-v2/service/athena`: [v1.69.0](service/athena/CHANGELOG.md#v1690-2026-12-012)
+  * **Feature**: Amazon Athena, powered by DuckDB, is now in preview. Applications can submit DuckDB queries to new or existing workgroups and get results in Apache Arrow format with the new GetQueryResultStream API. The AWS SDKs for Athena now use the REST-JSON format.
+* `github.com/aws/aws-sdk-go-v2/service/bedrockagentcorecontrol`: [v1.86.0](service/bedrockagentcorecontrol/CHANGELOG.md#v1860-2026-12-012)
+  * **Feature**: Amazon Bedrock AgentCore adds IAM for agents support in Gateway and Runtime, third-party guardrail providers in Policy, and a quarantineStatus field in Runtime.
+* `github.com/aws/aws-sdk-go-v2/service/budgets`: [v1.54.0](service/budgets/CHANGELOG.md#v1540-2026-12-012)
+  * **Feature**: AI Cost Governance - Account-level and user-based cost budgets
+* `github.com/aws/aws-sdk-go-v2/service/context`: [v1.0.0](service/context/CHANGELOG.md#v100-2026-12-012)
+  * **Release**: New AWS service client module
+  * **Feature**: Initial release of AWS Context. AWS Context helps agents understand how your business works. It connects to your data where it lives, maps what it means, and gets smarter every time agents and experts use it.
+* `github.com/aws/aws-sdk-go-v2/service/continuum`: [v1.1.0](service/continuum/CHANGELOG.md#v110-2026-12-012)
+  * **Feature**: Adds Continuum for Software Supply Chain APIs to check open source packages against known malicious packages and your own policies, and to manage those policies and their exceptions.
+* `github.com/aws/aws-sdk-go-v2/service/costexplorer`: [v1.76.0](service/costexplorer/CHANGELOG.md#v1760-2026-12-012)
+  * **Feature**: Cost Explorer adds dimensions for, IAM center user, IAM principal and IAM Identity Center group, and an estimated contracted cost metric.
+* `github.com/aws/aws-sdk-go-v2/service/eks`: [v1.106.0](service/eks/CHANGELOG.md#v11060-2026-12-012)
+  * **Feature**: Adds workload identity support for EKS Pod Identity associations. Use the new workloadIdentityConfig field to give each workload a SPIFFE ID in addition to its IAM role permissions. The SPIFFE ID is delivered in the workload's AWS credentials, or as an X.509 certificate or JWT.
+* `github.com/aws/aws-sdk-go-v2/service/iam`: [v1.69.0](service/iam/CHANGELOG.md#v1690-2026-12-012)
+  * **Feature**: Adds support for agent and workload identity (preview). New APIs let you create and manage workload identity providers, workload identity templates and their attestation policies, outbound signers, and tags, and turn on organization-level resources.
+* `github.com/aws/aws-sdk-go-v2/service/redshiftserverless`: [v1.48.0](service/redshiftserverless/CHANGELOG.md#v1480-2026-12-012)
+  * **Feature**: Added support for Amazon Redshift Serverless with express configuration. Use GetExpressConfiguration and UpdateExpressConfiguration to manage its settings, and CreateRoleAssociation, DeleteRoleAssociation, and ListRoleAssociations to grant system-defined roles.
+* `github.com/aws/aws-sdk-go-v2/service/sts`: [v1.54.0](service/sts/CHANGELOG.md#v1540-2026-12-012)
+  * **Feature**: Adds support for agent and workload identity (preview). AWS services can attest workloads and obtain verified identities for them from AWS STS. These identities are carried into role sessions, can be used to request JWT-SVIDs and X.509-SVIDs, and can be referenced in IAM policy conditions.
+
 # Release (2026-12-01)
 
 ## General Highlights

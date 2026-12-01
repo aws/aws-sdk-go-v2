@@ -1,3 +1,7 @@
+# v1.12.0 (2026-12-01.2)
+
+* **Feature**: Adds QuarantineRegisteredWorkload and UnquarantineRegisteredWorkload, registry record visibility, account-scoped auto-detection, auto-detection of Amazon Quick agents, AWS DevOps Agent agent spaces and Amazon EKS deployments with workload identity template ARN, and publisher associations on records.
+
 # v1.11.3 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

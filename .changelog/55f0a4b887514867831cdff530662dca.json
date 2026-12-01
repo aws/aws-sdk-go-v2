@@ -1,8 +1,0 @@
-{
-    "id": "55f0a4b8-8751-4867-831c-dff530662dca",
-    "type": "feature",
-    "description": "Initial release of AWS Context. AWS Context helps agents understand how your business works. It connects to your data where it lives, maps what it means, and gets smarter every time agents and experts use it.",
-    "modules": [
-        "service/context"
-    ]
-}

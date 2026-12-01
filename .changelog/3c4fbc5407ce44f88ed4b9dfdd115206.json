@@ -1,8 +1,0 @@
-{
-    "id": "3c4fbc54-07ce-44f8-8ed4-b9dfdd115206",
-    "type": "feature",
-    "description": "Adds workload identity support for EKS Pod Identity associations. Use the new workloadIdentityConfig field to give each workload a SPIFFE ID in addition to its IAM role permissions. The SPIFFE ID is delivered in the workload's AWS credentials, or as an X.509 certificate or JWT.",
-    "modules": [
-        "service/eks"
-    ]
-}

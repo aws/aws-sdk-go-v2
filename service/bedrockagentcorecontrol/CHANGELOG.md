@@ -1,3 +1,7 @@
+# v1.86.0 (2026-12-01.2)
+
+* **Feature**: Amazon Bedrock AgentCore adds IAM for agents support in Gateway and Runtime, third-party guardrail providers in Policy, and a quarantineStatus field in Runtime.
+
 # v1.85.1 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

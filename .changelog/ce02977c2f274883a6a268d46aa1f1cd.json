@@ -1,8 +1,0 @@
-{
-    "id": "ce02977c-2f27-4883-a6a2-68d46aa1f1cd",
-    "type": "feature",
-    "description": "AI Cost Governance - Account-level and user-based cost budgets",
-    "modules": [
-        "service/budgets"
-    ]
-}

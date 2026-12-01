@@ -1,8 +1,0 @@
-{
-    "id": "772a2a20-682c-4ad2-833c-a7ba2abb81b1",
-    "type": "feature",
-    "description": "Added support for Amazon Redshift Serverless with express configuration. Use GetExpressConfiguration and UpdateExpressConfiguration to manage its settings, and CreateRoleAssociation, DeleteRoleAssociation, and ListRoleAssociations to grant system-defined roles.",
-    "modules": [
-        "service/redshiftserverless"
-    ]
-}

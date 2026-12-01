@@ -1,3 +1,7 @@
+# v1.76.0 (2026-12-01.2)
+
+* **Feature**: Cost Explorer adds dimensions for, IAM center user, IAM principal and IAM Identity Center group, and an estimated contracted cost metric.
+
 # v1.75.3 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

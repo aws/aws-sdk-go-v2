@@ -1,3 +1,7 @@
+# v1.54.0 (2026-12-01.2)
+
+* **Feature**: AI Cost Governance - Account-level and user-based cost budgets
+
 # v1.53.12 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions

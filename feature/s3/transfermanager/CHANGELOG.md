@@ -1,3 +1,7 @@
+# v0.6.1 (2026-12-01.2)
+
+* **Dependency Update**: Updated to the latest SDK module versions
+
 # v0.6.0 (2026-12-01)
 
 * **Feature**: Add DownloadFile API. DownloadFile accepts a filepath and owns the underlying file descriptor, allowing the transfermanager to perform platform-specific optimizations around writing to disk.

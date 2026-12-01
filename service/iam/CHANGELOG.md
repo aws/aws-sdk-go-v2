@@ -1,3 +1,7 @@
+# v1.69.0 (2026-12-01.2)
+
+* **Feature**: Adds support for agent and workload identity (preview). New APIs let you create and manage workload identity providers, workload identity templates and their attestation policies, outbound signers, and tags, and turn on organization-level resources.
+
 # v1.68.3 (2026-12-01)
 
 * **Dependency Update**: Updated to the latest SDK module versions
